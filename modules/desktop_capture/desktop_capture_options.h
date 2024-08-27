@@ -212,6 +212,13 @@ class RTC_EXPORT DesktopCaptureOptions {
   // The flag has no effect if the allow_wgc_capturer flag is false.
   bool wgc_require_border() const { return wgc_require_border_; }
   void set_wgc_require_border(bool require) { wgc_require_border_ = require; }
+
+  // This flag enables native texture of frame with the WGC capturer.
+  // The flag has no effect if the allow_wgc_capturer flag is false.
+  bool allow_wgc_using_texture() const { return allow_wgc_using_texture_; }
+  void set_allow_wgc_using_texture(bool allow) {
+    allow_wgc_using_texture_ = allow;
+  }
 #endif  // defined(RTC_ENABLE_WIN_WGC)
 #endif  // defined(WEBRTC_WIN)
 
@@ -271,6 +278,7 @@ class RTC_EXPORT DesktopCaptureOptions {
   bool allow_wgc_capturer_fallback_ = false;
   bool allow_wgc_zero_hertz_ = false;
   bool wgc_require_border_ = false;
+  bool allow_wgc_using_texture_ = false;
 #endif
 #endif
 #if defined(WEBRTC_USE_X11)
