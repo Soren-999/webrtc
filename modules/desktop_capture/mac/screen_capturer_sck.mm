@@ -75,7 +75,7 @@ class API_AVAILABLE(macos(14.0)) ScreenCapturerSck final
 
   // Called by SckHelper to notify of a newly captured frame. May run on an
   // arbitrary thread.
-  void OnNewIOSurface(IOSurfaceRef io_surface, CFDictionaryRef attachment);
+  void OnNewIOSurface(IOSurfaceRef io_surface, NSDictionary* attachment);
 
  private:
   // Called when starting the capturer or the configuration has changed (either
@@ -135,6 +135,13 @@ class API_AVAILABLE(macos(14.0)) ScreenCapturerSck final
   // more accurately track the dirty rectangles from the
   // SCStreamFrameInfoDirtyRects attachment.
   bool frame_is_dirty_ RTC_GUARDED_BY(latest_frame_lock_) = true;
+
+  // Tracks whether a reconfigure is needed.
+  bool frame_needs_reconfigure_ RTC_GUARDED_BY(latest_frame_lock_) = false;
+  // If a reconfigure is needed, this will be set to the size in pixels required
+  // to fit the entire source without downscaling.
+  std::optional<CGSize> frame_reconfigure_img_size_
+      RTC_GUARDED_BY(latest_frame_lock_);
 };
 
 ScreenCapturerSck::ScreenCapturerSck(const DesktopCaptureOptions& options)
@@ -193,6 +200,7 @@ void ScreenCapturerSck::CaptureFrame() {
   }
 
   std::unique_ptr<DesktopFrame> frame;
+  bool needs_reconfigure = false;
   {
     MutexLock lock(&latest_frame_lock_);
     if (latest_frame_) {
@@ -203,6 +211,12 @@ void ScreenCapturerSck::CaptureFrame() {
         frame_is_dirty_ = false;
       }
     }
+    needs_reconfigure = frame_needs_reconfigure_;
+    frame_needs_reconfigure_ = false;
+  }
+
+  if (needs_reconfigure) {
+    StartOrReconfigureCapturer();
   }
 
   if (frame) {
@@ -311,6 +325,7 @@ void ScreenCapturerSck::OnShareableContentCreated(SCShareableContent* content,
   {
     MutexLock lock(&latest_frame_lock_);
     latest_frame_dpi_ = filter.pointPixelScale * kStandardDPI;
+    frame_reconfigure_img_size_ = std::nullopt;
   }
 
   if (stream_) {
@@ -360,18 +375,79 @@ void ScreenCapturerSck::OnShareableContentCreated(SCShareableContent* content,
 }
 
 void ScreenCapturerSck::OnNewIOSurface(IOSurfaceRef io_surface,
-                                       CFDictionaryRef attachment) {
-  RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this << " " << __func__
-                      << " width=" << IOSurfaceGetWidth(io_surface)
-                      << ", height=" << IOSurfaceGetHeight(io_surface) << ".";
+                                       NSDictionary* attachment) {
+  bool hasFrameToProcess = false;
+  if (auto statusNr = (NSNumber*)attachment[SCStreamFrameInfoStatus]) {
+    auto status = (SCFrameStatus)[statusNr integerValue];
+    hasFrameToProcess =
+        status == SCFrameStatusComplete || status == SCFrameStatusStarted;
+  }
+  if (!hasFrameToProcess) {
+    return;
+  }
+
+  double scaleFactor = 1;
+  if (auto factor = (NSNumber*)attachment[SCStreamFrameInfoScaleFactor]) {
+    scaleFactor = [factor floatValue];
+  }
+  double contentScale = 1;
+  if (auto scale = (NSNumber*)attachment[SCStreamFrameInfoContentScale]) {
+    contentScale = [scale floatValue];
+  }
+  CGRect contentRect = {};
+  if (const auto* rectDict =
+          (__bridge CFDictionaryRef)attachment[SCStreamFrameInfoContentRect]) {
+    if (!CGRectMakeWithDictionaryRepresentation(rectDict, &contentRect)) {
+      contentRect = CGRect();
+    }
+  }
+  CGRect boundingRect = {};
+  if (const auto* rectDict =
+          (__bridge CFDictionaryRef)attachment[SCStreamFrameInfoBoundingRect]) {
+    if (!CGRectMakeWithDictionaryRepresentation(rectDict, &boundingRect)) {
+      boundingRect = CGRect();
+    }
+  }
+  CGRect overlayRect = {};
+  if (@available(macOS 14.2, *)) {
+    if (const auto* rectDict = (__bridge CFDictionaryRef)
+            attachment[SCStreamFrameInfoPresenterOverlayContentRect]) {
+      if (!CGRectMakeWithDictionaryRepresentation(rectDict, &overlayRect)) {
+        overlayRect = CGRect();
+      }
+    }
+  }
+  const auto* dirtyRects = (NSArray*)attachment[SCStreamFrameInfoDirtyRects];
+
+  auto imgBoundingRect = CGRectMake(scaleFactor * boundingRect.origin.x,
+                                    scaleFactor * boundingRect.origin.y,
+                                    scaleFactor * boundingRect.size.width,
+                                    scaleFactor * boundingRect.size.height);
+
   rtc::ScopedCFTypeRef<IOSurfaceRef> scoped_io_surface(
       io_surface, rtc::RetainPolicy::RETAIN);
   std::unique_ptr<DesktopFrameIOSurface> desktop_frame_io_surface =
-      DesktopFrameIOSurface::Wrap(scoped_io_surface);
+      DesktopFrameIOSurface::Wrap(scoped_io_surface, imgBoundingRect);
   if (!desktop_frame_io_surface) {
     RTC_LOG(LS_ERROR) << "Failed to lock IOSurface.";
     return;
   }
+
+  const size_t width = IOSurfaceGetWidth(io_surface);
+  const size_t height = IOSurfaceGetHeight(io_surface);
+
+  RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this << " " << __func__
+                      << ". New surface: width=" << width
+                      << ", height=" << height << ", contentRect="
+                      << NSStringFromRect(contentRect).UTF8String
+                      << ", boundingRect="
+                      << NSStringFromRect(boundingRect).UTF8String
+                      << ", overlayRect=("
+                      << NSStringFromRect(overlayRect).UTF8String
+                      << ", scaleFactor=" << scaleFactor
+                      << ", contentScale=" << contentScale
+                      << ". Cropping to rect "
+                      << NSStringFromRect(imgBoundingRect).UTF8String << ".";
 
   std::unique_ptr<SharedDesktopFrame> frame =
       SharedDesktopFrame::Wrap(std::move(desktop_frame_io_surface));
@@ -387,29 +463,20 @@ void ScreenCapturerSck::OnNewIOSurface(IOSurfaceRef io_surface,
   }
 
   if (!dirty) {
-    const void* dirty_rects_ptr = CFDictionaryGetValue(
-        attachment, (__bridge CFStringRef)SCStreamFrameInfoDirtyRects);
-    if (!dirty_rects_ptr) {
+    if (!dirtyRects) {
       // This is never expected to happen - SCK attaches a non-empty dirty-rects
       // list to every frame, even when nothing has changed.
       return;
     }
-    if (CFGetTypeID(dirty_rects_ptr) != CFArrayGetTypeID()) {
-      return;
-    }
-
-    CFArrayRef dirty_rects_array = static_cast<CFArrayRef>(dirty_rects_ptr);
-    int size = CFArrayGetCount(dirty_rects_array);
-    for (int i = 0; i < size; i++) {
-      const void* rect_ptr = CFArrayGetValueAtIndex(dirty_rects_array, i);
+    for (NSUInteger i = 0; i < dirtyRects.count; i++) {
+      const auto* rect_ptr = (__bridge CFDictionaryRef)dirtyRects[i];
       if (CFGetTypeID(rect_ptr) != CFDictionaryGetTypeID()) {
         // This is never expected to happen - the dirty-rects attachment should
         // always be an array of dictionaries.
         return;
       }
       CGRect rect{};
-      CGRectMakeWithDictionaryRepresentation(
-          static_cast<CFDictionaryRef>(rect_ptr), &rect);
+      CGRectMakeWithDictionaryRepresentation(rect_ptr, &rect);
       if (!CGRectIsEmpty(rect)) {
         dirty = true;
         break;
@@ -417,8 +484,14 @@ void ScreenCapturerSck::OnNewIOSurface(IOSurfaceRef io_surface,
     }
   }
 
+  MutexLock lock(&latest_frame_lock_);
+  if (contentScale > 0 && contentScale < 1) {
+    frame_needs_reconfigure_ = true;
+    double scale = 1 / contentScale;
+    frame_reconfigure_img_size_ =
+        CGSizeMake(std::ceil(scale * width), std::ceil(scale * height));
+  }
   if (dirty) {
-    MutexLock lock(&latest_frame_lock_);
     frame->set_dpi(DesktopVector(latest_frame_dpi_, latest_frame_dpi_));
     frame->set_may_contain_cursor(capture_options_.prefer_cursor_embedded());
 
@@ -527,7 +600,7 @@ std::unique_ptr<DesktopCapturer> CreateScreenCapturerSck(
 
   webrtc::MutexLock lock(&_capturer_lock);
   if (_capturer) {
-    _capturer->OnNewIOSurface(ioSurface, attachment);
+    _capturer->OnNewIOSurface(ioSurface, (__bridge NSDictionary*)attachment);
   }
 }
 
