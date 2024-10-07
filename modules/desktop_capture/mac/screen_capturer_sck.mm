@@ -14,12 +14,14 @@
 
 #include <atomic>
 
+#include "absl/strings/str_format.h"
 #include "modules/desktop_capture/mac/desktop_frame_iosurface.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 #include "rtc_base/time_utils.h"
+#include "sck_picker_handle.h"
 #include "sdk/objc/helpers/scoped_cftyperef.h"
 
 using webrtc::DesktopFrameIOSurface;
@@ -33,7 +35,9 @@ class ScreenCapturerSck;
 // Also, the `SCContentFilter` fields `contentRect` and `pointPixelScale` were
 // introduced in macOS 14.
 API_AVAILABLE(macos(14.0))
-@interface SckHelper : NSObject <SCStreamDelegate, SCStreamOutput>
+@interface SckHelper : NSObject <SCStreamDelegate,
+                                 SCStreamOutput,
+                                 SCContentSharingPickerObserver>
 
 - (instancetype)initWithCapturer:(webrtc::ScreenCapturerSck*)capturer;
 
@@ -54,7 +58,8 @@ class API_AVAILABLE(macos(14.0)) ScreenCapturerSck final
     : public DesktopCapturer {
  public:
   explicit ScreenCapturerSck(const DesktopCaptureOptions& options);
-
+  ScreenCapturerSck(const DesktopCaptureOptions& options,
+                    SCContentSharingPickerMode modes);
   ScreenCapturerSck(const ScreenCapturerSck&) = delete;
   ScreenCapturerSck& operator=(const ScreenCapturerSck&) = delete;
 
@@ -64,7 +69,16 @@ class API_AVAILABLE(macos(14.0)) ScreenCapturerSck final
   void Start(DesktopCapturer::Callback* callback) override;
   void SetMaxFrameRate(uint32_t max_frame_rate) override;
   void CaptureFrame() override;
+  bool GetSourceList(SourceList* sources) override;
   bool SelectSource(SourceId id) override;
+  // Prep for implementing DelegatedSourceListController interface, for now used
+  // by Start(). Triggers SCContentSharingPicker. Runs on the caller's thread.
+  void EnsureVisible();
+  // Helper functions to forward SCContentSharingPickerObserver notifications to
+  // source_list_observer_.
+  void NotifySourceSelection(SCContentFilter* filter, SCStream* stream);
+  void NotifySourceCancelled(SCStream* stream);
+  void NotifySourceError();
 
   // Called after a SCStreamDelegate stop notification.
   void NotifyCaptureStopped(SCStream* stream);
@@ -99,9 +113,21 @@ class API_AVAILABLE(macos(14.0)) ScreenCapturerSck final
   // on the caller's thread.
   Callback* callback_ = nullptr;
 
+  // Helper class that tracks the number of capturers needing
+  // SCContentSharingPicker to stay active. Only used on the caller's thread.
+  std::unique_ptr<SckPickerHandleInterface> picker_handle_;
+
+  // Flag to track if we have added ourselves as observer to picker_handle_.
+  // Only used on the caller's thread.
+  bool picker_handle_registered_ = false;
+
   // Options passed to the constructor. May be accessed on any thread, but the
   // options are unchanged during the capturer's lifetime.
   const DesktopCaptureOptions capture_options_;
+
+  // Modes to use iff using the system picker.
+  // See docs on SCContentSharingPickerMode.
+  const SCContentSharingPickerMode picker_modes_;
 
   // Signals that a permanent error occurred. This may be set on any thread, and
   // is read by CaptureFrame() which runs on the caller's thread.
@@ -151,11 +177,58 @@ class API_AVAILABLE(macos(14.0)) ScreenCapturerSck final
       RTC_GUARDED_BY(latest_frame_lock_);
 };
 
-ScreenCapturerSck::ScreenCapturerSck(const DesktopCaptureOptions& options)
-    : capture_options_(options) {
-  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " created";
+/* Helper class for stringifying SCContentSharingPickerMode. Needed as
+ * SCContentSharingPickerMode is a typedef to NSUInteger which we cannot add a
+ * AbslStringify function for. */
+struct StringifiableSCContentSharingPickerMode {
+  const SCContentSharingPickerMode modes_;
+
+  template <typename Sink>
+  friend void AbslStringify(Sink& sink,
+                            const StringifiableSCContentSharingPickerMode& m) {
+    auto modes = m.modes_;
+    if (@available(macos 14, *)) {
+      bool empty = true;
+      const std::tuple<SCContentSharingPickerMode, const char*> all_modes[] = {
+          {SCContentSharingPickerModeSingleWindow, "SingleWindow"},
+          {SCContentSharingPickerModeMultipleWindows, "MultiWindow"},
+          {SCContentSharingPickerModeSingleApplication, "SingleApp"},
+          {SCContentSharingPickerModeMultipleApplications, "MultiApp"},
+          {SCContentSharingPickerModeSingleDisplay, "SingleDisplay"}};
+      for (const auto& [mode, text] : all_modes) {
+        if (modes & mode) {
+          modes = modes & (~mode);
+          absl::Format(&sink, "%s%s", empty ? "" : "|", text);
+          empty = false;
+        }
+      }
+      if (modes) {
+        absl::Format(&sink, "%sRemaining=%v", empty ? "" : "|", modes);
+      }
+      return;
+    }
+    absl::Format(&sink, "%v", modes);
+  }
+};
+
+ScreenCapturerSck::ScreenCapturerSck(const DesktopCaptureOptions& options,
+                                     SCContentSharingPickerMode modes)
+    : capture_options_(options), picker_modes_(modes) {
+  if (capture_options_.allow_sck_system_picker()) {
+    picker_handle_ = CreateSckPickerHandle();
+  }
+  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this
+                   << " created. allow_sck_system_picker="
+                   << capture_options_.allow_sck_system_picker() << ", source="
+                   << (picker_handle_ ? picker_handle_->Source() : -1)
+                   << ", modes="
+                   << StringifiableSCContentSharingPickerMode{.modes_ = modes};
   helper_ = [[SckHelper alloc] initWithCapturer:this];
 }
+
+ScreenCapturerSck::ScreenCapturerSck(const DesktopCaptureOptions& options)
+
+    : ScreenCapturerSck(options, SCContentSharingPickerModeSingleDisplay) {}
 
 ScreenCapturerSck::~ScreenCapturerSck() {
   RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " destroyed.";
@@ -168,6 +241,10 @@ void ScreenCapturerSck::Start(DesktopCapturer::Callback* callback) {
   callback_ = callback;
   desktop_config_ =
       capture_options_.configuration_monitor()->desktop_configuration();
+  if (capture_options_.allow_sck_system_picker()) {
+    EnsureVisible();
+    return;
+  }
   StartOrReconfigureCapturer();
 }
 
@@ -238,6 +315,104 @@ void ScreenCapturerSck::CaptureFrame() {
   }
 }
 
+void ScreenCapturerSck::EnsureVisible() {
+  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " " << __func__ << ".";
+  if (picker_handle_) {
+    if (!picker_handle_registered_) {
+      picker_handle_registered_ = true;
+      [picker_handle_->GetPicker() addObserver:helper_];
+    }
+  } else {
+    // We reached the maximum number of streams.
+    RTC_LOG(LS_ERROR)
+        << "ScreenCapturerSck " << this
+        << " EnsureVisible() reached the maximum number of streams.";
+    permanent_error_ = true;
+    return;
+  }
+  SCContentSharingPicker* picker = picker_handle_->GetPicker();
+  SCStream* stream;
+  {
+    MutexLock lock(&lock_);
+    stream = stream_;
+    stream_ = nil;
+    filter_ = nil;
+    MutexLock lock2(&latest_frame_lock_);
+    frame_needs_reconfigure_ = false;
+    frame_reconfigure_img_size_ = std::nullopt;
+  }
+  [stream removeStreamOutput:helper_ type:SCStreamOutputTypeScreen error:nil];
+  [stream stopCaptureWithCompletionHandler:nil];
+  SCContentSharingPickerConfiguration* config = picker.defaultConfiguration;
+  config.allowedPickerModes = picker_modes_;
+  picker.defaultConfiguration = config;
+  SCShareableContentStyle style = SCShareableContentStyleNone;
+  // Pick a sensible style to start out with, based on our current mode.
+  if (@available(macOS 15, *)) {
+    // Stick with None because if we use Display, the picker doesn't let us
+    // pick a window when first opened. Behaves like Window in 14 except doesn't
+    // change window focus.
+  } else {
+    // Default to Display because if using Window the picker automatically hides
+    // our current window to show others. Saves a click compared to None when
+    // picking a display.
+    style = SCShareableContentStyleDisplay;
+  }
+  if (picker_modes_ == SCContentSharingPickerModeSingleDisplay) {
+    style = SCShareableContentStyleDisplay;
+  } else if (picker_modes_ == SCContentSharingPickerModeSingleWindow ||
+             picker_modes_ == SCContentSharingPickerModeMultipleWindows) {
+    style = SCShareableContentStyleWindow;
+  } else if (picker_modes_ == SCContentSharingPickerModeSingleApplication ||
+             picker_modes_ == SCContentSharingPickerModeMultipleApplications) {
+    style = SCShareableContentStyleApplication;
+  }
+  // This dies silently if maximumStreamCount streams are already running. We
+  // need our own stream count bookkeeping because of this, and to be able to
+  // unset `active`.
+  [picker presentPickerForStream:stream usingContentStyle:style];
+}
+
+void ScreenCapturerSck::NotifySourceSelection(SCContentFilter* filter,
+                                              SCStream* stream) {
+  MutexLock lock(&lock_);
+  if (stream_ != stream) {
+    // The picker selected a source for another capturer.
+    RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " " << __func__
+                     << ". stream_ != stream.";
+    return;
+  }
+  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " " << __func__
+                   << ". Starting.";
+  StartWithFilter(filter);
+}
+
+void ScreenCapturerSck::NotifySourceCancelled(SCStream* stream) {
+  MutexLock lock(&lock_);
+  if (stream_ != stream) {
+    // The picker was cancelled for another capturer.
+    return;
+  }
+  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " " << __func__ << ".";
+  if (!stream_) {
+    // The initial picker was cancelled. There is no stream to fall back to.
+    permanent_error_ = true;
+  }
+}
+
+void ScreenCapturerSck::NotifySourceError() {
+  {
+    MutexLock lock(&lock_);
+    if (stream_) {
+      // The picker failed to start. But fear not, it was not our picker,
+      // we already have a stream!
+      return;
+    }
+  }
+  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " " << __func__ << ".";
+  permanent_error_ = true;
+}
+
 void ScreenCapturerSck::NotifyCaptureStopped(SCStream* stream) {
   MutexLock lock(&lock_);
   if (stream_ != stream) {
@@ -247,7 +422,19 @@ void ScreenCapturerSck::NotifyCaptureStopped(SCStream* stream) {
   permanent_error_ = true;
 }
 
+bool ScreenCapturerSck::GetSourceList(SourceList* sources) {
+  sources->clear();
+  if (capture_options_.allow_sck_system_picker() && picker_handle_) {
+    sources->push_back({picker_handle_->Source(), std::string()});
+  }
+  return true;
+}
+
 bool ScreenCapturerSck::SelectSource(SourceId id) {
+  if (capture_options_.allow_sck_system_picker()) {
+    return true;
+  }
+
   RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " SelectSource(id=" << id
                    << ").";
   bool stream_started = false;
@@ -521,6 +708,14 @@ void ScreenCapturerSck::OnNewIOSurface(IOSurfaceRef io_surface,
 }
 
 void ScreenCapturerSck::StartOrReconfigureCapturer() {
+  if (capture_options_.allow_sck_system_picker()) {
+    MutexLock lock(&lock_);
+    if (filter_) {
+      StartWithFilter(filter_);
+    }
+    return;
+  }
+
   RTC_LOG(LS_INFO) << "ScreenCapturerSck " << this << " " << __func__ << ".";
   // The copy is needed to avoid capturing `this` in the Objective-C block.
   // Accessing `helper_` inside the block is equivalent to `this->helper_` and
@@ -547,6 +742,27 @@ std::unique_ptr<DesktopCapturer> CreateScreenCapturerSck(
     const DesktopCaptureOptions& options) {
   if (@available(macOS 14.0, *)) {
     return std::make_unique<ScreenCapturerSck>(options);
+  }
+  return nullptr;
+}
+
+bool GenericCapturerSckWithPickerAvailable() {
+  bool available = false;
+  if (@available(macOS 14.0, *)) {
+    available = true;
+  }
+  return available;
+}
+
+std::unique_ptr<DesktopCapturer> CreateGenericCapturerSck(
+    const DesktopCaptureOptions& options) {
+  if (@available(macOS 14.0, *)) {
+    if (options.allow_sck_system_picker()) {
+      return std::make_unique<ScreenCapturerSck>(
+          options,
+          SCContentSharingPickerModeSingleDisplay |
+              SCContentSharingPickerModeMultipleWindows);
+    }
   }
   return nullptr;
 }
@@ -592,6 +808,36 @@ std::unique_ptr<DesktopCapturer> CreateScreenCapturerSck(
                    << ".";
   if (_capturer) {
     _capturer->NotifyCaptureStopped(stream);
+  }
+}
+
+- (void)contentSharingPicker:(SCContentSharingPicker*)picker
+         didUpdateWithFilter:(SCContentFilter*)filter
+                   forStream:(SCStream*)stream {
+  webrtc::MutexLock lock(&_capturer_lock);
+  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << _capturer << " " << __func__
+                   << ".";
+  if (_capturer) {
+    _capturer->NotifySourceSelection(filter, stream);
+  }
+}
+
+- (void)contentSharingPicker:(SCContentSharingPicker*)picker
+          didCancelForStream:(SCStream*)stream {
+  webrtc::MutexLock lock(&_capturer_lock);
+  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << _capturer << " " << __func__
+                   << ".";
+  if (_capturer) {
+    _capturer->NotifySourceCancelled(stream);
+  }
+}
+
+- (void)contentSharingPickerStartDidFailWithError:(NSError*)error {
+  webrtc::MutexLock lock(&_capturer_lock);
+  RTC_LOG(LS_INFO) << "ScreenCapturerSck " << _capturer << " " << __func__
+                   << ". error.code=" << error.code;
+  if (_capturer) {
+    _capturer->NotifySourceError();
   }
 }
 
