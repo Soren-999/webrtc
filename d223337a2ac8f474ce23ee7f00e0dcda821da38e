@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f13ec8_3b88c5b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2024-12-13T14:04:44Z",
+      "side": 1,
+      "message": "Sergey, can I bother you for an approval of small fix in video/",
+      "revId": "d223337a2ac8f474ce23ee7f00e0dcda821da38e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
