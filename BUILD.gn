@@ -80,6 +80,7 @@ if (!build_with_chromium) {
         "video:video_loopback",
       ]
       if (use_libfuzzer) {
+        use_fuzztest_wrapper = true
         deps += [ "test/fuzzers" ]
       }
       if (!is_asan) {
