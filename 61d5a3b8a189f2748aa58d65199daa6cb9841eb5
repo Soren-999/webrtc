@@ -104,6 +104,24 @@
       "parentUuid": "d714c045_2bc6e80e",
       "revId": "61d5a3b8a189f2748aa58d65199daa6cb9841eb5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46b2390_10ea037a",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2024-12-13T12:32:47Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "8183a8b8_16dcfb8b",
+      "revId": "61d5a3b8a189f2748aa58d65199daa6cb9841eb5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
