@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '63b5b0ce1f664f623e89eb5d8970079e97d2ad8b',
+  'chromium_revision': '4957c58b66ce465bcabf7a2b196f18a41296fa74',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -33,7 +33,7 @@ vars = {
 
   # By default, download the fuchsia sdk from the public sdk directory.
   'fuchsia_sdk_cipd_prefix': 'fuchsia/sdk/core/',
-  'fuchsia_version': 'version:26.20241203.6.1',
+  'fuchsia_version': 'version:26.20241213.3.1',
   # By default, download the fuchsia images from the fuchsia GCS bucket.
   'fuchsia_images_bucket': 'fuchsia',
   'checkout_fuchsia': False,
@@ -66,7 +66,7 @@ deps = {
   'src/base':
     'https://chromium.googlesource.com/chromium/src/base@1ac0a05c4a19d33b31fbf28bd92ed9dd95049a89',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@88cd7324ae6583d6d01e0eb2d1aae05db2ef8914',
+    'https://chromium.googlesource.com/chromium/src/build@26a29bace64ae57b82d31d351f4a4ccce11d9bc7',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@a3088d386a2be822f49ddf0bc39cbb9915763370',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@dc347344af1dc0ba439fde39590f085eb5f9e664',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@a8aec5da438e8976438f03670a04259fb81d0d21',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@585ab5b27b101320e13cdef6e0fd1d69fa40c7e2',
+    'https://chromium.googlesource.com/chromium/src/testing@a66aae7cc7f99593936bb8a470ea3a715ed353c0',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@aeac48e92d62f97561b707959bcdee9e6f4883cc',
+    'https://chromium.googlesource.com/chromium/src/third_party@5a57ac5d146fb2d56d89bfa8790267e3d21d61f4',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -464,7 +464,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@cfe809d1675ac717bb6add0f2b51725e1fe3d447',
+    'https://chromium.googlesource.com/chromium/src/tools@dba44bc325a50f28124f9f95c9d81e64c96021a2',
 
   'src/third_party/espresso': {
       'packages': [
