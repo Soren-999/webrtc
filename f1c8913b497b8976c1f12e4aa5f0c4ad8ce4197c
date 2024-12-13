@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0bc87f_7702d859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2024-12-13T10:20:21Z",
+      "side": 1,
+      "message": "@hta@webrtc.org / @ssilkin@webrtc.org PT-Another-L. Thanks!",
+      "revId": "f1c8913b497b8976c1f12e4aa5f0c4ad8ce4197c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
