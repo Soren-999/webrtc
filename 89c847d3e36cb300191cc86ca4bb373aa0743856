@@ -33,6 +33,47 @@
       "message": "I hope we can rely on that being there always. Might create issues *iff* boringssl changes it (unlikely) and would then only block the fuzzer, not the roll.",
       "revId": "89c847d3e36cb300191cc86ca4bb373aa0743856",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7522061d_e42fe0e7",
+        "filename": "test/fuzzers/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2024-12-13T10:24:32Z",
+      "side": 1,
+      "message": "We\u0027ll see what happen if this folder is not available.\nMay be it just would skip it in such case, and start fuzzing as if there is no corpus.\nIf it would break, shouldn\u0027t be hard to comment out this line.",
+      "parentUuid": "d631065e_ff97687d",
+      "revId": "89c847d3e36cb300191cc86ca4bb373aa0743856",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935fd3ae_09a58701",
+        "filename": "test/fuzzers/dtls_utils_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2024-12-13T10:24:32Z",
+      "side": 1,
+      "message": "```\n#include \u003ccstdint\u003e\n#include \u003ccstddef\u003e\n```\n\n(1st one for `uint8_t`, 2nd one for `size_t`)",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "89c847d3e36cb300191cc86ca4bb373aa0743856",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
