@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5665fd93_68a47b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-13T15:09:36Z",
+      "side": 1,
+      "message": "Almost there.... I started a test run to verify that EXPECT_DEATH will fail in a release build.",
+      "revId": "5c944b4d9b9c230c85abe38e2ef89c46bea3a39c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba9a933_1eeb57b0",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9250,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-13T15:09:36Z",
+      "side": 1,
+      "message": "Since you\u0027re verifying a DCHECK, you need to do EXPECT_DEBUG_DEATH, I think.\nIt won\u0027t crash in a release build.",
+      "revId": "5c944b4d9b9c230c85abe38e2ef89c46bea3a39c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
