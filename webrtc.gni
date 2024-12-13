@@ -274,6 +274,13 @@ if (!build_with_mozilla) {
 # depend on the possibly overridden variables in the first
 # declare_args block.
 declare_args() {
+  if (use_libfuzzer) {
+    # TODO(b/42223878): use_fuzztest_wrapper adds a dependency to //base.
+    use_fuzztest_wrapper = true
+  } else {
+    use_fuzztest_wrapper = false
+  }
+
   # Enables the use of protocol buffers for debug recordings.
   rtc_enable_protobuf = !build_with_mozilla
 
