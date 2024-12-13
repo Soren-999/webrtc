@@ -264,6 +264,12 @@ declare_args() {
 
   # When true, include the Perfetto library.
   rtc_use_perfetto = false
+  if (use_libfuzzer) {
+    # TODO(b/42223878): use_fuzztest_wrapper adds a dependency to //base.
+    use_fuzztest_wrapper = true
+  } else {
+    use_fuzztest_wrapper = false
+  }
 }
 
 if (!build_with_mozilla) {
