@@ -50,6 +50,24 @@
       "message": "hbos: no reason for angry looks :-)",
       "revId": "2f9871501bdd126f352c9c5b5f6ce140ccf56f7f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feba3496_d44ae9e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2024-12-13T13:08:51Z",
+      "side": 1,
+      "message": "I would shake my fists, but I\u0027m pretty sure I +1\u0027d the original change :) so I\u0027m just happy we made this work in the API (there was some uncertainty during development how to deal with old vs future encryption tactics). Thanks for fixing fippo",
+      "parentUuid": "3b6d4f30_8570c019",
+      "revId": "2f9871501bdd126f352c9c5b5f6ce140ccf56f7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
