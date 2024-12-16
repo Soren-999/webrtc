@@ -24,4 +24,8 @@ specific_include_rules = {
   "srtpfilter_unittest\.cc": [
     "+crypto",
   ],
+  "rtc_stats_collector_unittest\.cc": [
+    "+json",
+    "+third_party/jsoncpp",
+  ],
 }
