@@ -33,6 +33,23 @@
       "message": "Looks good to me. Allowing a list of files will also allow things like wildcard expansion, so it\u0027s more Unix-philosophy-like than integrating the \"git diff-tree\" into the same script. We can always add an apply-iwyu-to-cl script.",
       "revId": "34657cd4d54d6d6bf713a961eb80e75cb6ae696e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891f738a_3a965ada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-16T20:46:57Z",
+      "side": 1,
+      "message": "Mirko: PTAL in case this changes how the bot processes all the files for presubmit",
+      "revId": "34657cd4d54d6d6bf713a961eb80e75cb6ae696e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
