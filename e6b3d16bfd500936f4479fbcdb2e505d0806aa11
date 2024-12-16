@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016e5f26_7afd53e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2024-12-16T12:51:10Z",
+      "side": 1,
+      "message": "I\u0027ve noticed Guido (webrtc-in-chrome sheriff this week) is OOO,\nBjörn, do you mind to review this small change to unblock webrtc-\u003echromium roll?",
+      "revId": "e6b3d16bfd500936f4479fbcdb2e505d0806aa11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
