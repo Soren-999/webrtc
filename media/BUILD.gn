@@ -388,7 +388,9 @@ rtc_library("codec_list") {
   ]
   deps = [
     ":codec",
+    ":media_constants",
     "../rtc_base:checks",
+    "../rtc_base:stringutils",
   ]
 }
 
