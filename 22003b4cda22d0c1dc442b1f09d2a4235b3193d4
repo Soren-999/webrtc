@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d61e07_03afd62a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T09:21:14Z",
+      "side": 1,
+      "message": "Lots of niggles....",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac350a50_3b0cf81a",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T09:21:14Z",
+      "side": 1,
+      "message": "Is this a long-winded way of writing RTC_DCHECK(stun_message_type \u003d\u003d STUN_BINDING_REQUEST || stun_message_type \u003d\u003d STUN_BINDING_RESPONSE);\nI would think the shorter way is the clearer one...",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e72926_f30aa7d0",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T09:21:14Z",
+      "side": 1,
+      "message": "Is this really OK, or is this an error in some cases (data, but OFF, for instance)?",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9610b005_7416bd11",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T09:21:14Z",
+      "side": 1,
+      "message": "Can you police that by adding a sequence_checker member and some RTC_GUARDED_BY?\n(these compile out in release build)",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7beaa5b_42f6f413",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T09:21:14Z",
+      "side": 1,
+      "message": "Should the \"or\" be \"until the DTLS handshake has completed using the IceTransport\"?\nOr if it\u0027s an inclusive or: \"or until the DTLS handshake has completed either through the piggyback or through the ICE transport\"?",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9cb16d_40519bf6",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T09:21:14Z",
+      "side": 1,
+      "message": "std::vector\u003cuint8_t\u003e? (I am not fond of string for binary data)",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
