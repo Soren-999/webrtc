@@ -10,15 +10,59 @@
 
 #include "media/base/codec_list.h"
 
+#include <cstddef>
+#include <map>
+
 #include "media/base/codec.h"
+#include "media/base/media_constants.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/string_encode.h"
 
 namespace cricket {
 
 void CodecList::CheckConsistency() {
 #if RTC_DCHECK_IS_ON
-  for (Codec codec : codecs_) {
-    // Do some checking
+  std::map<int, int> pt_to_index;
+  // Create a map of payload type to index, and ensure
+  // that there are no duplicates.
+  for (size_t i = 0; i < codecs_.size(); i++) {
+    const Codec& codec = codecs_[i];
+    if (codec.id != Codec::kIdNotSet) {
+      RTC_DCHECK(pt_to_index.count(codec.id) == 0);
+      pt_to_index.insert({codec.id, i});
+    }
+  }
+  for (Codec& codec : codecs_) {
+    switch (codec.GetResiliencyType()) {
+      case Codec::ResiliencyType::kRed:
+        // Check that the target codec exists
+        break;
+      case Codec::ResiliencyType::kRtx: {
+        // Check that the target codec exists
+        const auto apt_it = codec.params.find(kCodecParamAssociatedPayloadType);
+        // Not true - there's a test that deliberately injects a wrong
+        // RTX codec (MediaSessionDescriptionFactoryTest.RtxWithoutApt)
+        // RTC_DCHECK(apt_it != codec.params.end());
+        // Until that is fixed:
+        if (apt_it == codec.params.end()) {
+          break;
+        }
+        int associated_pt;
+        RTC_DCHECK(rtc::FromString(apt_it->second, &associated_pt));
+        RTC_DCHECK(pt_to_index.count(associated_pt) == 1);
+        // const Codec& referred_codec = codecs_[pt_to_index[associated_pt]];
+        // Not true:
+        // RTC_DCHECK(referred_codec.type == Codec::Type::kVideo);
+        // Not true:
+        // RTC_DCHECK(referred_codec.GetResiliencyType() ==
+        // Codec::ResiliencyType::kNone);
+        break;
+      }
+      case Codec::ResiliencyType::kNone:
+        break;  // nothing to see here
+      default:
+        break;  // don't know what to check yet
+    }
   }
 #endif
 }
