@@ -16,6 +16,24 @@
       "message": "would it have worked when using //third_party/boringssl which is the style used e.g. by rtc_libvpx_dir\n\nEither way, revert then reland is the way, thanks for handling this!",
       "revId": "5c5bb5b099ec7a37e4ea68f17cf1c5e4fe2aa733",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9e24ca_e37480c4",
+        "filename": "test/fuzzers/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-16T23:57:44Z",
+      "side": 0,
+      "message": "From a failed roll CL bot:\nException: The given seed_corpus directory (../../third_party/webrtc/third_party/boringssl/src/fuzz/dtls_client_corpus) does not exist.\n\nwhich works for WebRTC but not Chromium, using // should resolve that.",
+      "parentUuid": "8c964546_8783d70d",
+      "revId": "5c5bb5b099ec7a37e4ea68f17cf1c5e4fe2aa733",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
