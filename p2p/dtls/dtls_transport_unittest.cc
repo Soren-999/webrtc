@@ -29,6 +29,7 @@
 #include "p2p/base/packet_transport_internal.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/dtls/dtls_transport_internal.h"
+#include "p2p/dtls/dtls_utils.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/byte_order.h"
 #include "rtc_base/fake_clock.h"
@@ -56,8 +57,10 @@ static const size_t kPacketHeaderLen = 12;
 static const int kFakePacketId = 0x1234;
 static const int kTimeout = 10000;
 
+const uint8_t kRtpLeadByte = 0x80;
+
 static bool IsRtpLeadByte(uint8_t b) {
-  return ((b & 0xC0) == 0x80);
+  return b == kRtpLeadByte;
 }
 
 // `modify_digest` is used to set modified fingerprints that are meant to fail
@@ -188,7 +191,7 @@ class DtlsTestClient : public sigslot::has_slots<> {
       // Fill the packet with a known value and a sequence number to check
       // against, and make sure that it doesn't look like DTLS.
       memset(packet.get(), sent & 0xff, size);
-      packet[0] = (srtp) ? 0x80 : 0x00;
+      packet[0] = (srtp) ? kRtpLeadByte : 0x00;
       rtc::SetBE32(packet.get() + kPacketNumOffset,
                    static_cast<uint32_t>(sent));
 
@@ -297,20 +300,17 @@ class DtlsTestClient : public sigslot::has_slots<> {
     // Look at the handshake packets to see what role we played.
     // Check that non-handshake packets are DTLS data or SRTP bypass.
     const uint8_t* data = packet.payload().data();
-    size_t size = packet.payload().size();
-    if (data[0] == 22 && size > 17) {
-      if (data[13] == 1) {
+    if (IsDtlsHandshakePacket(packet.payload())) {
+      if (IsDtlsClientHelloPacket(packet.payload())) {
         ++received_dtls_client_hellos_;
       } else if (data[13] == 2) {
         ++received_dtls_server_hellos_;
       }
-    } else if (dtls_transport_->IsDtlsActive() &&
-               !(data[0] >= 20 && data[0] <= 22)) {
-      ASSERT_TRUE(data[0] == 23 || IsRtpLeadByte(data[0]));
-      if (data[0] == 23) {
-        ASSERT_TRUE(VerifyEncryptedPacket(data, size));
-      } else if (IsRtpLeadByte(data[0])) {
+    } else if (dtls_transport_->IsDtlsActive()) {
+      if (IsRtpLeadByte(data[0])) {
         ASSERT_TRUE(VerifyPacket(packet.payload(), NULL));
+      } else if (packet_size_ && packet.payload().size() >= packet_size_) {
+        ASSERT_TRUE(VerifyEncryptedPacket(data, packet.payload().size()));
       }
     }
   }
