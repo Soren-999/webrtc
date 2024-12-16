@@ -16,6 +16,23 @@
       "message": "Should it be done this was or should I just start using the diff-tree command in an external for loop? No strong opinion either way, just that git diff-tree is cool!",
       "revId": "34657cd4d54d6d6bf713a961eb80e75cb6ae696e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647b73b7_dee3a263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T19:58:58Z",
+      "side": 1,
+      "message": "Looks good to me. Allowing a list of files will also allow things like wildcard expansion, so it\u0027s more Unix-philosophy-like than integrating the \"git diff-tree\" into the same script. We can always add an apply-iwyu-to-cl script.",
+      "revId": "34657cd4d54d6d6bf713a961eb80e75cb6ae696e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
