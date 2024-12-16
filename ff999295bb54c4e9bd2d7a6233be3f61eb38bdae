@@ -16,6 +16,46 @@
       "message": "Sergey knows H264",
       "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd66aae_a8da9a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2024-12-16T12:46:30Z",
+      "side": 1,
+      "message": "Thanks for fixing this! LGTM.\n\nsprang@, Could you please take a look too?",
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e687de_15430ff0",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2024-12-16T12:46:30Z",
+      "side": 1,
+      "message": "Stap",
+      "range": {
+        "startLine": 770,
+        "startChar": 13,
+        "endLine": 770,
+        "endChar": 18
+      },
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
