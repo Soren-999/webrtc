@@ -16,6 +16,24 @@
       "message": "Seems that you now have two issues:\n- There\u0027s a crash on some non-debug configs (you get to the CHECK that the sizes don\u0027t match somehow)\n- The test needs to be wrapped in #ifdef GTEST_HAS_DEATH_TEST, because on some platforms, death tests just don\u0027t work.\n\nSorry for the number of rounds needed!",
       "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191276fc_513ccd20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2024-12-16T22:16:07Z",
+      "side": 1,
+      "message": "when looking at the webrtc code, it has these macros together, so I will use it here. please let me know if it is wrong. thanks.\n#if RTC_DCHECK_IS_ON \u0026\u0026 GTEST_HAS_DEATH_TEST \u0026\u0026 !defined(WEBRTC_ANDROID)",
+      "parentUuid": "05ee6c36_596c3f7d",
+      "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
