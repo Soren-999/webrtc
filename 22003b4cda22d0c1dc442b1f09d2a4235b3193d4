@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de793815_5f7871ed",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-16T18:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac350a50_3b0cf81a",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e72926_f30aa7d0",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-16T09:21:14Z",
       "side": 1,
       "message": "Is this really OK, or is this an error in some cases (data, but OFF, for instance)?",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "742d2476_83b5358e",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-16T18:06:19Z",
+      "side": 1,
+      "message": "Documented as \"silently drop\"",
+      "parentUuid": "49e72926_f30aa7d0",
       "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d3e5f4_370c3a27",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-16T18:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9610b005_7416bd11",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7beaa5b_42f6f413",
@@ -86,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35df63d3_df58849b",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-16T18:06:19Z",
+      "side": 1,
+      "message": "When we start with piggybacking we always complete the handshake using it to keep things simple. Reworded slightly.",
+      "parentUuid": "b7beaa5b_42f6f413",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af9cb16d_40519bf6",
@@ -99,6 +171,24 @@
       "writtenOn": "2024-12-16T09:21:14Z",
       "side": 1,
       "message": "std::vector\u003cuint8_t\u003e? (I am not fond of string for binary data)",
+      "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1134ff67_1b91eeed",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-16T18:06:19Z",
+      "side": 1,
+      "message": "rtc::Buffer",
+      "parentUuid": "af9cb16d_40519bf6",
       "revId": "22003b4cda22d0c1dc442b1f09d2a4235b3193d4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
