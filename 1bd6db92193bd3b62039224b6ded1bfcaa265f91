@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74792189_5863db76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T12:09:31Z",
+      "side": 1,
+      "message": "Seems like a good place to collect the list in order to figure out which to chop :-)",
+      "revId": "1bd6db92193bd3b62039224b6ded1bfcaa265f91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
