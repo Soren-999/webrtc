@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ee6c36_596c3f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-16T11:06:38Z",
+      "side": 1,
+      "message": "Seems that you now have two issues:\n- There\u0027s a crash on some non-debug configs (you get to the CHECK that the sizes don\u0027t match somehow)\n- The test needs to be wrapped in #ifdef GTEST_HAS_DEATH_TEST, because on some platforms, death tests just don\u0027t work.\n\nSorry for the number of rounds needed!",
+      "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
