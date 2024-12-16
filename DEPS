@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '5ef1114e1ac2ac62c2c14b1881eba5993e27a4b3',
+  'chromium_revision': '92f20fba1dffe0ed2c92454e1c969cac93732ee9',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,9 +64,9 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@a56acd4ad929fe047aadb54d39c59500e6b5df3e',
+    'https://chromium.googlesource.com/chromium/src/base@5082ddc40bcc3238b462d31bb1941f0cd11d7e67',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@bc67f77f4f5ee73176e0e7145b421fee08828a9c',
+    'https://chromium.googlesource.com/chromium/src/build@6000df44f8b1ffbe5a134f9c0ec841c8f8311d0e',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@c42f9a173d482cbafab4c4f5880543d34fd7730b',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@0d97a06f34e1e5c5f75d26710e9e7f464b557341',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@72618ba81600978c11f9e4c3e77cd78b12c9fde9',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@f6fdf19cb4701dd2febdaa77387b7849edbd188f',
+    'https://chromium.googlesource.com/chromium/src/testing@14dfca1340755f1f752a6ae61452d87697fdcdaf',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@fc036a6e77ec8da926530c0ddc0e3986162717a9',
+    'https://chromium.googlesource.com/chromium/src/third_party@2b006c0289c419fd439397d946a2e5646f3fe622',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -168,7 +168,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@574b92bc1d7aa586ed30e4e9923041d1ec495017',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@2394cbb7cbc6683052e6ecb33633b293baf161eb',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@041cef88b6348d661621e73106180a956c815f47',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@d1e95b102f113ded38974cf06a65fe0457b6004b',
 
@@ -286,7 +286,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@9da8bdf0e6103abac079b30bed5d88adc0474a82',
+    'https://boringssl.googlesource.com/boringssl.git@17b042512ab50f412fe3aab5103d863994274d95',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@02dd5c3ffbfed2bcbc93b553ed0e90a1ac951cb4',
   'src/third_party/catapult':
@@ -402,7 +402,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    'https://android.googlesource.com/platform/external/perfetto.git@076d3983da9bbbe312f1c8d5fb77867e9a41779d',
+    'https://android.googlesource.com/platform/external/perfetto.git@6dbcefe70eded3139dc7e6931fa6731924c0c99d',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e34549db516f8712f678fcd4bc411613b5cc5295',
   'src/third_party/libvpx/source/libvpx':
@@ -461,7 +461,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@b8addc054ecea19cbeb92b98e6d0d5b6a0b52773',
+    'https://chromium.googlesource.com/chromium/src/tools@fe557bfe6ef85c503d8c6ce63474079c95832c3b',
 
   'src/third_party/espresso': {
       'packages': [
