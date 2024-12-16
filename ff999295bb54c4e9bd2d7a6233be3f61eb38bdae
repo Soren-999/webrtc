@@ -35,6 +35,69 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e806d9_c49ede85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2024-12-16T13:54:12Z",
+      "side": 1,
+      "message": "Overall looks good, but it looks like you\u0027re trying to land new functionality straight onto the M132 branch. Is that intended? Normally you should land on head and then make a merge request to earlier branches after verifying on that latest canary build.",
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8fe1c7_84ca094a",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2024-12-16T13:54:12Z",
+      "side": 1,
+      "message": "nit: avoid using `auto` for simple types like this. Typically we only use it for iterators and other types that are very verbose.",
+      "range": {
+        "startLine": 1096,
+        "startChar": 4,
+        "endLine": 1096,
+        "endChar": 8
+      },
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd38fecd_379af80f",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2024-12-16T13:54:12Z",
+      "side": 1,
+      "message": "nit: consider breaking this out into a helper method",
+      "range": {
+        "startLine": 1171,
+        "startChar": 4,
+        "endLine": 1175,
+        "endChar": 5
+      },
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21e687de_15430ff0",
