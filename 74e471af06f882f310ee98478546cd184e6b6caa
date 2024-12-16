@@ -16,6 +16,23 @@
       "message": "thanks for suggestion,",
       "revId": "74e471af06f882f310ee98478546cd184e6b6caa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3291a7_7bdb1e35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2024-12-16T23:35:11Z",
+      "side": 1,
+      "message": "try to use EXPECT_DEATH as others do that.",
+      "revId": "74e471af06f882f310ee98478546cd184e6b6caa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

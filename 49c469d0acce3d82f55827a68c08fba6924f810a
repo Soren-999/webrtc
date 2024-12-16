@@ -34,6 +34,24 @@
       "parentUuid": "05ee6c36_596c3f7d",
       "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476864d7_668f1f4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2024-12-16T23:35:11Z",
+      "side": 1,
+      "message": "It looks like even release build run with RTC_DCHECK_IS_ON \u0026\u0026 GTEST_HAS_DEATH_TEST.\n\nWhen looking at other code, it uses EXPECT_DEATH.",
+      "parentUuid": "191276fc_513ccd20",
+      "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
