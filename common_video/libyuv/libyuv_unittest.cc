@@ -18,6 +18,7 @@
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
+#include "rtc_base/logging.h"
 #include "test/frame_utils.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -382,5 +383,35 @@ TEST(I420WeightedPSNRTest, SmokeTest) {
               (6.0 * psnr(1.0) + psnr(4.0) + psnr(4.0)) / 8.0,
               /*abs_error=*/0.001);
 }
+
+#if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
+// Check that we catch int overflow if invalid dimensions get passed to
+// `I420Buffer::Create()`.
+TEST_F(TestLibYuv, I420DimensionsTooLarge) {
+  // Dimensions large enough to cause overflow.
+  constexpr int kWidth = 0xFFFF;
+  constexpr int kHeight = 0xAAB0;
+
+  // If we make these `const`, the compiler will catch the overflow check below
+  // with -Winteger-overflow. So for the sake of keeping the ASSERT_LT, they're
+  // not const.
+  int stride_y = kWidth;
+  int height = kHeight;
+  // The Y plane is the image width * height, while the strides of the U and V
+  // planes are half the width.
+  const int width = kWidth;
+  const int stride_uv = (kWidth + 1) / 2;
+
+  // Sanity check - this calculation, which is part of what
+  // `I420Buffer::Create()` will do, should cause an overflow.
+  const int y_size = stride_y * height;
+  ASSERT_LT(y_size, 0) << "Expected overflow";
+
+  EXPECT_DEATH(
+      I420Buffer::Create(width, height, stride_y, /*stride_u=*/stride_uv,
+                         /*stride_v=*/stride_uv),
+      "IsValueInRangeForNumericType");
+}
+#endif  // GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
 
 }  // namespace webrtc
