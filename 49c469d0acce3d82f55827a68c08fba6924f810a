@@ -70,6 +70,24 @@
       "parentUuid": "476864d7_668f1f4b",
       "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81167350_193fae04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2024-12-17T21:29:46Z",
+      "side": 1,
+      "message": "but, when using EXPECT_DEBUG_DEATH, there are failueds in the release build as you see the previous CI run. \n\nwhen looking at the other WebRTC files, they seems to use EXPECT_DEATH for DCHECK, no use case of EXPECT_DEBUG_DEATH.  I assume that it is because WebRTC default is DCHECK ALWAY ON even for the release build.",
+      "parentUuid": "b8af41f7_db31f9e8",
+      "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
