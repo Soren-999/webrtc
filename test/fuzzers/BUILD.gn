@@ -586,6 +586,7 @@ webrtc_fuzzer_test("aec3_fuzzer") {
   sources = [ "aec3_fuzzer.cc" ]
   deps = [
     ":fuzz_data_helper",
+    "../../api:field_trials_view",
     "../../api/audio:audio_processing",
     "../../modules/audio_processing:audio_buffer",
     "../../modules/audio_processing/aec3",

@@ -29,11 +29,16 @@ class RTC_EXPORT EchoCanceller3Factory : public EchoControlFactory {
   explicit EchoCanceller3Factory(const EchoCanceller3Config& config);
 
   // Creates an EchoCanceller3 with a specified channel count and sampling rate.
-  std::unique_ptr<EchoControl> Create(int sample_rate_hz,
+  std::unique_ptr<EchoControl> Create(const Environment& env,
+                                      int sample_rate_hz,
                                       int num_render_channels,
                                       int num_capture_channels) override;
 
  private:
+  std::unique_ptr<EchoControl> Create(int sample_rate_hz,
+                                      int num_render_channels,
+                                      int num_capture_channels) override;
+
   const EchoCanceller3Config config_;
 };
 }  // namespace webrtc

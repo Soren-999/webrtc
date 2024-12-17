@@ -14,6 +14,9 @@
 
 #include "api/audio/echo_canceller3_config.h"
 #include "api/audio/echo_control.h"
+#include "api/environment/environment.h"
+#include "api/field_trials_view.h"
+#include "api/transport/field_trial_based_config.h"
 #include "modules/audio_processing/aec3/echo_canceller3.h"
 
 namespace webrtc {
@@ -28,8 +31,18 @@ std::unique_ptr<EchoControl> EchoCanceller3Factory::Create(
     int num_render_channels,
     int num_capture_channels) {
   return std::make_unique<EchoCanceller3>(
-      config_, /*multichannel_config=*/std::nullopt, sample_rate_hz,
-      num_render_channels, num_capture_channels);
+      FieldTrialBasedConfig(), config_, /*multichannel_config=*/std::nullopt,
+      sample_rate_hz, num_render_channels, num_capture_channels);
+}
+
+std::unique_ptr<EchoControl> EchoCanceller3Factory::Create(
+    const Environment& env,
+    int sample_rate_hz,
+    int num_render_channels,
+    int num_capture_channels) {
+  return std::make_unique<EchoCanceller3>(
+      env.field_trials(), config_, /*multichannel_config=*/std::nullopt,
+      sample_rate_hz, num_render_channels, num_capture_channels);
 }
 
 }  // namespace webrtc

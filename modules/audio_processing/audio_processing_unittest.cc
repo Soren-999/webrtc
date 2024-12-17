@@ -68,6 +68,8 @@ ABSL_FLAG(bool,
 namespace webrtc {
 namespace {
 
+using ::testing::_;
+
 // All sample rates used by APM internally during processing. Other input /
 // output rates are resampled to / from one of these.
 const int kProcessSampleRates[] = {16000, 32000, 48000};
@@ -2575,26 +2577,21 @@ TEST(ApmConfiguration, PreProcessingReceivesRuntimeSettings) {
 
 class MyEchoControlFactory : public EchoControlFactory {
  public:
-  std::unique_ptr<EchoControl> Create(int /* sample_rate_hz */) {
-    auto ec = new test::MockEchoControl();
-    EXPECT_CALL(*ec, AnalyzeRender(::testing::_)).Times(1);
-    EXPECT_CALL(*ec, AnalyzeCapture(::testing::_)).Times(2);
-    EXPECT_CALL(*ec, ProcessCapture(::testing::_, ::testing::_, ::testing::_))
-        .Times(2);
-    return std::unique_ptr<EchoControl>(ec);
-  }
-
-  std::unique_ptr<EchoControl> Create(int sample_rate_hz,
+  std::unique_ptr<EchoControl> Create(const Environment& /*env*/,
+                                      int /*sample_rate_hz*/,
                                       int /* num_render_channels */,
-                                      int /* num_capture_channels */) {
-    return Create(sample_rate_hz);
+                                      int /* num_capture_channels */) override {
+    auto ec = std::make_unique<test::MockEchoControl>();
+    EXPECT_CALL(*ec, AnalyzeRender).Times(1);
+    EXPECT_CALL(*ec, AnalyzeCapture).Times(2);
+    EXPECT_CALL(*ec, ProcessCapture(_, _, _)).Times(2);
+    return ec;
   }
 };
 
 TEST(ApmConfiguration, EchoControlInjection) {
   // Verify that apm uses an injected echo controller if one is provided.
-  std::unique_ptr<EchoControlFactory> echo_control_factory(
-      new MyEchoControlFactory());
+  auto echo_control_factory = std::make_unique<MyEchoControlFactory>();
 
   scoped_refptr<AudioProcessing> apm =
       BuiltinAudioProcessingBuilder()

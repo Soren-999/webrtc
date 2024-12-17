@@ -27,7 +27,6 @@
 #include "rtc_base/random.h"
 #include "rtc_base/strings/string_builder.h"
 #include "system_wrappers/include/cpu_features_wrapper.h"
-#include "test/field_trial.h"
 #include "test/gtest.h"
 
 namespace webrtc {

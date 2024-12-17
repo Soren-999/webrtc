@@ -11,6 +11,7 @@
 #include <optional>
 
 #include "api/audio/audio_processing.h"
+#include "api/field_trials_view.h"
 #include "modules/audio_processing/aec3/echo_canceller3.h"
 #include "modules/audio_processing/audio_buffer.h"
 #include "test/fuzzers/fuzz_data_helper.h"
@@ -34,6 +35,11 @@ void PrepareAudioBuffer(int sample_rate_hz,
   }
 }
 
+class NoFieldTrials : public FieldTrialsView {
+ public:
+  std::string Lookup(absl::string_view /*key*/) const override { return ""; }
+};
+
 }  // namespace
 
 void FuzzOneInput(const uint8_t* data, size_t size) {
@@ -53,7 +59,7 @@ void FuzzOneInput(const uint8_t* data, size_t size) {
   const size_t num_capture_channels =
       1 + fuzz_data.ReadOrDefaultValue<uint8_t>(0) % (kMaxNumChannels - 1);
 
-  EchoCanceller3 aec3(EchoCanceller3Config(),
+  EchoCanceller3 aec3(NoFieldTrials(), EchoCanceller3Config(),
                       /*multichannel_config=*/std::nullopt, sample_rate_hz,
                       num_render_channels, num_capture_channels);
 
