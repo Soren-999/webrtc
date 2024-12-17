@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4dac940_77dbabe8",
+        "filename": "common_video/libyuv/libyuv_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T13:03:23Z",
+      "side": 1,
+      "message": "Seems a bit dangerous to depend on an implementation detail in rtc::checked_cast for the test - but it should be easy to find why the test fails if this string ever changes.",
+      "revId": "c53d3ea8280f1e93ac23ed854f34fb6539abc3a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
