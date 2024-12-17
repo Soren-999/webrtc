@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89468ed8_acf29b6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2024-12-17T13:22:28Z",
+      "side": 1,
+      "message": "Hmm, really strange error:\n\n```\n** Presubmit ERRORS: 1 **\nYou added one or more #includes that violate checkdeps rules.\nCheck that the DEPS files in these locations contain valid rules.\nSee https://cs.chromium.org/chromium/src/buildtools/checkdeps/ for more details about checkdeps.\n  p2p/dtls/dtls_stun_piggyback_controller.cc\n      Illegal include: \"absl/functional/any_invocable.h\"\n    Because of no rule applying.\n  p2p/dtls/dtls_stun_piggyback_controller.h\n      Illegal include: \"absl/functional/any_invocable.h\"\n    Because of no rule applying.\n```\n\nThe header is allowed (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/DEPS;l\u003d2221;drc\u003d7e9f0716f853fefccd4492c59ab118c47dde3198), in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/p2p/DEPS we don\u0027t set `noparent \u003d True` so the parent rules should apply (and in fact they do apply, e.g. https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/p2p/dtls/dtls_transport.cc;l\u003d21;drc\u003d740d72673928ecc1009dc7e14761feb68ba8e326).\n\nI am confused, might be a bug in checkdeps...",
+      "revId": "d7513b7fcc14003b7562efe41d860fa51291c240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
