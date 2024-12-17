@@ -50,6 +50,24 @@
       "message": "Mirko: PTAL in case this changes how the bot processes all the files for presubmit",
       "revId": "34657cd4d54d6d6bf713a961eb80e75cb6ae696e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce98cfa_5bb0b19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2024-12-17T07:37:19Z",
+      "side": 1,
+      "message": "Thanks.\n\nThis should still be OK, the bot does https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/webrtc/api.py;l\u003d338-343;drc\u003d48b0fe011ea507a51901f6acb04a5854c93bcb93, we can later change it to just pass the list of files.",
+      "parentUuid": "891f738a_3a965ada",
+      "revId": "34657cd4d54d6d6bf713a961eb80e75cb6ae696e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
