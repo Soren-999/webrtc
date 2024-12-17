@@ -62,10 +62,13 @@ class FakeIceTransport : public IceTransportInternal {
         network_thread_(network_thread ? network_thread
                                        : rtc::Thread::Current()) {
     RTC_DCHECK(network_thread_);
+    RTC_DLOG(LS_INFO) << this << ": ctor";
   }
+
   // Must be called either on the network thread, or after the network thread
   // has been shut down.
   ~FakeIceTransport() override {
+    RTC_DLOG(LS_INFO) << this << ": dtor";
     if (dest_ && dest_->dest_ == this) {
       dest_->dest_ = nullptr;
     }
@@ -289,7 +292,7 @@ class FakeIceTransport : public IceTransportInternal {
     return true;
   }
 
-  std::optional<int> GetRttEstimate() override { return std::nullopt; }
+  std::optional<int> GetRttEstimate() override { return rtt_estimate_; }
 
   const Connection* selected_connection() const override { return nullptr; }
   std::optional<const CandidatePair> GetSelectedCandidatePair() const override {
@@ -314,25 +317,31 @@ class FakeIceTransport : public IceTransportInternal {
   int SendPacket(const char* data,
                  size_t len,
                  const rtc::PacketOptions& options,
-                 int /* flags */) override {
+                 int flags) override {
     RTC_DCHECK_RUN_ON(network_thread_);
     if (!dest_) {
       return -1;
     }
 
-    send_packet_.AppendData(data, len);
-    if (!combine_outgoing_packets_ || send_packet_.size() > len) {
-      rtc::CopyOnWriteBuffer packet(std::move(send_packet_));
-      if (async_) {
-        network_thread_->PostDelayedTask(
-            SafeTask(task_safety_.flag(),
-                     [this, packet] {
-                       RTC_DCHECK_RUN_ON(network_thread_);
-                       FakeIceTransport::SendPacketInternal(packet);
-                     }),
-            TimeDelta::Millis(async_delay_ms_));
-      } else {
-        SendPacketInternal(packet);
+    if (packet_send_filter_func_ &&
+        packet_send_filter_func_(data, len, options, flags)) {
+      RTC_DLOG(LS_INFO) << name_ << ": dropping packet len=" << len
+                        << ", data[0]: " << static_cast<uint8_t>(data[0]);
+    } else {
+      send_packet_.AppendData(data, len);
+      if (!combine_outgoing_packets_ || send_packet_.size() > len) {
+        rtc::CopyOnWriteBuffer packet(std::move(send_packet_));
+        if (async_) {
+          network_thread_->PostDelayedTask(
+              SafeTask(task_safety_.flag(),
+                       [this, packet] {
+                         RTC_DCHECK_RUN_ON(network_thread_);
+                         FakeIceTransport::SendPacketInternal(packet);
+                       }),
+              TimeDelta::Millis(async_delay_ms_));
+        } else {
+          SendPacketInternal(packet);
+        }
       }
     }
     rtc::SentPacket sent_packet(options.packet_id, rtc::TimeMillis());
@@ -376,6 +385,36 @@ class FakeIceTransport : public IceTransportInternal {
     });
   }
 
+  void set_packet_sent_filter(
+      absl::AnyInvocable<bool(const char* data,
+                              size_t len,
+                              const rtc::PacketOptions& options,
+                              int /* flags */)> func) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    RTC_DLOG(LS_INFO) << this << ": "
+                      << ((func == nullptr) ? "Clearning" : "Setting")
+                      << " packet send filter func";
+    packet_send_filter_func_ = std::move(func);
+  }
+
+  void set_packet_recv_filter(
+      absl::AnyInvocable<bool(const rtc::CopyOnWriteBuffer& packet,
+                              uint32_t time_ms)> func) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    RTC_DLOG(LS_INFO) << this << ": "
+                      << ((func == nullptr) ? "Clearning" : "Setting")
+                      << " packet recv filter func";
+    packet_recv_filter_func_ = std::move(func);
+  }
+
+  void set_rtt_estimate(std::optional<int> value, bool set_async = false) {
+    rtt_estimate_ = value;
+    if (value && set_async) {
+      SetAsync(true);
+      SetAsyncDelay(*value / 2);
+    }
+  }
+
  private:
   void set_writable(bool writable)
       RTC_EXCLUSIVE_LOCKS_REQUIRED(network_thread_) {
@@ -402,9 +441,18 @@ class FakeIceTransport : public IceTransportInternal {
   void SendPacketInternal(const rtc::CopyOnWriteBuffer& packet)
       RTC_EXCLUSIVE_LOCKS_REQUIRED(network_thread_) {
     if (dest_) {
+      RTC_DCHECK_RUN_ON(dest_->network_thread_);
       last_sent_packet_ = packet;
-      dest_->NotifyPacketReceived(rtc::ReceivedPacket::CreateFromLegacy(
-          packet.data(), packet.size(), rtc::TimeMicros()));
+      auto now = rtc::TimeMicros();
+      if (dest_->packet_recv_filter_func_ &&
+          dest_->packet_recv_filter_func_(packet, now)) {
+        RTC_DLOG(LS_INFO) << name_ << ": dropping at receiver packet len="
+                          << packet.size() << ", data[0]: "
+                          << static_cast<uint8_t>(packet.data()[0]);
+      } else {
+        dest_->NotifyPacketReceived(rtc::ReceivedPacket::CreateFromLegacy(
+            packet.data(), packet.size(), rtc::TimeMicros()));
+      }
     }
   }
 
@@ -438,6 +486,11 @@ class FakeIceTransport : public IceTransportInternal {
   rtc::CopyOnWriteBuffer last_sent_packet_ RTC_GUARDED_BY(network_thread_);
   rtc::Thread* const network_thread_;
   webrtc::ScopedTaskSafetyDetached task_safety_;
+  std::optional<int> rtt_estimate_;
+  absl::AnyInvocable<bool(const char*, size_t, const rtc::PacketOptions&, int)>
+      packet_send_filter_func_ RTC_GUARDED_BY(network_thread_) = nullptr;
+  absl::AnyInvocable<bool(const rtc::CopyOnWriteBuffer&, uint64_t)>
+      packet_recv_filter_func_ RTC_GUARDED_BY(network_thread_) = nullptr;
 };
 
 class FakeIceTransportWrapper : public webrtc::IceTransportInterface {
