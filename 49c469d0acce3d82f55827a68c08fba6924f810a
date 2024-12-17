@@ -88,6 +88,24 @@
       "parentUuid": "b8af41f7_db31f9e8",
       "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efc665c_450eb13a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T21:45:50Z",
+      "side": 1,
+      "message": "If you build with #if RTC_DCHECK_IS_ON around the test, it should not matter if you use EXPECT_DEATH or EXPECT_DEBUG_DEATH, because the test will only be built in debug builds.\n\nBut in the case with DCHECK_ALWAYS_ON in a release build, what you say makes sense.\nTriggering some bots.\n(I recommend having a couple of different args.gn files in different out/ directories, so that you can try out the variants locally. Much faster than having the bots catch them.)",
+      "parentUuid": "81167350_193fae04",
+      "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
