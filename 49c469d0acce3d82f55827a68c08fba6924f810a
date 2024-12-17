@@ -52,6 +52,24 @@
       "parentUuid": "191276fc_513ccd20",
       "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8af41f7_db31f9e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T06:58:25Z",
+      "side": 1,
+      "message": "As I said before, and as you experienced on an earlier CL:\nIf you want to test an RTC_DCHECK, you MUST use EXPECT_DEBUG_DEATH.\nIf you want to test an RTC_CHECK, you MUST use EXPECT_DEATH.",
+      "parentUuid": "476864d7_668f1f4b",
+      "revId": "49c469d0acce3d82f55827a68c08fba6924f810a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
