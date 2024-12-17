@@ -39,6 +39,30 @@
       },
       "revId": "b861b2724f018466b577847e21fa360c7221f8d0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52598040_5b9e37d7",
+        "filename": "p2p/DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-17T18:34:56Z",
+      "side": 1,
+      "message": "Will do after this is landed and I updated the other CL to again remove what we deem unneccessary!",
+      "parentUuid": "417ef369_59831c88",
+      "range": {
+        "startLine": 5,
+        "startChar": 2,
+        "endLine": 5,
+        "endChar": 37
+      },
+      "revId": "b861b2724f018466b577847e21fa360c7221f8d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
