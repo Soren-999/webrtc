@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f453ba_6e7efa35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "Some commentary.",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe79dbc8_9b141048",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "do you really want to leave these in? If so, perhaps more text?",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1fe522_a366a854",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "Please decide between send and sent, and use it consistently...",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2eeaf6_1820bc1a",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "```suggestion\n                      \u003c\u003c ((func \u003d\u003d nullptr) ? \"Clearing\" : \"Setting\")\n```",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73225670_d5846525",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "```suggestion\n                      \u003c\u003c ((func \u003d\u003d nullptr) ? \"Clearing\" : \"Setting\")\n```",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f6de9c_e3965494",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "Running the receive packet filter in the send function is not what I would have expected. Why? (More logical to run it in the dest_-\u003eNotifyPacketReceived function?)",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222b6690_af65e065",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "```suggestion\n        RTC_DLOG(LS_INFO) \u003c\u003c name_ \u003c\u003c \": dropping packet at receiver, size\u003d\"\n```",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63dd97be_9f493e13",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "You should mention somewhere readable (like here) that these return true to indicate that packet should be dropped, and false to indicate that it should be continued. Had to read code to get that.",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47dd7954_592711b4",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "Client sends a range it\u0027s willing to work with, and server sends a single value.\nHow do these parameters map into those sets?",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8c44fa_ffca6571",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T15:49:55Z",
+      "side": 1,
+      "message": "Off, Disabled, or doesn\u0027t matter?",
+      "revId": "3b49422433ce784c28eb2430d78a10aefab983ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
