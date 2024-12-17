@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf339e2_01d4f3d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22924
+      },
+      "writtenOn": "2024-12-17T04:13:01Z",
+      "side": 1,
+      "message": "@sprang@webrtc.org Sorry, I forgot to rebase to the main branch before committing, and I created a new ticket to apply this advice. The new ticket ID is 371840.",
+      "parentUuid": "d9e806d9_c49ede85",
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e8fe1c7_84ca094a",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-12-16T13:54:12Z",
       "side": 1,
       "message": "nit: avoid using `auto` for simple types like this. Typically we only use it for iterators and other types that are very verbose.",
+      "range": {
+        "startLine": 1096,
+        "startChar": 4,
+        "endLine": 1096,
+        "endChar": 8
+      },
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebc5233_5e4962e6",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 22924
+      },
+      "writtenOn": "2024-12-17T04:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e8fe1c7_84ca094a",
       "range": {
         "startLine": 1096,
         "startChar": 4,
@@ -98,6 +140,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a0ebf2_56cc5d71",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 22924
+      },
+      "writtenOn": "2024-12-17T04:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd38fecd_379af80f",
+      "range": {
+        "startLine": 1171,
+        "startChar": 4,
+        "endLine": 1175,
+        "endChar": 5
+      },
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21e687de_15430ff0",
@@ -111,6 +177,30 @@
       "writtenOn": "2024-12-16T12:46:30Z",
       "side": 1,
       "message": "Stap",
+      "range": {
+        "startLine": 770,
+        "startChar": 13,
+        "endLine": 770,
+        "endChar": 18
+      },
+      "revId": "ff999295bb54c4e9bd2d7a6233be3f61eb38bdae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77abcd34_743f53ab",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 22924
+      },
+      "writtenOn": "2024-12-17T04:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e687de_15430ff0",
       "range": {
         "startLine": 770,
         "startChar": 13,
