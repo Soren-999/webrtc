@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9738bdd_94a5fa6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T07:15:17Z",
+      "side": 1,
+      "message": "Renewing +1.",
+      "revId": "96f8adebf7c20892dbe532b66d23fc83a7bd4832",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7439bec7_cb72026b",
+        "filename": "pc/srtp_session_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T07:15:17Z",
+      "side": 1,
+      "message": "Nice to see such a well explained test!",
+      "revId": "96f8adebf7c20892dbe532b66d23fc83a7bd4832",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

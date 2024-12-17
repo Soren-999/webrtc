@@ -34,6 +34,24 @@
       "parentUuid": "21396480_fc2fa69c",
       "revId": "3bf71d5425f65aceb75630ff29614738849677ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1bd1fe_db099ef1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-17T07:15:17Z",
+      "side": 1,
+      "message": "IWYU has a habit of picking up symbols defined in an include of an include of an include and telling you to use the deep .h file rather than the top level .h file when the intermediate steps don\u0027t have #pragma iwyu: private markings.\n\nOne reason to have to inspect those changes....",
+      "parentUuid": "653cbd9a_6c03dc22",
+      "revId": "3bf71d5425f65aceb75630ff29614738849677ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
