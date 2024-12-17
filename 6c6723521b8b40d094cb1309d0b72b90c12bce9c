@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e93899c_83eabbea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22924
+      },
+      "writtenOn": "2024-12-17T03:46:37Z",
+      "side": 1,
+      "message": "Hi Sergey\u0026 sprang@, Sorry to bother you again. I\u0027ve created a new ticket to change the target branch to main; the old one is 371440.",
+      "revId": "6c6723521b8b40d094cb1309d0b72b90c12bce9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
