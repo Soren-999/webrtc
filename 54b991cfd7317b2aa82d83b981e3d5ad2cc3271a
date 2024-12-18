@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd7c389_ea1ab288",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:57:28Z",
+      "side": 1,
+      "message": "Thanks for the review!\nIn the interest of \"do no harm\", I think the current code makes sense.",
+      "revId": "54b991cfd7317b2aa82d83b981e3d5ad2cc3271a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd3c91a_5eab2677",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-12-18T13:52:29Z",
       "side": 1,
       "message": "Is it really still a match if redundant.payloads_1.size() !\u003d redundant.payloads_2.size()?",
+      "revId": "54b991cfd7317b2aa82d83b981e3d5ad2cc3271a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b65437_1ca94f8f",
+        "filename": "media/base/codec_comparators.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:57:28Z",
+      "side": 1,
+      "message": "This is debatable. The comment above says so.\nI suspect this is the case of\n\nA-\u003eB: audio/red; fmtp\u003d111/111/111/111 (three level redundancy)\nB-\u003eA: audio/red; fmtp\u003d111/111 (one level redundancy)\n\nin which case they should be considered \"the same\", but each should be sending with the number of levels the other end wants (or less).\n\nI could argue that 111/111/100 should not match 111/111, but I don\u0027t want to go there. Just comparing the first N preserves existing behavior on valid SDP.",
+      "parentUuid": "cdd3c91a_5eab2677",
       "revId": "54b991cfd7317b2aa82d83b981e3d5ad2cc3271a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
