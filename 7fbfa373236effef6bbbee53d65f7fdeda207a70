@@ -18,6 +18,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8408d3dd_76a25924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-18T08:18:46Z",
+      "side": 1,
+      "message": "Added a static method that returns the maximum supported version by the implementation.",
+      "parentUuid": "177a51b0_396f0318",
+      "revId": "7fbfa373236effef6bbbee53d65f7fdeda207a70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004cdf9e_a4e50edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-18T08:18:46Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7fbfa373236effef6bbbee53d65f7fdeda207a70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed05becf_d5f4c1af",
@@ -31,6 +66,24 @@
       "writtenOn": "2024-12-18T07:39:54Z",
       "side": 1,
       "message": "```suggestion\n  // If `func` returns TRUE, it means that packet will be dropped.\n```",
+      "revId": "7fbfa373236effef6bbbee53d65f7fdeda207a70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e623ad6e_54c2550c",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-18T08:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed05becf_d5f4c1af",
       "revId": "7fbfa373236effef6bbbee53d65f7fdeda207a70",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
