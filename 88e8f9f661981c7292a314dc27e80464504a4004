@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925afc08_6b3b634a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2024-12-18T13:27:11Z",
+      "side": 1,
+      "message": "This looks like a step in the right direction, but seems not enough.\n\ninternal test still fails, now with a crash.\nHere is part of the stack trace of the webrtc symbols that may hint the error:\n(I haven\u0027t investigate deeper to provide more helpful information)\n```\nbad_variant_access was thrown\nstd::__u::__throw_bad_variant_access()\nwebrtc::RtpPacketizer::Create()\nwebrtc::RTPSenderVideo::SendVideo()\nwebrtc::RTPSenderVideo::SendEncodedImage()\nwebrtc::RtpVideoSender::OnEncodedImage()\n...\nwebrtc::LibvpxVp9Encoder::DeliverBufferedFrame()\n```\n\nHenrik, I\u0027ve cc-ed on example how to reproduce the test failure so that you can help out.",
+      "revId": "88e8f9f661981c7292a314dc27e80464504a4004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
