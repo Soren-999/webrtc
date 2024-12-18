@@ -33,6 +33,24 @@
       "message": "linux_dbg says PeerConnectionEncodingsIntegrationTest.EncodingParameterCodecIsSetBySetParametersAfterNegotiationVideo is failing",
       "revId": "88e8f9f661981c7292a314dc27e80464504a4004",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcab832_e6d98a21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2024-12-18T18:08:27Z",
+      "side": 1,
+      "message": "Thank you for the information. I was able to reproduce the issue in my local environment as well.",
+      "parentUuid": "2059a669_425ede44",
+      "revId": "88e8f9f661981c7292a314dc27e80464504a4004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
