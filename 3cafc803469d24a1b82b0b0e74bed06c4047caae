@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b8154d_7ecb035c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:51:10Z",
+      "side": 1,
+      "message": "```suggestion\nPropagate desicion if RTP packet should be ECT(1) marked to socket\n```",
+      "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a159c6_b1a66489",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:51:10Z",
+      "side": 1,
+      "message": "```suggestion\nWith this CL, the decision if an RTP packet should be sent as ect(1) is made in RtpControllerSend depending on if RFC 8888 has been negotiated and if CCFB is received with ECN enabled.\n```",
+      "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1476ffed_145dd104",
@@ -14,6 +48,108 @@
       "writtenOn": "2024-12-18T11:08:06Z",
       "side": 1,
       "message": "Please?",
+      "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0c1b00_7ca5e56b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:51:10Z",
+      "side": 1,
+      "message": "Mostly language / naming nits. Code seems reasonable.",
+      "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d9ae05_39c65c89",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:51:10Z",
+      "side": 1,
+      "message": "```suggestion\n  bool transport_supports_ecn \u003d false;\n```",
+      "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328b184d_8d40e1b1",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:51:10Z",
+      "side": 1,
+      "message": "Should this logically be done before PostUpdates?",
+      "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db721cf0_9f565974",
+        "filename": "call/rtp_transport_controller_send.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:51:10Z",
+      "side": 1,
+      "message": "```suggestion\n  // Called once it\u0027s known that the remote end supports RFC 8888.\n```",
+      "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae57d7c_59ae3b83",
+        "filename": "call/rtp_transport_controller_send_interface.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:51:10Z",
+      "side": 1,
+      "message": "Same comments as above",
+      "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48be99e6_87f3c57c",
+        "filename": "modules/pacing/packet_router.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T13:51:10Z",
+      "side": 1,
+      "message": "```suggestion\n  // Ensures that PacketRouter generates transport sequence numbers for all RTP\n```",
       "revId": "3cafc803469d24a1b82b0b0e74bed06c4047caae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
