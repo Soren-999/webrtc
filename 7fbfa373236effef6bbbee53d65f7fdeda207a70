@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177a51b0_396f0318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T07:39:54Z",
+      "side": 1,
+      "message": "Looks good.\n\nThe internal failure comes because you\u0027re running up against IS_BORINGSSL is true, but negotiated version is 1.2, not 1.3. Sigh...",
+      "revId": "7fbfa373236effef6bbbee53d65f7fdeda207a70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed05becf_d5f4c1af",
+        "filename": "p2p/base/fake_ice_transport.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T07:39:54Z",
+      "side": 1,
+      "message": "```suggestion\n  // If `func` returns TRUE, it means that packet will be dropped.\n```",
+      "revId": "7fbfa373236effef6bbbee53d65f7fdeda207a70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
