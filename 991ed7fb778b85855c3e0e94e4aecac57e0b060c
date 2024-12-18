@@ -33,6 +33,23 @@
       "message": "adding Henrik as it needs additional reviewer for land.",
       "revId": "991ed7fb778b85855c3e0e94e4aecac57e0b060c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d710c0_053f4103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2024-12-18T19:22:59Z",
+      "side": 1,
+      "message": "@hta@webrtc.org and @hbos@webrtc.org, we don\u0027t have permission to submit patches against the WebRTC repository. Could any of you, please, complete this CL on our behalf?",
+      "revId": "991ed7fb778b85855c3e0e94e4aecac57e0b060c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
