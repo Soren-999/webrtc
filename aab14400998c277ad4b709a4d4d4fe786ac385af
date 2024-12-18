@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a89121e_04dfbbb9",
+        "filename": "api/audio/echo_control.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2024-12-18T12:15:02Z",
+      "side": 1,
+      "message": "since audio_processing_impl.cc DCHECKs result of this call, I assume intent is that this factory can never fail.",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "aab14400998c277ad4b709a4d4d4fe786ac385af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4596c85f_c03eb021",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2024-12-18T12:15:02Z",
+      "side": 1,
+      "message": "while at it, I\u0027ve added an expectation this injected factory is used indeed. Otherwise test pass even if this factory is ignored in favor of a default one.",
+      "revId": "aab14400998c277ad4b709a4d4d4fe786ac385af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072f40d7_13f46545",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3418,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2024-12-18T12:15:02Z",
+      "side": 1,
+      "message": "expanding to avoid potential conflict with MockEchoControlFactory in audio_processing_impl_unittests.cc\n(that one actually is not a mock, but a stub factory that creates MockEchoControl objects, i.e. \u0027MockEchoControl_Factory\u0027, not \u0027Mock_EchoControlFactory\u0027)",
+      "revId": "aab14400998c277ad4b709a4d4d4fe786ac385af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
