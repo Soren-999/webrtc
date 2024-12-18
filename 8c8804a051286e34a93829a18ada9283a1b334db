@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e7c20b_0124be55",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T10:23:10Z",
+      "side": 1,
+      "message": "Filed bugs - hopefully this is a quick fix.",
+      "parentUuid": "c13f717b_43109193",
+      "revId": "8c8804a051286e34a93829a18ada9283a1b334db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9675555_690f89ed",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-12-18T09:30:59Z",
       "side": 1,
       "message": "Again is there a TODO to fix this, or if we need some tests to be able to opt-out of error handling, should we add an option to turn this off for those tests?",
+      "revId": "8c8804a051286e34a93829a18ada9283a1b334db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b31d617_69145b70",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-18T10:23:10Z",
+      "side": 1,
+      "message": "Filed bug. On this one, I suspect that we may have a need to tolerate broken SDP from remote sources - but that SHOULD be checked for and rejected or ignored before we get this far down.",
+      "parentUuid": "b9675555_690f89ed",
       "revId": "8c8804a051286e34a93829a18ada9283a1b334db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
