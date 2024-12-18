@@ -247,4 +247,14 @@ rtc::scoped_refptr<VideoFrameBuffer> NV12BufferInterface::CropAndScale(
   return result;
 }
 
+void CheckValidDimensions(int height,
+                          int stride_y,
+                          int stride_u,
+                          int stride_v) {
+  RTC_CHECK_GE(height, 0);
+  RTC_CHECK_GE(stride_y, 0);
+  RTC_CHECK_GE(stride_u, 0);
+  RTC_CHECK_GE(stride_v, 0);
+}
+
 }  // namespace webrtc

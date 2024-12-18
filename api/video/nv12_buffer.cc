@@ -20,6 +20,7 @@
 #include "api/video/video_frame_buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/memory/aligned_malloc.h"
+#include "rtc_base/numerics/safe_conversions.h"
 #include "third_party/libyuv/include/libyuv/convert.h"
 #include "third_party/libyuv/include/libyuv/scale.h"
 
@@ -30,7 +31,9 @@ namespace {
 static const int kBufferAlignment = 64;
 
 int NV12DataSize(int height, int stride_y, int stride_uv) {
-  return stride_y * height + stride_uv * ((height + 1) / 2);
+  CheckValidDimensions(height, stride_y, stride_uv, stride_uv);
+  int64_t h = height, y = stride_y, uv = stride_uv;
+  return rtc::checked_cast<int>(y * h + uv * ((h + 1) / 2));
 }
 
 }  // namespace

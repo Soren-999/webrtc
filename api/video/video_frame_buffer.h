@@ -324,6 +324,10 @@ class RTC_EXPORT NV12BufferInterface : public BiplanarYuv8Buffer {
   ~NV12BufferInterface() override {}
 };
 
+// RTC_CHECKs that common values used to calculate buffer sizes are within the
+// range of [0..std::numeric_limits<int>::max()].
+void CheckValidDimensions(int height, int stride_y, int stride_u, int stride_v);
+
 }  // namespace webrtc
 
 #endif  // API_VIDEO_VIDEO_FRAME_BUFFER_H_
