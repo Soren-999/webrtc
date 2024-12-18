@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b088c454_34e07f7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-18T03:40:11Z",
+      "side": 1,
+      "message": "verified locally that\nautoninja -C out/fuzz third_party/webrtc/fuzzers/dtls_utils_fuzzer_seed_corpus\nfails with the previous relative path and no longer fails with this.",
+      "revId": "3bf277991982c50d6829461ea7d5bb2ddedbd5bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
