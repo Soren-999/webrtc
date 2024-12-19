@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2458186b_0f665e31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T13:47:39Z",
+      "side": 1,
+      "message": "Better update the description here too.",
+      "revId": "88b0982353d1422afb9492c78c2932af821b44a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "86ba846f_3bfd8599",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-12-19T13:42:45Z",
       "side": 1,
       "message": "thanks and PTAL",
+      "revId": "88b0982353d1422afb9492c78c2932af821b44a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20fffb9_47577e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T13:47:39Z",
+      "side": 1,
+      "message": "Go for it!",
       "revId": "88b0982353d1422afb9492c78c2932af821b44a7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
