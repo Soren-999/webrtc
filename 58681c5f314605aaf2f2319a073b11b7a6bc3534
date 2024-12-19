@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1dd3e5_96df488c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T09:12:50Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "58681c5f314605aaf2f2319a073b11b7a6bc3534",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdaf184_b05522c9",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T09:12:50Z",
+      "side": 1,
+      "message": "```suggestion\n      RTC_CHECK(false) \u003c\u003c \"Unknown dtls version bytes: \" \u003c\u003c dtls_version_bytes;\n```",
+      "revId": "58681c5f314605aaf2f2319a073b11b7a6bc3534",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
