@@ -16,6 +16,24 @@
       "message": "I modified webrtc_video_engine.cc to fix the failing test.",
       "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80707812_d37bde35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2024-12-19T13:07:39Z",
+      "side": 1,
+      "message": "Sorry but it looks like the dependent CL got reverted: https://webrtc-review.googlesource.com/c/src/+/365161\n\nAlso heads up I\u0027ll be out of office during the holidays, back on January 7!",
+      "parentUuid": "c95b9ade_90b16e34",
+      "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
