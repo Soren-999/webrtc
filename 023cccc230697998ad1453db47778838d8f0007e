@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed3306c_71d99861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T08:32:21Z",
+      "side": 1,
+      "message": "I know, nittery....",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0b2924_7c25f5d3",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T08:32:21Z",
+      "side": 1,
+      "message": "Style nit: No need to have the word \"Test\" in both the macro name, the suite name and the test name.... TEST_P(DtlsTransportVersion, CipherSuiteNegotiation) is equally clear, and shorter.",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02cab44c_eae5145f",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T08:32:21Z",
+      "side": 1,
+      "message": "```suggestion\n  // nothing else changes.\n```",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa39175_91909508",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T08:32:21Z",
+      "side": 1,
+      "message": "I would prefer a case statement here - is the flight below suitable for both DTLS 1.0 and DTLS 1.3? (and are we looking at the right version bytes?)",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b973c2_49bb146c",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T08:32:21Z",
+      "side": 1,
+      "message": "```suggestion\n      RTC_DLOG(LS_INFO) \u003c\u003c \" -- error when we want to read\";\n```",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
