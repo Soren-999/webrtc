@@ -15,7 +15,13 @@
 
 #include <memory>
 
+#include "api/video/i010_buffer.h"
+#include "api/video/i210_buffer.h"
+#include "api/video/i410_buffer.h"
 #include "api/video/i420_buffer.h"
+#include "api/video/i422_buffer.h"
+#include "api/video/i444_buffer.h"
+#include "api/video/nv12_buffer.h"
 #include "api/video/video_frame.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "rtc_base/logging.h"
@@ -405,6 +411,66 @@ TEST_F(TestLibYuv, I420DimensionsTooLarge) {
                                   /*stride_v=*/stride_uv),
                "IsValueInRangeForNumericType");
 }
+
+template <typename T>
+void TestInvalidDimensions5Params() {
+  EXPECT_DEATH(T::Create(-11, 1, /*stride_y=*/1,
+                         /*stride_u=*/1,
+                         /*stride_v=*/1),
+               "> 0");
+  EXPECT_DEATH(T::Create(1, -11, /*stride_y=*/1,
+                         /*stride_u=*/1,
+                         /*stride_v=*/1),
+               "> 0");
+  EXPECT_DEATH(T::Create(1, 1, /*stride_y=*/-12,
+                         /*stride_u=*/1,
+                         /*stride_v=*/1),
+               ">= width");
+  EXPECT_DEATH(T::Create(1, 1, /*stride_y=*/1,
+                         /*stride_u=*/-12,
+                         /*stride_v=*/1),
+               "> 0");
+  EXPECT_DEATH(T::Create(1, 1, /*stride_y=*/1,
+                         /*stride_u=*/1,
+                         /*stride_v=*/-12),
+               "> 0");
+}
+
+template <typename T>
+void TestInvalidDimensions4Params() {
+  EXPECT_DEATH(T::Create(-11, 1, /*stride_y=*/1,
+                         /*stride_uv=*/1),
+               "> 0");
+  EXPECT_DEATH(T::Create(1, -11, /*stride_y=*/1,
+                         /*stride_uv=*/1),
+               "> 0");
+  EXPECT_DEATH(T::Create(1, 1, /*stride_y=*/-12,
+                         /*stride_uv=*/1),
+               ">= width");
+  EXPECT_DEATH(T::Create(1, 1, /*stride_y=*/1,
+                         /*stride_uv=*/-12),
+               "> 0");
+}
+
+template <typename T>
+void TestInvalidDimensions2Param() {
+  EXPECT_DEATH(T::Create(-11, 1), "> 0");
+  EXPECT_DEATH(T::Create(1, -11), "> 0");
+}
+
+TEST_F(TestLibYuv, I420InvalidDimensions) {
+  // Only width and height provided to `Create()`.
+  TestInvalidDimensions2Param<I010Buffer>();
+  TestInvalidDimensions2Param<I210Buffer>();
+  // `Create() is provided with width, height, y, u, v.
+  TestInvalidDimensions5Params<I410Buffer>();
+  TestInvalidDimensions5Params<I420Buffer>();
+  TestInvalidDimensions5Params<I422Buffer>();
+  TestInvalidDimensions5Params<I444Buffer>();
+  // `Create() is provided with width, height, y, u_and_v.
+  TestInvalidDimensions4Params<NV12Buffer>();
+}
+
 #endif  // GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
 
 }  // namespace webrtc
