@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9304d4c_d5b8e836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-19T11:32:05Z",
+      "side": 1,
+      "message": "So there\u0027s some test where you want to disable permissions checking?\nOK with me...",
+      "revId": "9e51aa876f59bae0872ff3af4c73d1e58dd78519",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
