@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7aff732_7c4d79e9",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-19T09:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea0b2924_7c25f5d3",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02cab44c_eae5145f",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-19T08:32:21Z",
       "side": 1,
       "message": "```suggestion\n  // nothing else changes.\n```",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad058532_b2c6791a",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-19T09:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cab44c_eae5145f",
       "revId": "023cccc230697998ad1453db47778838d8f0007e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f110cd_26d60997",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-19T09:09:02Z",
+      "side": 1,
+      "message": "Done\n\nDTLS1.0 is \"fake news\",\nif requested, it will become 1.2\nmaybe we should instead remove all traces of it...(in another patch).",
+      "parentUuid": "bfa39175_91909508",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b973c2_49bb146c",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-12-19T08:32:21Z",
       "side": 1,
       "message": "```suggestion\n      RTC_DLOG(LS_INFO) \u003c\u003c \" -- error when we want to read\";\n```",
+      "revId": "023cccc230697998ad1453db47778838d8f0007e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74970a65_07f4f13a",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-19T09:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b973c2_49bb146c",
       "revId": "023cccc230697998ad1453db47778838d8f0007e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
