@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6932033e_c4c4b4ce",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-19T19:06:54Z",
+      "side": 1,
+      "message": "I do not think we need to enforce that, we send unless piggybacking state is OFF and if state is off we return early. I want to avoid it mostly because the associated request is not available here (as indicated in the comment above)",
+      "revId": "5cf5e5c5e5eba7ddcc697c839588f0ebf172ccd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
