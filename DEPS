@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'c322ebabe2b73c292fed6debd20407225767f754',
+  'chromium_revision': '550931e8f71de27d5f59f271358b517c47e0575b',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,7 +64,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@aefc8255092bc58c24dd820d354e3248f0dd1e3b',
+    'https://chromium.googlesource.com/chromium/src/base@8dfe723cd99f940fd29c0f369b0cfaeabd3ca001',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@d3591a64fc3aaafd3f1444b9c0513ed59c342877',
   'src/buildtools':
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@15caecbcad907d7cf048d29b591d96f2cff1458c',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@d543dc78c326a25ec081ac563e35fdf491c7183f',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@0305a85a20b28da1ad923de7987b218fd3ed2ecb',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@d9ea6d4e7debb0d0af2600c2c34c4b14d0a03f65',
+    'https://chromium.googlesource.com/chromium/src/third_party@6e1c5b536af9e69512c64397f967661295b2286e',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -461,7 +461,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@c7b40a8fef9d1a3c31a7206bebd9f87533f8487d',
+    'https://chromium.googlesource.com/chromium/src/tools@1ecf3451d5ecc1adca33c82a7143ee29a8294a7e',
 
   'src/third_party/espresso': {
       'packages': [
