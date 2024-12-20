@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3e6de4_d456d7a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-20T15:30:25Z",
+      "side": 1,
+      "message": "Pushback on moving....",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "147a7dbb_f4436715",
@@ -20,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d491611c_7432bcb4",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-20T15:30:25Z",
+      "side": 1,
+      "message": "we can, but it feels wrong - in theory, if there are tasks queued on the worker thread that manipulate channel_ before the BlockingCall gets there, it could have been cleared between the two places.\n\nIn practice, this won\u0027t happen because all the code that manipulates channel_ is in a blocking call, but it feels better to me to do the check after all the possible thread jumps have occured.",
+      "parentUuid": "147a7dbb_f4436715",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a80210d5_2df43e2d",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 4
@@ -31,6 +66,24 @@
       "writtenOn": "2024-12-20T15:15:14Z",
       "side": 1,
       "message": "Move to top of function?\n`channel_` is typically used on the signaling and network thread, if we can avoid touching it on worker_thread(), that reduces the surface by one thread.",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f503ede0_8929167e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-20T15:30:25Z",
+      "side": 1,
+      "message": "Same comment here - destroying the channel happens on the worker thread, what we want to remind the code reader of here is that we have to move() it out of the variable before destroying it. (I could argue this one both ways, though. I could also argue that the function should do the move() internally - that is perhaps a better option.)",
+      "parentUuid": "a80210d5_2df43e2d",
       "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
