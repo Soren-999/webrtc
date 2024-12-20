@@ -16,6 +16,74 @@
       "message": "Picking reviewers based on having touched the code \u0026 there\u0027s a chance they\u0027re still around.",
       "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3eda16b_bccbbe2d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-20T13:31:23Z",
+      "side": 1,
+      "message": "Is `channel_` ever nullptr when we get here now?\nPerhaps we should make that clear at the top of the function with e.g. `RTC_DCHECK(channel_);`",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed5a8ca_4740657e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-20T13:31:23Z",
+      "side": 1,
+      "message": "is this comment still valid?",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd58f6ce_285df2be",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-20T13:31:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like `channel_to_delete` can ever be nullptr now. Do a dcheck for that instead?",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a1e053_9bf88434",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-20T13:31:23Z",
+      "side": 1,
+      "message": "should we also do `senders_.clear()` and `receivers_.clear()`?\n(or do we need to keep them around for things like stats?)",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
