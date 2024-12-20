@@ -304,9 +304,11 @@ class RtpTransceiver : public RtpTransceiverInterface {
   void OnFirstPacketReceived();
   void OnFirstPacketSent();
   void StopSendingAndReceiving();
+  // Tell the senders and receivers about possibly-new media channels
+  void PushNewMediaChannel();
   // Delete a channel, and ensure that references to its media channel
   // are updated before deleting it.
-  void PushNewMediaChannelAndDeleteChannel(
+  void DeleteChannel(
       std::unique_ptr<cricket::ChannelInterface> channel_to_delete);
 
   // Enforce that this object is created, used and destroyed on one thread.
