@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821a8e07_531e85a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-20T13:17:13Z",
+      "side": 1,
+      "message": "Picking reviewers based on having touched the code \u0026 there\u0027s a chance they\u0027re still around.",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
