@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1277ccb6_8a682556",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-20T14:04:22Z",
+      "side": 1,
+      "message": "It\u0027s only called from one place, and it\u0027s a private function, so RTC_DCHECK is only commentary for the code reviewer. Comment needs changing, and we can delete the \"channel?\" code. Good point.",
+      "parentUuid": "a3eda16b_bccbbe2d",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed5a8ca_4740657e",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-20T13:31:23Z",
       "side": 1,
       "message": "is this comment still valid?",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e513f6e_b816cf33",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-20T14:04:22Z",
+      "side": 1,
+      "message": "It doesn\u0027t say much, so deleting.",
+      "parentUuid": "4ed5a8ca_4740657e",
       "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a311092_d3006b21",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-20T14:04:22Z",
+      "side": 1,
+      "message": "Thought I\u0027d taken that out....",
+      "parentUuid": "fd58f6ce_285df2be",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62a1e053_9bf88434",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-12-20T13:31:23Z",
       "side": 1,
       "message": "should we also do `senders_.clear()` and `receivers_.clear()`?\n(or do we need to keep them around for things like stats?)",
+      "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd40a029_7a86ebe5",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-20T14:04:22Z",
+      "side": 1,
+      "message": "Not the business of this function. ClearChannel() is called from multiple places, some of them (UpdateTransceiverChannel, RemoveUnusedChannels in sdp_offer_answer.cc) don\u0027t sound like places that want the senders and receivers to be cleared.",
+      "parentUuid": "62a1e053_9bf88434",
       "revId": "42c7bdec47ded2e5e440c6e237e3c04a55777190",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
