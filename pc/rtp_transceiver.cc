@@ -335,7 +335,7 @@ void RtpTransceiver::SetChannel(
               SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
         });
   });
-  PushNewMediaChannelAndDeleteChannel(nullptr);
+  PushNewMediaChannel();
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(2);
 }
@@ -359,30 +359,44 @@ void RtpTransceiver::ClearChannel() {
   });
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
-  PushNewMediaChannelAndDeleteChannel(std::move(channel_));
+  DeleteChannel(std::move(channel_));
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(2);
 }
 
-void RtpTransceiver::PushNewMediaChannelAndDeleteChannel(
-    std::unique_ptr<cricket::ChannelInterface> channel_to_delete) {
-  // The clumsy combination of pushing down media channel and deleting
-  // the channel is due to the desire to do both things in one Invoke().
-  if (!channel_to_delete && senders_.empty() && receivers_.empty()) {
+void RtpTransceiver::PushNewMediaChannel() {
+  if (senders_.empty() && receivers_.empty()) {
     return;
   }
   context()->worker_thread()->BlockingCall([&]() {
     // Push down the new media_channel, if any, otherwise clear it.
-    auto* media_send_channel =
-        channel_ ? channel_->media_send_channel() : nullptr;
+    RTC_DCHECK(channel_);
+    auto* media_send_channel = channel_->media_send_channel();
     for (const auto& sender : senders_) {
       sender->internal()->SetMediaChannel(media_send_channel);
     }
 
-    auto* media_receive_channel =
-        channel_ ? channel_->media_receive_channel() : nullptr;
+    auto* media_receive_channel = channel_->media_receive_channel();
     for (const auto& receiver : receivers_) {
       receiver->internal()->SetMediaChannel(media_receive_channel);
+    }
+  });
+}
+
+void RtpTransceiver::DeleteChannel(
+    std::unique_ptr<cricket::ChannelInterface> channel_to_delete) {
+  RTC_DCHECK(channel_to_delete);
+  if (senders_.empty() && receivers_.empty()) {
+    return;
+  }
+  context()->worker_thread()->BlockingCall([&]() {
+    RTC_DCHECK(channel_);
+    // Clear the media channel reference from senders and receivers.
+    for (const auto& sender : senders_) {
+      sender->internal()->SetMediaChannel(nullptr);
+    }
+    for (const auto& receiver : receivers_) {
+      receiver->internal()->SetMediaChannel(nullptr);
     }
 
     // Destroy the channel, if we had one, now _after_ updating the receivers
