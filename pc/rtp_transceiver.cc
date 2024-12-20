@@ -335,7 +335,7 @@ void RtpTransceiver::SetChannel(
               SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
         });
   });
-  PushNewMediaChannelAndDeleteChannel(nullptr);
+  PushNewMediaChannel();
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(2);
 }
@@ -359,16 +359,13 @@ void RtpTransceiver::ClearChannel() {
   });
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
-  PushNewMediaChannelAndDeleteChannel(std::move(channel_));
+  DeleteChannel(std::move(channel_));
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(2);
 }
 
-void RtpTransceiver::PushNewMediaChannelAndDeleteChannel(
-    std::unique_ptr<cricket::ChannelInterface> channel_to_delete) {
-  // The clumsy combination of pushing down media channel and deleting
-  // the channel is due to the desire to do both things in one Invoke().
-  if (!channel_to_delete && senders_.empty() && receivers_.empty()) {
+void RtpTransceiver::PushNewMediaChannel() {
+  if (senders_.empty() && receivers_.empty()) {
     return;
   }
   context()->worker_thread()->BlockingCall([&]() {
@@ -383,6 +380,25 @@ void RtpTransceiver::PushNewMediaChannelAndDeleteChannel(
         channel_ ? channel_->media_receive_channel() : nullptr;
     for (const auto& receiver : receivers_) {
       receiver->internal()->SetMediaChannel(media_receive_channel);
+    }
+  });
+}
+
+void RtpTransceiver::DeleteChannel(
+    std::unique_ptr<cricket::ChannelInterface> channel_to_delete) {
+  // The clumsy combination of pushing down media channel and deleting
+  // the channel is due to the desire to do both things in one Invoke().
+  if (!channel_to_delete && senders_.empty() && receivers_.empty()) {
+    return;
+  }
+  context()->worker_thread()->BlockingCall([&]() {
+    RTC_CHECK(!channel_) << "DEBUG: Channel was set!!!";
+    // Clear the media channel reference from senders and receivers.
+    for (const auto& sender : senders_) {
+      sender->internal()->SetMediaChannel(nullptr);
+    }
+    for (const auto& receiver : receivers_) {
+      receiver->internal()->SetMediaChannel(nullptr);
     }
 
     // Destroy the channel, if we had one, now _after_ updating the receivers
