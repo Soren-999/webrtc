@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c0cadd_3a4a5dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-20T18:53:24Z",
+      "side": 1,
+      "message": "yay feedback!",
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a87e7152_3628c5ca",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-12-20T13:20:13Z",
       "side": 1,
       "message": "move this into HandleStunBindingOrGoogPingRequest ?",
+      "range": {
+        "startLine": 564,
+        "startChar": 12,
+        "endLine": 564,
+        "endChar": 41
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1077e453_7f36c3dd",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-20T18:53:24Z",
+      "side": 1,
+      "message": "I originally left it here for symmetry with the code slightly below but the duplication in P2PTC made this \"meh\".",
+      "parentUuid": "a87e7152_3628c5ca",
       "range": {
         "startLine": 564,
         "startChar": 12,
@@ -81,6 +122,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed652bf5_ca8f2e07",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-20T18:53:24Z",
+      "side": 1,
+      "message": "Done. Note how the type is different which is slightly confusing.",
+      "parentUuid": "4b29493a_3b47f6f8",
+      "range": {
+        "startLine": 789,
+        "startChar": 6,
+        "endLine": 789,
+        "endChar": 40
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c877bb88_e7713e63",
@@ -94,6 +159,30 @@
       "writtenOn": "2024-12-20T13:20:13Z",
       "side": 1,
       "message": "i don\u0027t think we should support modifying this... litte benifit lots of work.\nsure of that.\n\nwhich maybe implies that we should _only_ enable via field trial ?\nnot sure\nwdyt ?",
+      "range": {
+        "startLine": 715,
+        "startChar": 14,
+        "endLine": 715,
+        "endChar": 36
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6829cd_beba20bc",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-20T18:53:24Z",
+      "side": 1,
+      "message": "We actually reconfigure from the default value to enable it so it is required. Changing it at runtime should be a no-op. This will go away if (I can hope...) we enable this by default.",
+      "parentUuid": "c877bb88_e7713e63",
       "range": {
         "startLine": 715,
         "startChar": 14,
@@ -127,6 +216,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab36d12_f0ce49d4",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-20T18:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683a384b_735631d7",
+      "range": {
+        "startLine": 1182,
+        "startChar": 24,
+        "endLine": 1182,
+        "endChar": 25
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "597807f8_a16f3e8d",
@@ -140,6 +253,30 @@
       "writtenOn": "2024-12-20T13:20:13Z",
       "side": 1,
       "message": "IsDtlsPiggybackSupportedByPeer ?",
+      "range": {
+        "startLine": 2331,
+        "startChar": 14,
+        "endLine": 2331,
+        "endChar": 36
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfcd0d1_b5ea206c",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-20T18:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597807f8_a16f3e8d",
       "range": {
         "startLine": 2331,
         "startChar": 14,
@@ -173,6 +310,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ac5fec_87e2adb8",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-20T18:53:24Z",
+      "side": 1,
+      "message": "This will get called by the \"traditional path\" but that happens when the ice transport is writable so it should be not needed. Removed!",
+      "parentUuid": "a37c28a3_4b99a9bb",
+      "range": {
+        "startLine": 819,
+        "startChar": 22,
+        "endLine": 819,
+        "endChar": 52
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71b786e0_24140ece",
@@ -186,6 +347,30 @@
       "writtenOn": "2024-12-20T13:20:13Z",
       "side": 1,
       "message": "tell me again why there can be no certificates present ?\nand why it does not work if there are...",
+      "range": {
+        "startLine": 927,
+        "startChar": 50,
+        "endLine": 927,
+        "endChar": 55
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e7d8c2_b2f1446b",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-20T18:53:24Z",
+      "side": 1,
+      "message": "If no certificates are configured an ECDSA one is generated magically.\nThis is a way of avoiding the large RSA certificates that would not fit into the STUN packets. Which might be prevented by the length check but i\u0027d prefer to explicitly discourage it here.",
+      "parentUuid": "71b786e0_24140ece",
       "range": {
         "startLine": 927,
         "startChar": 50,
