@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147a7dbb_f4436715",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-20T15:15:14Z",
+      "side": 1,
+      "message": "can we move this to the top of the function? Should be OK to check on the signaling thread since that\u0027s where the variable is already used and also do the check even if senders and receivers are empty.",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80210d5_2df43e2d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-20T15:15:14Z",
+      "side": 1,
+      "message": "Move to top of function?\n`channel_` is typically used on the signaling and network thread, if we can avoid touching it on worker_thread(), that reduces the surface by one thread.",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
