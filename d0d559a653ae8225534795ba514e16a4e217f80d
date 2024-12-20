@@ -16,6 +16,184 @@
       "message": "I think this is ready for review!\n\n  https://webrtc-review.googlesource.com/c/src/+/362480/47..49\ncontains the updates after the split and before the IWYU galore in PS50",
       "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61582974_cd394495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-20T13:20:13Z",
+      "side": 1,
+      "message": "first set of comments\nmostly look good!",
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87e7152_3628c5ca",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-20T13:20:13Z",
+      "side": 1,
+      "message": "move this into HandleStunBindingOrGoogPingRequest ?",
+      "range": {
+        "startLine": 564,
+        "startChar": 12,
+        "endLine": 564,
+        "endChar": 41
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b29493a_3b47f6f8",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-20T13:20:13Z",
+      "side": 1,
+      "message": "put into subroutinte ? (since it is the exavt same as below)",
+      "range": {
+        "startLine": 789,
+        "startChar": 6,
+        "endLine": 789,
+        "endChar": 40
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c877bb88_e7713e63",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-20T13:20:13Z",
+      "side": 1,
+      "message": "i don\u0027t think we should support modifying this... litte benifit lots of work.\nsure of that.\n\nwhich maybe implies that we should _only_ enable via field trial ?\nnot sure\nwdyt ?",
+      "range": {
+        "startLine": 715,
+        "startChar": 14,
+        "endLine": 715,
+        "endChar": 36
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683a384b_735631d7",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-20T13:20:13Z",
+      "side": 1,
+      "message": "move into HandleStunBindingOrGoogPingRequest ?\n(as also in connection.cc)",
+      "range": {
+        "startLine": 1182,
+        "startChar": 24,
+        "endLine": 1182,
+        "endChar": 25
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597807f8_a16f3e8d",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-20T13:20:13Z",
+      "side": 1,
+      "message": "IsDtlsPiggybackSupportedByPeer ?",
+      "range": {
+        "startLine": 2331,
+        "startChar": 14,
+        "endLine": 2331,
+        "endChar": 36
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37c28a3_4b99a9bb",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-20T13:20:13Z",
+      "side": 1,
+      "message": "if we start early, we don\u0027t know if peer support it.\nso this feels a bit missleading.",
+      "range": {
+        "startLine": 819,
+        "startChar": 22,
+        "endLine": 819,
+        "endChar": 52
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b786e0_24140ece",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2024-12-20T13:20:13Z",
+      "side": 1,
+      "message": "tell me again why there can be no certificates present ?\nand why it does not work if there are...",
+      "range": {
+        "startLine": 927,
+        "startChar": 50,
+        "endLine": 927,
+        "endChar": 55
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
