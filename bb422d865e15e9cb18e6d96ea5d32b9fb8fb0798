@@ -34,6 +34,24 @@
       "parentUuid": "c95b9ade_90b16e34",
       "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a438dc0_9fb72f4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2024-12-21T01:26:15Z",
+      "side": 1,
+      "message": "Yes, the CL was reverted once, so this is based on the Reland CL.",
+      "parentUuid": "80707812_d37bde35",
+      "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
