@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '36e5343a18a8864e696dddba73e4078863db3f5c',
+  'chromium_revision': 'e61719e94cff25001423e23d451739a3a15e4e32',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,11 +64,11 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@c9d48579b9c4780c19ea36df8d971a15f09de86a',
+    'https://chromium.googlesource.com/chromium/src/base@8cd390ea991049b1caba660e191acd997483dc90',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@737e2892a9dd41f51e1e619fe9dd73da41ea0397',
   'src/buildtools':
-    'https://chromium.googlesource.com/chromium/src/buildtools@c1b2946e54cd596882f29a9dc1f98cbc7ccff301',
+    'https://chromium.googlesource.com/chromium/src/buildtools@5e5c1a42b87e0153a381776b84b221ea691713c5',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
   'src/examples/androidtests/third_party/gradle': {
     'url': 'https://chromium.googlesource.com/external/github.com/gradle/gradle.git@f2d1fb54a951d8b11d25748e4711bec8d128d7e3',
@@ -79,9 +79,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@284f42d2a67cf7d835727ad5f33d7dcec7867961',
+    'https://chromium.googlesource.com/chromium/src/testing@41bfee6b2b69f0395a79e769a91339a6ee59bce7',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@034b8808cac43c7da49a850519af7d9278b01130',
+    'https://chromium.googlesource.com/chromium/src/third_party@6d8d1222c1141fe918b00dd8d0a1b84cc8734c46',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -164,11 +164,11 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@37f6e68a107df43b7d7e044fd36a13cbae3413f2',
   'src/third_party/libc++/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@175bf00303d0747baa158072cf7a2755ab1fbe88',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@ec4ac17a44a46b162c28d38f313f157f76236a6c',
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@83dfa1f5bfce32d5f75695542468e37ead8163b8',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@ca233e8056f91e3f1b2cb3d17efa88b3ae6fb15d',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@583c5052b02acab48c4dc65d19f2a314cc9099f9',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@d1e95b102f113ded38974cf06a65fe0457b6004b',
 
@@ -286,11 +286,11 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@be21ef7012f0812bb1c0c8fc226979fa6c301e8d',
+    'https://boringssl.googlesource.com/boringssl.git@cf6dc5d38385e4ff6faf9bf0883a67c2f511076b',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@02dd5c3ffbfed2bcbc93b553ed0e90a1ac951cb4',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@415e0f1c10d3de8ba78aff15ca6dfe71f0b04d9e',
+    'https://chromium.googlesource.com/catapult.git@9b526439504cb5f2465696b807faa8c5459bdd63',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -461,7 +461,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@7ad357ae027daecd407f50ea1705a05c6cdebb59',
+    'https://chromium.googlesource.com/chromium/src/tools@0df00a4d2604052c0b20761f3fa29bbe37a02f8b',
 
   'src/third_party/espresso': {
       'packages': [
