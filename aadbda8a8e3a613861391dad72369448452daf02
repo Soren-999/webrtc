@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d771e2c4_d00d72db",
+        "filename": "test/DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2024-12-22T16:56:15Z",
+      "side": 1,
+      "message": "Something is wrong with checkdeps and this should not be needed.\n\nFeel free to use `No-Presubmit: True` to sidestep this while we figure it out.",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 37
+      },
+      "revId": "aadbda8a8e3a613861391dad72369448452daf02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
