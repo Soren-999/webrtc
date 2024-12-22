@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc15b4a1_1da37582",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-22T12:41:28Z",
+      "side": 1,
+      "message": "We generally don\u0027t do this:\n\nRTC_DCHECK(foo);\nfoo-\u003eBar();\n\nWhat I was thinking about is to also catch the case where senders and receivers are empty. I think that\u0027s where having a DCHECK would add value.",
+      "parentUuid": "d491611c_7432bcb4",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a80210d5_2df43e2d",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 4
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Same comment here - destroying the channel happens on the worker thread, what we want to remind the code reader of here is that we have to move() it out of the variable before destroying it. (I could argue this one both ways, though. I could also argue that the function should do the move() internally - that is perhaps a better option.)",
       "parentUuid": "a80210d5_2df43e2d",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8e78aa_3ce13217",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-22T12:41:28Z",
+      "side": 1,
+      "message": "Since `channel_` isn\u0027t touched at all inside the BlockingCall, I think we can simply just remove the DCHECK. The `std::move()` operation for `channel_` is now on the line just above, so that should be clear to the reader.",
+      "parentUuid": "f503ede0_8929167e",
       "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

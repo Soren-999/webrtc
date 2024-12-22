@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c8a729_f3f5efbd",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-22T12:41:28Z",
+      "side": 1,
+      "message": "We can move this into the lambda now that it\u0027s no longer a parameter to the function.\n\n```\ncontext()-\u003eworker_thread()-\u003eBlockingCall([this,\n    channel_to_delete \u003d std::move(channel_)]() {\n```",
+      "revId": "7b6f5550ebc626cb7f55762ba4fadae859441979",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404a6c27_997b5079",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2024-12-22T12:41:28Z",
+      "side": 1,
+      "message": "once `channel_to_delete` belongs to the lambda, it will go out of scope when the call completes and this explicit call isn\u0027t needed.",
+      "range": {
+        "startLine": 402,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 21
+      },
+      "revId": "7b6f5550ebc626cb7f55762ba4fadae859441979",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
