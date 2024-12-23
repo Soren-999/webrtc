@@ -2083,6 +2083,10 @@ void PeerConnection::ReportFirstConnectUsageMetrics() {
   }
   RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.RtcpMuxPolicy",
                             rtcp_mux_policy, kRtcpMuxPolicyUsageMax);
+  RTC_HISTOGRAM_ENUMERATION(
+      "WebRTC.PeerConnection.SdpMunging." + local_description()->type() +
+          ".ConnectionEstablished",
+      sdp_handler_->sdp_munging_type(), SdpMungingType::kMaxValue);
 }
 
 void PeerConnection::OnIceGatheringChange(
