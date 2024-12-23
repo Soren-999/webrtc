@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbe8b5d_8f4d8025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-23T19:17:16Z",
+      "side": 1,
+      "message": "Weird, now the deps entry can be removed?! This might be \"checkdeps just checks the list of files in the change\" which is empty here.",
+      "revId": "3dd6029bb03b7f96da2db9feacc255bbe6d0d829",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
