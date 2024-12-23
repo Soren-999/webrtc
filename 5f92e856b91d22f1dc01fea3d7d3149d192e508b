@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0536b18a_3f957e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-23T22:23:48Z",
+      "side": 1,
+      "message": "What one does for fun on the evening of December 23....",
+      "revId": "5f92e856b91d22f1dc01fea3d7d3149d192e508b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

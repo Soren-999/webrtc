@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49443e86_87d8d8f9",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-23T22:23:48Z",
+      "side": 1,
+      "message": "hm. this also moves one access to channel_ away from the signaling thread. Wonder if we can make the rest of accesses go away too? Later CL.",
+      "parentUuid": "22c8a729_f3f5efbd",
+      "revId": "7b6f5550ebc626cb7f55762ba4fadae859441979",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "404a6c27_997b5079",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-22T12:41:28Z",
       "side": 1,
       "message": "once `channel_to_delete` belongs to the lambda, it will go out of scope when the call completes and this explicit call isn\u0027t needed.",
+      "range": {
+        "startLine": 402,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 21
+      },
+      "revId": "7b6f5550ebc626cb7f55762ba4fadae859441979",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919aa8d7_6eda1646",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-23T22:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "404a6c27_997b5079",
       "range": {
         "startLine": 402,
         "startChar": 4,

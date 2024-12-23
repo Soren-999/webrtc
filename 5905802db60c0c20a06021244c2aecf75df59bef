@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28d9d2c7_6d0e021f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-23T22:23:48Z",
+      "side": 1,
+      "message": "There\u0027s a thread on chromium-discuss about this pattern just recently - there was no clear consensus on when to do it and when not to do it; I think the upshot was that it\u0027s a nice way to document invariants, and gets better error messages, but isn\u0027t required.\n\n(From the discussion, null pointer dereference is UB in the standard, so compilers are free to assume it won\u0027t happen, which can lead to \"interesting\" error cases, but it\u0027s a crash in Google\u0027s toolchains).\n\nLet it crash for the race case ... we dcheck at start.",
+      "parentUuid": "bc15b4a1_1da37582",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a80210d5_2df43e2d",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 4
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "Since `channel_` isn\u0027t touched at all inside the BlockingCall, I think we can simply just remove the DCHECK. The `std::move()` operation for `channel_` is now on the line just above, so that should be clear to the reader.",
       "parentUuid": "f503ede0_8929167e",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0733c6ca_c388214a",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2024-12-23T22:23:48Z",
+      "side": 1,
+      "message": "we\u0027re depending on the blocking call for correctness here, since that\u0027s the one that guarantees that nobody else comes in and puts in a new channel_. Turns out that channel_ is cleared when a media section is rejected and instantiated when a media section is accepted - so it\u0027s not const over the lifetime of a transceiver, as I had first hoped.\n\nBut still, moving the move down makes sense. Moved. (And commented carefully!)",
+      "parentUuid": "6e8e78aa_3ce13217",
       "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
