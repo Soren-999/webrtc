@@ -23,6 +23,7 @@
 #include "api/peer_connection_interface.h"
 #include "api/rtp_transceiver_interface.h"
 #include "api/scoped_refptr.h"
+#include "api/uma_metrics.h"
 #include "api/video_codecs/video_decoder_factory_template.h"
 #include "api/video_codecs/video_decoder_factory_template_dav1d_adapter.h"
 #include "api/video_codecs/video_decoder_factory_template_libvpx_vp8_adapter.h"
@@ -37,6 +38,8 @@
 #include "pc/peer_connection_wrapper.h"
 #include "pc/session_description.h"
 #include "pc/test/fake_audio_capture_module.h"
+#include "pc/test/fake_rtc_certificate_generator.h"
+#include "pc/test/integration_test_helpers.h"
 #include "pc/test/mock_peer_connection_observers.h"
 #include "rtc_base/rtc_certificate_generator.h"
 #include "rtc_base/thread.h"
@@ -54,6 +57,8 @@
 namespace webrtc {
 
 using RTCConfiguration = PeerConnectionInterface::RTCConfiguration;
+using ::testing::ElementsAre;
+using ::testing::Pair;
 
 namespace {
 
@@ -185,6 +190,7 @@ TEST_F(SdpOfferAnswerTest, BundleRejectsCodecCollisionsAudioVideo) {
   pc->SetRemoteDescription(std::move(desc), &error);
   // There is no error yet but the metrics counter will increase.
   EXPECT_TRUE(error.ok());
+
   EXPECT_METRIC_EQ(
       1, metrics::NumEvents("WebRTC.PeerConnection.ValidBundledPayloadTypes",
                             false));
@@ -1505,6 +1511,148 @@ TEST_F(SdpOfferAnswerTest, ReducedSizeNotNegotiated) {
   EXPECT_FALSE(audio_send_param.rtcp.reduced_size);
   auto video_send_param = senders[1]->GetParameters();
   EXPECT_FALSE(video_send_param.rtcp.reduced_size);
+}
+
+class SdpOfferAnswerMungingTest : public SdpOfferAnswerTest {
+ public:
+  SdpOfferAnswerMungingTest() : SdpOfferAnswerTest() { metrics::Reset(); }
+};
+
+TEST_F(SdpOfferAnswerMungingTest, ReportUMAMetricsWithNoMunging) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+
+  // Negotiate, gather candidates, then exchange ICE candidates.
+  ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kNoModification, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.answer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kNoModification, 1)));
+
+  EXPECT_TRUE_WAIT(caller->IsIceGatheringDone(), kDefaultTimeout);
+  EXPECT_TRUE_WAIT(callee->IsIceGatheringDone(), kDefaultTimeout);
+  for (const auto& candidate : caller->observer()->GetAllCandidates()) {
+    callee->pc()->AddIceCandidate(candidate);
+  }
+  for (const auto& candidate : callee->observer()->GetAllCandidates()) {
+    caller->pc()->AddIceCandidate(candidate);
+  }
+  EXPECT_EQ_WAIT(PeerConnectionInterface::PeerConnectionState::kConnected,
+                 caller->pc()->peer_connection_state(), kDefaultTimeout);
+  EXPECT_EQ_WAIT(PeerConnectionInterface::PeerConnectionState::kConnected,
+                 callee->pc()->peer_connection_state(), kDefaultTimeout);
+
+  caller->pc()->Close();
+  callee->pc()->Close();
+
+  EXPECT_THAT(
+      metrics::Samples(
+          "WebRTC.PeerConnection.SdpMunging.offer.ConnectionEstablished"),
+      ElementsAre(Pair(SdpMungingType::kNoModification, 1)));
+  EXPECT_THAT(
+      metrics::Samples(
+          "WebRTC.PeerConnection.SdpMunging.answer.ConnectionEstablished"),
+      ElementsAre(Pair(SdpMungingType::kNoModification, 1)));
+
+  EXPECT_THAT(metrics::Samples(
+                  "WebRTC.PeerConnection.SdpMunging.offer.ConnectionClosed"),
+              ElementsAre(Pair(SdpMungingType::kNoModification, 1)));
+  EXPECT_THAT(metrics::Samples(
+                  "WebRTC.PeerConnection.SdpMunging.answer.ConnectionClosed"),
+              ElementsAre(Pair(SdpMungingType::kNoModification, 1)));
+}
+
+TEST_F(SdpOfferAnswerMungingTest,
+       InitialSetLocalDescriptionWithoutCreateOffer) {
+  RTCConfiguration config;
+  config.certificates.push_back(
+      FakeRTCCertificateGenerator::GenerateCertificate());
+  auto pc = CreatePeerConnection(config);
+  std::string sdp =
+      "v=0\r\n"
+      "o=- 0 3 IN IP4 127.0.0.1\r\n"
+      "s=-\r\n"
+      "t=0 0\r\n"
+      "a=fingerprint:sha-1 "
+      "D9:AB:00:AA:12:7B:62:54:CF:AD:3B:55:F7:60:BC:F3:40:A7:0B:5B\r\n"
+      "a=setup:actpass\r\n"
+      "a=ice-ufrag:ETEn\r\n"
+      "a=ice-pwd:OtSK0WpNtpUjkY4+86js7Z/l\r\n";
+  auto offer = CreateSessionDescription(SdpType::kOffer, sdp);
+  RTCError error;
+  // TODO: crbug.com/40567530 - this should reject with INVALID_PARAMETER.
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kWithoutCreateOffer, 1)));
+}
+
+TEST_F(SdpOfferAnswerMungingTest,
+       InitialSetLocalDescriptionWithoutCreateAnswer) {
+  auto pc = CreatePeerConnection();
+  std::string sdp =
+      "v=0\r\n"
+      "o=- 0 3 IN IP4 127.0.0.1\r\n"
+      "s=-\r\n"
+      "t=0 0\r\n"
+      "a=fingerprint:sha-1 "
+      "D9:AB:00:AA:12:7B:62:54:CF:AD:3B:55:F7:60:BC:F3:40:A7:0B:5B\r\n"
+      "a=setup:actpass\r\n"
+      "a=ice-ufrag:ETEn\r\n"
+      "a=ice-pwd:OtSK0WpNtpUjkY4+86js7Z/l\r\n"
+      "m=audio 9 UDP/TLS/RTP/SAVPF 111\r\n"
+      "c=IN IP4 0.0.0.0\r\n"
+      "a=rtcp-mux\r\n"
+      "a=sendrecv\r\n"
+      "a=mid:0\r\n"
+      "a=rtpmap:111 opus/48000/2\r\n";
+  auto offer = CreateSessionDescription(SdpType::kOffer, sdp);
+  EXPECT_TRUE(pc->SetRemoteDescription(std::move(offer)));
+
+  RTCError error;
+  auto answer = CreateSessionDescription(SdpType::kAnswer, sdp);
+  answer->description()->transport_infos()[0].description.connection_role =
+      cricket::CONNECTIONROLE_ACTIVE;
+  // TODO: crbug.com/40567530 - this should reject with INVALID_PARAMETER.
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(answer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.answer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kWithoutCreateAnswer, 1)));
+}
+
+TEST_F(SdpOfferAnswerMungingTest, SdpMungingIceUfrag) {
+  auto pc = CreatePeerConnection();
+  pc->AddAudioTrack("audio_track", {});
+
+  auto offer = pc->CreateOffer();
+  auto& transport_infos = offer->description()->transport_infos();
+  ASSERT_EQ(transport_infos.size(), 1u);
+  transport_infos[0].description.ice_ufrag =
+      "amungediceufragthisshouldberejected";
+  RTCError error;
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
+}
+
+TEST_F(SdpOfferAnswerMungingTest, SdpMungingIcePwd) {
+  auto pc = CreatePeerConnection();
+  pc->AddAudioTrack("audio_track", {});
+
+  auto offer = pc->CreateOffer();
+  auto& transport_infos = offer->description()->transport_infos();
+  ASSERT_EQ(transport_infos.size(), 1u);
+  transport_infos[0].description.ice_pwd = "amungedicepwdthisshouldberejected";
+  RTCError error;
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kIcePwd, 1)));
 }
 
 }  // namespace webrtc
