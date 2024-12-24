@@ -1286,6 +1286,31 @@ class CreateSessionDescriptionObserverOperationWrapper
   std::function<void()> operation_complete_callback_;
 };
 
+// Wraps a session description observer so a Clone of the last created
+// offer/answer can be stored.
+class CreateDescriptionObserverWrapperWithCreationCallback
+    : public CreateSessionDescriptionObserver {
+ public:
+  CreateDescriptionObserverWrapperWithCreationCallback(
+      std::function<void(const SessionDescriptionInterface* desc)> callback,
+      rtc::scoped_refptr<CreateSessionDescriptionObserver> observer)
+      : callback_(callback), observer_(observer) {
+    RTC_DCHECK(observer_);
+  }
+  void OnSuccess(SessionDescriptionInterface* desc) override {
+    callback_(desc);
+    observer_->OnSuccess(desc);
+  }
+  void OnFailure(RTCError error) override {
+    callback_(nullptr);
+    observer_->OnFailure(std::move(error));
+  }
+
+ private:
+  std::function<void(const SessionDescriptionInterface* desc)> callback_;
+  rtc::scoped_refptr<CreateSessionDescriptionObserver> observer_;
+};
+
 // Wrapper for SetSessionDescriptionObserver that invokes the success or failure
 // callback in a posted message handled by the peer connection. This introduces
 // a delay that prevents recursive API calls by the observer, but this also
@@ -2401,8 +2426,15 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
     return;
   }
 
-  // Grab the description type before moving ownership to ApplyLocalDescription,
-  // which may destroy it before returning.
+  // Determine if SDP munging was done. This is not yet acted upon.
+  bool had_local_description = !!local_description();
+  SdpMungingType sdp_munging_type =
+      DetermineSdpMungingType(desc.get(), desc->GetType() == SdpType::kOffer
+                                              ? last_created_offer_.get()
+                                              : last_created_answer_.get());
+
+  // Grab the description type before moving ownership to
+  // ApplyLocalDescription, which may destroy it before returning.
   const SdpType type = desc->GetType();
 
   error = ApplyLocalDescription(std::move(desc), bundle_groups_by_mid);
@@ -2429,6 +2461,18 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
     // MaybeStartGathering...
     context_->network_thread()->BlockingCall(
         [this] { port_allocator()->DiscardCandidatePool(); });
+  }
+
+  // Clear last created offer/answer and update SDP munging type.
+  last_created_offer_.reset(nullptr);
+  last_created_answer_.reset(nullptr);
+  last_sdp_munging_type_ = sdp_munging_type;
+  // Report SDP munging of the initial call to setLocalDescription separately.
+  if (!had_local_description) {
+    RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.SdpMunging." +
+                                  local_description()->type() + ".Initial",
+                              last_sdp_munging_type_,
+                              SdpMungingType::kMaxValue);
   }
 
   observer->OnSetLocalDescriptionComplete(RTCError::OK());
@@ -2508,7 +2552,18 @@ void SdpOfferAnswerHandler::DoCreateOffer(
 
   cricket::MediaSessionOptions session_options;
   GetOptionsForOffer(options, &session_options);
-  webrtc_session_desc_factory_->CreateOffer(observer.get(), options,
+  auto observer_wrapper = rtc::make_ref_counted<
+      CreateDescriptionObserverWrapperWithCreationCallback>(
+      [this](const SessionDescriptionInterface* desc) {
+        RTC_DCHECK_RUN_ON(signaling_thread());
+        if (desc) {
+          last_created_offer_ = desc->Clone();
+        } else {
+          last_created_offer_.reset(nullptr);
+        }
+      },
+      std::move(observer));
+  webrtc_session_desc_factory_->CreateOffer(observer_wrapper.get(), options,
                                             session_options);
 }
 
@@ -2594,7 +2649,19 @@ void SdpOfferAnswerHandler::DoCreateAnswer(
 
   cricket::MediaSessionOptions session_options;
   GetOptionsForAnswer(options, &session_options);
-  webrtc_session_desc_factory_->CreateAnswer(observer.get(), session_options);
+  auto observer_wrapper = rtc::make_ref_counted<
+      CreateDescriptionObserverWrapperWithCreationCallback>(
+      [this](const SessionDescriptionInterface* desc) {
+        RTC_DCHECK_RUN_ON(signaling_thread());
+        if (desc) {
+          last_created_answer_ = desc->Clone();
+        } else {
+          last_created_answer_.reset(nullptr);
+        }
+      },
+      std::move(observer));
+  webrtc_session_desc_factory_->CreateAnswer(observer_wrapper.get(),
+                                             session_options);
 }
 
 void SdpOfferAnswerHandler::DoSetRemoteDescription(
@@ -3723,6 +3790,68 @@ RTCError SdpOfferAnswerHandler::ValidateSessionDescription(
   }
 
   return RTCError::OK();
+}
+
+// Determine if the SDP was modified between createOffer and
+// setLocalDescription.
+SdpMungingType SdpOfferAnswerHandler::DetermineSdpMungingType(
+    const SessionDescriptionInterface* sdesc,
+    const SessionDescriptionInterface* last_created_desc) {
+  // An assumption is that a check for session error is done at a higher level.
+  RTC_DCHECK_EQ(SessionError::kNone, session_error());
+
+  if (!sdesc || !sdesc->description()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: Failed to parse session description.";
+    return SdpMungingType::kUnknownModification;
+  }
+
+  if (!last_created_desc || !last_created_desc->description()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: SetLocalDescription called without "
+                           "CreateOffer or CreateAnswer.";
+    if (sdesc->GetType() == SdpType::kOffer) {
+      return SdpMungingType::kWithoutCreateOffer;
+    } else {  // answer or pranswer.
+      return SdpMungingType::kWithoutCreateAnswer;
+    }
+  }
+
+  // TODO: crbug.com/40567530 - we currently allow answer->pranswer
+  // so can not check sdesc->GetType() == last_created_desc->GetType().
+
+  // This would be great but does not work even for implicit SLD.
+  if (sdesc->description() == last_created_desc->description()) {
+    return SdpMungingType::kNoModification;
+  }
+
+  // Validate transport descriptions.
+  const auto& last_created_transport_infos =
+      last_created_desc->description()->transport_infos();
+  const auto& transport_infos_to_set = sdesc->description()->transport_infos();
+  if (last_created_transport_infos.size() != transport_infos_to_set.size()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: Number of transport-infos does not "
+                           "match last created description.";
+    return SdpMungingType::kNumberOfTransports;
+  }
+  for (size_t i = 0; i < last_created_transport_infos.size(); i++) {
+    if (last_created_transport_infos[i].description.ice_ufrag !=
+        transport_infos_to_set[i].description.ice_ufrag) {
+      return SdpMungingType::kIceUfrag;
+    }
+    if (last_created_transport_infos[i].description.ice_pwd !=
+        transport_infos_to_set[i].description.ice_pwd) {
+      return SdpMungingType::kIcePwd;
+    }
+  }
+
+  // TODO: crbug.com/40567530 - string equality is a rather heavy operation.
+  std::string serialized_description;
+  std::string serialized_last_description;
+  if (sdesc->ToString(&serialized_description) &&
+      last_created_desc->ToString(&serialized_last_description) &&
+      serialized_description == serialized_last_description) {
+    return SdpMungingType::kNoModification;
+  }
+  return SdpMungingType::kUnknownModification;
 }
 
 RTCError SdpOfferAnswerHandler::UpdateTransceiversAndDataChannels(
