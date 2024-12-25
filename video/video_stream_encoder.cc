@@ -1487,6 +1487,16 @@ void VideoStreamEncoder::RequestEncoderSwitch() {
     preferred_fallback_encoder = encoder_selector_->OnEncoderBroken();
   }
 
+  // TODO:
+#ifdef RTC_ENABLE_H265
+  if (encoder_config_.codec_type == kVideoCodecH265 &&
+      !encoder_config_.spatial_layers.empty() &&
+      (encoder_config_.spatial_layers[0].numberOfTemporalLayers > 1)) {
+    preferred_fallback_encoder =
+        SdpVideoFormat(CodecTypeToPayloadString(kVideoCodecH265));
+  }
+#endif
+
   if (!preferred_fallback_encoder) {
     preferred_fallback_encoder =
         SdpVideoFormat(CodecTypeToPayloadString(kVideoCodecVP8));
