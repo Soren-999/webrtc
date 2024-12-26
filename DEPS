@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '88d92f2da52f9ab7772007e28b7ee9c7253a69ae',
+  'chromium_revision': 'f1411c0588412a9ff928c977a9b9b1c169ab9a26',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,9 +64,9 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@2a7ec02e7668534ce0595438325253d0a636e831',
+    'https://chromium.googlesource.com/chromium/src/base@afd3aed3819cf0884fc33bf0d036356058fce559',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@4b251b3ee7988da24996d42dc9afb5275cb566c6',
+    'https://chromium.googlesource.com/chromium/src/build@ac92db58c86373f703e4caa739bd6a4832380f53',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@2823e220cbd03e103d40b388974758ce46614ae2',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@aafb3078972c5473418551a9b40d91a9e41bac69',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@c9c7782c5a5abb62271b1c70a5a944ea244444a3',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@5ece96878161851a1fc097a99225ea3505ec1b6d',
+    'https://chromium.googlesource.com/chromium/src/testing@5fddb36d515ddb1e096e945aa9bc7414f88c80a0',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@70f3a11b75913ec41f9555e5abe4e4e413af29bf',
+    'https://chromium.googlesource.com/chromium/src/third_party@370854f8432fed3b0229ab758055a09762d3d837',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -461,7 +461,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@96c64cee4cfb3e13dacdb5be7e94bb19ea5ab3b2',
+    'https://chromium.googlesource.com/chromium/src/tools@22bc25e000f434aab51d323bf1376fc6de808508',
 
   'src/third_party/espresso': {
       'packages': [
