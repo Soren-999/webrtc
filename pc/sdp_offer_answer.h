@@ -181,6 +181,8 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
     return false;
   }
 
+  SdpMungingType sdp_munging_type() const { return last_sdp_munging_type_; }
+
  private:
   class RemoteDescriptionOperation;
   class ImplicitCreateSessionDescriptionObserver;
@@ -321,6 +323,12 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
       cricket::ContentSource source,
       const std::map<std::string, const cricket::ContentGroup*>&
           bundle_groups_by_mid) RTC_RUN_ON(signaling_thread());
+
+  // Helper method which determines if and how the SDP was modified.
+  SdpMungingType DetermineSdpMungingType(
+      const SessionDescriptionInterface* sdesc,
+      const SessionDescriptionInterface* last_created_desc)
+      RTC_RUN_ON(signaling_thread());
 
   // Updates the local RtpTransceivers according to the JSEP rules. Called as
   // part of setting the local/remote description.
@@ -603,6 +611,11 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
       RTC_GUARDED_BY(signaling_thread());
   std::unique_ptr<SessionDescriptionInterface> pending_remote_description_
       RTC_GUARDED_BY(signaling_thread());
+  std::unique_ptr<SessionDescriptionInterface> last_created_offer_
+      RTC_GUARDED_BY(signaling_thread());
+  std::unique_ptr<SessionDescriptionInterface> last_created_answer_
+      RTC_GUARDED_BY(signaling_thread());
+  SdpMungingType last_sdp_munging_type_ = SdpMungingType::kNoModification;
 
   PeerConnectionInterface::SignalingState signaling_state_
       RTC_GUARDED_BY(signaling_thread()) = PeerConnectionInterface::kStable;

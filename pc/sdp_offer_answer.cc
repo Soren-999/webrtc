@@ -52,6 +52,7 @@
 #include "api/video/video_codec_constants.h"
 #include "call/payload_type.h"
 #include "media/base/codec.h"
+#include "media/base/media_constants.h"
 #include "media/base/media_engine.h"
 #include "media/base/rid_description.h"
 #include "media/base/stream_params.h"
@@ -1286,6 +1287,31 @@ class CreateSessionDescriptionObserverOperationWrapper
   std::function<void()> operation_complete_callback_;
 };
 
+// Wraps a session description observer so a Clone of the last created
+// offer/answer can be stored.
+class CreateDescriptionObserverWrapperWithCreationCallback
+    : public CreateSessionDescriptionObserver {
+ public:
+  CreateDescriptionObserverWrapperWithCreationCallback(
+      std::function<void(const SessionDescriptionInterface* desc)> callback,
+      rtc::scoped_refptr<CreateSessionDescriptionObserver> observer)
+      : callback_(callback), observer_(observer) {
+    RTC_DCHECK(observer_);
+  }
+  void OnSuccess(SessionDescriptionInterface* desc) override {
+    callback_(desc);
+    observer_->OnSuccess(desc);
+  }
+  void OnFailure(RTCError error) override {
+    callback_(nullptr);
+    observer_->OnFailure(std::move(error));
+  }
+
+ private:
+  std::function<void(const SessionDescriptionInterface* desc)> callback_;
+  rtc::scoped_refptr<CreateSessionDescriptionObserver> observer_;
+};
+
 // Wrapper for SetSessionDescriptionObserver that invokes the success or failure
 // callback in a posted message handled by the peer connection. This introduces
 // a delay that prevents recursive API calls by the observer, but this also
@@ -2401,8 +2427,15 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
     return;
   }
 
-  // Grab the description type before moving ownership to ApplyLocalDescription,
-  // which may destroy it before returning.
+  // Determine if SDP munging was done. This is not yet acted upon.
+  bool had_local_description = !!local_description();
+  SdpMungingType sdp_munging_type =
+      DetermineSdpMungingType(desc.get(), desc->GetType() == SdpType::kOffer
+                                              ? last_created_offer_.get()
+                                              : last_created_answer_.get());
+
+  // Grab the description type before moving ownership to
+  // ApplyLocalDescription, which may destroy it before returning.
   const SdpType type = desc->GetType();
 
   error = ApplyLocalDescription(std::move(desc), bundle_groups_by_mid);
@@ -2429,6 +2462,18 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
     // MaybeStartGathering...
     context_->network_thread()->BlockingCall(
         [this] { port_allocator()->DiscardCandidatePool(); });
+  }
+
+  // Clear last created offer/answer and update SDP munging type.
+  last_created_offer_.reset(nullptr);
+  last_created_answer_.reset(nullptr);
+  last_sdp_munging_type_ = sdp_munging_type;
+  // Report SDP munging of the initial call to setLocalDescription separately.
+  if (!had_local_description) {
+    RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.SdpMunging." +
+                                  local_description()->type() + ".Initial",
+                              last_sdp_munging_type_,
+                              SdpMungingType::kMaxValue);
   }
 
   observer->OnSetLocalDescriptionComplete(RTCError::OK());
@@ -2508,7 +2553,18 @@ void SdpOfferAnswerHandler::DoCreateOffer(
 
   cricket::MediaSessionOptions session_options;
   GetOptionsForOffer(options, &session_options);
-  webrtc_session_desc_factory_->CreateOffer(observer.get(), options,
+  auto observer_wrapper = rtc::make_ref_counted<
+      CreateDescriptionObserverWrapperWithCreationCallback>(
+      [this](const SessionDescriptionInterface* desc) {
+        RTC_DCHECK_RUN_ON(signaling_thread());
+        if (desc) {
+          last_created_offer_ = desc->Clone();
+        } else {
+          last_created_offer_.reset(nullptr);
+        }
+      },
+      std::move(observer));
+  webrtc_session_desc_factory_->CreateOffer(observer_wrapper.get(), options,
                                             session_options);
 }
 
@@ -2594,7 +2650,19 @@ void SdpOfferAnswerHandler::DoCreateAnswer(
 
   cricket::MediaSessionOptions session_options;
   GetOptionsForAnswer(options, &session_options);
-  webrtc_session_desc_factory_->CreateAnswer(observer.get(), session_options);
+  auto observer_wrapper = rtc::make_ref_counted<
+      CreateDescriptionObserverWrapperWithCreationCallback>(
+      [this](const SessionDescriptionInterface* desc) {
+        RTC_DCHECK_RUN_ON(signaling_thread());
+        if (desc) {
+          last_created_answer_ = desc->Clone();
+        } else {
+          last_created_answer_.reset(nullptr);
+        }
+      },
+      std::move(observer));
+  webrtc_session_desc_factory_->CreateAnswer(observer_wrapper.get(),
+                                             session_options);
 }
 
 void SdpOfferAnswerHandler::DoSetRemoteDescription(
@@ -3723,6 +3791,167 @@ RTCError SdpOfferAnswerHandler::ValidateSessionDescription(
   }
 
   return RTCError::OK();
+}
+
+// Determine if the SDP was modified between createOffer and
+// setLocalDescription.
+SdpMungingType SdpOfferAnswerHandler::DetermineSdpMungingType(
+    const SessionDescriptionInterface* sdesc,
+    const SessionDescriptionInterface* last_created_desc) {
+  // An assumption is that a check for session error is done at a higher level.
+  RTC_DCHECK_EQ(SessionError::kNone, session_error());
+
+  if (!sdesc || !sdesc->description()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: Failed to parse session description.";
+    return SdpMungingType::kUnknownModification;
+  }
+
+  if (!last_created_desc || !last_created_desc->description()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: SetLocalDescription called without "
+                           "CreateOffer or CreateAnswer.";
+    if (sdesc->GetType() == SdpType::kOffer) {
+      return SdpMungingType::kWithoutCreateOffer;
+    } else {  // answer or pranswer.
+      return SdpMungingType::kWithoutCreateAnswer;
+    }
+  }
+
+  // TODO: crbug.com/40567530 - we currently allow answer->pranswer
+  // so can not check sdesc->GetType() == last_created_desc->GetType().
+
+  // This would be great but does not work even for implicit SLD.
+  if (sdesc->description() == last_created_desc->description()) {
+    return SdpMungingType::kNoModification;
+  }
+
+  // Validate contents.
+  const auto& last_created_contents =
+      last_created_desc->description()->contents();
+  const auto& contents_to_set = sdesc->description()->contents();
+  if (last_created_contents.size() != contents_to_set.size()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: Number of m= sections does not match "
+                           "last created description.";
+    return SdpMungingType::kNumberOfContents;
+  }
+  for (size_t i = 0; i < last_created_contents.size(); i++) {
+    // TODO: crbug.com/40567530 - more checks are needed here.
+    if (last_created_contents[i].name != contents_to_set[i].name) {
+      RTC_LOG(LS_WARNING) << "SDP munging: mid does not match "
+                             "last created description.";
+      return SdpMungingType::kMid;
+    }
+
+    auto* last_created_media_description =
+        last_created_contents[i].media_description();
+    auto* media_description_to_set = contents_to_set[i].media_description();
+    if (!(last_created_media_description && media_description_to_set)) {
+      continue;
+    }
+    if (last_created_media_description->as_video() != nullptr) {
+      bool created_sps_pps_idr_in_keyframe =
+          absl::c_find_if(last_created_media_description->codecs(),
+                          [](const cricket::Codec codec) {
+                            std::string value;
+                            return codec.name == cricket::kH264CodecName &&
+                                   codec.GetParam(
+                                       cricket::kH264FmtpSpsPpsIdrInKeyframe,
+                                       &value) &&
+                                   value == cricket::kParamValueTrue;
+                          }) != last_created_media_description->codecs().end();
+      bool set_sps_pps_idr_in_keyframe =
+          absl::c_find_if(media_description_to_set->codecs(),
+                          [](const cricket::Codec codec) {
+                            std::string value;
+                            return codec.name == cricket::kH264CodecName &&
+                                   codec.GetParam(
+                                       cricket::kH264FmtpSpsPpsIdrInKeyframe,
+                                       &value) &&
+                                   value == cricket::kParamValueTrue;
+                          }) != media_description_to_set->codecs().end();
+      if (!created_sps_pps_idr_in_keyframe && set_sps_pps_idr_in_keyframe) {
+        RTC_LOG(LS_WARNING) << "SDP munging: sps-pps-idr-in-keyframe enabled.";
+        return SdpMungingType::kVideoCodecsFmtpH264SpsPpsIdrInKeyframe;
+      }
+
+      if (last_created_media_description->streams().size() == 1 &&
+          media_description_to_set->streams().size() == 1) {
+        bool created_sim =
+            absl::c_find_if(
+                last_created_media_description->streams()[0].ssrc_groups,
+                [](const cricket::SsrcGroup group) {
+                  return group.semantics == cricket::kSimSsrcGroupSemantics;
+                }) !=
+            last_created_media_description->streams()[0].ssrc_groups.end();
+        bool set_sim =
+            absl::c_find_if(
+                media_description_to_set->streams()[0].ssrc_groups,
+                [](const cricket::SsrcGroup group) {
+                  return group.semantics == cricket::kSimSsrcGroupSemantics;
+                }) != media_description_to_set->streams()[0].ssrc_groups.end();
+        if (!created_sim && set_sim) {
+          RTC_LOG(LS_WARNING) << "SDP munging: legacy simulcast group created.";
+          return SdpMungingType::kVideoCodecsLegacySimulcast;
+        }
+      }
+    } else if (last_created_media_description->as_audio() != nullptr) {
+      bool created_opus_stereo =
+          absl::c_find_if(last_created_media_description->codecs(),
+                          [](const cricket::Codec codec) {
+                            std::string value;
+                            return codec.name == cricket::kOpusCodecName &&
+                                   codec.GetParam(cricket::kCodecParamStereo,
+                                                  &value) &&
+                                   value == cricket::kParamValueTrue;
+                          }) != last_created_media_description->codecs().end();
+      bool set_opus_stereo =
+          absl::c_find_if(media_description_to_set->codecs(),
+                          [](const cricket::Codec codec) {
+                            std::string value;
+                            return codec.name == cricket::kOpusCodecName &&
+                                   codec.GetParam(cricket::kCodecParamStereo,
+                                                  &value) &&
+                                   value == cricket::kParamValueTrue;
+                          }) != media_description_to_set->codecs().end();
+      if (!created_opus_stereo && set_opus_stereo) {
+        RTC_LOG(LS_WARNING) << "SDP munging: Opus stereo enabled.";
+        return SdpMungingType::kAudioCodecsFmtpOpusStereo;
+      }
+    }
+  }
+
+  // Validate transport descriptions.
+  const auto& last_created_transport_infos =
+      last_created_desc->description()->transport_infos();
+  const auto& transport_infos_to_set = sdesc->description()->transport_infos();
+  if (last_created_transport_infos.size() != transport_infos_to_set.size()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: Number of transport-infos does not "
+                           "match last created description.";
+    return SdpMungingType::kNumberOfTransports;
+  }
+  for (size_t i = 0; i < last_created_transport_infos.size(); i++) {
+    if (last_created_transport_infos[i].description.ice_ufrag !=
+        transport_infos_to_set[i].description.ice_ufrag) {
+      RTC_LOG(LS_WARNING)
+          << "SDP munging: ice-ufrag does not match last created description";
+      return SdpMungingType::kIceUfrag;
+    }
+    if (last_created_transport_infos[i].description.ice_pwd !=
+        transport_infos_to_set[i].description.ice_pwd) {
+      RTC_LOG(LS_WARNING)
+          << "SDP munging: ice-pwd does not match last created description";
+      return SdpMungingType::kIcePwd;
+    }
+  }
+
+  // TODO: crbug.com/40567530 - string equality is a rather heavy operation.
+  std::string serialized_description;
+  std::string serialized_last_description;
+  if (sdesc->ToString(&serialized_description) &&
+      last_created_desc->ToString(&serialized_last_description) &&
+      serialized_description == serialized_last_description) {
+    return SdpMungingType::kNoModification;
+  }
+  return SdpMungingType::kUnknownModification;
 }
 
 RTCError SdpOfferAnswerHandler::UpdateTransceiversAndDataChannels(
