@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'c0a245d91f0893210a4b20852879c598b0ecacd1',
+  'chromium_revision': 'dba2b53e93f71fa2df02d72a42a42371a63c695b',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,7 +64,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@48c2dc1b570e703c14fa16bee626113f07e84937',
+    'https://chromium.googlesource.com/chromium/src/base@2a7ec02e7668534ce0595438325253d0a636e831',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@8f6742f2336cb295c150bbf8449af32ddddbf1e9',
   'src/buildtools':
@@ -75,11 +75,11 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@7e8bb5a189641cbcfe614e6a7e4eca4a6530a432',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@60c17d58d3de94003c8b52fe4d55bf68d9cc82b5',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@2344736aa3b6ecedccc8c3a1161ec3d7f90d1a4b',
+    'https://chromium.googlesource.com/chromium/src/testing@5ece96878161851a1fc097a99225ea3505ec1b6d',
   'src/third_party':
     'https://chromium.googlesource.com/chromium/src/third_party@7e2bc7a6176f3134e0bc2c52d3eb1a8e5eaca617',
 
@@ -168,7 +168,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@83dfa1f5bfce32d5f75695542468e37ead8163b8',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@c11132e7e502bee24db50087293bbbcdfc2089d3',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@0eb245606e81a3b7632098f8c3ac0c99c80445d8',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@d1e95b102f113ded38974cf06a65fe0457b6004b',
 
