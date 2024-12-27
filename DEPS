@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'fa788456fe79e46cc73db46d1ba3257e590ae432',
+  'chromium_revision': '69c012ca58bfa3792419fae8f451330161d14ac8',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,11 +75,11 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@04d9cfdfdd7717bd6bfb74bc4348c926b9005679',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@e3cf48d1763634f45d39ae2a84334d16e176b816',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@d22d3112400d92f912bc3ef07bfc90061e87bb49',
+    'https://chromium.googlesource.com/chromium/src/testing@aec10a0b9051d33bd868236d6ad4cd8f5572d09b',
   'src/third_party':
     'https://chromium.googlesource.com/chromium/src/third_party@d5c13ec2229222f53eae8cfde605e8b0c11d5626',
 
@@ -402,7 +402,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    'https://android.googlesource.com/platform/external/perfetto.git@146a77bab9680922a17d665a206e51891f644eae',
+    'https://android.googlesource.com/platform/external/perfetto.git@0e8601d978eb4daf0e4b052f08e2b1028e704691',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e34549db516f8712f678fcd4bc411613b5cc5295',
   'src/third_party/libvpx/source/libvpx':
@@ -461,7 +461,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@5d8a986ccfb096630272dac66a08067e45e42661',
+    'https://chromium.googlesource.com/chromium/src/tools@a978bbdf2a5385c033f241e534429133b92ce0c5',
 
   'src/third_party/espresso': {
       'packages': [
