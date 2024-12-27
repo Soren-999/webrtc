@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4ea18b_64e28fe8",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-27T18:57:19Z",
+      "side": 1,
+      "message": "Soliciting opinions on whether I should split this to a separate file pc/sdp_mungingSOMETHING and then into different methods (audio, video, transport...) for readability",
+      "revId": "4efbdd0cb9d21cfd074b54a1aefbe162070812af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
