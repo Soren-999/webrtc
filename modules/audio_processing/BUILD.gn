@@ -81,7 +81,6 @@ rtc_library("high_pass_filter") {
     "utility:cascaded_biquad_filter",
   ]
 }
-
 rtc_source_set("aec_dump_interface") {
   visibility = [ "*" ]
   sources = [
@@ -191,6 +190,7 @@ rtc_library("audio_processing") {
     "agc:gain_control_interface",
     "agc:legacy_agc",
     "agc2:input_volume_stats_reporter",
+    "capture_channels_selector",
     "capture_levels_adjuster",
     "ns",
     "vad",
@@ -386,6 +386,8 @@ if (rtc_include_tests) {
         "agc2:test_utils",
         "agc2:vad_wrapper_unittests",
         "agc2/rnn_vad:unittests",
+        "capture_channels_selector",
+        "capture_channels_selector:capture_channels_selector_unittests",
         "capture_levels_adjuster",
         "capture_levels_adjuster:capture_levels_adjuster_unittests",
         "test/conversational_speech:unittest",
