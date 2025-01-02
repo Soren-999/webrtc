@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c3f3f1_7be4c6d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-02T07:24:19Z",
+      "side": 1,
+      "message": "Suggesting to split. sdp_offer_answer is too big already.",
+      "revId": "cb4edfa247602a43c1022a7e7ea815397d91e15c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

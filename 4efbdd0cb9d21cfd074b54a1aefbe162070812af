@@ -16,6 +16,24 @@
       "message": "Soliciting opinions on whether I should split this to a separate file pc/sdp_mungingSOMETHING and then into different methods (audio, video, transport...) for readability",
       "revId": "4efbdd0cb9d21cfd074b54a1aefbe162070812af",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a038577_c0350c80",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-02T07:24:19Z",
+      "side": 1,
+      "message": "I\u0027d put DetermineSdpMungingType and the immediate code that calls it into its own file (pc/sdp_munging_detector.{h,cc} for instance) - export a function that returns accept/reject (as RTCError) and keep related stuff like SdpMungingType:: within that file only. Once we can outlaw SDP munging, it can be replaced with a function returning \"changed? reject!\"",
+      "parentUuid": "1a4ea18b_64e28fe8",
+      "revId": "4efbdd0cb9d21cfd074b54a1aefbe162070812af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
