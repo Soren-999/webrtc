@@ -212,6 +212,10 @@ std::unique_ptr<H26xPacketBuffer::Packet> H264Packet::Build() {
   res->sequence_number = rtp_seq_num_;
   res->video_header.codec = kVideoCodecH264;
 
+  if (first_fragment_) {
+    res->video_header.is_first_packet_in_frame = true;
+  }
+
   return res;
 }
 
@@ -335,6 +339,9 @@ std::unique_ptr<H26xPacketBuffer::Packet> H265Packet::Build() {
   for (const auto& payload : nalu_payloads_) {
     res->video_payload.AppendData(payload);
   }
+  if (first_fragment_) {
+    res->video_header.is_first_packet_in_frame = true;
+  }
 
   return res;
 }
@@ -373,11 +380,13 @@ TEST(H26xPacketBufferTest, IdrOnlyKeyframeWithSprop) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/true);
   packet_buffer.SetSpropParameterSets(kExampleSpropString);
 
-  auto packets =
-      packet_buffer
-          .InsertPacket(
-              H264Packet(kH264SingleNalu).Idr({1, 2, 3}, 0).Marker().Build())
-          .packets;
+  auto packets = packet_buffer
+                     .InsertPacket(H264Packet(kH264SingleNalu)
+                                       .Idr({1, 2, 3}, 0)
+                                       .AsFirstFragment()
+                                       .Marker()
+                                       .Build())
+                     .packets;
   EXPECT_THAT(packets, SizeIs(1));
   EXPECT_THAT(PacketPayload(packets[0]),
               ElementsAreArray(FlatVector({StartCode(),
@@ -393,11 +402,13 @@ TEST(H26xPacketBufferTest, IdrOnlyKeyframeWithoutSprop) {
 
   // Cannot fix biststream by prepending SPS and PPS because no sprop string is
   // available. Request a key frame.
-  EXPECT_TRUE(
-      packet_buffer
-          .InsertPacket(
-              H264Packet(kH264SingleNalu).Idr({9, 9, 9}, 0).Marker().Build())
-          .buffer_cleared);
+  EXPECT_TRUE(packet_buffer
+                  .InsertPacket(H264Packet(kH264SingleNalu)
+                                    .Idr({9, 9, 9}, 0)
+                                    .AsFirstFragment()
+                                    .Marker()
+                                    .Build())
+                  .buffer_cleared);
 }
 
 TEST(H26xPacketBufferTest, IdrOnlyKeyframeWithSpropAndUnknownPpsId) {
@@ -406,29 +417,37 @@ TEST(H26xPacketBufferTest, IdrOnlyKeyframeWithSpropAndUnknownPpsId) {
 
   // Cannot fix biststream because sprop string doesn't contain a PPS with given
   // ID. Request a key frame.
-  EXPECT_TRUE(
-      packet_buffer
-          .InsertPacket(
-              H264Packet(kH264SingleNalu).Idr({9, 9, 9}, 1).Marker().Build())
-          .buffer_cleared);
+  EXPECT_TRUE(packet_buffer
+                  .InsertPacket(H264Packet(kH264SingleNalu)
+                                    .Idr({9, 9, 9}, 1)
+                                    .AsFirstFragment()
+                                    .Marker()
+                                    .Build())
+                  .buffer_cleared);
 }
 
 TEST(H26xPacketBufferTest, IdrOnlyKeyframeInTheMiddle) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/true);
   packet_buffer.SetSpropParameterSets(kExampleSpropString);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Sps({1, 2, 3}, 1).SeqNum(0).Time(0).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Sps({1, 2, 3}, 1)
+                                            .SeqNum(0)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
   RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
                                             .Pps({4, 5, 6}, 1, 1)
                                             .SeqNum(1)
                                             .Time(0)
+                                            .AsFirstFragment()
                                             .Build()));
   EXPECT_THAT(packet_buffer
                   .InsertPacket(H264Packet(kH264SingleNalu)
                                     .Idr({7, 8, 9}, 1)
                                     .SeqNum(2)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -439,6 +458,7 @@ TEST(H26xPacketBufferTest, IdrOnlyKeyframeInTheMiddle) {
                                     .Slice()
                                     .SeqNum(3)
                                     .Time(1)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -449,6 +469,7 @@ TEST(H26xPacketBufferTest, IdrOnlyKeyframeInTheMiddle) {
                                        .Idr({10, 11, 12}, 0)
                                        .SeqNum(4)
                                        .Time(2)
+                                       .AsFirstFragment()
                                        .Marker()
                                        .Build())
                      .packets;
@@ -465,11 +486,14 @@ TEST(H26xPacketBufferTest, IdrOnlyKeyframeInTheMiddle) {
 TEST(H26xPacketBufferTest, IdrIsNotKeyframe) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  EXPECT_THAT(
-      packet_buffer
-          .InsertPacket(H264Packet(kH264SingleNalu).Idr().Marker().Build())
-          .packets,
-      IsEmpty());
+  EXPECT_THAT(packet_buffer
+                  .InsertPacket(H264Packet(kH264SingleNalu)
+                                    .Idr()
+                                    .AsFirstFragment()
+                                    .Marker()
+                                    .Build())
+                  .packets,
+              IsEmpty());
 }
 
 TEST(H26xPacketBufferTest, IdrIsKeyframeFuaRequiresFirstFragmet) {
@@ -477,11 +501,15 @@ TEST(H26xPacketBufferTest, IdrIsKeyframeFuaRequiresFirstFragmet) {
   packet_buffer.SetSpropParameterSets(kExampleSpropString);
 
   // Not marked as the first fragment
-  EXPECT_THAT(
-      packet_buffer
-          .InsertPacket(H264Packet(kH264FuA).Idr().SeqNum(0).Time(0).Build())
-          .packets,
-      IsEmpty());
+  EXPECT_THAT(packet_buffer
+                  .InsertPacket(H264Packet(kH264FuA)
+                                    .Idr()
+                                    .SeqNum(0)
+                                    .Time(0)
+                                    .AsFirstFragment()
+                                    .Build())
+                  .packets,
+              IsEmpty());
 
   EXPECT_THAT(
       packet_buffer
@@ -512,8 +540,12 @@ TEST(H26xPacketBufferTest, IdrIsKeyframeFuaRequiresFirstFragmet) {
 TEST(H26xPacketBufferTest, SpsPpsIdrIsKeyframeSingleNalus) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Sps().SeqNum(0).Time(0).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Sps()
+                                            .SeqNum(0)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
   RTC_UNUSED(packet_buffer.InsertPacket(
       H264Packet(kH264SingleNalu).Pps().SeqNum(1).Time(0).Build()));
   EXPECT_THAT(packet_buffer
@@ -521,6 +553,7 @@ TEST(H26xPacketBufferTest, SpsPpsIdrIsKeyframeSingleNalus) {
                                     .Idr()
                                     .SeqNum(2)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -534,18 +567,24 @@ TEST(H26xPacketBufferTest, SpsPpsIdrIsKeyframeIgnoresSprop) {
   // ignored. Use in band parameter sets.
   packet_buffer.SetSpropParameterSets(kExampleSpropString);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Sps({1, 2, 3}, 0).SeqNum(0).Time(0).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Sps({1, 2, 3}, 0)
+                                            .SeqNum(0)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
   RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
                                             .Pps({4, 5, 6}, 0, 0)
                                             .SeqNum(1)
                                             .Time(0)
+                                            .AsFirstFragment()
                                             .Build()));
   auto packets = packet_buffer
                      .InsertPacket(H264Packet(kH264SingleNalu)
                                        .Idr({7, 8, 9}, 0)
                                        .SeqNum(2)
                                        .Time(0)
+                                       .AsFirstFragment()
                                        .Marker()
                                        .Build())
                      .packets;
@@ -561,13 +600,18 @@ TEST(H26xPacketBufferTest, SpsPpsIdrIsKeyframeIgnoresSprop) {
 TEST(H26xPacketBufferTest, PpsIdrIsNotKeyframeSingleNalus) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Pps().SeqNum(0).Time(0).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Pps()
+                                            .SeqNum(0)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
   EXPECT_THAT(packet_buffer
                   .InsertPacket(H264Packet(kH264SingleNalu)
                                     .Idr()
                                     .SeqNum(1)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -577,13 +621,18 @@ TEST(H26xPacketBufferTest, PpsIdrIsNotKeyframeSingleNalus) {
 TEST(H26xPacketBufferTest, SpsIdrIsNotKeyframeSingleNalus) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Sps().SeqNum(0).Time(0).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Sps()
+                                            .SeqNum(0)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
   EXPECT_THAT(packet_buffer
                   .InsertPacket(H264Packet(kH264SingleNalu)
                                     .Idr()
                                     .SeqNum(1)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -600,6 +649,7 @@ TEST(H26xPacketBufferTest, SpsPpsIdrIsKeyframeStapA) {
                                     .Idr()
                                     .SeqNum(0)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -615,6 +665,7 @@ TEST(H26xPacketBufferTest, PpsIdrIsNotKeyframeStapA) {
                                     .Idr()
                                     .SeqNum(0)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -630,6 +681,7 @@ TEST(H26xPacketBufferTest, SpsIdrIsNotKeyframeStapA) {
                                     .Idr()
                                     .SeqNum(2)
                                     .Time(2)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -642,6 +694,7 @@ TEST(H26xPacketBufferTest, SpsIdrIsNotKeyframeStapA) {
                                     .Idr()
                                     .SeqNum(3)
                                     .Time(3)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -651,15 +704,24 @@ TEST(H26xPacketBufferTest, SpsIdrIsNotKeyframeStapA) {
 TEST(H26xPacketBufferTest, InsertingSpsPpsLastCompletesKeyframe) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Idr().SeqNum(2).Time(1).Marker().Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Idr()
+                                            .SeqNum(2)
+                                            .Time(1)
+                                            .AsFirstFragment()
+                                            .Marker()
+                                            .Build()));
 
-  EXPECT_THAT(
-      packet_buffer
-          .InsertPacket(
-              H264Packet(kH264StapA).Sps().Pps().SeqNum(1).Time(1).Build())
-          .packets,
-      SizeIs(2));
+  EXPECT_THAT(packet_buffer
+                  .InsertPacket(H264Packet(kH264StapA)
+                                    .Sps()
+                                    .Pps()
+                                    .SeqNum(1)
+                                    .Time(1)
+                                    .AsFirstFragment()
+                                    .Build())
+                  .packets,
+              SizeIs(2));
 }
 
 TEST(H26xPacketBufferTest, InsertingMidFuaCompletesFrame) {
@@ -672,6 +734,7 @@ TEST(H26xPacketBufferTest, InsertingMidFuaCompletesFrame) {
                                     .Idr()
                                     .SeqNum(0)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -702,16 +765,21 @@ TEST(H26xPacketBufferTest, SeqNumJumpDoesNotCompleteFrame) {
                                     .Idr()
                                     .SeqNum(0)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
               SizeIs(1));
 
-  EXPECT_THAT(
-      packet_buffer
-          .InsertPacket(H264Packet(kH264FuA).Slice().SeqNum(1).Time(1).Build())
-          .packets,
-      IsEmpty());
+  EXPECT_THAT(packet_buffer
+                  .InsertPacket(H264Packet(kH264FuA)
+                                    .Slice()
+                                    .SeqNum(1)
+                                    .Time(1)
+                                    .AsFirstFragment()
+                                    .Build())
+                  .packets,
+              IsEmpty());
 
   // Add `kBufferSize` to make the index of the sequence number wrap and end up
   // where the packet with sequence number 2 would have ended up.
@@ -734,6 +802,7 @@ TEST(H26xPacketBufferTest, OldFramesAreNotCompletedAfterBufferWrap) {
                                     .Slice()
                                     .SeqNum(1)
                                     .Time(1)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -747,6 +816,7 @@ TEST(H26xPacketBufferTest, OldFramesAreNotCompletedAfterBufferWrap) {
                                     .Idr()
                                     .SeqNum(kBufferSize)
                                     .Time(kBufferSize)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -762,6 +832,7 @@ TEST(H26xPacketBufferTest, OldPacketsDontBlockNewPackets) {
                                     .Idr()
                                     .SeqNum(kBufferSize)
                                     .Time(kBufferSize)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -806,6 +877,7 @@ TEST(H26xPacketBufferTest, OldPacketDoesntCompleteFrame) {
                                     .Idr()
                                     .SeqNum(kBufferSize)
                                     .Time(kBufferSize)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -876,13 +948,18 @@ TEST(H26xPacketBufferTest, FrameBoundariesAreSet) {
 TEST(H26xPacketBufferTest, ResolutionSetOnFirstPacket) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Aud().SeqNum(1).Time(1).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Aud()
+                                            .SeqNum(1)
+                                            .AsFirstFragment()
+                                            .Time(1)
+                                            .Build()));
   auto res = packet_buffer.InsertPacket(H264Packet(kH264StapA)
                                             .SpsWithResolution({320, 240})
                                             .Pps()
                                             .Idr()
                                             .SeqNum(2)
+                                            .AsFirstFragment()
                                             .Time(1)
                                             .Marker()
                                             .Build());
@@ -895,19 +972,29 @@ TEST(H26xPacketBufferTest, ResolutionSetOnFirstPacket) {
 TEST(H26xPacketBufferTest, KeyframeAndDeltaFrameSetOnFirstPacket) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Aud().SeqNum(1).Time(1).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Aud()
+                                            .SeqNum(1)
+                                            .AsFirstFragment()
+                                            .Time(1)
+                                            .Build()));
   auto key = packet_buffer.InsertPacket(H264Packet(kH264StapA)
                                             .Sps()
                                             .Pps()
                                             .Idr()
                                             .SeqNum(2)
+                                            .AsFirstFragment()
                                             .Time(1)
                                             .Marker()
                                             .Build());
 
-  auto delta = packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Slice().SeqNum(3).Time(2).Marker().Build());
+  auto delta = packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                              .Slice()
+                                              .SeqNum(3)
+                                              .Time(2)
+                                              .AsFirstFragment()
+                                              .Marker()
+                                              .Build());
 
   ASSERT_THAT(key.packets, SizeIs(2));
   EXPECT_THAT(key.packets[0]->video_header.frame_type,
@@ -920,11 +1007,20 @@ TEST(H26xPacketBufferTest, KeyframeAndDeltaFrameSetOnFirstPacket) {
 TEST(H26xPacketBufferTest, RtpSeqNumWrap) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264StapA).Sps().Pps().SeqNum(0xffff).Time(0).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264StapA)
+                                            .Sps()
+                                            .Pps()
+                                            .SeqNum(0xffff)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264FuA).Idr().SeqNum(0x1'0000).Time(0).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264FuA)
+                                            .Idr()
+                                            .SeqNum(0x1'0000)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
   EXPECT_THAT(packet_buffer
                   .InsertPacket(H264Packet(kH264FuA)
                                     .Idr()
@@ -946,6 +1042,7 @@ TEST(H26xPacketBufferTest, StapAFixedBitstream) {
                                        .Idr({7, 8, 9})
                                        .SeqNum(0)
                                        .Time(0)
+                                       .AsFirstFragment()
                                        .Marker()
                                        .Build())
                      .packets;
@@ -963,15 +1060,24 @@ TEST(H26xPacketBufferTest, StapAFixedBitstream) {
 TEST(H26xPacketBufferTest, SingleNaluFixedBitstream) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Sps({1, 2, 3}).SeqNum(0).Time(0).Build()));
-  RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264SingleNalu).Pps({4, 5, 6}).SeqNum(1).Time(0).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Sps({1, 2, 3})
+                                            .SeqNum(0)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264SingleNalu)
+                                            .Pps({4, 5, 6})
+                                            .SeqNum(1)
+                                            .Time(0)
+                                            .AsFirstFragment()
+                                            .Build()));
   auto packets = packet_buffer
                      .InsertPacket(H264Packet(kH264SingleNalu)
                                        .Idr({7, 8, 9})
                                        .SeqNum(2)
                                        .Time(0)
+                                       .AsFirstFragment()
                                        .Marker()
                                        .Build())
                      .packets;
@@ -993,6 +1099,7 @@ TEST(H26xPacketBufferTest, StapaAndFuaFixedBitstream) {
                                             .Pps({4, 5, 6})
                                             .SeqNum(0)
                                             .Time(0)
+                                            .AsFirstFragment()
                                             .Build()));
   RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264FuA)
                                             .Idr({8, 8, 8})
@@ -1040,6 +1147,7 @@ TEST(H26xPacketBufferTest, FullPacketBufferDoesNotBlockKeyframe) {
                                     .Idr()
                                     .SeqNum(kBufferSize)
                                     .Time(1)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -1056,6 +1164,7 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterReordering) {
                                     .Idr()
                                     .SeqNum(2)
                                     .Time(2)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -1066,6 +1175,7 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterReordering) {
                                     .Slice()
                                     .SeqNum(1)
                                     .Time(1)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -1078,6 +1188,7 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterReordering) {
                                     .Idr()
                                     .SeqNum(0)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -1094,6 +1205,7 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterLoss) {
                                     .Idr()
                                     .SeqNum(0)
                                     .Time(0)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -1106,6 +1218,7 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterLoss) {
                                     .Idr()
                                     .SeqNum(2)
                                     .Time(2)
+                                    .AsFirstFragment()
                                     .Marker()
                                     .Build())
                   .packets,
@@ -1116,11 +1229,17 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterLoss) {
 TEST(H26xPacketBufferTest, H265VpsSpsPpsIdrIsKeyframe) {
   H26xPacketBuffer packet_buffer(/*allow_idr_only_keyframes=*/false);
 
-  EXPECT_THAT(
-      packet_buffer
-          .InsertPacket(H265Packet().Vps().Sps().Pps().Idr().Marker().Build())
-          .packets,
-      SizeIs(1));
+  EXPECT_THAT(packet_buffer
+                  .InsertPacket(H265Packet()
+                                    .Vps()
+                                    .Sps()
+                                    .Pps()
+                                    .Idr()
+                                    .AsFirstFragment()
+                                    .Marker()
+                                    .Build())
+                  .packets,
+              SizeIs(1));
 }
 
 TEST(H26xPacketBufferTest, H265IrapIsNotKeyframe) {
@@ -1133,7 +1252,9 @@ TEST(H26xPacketBufferTest, H265IrapIsNotKeyframe) {
     H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
     EXPECT_THAT(
-        packet_buffer.InsertPacket(H265Packet().Slice(type).Marker().Build())
+        packet_buffer
+            .InsertPacket(
+                H265Packet().Slice(type).AsFirstFragment().Marker().Build())
             .packets,
         IsEmpty());
   }
@@ -1143,7 +1264,9 @@ TEST(H26xPacketBufferTest, H265IdrIsNotKeyFrame) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
   EXPECT_THAT(
-      packet_buffer.InsertPacket(H265Packet().Idr().Marker().Build()).packets,
+      packet_buffer
+          .InsertPacket(H265Packet().Idr().AsFirstFragment().Marker().Build())
+          .packets,
       IsEmpty());
 }
 
@@ -1152,42 +1275,52 @@ TEST(H26xPacketBufferTest, H265IdrIsNotKeyFrameEvenWithSprop) {
   packet_buffer.SetSpropParameterSets(kExampleSpropString);
 
   EXPECT_THAT(
-      packet_buffer.InsertPacket(H265Packet().Idr().Marker().Build()).packets,
+      packet_buffer
+          .InsertPacket(H265Packet().Idr().AsFirstFragment().Marker().Build())
+          .packets,
       IsEmpty());
 }
 
 TEST(H26xPacketBufferTest, H265SpsPpsIdrIsNotKeyFrame) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  EXPECT_THAT(packet_buffer
-                  .InsertPacket(H265Packet().Sps().Pps().Idr().Marker().Build())
-                  .packets,
-              IsEmpty());
+  EXPECT_THAT(
+      packet_buffer
+          .InsertPacket(
+              H265Packet().Sps().Pps().Idr().AsFirstFragment().Marker().Build())
+          .packets,
+      IsEmpty());
 }
 
 TEST(H26xPacketBufferTest, H265VpsPpsIdrIsNotKeyFrame) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  EXPECT_THAT(packet_buffer
-                  .InsertPacket(H265Packet().Vps().Pps().Idr().Marker().Build())
-                  .packets,
-              IsEmpty());
+  EXPECT_THAT(
+      packet_buffer
+          .InsertPacket(
+              H265Packet().Vps().Pps().Idr().AsFirstFragment().Marker().Build())
+          .packets,
+      IsEmpty());
 }
 
 TEST(H26xPacketBufferTest, H265VpsSpsIdrIsNotKeyFrame) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  EXPECT_THAT(packet_buffer
-                  .InsertPacket(H265Packet().Vps().Sps().Idr().Marker().Build())
-                  .packets,
-              IsEmpty());
+  EXPECT_THAT(
+      packet_buffer
+          .InsertPacket(
+              H265Packet().Vps().Sps().Idr().AsFirstFragment().Marker().Build())
+          .packets,
+      IsEmpty());
 }
 
 TEST(H26xPacketBufferTest, H265VpsIdrIsNotKeyFrame) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
   EXPECT_THAT(
-      packet_buffer.InsertPacket(H265Packet().Vps().Idr().Marker().Build())
+      packet_buffer
+          .InsertPacket(
+              H265Packet().Vps().Idr().AsFirstFragment().Marker().Build())
           .packets,
       IsEmpty());
 }
@@ -1196,7 +1329,9 @@ TEST(H26xPacketBufferTest, H265SpsIdrIsNotKeyFrame) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
   EXPECT_THAT(
-      packet_buffer.InsertPacket(H265Packet().Sps().Idr().Marker().Build())
+      packet_buffer
+          .InsertPacket(
+              H265Packet().Sps().Idr().AsFirstFragment().Marker().Build())
           .packets,
       IsEmpty());
 }
@@ -1205,7 +1340,9 @@ TEST(H26xPacketBufferTest, H265PpsIdrIsNotKeyFrame) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
   EXPECT_THAT(
-      packet_buffer.InsertPacket(H265Packet().Pps().Idr().Marker().Build())
+      packet_buffer
+          .InsertPacket(
+              H265Packet().Pps().Idr().AsFirstFragment().Marker().Build())
           .packets,
       IsEmpty());
 }
@@ -1213,8 +1350,8 @@ TEST(H26xPacketBufferTest, H265PpsIdrIsNotKeyFrame) {
 TEST(H26xPacketBufferTest, H265ResolutionSetOnSpsPacket) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
-  RTC_UNUSED(
-      packet_buffer.InsertPacket(H265Packet().Aud().SeqNum(1).Time(1).Build()));
+  RTC_UNUSED(packet_buffer.InsertPacket(
+      H265Packet().Aud().SeqNum(1).Time(1).AsFirstFragment().Build()));
   auto res = packet_buffer.InsertPacket(H265Packet()
                                             .Vps()
                                             .SpsWithResolution({320, 240})
@@ -1222,6 +1359,7 @@ TEST(H26xPacketBufferTest, H265ResolutionSetOnSpsPacket) {
                                             .Idr()
                                             .SeqNum(2)
                                             .Time(1)
+                                            .AsFirstFragment()
                                             .Marker()
                                             .Build());
 
@@ -1237,8 +1375,14 @@ TEST(H26xPacketBufferTest, H265InsertingVpsSpsPpsLastCompletesKeyframe) {
       H265Packet().Idr().SeqNum(2).Time(1).Marker().Build()));
 
   EXPECT_THAT(packet_buffer
-                  .InsertPacket(
-                      H265Packet().Vps().Sps().Pps().SeqNum(1).Time(1).Build())
+                  .InsertPacket(H265Packet()
+                                    .Vps()
+                                    .Sps()
+                                    .Pps()
+                                    .SeqNum(1)
+                                    .Time(1)
+                                    .AsFirstFragment()
+                                    .Build())
                   .packets,
               SizeIs(2));
 }
