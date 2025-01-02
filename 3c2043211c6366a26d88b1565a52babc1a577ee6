@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9548a06c_c3cb4f37",
+        "filename": "modules/video_coding/h26x_packet_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-01-02T13:48:10Z",
+      "side": 1,
+      "message": "`First fragment` is a concept of FU. It doesn\u0027t look right to use it for single NALU. Can we do something about this? Maybe add IsFirstPacket()?",
+      "range": {
+        "startLine": 386,
+        "startChar": 40,
+        "endLine": 386,
+        "endChar": 55
+      },
+      "revId": "3c2043211c6366a26d88b1565a52babc1a577ee6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
