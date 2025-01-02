@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5bcf4ec_2e53d8b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-01-02T13:29:21Z",
+      "side": 1,
+      "message": "@ssilkin@webrtc.org / @danilchap@webrtc.org  The original +1 was outdated due to update for addressing review comments. PT-Another-L. Thanks!",
+      "revId": "2628ae9d25a91b122282e91ecee2d796d231a9ef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
