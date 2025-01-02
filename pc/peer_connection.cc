@@ -1947,6 +1947,7 @@ void PeerConnection::Close() {
     StopRtcEventLog_w();
   });
   ReportUsagePattern();
+  ReportCloseUsageMetrics();
 
   // Signal shutdown to the sdp handler. This invalidates weak pointers for
   // internal pending callbacks.
@@ -2083,6 +2084,22 @@ void PeerConnection::ReportFirstConnectUsageMetrics() {
   }
   RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.RtcpMuxPolicy",
                             rtcp_mux_policy, kRtcpMuxPolicyUsageMax);
+  RTC_HISTOGRAM_ENUMERATION(
+      "WebRTC.PeerConnection.SdpMunging." + local_description()->type() +
+          ".ConnectionEstablished",
+      sdp_handler_->sdp_munging_type(), SdpMungingType::kMaxValue);
+}
+
+void PeerConnection::ReportCloseUsageMetrics() {
+  if (!was_ever_connected_) {
+    return;
+  }
+  RTC_DCHECK(local_description());
+  RTC_DCHECK(sdp_handler_);
+  RTC_HISTOGRAM_ENUMERATION(
+      "WebRTC.PeerConnection.SdpMunging." + local_description()->type() +
+          ".ConnectionClosed",
+      sdp_handler_->sdp_munging_type(), SdpMungingType::kMaxValue);
 }
 
 void PeerConnection::OnIceGatheringChange(
