@@ -34,6 +34,24 @@
       "parentUuid": "1a4ea18b_64e28fe8",
       "revId": "4efbdd0cb9d21cfd074b54a1aefbe162070812af",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124b162f_f4afb6e6",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-02T19:07:15Z",
+      "side": 1,
+      "message": "Done, this will help readability a lot!\n\nKeeping the unit tests as part of sdp_offer_answer though, even if they are testable in isolation now. The rationale is that the tests can just be changed to \"SLD was rejected\" easily.\n\nThis still returns the type which then gets recorded by sdp_offer_answer and the peerconnection. sdp_offer_answer will also gradually reject guarded by field trial.",
+      "parentUuid": "2a038577_c0350c80",
+      "revId": "4efbdd0cb9d21cfd074b54a1aefbe162070812af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
