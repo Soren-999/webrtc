@@ -39,6 +39,30 @@
       },
       "revId": "17c86c94ae03a39c2c154f55b835acb52eebb966",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e85d61_8fdcb5a4",
+        "filename": "modules/video_coding/h26x_packet_buffer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 12094
+      },
+      "writtenOn": "2025-01-03T13:34:51Z",
+      "side": 1,
+      "message": "Yes, `is_first_packet_in_frame` defaults to `false`, the same as `first_packet_`.",
+      "parentUuid": "fe0d6b93_253cfc9e",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 3
+      },
+      "revId": "17c86c94ae03a39c2c154f55b835acb52eebb966",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
