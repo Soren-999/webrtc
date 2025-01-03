@@ -15,6 +15,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -102,6 +103,9 @@ class H26xPacketBuffer {
   // Map from sps_video_parameter_set_id to the SPS payload associated with this
   // ID.
   std::map<int, SpsInfo> sps_data_;
+
+  // The padding packets currently tracked for sequence continuity check.
+  std::set<uint16_t, DescendingSeqNumComp<uint16_t>> received_padding_;
 };
 
 }  // namespace webrtc

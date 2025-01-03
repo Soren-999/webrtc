@@ -118,6 +118,8 @@ H26xPacketBuffer::InsertResult H26xPacketBuffer::InsertPadding(
   } else {
     *last_continuous_unwrapped_seq_num = unwrapped_seq_num;
   }
+
+  received_padding_.insert(unwrapped_seq_num);
   return {};
 }
 
@@ -137,6 +139,10 @@ H26xPacketBuffer::InsertResult H26xPacketBuffer::InsertPacket(
   } else {
     packet_slot = std::move(packet);
   }
+
+  received_padding_.erase(
+      received_padding_.begin(),
+      received_padding_.lower_bound(unwrapped_seq_num - buffer_.size() / 4));
 
   return FindFrames(unwrapped_seq_num);
 }
@@ -201,12 +207,36 @@ H26xPacketBuffer::InsertResult H26xPacketBuffer::FindFrames(
     if (packet->marker_bit) {
       uint32_t rtp_timestamp = packet->timestamp;
 
+      const auto first_packet = std::find_if(
+          buffer_.begin(), buffer_.end(), [rtp_timestamp](const auto& packet) {
+            if (packet == nullptr) {
+              return false;
+            }
+            return packet->timestamp == rtp_timestamp &&
+                   packet->is_first_packet_in_frame();
+          });
+
       // Iterate backwards to find where the frame starts.
       for (int64_t seq_num_start = seq_num;
            seq_num_start > seq_num - kBufferSize; --seq_num_start) {
         auto& prev_packet = GetPacket(seq_num_start - 1);
 
+        // Padding packets are not part of the frame, and are not actually
+        // inserted into packet buffer. Skip them during the backward iteration.
+        if (seq_num_start != first_packet->get()->seq_num() &&
+            received_padding_.find(seq_num_start - 1) !=
+                received_padding_.end()) {
+          continue;
+        }
+
         if (prev_packet == nullptr || prev_packet->timestamp != rtp_timestamp) {
+          if (!first_packet->get() ||
+              seq_num_start != first_packet->get()->seq_num()) {
+            // The frame start is not found, continue to look for the next
+            // frame.
+            return result;
+          }
+
           if (MaybeAssembleFrame(seq_num_start, seq_num, result)) {
             // Frame was assembled, continue to look for more frames.
             break;
@@ -245,7 +275,11 @@ bool H26xPacketBuffer::MaybeAssembleFrame(int64_t start_seq_num_unwrapped,
   for (int64_t seq_num = start_seq_num_unwrapped;
        seq_num <= end_sequence_number_unwrapped; ++seq_num) {
     const auto& packet = GetPacket(seq_num);
-    if (packet->codec() == kVideoCodecH264) {
+    if (received_padding_.find(seq_num) != received_padding_.end()) {
+      continue;
+    }
+
+    if (packet && packet->codec() == kVideoCodecH264) {
       const auto& h264_header =
           absl::get<RTPVideoHeaderH264>(packet->video_header.video_type_header);
       for (const auto& nalu : h264_header.nalus) {
@@ -286,6 +320,11 @@ bool H26xPacketBuffer::MaybeAssembleFrame(int64_t start_seq_num_unwrapped,
   for (int64_t seq_num = start_seq_num_unwrapped;
        seq_num <= end_sequence_number_unwrapped; ++seq_num) {
     auto& packet = GetPacket(seq_num);
+    // We probably don't need to check if packet is nullptr here. Added just
+    // for safety.
+    if (received_padding_.find(seq_num) != received_padding_.end() || !packet) {
+      continue;
+    }
 
     packet->video_header.is_first_packet_in_frame =
         (seq_num == start_seq_num_unwrapped);
@@ -315,6 +354,13 @@ bool H26xPacketBuffer::MaybeAssembleFrame(int64_t start_seq_num_unwrapped,
     }
 
     result.packets.push_back(std::move(packet));
+  }
+
+  for (int seq_num = start_seq_num_unwrapped;
+       seq_num <= end_sequence_number_unwrapped; ++seq_num) {
+    if (received_padding_.find(seq_num) != received_padding_.end()) {
+      received_padding_.erase(seq_num);
+    }
   }
 
   return true;

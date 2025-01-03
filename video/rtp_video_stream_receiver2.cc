@@ -738,8 +738,10 @@ bool RtpVideoStreamReceiver2::OnReceivedPayloadData(
   if ((packet->codec() == kVideoCodecH264 ||
        packet->codec() == kVideoCodecH265) &&
       h26x_packet_buffer_) {
+    latest_packet_inserted_into_h26x_packet_buffer_ = true;
     OnInsertedPacket(h26x_packet_buffer_->InsertPacket(std::move(packet)));
   } else {
+    latest_packet_inserted_into_h26x_packet_buffer_ = false;
     OnInsertedPacket(packet_buffer_.InsertPacket(std::move(packet)));
   }
   return false;
@@ -1204,8 +1206,12 @@ void RtpVideoStreamReceiver2::ParseAndHandleEncapsulatingHeader(
   if (packet.payload()[0] == ulpfec_receiver_->ulpfec_payload_type()) {
     // Notify video_receiver about received FEC packets to avoid NACKing these
     // packets.
-    NotifyReceiverOfEmptyPacket(packet.SequenceNumber(),
-                                IsH26xPayloadType(packet.PayloadType()));
+    // The assumption here is that if latest H.264 & H.265 payload is sent
+    // through H26xPacketBuffer, the FEC packet immediately following it should
+    // also be for H.264 or H.265.
+    NotifyReceiverOfEmptyPacket(
+        packet.SequenceNumber(),
+        latest_packet_inserted_into_h26x_packet_buffer_);
   }
   if (ulpfec_receiver_->AddReceivedRedPacket(packet)) {
     ulpfec_receiver_->ProcessReceivedFec();
