@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02b25f2_4abb965f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-01-03T13:07:43Z",
+      "side": 1,
+      "message": "+1, with comment.",
+      "revId": "17c86c94ae03a39c2c154f55b835acb52eebb966",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0d6b93_253cfc9e",
+        "filename": "modules/video_coding/h26x_packet_buffer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-01-03T13:07:43Z",
+      "side": 1,
+      "message": "Will `is_first_packet_in_frame \u003d first_packet_` work? If yes, let\u0027s replace here and in other places.",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 3
+      },
+      "revId": "17c86c94ae03a39c2c154f55b835acb52eebb966",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
