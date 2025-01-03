@@ -466,6 +466,10 @@ class RtpVideoStreamReceiver2 : public LossNotificationSender,
   };
   std::array<CorruptionDetectionLayerState, kMaxSpatialLayers>
       last_corruption_detection_state_by_layer_;
+
+  // Used to record if the most recent packet was inserted into the
+  // H26xPacketBuffer. Use this to determine if
+  bool latest_packet_inserted_into_h26x_packet_buffer_ = false;
 };
 
 }  // namespace webrtc
