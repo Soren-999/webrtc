@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '49f35012e94a6eb9c9ed8af902f933b51add9377',
+  'chromium_revision': '1e561f58188f64404ddba3e37ea9d55ee7a079f5',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,7 +64,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@a82a8c44861ad72f6e89c65cfba9d027bfb83782',
+    'https://chromium.googlesource.com/chromium/src/base@d028afd43bbf9d0638f7e6fa2d1f89b5b258f56e',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@f063995ba452bace0a87c6968589a4fa45f0bd3a',
   'src/buildtools':
@@ -75,7 +75,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@8923598053280431eb773b09f0a06850bf65e3af',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@9532266807167d1e52ea202b368b650e96ce0c6e',
     'condition': 'checkout_ios',
   },
   'src/testing':
@@ -168,7 +168,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@83dfa1f5bfce32d5f75695542468e37ead8163b8',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@648f22cdb94d07f0906f808d7fbfe88cb6fc2342',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@eb30e7e9d4b9cd7573cd21f921c7571c304e3b3f',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@d1e95b102f113ded38974cf06a65fe0457b6004b',
 
