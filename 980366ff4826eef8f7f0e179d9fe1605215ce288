@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbe53a1_3215cb3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-06T19:06:33Z",
+      "side": 1,
+      "message": "This does *not* replicate the failure but there is a difference which might explain it. This iwyu_verifier run has step 28:\n  remove compile_commands.json\nwhile the failed run has step 28:\n  generate compile commands",
+      "revId": "980366ff4826eef8f7f0e179d9fe1605215ce288",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
