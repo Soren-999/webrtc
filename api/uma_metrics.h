@@ -179,6 +179,10 @@ enum RtcpMuxPolicyUsage {
 // https://chromium.googlesource.com/chromium/src.git/+/HEAD/tools/metrics/histograms/README.md#usage
 // instead of the legacy enums used above.
 
+enum WhiteElephant {
+  kMaxValue = 0
+};
+
 }  // namespace webrtc
 
 #endif  // API_UMA_METRICS_H_
