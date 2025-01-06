@@ -22,6 +22,30 @@
       },
       "revId": "12c1cc0b4b12381a13efd831d765d66c06151f61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3cea95b_bbbfd076",
+        "filename": "api/test/create_network_emulation_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-06T11:03:00Z",
+      "side": 1,
+      "message": "That is a known problem with clang-format and attributes - clang tries hard not to put attributes on its own line.\nAdding empty comment can make it a bit nicer.\n```suggestion\n[[deprecated(\"Use version with NetworkEmulationManagerConfig)\")]] //\nstd::\n```",
+      "parentUuid": "423e75bd_ef45ee7e",
+      "range": {
+        "startLine": 25,
+        "startChar": 66,
+        "endLine": 25,
+        "endChar": 71
+      },
+      "revId": "12c1cc0b4b12381a13efd831d765d66c06151f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
