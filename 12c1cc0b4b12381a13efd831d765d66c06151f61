@@ -46,6 +46,30 @@
       },
       "revId": "12c1cc0b4b12381a13efd831d765d66c06151f61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebd9918_f2bccfaa",
+        "filename": "api/test/create_network_emulation_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-06T11:11:50Z",
+      "side": 1,
+      "message": "Yes, I agree. Unfortunately, no matter how I played with it it\u0027s formatted the same.\nMaking an empty comment is a nice solution and clang doesn\u0027t complain. If you prefer I can exclude formatting in this section/file as well, although I think the empty comment solution is nicer.",
+      "parentUuid": "a3cea95b_bbbfd076",
+      "range": {
+        "startLine": 25,
+        "startChar": 66,
+        "endLine": 25,
+        "endChar": 71
+      },
+      "revId": "12c1cc0b4b12381a13efd831d765d66c06151f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
