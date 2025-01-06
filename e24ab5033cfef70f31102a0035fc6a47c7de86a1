@@ -16,6 +16,24 @@
       "message": "iwyu seems broken for api/uma_metrics.h, will add a suppression to the commit message before submitting.",
       "revId": "e24ab5033cfef70f31102a0035fc6a47c7de86a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2810c39_310a180d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-06T07:49:20Z",
+      "side": 1,
+      "message": "git rebase-update; gclient sync; rm out/Default/compile_commands.json seems to have fixed it for me, at least. Don\u0027t know about the bots.",
+      "parentUuid": "13cfb584_8d58344c",
+      "revId": "e24ab5033cfef70f31102a0035fc6a47c7de86a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
