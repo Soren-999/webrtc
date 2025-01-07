@@ -22,6 +22,30 @@
       },
       "revId": "b6a29c092db674991c181a8e644b8fa42173d0e2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35be5cda_59d5f65b",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-07T17:31:17Z",
+      "side": 1,
+      "message": "Fixed -- and it solves the style question about the name! ;-)\nI wonder if one can say \"this must be constexpr\" but then it is a macro so...",
+      "parentUuid": "6b6a269d_0068d4a7",
+      "range": {
+        "startLine": 2099,
+        "startChar": 2,
+        "endLine": 2101,
+        "endChar": 29
+      },
+      "revId": "b6a29c092db674991c181a8e644b8fa42173d0e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
