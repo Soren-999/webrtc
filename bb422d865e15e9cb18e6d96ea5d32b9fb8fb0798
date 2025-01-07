@@ -52,6 +52,24 @@
       "parentUuid": "80707812_d37bde35",
       "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d447487_63ac9222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-07T08:49:15Z",
+      "side": 1,
+      "message": "OK can you rebase and make sure all the CQ bots are green?",
+      "parentUuid": "3a438dc0_9fb72f4f",
+      "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
