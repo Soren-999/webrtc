@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6a269d_0068d4a7",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-01-07T12:42:45Z",
+      "side": 1,
+      "message": "Here and at the other places where RTC_HISTOGRAM_ENUMERATION is called.\n\nWhen using the histogram macros (the only thing avaialble in WebRTC) you\u0027re not allowed to create the histogram name in a way so that it can dynamically change. This is because of how the histogram is created, the first histogram name that is used will be cached and used for all subsequent calls.\n\nSo each type must have its own RTC_HISTOGRAM_ENUMERATION line.\n\nhttps://chromium.googlesource.com/chromium/src.git/+/HEAD/tools/metrics/histograms/README.md#use-fixed-strings-when-using-histogram-macros",
+      "range": {
+        "startLine": 2099,
+        "startChar": 2,
+        "endLine": 2101,
+        "endChar": 29
+      },
+      "revId": "b6a29c092db674991c181a8e644b8fa42173d0e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
