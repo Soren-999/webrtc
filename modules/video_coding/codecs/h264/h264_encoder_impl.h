@@ -54,6 +54,7 @@ class H264EncoderImpl : public VideoEncoder {
     bool frame_dropping_on = false;
     int key_frame_interval = 0;
     int num_temporal_layers = 1;
+    bool enable_psnr = false;
 
     void SetStreamState(bool send_stream);
   };
@@ -69,6 +70,7 @@ class H264EncoderImpl : public VideoEncoder {
   // - maxFramerate
   // - width
   // - height
+  // - enable_psnr
   int32_t InitEncode(const VideoCodec* codec_settings,
                      const VideoEncoder::Settings& settings) override;
   int32_t Release() override;

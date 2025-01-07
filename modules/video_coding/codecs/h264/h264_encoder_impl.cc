@@ -276,6 +276,7 @@ int32_t H264EncoderImpl::InitEncode(const VideoCodec* inst,
     configurations_[i].num_temporal_layers =
         std::max(codec_.H264()->numberOfTemporalLayers,
                  codec_.simulcastStream[idx].numberOfTemporalLayers);
+    configurations_[i].enable_psnr = inst->enable_psnr;
 
     // Create downscaled image buffers.
     if (i > 0) {
@@ -454,6 +455,9 @@ int32_t H264EncoderImpl::Encode(
     pictures_[i].iPicHeight = configurations_[i].height;
     pictures_[i].iColorFormat = EVideoFormatType::videoFormatI420;
     pictures_[i].uiTimeStamp = input_frame.ntp_time_ms();
+    pictures_[i].bPsnrY = configurations_[i].enable_psnr;
+    pictures_[i].bPsnrU = configurations_[i].enable_psnr;
+    pictures_[i].bPsnrV = configurations_[i].enable_psnr;
     // Downscale images on second and ongoing layers.
     if (i == 0) {
       pictures_[i].iStride[0] = frame_buffer->StrideY();
@@ -546,6 +550,9 @@ int32_t H264EncoderImpl::Encode(
       h264_bitstream_parser_.ParseBitstream(encoded_images_[i]);
       encoded_images_[i].qp_ =
           h264_bitstream_parser_.GetLastSliceQp().value_or(-1);
+      encoded_images_[i].psnr_y_ = info.sLayerInfo[info.iLayerNum - 1].rPsnr[0];
+      encoded_images_[i].psnr_u_ = info.sLayerInfo[info.iLayerNum - 1].rPsnr[1];
+      encoded_images_[i].psnr_v_ = info.sLayerInfo[info.iLayerNum - 1].rPsnr[2];
 
       // Deliver encoded image.
       CodecSpecificInfo codec_specific;

@@ -54,6 +54,8 @@
 #include "api/video_codecs/scalability_mode.h"
 #include "call/call.h"
 #include "common_video/include/quality_limitation_reason.h"
+#include "json/reader.h"
+#include "json/value.h"
 #include "media/base/media_channel.h"
 #include "media/base/stream_params.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
@@ -86,7 +88,6 @@
 #include "rtc_base/ssl_identity.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/string_encode.h"
-#include "rtc_base/strings/json.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
@@ -2602,6 +2603,9 @@ TEST_F(RTCStatsCollectorTest, CollectRTCOutboundRtpStreamStats_Video) {
       300;
   video_media_info.senders[0].quality_limitation_resolution_changes = 56u;
   video_media_info.senders[0].qp_sum = std::nullopt;
+  video_media_info.senders[0].psnr_sum_y = std::nullopt;
+  video_media_info.senders[0].psnr_sum_u = std::nullopt;
+  video_media_info.senders[0].psnr_sum_v = std::nullopt;
   video_media_info.senders[0].content_type = VideoContentType::UNSPECIFIED;
   video_media_info.senders[0].encoder_implementation_name = std::nullopt;
   video_media_info.senders[0].power_efficient_encoder = false;
@@ -2672,6 +2676,10 @@ TEST_F(RTCStatsCollectorTest, CollectRTCOutboundRtpStreamStats_Video) {
   expected_video.rtx_ssrc = 4404;
   // `expected_video.content_type` should be undefined.
   // `expected_video.qp_sum` should be undefined.
+  // `expected_video.psnr_sum_y` should be undefined.
+  // `expected_video.psnr_sum_u` should be undefined.
+  // `expected_video.psnr_sum_v` should be undefined.
+  // `expected_video.psnr_measurements` should be undefined.
   // `expected_video.encoder_implementation` should be undefined.
   ASSERT_TRUE(report->Get(expected_video.id()));
 
@@ -2682,6 +2690,14 @@ TEST_F(RTCStatsCollectorTest, CollectRTCOutboundRtpStreamStats_Video) {
   // Set previously undefined values and "GetStats" again.
   video_media_info.senders[0].qp_sum = 9;
   expected_video.qp_sum = 9;
+  video_media_info.senders[0].psnr_sum_y = 29;
+  video_media_info.senders[0].psnr_sum_u = 30;
+  video_media_info.senders[0].psnr_sum_v = 31;
+  video_media_info.senders[0].psnr_measurements = 1;
+  expected_video.psnr_sum_y = 29;
+  expected_video.psnr_sum_u = 30;
+  expected_video.psnr_sum_v = 31;
+  expected_video.psnr_measurements = 1;
   video_media_info.senders[0].content_type = VideoContentType::SCREENSHARE;
   expected_video.content_type = "screenshare";
   video_media_info.senders[0].encoder_implementation_name = "libfooencoder";
