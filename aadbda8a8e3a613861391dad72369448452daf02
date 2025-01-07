@@ -22,6 +22,30 @@
       },
       "revId": "aadbda8a8e3a613861391dad72369448452daf02",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290143c0_2527cd0b",
+        "filename": "test/DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-01-07T09:30:11Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/373700",
+      "parentUuid": "d771e2c4_d00d72db",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 37
+      },
+      "revId": "aadbda8a8e3a613861391dad72369448452daf02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
