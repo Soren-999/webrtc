@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95e1923_97dc7e80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-07T16:31:19Z",
+      "side": 1,
+      "message": "PS1: but the test works while JS does not!\nPS2: now the test fails after adding RED!\nPS4: actually fix the problem!\nPS5: IWYU all the things",
+      "revId": "751226aeaaec763ebd3d5f6f54e4687b7789e137",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd830677_9b9a6da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-07T16:31:19Z",
+      "side": 1,
+      "message": "PS1: but the test works while JS does not!\nPS2: now the test fails after adding RED!\nPS3: actually fix the problem!\nPS4: IWYU all the things",
+      "revId": "751226aeaaec763ebd3d5f6f54e4687b7789e137",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
