@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1d22f6_f15af5ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-08T12:51:33Z",
+      "side": 1,
+      "message": "nit: newline to break up so that each line is not longer than 80 chars",
+      "revId": "9099211873c1e2094d8d822ff19d923b45e3e780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bbd8e892_2f80ac94",
@@ -14,6 +31,74 @@
       "writtenOn": "2025-01-08T08:47:01Z",
       "side": 1,
       "message": "LGTM on `api/uma_metrics.h` and the usage of `RTC_HISTOGRAM_ENUMERATION`.",
+      "revId": "9099211873c1e2094d8d822ff19d923b45e3e780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5055e1b9_bbffdec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-08T12:51:33Z",
+      "side": 1,
+      "message": "I am impressed by the knowledge you must have for being able to detect all these munge cases! LGTM % mostly nits. Shall we wait for Harald to get back from vacation too? He should be in on Monday",
+      "revId": "9099211873c1e2094d8d822ff19d923b45e3e780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d1f1fa_a007f69f",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-08T12:51:33Z",
+      "side": 1,
+      "message": "Strange comment saying it would be great but doesn\u0027t work. I suggest rephrasing to \"Note that in some cases the descriptions can differ even if no munging occurred.\" or similar",
+      "revId": "9099211873c1e2094d8d822ff19d923b45e3e780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2788158e_f68af9d8",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-08T12:51:33Z",
+      "side": 1,
+      "message": "nit: This documents a problem but does not say what should be done, can the TODO be update to reflect possible next steps here? E.g.\n```\n// String equality is a rather heavy operation.\n// TODO: crbug.com/40567530 - Replace this with a comparison that does not rely\n// on string equality\n```",
+      "revId": "9099211873c1e2094d8d822ff19d923b45e3e780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e387cb_97a7cdbf",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-08T12:51:33Z",
+      "side": 1,
+      "message": "For the sake of exercising more code, how about a video transciever as well?",
       "revId": "9099211873c1e2094d8d822ff19d923b45e3e780",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
