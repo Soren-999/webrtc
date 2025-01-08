@@ -16,6 +16,24 @@
       "message": "Can we please merge this?\nBy the way, if there\u0027s a better way of communicating / allowing me to merge myself so I don\u0027t bother you, let me know please.",
       "revId": "6f47ab90c1b9ab70da0b3b52f4ee6c72ba306ef6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619ce4d6_e853278e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-01-08T10:08:57Z",
+      "side": 1,
+      "message": "You can ask to become a committer. It will require some contributions but if you plan to have more in the future, then it is a good idea to start the process.",
+      "parentUuid": "2d3f622c_31a109a4",
+      "revId": "6f47ab90c1b9ab70da0b3b52f4ee6c72ba306ef6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
