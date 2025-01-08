@@ -46,6 +46,30 @@
       },
       "revId": "b6a29c092db674991c181a8e644b8fa42173d0e2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18f196f_31623777",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-01-08T08:53:13Z",
+      "side": 1,
+      "message": "I think that it could be a string that is concatenated dynamically but the result of the concatenation has to be the same every time 😊",
+      "parentUuid": "35be5cda_59d5f65b",
+      "range": {
+        "startLine": 2099,
+        "startChar": 2,
+        "endLine": 2101,
+        "endChar": 29
+      },
+      "revId": "b6a29c092db674991c181a8e644b8fa42173d0e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
