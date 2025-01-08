@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1b49dd_9c4f269d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-08T16:08:23Z",
+      "side": 1,
+      "message": "likely due to change of line limit from 100 to 80 characters.",
+      "revId": "4a8281748e93643c8c34fc218184aee6184e3733",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
