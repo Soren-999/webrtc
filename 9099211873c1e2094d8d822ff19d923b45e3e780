@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd8e892_2f80ac94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-01-08T08:47:01Z",
+      "side": 1,
+      "message": "LGTM on `api/uma_metrics.h` and the usage of `RTC_HISTOGRAM_ENUMERATION`.",
+      "revId": "9099211873c1e2094d8d822ff19d923b45e3e780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
