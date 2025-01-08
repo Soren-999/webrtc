@@ -14,7 +14,6 @@
 // To generate sigslottester.h from sigslottester.h.pump, execute:
 // /home/build/google3/third_party/gtest/scripts/pump.py sigslottester.h.pump
 
-
 // SigslotTester(s) are utility classes to check if signals owned by an
 // object are being invoked at the right time and with the right arguments.
 // They are meant to be used in tests. Tests must provide "capture" pointers
@@ -63,38 +62,37 @@ class SigslotTester0 : public sigslot::has_slots<> {
 // - C1-C5 is the type of the variable to capture argument i. These should be
 //   non-const value types suitable for use as lvalues.
 
-$var n = 5
-$range i 1..n
-$for i [[
-$range j 1..i
+$var n = 5 $range i 1..n $for i[[$range j 1..i
 
-template <$for j , [[class A$j]], $for j , [[class C$j]]>
-class SigslotTester$i : public sigslot::has_slots<> {
- public:
-  SigslotTester$i(sigslot::signal$i<$for j , [[A$j]]>* signal,
-                $for j , [[C$j* capture$j]])
-      : callback_count_(0),
-      $for j , [[capture$j[[]]_(capture$j)]] {
-    signal->connect(this, &SigslotTester$i::OnSignalCallback);
-  }
+    template <$for j, [[class A$j]], $for j, [[class C$j]]>
+    class SigslotTester$i:public sigslot::has_slots<> {
+     public:
+      SigslotTester$i(sigslot::signal$i<$for j, [[A$j]]> * signal, $for j,
+                      [[C$j * capture$j]])
+          : callback_count_(0), $for j, [[capture$j [[]] _(capture$j)]] {
+        signal->connect(this, &SigslotTester$i::OnSignalCallback);
+      }
 
-  SigslotTester$i(const SigslotTester$i&) = delete;
-  SigslotTester$i& operator=(const SigslotTester$i&) = delete;
+      SigslotTester$i(const SigslotTester$i&) = delete;
+      SigslotTester$i& operator=(const SigslotTester$i&) = delete;
 
-  int callback_count() const { return callback_count_; }
+      int callback_count() const {
+        return callback_count_;
+      }
 
- private:
-  void OnSignalCallback($for j , [[A$j arg$j]]) {
-    callback_count_++;$for j [[
+     private:
+      void OnSignalCallback($for j, [[A$j arg$j]]) {
+        callback_count_++;
+        $for j [[
 
     *capture$j[[]]_ = arg$j;]]
+      }
 
-  }
+      int callback_count_;
+      $for j [[
 
-  int callback_count_;$for j [[
-
-  C$j* capture$j[[]]_;]]
-};
+          C$j * capture$j [[]] _;]]
+    };
 
 ]]
 }  // namespace rtc
