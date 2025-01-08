@@ -34,6 +34,24 @@
       "parentUuid": "2d3f622c_31a109a4",
       "revId": "6f47ab90c1b9ab70da0b3b52f4ee6c72ba306ef6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026b5388_a100cddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-08T10:11:55Z",
+      "side": 1,
+      "message": "another note: since changes are independent, it might be better to upload them as such.\nI think uploading changes in \u0027relation chain\u0027 put some restrictions on submission order.",
+      "parentUuid": "2d3f622c_31a109a4",
+      "revId": "6f47ab90c1b9ab70da0b3b52f4ee6c72ba306ef6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
