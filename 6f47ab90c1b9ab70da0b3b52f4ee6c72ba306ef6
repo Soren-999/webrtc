@@ -52,6 +52,24 @@
       "parentUuid": "2d3f622c_31a109a4",
       "revId": "6f47ab90c1b9ab70da0b3b52f4ee6c72ba306ef6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e93e5d_47f0b8fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-08T10:14:28Z",
+      "side": 1,
+      "message": "Alright, I will ask to become a committer, hope this works out.\nRegarding the relation chain, starting from 373703 I\u0027ll be submitting independently.",
+      "parentUuid": "026b5388_a100cddd",
+      "revId": "6f47ab90c1b9ab70da0b3b52f4ee6c72ba306ef6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
