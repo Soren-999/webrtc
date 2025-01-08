@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4eb028_efbdbfbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-08T16:16:55Z",
+      "side": 1,
+      "message": "some of the issues smell more like clang-tidy improvments rather than pure lint issues.\ne.g. avoiding copy in loops by using refernce instead of value.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "366810ad362b95a2417434918b9afc6513221141",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fa15c6_0ce139d8",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-08T16:16:55Z",
+      "side": 1,
+      "message": "next step could be to replace `auto` with `MapEntry`\n\nusing auto doesn\u0027t look like have a good motivation here.\nhttps://google.github.io/styleguide/cppguide.html#Type_deduction",
+      "range": {
+        "startLine": 201,
+        "startChar": 13,
+        "endLine": 201,
+        "endChar": 17
+      },
+      "revId": "366810ad362b95a2417434918b9afc6513221141",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
