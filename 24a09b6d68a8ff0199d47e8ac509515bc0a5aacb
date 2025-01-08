@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f91dc2_21e0b2fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-08T15:32:52Z",
+      "side": 1,
+      "message": "A bug was missing here and caused presubmit.py to fail, I added it now. Can you please re-run?",
+      "revId": "24a09b6d68a8ff0199d47e8ac509515bc0a5aacb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
