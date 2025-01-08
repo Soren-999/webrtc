@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '689f97729276d80f8c5b5a8db699161ebecd9151',
+  'chromium_revision': 'e8bb611863744a28f49b5918f9dd3dbe8a454f6f',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,9 +64,9 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@53b940d76ff8d0b55b4d6644d948f441c1b801e8',
+    'https://chromium.googlesource.com/chromium/src/base@4c7fb689f9e7b0fce910a382ebc724e24edce8d1',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@4aba7b76ec765b0fe78cf6341887aaa80832f8c6',
+    'https://chromium.googlesource.com/chromium/src/build@f3e95cc9a07a76a7700eec429dacf0ea55cf9c01',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@dc741883264b58654396d30d5b8d077d4d7d758f',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -461,7 +461,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@dc967b5baf7b55f50cb94912b22e5ce6555bd155',
+    'https://chromium.googlesource.com/chromium/src/tools@79ee8925047ab60256ffc2adfefeec0a591900a7',
 
   'src/third_party/espresso': {
       'packages': [
