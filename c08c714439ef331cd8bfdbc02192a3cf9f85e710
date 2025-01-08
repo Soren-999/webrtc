@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dba80cb_89ef5667",
+        "filename": "rtc_base/byte_order.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-08T15:03:26Z",
+      "side": 1,
+      "message": "This is a weird change  ¯\\_(ツ)_/¯",
+      "revId": "c08c714439ef331cd8bfdbc02192a3cf9f85e710",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
