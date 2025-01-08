@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1700a6cd_c2c31882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 53
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-08T08:13:02Z",
+      "side": 1,
+      "message": "almost there!",
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848c6637_e75275d0",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-08T08:13:02Z",
+      "side": 1,
+      "message": "1) let\u0027s make this LS_INFO, wdyt ?\n\n2) \"IsSupportedByPeer\" doesn\u0027t feel like the quite right condition...\nmaybe we should fold this check into the controller...\n\nif (dtls_stun_piggyback_controller_.ShouldDropPacket(packet)) ?",
+      "range": {
+        "startLine": 1650,
+        "startChar": 12,
+        "endLine": 1650,
+        "endChar": 22
+      },
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

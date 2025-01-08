@@ -379,6 +379,30 @@
       },
       "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a98ffc3_78d08fa4",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-08T08:13:02Z",
+      "side": 1,
+      "message": "1) what if certificates already contain ECDSA ?\n\nI think this check should be removed and we should trust that the length check work...cause if it doesn\u0027t...that is bad.\n\nIf you \"insist\" to keep it, please make it explicit what you actually\nwant...\"the effective certificates\" are such that they are not to big.\n\n2) when I tested RSA (in the doc), I got bigger packets,\nbut not by a lot...why is that ?",
+      "parentUuid": "d2e7d8c2_b2f1446b",
+      "range": {
+        "startLine": 927,
+        "startChar": 50,
+        "endLine": 927,
+        "endChar": 55
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
