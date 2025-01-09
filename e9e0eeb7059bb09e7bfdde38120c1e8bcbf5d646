@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912bd486_c222c907",
+        "filename": "modules/third_party/fft/fft.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-09T10:28:15Z",
+      "side": 1,
+      "message": "it feels like a space would be helpful here\n```suggestion\n * must be called once for each dimension, but the calls may be in any order.\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "e9e0eeb7059bb09e7bfdde38120c1e8bcbf5d646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041531f7_cb72aa1b",
+        "filename": "modules/third_party/fft/fft.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-09T10:28:15Z",
+      "side": 1,
+      "message": "ditto\n```suggestion\n * maxp);\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 4
+      },
+      "revId": "e9e0eeb7059bb09e7bfdde38120c1e8bcbf5d646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
