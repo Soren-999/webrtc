@@ -16,6 +16,24 @@
       "message": "third party code likely be better to keep as is -\nit may follow completely different style than WebRTC",
       "revId": "45b80b0c07e4fd7929367a30437609b9c149e9aa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e4db56_23ca16ab",
+        "filename": "examples/objc/AppRTCMobile/third_party/SocketRocket/SRWebSocket.m",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-09T11:50:06Z",
+      "side": 1,
+      "message": "perhaps add \"| grep -v third_party\" into the pipeline?",
+      "parentUuid": "f405e3ea_933ca21c",
+      "revId": "45b80b0c07e4fd7929367a30437609b9c149e9aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
