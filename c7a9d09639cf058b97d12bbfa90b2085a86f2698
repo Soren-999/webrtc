@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8515d910_0171e8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-09T11:50:57Z",
+      "side": 1,
+      "message": "Comment about third_party applies here too (two directories).",
+      "revId": "c7a9d09639cf058b97d12bbfa90b2085a86f2698",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
