@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f405e3ea_933ca21c",
+        "filename": "examples/objc/AppRTCMobile/third_party/SocketRocket/SRWebSocket.m",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-09T11:16:02Z",
+      "side": 1,
+      "message": "third party code likely be better to keep as is -\nit may follow completely different style than WebRTC",
+      "revId": "45b80b0c07e4fd7929367a30437609b9c149e9aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
