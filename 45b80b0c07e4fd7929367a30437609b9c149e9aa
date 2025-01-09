@@ -52,6 +52,24 @@
       "parentUuid": "65e4db56_23ca16ab",
       "revId": "45b80b0c07e4fd7929367a30437609b9c149e9aa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffb41b6_1471fd45",
+        "filename": "examples/objc/AppRTCMobile/third_party/SocketRocket/SRWebSocket.m",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-09T12:46:04Z",
+      "side": 1,
+      "message": "That sounds good. Make that a separate CL.",
+      "parentUuid": "bd0a3cb6_b0f86b92",
+      "revId": "45b80b0c07e4fd7929367a30437609b9c149e9aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
