@@ -16,6 +16,24 @@
       "message": "not that many matlab files.\n\nsame time there shouldn\u0027t be much objc files outside of the sdk/objc\nso alternative might be to try to guess file type of .m files based on the folder.\n\nCurrent approach looks more robust thougt:\n  If matlab file would be auto-formatted as objc, that would be visible and easy to revert.\n  if objc file would not be auto-formatted, that would likely go unnoticed for extended period of time.",
       "revId": "1b6954537bd9ee3703bb9e2b92e5d7b7cfbf90d4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b1142a_fec56a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-09T16:18:31Z",
+      "side": 1,
+      "message": "and in addition there\u0027s the issue where c++ headers are interpreted as objc, which will then not be formatted too",
+      "parentUuid": "4520a37a_8514e11b",
+      "revId": "1b6954537bd9ee3703bb9e2b92e5d7b7cfbf90d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
