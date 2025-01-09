@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0050a0_f1fad52d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-09T13:11:11Z",
+      "side": 1,
+      "message": "It\u0027s not supported as we\u0027re using 18.0.0, while it was introduced in 18.1: https://releases.llvm.org/18.1.0/tools/clang/docs/ReleaseNotes.html#clang-format\n\nI will proceed with the nested .clang-format files and in the future we can follow up and use a single .clang-format-ignore that will skip all `**/third_party/**` files\n\n➜  which clang-format\n/data/users/btsirkin/webrtc/depot_tools/clang-format\n➜  clang-format --version\nclang-format version 18.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project 10664813fca8d5ccbfd90bae9e791b7062dabd7c)",
+      "parentUuid": "57064691_19e26ed5",
+      "revId": "45b80b0c07e4fd7929367a30437609b9c149e9aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f405e3ea_933ca21c",
