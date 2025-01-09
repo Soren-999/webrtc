@@ -62,9 +62,6 @@ vars = {
 }
 
 deps = {
-  # TODO(kjellander): Move this to be Android-only.
-  'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@f16e13e81c416c47f05aa5a47b8d2cd2dbd9468e',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@fdd1d9a6db2330fab13f0afc7eda6f5e73517680',
   'src/buildtools':
@@ -259,18 +256,6 @@ deps = {
           },
       ],
       'condition': 'checkout_android',
-      'dep_type': 'cipd',
-  },
-
-  # TODO(webrtc:42223878): This is only needed for //base.
-  'src/third_party/android_build_tools/nullaway/cipd': {
-      'packages': [
-          {
-               'package': 'chromium/third_party/android_build_tools/nullaway',
-               'version': '65WJkoinJEXvtu9xwdDNDb3QCbqBAl8FKDpgnXr3iiEC',
-          },
-      ],
-      'condition': 'checkout_android and non_git_source',
       'dep_type': 'cipd',
   },
 
