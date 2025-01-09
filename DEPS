@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'eda77f5ca83ba11cde48358a1151bfaa87090b43',
+  'chromium_revision': '747d058c65f1f0f40506453ab16394bd78cc99f4',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,7 +64,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@86589e79b561929ebaf0e8241fd67adfc6235d52',
+    'https://chromium.googlesource.com/chromium/src/base@f16e13e81c416c47f05aa5a47b8d2cd2dbd9468e',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@03ff285e13356633bd28ea1187e74b0e0c113441',
   'src/buildtools':
@@ -79,9 +79,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@91342f3ce94e010e51109553e1b5b5f14876cab6',
+    'https://chromium.googlesource.com/chromium/src/testing@804ff23031f1a3034c0c5b6e32eb8bbda75f7665',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@08a349bdd0a06b9570934e1ddeb2ca81d94ea62c',
+    'https://chromium.googlesource.com/chromium/src/third_party@bc2be6545162a8e599debc08a4ba38a0b83c9825',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -461,7 +461,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@4603efa414d857d58c3c26f3799b8d1cc822dc15',
+    'https://chromium.googlesource.com/chromium/src/tools@0ecbf3a2bdccae88669b06e10e55ebab3a920adf',
 
   'src/third_party/espresso': {
       'packages': [
