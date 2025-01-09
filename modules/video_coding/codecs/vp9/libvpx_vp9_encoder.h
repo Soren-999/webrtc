@@ -240,6 +240,10 @@ class LibvpxVp9Encoder : public VideoEncoder {
   bool config_changed_;
 
   const LibvpxVp9EncoderInfoSettings encoder_info_override_;
+
+  // Determine whether the frame should be sampled for PSNR.
+  bool ShouldBeSampledForPsnr(uint32_t rtp_timestamp);
+  std::optional<uint32_t> last_rtp_timestamp_sampled_for_psnr_;
 };
 
 }  // namespace webrtc

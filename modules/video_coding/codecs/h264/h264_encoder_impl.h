@@ -118,6 +118,10 @@ class H264EncoderImpl : public VideoEncoder {
   bool has_reported_error_;
 
   std::vector<uint8_t> tl0sync_limit_;
+
+  // Determine whether the frame should be sampled for PSNR.
+  bool ShouldBeSampledForPsnr(uint32_t rtp_timestamp);
+  std::optional<uint32_t> last_rtp_timestamp_sampled_for_psnr_;
 };
 
 }  // namespace webrtc

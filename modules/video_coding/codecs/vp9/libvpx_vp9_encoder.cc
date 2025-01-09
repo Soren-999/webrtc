@@ -11,6 +11,8 @@
 
 #include <memory>
 
+#include "modules/video_coding/svc/simulcast_to_svc_converter.h"
+
 #ifdef RTC_ENABLE_VP9
 
 #include <algorithm>
@@ -824,9 +826,11 @@ int LibvpxVp9Encoder::InitAndSetControlSettings() {
     return WEBRTC_VIDEO_CODEC_ERR_PARAMETER;
   }
 
-  const vpx_codec_err_t rv = libvpx_->codec_enc_init(
-      encoder_, vpx_codec_vp9_cx(), config_,
-      config_->g_bit_depth == VPX_BITS_8 ? 0 : VPX_CODEC_USE_HIGHBITDEPTH);
+  vpx_codec_flags_t flags =
+      config_->g_bit_depth == VPX_BITS_8 ? 0 : VPX_CODEC_USE_HIGHBITDEPTH;
+
+  const vpx_codec_err_t rv =
+      libvpx_->codec_enc_init(encoder_, vpx_codec_vp9_cx(), config_, flags);
   if (rv != VPX_CODEC_OK) {
     RTC_LOG(LS_ERROR) << "Init error: " << libvpx_->codec_err_to_string(rv);
     return WEBRTC_VIDEO_CODEC_UNINITIALIZED;
@@ -1201,6 +1205,9 @@ int LibvpxVp9Encoder::Encode(const VideoFrame& input_image,
   vpx_enc_frame_flags_t flags = 0;
   if (force_key_frame_) {
     flags = VPX_EFLAG_FORCE_KF;
+  }
+  if (ShouldBeSampledForPsnr(input_image.rtp_timestamp())) {
+    flags |= VPX_EFLAG_CALCULATE_PSNR;
   }
 
   if (svc_controller_) {
@@ -1741,6 +1748,22 @@ void LibvpxVp9Encoder::GetEncodedLayerFrame(const vpx_codec_cx_pkt* pkt) {
   int qp = -1;
   libvpx_->codec_control(encoder_, VP8E_GET_LAST_QUANTIZER, &qp);
   encoded_image_.qp_ = qp;
+  // Pull PSNR which which is not pushed for VP9.
+  // TODO: bugs.webrtc.org/388070060 - check SVC behavior.
+  // TODO: bugs.webrtc.org/388070060 - this is broken for simulcast which seems
+  // to be using kSVC.
+  vpx_codec_iter_t iter = nullptr;
+  encoded_image_.psnr_y_ = std::nullopt;
+  encoded_image_.psnr_u_ = std::nullopt;
+  encoded_image_.psnr_v_ = std::nullopt;
+  while (const vpx_codec_cx_pkt* pkt = vpx_codec_get_cx_data(encoder_, &iter)) {
+    if (pkt->kind == VPX_CODEC_PSNR_PKT) {
+      // PSNR index: 0: total, 1: Y, 2: U, 3: V
+      encoded_image_.psnr_y_ = pkt->data.psnr.psnr[1];
+      encoded_image_.psnr_u_ = pkt->data.psnr.psnr[2];
+      encoded_image_.psnr_v_ = pkt->data.psnr.psnr[3];
+    }
+  }
 
   const bool end_of_picture = encoded_image_.SpatialIndex().value_or(0) + 1 ==
                               num_active_spatial_layers_;
@@ -2099,6 +2122,15 @@ rtc::scoped_refptr<VideoFrameBuffer> LibvpxVp9Encoder::PrepareBufferForProfile0(
       RTC_DCHECK_NOTREACHED();
   }
   return mapped_buffer;
+}
+
+bool LibvpxVp9Encoder::ShouldBeSampledForPsnr(uint32_t rtp_timestamp) {
+  if (!last_rtp_timestamp_sampled_for_psnr_.has_value() ||
+      (rtp_timestamp - *last_rtp_timestamp_sampled_for_psnr_ >= 90'000)) {
+    last_rtp_timestamp_sampled_for_psnr_ = rtp_timestamp;
+    return true;
+  }
+  return false;
 }
 
 }  // namespace webrtc
