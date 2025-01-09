@@ -34,6 +34,24 @@
       "parentUuid": "f405e3ea_933ca21c",
       "revId": "45b80b0c07e4fd7929367a30437609b9c149e9aa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0a3cb6_b0f86b92",
+        "filename": "examples/objc/AppRTCMobile/third_party/SocketRocket/SRWebSocket.m",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-09T12:34:58Z",
+      "side": 1,
+      "message": "Sounds good I will exclude everywhere. I\u0027d like to land a local .clang-format file in third party dirs that will completely disable format there. Does that sound good?",
+      "parentUuid": "65e4db56_23ca16ab",
+      "revId": "45b80b0c07e4fd7929367a30437609b9c149e9aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
