@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf23257b_341eed10",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-09T18:52:37Z",
+      "side": 1,
+      "message": "I actually would prefer to remake interface to the dtls_stun_piggyback_controller_\nso that the changes needed for 1.3 could be made entirely in that file.\n\nI think you\u0027re leaning the other way...\nlet have @hta@webrtc.org vote on this too ?",
+      "parentUuid": "f9a4f4cb_dbafe4c0",
+      "range": {
+        "startLine": 1650,
+        "startChar": 12,
+        "endLine": 1650,
+        "endChar": 22
+      },
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d5bc13e_92402edb",
         "filename": "p2p/dtls/dtls_transport.cc",
         "patchSetId": 53
@@ -78,6 +102,24 @@
       "writtenOn": "2025-01-09T17:59:29Z",
       "side": 1,
       "message": "IsDtlsHandshakePacket is more complicated with DTLS 1.3. Will update to use IsDtlsPacket together with a ice_transport-\u003eIsDtlsHandshakeComplete() in a follow-up CL.",
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba95b31b_838fc88e",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-09T18:52:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3d5bc13e_92402edb",
       "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -95,6 +137,24 @@
       "writtenOn": "2025-01-09T17:59:29Z",
       "side": 1,
       "message": "This got a bit more complicated with DTLS 1.3 but here we can check the DTLS state and only allow this before the connection is established (afterwards we can safely drop)",
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ddb3a9_29e63b8a",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-09T18:52:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9db5ebe5_f7f2b63e",
       "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

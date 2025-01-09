@@ -427,6 +427,30 @@
       },
       "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb222ad_84109a70",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-09T18:52:37Z",
+      "side": 1,
+      "message": "I still think this is a bad idea.\nWhat do you think about letting @hta@webrtc.org cast a vote ?",
+      "parentUuid": "d1a07a9f_7ef02dea",
+      "range": {
+        "startLine": 927,
+        "startChar": 50,
+        "endLine": 927,
+        "endChar": 55
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
