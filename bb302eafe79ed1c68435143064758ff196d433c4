@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a30b8eb_c2ab7a67",
+        "filename": "common_audio/third_party/.clang-format",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-09T13:38:34Z",
+      "side": 1,
+      "message": "I think the newline is automatically applied, as in my local editor it doesn\u0027t exist in this commit",
+      "revId": "bb302eafe79ed1c68435143064758ff196d433c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
