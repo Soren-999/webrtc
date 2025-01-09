@@ -39,6 +39,64 @@
       },
       "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a4f4cb_dbafe4c0",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-09T17:59:29Z",
+      "side": 1,
+      "message": "1) Done.\n2) The logic will have to change for DTLS 1.3 since we need to look at the DTLS state (we can get from the transport) instead of the packet. I want to split that to a separate CL which will make it easier to understand what changes and why the current plan no longer works.",
+      "parentUuid": "848c6637_e75275d0",
+      "range": {
+        "startLine": 1650,
+        "startChar": 12,
+        "endLine": 1650,
+        "endChar": 22
+      },
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5bc13e_92402edb",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-09T17:59:29Z",
+      "side": 1,
+      "message": "IsDtlsHandshakePacket is more complicated with DTLS 1.3. Will update to use IsDtlsPacket together with a ice_transport-\u003eIsDtlsHandshakeComplete() in a follow-up CL.",
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db5ebe5_f7f2b63e",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-09T17:59:29Z",
+      "side": 1,
+      "message": "This got a bit more complicated with DTLS 1.3 but here we can check the DTLS state and only allow this before the connection is established (afterwards we can safely drop)",
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

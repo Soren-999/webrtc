@@ -403,6 +403,30 @@
       },
       "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a07a9f_7ef02dea",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-09T17:59:29Z",
+      "side": 1,
+      "message": "1) If you configure a ECDSA certificate instead of the default \"generate one for me\" DTLS-in-STUN will *not* be used. Determining the certificate type from the certificate is sadly not trivial (surprise! I tried...).\nAnd then the calculation of whether a certificate and handshake would fit into a STUN packet can not even be done here since we do not have all the information like the remote ufrag length at hand so at best we would need to use a magic constant for overhead.\nAnd I want to avoid the \"oh we tried but the certificate turned out to be too large and now we need to restart the DTLS process\" case.\n\nWhat RSA key size did you try with? The default might be 1024 but that is weak and we support 2048 (which I think still fits) and 4096 + 8192. https://issues.webrtc.org/issues/364338811 has more details about my battle with that topic ;-)",
+      "parentUuid": "3a98ffc3_78d08fa4",
+      "range": {
+        "startLine": 927,
+        "startChar": 50,
+        "endLine": 927,
+        "endChar": 55
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
