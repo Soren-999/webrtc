@@ -33,6 +33,24 @@
       "message": "you need to add deps on absl/strings:string_view for that.\n\nUnfortunetely webrtc build cleaner tool doesn\u0027t detect when absl dependency is missing for a test webrtc target [I tried to fixed that with https://chromium-review.googlesource.com/c/chromium/src/+/5797394, but without much success in convincing chromium 3rd party dependencies owner this is a right way to do]",
       "revId": "20c1fd973568ff29a68bbb5c4fa411c97bb24e27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa941fd_e52474a0",
+        "filename": "audio/mock_voe_channel_proxy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-01-10T12:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be75fdd4_7f0f0d10",
+      "revId": "20c1fd973568ff29a68bbb5c4fa411c97bb24e27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
