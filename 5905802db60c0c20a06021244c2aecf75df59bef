@@ -89,6 +89,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7332025c_e2d15c37",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-10T15:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d9d2c7_6d0e021f",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a80210d5_2df43e2d",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "we\u0027re depending on the blocking call for correctness here, since that\u0027s the one that guarantees that nobody else comes in and puts in a new channel_. Turns out that channel_ is cleared when a media section is rejected and instantiated when a media section is accepted - so it\u0027s not const over the lifetime of a transceiver, as I had first hoped.\n\nBut still, moving the move down makes sense. Moved. (And commented carefully!)",
       "parentUuid": "6e8e78aa_3ce13217",
+      "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2742fcb6_977c0516",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-10T15:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0733c6ca_c388214a",
       "revId": "5905802db60c0c20a06021244c2aecf75df59bef",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
