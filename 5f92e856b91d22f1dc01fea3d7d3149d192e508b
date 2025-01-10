@@ -33,6 +33,57 @@
       "message": "ping?",
       "revId": "5f92e856b91d22f1dc01fea3d7d3149d192e508b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d98f4e3_7b2095dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-01-10T14:34:05Z",
+      "side": 1,
+      "message": "sorry for the delay - catching up after the holidays 😊\n\nlgtm - one minor suggestion below but still lgtm",
+      "revId": "5f92e856b91d22f1dc01fea3d7d3149d192e508b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3fa29f_c359004c",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-01-10T14:34:05Z",
+      "side": 1,
+      "message": "```suggestion\n  context()-\u003eworker_thread()-\u003eBlockingCall([\u0026, channel_to_delete \u003d std::move(channel_)]() {\n```",
+      "revId": "5f92e856b91d22f1dc01fea3d7d3149d192e508b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2afa13_5d4c4d28",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-01-10T14:34:05Z",
+      "side": 1,
+      "message": "(to explain the above suggestion)\n\nyou could std::move() channel_ in the lambda capture instead, which would mean that channel_ is nullptr before the lambda runs and is nulled on the signaling thread instead of the worker - even though the object itself, is still destroyed on the worker thread.",
+      "revId": "5f92e856b91d22f1dc01fea3d7d3149d192e508b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
