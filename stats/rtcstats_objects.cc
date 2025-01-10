@@ -10,11 +10,13 @@
 
 #include "api/stats/rtcstats_objects.h"
 
+#include <memory>
+#include <string>
 #include <utility>
 
 #include "api/stats/attribute.h"
 #include "api/stats/rtc_stats.h"
-#include "rtc_base/checks.h"
+#include "api/units/timestamp.h"
 
 namespace webrtc {
 
@@ -318,6 +320,10 @@ WEBRTC_RTCSTATS_IMPL(
     AttributeInit("pliCount", &pli_count),
     AttributeInit("nackCount", &nack_count),
     AttributeInit("qpSum", &qp_sum),
+    AttributeInit("psnrSumY", &psnr_sum_y),
+    AttributeInit("psnrSumU", &psnr_sum_u),
+    AttributeInit("psnrSumV", &psnr_sum_v),
+    AttributeInit("psnrMeasurements", &psnr_measurements),
     AttributeInit("active", &active),
     AttributeInit("powerEfficientEncoder", &power_efficient_encoder),
     AttributeInit("scalabilityMode", &scalability_mode),

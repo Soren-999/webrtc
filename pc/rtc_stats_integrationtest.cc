@@ -37,6 +37,7 @@
 #include "pc/test/peer_connection_test_wrapper.h"
 #include "pc/test/rtc_stats_obtainer.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/gunit.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/trace_event.h"
 #include "rtc_base/virtual_socket_server.h"
@@ -782,8 +783,16 @@ class RTCStatsReportVerifier {
       verifier.TestAttributeIsNonNegative<uint32_t>(outbound_stream.pli_count);
       if (*outbound_stream.frames_encoded > 0) {
         verifier.TestAttributeIsNonNegative<uint64_t>(outbound_stream.qp_sum);
+        verifier.TestAttributeIsNonNegative(outbound_stream.psnr_sum_y);
+        verifier.TestAttributeIsNonNegative(outbound_stream.psnr_sum_u);
+        verifier.TestAttributeIsNonNegative(outbound_stream.psnr_sum_v);
+        verifier.TestAttributeIsNonNegative(outbound_stream.psnr_measurements);
       } else {
         verifier.TestAttributeIsUndefined(outbound_stream.qp_sum);
+        verifier.TestAttributeIsUndefined(outbound_stream.psnr_sum_y);
+        verifier.TestAttributeIsUndefined(outbound_stream.psnr_sum_u);
+        verifier.TestAttributeIsUndefined(outbound_stream.psnr_sum_v);
+        verifier.TestAttributeIsUndefined(outbound_stream.psnr_measurements);
       }
     } else {
       verifier.TestAttributeIsUndefined(outbound_stream.fir_count);
@@ -791,6 +800,10 @@ class RTCStatsReportVerifier {
       verifier.TestAttributeIsIDReference(outbound_stream.media_source_id,
                                           RTCAudioSourceStats::kType);
       verifier.TestAttributeIsUndefined(outbound_stream.qp_sum);
+      verifier.TestAttributeIsUndefined(outbound_stream.psnr_sum_y);
+      verifier.TestAttributeIsUndefined(outbound_stream.psnr_sum_u);
+      verifier.TestAttributeIsUndefined(outbound_stream.psnr_sum_v);
+      verifier.TestAttributeIsUndefined(outbound_stream.psnr_measurements);
     }
     verifier.TestAttributeIsNonNegative<uint32_t>(outbound_stream.nack_count);
     verifier.TestAttributeIsOptionalIDReference(
