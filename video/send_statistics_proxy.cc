@@ -13,19 +13,49 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
 #include <limits>
+#include <map>
+#include <optional>
+#include <string>
 #include <utility>
+#include <vector>
 
 #include "absl/strings/match.h"
+#include "api/field_trials_view.h"
+#include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
+#include "api/video/encoded_image.h"
+#include "api/video/video_adaptation_counters.h"
+#include "api/video/video_adaptation_reason.h"
+#include "api/video/video_bitrate_allocation.h"
 #include "api/video/video_codec_constants.h"
 #include "api/video/video_codec_type.h"
+#include "api/video/video_content_type.h"
+#include "api/video/video_frame_type.h"
+#include "api/video/video_timing.h"
 #include "api/video_codecs/video_codec.h"
+#include "call/rtp_config.h"
+#include "call/video_send_stream.h"
+#include "common_video/frame_counts.h"
+#include "common_video/include/quality_limitation_reason.h"
+#include "modules/rtp_rtcp/include/report_block_data.h"
+#include "modules/rtp_rtcp/include/rtcp_statistics.h"
+#include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
+#include "modules/video_coding/codecs/interface/common_constants.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/mod_ops.h"
 #include "rtc_base/strings/string_builder.h"
+#include "rtc_base/synchronization/mutex.h"
+#include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/metrics.h"
+#include "video/config/video_encoder_config.h"
+#include "video/stats_counter.h"
+#include "video/video_stream_encoder_observer.h"
 
 namespace webrtc {
 namespace {
@@ -1014,6 +1044,22 @@ void SendStatisticsProxy::OnSendEncodedImage(
         uma_container_->qp_counters_[spatial_idx].h264.Add(encoded_image.qp_);
       }
     }
+  }
+  RTC_LOG(LS_ERROR) << "HAS VALUE? " << encoded_image.psnr_y_.has_value();
+  if (encoded_image.psnr_y_.has_value() && encoded_image.psnr_u_.has_value() &&
+      encoded_image.psnr_v_.has_value()) {
+    if (!stats->psnr_sum_y) {
+      stats->psnr_sum_y = 0.0;
+      stats->psnr_sum_u = 0.0;
+      stats->psnr_sum_v = 0.0;
+    }
+    *stats->psnr_sum_y += *encoded_image.psnr_y_;
+    *stats->psnr_sum_u += *encoded_image.psnr_u_;
+    *stats->psnr_sum_v += *encoded_image.psnr_v_;
+    if (!stats->psnr_measurements) {
+      stats->psnr_measurements = 0;
+    }
+    *stats->psnr_measurements += 1;
   }
 
   // If any of the simulcast streams have a huge frame, it should be counted

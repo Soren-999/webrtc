@@ -20,27 +20,35 @@
 #include "absl/algorithm/container.h"
 #include "absl/base/macros.h"
 #include "absl/base/nullability.h"
-#include "absl/strings/match.h"
+#include "absl/container/inlined_vector.h"
 #include "api/environment/environment.h"
 #include "api/field_trials_view.h"
 #include "api/scoped_refptr.h"
 #include "api/video/encoded_image.h"
-#include "api/video/i420_buffer.h"
+#include "api/video/render_resolution.h"
+#include "api/video/video_codec_constants.h"
+#include "api/video/video_codec_type.h"
+#include "api/video/video_content_type.h"
 #include "api/video/video_frame.h"
+#include "api/video/video_frame_buffer.h"
+#include "api/video/video_frame_type.h"
+#include "api/video/video_timing.h"
 #include "api/video_codecs/scalability_mode.h"
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/video_encoder.h"
+#include "common_video/generic_frame_descriptor/generic_frame_info.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "modules/video_coding/include/video_error_codes.h"
 #include "modules/video_coding/svc/create_scalability_structure.h"
 #include "modules/video_coding/svc/scalable_video_controller.h"
-#include "modules/video_coding/svc/scalable_video_controller_no_layering.h"
+#include "modules/video_coding/utility/frame_sampler.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/experiments/encoder_info_settings.h"
 #include "rtc_base/logging.h"
 #include "third_party/libaom/source/libaom/aom/aom_codec.h"
 #include "third_party/libaom/source/libaom/aom/aom_encoder.h"
+#include "third_party/libaom/source/libaom/aom/aom_image.h"
 #include "third_party/libaom/source/libaom/aom/aomcx.h"
 
 #if (defined(WEBRTC_ARCH_ARM) || defined(WEBRTC_ARCH_ARM64)) && \
@@ -136,6 +144,9 @@ class LibaomAv1Encoder final : public VideoEncoder {
   // TODO(webrtc:351644568): Remove this kill-switch after the feature is fully
   // deployed.
   bool adaptive_max_consec_drops_;
+
+  // Determine whether the frame should be sampled for PSNR.
+  FrameSampler psnr_frame_sampler_;
 };
 
 int32_t VerifyCodecSettings(const VideoCodec& codec_settings) {
@@ -177,7 +188,8 @@ LibaomAv1Encoder::LibaomAv1Encoder(const Environment& env,
       timestamp_(0),
       encoder_info_override_(env.field_trials()),
       adaptive_max_consec_drops_(!env.field_trials().IsDisabled(
-          "WebRTC-LibaomAv1Encoder-AdaptiveMaxConsecDrops")) {}
+          "WebRTC-LibaomAv1Encoder-AdaptiveMaxConsecDrops")),
+      psnr_frame_sampler_(kVideoPayloadTypeFrequency) {}
 
 LibaomAv1Encoder::~LibaomAv1Encoder() {
   Release();
@@ -666,6 +678,9 @@ int32_t LibaomAv1Encoder::Encode(
 
     aom_enc_frame_flags_t flags =
         layer_frame->IsKeyframe() ? AOM_EFLAG_FORCE_KF : 0;
+    if (psnr_frame_sampler_.ShouldBeSampled(frame.rtp_timestamp())) {
+      flags |= AOM_EFLAG_CALCULATE_PSNR;
+    }
 
     if (SvcEnabled()) {
       SetSvcLayerId(*layer_frame);
@@ -736,6 +751,11 @@ int32_t LibaomAv1Encoder::Encode(
 
         encoded_image.SetColorSpace(frame.color_space());
         ++data_pkt_count;
+      } else if (pkt->kind == AOM_CODEC_PSNR_PKT) {
+        // PSNR index: 0: total, 1: Y, 2: U, 3: V
+        encoded_image.psnr_y_ = pkt->data.psnr.psnr[1];
+        encoded_image.psnr_u_ = pkt->data.psnr.psnr[2];
+        encoded_image.psnr_v_ = pkt->data.psnr.psnr[3];
       }
     }
 
