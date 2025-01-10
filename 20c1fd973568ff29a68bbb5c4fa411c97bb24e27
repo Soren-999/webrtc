@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac609c7_05d02732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-10T12:12:04Z",
+      "side": 1,
+      "message": "Nice to see such dependency between recv and send side removed!\n\nHarald, adding you just FYI. As I understand that aligns with your interest in untangling send and receive sides.",
+      "revId": "20c1fd973568ff29a68bbb5c4fa411c97bb24e27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be75fdd4_7f0f0d10",
+        "filename": "audio/mock_voe_channel_proxy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-10T12:12:04Z",
+      "side": 1,
+      "message": "you need to add deps on absl/strings:string_view for that.\n\nUnfortunetely webrtc build cleaner tool doesn\u0027t detect when absl dependency is missing for a test webrtc target [I tried to fixed that with https://chromium-review.googlesource.com/c/chromium/src/+/5797394, but without much success in convincing chromium 3rd party dependencies owner this is a right way to do]",
+      "revId": "20c1fd973568ff29a68bbb5c4fa411c97bb24e27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
