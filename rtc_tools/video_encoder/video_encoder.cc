@@ -415,7 +415,7 @@ class TestVideoEncoderFactoryWrapper final {
 
         *(video_codec.VP8()) = VideoEncoder::GetDefaultVp8Settings();
         video_codec.VP8()->numberOfTemporalLayers = temporal_layers;
-        video_codec.qpMax = cricket::kDefaultVideoMaxQpVpx;
+        video_codec.qpMax = cricket::kDefaultVideoMaxQpVp8;
         break;
 
       case kVideoCodecVP9:
@@ -423,7 +423,7 @@ class TestVideoEncoderFactoryWrapper final {
         video_codec.VP9()->numberOfSpatialLayers = spatial_layers;
         video_codec.VP9()->numberOfTemporalLayers = temporal_layers;
         video_codec.VP9()->interLayerPred = inter_layer_pred_mode;
-        video_codec.qpMax = cricket::kDefaultVideoMaxQpVpx;
+        video_codec.qpMax = cricket::kDefaultVideoMaxQpVp9;
         break;
 
       case kVideoCodecH264:
@@ -442,7 +442,7 @@ class TestVideoEncoderFactoryWrapper final {
         } else {
           RTC_LOG(LS_WARNING) << "Failed to configure svc bitrates for av1.";
         }
-        video_codec.qpMax = cricket::kDefaultVideoMaxQpVpx;
+        video_codec.qpMax = cricket::kDefaultVideoMaxQpAv1;
         break;
       case kVideoCodecH265:
         // TODO(bugs.webrtc.org/13485)

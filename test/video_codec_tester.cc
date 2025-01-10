@@ -1115,14 +1115,14 @@ class Encoder : public EncodedImageCallback {
         vc.SetScalabilityMode(std::vector<ScalabilityMode>{
             ScalabilityMode::kL1T1, ScalabilityMode::kL1T2,
             ScalabilityMode::kL1T3}[num_temporal_layers - 1]);
-        vc.qpMax = cricket::kDefaultVideoMaxQpVpx;
+        vc.qpMax = cricket::kDefaultVideoMaxQpVp8;
         break;
       case kVideoCodecVP9:
         *(vc.VP9()) = VideoEncoder::GetDefaultVp9Settings();
-        vc.qpMax = cricket::kDefaultVideoMaxQpVpx;
+        vc.qpMax = cricket::kDefaultVideoMaxQpVp9;
         break;
       case kVideoCodecAV1:
-        vc.qpMax = cricket::kDefaultVideoMaxQpVpx;
+        vc.qpMax = cricket::kDefaultVideoMaxQpAv1;
         break;
       case kVideoCodecH264:
         *(vc.H264()) = VideoEncoder::GetDefaultH264Settings();

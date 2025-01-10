@@ -4915,7 +4915,7 @@ TEST_F(WebRtcVideoChannelFlexfecSendRecvTest,
 TEST_F(WebRtcVideoChannelTest, SetSendCodecsChangesExistingStreams) {
   cricket::VideoSenderParameters parameters;
   cricket::Codec codec = cricket::CreateVideoCodec(100, "VP8");
-  codec.SetParam(kCodecParamMaxQuantization, kDefaultVideoMaxQpVpx);
+  codec.SetParam(kCodecParamMaxQuantization, kDefaultVideoMaxQpVp8);
   parameters.codecs.push_back(codec);
 
   ASSERT_TRUE(send_channel_->SetSenderParameters(parameters));
@@ -4927,14 +4927,14 @@ TEST_F(WebRtcVideoChannelTest, SetSendCodecsChangesExistingStreams) {
       send_channel_->SetVideoSend(last_ssrc_, nullptr, &frame_forwarder));
 
   std::vector<webrtc::VideoStream> streams = stream->GetVideoStreams();
-  EXPECT_EQ(kDefaultVideoMaxQpVpx, streams[0].max_qp);
+  EXPECT_EQ(kDefaultVideoMaxQpVp8, streams[0].max_qp);
 
   parameters.codecs.clear();
-  codec.SetParam(kCodecParamMaxQuantization, kDefaultVideoMaxQpVpx + 1);
+  codec.SetParam(kCodecParamMaxQuantization, kDefaultVideoMaxQpVp8 + 1);
   parameters.codecs.push_back(codec);
   ASSERT_TRUE(send_channel_->SetSenderParameters(parameters));
   streams = fake_call_->GetVideoSendStreams()[0]->GetVideoStreams();
-  EXPECT_EQ(kDefaultVideoMaxQpVpx + 1, streams[0].max_qp);
+  EXPECT_EQ(kDefaultVideoMaxQpVp8 + 1, streams[0].max_qp);
   EXPECT_TRUE(send_channel_->SetVideoSend(last_ssrc_, nullptr, nullptr));
 }
 
@@ -9868,7 +9868,7 @@ class WebRtcVideoChannelSimulcastTest : public ::testing::Test {
       stream.min_bitrate_bps = webrtc::kDefaultMinVideoBitrateBps;
       stream.target_bitrate_bps = stream.max_bitrate_bps =
           GetMaxDefaultBitrateBps(capture_width, capture_height);
-      stream.max_qp = kDefaultVideoMaxQpVpx;
+      stream.max_qp = kDefaultVideoMaxQpVp8;
       expected_streams.push_back(stream);
     }
 
@@ -9896,7 +9896,7 @@ class WebRtcVideoChannelSimulcastTest : public ::testing::Test {
                 video_streams[i].max_bitrate_bps);
 
       EXPECT_GT(video_streams[i].max_qp, 0);
-      EXPECT_EQ(video_streams[i].max_qp, kDefaultVideoMaxQpVpx);
+      EXPECT_EQ(video_streams[i].max_qp, kDefaultVideoMaxQpVp8);
 
       EXPECT_EQ(num_configured_streams > 1 || conference_mode,
                 expected_streams[i].num_temporal_layers.has_value());

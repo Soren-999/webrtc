@@ -104,11 +104,13 @@ int GetDefaultMaxQp(webrtc::VideoCodecType codec_type) {
     case webrtc::kVideoCodecH264:
     case webrtc::kVideoCodecH265:
       return kDefaultVideoMaxQpH26x;
-    case webrtc::kVideoCodecVP8:
-    case webrtc::kVideoCodecVP9:
-    case webrtc::kVideoCodecAV1:
     case webrtc::kVideoCodecGeneric:
-      return kDefaultVideoMaxQpVpx;
+    case webrtc::kVideoCodecVP8:
+      return kDefaultVideoMaxQpVp8;
+    case webrtc::kVideoCodecVP9:
+      return kDefaultVideoMaxQpVp9;
+    case webrtc::kVideoCodecAV1:
+      return kDefaultVideoMaxQpAv1;
   }
 }
 

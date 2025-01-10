@@ -157,7 +157,9 @@ extern const char kAv1FmtpLevelIdx[];
 extern const char kAv1FmtpTier[];
 
 extern const int kDefaultVideoMaxFramerate;
-extern const int kDefaultVideoMaxQpVpx;
+extern const int kDefaultVideoMaxQpAv1;
+extern const int kDefaultVideoMaxQpVp8;
+extern const int kDefaultVideoMaxQpVp9;
 extern const int kDefaultVideoMaxQpH26x;
 
 extern const size_t kConferenceMaxNumSpatialLayers;
