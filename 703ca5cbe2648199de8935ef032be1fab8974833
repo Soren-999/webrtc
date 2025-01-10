@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8d943d_aecc0f95",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-10T15:11:50Z",
+      "side": 1,
+      "message": "```suggestion\nconstexpr TimeDelta kMaxRetransmissionWindow \u003d TimeDelta::Seconds(1);\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 58,
+        "endLine": 77,
+        "endChar": 70
+      },
+      "revId": "703ca5cbe2648199de8935ef032be1fab8974833",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716b366f_bfd61a77",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-10T15:11:50Z",
+      "side": 1,
+      "message": "This is a bit more than just cleanup:\nLastRtt tries to get RTT from last report block for given SSRC, but unlike GetRTT it also has a fallback - grab last RTT for any SSRC,\nso this function can provide a valid RTT a bit faster than the old one (e.g. when arrived RTCP packet is for a video RTP stream, that is more frequent than audio)\n\nI think that is an improvment, just want to clarify it is not a pure cleanup.",
+      "revId": "703ca5cbe2648199de8935ef032be1fab8974833",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
