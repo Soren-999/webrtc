@@ -104,6 +104,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f31040d_c6d12f33",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-12T13:46:49Z",
+      "side": 1,
+      "message": "This turned out not to work.\nIf I just applied this, it would destroy the channel when the lambda is destroyed, which was on the signaling thread (after the blocking call completed).\nIf I added an explicit channel_to_delete.reset() in the function, it claimed that channel_to_delete was passed as const, so it couldn\u0027t be used with reset().\n\nBack to previous version.",
+      "parentUuid": "37ee0aad_5516f490",
+      "revId": "5f92e856b91d22f1dc01fea3d7d3149d192e508b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2afa13_5d4c4d28",
