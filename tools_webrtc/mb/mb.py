@@ -83,20 +83,24 @@ class WebRTCMetaBuildWrapper(mb.MetaBuildWrapper):
                 vpython_exe,
                 '../../' + self.ToSrcRelPath(isolate_map[target]['script'])
             ]
+        elif (is_ios or is_fuchsia or test_type == 'raw'
+              or test_type == 'junit_test'):
+            if is_win:
+                cmdline += ['bin\\run_{}.bat'.format(target)]
+            else:
+                cmdline += ['bin/run_{}'.format(target)]
         elif is_android:
             cmdline += [
                 'luci-auth', 'context', '--', vpython_exe,
                 '../../build/android/test_wrapper/logdog_wrapper.py',
                 '--target', target, '--logdog-bin-cmd',
-                '../../.task_template_packages/logdog_butler',
-                '--logcat-output-file', '${ISOLATED_OUTDIR}/logcats',
-                '--store-tombstones'
+                '../../.task_template_packages/logdog_butler'
             ]
-        elif is_ios or is_fuchsia or test_type == 'raw':
-            if is_win:
-                cmdline += ['bin\\run_{}.bat'.format(target)]
-            else:
-                cmdline += ['bin/run_{}'.format(target)]
+            if test_type != 'junit_test':
+                cmdline += [
+                    '--logcat-output-file', '${ISOLATED_OUTDIR}/logcats',
+                    '--store-tombstones'
+                ]
         else:
             if isolate_map[target].get('use_pipewire', False):
                 cmdline += [
