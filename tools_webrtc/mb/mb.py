@@ -64,8 +64,7 @@ class WebRTCMetaBuildWrapper(mb.MetaBuildWrapper):
                                       output_path=None)
         if test_type not in ('console_test_launcher', 'windowed_test_launcher',
                              'non_parallel_console_test_launcher', 'raw',
-                             'additional_compile_target', 'junit_test',
-                             'script'):
+                             'additional_compile_target', 'script'):
             self.WriteFailureAndRaise('No command line for '
                                       '%s found (test type %s).' %
                                       (target, test_type),
