@@ -537,10 +537,10 @@
       'gn_args': 'is_debug=true',
     },
     'debug_bot': {
-      'mixins': ['debug', 'reclient', 'strict_field_trials'],
+      'mixins': ['debug', 'reclient', 'strict_field_trials', 'rust'],
     },
     'debug_static_bot': {
-      'mixins': ['debug', 'minimal_symbols', 'reclient', 'strict_field_trials'],
+      'mixins': ['debug', 'minimal_symbols', 'reclient', 'strict_field_trials', 'rust'],
     },
     'disable_trace_events': {
       'gn_args': 'rtc_disable_trace_events=true',
@@ -620,7 +620,7 @@
     # 100% release build without DCHECKs while 'release_bot' is a partial
     # release configs since `dcheck_always_on` is set to true.
     'pure_release_bot': {
-      'mixins': ['release', 'reclient', 'dcheck_off'],
+      'mixins': ['release', 'reclient', 'dcheck_off', 'rust'],
     },
     'reclient': {
       'gn_args': 'use_remoteexec=true',
@@ -629,13 +629,16 @@
       'gn_args': 'is_debug=false',
     },
     'release_bot': {
-      'mixins': ['pure_release_bot', 'dcheck_always_on', 'strict_field_trials'],
+      'mixins': ['pure_release_bot', 'dcheck_always_on', 'strict_field_trials', 'rust'],
     },
     'rtc_objc_test_prefix': {
       'gn_args': 'rtc_objc_prefix="RTC_TESTING"',
     },
     'rtti': {
       'gn_args': 'use_rtti=true',
+    },
+    'rust': {
+      'gn_args': 'enable_rust=true enable_chromium_prelude=true enable_rust_cxx=true',
     },
     'strict_field_trials': {
       'gn_args': 'rtc_strict_field_trials="dcheck"',
