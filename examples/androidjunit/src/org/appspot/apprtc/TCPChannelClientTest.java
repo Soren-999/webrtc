@@ -97,7 +97,7 @@ public class TCPChannelClientTest {
   }
 
   @Test
-  public void testConnectIPv6() {
+  public void testConnectIPv6_disabled() {
     setUpIPv6Server();
     try {
       Thread.sleep(SERVER_WAIT);
