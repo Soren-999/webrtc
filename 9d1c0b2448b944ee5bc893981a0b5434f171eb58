@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9b3a82_888c34fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-13T15:04:45Z",
+      "side": 1,
+      "message": "lgtm,\nbut notice the internal_compile_lite problem with any_invokable\nI\u0027ve seen that before and we made some sort of work around (but I don\u0027t rememeber what!) maybe mirko does ??",
+      "revId": "9d1c0b2448b944ee5bc893981a0b5434f171eb58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
