@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0a79da_75f9b2f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-13T07:22:02Z",
+      "side": 1,
+      "message": "Can we merge this commit? thanks!",
+      "revId": "bd4c88e3e7f85c1f6d477d5296e2dae865349665",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
