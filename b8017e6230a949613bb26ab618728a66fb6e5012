@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5ce6f9da_3bbc2e81",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T18:58:36Z",
+      "side": 1,
+      "message": "ReportUsagePattern is used elsewhere not related to metrics so I kept it separate here too.",
+      "parentUuid": "6f9a34c9_834a1441",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "09d4ec60_524c6635",
         "filename": "pc/peer_connection_wrapper.cc",
         "patchSetId": 41
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-13T12:32:31Z",
       "side": 1,
       "message": "I really don\u0027t like having these SLD/SRD calls that only differ in their error format, but that\u0027s not for this CL to fix....",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a60dc5_f4b8ec4c",
+        "filename": "pc/peer_connection_wrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T18:58:36Z",
+      "side": 1,
+      "message": "this one is the more modern variant actually. Can update all the places the old one is used in a follow-up CL",
+      "parentUuid": "09d4ec60_524c6635",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a2e04bf_3f799371",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T18:58:36Z",
+      "side": 1,
+      "message": "I have not been able to trigger this one but we need an equality check so the loop is running over the correct range.\n\nWhen removing the transport info with the C++ API it runs into a DCHECK.\nIt *might* be possible to munge BUNDLE in a way this can be triggered, e.g. by splitting BUNDLE and making two groups.",
+      "parentUuid": "91c13d28_fa1c2c8c",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f74b158a_0efc4914",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 41
@@ -82,6 +136,24 @@
       "writtenOn": "2025-01-13T12:32:31Z",
       "side": 1,
       "message": "Is this the right munging type? We haven\u0027t looked at number of contents here.",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e8670a_12ec6488",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T18:58:36Z",
+      "side": 1,
+      "message": "see above, \"this can never happen\" but if it does we bail out.",
+      "parentUuid": "f74b158a_0efc4914",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03e96e78_dbc55c9b",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T18:58:36Z",
+      "side": 1,
+      "message": "This is not the spec simulcast but the munging with the SIM group also used for VP9 K-SVC. Primary source of SDP munging in the field...",
+      "parentUuid": "cc071575_96ebd54e",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b5b8182_170a76bc",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 41
@@ -116,6 +206,24 @@
       "writtenOn": "2025-01-13T12:32:31Z",
       "side": 1,
       "message": "```suggestion\n    RTC_LOG(LS_WARNING) \u003c\u003c \"SDP munging: No valid session description.\";\n```",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b21a39_8e8c32ca",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T18:58:36Z",
+      "side": 1,
+      "message": "Copy-paste from other place, lets keep this for consistency here.",
+      "parentUuid": "8b5b8182_170a76bc",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -133,6 +241,24 @@
       "writtenOn": "2025-01-13T12:32:31Z",
       "side": 1,
       "message": "actually string comparison is pretty fast. It\u0027s the serialization steps that are awfully complicated (and we therefore assume that they take time).",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f80219_cb817eb4",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T18:58:36Z",
+      "side": 1,
+      "message": "clarified the comment!",
+      "parentUuid": "424c2d82_2ceae97b",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
