@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c0f273_2c6b300c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T12:32:31Z",
+      "side": 1,
+      "message": "Now back from holidays, so giving this a serious look. Had some comments.... but once these are addressed, I think it\u0027s ready to go.",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9a34c9_834a1441",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T12:32:31Z",
+      "side": 1,
+      "message": "Should you move ReportUsagePattern() into ReportCloseUsageMetrics?",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d4ec60_524c6635",
+        "filename": "pc/peer_connection_wrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T12:32:31Z",
+      "side": 1,
+      "message": "I really don\u0027t like having these SLD/SRD calls that only differ in their error format, but that\u0027s not for this CL to fix....",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c13d28_fa1c2c8c",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T12:32:31Z",
+      "side": 1,
+      "message": "Is this correct? The SDP string representation is that all the transport info is replicated in every media section inside a bundle, but I was hoping that the internal rep had a bit more sanity.",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74b158a_0efc4914",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T12:32:31Z",
+      "side": 1,
+      "message": "Is this the right munging type? We haven\u0027t looked at number of contents here.",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc071575_96ebd54e",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T12:32:31Z",
+      "side": 1,
+      "message": "Query: what\u0027s legacy about it? seems like the created test and the set test check for exactly the same thing.",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5b8182_170a76bc",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T12:32:31Z",
+      "side": 1,
+      "message": "```suggestion\n    RTC_LOG(LS_WARNING) \u003c\u003c \"SDP munging: No valid session description.\";\n```",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424c2d82_2ceae97b",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T12:32:31Z",
+      "side": 1,
+      "message": "actually string comparison is pretty fast. It\u0027s the serialization steps that are awfully complicated (and we therefore assume that they take time).",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
