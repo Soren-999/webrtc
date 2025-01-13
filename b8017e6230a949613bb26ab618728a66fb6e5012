@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae190d32_e67c9f37",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T23:30:50Z",
+      "side": 1,
+      "message": "Originally this code was from Jingle\u0027s representation, where transports and contents were separate lists (a much saner approach, in my opinion). So my question is whether the comment makes sense. If it\u0027s not certain to always be true, just delete it.",
+      "parentUuid": "3a2e04bf_3f799371",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f74b158a_0efc4914",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 41
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "see above, \"this can never happen\" but if it does we bail out.",
       "parentUuid": "f74b158a_0efc4914",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fe1fda_231c591f",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T23:30:50Z",
+      "side": 1,
+      "message": "My reaction was mostly to the name \"kNumberOfContents\" and not \"kNumberOfTransports\" (which doesn\u0027t exist (yet?))",
+      "parentUuid": "18e8670a_12ec6488",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -193,6 +229,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a165d8_4b5f943a",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T23:30:50Z",
+      "side": 1,
+      "message": "Ack, it\u0027legacy whether it was present in the original SDP or not.",
+      "parentUuid": "03e96e78_dbc55c9b",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b5b8182_170a76bc",
@@ -224,6 +278,24 @@
       "side": 1,
       "message": "Copy-paste from other place, lets keep this for consistency here.",
       "parentUuid": "8b5b8182_170a76bc",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d685ace_c3db534c",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T23:30:50Z",
+      "side": 1,
+      "message": "Why be consistent? The main purpose of RTC_LOG is that you can grep for the log string in the source code - consistency is actually harmful :-)",
+      "parentUuid": "77b21a39_8e8c32ca",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
