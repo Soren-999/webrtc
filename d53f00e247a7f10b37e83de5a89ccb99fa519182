@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3e6501_a446440f",
+        "filename": "p2p/dtls/dtls_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T16:58:14Z",
+      "side": 1,
+      "message": "Better with kBitmask style!",
+      "parentUuid": "9f867c3d_28e8a69e",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd645ccb_3b1882cc",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-13T11:51:22Z",
       "side": 1,
       "message": "Can we use named bitmasks rather than these bitfields?",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601b78d2_aaadcce0",
+        "filename": "p2p/dtls/dtls_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T16:58:14Z",
+      "side": 1,
+      "message": "which makes it much more readable.",
+      "parentUuid": "bd645ccb_3b1882cc",
       "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3953693d_99ba6bea",
+        "filename": "p2p/dtls/dtls_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T16:58:14Z",
+      "side": 1,
+      "message": "Annotated",
+      "parentUuid": "6f6b819d_e6904d5c",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c7bc5b3_3c0b5400",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-01-13T11:51:22Z",
       "side": 1,
       "message": "I *think* a trailing // comment will keep clang-format from trying to fit the bytes on as few lines as possible, if you want to add comments here about what\u0027s what.",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f18db8_27ac2c64",
+        "filename": "p2p/dtls/dtls_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-13T16:58:14Z",
+      "side": 1,
+      "message": "Done in the packet above, this one was just one record.",
+      "parentUuid": "4c7bc5b3_3c0b5400",
       "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
