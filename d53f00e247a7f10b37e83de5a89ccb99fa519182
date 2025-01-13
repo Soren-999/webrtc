@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2d3401_60b40682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T11:51:22Z",
+      "side": 1,
+      "message": "I think you can make this more readable.",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f867c3d_28e8a69e",
+        "filename": "p2p/dtls/dtls_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T11:51:22Z",
+      "side": 1,
+      "message": "This is equivalent to content_type \u0026 0b11110000 \u003d\u003d 0b000100000 - mixing the shifts and the bitmasks looks confusing.",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd645ccb_3b1882cc",
+        "filename": "p2p/dtls/dtls_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T11:51:22Z",
+      "side": 1,
+      "message": "Can we use named bitmasks rather than these bitfields?",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6b819d_e6904d5c",
+        "filename": "p2p/dtls/dtls_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T11:51:22Z",
+      "side": 1,
+      "message": "Is this a test vector from the standard, or a packet dump from some run?\nWould be good to annotate with explanation of what part of it is unencrypted and thus parseable.",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7bc5b3_3c0b5400",
+        "filename": "p2p/dtls/dtls_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-13T11:51:22Z",
+      "side": 1,
+      "message": "I *think* a trailing // comment will keep clang-format from trying to fit the bytes on as few lines as possible, if you want to add comments here about what\u0027s what.",
+      "revId": "d53f00e247a7f10b37e83de5a89ccb99fa519182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
