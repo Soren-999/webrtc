@@ -159,6 +159,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9449c8_e2422855",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-14T08:18:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4c23db51_bab60bf5",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f74b158a_0efc4914",
@@ -226,6 +244,24 @@
       "side": 1,
       "message": "I think kNumberOfTransports is not an error that can exist. I did not remove it from the UMA enum for the time being since until it is used the name and meaning can be changed.\n\nThere is a consistency check here which I only discovered when writing a test:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/jsep_transport_controller.cc;l\u003d699;drc\u003da378a42c1a419c060aeff740773cf384af7771f7;bpv\u003d1;bpt\u003d1\nWe do not seem to have more consistency checking.",
       "parentUuid": "66fe1fda_231c591f",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5799d40f_dce4cd7b",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-14T08:18:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1db50595_9a136bce",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },

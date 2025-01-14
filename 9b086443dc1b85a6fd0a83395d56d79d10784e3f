@@ -16,6 +16,23 @@
       "message": "Clarifying review comments....",
       "revId": "9b086443dc1b85a6fd0a83395d56d79d10784e3f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da382193_e71a6993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-14T08:18:25Z",
+      "side": 1,
+      "message": "OK, let\u0027s ship it. Deploy, measure and iterate!",
+      "revId": "9b086443dc1b85a6fd0a83395d56d79d10784e3f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
