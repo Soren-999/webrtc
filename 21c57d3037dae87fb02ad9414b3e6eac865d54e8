@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa2ff48_30e23a50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-14T08:23:07Z",
+      "side": 1,
+      "message": "This is to be expected due to our bots (cloudtop etc) not supporting IPv6 (a long-running issue). We should revise this test to say \"if IPv6 not available, skip with FAILED_PRECONDITIONS\" or whatever the language is in Java-land.",
+      "revId": "21c57d3037dae87fb02ad9414b3e6eac865d54e8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
