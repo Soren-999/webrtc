@@ -10,13 +10,18 @@
   'basic_suites': {
     'android_junit_tests': {
       'android_examples_junit_tests': {
+        'remove_mixins': ['android-devices', 'walleye'],
+        'mixins': ['linux-jammy'],
         'args': [
           # Force number of shards to be one because of none hermetic tests
           # in TCPChannelClientTest and DirectRTCClientTest.
           '--shards=1',
-        ]
+        ],
       },
-      'android_sdk_junit_tests': {},
+      'android_sdk_junit_tests': {
+        'remove_mixins': ['android-devices', 'walleye'],
+        'mixins': ['linux-jammy'],
+      },
     },
     'android_tests': {
       'AppRTCMobile_test_apk': {},
