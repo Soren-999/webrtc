@@ -70,6 +70,24 @@
       "parentUuid": "3a438dc0_9fb72f4f",
       "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f583a2_645c3dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-01-14T19:29:09Z",
+      "side": 1,
+      "message": "Since the base Reland CL is not the one I created, I was unable to rebase it.\nWould it be okay to include the base changes in this CL and rebase it onto the main branch?",
+      "parentUuid": "0d447487_63ac9222",
+      "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
