@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c23db51_bab60bf5",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-14T04:18:13Z",
+      "side": 1,
+      "message": "He said \"jingle\"! :-)\n\nWhat Jingle separated was the media content description and the transport description - a great idea!\n\nBut if you look at XEP-0176 it is actually\n\u003ccontent\u003e\n  \u003cdescription/\u003e\n  \u003ctransport ufrag\u003d... pwd\u003d.../\u003e\n\u003c/content\u003e\nThis is not great because unlike in SDP you can not move the ufrag to the session part when bundling (see XEP-0388 for doing that in Jingle... 2013!)\n\nNow cricket::SessionDescription actually gives you both MediaContentDescription and TransportInfos as separate vectors. Which I think is one of the few places where there is a mismatch between naming, class structure and Jingle.\n\nBut then the TransportInfo definition talks about a transport-infos message which is different from transport-info. This might come from the dark ages from before when gingle (for the lack of a better word) and jingle mingled (scnr)\n\nNow separating these two would make sense for bundle so that in a max-bundle offer you would have multiple contents but only a single transport-info. But that is not how it works sadly, the created offer will have transport_infos of size 2.",
+      "parentUuid": "ae190d32_e67c9f37",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f74b158a_0efc4914",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 41
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "My reaction was mostly to the name \"kNumberOfContents\" and not \"kNumberOfTransports\" (which doesn\u0027t exist (yet?))",
       "parentUuid": "18e8670a_12ec6488",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db50595_9a136bce",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-14T04:18:13Z",
+      "side": 1,
+      "message": "I think kNumberOfTransports is not an error that can exist. I did not remove it from the UMA enum for the time being since until it is used the name and meaning can be changed.\n\nThere is a consistency check here which I only discovered when writing a test:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/jsep_transport_controller.cc;l\u003d699;drc\u003da378a42c1a419c060aeff740773cf384af7771f7;bpv\u003d1;bpt\u003d1\nWe do not seem to have more consistency checking.",
+      "parentUuid": "66fe1fda_231c591f",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -296,6 +332,24 @@
       "side": 1,
       "message": "Why be consistent? The main purpose of RTC_LOG is that you can grep for the log string in the source code - consistency is actually harmful :-)",
       "parentUuid": "77b21a39_8e8c32ca",
+      "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c291e1d_12b6450b",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-14T04:18:13Z",
+      "side": 1,
+      "message": "But we use a cool logger which adds line numbers. The consistency is with usage like this:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/sdp_offer_answer.cc;l\u003d3594?q\u003dsdp_offer_answer.cc",
+      "parentUuid": "4d685ace_c3db534c",
       "revId": "b8017e6230a949613bb26ab618728a66fb6e5012",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
