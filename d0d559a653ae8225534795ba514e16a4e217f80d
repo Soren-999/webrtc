@@ -451,6 +451,30 @@
       },
       "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93f36d1_c59e6f46",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-14T12:45:31Z",
+      "side": 1,
+      "message": "just discussed with decision maker (hta).\nhow about putting the configuration.certificates.empty() into\na method called IsCertificateSmallEnoughForDtlsPiggyBack(certificate)\n\nhere and below...\nthe implementation can be the same (e.g if empty).\n\nthis is good enough for me.",
+      "parentUuid": "9fb222ad_84109a70",
+      "range": {
+        "startLine": 927,
+        "startChar": 50,
+        "endLine": 927,
+        "endChar": 55
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

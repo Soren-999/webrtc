@@ -89,6 +89,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8216bf_1050f1e6",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-14T12:45:31Z",
+      "side": 1,
+      "message": "after meeting with all mighty (hta) we agreed to submit first and fix then.\nResolved.",
+      "parentUuid": "cf23257b_341eed10",
+      "range": {
+        "startLine": 1650,
+        "startChar": 12,
+        "endLine": 1650,
+        "endChar": 22
+      },
+      "revId": "df740363bc19ff37efd2040184e12b89b2bdc708",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d5bc13e_92402edb",
