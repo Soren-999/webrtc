@@ -475,6 +475,30 @@
       },
       "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b763bd5_f54f3ab4",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-14T17:32:34Z",
+      "side": 1,
+      "message": "Done. This will also be a place where we can do additional conditions like \"not trialing DTLS 1.3\"",
+      "parentUuid": "a93f36d1_c59e6f46",
+      "range": {
+        "startLine": 927,
+        "startChar": 50,
+        "endLine": 927,
+        "endChar": 55
+      },
+      "revId": "d0d559a653ae8225534795ba514e16a4e217f80d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
