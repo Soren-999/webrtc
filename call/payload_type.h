@@ -41,6 +41,12 @@ class PayloadType : public StrongAlias<class PayloadTypeTag, uint8_t> {
   }
 };
 
+// Does not compile either within or after class
+// static const PayloadType kFirstDynamicPayloadTypeUpperRange{96};
+//  static const PayloadType kLastDynamicPayloadTypeUpperRange{127};
+//  static const PayloadType kFirstDynamicPayloadTypeLowerRange{35};
+//  static const PayloadType kLastDynamicPayloadTypeLowerRange{63};
+
 class PayloadTypeSuggester {
  public:
   virtual ~PayloadTypeSuggester() = default;
