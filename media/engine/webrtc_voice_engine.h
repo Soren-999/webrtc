@@ -413,6 +413,10 @@ class WebRtcVoiceReceiveChannel final
   // current. Only one stream at a time will use the sink.
   void SetDefaultRawAudioSink(
       std::unique_ptr<webrtc::AudioSinkInterface> sink) override;
+  void SetAudioLevelCallback(
+      std::optional<uint32_t> ssrc,
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback)
+      override;
 
   std::vector<webrtc::RtpSource> GetSources(uint32_t ssrc) const override;
 
@@ -481,6 +485,8 @@ class WebRtcVoiceReceiveChannel final
 
   // Sink for latest unsignaled stream - may be set before the stream exists.
   std::unique_ptr<webrtc::AudioSinkInterface> default_sink_;
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+      default_level_callback_;
   // Default SSRC to use for RTCP receiver reports in case of no signaled
   // send streams. See: https://code.google.com/p/webrtc/issues/detail?id=4740
   // and https://code.google.com/p/chromium/issues/detail?id=547661

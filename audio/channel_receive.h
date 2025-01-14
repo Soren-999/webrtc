@@ -19,6 +19,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/audio/audio_frame.h"
 #include "api/audio/audio_mixer.h"
 #include "api/audio_codecs/audio_codec_pair_id.h"
@@ -172,6 +173,10 @@ class ChannelReceiveInterface : public RtpPacketSinkInterface {
 
   virtual void OnLocalSsrcChange(uint32_t local_ssrc) = 0;
   virtual uint32_t GetLocalSsrc() const = 0;
+  virtual void SetAudioLevelCallback(
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback) = 0;
+  virtual absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+  RemoveAudioLevelCallback() = 0;
 };
 
 std::unique_ptr<ChannelReceiveInterface> CreateChannelReceive(

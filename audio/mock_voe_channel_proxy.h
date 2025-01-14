@@ -123,6 +123,15 @@ class MockChannelReceive : public voe::ChannelReceiveInterface {
       (override));
   MOCK_METHOD(void, OnLocalSsrcChange, (uint32_t local_ssrc), (override));
   MOCK_METHOD(uint32_t, GetLocalSsrc, (), (const, override));
+  MOCK_METHOD(
+      void,
+      SetAudioLevelCallback,
+      (absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback),
+      (override));
+  MOCK_METHOD(absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>,
+              RemoveAudioLevelCallback,
+              (),
+              (override));
 };
 
 class MockChannelSend : public voe::ChannelSendInterface {

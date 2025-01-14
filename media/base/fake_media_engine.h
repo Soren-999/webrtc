@@ -497,6 +497,10 @@ class FakeVoiceMediaReceiveChannel
       std::unique_ptr<webrtc::AudioSinkInterface> sink) override;
   void SetDefaultRawAudioSink(
       std::unique_ptr<webrtc::AudioSinkInterface> sink) override;
+  void SetAudioLevelCallback(
+      std::optional<uint32_t> ssrc,
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback)
+      override;
 
   webrtc::RtcpMode RtcpMode() const override { return recv_rtcp_mode_; }
   void SetRtcpMode(webrtc::RtcpMode mode) override { recv_rtcp_mode_ = mode; }

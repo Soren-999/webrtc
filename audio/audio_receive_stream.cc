@@ -363,6 +363,18 @@ void AudioReceiveStreamImpl::SetSink(AudioSinkInterface* sink) {
   channel_receive_->SetSink(sink);
 }
 
+void AudioReceiveStreamImpl::SetAudioLevelCallback(
+    absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  channel_receive_->SetAudioLevelCallback(std::move(callback));
+}
+
+absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+AudioReceiveStreamImpl::RemoveAudioLevelCallback() {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  return channel_receive_->RemoveAudioLevelCallback();
+}
+
 void AudioReceiveStreamImpl::SetGain(float gain) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   channel_receive_->SetChannelOutputVolumeScaling(gain);

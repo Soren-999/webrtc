@@ -214,6 +214,12 @@ class ChannelReceive : public ChannelReceiveInterface,
   void OnLocalSsrcChange(uint32_t local_ssrc) override;
   uint32_t GetLocalSsrc() const override;
 
+  void SetAudioLevelCallback(
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback)
+      override;
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+  RemoveAudioLevelCallback() override;
+
   void RtcpPacketTypesCounterUpdated(
       uint32_t ssrc,
       const RtcpPacketTypeCounter& packet_counter) override;
@@ -970,6 +976,18 @@ void ChannelReceive::OnLocalSsrcChange(uint32_t local_ssrc) {
 uint32_t ChannelReceive::GetLocalSsrc() const {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   return rtp_rtcp_->local_media_ssrc();
+}
+
+void ChannelReceive::SetAudioLevelCallback(
+    absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  source_tracker_.SetAudioLevelCallback(remote_ssrc_, std::move(callback));
+}
+
+absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+ChannelReceive::RemoveAudioLevelCallback() {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  return source_tracker_.RemoveAudioLevelCallback(remote_ssrc_);
 }
 
 NetworkStatistics ChannelReceive::GetNetworkStatistics(

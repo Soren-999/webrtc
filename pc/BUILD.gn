@@ -2076,6 +2076,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../test:test_main",
       "../test:test_support",
       "../test:wait_until",
+      "../test/time_controller",
       "//testing/gmock",
       "//third_party/abseil-cpp/absl/algorithm:container",
       "//third_party/abseil-cpp/absl/functional:any_invocable",
