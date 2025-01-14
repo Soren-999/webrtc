@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811c6451_bc6cc5f7",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-01-14T17:33:55Z",
+      "side": 1,
+      "message": "here too?",
+      "range": {
+        "startLine": 1654,
+        "startChar": 23,
+        "endLine": 1654,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec414323_0069dae3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 1654,
+                "startChar": 0,
+                "endLine": 1656,
+                "endChar": 0
+              },
+              "replacement": "      CanAttemptDtlsStunPiggybacking(configuration);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c43a3e1d3e79460aca745c461f48778845648f25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
