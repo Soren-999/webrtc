@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492fc75e_a4125289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-14T13:45:50Z",
+      "side": 1,
+      "message": "This is something that landed in Q4, got backed out because of metric changes we didn\u0027t understand, got landed again together with something else, got backed out again, the something else stuff got landed and caused the same hiccup, but didn\u0027t get reverted, so I\u0027m trying to see if this can land now.\n\nIt\u0027s mainly trying to do PT allocation using only one allocator instead of multiple different classes that don\u0027t know about each other.\n\nPrevious reviewer left.",
+      "revId": "4704512aae24f8dbe060aab33bf30b023b5c4941",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
