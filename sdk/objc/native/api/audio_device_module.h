@@ -17,6 +17,12 @@
 
 namespace webrtc {
 
+namespace ios_adm {
+
+enum ADMError : uint8_t;
+typedef void (^ADMErrorHandler)(ADMError error);
+}  // namespace ios_adm
+
 // If `bypass_voice_processing` is true, WebRTC will attempt to disable hardware
 // audio processing on iOS.
 // Warning: Setting `bypass_voice_processing` will have unpredictable
@@ -27,8 +33,11 @@ rtc::scoped_refptr<AudioDeviceModule> CreateAudioDeviceModule(
 
 // If `muted_speech_event_handler` is exist, audio unit will catch speech
 // activity while muted.
+// Provide `error_handler` to receive callbacks on error such as microphone init
+// failed or playout start failied.
 rtc::scoped_refptr<AudioDeviceModule> CreateMutedDetectAudioDeviceModule(
     AudioDeviceModule::MutedSpeechEventHandler muted_speech_event_handler,
+    ios_adm::ADMErrorHandler error_handler,
     bool bypass_voice_processing = false);
 
 }  // namespace webrtc
