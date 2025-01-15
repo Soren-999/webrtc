@@ -126,6 +126,14 @@ struct TransportDescription {
     return new rtc::SSLFingerprint(*from);
   }
 
+  bool operator==(const TransportDescription& other) const {
+    return transport_options == other.transport_options &&
+           ice_ufrag == other.ice_ufrag && ice_pwd == other.ice_pwd &&
+           ice_mode == other.ice_mode &&
+           connection_role == other.connection_role &&
+           identity_fingerprint == other.identity_fingerprint;
+  }
+
   // These are actually ICE options (appearing in the ice-options attribute in
   // SDP).
   // TODO(deadbeef): Rename to ice_options.

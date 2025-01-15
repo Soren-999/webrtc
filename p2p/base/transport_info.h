@@ -30,6 +30,10 @@ struct TransportInfo {
                 const TransportDescription& description)
       : content_name(content_name), description(description) {}
 
+  bool operator==(const TransportInfo& other) const {
+    return content_name == other.content_name &&
+           description == other.description;
+  }
   std::string content_name;
   TransportDescription description;
 };

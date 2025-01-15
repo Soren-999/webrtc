@@ -39,6 +39,10 @@ SdpMungingType DetermineTransportModification(
     return SdpMungingType::kNumberOfContents;
   }
   for (size_t i = 0; i < last_created_transport_infos.size(); i++) {
+    if (last_created_transport_infos[i].description ==
+        transport_infos_to_set[i].description) {
+      continue;
+    }
     if (last_created_transport_infos[i].description.ice_ufrag !=
         transport_infos_to_set[i].description.ice_ufrag) {
       RTC_LOG(LS_WARNING)
@@ -168,7 +172,7 @@ SdpMungingType DetermineVideoSdpMungingType(
     return SdpMungingType::kVideoCodecsAdded;
   }
 
-  // Simulcast munging.
+  // Legacy simulcast munging.
   if (last_created_media_description->streams().size() == 1 &&
       media_description_to_set->streams().size() == 1) {
     bool created_sim =
