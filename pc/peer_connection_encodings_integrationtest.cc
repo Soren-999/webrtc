@@ -41,6 +41,7 @@
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
+#include "media/engine/fake_webrtc_video_engine.h"
 #include "pc/sdp_utils.h"
 #include "pc/session_description.h"
 #include "pc/simulcast_description.h"
@@ -217,7 +218,9 @@ const RTCOutboundRtpStreamStats* FindOutboundRtpByRid(
 class PeerConnectionEncodingsIntegrationTest : public ::testing::Test {
  public:
   PeerConnectionEncodingsIntegrationTest()
-      : background_thread_(std::make_unique<rtc::Thread>(&pss_)) {
+      : background_thread_(std::make_unique<rtc::Thread>(&pss_)),
+        create_encoder_factory_([]() { return nullptr; }),
+        create_decoder_factory_([]() { return nullptr; }) {
     RTC_CHECK(background_thread_->Start());
   }
 
@@ -227,7 +230,8 @@ class PeerConnectionEncodingsIntegrationTest : public ::testing::Test {
         "pc", &pss_, background_thread_.get(), background_thread_.get());
     pc_wrapper->CreatePc({}, CreateBuiltinAudioEncoderFactory(),
                          CreateBuiltinAudioDecoderFactory(),
-                         std::move(field_trials));
+                         std::move(field_trials), create_encoder_factory_(),
+                         create_decoder_factory_());
     return pc_wrapper;
   }
 
@@ -420,6 +424,8 @@ class PeerConnectionEncodingsIntegrationTest : public ::testing::Test {
 
   rtc::PhysicalSocketServer pss_;
   std::unique_ptr<rtc::Thread> background_thread_;
+  std::function<std::unique_ptr<VideoEncoderFactory>()> create_encoder_factory_;
+  std::function<std::unique_ptr<VideoDecoderFactory>()> create_decoder_factory_;
 };
 
 TEST_F(PeerConnectionEncodingsIntegrationTest,
@@ -2993,5 +2999,51 @@ INSTANTIATE_TEST_SUITE_P(StandardPath,
 #endif  // defined(WEBRTC_USE_H264)
                                            "AV1"),
                          StringParamToString());
+
+#ifdef RTC_ENABLE_H265
+class PeerConnectionEncodingsFakeH265IntegrationTest
+    : public PeerConnectionEncodingsIntegrationTest {
+ public:
+  PeerConnectionEncodingsFakeH265IntegrationTest()
+      : PeerConnectionEncodingsIntegrationTest() {
+    create_encoder_factory_ = []() {
+      std::unique_ptr<cricket::FakeWebRtcVideoEncoderFactory> encoder_factory =
+          std::make_unique<cricket::FakeWebRtcVideoEncoderFactory>();
+      encoder_factory->AddSupportedVideoCodec(
+          SdpVideoFormat("H265",
+                         {{"profile-id", "1"},
+                          {"tier-flag", "0"},
+                          {"level-id", "156"},
+                          {"tx-mode", "SRST"}},
+                         {ScalabilityMode::kL1T1}));
+      return encoder_factory;
+    };
+    create_decoder_factory_ = []() {
+      std::unique_ptr<cricket::FakeWebRtcVideoDecoderFactory> decoder_factory =
+          std::make_unique<cricket::FakeWebRtcVideoDecoderFactory>();
+      decoder_factory->AddSupportedVideoCodecType("H265");
+      return decoder_factory;
+    };
+  }
+};
+
+TEST_F(PeerConnectionEncodingsFakeH265IntegrationTest, HelloWorld) {
+  rtc::scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper = CreatePc();
+  rtc::scoped_refptr<PeerConnectionTestWrapper> remote_pc_wrapper = CreatePc();
+  ExchangeIceCandidates(local_pc_wrapper, remote_pc_wrapper);
+
+  std::vector<cricket::SimulcastLayer> layers =
+      CreateLayers({"f"}, /*active=*/true);
+
+  // This transceiver receives a 1280x720 source.
+  rtc::scoped_refptr<RtpTransceiverInterface> transceiver =
+      AddTransceiverWithSimulcastLayers(local_pc_wrapper, remote_pc_wrapper,
+                                        layers);
+
+  NegotiateWithSimulcastTweaks(local_pc_wrapper, remote_pc_wrapper);
+  local_pc_wrapper->WaitForConnection();
+  remote_pc_wrapper->WaitForConnection();
+}
+#endif  // RTC_ENABLE_H265
 
 }  // namespace webrtc
