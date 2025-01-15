@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575ecf2d_455ec799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-15T15:00:40Z",
+      "side": 1,
+      "message": "Test looks good, change looks good, but I think you can do better at explaining what the new level of factory pointers is, and how it relates to the old factories.\n\n(Can we unify the concepts?)",
+      "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea1c35e_8d1bdfe9",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-15T15:00:40Z",
+      "side": 1,
+      "message": "What\u0027s the relationship between the encoder and decoder factories created here and the ones that will be created if the create function callbacks get invoked?",
+      "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d08e3d1_f37282e0",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-15T15:00:40Z",
+      "side": 1,
+      "message": "by convention, keep the field trials as the last argument.",
+      "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d0a33c_cb3fd7b8",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-15T15:00:40Z",
+      "side": 1,
+      "message": "The purpose of these two callbacks is not clear. Are they for video, audio or both? Please add comments.",
+      "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
