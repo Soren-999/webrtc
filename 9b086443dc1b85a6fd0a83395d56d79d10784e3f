@@ -33,6 +33,23 @@
       "message": "OK, let\u0027s ship it. Deploy, measure and iterate!",
       "revId": "9b086443dc1b85a6fd0a83395d56d79d10784e3f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3d4d10_8230f2c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-15T02:09:10Z",
+      "side": 1,
+      "message": "the TSAN failure is interesting, I think I have seen it before?\nUnrelated to SDP munging measurement, lets debug in a separate CL that reactivates just that test which I disabled.",
+      "revId": "9b086443dc1b85a6fd0a83395d56d79d10784e3f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
