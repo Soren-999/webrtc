@@ -1538,7 +1538,7 @@ class SdpOfferAnswerMungingTest : public SdpOfferAnswerTest {
   SdpOfferAnswerMungingTest() : SdpOfferAnswerTest() { metrics::Reset(); }
 };
 
-TEST_F(SdpOfferAnswerMungingTest, DISABLED_ReportUMAMetricsWithNoMunging) {
+TEST_F(SdpOfferAnswerMungingTest, ReportUMAMetricsWithNoMunging) {
   auto caller = CreatePeerConnection();
   auto callee = CreatePeerConnection();
 
