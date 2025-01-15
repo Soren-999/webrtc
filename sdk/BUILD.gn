@@ -293,6 +293,7 @@ if (is_ios || is_mac) {
           ":audio_objc",
           ":audio_session_observer",
           ":base_objc",
+          ":native_api_audio_device_module",
           "../api:array_view",
           "../api:scoped_refptr",
           "../api:sequence_checker",
