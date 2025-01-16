@@ -106,6 +106,24 @@
       "parentUuid": "b7f583a2_645c3dda",
       "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9ef614_6820f5ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-16T07:56:08Z",
+      "side": 1,
+      "message": "Or is that CL still not safe to land? I don\u0027t remember if we figured out what the issue was",
+      "parentUuid": "ffa1d18e_bedb69b0",
+      "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
