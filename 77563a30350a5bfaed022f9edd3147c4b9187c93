@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "413e47f7_e89a69bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-16T16:57:09Z",
+      "side": 1,
+      "message": "presubmit bot still doesn\u0027t recognize the `Bug: ...` line\nprobably there should be no empty line after it.",
+      "parentUuid": "62c88e6d_feb6266c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39946121_1e7294a1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
