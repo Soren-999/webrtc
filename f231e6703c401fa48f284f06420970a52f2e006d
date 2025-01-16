@@ -34,6 +34,23 @@
       "parentUuid": "fb082e3b_8531d98c",
       "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc5e8e2_0636c953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-16T18:37:42Z",
+      "side": 1,
+      "message": "I don\u0027t understand ... everything inside //chromium/src/third_party/webrtc is sourced from the webrtc repo, including this particular file.\n\nThe instruction to put \"this is the master copy\" in came from the people who wrote the procedures for doing writeups of third_party - we\u0027re not happy to be asked to depart from that guidance.",
+      "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
