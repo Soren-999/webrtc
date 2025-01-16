@@ -124,6 +124,24 @@
       "parentUuid": "ffa1d18e_bedb69b0",
       "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64b3743_e6f72f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-16T10:12:43Z",
+      "side": 1,
+      "message": "afaik https://webrtc-review.googlesource.com/c/src/+/365300 as it is now is not safe to land.\nI would recommend to create a new change that combines https://webrtc-review.googlesource.com/c/src/+/365300 with the fix in this CL. Then we can try that internally to see if it is safe to land.",
+      "parentUuid": "4c9ef614_6820f5ef",
+      "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
