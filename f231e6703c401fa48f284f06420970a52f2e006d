@@ -16,6 +16,24 @@
       "message": "how is this different from e.g. these files in Chromium:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/jni_zero/README.chromium\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/jni_zero/README.chromium\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/ipcz/README.chromium\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/omnibox_proto/README.chromium\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/metrics_proto/README.chromium",
       "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f480ed79_8b3790b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3739589
+      },
+      "writtenOn": "2025-01-16T15:16:27Z",
+      "side": 1,
+      "message": "Hi Tommi, thanks for review. \n\nI have to say, they are not at all different from those files in terms of how the text is used and formulated. I wasn\u0027t aware of those instances in Chromium when I made this patch, and probably wouldn\u0027t have uploaded it given the knowledge. Sorry if I\u0027m producing noise!\n\nIf I were to give an opinion though, I prefer the pattern of self-referencing with an actual URL compared to what Chromium is doing here. Reason for this is that `This is the canonical repository` provides diffferent meaning depending on who reads the file. \n\nFor us (Chromium integrator) as well as Chromium; reading such an URL when producing our BoM means we would need to treat that text differently depending on the path where the file is stored. If it is stored in `chromium/src/third_party`, the library is part of Chromium. If the file is instead stored in `chromium/src/third_party/webrtc/**/third_party` - we then need to refer to some other URL that is stored in some \"parent\" file. \n\nThis is something we can adapt to if needed. The pattern could make Chromiums BoM produce the wrong output if they assume that the file belongs to Chromium rather than webrtc, though this isn\u0027t anything I\u0027ve explored at all.",
+      "parentUuid": "fb082e3b_8531d98c",
+      "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
