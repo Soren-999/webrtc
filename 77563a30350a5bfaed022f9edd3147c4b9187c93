@@ -56,6 +56,24 @@
       "message": "Can you please add a unittest to catch the scenario this patch fixes.\n\nThe one in issue description looks like a good one.",
       "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ed5917_09a177e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-01-16T13:37:33Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "bb38408b_f5d87505",
+      "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
