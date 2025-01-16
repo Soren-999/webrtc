@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05c011ef_49ae3d00",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-16T09:22:19Z",
+      "side": 1,
+      "message": "To avoid confusion I got rid of the factories in favor of having two PeerConnectionTestWrapper::CreatePc() signatures, the old signature that doesn\u0027t take any video codec factories, and a new signature which takes video codecs factories.\n\nAnd in this file I made the fake codec test have a separate CreatePcWithFakeH265() method. In follow-up CLs I can add more flavors of fake codecs to test unidirectional codec negotiation (out of scope of this CL but can build on this pattern).\n\nDoes this work for you?",
+      "parentUuid": "0ea1c35e_8d1bdfe9",
+      "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d08e3d1_f37282e0",
         "filename": "pc/peer_connection_encodings_integrationtest.cc",
         "patchSetId": 7
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-15T15:00:40Z",
       "side": 1,
       "message": "by convention, keep the field trials as the last argument.",
+      "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f159ab9_aecb042e",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-16T09:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d08e3d1_f37282e0",
       "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2025-01-15T15:00:40Z",
       "side": 1,
       "message": "The purpose of these two callbacks is not clear. Are they for video, audio or both? Please add comments.",
+      "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca85127_d7754525",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-16T09:22:19Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "14d0a33c_cb3fd7b8",
       "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
