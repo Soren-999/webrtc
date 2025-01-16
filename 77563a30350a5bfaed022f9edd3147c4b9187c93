@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3498eb_4dddf077",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-16T12:37:25Z",
+      "side": 1,
+      "message": "link to issues is redundand with the previous line, so can be removed.\n\nBug: tag should normally be at the bottom the description\n```suggestion\nThis resolves an issue where when packets appear out of order at the\nbeginning of a stream, packet_buffer.cc might drop the entire packet\nbuffer because it detects a \"large negative jump\" even though the\ndifference in sequence numbers is very minor and is caused by network\ncongestion / packet re-ordering. Currently, when the issue occurs, this\ncan cause video corruption/artifacts. More details and reproduction is\navailable on the attached webrtc bug report 390329776.\n\nBug: webrtc:390329776\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "39946121_1e7294a1",
@@ -14,6 +37,23 @@
       "writtenOn": "2025-01-16T12:35:34Z",
       "side": 1,
       "message": "Hi, could you give this patch a review if possible?",
+      "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb38408b_f5d87505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-16T12:37:25Z",
+      "side": 1,
+      "message": "Can you please add a unittest to catch the scenario this patch fixes.\n\nThe one in issue description looks like a good one.",
       "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
