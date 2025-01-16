@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0a49e8_32ce6cad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-16T14:28:57Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like that changed the description. So the presubmit bot would still be red.",
+      "parentUuid": "bddc03a0_058afde0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "39946121_1e7294a1",
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "Hi, thank you for the review! I have added a unit test in Patchset 2 to reproduce to describe the scenario which the change fixes. Can you let me know if this looks okay?",
       "parentUuid": "76ed5917_09a177e1",
+      "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d4ac3e_f43c5de8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-16T14:28:57Z",
+      "side": 1,
+      "message": "test looks good to me.",
+      "parentUuid": "6b9b1981_c009faf6",
       "revId": "77563a30350a5bfaed022f9edd3147c4b9187c93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
