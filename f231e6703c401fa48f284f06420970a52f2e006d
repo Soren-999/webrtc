@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb082e3b_8531d98c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-01-16T15:03:09Z",
+      "side": 1,
+      "message": "how is this different from e.g. these files in Chromium:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/jni_zero/README.chromium\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/jni_zero/README.chromium\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/ipcz/README.chromium\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/omnibox_proto/README.chromium\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/metrics_proto/README.chromium",
+      "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
