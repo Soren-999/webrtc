@@ -33,6 +33,24 @@
       "message": "Hard to see how the fix is relevant to the bug, but assuming that it\u0027s been tested and shows the bug to be fixed, I\u0027m approving it.",
       "revId": "0a8e78b306be8ef604a4cf0539f8d07973127121",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5413f1_080998a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-16T16:56:32Z",
+      "side": 1,
+      "message": "it was relevant to investigating that bug and better than \"None\" ;-)",
+      "parentUuid": "336e489a_6dd46731",
+      "revId": "0a8e78b306be8ef604a4cf0539f8d07973127121",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
