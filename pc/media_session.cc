@@ -1136,6 +1136,7 @@ webrtc::RTCErrorOr<std::vector<Codec>> GetNegotiatedCodecsForOffer(
     const CodecList& codecs,
     const CodecList& supported_codecs) {
   CodecList filtered_codecs;
+
   if (!media_description_options.codec_preferences.empty()) {
     // Add the codecs from the current transceiver's codec preferences.
     // They override any existing codecs from previous negotiations.
