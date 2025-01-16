@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5aa060_5b30cf2e",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-16T21:57:59Z",
+      "side": 1,
+      "message": "I have seen this happen without the field trial which shows the logic here is missing a configuration guard (and it should be a warning, not an error)",
+      "revId": "bce57cda1e59944659d9cd36c1e23ce9043dfbe4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
