@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d328ad2a_59450395",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-16T10:53:08Z",
+      "side": 1,
+      "message": "Absolutely! Treating audio and video the same, and being explicit on how you default the factories, makes for a MUCH better pattern to build on. Thank you!",
+      "parentUuid": "05c011ef_49ae3d00",
+      "revId": "9461da57003b80577e516b63d4a7eb4fd3d30957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d08e3d1_f37282e0",
