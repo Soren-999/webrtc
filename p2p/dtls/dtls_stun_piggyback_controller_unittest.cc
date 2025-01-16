@@ -65,7 +65,11 @@ class DtlsStunPiggybackControllerTest : public ::testing::Test {
 
   void SendClientToServer(const std::vector<uint8_t> data,
                           StunMessageType type) {
-    client_.SetDataToPiggyback(data);
+    if (!data.empty()) {
+      client_.MaybeConsumePacket(data);
+    } else {
+      client_.ClearCachedPacketForTesting();
+    }
     std::unique_ptr<StunByteStringAttribute> attr_data;
     if (client_.GetDataToPiggyback(type)) {
       attr_data = std::make_unique<StunByteStringAttribute>(
@@ -79,12 +83,17 @@ class DtlsStunPiggybackControllerTest : public ::testing::Test {
     server_.ReportDataPiggybacked(attr_data.get(), attr_ack.get());
     if (data == dtls_flight3) {
       // When receiving flight 3, server handshake is complete.
-      server_.SetDtlsHandshakeComplete(/*is_client=*/false);
+      server_.SetDtlsHandshakeComplete(/*is_client=*/false,
+                                       /*is_dtls13=*/false);
     }
   }
   void SendServerToClient(const std::vector<uint8_t> data,
                           StunMessageType type) {
-    server_.SetDataToPiggyback(data);
+    if (!data.empty()) {
+      server_.MaybeConsumePacket(data);
+    } else {
+      server_.ClearCachedPacketForTesting();
+    }
     std::unique_ptr<StunByteStringAttribute> attr_data;
     if (server_.GetDataToPiggyback(type)) {
       attr_data = std::make_unique<StunByteStringAttribute>(
@@ -98,7 +107,7 @@ class DtlsStunPiggybackControllerTest : public ::testing::Test {
     client_.ReportDataPiggybacked(attr_data.get(), attr_ack.get());
     if (data == dtls_flight4) {
       // When receiving flight 4, client handshake is complete.
-      client_.SetDtlsHandshakeComplete(/*is_client=*/true);
+      client_.SetDtlsHandshakeComplete(/*is_client=*/true, /*is_dtls13=*/false);
     }
   }
 
@@ -235,9 +244,9 @@ TEST_F(DtlsStunPiggybackControllerTest,
   DisableSupport(server_);
 
   // Set DTLS complete after normal handshake.
-  client_.SetDtlsHandshakeComplete(true);
+  client_.SetDtlsHandshakeComplete(/*is_client=*/true, /*is_dtls13=*/false);
   EXPECT_EQ(client_.state(), State::OFF);
-  server_.SetDtlsHandshakeComplete(true);
+  server_.SetDtlsHandshakeComplete(/*is_client=*/false, /*is_dtls13=*/false);
   EXPECT_EQ(server_.state(), State::OFF);
 }
 
