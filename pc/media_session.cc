@@ -1129,6 +1129,25 @@ void NegotiateVideoCodecLevelsForOffer(
 #endif
 }
 
+// Not preferring any supported codecs is the same as not having any codec
+// preferences.
+bool HasAnyCodecPreferences(
+    const std::vector<webrtc::RtpCodecCapability>& codec_preferences,
+    const CodecList& supported_codecs) {
+  return !codec_preferences.empty() &&
+         absl::c_any_of(
+             codec_preferences,
+             [&supported_codecs](
+                 const webrtc::RtpCodecCapability& codec_preference) {
+               return codec_preference.IsMediaCodec() &&
+                      absl::c_any_of(supported_codecs,
+                                     [&codec_preference](const Codec& codec) {
+                                       return IsSameRtpCodecIgnoringLevel(
+                                           codec, codec_preference);
+                                     });
+             });
+}
+
 webrtc::RTCErrorOr<std::vector<Codec>> GetNegotiatedCodecsForOffer(
     const MediaDescriptionOptions& media_description_options,
     const MediaSessionOptions& session_options,
@@ -1136,7 +1155,9 @@ webrtc::RTCErrorOr<std::vector<Codec>> GetNegotiatedCodecsForOffer(
     const CodecList& codecs,
     const CodecList& supported_codecs) {
   CodecList filtered_codecs;
-  if (!media_description_options.codec_preferences.empty()) {
+
+  if (HasAnyCodecPreferences(media_description_options.codec_preferences,
+                             supported_codecs)) {
     // Add the codecs from the current transceiver's codec preferences.
     // They override any existing codecs from previous negotiations.
     filtered_codecs = MatchCodecPreference(
@@ -1216,7 +1237,8 @@ webrtc::RTCErrorOr<Codecs> GetNegotiatedCodecsForAnswer(
     const CodecList& supported_codecs) {
   CodecList filtered_codecs;
 
-  if (!media_description_options.codec_preferences.empty()) {
+  if (HasAnyCodecPreferences(media_description_options.codec_preferences,
+                             supported_codecs)) {
     filtered_codecs = MatchCodecPreference(
         media_description_options.codec_preferences, codecs, supported_codecs);
   } else {

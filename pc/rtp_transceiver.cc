@@ -44,6 +44,7 @@
 #include "api/video/video_bitrate_allocator_factory.h"
 #include "api/video_codecs/scalability_mode.h"
 #include "media/base/codec.h"
+#include "media/base/codec_comparators.h"
 #include "media/base/media_channel.h"
 #include "media/base/media_config.h"
 #include "media/base/media_engine.h"
@@ -65,55 +66,38 @@ namespace webrtc {
 namespace {
 
 RTCError VerifyCodecPreferences(
-    const std::vector<RtpCodecCapability>& unfiltered_codecs,
-    const std::vector<cricket::Codec>& recv_codecs,
-    const FieldTrialsView& field_trials) {
-  // If the intersection between codecs and
-  // RTCRtpReceiver.getCapabilities(kind).codecs only contains RTX, RED, FEC
-  // codecs or Comfort Noise codecs or is an empty set, throw
-  // InvalidModificationError.
-  // This ensures that we always have something to offer, regardless of
-  // transceiver.direction.
-  // TODO(fippo): clean up the filtering killswitch
-  std::vector<RtpCodecCapability> codecs = unfiltered_codecs;
-  if (!absl::c_any_of(codecs, [&recv_codecs](const RtpCodecCapability& codec) {
-        return codec.IsMediaCodec() &&
-               absl::c_any_of(recv_codecs,
-                              [&codec](const cricket::Codec& recv_codec) {
-                                return recv_codec.MatchesRtpCodec(codec);
+    const std::vector<RtpCodecCapability>& codecs,
+    const std::vector<cricket::Codec>& send_codecs,
+    const std::vector<cricket::Codec>& recv_codecs) {
+  // Let `codec_capabilities` be the intersection between `send_codecs` and
+  // `recv_codecs`. Only used for matching so no need to filter out duplicates.
+  std::vector<cricket::Codec> codec_capabilities = send_codecs;
+  codec_capabilities.reserve(send_codecs.size() + recv_codecs.size());
+  codec_capabilities.insert(codec_capabilities.end(), recv_codecs.begin(),
+                            recv_codecs.end());
+  // For each codec in `codecs`, if it does not match any codec in
+  // `codec_capabilities`, throw InvalidModificationError.
+  if (!absl::c_all_of(codecs, [&codec_capabilities](
+                                  const RtpCodecCapability& codec) {
+        return absl::c_any_of(codec_capabilities,
+                              [&codec](const cricket::Codec& codec_capability) {
+                                return IsSameRtpCodec(codec_capability, codec);
                               });
       })) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_MODIFICATION,
-                         "Invalid codec preferences: Missing codec from recv "
-                         "codec capabilities.");
+                         "Invalid codec preferences: Missing codec from codec "
+                         "capabilities.");
   }
-
-  // Let codecCapabilities RTCRtpReceiver.getCapabilities(kind).codecs.
-  // For each codec in codecs, If
-  // codec is not in codecCapabilities, throw InvalidModificationError.
-  for (const auto& codec_preference : codecs) {
-    bool is_recv_codec = absl::c_any_of(
-        recv_codecs, [&codec_preference](const cricket::Codec& codec) {
-          return codec.MatchesRtpCodec(codec_preference);
-        });
-    if (!is_recv_codec) {
-      LOG_AND_RETURN_ERROR(
-          RTCErrorType::INVALID_MODIFICATION,
-          std::string("Invalid codec preferences: invalid codec with name \"") +
-              codec_preference.name + "\".");
-    }
-  }
-
-  // Check we have a real codec (not just rtx, red, fec or CN)
+  // If codecs only contains entries for RTX, RED, FEC or Comfort Noise, throw
+  // InvalidModificationError.
   if (absl::c_all_of(codecs, [](const RtpCodecCapability& codec) {
         return !codec.IsMediaCodec();
       })) {
     LOG_AND_RETURN_ERROR(
         RTCErrorType::INVALID_MODIFICATION,
         "Invalid codec preferences: codec list must have a non "
-        "RTX, RED or FEC entry.");
+        "RTX, RED, FEC or Comfort Noise entry.");
   }
-
   return RTCError::OK();
 }
 
@@ -679,15 +663,16 @@ RTCError RtpTransceiver::SetCodecPreferences(
                          });
 
   // 6. to 8.
-  RTCError result;
-  std::vector<cricket::Codec> recv_codecs;
+  std::vector<cricket::Codec> send_codecs, recv_codecs;
   if (media_type_ == cricket::MEDIA_TYPE_AUDIO) {
+    send_codecs = media_engine()->voice().send_codecs();
     recv_codecs = media_engine()->voice().recv_codecs();
   } else if (media_type_ == cricket::MEDIA_TYPE_VIDEO) {
+    send_codecs = media_engine()->video().send_codecs();
     recv_codecs = media_engine()->video().recv_codecs(context()->use_rtx());
   }
-  result = VerifyCodecPreferences(codecs, recv_codecs,
-                                  context()->env().field_trials());
+  RTCError result;
+  result = VerifyCodecPreferences(codecs, send_codecs, recv_codecs);
 
   if (result.ok()) {
     codec_preferences_ = codecs;
