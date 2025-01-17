@@ -381,6 +381,8 @@ if (rtc_use_h264 && rtc_system_openh264) {
 rtc_library("video_coding_utility") {
   visibility = [ "*" ]
   sources = [
+    "utility/annexB_raw_h26x_stream_reader.cc",
+    "utility/annexB_raw_h26x_stream_reader.h",
     "utility/bandwidth_quality_scaler.cc",
     "utility/bandwidth_quality_scaler.h",
     "utility/corruption_detection_settings_generator.cc",
@@ -1136,6 +1138,7 @@ if (rtc_include_tests) {
       "rtp_frame_reference_finder_unittest.cc",
       "rtp_vp8_ref_finder_unittest.cc",
       "rtp_vp9_ref_finder_unittest.cc",
+      "utility/annexB_raw_h26x_stream_reader_unittest.cc",
       "utility/bandwidth_quality_scaler_unittest.cc",
       "utility/corruption_detection_settings_generator_unittest.cc",
       "utility/decoded_frames_history_unittest.cc",
@@ -1237,6 +1240,7 @@ if (rtc_include_tests) {
       "../../rtc_base:timeutils",
       "../../rtc_base/experiments:encoder_info_settings",
       "../../rtc_base/synchronization:mutex",
+      "../../rtc_base/system:file_wrapper",
       "../../rtc_base/system:unused",
       "../../system_wrappers",
       "../../system_wrappers:metrics",
@@ -1266,6 +1270,7 @@ if (rtc_include_tests) {
       "svc:svc_rate_allocator_tests",
       "timing:jitter_estimator",
       "timing:timing_module",
+      "//third_party/abseil-cpp/absl/strings:string_view",
       "//third_party/abseil-cpp/absl/types:variant",
     ]
     if (rtc_build_libvpx) {
