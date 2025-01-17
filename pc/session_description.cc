@@ -150,7 +150,7 @@ void SessionDescription::AddContent(
     MediaProtocolType type,
     std::unique_ptr<MediaContentDescription> description) {
   ContentInfo content(type, std::move(description));
-  content.name = name;
+  content.set_mid(name);
   AddContent(std::move(content));
 }
 
@@ -160,7 +160,7 @@ void SessionDescription::AddContent(
     bool rejected,
     std::unique_ptr<MediaContentDescription> description) {
   ContentInfo content(type, std::move(description));
-  content.name = name;
+  content.set_mid(name);
   content.rejected = rejected;
   AddContent(std::move(content));
 }
@@ -172,7 +172,7 @@ void SessionDescription::AddContent(
     bool bundle_only,
     std::unique_ptr<MediaContentDescription> description) {
   ContentInfo content(type, std::move(description));
-  content.name = name;
+  content.set_mid(name);
   content.rejected = rejected;
   content.bundle_only = bundle_only;
   AddContent(std::move(content));
@@ -282,10 +282,10 @@ ContentInfo::~ContentInfo() {}
 
 // Copy operator.
 ContentInfo::ContentInfo(const ContentInfo& o)
-    : name(o.name),
-      type(o.type),
+    : type(o.type),
       rejected(o.rejected),
       bundle_only(o.bundle_only),
+      mid_(o.mid_),
       description_(o.description_->Clone()) {}
 
 const MediaContentDescription* ContentInfo::media_description() const {
