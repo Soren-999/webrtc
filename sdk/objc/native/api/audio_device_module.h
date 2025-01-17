@@ -17,6 +17,44 @@
 
 namespace webrtc {
 
+enum ADMError : uint8_t {
+  // Generic.
+  kNotInitialized,
+  kInitializationFailed,
+  kTerminateFailed,
+
+  // Playout / speaker errors.
+  kInitSpeakerFailed,
+  kPlayoutInitFailed,
+  kPlayoutStartFailed,
+  kPlayoutFailed,
+  kPlayoutDeviceFailed,
+  kPlayoutDelayFailed,
+  kPlayoutDeviceNameFailed,
+  kStereoPlayoutFailed,
+  kSpeakerMuteFailed,
+  kSpeakerVolumeFailed,
+
+  // Recording / microphone errors.
+  kInitMicrophoneFailed,
+  kRecordingInitFailed,
+  kRecordingStartFailed,
+  kRecordingFailed,
+  kRecordingDeviceFailed,
+  kRecordingDeviceNameFailed,
+  kStereoRecordingFailed,
+  kMicrophoneMuteFailed,
+  kMicrophoneVolumeFailed,
+
+  // Others.
+  kNoActiveAudioLayer,
+  kRegisterAudioCallbackFailed,
+  kEnableBuiltInAECFailed,
+  kEnableBuiltInAGCFailed,
+  kEnableBuiltInNSFailed,
+};
+typedef void (^ADMErrorHandler)(ADMError error);
+
 // If `bypass_voice_processing` is true, WebRTC will attempt to disable hardware
 // audio processing on iOS.
 // Warning: Setting `bypass_voice_processing` will have unpredictable
@@ -27,8 +65,11 @@ rtc::scoped_refptr<AudioDeviceModule> CreateAudioDeviceModule(
 
 // If `muted_speech_event_handler` is exist, audio unit will catch speech
 // activity while muted.
+// Provide `error_handler` to receive callbacks on errors such as microphone
+// init failed or playout start failied.
 rtc::scoped_refptr<AudioDeviceModule> CreateMutedDetectAudioDeviceModule(
     AudioDeviceModule::MutedSpeechEventHandler muted_speech_event_handler,
+    ADMErrorHandler error_handler,
     bool bypass_voice_processing = false);
 
 }  // namespace webrtc
