@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f8e066_01d93c9b",
+        "filename": "rtc_base/ssl_stream_adapter_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-17T01:14:50Z",
+      "side": 0,
+      "message": "it was quite tempting to use a single MAYBE just to see how much chaos that causes",
+      "revId": "a65c453f9e43a37ed56b20f335ca8b5f87fe5c33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
