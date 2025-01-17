@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5590de_644141a3",
+        "filename": "pc/session_description.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-01-17T14:14:23Z",
+      "side": 1,
+      "message": "There are still too many references to name from within webrtc to be able to do that but we\u0027ll get there.",
+      "parentUuid": "04eae388_1f84e5bc",
+      "revId": "efb54f0ae891c43b8753df4c5162857a9bcc473a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b48c072_245e3bd7",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-17T11:33:26Z",
       "side": 1,
       "message": "Make this const while you\u0027re here?",
+      "revId": "efb54f0ae891c43b8753df4c5162857a9bcc473a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6299f4f_7253f207",
+        "filename": "pc/session_description.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-01-17T14:14:23Z",
+      "side": 1,
+      "message": "I unfortunately can\u0027t just yet since there are still users of constructors that leave the field uninitialized and assignment operators that need mutable access. That was however one of the goals and I wanted to make `description_` const too. But there\u0027s some magic in place that makes it copyable+settable.\n\nEventually it would be good to make this more const though. Removing one assignment operator is a step in that direction.",
+      "parentUuid": "0b48c072_245e3bd7",
       "revId": "efb54f0ae891c43b8753df4c5162857a9bcc473a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
