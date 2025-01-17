@@ -51,6 +51,23 @@
       "message": "I don\u0027t understand ... everything inside //chromium/src/third_party/webrtc is sourced from the webrtc repo, including this particular file.\n\nThe instruction to put \"this is the master copy\" in came from the people who wrote the procedures for doing writeups of third_party - we\u0027re not happy to be asked to depart from that guidance.",
       "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc59ca6_f63cb084",
+        "filename": "modules/third_party/fft/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3755874
+      },
+      "writtenOn": "2025-01-17T03:29:12Z",
+      "side": 1,
+      "message": "What prompted this change?\n\nFor us (vulerability scanning / third-party supply chain management), it\u0027s preferable to use \"This is the canonical repository\" (it\u0027s a special syntax [1])\n\nThis \"canonical repo\" text indicates to vulerability scanning tools that there\u0027s no upstream of this dependency (meaning the copy if fft source code here is the \"source of truth\").\n\nIf a valid URL is put here, the automation tools will treat the entire WebRTC repo as the upstream of fft (which isn\u0027t the case). The automation will try to match source code in fft directory with the entire WebRTC repo, this could cause problems.\n\n[1] https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:metadata/fields/custom/url.py;l\u003d24-26",
+      "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
