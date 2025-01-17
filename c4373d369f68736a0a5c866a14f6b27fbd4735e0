@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f808c324_a84b605a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-17T01:08:15Z",
+      "side": 1,
+      "message": "missing configuration guard found. But why did this pass all the tests?",
+      "revId": "c4373d369f68736a0a5c866a14f6b27fbd4735e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
