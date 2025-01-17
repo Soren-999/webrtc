@@ -407,8 +407,9 @@ class RTC_EXPORT ContentInfo {
   ContentInfo& operator=(ContentInfo&& o) = default;
 
   // Alias for `name`.
-  std::string mid() const { return name; }
-  void set_mid(const std::string& mid) { this->name = mid; }
+  // TODO(tommi): change return type to string_view.
+  const std::string& mid() const { return name; }
+  void set_mid(absl::string_view mid) { name = std::string(mid); }
 
   // Alias for `description`.
   MediaContentDescription* media_description();
@@ -418,7 +419,7 @@ class RTC_EXPORT ContentInfo {
     description_ = std::move(desc);
   }
 
-  // TODO(bugs.webrtc.org/8620): Rename this to mid.
+  // TODO(bugs.webrtc.org/8620): Rename this to mid and make private.
   std::string name;
   MediaProtocolType type;
   bool rejected = false;
