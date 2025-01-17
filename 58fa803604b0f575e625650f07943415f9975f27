@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29171022_c8010879",
+        "filename": "sdk/objc/native/src/audio/audio_device_module_ios.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-01-17T14:23:14Z",
+      "side": 1,
+      "message": "Doesn\u0027t matter for me. I suppose the errors are not really platform specific, but on the other hand I don\u0027t mind keeping them in sdk/objc/native/api/audio_device_module.h until we have a need for them on other platforms.",
+      "parentUuid": "e80c52f1_e7020372",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "58fa803604b0f575e625650f07943415f9975f27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b31fe1a_3b74a94a",
         "filename": "sdk/objc/native/src/audio/audio_device_module_ios.mm",
         "patchSetId": 3
