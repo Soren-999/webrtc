@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047c4d9d_6038856c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-01-17T13:46:27Z",
+      "side": 1,
+      "message": "LGTM. Could you please format description? \"as outdated...\" doesn\u0027t need to be on a new line.\n\n+xalep@, since this requires +1 from another googler.",
+      "revId": "06c21263180aeca2da5b4e1b02b3b61065fada76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
