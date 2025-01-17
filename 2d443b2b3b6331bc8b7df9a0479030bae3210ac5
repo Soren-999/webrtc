@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25929b0a_16891a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-17T10:01:11Z",
+      "side": 1,
+      "message": "Test-coverage wise IsSameRtpCodecIgnoringLevel only does special handling for H265 (for now) though so it is enough to only test H265",
+      "parentUuid": "849a08f7_f4b13a58",
+      "revId": "2d443b2b3b6331bc8b7df9a0479030bae3210ac5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1399a885_2b99c7cf",
@@ -83,6 +101,30 @@
       "writtenOn": "2025-01-17T09:18:28Z",
       "side": 1,
       "message": "typo.",
+      "range": {
+        "startLine": 3001,
+        "startChar": 58,
+        "endLine": 3001,
+        "endChar": 65
+      },
+      "revId": "2d443b2b3b6331bc8b7df9a0479030bae3210ac5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f178609c_9c72ae5a",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3001,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-17T10:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1399a885_2b99c7cf",
       "range": {
         "startLine": 3001,
         "startChar": 58,
@@ -116,6 +158,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e79c42_7527f9f7",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-17T10:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a769c47_c7f31f19",
+      "range": {
+        "startLine": 3125,
+        "startChar": 48,
+        "endLine": 3125,
+        "endChar": 56
+      },
+      "revId": "2d443b2b3b6331bc8b7df9a0479030bae3210ac5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fba0ee1_b9dcf682",
@@ -129,6 +195,30 @@
       "writtenOn": "2025-01-17T08:12:57Z",
       "side": 1,
       "message": "Though doesn\u0027t impact the test result, level-id of H.265 level a.b is calculated with (30 * a + b) so it will not be 80 😊",
+      "range": {
+        "startLine": 3147,
+        "startChar": 39,
+        "endLine": 3147,
+        "endChar": 41
+      },
+      "revId": "2d443b2b3b6331bc8b7df9a0479030bae3210ac5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdcc1d8_b0b4e400",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-17T10:01:11Z",
+      "side": 1,
+      "message": "Sure, let\u0027s pick 30 instead :)",
+      "parentUuid": "0fba0ee1_b9dcf682",
       "range": {
         "startLine": 3147,
         "startChar": 39,
