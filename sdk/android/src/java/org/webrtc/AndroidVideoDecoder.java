@@ -166,6 +166,7 @@ class AndroidVideoDecoder implements VideoDecoder, VideoSink {
     sliceHeight = height;
     hasDecodedFirstFrame = false;
     keyFrameRequired = true;
+    frameInfos.clear();
 
     try {
       codec = mediaCodecWrapperFactory.createByCodecName(codecName);
