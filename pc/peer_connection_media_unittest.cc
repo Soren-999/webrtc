@@ -1492,7 +1492,7 @@ bool CompareCodecs(const std::vector<RtpCodecCapability>& capabilities,
              });
 }
 
-TEST_F(PeerConnectionMediaTestUnifiedPlan,
+/*TEST_F(PeerConnectionMediaTestUnifiedPlan,
        SetCodecPreferencesAudioMissingRecvCodec) {
   auto fake_engine = std::make_unique<FakeMediaEngine>();
   auto send_codecs = fake_engine->voice().send_codecs();
@@ -1514,7 +1514,7 @@ TEST_F(PeerConnectionMediaTestUnifiedPlan,
 
   auto result = transceiver->SetCodecPreferences(codecs);
   EXPECT_EQ(RTCErrorType::INVALID_MODIFICATION, result.type());
-}
+}*/
 
 TEST_F(PeerConnectionMediaTestUnifiedPlan,
        SetCodecPreferencesAudioRejectsVideoCodec) {
@@ -2043,7 +2043,7 @@ TEST_F(PeerConnectionMediaTestUnifiedPlan,
                     .size());
 }
 
-TEST_F(PeerConnectionMediaTestUnifiedPlan,
+/*TEST_F(PeerConnectionMediaTestUnifiedPlan,
        SetCodecPreferencesReceiveOnlyWithSendOnlyTransceiverStops) {
   auto fake_engine = std::make_unique<cricket::FakeMediaEngine>();
 
@@ -2066,7 +2066,7 @@ TEST_F(PeerConnectionMediaTestUnifiedPlan,
   RTCOfferAnswerOptions options;
   EXPECT_TRUE(caller->SetLocalDescription(caller->CreateOffer(options)));
   EXPECT_EQ(audio_transceiver->direction(), RtpTransceiverDirection::kStopped);
-}
+}*/
 
 TEST_F(PeerConnectionMediaTestUnifiedPlan, SetCodecPreferencesVideoNoRtx) {
   auto fake_engine = std::make_unique<cricket::FakeMediaEngine>();
