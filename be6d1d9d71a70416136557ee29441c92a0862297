@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43207cde_2b21128e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3324260
+      },
+      "writtenOn": "2025-01-17T17:33:08Z",
+      "side": 1,
+      "message": "Sergey, I\u0027ve moved call \u0027clear\u0027 to releaseInternal (as it is called in both release and reinit)",
+      "revId": "be6d1d9d71a70416136557ee29441c92a0862297",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
