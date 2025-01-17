@@ -142,6 +142,24 @@
       "parentUuid": "4c9ef614_6820f5ef",
       "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7f137c_91277612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-01-17T01:55:19Z",
+      "side": 1,
+      "message": "I understand, I will create a new CL.",
+      "parentUuid": "c64b3743_e6f72f2a",
+      "revId": "bb422d865e15e9cb18e6d96ea5d32b9fb8fb0798",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
