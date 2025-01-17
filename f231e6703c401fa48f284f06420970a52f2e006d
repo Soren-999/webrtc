@@ -68,6 +68,24 @@
       "message": "What prompted this change?\n\nFor us (vulerability scanning / third-party supply chain management), it\u0027s preferable to use \"This is the canonical repository\" (it\u0027s a special syntax [1])\n\nThis \"canonical repo\" text indicates to vulerability scanning tools that there\u0027s no upstream of this dependency (meaning the copy if fft source code here is the \"source of truth\").\n\nIf a valid URL is put here, the automation tools will treat the entire WebRTC repo as the upstream of fft (which isn\u0027t the case). The automation will try to match source code in fft directory with the entire WebRTC repo, this could cause problems.\n\n[1] https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:metadata/fields/custom/url.py;l\u003d24-26",
       "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1dbb63a_4173dae7",
+        "filename": "modules/third_party/fft/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3739589
+      },
+      "writtenOn": "2025-01-17T07:00:49Z",
+      "side": 1,
+      "message": "Nothing especially prompted it, I saw it and thought the pattern was weird. Hadn\u0027t seen it in Chromium like I explained before. \n\nSorry for producing noise for you guys. Abandoning this review.",
+      "parentUuid": "9bc59ca6_f63cb084",
+      "revId": "f231e6703c401fa48f284f06420970a52f2e006d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
