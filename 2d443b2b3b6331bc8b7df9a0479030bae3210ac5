@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "849a08f7_f4b13a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-17T09:38:55Z",
+      "side": 1,
+      "message": "NOTE from spec: \"Even if ignoreLevels is true, some codecs (such as H.264) include levels in the media format, so that ignoring the level requires codec-specific parsing.\"\n\nLet\u0027s expand on on this: each codec handles levels differently, for example in H264 the level is \"baked in\" with the profile (`profile-level-id` as opposed to a separate `level-id` FTMP parameter), so we can\u0027t simply compare them like we do in this CL. For VP9 I don\u0027t know, but profiles (as opposed to levels) are generally NOT something we want to ignore since they are incompatible with each other and need to be negotiated separately - they shows up at separate lines in the SDP which may get accepted or rejected independently and they get separate payload types assigned so distinguishing between them is important in setParameters().\n\nH265 is unique in that it is very easy to ignore the level and test for and our SDP negotiation correctly deals with downgrading levels to the minimum that both endpoints support (without changing PT).\n\nThis CL does the prerequisite of calling the right comparison function and it does the right thing for H265. But if it turns out we need to update `IsSameRtpCodecIgnoringLevel` for more codec-specific level ignoring, I recommend we do that in separate CLs.",
+      "parentUuid": "50b38c55_03c0bcd9",
+      "revId": "2d443b2b3b6331bc8b7df9a0479030bae3210ac5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1399a885_2b99c7cf",
         "filename": "pc/peer_connection_encodings_integrationtest.cc",
         "patchSetId": 11
