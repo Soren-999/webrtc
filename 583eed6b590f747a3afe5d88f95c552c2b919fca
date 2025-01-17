@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d940ae8a_6cc9976e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3324260
+      },
+      "writtenOn": "2025-01-17T11:09:49Z",
+      "side": 1,
+      "message": "Hi, scenario\n1) web user shares window to android user\n2) web user increases size of window\nResult: on android user side rendering is very slow",
+      "revId": "583eed6b590f747a3afe5d88f95c552c2b919fca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
