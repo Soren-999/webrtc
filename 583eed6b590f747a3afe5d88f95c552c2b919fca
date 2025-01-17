@@ -39,6 +39,30 @@
       },
       "revId": "583eed6b590f747a3afe5d88f95c552c2b919fca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06aad04c_cf0f80d2",
+        "filename": "sdk/android/src/java/org/webrtc/AndroidVideoDecoder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 3324260
+      },
+      "writtenOn": "2025-01-17T13:35:51Z",
+      "side": 1,
+      "message": "reinit calls initDecodeInternal, so moved to it",
+      "parentUuid": "b8e9a955_f8f9ddcb",
+      "range": {
+        "startLine": 227,
+        "startChar": 6,
+        "endLine": 227,
+        "endChar": 24
+      },
+      "revId": "583eed6b590f747a3afe5d88f95c552c2b919fca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
