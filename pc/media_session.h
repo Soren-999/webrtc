@@ -65,7 +65,7 @@ struct SenderOptions {
 // Options for an individual media description/"m=" section.
 struct MediaDescriptionOptions {
   MediaDescriptionOptions(MediaType type,
-                          const std::string& mid,
+                          absl::string_view mid,
                           webrtc::RtpTransceiverDirection direction,
                           bool stopped)
       : type(type), mid(mid), direction(direction), stopped(stopped) {}

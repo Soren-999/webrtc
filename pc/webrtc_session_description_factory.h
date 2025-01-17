@@ -65,7 +65,7 @@ class WebRtcSessionDescriptionFactory {
 
   static void CopyCandidatesFromSessionDescription(
       const SessionDescriptionInterface* source_desc,
-      const std::string& content_name,
+      absl::string_view content_name,
       SessionDescriptionInterface* dest_desc);
 
   void CreateOffer(

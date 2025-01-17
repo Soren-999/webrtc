@@ -108,11 +108,11 @@ std::unique_ptr<SessionDescription> SessionDescription::Clone() const {
 }
 
 const ContentInfo* SessionDescription::GetContentByName(
-    const std::string& name) const {
+    absl::string_view name) const {
   return FindContentInfoByName(contents_, name);
 }
 
-ContentInfo* SessionDescription::GetContentByName(const std::string& name) {
+ContentInfo* SessionDescription::GetContentByName(absl::string_view name) {
   return FindContentInfoByName(&contents_, name);
 }
 
@@ -146,27 +146,27 @@ const ContentInfo* SessionDescription::FirstContent() const {
 }
 
 void SessionDescription::AddContent(
-    const std::string& name,
+    absl::string_view mid,
     MediaProtocolType type,
     std::unique_ptr<MediaContentDescription> description) {
   ContentInfo content(type, std::move(description));
-  content.name = name;
+  content.set_mid(mid);
   AddContent(std::move(content));
 }
 
 void SessionDescription::AddContent(
-    const std::string& name,
+    absl::string_view name,
     MediaProtocolType type,
     bool rejected,
     std::unique_ptr<MediaContentDescription> description) {
   ContentInfo content(type, std::move(description));
-  content.name = name;
+  content.set_mid(name);
   content.rejected = rejected;
   AddContent(std::move(content));
 }
 
 void SessionDescription::AddContent(
-    const std::string& name,
+    absl::string_view name,
     MediaProtocolType type,
     bool rejected,
     bool bundle_only,
@@ -215,7 +215,7 @@ bool SessionDescription::RemoveTransportInfoByName(const std::string& name) {
 }
 
 const TransportInfo* SessionDescription::GetTransportInfoByName(
-    const std::string& name) const {
+    absl::string_view name) const {
   for (TransportInfos::const_iterator iter = transport_infos_.begin();
        iter != transport_infos_.end(); ++iter) {
     if (iter->content_name == name) {
@@ -226,7 +226,7 @@ const TransportInfo* SessionDescription::GetTransportInfoByName(
 }
 
 TransportInfo* SessionDescription::GetTransportInfoByName(
-    const std::string& name) {
+    absl::string_view name) {
   for (TransportInfos::iterator iter = transport_infos_.begin();
        iter != transport_infos_.end(); ++iter) {
     if (iter->content_name == name) {
