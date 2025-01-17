@@ -224,6 +224,7 @@ class AndroidVideoDecoder implements VideoDecoder, VideoSink {
     if (frame.encodedWidth * frame.encodedHeight > 0
         && (frame.encodedWidth != width || frame.encodedHeight != height)) {
       VideoCodecStatus status = reinitDecode(frame.encodedWidth, frame.encodedHeight);
+      frameInfos.clear();
       if (status != VideoCodecStatus.OK) {
         return status;
       }
