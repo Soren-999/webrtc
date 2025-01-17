@@ -544,12 +544,12 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   // Generates the active MediaDescriptionOptions for the local data channel
   // given the specified MID.
   cricket::MediaDescriptionOptions GetMediaDescriptionOptionsForActiveData(
-      const std::string& mid) const;
+      absl::string_view mid) const;
 
   // Generates the rejected MediaDescriptionOptions for the local data channel
   // given the specified MID.
   cricket::MediaDescriptionOptions GetMediaDescriptionOptionsForRejectedData(
-      const std::string& mid) const;
+      absl::string_view mid) const;
 
   // Based on number of transceivers per media type, enabled or disable
   // payload type based demuxing in the affected channels.

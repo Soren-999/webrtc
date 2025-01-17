@@ -19,7 +19,7 @@
 
 namespace webrtc {
 
-IceCandidateInterface* CreateIceCandidate(const std::string& sdp_mid,
+IceCandidateInterface* CreateIceCandidate(absl::string_view sdp_mid,
                                           int sdp_mline_index,
                                           const std::string& sdp,
                                           SdpParseError* error) {
@@ -32,18 +32,18 @@ IceCandidateInterface* CreateIceCandidate(const std::string& sdp_mid,
 }
 
 std::unique_ptr<IceCandidateInterface> CreateIceCandidate(
-    const std::string& sdp_mid,
+    absl::string_view sdp_mid,
     int sdp_mline_index,
     const cricket::Candidate& candidate) {
   return std::make_unique<JsepIceCandidate>(sdp_mid, sdp_mline_index,
                                             candidate);
 }
 
-JsepIceCandidate::JsepIceCandidate(const std::string& sdp_mid,
+JsepIceCandidate::JsepIceCandidate(absl::string_view sdp_mid,
                                    int sdp_mline_index)
     : sdp_mid_(sdp_mid), sdp_mline_index_(sdp_mline_index) {}
 
-JsepIceCandidate::JsepIceCandidate(const std::string& sdp_mid,
+JsepIceCandidate::JsepIceCandidate(absl::string_view sdp_mid,
                                    int sdp_mline_index,
                                    const cricket::Candidate& candidate)
     : sdp_mid_(sdp_mid),
