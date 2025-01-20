@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46ab513_7566ff4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-20T11:07:42Z",
+      "side": 1,
+      "message": "```suggestion\nRemove gunit.h EXPECT/ASSERT..WAIT macros\n```",
+      "revId": "231e4b84978ca81119569f4ffc684ee01f282b15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
