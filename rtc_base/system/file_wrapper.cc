@@ -19,6 +19,7 @@
 
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
 #ifdef _WIN32
@@ -30,6 +31,7 @@
 
 namespace webrtc {
 namespace {
+
 FILE* FileOpen(absl::string_view file_name_utf8, bool read_only, int* error) {
   RTC_CHECK_EQ(file_name_utf8.find_first_of('\0'), absl::string_view::npos)
       << "Invalid filename, containing NUL character";
@@ -38,7 +40,8 @@ FILE* FileOpen(absl::string_view file_name_utf8, bool read_only, int* error) {
   int len = MultiByteToWideChar(CP_UTF8, 0, file_name.c_str(), -1, nullptr, 0);
   std::wstring wstr(len, 0);
   MultiByteToWideChar(CP_UTF8, 0, file_name.c_str(), -1, &wstr[0], len);
-  FILE* file = _wfopen(wstr.c_str(), read_only ? L"rb" : L"wb");
+  FILE* file;
+  _wfopen_s(&file, wstr.c_str(), read_only ? L"rb" : L"wb");
 #else
   FILE* file = fopen(file_name.c_str(), read_only ? "rb" : "wb");
 #endif
