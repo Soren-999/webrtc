@@ -20,7 +20,9 @@
 #include "api/environment/environment_factory.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtp_parameters.h"
+#include "api/test/rtc_error_matchers.h"
 #include "media/base/fake_media_engine.h"
+#include "pc/rtp_parameters_conversion.h"
 #include "pc/test/enable_fake_media.h"
 #include "pc/test/mock_channel_interface.h"
 #include "pc/test/mock_rtp_receiver_internal.h"
@@ -37,6 +39,7 @@ using ::testing::Optional;
 using ::testing::Property;
 using ::testing::Return;
 using ::testing::ReturnRef;
+using ::testing::SizeIs;
 
 namespace webrtc {
 
@@ -168,6 +171,7 @@ class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {
         /* on_negotiation_needed= */ [] {});
   }
 
+ protected:
   rtc::AutoThread main_thread_;
 };
 
@@ -195,6 +199,157 @@ TEST_F(RtpTransceiverUnifiedPlanTest, StopSetsDirection) {
   EXPECT_EQ(RtpTransceiverDirection::kStopped, transceiver->direction());
   EXPECT_EQ(RtpTransceiverDirection::kStopped,
             *transceiver->current_direction());
+}
+
+class RtpTransceiverFilteredCodecPreferencesTest
+    : public RtpTransceiverUnifiedPlanTest {
+ public:
+  RtpTransceiverFilteredCodecPreferencesTest()
+      : transceiver_(CreateTransceiver(
+            MockSender(cricket::MediaType::MEDIA_TYPE_VIDEO),
+            MockReceiver(cricket::MediaType::MEDIA_TYPE_VIDEO))),
+        cricket_sendrecv_codec_(cricket::CreateVideoCodec(
+            SdpVideoFormat("H264",
+                           {{"level-asymmetry-allowed", "1"},
+                            {"packetization-mode", "1"},
+                            {"profile-level-id", "42f00b"}},
+                           {ScalabilityMode::kL1T1}))),
+        sendrecv_codec_(ToRtpCodecCapability(cricket_sendrecv_codec_)),
+        cricket_sendonly_codec_(cricket::CreateVideoCodec(
+            SdpVideoFormat("H264",
+                           {{"level-asymmetry-allowed", "1"},
+                            {"packetization-mode", "1"},
+                            {"profile-level-id", "640034"}},
+                           {ScalabilityMode::kL1T1}))),
+        sendonly_codec_(ToRtpCodecCapability(cricket_sendonly_codec_)),
+        cricket_recvonly_codec_(cricket::CreateVideoCodec(
+            SdpVideoFormat("H264",
+                           {{"level-asymmetry-allowed", "1"},
+                            {"packetization-mode", "1"},
+                            {"profile-level-id", "f4001f"}},
+                           {ScalabilityMode::kL1T1}))),
+        recvonly_codec_(ToRtpCodecCapability(cricket_recvonly_codec_)),
+        cricket_rtx_codec_(
+            cricket::CreateVideoRtxCodec(cricket::Codec::kIdNotSet,
+                                         cricket::Codec::kIdNotSet)),
+        rtx_codec_(ToRtpCodecCapability(cricket_rtx_codec_)) {
+    media_engine()->SetVideoSendCodecs(
+        {cricket_sendrecv_codec_, cricket_sendonly_codec_, cricket_rtx_codec_});
+    media_engine()->SetVideoRecvCodecs(
+        {cricket_sendrecv_codec_, cricket_recvonly_codec_, cricket_rtx_codec_});
+  }
+
+ protected:
+  rtc::scoped_refptr<RtpTransceiver> transceiver_;
+  cricket::Codec cricket_sendrecv_codec_;
+  RtpCodecCapability sendrecv_codec_;
+  cricket::Codec cricket_sendonly_codec_;
+  RtpCodecCapability sendonly_codec_;
+  cricket::Codec cricket_recvonly_codec_;
+  RtpCodecCapability recvonly_codec_;
+  cricket::Codec cricket_rtx_codec_;
+  RtpCodecCapability rtx_codec_;
+};
+
+TEST_F(RtpTransceiverFilteredCodecPreferencesTest, EmptyByDefault) {
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kSendRecv),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(), SizeIs(0));
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kSendOnly),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(), SizeIs(0));
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kRecvOnly),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(), SizeIs(0));
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kInactive),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(), SizeIs(0));
+}
+
+TEST_F(RtpTransceiverFilteredCodecPreferencesTest, OrderIsMaintained) {
+  std::vector<RtpCodecCapability> codec_capabilities = {sendrecv_codec_,
+                                                        rtx_codec_};
+  transceiver_->SetCodecPreferences(codec_capabilities);
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(),
+              ElementsAre(codec_capabilities[0], codec_capabilities[1]));
+  // Reverse order.
+  codec_capabilities = {rtx_codec_, sendrecv_codec_};
+  transceiver_->SetCodecPreferences(codec_capabilities);
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(),
+              ElementsAre(codec_capabilities[0], codec_capabilities[1]));
+}
+
+TEST_F(RtpTransceiverFilteredCodecPreferencesTest,
+       FiltersCodecsBasedOnDirection) {
+  std::vector<RtpCodecCapability> codec_capabilities = {
+      sendonly_codec_, sendrecv_codec_, recvonly_codec_};
+  transceiver_->SetCodecPreferences(codec_capabilities);
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kSendRecv),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(),
+              ElementsAre(sendrecv_codec_));
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kSendOnly),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(),
+              ElementsAre(sendonly_codec_, sendrecv_codec_));
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kRecvOnly),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(),
+              ElementsAre(sendrecv_codec_, recvonly_codec_));
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kInactive),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(),
+              ElementsAre(sendrecv_codec_));
+}
+
+TEST_F(RtpTransceiverFilteredCodecPreferencesTest,
+       RtxIsIncludedAfterFiltering) {
+  std::vector<RtpCodecCapability> codec_capabilities = {recvonly_codec_,
+                                                        rtx_codec_};
+  transceiver_->SetCodecPreferences(codec_capabilities);
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kRecvOnly),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(),
+              ElementsAre(recvonly_codec_, rtx_codec_));
+}
+
+TEST_F(RtpTransceiverFilteredCodecPreferencesTest,
+       NoMediaIsTheSameAsNoPreference) {
+  std::vector<RtpCodecCapability> codec_capabilities = {recvonly_codec_,
+                                                        rtx_codec_};
+  transceiver_->SetCodecPreferences(codec_capabilities);
+
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kSendOnly),
+      IsRtcOk());
+  // After filtering the only codec that remains is RTX which is not a media
+  // codec, this is the same as not having any preferences.
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(), SizeIs(0));
+
+  // But the preferences are remembered in case the direction changes such that
+  // we do have a media codec.
+  EXPECT_THAT(
+      transceiver_->SetDirectionWithError(RtpTransceiverDirection::kRecvOnly),
+      IsRtcOk());
+  EXPECT_THAT(transceiver_->filtered_codec_preferences(),
+              ElementsAre(recvonly_codec_, rtx_codec_));
 }
 
 class RtpTransceiverTestForHeaderExtensions
