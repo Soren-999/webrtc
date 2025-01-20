@@ -20,6 +20,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtp_parameters.h"
+#include "media/base/fake_media_engine.h"
 #include "media/base/media_engine.h"
 #include "pc/test/enable_fake_media.h"
 #include "pc/test/mock_channel_interface.h"
@@ -36,6 +37,7 @@ using ::testing::Optional;
 using ::testing::Property;
 using ::testing::Return;
 using ::testing::ReturnRef;
+using ::testing::SizeIs;
 
 namespace webrtc {
 
@@ -49,8 +51,13 @@ class RtpTransceiverTest : public testing::Test {
             ConnectionContext::Create(CreateEnvironment(), &dependencies_)) {}
 
  protected:
-  cricket::MediaEngineInterface* media_engine() {
+  cricket::MediaEngineInterface* media_engine() const {
     return context_->media_engine();
+  }
+  cricket::FakeMediaEngine* fake_media_engine() const {
+    // We know this cast is safe because we supplied the fake implementation
+    // in MakeDependencies().
+    return static_cast<cricket::FakeMediaEngine*>(media_engine());
   }
   ConnectionContext* context() { return context_.get(); }
 
@@ -62,7 +69,7 @@ class RtpTransceiverTest : public testing::Test {
     d.network_thread = rtc::Thread::Current();
     d.worker_thread = rtc::Thread::Current();
     d.signaling_thread = rtc::Thread::Current();
-    EnableFakeMedia(d);
+    EnableFakeMedia(d, std::make_unique<cricket::FakeMediaEngine>());
     return d;
   }
 
@@ -138,35 +145,42 @@ TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
 class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {
  public:
   RtpTransceiverUnifiedPlanTest()
-      : transceiver_(rtc::make_ref_counted<RtpTransceiver>(
-            RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
-                rtc::Thread::Current(),
-                sender_),
-            RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
-                rtc::Thread::Current(),
-                rtc::Thread::Current(),
-                receiver_),
-            context(),
-            media_engine()->voice().GetRtpHeaderExtensions(),
-            /* on_negotiation_needed= */ [] {})) {}
+      : transceiver_(CreateTransceiver(sender_, receiver_)) {}
 
-  static rtc::scoped_refptr<MockRtpReceiverInternal> MockReceiver() {
-    auto receiver = rtc::make_ref_counted<MockRtpReceiverInternal>();
+  static rtc::scoped_refptr<MockRtpReceiverInternal> MockReceiver(
+      cricket::MediaType media_type) {
+    auto receiver =
+        rtc::make_ref_counted<::testing::NiceMock<MockRtpReceiverInternal>>();
     EXPECT_CALL(*receiver.get(), media_type())
-        .WillRepeatedly(Return(cricket::MediaType::MEDIA_TYPE_AUDIO));
+        .WillRepeatedly(Return(media_type));
     return receiver;
   }
 
-  static rtc::scoped_refptr<MockRtpSenderInternal> MockSender() {
-    auto sender = rtc::make_ref_counted<MockRtpSenderInternal>();
-    EXPECT_CALL(*sender.get(), media_type())
-        .WillRepeatedly(Return(cricket::MediaType::MEDIA_TYPE_AUDIO));
+  static rtc::scoped_refptr<MockRtpSenderInternal> MockSender(
+      cricket::MediaType media_type) {
+    auto sender =
+        rtc::make_ref_counted<::testing::NiceMock<MockRtpSenderInternal>>();
+    EXPECT_CALL(*sender.get(), media_type()).WillRepeatedly(Return(media_type));
     return sender;
   }
 
+  rtc::scoped_refptr<RtpTransceiver> CreateTransceiver(
+      rtc::scoped_refptr<RtpSenderInternal> sender,
+      rtc::scoped_refptr<RtpReceiverInternal> receiver) {
+    return rtc::make_ref_counted<RtpTransceiver>(
+        RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
+            rtc::Thread::Current(), sender),
+        RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
+            rtc::Thread::Current(), rtc::Thread::Current(), receiver),
+        context(), media_engine()->voice().GetRtpHeaderExtensions(),
+        /* on_negotiation_needed= */ [] {});
+  }
+
   rtc::AutoThread main_thread_;
-  rtc::scoped_refptr<MockRtpReceiverInternal> receiver_ = MockReceiver();
-  rtc::scoped_refptr<MockRtpSenderInternal> sender_ = MockSender();
+  rtc::scoped_refptr<MockRtpReceiverInternal> receiver_ =
+      MockReceiver(cricket::MediaType::MEDIA_TYPE_AUDIO);
+  rtc::scoped_refptr<MockRtpSenderInternal> sender_ =
+      MockSender(cricket::MediaType::MEDIA_TYPE_AUDIO);
   rtc::scoped_refptr<RtpTransceiver> transceiver_;
 };
 
@@ -187,6 +201,23 @@ TEST_F(RtpTransceiverUnifiedPlanTest, StopSetsDirection) {
   EXPECT_EQ(RtpTransceiverDirection::kStopped, transceiver_->direction());
   EXPECT_EQ(RtpTransceiverDirection::kStopped,
             *transceiver_->current_direction());
+}
+
+TEST_F(RtpTransceiverUnifiedPlanTest, FilteredCodecPreferences) {
+  cricket::Codec sendrecv_codec = cricket::CreateVideoCodec(
+      SdpVideoFormat("H264",
+                     {{"level-asymmetry-allowed", "1"},
+                      {"packetization-mode", "1"},
+                      {"profile-level-id", "42f00b"}},
+                     {ScalabilityMode::kL1T1}));
+  fake_media_engine()->SetVideoCodecs({sendrecv_codec});
+
+  auto transceiver =
+      CreateTransceiver(MockSender(cricket::MediaType::MEDIA_TYPE_VIDEO),
+                        MockReceiver(cricket::MediaType::MEDIA_TYPE_VIDEO));
+  std::vector<RtpCodecCapability> codec_capabilities;
+  transceiver->SetCodecPreferences(codec_capabilities);
+  EXPECT_THAT(transceiver->filtered_codec_preferences(), SizeIs(0));
 }
 
 class RtpTransceiverTestForHeaderExtensions : public RtpTransceiverTest {
