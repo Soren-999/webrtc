@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'dcda5ff9c06b10d0acafd8a6f21c21217e899dc1',
+  'chromium_revision': 'fd7df58ed405c9dfeeb891c96dfab8adfa53372a',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@a7c5912a8c6acdee5cdf7d7210c3b11504686ad5',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@a34a41f72649af12667cdbe53763e1bc006663ce',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@e52ba4f90d643b5aff1955e82f08d511c33d754d',
+    'https://chromium.googlesource.com/chromium/src/testing@2e66600d047f887f9d2c294a07c70d46064679b7',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@b11145bc075521ab17ac0cfb0d936c5cd4e778de',
+    'https://chromium.googlesource.com/chromium/src/third_party@4f4c31122d2dba154261438819dc18235f8dccb9',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -317,7 +317,7 @@ deps = {
       'condition': 'checkout_linux',
   },
   'src/third_party/freetype/src':
-    'https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@e3a3b39dd0cf0a01ec8998cc760d01b9f0b1bac7',
+    'https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@a059b237bb01eb3e4f9f8b1618dda8c117498bab',
   'src/third_party/harfbuzz-ng/src':
     'https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git@1c249be96e27eafd15eb86d832b67fbc3751634b',
   'src/third_party/google_benchmark/src': {
@@ -408,7 +408,7 @@ deps = {
   'src/third_party/libvpx/source/libvpx':
     'https://chromium.googlesource.com/webm/libvpx.git@7a65480684b1b28bb9defae164bf0dc78b32653e',
   'src/third_party/libyuv':
-    'https://chromium.googlesource.com/libyuv/libyuv.git@47ddac2996378c34aab9318f0d218303b1d282e7',
+    'https://chromium.googlesource.com/libyuv/libyuv.git@10592b60c0b2c33210b7752454253dc2625b4305',
   'src/third_party/lss': {
     'url': 'https://chromium.googlesource.com/linux-syscall-support.git@ce877209e11aa69dcfffbd53ef90ea1d07136521',
     'condition': 'checkout_android or checkout_linux',
@@ -461,7 +461,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@5b0a775998d9502e01bd3a34b6462851f76b83c3',
+    'https://chromium.googlesource.com/chromium/src/tools@20751ba8eb80cffa9c705373f0967c55ea4dcc15',
 
   'src/third_party/espresso': {
       'packages': [
