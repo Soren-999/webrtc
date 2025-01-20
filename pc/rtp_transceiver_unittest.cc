@@ -20,7 +20,9 @@
 #include "api/environment/environment_factory.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtp_parameters.h"
+#include "api/test/rtc_error_matchers.h"
 #include "media/base/fake_media_engine.h"
+#include "pc/rtp_parameters_conversion.h"
 #include "pc/test/enable_fake_media.h"
 #include "pc/test/mock_channel_interface.h"
 #include "pc/test/mock_rtp_receiver_internal.h"
@@ -195,6 +197,55 @@ TEST_F(RtpTransceiverUnifiedPlanTest, StopSetsDirection) {
   EXPECT_EQ(RtpTransceiverDirection::kStopped, transceiver->direction());
   EXPECT_EQ(RtpTransceiverDirection::kStopped,
             *transceiver->current_direction());
+}
+
+TEST_F(RtpTransceiverUnifiedPlanTest, FilteredCodecPreferences) {
+  // SendRecv
+  cricket::Codec cricket_sendrecv_codec = cricket::CreateVideoCodec(
+      SdpVideoFormat("H264",
+                     {{"level-asymmetry-allowed", "1"},
+                      {"packetization-mode", "1"},
+                      {"profile-level-id", "42f00b"}},
+                     {ScalabilityMode::kL1T1}));
+  RtpCodecCapability sendrecv_codec =
+      ToRtpCodecCapability(cricket_sendrecv_codec);
+  // SendOnly
+  cricket::Codec cricket_sendonly_codec = cricket::CreateVideoCodec(
+      SdpVideoFormat("H264",
+                     {{"level-asymmetry-allowed", "1"},
+                      {"packetization-mode", "1"},
+                      {"profile-level-id", "640034"}},
+                     {ScalabilityMode::kL1T1}));
+  RtpCodecCapability sendonly_codec =
+      ToRtpCodecCapability(cricket_sendonly_codec);
+  // RecvOnly
+  cricket::Codec cricket_recvonly_codec = cricket::CreateVideoCodec(
+      SdpVideoFormat("H264",
+                     {{"level-asymmetry-allowed", "1"},
+                      {"packetization-mode", "1"},
+                      {"profile-level-id", "f4001f"}},
+                     {ScalabilityMode::kL1T1}));
+  RtpCodecCapability recvonly_codec =
+      ToRtpCodecCapability(cricket_recvonly_codec);
+  media_engine()->SetVideoSendCodecs(
+      {cricket_sendrecv_codec, cricket_sendonly_codec});
+  media_engine()->SetVideoRecvCodecs(
+      {cricket_sendrecv_codec, cricket_recvonly_codec});
+
+  auto transceiver =
+      CreateTransceiver(MockSender(cricket::MediaType::MEDIA_TYPE_VIDEO),
+                        MockReceiver(cricket::MediaType::MEDIA_TYPE_VIDEO));
+  std::vector<RtpCodecCapability> codec_capabilities = {
+      ToRtpCodecCapability(cricket_sendrecv_codec),
+      ToRtpCodecCapability(cricket_sendonly_codec),
+      ToRtpCodecCapability(cricket_recvonly_codec)};
+  transceiver->SetCodecPreferences(codec_capabilities);
+
+  EXPECT_THAT(
+      transceiver->SetDirectionWithError(RtpTransceiverDirection::kSendRecv),
+      IsRtcOk());
+  EXPECT_THAT(transceiver->filtered_codec_preferences(),
+              ElementsAre(sendrecv_codec));
 }
 
 class RtpTransceiverTestForHeaderExtensions
