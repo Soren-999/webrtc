@@ -96,6 +96,10 @@
     "label": "//:rtc_unittests",
     "type": "console_test_launcher",
   },
+  "rust_add_test": {
+    "label": "//rtc_base:rust_add_test",
+    "type": "console_test_launcher",
+  },
   "sdk_framework_unittests": {
     "label": "//sdk:sdk_framework_unittests",
     "type": "console_test_launcher",

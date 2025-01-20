@@ -40,6 +40,7 @@
       'rtc_unittests': {
         'mixins': ['shards-6'],
       },
+      'rust_add_test': {},
       'slow_peer_connection_unittests': {},
       'svc_tests': {
         'remove_mixins': ['walleye'],
