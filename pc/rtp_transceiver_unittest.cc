@@ -37,6 +37,7 @@ using ::testing::Optional;
 using ::testing::Property;
 using ::testing::Return;
 using ::testing::ReturnRef;
+using ::testing::SizeIs;
 
 namespace webrtc {
 
@@ -195,6 +196,23 @@ TEST_F(RtpTransceiverUnifiedPlanTest, StopSetsDirection) {
   EXPECT_EQ(RtpTransceiverDirection::kStopped, transceiver->direction());
   EXPECT_EQ(RtpTransceiverDirection::kStopped,
             *transceiver->current_direction());
+}
+
+TEST_F(RtpTransceiverUnifiedPlanTest, FilteredCodecPreferences) {
+  cricket::Codec sendrecv_codec = cricket::CreateVideoCodec(
+      SdpVideoFormat("H264",
+                     {{"level-asymmetry-allowed", "1"},
+                      {"packetization-mode", "1"},
+                      {"profile-level-id", "42f00b"}},
+                     {ScalabilityMode::kL1T1}));
+  media_engine()->SetVideoCodecs({sendrecv_codec});
+
+  auto transceiver =
+      CreateTransceiver(MockSender(cricket::MediaType::MEDIA_TYPE_VIDEO),
+                        MockReceiver(cricket::MediaType::MEDIA_TYPE_VIDEO));
+  std::vector<RtpCodecCapability> codec_capabilities;
+  transceiver->SetCodecPreferences(codec_capabilities);
+  EXPECT_THAT(transceiver->filtered_codec_preferences(), SizeIs(0));
 }
 
 class RtpTransceiverTestForHeaderExtensions
