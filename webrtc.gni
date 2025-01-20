@@ -1210,21 +1210,14 @@ if (is_android) {
                                "visibility",
                              ])
 
-      errorprone_args = []
-
       # Treat warnings as errors.
-      errorprone_args += [ "-Werror" ]
+      errorprone_args = [ "-Werror" ]
 
       # Add any arguments defined by the invoker.
       if (defined(invoker.errorprone_args)) {
         errorprone_args += invoker.errorprone_args
       }
 
-      if (!defined(deps)) {
-        deps = []
-      }
-
-      no_build_hooks = true
       not_needed([ "android_manifest" ])
     }
   }
@@ -1241,14 +1234,7 @@ if (is_android) {
                              ])
 
       # Treat warnings as errors.
-      errorprone_args = []
-      errorprone_args += [ "-Werror" ]
-
-      if (!defined(deps)) {
-        deps = []
-      }
-
-      no_build_hooks = true
+      errorprone_args = [ "-Werror" ]
     }
   }
 
@@ -1264,14 +1250,7 @@ if (is_android) {
                              ])
 
       # Treat warnings as errors.
-      errorprone_args = []
-      errorprone_args += [ "-Werror" ]
-
-      if (!defined(deps)) {
-        deps = []
-      }
-
-      no_build_hooks = true
+      errorprone_args = [ "-Werror" ]
     }
   }
 }
