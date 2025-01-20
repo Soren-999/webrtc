@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c069b48d_d7911556",
+        "filename": "webrtc.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 5086
+      },
+      "writtenOn": "2025-01-20T16:45:45Z",
+      "side": 0,
+      "message": "Turns out this was being ignored. Not sure why GN didn\u0027t complain about this previously, but here\u0027s a fix for it: https://chromium-review.googlesource.com/c/chromium/src/+/6183773\n\nIn chromium, `treat_warnings_as_errors\u003dtrue` is the default, so unless webrtc changes that, I\u0027d imagine these extra args could just be deleted... LMK and I\u0027ll just go that route instead.",
+      "revId": "d621b419a3cb6d7c66ebdbf5bb2f62e283c02864",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
