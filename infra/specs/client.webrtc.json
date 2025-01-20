@@ -2421,6 +2421,23 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-20.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "shared_screencast_stream_test",
         "resultdb": {
           "result_format": "json"
@@ -2771,6 +2788,23 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-20.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "slow_peer_connection_unittests",
         "resultdb": {
           "result_format": "json"
@@ -3104,6 +3138,23 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-20.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "slow_peer_connection_unittests",
         "resultdb": {
           "result_format": "json"
@@ -3432,6 +3483,23 @@
         },
         "test": "rtc_unittests",
         "test_id_prefix": "ninja://:rtc_unittests/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-20.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
       },
       {
         "merge": {
@@ -3787,6 +3855,23 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-20.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "shared_screencast_stream_test",
         "resultdb": {
           "result_format": "json"
@@ -4137,6 +4222,23 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-22.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "slow_peer_connection_unittests",
         "resultdb": {
           "result_format": "json"
@@ -4466,6 +4568,23 @@
         },
         "test": "rtc_unittests",
         "test_id_prefix": "ninja://:rtc_unittests/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-22.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
       },
       {
         "merge": {
@@ -4801,6 +4920,23 @@
         },
         "test": "rtc_unittests",
         "test_id_prefix": "ninja://:rtc_unittests/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-22.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
       },
       {
         "merge": {
@@ -5152,6 +5288,23 @@
         },
         "test": "rtc_unittests",
         "test_id_prefix": "ninja://:rtc_unittests/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Ubuntu-22.04"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
       },
       {
         "merge": {
@@ -5520,6 +5673,24 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cores": "12",
+            "cpu": "x86-64",
+            "os": "Mac-14"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "slow_peer_connection_unittests",
         "resultdb": {
           "result_format": "json"
@@ -5873,6 +6044,24 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cores": "12",
+            "cpu": "x86-64",
+            "os": "Mac-14"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "slow_peer_connection_unittests",
         "resultdb": {
           "result_format": "json"
@@ -6214,6 +6403,23 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Mac-14"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "slow_peer_connection_unittests",
         "resultdb": {
           "result_format": "json"
@@ -6542,6 +6748,23 @@
         },
         "test": "rtc_unittests",
         "test_id_prefix": "ninja://:rtc_unittests/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "arm64-64-Apple_M1",
+            "os": "Mac-14"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
       },
       {
         "merge": {
@@ -6905,6 +7128,23 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Windows-10-19045"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "slow_peer_connection_unittests",
         "resultdb": {
           "result_format": "json"
@@ -7233,6 +7473,23 @@
         },
         "test": "rtc_unittests",
         "test_id_prefix": "ninja://:rtc_unittests/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Windows-10-19045"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
       },
       {
         "merge": {
@@ -7571,6 +7828,23 @@
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
         },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Windows-10-19045"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
         "name": "slow_peer_connection_unittests",
         "resultdb": {
           "result_format": "json"
@@ -7899,6 +8173,23 @@
         },
         "test": "rtc_unittests",
         "test_id_prefix": "ninja://:rtc_unittests/"
+      },
+      {
+        "merge": {
+          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
+        },
+        "name": "rust_add_test",
+        "resultdb": {
+          "result_format": "json"
+        },
+        "swarming": {
+          "dimensions": {
+            "cpu": "x86-64",
+            "os": "Windows-10-19045"
+          }
+        },
+        "test": "rust_add_test",
+        "test_id_prefix": "ninja://rtc_base:rust_add_test/"
       },
       {
         "merge": {
