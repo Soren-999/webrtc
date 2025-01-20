@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aeb4e15f_8e2427ee",
+        "filename": "sdk/objc/native/src/audio/audio_device_module_ios.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-01-20T13:30:08Z",
+      "side": 1,
+      "message": "I think Peter moved it to `audio_device_module_ios.h` Wasn\u0027t what you suggested?",
+      "parentUuid": "c69c6823_94f22d44",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "58fa803604b0f575e625650f07943415f9975f27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b31fe1a_3b74a94a",
         "filename": "sdk/objc/native/src/audio/audio_device_module_ios.mm",
         "patchSetId": 3
