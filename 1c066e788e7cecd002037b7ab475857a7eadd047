@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf424fc_43a8dd98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-20T17:44:47Z",
+      "side": 1,
+      "message": "```suggestion\nIn order to reduce the size and scope of a follow-up CL, this CL makes\n```",
+      "revId": "1c066e788e7cecd002037b7ab475857a7eadd047",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
