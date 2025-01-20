@@ -31,6 +31,44 @@ namespace webrtc {
 
 class FineAudioBuffer;
 
+enum ADMError : uint8_t {
+  // Generic.
+  kNotInitialized,
+  kInitializationFailed,
+  kTerminateFailed,
+
+  // Playout / speaker errors.
+  kInitSpeakerFailed,
+  kPlayoutInitFailed,
+  kPlayoutStartFailed,
+  kPlayoutFailed,
+  kPlayoutDeviceFailed,
+  kPlayoutDelayFailed,
+  kPlayoutDeviceNameFailed,
+  kStereoPlayoutFailed,
+  kSpeakerMuteFailed,
+  kSpeakerVolumeFailed,
+
+  // Recording / microphone errors.
+  kInitMicrophoneFailed,
+  kRecordingInitFailed,
+  kRecordingStartFailed,
+  kRecordingFailed,
+  kRecordingDeviceFailed,
+  kRecordingDeviceNameFailed,
+  kStereoRecordingFailed,
+  kMicrophoneMuteFailed,
+  kMicrophoneVolumeFailed,
+
+  // Others.
+  kNoActiveAudioLayer,
+  kRegisterAudioCallbackFailed,
+  kEnableBuiltInAECFailed,
+  kEnableBuiltInAGCFailed,
+  kEnableBuiltInNSFailed,
+};
+typedef void (^ADMErrorHandler)(ADMError error);
+
 namespace ios_adm {
 
 // Implements full duplex 16-bit mono PCM audio support for iOS using a
