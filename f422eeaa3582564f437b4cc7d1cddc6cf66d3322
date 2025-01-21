@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d634eb5_89d12fd0",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-21T06:42:20Z",
+      "side": 0,
+      "message": "the reason this was here before and it worked was that we handed off the DTLS packet data to the piggybacking controller elsewhere which meant running into \"!ReadyToSend\" was reasonable too. This was the drop reason for DTLS packets when ICE was finished which I think would only be flight #4.\n\nEven the new place shows that doing this in the ICE transport is wrong though.",
+      "revId": "f422eeaa3582564f437b4cc7d1cddc6cf66d3322",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b06c4d3_06e3db66",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-21T06:42:20Z",
+      "side": 0,
+      "message": "this may actually be the wrong change. Historically I went that route because I thought I could just do DTLS plain once the ice transport is writable but we did not go that route for cache-ability and resend reasons.\n\nIf we make the piggybacking controller a member of the DTLS transport then this is the place to MaybeConsumePacket()",
+      "revId": "f422eeaa3582564f437b4cc7d1cddc6cf66d3322",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

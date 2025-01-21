@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0636d1_9c271f7e",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-21T06:42:20Z",
+      "side": 1,
+      "message": "I wonder if we need this. We need a handshaking-state check (in addition) but this state is known to the piggybacking controller which is the place that calls this. And we do not have a reference to the piggybacking controller here, just the callback.",
+      "revId": "2b1b5ab242bac93cfef9a926d3d57621e9e3ed3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

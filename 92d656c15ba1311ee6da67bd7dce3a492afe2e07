@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dba7bac_485c4e48",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-21T06:42:20Z",
+      "side": 1,
+      "message": "Order is important here. If we called set_dtls_state before this it would trigger the SCTP transport to send its first packet which would get encrypted, sent as a DTLS packet and then overwrite the last handshake flight before it got out.\n\nEasy to test at a high level, datachannel connections never got established on the receiving end.",
+      "revId": "92d656c15ba1311ee6da67bd7dce3a492afe2e07",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
