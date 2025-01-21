@@ -414,20 +414,19 @@ class RTC_EXPORT ContentInfo {
 
   // Alias for `name`.
   // TODO(tommi): change return type to string_view.
-  const std::string& mid() const { return name; }
-  void set_mid(absl::string_view mid) { name = std::string(mid); }
+  const std::string& mid() const { return mid_; }
+  void set_mid(absl::string_view mid) { mid_ = std::string(mid); }
 
   // Alias for `description`.
   MediaContentDescription* media_description();
   const MediaContentDescription* media_description() const;
 
-  // TODO(bugs.webrtc.org/8620): Rename this to mid and make private.
-  std::string name;
   MediaProtocolType type;
   bool rejected = false;
   bool bundle_only = false;
 
  private:
+  std::string mid_;
   friend class SessionDescription;
   std::unique_ptr<MediaContentDescription> description_;
 };
@@ -497,8 +496,8 @@ class SessionDescription {
   // Content accessors.
   const ContentInfos& contents() const { return contents_; }
   ContentInfos& contents() { return contents_; }
-  const ContentInfo* GetContentByName(const std::string& name) const;
-  ContentInfo* GetContentByName(const std::string& name);
+  const ContentInfo* GetContentByName(absl::string_view name) const;
+  ContentInfo* GetContentByName(absl::string_view name);
   const MediaContentDescription* GetContentDescriptionByName(
       absl::string_view name) const;
   MediaContentDescription* GetContentDescriptionByName(absl::string_view name);
@@ -507,14 +506,14 @@ class SessionDescription {
 
   // Content mutators.
   // Adds a content to this description. Takes ownership of ContentDescription*.
-  void AddContent(const std::string& name,
+  void AddContent(absl::string_view mid,
                   MediaProtocolType type,
                   std::unique_ptr<MediaContentDescription> description);
-  void AddContent(const std::string& name,
+  void AddContent(absl::string_view mid,
                   MediaProtocolType type,
                   bool rejected,
                   std::unique_ptr<MediaContentDescription> description);
-  void AddContent(const std::string& name,
+  void AddContent(absl::string_view mid,
                   MediaProtocolType type,
                   bool rejected,
                   bool bundle_only,
@@ -526,10 +525,10 @@ class SessionDescription {
   // Transport accessors.
   const TransportInfos& transport_infos() const { return transport_infos_; }
   TransportInfos& transport_infos() { return transport_infos_; }
-  const TransportInfo* GetTransportInfoByName(const std::string& name) const;
-  TransportInfo* GetTransportInfoByName(const std::string& name);
+  const TransportInfo* GetTransportInfoByName(absl::string_view name) const;
+  TransportInfo* GetTransportInfoByName(absl::string_view name);
   const TransportDescription* GetTransportDescriptionByName(
-      const std::string& name) const {
+      absl::string_view name) const {
     const TransportInfo* tinfo = GetTransportInfoByName(name);
     return tinfo ? &tinfo->description : NULL;
   }

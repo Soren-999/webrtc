@@ -29,8 +29,8 @@ namespace webrtc {
 // Implementation of IceCandidateInterface.
 class RTC_EXPORT JsepIceCandidate : public IceCandidateInterface {
  public:
-  JsepIceCandidate(const std::string& sdp_mid, int sdp_mline_index);
-  JsepIceCandidate(const std::string& sdp_mid,
+  JsepIceCandidate(absl::string_view sdp_mid, int sdp_mline_index);
+  JsepIceCandidate(absl::string_view sdp_mid,
                    int sdp_mline_index,
                    const cricket::Candidate& candidate);
   JsepIceCandidate(const JsepIceCandidate&) = delete;
