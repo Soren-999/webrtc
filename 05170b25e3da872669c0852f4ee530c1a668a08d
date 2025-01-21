@@ -16,6 +16,23 @@
       "message": "lets keep the \"is the piggybacking controller owned by the right object\" to the follow-up CL",
       "revId": "05170b25e3da872669c0852f4ee530c1a668a08d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88dd428f_7a8283c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-01-21T07:03:54Z",
+      "side": 1,
+      "message": "LGTM,\nbut I think yo umust add tests for 1.3 too,\nmake make one of the existing test parameterized on dtls version ?\n(as done in dtls_transport_unittest)",
+      "revId": "05170b25e3da872669c0852f4ee530c1a668a08d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
