@@ -16,6 +16,24 @@
       "message": "Turns out this was being ignored. Not sure why GN didn\u0027t complain about this previously, but here\u0027s a fix for it: https://chromium-review.googlesource.com/c/chromium/src/+/6183773\n\nIn chromium, `treat_warnings_as_errors\u003dtrue` is the default, so unless webrtc changes that, I\u0027d imagine these extra args could just be deleted... LMK and I\u0027ll just go that route instead.",
       "revId": "d621b419a3cb6d7c66ebdbf5bb2f62e283c02864",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fe7443_2f528515",
+        "filename": "webrtc.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-01-21T07:59:53Z",
+      "side": 0,
+      "message": "Note that https://chromium-review.googlesource.com/c/chromium/src/+/6183773 is breaking the Chromium roll in WebRTC (https://webrtc-review.googlesource.com/c/src/+/374825).\n\nDeleting these args SGTM.",
+      "parentUuid": "c069b48d_d7911556",
+      "revId": "d621b419a3cb6d7c66ebdbf5bb2f62e283c02864",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
