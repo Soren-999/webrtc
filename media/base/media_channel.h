@@ -249,6 +249,9 @@ class MediaSendChannelInterface {
       uint32_t /* ssrc */,
       webrtc::VideoEncoderFactory::
           EncoderSelectorInterface* /* encoder_selector */) {}
+  virtual rtc::ArrayView<const Codec> GetRtpSendParamtersCodecs() const {
+    return {};
+  }
   virtual webrtc::RtpParameters GetRtpSendParameters(uint32_t ssrc) const = 0;
   virtual bool SendCodecHasNack() const = 0;
   // Called whenever the list of sending SSRCs changes.

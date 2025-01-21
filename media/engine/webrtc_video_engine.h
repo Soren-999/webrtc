@@ -191,6 +191,8 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
       uint32_t ssrc,
       const webrtc::RtpParameters& parameters,
       webrtc::SetParametersCallback callback) override;
+
+  rtc::ArrayView<const Codec> GetRtpSendParamtersCodecs() const override;
   webrtc::RtpParameters GetRtpSendParameters(uint32_t ssrc) const override;
   std::optional<Codec> GetSendCodec() const override;
   bool SetSend(bool send) override;

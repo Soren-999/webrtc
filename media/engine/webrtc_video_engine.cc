@@ -1354,6 +1354,12 @@ bool WebRtcVideoSendChannel::ApplyChangedParams(
   return true;
 }
 
+rtc::ArrayView<const Codec> WebRtcVideoSendChannel::GetRtpSendParamtersCodecs()
+    const {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  return send_params_.codecs;
+}
+
 webrtc::RtpParameters WebRtcVideoSendChannel::GetRtpSendParameters(
     uint32_t ssrc) const {
   RTC_DCHECK_RUN_ON(&thread_checker_);
