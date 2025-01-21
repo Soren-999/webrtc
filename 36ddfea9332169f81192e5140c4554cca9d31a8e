@@ -16,6 +16,24 @@
       "message": "The reason why I believe this is backwards-compatible is that...\n1. VerifyCodecPreferences() has gotten less strict, not more strict.\n2. Even if a recvonly filter got filtered out here with this change, it would have gotten filtered out later anyway because in sdp_offer_answer.cc, MatchCodecPreferences() uses the same matching algorithm[1] on a set of `supported_codecs` that are already filtered on direction[2].\n3. No unexpected test failures on CQ!\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/media_session.cc;l\u003d753;drc\u003d27d34700b83f381c62e3a348de2e6dfdc08364b8\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/media_session.cc;l\u003d1785;drc\u003d27d34700b83f381c62e3a348de2e6dfdc08364b8",
       "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15cadd8c_da1ef566",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-21T11:47:01Z",
+      "side": 1,
+      "message": "edit: \"Even if a recvonly codec got filtered out\" and referring to media_session.cc",
+      "parentUuid": "45599fae_72620fc4",
+      "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
