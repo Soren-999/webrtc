@@ -34,6 +34,24 @@
       "parentUuid": "c069b48d_d7911556",
       "revId": "d621b419a3cb6d7c66ebdbf5bb2f62e283c02864",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8394c00_f4b93408",
+        "filename": "webrtc.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-01-21T08:16:38Z",
+      "side": 0,
+      "message": "Should WebRTC set `enable_errorprone\u003dtrue` on these targets?",
+      "parentUuid": "39fe7443_2f528515",
+      "revId": "d621b419a3cb6d7c66ebdbf5bb2f62e283c02864",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
