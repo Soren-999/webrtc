@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d81c652_7ee77296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-21T09:47:11Z",
+      "side": 1,
+      "message": "Drive-by comment.",
+      "revId": "89e7147bff9b24b0a2d60c784a55ebbab1b60aab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13451c9_db3bfbd7",
+        "filename": "api/test/rtc_error_matchers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-21T09:47:11Z",
+      "side": 1,
+      "message": "Note - the better way would be to define AbslStringify on error_type to return the ToString value.",
+      "revId": "89e7147bff9b24b0a2d60c784a55ebbab1b60aab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
