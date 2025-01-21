@@ -33,6 +33,24 @@
       "message": "Note - the better way would be to define AbslStringify on error_type to return the ToString value.",
       "revId": "89e7147bff9b24b0a2d60c784a55ebbab1b60aab",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3da0ab_9778ada3",
+        "filename": "api/test/rtc_error_matchers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-21T10:14:30Z",
+      "side": 1,
+      "message": "Ack, pardon the laziness but we should also add unit tests so let\u0027s fix both things at the same time, I filed https://crbug.com/webrtc/391169076",
+      "parentUuid": "e13451c9_db3bfbd7",
+      "revId": "89e7147bff9b24b0a2d60c784a55ebbab1b60aab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
