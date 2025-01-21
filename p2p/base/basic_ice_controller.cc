@@ -10,6 +10,7 @@
 
 #include "p2p/base/basic_ice_controller.h"
 
+#include "rtc_base/net_helper.h"
 namespace {
 
 // The minimum improvement in RTT that justifies a switch.

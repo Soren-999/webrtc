@@ -31,6 +31,7 @@
 #include "api/task_queue/task_queue_factory.h"
 #include "media/base/fake_media_engine.h"
 #include "media/base/media_engine.h"
+#include "p2p/base/basic_packet_socket_factory.h"
 #include "p2p/base/fake_port_allocator.h"
 #include "p2p/base/port_allocator.h"
 #include "pc/peer_connection_wrapper.h"

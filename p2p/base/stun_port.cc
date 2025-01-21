@@ -24,6 +24,7 @@
 #include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/net_helper.h"
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/time_utils.h"

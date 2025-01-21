@@ -12,6 +12,7 @@
 
 #include "absl/strings/string_view.h"
 #include "p2p/base/p2p_constants.h"
+#include "rtc_base/net_helper.h"
 
 namespace cricket {
 
