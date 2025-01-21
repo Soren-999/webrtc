@@ -37,6 +37,40 @@ MATCHER_P(IsRtcOkAndHolds,
   return testing::ExplainMatchResult(matcher, arg.value(), result_listener);
 }
 
+MATCHER_P(IsRtcErrorWithType, error_type, ToString(error_type)) {
+  if (arg.ok()) {
+    *result_listener << "Expected " << ToString(error_type) << ", got OK.";
+    return false;
+  }
+  if (arg.type() != error_type) {
+    *result_listener << "Expected " << ToString(error_type) << ", got "
+                     << ToString(arg.type());
+    return false;
+  }
+  return true;
+}
+
+MATCHER_P2(IsRtcErrorWithTypeAndMessage,
+           error_type,
+           message,
+           ToString(error_type)) {
+  if (arg.ok()) {
+    *result_listener << "Expected " << ToString(error_type) << ", got OK.";
+    return false;
+  }
+  if (arg.type() != error_type) {
+    *result_listener << "Expected " << ToString(error_type) << ", got "
+                     << ToString(arg.type());
+    return false;
+  }
+  if (std::string(arg.message()) != message) {
+    *result_listener << "Expected message \"" << message << "\", got \""
+                     << arg.message() << "\"";
+    return false;
+  }
+  return true;
+}
+
 MATCHER_P2(IsRtcErrorWithMessage,
            error_matcher,
            message_matcher,
@@ -49,9 +83,8 @@ MATCHER_P2(IsRtcErrorWithMessage,
     *result_listener << "Expected error, got " << absl::StrCat(arg);
     return false;
   }
-  return testing::ExplainMatchResult(error_matcher, arg.error(),
-                                     result_listener) &&
-         testing::ExplainMatchResult(message_matcher, arg.error().message(),
+  return testing::ExplainMatchResult(error_matcher, arg, result_listener) &&
+         testing::ExplainMatchResult(message_matcher, arg.message(),
                                      result_listener);
 }
 
