@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/scoped_refptr.h"
+#include "p2p/base/basic_packet_socket_factory.h"
 #include "p2p/base/fake_port_allocator.h"
 #include "p2p/base/mock_ice_transport.h"
 #include "p2p/base/p2p_constants.h"

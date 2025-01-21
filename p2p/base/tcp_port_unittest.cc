@@ -10,16 +10,26 @@
 
 #include "p2p/base/tcp_port.h"
 
+#include <cstdint>
 #include <list>
 #include <memory>
+#include <string>
 #include <vector>
 
+#include "api/candidate.h"
 #include "p2p/base/basic_packet_socket_factory.h"
+#include "p2p/base/connection.h"
 #include "p2p/base/p2p_constants.h"
+#include "p2p/base/port.h"
 #include "p2p/base/transport_description.h"
+#include "rtc_base/async_packet_socket.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/gunit.h"
 #include "rtc_base/ip_address.h"
+#include "rtc_base/network.h"
+#include "rtc_base/network/sent_packet.h"
+#include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
@@ -86,29 +96,27 @@ class TCPPortTest : public ::testing::Test, public sigslot::has_slots<> {
   std::unique_ptr<TCPPort> CreateTCPPort(const SocketAddress& addr,
                                          bool allow_listen = true,
                                          int port_number = 0) {
-    auto port = std::unique_ptr<TCPPort>(
+    return std::unique_ptr<TCPPort>(
         TCPPort::Create({.network_thread = &main_,
                          .socket_factory = &socket_factory_,
                          .network = MakeNetwork(addr),
                          .ice_username_fragment = username_,
                          .ice_password = password_,
-                         .field_trials = &field_trials_},
+                         .field_trials = &field_trials_,
+                         .ice_tiebreaker = kTiebreakerDefault},
                         port_number, port_number, allow_listen));
-    port->SetIceTiebreaker(kTiebreakerDefault);
-    return port;
   }
 
   std::unique_ptr<TCPPort> CreateTCPPort(const rtc::Network* network) {
-    auto port = std::unique_ptr<TCPPort>(
+    return std::unique_ptr<TCPPort>(
         TCPPort::Create({.network_thread = &main_,
                          .socket_factory = &socket_factory_,
                          .network = network,
                          .ice_username_fragment = username_,
                          .ice_password = password_,
-                         .field_trials = &field_trials_},
+                         .field_trials = &field_trials_,
+                         .ice_tiebreaker = kTiebreakerDefault},
                         0, 0, true));
-    port->SetIceTiebreaker(kTiebreakerDefault);
-    return port;
   }
 
  protected:
