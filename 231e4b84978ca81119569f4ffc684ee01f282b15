@@ -16,6 +16,24 @@
       "message": "```suggestion\nRemove gunit.h EXPECT/ASSERT..WAIT macros\n```",
       "revId": "231e4b84978ca81119569f4ffc684ee01f282b15",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7614dc4_63bb4154",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-01-21T09:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46ab513_7566ff4d",
+      "revId": "231e4b84978ca81119569f4ffc684ee01f282b15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
