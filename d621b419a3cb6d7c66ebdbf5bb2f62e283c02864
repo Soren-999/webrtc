@@ -52,6 +52,24 @@
       "parentUuid": "39fe7443_2f528515",
       "revId": "d621b419a3cb6d7c66ebdbf5bb2f62e283c02864",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d709bfa_978be8eb",
+        "filename": "webrtc.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 5086
+      },
+      "writtenOn": "2025-01-21T14:48:32Z",
+      "side": 0,
+      "message": "Unless you\u0027ve set `enable_errorprone\u003dfalse` somewhere, that\u0027s also the default.",
+      "parentUuid": "c8394c00_f4b93408",
+      "revId": "d621b419a3cb6d7c66ebdbf5bb2f62e283c02864",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

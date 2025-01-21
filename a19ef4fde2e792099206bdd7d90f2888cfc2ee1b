@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03c03f1_9bf80d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5086
+      },
+      "writtenOn": "2025-01-21T14:48:32Z",
+      "side": 1,
+      "message": "Deleted them. Let\u0027s see if bots like it...",
+      "revId": "a19ef4fde2e792099206bdd7d90f2888cfc2ee1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
