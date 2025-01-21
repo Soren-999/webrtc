@@ -12,6 +12,7 @@
 #define MODULES_DESKTOP_CAPTURE_WIN_WGC_CAPTURE_SESSION_H_
 
 #include <d3d11.h>
+#include <shellscalingapi.h>
 #include <windows.graphics.capture.h>
 #include <windows.graphics.h>
 #include <wrl/client.h>
@@ -30,6 +31,7 @@ namespace webrtc {
 class WgcCaptureSession final {
  public:
   WgcCaptureSession(
+      intptr_t source_id,
       Microsoft::WRL::ComPtr<ID3D11Device> d3d11_device,
       Microsoft::WRL::ComPtr<
           ABI::Windows::Graphics::Capture::IGraphicsCaptureItem> item,
@@ -145,6 +147,10 @@ class WgcCaptureSession final {
   // captured or an empty region. Will always be empty if `allow_zero_hertz_` is
   // false.
   DesktopRegion damage_region_;
+
+  // Captures the device scale factor of the monitor where the frame is captured
+  // from. This value is the same as the scale from windows settings.
+  DEVICE_SCALE_FACTOR device_scale_factor_;
 
   SequenceChecker sequence_checker_;
 };

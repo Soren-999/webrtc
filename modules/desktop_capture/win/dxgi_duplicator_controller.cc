@@ -189,7 +189,8 @@ DxgiDuplicatorController::Result DxgiDuplicatorController::DoDuplicate(
     return Result::INITIALIZATION_FAILED;
   }
 
-  if (!frame->Prepare(SelectedDesktopSize(monitor_id), monitor_id)) {
+  if (!frame->Prepare(SelectedDesktopSize(monitor_id), monitor_id,
+                      DeviceScaleFactor(monitor_id))) {
     return Result::FRAME_PREPARE_FAILED;
   }
 
@@ -392,6 +393,18 @@ int64_t DxgiDuplicatorController::GetNumFramesCaptured() const {
 
 DesktopSize DxgiDuplicatorController::desktop_size() const {
   return desktop_rect_.size();
+}
+
+int32_t DxgiDuplicatorController::DeviceScaleFactor(int id) {
+  RTC_DCHECK(id >= 0);
+  for (size_t i = 0; i < duplicators_.size(); i++) {
+    if (id >= duplicators_[i].screen_count()) {
+      id -= duplicators_[i].screen_count();
+    } else {
+      return duplicators_[i].DeviceScaleFactor(id);
+    }
+  }
+  return 100;
 }
 
 DesktopRect DxgiDuplicatorController::ScreenRect(int id) const {
