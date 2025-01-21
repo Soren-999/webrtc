@@ -217,6 +217,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c3b2640_2fdab410",
+        "filename": "sdk/objc/native/src/audio/audio_device_module_ios.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5670
+      },
+      "writtenOn": "2025-01-21T12:12:57Z",
+      "side": 1,
+      "message": "I had to move it back to sdk/objc/native/src/audio/audio_device_ios.h because of dependencies.\n\nWe have objc/native/api/audio_device_module.h depending on objc/native/src/audio/audio_device_ios.h, not the other way around. The other alternative is to put it in src/api/audio_device.h, but as discussed that is not great either.",
+      "parentUuid": "aeb4e15f_8e2427ee",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "58fa803604b0f575e625650f07943415f9975f27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b31fe1a_3b74a94a",
         "filename": "sdk/objc/native/src/audio/audio_device_module_ios.mm",
         "patchSetId": 3
