@@ -13,15 +13,26 @@
 #include <stddef.h>
 
 #include <cstdint>
+#include <memory>
+#include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "absl/algorithm/container.h"
+#include "api/array_view.h"
 #include "api/field_trials_view.h"
-#include "api/video/video_bitrate_allocation.h"
+#include "api/rtc_error.h"
+#include "api/rtp_parameters.h"
+#include "api/rtp_transceiver_direction.h"
+#include "api/video/video_codec_constants.h"
+#include "api/video_codecs/scalability_mode.h"
+#include "media/base/codec.h"
 #include "media/base/codec_comparators.h"
+#include "media/base/rid_description.h"
+#include "media/base/stream_params.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/string_encode.h"
+#include "rtc_base/logging.h"
 
 namespace cricket {
 namespace {
@@ -82,7 +93,7 @@ std::vector<webrtc::RtpExtension> GetDefaultEnabledRtpHeaderExtensions(
 
 webrtc::RTCError CheckScalabilityModeValues(
     const webrtc::RtpParameters& rtp_parameters,
-    rtc::ArrayView<cricket::Codec> send_codecs,
+    rtc::ArrayView<const cricket::Codec> send_codecs,
     std::optional<cricket::Codec> send_codec) {
   using webrtc::RTCErrorType;
 
@@ -105,7 +116,7 @@ webrtc::RTCError CheckScalabilityModeValues(
         }
       }
       if (!codecFound) {
-        LOG_AND_RETURN_ERROR(
+        return webrtc::RTCError(
             RTCErrorType::INVALID_MODIFICATION,
             "Attempted to use an unsupported codec for layer " +
                 std::to_string(i));
@@ -127,7 +138,7 @@ webrtc::RTCError CheckScalabilityModeValues(
         }
 
         if (!scalabilityModeFound) {
-          LOG_AND_RETURN_ERROR(
+          return webrtc::RTCError(
               RTCErrorType::INVALID_MODIFICATION,
               "Attempted to set RtpParameters scalabilityMode "
               "to an unsupported value for the current codecs.");
@@ -142,7 +153,7 @@ webrtc::RTCError CheckScalabilityModeValues(
           }
         }
         if (!scalabilityModeFound) {
-          LOG_AND_RETURN_ERROR(
+          return webrtc::RTCError(
               RTCErrorType::INVALID_MODIFICATION,
               "Attempted to set RtpParameters scalabilityMode "
               "to an unsupported value for the current codecs.");
@@ -230,7 +241,10 @@ webrtc::RTCError CheckRtpParametersValues(
                          "it must be specified on all encodings.");
   }
 
-  return CheckScalabilityModeValues(rtp_parameters, send_codecs, send_codec);
+  webrtc::RTCError err =
+      CheckScalabilityModeValues(rtp_parameters, send_codecs, send_codec);
+  RTC_LOG_IF(LS_ERROR, !err.ok()) << err;
+  return err;
 }
 
 webrtc::RTCError CheckRtpParametersInvalidModificationAndValues(

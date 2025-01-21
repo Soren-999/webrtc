@@ -45,7 +45,7 @@ namespace cricket {
 // least one video codec of the list. If the list is empty, no check is done.
 webrtc::RTCError CheckScalabilityModeValues(
     const webrtc::RtpParameters& new_parameters,
-    rtc::ArrayView<cricket::Codec> send_codecs,
+    rtc::ArrayView<const cricket::Codec> send_codecs,
     std::optional<cricket::Codec> send_codec);
 
 // Checks the parameters have valid and supported values, and checks parameters

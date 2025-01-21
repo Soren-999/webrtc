@@ -12,21 +12,43 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cstddef>
+#include <cstdint>
+#include <iterator>
+#include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "api/array_view.h"
 #include "api/audio_options.h"
+#include "api/crypto/frame_encryptor_interface.h"
+#include "api/dtmf_sender_interface.h"
 #include "api/environment/environment.h"
+#include "api/frame_transformer_interface.h"
+#include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
 #include "api/priority.h"
 #include "api/rtc_error.h"
+#include "api/rtp_parameters.h"
+#include "api/rtp_sender_interface.h"
+#include "api/scoped_refptr.h"
+#include "api/sequence_checker.h"
+#include "api/video_codecs/video_encoder_factory.h"
+#include "media/base/audio_source.h"
+#include "media/base/codec.h"
+#include "media/base/media_channel.h"
 #include "media/base/media_engine.h"
+#include "pc/dtmf_sender.h"
 #include "pc/legacy_stats_collector_interface.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
+#include "rtc_base/event.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/trace_event.h"
 
 namespace webrtc {
@@ -357,8 +379,24 @@ RTCError RtpSenderBase::CheckCodecParameters(const RtpParameters& parameters) {
     }
   }
 
-  return cricket::CheckScalabilityModeValues(parameters, send_codecs_,
-                                             send_codec_with_svc_info);
+  RTCError err = cricket::CheckScalabilityModeValues(parameters, send_codecs_,
+                                                     send_codec_with_svc_info);
+  if (err.ok()) {
+    return err;
+  }
+  // If there was an error above it could be due to a mismatch between
+  // send_codecs here and the ones in parameters. This can happen with, for
+  // example, muninging. Redo the check with the codecs from GetParameters.
+  rtc::ArrayView<const cricket::Codec> send_parameters_codecs =
+      media_channel_->GetRtpSendParamtersCodecs();
+  if (send_parameters_codecs.empty()) {
+    return err;
+  }
+  err = cricket::CheckScalabilityModeValues(
+      parameters, media_channel_->GetRtpSendParamtersCodecs(),
+      send_codec_with_svc_info);
+  RTC_LOG_IF(LS_ERROR, !err.ok()) << err;
+  return err;
 }
 
 RTCError RtpSenderBase::SetParameters(const RtpParameters& parameters) {
