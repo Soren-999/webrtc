@@ -37,6 +37,7 @@ using H264::NaluType::kAud;
 using H264::NaluType::kFuA;
 using H264::NaluType::kIdr;
 using H264::NaluType::kPps;
+using H264::NaluType::kPrefix;
 using H264::NaluType::kSlice;
 using H264::NaluType::kSps;
 using H264::NaluType::kStapA;
@@ -66,6 +67,7 @@ class H264Packet {
 
   H264Packet& Idr(std::vector<uint8_t> payload = {9, 9, 9}, int pps_id = -1);
   H264Packet& Slice(std::vector<uint8_t> payload = {9, 9, 9});
+  H264Packet& Prefix(std::vector<uint8_t> payload = {9, 9, 9});
   H264Packet& Sps(std::vector<uint8_t> payload = {9, 9, 9}, int sps_id = -1);
   H264Packet& SpsWithResolution(RenderResolution resolution,
                                 std::vector<uint8_t> payload = {9, 9, 9});
@@ -111,6 +113,14 @@ H264Packet& H264Packet::Idr(std::vector<uint8_t> payload, int pps_id) {
   auto& h264_header = H264Header();
   auto nalu_info = MakeNaluInfo(kIdr);
   nalu_info.pps_id = pps_id;
+  h264_header.nalus.push_back(nalu_info);
+  nalu_payloads_.push_back(std::move(payload));
+  return *this;
+}
+
+H264Packet& H264Packet::Prefix(std::vector<uint8_t> payload) {
+  auto& h264_header = H264Header();
+  auto nalu_info = MakeNaluInfo(kPrefix);
   h264_header.nalus.push_back(nalu_info);
   nalu_payloads_.push_back(std::move(payload));
   return *this;
@@ -547,6 +557,40 @@ TEST(H26xPacketBufferTest, IdrIsKeyframeFuaRequiresFirstFragmet) {
       SizeIs(2));
 }
 
+TEST(H26xPacketBufferTest, ReorderedRtpPackets) {
+  H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/true);
+
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264StapA)
+                                            .Sps()
+                                            .Pps()
+                                            .SeqNum(1)
+                                            .Time(0)
+                                            .AsFirstPacket()
+                                            .AsFirstFragment()
+                                            .Build()));
+
+  RTC_UNUSED(packet_buffer.InsertPacket(
+      H264Packet(kH264FuA).Idr().SeqNum(2).Time(0).Build()));
+
+  RTC_UNUSED(packet_buffer.InsertPacket(
+      H264Packet(kH264FuA).Idr().SeqNum(3).Time(0).Build()));
+
+  RTC_UNUSED(packet_buffer.InsertPacket(
+      H264Packet(kH264SingleNalu).Prefix().SeqNum(5).Time(0).Build()));
+
+  RTC_UNUSED(packet_buffer.InsertPacket(
+      H264Packet(kH264FuA).Idr().AsFirstFragment().SeqNum(6).Time(0).Build()));
+
+  RTC_UNUSED(packet_buffer.InsertPacket(
+      H264Packet(kH264FuA).Idr().SeqNum(7).Time(0).Marker().Build()));
+
+  EXPECT_THAT(
+      packet_buffer
+          .InsertPacket(H264Packet(kH264FuA).Idr().SeqNum(4).Time(0).Build())
+          .packets,
+      SizeIs(7));
+}
+
 TEST(H26xPacketBufferTest, SpsPpsIdrIsKeyframeSingleNalus) {
   H26xPacketBuffer packet_buffer(/*h264_allow_idr_only_keyframes=*/false);
 
@@ -933,6 +977,7 @@ TEST(H26xPacketBufferTest, FrameBoundariesAreSet) {
                                             .Idr()
                                             .SeqNum(1)
                                             .Time(1)
+                                            .AsFirstPacket()
                                             .Marker()
                                             .Build());
 
@@ -941,7 +986,7 @@ TEST(H26xPacketBufferTest, FrameBoundariesAreSet) {
   EXPECT_TRUE(key.packets[0]->video_header.is_last_packet_in_frame);
 
   RTC_UNUSED(packet_buffer.InsertPacket(
-      H264Packet(kH264FuA).Slice().SeqNum(2).Time(2).Build()));
+      H264Packet(kH264FuA).Slice().SeqNum(2).Time(2).AsFirstPacket().Build()));
   RTC_UNUSED(packet_buffer.InsertPacket(
       H264Packet(kH264FuA).Slice().SeqNum(3).Time(2).Build()));
   auto delta = packet_buffer.InsertPacket(
