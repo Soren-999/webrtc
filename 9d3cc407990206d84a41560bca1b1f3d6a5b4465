@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a20d1b_541daca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-01-22T23:19:44Z",
+      "side": 1,
+      "message": "Please follow the guideline of commit message as I noted previously:\n\nBug:webrtc:xxxxx as a footer instead of Bug:xxxx in the middle of commit message.",
+      "revId": "9d3cc407990206d84a41560bca1b1f3d6a5b4465",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
