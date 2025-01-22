@@ -16,6 +16,24 @@
       "message": "any insight from the verbose logging in PS2?",
       "revId": "e1393a92ddfd5fac7a1f747278b6befd52718c94",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1894ee1a_5d769837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-22T13:32:39Z",
+      "side": 1,
+      "message": "Only a negative one: the setup of the test apparently did not save the webrtc error log. There were no entries produced by that logging.",
+      "parentUuid": "f1a69b6e_330a546d",
+      "revId": "e1393a92ddfd5fac7a1f747278b6befd52718c94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
