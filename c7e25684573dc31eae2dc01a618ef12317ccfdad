@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a1c427_fcb7a94c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22134
+      },
+      "writtenOn": "2025-01-22T07:55:30Z",
+      "side": 1,
+      "message": "Adding a question regarding Optional API level, thanks!",
+      "revId": "c7e25684573dc31eae2dc01a618ef12317ccfdad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ea7095_e0951db6",
+        "filename": "sdk/android/api/org/webrtc/EglRenderer.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 22134
+      },
+      "writtenOn": "2025-01-22T07:55:30Z",
+      "side": 1,
+      "message": "@ranvr@webrtc.org I wonder if I miss anything, but isn\u0027t `java.util.Optional` relevant from API 24+? In that case, didn\u0027t we need to add gating for `Build.VERSION_CODES.N` in this commit?\nThanks.",
+      "revId": "c7e25684573dc31eae2dc01a618ef12317ccfdad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
