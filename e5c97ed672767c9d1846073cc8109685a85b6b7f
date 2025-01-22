@@ -16,6 +16,24 @@
       "message": "After consulting with Java expertise:\nThis thing is close to what you’re looking for: \n\nsdk/android/native_unittests/org/webrtc/PeerConnectionFactoryInitializationHelper.java\nIt’s some java code, in which the Java RtcConfiguration object could be created, and then it’s referenced in some native test here: sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc;l\u003d74-76, where you could call the native JavaToNativeRTCConfiguration function\n\nBut he also wondered if it was worth the trouble; \"this code is mostly \"if it compiles, it works\"\" is what he said.\n\nI\u0027m leaving a +1 on this, but will keep on being worried.",
       "revId": "e5c97ed672767c9d1846073cc8109685a85b6b7f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3eccff8_717dde01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3827235
+      },
+      "writtenOn": "2025-01-22T15:46:06Z",
+      "side": 1,
+      "message": "Thanks for the follow up and the pointer! Agreed on your concerns of lacking testing coverage in general. I\u0027m not a Java expert though thus I\u0027ll submit it without adding additional Java code for now. Many thanks everyone!",
+      "parentUuid": "0594b51b_e4cab908",
+      "revId": "e5c97ed672767c9d1846073cc8109685a85b6b7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
