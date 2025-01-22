@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4740db9_9034a4a6",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "nit: avoid the upper case B. I think `annex_b_raw_h26x_stream_reader` would be the correct file name",
+      "range": {
+        "startLine": 384,
+        "startChar": 13,
+        "endLine": 384,
+        "endChar": 42
+      },
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a1f182_0d3a4362",
+        "filename": "modules/video_coding/utility/annexB_raw_h26x_stream_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "`DataSize` or `kBatchSizeBytes` if that\u0027s too inconvenient",
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345cc308_f5518f78",
+        "filename": "modules/video_coding/utility/annexB_raw_h26x_stream_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "Is this cast really needed?",
+      "range": {
+        "startLine": 104,
+        "startChar": 37,
+        "endLine": 104,
+        "endChar": 57
+      },
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9476333_2cd0e30d",
+        "filename": "modules/video_coding/utility/annexB_raw_h26x_stream_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "Nit: also specify in the comment if the start sequence is part of the returned data (I\u0027m assuming no).",
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75949cd_026ba8db",
+        "filename": "modules/video_coding/utility/annexB_raw_h26x_stream_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "nit: occured?",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6072c5_dbbc0e33",
+        "filename": "modules/video_coding/utility/annexB_raw_h26x_stream_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "`absl::StatusOr\u003cstd::vector\u003cuint8_t\u003e\u003e` might be a better option here, so that the user gets a reasonable error message if reading fails.",
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3418a6ef_ea7904ad",
+        "filename": "modules/video_coding/utility/annexB_raw_h26x_stream_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "nit: `explicit` only for single argument constructors",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4c8cee_69651483",
+        "filename": "modules/video_coding/utility/annexB_raw_h26x_stream_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "can this be const too?",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb99c496_2994019d",
+        "filename": "modules/video_coding/utility/annexB_raw_h26x_stream_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-22T13:54:39Z",
+      "side": 1,
+      "message": "nit: `const`",
+      "revId": "565a943adf9dd24b8e714b7c5a7ffc727050c464",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
