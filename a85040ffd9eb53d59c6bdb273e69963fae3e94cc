@@ -16,6 +16,24 @@
       "message": "Should this have been removed prior to landing?\nAssuming it\u0027s helpful for debugging, can you change it to RTC_DLOG and INFO (not ERROR)?",
       "revId": "a85040ffd9eb53d59c6bdb273e69963fae3e94cc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1ed630_13b82d9e",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-22T15:59:00Z",
+      "side": 1,
+      "message": "actually it was left in at an earlier stage. The reland removed it, so the rollback put it back in. Has to be dealt with in another CL.",
+      "parentUuid": "df0c1633_98b88812",
+      "revId": "a85040ffd9eb53d59c6bdb273e69963fae3e94cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
