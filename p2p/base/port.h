@@ -20,40 +20,28 @@
 #include <optional>
 #include <set>
 #include <string>
-#include <type_traits>
 #include <utility>
 #include <vector>
 
-#include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
 #include "api/candidate.h"
 #include "api/field_trials_view.h"
 #include "api/packet_socket_factory.h"
-#include "api/rtc_error.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/transport/field_trial_based_config.h"
 #include "api/transport/stun.h"
-#include "logging/rtc_event_log/events/rtc_event_ice_candidate_pair.h"
-#include "logging/rtc_event_log/events/rtc_event_ice_candidate_pair_config.h"
-#include "logging/rtc_event_log/ice_logger.h"
 #include "p2p/base/candidate_pair_interface.h"
 #include "p2p/base/connection.h"
-#include "p2p/base/connection_info.h"
-#include "p2p/base/p2p_constants.h"
 #include "p2p/base/port_interface.h"
-#include "p2p/base/stun_request.h"
 #include "p2p/base/transport_description.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/callback_list.h"
-#include "rtc_base/checks.h"
 #include "rtc_base/dscp.h"
 #include "rtc_base/memory/always_valid_pointer.h"
-#include "rtc_base/net_helper.h"
 #include "rtc_base/network.h"
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/network/sent_packet.h"
-#include "rtc_base/rate_tracker.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
@@ -180,6 +168,7 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
     absl::string_view ice_username_fragment;
     absl::string_view ice_password;
     const webrtc::FieldTrialsView* field_trials;
+    uint64_t ice_tiebreaker;
   };
 
  protected:
@@ -206,7 +195,8 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
   IceRole GetIceRole() const override;
   void SetIceRole(IceRole role) override;
 
-  void SetIceTiebreaker(uint64_t tiebreaker) override;
+  [[deprecated("Pass via PortParametersRef")]] void SetIceTiebreaker(
+      uint64_t tiebreaker) override;
   uint64_t IceTiebreaker() const override;
 
   bool SharedSocket() const override;
@@ -490,7 +480,7 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
   int timeout_delay_;
   bool enable_port_packets_;
   IceRole ice_role_;
-  uint64_t tiebreaker_;
+  uint64_t ice_tiebreaker_;
   bool shared_socket_;
 
   // A virtual cost perceived by the user, usually based on the network type
