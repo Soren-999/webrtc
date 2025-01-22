@@ -16,6 +16,24 @@
       "message": "is it not worth doing the full cartesian here ?",
       "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be61e487_b413ca8a",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-22T16:50:01Z",
+      "side": 1,
+      "message": "those DTLS tests tend to be expensive (we had some flakyness in the past after I went full factorial on one test) and for all the combinations of \"not supported\" there is no difference in behavior.",
+      "parentUuid": "acd7edc2_1e6c3cc1",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
