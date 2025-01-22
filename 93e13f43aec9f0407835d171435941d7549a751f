@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d04880_af391d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-22T16:08:43Z",
+      "side": 1,
+      "message": "PSA on removal sent Jan 22 - https://groups.google.com/g/discuss-webrtc/c/Yvvwoe1_0KM\n\nStated time for removal is Jan 30.",
+      "revId": "93e13f43aec9f0407835d171435941d7549a751f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
