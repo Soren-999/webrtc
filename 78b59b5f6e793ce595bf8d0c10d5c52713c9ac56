@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c4f68e_4e437a31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-01-22T17:49:43Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b12d2165_0629483c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "78b59b5f6e793ce595bf8d0c10d5c52713c9ac56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa0348f3_0a84a23a",
@@ -67,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "709b502f_1c1ff464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-01-22T17:49:43Z",
+      "side": 1,
+      "message": "Fixed, set missing is_first_packet_in_frame property accordingly.",
+      "parentUuid": "fa0348f3_0a84a23a",
+      "revId": "78b59b5f6e793ce595bf8d0c10d5c52713c9ac56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a33132f_cf2dfb2c",
         "filename": "modules/video_coding/h26x_packet_buffer_unittest.cc",
         "patchSetId": 1
@@ -78,6 +120,30 @@
       "writtenOn": "2025-01-22T03:07:55Z",
       "side": 1,
       "message": "kPrefix is not allowed to be in between VCL NALUs in an AU. See spec section 7.4.1.2.3. Won\u0027t an FuA packet be sufficient for the test?",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 71
+      },
+      "revId": "78b59b5f6e793ce595bf8d0c10d5c52713c9ac56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27be3ce_24c0e854",
+        "filename": "modules/video_coding/h26x_packet_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-01-22T17:49:43Z",
+      "side": 1,
+      "message": "Removed prefix, replaced with sample FuA packet as suggested.",
+      "parentUuid": "6a33132f_cf2dfb2c",
       "range": {
         "startLine": 578,
         "startChar": 0,
