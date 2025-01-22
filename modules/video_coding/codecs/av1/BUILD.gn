@@ -52,14 +52,20 @@ rtc_library("libaom_av1_encoder") {
   sources = [ "libaom_av1_encoder.cc" ]
   deps = [
     "../..:video_codec_interface",
+    "../..:video_coding_utility",
     "../../../../api:field_trials_view",
     "../../../../api:scoped_refptr",
     "../../../../api/environment",
     "../../../../api/video:encoded_image",
+    "../../../../api/video:render_resolution",
+    "../../../../api/video:video_codec_constants",
     "../../../../api/video:video_frame",
+    "../../../../api/video:video_frame_type",
+    "../../../../api/video:video_rtp_headers",
     "../../../../api/video_codecs:scalability_mode",
     "../../../../api/video_codecs:video_codecs_api",
     "../../../../common_video",
+    "../../../../common_video/generic_frame_descriptor:generic_frame_descriptor",
     "../../../../modules/rtp_rtcp:rtp_rtcp_format",
     "../../../../rtc_base:checks",
     "../../../../rtc_base:logging",
@@ -70,6 +76,7 @@ rtc_library("libaom_av1_encoder") {
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/base:core_headers",
     "//third_party/abseil-cpp/absl/base:nullability",
+    "//third_party/abseil-cpp/absl/container:inlined_vector",
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/libaom",
   ]
