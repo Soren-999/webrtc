@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20d776d_d8968a2f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-22T14:14:16Z",
+      "side": 1,
+      "message": "UpdateCodecPreferenceCaches - done.\n\nRegarding MediaSessionDescriptionFactory, I added a TODO. Let\u0027s keep the scope of this already large CL as small as possible and do refactorings separately.",
+      "parentUuid": "34e59cf9_b411a55f",
+      "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3789ebd_61ca51f8",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-22T12:33:20Z",
       "side": 1,
       "message": "you can do this with \"exit early\" - if (!result.ok()) { return result; }\nsaving one level of indentation",
+      "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "447e9d91_fe896e93",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-22T14:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3789ebd_61ca51f8",
       "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -66,6 +102,24 @@
       "side": 1,
       "message": "edit: \"Even if a recvonly codec got filtered out\" and referring to media_session.cc",
       "parentUuid": "45599fae_72620fc4",
+      "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607ca21d_42c93af5",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-22T14:14:16Z",
+      "side": 1,
+      "message": "There\u0027s still a small risk here if different codec lists use different codec comparison functions to decide what is \"sendrecv\" but I think we should try to land this as-is and do the more backwards compatible `if (is_recv_codec)` (instead of `is_send_codec || is_recv_codec`) only if we see any issues in Canary.",
+      "parentUuid": "15cadd8c_da1ef566",
       "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
