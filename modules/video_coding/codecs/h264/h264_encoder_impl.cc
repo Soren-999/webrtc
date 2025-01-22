@@ -25,6 +25,7 @@
 #include "api/video/video_codec_constants.h"
 #include "api/video_codecs/scalability_mode.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
+#include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "modules/video_coding/include/video_error_codes.h"
 #include "modules/video_coding/svc/create_scalability_structure.h"
@@ -180,7 +181,8 @@ H264EncoderImpl::H264EncoderImpl(const Environment& env,
       number_of_cores_(0),
       encoded_image_callback_(nullptr),
       has_reported_init_(false),
-      has_reported_error_(false) {
+      has_reported_error_(false),
+      psnr_frame_sampler_(kVideoPayloadTypeFrequency) {
   downscaled_buffers_.reserve(kMaxSimulcastStreams - 1);
   encoded_images_.reserve(kMaxSimulcastStreams);
   encoders_.reserve(kMaxSimulcastStreams);
@@ -446,6 +448,8 @@ int32_t H264EncoderImpl::Encode(
   RTC_DCHECK_EQ(configurations_[0].width, frame_buffer->width());
   RTC_DCHECK_EQ(configurations_[0].height, frame_buffer->height());
 
+  bool calculate_psnr =
+      psnr_frame_sampler_.ShouldBeSampled(input_frame.rtp_timestamp());
   // Encode image for each layer.
   for (size_t i = 0; i < encoders_.size(); ++i) {
     // EncodeFrame input.
@@ -454,6 +458,9 @@ int32_t H264EncoderImpl::Encode(
     pictures_[i].iPicHeight = configurations_[i].height;
     pictures_[i].iColorFormat = EVideoFormatType::videoFormatI420;
     pictures_[i].uiTimeStamp = input_frame.ntp_time_ms();
+    pictures_[i].bPsnrY = calculate_psnr;
+    pictures_[i].bPsnrU = calculate_psnr;
+    pictures_[i].bPsnrV = calculate_psnr;
     // Downscale images on second and ongoing layers.
     if (i == 0) {
       pictures_[i].iStride[0] = frame_buffer->StrideY();
@@ -546,6 +553,18 @@ int32_t H264EncoderImpl::Encode(
       h264_bitstream_parser_.ParseBitstream(encoded_images_[i]);
       encoded_images_[i].qp_ =
           h264_bitstream_parser_.GetLastSliceQp().value_or(-1);
+      if (calculate_psnr) {
+        encoded_images_[i].psnr_y_ =
+            info.sLayerInfo[info.iLayerNum - 1].rPsnr[0];
+        encoded_images_[i].psnr_u_ =
+            info.sLayerInfo[info.iLayerNum - 1].rPsnr[1];
+        encoded_images_[i].psnr_v_ =
+            info.sLayerInfo[info.iLayerNum - 1].rPsnr[2];
+      } else {
+        encoded_images_[i].psnr_y_ = std::nullopt;
+        encoded_images_[i].psnr_u_ = std::nullopt;
+        encoded_images_[i].psnr_v_ = std::nullopt;
+      }
 
       // Deliver encoded image.
       CodecSpecificInfo codec_specific;
