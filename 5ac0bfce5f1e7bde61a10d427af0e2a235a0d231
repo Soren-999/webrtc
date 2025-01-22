@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "5ac0bfce5f1e7bde61a10d427af0e2a235a0d231",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7504c8_b627e513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-22T14:26:47Z",
+      "side": 1,
+      "message": "Looks good to me!\nOne more level of list caching is bad in itself, but structure looks right(er).",
+      "revId": "5ac0bfce5f1e7bde61a10d427af0e2a235a0d231",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
