@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7037db5_9aee3793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-22T23:42:21Z",
+      "side": 1,
+      "message": "IWYU failure is expected, addressed in https://webrtc-review.googlesource.com/c/src/+/371960 which I want to unblock with this.",
+      "revId": "6fb30078033946ab4a588041801db0016ca7aeee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
