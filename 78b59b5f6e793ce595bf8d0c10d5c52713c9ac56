@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff9dc51_5284905c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-01-22T01:46:12Z",
+      "side": 1,
+      "message": "Move to the end of commit message.\n```suggestion\nBug: webrtc:384391181\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "78b59b5f6e793ce595bf8d0c10d5c52713c9ac56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
