@@ -33,6 +33,24 @@
       "message": "@ranvr@webrtc.org I wonder if I miss anything, but isn\u0027t `java.util.Optional` relevant from API 24+? In that case, didn\u0027t we need to add gating for `Build.VERSION_CODES.N` in this commit?\nThanks.",
       "revId": "c7e25684573dc31eae2dc01a618ef12317ccfdad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7140fa30_c88ea6b4",
+        "filename": "sdk/android/api/org/webrtc/EglRenderer.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 15039
+      },
+      "writtenOn": "2025-01-22T14:43:23Z",
+      "side": 1,
+      "message": "I missed this, thanks! Sent out a fix for review. I think it is alright to use a nullable UUID in this case - an Optional doesn\u0027t really give us much.",
+      "parentUuid": "20ea7095_e0951db6",
+      "revId": "c7e25684573dc31eae2dc01a618ef12317ccfdad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
