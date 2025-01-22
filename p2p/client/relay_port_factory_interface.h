@@ -11,11 +11,11 @@
 #ifndef P2P_CLIENT_RELAY_PORT_FACTORY_INTERFACE_H_
 #define P2P_CLIENT_RELAY_PORT_FACTORY_INTERFACE_H_
 
+#include <cstdint>
 #include <memory>
 #include <string>
 
 #include "p2p/base/port_interface.h"
-#include "rtc_base/ref_count.h"
 
 namespace rtc {
 class AsyncPacketSocket;
@@ -49,6 +49,7 @@ struct CreateRelayPortArgs {
   // to the candidates from other servers. Required because ICE priorities
   // need to be unique.
   int relative_priority = 0;
+  uint64_t ice_tiebreaker = 0;
 };
 
 // A factory for creating RelayPort's.

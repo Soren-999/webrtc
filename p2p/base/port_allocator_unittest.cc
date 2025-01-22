@@ -11,9 +11,19 @@
 #include "p2p/base/port_allocator.h"
 
 #include <memory>
+#include <vector>
 
 #include "absl/strings/string_view.h"
+#include "api/candidate.h"
+#include "api/packet_socket_factory.h"
+#include "api/transport/enums.h"
+#include "p2p/base/basic_packet_socket_factory.h"
 #include "p2p/base/fake_port_allocator.h"
+#include "p2p/base/port.h"
+#include "p2p/base/port_interface.h"
+#include "rtc_base/ip_address.h"
+#include "rtc_base/socket_address.h"
+#include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
 #include "test/gtest.h"
