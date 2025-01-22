@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34e59cf9_b411a55f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-22T12:33:20Z",
+      "side": 1,
+      "message": "This is a very separable codec block. Can you make it into a separate function UpdateCodecPreferenceCaches?\n\nAlso, maddeningly, it duplicates the intention behind MediasessionDescriptionFactory::audio_sendrecv_codecs_ and friends, including the code in MediaSessionDescriptionFactory::ComputeAudioCodecsIntersectionAndUnion - a function I would very much like to destroy on the factory level and instead do at transceiver level. Can you take a look at whether we can do this only once?\n\n(Either that, or leave a note saying \"TODO: move MSDF codec logic to this level\"?",
+      "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3789ebd_61ca51f8",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-22T12:33:20Z",
+      "side": 1,
+      "message": "you can do this with \"exit early\" - if (!result.ok()) { return result; }\nsaving one level of indentation",
+      "revId": "36ddfea9332169f81192e5140c4554cca9d31a8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45599fae_72620fc4",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 20
