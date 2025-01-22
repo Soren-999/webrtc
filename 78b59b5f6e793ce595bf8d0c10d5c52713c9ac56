@@ -22,6 +22,30 @@
       },
       "revId": "78b59b5f6e793ce595bf8d0c10d5c52713c9ac56",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12d2165_0629483c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-01-22T02:47:25Z",
+      "side": 1,
+      "message": "1. Please add yourself to the `AUTHORS` file.\n\n2. Update `video/rtp_video_stream_receiver_unittest.cc`, in case `RtpVideoStreamReceiver2TestH265.H265Bitstream`, add\n`video_hader.is_first_packet_in_frame \u003d true` around L1278, to emulate the behavior of depacketizer. Otherwide the test will fail here.",
+      "parentUuid": "5ff9dc51_5284905c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "78b59b5f6e793ce595bf8d0c10d5c52713c9ac56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
