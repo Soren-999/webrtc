@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8795466f_aa2a3b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-22T14:53:26Z",
+      "side": 1,
+      "message": "This fix is doing the right thing, however I have a suggestion to move the logic so that it\u0027s all in the same function",
+      "revId": "c8057c66dee3c8ed936828ae8075e32ef78a551b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73310461_edc8d793",
@@ -48,6 +65,23 @@
       "writtenOn": "2025-01-22T10:35:50Z",
       "side": 1,
       "message": "RTC_CHECK_NOTREACHED - if you get to the fallback implementation, interesting bugs will occur.",
+      "revId": "c8057c66dee3c8ed936828ae8075e32ef78a551b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7c46e0_372d4d20",
+        "filename": "media/base/media_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-22T14:53:26Z",
+      "side": 1,
+      "message": "Instead of dealing with the error and trying again on a different layer, I would suggest adding a `negotiated_codecs` parameter next to `send_codecs` and adding the searching through that in `if (!codecFound)` inside this function. I think that is preferred over spreading out the checks in multiple functions",
       "revId": "c8057c66dee3c8ed936828ae8075e32ef78a551b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
