@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c4fe6d_6145e29a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-23T14:47:02Z",
+      "side": 1,
+      "message": "The \"Bug: ...\" line needs to be moved to the line above \"Change-Id\" to make the presubmit bot green.",
+      "revId": "9d3cc407990206d84a41560bca1b1f3d6a5b4465",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b0a20d1b_541daca4",
