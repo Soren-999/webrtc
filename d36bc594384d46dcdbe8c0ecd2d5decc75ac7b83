@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "734c9123_cc9870e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T10:11:03Z",
+      "side": 1,
+      "message": "Some commentary - overall structure seems good, these are nits.",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acd7edc2_1e6c3cc1",
@@ -32,6 +49,125 @@
       "side": 1,
       "message": "those DTLS tests tend to be expensive (we had some flakyness in the past after I went full factorial on one test) and for all the combinations of \"not supported\" there is no difference in behavior.",
       "parentUuid": "acd7edc2_1e6c3cc1",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0730cff_c08ae62a",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T10:11:03Z",
+      "side": 1,
+      "message": "Please take the time to add a comment saying what the elements of the tuple are.\nI had to go search the source of the suite to find them.",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b69a0a_117a7ec8",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T10:11:03Z",
+      "side": 1,
+      "message": "I think this would be easier to read if we had\n if (condition) {\n  consume\n  return true;\n }\n return false;",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6080fd5d_e8a68a23",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T10:11:03Z",
+      "side": 1,
+      "message": "Add an RTC_DCHECK(pending_packet_.empty()) to see if this ever happens?",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c54bd16_6ed32285",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T10:11:03Z",
+      "side": 1,
+      "message": "Do we expect false, true or both here? If both, should we return the bool so that we can check it?",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb3faa7_27074fc2",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T10:11:03Z",
+      "side": 1,
+      "message": "using SendClientToServer() for two distinct purposes? Bad design....",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9213ef40_4f81dcd2",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T10:11:03Z",
+      "side": 1,
+      "message": "See comments above.",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f88b2b_89562337",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T10:11:03Z",
+      "side": 1,
+      "message": "This comment should be next to the \"if\" statement above. Please move it.",
       "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
