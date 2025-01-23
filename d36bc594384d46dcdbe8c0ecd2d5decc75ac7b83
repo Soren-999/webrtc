@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03d4b09_6717b608",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-23T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0730cff_c08ae62a",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9b69a0a_117a7ec8",
@@ -83,6 +101,24 @@
       "writtenOn": "2025-01-23T10:11:03Z",
       "side": 1,
       "message": "I think this would be easier to read if we had\n if (condition) {\n  consume\n  return true;\n }\n return false;",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067739d1_da3db9a1",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-23T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9b69a0a_117a7ec8",
       "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -106,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59e317b7_4bdd41e2",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-23T17:11:27Z",
+      "side": 1,
+      "message": "we do not clear the packet when it gets acknowledged and with DTLS 1.3 we can not even do so anymore. So the DCHECK would get triggered by flight #3 overwriting flight #1.",
+      "parentUuid": "6080fd5d_e8a68a23",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c54bd16_6ed32285",
         "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
         "patchSetId": 7
@@ -117,6 +171,24 @@
       "writtenOn": "2025-01-23T10:11:03Z",
       "side": 1,
       "message": "Do we expect false, true or both here? If both, should we return the bool so that we can check it?",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e6fd29_12315628",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-23T17:11:27Z",
+      "side": 1,
+      "message": "For the unit test purpose it should always be true (and it is).\nWe can actually EXPECT here which works with some constraints:\nhttps://github.com/google/googletest/blob/release-1.10.0/googletest/docs/advanced.md#assertion-placement\n\nAdded even though I am not a fan of that pattern.",
+      "parentUuid": "6c54bd16_6ed32285",
       "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -140,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bf934e8_d0973383",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-23T17:11:27Z",
+      "side": 1,
+      "message": "Not pretty but the actual test would become less readable (search for \"empty\") if done in another way, this allows us to say\n  \"send packet from ... to ... with empty payload\".\n\nNote that in \"production\" clear happens since we use a real DTLS session but for the unit test I wanted to avoid that (we do it in the integration test though)",
+      "parentUuid": "4eb3faa7_27074fc2",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9213ef40_4f81dcd2",
         "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
         "patchSetId": 7
@@ -151,6 +241,24 @@
       "writtenOn": "2025-01-23T10:11:03Z",
       "side": 1,
       "message": "See comments above.",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7bb265_520a4ce5",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-23T17:11:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9213ef40_4f81dcd2",
       "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -168,6 +276,24 @@
       "writtenOn": "2025-01-23T10:11:03Z",
       "side": 1,
       "message": "This comment should be next to the \"if\" statement above. Please move it.",
+      "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fd0e74_aba7d6b6",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-23T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f88b2b_89562337",
       "revId": "d36bc594384d46dcdbe8c0ecd2d5decc75ac7b83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
