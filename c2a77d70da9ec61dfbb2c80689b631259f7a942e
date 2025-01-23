@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f67af4_147311cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-23T22:34:55Z",
+      "side": 1,
+      "message": "Surprisingly linters do not look for the \"end private key\" line, just the start one.\n\nIWYU made some changes which are not compatible with OpenSSL so supressing that (for the time being, it will come back to haunt us)",
+      "revId": "c2a77d70da9ec61dfbb2c80689b631259f7a942e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
