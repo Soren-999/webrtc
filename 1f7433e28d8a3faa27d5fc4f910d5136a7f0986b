@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80808546_a48da7f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-23T17:04:18Z",
+      "side": 1,
+      "message": "Test run on previously failed bot says that this version works.",
+      "revId": "1f7433e28d8a3faa27d5fc4f910d5136a7f0986b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
