@@ -16,6 +16,29 @@
       "message": "Please follow the guideline of commit message as I noted previously:\n\nBug:webrtc:xxxxx as a footer instead of Bug:xxxx in the middle of commit message.",
       "revId": "9d3cc407990206d84a41560bca1b1f3d6a5b4465",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b6c810_db71294f",
+        "filename": "modules/video_coding/h26x_packet_buffer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 12094
+      },
+      "writtenOn": "2025-01-23T05:37:10Z",
+      "side": 1,
+      "message": "FYI, CL https://webrtc-review.googlesource.com/c/src/+/373168 updated is_first_packet_in_frame flag for the rest of the tests last month, but this case was remain unchanged, because it looks like this case intented to let H26xPacketBuffer decides whether `is_first_packet_in_frame` or `is_last_packet_in_frame` should be set or not.\n\nI personally believe it\u0027s depacktizer\u0027s responsibility to set frame boundaries, so I\u0027m okay with your changes. Other reviewers may have more background about why H26xPacketBuffer needs to fix frame boundaries.",
+      "range": {
+        "startLine": 979,
+        "startChar": 53,
+        "endLine": 979,
+        "endChar": 66
+      },
+      "revId": "9d3cc407990206d84a41560bca1b1f3d6a5b4465",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
