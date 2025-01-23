@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "847e6e17_446a1843",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-23T14:47:56Z",
+      "side": 1,
+      "message": "Also it should be `Bug: webrtc:384391181`",
+      "parentUuid": "f2c4fe6d_6145e29a",
+      "revId": "9d3cc407990206d84a41560bca1b1f3d6a5b4465",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b0a20d1b_541daca4",
