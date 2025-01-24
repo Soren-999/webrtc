@@ -233,39 +233,20 @@ bool SrtpSession::ProtectRtp(rtc::CopyOnWriteBuffer& buffer) {
   return true;
 }
 
-bool SrtpSession::ProtectRtp(void* p, int in_len, int max_len, int* out_len) {
+bool SrtpSession::ProtectRtp(void* data,
+                             int in_len,
+                             int max_len,
+                             int* out_len) {
   RTC_DCHECK(thread_checker_.IsCurrent());
-  if (!session_) {
-    RTC_LOG(LS_WARNING) << "Failed to protect SRTP packet: no SRTP Session";
-    return false;
+  // Note: this creates a copy of data, then needs to memcpy back.
+  // Do not use this variant.
+  rtc::CopyOnWriteBuffer buffer(static_cast<uint8_t*>(data), in_len, max_len);
+  bool ok = ProtectRtp(buffer);
+  if (ok) {
+    *out_len = buffer.size();
+    std::memcpy(data, buffer.data(), *out_len);
   }
-
-  // Note: the need_len differs from the libsrtp recommendatіon to ensure
-  // SRTP_MAX_TRAILER_LEN bytes of free space after the data. WebRTC
-  // never includes a MKI, therefore the amount of bytes added by the
-  // srtp_protect call is known in advance and depends on the cipher suite.
-  int need_len = in_len + rtp_auth_tag_len_;  // NOLINT
-  if (max_len < need_len) {
-    RTC_LOG(LS_WARNING) << "Failed to protect SRTP packet: The buffer length "
-                        << max_len << " is less than the needed " << need_len;
-    return false;
-  }
-  if (dump_plain_rtp_) {
-    DumpPacket(p, in_len, /*outbound=*/true);
-  }
-
-  *out_len = in_len;
-  int err = srtp_protect(session_, p, out_len);
-  int seq_num = webrtc::ParseRtpSequenceNumber(
-      rtc::MakeArrayView(reinterpret_cast<const uint8_t*>(p), in_len));
-  if (err != srtp_err_status_ok) {
-    RTC_LOG(LS_WARNING) << "Failed to protect SRTP packet, seqnum=" << seq_num
-                        << ", err=" << err
-                        << ", last seqnum=" << last_send_seq_num_;
-    return false;
-  }
-  last_send_seq_num_ = seq_num;
-  return true;
+  return ok;
 }
 
 bool SrtpSession::ProtectRtp(rtc::CopyOnWriteBuffer& buffer, int64_t* index) {
