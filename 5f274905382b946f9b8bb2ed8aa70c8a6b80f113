@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f722ac0_18511db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-24T19:30:41Z",
+      "side": 1,
+      "message": "This demonstrates what I want to do for the MediaContentDescription in the long term.\n\nBut is it just syntactic sugar and will actually be less efficient when you munge since it first compares everything and then compares everything again with more specific errors?",
+      "revId": "5f274905382b946f9b8bb2ed8aa70c8a6b80f113",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a58d75_04b7fcc6",
+        "filename": "p2p/base/transport_description.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-24T19:30:41Z",
+      "side": 1,
+      "message": "this is comparing pointers so can never be true :-(",
+      "revId": "5f274905382b946f9b8bb2ed8aa70c8a6b80f113",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
