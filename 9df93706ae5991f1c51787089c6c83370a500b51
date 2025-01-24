@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54d34ff_11b6fd18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "Style requires all lines to be less than 72 chars",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 106
+      },
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fda4870_9453af57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd140ae5_63249ad8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "Why? (I think this is explained later in the description, but it\u0027s not obvious *here* why you did this).",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744d9f45_a9678d02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "Again, why?",
+      "range": {
+        "startLine": 13,
+        "startChar": 59,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc8ee0a_30d37d5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "We have a special value for this here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/desktop_capture_types.h;drc\u003d0e9556a90cec52c2375c9250269f3abc21e8ca0c;l\u003d44\n\nUnless this is a different convention that you can link to?",
+      "range": {
+        "startLine": 14,
+        "startChar": 55,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d683a7d_323dd04a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "Invalid how? Per the linked bug simply seems to be an increase?",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d725fbd_6f5ce7e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "Thanks for the contribution, but I\u0027m not sure I understand why the change in skipping behavior is necessary.\n\nAlso +joedow@ in case he has more insights here (and because you\u0027ll need two +1\u0027s to land, and he\u0027s had to investigate this capturer/API surface more recently than I).",
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19bd815_5fd0bff4",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "I wouldn\u0027t think this block should still be needed with the change below?",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 5
+      },
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569f1478_87988739",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 1,
+      "message": "I wouldn\u0027t use the extra `result` var here, probably just nest an\n```\n if (!\u003cDuplicate\u003e) { \n   return false; \n }\n```\n\ninside each branch of the `if` statement.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 18
+      },
+      "revId": "9df93706ae5991f1c51787089c6c83370a500b51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

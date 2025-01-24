@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ae64e4_4955c9a9",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-24T17:07:59Z",
+      "side": 0,
+      "message": "I think we still need this size check?",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 3
+      },
+      "revId": "63d3cf0d46d570d0580dfdfb2e3e48c9646dd177",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
