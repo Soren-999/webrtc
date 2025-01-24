@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2c8005_4ceb55a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-24T11:50:37Z",
+      "side": 1,
+      "message": "might be helpful to put a bit more details.\n\nhttps://google.github.io/eng-practices/review/developer/cl-descriptions.html\n\n“The CL description will become a permanent part of our version control history and will possibly be read by hundreds of people over the years.”\n\ne.g., \n```suggestion\nUse ElementsAreArray in corruption detection unittests\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "a1b4bccd1af5b06118bf2df4281589b90c52bf31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
