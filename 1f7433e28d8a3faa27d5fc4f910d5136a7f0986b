@@ -16,6 +16,24 @@
       "message": "Test run on previously failed bot says that this version works.",
       "revId": "1f7433e28d8a3faa27d5fc4f910d5136a7f0986b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1067eba_77616fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-24T17:38:55Z",
+      "side": 1,
+      "message": "\\o/ thank you!",
+      "parentUuid": "80808546_a48da7f6",
+      "revId": "1f7433e28d8a3faa27d5fc4f910d5136a7f0986b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
