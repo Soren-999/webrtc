@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b790f04_4e837f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "I don\u0027t know the WGC or DXGI APIs in detail, but it looks like this CL doesn\u0027t touch those APIs directly, so mostly style feedback.",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8176fe68_1713d6d4",
+        "filename": "modules/desktop_capture/desktop_frame.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "Please document the units and acceptable range for this.\nNormally device scale factor is a float, range something like 1.0 to 4.0.",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4056a40_96be2b72",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "```suggestion\n  int32_t GetDeviceScaleFactor(int screen_id) const;\n```",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b87e12_4cc53dd4",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "Is there RTC_CHECK_GE?",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac74daf_6570a75c",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "Use a range loop?",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb71520_1728059e",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "Why should we accept a screen_id that does not refer to a valid screen?",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6722e7_ce5a351e",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10135413_26f35803",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "CHECK(source_id)?",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158c3f89_4adeaafa",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "Are you guaranteed to have a valid `monitor` here?",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a8ce18_a36545f2",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-24T18:21:11Z",
+      "side": 1,
+      "message": "Document this parameter.",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
