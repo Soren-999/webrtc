@@ -22,6 +22,30 @@
       },
       "revId": "0bebca526a29eeb1d1bcdddb1f1b2bd721036ef2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbda1cd_33ff9d65",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-24T13:09:57Z",
+      "side": 0,
+      "message": "That shouldn\u0027t be possible:\nframe_maximum_playout_delay.has_value() \u003d\u003d frame_minimum_playout_delay.has_value() [they come from the same source]\n\nand if frame_minimum_delay.has_value(), then minimum_delay.has_value()\n\nI\u0027ve considered merging frame_maximum_playout_delay and frame_minimum_playout_delay, but then taking max({minimum delays}) becomes convoluted.",
+      "parentUuid": "889e9245_5f7cf74f",
+      "range": {
+        "startLine": 1062,
+        "startChar": 0,
+        "endLine": 1064,
+        "endChar": 3
+      },
+      "revId": "0bebca526a29eeb1d1bcdddb1f1b2bd721036ef2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
