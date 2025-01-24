@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04e6ced_5b966b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-24T21:03:00Z",
+      "side": 1,
+      "message": "can you give it a try on the bot please?\n\nMight actually be easier to port the internal usage to \"modern\" API that debugging what goes wrong.",
+      "revId": "b73982b6b2459715d829fd4cf4f41cefd9897419",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748c582b_c278996c",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-24T21:03:00Z",
+      "side": 1,
+      "message": "I wonder if this needs the length check from the \"legacy version\" but hope the buffer DCHECKs capacity \u003e size",
+      "revId": "b73982b6b2459715d829fd4cf4f41cefd9897419",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
