@@ -16,8 +16,10 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/crypto/crypto_options.h"
@@ -27,10 +29,12 @@
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "p2p/base/ice_transport_internal.h"
+#include "p2p/dtls/dtls_stun_piggyback_controller.h"
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/buffer_queue.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
@@ -221,6 +225,21 @@ class DtlsTransport : public DtlsTransportInternal {
     return sb.Release();
   }
 
+  void SetPiggybackDtlsDataCallback(
+      absl::AnyInvocable<void(rtc::PacketTransportInternal* transport,
+                              const rtc::ReceivedPacket& packet)> callback) {
+    RTC_DCHECK(callback == nullptr || !piggybacked_dtls_callback_);
+    piggybacked_dtls_callback_ = std::move(callback);
+  }
+  bool IsDtlsPiggybackSupportedByPeer() {
+    RTC_DCHECK_RUN_ON(&thread_checker_);
+    RTC_DCHECK(ice_transport_);
+    // TODO: intercept config once when creating the ICE transport.
+    return ice_transport_->config().dtls_handshake_in_stun &&
+           dtls_stun_piggyback_controller_.state() !=
+               DtlsStunPiggybackController::State::OFF;
+  }
+
  private:
   void ConnectToIceTransport();
 
@@ -272,6 +291,23 @@ class DtlsTransport : public DtlsTransportInternal {
   bool was_ever_connected_ = false;
 
   webrtc::RtcEventLog* const event_log_;
+
+  // A controller for piggybacking DTLS in STUN.
+  DtlsStunPiggybackController dtls_stun_piggyback_controller_;
+
+  bool IsDtlsPiggybackHandshaking() {
+    RTC_DCHECK_RUN_ON(&thread_checker_);
+    RTC_DCHECK(ice_transport_);
+    // TODO: intercept config once when creating the ICE transport.
+    return ice_transport_->config().dtls_handshake_in_stun &&
+           (dtls_stun_piggyback_controller_.state() ==
+                DtlsStunPiggybackController::State::TENTATIVE ||
+            dtls_stun_piggyback_controller_.state() ==
+                DtlsStunPiggybackController::State::CONFIRMED);
+  }
+  absl::AnyInvocable<void(rtc::PacketTransportInternal*,
+                          const rtc::ReceivedPacket&)>
+      piggybacked_dtls_callback_;
 };
 
 }  // namespace cricket
