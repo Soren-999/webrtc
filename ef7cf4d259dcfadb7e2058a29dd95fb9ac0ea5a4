@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "ef7cf4d259dcfadb7e2058a29dd95fb9ac0ea5a4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bece45_a1270ed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-25T10:59:12Z",
+      "side": 1,
+      "message": "Can you please say a few words about why, either here or in the bug?\nThe bug seems to be an empty template, apart from the title.",
+      "revId": "ef7cf4d259dcfadb7e2058a29dd95fb9ac0ea5a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
