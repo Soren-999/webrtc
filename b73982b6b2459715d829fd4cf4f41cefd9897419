@@ -33,6 +33,24 @@
       "message": "I wonder if this needs the length check from the \"legacy version\" but hope the buffer DCHECKs capacity \u003e size",
       "revId": "b73982b6b2459715d829fd4cf4f41cefd9897419",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08ee815_d6dbf61b",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-25T11:03:27Z",
+      "side": 1,
+      "message": "rtc_base/copy_on_write_buffer.h;l\u003d301 is the consistency DCHECK....",
+      "parentUuid": "748c582b_c278996c",
+      "revId": "b73982b6b2459715d829fd4cf4f41cefd9897419",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
