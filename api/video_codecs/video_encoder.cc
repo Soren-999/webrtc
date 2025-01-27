@@ -120,7 +120,7 @@ VideoEncoder::EncoderInfo::EncoderInfo(const EncoderInfo&) = default;
 VideoEncoder::EncoderInfo::~EncoderInfo() = default;
 
 std::string VideoEncoder::EncoderInfo::ToString() const {
-  char string_buf[2048];
+  char string_buf[4096];
   rtc::SimpleStringBuilder oss(string_buf);
 
   oss << "EncoderInfo { "
