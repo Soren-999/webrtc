@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eef288b_50ccd24f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-27T17:58:01Z",
+      "side": 1,
+      "message": "Thanks!\n\nPer: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/docs/native-code/development/contributing.md\n\nIt looks like you still need to sign the CLA with this account.",
+      "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd433dd_3e69dc2b",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-27T17:58:01Z",
+      "side": 1,
+      "message": "Let\u0027s just `return duplicators_[monitor_id].num_frames_captured()` here.",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 72
+      },
+      "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
