@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2be4cf6_9da54e00",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-27T15:04:06Z",
+      "side": 1,
+      "message": "There are some of them in the codec class, I think we can move more of them there. Another CL!",
+      "parentUuid": "ef7d695b_0a12f245",
+      "revId": "8aaae8fab4a0b89e67254724b297cf234e5f0813",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30dfb21f_d49d1b07",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-27T13:25:33Z",
       "side": 1,
       "message": "If this is always initialized at construction time and never changes which I believe is the case you can drop unique_ptr and make this `CodecVendor codec_vendor_`",
+      "revId": "8aaae8fab4a0b89e67254724b297cf234e5f0813",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe7f628_0aa8c8fa",
+        "filename": "pc/media_session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-27T15:04:06Z",
+      "side": 1,
+      "message": "Most of the reason for not wanting to is that I want to move it around later.\nFirst iteration had it not created when media factory was null, but it turned out tests depended on having a codec vendor but not a media factory.",
+      "parentUuid": "30dfb21f_d49d1b07",
       "revId": "8aaae8fab4a0b89e67254724b297cf234e5f0813",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
