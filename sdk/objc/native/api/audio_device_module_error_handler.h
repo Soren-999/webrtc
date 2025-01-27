@@ -35,6 +35,7 @@ enum ADMError : uint8_t {
   kRecordingInitFailed,
   kRecordingStartFailed,
   kRecordingFailed,
+  kRecordingRenderingFailed,
   kRecordingDeviceFailed,
   kRecordingDeviceNameFailed,
   kStereoRecordingFailed,
