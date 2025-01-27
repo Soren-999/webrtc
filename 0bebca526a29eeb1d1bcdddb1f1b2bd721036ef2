@@ -46,6 +46,30 @@
       },
       "revId": "0bebca526a29eeb1d1bcdddb1f1b2bd721036ef2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072e3d18_0bf3a6dd",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-01-27T14:07:56Z",
+      "side": 0,
+      "message": "You\u0027re right!\nThanks for the clarifying comment and DCHECK.",
+      "parentUuid": "bbbda1cd_33ff9d65",
+      "range": {
+        "startLine": 1062,
+        "startChar": 0,
+        "endLine": 1064,
+        "endChar": 3
+      },
+      "revId": "0bebca526a29eeb1d1bcdddb1f1b2bd721036ef2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
