@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38c47d9_afca78f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-27T12:45:53Z",
+      "side": 1,
+      "message": "Fixed buffer sizes are evil...",
+      "revId": "aa12711248b1d44a737e3d0567d61bfee6d6650a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6de1fb9_945aa669",
+        "filename": "api/video_codecs/video_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-01-27T12:45:53Z",
+      "side": 1,
+      "message": "We should use a StringBuilder not a SimpleStringBuilder to handle this case.\nStringBuilder does dynamic resize, and the additional overhead is not important compared to avoiding this kind of overrun.",
+      "revId": "aa12711248b1d44a737e3d0567d61bfee6d6650a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
