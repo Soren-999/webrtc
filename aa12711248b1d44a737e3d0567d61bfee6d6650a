@@ -33,6 +33,24 @@
       "message": "We should use a StringBuilder not a SimpleStringBuilder to handle this case.\nStringBuilder does dynamic resize, and the additional overhead is not important compared to avoiding this kind of overrun.",
       "revId": "aa12711248b1d44a737e3d0567d61bfee6d6650a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9349dd_f043da5b",
+        "filename": "api/video_codecs/video_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-27T12:51:39Z",
+      "side": 1,
+      "message": "Yes! That would be a lot less evil. Changed to rtc::StringBuilder.",
+      "parentUuid": "e6de1fb9_945aa669",
+      "revId": "aa12711248b1d44a737e3d0567d61bfee6d6650a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
