@@ -11,6 +11,7 @@
 #ifndef MEDIA_BASE_MEDIA_CHANNEL_H_
 #define MEDIA_BASE_MEDIA_CHANNEL_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -606,6 +607,8 @@ struct VideoSenderInfo : public MediaSenderInfo {
   uint64_t total_encoded_bytes_target = 0;
   bool has_entered_low_resolution = false;
   std::optional<uint64_t> qp_sum;
+  std::optional<std::array<double, 3>> psnr_sum;
+  std::optional<uint32_t> psnr_measurements;
   webrtc::VideoContentType content_type = webrtc::VideoContentType::UNSPECIFIED;
   uint32_t frames_sent = 0;
   // https://w3c.github.io/webrtc-stats/#dom-rtcvideosenderstats-hugeframessent
