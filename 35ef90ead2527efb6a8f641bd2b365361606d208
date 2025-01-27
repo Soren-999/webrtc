@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b27762b_92c12292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-01-27T10:45:39Z",
+      "side": 1,
+      "message": "That\u0027s a great feature! Keeping a fingers crossed for this.",
+      "revId": "35ef90ead2527efb6a8f641bd2b365361606d208",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
