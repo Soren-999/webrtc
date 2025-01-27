@@ -106,37 +106,19 @@ void TimeCallbackForTesting(const SSL* ssl, struct timeval* out_clock) {
 }
 #endif
 
-uint16_t GetMaxVersion(SSLMode ssl_mode, SSLProtocolVersion version) {
-  switch (ssl_mode) {
-    case SSL_MODE_TLS:
-      switch (version) {
-        default:
-        case SSL_PROTOCOL_NOT_GIVEN:
-        case SSL_PROTOCOL_TLS_10:
-        case SSL_PROTOCOL_TLS_11:
-        case SSL_PROTOCOL_TLS_12:
-          return TLS1_2_VERSION;
-        case SSL_PROTOCOL_TLS_13:
-#ifdef TLS1_3_VERSION
-          return TLS1_3_VERSION;
-#else
-          return TLS1_2_VERSION;
-#endif
-      }
-    case SSL_MODE_DTLS:
-      switch (version) {
-        default:
-        case SSL_PROTOCOL_NOT_GIVEN:
-        case SSL_PROTOCOL_DTLS_10:
-        case SSL_PROTOCOL_DTLS_12:
-          return DTLS1_2_VERSION;
-        case SSL_PROTOCOL_DTLS_13:
+uint16_t GetMaxVersion(SSLProtocolVersion version) {
+  switch (version) {
+    default:
+    case SSL_PROTOCOL_NOT_GIVEN:
+    case SSL_PROTOCOL_DTLS_10:
+    case SSL_PROTOCOL_DTLS_12:
+      return DTLS1_2_VERSION;
+    case SSL_PROTOCOL_DTLS_13:
 #ifdef DTLS1_3_VERSION
           return DTLS1_3_VERSION;
 #else
           return DTLS1_2_VERSION;
 #endif
-      }
   }
 }
 
@@ -297,7 +279,6 @@ OpenSSLStreamAdapter::OpenSSLStreamAdapter(
       ssl_write_needs_read_(false),
       ssl_(nullptr),
       ssl_ctx_(nullptr),
-      ssl_mode_(SSL_MODE_DTLS),
       ssl_max_version_(SSL_PROTOCOL_DTLS_12),
       force_dtls_13_(GetForceDtls13(field_trials)) {
   stream_->SetEventCallback(
@@ -394,31 +375,16 @@ SSLProtocolVersion OpenSSLStreamAdapter::GetSslVersion() const {
   }
 
   int ssl_version = SSL_version(ssl_);
-  if (ssl_mode_ == SSL_MODE_DTLS) {
-    if (ssl_version == DTLS1_VERSION) {
-      return SSL_PROTOCOL_DTLS_10;
-    } else if (ssl_version == DTLS1_2_VERSION) {
-      return SSL_PROTOCOL_DTLS_12;
-    }
-#ifdef DTLS1_3_VERSION
-    if (ssl_version == DTLS1_3_VERSION) {
-      return SSL_PROTOCOL_DTLS_13;
-    }
-#endif
-  } else {
-    if (ssl_version == TLS1_VERSION) {
-      return SSL_PROTOCOL_TLS_10;
-    } else if (ssl_version == TLS1_1_VERSION) {
-      return SSL_PROTOCOL_TLS_11;
-    } else if (ssl_version == TLS1_2_VERSION) {
-      return SSL_PROTOCOL_TLS_12;
-    }
-#ifdef TLS1_3_VERSION
-    if (ssl_version == TLS1_3_VERSION) {
-      return SSL_PROTOCOL_TLS_13;
-    }
-#endif
+  if (ssl_version == DTLS1_VERSION) {
+    return SSL_PROTOCOL_DTLS_10;
+  } else if (ssl_version == DTLS1_2_VERSION) {
+    return SSL_PROTOCOL_DTLS_12;
   }
+#ifdef DTLS1_3_VERSION
+  if (ssl_version == DTLS1_3_VERSION) {
+    return SSL_PROTOCOL_DTLS_13;
+  }
+#endif
 
   return SSL_PROTOCOL_NOT_GIVEN;
 }
@@ -536,11 +502,6 @@ int OpenSSLStreamAdapter::StartSSL() {
   return 0;
 }
 
-void OpenSSLStreamAdapter::SetMode(SSLMode mode) {
-  RTC_DCHECK(state_ == SSL_NONE);
-  ssl_mode_ = mode;
-}
-
 void OpenSSLStreamAdapter::SetMaxProtocolVersion(SSLProtocolVersion version) {
   RTC_DCHECK(ssl_ctx_ == nullptr);
   ssl_max_version_ = version;
@@ -653,16 +614,13 @@ StreamResult OpenSSLStreamAdapter::Read(rtc::ArrayView<uint8_t> data,
       RTC_DCHECK_LE(code, data.size());
       read = code;
 
-      if (ssl_mode_ == SSL_MODE_DTLS) {
-        // Enforce atomic reads -- this is a short read
-        unsigned int pending = SSL_pending(ssl_);
+      // Enforce atomic reads -- this is a short read
 
-        if (pending) {
-          RTC_DLOG(LS_INFO) << " -- short DTLS read. flushing";
-          FlushInput(pending);
-          error = SSE_MSG_TRUNC;
-          return SR_ERROR;
-        }
+      if (unsigned int pending = SSL_pending(ssl_)) {
+        RTC_DLOG(LS_INFO) << " -- short DTLS read. flushing";
+        FlushInput(pending);
+        error = SSE_MSG_TRUNC;
+        return SR_ERROR;
       }
       return SR_SUCCESS;
     case SSL_ERROR_WANT_READ:
@@ -861,9 +819,7 @@ int OpenSSLStreamAdapter::BeginSSL() {
 
   SSL_set_bio(ssl_, bio, bio);  // the SSL object owns the bio now.
 #ifdef OPENSSL_IS_BORINGSSL
-  if (ssl_mode_ == SSL_MODE_DTLS) {
-    DTLSv1_set_initial_timeout_duration(ssl_, dtls_handshake_timeout_ms_);
-  }
+  DTLSv1_set_initial_timeout_duration(ssl_, dtls_handshake_timeout_ms_);
 #endif
 
   SSL_set_mode(ssl_, SSL_MODE_ENABLE_PARTIAL_WRITE |
@@ -998,20 +954,16 @@ SSL_CTX* OpenSSLStreamAdapter::SetupSSLContext() {
 #ifdef OPENSSL_IS_BORINGSSL
   // If X509 objects aren't used, we can use these methods to avoid
   // linking the sizable crypto/x509 code, using CRYPTO_BUFFER instead.
-  SSL_CTX* ctx =
-      SSL_CTX_new(ssl_mode_ == SSL_MODE_DTLS ? DTLS_with_buffers_method()
-                                             : TLS_with_buffers_method());
+  SSL_CTX* ctx = SSL_CTX_new(DTLS_with_buffers_method());
 #else
-  SSL_CTX* ctx =
-      SSL_CTX_new(ssl_mode_ == SSL_MODE_DTLS ? DTLS_method() : TLS_method());
+  SSL_CTX* ctx = SSL_CTX_new(DTLS_method());
 #endif
   if (ctx == nullptr) {
     return nullptr;
   }
 
-  auto min_version =
-      ssl_mode_ == SSL_MODE_DTLS ? DTLS1_2_VERSION : TLS1_2_VERSION;
-  auto max_version = GetMaxVersion(ssl_mode_, ssl_max_version_);
+  auto min_version = DTLS1_2_VERSION;
+  auto max_version = GetMaxVersion(ssl_max_version_);
 #ifdef DTLS1_3_VERSION
   if (force_dtls_13_ == kForceDtls13Enabled) {
     max_version = DTLS1_3_VERSION;
