@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8084313c_472b0b48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-27T13:25:33Z",
+      "side": 1,
+      "message": "LGTM % one real comment and one comment you can ignore",
+      "revId": "8aaae8fab4a0b89e67254724b297cf234e5f0813",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7d695b_0a12f245",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-27T13:25:33Z",
+      "side": 1,
+      "message": "We should land and iterate and make as few changes as possible in a move CL like this, so *do ignore this comment* for now, but I wonder if these \"IsFooCodec\" may belong to webrtc::RtpCodec (of which webrtc::RtpCodecCapabiltiy inherits) or as part of the utilities in codec_comparators.h rather than in an anonymous namespace? Sounds like something we might want to check in different places",
+      "revId": "8aaae8fab4a0b89e67254724b297cf234e5f0813",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30dfb21f_d49d1b07",
+        "filename": "pc/media_session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-27T13:25:33Z",
+      "side": 1,
+      "message": "If this is always initialized at construction time and never changes which I believe is the case you can drop unique_ptr and make this `CodecVendor codec_vendor_`",
+      "revId": "8aaae8fab4a0b89e67254724b297cf234e5f0813",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
