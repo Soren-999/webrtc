@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4316c4c_f96c5aeb",
+        "filename": "modules/congestion_controller/include/receive_side_congestion_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-27T09:54:40Z",
+      "side": 0,
+      "message": "I guess this function is removed as unused.\nDoesn\u0027t look directly related to the removal of the NetworkStateEstimator",
+      "revId": "a9b40ae0a4710f26e6943c51661ae3cf202ee81a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
