@@ -129,6 +129,30 @@
       },
       "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45cdc8a_0a070c36",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-28T18:20:11Z",
+      "side": 1,
+      "message": "Yeah I think that\u0027s okay.",
+      "parentUuid": "2b454261_f7d823c2",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 72
+      },
+      "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
