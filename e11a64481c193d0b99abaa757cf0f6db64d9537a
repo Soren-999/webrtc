@@ -81,6 +81,30 @@
       },
       "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750689b2_d4025973",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-28T17:45:28Z",
+      "side": 1,
+      "message": "Oh, sorry I wasn\u0027t saying to remove the if statements, just that the std::min was unnecessary here. We should leave the if checks.\n\ne.g. I was saying to replace min \u003d std::min(...) here with the return statement.",
+      "parentUuid": "38188ac7_8376b27b",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 72
+      },
+      "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

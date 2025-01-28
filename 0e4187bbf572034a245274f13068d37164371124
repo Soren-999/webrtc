@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03a227d_86e1f5fa",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-28T17:45:28Z",
+      "side": 1,
+      "message": "This may be invalidated in the \"all screens\" case, and is handled by the if below as well.",
+      "revId": "0e4187bbf572034a245274f13068d37164371124",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
