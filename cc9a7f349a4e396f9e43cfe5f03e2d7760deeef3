@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eab7fcd_4d9f3e31",
+        "filename": "modules/video_coding/timing/timing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-01-28T09:27:40Z",
+      "side": 1,
+      "message": "It\u0027s a little confusing why the CheckDelaysValid isn\u0027t called here. Please add the comment here saying that the restrictions are more lax in the place where this is called, comparing to `set_min_playout_delay`",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "cc9a7f349a4e396f9e43cfe5f03e2d7760deeef3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
