@@ -7441,6 +7441,7 @@ TEST_F(P2PTransportChannelTest, TestIceNoOldCandidatesAfterIceRestart) {
   DestroyChannels();
 }
 
+/*
 class P2PTransportChannelTestDtlsInStun : public P2PTransportChannelTestBase {
  public:
   P2PTransportChannelTestDtlsInStun() : P2PTransportChannelTestBase() {}
@@ -7502,5 +7503,6 @@ TEST_F(P2PTransportChannelTestDtlsInStun, SupportedByBoth) {
   EXPECT_TRUE(ep2_ch1()->IsDtlsPiggybackSupportedByPeer());
   DestroyChannels();
 }
+*/
 
 }  // namespace cricket

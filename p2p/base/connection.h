@@ -367,6 +367,7 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
           ack_producer,
       absl::AnyInvocable<void(const StunByteStringAttribute*,
                               const StunByteStringAttribute*)> consumer) {
+    // TODO: DCHECKS?
     dtls_stun_piggyback_data_producer_ = std::move(data_producer);
     dtls_stun_piggyback_ack_producer_ = std::move(ack_producer);
     dtls_stun_piggyback_consumer_ = std::move(consumer);
