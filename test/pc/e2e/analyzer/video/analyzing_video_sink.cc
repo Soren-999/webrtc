@@ -17,6 +17,7 @@
 
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
+#include "api/scoped_refptr.h"
 #include "api/test/metrics/metric.h"
 #include "api/test/metrics/metrics_logger.h"
 #include "api/test/pclf/media_configuration.h"
@@ -166,7 +167,7 @@ VideoFrame AnalyzingVideoSink::ScaleVideoFrame(
       << required_resolution.ToString()
       << "; actual resolution=" << frame.width() << "x" << frame.height();
 
-  rtc::scoped_refptr<I420Buffer> scaled_buffer(I420Buffer::Create(
+  scoped_refptr<I420Buffer> scaled_buffer(I420Buffer::Create(
       required_resolution.width(), required_resolution.height()));
   scaled_buffer->ScaleFrom(*frame.video_frame_buffer()->ToI420());
 

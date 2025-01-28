@@ -13,6 +13,7 @@
 
 #include <jni.h>
 
+#include "api/scoped_refptr.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "sdk/android/src/jni/jni_helpers.h"
@@ -20,7 +21,7 @@
 namespace webrtc {
 namespace jni {
 
-rtc::scoped_refptr<VideoFrameBuffer> JavaToNativeFrameBuffer(
+scoped_refptr<VideoFrameBuffer> JavaToNativeFrameBuffer(
     JNIEnv* jni,
     const JavaRef<jobject>& j_video_frame_buffer);
 

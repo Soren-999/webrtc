@@ -231,7 +231,8 @@ class MediaSendChannelInterface {
   // to.
   virtual void SetFrameEncryptor(
       uint32_t ssrc,
-      rtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) = 0;
+      webrtc::scoped_refptr<webrtc::FrameEncryptorInterface>
+          frame_encryptor) = 0;
 
   virtual webrtc::RTCError SetRtpSendParameters(
       uint32_t ssrc,
@@ -240,7 +241,7 @@ class MediaSendChannelInterface {
 
   virtual void SetEncoderToPacketizerFrameTransformer(
       uint32_t ssrc,
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
           frame_transformer) = 0;
 
   // note: The encoder_selector object must remain valid for the lifetime of the
@@ -305,11 +306,12 @@ class MediaReceiveChannelInterface {
   // attached to.
   virtual void SetFrameDecryptor(
       uint32_t ssrc,
-      rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) = 0;
+      webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>
+          frame_decryptor) = 0;
 
   virtual void SetDepacketizerToDecoderFrameTransformer(
       uint32_t ssrc,
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
           frame_transformer) = 0;
 
   // Set base minimum delay of the receive stream with specified ssrc.

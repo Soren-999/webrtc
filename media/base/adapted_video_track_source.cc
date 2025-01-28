@@ -38,7 +38,7 @@ bool AdaptedVideoTrackSource::GetStats(Stats* stats) {
 }
 
 void AdaptedVideoTrackSource::OnFrame(const webrtc::VideoFrame& frame) {
-  rtc::scoped_refptr<webrtc::VideoFrameBuffer> buffer(
+  webrtc::scoped_refptr<webrtc::VideoFrameBuffer> buffer(
       frame.video_frame_buffer());
   /* Note that this is a "best effort" approach to
      wants.rotation_applied; apply_rotation_ can change from false to

@@ -10,6 +10,7 @@
 
 #include "media/base/media_engine.h"
 
+#include "api/scoped_refptr.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -66,7 +67,7 @@ class MostlyMockVoiceEngineInterface : public VoiceEngineInterface {
               (),
               (const, override));
   MOCK_METHOD(void, Init, (), (override));
-  MOCK_METHOD(rtc::scoped_refptr<webrtc::AudioState>,
+  MOCK_METHOD(webrtc::scoped_refptr<webrtc::AudioState>,
               GetAudioState,
               (),
               (const, override));

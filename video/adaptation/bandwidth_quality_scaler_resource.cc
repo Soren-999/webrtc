@@ -12,6 +12,7 @@
 
 #include <utility>
 
+#include "api/scoped_refptr.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/experiments/balanced_degradation_settings.h"
 #include "rtc_base/logging.h"
@@ -20,7 +21,7 @@
 namespace webrtc {
 
 // static
-rtc::scoped_refptr<BandwidthQualityScalerResource>
+scoped_refptr<BandwidthQualityScalerResource>
 BandwidthQualityScalerResource::Create() {
   return rtc::make_ref_counted<BandwidthQualityScalerResource>();
 }

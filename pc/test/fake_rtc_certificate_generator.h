@@ -16,6 +16,7 @@
 #include <utility>
 
 #include "api/peer_connection_interface.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/time_delta.h"
 #include "rtc_base/rtc_certificate.h"
@@ -161,7 +162,7 @@ class FakeRTCCertificateGenerator
         });
   }
 
-  static rtc::scoped_refptr<rtc::RTCCertificate> GenerateCertificate() {
+  static webrtc::scoped_refptr<rtc::RTCCertificate> GenerateCertificate() {
     switch (rtc::KT_DEFAULT) {
       case rtc::KT_RSA:
         return rtc::RTCCertificate::FromPEM(kRsaPems[0]);
@@ -208,7 +209,7 @@ class FakeRTCCertificateGenerator
       ++generated_failures_;
       std::move(callback)(nullptr);
     } else {
-      rtc::scoped_refptr<rtc::RTCCertificate> certificate =
+      webrtc::scoped_refptr<rtc::RTCCertificate> certificate =
           rtc::RTCCertificate::FromPEM(get_pem(key_type));
       RTC_DCHECK(certificate);
       ++generated_certificates_;

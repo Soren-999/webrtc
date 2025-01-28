@@ -11,13 +11,13 @@
 #include "objc_audio_device_module.h"
 
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/logging.h"
-
 #include "sdk/objc/native/src/objc_audio_device.h"
 
 namespace webrtc {
 
-rtc::scoped_refptr<AudioDeviceModule> CreateAudioDeviceModule(
+scoped_refptr<AudioDeviceModule> CreateAudioDeviceModule(
     id<RTC_OBJC_TYPE(RTCAudioDevice)> audio_device) {
   RTC_DLOG(LS_INFO) << __FUNCTION__;
   return rtc::make_ref_counted<objc_adm::ObjCAudioDeviceModule>(audio_device);

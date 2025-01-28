@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/call/audio_sink.h"
+#include "api/scoped_refptr.h"
 #include "media/base/media_channel.h"
 #include "media/base/media_channel_impl.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
@@ -107,14 +108,14 @@ class MockVoiceMediaReceiveChannelInterface
       void,
       SetFrameDecryptor,
       (uint32_t ssrc,
-       rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor),
+       webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor),
       (override));
-  MOCK_METHOD(
-      void,
-      SetDepacketizerToDecoderFrameTransformer,
-      (uint32_t ssrc,
-       rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer),
-      (override));
+  MOCK_METHOD(void,
+              SetDepacketizerToDecoderFrameTransformer,
+              (uint32_t ssrc,
+               webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+                   frame_transformer),
+              (override));
   MOCK_METHOD(bool,
               SetBaseMinimumPlayoutDelayMs,
               (uint32_t ssrc, int delay_ms),

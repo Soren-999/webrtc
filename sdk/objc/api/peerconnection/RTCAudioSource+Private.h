@@ -9,8 +9,8 @@
  */
 
 #import "RTCAudioSource.h"
-
 #import "RTCMediaSource+Private.h"
+#include "api/scoped_refptr.h"
 
 @interface RTC_OBJC_TYPE (RTCAudioSource)
 ()
@@ -20,19 +20,19 @@
      * construction.
      */
     @property(nonatomic, readonly)
-        rtc::scoped_refptr<webrtc::AudioSourceInterface> nativeAudioSource;
+        webrtc::scoped_refptr<webrtc::AudioSourceInterface> nativeAudioSource;
 
 /** Initialize an RTCAudioSource from a native AudioSourceInterface. */
 - (instancetype)
       initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
     nativeAudioSource:
-        (rtc::scoped_refptr<webrtc::AudioSourceInterface>)nativeAudioSource
+        (webrtc::scoped_refptr<webrtc::AudioSourceInterface>)nativeAudioSource
     NS_DESIGNATED_INITIALIZER;
 
 - (instancetype)
       initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
     nativeMediaSource:
-        (rtc::scoped_refptr<webrtc::MediaSourceInterface>)nativeMediaSource
+        (webrtc::scoped_refptr<webrtc::MediaSourceInterface>)nativeMediaSource
                  type:(RTCMediaSourceType)type NS_UNAVAILABLE;
 
 @end

@@ -76,6 +76,7 @@ rtc_library("deprecated_frame_buffer") {
     ":deprecated_jitter_buffer_common",
     ":deprecated_packet",
     ":deprecated_session_info",
+    "../../../api:scoped_refptr",
     "../../../api/video:encoded_image",
     "../../../api/video:video_rtp_headers",
     "../../../modules/video_coding:codec_globals_headers",

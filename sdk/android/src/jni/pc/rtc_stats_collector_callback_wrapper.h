@@ -14,6 +14,7 @@
 #include <jni.h>
 
 #include "api/peer_connection_interface.h"
+#include "api/scoped_refptr.h"
 #include "sdk/android/src/jni/jni_helpers.h"
 
 namespace webrtc {
@@ -29,7 +30,7 @@ class RTCStatsCollectorCallbackWrapper : public RTCStatsCollectorCallback {
   ~RTCStatsCollectorCallbackWrapper() override;
 
   void OnStatsDelivered(
-      const rtc::scoped_refptr<const RTCStatsReport>& report) override;
+      const scoped_refptr<const RTCStatsReport>& report) override;
 
  private:
   const ScopedJavaGlobalRef<jobject> j_callback_global_;

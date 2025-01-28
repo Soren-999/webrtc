@@ -12,6 +12,7 @@
 
 #include <memory>
 
+#include "api/scoped_refptr.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_identity.h"
@@ -22,7 +23,7 @@ namespace rtc {
 scoped_refptr<RTCCertificate> RTCCertificate::Create(
     std::unique_ptr<SSLIdentity> identity) {
   // Explicit new to access protected constructor.
-  return rtc::scoped_refptr<RTCCertificate>(
+  return webrtc::scoped_refptr<RTCCertificate>(
       new RTCCertificate(identity.release()));
 }
 

@@ -78,7 +78,7 @@ static bool IsRtpLeadByte(uint8_t b) {
 // validation.
 void SetRemoteFingerprintFromCert(
     DtlsTransport* transport,
-    const rtc::scoped_refptr<rtc::RTCCertificate>& cert,
+    const webrtc::scoped_refptr<rtc::RTCCertificate>& cert,
     bool modify_digest = false) {
   std::unique_ptr<rtc::SSLFingerprint> fingerprint =
       rtc::SSLFingerprint::CreateFromCertificate(*cert);
@@ -103,7 +103,7 @@ class DtlsTestClient : public sigslot::has_slots<> {
     certificate_ =
         rtc::RTCCertificate::Create(rtc::SSLIdentity::Create(name_, key_type));
   }
-  const rtc::scoped_refptr<rtc::RTCCertificate>& certificate() {
+  const webrtc::scoped_refptr<rtc::RTCCertificate>& certificate() {
     return certificate_;
   }
   void SetupMaxProtocolVersion(rtc::SSLProtocolVersion version) {
@@ -345,7 +345,7 @@ class DtlsTestClient : public sigslot::has_slots<> {
 
  private:
   std::string name_;
-  rtc::scoped_refptr<rtc::RTCCertificate> certificate_;
+  webrtc::scoped_refptr<rtc::RTCCertificate> certificate_;
   std::unique_ptr<FakeIceTransport> fake_ice_transport_;
   std::unique_ptr<DtlsTransport> dtls_transport_;
   size_t packet_size_ = 0u;

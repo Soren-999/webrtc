@@ -13,6 +13,7 @@
 #include <functional>
 #include <memory>
 
+#include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/video/recordable_encoded_frame.h"
 #include "api/video/test/mock_recordable_encoded_frame.h"
@@ -101,7 +102,7 @@ class VideoRtpReceiverTest : public testing::Test {
   rtc::AutoThread main_thread_;
   std::unique_ptr<rtc::Thread> worker_thread_;
   NiceMock<MockVideoMediaReceiveChannel> channel_;
-  rtc::scoped_refptr<VideoRtpReceiver> receiver_;
+  scoped_refptr<VideoRtpReceiver> receiver_;
 };
 
 TEST_F(VideoRtpReceiverTest, SupportsEncodedOutput) {

@@ -18,6 +18,7 @@
 
 #include "absl/memory/memory.h"
 #include "api/call/transport.h"
+#include "api/scoped_refptr.h"
 #include "api/test/mock_frame_transformer.h"
 #include "api/test/mock_transformable_video_frame.h"
 #include "api/units/timestamp.h"
@@ -124,7 +125,7 @@ TEST(RtpVideoStreamReceiverFrameTransformerDelegateTest,
           &receiver, &clock, mock_frame_transformer, rtc::Thread::Current(),
           /*remote_ssrc*/ 1111);
 
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameSinkCallback)
       .WillOnce(SaveArg<0>(&callback));
   delegate->Init();
@@ -206,7 +207,7 @@ TEST(RtpVideoStreamReceiverFrameTransformerDelegateTest,
           &receiver, &clock, mock_frame_transformer, rtc::Thread::Current(),
           1111);
 
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameSinkCallback)
       .WillOnce(SaveArg<0>(&callback));
   delegate->Init();
@@ -278,12 +279,12 @@ TEST(RtpVideoStreamReceiverFrameTransformerDelegateTest,
   metadata.SetCodec(kVideoCodecVP8);
   metadata.SetRTPVideoHeaderCodecSpecifics(RTPVideoHeaderVP8());
   ON_CALL(*mock_sender_frame, Metadata).WillByDefault(Return(metadata));
-  rtc::scoped_refptr<EncodedImageBufferInterface> buffer =
+  scoped_refptr<EncodedImageBufferInterface> buffer =
       EncodedImageBuffer::Create(1);
   ON_CALL(*mock_sender_frame, GetData)
       .WillByDefault(Return(rtc::ArrayView<const uint8_t>(*buffer)));
 
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameSinkCallback)
       .WillOnce(SaveArg<0>(&callback));
   delegate->Init();
@@ -322,7 +323,7 @@ TEST(RtpVideoStreamReceiverFrameTransformerDelegateTest,
           /*remote_ssrc*/ 1111);
 
   delegate1->Init();
-  rtc::scoped_refptr<TransformedFrameCallback> callback_for_2;
+  scoped_refptr<TransformedFrameCallback> callback_for_2;
   EXPECT_CALL(*mock_frame_transformer2, RegisterTransformedFrameSinkCallback)
       .WillOnce(SaveArg<0>(&callback_for_2));
   delegate2->Init();

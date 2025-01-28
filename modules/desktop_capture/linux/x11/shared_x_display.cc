@@ -16,6 +16,7 @@
 #include <algorithm>
 
 #include "absl/strings/string_view.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -31,7 +32,7 @@ SharedXDisplay::~SharedXDisplay() {
 }
 
 // static
-rtc::scoped_refptr<SharedXDisplay> SharedXDisplay::Create(
+scoped_refptr<SharedXDisplay> SharedXDisplay::Create(
     absl::string_view display_name) {
   Display* display = XOpenDisplay(
       display_name.empty() ? NULL : std::string(display_name).c_str());
@@ -39,11 +40,11 @@ rtc::scoped_refptr<SharedXDisplay> SharedXDisplay::Create(
     RTC_LOG(LS_ERROR) << "Unable to open display";
     return nullptr;
   }
-  return rtc::scoped_refptr<SharedXDisplay>(new SharedXDisplay(display));
+  return scoped_refptr<SharedXDisplay>(new SharedXDisplay(display));
 }
 
 // static
-rtc::scoped_refptr<SharedXDisplay> SharedXDisplay::CreateDefault() {
+scoped_refptr<SharedXDisplay> SharedXDisplay::CreateDefault() {
   return Create(std::string());
 }
 
@@ -70,7 +71,7 @@ void SharedXDisplay::RemoveEventHandler(int type, XEventHandler* handler) {
 void SharedXDisplay::ProcessPendingXEvents() {
   // Hold reference to `this` to prevent it from being destroyed while
   // processing events.
-  rtc::scoped_refptr<SharedXDisplay> self(this);
+  scoped_refptr<SharedXDisplay> self(this);
 
   // Protect access to `event_handlers_` after incrementing the refcount for
   // `this` to ensure the instance is still valid when the lock is acquired.

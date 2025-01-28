@@ -12,6 +12,7 @@
 #define PC_TEST_FAKE_VIDEO_TRACK_RENDERER_H_
 
 #include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 #include "media/base/fake_video_renderer.h"
 
 namespace webrtc {
@@ -25,7 +26,7 @@ class FakeVideoTrackRenderer : public cricket::FakeVideoRenderer {
   ~FakeVideoTrackRenderer() { video_track_->RemoveSink(this); }
 
  private:
-  rtc::scoped_refptr<VideoTrackInterface> video_track_;
+  scoped_refptr<VideoTrackInterface> video_track_;
 };
 
 }  // namespace webrtc

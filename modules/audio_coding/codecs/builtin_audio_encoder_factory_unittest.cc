@@ -16,6 +16,7 @@
 
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -23,8 +24,7 @@
 namespace webrtc {
 
 class AudioEncoderFactoryTest
-    : public ::testing::TestWithParam<rtc::scoped_refptr<AudioEncoderFactory>> {
-};
+    : public ::testing::TestWithParam<scoped_refptr<AudioEncoderFactory>> {};
 
 TEST_P(AudioEncoderFactoryTest, SupportsAtLeastOneFormat) {
   auto factory = GetParam();
@@ -154,8 +154,7 @@ TEST(BuiltinAudioEncoderFactoryTest, SupportsTheExpectedFormats) {
 // Tests that using more channels than the maximum does not work.
 TEST(BuiltinAudioEncoderFactoryTest, MaxNrOfChannels) {
   const Environment env = CreateEnvironment();
-  rtc::scoped_refptr<AudioEncoderFactory> aef =
-      CreateBuiltinAudioEncoderFactory();
+  scoped_refptr<AudioEncoderFactory> aef = CreateBuiltinAudioEncoderFactory();
   std::vector<std::string> codecs = {
 #ifdef WEBRTC_CODEC_OPUS
       "opus",

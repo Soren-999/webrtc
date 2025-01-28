@@ -14,6 +14,7 @@
 #include <utility>
 
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/default_task_queue_factory.h"
 #include "api/task_queue/task_queue_factory.h"
@@ -649,7 +650,7 @@ bool IsLowLatencyOutputSupported(JNIEnv* env,
   return Java_WebRtcAudioManager_isLowLatencyOutputSupported(env, j_context);
 }
 
-rtc::scoped_refptr<AudioDeviceModule> CreateAudioDeviceModuleFromInputAndOutput(
+scoped_refptr<AudioDeviceModule> CreateAudioDeviceModuleFromInputAndOutput(
     AudioDeviceModule::AudioLayer audio_layer,
     bool is_stereo_playout_supported,
     bool is_stereo_record_supported,

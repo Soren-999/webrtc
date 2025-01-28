@@ -10,11 +10,11 @@
 
 #include "sdk/objc/native/src/objc_video_track_source.h"
 
+#include "api/scoped_refptr.h"
+#include "api/video/i420_buffer.h"
 #import "base/RTCVideoFrame.h"
 #import "base/RTCVideoFrameBuffer.h"
 #import "components/video_frame_buffer/RTCCVPixelBuffer.h"
-
-#include "api/video/i420_buffer.h"
 #include "sdk/objc/native/src/objc_frame_buffer.h"
 
 @interface RTCObjCVideoSourceAdapter ()
@@ -93,7 +93,7 @@ void ObjCVideoTrackSource::OnCapturedFrame(RTC_OBJC_TYPE(RTCVideoFrame) *
     return;
   }
 
-  rtc::scoped_refptr<VideoFrameBuffer> buffer;
+  scoped_refptr<VideoFrameBuffer> buffer;
   if (adapted_width == frame.width && adapted_height == frame.height) {
     // No adaption - optimized path.
     buffer = rtc::make_ref_counted<ObjCFrameBuffer>(frame.buffer);
@@ -114,7 +114,7 @@ void ObjCVideoTrackSource::OnCapturedFrame(RTC_OBJC_TYPE(RTCVideoFrame) *
   } else {
     // Adapted I420 frame.
     // TODO(magjed): Optimize this I420 path.
-    rtc::scoped_refptr<I420Buffer> i420_buffer =
+    scoped_refptr<I420Buffer> i420_buffer =
         I420Buffer::Create(adapted_width, adapted_height);
     buffer = rtc::make_ref_counted<ObjCFrameBuffer>(frame.buffer);
     i420_buffer->CropAndScaleFrom(

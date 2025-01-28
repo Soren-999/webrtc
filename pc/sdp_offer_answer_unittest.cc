@@ -151,7 +151,7 @@ class SdpOfferAnswerTest : public ::testing::Test {
 
  protected:
   std::unique_ptr<rtc::Thread> signaling_thread_;
-  rtc::scoped_refptr<PeerConnectionFactoryInterface> pc_factory_;
+  scoped_refptr<PeerConnectionFactoryInterface> pc_factory_;
 
  private:
   rtc::AutoThread main_thread_;

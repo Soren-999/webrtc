@@ -18,6 +18,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/audio_device_defines.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -469,7 +470,7 @@ TEST(TestAudioDeviceModuleTest, CreatedADMCanRecord) {
           /*max_amplitude=*/1000,
           /*sampling_frequency_in_hz=*/48000, /*num_channels=*/2);
 
-  rtc::scoped_refptr<AudioDeviceModule> adm = TestAudioDeviceModule::Create(
+  scoped_refptr<AudioDeviceModule> adm = TestAudioDeviceModule::Create(
       time_controller.GetTaskQueueFactory(), std::move(capturer),
       /*renderer=*/nullptr);
 
@@ -500,7 +501,7 @@ TEST(TestAudioDeviceModuleTest, CreatedADMCanPlay) {
       TestAudioDeviceModule::CreateDiscardRenderer(
           /*sampling_frequency_in_hz=*/48000, /*num_channels=*/2);
 
-  rtc::scoped_refptr<AudioDeviceModule> adm =
+  scoped_refptr<AudioDeviceModule> adm =
       TestAudioDeviceModule::Create(time_controller.GetTaskQueueFactory(),
                                     /*capturer=*/nullptr, std::move(renderer));
 

@@ -44,7 +44,7 @@ constexpr int kDefaultTimeout = 10000;
 
 void SetRemoteFingerprintFromCert(
     cricket::DtlsTransport& transport,
-    const rtc::scoped_refptr<rtc::RTCCertificate>& cert) {
+    const webrtc::scoped_refptr<rtc::RTCCertificate>& cert) {
   std::unique_ptr<rtc::SSLFingerprint> fingerprint =
       rtc::SSLFingerprint::CreateFromCertificate(*cert);
 

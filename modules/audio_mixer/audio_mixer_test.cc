@@ -16,6 +16,7 @@
 
 #include "absl/flags/flag.h"
 #include "absl/flags/parse.h"
+#include "api/scoped_refptr.h"
 #include "common_audio/wav_file.h"
 #include "modules/audio_mixer/audio_mixer_impl.h"
 #include "modules/audio_mixer/default_output_rate_calculator.h"
@@ -112,7 +113,7 @@ const std::vector<std::string> parse_input_files() {
 int main(int argc, char* argv[]) {
   absl::ParseCommandLine(argc, argv);
 
-  rtc::scoped_refptr<webrtc::AudioMixerImpl> mixer(
+  webrtc::scoped_refptr<webrtc::AudioMixerImpl> mixer(
       webrtc::AudioMixerImpl::Create(
           std::unique_ptr<webrtc::OutputRateCalculator>(
               new webrtc::DefaultOutputRateCalculator()),

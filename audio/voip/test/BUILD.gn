@@ -26,6 +26,7 @@ if (rtc_include_tests) {
       sources = [ "voip_core_unittest.cc" ]
       deps = [
         "..:voip_core",
+        "../../../api:scoped_refptr",
         "../../../api/audio_codecs:builtin_audio_decoder_factory",
         "../../../api/audio_codecs:builtin_audio_encoder_factory",
         "../../../api/environment:environment_factory",
@@ -46,6 +47,7 @@ if (rtc_include_tests) {
     deps = [
       ":mock_task_queue",
       "..:audio_channel",
+      "../../../api:scoped_refptr",
       "../../../api:transport_api",
       "../../../api/audio_codecs:builtin_audio_decoder_factory",
       "../../../api/audio_codecs:builtin_audio_encoder_factory",
@@ -69,6 +71,7 @@ if (rtc_include_tests) {
     deps = [
       "..:audio_egress",
       "..:audio_ingress",
+      "../../../api:scoped_refptr",
       "../../../api:transport_api",
       "../../../api/audio_codecs:builtin_audio_decoder_factory",
       "../../../api/audio_codecs:builtin_audio_encoder_factory",
@@ -93,6 +96,7 @@ if (rtc_include_tests) {
     sources = [ "audio_egress_unittest.cc" ]
     deps = [
       "..:audio_egress",
+      "../../../api:scoped_refptr",
       "../../../api:transport_api",
       "../../../api/audio_codecs:builtin_audio_encoder_factory",
       "../../../api/environment",

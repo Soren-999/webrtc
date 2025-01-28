@@ -25,6 +25,7 @@
 #include "absl/cleanup/cleanup.h"
 #include "absl/flags/flag.h"
 #include "absl/flags/parse.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/event.h"
 #include "rtc_base/ssl_adapter.h"
 #include "rtc_base/thread.h"
@@ -232,8 +233,9 @@ int RunServer() {
         signaling_thread.get());
 
     auto grpc_server = webrtc::GrpcSignalingServerInterface::Create(
-        [factory = rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface>(
-             factory),
+        [factory =
+             webrtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface>(
+                 factory),
          signaling_thread =
              signaling_thread.get()](webrtc::SignalingInterface* signaling) {
           webrtc::PeerConnectionClient client(factory.get(), signaling);
@@ -308,10 +310,10 @@ int RunClient() {
     std::unique_ptr<DataChannelClientObserverImpl> observer;
 
     // Set up the callback to receive the data channel from the sender.
-    rtc::scoped_refptr<webrtc::DataChannelInterface> data_channel;
+    webrtc::scoped_refptr<webrtc::DataChannelInterface> data_channel;
     rtc::Event got_data_channel;
     client.SetOnDataChannel(
-        [&](rtc::scoped_refptr<webrtc::DataChannelInterface> channel) {
+        [&](webrtc::scoped_refptr<webrtc::DataChannelInterface> channel) {
           data_channel = std::move(channel);
           // DataChannel needs an observer to drain the read queue.
           observer = std::make_unique<DataChannelClientObserverImpl>(

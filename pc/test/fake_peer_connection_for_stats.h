@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "api/environment/environment_factory.h"
+#include "api/scoped_refptr.h"
 #include "media/base/media_channel.h"
 #include "pc/channel.h"
 #include "pc/stream_collection.h"
@@ -241,16 +242,16 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     return dependencies;
   }
 
-  rtc::scoped_refptr<StreamCollection> mutable_local_streams() {
+  scoped_refptr<StreamCollection> mutable_local_streams() {
     return local_streams_;
   }
 
-  rtc::scoped_refptr<StreamCollection> mutable_remote_streams() {
+  scoped_refptr<StreamCollection> mutable_remote_streams() {
     return remote_streams_;
   }
 
-  rtc::scoped_refptr<RtpSenderInterface> AddSender(
-      rtc::scoped_refptr<RtpSenderInternal> sender) {
+  scoped_refptr<RtpSenderInterface> AddSender(
+      scoped_refptr<RtpSenderInternal> sender) {
     // TODO(steveanton): Switch tests to use RtpTransceivers directly.
     auto sender_proxy = RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
         signaling_thread_, sender);
@@ -260,14 +261,14 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     return sender_proxy;
   }
 
-  void RemoveSender(rtc::scoped_refptr<RtpSenderInterface> sender) {
+  void RemoveSender(scoped_refptr<RtpSenderInterface> sender) {
     GetOrCreateFirstTransceiverOfType(sender->media_type())
         ->internal()
         ->RemoveSender(sender.get());
   }
 
-  rtc::scoped_refptr<RtpReceiverInterface> AddReceiver(
-      rtc::scoped_refptr<RtpReceiverInternal> receiver) {
+  scoped_refptr<RtpReceiverInterface> AddReceiver(
+      scoped_refptr<RtpReceiverInternal> receiver) {
     // TODO(steveanton): Switch tests to use RtpTransceivers directly.
     auto receiver_proxy =
         RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
@@ -278,7 +279,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     return receiver_proxy;
   }
 
-  void RemoveReceiver(rtc::scoped_refptr<RtpReceiverInterface> receiver) {
+  void RemoveReceiver(scoped_refptr<RtpReceiverInterface> receiver) {
     GetOrCreateFirstTransceiverOfType(receiver->media_type())
         ->internal()
         ->RemoveReceiver(receiver.get());
@@ -364,7 +365,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
         rtc::Thread::Current(), rtc::Thread::Current()));
   }
 
-  void AddSctpDataChannel(rtc::scoped_refptr<SctpDataChannel> data_channel) {
+  void AddSctpDataChannel(scoped_refptr<SctpDataChannel> data_channel) {
     sctp_data_channels_.push_back(data_channel);
   }
 
@@ -391,9 +392,8 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     audio_device_stats_ = audio_device_stats;
   }
 
-  void SetLocalCertificate(
-      const std::string& transport_name,
-      rtc::scoped_refptr<rtc::RTCCertificate> certificate) {
+  void SetLocalCertificate(const std::string& transport_name,
+                           scoped_refptr<rtc::RTCCertificate> certificate) {
     local_certificates_by_transport_[transport_name] = certificate;
   }
 
@@ -404,17 +404,16 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
 
   // PeerConnectionInterface overrides.
 
-  rtc::scoped_refptr<StreamCollectionInterface> local_streams() override {
+  scoped_refptr<StreamCollectionInterface> local_streams() override {
     return local_streams_;
   }
 
-  rtc::scoped_refptr<StreamCollectionInterface> remote_streams() override {
+  scoped_refptr<StreamCollectionInterface> remote_streams() override {
     return remote_streams_;
   }
 
-  std::vector<rtc::scoped_refptr<RtpSenderInterface>> GetSenders()
-      const override {
-    std::vector<rtc::scoped_refptr<RtpSenderInterface>> senders;
+  std::vector<scoped_refptr<RtpSenderInterface>> GetSenders() const override {
+    std::vector<scoped_refptr<RtpSenderInterface>> senders;
     for (auto transceiver : transceivers_) {
       for (auto sender : transceiver->internal()->senders()) {
         senders.push_back(sender);
@@ -423,9 +422,9 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     return senders;
   }
 
-  std::vector<rtc::scoped_refptr<RtpReceiverInterface>> GetReceivers()
+  std::vector<scoped_refptr<RtpReceiverInterface>> GetReceivers()
       const override {
-    std::vector<rtc::scoped_refptr<RtpReceiverInterface>> receivers;
+    std::vector<scoped_refptr<RtpReceiverInterface>> receivers;
     for (auto transceiver : transceivers_) {
       for (auto receiver : transceiver->internal()->receivers()) {
         receivers.push_back(receiver);
@@ -442,8 +441,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
 
   rtc::Thread* signaling_thread() const override { return signaling_thread_; }
 
-  std::vector<
-      rtc::scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>>
+  std::vector<scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>>
   GetTransceiversInternal() const override {
     return transceivers_;
   }
@@ -479,7 +477,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
 
   bool GetLocalCertificate(
       const std::string& transport_name,
-      rtc::scoped_refptr<rtc::RTCCertificate>* certificate) override {
+      scoped_refptr<rtc::RTCCertificate>* certificate) override {
     auto it = local_certificates_by_transport_.find(transport_name);
     if (it != local_certificates_by_transport_.end()) {
       *certificate = it->second;
@@ -517,7 +515,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     return transport_stats;
   }
 
-  rtc::scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
+  scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
   GetOrCreateFirstTransceiverOfType(cricket::MediaType media_type) {
     for (auto transceiver : transceivers_) {
       if (transceiver->internal()->media_type() == media_type) {
@@ -527,7 +525,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     return CreateTransceiverOfType(media_type);
   }
 
-  rtc::scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
+  scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
   CreateTransceiverOfType(cricket::MediaType media_type) {
     auto transceiver = RtpTransceiverProxyWithInternal<RtpTransceiver>::Create(
         signaling_thread_,
@@ -541,18 +539,17 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
   rtc::Thread* const signaling_thread_;
 
   PeerConnectionFactoryDependencies dependencies_;
-  rtc::scoped_refptr<ConnectionContext> context_;
+  scoped_refptr<ConnectionContext> context_;
 
-  rtc::scoped_refptr<StreamCollection> local_streams_;
-  rtc::scoped_refptr<StreamCollection> remote_streams_;
+  scoped_refptr<StreamCollection> local_streams_;
+  scoped_refptr<StreamCollection> remote_streams_;
 
-  std::vector<
-      rtc::scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>>
+  std::vector<scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>>
       transceivers_;
 
   FakeDataChannelController data_channel_controller_;
 
-  std::vector<rtc::scoped_refptr<SctpDataChannel>> sctp_data_channels_;
+  std::vector<scoped_refptr<SctpDataChannel>> sctp_data_channels_;
 
   std::map<std::string, cricket::TransportStats> transport_stats_by_name_;
 
@@ -560,7 +557,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
 
   std::optional<AudioDeviceModule::Stats> audio_device_stats_;
 
-  std::map<std::string, rtc::scoped_refptr<rtc::RTCCertificate>>
+  std::map<std::string, scoped_refptr<rtc::RTCCertificate>>
       local_certificates_by_transport_;
   std::map<std::string, std::unique_ptr<rtc::SSLCertChain>>
       remote_cert_chains_by_transport_;

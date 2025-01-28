@@ -14,6 +14,7 @@
 
 #include <string>
 
+#include "api/scoped_refptr.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 
@@ -49,7 +50,7 @@ class Y4mFileReaderTest : public ::testing::Test {
     ASSERT_TRUE(video);
   }
 
-  rtc::scoped_refptr<webrtc::test::Video> video;
+  scoped_refptr<webrtc::test::Video> video;
 };
 
 TEST_F(Y4mFileReaderTest, TestParsingFileHeader) {
@@ -99,7 +100,7 @@ class YuvFileReaderTest : public ::testing::Test {
     ASSERT_TRUE(video);
   }
 
-  rtc::scoped_refptr<webrtc::test::Video> video;
+  scoped_refptr<webrtc::test::Video> video;
 };
 
 TEST_F(YuvFileReaderTest, TestParsingFileHeader) {

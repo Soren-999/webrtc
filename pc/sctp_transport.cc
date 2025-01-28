@@ -16,6 +16,7 @@
 
 #include "api/dtls_transport_interface.h"
 #include "api/priority.h"
+#include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -24,7 +25,7 @@ namespace webrtc {
 
 SctpTransport::SctpTransport(
     std::unique_ptr<cricket::SctpTransportInternal> internal,
-    rtc::scoped_refptr<DtlsTransport> dtls_transport)
+    scoped_refptr<DtlsTransport> dtls_transport)
     : owner_thread_(rtc::Thread::Current()),
       info_(SctpTransportState::kConnecting,
             dtls_transport,
@@ -126,8 +127,7 @@ void SctpTransport::SetBufferedAmountLowThreshold(int channel_id,
   internal_sctp_transport_->SetBufferedAmountLowThreshold(channel_id, bytes);
 }
 
-rtc::scoped_refptr<DtlsTransportInterface> SctpTransport::dtls_transport()
-    const {
+scoped_refptr<DtlsTransportInterface> SctpTransport::dtls_transport() const {
   RTC_DCHECK_RUN_ON(owner_thread_);
   return dtls_transport_;
 }

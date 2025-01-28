@@ -109,7 +109,7 @@ FlexfecReceiver::AddReceivedPacket(const RtpPacketReceived& packet) {
     ++packet_counter_.num_fec_packets;
 
     // Insert packet payload into erasure code.
-    received_packet->pkt = rtc::scoped_refptr<ForwardErrorCorrection::Packet>(
+    received_packet->pkt = scoped_refptr<ForwardErrorCorrection::Packet>(
         new ForwardErrorCorrection::Packet());
     received_packet->pkt->data =
         packet.Buffer().Slice(packet.headers_size(), packet.payload_size());
@@ -123,7 +123,7 @@ FlexfecReceiver::AddReceivedPacket(const RtpPacketReceived& packet) {
 
     // Insert entire packet into erasure code.
     // Create a copy and fill with zeros all mutable extensions.
-    received_packet->pkt = rtc::scoped_refptr<ForwardErrorCorrection::Packet>(
+    received_packet->pkt = scoped_refptr<ForwardErrorCorrection::Packet>(
         new ForwardErrorCorrection::Packet());
     RtpPacketReceived packet_copy(packet);
     packet_copy.ZeroMutableExtensions();

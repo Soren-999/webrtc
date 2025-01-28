@@ -17,6 +17,7 @@
 
 #include "api/audio_codecs/audio_format.h"
 #include "api/neteq/default_neteq_factory.h"
+#include "api/scoped_refptr.h"
 #include "audio/utility/audio_frame_operations.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
@@ -39,11 +40,10 @@ NetEq::Config CreateNetEqConfig() {
 
 }  // namespace
 
-AudioIngress::AudioIngress(
-    const Environment& env,
-    RtpRtcpInterface* rtp_rtcp,
-    ReceiveStatistics* receive_statistics,
-    rtc::scoped_refptr<AudioDecoderFactory> decoder_factory)
+AudioIngress::AudioIngress(const Environment& env,
+                           RtpRtcpInterface* rtp_rtcp,
+                           ReceiveStatistics* receive_statistics,
+                           scoped_refptr<AudioDecoderFactory> decoder_factory)
     : env_(env),
       playing_(false),
       remote_ssrc_(0),

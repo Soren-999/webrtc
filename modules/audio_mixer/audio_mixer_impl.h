@@ -35,9 +35,9 @@ class AudioMixerImpl : public AudioMixer {
   // AudioProcessing only accepts 10 ms frames.
   static const int kFrameDurationInMs = 10;
 
-  static rtc::scoped_refptr<AudioMixerImpl> Create();
+  static scoped_refptr<AudioMixerImpl> Create();
 
-  static rtc::scoped_refptr<AudioMixerImpl> Create(
+  static scoped_refptr<AudioMixerImpl> Create(
       std::unique_ptr<OutputRateCalculator> output_rate_calculator,
       bool use_limiter);
 

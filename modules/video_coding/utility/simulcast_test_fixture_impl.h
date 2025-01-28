@@ -14,6 +14,7 @@
 #include <memory>
 #include <vector>
 
+#include "api/scoped_refptr.h"
 #include "api/test/mock_video_decoder.h"
 #include "api/test/mock_video_encoder.h"
 #include "api/test/simulcast_test_fixture.h"
@@ -84,7 +85,7 @@ class SimulcastTestFixtureImpl final : public SimulcastTestFixture {
   std::unique_ptr<VideoDecoder> decoder_;
   MockDecodedImageCallback decoder_callback_;
   VideoCodec settings_;
-  rtc::scoped_refptr<I420Buffer> input_buffer_;
+  scoped_refptr<I420Buffer> input_buffer_;
   std::unique_ptr<VideoFrame> input_frame_;
   std::unique_ptr<SimulcastRateAllocator> rate_allocator_;
   VideoCodecType codec_type_;

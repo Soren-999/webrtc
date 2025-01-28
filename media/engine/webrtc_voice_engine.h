@@ -85,10 +85,10 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
   WebRtcVoiceEngine(
       webrtc::TaskQueueFactory* task_queue_factory,
       webrtc::AudioDeviceModule* adm,
-      const rtc::scoped_refptr<webrtc::AudioEncoderFactory>& encoder_factory,
-      const rtc::scoped_refptr<webrtc::AudioDecoderFactory>& decoder_factory,
-      rtc::scoped_refptr<webrtc::AudioMixer> audio_mixer,
-      rtc::scoped_refptr<webrtc::AudioProcessing> audio_processing,
+      const webrtc::scoped_refptr<webrtc::AudioEncoderFactory>& encoder_factory,
+      const webrtc::scoped_refptr<webrtc::AudioDecoderFactory>& decoder_factory,
+      webrtc::scoped_refptr<webrtc::AudioMixer> audio_mixer,
+      webrtc::scoped_refptr<webrtc::AudioProcessing> audio_processing,
       std::unique_ptr<webrtc::AudioFrameProcessor> owned_audio_frame_processor,
       const webrtc::FieldTrialsView& trials);
 
@@ -100,7 +100,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
 
   // Does initialization that needs to occur on the worker thread.
   void Init() override;
-  rtc::scoped_refptr<webrtc::AudioState> GetAudioState() const override;
+  webrtc::scoped_refptr<webrtc::AudioState> GetAudioState() const override;
 
   std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
       webrtc::Call* call,
@@ -153,16 +153,16 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
       webrtc::SequenceChecker::kDetached};
 
   // The audio device module.
-  rtc::scoped_refptr<webrtc::AudioDeviceModule> adm_;
-  rtc::scoped_refptr<webrtc::AudioEncoderFactory> encoder_factory_;
-  rtc::scoped_refptr<webrtc::AudioDecoderFactory> decoder_factory_;
-  rtc::scoped_refptr<webrtc::AudioMixer> audio_mixer_;
+  webrtc::scoped_refptr<webrtc::AudioDeviceModule> adm_;
+  webrtc::scoped_refptr<webrtc::AudioEncoderFactory> encoder_factory_;
+  webrtc::scoped_refptr<webrtc::AudioDecoderFactory> decoder_factory_;
+  webrtc::scoped_refptr<webrtc::AudioMixer> audio_mixer_;
   // The audio processing module.
-  rtc::scoped_refptr<webrtc::AudioProcessing> apm_;
+  webrtc::scoped_refptr<webrtc::AudioProcessing> apm_;
   // Asynchronous audio processing.
   std::unique_ptr<webrtc::AudioFrameProcessor> audio_frame_processor_;
   // The primary instance of WebRtc VoiceEngine.
-  rtc::scoped_refptr<webrtc::AudioState> audio_state_;
+  webrtc::scoped_refptr<webrtc::AudioState> audio_state_;
   std::vector<Codec> send_codecs_;
   std::vector<Codec> recv_codecs_;
   bool is_dumping_aec_ = false;
@@ -242,7 +242,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   // outgoing audio payloads frames and attempt to encrypt them and forward the
   // result to the packetizer.
   void SetFrameEncryptor(uint32_t ssrc,
-                         rtc::scoped_refptr<webrtc::FrameEncryptorInterface>
+                         webrtc::scoped_refptr<webrtc::FrameEncryptorInterface>
                              frame_encryptor) override;
 
   bool CanInsertDtmf() override;
@@ -258,8 +258,8 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   // encoded frames before sending them out the network.
   void SetEncoderToPacketizerFrameTransformer(
       uint32_t ssrc,
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
-      override;
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+          frame_transformer) override;
 
   bool SenderNackEnabled() const override {
     if (!send_codec_spec_) {
@@ -325,7 +325,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   // Per peer connection crypto options that last for the lifetime of the peer
   // connection.
   const webrtc::CryptoOptions crypto_options_;
-  rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+  webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
       unsignaled_frame_transformer_;
 
   void FillSendCodecStats(VoiceMediaSendInfo* voice_media_info);
@@ -391,7 +391,7 @@ class WebRtcVoiceReceiveChannel final
   // incoming audio payloads and attempt to decrypt them before forwarding the
   // result.
   void SetFrameDecryptor(uint32_t ssrc,
-                         rtc::scoped_refptr<webrtc::FrameDecryptorInterface>
+                         webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>
                              frame_decryptor) override;
 
   bool SetOutputVolume(uint32_t ssrc, double volume) override;
@@ -418,8 +418,8 @@ class WebRtcVoiceReceiveChannel final
 
   void SetDepacketizerToDecoderFrameTransformer(
       uint32_t ssrc,
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
-      override;
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+          frame_transformer) override;
 
   webrtc::RtcpMode RtcpMode() const override { return recv_rtcp_mode_; }
   void SetRtcpMode(webrtc::RtcpMode mode) override;
@@ -504,9 +504,9 @@ class WebRtcVoiceReceiveChannel final
   // connection.
   const webrtc::CryptoOptions crypto_options_;
   // Unsignaled streams have an option to have a frame decryptor set on them.
-  rtc::scoped_refptr<webrtc::FrameDecryptorInterface>
+  webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>
       unsignaled_frame_decryptor_;
-  rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+  webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
       unsignaled_frame_transformer_;
 
   void FillReceiveCodecStats(VoiceMediaReceiveInfo* voice_media_info);

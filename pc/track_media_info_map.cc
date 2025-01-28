@@ -17,6 +17,7 @@
 
 #include "api/media_types.h"
 #include "api/rtp_parameters.h"
+#include "api/scoped_refptr.h"
 #include "media/base/stream_params.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/thread.h"
@@ -38,8 +39,8 @@ const V* FindAddressOrNull(const std::map<K, V>& map, const K& key) {
 }
 
 void GetAudioAndVideoTrackBySsrc(
-    rtc::ArrayView<rtc::scoped_refptr<RtpSenderInternal>> rtp_senders,
-    rtc::ArrayView<rtc::scoped_refptr<RtpReceiverInternal>> rtp_receivers,
+    rtc::ArrayView<scoped_refptr<RtpSenderInternal>> rtp_senders,
+    rtc::ArrayView<scoped_refptr<RtpReceiverInternal>> rtp_receivers,
     std::map<uint32_t, AudioTrackInterface*>* local_audio_track_by_ssrc,
     std::map<uint32_t, VideoTrackInterface*>* local_video_track_by_ssrc,
     std::map<uint32_t, AudioTrackInterface*>* remote_audio_track_by_ssrc,
@@ -109,8 +110,8 @@ TrackMediaInfoMap::TrackMediaInfoMap() = default;
 void TrackMediaInfoMap::Initialize(
     std::optional<cricket::VoiceMediaInfo> voice_media_info,
     std::optional<cricket::VideoMediaInfo> video_media_info,
-    rtc::ArrayView<rtc::scoped_refptr<RtpSenderInternal>> rtp_senders,
-    rtc::ArrayView<rtc::scoped_refptr<RtpReceiverInternal>> rtp_receivers) {
+    rtc::ArrayView<scoped_refptr<RtpSenderInternal>> rtp_senders,
+    rtc::ArrayView<scoped_refptr<RtpReceiverInternal>> rtp_receivers) {
   rtc::Thread::ScopedDisallowBlockingCalls no_blocking_calls;
   RTC_DCHECK(!is_initialized_);
   is_initialized_ = true;
@@ -238,25 +239,25 @@ const cricket::VideoReceiverInfo* TrackMediaInfoMap::GetVideoReceiverInfoBySsrc(
   return FindValueOrNull(video_info_by_receiver_ssrc_, ssrc);
 }
 
-rtc::scoped_refptr<AudioTrackInterface> TrackMediaInfoMap::GetAudioTrack(
+scoped_refptr<AudioTrackInterface> TrackMediaInfoMap::GetAudioTrack(
     const cricket::VoiceSenderInfo& voice_sender_info) const {
   RTC_DCHECK(is_initialized_);
   return FindValueOrNull(audio_track_by_sender_info_, &voice_sender_info);
 }
 
-rtc::scoped_refptr<AudioTrackInterface> TrackMediaInfoMap::GetAudioTrack(
+scoped_refptr<AudioTrackInterface> TrackMediaInfoMap::GetAudioTrack(
     const cricket::VoiceReceiverInfo& voice_receiver_info) const {
   RTC_DCHECK(is_initialized_);
   return FindValueOrNull(audio_track_by_receiver_info_, &voice_receiver_info);
 }
 
-rtc::scoped_refptr<VideoTrackInterface> TrackMediaInfoMap::GetVideoTrack(
+scoped_refptr<VideoTrackInterface> TrackMediaInfoMap::GetVideoTrack(
     const cricket::VideoSenderInfo& video_sender_info) const {
   RTC_DCHECK(is_initialized_);
   return FindValueOrNull(video_track_by_sender_info_, &video_sender_info);
 }
 
-rtc::scoped_refptr<VideoTrackInterface> TrackMediaInfoMap::GetVideoTrack(
+scoped_refptr<VideoTrackInterface> TrackMediaInfoMap::GetVideoTrack(
     const cricket::VideoReceiverInfo& video_receiver_info) const {
   RTC_DCHECK(is_initialized_);
   return FindValueOrNull(video_track_by_receiver_info_, &video_receiver_info);

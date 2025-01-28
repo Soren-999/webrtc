@@ -16,6 +16,7 @@
 
 #include "absl/algorithm/container.h"
 #include "absl/strings/match.h"
+#include "api/scoped_refptr.h"
 #include "media/base/media_channel.h"
 #include "rtc_base/checks.h"
 
@@ -540,8 +541,9 @@ FakeVoiceEngine::FakeVoiceEngine() {
   SetCodecs({cricket::CreateAudioCodec(101, "fake_audio_codec", 8000, 1)});
 }
 void FakeVoiceEngine::Init() {}
-rtc::scoped_refptr<webrtc::AudioState> FakeVoiceEngine::GetAudioState() const {
-  return rtc::scoped_refptr<webrtc::AudioState>();
+webrtc::scoped_refptr<webrtc::AudioState> FakeVoiceEngine::GetAudioState()
+    const {
+  return webrtc::scoped_refptr<webrtc::AudioState>();
 }
 std::unique_ptr<VoiceMediaSendChannelInterface>
 FakeVoiceEngine::CreateSendChannel(

@@ -8,15 +8,14 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCConfiguration+Private.h"
-
 #include <memory>
 
 #import "RTCCertificate.h"
 #import "RTCConfiguration+Native.h"
+#import "RTCConfiguration+Private.h"
 #import "RTCIceServer+Private.h"
+#include "api/scoped_refptr.h"
 #import "base/RTCLogging.h"
-
 #include "rtc_base/checks.h"
 #include "rtc_base/rtc_certificate_generator.h"
 #include "rtc_base/ssl_identity.h"
@@ -86,7 +85,7 @@
     }
     _iceServers = iceServers;
     if (!config.certificates.empty()) {
-      rtc::scoped_refptr<rtc::RTCCertificate> native_cert;
+      webrtc::scoped_refptr<rtc::RTCCertificate> native_cert;
       native_cert = config.certificates[0];
       rtc::RTCCertificatePEM native_pem = native_cert->ToPEM();
       _certificate = [[RTC_OBJC_TYPE(RTCCertificate) alloc]
@@ -249,7 +248,7 @@
     std::string pem_certificate = [[_certificate certificate] UTF8String];
     rtc::RTCCertificatePEM pem =
         rtc::RTCCertificatePEM(pem_private_key, pem_certificate);
-    rtc::scoped_refptr<rtc::RTCCertificate> certificate =
+    webrtc::scoped_refptr<rtc::RTCCertificate> certificate =
         rtc::RTCCertificate::FromPEM(pem);
     RTC_LOG(LS_INFO) << "Created cert from PEM strings.";
     if (!certificate) {
@@ -261,7 +260,7 @@
     RTC_LOG(LS_INFO) << "Don't have configured cert.";
     // Generate non-default certificate.
     if (keyType != rtc::KT_DEFAULT) {
-      rtc::scoped_refptr<rtc::RTCCertificate> certificate =
+      webrtc::scoped_refptr<rtc::RTCCertificate> certificate =
           rtc::RTCCertificateGenerator::GenerateCertificate(
               rtc::KeyParams(keyType), std::optional<uint64_t>());
       if (!certificate) {

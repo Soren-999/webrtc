@@ -17,6 +17,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
 #include "api/neteq/default_neteq_factory.h"
+#include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "system_wrappers/include/clock.h"
@@ -64,7 +65,7 @@ void DefaultNetEqTestErrorCallback::OnGetAudioError() {
 }
 
 NetEqTest::NetEqTest(const NetEq::Config& config,
-                     rtc::scoped_refptr<AudioDecoderFactory> decoder_factory,
+                     scoped_refptr<AudioDecoderFactory> decoder_factory,
                      const DecoderMap& codecs,
                      std::unique_ptr<std::ofstream> text_log,
                      NetEqFactory* neteq_factory,

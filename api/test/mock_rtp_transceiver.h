@@ -33,17 +33,14 @@ class MockRtpTransceiver : public RtpTransceiverInterface {
  public:
   MockRtpTransceiver() = default;
 
-  static rtc::scoped_refptr<MockRtpTransceiver> Create() {
+  static scoped_refptr<MockRtpTransceiver> Create() {
     return rtc::make_ref_counted<MockRtpTransceiver>();
   }
 
   MOCK_METHOD(cricket::MediaType, media_type, (), (const, override));
   MOCK_METHOD(std::optional<std::string>, mid, (), (const, override));
-  MOCK_METHOD(rtc::scoped_refptr<RtpSenderInterface>,
-              sender,
-              (),
-              (const, override));
-  MOCK_METHOD(rtc::scoped_refptr<RtpReceiverInterface>,
+  MOCK_METHOD(scoped_refptr<RtpSenderInterface>, sender, (), (const, override));
+  MOCK_METHOD(scoped_refptr<RtpReceiverInterface>,
               receiver,
               (),
               (const, override));

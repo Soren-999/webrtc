@@ -20,6 +20,7 @@
 #include "absl/algorithm/container.h"
 #include "absl/memory/memory.h"
 #include "absl/types/variant.h"
+#include "api/scoped_refptr.h"
 #include "api/transport/rtp/corruption_detection_message.h"
 #include "api/video/video_codec_type.h"
 #include "common_video/corruption_detection_converters.h"
@@ -848,7 +849,7 @@ void RtpVideoStreamReceiver2::OnInsertedPacket(
       RTC_CHECK(depacketizer_it != payload_type_map_.end());
       RTC_CHECK(depacketizer_it->second);
 
-      rtc::scoped_refptr<EncodedImageBuffer> bitstream =
+      scoped_refptr<EncodedImageBuffer> bitstream =
           depacketizer_it->second->AssembleFrame(payloads);
       if (!bitstream) {
         // Failed to assemble a frame. Discard and continue.
@@ -984,7 +985,7 @@ void RtpVideoStreamReceiver2::OnDecryptionStatusChange(
 }
 
 void RtpVideoStreamReceiver2::SetFrameDecryptor(
-    rtc::scoped_refptr<FrameDecryptorInterface> frame_decryptor) {
+    scoped_refptr<FrameDecryptorInterface> frame_decryptor) {
   // TODO(bugs.webrtc.org/11993): Update callers or post the operation over to
   // the network thread.
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
@@ -996,7 +997,7 @@ void RtpVideoStreamReceiver2::SetFrameDecryptor(
 }
 
 void RtpVideoStreamReceiver2::SetDepacketizerToDecoderFrameTransformer(
-    rtc::scoped_refptr<FrameTransformerInterface> frame_transformer) {
+    scoped_refptr<FrameTransformerInterface> frame_transformer) {
   RTC_DCHECK_RUN_ON(&worker_task_checker_);
   frame_transformer_delegate_ =
       rtc::make_ref_counted<RtpVideoStreamReceiverFrameTransformerDelegate>(

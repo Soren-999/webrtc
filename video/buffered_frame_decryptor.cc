@@ -13,6 +13,7 @@
 #include <utility>
 #include <vector>
 
+#include "api/scoped_refptr.h"
 #include "modules/rtp_rtcp/source/frame_object.h"
 #include "modules/rtp_rtcp/source/rtp_descriptor_authentication.h"
 #include "rtc_base/logging.h"
@@ -32,7 +33,7 @@ BufferedFrameDecryptor::BufferedFrameDecryptor(
 BufferedFrameDecryptor::~BufferedFrameDecryptor() {}
 
 void BufferedFrameDecryptor::SetFrameDecryptor(
-    rtc::scoped_refptr<FrameDecryptorInterface> frame_decryptor) {
+    scoped_refptr<FrameDecryptorInterface> frame_decryptor) {
   frame_decryptor_ = std::move(frame_decryptor);
 }
 

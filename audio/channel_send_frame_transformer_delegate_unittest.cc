@@ -86,10 +86,10 @@ std::unique_ptr<TransformableAudioFrameInterface> CreateMockReceiverFrame(
 
 std::unique_ptr<TransformableAudioFrameInterface> CreateFrame() {
   TaskQueueForTest channel_queue("channel_queue");
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
-  rtc::scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       rtc::make_ref_counted<ChannelSendFrameTransformerDelegate>(
           mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
 
@@ -110,9 +110,9 @@ std::unique_ptr<TransformableAudioFrameInterface> CreateFrame() {
 // Test that the delegate registers itself with the frame transformer on Init().
 TEST(ChannelSendFrameTransformerDelegateTest,
      RegisterTransformedFrameCallbackOnInit) {
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<MockFrameTransformer>();
-  rtc::scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       rtc::make_ref_counted<ChannelSendFrameTransformerDelegate>(
           ChannelSendFrameTransformerDelegate::SendFrameCallback(),
           mock_frame_transformer, nullptr);
@@ -124,9 +124,9 @@ TEST(ChannelSendFrameTransformerDelegateTest,
 // Reset().
 TEST(ChannelSendFrameTransformerDelegateTest,
      UnregisterTransformedFrameCallbackOnReset) {
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<MockFrameTransformer>();
-  rtc::scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       rtc::make_ref_counted<ChannelSendFrameTransformerDelegate>(
           ChannelSendFrameTransformerDelegate::SendFrameCallback(),
           mock_frame_transformer, nullptr);
@@ -139,13 +139,13 @@ TEST(ChannelSendFrameTransformerDelegateTest,
 TEST(ChannelSendFrameTransformerDelegateTest,
      TransformRunsChannelSendCallback) {
   TaskQueueForTest channel_queue("channel_queue");
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
-  rtc::scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       rtc::make_ref_counted<ChannelSendFrameTransformerDelegate>(
           mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
       .WillOnce(SaveArg<0>(&callback));
   delegate->Init();
@@ -169,13 +169,13 @@ TEST(ChannelSendFrameTransformerDelegateTest,
 TEST(ChannelSendFrameTransformerDelegateTest,
      TransformRunsChannelSendCallbackForIncomingFrame) {
   TaskQueueForTest channel_queue("channel_queue");
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
-  rtc::scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       rtc::make_ref_counted<ChannelSendFrameTransformerDelegate>(
           mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
       .WillOnce(SaveArg<0>(&callback));
   delegate->Init();
@@ -206,10 +206,10 @@ TEST(ChannelSendFrameTransformerDelegateTest,
 TEST(ChannelSendFrameTransformerDelegateTest,
      OnTransformedDoesNotRunChannelSendCallbackAfterReset) {
   TaskQueueForTest channel_queue("channel_queue");
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<testing::NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
-  rtc::scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       rtc::make_ref_counted<ChannelSendFrameTransformerDelegate>(
           mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
 
@@ -221,10 +221,10 @@ TEST(ChannelSendFrameTransformerDelegateTest,
 
 TEST(ChannelSendFrameTransformerDelegateTest, ShortCircuitingSkipsTransform) {
   TaskQueueForTest channel_queue("channel_queue");
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<testing::NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
-  rtc::scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       rtc::make_ref_counted<ChannelSendFrameTransformerDelegate>(
           mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
 

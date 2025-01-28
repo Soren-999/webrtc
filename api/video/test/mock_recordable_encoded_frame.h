@@ -11,13 +11,14 @@
 #ifndef API_VIDEO_TEST_MOCK_RECORDABLE_ENCODED_FRAME_H_
 #define API_VIDEO_TEST_MOCK_RECORDABLE_ENCODED_FRAME_H_
 
+#include "api/scoped_refptr.h"
 #include "api/video/recordable_encoded_frame.h"
 #include "test/gmock.h"
 
 namespace webrtc {
 class MockRecordableEncodedFrame : public RecordableEncodedFrame {
  public:
-  MOCK_METHOD(rtc::scoped_refptr<const EncodedImageBufferInterface>,
+  MOCK_METHOD(scoped_refptr<const EncodedImageBufferInterface>,
               encoded_buffer,
               (),
               (const, override));

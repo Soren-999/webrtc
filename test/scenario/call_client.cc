@@ -19,6 +19,7 @@
 #include "api/media_types.h"
 #include "api/rtc_event_log/rtc_event_log.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
+#include "api/scoped_refptr.h"
 #include "api/transport/network_types.h"
 #include "call/call.h"
 #include "call/rtp_transport_controller_send_factory.h"
@@ -65,7 +66,7 @@ std::unique_ptr<Call> CreateCall(
     const Environment& env,
     CallClientConfig config,
     LoggingNetworkControllerFactory* network_controller_factory,
-    rtc::scoped_refptr<AudioState> audio_state) {
+    scoped_refptr<AudioState> audio_state) {
   CallConfig call_config(env);
   call_config.bitrate_config.max_bitrate_bps =
       config.transport.rates.max_rate.bps_or(-1);

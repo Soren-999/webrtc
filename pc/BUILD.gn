@@ -447,6 +447,7 @@ rtc_source_set("media_stream_proxy") {
   deps = [
     ":proxy",
     "../api:media_stream_interface",
+    "../api:scoped_refptr",
   ]
 }
 
@@ -456,6 +457,7 @@ rtc_source_set("media_stream_track_proxy") {
   deps = [
     ":proxy",
     "../api:media_stream_interface",
+    "../api:scoped_refptr",
   ]
 }
 
@@ -465,6 +467,7 @@ rtc_source_set("peer_connection_factory_proxy") {
   deps = [
     ":proxy",
     "../api:libjingle_peerconnection_api",
+    "../api:scoped_refptr",
   ]
 }
 
@@ -474,6 +477,7 @@ rtc_source_set("peer_connection_proxy") {
   deps = [
     ":proxy",
     "../api:libjingle_peerconnection_api",
+    "../api:scoped_refptr",
     "../api/transport:bandwidth_estimation_settings",
   ]
 }
@@ -525,6 +529,7 @@ rtc_source_set("rtp_sender_proxy") {
     ":proxy",
     "../api:libjingle_peerconnection_api",
     "../api:rtp_sender_interface",
+    "../api:scoped_refptr",
   ]
 }
 
@@ -914,6 +919,7 @@ rtc_source_set("peer_connection_internal") {
     ":rtp_transmission_manager",
     ":sctp_data_channel",
     "../api:libjingle_peerconnection_api",
+    "../api:scoped_refptr",
     "../api/audio:audio_device",
     "../call:call_interfaces",
     "../modules/audio_device",
@@ -1322,7 +1328,10 @@ rtc_source_set("legacy_stats_collector") {
 rtc_source_set("stream_collection") {
   visibility = [ ":*" ]
   sources = [ "stream_collection.h" ]
-  deps = [ "../api:libjingle_peerconnection_api" ]
+  deps = [
+    "../api:libjingle_peerconnection_api",
+    "../api:scoped_refptr",
+  ]
 }
 rtc_source_set("track_media_info_map") {
   visibility = [ ":*" ]
@@ -2588,6 +2597,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":peer_connection_internal",
       ":sctp_data_channel",
       "../api:priority",
+      "../api:scoped_refptr",
       "../rtc_base:null_socket_server",
       "../test:run_loop",
       "../test:test_support",
@@ -2916,6 +2926,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:network_emulation_manager_api",
       "../api:peer_connection_quality_test_fixture_api",
       "../api:rtc_stats_api",
+      "../api:scoped_refptr",
       "../api:simulated_network_api",
       "../api:time_controller",
       "../api/test/metrics:global_metrics_logger_and_exporter",

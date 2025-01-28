@@ -23,6 +23,7 @@
 #include "api/audio/audio_mixer.h"
 #include "api/rtp_packet_info.h"
 #include "api/rtp_packet_infos.h"
+#include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_mixer/default_output_rate_calculator.h"
 #include "rtc_base/checks.h"
@@ -131,7 +132,7 @@ class CustomRateCalculator : public OutputRateCalculator {
 
 void MixMonoAtGivenNativeRate(int native_sample_rate,
                               AudioFrame* mix_frame,
-                              rtc::scoped_refptr<AudioMixer> mixer,
+                              scoped_refptr<AudioMixer> mixer,
                               MockMixerAudioSource* audio_source) {
   ON_CALL(*audio_source, PreferredSampleRate())
       .WillByDefault(Return(native_sample_rate));
@@ -298,7 +299,7 @@ TEST(AudioMixer, ParticipantNumberOfChannels) {
 // can be done on a different thread.
 TEST(AudioMixer, ConstructFromOtherThread) {
   TaskQueueForTest init_queue("init");
-  rtc::scoped_refptr<AudioMixer> mixer;
+  scoped_refptr<AudioMixer> mixer;
   init_queue.SendTask([&mixer]() { mixer = AudioMixerImpl::Create(); });
 
   MockMixerAudioSource participant;

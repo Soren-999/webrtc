@@ -10,11 +10,13 @@
 
 #include "pc/local_audio_source.h"
 
+#include "api/scoped_refptr.h"
+
 using webrtc::MediaSourceInterface;
 
 namespace webrtc {
 
-rtc::scoped_refptr<LocalAudioSource> LocalAudioSource::Create(
+scoped_refptr<LocalAudioSource> LocalAudioSource::Create(
     const cricket::AudioOptions* audio_options) {
   auto source = rtc::make_ref_counted<LocalAudioSource>();
   source->Initialize(audio_options);

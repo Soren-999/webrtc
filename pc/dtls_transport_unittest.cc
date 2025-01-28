@@ -90,7 +90,7 @@ class DtlsTransportTest : public ::testing::Test {
   }
 
   rtc::AutoThread main_thread_;
-  rtc::scoped_refptr<DtlsTransport> transport_;
+  scoped_refptr<DtlsTransport> transport_;
   TestDtlsTransportObserver observer_;
 };
 

@@ -16,6 +16,7 @@
 #include <queue>
 #include <utility>
 
+#include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/voip/voip_base.h"
 #include "api/voip/voip_statistics.h"
@@ -35,7 +36,7 @@ class AudioChannel : public RefCountInterface {
                Transport* transport,
                uint32_t local_ssrc,
                AudioMixer* audio_mixer,
-               rtc::scoped_refptr<AudioDecoderFactory> decoder_factory);
+               scoped_refptr<AudioDecoderFactory> decoder_factory);
   ~AudioChannel() override;
 
   // Set and get ChannelId that this audio channel belongs for debugging and

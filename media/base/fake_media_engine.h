@@ -26,6 +26,7 @@
 #include "api/audio/audio_processing.h"
 #include "api/call/audio_sink.h"
 #include "api/media_types.h"
+#include "api/scoped_refptr.h"
 #include "media/base/audio_source.h"
 #include "media/base/media_channel.h"
 #include "media/base/media_channel_impl.h"
@@ -157,12 +158,12 @@ class RtpReceiveChannelHelper : public Base, public MediaChannelUtil {
   }
 
   void SetFrameDecryptor(uint32_t /* ssrc */,
-                         rtc::scoped_refptr<webrtc::FrameDecryptorInterface>
+                         webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>
                          /* frame_decryptor */) override {}
 
   void SetDepacketizerToDecoderFrameTransformer(
       uint32_t /* ssrc */,
-      rtc::scoped_refptr<
+      webrtc::scoped_refptr<
           webrtc::FrameTransformerInterface> /* frame_transformer */) override {
   }
 
@@ -371,11 +372,11 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
 
   // Stuff that deals with encryptors, transformers and the like
   void SetFrameEncryptor(uint32_t /* ssrc */,
-                         rtc::scoped_refptr<webrtc::FrameEncryptorInterface>
+                         webrtc::scoped_refptr<webrtc::FrameEncryptorInterface>
                          /* frame_encryptor */) override {}
   void SetEncoderToPacketizerFrameTransformer(
       uint32_t /* ssrc */,
-      rtc::scoped_refptr<
+      webrtc::scoped_refptr<
           webrtc::FrameTransformerInterface> /* frame_transformer */) override {
   }
 
@@ -770,7 +771,7 @@ class FakeVoiceEngine : public VoiceEngineInterface {
  public:
   FakeVoiceEngine();
   void Init() override;
-  rtc::scoped_refptr<webrtc::AudioState> GetAudioState() const override;
+  webrtc::scoped_refptr<webrtc::AudioState> GetAudioState() const override;
 
   std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
       webrtc::Call* call,

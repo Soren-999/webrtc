@@ -114,13 +114,12 @@ class MockChannelReceive : public voe::ChannelReceiveInterface {
   MOCK_METHOD(
       void,
       SetDepacketizerToDecoderFrameTransformer,
-      (rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer),
+      (scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer),
       (override));
-  MOCK_METHOD(
-      void,
-      SetFrameDecryptor,
-      (rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor),
-      (override));
+  MOCK_METHOD(void,
+              SetFrameDecryptor,
+              (scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor),
+              (override));
   MOCK_METHOD(void, OnLocalSsrcChange, (uint32_t local_ssrc), (override));
   MOCK_METHOD(uint32_t, GetLocalSsrc, (), (const, override));
 };
@@ -189,12 +188,12 @@ class MockChannelSend : public voe::ChannelSendInterface {
   MOCK_METHOD(void, StopSend, (), (override));
   MOCK_METHOD(void,
               SetFrameEncryptor,
-              (rtc::scoped_refptr<FrameEncryptorInterface> frame_encryptor),
+              (scoped_refptr<FrameEncryptorInterface> frame_encryptor),
               (override));
   MOCK_METHOD(
       void,
       SetEncoderToPacketizerFrameTransformer,
-      (rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer),
+      (scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer),
       (override));
   MOCK_METHOD(std::optional<DataRate>, GetUsedRate, (), (const, override));
   MOCK_METHOD(void,

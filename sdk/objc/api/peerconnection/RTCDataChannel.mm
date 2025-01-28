@@ -8,11 +8,11 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCDataChannel+Private.h"
-
-#import "helpers/NSString+StdString.h"
-
 #include <memory>
+
+#import "RTCDataChannel+Private.h"
+#include "api/scoped_refptr.h"
+#import "helpers/NSString+StdString.h"
 
 namespace webrtc {
 
@@ -88,7 +88,7 @@ class DataChannelDelegateAdapter : public DataChannelObserver {
 
 @implementation RTC_OBJC_TYPE (RTCDataChannel) {
   RTC_OBJC_TYPE(RTCPeerConnectionFactory) * _factory;
-  rtc::scoped_refptr<webrtc::DataChannelInterface> _nativeDataChannel;
+  webrtc::scoped_refptr<webrtc::DataChannelInterface> _nativeDataChannel;
   std::unique_ptr<webrtc::DataChannelDelegateAdapter> _observer;
   BOOL _isObserverRegistered;
 }
@@ -179,7 +179,7 @@ class DataChannelDelegateAdapter : public DataChannelObserver {
 - (instancetype)
       initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
     nativeDataChannel:
-        (rtc::scoped_refptr<webrtc::DataChannelInterface>)nativeDataChannel {
+        (webrtc::scoped_refptr<webrtc::DataChannelInterface>)nativeDataChannel {
   NSParameterAssert(nativeDataChannel);
   self = [super init];
   if (self) {

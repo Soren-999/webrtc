@@ -13,6 +13,8 @@
 #include <algorithm>
 #include <utility>
 
+#include "api/scoped_refptr.h"
+
 namespace webrtc {
 
 VideoStreamEncoderResource::VideoStreamEncoderResource(std::string name)
@@ -51,7 +53,7 @@ void VideoStreamEncoderResource::OnResourceUsageStateMeasured(
     ResourceUsageState usage_state) {
   MutexLock crit(&lock_);
   if (listener_) {
-    listener_->OnResourceUsageStateMeasured(rtc::scoped_refptr<Resource>(this),
+    listener_->OnResourceUsageStateMeasured(scoped_refptr<Resource>(this),
                                             usage_state);
   }
 }

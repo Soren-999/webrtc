@@ -8,12 +8,12 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCVideoTrack+Private.h"
-
 #import "RTCMediaStreamTrack+Private.h"
 #import "RTCPeerConnectionFactory+Private.h"
 #import "RTCVideoSource+Private.h"
+#import "RTCVideoTrack+Private.h"
 #import "api/RTCVideoRendererAdapter+Private.h"
+#include "api/scoped_refptr.h"
 #import "helpers/NSString+StdString.h"
 
 @implementation RTC_OBJC_TYPE (RTCVideoTrack) {
@@ -31,7 +31,7 @@
   NSParameterAssert(source);
   NSParameterAssert(trackId.length);
   std::string nativeId = [NSString stdStringForString:trackId];
-  rtc::scoped_refptr<webrtc::VideoTrackInterface> track =
+  webrtc::scoped_refptr<webrtc::VideoTrackInterface> track =
       factory.nativeFactory->CreateVideoTrack(source.nativeVideoSource,
                                               nativeId);
   self = [self initWithFactory:factory
@@ -45,7 +45,7 @@
 
 - (instancetype)
     initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
-        nativeTrack:(rtc::scoped_refptr<webrtc::MediaStreamTrackInterface>)
+        nativeTrack:(webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface>)
                         nativeMediaTrack
                type:(RTCMediaStreamTrackType)type {
   NSParameterAssert(factory);
@@ -67,7 +67,7 @@
 
 - (RTC_OBJC_TYPE(RTCVideoSource) *)source {
   if (!_source) {
-    rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source(
+    webrtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source(
         self.nativeVideoTrack->GetSource());
     if (source) {
       _source =
@@ -127,8 +127,8 @@
 
 #pragma mark - Private
 
-- (rtc::scoped_refptr<webrtc::VideoTrackInterface>)nativeVideoTrack {
-  return rtc::scoped_refptr<webrtc::VideoTrackInterface>(
+- (webrtc::scoped_refptr<webrtc::VideoTrackInterface>)nativeVideoTrack {
+  return webrtc::scoped_refptr<webrtc::VideoTrackInterface>(
       static_cast<webrtc::VideoTrackInterface *>(self.nativeTrack.get()));
 }
 

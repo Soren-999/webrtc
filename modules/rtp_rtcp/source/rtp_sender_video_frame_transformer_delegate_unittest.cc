@@ -12,6 +12,7 @@
 
 #include <utility>
 
+#include "api/scoped_refptr.h"
 #include "api/test/mock_frame_transformer.h"
 #include "api/test/mock_transformable_video_frame.h"
 #include "rtc_base/event.h"
@@ -62,7 +63,7 @@ class RtpSenderVideoFrameTransformerDelegateTest : public ::testing::Test {
   ~RtpSenderVideoFrameTransformerDelegateTest() override = default;
 
   std::unique_ptr<TransformableFrameInterface> GetTransformableFrame(
-      rtc::scoped_refptr<RTPSenderVideoFrameTransformerDelegate> delegate,
+      scoped_refptr<RTPSenderVideoFrameTransformerDelegate> delegate,
       bool key_frame = false) {
     EncodedImage encoded_image;
     encoded_image.SetEncodedData(EncodedImageBuffer::Create(1));
@@ -88,7 +89,7 @@ class RtpSenderVideoFrameTransformerDelegateTest : public ::testing::Test {
   }
 
   MockRTPVideoFrameSenderInterface test_sender_;
-  rtc::scoped_refptr<MockFrameTransformer> frame_transformer_;
+  scoped_refptr<MockFrameTransformer> frame_transformer_;
   GlobalSimulatedTimeController time_controller_;
 };
 
@@ -132,7 +133,7 @@ TEST_F(RtpSenderVideoFrameTransformerDelegateTest,
       &test_sender_, frame_transformer_,
       /*ssrc=*/1111, time_controller_.CreateTaskQueueFactory().get());
 
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*frame_transformer_, RegisterTransformedFrameSinkCallback)
       .WillOnce(SaveArg<0>(&callback));
   delegate->Init();
@@ -249,7 +250,7 @@ TEST_F(RtpSenderVideoFrameTransformerDelegateTest,
       .WillByDefault(Return(payload_type));
   ON_CALL(*mock_receiver_frame, GetTimestamp).WillByDefault(Return(timestamp));
 
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*frame_transformer_, RegisterTransformedFrameSinkCallback)
       .WillOnce(SaveArg<0>(&callback));
   delegate->Init();

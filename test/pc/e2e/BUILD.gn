@@ -161,6 +161,7 @@ if (!build_with_chromium) {
         "../../../api:create_frame_generator",
         "../../../api:frame_generator_api",
         "../../../api:media_stream_interface",
+        "../../../api:scoped_refptr",
         "../../../api:sequence_checker",
         "../../../api/test/pclf:media_configuration",
         "../../../api/test/pclf:peer_configurer",
@@ -437,6 +438,7 @@ if (!build_with_chromium) {
         ":test_peer",
         "../../../api:libjingle_peerconnection_api",
         "../../../api:rtc_stats_api",
+        "../../../api:scoped_refptr",
         "../../../api:stats_observer_interface",
         "../../../rtc_base:logging",
         "../../../rtc_base:macromagic",
@@ -451,6 +453,7 @@ if (!build_with_chromium) {
         ":stats_poller",
         "../..:test_support",
         "../../../api:rtc_stats_api",
+        "../../../api:scoped_refptr",
       ]
     }
   }
@@ -480,6 +483,7 @@ if (!build_with_chromium) {
       "../..:perf_test",
       "../../../api:audio_quality_analyzer_api",
       "../../../api:rtc_stats_api",
+      "../../../api:scoped_refptr",
       "../../../api:stats_observer_interface",
       "../../../api:track_id_stream_info_map",
       "../../../api/numerics",
@@ -507,6 +511,7 @@ if (!build_with_chromium) {
       "../../../api:network_emulation_manager_api",
       "../../../api:peer_connection_quality_test_fixture_api",
       "../../../api:rtc_stats_api",
+      "../../../api:scoped_refptr",
       "../../../api:track_id_stream_info_map",
       "../../../api/test/metrics:metric",
       "../../../api/test/metrics:metrics_logger",
@@ -565,6 +570,7 @@ if (!build_with_chromium) {
       "../../../api:network_emulation_manager_api",
       "../../../api:peer_connection_quality_test_fixture_api",
       "../../../api:rtc_stats_api",
+      "../../../api:scoped_refptr",
       "../../../api:track_id_stream_info_map",
       "../../../api/numerics",
       "../../../api/test/metrics:metric",

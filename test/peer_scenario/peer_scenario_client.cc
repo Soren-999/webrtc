@@ -19,6 +19,7 @@
 #include "api/audio_codecs/builtin_audio_encoder_factory.h"
 #include "api/environment/environment.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/default_task_queue_factory.h"
 #include "api/test/create_time_controller.h"
 #include "api/transport/field_trial_based_config.h"
@@ -68,7 +69,7 @@ class LambdaPeerConnectionObserver final : public PeerConnectionObserver {
       handler(new_state);
   }
   void OnDataChannel(
-      rtc::scoped_refptr<DataChannelInterface> data_channel) override {
+      scoped_refptr<DataChannelInterface> data_channel) override {
     for (const auto& handler : handlers_->on_data_channel)
       handler(data_channel);
   }
@@ -108,19 +109,17 @@ class LambdaPeerConnectionObserver final : public PeerConnectionObserver {
     for (const auto& handler : handlers_->on_ice_candidates_removed)
       handler(candidates);
   }
-  void OnAddTrack(rtc::scoped_refptr<RtpReceiverInterface> receiver,
-                  const std::vector<rtc::scoped_refptr<MediaStreamInterface>>&
+  void OnAddTrack(scoped_refptr<RtpReceiverInterface> receiver,
+                  const std::vector<scoped_refptr<MediaStreamInterface>>&
                       streams) override {
     for (const auto& handler : handlers_->on_add_track)
       handler(receiver, streams);
   }
-  void OnTrack(
-      rtc::scoped_refptr<RtpTransceiverInterface> transceiver) override {
+  void OnTrack(scoped_refptr<RtpTransceiverInterface> transceiver) override {
     for (const auto& handler : handlers_->on_track)
       handler(transceiver);
   }
-  void OnRemoveTrack(
-      rtc::scoped_refptr<RtpReceiverInterface> receiver) override {
+  void OnRemoveTrack(scoped_refptr<RtpReceiverInterface> receiver) override {
     for (const auto& handler : handlers_->on_remove_track)
       handler(receiver);
   }
@@ -221,7 +220,7 @@ PeerScenarioClient::PeerScenarioClient(
       handlers_(config.handlers),
       observer_(new LambdaPeerConnectionObserver(&handlers_)) {
   handlers_.on_track.push_back(
-      [this](rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+      [this](scoped_refptr<RtpTransceiverInterface> transceiver) {
         auto track = transceiver->receiver()->track().get();
         if (track->kind() == MediaStreamTrackInterface::kVideoKind) {
           auto* video = static_cast<VideoTrackInterface*>(track);

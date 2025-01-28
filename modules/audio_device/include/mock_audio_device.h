@@ -15,6 +15,7 @@
 
 #include "api/audio/audio_device.h"
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "test/gmock.h"
 
 namespace webrtc {
@@ -22,10 +23,10 @@ namespace test {
 
 class MockAudioDeviceModule : public AudioDeviceModule {
  public:
-  static rtc::scoped_refptr<MockAudioDeviceModule> CreateNice() {
+  static scoped_refptr<MockAudioDeviceModule> CreateNice() {
     return rtc::make_ref_counted<::testing::NiceMock<MockAudioDeviceModule>>();
   }
-  static rtc::scoped_refptr<MockAudioDeviceModule> CreateStrict() {
+  static scoped_refptr<MockAudioDeviceModule> CreateStrict() {
     return rtc::make_ref_counted<
         ::testing::StrictMock<MockAudioDeviceModule>>();
   }

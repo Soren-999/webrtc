@@ -15,6 +15,7 @@
 #include <optional>
 #include <vector>
 
+#include "api/scoped_refptr.h"
 #include "api/test/mock_frame_decryptor.h"
 #include "modules/video_coding/packet_buffer.h"
 #include "system_wrappers/include/clock.h"
@@ -98,7 +99,7 @@ class BufferedFrameDecryptorTest : public ::testing::Test,
 
   test::ScopedKeyValueConfig field_trials_;
   std::vector<uint8_t> fake_packet_data_;
-  rtc::scoped_refptr<MockFrameDecryptor> mock_frame_decryptor_;
+  scoped_refptr<MockFrameDecryptor> mock_frame_decryptor_;
   std::unique_ptr<BufferedFrameDecryptor> buffered_frame_decryptor_;
   size_t decrypted_frame_call_count_;
   size_t decryption_status_change_count_ = 0;

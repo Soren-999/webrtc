@@ -29,7 +29,7 @@ bool AudioTrackInterface::GetSignalLevel(int* /* level */) {
   return false;
 }
 
-rtc::scoped_refptr<AudioProcessorInterface>
+scoped_refptr<AudioProcessorInterface>
 AudioTrackInterface::GetAudioProcessor() {
   return nullptr;
 }

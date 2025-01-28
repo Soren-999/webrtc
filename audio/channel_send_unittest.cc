@@ -129,7 +129,7 @@ class ChannelSendTest : public ::testing::Test {
   CryptoOptions crypto_options_;
   RtpTransportControllerSend transport_controller_;
   std::unique_ptr<ChannelSendInterface> channel_;
-  rtc::scoped_refptr<AudioEncoderFactory> encoder_factory_;
+  scoped_refptr<AudioEncoderFactory> encoder_factory_;
 };
 
 TEST_F(ChannelSendTest, StopSendShouldResetEncoder) {
@@ -181,10 +181,10 @@ TEST_F(ChannelSendTest, IncreaseRtpTimestampByPauseDuration) {
 }
 
 TEST_F(ChannelSendTest, FrameTransformerGetsCorrectTimestamp) {
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<MockFrameTransformer>();
   channel_->SetEncoderToPacketizerFrameTransformer(mock_frame_transformer);
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
       .WillOnce(SaveArg<0>(&callback));
   EXPECT_CALL(*mock_frame_transformer, UnregisterTransformedFrameCallback);
@@ -230,10 +230,10 @@ TEST_F(ChannelSendTest, AudioLevelsAttachedToCorrectTransformedFrame) {
   RtpPacketReceived::ExtensionManager extension_manager;
   extension_manager.RegisterByType(1, kRtpExtensionAudioLevel);
 
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<MockFrameTransformer>();
   channel_->SetEncoderToPacketizerFrameTransformer(mock_frame_transformer);
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
       .WillOnce(SaveArg<0>(&callback));
   EXPECT_CALL(*mock_frame_transformer, UnregisterTransformedFrameCallback);
@@ -294,10 +294,10 @@ TEST_F(ChannelSendTest, AudioLevelsAttachedToInsertedTransformedFrame) {
   RtpPacketReceived::ExtensionManager extension_manager;
   extension_manager.RegisterByType(1, kRtpExtensionAudioLevel);
 
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<MockFrameTransformer>();
   channel_->SetEncoderToPacketizerFrameTransformer(mock_frame_transformer);
-  rtc::scoped_refptr<TransformedFrameCallback> callback;
+  scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
       .WillOnce(SaveArg<0>(&callback));
   EXPECT_CALL(*mock_frame_transformer, UnregisterTransformedFrameCallback);

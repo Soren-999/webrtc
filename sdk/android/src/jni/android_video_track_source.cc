@@ -12,6 +12,7 @@
 
 #include <utility>
 
+#include "api/scoped_refptr.h"
 #include "rtc_base/logging.h"
 #include "sdk/android/generated_video_jni/NativeAndroidVideoTrackSource_jni.h"
 #include "sdk/android/src/jni/video_frame.h"
@@ -128,7 +129,7 @@ void AndroidVideoTrackSource::OnFrameCaptured(
     jint j_rotation,
     jlong j_timestamp_ns,
     const JavaRef<jobject>& j_video_frame_buffer) {
-  rtc::scoped_refptr<VideoFrameBuffer> buffer =
+  scoped_refptr<VideoFrameBuffer> buffer =
       JavaToNativeFrameBuffer(env, j_video_frame_buffer);
   const VideoRotation rotation = jintToVideoRotation(j_rotation);
 

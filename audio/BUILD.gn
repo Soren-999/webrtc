@@ -262,6 +262,7 @@ if (rtc_include_tests) {
     deps = [
       ":audio",
       "../api:mock_frame_transformer",
+      "../api:scoped_refptr",
       "../api/audio:audio_device",
       "../api/audio_codecs:builtin_audio_decoder_factory",
       "../api/crypto:frame_decryptor_interface",

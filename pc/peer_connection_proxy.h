@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/peer_connection_interface.h"
+#include "api/scoped_refptr.h"
 #include "api/transport/bandwidth_estimation_settings.h"
 #include "pc/proxy.h"
 
@@ -28,45 +29,45 @@ namespace webrtc {
 // an implementation detail.
 BEGIN_PROXY_MAP(PeerConnection)
 PROXY_PRIMARY_THREAD_DESTRUCTOR()
-PROXY_METHOD0(rtc::scoped_refptr<StreamCollectionInterface>, local_streams)
-PROXY_METHOD0(rtc::scoped_refptr<StreamCollectionInterface>, remote_streams)
+PROXY_METHOD0(webrtc::scoped_refptr<StreamCollectionInterface>, local_streams)
+PROXY_METHOD0(webrtc::scoped_refptr<StreamCollectionInterface>, remote_streams)
 PROXY_METHOD1(bool, AddStream, MediaStreamInterface*)
 PROXY_METHOD1(void, RemoveStream, MediaStreamInterface*)
-PROXY_METHOD2(RTCErrorOr<rtc::scoped_refptr<RtpSenderInterface>>,
+PROXY_METHOD2(RTCErrorOr<webrtc::scoped_refptr<RtpSenderInterface>>,
               AddTrack,
-              rtc::scoped_refptr<MediaStreamTrackInterface>,
+              webrtc::scoped_refptr<MediaStreamTrackInterface>,
               const std::vector<std::string>&)
-PROXY_METHOD3(RTCErrorOr<rtc::scoped_refptr<RtpSenderInterface>>,
+PROXY_METHOD3(RTCErrorOr<webrtc::scoped_refptr<RtpSenderInterface>>,
               AddTrack,
-              rtc::scoped_refptr<MediaStreamTrackInterface>,
+              webrtc::scoped_refptr<MediaStreamTrackInterface>,
               const std::vector<std::string>&,
               const std::vector<RtpEncodingParameters>&)
 PROXY_METHOD1(RTCError,
               RemoveTrackOrError,
-              rtc::scoped_refptr<RtpSenderInterface>)
-PROXY_METHOD1(RTCErrorOr<rtc::scoped_refptr<RtpTransceiverInterface>>,
+              webrtc::scoped_refptr<RtpSenderInterface>)
+PROXY_METHOD1(RTCErrorOr<webrtc::scoped_refptr<RtpTransceiverInterface>>,
               AddTransceiver,
-              rtc::scoped_refptr<MediaStreamTrackInterface>)
-PROXY_METHOD2(RTCErrorOr<rtc::scoped_refptr<RtpTransceiverInterface>>,
+              webrtc::scoped_refptr<MediaStreamTrackInterface>)
+PROXY_METHOD2(RTCErrorOr<webrtc::scoped_refptr<RtpTransceiverInterface>>,
               AddTransceiver,
-              rtc::scoped_refptr<MediaStreamTrackInterface>,
+              webrtc::scoped_refptr<MediaStreamTrackInterface>,
               const RtpTransceiverInit&)
-PROXY_METHOD1(RTCErrorOr<rtc::scoped_refptr<RtpTransceiverInterface>>,
+PROXY_METHOD1(RTCErrorOr<webrtc::scoped_refptr<RtpTransceiverInterface>>,
               AddTransceiver,
               cricket::MediaType)
-PROXY_METHOD2(RTCErrorOr<rtc::scoped_refptr<RtpTransceiverInterface>>,
+PROXY_METHOD2(RTCErrorOr<webrtc::scoped_refptr<RtpTransceiverInterface>>,
               AddTransceiver,
               cricket::MediaType,
               const RtpTransceiverInit&)
-PROXY_METHOD2(rtc::scoped_refptr<RtpSenderInterface>,
+PROXY_METHOD2(webrtc::scoped_refptr<RtpSenderInterface>,
               CreateSender,
               const std::string&,
               const std::string&)
-PROXY_CONSTMETHOD0(std::vector<rtc::scoped_refptr<RtpSenderInterface>>,
+PROXY_CONSTMETHOD0(std::vector<webrtc::scoped_refptr<RtpSenderInterface>>,
                    GetSenders)
-PROXY_CONSTMETHOD0(std::vector<rtc::scoped_refptr<RtpReceiverInterface>>,
+PROXY_CONSTMETHOD0(std::vector<webrtc::scoped_refptr<RtpReceiverInterface>>,
                    GetReceivers)
-PROXY_CONSTMETHOD0(std::vector<rtc::scoped_refptr<RtpTransceiverInterface>>,
+PROXY_CONSTMETHOD0(std::vector<webrtc::scoped_refptr<RtpTransceiverInterface>>,
                    GetTransceivers)
 PROXY_METHOD3(bool,
               GetStats,
@@ -76,14 +77,14 @@ PROXY_METHOD3(bool,
 PROXY_METHOD1(void, GetStats, RTCStatsCollectorCallback*)
 PROXY_METHOD2(void,
               GetStats,
-              rtc::scoped_refptr<RtpSenderInterface>,
-              rtc::scoped_refptr<RTCStatsCollectorCallback>)
+              webrtc::scoped_refptr<RtpSenderInterface>,
+              webrtc::scoped_refptr<RTCStatsCollectorCallback>)
 PROXY_METHOD2(void,
               GetStats,
-              rtc::scoped_refptr<RtpReceiverInterface>,
-              rtc::scoped_refptr<RTCStatsCollectorCallback>)
+              webrtc::scoped_refptr<RtpReceiverInterface>,
+              webrtc::scoped_refptr<RTCStatsCollectorCallback>)
 PROXY_METHOD0(void, ClearStatsCache)
-PROXY_METHOD2(RTCErrorOr<rtc::scoped_refptr<DataChannelInterface>>,
+PROXY_METHOD2(RTCErrorOr<webrtc::scoped_refptr<DataChannelInterface>>,
               CreateDataChannelOrError,
               const std::string&,
               const DataChannelInit*)
@@ -109,10 +110,10 @@ PROXY_METHOD2(void,
 PROXY_METHOD2(void,
               SetLocalDescription,
               std::unique_ptr<SessionDescriptionInterface>,
-              rtc::scoped_refptr<SetLocalDescriptionObserverInterface>)
+              webrtc::scoped_refptr<SetLocalDescriptionObserverInterface>)
 PROXY_METHOD1(void,
               SetLocalDescription,
-              rtc::scoped_refptr<SetLocalDescriptionObserverInterface>)
+              webrtc::scoped_refptr<SetLocalDescriptionObserverInterface>)
 PROXY_METHOD2(void,
               SetLocalDescription,
               SetSessionDescriptionObserver*,
@@ -121,7 +122,7 @@ PROXY_METHOD1(void, SetLocalDescription, SetSessionDescriptionObserver*)
 PROXY_METHOD2(void,
               SetRemoteDescription,
               std::unique_ptr<SessionDescriptionInterface>,
-              rtc::scoped_refptr<SetRemoteDescriptionObserverInterface>)
+              webrtc::scoped_refptr<SetRemoteDescriptionObserverInterface>)
 PROXY_METHOD2(void,
               SetRemoteDescription,
               SetSessionDescriptionObserver*,
@@ -145,12 +146,12 @@ PROXY_METHOD1(void, SetAudioPlayout, bool)
 PROXY_METHOD1(void, SetAudioRecording, bool)
 // This method will be invoked on the network thread. See
 // PeerConnectionFactory::CreatePeerConnectionOrError for more details.
-PROXY_SECONDARY_METHOD1(rtc::scoped_refptr<DtlsTransportInterface>,
+PROXY_SECONDARY_METHOD1(webrtc::scoped_refptr<DtlsTransportInterface>,
                         LookupDtlsTransportByMid,
                         const std::string&)
 // This method will be invoked on the network thread. See
 // PeerConnectionFactory::CreatePeerConnectionOrError for more details.
-PROXY_SECONDARY_CONSTMETHOD0(rtc::scoped_refptr<SctpTransportInterface>,
+PROXY_SECONDARY_CONSTMETHOD0(webrtc::scoped_refptr<SctpTransportInterface>,
                              GetSctpTransport)
 PROXY_METHOD0(SignalingState, signaling_state)
 PROXY_METHOD0(IceConnectionState, ice_connection_state)
@@ -158,7 +159,7 @@ PROXY_METHOD0(IceConnectionState, standardized_ice_connection_state)
 PROXY_METHOD0(PeerConnectionState, peer_connection_state)
 PROXY_METHOD0(IceGatheringState, ice_gathering_state)
 PROXY_METHOD0(std::optional<bool>, can_trickle_ice_candidates)
-PROXY_METHOD1(void, AddAdaptationResource, rtc::scoped_refptr<Resource>)
+PROXY_METHOD1(void, AddAdaptationResource, webrtc::scoped_refptr<Resource>)
 PROXY_METHOD2(bool,
               StartRtcEventLog,
               std::unique_ptr<RtcEventLogOutput>,

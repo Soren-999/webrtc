@@ -15,6 +15,7 @@
 #include <memory>
 #include <utility>
 
+#include "api/scoped_refptr.h"
 #include "modules/desktop_capture/mac/desktop_configuration.h"
 #include "modules/desktop_capture/mac/desktop_configuration_monitor.h"
 #include "modules/desktop_capture/mac/window_list_utils.h"
@@ -22,7 +23,7 @@
 namespace webrtc {
 
 WindowFinderMac::WindowFinderMac(
-    rtc::scoped_refptr<DesktopConfigurationMonitor> configuration_monitor)
+    scoped_refptr<DesktopConfigurationMonitor> configuration_monitor)
     : configuration_monitor_(std::move(configuration_monitor)) {}
 WindowFinderMac::~WindowFinderMac() = default;
 

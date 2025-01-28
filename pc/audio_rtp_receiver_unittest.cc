@@ -57,7 +57,7 @@ class AudioRtpReceiverTest : public ::testing::Test {
 
   rtc::AutoThread main_thread_;
   rtc::Thread* worker_;
-  rtc::scoped_refptr<AudioRtpReceiver> receiver_;
+  scoped_refptr<AudioRtpReceiver> receiver_;
   cricket::MockVoiceMediaReceiveChannelInterface receive_channel_;
 };
 

@@ -10,6 +10,7 @@
 
 #include "sdk/android/src/jni/pc/rtp_sender.h"
 
+#include "api/scoped_refptr.h"
 #include "sdk/android/generated_peerconnection_jni/RtpSender_jni.h"
 #include "sdk/android/native_api/jni/java_types.h"
 #include "sdk/android/src/jni/jni_helpers.h"
@@ -21,7 +22,7 @@ namespace jni {
 
 ScopedJavaLocalRef<jobject> NativeToJavaRtpSender(
     JNIEnv* env,
-    rtc::scoped_refptr<RtpSenderInterface> sender) {
+    scoped_refptr<RtpSenderInterface> sender) {
   if (!sender)
     return nullptr;
   // Sender is now owned by the Java object, and will be freed from
@@ -104,7 +105,7 @@ static void JNI_RtpSender_SetFrameEncryptor(JNIEnv* jni,
                                             jlong j_rtp_sender_pointer,
                                             jlong j_frame_encryptor_pointer) {
   reinterpret_cast<RtpSenderInterface*>(j_rtp_sender_pointer)
-      ->SetFrameEncryptor(rtc::scoped_refptr<FrameEncryptorInterface>(
+      ->SetFrameEncryptor(scoped_refptr<FrameEncryptorInterface>(
           reinterpret_cast<FrameEncryptorInterface*>(
               j_frame_encryptor_pointer)));
 }

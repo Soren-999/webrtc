@@ -10,8 +10,8 @@
 
 #import "RTCCertificate.h"
 
+#include "api/scoped_refptr.h"
 #import "base/RTCLogging.h"
-
 #include "rtc_base/logging.h"
 #include "rtc_base/rtc_certificate_generator.h"
 #include "rtc_base/ssl_identity.h"
@@ -47,7 +47,7 @@
   }
 
   NSNumber *expires = [params valueForKey:@"expires"];
-  rtc::scoped_refptr<rtc::RTCCertificate> cc_certificate = nullptr;
+  webrtc::scoped_refptr<rtc::RTCCertificate> cc_certificate = nullptr;
   if (expires != nil) {
     uint64_t expirationTimestamp = [expires unsignedLongLongValue];
     cc_certificate = rtc::RTCCertificateGenerator::GenerateCertificate(

@@ -16,6 +16,7 @@
 #include <memory>
 
 #include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 #include "pc/media_stream_observer.h"
 #include "sdk/android/src/jni/jni_helpers.h"
 
@@ -24,9 +25,8 @@ namespace jni {
 
 class JavaMediaStream {
  public:
-  explicit JavaMediaStream(
-      JNIEnv* env,
-      rtc::scoped_refptr<MediaStreamInterface> media_stream);
+  explicit JavaMediaStream(JNIEnv* env,
+                           scoped_refptr<MediaStreamInterface> media_stream);
   ~JavaMediaStream();
 
   const ScopedJavaGlobalRef<jobject>& j_media_stream() {

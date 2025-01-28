@@ -15,6 +15,7 @@
 #include "api/audio_codecs/builtin_audio_decoder_factory.h"
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/environment/environment_factory.h"
+#include "api/scoped_refptr.h"
 #include "api/test/mock_frame_transformer.h"
 #include "modules/audio_device/include/mock_audio_device.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
@@ -156,8 +157,8 @@ class ChannelReceiveTest : public Test {
 
  protected:
   GlobalSimulatedTimeController time_controller_;
-  rtc::scoped_refptr<test::MockAudioDeviceModule> audio_device_module_;
-  rtc::scoped_refptr<AudioDecoderFactory> audio_decoder_factory_;
+  scoped_refptr<test::MockAudioDeviceModule> audio_device_module_;
+  scoped_refptr<AudioDecoderFactory> audio_decoder_factory_;
   MockTransport transport_;
 };
 
@@ -228,7 +229,7 @@ TEST_F(ChannelReceiveTest, CaptureStartTimeBecomesValid) {
 TEST_F(ChannelReceiveTest, SettingFrameTransformer) {
   auto channel = CreateTestChannelReceive();
 
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<MockFrameTransformer>();
 
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback);
@@ -247,7 +248,7 @@ TEST_F(ChannelReceiveTest, SettingFrameTransformer) {
 TEST_F(ChannelReceiveTest, SettingFrameTransformerMultipleTimes) {
   auto channel = CreateTestChannelReceive();
 
-  rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<MockFrameTransformer>();
 
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback);

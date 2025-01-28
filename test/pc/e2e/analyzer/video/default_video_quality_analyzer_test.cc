@@ -17,6 +17,7 @@
 
 #include "api/rtp_packet_info.h"
 #include "api/rtp_packet_infos.h"
+#include "api/scoped_refptr.h"
 #include "api/test/create_frame_generator.h"
 #include "api/test/metrics/global_metrics_logger_and_exporter.h"
 #include "api/test/time_controller.h"
@@ -599,7 +600,7 @@ TEST(DefaultVideoQualityAnalyzerTest,
     VideoFrame received_frame = frame;
     // Shift frame by a few pixels.
     test::CropRegion crop_region{0, 1, 3, 0};
-    rtc::scoped_refptr<VideoFrameBuffer> cropped_buffer =
+    scoped_refptr<VideoFrameBuffer> cropped_buffer =
         CropAndZoom(crop_region, received_frame.video_frame_buffer()->ToI420());
     received_frame.set_video_frame_buffer(cropped_buffer);
 

@@ -11,6 +11,7 @@
 #include "rtc_base/operations_chain.h"
 
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/checks.h"
 
 namespace rtc {
@@ -39,7 +40,7 @@ void OperationsChain::CallbackHandle::OnOperationComplete() {
 // static
 scoped_refptr<OperationsChain> OperationsChain::Create() {
   // Explicit new, to access private constructor.
-  return rtc::scoped_refptr<OperationsChain>(new OperationsChain());
+  return webrtc::scoped_refptr<OperationsChain>(new OperationsChain());
 }
 
 OperationsChain::OperationsChain() {
@@ -66,7 +67,7 @@ bool OperationsChain::IsEmpty() const {
 
 std::function<void()> OperationsChain::CreateOperationsChainCallback() {
   return [handle = rtc::make_ref_counted<CallbackHandle>(
-              rtc::scoped_refptr<OperationsChain>(this))]() {
+              webrtc::scoped_refptr<OperationsChain>(this))]() {
     handle->OnOperationComplete();
   };
 }

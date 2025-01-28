@@ -1373,7 +1373,7 @@ void VideoQualityTest::RunWithAnalyzer(const Params& params) {
   analyzer_ = nullptr;
 }
 
-rtc::scoped_refptr<AudioDeviceModule> VideoQualityTest::CreateAudioDevice() {
+scoped_refptr<AudioDeviceModule> VideoQualityTest::CreateAudioDevice() {
 #ifdef WEBRTC_WIN
   RTC_LOG(LS_INFO) << "Using latest version of ADM on Windows";
   // We must initialize the COM library on a thread before we calling any of
@@ -1397,7 +1397,7 @@ rtc::scoped_refptr<AudioDeviceModule> VideoQualityTest::CreateAudioDevice() {
 void VideoQualityTest::InitializeAudioDevice(CallConfig* send_call_config,
                                              CallConfig* recv_call_config,
                                              bool use_real_adm) {
-  rtc::scoped_refptr<AudioDeviceModule> audio_device;
+  scoped_refptr<AudioDeviceModule> audio_device;
   if (use_real_adm) {
     // Run test with real ADM (using default audio devices) if user has
     // explicitly set the --audio and --use_real_adm command-line flags.

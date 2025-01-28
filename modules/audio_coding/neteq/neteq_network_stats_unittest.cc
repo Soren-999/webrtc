@@ -17,6 +17,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
+#include "api/scoped_refptr.h"
 #include "modules/audio_coding/neteq/tools/rtp_generator.h"
 #include "test/audio_decoder_proxy_factory.h"
 #include "test/gmock.h"
@@ -312,7 +313,7 @@ class NetEqNetworkStatsTest {
 
  private:
   MockAudioDecoder* decoder_;
-  rtc::scoped_refptr<AudioDecoderProxyFactory> decoder_factory_;
+  scoped_refptr<AudioDecoderProxyFactory> decoder_factory_;
   std::unique_ptr<NetEq> neteq_;
 
   const int samples_per_ms_;

@@ -19,6 +19,7 @@
 
 #include "api/array_view.h"
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_tools/frame_analyzer/linear_least_squares.h"
@@ -92,7 +93,7 @@ void CalculateUVChannel(rtc::ArrayView<const uint8_t> y_data,
 
 // Convert a frame to four vectors consisting of [y, u, v, 1].
 std::vector<std::vector<uint8_t>> FlattenYuvData(
-    const rtc::scoped_refptr<I420BufferInterface>& frame) {
+    const scoped_refptr<I420BufferInterface>& frame) {
   std::vector<std::vector<uint8_t>> result(
       4, std::vector<uint8_t>(frame->ChromaWidth() * frame->ChromaHeight()));
 
@@ -128,8 +129,8 @@ ColorTransformationMatrix VectorToColorMatrix(
 }  // namespace
 
 ColorTransformationMatrix CalculateColorTransformationMatrix(
-    const rtc::scoped_refptr<I420BufferInterface>& reference_frame,
-    const rtc::scoped_refptr<I420BufferInterface>& test_frame) {
+    const scoped_refptr<I420BufferInterface>& reference_frame,
+    const scoped_refptr<I420BufferInterface>& test_frame) {
   IncrementalLinearLeastSquares incremental_lls;
   incremental_lls.AddObservations(FlattenYuvData(test_frame),
                                   FlattenYuvData(reference_frame));
@@ -137,8 +138,8 @@ ColorTransformationMatrix CalculateColorTransformationMatrix(
 }
 
 ColorTransformationMatrix CalculateColorTransformationMatrix(
-    const rtc::scoped_refptr<Video>& reference_video,
-    const rtc::scoped_refptr<Video>& test_video) {
+    const scoped_refptr<Video>& reference_video,
+    const scoped_refptr<Video>& test_video) {
   RTC_CHECK_GE(reference_video->number_of_frames(),
                test_video->number_of_frames());
 
@@ -152,13 +153,13 @@ ColorTransformationMatrix CalculateColorTransformationMatrix(
   return VectorToColorMatrix(incremental_lls.GetBestSolution());
 }
 
-rtc::scoped_refptr<Video> AdjustColors(
+scoped_refptr<Video> AdjustColors(
     const ColorTransformationMatrix& color_transformation,
-    const rtc::scoped_refptr<Video>& video) {
+    const scoped_refptr<Video>& video) {
   class ColorAdjustedVideo : public Video {
    public:
     ColorAdjustedVideo(const ColorTransformationMatrix& color_transformation,
-                       const rtc::scoped_refptr<Video>& video)
+                       const scoped_refptr<Video>& video)
         : color_transformation_(color_transformation), video_(video) {}
 
     int width() const override { return video_->width(); }
@@ -167,24 +168,23 @@ rtc::scoped_refptr<Video> AdjustColors(
       return video_->number_of_frames();
     }
 
-    rtc::scoped_refptr<I420BufferInterface> GetFrame(
-        size_t index) const override {
+    scoped_refptr<I420BufferInterface> GetFrame(size_t index) const override {
       return AdjustColors(color_transformation_, video_->GetFrame(index));
     }
 
    private:
     const ColorTransformationMatrix color_transformation_;
-    const rtc::scoped_refptr<Video> video_;
+    const scoped_refptr<Video> video_;
   };
 
   return rtc::make_ref_counted<ColorAdjustedVideo>(color_transformation, video);
 }
 
-rtc::scoped_refptr<I420BufferInterface> AdjustColors(
+scoped_refptr<I420BufferInterface> AdjustColors(
     const ColorTransformationMatrix& color_matrix,
-    const rtc::scoped_refptr<I420BufferInterface>& frame) {
+    const scoped_refptr<I420BufferInterface>& frame) {
   // Allocate I420 buffer that will hold the color adjusted frame.
-  rtc::scoped_refptr<I420Buffer> adjusted_frame =
+  scoped_refptr<I420Buffer> adjusted_frame =
       I420Buffer::Create(frame->width(), frame->height());
 
   // Create a downscaled Y plane with the same size as the U/V planes to

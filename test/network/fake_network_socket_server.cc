@@ -78,7 +78,7 @@ class FakeNetworkSocket : public rtc::Socket,
   std::map<Option, int> options_map_ RTC_GUARDED_BY(&thread_);
 
   std::optional<EmulatedIpPacket> pending_ RTC_GUARDED_BY(thread_);
-  rtc::scoped_refptr<PendingTaskSafetyFlag> alive_;
+  scoped_refptr<PendingTaskSafetyFlag> alive_;
 };
 
 FakeNetworkSocket::FakeNetworkSocket(FakeNetworkSocketServer* socket_server,

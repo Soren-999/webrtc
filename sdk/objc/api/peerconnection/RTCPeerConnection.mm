@@ -8,7 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCPeerConnection+Private.h"
+#include <memory>
 
 #import "RTCConfiguration+Private.h"
 #import "RTCDataChannel+Private.h"
@@ -18,20 +18,19 @@
 #import "RTCMediaConstraints+Private.h"
 #import "RTCMediaStream+Private.h"
 #import "RTCMediaStreamTrack+Private.h"
+#import "RTCPeerConnection+Private.h"
 #import "RTCPeerConnectionFactory+Private.h"
 #import "RTCRtpReceiver+Private.h"
 #import "RTCRtpSender+Private.h"
 #import "RTCRtpTransceiver+Private.h"
 #import "RTCSessionDescription+Private.h"
-#import "base/RTCLogging.h"
-#import "helpers/NSString+StdString.h"
-
-#include <memory>
-
 #include "api/jsep_ice_candidate.h"
 #include "api/rtc_event_log_output_file.h"
+#include "api/scoped_refptr.h"
 #include "api/set_local_description_observer_interface.h"
 #include "api/set_remote_description_observer_interface.h"
+#import "base/RTCLogging.h"
+#import "helpers/NSString+StdString.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "sdk/objc/native/api/ssl_certificate_verifier.h"
@@ -143,7 +142,7 @@ void PeerConnectionDelegateAdapter::OnSignalingChange(
 }
 
 void PeerConnectionDelegateAdapter::OnAddStream(
-    rtc::scoped_refptr<MediaStreamInterface> stream) {
+    scoped_refptr<MediaStreamInterface> stream) {
   RTC_OBJC_TYPE(RTCPeerConnection) *peer_connection = peer_connection_;
   RTC_OBJC_TYPE(RTCMediaStream) *mediaStream = [[RTC_OBJC_TYPE(RTCMediaStream)
       alloc] initWithFactory:peer_connection.factory nativeMediaStream:stream];
@@ -152,7 +151,7 @@ void PeerConnectionDelegateAdapter::OnAddStream(
 }
 
 void PeerConnectionDelegateAdapter::OnRemoveStream(
-    rtc::scoped_refptr<MediaStreamInterface> stream) {
+    scoped_refptr<MediaStreamInterface> stream) {
   RTC_OBJC_TYPE(RTCPeerConnection) *peer_connection = peer_connection_;
   RTC_OBJC_TYPE(RTCMediaStream) *mediaStream = [[RTC_OBJC_TYPE(RTCMediaStream)
       alloc] initWithFactory:peer_connection.factory nativeMediaStream:stream];
@@ -162,7 +161,7 @@ void PeerConnectionDelegateAdapter::OnRemoveStream(
 }
 
 void PeerConnectionDelegateAdapter::OnTrack(
-    rtc::scoped_refptr<RtpTransceiverInterface> nativeTransceiver) {
+    scoped_refptr<RtpTransceiverInterface> nativeTransceiver) {
   RTC_OBJC_TYPE(RTCPeerConnection) *peer_connection = peer_connection_;
   RTC_OBJC_TYPE(RTCRtpTransceiver) *transceiver =
       [[RTC_OBJC_TYPE(RTCRtpTransceiver) alloc]
@@ -177,7 +176,7 @@ void PeerConnectionDelegateAdapter::OnTrack(
 }
 
 void PeerConnectionDelegateAdapter::OnDataChannel(
-    rtc::scoped_refptr<DataChannelInterface> data_channel) {
+    scoped_refptr<DataChannelInterface> data_channel) {
   RTC_OBJC_TYPE(RTCPeerConnection) *peer_connection = peer_connection_;
   RTC_OBJC_TYPE(RTCDataChannel) *dataChannel = [[RTC_OBJC_TYPE(RTCDataChannel)
       alloc] initWithFactory:peer_connection.factory
@@ -313,8 +312,8 @@ void PeerConnectionDelegateAdapter::OnIceSelectedCandidatePairChanged(
 }
 
 void PeerConnectionDelegateAdapter::OnAddTrack(
-    rtc::scoped_refptr<RtpReceiverInterface> receiver,
-    const std::vector<rtc::scoped_refptr<MediaStreamInterface>> &streams) {
+    scoped_refptr<RtpReceiverInterface> receiver,
+    const std::vector<scoped_refptr<MediaStreamInterface>> &streams) {
   RTC_OBJC_TYPE(RTCPeerConnection) *peer_connection = peer_connection_;
   if ([peer_connection.delegate respondsToSelector:@selector
                                 (peerConnection:didAddReceiver:streams:)]) {
@@ -338,7 +337,7 @@ void PeerConnectionDelegateAdapter::OnAddTrack(
 }
 
 void PeerConnectionDelegateAdapter::OnRemoveTrack(
-    rtc::scoped_refptr<RtpReceiverInterface> receiver) {
+    scoped_refptr<RtpReceiverInterface> receiver) {
   RTC_OBJC_TYPE(RTCPeerConnection) *peer_connection = peer_connection_;
   if ([peer_connection.delegate
           respondsToSelector:@selector(peerConnection:didRemoveReceiver:)]) {
@@ -356,7 +355,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
   RTC_OBJC_TYPE(RTCPeerConnectionFactory) * _factory;
   NSMutableArray<RTC_OBJC_TYPE(RTCMediaStream) *> *_localStreams;
   std::unique_ptr<webrtc::PeerConnectionDelegateAdapter> _observer;
-  rtc::scoped_refptr<webrtc::PeerConnectionInterface> _peerConnection;
+  webrtc::scoped_refptr<webrtc::PeerConnectionInterface> _peerConnection;
   std::unique_ptr<webrtc::MediaConstraints> _nativeConstraints;
   BOOL _hasStartedRtcEventLog;
 }
@@ -550,7 +549,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
   for (NSString *streamId in streamIds) {
     nativeStreamIds.push_back([streamId UTF8String]);
   }
-  webrtc::RTCErrorOr<rtc::scoped_refptr<webrtc::RtpSenderInterface>>
+  webrtc::RTCErrorOr<webrtc::scoped_refptr<webrtc::RtpSenderInterface>>
       nativeSenderOrError =
           _peerConnection->AddTrack(track.nativeTrack, nativeStreamIds);
   if (!nativeSenderOrError.ok()) {
@@ -583,7 +582,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
 - (nullable RTC_OBJC_TYPE(RTCRtpTransceiver) *)
     addTransceiverWithTrack:(RTC_OBJC_TYPE(RTCMediaStreamTrack) *)track
                        init:(RTC_OBJC_TYPE(RTCRtpTransceiverInit) *)init {
-  webrtc::RTCErrorOr<rtc::scoped_refptr<webrtc::RtpTransceiverInterface>>
+  webrtc::RTCErrorOr<webrtc::scoped_refptr<webrtc::RtpTransceiverInterface>>
       nativeTransceiverOrError =
           _peerConnection->AddTransceiver(track.nativeTrack, init.nativeInit);
   if (!nativeTransceiverOrError.ok()) {
@@ -607,7 +606,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
 - (nullable RTC_OBJC_TYPE(RTCRtpTransceiver) *)
     addTransceiverOfType:(RTCRtpMediaType)mediaType
                     init:(RTC_OBJC_TYPE(RTCRtpTransceiverInit) *)init {
-  webrtc::RTCErrorOr<rtc::scoped_refptr<webrtc::RtpTransceiverInterface>>
+  webrtc::RTCErrorOr<webrtc::scoped_refptr<webrtc::RtpTransceiverInterface>>
       nativeTransceiverOrError = _peerConnection->AddTransceiver(
           [RTC_OBJC_TYPE(RTCRtpReceiver) nativeMediaTypeForMediaType:mediaType],
           init.nativeInit);
@@ -630,9 +629,9 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
           completionHandler:
               (RTCCreateSessionDescriptionCompletionHandler)completionHandler {
   RTC_DCHECK(completionHandler != nil);
-  rtc::scoped_refptr<webrtc::CreateSessionDescriptionObserverAdapter> observer =
-      rtc::make_ref_counted<webrtc::CreateSessionDescriptionObserverAdapter>(
-          completionHandler);
+  webrtc::scoped_refptr<webrtc::CreateSessionDescriptionObserverAdapter>
+      observer = rtc::make_ref_counted<
+          webrtc::CreateSessionDescriptionObserverAdapter>(completionHandler);
   webrtc::PeerConnectionInterface::RTCOfferAnswerOptions options;
   CopyConstraintsIntoOfferAnswerOptions(constraints.nativeConstraints.get(),
                                         &options);
@@ -644,9 +643,9 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
            completionHandler:
                (RTCCreateSessionDescriptionCompletionHandler)completionHandler {
   RTC_DCHECK(completionHandler != nil);
-  rtc::scoped_refptr<webrtc::CreateSessionDescriptionObserverAdapter> observer =
-      rtc::make_ref_counted<webrtc::CreateSessionDescriptionObserverAdapter>(
-          completionHandler);
+  webrtc::scoped_refptr<webrtc::CreateSessionDescriptionObserverAdapter>
+      observer = rtc::make_ref_counted<
+          webrtc::CreateSessionDescriptionObserverAdapter>(completionHandler);
   webrtc::PeerConnectionInterface::RTCOfferAnswerOptions options;
   CopyConstraintsIntoOfferAnswerOptions(constraints.nativeConstraints.get(),
                                         &options);
@@ -658,7 +657,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
           completionHandler:
               (RTCSetSessionDescriptionCompletionHandler)completionHandler {
   RTC_DCHECK(completionHandler != nil);
-  rtc::scoped_refptr<webrtc::SetLocalDescriptionObserverInterface> observer =
+  webrtc::scoped_refptr<webrtc::SetLocalDescriptionObserverInterface> observer =
       rtc::make_ref_counted<::SetSessionDescriptionObserver>(completionHandler);
   _peerConnection->SetLocalDescription(sdp.nativeDescription, observer);
 }
@@ -666,7 +665,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
 - (void)setLocalDescriptionWithCompletionHandler:
     (RTCSetSessionDescriptionCompletionHandler)completionHandler {
   RTC_DCHECK(completionHandler != nil);
-  rtc::scoped_refptr<webrtc::SetLocalDescriptionObserverInterface> observer =
+  webrtc::scoped_refptr<webrtc::SetLocalDescriptionObserverInterface> observer =
       rtc::make_ref_counted<::SetSessionDescriptionObserver>(completionHandler);
   _peerConnection->SetLocalDescription(observer);
 }
@@ -675,8 +674,9 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
            completionHandler:
                (RTCSetSessionDescriptionCompletionHandler)completionHandler {
   RTC_DCHECK(completionHandler != nil);
-  rtc::scoped_refptr<webrtc::SetRemoteDescriptionObserverInterface> observer =
-      rtc::make_ref_counted<::SetSessionDescriptionObserver>(completionHandler);
+  webrtc::scoped_refptr<webrtc::SetRemoteDescriptionObserverInterface>
+      observer = rtc::make_ref_counted<::SetSessionDescriptionObserver>(
+          completionHandler);
   _peerConnection->SetRemoteDescription(sdp.nativeDescription, observer);
 }
 
@@ -729,7 +729,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
                                        streamId:(NSString *)streamId {
   std::string nativeKind = [NSString stdStringForString:kind];
   std::string nativeStreamId = [NSString stdStringForString:streamId];
-  rtc::scoped_refptr<webrtc::RtpSenderInterface> nativeSender(
+  webrtc::scoped_refptr<webrtc::RtpSenderInterface> nativeSender(
       _peerConnection->CreateSender(nativeKind, nativeStreamId));
   return nativeSender ?
       [[RTC_OBJC_TYPE(RTCRtpSender) alloc] initWithFactory:self.factory
@@ -738,7 +738,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
 }
 
 - (NSArray<RTC_OBJC_TYPE(RTCRtpSender) *> *)senders {
-  std::vector<rtc::scoped_refptr<webrtc::RtpSenderInterface>> nativeSenders(
+  std::vector<webrtc::scoped_refptr<webrtc::RtpSenderInterface>> nativeSenders(
       _peerConnection->GetSenders());
   NSMutableArray *senders = [[NSMutableArray alloc] init];
   for (const auto &nativeSender : nativeSenders) {
@@ -751,8 +751,8 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
 }
 
 - (NSArray<RTC_OBJC_TYPE(RTCRtpReceiver) *> *)receivers {
-  std::vector<rtc::scoped_refptr<webrtc::RtpReceiverInterface>> nativeReceivers(
-      _peerConnection->GetReceivers());
+  std::vector<webrtc::scoped_refptr<webrtc::RtpReceiverInterface>>
+      nativeReceivers(_peerConnection->GetReceivers());
   NSMutableArray *receivers = [[NSMutableArray alloc] init];
   for (const auto &nativeReceiver : nativeReceivers) {
     RTC_OBJC_TYPE(RTCRtpReceiver) *receiver =
@@ -764,7 +764,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
 }
 
 - (NSArray<RTC_OBJC_TYPE(RTCRtpTransceiver) *> *)transceivers {
-  std::vector<rtc::scoped_refptr<webrtc::RtpTransceiverInterface>>
+  std::vector<webrtc::scoped_refptr<webrtc::RtpTransceiverInterface>>
       nativeTransceivers(_peerConnection->GetTransceivers());
   NSMutableArray *transceivers = [[NSMutableArray alloc] init];
   for (const auto &nativeTransceiver : nativeTransceivers) {
@@ -996,7 +996,7 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
   }
 }
 
-- (rtc::scoped_refptr<webrtc::PeerConnectionInterface>)nativePeerConnection {
+- (webrtc::scoped_refptr<webrtc::PeerConnectionInterface>)nativePeerConnection {
   return _peerConnection;
 }
 

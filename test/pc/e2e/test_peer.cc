@@ -140,14 +140,13 @@ void TestPeer::Close() {
   worker_thread_ = nullptr;
 }
 
-TestPeer::TestPeer(
-    rtc::scoped_refptr<PeerConnectionFactoryInterface> pc_factory,
-    rtc::scoped_refptr<PeerConnectionInterface> pc,
-    std::unique_ptr<MockPeerConnectionObserver> observer,
-    Params params,
-    ConfigurableParams configurable_params,
-    std::vector<PeerConfigurer::VideoSource> video_sources,
-    std::unique_ptr<rtc::Thread> worker_thread)
+TestPeer::TestPeer(scoped_refptr<PeerConnectionFactoryInterface> pc_factory,
+                   scoped_refptr<PeerConnectionInterface> pc,
+                   std::unique_ptr<MockPeerConnectionObserver> observer,
+                   Params params,
+                   ConfigurableParams configurable_params,
+                   std::vector<PeerConfigurer::VideoSource> video_sources,
+                   std::unique_ptr<rtc::Thread> worker_thread)
     : params_(std::move(params)),
       configurable_params_(std::move(configurable_params)),
       worker_thread_(std::move(worker_thread)),

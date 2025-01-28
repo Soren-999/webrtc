@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "api/notifier.h"
+#include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "rtc_base/checks.h"
 
@@ -21,8 +22,8 @@ namespace webrtc {
 
 VideoTrack::VideoTrack(
     absl::string_view label,
-    rtc::scoped_refptr<
-        VideoTrackSourceProxyWithInternal<VideoTrackSourceInterface>> source,
+    scoped_refptr<VideoTrackSourceProxyWithInternal<VideoTrackSourceInterface>>
+        source,
     rtc::Thread* worker_thread)
     : MediaStreamTrack<VideoTrackInterface>(label),
       worker_thread_(worker_thread),
@@ -128,12 +129,11 @@ void VideoTrack::OnChanged() {
   set_state(state == MediaSourceInterface::kEnded ? kEnded : kLive);
 }
 
-rtc::scoped_refptr<VideoTrack> VideoTrack::Create(
+scoped_refptr<VideoTrack> VideoTrack::Create(
     absl::string_view id,
-    rtc::scoped_refptr<VideoTrackSourceInterface> source,
+    scoped_refptr<VideoTrackSourceInterface> source,
     rtc::Thread* worker_thread) {
-  rtc::scoped_refptr<
-      VideoTrackSourceProxyWithInternal<VideoTrackSourceInterface>>
+  scoped_refptr<VideoTrackSourceProxyWithInternal<VideoTrackSourceInterface>>
       source_proxy = VideoTrackSourceProxy::Create(
           rtc::Thread::Current(), worker_thread, std::move(source));
 

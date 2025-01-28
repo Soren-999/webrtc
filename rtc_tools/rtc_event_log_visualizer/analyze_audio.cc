@@ -258,7 +258,7 @@ std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
 
   std::unique_ptr<test::VoidAudioSink> output(new test::VoidAudioSink());
 
-  rtc::scoped_refptr<AudioDecoderFactory> decoder_factory =
+  scoped_refptr<AudioDecoderFactory> decoder_factory =
       rtc::make_ref_counted<ReplacementAudioDecoderFactory>(
           replacement_file_name, file_sample_rate_hz);
 

@@ -16,6 +16,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/numerics/samples_stats_counter.h"
+#include "api/scoped_refptr.h"
 #include "api/test/audio_quality_analyzer_interface.h"
 #include "api/test/metrics/metrics_logger.h"
 #include "api/test/track_id_stream_info_map.h"
@@ -44,7 +45,7 @@ class DefaultAudioQualityAnalyzer : public AudioQualityAnalyzerInterface {
              TrackIdStreamInfoMap* analyzer_helper) override;
   void OnStatsReports(
       absl::string_view pc_label,
-      const rtc::scoped_refptr<const RTCStatsReport>& report) override;
+      const scoped_refptr<const RTCStatsReport>& report) override;
   void Stop() override;
 
   // Returns audio quality stats per stream label.

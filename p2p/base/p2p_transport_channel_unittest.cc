@@ -1047,7 +1047,7 @@ class P2PTransportChannelTestBase : public ::testing::Test,
   std::unique_ptr<rtc::BasicPacketSocketFactory> socket_factory_;
 
   rtc::AutoSocketServerThread main_;
-  rtc::scoped_refptr<PendingTaskSafetyFlag> safety_ =
+  webrtc::scoped_refptr<PendingTaskSafetyFlag> safety_ =
       PendingTaskSafetyFlag::Create();
   TestStunServer::StunServerPtr stun_server_;
   TestTurnServer turn_server_;

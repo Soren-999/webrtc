@@ -39,6 +39,7 @@ rtc_source_set("mock_recordable_encoded_frame") {
 
   deps = [
     "..:recordable_encoded_frame",
+    "../..:scoped_refptr",
     "../../../test:test_support",
   ]
 }

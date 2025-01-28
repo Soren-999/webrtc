@@ -12,6 +12,7 @@
 
 #include <utility>
 
+#include "api/scoped_refptr.h"
 #include "api/video/encoded_image.h"
 #include "rtc_base/buffer.h"
 #include "test/gtest.h"
@@ -20,7 +21,7 @@ namespace webrtc {
 namespace webrtc_pc_e2e {
 namespace {
 
-rtc::scoped_refptr<EncodedImageBuffer>
+scoped_refptr<EncodedImageBuffer>
 CreateEncodedImageBufferOfSizeNFilledWithValuesFromX(size_t n, uint8_t x) {
   auto buffer = EncodedImageBuffer::Create(n);
   for (size_t i = 0; i < n; ++i) {

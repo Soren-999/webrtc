@@ -12,6 +12,7 @@
 
 #include <vector>
 
+#include "api/scoped_refptr.h"
 #include "sdk/android/generated_peerconnection_jni/StatsObserver_jni.h"
 #include "sdk/android/generated_peerconnection_jni/StatsReport_jni.h"
 #include "sdk/android/native_api/jni/java_types.h"
@@ -24,7 +25,7 @@ namespace {
 
 ScopedJavaLocalRef<jobject> NativeToJavaStatsReportValue(
     JNIEnv* env,
-    const rtc::scoped_refptr<StatsReport::Value>& value_ptr) {
+    const scoped_refptr<StatsReport::Value>& value_ptr) {
   // Should we use the '.name' enum value here instead of converting the
   // name to a string?
   return Java_Value_Constructor(

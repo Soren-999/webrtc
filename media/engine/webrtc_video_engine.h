@@ -212,7 +212,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   // outgoing video frames and attempt to encrypt them and forward the result
   // to the packetizer.
   void SetFrameEncryptor(uint32_t ssrc,
-                         rtc::scoped_refptr<webrtc::FrameEncryptorInterface>
+                         webrtc::scoped_refptr<webrtc::FrameEncryptorInterface>
                              frame_encryptor) override;
 
   // note: The encoder_selector object must remain valid for the lifetime of the
@@ -256,8 +256,8 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
 
   void SetEncoderToPacketizerFrameTransformer(
       uint32_t ssrc,
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
-      override;
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+          frame_transformer) override;
   // Information queries to support SetReceiverFeedbackParameters
   webrtc::RtcpMode SendCodecRtcpMode() const override {
     RTC_DCHECK_RUN_ON(&thread_checker_);
@@ -339,7 +339,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
     webrtc::RtpParameters GetRtpParameters() const;
 
     void SetFrameEncryptor(
-        rtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor);
+        webrtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor);
 
     bool SetVideoSend(const VideoOptions* options,
                       rtc::VideoSourceInterface<webrtc::VideoFrame>* source);
@@ -362,7 +362,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
     void FillBitrateInfo(BandwidthEstimationInfo* bwe_info);
 
     void SetEncoderToPacketizerFrameTransformer(
-        rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
             frame_transformer);
     void GenerateKeyFrame(const std::vector<std::string>& rids);
 
@@ -390,7 +390,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
       webrtc::VideoEncoderConfig encoder_config;
     };
 
-    rtc::scoped_refptr<webrtc::VideoEncoderConfig::EncoderSpecificSettings>
+    webrtc::scoped_refptr<webrtc::VideoEncoderConfig::EncoderSpecificSettings>
     ConfigureVideoEncoderSettings(const Codec& codec);
     void SetCodec(const VideoCodecSettings& codec,
                   const std::vector<VideoCodecSettings>& codec_settings_list);
@@ -542,7 +542,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   const webrtc::CryptoOptions crypto_options_ RTC_GUARDED_BY(thread_checker_);
 
   // Optional frame transformer set on unsignaled streams.
-  rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+  webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
       unsignaled_frame_transformer_ RTC_GUARDED_BY(thread_checker_);
 
   // RTP parameters that need to be set when creating a video receive stream.
@@ -614,7 +614,7 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   // incoming video frames and attempt to decrypt them before forwarding the
   // result.
   void SetFrameDecryptor(uint32_t ssrc,
-                         rtc::scoped_refptr<webrtc::FrameDecryptorInterface>
+                         webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>
                              frame_decryptor) override;
   void SetRecordableEncodedFrameCallback(
       uint32_t ssrc,
@@ -624,8 +624,8 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   void RequestRecvKeyFrame(uint32_t ssrc) override;
   void SetDepacketizerToDecoderFrameTransformer(
       uint32_t ssrc,
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
-      override;
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+          frame_transformer) override;
   std::vector<webrtc::RtpSource> GetSources(uint32_t ssrc) const override;
 
   void SetReceiverFeedbackParameters(bool lntf_enabled,
@@ -715,7 +715,7 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
     bool IsDefaultStream() const;
 
     void SetFrameDecryptor(
-        rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor);
+        webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor);
 
     bool SetBaseMinimumPlayoutDelayMs(int delay_ms);
 
@@ -731,7 +731,7 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
     void GenerateKeyFrame();
 
     void SetDepacketizerToDecoderFrameTransformer(
-        rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
             frame_transformer);
 
     void SetLocalSsrc(uint32_t local_ssrc);
@@ -866,7 +866,7 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   const webrtc::CryptoOptions crypto_options_ RTC_GUARDED_BY(thread_checker_);
 
   // Optional frame transformer set on unsignaled streams.
-  rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+  webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
       unsignaled_frame_transformer_ RTC_GUARDED_BY(thread_checker_);
 
   // RTP parameters that need to be set when creating a video receive stream.

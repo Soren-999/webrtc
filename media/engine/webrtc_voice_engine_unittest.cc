@@ -215,10 +215,10 @@ std::vector<cricket::Codec> ReceiveCodecsWithId(
 TEST(WebRtcVoiceEngineTestStubLibrary, StartupShutdown) {
   Environment env = CreateEnvironment();
   for (bool use_null_apm : {false, true}) {
-    rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
+    webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
         webrtc::test::MockAudioDeviceModule::CreateStrict();
     AdmSetupExpectations(adm.get());
-    rtc::scoped_refptr<StrictMock<webrtc::test::MockAudioProcessing>> apm =
+    webrtc::scoped_refptr<StrictMock<webrtc::test::MockAudioProcessing>> apm =
         use_null_apm ? nullptr
                      : rtc::make_ref_counted<
                            StrictMock<webrtc::test::MockAudioProcessing>>();
@@ -914,8 +914,8 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
   const bool use_null_apm_;
   webrtc::test::ScopedKeyValueConfig field_trials_;
   const Environment env_;
-  rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm_;
-  rtc::scoped_refptr<StrictMock<webrtc::test::MockAudioProcessing>> apm_;
+  webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm_;
+  webrtc::scoped_refptr<StrictMock<webrtc::test::MockAudioProcessing>> apm_;
   cricket::FakeCall call_;
   FakeAudioSource fake_source_;
   std::unique_ptr<cricket::WebRtcVoiceEngine> engine_;
@@ -3827,7 +3827,7 @@ TEST(WebRtcVoiceEngineTest, StartupShutdown) {
     // If the VoiceEngine wants to gather available codecs early, that's fine
     // but we never want it to create a decoder at this stage.
     Environment env = CreateEnvironment();
-    rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
+    webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
         webrtc::test::MockAudioDeviceModule::CreateNice();
     scoped_refptr<AudioProcessing> apm =
         use_null_apm ? nullptr : BuiltinAudioProcessingBuilder().Build(env);
@@ -3891,7 +3891,7 @@ TEST(WebRtcVoiceEngineTest, HasCorrectPayloadTypeMapping) {
   for (bool use_null_apm : {false, true}) {
     // TODO(ossu): Why are the payload types of codecs with non-static payload
     // type assignments checked here? It shouldn't really matter.
-    rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
+    webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
         webrtc::test::MockAudioDeviceModule::CreateNice();
     scoped_refptr<AudioProcessing> apm =
         use_null_apm ? nullptr : BuiltinAudioProcessingBuilder().Build(env);
@@ -3939,7 +3939,7 @@ TEST(WebRtcVoiceEngineTest, Has32Channels) {
   rtc::AutoThread main_thread;
   for (bool use_null_apm : {false, true}) {
     Environment env = CreateEnvironment();
-    rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
+    webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
         webrtc::test::MockAudioDeviceModule::CreateNice();
     scoped_refptr<AudioProcessing> apm =
         use_null_apm ? nullptr : BuiltinAudioProcessingBuilder().Build(env);
@@ -3979,7 +3979,7 @@ TEST(WebRtcVoiceEngineTest, SetRecvCodecs) {
     // what we sent in - though it's probably reasonable to expect so, if
     // SetReceiverParameters returns true.
     // I think it will become clear once audio decoder injection is completed.
-    rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
+    webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
         webrtc::test::MockAudioDeviceModule::CreateNice();
     scoped_refptr<AudioProcessing> apm =
         use_null_apm ? nullptr : BuiltinAudioProcessingBuilder().Build(env);
@@ -4003,7 +4003,7 @@ TEST(WebRtcVoiceEngineTest, SetRecvCodecs) {
 TEST(WebRtcVoiceEngineTest, SetRtpSendParametersMaxBitrate) {
   rtc::AutoThread main_thread;
   Environment env = CreateEnvironment();
-  rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
+  webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
       webrtc::test::MockAudioDeviceModule::CreateNice();
   FakeAudioSource source;
   cricket::WebRtcVoiceEngine engine(&env.task_queue_factory(), adm.get(),
@@ -4067,13 +4067,15 @@ TEST(WebRtcVoiceEngineTest, CollectRecvCodecs) {
     specs.push_back(
         webrtc::AudioCodecSpec{{"codec5", 8000, 2}, {8000, 1, 64000}});
 
-    rtc::scoped_refptr<webrtc::MockAudioEncoderFactory> unused_encoder_factory =
-        webrtc::MockAudioEncoderFactory::CreateUnusedFactory();
-    rtc::scoped_refptr<webrtc::MockAudioDecoderFactory> mock_decoder_factory =
-        rtc::make_ref_counted<webrtc::MockAudioDecoderFactory>();
+    webrtc::scoped_refptr<webrtc::MockAudioEncoderFactory>
+        unused_encoder_factory =
+            webrtc::MockAudioEncoderFactory::CreateUnusedFactory();
+    webrtc::scoped_refptr<webrtc::MockAudioDecoderFactory>
+        mock_decoder_factory =
+            rtc::make_ref_counted<webrtc::MockAudioDecoderFactory>();
     EXPECT_CALL(*mock_decoder_factory.get(), GetSupportedDecoders())
         .WillOnce(Return(specs));
-    rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
+    webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
         webrtc::test::MockAudioDeviceModule::CreateNice();
 
     scoped_refptr<AudioProcessing> apm =
@@ -4154,13 +4156,15 @@ TEST(WebRtcVoiceEngineTest, CollectRecvCodecsWithLatePtAssignment) {
     specs.push_back(
         webrtc::AudioCodecSpec{{"codec5", 8000, 2}, {8000, 1, 64000}});
 
-    rtc::scoped_refptr<webrtc::MockAudioEncoderFactory> unused_encoder_factory =
-        webrtc::MockAudioEncoderFactory::CreateUnusedFactory();
-    rtc::scoped_refptr<webrtc::MockAudioDecoderFactory> mock_decoder_factory =
-        rtc::make_ref_counted<webrtc::MockAudioDecoderFactory>();
+    webrtc::scoped_refptr<webrtc::MockAudioEncoderFactory>
+        unused_encoder_factory =
+            webrtc::MockAudioEncoderFactory::CreateUnusedFactory();
+    webrtc::scoped_refptr<webrtc::MockAudioDecoderFactory>
+        mock_decoder_factory =
+            rtc::make_ref_counted<webrtc::MockAudioDecoderFactory>();
     EXPECT_CALL(*mock_decoder_factory.get(), GetSupportedDecoders())
         .WillOnce(Return(specs));
-    rtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
+    webrtc::scoped_refptr<webrtc::test::MockAudioDeviceModule> adm =
         webrtc::test::MockAudioDeviceModule::CreateNice();
 
     scoped_refptr<AudioProcessing> apm =

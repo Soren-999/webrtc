@@ -15,6 +15,7 @@
 #include <cstdio>
 #include <string>
 
+#include "api/scoped_refptr.h"
 #include "api/video/video_frame_buffer.h"
 #include "rtc_tools/video_file_reader.h"
 #include "test/gtest.h"
@@ -92,8 +93,8 @@ class VideoFileWriterTest : public ::testing::Test {
   const int width = 6;
   const int height = 4;
   const int fps = 60;
-  rtc::scoped_refptr<webrtc::test::Video> video_;
-  rtc::scoped_refptr<webrtc::test::Video> written_video_;
+  scoped_refptr<webrtc::test::Video> video_;
+  scoped_refptr<webrtc::test::Video> written_video_;
   // Each video object must be backed by file!
   std::string video_filename_;
   std::string written_video_filename_;

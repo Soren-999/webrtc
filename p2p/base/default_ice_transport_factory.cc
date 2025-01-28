@@ -13,6 +13,7 @@
 #include <utility>
 
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "p2p/base/basic_ice_controller.h"
 #include "p2p/base/ice_controller_factory_interface.h"
 
@@ -39,7 +40,7 @@ DefaultIceTransport::~DefaultIceTransport() {
   RTC_DCHECK_RUN_ON(&thread_checker_);
 }
 
-rtc::scoped_refptr<IceTransportInterface>
+scoped_refptr<IceTransportInterface>
 DefaultIceTransportFactory::CreateIceTransport(
     const std::string& transport_name,
     int component,

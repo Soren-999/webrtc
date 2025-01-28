@@ -307,14 +307,14 @@ class RTC_EXPORT AudioTrackInterface : public MediaStreamTrackInterface {
   // Get the audio processor used by the audio track. Return null if the track
   // does not have any processor.
   // TODO(deadbeef): Make the interface pure virtual.
-  virtual rtc::scoped_refptr<AudioProcessorInterface> GetAudioProcessor();
+  virtual scoped_refptr<AudioProcessorInterface> GetAudioProcessor();
 
  protected:
   ~AudioTrackInterface() override = default;
 };
 
-typedef std::vector<rtc::scoped_refptr<AudioTrackInterface> > AudioTrackVector;
-typedef std::vector<rtc::scoped_refptr<VideoTrackInterface> > VideoTrackVector;
+typedef std::vector<scoped_refptr<AudioTrackInterface> > AudioTrackVector;
+typedef std::vector<scoped_refptr<VideoTrackInterface> > VideoTrackVector;
 
 // C++ version of https://www.w3.org/TR/mediacapture-streams/#mediastream.
 //
@@ -331,27 +331,25 @@ class MediaStreamInterface : public webrtc::RefCountInterface,
 
   virtual AudioTrackVector GetAudioTracks() = 0;
   virtual VideoTrackVector GetVideoTracks() = 0;
-  virtual rtc::scoped_refptr<AudioTrackInterface> FindAudioTrack(
+  virtual scoped_refptr<AudioTrackInterface> FindAudioTrack(
       const std::string& track_id) = 0;
-  virtual rtc::scoped_refptr<VideoTrackInterface> FindVideoTrack(
+  virtual scoped_refptr<VideoTrackInterface> FindVideoTrack(
       const std::string& track_id) = 0;
 
   // Takes ownership of added tracks.
   // Note: Default implementations are for avoiding link time errors in
   // implementations that mock this API.
   // TODO(bugs.webrtc.org/13980): Remove default implementations.
-  virtual bool AddTrack(rtc::scoped_refptr<AudioTrackInterface> /* track */) {
+  virtual bool AddTrack(scoped_refptr<AudioTrackInterface> /* track */) {
     RTC_CHECK_NOTREACHED();
   }
-  virtual bool AddTrack(rtc::scoped_refptr<VideoTrackInterface> /* track */) {
+  virtual bool AddTrack(scoped_refptr<VideoTrackInterface> /* track */) {
     RTC_CHECK_NOTREACHED();
   }
-  virtual bool RemoveTrack(
-      rtc::scoped_refptr<AudioTrackInterface> /* track */) {
+  virtual bool RemoveTrack(scoped_refptr<AudioTrackInterface> /* track */) {
     RTC_CHECK_NOTREACHED();
   }
-  virtual bool RemoveTrack(
-      rtc::scoped_refptr<VideoTrackInterface> /* track */) {
+  virtual bool RemoveTrack(scoped_refptr<VideoTrackInterface> /* track */) {
     RTC_CHECK_NOTREACHED();
   }
 

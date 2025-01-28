@@ -151,8 +151,8 @@ class SctpTransportTest : public ::testing::Test {
   }
 
   rtc::AutoThread main_thread_;
-  rtc::scoped_refptr<SctpTransport> transport_;
-  rtc::scoped_refptr<DtlsTransport> dtls_transport_;
+  scoped_refptr<SctpTransport> transport_;
+  scoped_refptr<DtlsTransport> dtls_transport_;
   TestSctpTransportObserver observer_;
 };
 
@@ -161,12 +161,12 @@ TEST(SctpTransportSimpleTest, CreateClearDelete) {
   std::unique_ptr<cricket::DtlsTransportInternal> cricket_transport =
       std::make_unique<FakeDtlsTransport>("audio",
                                           cricket::ICE_CANDIDATE_COMPONENT_RTP);
-  rtc::scoped_refptr<DtlsTransport> dtls_transport =
+  scoped_refptr<DtlsTransport> dtls_transport =
       rtc::make_ref_counted<DtlsTransport>(std::move(cricket_transport));
 
   std::unique_ptr<cricket::SctpTransportInternal> fake_cricket_sctp_transport =
       absl::WrapUnique(new FakeCricketSctpTransport());
-  rtc::scoped_refptr<SctpTransport> sctp_transport =
+  scoped_refptr<SctpTransport> sctp_transport =
       rtc::make_ref_counted<SctpTransport>(
           std::move(fake_cricket_sctp_transport), dtls_transport);
   ASSERT_TRUE(sctp_transport->internal());

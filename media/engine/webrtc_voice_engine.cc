@@ -291,15 +291,16 @@ webrtc::AudioReceiveStreamInterface::Config BuildReceiveStreamConfig(
     const std::vector<std::string>& stream_ids,
     const std::vector<webrtc::RtpExtension>& /* extensions */,
     webrtc::Transport* rtcp_send_transport,
-    const rtc::scoped_refptr<webrtc::AudioDecoderFactory>& decoder_factory,
+    const webrtc::scoped_refptr<webrtc::AudioDecoderFactory>& decoder_factory,
     const std::map<int, webrtc::SdpAudioFormat>& decoder_map,
     std::optional<webrtc::AudioCodecPairId> codec_pair_id,
     size_t jitter_buffer_max_packets,
     bool jitter_buffer_fast_accelerate,
     int jitter_buffer_min_delay_ms,
-    rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor,
+    webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor,
     const webrtc::CryptoOptions& crypto_options,
-    rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+    webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        frame_transformer) {
   webrtc::AudioReceiveStreamInterface::Config config;
   config.rtp.remote_ssrc = remote_ssrc;
   config.rtp.local_ssrc = local_ssrc;
@@ -456,10 +457,10 @@ std::vector<Codec> LegacyCollectCodecs(
 WebRtcVoiceEngine::WebRtcVoiceEngine(
     webrtc::TaskQueueFactory* task_queue_factory,
     webrtc::AudioDeviceModule* adm,
-    const rtc::scoped_refptr<webrtc::AudioEncoderFactory>& encoder_factory,
-    const rtc::scoped_refptr<webrtc::AudioDecoderFactory>& decoder_factory,
-    rtc::scoped_refptr<webrtc::AudioMixer> audio_mixer,
-    rtc::scoped_refptr<webrtc::AudioProcessing> audio_processing,
+    const webrtc::scoped_refptr<webrtc::AudioEncoderFactory>& encoder_factory,
+    const webrtc::scoped_refptr<webrtc::AudioDecoderFactory>& decoder_factory,
+    webrtc::scoped_refptr<webrtc::AudioMixer> audio_mixer,
+    webrtc::scoped_refptr<webrtc::AudioProcessing> audio_processing,
     std::unique_ptr<webrtc::AudioFrameProcessor> audio_frame_processor,
     const webrtc::FieldTrialsView& trials)
     : task_queue_factory_(task_queue_factory),
@@ -571,7 +572,7 @@ void WebRtcVoiceEngine::Init() {
   initialized_ = true;
 }
 
-rtc::scoped_refptr<webrtc::AudioState> WebRtcVoiceEngine::GetAudioState()
+webrtc::scoped_refptr<webrtc::AudioState> WebRtcVoiceEngine::GetAudioState()
     const {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   return audio_state_;
@@ -851,9 +852,9 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
       const std::optional<std::string>& audio_network_adaptor_config,
       webrtc::Call* call,
       webrtc::Transport* send_transport,
-      const rtc::scoped_refptr<webrtc::AudioEncoderFactory>& encoder_factory,
+      const webrtc::scoped_refptr<webrtc::AudioEncoderFactory>& encoder_factory,
       const std::optional<webrtc::AudioCodecPairId> codec_pair_id,
-      rtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor,
+      webrtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor,
       const webrtc::CryptoOptions& crypto_options)
       : adaptive_ptime_config_(call->trials()),
         call_(call),
@@ -938,7 +939,7 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
   }
 
   void SetFrameEncryptor(
-      rtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) {
+      webrtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) {
     RTC_DCHECK_RUN_ON(&worker_thread_checker_);
     config_.frame_encryptor = frame_encryptor;
     ReconfigureAudioSendStream(nullptr);
@@ -1142,7 +1143,8 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
   }
 
   void SetEncoderToPacketizerFrameTransformer(
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+          frame_transformer) {
     RTC_DCHECK_RUN_ON(&worker_thread_checker_);
     config_.frame_transformer = std::move(frame_transformer);
     ReconfigureAudioSendStream(nullptr);
@@ -1680,7 +1682,7 @@ bool WebRtcVoiceSendChannel::CanInsertDtmf() {
 
 void WebRtcVoiceSendChannel::SetFrameEncryptor(
     uint32_t ssrc,
-    rtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) {
+    webrtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   auto matching_stream = send_streams_.find(ssrc);
   if (matching_stream != send_streams_.end()) {
@@ -1847,7 +1849,8 @@ void WebRtcVoiceSendChannel::FillSendCodecStats(
 
 void WebRtcVoiceSendChannel::SetEncoderToPacketizerFrameTransformer(
     uint32_t ssrc,
-    rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+    webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        frame_transformer) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   auto matching_stream = send_streams_.find(ssrc);
   if (matching_stream == send_streams_.end()) {
@@ -1988,7 +1991,7 @@ class WebRtcVoiceReceiveChannel::WebRtcAudioReceiveStream {
   }
 
   void SetFrameDecryptor(
-      rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
+      webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
     RTC_DCHECK_RUN_ON(&worker_thread_checker_);
     stream_->SetFrameDecryptor(std::move(frame_decryptor));
   }
@@ -2065,7 +2068,8 @@ class WebRtcVoiceReceiveChannel::WebRtcAudioReceiveStream {
   }
 
   void SetDepacketizerToDecoderFrameTransformer(
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+          frame_transformer) {
     RTC_DCHECK_RUN_ON(&worker_thread_checker_);
     stream_->SetDepacketizerToDecoderFrameTransformer(frame_transformer);
   }
@@ -2521,7 +2525,7 @@ std::optional<int> WebRtcVoiceReceiveChannel::GetBaseMinimumPlayoutDelayMs(
 
 void WebRtcVoiceReceiveChannel::SetFrameDecryptor(
     uint32_t ssrc,
-    rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
+    webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   auto matching_stream = recv_streams_.find(ssrc);
   if (matching_stream != recv_streams_.end()) {
@@ -2778,7 +2782,8 @@ std::vector<webrtc::RtpSource> WebRtcVoiceReceiveChannel::GetSources(
 
 void WebRtcVoiceReceiveChannel::SetDepacketizerToDecoderFrameTransformer(
     uint32_t ssrc,
-    rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+    webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        frame_transformer) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   if (ssrc == 0) {
     // If the receiver is unsignaled, save the frame transformer and set it when

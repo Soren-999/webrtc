@@ -15,6 +15,7 @@
 #include <string>
 
 #include "api/ice_transport_interface.h"
+#include "api/scoped_refptr.h"
 #include "p2p/base/p2p_transport_channel.h"
 #include "rtc_base/thread.h"
 
@@ -47,7 +48,7 @@ class DefaultIceTransportFactory : public IceTransportFactory {
   ~DefaultIceTransportFactory() = default;
 
   // Must be called on the network thread and returns a DefaultIceTransport.
-  rtc::scoped_refptr<IceTransportInterface> CreateIceTransport(
+  scoped_refptr<IceTransportInterface> CreateIceTransport(
       const std::string& transport_name,
       int component,
       IceTransportInit init) override;

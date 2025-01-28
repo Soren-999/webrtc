@@ -88,8 +88,8 @@ struct CallHelper {
   std::unique_ptr<Call> call_;
 };
 
-rtc::scoped_refptr<Resource> FindResourceWhoseNameContains(
-    const std::vector<rtc::scoped_refptr<Resource>>& resources,
+scoped_refptr<Resource> FindResourceWhoseNameContains(
+    const std::vector<scoped_refptr<Resource>>& resources,
     absl::string_view name_contains) {
   for (const auto& resource : resources) {
     if (resource->Name().find(std::string(name_contains)) != std::string::npos)
@@ -374,7 +374,7 @@ TEST(CallTest, AddAdaptationResourceAfterCreatingVideoSendStream) {
   StrictMock<MockResourceListener> resource_listener1;
   EXPECT_CALL(resource_listener1, OnResourceUsageStateMeasured(_, _))
       .Times(1)
-      .WillOnce([injected_resource1](rtc::scoped_refptr<Resource> resource,
+      .WillOnce([injected_resource1](scoped_refptr<Resource> resource,
                                      ResourceUsageState usage_state) {
         EXPECT_EQ(injected_resource1, resource);
         EXPECT_EQ(ResourceUsageState::kOveruse, usage_state);
@@ -384,7 +384,7 @@ TEST(CallTest, AddAdaptationResourceAfterCreatingVideoSendStream) {
   StrictMock<MockResourceListener> resource_listener2;
   EXPECT_CALL(resource_listener2, OnResourceUsageStateMeasured(_, _))
       .Times(1)
-      .WillOnce([injected_resource2](rtc::scoped_refptr<Resource> resource,
+      .WillOnce([injected_resource2](scoped_refptr<Resource> resource,
                                      ResourceUsageState usage_state) {
         EXPECT_EQ(injected_resource2, resource);
         EXPECT_EQ(ResourceUsageState::kOveruse, usage_state);
@@ -437,7 +437,7 @@ TEST(CallTest, AddAdaptationResourceBeforeCreatingVideoSendStream) {
   StrictMock<MockResourceListener> resource_listener1;
   EXPECT_CALL(resource_listener1, OnResourceUsageStateMeasured(_, _))
       .Times(1)
-      .WillOnce([injected_resource1](rtc::scoped_refptr<Resource> resource,
+      .WillOnce([injected_resource1](scoped_refptr<Resource> resource,
                                      ResourceUsageState usage_state) {
         EXPECT_EQ(injected_resource1, resource);
         EXPECT_EQ(ResourceUsageState::kUnderuse, usage_state);
@@ -447,7 +447,7 @@ TEST(CallTest, AddAdaptationResourceBeforeCreatingVideoSendStream) {
   StrictMock<MockResourceListener> resource_listener2;
   EXPECT_CALL(resource_listener2, OnResourceUsageStateMeasured(_, _))
       .Times(1)
-      .WillOnce([injected_resource2](rtc::scoped_refptr<Resource> resource,
+      .WillOnce([injected_resource2](scoped_refptr<Resource> resource,
                                      ResourceUsageState usage_state) {
         EXPECT_EQ(injected_resource2, resource);
         EXPECT_EQ(ResourceUsageState::kUnderuse, usage_state);

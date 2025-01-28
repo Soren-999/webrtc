@@ -315,7 +315,7 @@ class BaseChannel : public ChannelInterface,
   webrtc::TaskQueueBase* const worker_thread_;
   rtc::Thread* const network_thread_;
   webrtc::TaskQueueBase* const signaling_thread_;
-  rtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> alive_;
+  webrtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> alive_;
 
   // The functions are deleted after they have been called.
   std::function<void()> on_first_packet_received_

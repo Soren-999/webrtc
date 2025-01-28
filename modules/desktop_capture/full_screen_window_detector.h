@@ -57,7 +57,7 @@ class FullScreenWindowDetector
       DesktopCapturer::SourceId original_source_id,
       rtc::FunctionView<bool(DesktopCapturer::SourceList*)> get_sources);
 
-  static rtc::scoped_refptr<FullScreenWindowDetector>
+  static scoped_refptr<FullScreenWindowDetector>
   CreateFullScreenWindowDetector();
 
  protected:

@@ -8,14 +8,15 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#import "objc_audio_device_delegate.h"
+
 #import <AudioUnit/AudioUnit.h>
 #import <Foundation/Foundation.h>
 
-#import "objc_audio_device.h"
-#import "objc_audio_device_delegate.h"
-
 #include "api/make_ref_counted.h"
 #include "api/ref_counted_base.h"
+#include "api/scoped_refptr.h"
+#import "objc_audio_device.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/thread.h"
@@ -34,7 +35,7 @@ class AudioDeviceDelegateImpl final
     : public rtc::RefCountedNonVirtual<AudioDeviceDelegateImpl> {
  public:
   AudioDeviceDelegateImpl(
-      rtc::scoped_refptr<webrtc::objc_adm::ObjCAudioDeviceModule>
+      webrtc::scoped_refptr<webrtc::objc_adm::ObjCAudioDeviceModule>
           audio_device_module,
       rtc::Thread* thread)
       : audio_device_module_(audio_device_module), thread_(thread) {
@@ -51,7 +52,7 @@ class AudioDeviceDelegateImpl final
   void reset_audio_device_module() { audio_device_module_ = nullptr; }
 
  private:
-  rtc::scoped_refptr<webrtc::objc_adm::ObjCAudioDeviceModule>
+  webrtc::scoped_refptr<webrtc::objc_adm::ObjCAudioDeviceModule>
       audio_device_module_;
   rtc::Thread* thread_;
 };
@@ -59,7 +60,7 @@ class AudioDeviceDelegateImpl final
 }  // namespace
 
 @implementation ObjCAudioDeviceDelegate {
-  rtc::scoped_refptr<AudioDeviceDelegateImpl> impl_;
+  webrtc::scoped_refptr<AudioDeviceDelegateImpl> impl_;
 }
 
 @synthesize getPlayoutData = getPlayoutData_;
@@ -76,7 +77,7 @@ class AudioDeviceDelegateImpl final
 
 - (instancetype)
     initWithAudioDeviceModule:
-        (rtc::scoped_refptr<webrtc::objc_adm::ObjCAudioDeviceModule>)
+        (webrtc::scoped_refptr<webrtc::objc_adm::ObjCAudioDeviceModule>)
             audioDeviceModule
             audioDeviceThread:(rtc::Thread*)thread {
   RTC_DCHECK_RUN_ON(thread);
@@ -89,7 +90,7 @@ class AudioDeviceDelegateImpl final
     preferredOutputSampleRate_ = kPreferredOutputSampleRate;
     preferredOutputIOBufferDuration_ = kPeferredOutputIOBufferDuration;
 
-    rtc::scoped_refptr<AudioDeviceDelegateImpl> playout_delegate = impl_;
+    webrtc::scoped_refptr<AudioDeviceDelegateImpl> playout_delegate = impl_;
     getPlayoutData_ =
         ^OSStatus(AudioUnitRenderActionFlags* _Nonnull actionFlags,
                   const AudioTimeStamp* _Nonnull timestamp,
@@ -108,7 +109,7 @@ class AudioDeviceDelegateImpl final
           }
         };
 
-    rtc::scoped_refptr<AudioDeviceDelegateImpl> record_delegate = impl_;
+    webrtc::scoped_refptr<AudioDeviceDelegateImpl> record_delegate = impl_;
     deliverRecordedData_ = ^OSStatus(
         AudioUnitRenderActionFlags* _Nonnull actionFlags,
         const AudioTimeStamp* _Nonnull timestamp,

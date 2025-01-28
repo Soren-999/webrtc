@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "api/audio_codecs/audio_format.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "modules/rtp_rtcp/include/receive_statistics.h"
 #include "modules/rtp_rtcp/source/rtp_rtcp_impl2.h"
@@ -27,12 +28,11 @@ constexpr int kRtcpReportIntervalMs = 5000;
 
 }  // namespace
 
-AudioChannel::AudioChannel(
-    const Environment& env,
-    Transport* transport,
-    uint32_t local_ssrc,
-    AudioMixer* audio_mixer,
-    rtc::scoped_refptr<AudioDecoderFactory> decoder_factory)
+AudioChannel::AudioChannel(const Environment& env,
+                           Transport* transport,
+                           uint32_t local_ssrc,
+                           AudioMixer* audio_mixer,
+                           scoped_refptr<AudioDecoderFactory> decoder_factory)
     : audio_mixer_(audio_mixer) {
   RTC_DCHECK(audio_mixer);
 

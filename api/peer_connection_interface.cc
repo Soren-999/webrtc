@@ -78,7 +78,7 @@ PeerConnectionFactoryDependencies::PeerConnectionFactoryDependencies(
 PeerConnectionFactoryDependencies::~PeerConnectionFactoryDependencies() =
     default;
 
-rtc::scoped_refptr<PeerConnectionInterface>
+scoped_refptr<PeerConnectionInterface>
 PeerConnectionFactoryInterface::CreatePeerConnection(
     const PeerConnectionInterface::RTCConfiguration& configuration,
     std::unique_ptr<cricket::PortAllocator> allocator,
@@ -95,7 +95,7 @@ PeerConnectionFactoryInterface::CreatePeerConnection(
   return result.MoveValue();
 }
 
-rtc::scoped_refptr<PeerConnectionInterface>
+scoped_refptr<PeerConnectionInterface>
 PeerConnectionFactoryInterface::CreatePeerConnection(
     const PeerConnectionInterface::RTCConfiguration& configuration,
     PeerConnectionDependencies dependencies) {
@@ -107,7 +107,7 @@ PeerConnectionFactoryInterface::CreatePeerConnection(
   return result.MoveValue();
 }
 
-RTCErrorOr<rtc::scoped_refptr<PeerConnectionInterface>>
+RTCErrorOr<scoped_refptr<PeerConnectionInterface>>
 PeerConnectionFactoryInterface::CreatePeerConnectionOrError(
     const PeerConnectionInterface::RTCConfiguration& /* configuration */,
     PeerConnectionDependencies /* dependencies */) {

@@ -15,11 +15,12 @@
 
 #include "absl/strings/string_view.h"
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 
 namespace webrtc {
 
 // static
-rtc::scoped_refptr<FakeResource> FakeResource::Create(absl::string_view name) {
+scoped_refptr<FakeResource> FakeResource::Create(absl::string_view name) {
   return rtc::make_ref_counted<FakeResource>(name);
 }
 
@@ -30,7 +31,7 @@ FakeResource::~FakeResource() {}
 
 void FakeResource::SetUsageState(ResourceUsageState usage_state) {
   if (listener_) {
-    listener_->OnResourceUsageStateMeasured(rtc::scoped_refptr<Resource>(this),
+    listener_->OnResourceUsageStateMeasured(scoped_refptr<Resource>(this),
                                             usage_state);
   }
 }

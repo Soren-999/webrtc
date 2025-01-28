@@ -211,16 +211,15 @@ class FakeNativeBuffer : public webrtc::VideoFrameBuffer {
   webrtc::VideoFrameBuffer::Type type() const override { return Type::kNative; }
   int width() const override { return width_; }
   int height() const override { return height_; }
-  rtc::scoped_refptr<webrtc::I420BufferInterface> ToI420() override {
+  scoped_refptr<webrtc::I420BufferInterface> ToI420() override {
     return nullptr;
   }
-  rtc::scoped_refptr<VideoFrameBuffer> CropAndScale(
-      int offset_x,
-      int offset_y,
-      int crop_width,
-      int crop_height,
-      int scaled_width,
-      int scaled_height) override {
+  scoped_refptr<VideoFrameBuffer> CropAndScale(int offset_x,
+                                               int offset_y,
+                                               int crop_width,
+                                               int crop_height,
+                                               int scaled_width,
+                                               int scaled_height) override {
     return rtc::make_ref_counted<FakeNativeBuffer>(nullptr, scaled_width,
                                                    scaled_height);
   }
@@ -245,10 +244,10 @@ class FakeNV12NativeBuffer : public webrtc::VideoFrameBuffer {
   webrtc::VideoFrameBuffer::Type type() const override { return Type::kNative; }
   int width() const override { return nv12_buffer_->width(); }
   int height() const override { return nv12_buffer_->height(); }
-  rtc::scoped_refptr<webrtc::I420BufferInterface> ToI420() override {
+  scoped_refptr<webrtc::I420BufferInterface> ToI420() override {
     return nv12_buffer_->ToI420();
   }
-  rtc::scoped_refptr<VideoFrameBuffer> GetMappedFrameBuffer(
+  scoped_refptr<VideoFrameBuffer> GetMappedFrameBuffer(
       rtc::ArrayView<VideoFrameBuffer::Type> types) override {
     if (absl::c_find(types, Type::kNV12) != types.end()) {
       return nv12_buffer_;
@@ -263,7 +262,7 @@ class FakeNV12NativeBuffer : public webrtc::VideoFrameBuffer {
     if (event_)
       event_->Set();
   }
-  rtc::scoped_refptr<NV12Buffer> nv12_buffer_;
+  scoped_refptr<NV12Buffer> nv12_buffer_;
   rtc::Event* const event_;
 };
 
@@ -316,7 +315,7 @@ class FakeVideoSourceRestrictionsListener
   void OnVideoSourceRestrictionsUpdated(
       VideoSourceRestrictions restrictions,
       const VideoAdaptationCounters& adaptation_counters,
-      rtc::scoped_refptr<Resource> reason,
+      scoped_refptr<Resource> reason,
       const VideoSourceRestrictions& unfiltered_restrictions) override {
     was_restrictions_updated_ = true;
     restrictions_updated_event_.Set();
@@ -544,8 +543,8 @@ class VideoStreamEncoderUnderTest : public VideoStreamEncoder {
 
   TimeController* const time_controller_;
   CpuOveruseDetectorProxy* overuse_detector_proxy_;
-  rtc::scoped_refptr<FakeResource> fake_cpu_resource_;
-  rtc::scoped_refptr<FakeResource> fake_quality_resource_;
+  scoped_refptr<FakeResource> fake_cpu_resource_;
+  scoped_refptr<FakeResource> fake_quality_resource_;
   FakeAdaptationConstraint fake_adaptation_constraint_;
 };
 
@@ -740,7 +739,7 @@ class SimpleVideoStreamEncoderFactory {
     MOCK_METHOD(CodecSpecificInfo,
                 EncodeHook,
                 (EncodedImage & encoded_image,
-                 rtc::scoped_refptr<EncodedImageBuffer> buffer),
+                 scoped_refptr<EncodedImageBuffer> buffer),
                 (override));
     MOCK_METHOD(VideoEncoder::EncoderInfo,
                 GetEncoderInfo,
@@ -1236,7 +1235,7 @@ class VideoStreamEncoderTest : public ::testing::Test {
     }
 
     void SetEncodedImageData(
-        rtc::scoped_refptr<EncodedImageBufferInterface> encoded_image_data) {
+        scoped_refptr<EncodedImageBufferInterface> encoded_image_data) {
       MutexLock lock(&local_mutex_);
       encoded_image_data_ = encoded_image_data;
     }
@@ -1321,7 +1320,7 @@ class VideoStreamEncoderTest : public ::testing::Test {
 
     CodecSpecificInfo EncodeHook(
         EncodedImage& encoded_image,
-        rtc::scoped_refptr<EncodedImageBuffer> buffer) override {
+        scoped_refptr<EncodedImageBuffer> buffer) override {
       CodecSpecificInfo codec_specific;
       {
         MutexLock lock(&mutex_);
@@ -1404,7 +1403,7 @@ class VideoStreamEncoderTest : public ::testing::Test {
     bool apply_alignment_to_all_simulcast_layers_ RTC_GUARDED_BY(local_mutex_) =
         false;
     bool is_hardware_accelerated_ RTC_GUARDED_BY(local_mutex_) = false;
-    rtc::scoped_refptr<EncodedImageBufferInterface> encoded_image_data_
+    scoped_refptr<EncodedImageBufferInterface> encoded_image_data_
         RTC_GUARDED_BY(local_mutex_);
     std::unique_ptr<Vp8FrameBufferController> frame_buffer_controller_
         RTC_GUARDED_BY(local_mutex_);
@@ -9280,7 +9279,7 @@ TEST_P(VideoStreamEncoderWithRealEncoderTest, EncoderMapsNativeI420) {
 
   auto mappable_native_buffer =
       test::GetMappableNativeBufferFromVideoFrame(native_i420_frame);
-  std::vector<rtc::scoped_refptr<VideoFrameBuffer>> mapped_frame_buffers =
+  std::vector<scoped_refptr<VideoFrameBuffer>> mapped_frame_buffers =
       mappable_native_buffer->GetMappedFramedBuffers();
   ASSERT_EQ(mapped_frame_buffers.size(), 1u);
   EXPECT_EQ(mapped_frame_buffers[0]->width(), codec_width_);
@@ -9296,7 +9295,7 @@ TEST_P(VideoStreamEncoderWithRealEncoderTest, EncoderMapsNativeNV12) {
 
   auto mappable_native_buffer =
       test::GetMappableNativeBufferFromVideoFrame(native_nv12_frame);
-  std::vector<rtc::scoped_refptr<VideoFrameBuffer>> mapped_frame_buffers =
+  std::vector<scoped_refptr<VideoFrameBuffer>> mapped_frame_buffers =
       mappable_native_buffer->GetMappedFramedBuffers();
   ASSERT_EQ(mapped_frame_buffers.size(), 1u);
   EXPECT_EQ(mapped_frame_buffers[0]->width(), codec_width_);
@@ -9893,7 +9892,7 @@ TEST(VideoStreamEncoderFrameCadenceTest, UpdatesQualityConvergence) {
   PassAFrame(encoder_queue, video_stream_encoder_callback, /*ntp_time_ms=*/1);
   EXPECT_CALL(factory.GetMockFakeEncoder(), EncodeHook)
       .WillRepeatedly(Invoke([](EncodedImage& encoded_image,
-                                rtc::scoped_refptr<EncodedImageBuffer> buffer) {
+                                scoped_refptr<EncodedImageBuffer> buffer) {
         encoded_image.qp_ = kVp8SteadyStateQpThreshold + 1;
         CodecSpecificInfo codec_specific;
         codec_specific.codecType = kVideoCodecVP8;
@@ -9909,7 +9908,7 @@ TEST(VideoStreamEncoderFrameCadenceTest, UpdatesQualityConvergence) {
   PassAFrame(encoder_queue, video_stream_encoder_callback, /*ntp_time_ms=*/2);
   EXPECT_CALL(factory.GetMockFakeEncoder(), EncodeHook)
       .WillRepeatedly(Invoke([](EncodedImage& encoded_image,
-                                rtc::scoped_refptr<EncodedImageBuffer> buffer) {
+                                scoped_refptr<EncodedImageBuffer> buffer) {
         // This sets simulcast index 0 content to be at target quality, while
         // index 1 content is not.
         encoded_image.qp_ = kVp8SteadyStateQpThreshold +
@@ -10032,7 +10031,7 @@ class VideoStreamEncoderFrameCadenceRestrictionTest : public ::testing::Test {
       std::make_unique<NiceMock<MockFrameCadenceAdapter>>()};
   NiceMock<MockFrameCadenceAdapter>* adapter_ptr_;
   TaskQueueBase* encoder_queue_{nullptr};
-  rtc::scoped_refptr<FakeResource> fake_resource_;
+  scoped_refptr<FakeResource> fake_resource_;
   VideoSourceRestrictions restrictions_;
   std::unique_ptr<SimpleVideoStreamEncoderFactory::AdaptedVideoStreamEncoder>
       video_stream_encoder_;

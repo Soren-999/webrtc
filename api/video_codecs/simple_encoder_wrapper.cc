@@ -153,7 +153,7 @@ void SimpleEncoderWrapper::SetEncodeFps(int fps) {
 }
 
 void SimpleEncoderWrapper::Encode(
-    rtc::scoped_refptr<webrtc::VideoFrameBuffer> frame_buffer,
+    scoped_refptr<webrtc::VideoFrameBuffer> frame_buffer,
     bool force_keyframe,
     EncodeResultCallback callback) {
   std::vector<ScalableVideoController::LayerFrameConfig> configs =

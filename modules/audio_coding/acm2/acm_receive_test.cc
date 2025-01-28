@@ -17,6 +17,7 @@
 #include "api/audio_codecs/builtin_audio_decoder_factory.h"
 #include "api/environment/environment_factory.h"
 #include "api/neteq/default_neteq_factory.h"
+#include "api/scoped_refptr.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/neteq/tools/audio_sink.h"
 #include "modules/audio_coding/neteq/tools/packet.h"
@@ -31,7 +32,7 @@ AcmReceiveTestOldApi::AcmReceiveTestOldApi(
     AudioSink* audio_sink,
     int output_freq_hz,
     NumOutputChannels exptected_output_channels,
-    rtc::scoped_refptr<AudioDecoderFactory> decoder_factory)
+    scoped_refptr<AudioDecoderFactory> decoder_factory)
     : clock_(0),
       neteq_(DefaultNetEqFactory().Create(CreateEnvironment(&clock_),
                                           NetEq::Config(),

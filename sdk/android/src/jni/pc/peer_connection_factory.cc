@@ -19,6 +19,7 @@
 #include "api/audio/builtin_audio_processing_builder.h"
 #include "api/enable_media.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/default_task_queue_factory.h"
 #include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder_factory.h"
@@ -49,9 +50,9 @@ namespace {
 
 // Take ownership of the jlong reference and cast it into an rtc::scoped_refptr.
 template <typename T>
-rtc::scoped_refptr<T> TakeOwnershipOfRefPtr(jlong j_pointer) {
+scoped_refptr<T> TakeOwnershipOfRefPtr(jlong j_pointer) {
   T* ptr = reinterpret_cast<T*>(j_pointer);
-  rtc::scoped_refptr<T> refptr;
+  scoped_refptr<T> refptr;
   refptr.swap(&ptr);
   return refptr;
 }
@@ -113,7 +114,7 @@ StaticObjectContainer& GetStaticObjects() {
 
 ScopedJavaLocalRef<jobject> NativeToScopedJavaPeerConnectionFactory(
     JNIEnv* env,
-    rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface> pcf,
+    scoped_refptr<webrtc::PeerConnectionFactoryInterface> pcf,
     std::unique_ptr<rtc::SocketFactory> socket_factory,
     std::unique_ptr<rtc::Thread> network_thread,
     std::unique_ptr<rtc::Thread> worker_thread,
@@ -153,7 +154,7 @@ static bool factory_static_initialized = false;
 
 jobject NativeToJavaPeerConnectionFactory(
     JNIEnv* jni,
-    rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface> pcf,
+    scoped_refptr<webrtc::PeerConnectionFactoryInterface> pcf,
     std::unique_ptr<rtc::SocketFactory> socket_factory,
     std::unique_ptr<rtc::Thread> network_thread,
     std::unique_ptr<rtc::Thread> worker_thread,
@@ -230,12 +231,12 @@ ScopedJavaLocalRef<jobject> CreatePeerConnectionFactoryForJava(
     JNIEnv* jni,
     const jni_zero::JavaParamRef<jobject>& jcontext,
     const jni_zero::JavaParamRef<jobject>& joptions,
-    rtc::scoped_refptr<AudioDeviceModule> audio_device_module,
-    rtc::scoped_refptr<AudioEncoderFactory> audio_encoder_factory,
-    rtc::scoped_refptr<AudioDecoderFactory> audio_decoder_factory,
+    scoped_refptr<AudioDeviceModule> audio_device_module,
+    scoped_refptr<AudioEncoderFactory> audio_encoder_factory,
+    scoped_refptr<AudioDecoderFactory> audio_decoder_factory,
     const jni_zero::JavaParamRef<jobject>& jencoder_factory,
     const jni_zero::JavaParamRef<jobject>& jdecoder_factory,
-    rtc::scoped_refptr<AudioProcessing> audio_processor,
+    scoped_refptr<AudioProcessing> audio_processor,
     std::unique_ptr<FecControllerFactoryInterface> fec_controller_factory,
     std::unique_ptr<NetworkControllerFactoryInterface>
         network_controller_factory,
@@ -302,7 +303,7 @@ ScopedJavaLocalRef<jobject> CreatePeerConnectionFactoryForJava(
       absl::WrapUnique(CreateVideoDecoderFactory(jni, jdecoder_factory));
   EnableMedia(dependencies);
 
-  rtc::scoped_refptr<PeerConnectionFactoryInterface> factory =
+  scoped_refptr<PeerConnectionFactoryInterface> factory =
       CreateModularPeerConnectionFactory(std::move(dependencies));
 
   RTC_CHECK(factory) << "Failed to create the peer connection factory; "
@@ -332,11 +333,11 @@ JNI_PeerConnectionFactory_CreatePeerConnectionFactory(
     jlong native_network_controller_factory,
     jlong native_network_state_predictor_factory,
     jlong native_neteq_factory) {
-  rtc::scoped_refptr<AudioProcessing> audio_processor(
+  scoped_refptr<AudioProcessing> audio_processor(
       reinterpret_cast<AudioProcessing*>(native_audio_processor));
   return CreatePeerConnectionFactoryForJava(
       jni, jcontext, joptions,
-      rtc::scoped_refptr<AudioDeviceModule>(
+      scoped_refptr<AudioDeviceModule>(
           reinterpret_cast<AudioDeviceModule*>(native_audio_device_module)),
       TakeOwnershipOfRefPtr<AudioEncoderFactory>(native_audio_encoder_factory),
       TakeOwnershipOfRefPtr<AudioDecoderFactory>(native_audio_decoder_factory),
@@ -360,7 +361,7 @@ static jlong JNI_PeerConnectionFactory_CreateLocalMediaStream(
     JNIEnv* jni,
     jlong native_factory,
     const jni_zero::JavaParamRef<jstring>& label) {
-  rtc::scoped_refptr<MediaStreamInterface> stream(
+  scoped_refptr<MediaStreamInterface> stream(
       PeerConnectionFactoryFromJava(native_factory)
           ->CreateLocalMediaStream(JavaToStdString(jni, label)));
   return jlongFromPointer(stream.release());
@@ -374,7 +375,7 @@ static jlong JNI_PeerConnectionFactory_CreateAudioSource(
       JavaToNativeMediaConstraints(jni, j_constraints);
   cricket::AudioOptions options;
   CopyConstraintsIntoAudioOptions(constraints.get(), &options);
-  rtc::scoped_refptr<AudioSourceInterface> source(
+  scoped_refptr<AudioSourceInterface> source(
       PeerConnectionFactoryFromJava(native_factory)
           ->CreateAudioSource(options));
   return jlongFromPointer(source.release());
@@ -385,7 +386,7 @@ jlong JNI_PeerConnectionFactory_CreateAudioTrack(
     jlong native_factory,
     const jni_zero::JavaParamRef<jstring>& id,
     jlong native_source) {
-  rtc::scoped_refptr<AudioTrackInterface> track(
+  scoped_refptr<AudioTrackInterface> track(
       PeerConnectionFactoryFromJava(native_factory)
           ->CreateAudioTrack(
               JavaToStdString(jni, id),
@@ -452,7 +453,7 @@ static jlong JNI_PeerConnectionFactory_CreatePeerConnection(
     // Generate non-default certificate.
     rtc::KeyType key_type = GetRtcConfigKeyType(jni, j_rtc_config);
     if (key_type != rtc::KT_DEFAULT) {
-      rtc::scoped_refptr<rtc::RTCCertificate> certificate =
+      scoped_refptr<rtc::RTCCertificate> certificate =
           rtc::RTCCertificateGenerator::GenerateCertificate(
               rtc::KeyParams(key_type), std::nullopt);
       if (!certificate) {
@@ -504,10 +505,10 @@ static jlong JNI_PeerConnectionFactory_CreateVideoTrack(
     jlong native_factory,
     const jni_zero::JavaParamRef<jstring>& id,
     jlong native_source) {
-  rtc::scoped_refptr<VideoTrackInterface> track =
+  scoped_refptr<VideoTrackInterface> track =
       PeerConnectionFactoryFromJava(native_factory)
           ->CreateVideoTrack(
-              rtc::scoped_refptr<VideoTrackSourceInterface>(
+              scoped_refptr<VideoTrackSourceInterface>(
                   reinterpret_cast<VideoTrackSourceInterface*>(native_source)),
               JavaToStdString(jni, id));
   return jlongFromPointer(track.release());

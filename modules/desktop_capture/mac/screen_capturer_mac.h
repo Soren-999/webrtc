@@ -16,6 +16,7 @@
 #include <memory>
 #include <vector>
 
+#include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capturer.h"
@@ -37,7 +38,7 @@ class DisplayStreamManager;
 class ScreenCapturerMac final : public DesktopCapturer {
  public:
   ScreenCapturerMac(
-      rtc::scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
+      scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
       bool detect_updated_region,
       bool allow_iosurface);
   ~ScreenCapturerMac() override;
@@ -102,7 +103,7 @@ class ScreenCapturerMac final : public DesktopCapturer {
   DesktopRegion last_invalid_region_;
 
   // Monitoring display reconfiguration.
-  rtc::scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor_;
+  scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor_;
 
   CGWindowID excluded_window_ = 0;
 

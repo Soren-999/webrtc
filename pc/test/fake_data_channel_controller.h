@@ -16,6 +16,7 @@
 #include <utility>
 
 #include "api/priority.h"
+#include "api/scoped_refptr.h"
 #include "pc/sctp_data_channel.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/weak_ptr.h"
@@ -43,10 +44,10 @@ class FakeDataChannelController
     return weak_factory_.GetWeakPtr();
   }
 
-  rtc::scoped_refptr<webrtc::SctpDataChannel> CreateDataChannel(
+  webrtc::scoped_refptr<webrtc::SctpDataChannel> CreateDataChannel(
       absl::string_view label,
       webrtc::InternalDataChannelInit init) {
-    rtc::scoped_refptr<webrtc::SctpDataChannel> channel =
+    webrtc::scoped_refptr<webrtc::SctpDataChannel> channel =
         network_thread_->BlockingCall([&]() {
           RTC_DCHECK_RUN_ON(network_thread_);
           rtc::WeakPtr<FakeDataChannelController> my_weak_ptr = weak_ptr();
@@ -55,7 +56,7 @@ class FakeDataChannelController
           // thread.
           RTC_CHECK(my_weak_ptr);
 
-          rtc::scoped_refptr<webrtc::SctpDataChannel> channel =
+          webrtc::scoped_refptr<webrtc::SctpDataChannel> channel =
               webrtc::SctpDataChannel::Create(
                   std::move(my_weak_ptr), std::string(label),
                   transport_available_, init, signaling_thread_,

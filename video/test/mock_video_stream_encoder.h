@@ -12,6 +12,7 @@
 
 #include <vector>
 
+#include "api/scoped_refptr.h"
 #include "test/gmock.h"
 #include "video/video_stream_encoder_interface.h"
 
@@ -21,9 +22,9 @@ class MockVideoStreamEncoder : public VideoStreamEncoderInterface {
  public:
   MOCK_METHOD(void,
               AddAdaptationResource,
-              (rtc::scoped_refptr<Resource>),
+              (scoped_refptr<Resource>),
               (override));
-  MOCK_METHOD(std::vector<rtc::scoped_refptr<Resource>>,
+  MOCK_METHOD(std::vector<scoped_refptr<Resource>>,
               GetAdaptationResources,
               (),
               (override));

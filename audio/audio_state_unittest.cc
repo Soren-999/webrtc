@@ -14,6 +14,7 @@
 #include <utility>
 #include <vector>
 
+#include "api/scoped_refptr.h"
 #include "api/task_queue/test/mock_task_queue_base.h"
 #include "call/test/mock_audio_send_stream.h"
 #include "modules/audio_device/include/mock_audio_device.h"
@@ -87,7 +88,7 @@ struct FakeAsyncAudioProcessingHelper {
   NiceMock<MockAudioFrameProcessor> audio_frame_processor_;
   FakeTaskQueueFactory task_queue_factory_;
 
-  rtc::scoped_refptr<AsyncAudioProcessing::Factory> CreateFactory() {
+  scoped_refptr<AsyncAudioProcessing::Factory> CreateFactory() {
     return rtc::make_ref_counted<AsyncAudioProcessing::Factory>(
         audio_frame_processor_, task_queue_factory_);
   }
@@ -114,7 +115,7 @@ struct ConfigHelper {
     }
   }
   AudioState::Config& config() { return audio_state_config; }
-  rtc::scoped_refptr<AudioMixer> mixer() { return audio_mixer; }
+  scoped_refptr<AudioMixer> mixer() { return audio_mixer; }
   NiceMock<FakeAsyncAudioProcessingHelper::MockAudioFrameProcessor>&
   mock_audio_frame_processor() {
     return async_audio_processing_helper_.audio_frame_processor_;
@@ -122,7 +123,7 @@ struct ConfigHelper {
 
  private:
   AudioState::Config audio_state_config;
-  rtc::scoped_refptr<AudioMixer> audio_mixer;
+  scoped_refptr<AudioMixer> audio_mixer;
   FakeAsyncAudioProcessingHelper async_audio_processing_helper_;
 };
 
@@ -179,7 +180,7 @@ TEST_P(AudioStateTest, Create) {
 
 TEST_P(AudioStateTest, ConstructDestruct) {
   ConfigHelper helper(GetParam());
-  rtc::scoped_refptr<internal::AudioState> audio_state(
+  scoped_refptr<internal::AudioState> audio_state(
       rtc::make_ref_counted<internal::AudioState>(helper.config()));
 }
 
@@ -192,7 +193,7 @@ TEST_P(AudioStateTest, RecordedAudioArrivesAtSingleStream) {
     EXPECT_CALL(helper.mock_audio_frame_processor(), SinkCleared);
   }
 
-  rtc::scoped_refptr<internal::AudioState> audio_state(
+  scoped_refptr<internal::AudioState> audio_state(
       rtc::make_ref_counted<internal::AudioState>(helper.config()));
 
   MockAudioSendStream stream;
@@ -241,7 +242,7 @@ TEST_P(AudioStateTest, RecordedAudioArrivesAtMultipleStreams) {
     EXPECT_CALL(helper.mock_audio_frame_processor(), SinkCleared);
   }
 
-  rtc::scoped_refptr<internal::AudioState> audio_state(
+  scoped_refptr<internal::AudioState> audio_state(
       rtc::make_ref_counted<internal::AudioState>(helper.config()));
 
   MockAudioSendStream stream_1;
@@ -304,7 +305,7 @@ TEST_P(AudioStateTest, EnableChannelSwap) {
     EXPECT_CALL(helper.mock_audio_frame_processor(), SinkCleared);
   }
 
-  rtc::scoped_refptr<internal::AudioState> audio_state(
+  scoped_refptr<internal::AudioState> audio_state(
       rtc::make_ref_counted<internal::AudioState>(helper.config()));
 
   audio_state->SetStereoChannelSwapping(true);

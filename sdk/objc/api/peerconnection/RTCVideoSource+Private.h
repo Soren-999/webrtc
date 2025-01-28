@@ -8,11 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCVideoSource.h"
-
 #import "RTCMediaSource+Private.h"
-
+#import "RTCVideoSource.h"
 #include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/thread.h"
 
 NS_ASSUME_NONNULL_BEGIN
@@ -24,20 +23,19 @@ NS_ASSUME_NONNULL_BEGIN
      * The VideoTrackSourceInterface object passed to this RTCVideoSource during
      * construction.
      */
-    @property(nonatomic, readonly)
-        rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> nativeVideoSource;
+    @property(nonatomic, readonly) webrtc::scoped_refptr<
+        webrtc::VideoTrackSourceInterface> nativeVideoSource;
 
 /** Initialize an RTCVideoSource from a native VideoTrackSourceInterface. */
 - (instancetype)
       initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
-    nativeVideoSource:
-        (rtc::scoped_refptr<webrtc::VideoTrackSourceInterface>)nativeVideoSource
-    NS_DESIGNATED_INITIALIZER;
+    nativeVideoSource:(webrtc::scoped_refptr<webrtc::VideoTrackSourceInterface>)
+                          nativeVideoSource NS_DESIGNATED_INITIALIZER;
 
 - (instancetype)
       initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
     nativeMediaSource:
-        (rtc::scoped_refptr<webrtc::MediaSourceInterface>)nativeMediaSource
+        (webrtc::scoped_refptr<webrtc::MediaSourceInterface>)nativeMediaSource
                  type:(RTCMediaSourceType)type NS_UNAVAILABLE;
 
 - (instancetype)initWithFactory:

@@ -20,6 +20,7 @@
 #include "absl/types/variant.h"
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/environment/environment.h"
+#include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/units/timestamp.h"
 #include "api/video/color_space.h"
@@ -171,12 +172,12 @@ class RtpVideoStreamReceiver2 : public LossNotificationSender,
   // Optionally set a frame decryptor after a stream has started. This will not
   // reset the decoder state.
   void SetFrameDecryptor(
-      rtc::scoped_refptr<FrameDecryptorInterface> frame_decryptor);
+      scoped_refptr<FrameDecryptorInterface> frame_decryptor);
 
   // Sets a frame transformer after a stream has started, if no transformer
   // has previously been set. Does not reset the decoder state.
   void SetDepacketizerToDecoderFrameTransformer(
-      rtc::scoped_refptr<FrameTransformerInterface> frame_transformer);
+      scoped_refptr<FrameTransformerInterface> frame_transformer);
 
   // Called by VideoReceiveStreamInterface when stats are updated.
   void UpdateRtt(int64_t max_rtt_ms);
@@ -446,7 +447,7 @@ class RtpVideoStreamReceiver2 : public LossNotificationSender,
 
   int64_t last_completed_picture_id_ = 0;
 
-  rtc::scoped_refptr<RtpVideoStreamReceiverFrameTransformerDelegate>
+  scoped_refptr<RtpVideoStreamReceiverFrameTransformerDelegate>
       frame_transformer_delegate_;
 
   SeqNumUnwrapper<uint16_t> rtp_seq_num_unwrapper_

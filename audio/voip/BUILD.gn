@@ -38,6 +38,7 @@ rtc_library("audio_channel") {
   deps = [
     ":audio_egress",
     ":audio_ingress",
+    "../../api:scoped_refptr",
     "../../api:transport_api",
     "../../api/audio_codecs:audio_codecs_api",
     "../../api/task_queue",

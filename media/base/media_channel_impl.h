@@ -162,7 +162,7 @@ class MediaChannelUtil {
                         rtc::Socket::Option opt,
                         int option) RTC_RUN_ON(network_thread_);
 
-    const rtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> network_safety_
+    const webrtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> network_safety_
         RTC_PT_GUARDED_BY(network_thread_);
     webrtc::TaskQueueBase* const network_thread_;
     const bool enable_dscp_;

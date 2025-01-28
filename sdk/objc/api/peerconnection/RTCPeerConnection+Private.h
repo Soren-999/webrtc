@@ -9,8 +9,8 @@
  */
 
 #import "RTCPeerConnection.h"
-
 #include "api/peer_connection_interface.h"
+#include "api/scoped_refptr.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -29,15 +29,13 @@ class PeerConnectionDelegateAdapter : public PeerConnectionObserver {
   void OnSignalingChange(
       PeerConnectionInterface::SignalingState new_state) override;
 
-  void OnAddStream(rtc::scoped_refptr<MediaStreamInterface> stream) override;
+  void OnAddStream(scoped_refptr<MediaStreamInterface> stream) override;
 
-  void OnRemoveStream(rtc::scoped_refptr<MediaStreamInterface> stream) override;
+  void OnRemoveStream(scoped_refptr<MediaStreamInterface> stream) override;
 
-  void OnTrack(
-      rtc::scoped_refptr<RtpTransceiverInterface> transceiver) override;
+  void OnTrack(scoped_refptr<RtpTransceiverInterface> transceiver) override;
 
-  void OnDataChannel(
-      rtc::scoped_refptr<DataChannelInterface> data_channel) override;
+  void OnDataChannel(scoped_refptr<DataChannelInterface> data_channel) override;
 
   void OnRenegotiationNeeded() override;
 
@@ -67,12 +65,11 @@ class PeerConnectionDelegateAdapter : public PeerConnectionObserver {
   void OnIceSelectedCandidatePairChanged(
       const cricket::CandidatePairChangeEvent &event) override;
 
-  void OnAddTrack(rtc::scoped_refptr<RtpReceiverInterface> receiver,
-                  const std::vector<rtc::scoped_refptr<MediaStreamInterface>>
-                      &streams) override;
+  void OnAddTrack(
+      scoped_refptr<RtpReceiverInterface> receiver,
+      const std::vector<scoped_refptr<MediaStreamInterface>> &streams) override;
 
-  void OnRemoveTrack(
-      rtc::scoped_refptr<RtpReceiverInterface> receiver) override;
+  void OnRemoveTrack(scoped_refptr<RtpReceiverInterface> receiver) override;
 
  private:
   __weak RTC_OBJC_TYPE(RTCPeerConnection) * peer_connection_;
@@ -91,7 +88,7 @@ class PeerConnectionDelegateAdapter : public PeerConnectionObserver {
 
 /** The native PeerConnectionInterface created during construction. */
 @property(nonatomic, readonly)
-    rtc::scoped_refptr<webrtc::PeerConnectionInterface>
+    webrtc::scoped_refptr<webrtc::PeerConnectionInterface>
         nativePeerConnection;
 
 /** Initialize an RTCPeerConnection with a configuration, constraints, and

@@ -8,16 +8,15 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCRtpReceiver+Private.h"
-
 #import "RTCMediaStreamTrack+Private.h"
 #import "RTCRtpParameters+Private.h"
 #import "RTCRtpReceiver+Native.h"
+#import "RTCRtpReceiver+Private.h"
 #import "RTCRtpSource+Private.h"
+#include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 #import "base/RTCLogging.h"
 #import "helpers/NSString+StdString.h"
-
-#include "api/media_stream_interface.h"
 
 namespace webrtc {
 
@@ -40,7 +39,7 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
 
 @implementation RTC_OBJC_TYPE (RTCRtpReceiver) {
   RTC_OBJC_TYPE(RTCPeerConnectionFactory) * _factory;
-  rtc::scoped_refptr<webrtc::RtpReceiverInterface> _nativeRtpReceiver;
+  webrtc::scoped_refptr<webrtc::RtpReceiverInterface> _nativeRtpReceiver;
   std::unique_ptr<webrtc::RtpReceiverDelegateAdapter> _observer;
 }
 
@@ -56,7 +55,7 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
 }
 
 - (nullable RTC_OBJC_TYPE(RTCMediaStreamTrack) *)track {
-  rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> nativeTrack(
+  webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> nativeTrack(
       _nativeRtpReceiver->track());
   if (nativeTrack) {
     return
@@ -112,20 +111,20 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
 #pragma mark - Native
 
 - (void)setFrameDecryptor:
-    (rtc::scoped_refptr<webrtc::FrameDecryptorInterface>)frameDecryptor {
+    (webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>)frameDecryptor {
   _nativeRtpReceiver->SetFrameDecryptor(frameDecryptor);
 }
 
 #pragma mark - Private
 
-- (rtc::scoped_refptr<webrtc::RtpReceiverInterface>)nativeRtpReceiver {
+- (webrtc::scoped_refptr<webrtc::RtpReceiverInterface>)nativeRtpReceiver {
   return _nativeRtpReceiver;
 }
 
 - (instancetype)
       initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
     nativeRtpReceiver:
-        (rtc::scoped_refptr<webrtc::RtpReceiverInterface>)nativeRtpReceiver {
+        (webrtc::scoped_refptr<webrtc::RtpReceiverInterface>)nativeRtpReceiver {
   self = [super init];
   if (self) {
     _factory = factory;

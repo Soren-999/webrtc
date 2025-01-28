@@ -20,6 +20,7 @@
 #include "absl/algorithm/container.h"
 #include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/stun.h"
 #include "api/turn_customizer.h"
@@ -172,7 +173,7 @@ class TurnEntry : public sigslot::has_slots<> {
   //   timeout expires. If during this timeout `TrackConnection` is called, the
   //   flag will be reset and pending tasks associated with it, cancelled.
   // * If `conn` was not the last connection, the return value will be nullptr.
-  rtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> UntrackConnection(
+  webrtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> UntrackConnection(
       Connection* conn);
 
   // Helper methods to send permission and channel bind requests.
@@ -1283,7 +1284,7 @@ void TurnPort::HandleConnectionDestroyed(Connection* conn) {
   const rtc::SocketAddress& remote_address = conn->remote_candidate().address();
   // We should always have an entry for this connection.
   TurnEntry* entry = FindEntry(remote_address);
-  rtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> flag =
+  webrtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> flag =
       entry->UntrackConnection(conn);
   if (flag) {
     // An assumption here is that the lifetime flag for the entry, is within
@@ -1807,8 +1808,8 @@ void TurnEntry::TrackConnection(Connection* conn) {
   connections_.push_back(conn);
 }
 
-rtc::scoped_refptr<webrtc::PendingTaskSafetyFlag> TurnEntry::UntrackConnection(
-    Connection* conn) {
+webrtc::scoped_refptr<webrtc::PendingTaskSafetyFlag>
+TurnEntry::UntrackConnection(Connection* conn) {
   connections_.erase(absl::c_find(connections_, conn));
   return connections_.empty() ? task_safety_.flag() : nullptr;
 }

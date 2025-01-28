@@ -106,7 +106,7 @@ class TransformableIncomingAudioFrame
 
 ChannelReceiveFrameTransformerDelegate::ChannelReceiveFrameTransformerDelegate(
     ReceiveFrameCallback receive_frame_callback,
-    rtc::scoped_refptr<FrameTransformerInterface> frame_transformer,
+    scoped_refptr<FrameTransformerInterface> frame_transformer,
     TaskQueueBase* channel_receive_thread)
     : receive_frame_callback_(receive_frame_callback),
       frame_transformer_(std::move(frame_transformer)),
@@ -115,7 +115,7 @@ ChannelReceiveFrameTransformerDelegate::ChannelReceiveFrameTransformerDelegate(
 void ChannelReceiveFrameTransformerDelegate::Init() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   frame_transformer_->RegisterTransformedFrameCallback(
-      rtc::scoped_refptr<TransformedFrameCallback>(this));
+      scoped_refptr<TransformedFrameCallback>(this));
 }
 
 void ChannelReceiveFrameTransformerDelegate::Reset() {
@@ -143,7 +143,7 @@ void ChannelReceiveFrameTransformerDelegate::Transform(
 
 void ChannelReceiveFrameTransformerDelegate::OnTransformedFrame(
     std::unique_ptr<TransformableFrameInterface> frame) {
-  rtc::scoped_refptr<ChannelReceiveFrameTransformerDelegate> delegate(this);
+  scoped_refptr<ChannelReceiveFrameTransformerDelegate> delegate(this);
   channel_receive_thread_->PostTask(
       [delegate = std::move(delegate), frame = std::move(frame)]() mutable {
         delegate->ReceiveFrame(std::move(frame));
@@ -151,7 +151,7 @@ void ChannelReceiveFrameTransformerDelegate::OnTransformedFrame(
 }
 
 void ChannelReceiveFrameTransformerDelegate::StartShortCircuiting() {
-  rtc::scoped_refptr<ChannelReceiveFrameTransformerDelegate> delegate(this);
+  scoped_refptr<ChannelReceiveFrameTransformerDelegate> delegate(this);
   channel_receive_thread_->PostTask([delegate = std::move(delegate)]() mutable {
     RTC_DCHECK_RUN_ON(&delegate->sequence_checker_);
     delegate->short_circuit_ = true;
@@ -192,7 +192,7 @@ void ChannelReceiveFrameTransformerDelegate::ReceiveFrame(
   receive_frame_callback_(frame->GetData(), header, receive_time);
 }
 
-rtc::scoped_refptr<FrameTransformerInterface>
+scoped_refptr<FrameTransformerInterface>
 ChannelReceiveFrameTransformerDelegate::FrameTransformer() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   return frame_transformer_;

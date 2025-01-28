@@ -12,11 +12,12 @@
 #define SDK_OBJC_NATIVE_API_OBJC_AUDIO_DEVICE_MODULE_H_
 
 #include "api/audio/audio_device.h"
+#include "api/scoped_refptr.h"
 #import "components/audio/RTCAudioDevice.h"
 
 namespace webrtc {
 
-rtc::scoped_refptr<AudioDeviceModule> CreateAudioDeviceModule(
+scoped_refptr<AudioDeviceModule> CreateAudioDeviceModule(
     id<RTC_OBJC_TYPE(RTCAudioDevice)> audio_device);
 
 }  // namespace webrtc

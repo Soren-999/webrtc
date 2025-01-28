@@ -14,6 +14,7 @@
 #include <memory>
 #include <vector>
 
+#include "api/scoped_refptr.h"
 #include "api/test/frame_generator_interface.h"
 #include "api/test/pclf/media_configuration.h"
 #include "api/test/pclf/peer_configurer.h"
@@ -37,8 +38,8 @@ class MediaHelper {
 
   void MaybeAddAudio(TestPeer* peer);
 
-  std::vector<rtc::scoped_refptr<TestVideoCapturerVideoTrackSource>>
-  MaybeAddVideo(TestPeer* peer);
+  std::vector<scoped_refptr<TestVideoCapturerVideoTrackSource>> MaybeAddVideo(
+      TestPeer* peer);
 
  private:
   std::unique_ptr<test::TestVideoCapturer> CreateVideoCapturer(

@@ -24,7 +24,7 @@ NS_ASSUME_NONNULL_BEGIN
      * RTCPeerConnectionFactory object. This is needed to pass to the underlying
      * C++ APIs.
      */
-    @property(nonatomic, readonly) rtc::scoped_refptr<
+    @property(nonatomic, readonly) webrtc::scoped_refptr<
         webrtc::PeerConnectionFactoryInterface> nativeFactory;
 
 @property(nonatomic, readonly) rtc::Thread* signalingThread;

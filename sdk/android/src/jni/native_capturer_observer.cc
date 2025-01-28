@@ -10,6 +10,7 @@
 
 #include "sdk/android/src/jni/native_capturer_observer.h"
 
+#include "api/scoped_refptr.h"
 #include "rtc_base/logging.h"
 #include "sdk/android/generated_video_jni/NativeCapturerObserver_jni.h"
 #include "sdk/android/native_api/jni/java_types.h"
@@ -20,7 +21,7 @@ namespace jni {
 
 ScopedJavaLocalRef<jobject> CreateJavaNativeCapturerObserver(
     JNIEnv* env,
-    rtc::scoped_refptr<AndroidVideoTrackSource> native_source) {
+    scoped_refptr<AndroidVideoTrackSource> native_source) {
   return Java_NativeCapturerObserver_Constructor(
       env, NativeToJavaPointer(native_source.release()));
 }

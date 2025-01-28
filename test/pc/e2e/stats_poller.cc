@@ -12,6 +12,7 @@
 
 #include <utility>
 
+#include "api/scoped_refptr.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/synchronization/mutex.h"
 
@@ -23,7 +24,7 @@ void InternalStatsObserver::PollStats() {
 }
 
 void InternalStatsObserver::OnStatsDelivered(
-    const rtc::scoped_refptr<const RTCStatsReport>& report) {
+    const scoped_refptr<const RTCStatsReport>& report) {
   for (auto* observer : observers_) {
     observer->OnStatsReports(pc_label_, report);
   }

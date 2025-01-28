@@ -147,14 +147,14 @@ class FakeAudioReceiveStream final
   void Stop() override { started_ = false; }
   bool IsRunning() const override { return started_; }
   void SetDepacketizerToDecoderFrameTransformer(
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
-      override;
+      webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+          frame_transformer) override;
   void SetDecoderMap(
       std::map<int, webrtc::SdpAudioFormat> decoder_map) override;
   void SetNackHistory(int history_ms) override;
   void SetRtcpMode(webrtc::RtcpMode mode) override;
   void SetNonSenderRttMeasurement(bool enabled) override;
-  void SetFrameDecryptor(rtc::scoped_refptr<webrtc::FrameDecryptorInterface>
+  void SetFrameDecryptor(webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>
                              frame_decryptor) override;
 
   webrtc::AudioReceiveStreamInterface::Stats GetStats(
@@ -234,8 +234,8 @@ class FakeVideoSendStream final
   void Stop() override;
   bool started() override { return IsSending(); }
   void AddAdaptationResource(
-      rtc::scoped_refptr<webrtc::Resource> resource) override;
-  std::vector<rtc::scoped_refptr<webrtc::Resource>> GetAdaptationResources()
+      webrtc::scoped_refptr<webrtc::Resource> resource) override;
+  std::vector<webrtc::scoped_refptr<webrtc::Resource>> GetAdaptationResources()
       override;
   void SetSource(
       rtc::VideoSourceInterface<webrtc::VideoFrame>* source,
@@ -298,11 +298,11 @@ class FakeVideoReceiveStream final
 
   void UpdateRtxSsrc(uint32_t ssrc) { config_.rtp.rtx_ssrc = ssrc; }
 
-  void SetFrameDecryptor(rtc::scoped_refptr<webrtc::FrameDecryptorInterface>
+  void SetFrameDecryptor(webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>
                          /* frame_decryptor */) override {}
 
   void SetDepacketizerToDecoderFrameTransformer(
-      rtc::scoped_refptr<
+      webrtc::scoped_refptr<
           webrtc::FrameTransformerInterface> /* frame_transformer */) override {
   }
 
@@ -477,7 +477,7 @@ class FakeCall final : public webrtc::Call, public webrtc::PacketReceiver {
       webrtc::FlexfecReceiveStream* receive_stream) override;
 
   void AddAdaptationResource(
-      rtc::scoped_refptr<webrtc::Resource> resource) override;
+      webrtc::scoped_refptr<webrtc::Resource> resource) override;
 
   webrtc::PacketReceiver* Receiver() override;
 

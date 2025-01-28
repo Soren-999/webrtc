@@ -21,6 +21,7 @@
 #include "api/environment/environment.h"
 #include "api/rtc_event_log/rtc_event_log.h"
 #include "api/rtp_parameters.h"
+#include "api/scoped_refptr.h"
 #include "api/test/time_controller.h"
 #include "api/units/data_rate.h"
 #include "call/call.h"
@@ -96,9 +97,9 @@ class LoggingNetworkControllerFactory
 };
 
 struct CallClientFakeAudio {
-  rtc::scoped_refptr<AudioProcessing> apm;
-  rtc::scoped_refptr<AudioDeviceModule> fake_audio_device;
-  rtc::scoped_refptr<AudioState> audio_state;
+  scoped_refptr<AudioProcessing> apm;
+  scoped_refptr<AudioDeviceModule> fake_audio_device;
+  scoped_refptr<AudioState> audio_state;
 };
 // CallClient represents a participant in a call scenario. It is created by the
 // Scenario class and is used as sender and receiver when setting up a media

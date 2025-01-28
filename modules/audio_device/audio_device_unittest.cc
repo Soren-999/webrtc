@@ -579,11 +579,11 @@ class MAYBE_AudioDeviceTest
   // AudioDeviceModuleForTest extends the default ADM interface with some extra
   // test methods. Intended for usage in tests only and requires a unique
   // factory method. See CreateAudioDevice() for details.
-  const rtc::scoped_refptr<AudioDeviceModuleForTest>& audio_device() const {
+  const scoped_refptr<AudioDeviceModuleForTest>& audio_device() const {
     return audio_device_;
   }
 
-  rtc::scoped_refptr<AudioDeviceModuleForTest> CreateAudioDevice() {
+  scoped_refptr<AudioDeviceModuleForTest> CreateAudioDevice() {
     // Use the default factory for kPlatformDefaultAudio and a special factory
     // CreateWindowsCoreAudioAudioDeviceModuleForTest() for kWindowsCoreAudio2.
     // The value of `audio_layer_` is set at construction by GetParam() and two
@@ -662,7 +662,7 @@ class MAYBE_AudioDeviceTest
   std::unique_ptr<TaskQueueFactory> task_queue_factory_;
   bool requirements_satisfied_ = true;
   rtc::Event event_;
-  rtc::scoped_refptr<AudioDeviceModuleForTest> audio_device_;
+  scoped_refptr<AudioDeviceModuleForTest> audio_device_;
   bool stereo_playout_ = false;
 };
 
@@ -671,7 +671,7 @@ class MAYBE_AudioDeviceTest
 TEST(MAYBE_AudioDeviceTestWin, ConstructDestructWithFactory) {
   std::unique_ptr<TaskQueueFactory> task_queue_factory =
       CreateDefaultTaskQueueFactory();
-  rtc::scoped_refptr<AudioDeviceModule> audio_device;
+  scoped_refptr<AudioDeviceModule> audio_device;
   // The default factory should work for all platforms when a default ADM is
   // requested.
   audio_device = AudioDeviceModule::Create(

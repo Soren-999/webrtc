@@ -9,7 +9,7 @@
  */
 
 #import "RTCMediaSource+Private.h"
-
+#include "api/scoped_refptr.h"
 #include "rtc_base/checks.h"
 
 @implementation RTC_OBJC_TYPE (RTCMediaSource) {
@@ -22,7 +22,7 @@
 - (instancetype)
       initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
     nativeMediaSource:
-        (rtc::scoped_refptr<webrtc::MediaSourceInterface>)nativeMediaSource
+        (webrtc::scoped_refptr<webrtc::MediaSourceInterface>)nativeMediaSource
                  type:(RTCMediaSourceType)type {
   RTC_DCHECK(factory);
   RTC_DCHECK(nativeMediaSource);

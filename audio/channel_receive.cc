@@ -119,22 +119,21 @@ class ChannelReceive : public ChannelReceiveInterface,
                        public RtcpPacketTypeCounterObserver {
  public:
   // Used for receive streams.
-  ChannelReceive(
-      const Environment& env,
-      NetEqFactory* neteq_factory,
-      AudioDeviceModule* audio_device_module,
-      Transport* rtcp_send_transport,
-      uint32_t local_ssrc,
-      uint32_t remote_ssrc,
-      size_t jitter_buffer_max_packets,
-      bool jitter_buffer_fast_playout,
-      int jitter_buffer_min_delay_ms,
-      bool enable_non_sender_rtt,
-      rtc::scoped_refptr<AudioDecoderFactory> decoder_factory,
-      std::optional<AudioCodecPairId> codec_pair_id,
-      rtc::scoped_refptr<FrameDecryptorInterface> frame_decryptor,
-      const webrtc::CryptoOptions& crypto_options,
-      rtc::scoped_refptr<FrameTransformerInterface> frame_transformer);
+  ChannelReceive(const Environment& env,
+                 NetEqFactory* neteq_factory,
+                 AudioDeviceModule* audio_device_module,
+                 Transport* rtcp_send_transport,
+                 uint32_t local_ssrc,
+                 uint32_t remote_ssrc,
+                 size_t jitter_buffer_max_packets,
+                 bool jitter_buffer_fast_playout,
+                 int jitter_buffer_min_delay_ms,
+                 bool enable_non_sender_rtt,
+                 scoped_refptr<AudioDecoderFactory> decoder_factory,
+                 std::optional<AudioCodecPairId> codec_pair_id,
+                 scoped_refptr<FrameDecryptorInterface> frame_decryptor,
+                 const webrtc::CryptoOptions& crypto_options,
+                 scoped_refptr<FrameTransformerInterface> frame_transformer);
   ~ChannelReceive() override;
 
   void SetSink(AudioSinkInterface* sink) override;
@@ -205,11 +204,11 @@ class ChannelReceive : public ChannelReceiveInterface,
   // Sets a frame transformer between the depacketizer and the decoder, to
   // transform the received frames before decoding them.
   void SetDepacketizerToDecoderFrameTransformer(
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
+      scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
       override;
 
-  void SetFrameDecryptor(rtc::scoped_refptr<webrtc::FrameDecryptorInterface>
-                             frame_decryptor) override;
+  void SetFrameDecryptor(
+      scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) override;
 
   void OnLocalSsrcChange(uint32_t local_ssrc) override;
   uint32_t GetLocalSsrc() const override;
@@ -235,7 +234,7 @@ class ChannelReceive : public ChannelReceiveInterface,
       RTC_RUN_ON(worker_thread_checker_);
 
   void InitFrameTransformerDelegate(
-      rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
+      scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer)
       RTC_RUN_ON(worker_thread_checker_);
 
   // Thread checkers document and lock usage of some methods to specific threads
@@ -310,7 +309,7 @@ class ChannelReceive : public ChannelReceiveInterface,
   SequenceChecker construction_thread_;
 
   // E2EE Audio Frame Decryption
-  rtc::scoped_refptr<FrameDecryptorInterface> frame_decryptor_
+  scoped_refptr<FrameDecryptorInterface> frame_decryptor_
       RTC_GUARDED_BY(worker_thread_checker_);
   webrtc::CryptoOptions crypto_options_;
 
@@ -320,7 +319,7 @@ class ChannelReceive : public ChannelReceiveInterface,
   webrtc::CaptureClockOffsetUpdater capture_clock_offset_updater_
       RTC_GUARDED_BY(ts_stats_lock_);
 
-  rtc::scoped_refptr<ChannelReceiveFrameTransformerDelegate>
+  scoped_refptr<ChannelReceiveFrameTransformerDelegate>
       frame_transformer_delegate_;
 
   // Counter that's used to control the frequency of reporting histograms
@@ -384,7 +383,7 @@ void ChannelReceive::OnReceivedPayloadData(
 }
 
 void ChannelReceive::InitFrameTransformerDelegate(
-    rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+    scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
   RTC_DCHECK(frame_transformer);
   RTC_DCHECK(!frame_transformer_delegate_);
   RTC_DCHECK(worker_thread_->IsCurrent());
@@ -565,11 +564,11 @@ ChannelReceive::ChannelReceive(
     bool jitter_buffer_fast_playout,
     int jitter_buffer_min_delay_ms,
     bool enable_non_sender_rtt,
-    rtc::scoped_refptr<AudioDecoderFactory> decoder_factory,
+    scoped_refptr<AudioDecoderFactory> decoder_factory,
     std::optional<AudioCodecPairId> codec_pair_id,
-    rtc::scoped_refptr<FrameDecryptorInterface> frame_decryptor,
+    scoped_refptr<FrameDecryptorInterface> frame_decryptor,
     const webrtc::CryptoOptions& crypto_options,
-    rtc::scoped_refptr<FrameTransformerInterface> frame_transformer)
+    scoped_refptr<FrameTransformerInterface> frame_transformer)
     : env_(env),
       worker_thread_(TaskQueueBase::Current()),
       rtp_receive_statistics_(ReceiveStatistics::Create(&env_.clock())),
@@ -937,7 +936,7 @@ void ChannelReceive::RtcpPacketTypesCounterUpdated(
 }
 
 void ChannelReceive::SetDepacketizerToDecoderFrameTransformer(
-    rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+    scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   if (!frame_transformer) {
     RTC_DCHECK_NOTREACHED() << "Not setting the transformer?";
@@ -957,7 +956,7 @@ void ChannelReceive::SetDepacketizerToDecoderFrameTransformer(
 }
 
 void ChannelReceive::SetFrameDecryptor(
-    rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
+    scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   frame_decryptor_ = std::move(frame_decryptor);
 }
@@ -1195,11 +1194,11 @@ std::unique_ptr<ChannelReceiveInterface> CreateChannelReceive(
     bool jitter_buffer_fast_playout,
     int jitter_buffer_min_delay_ms,
     bool enable_non_sender_rtt,
-    rtc::scoped_refptr<AudioDecoderFactory> decoder_factory,
+    scoped_refptr<AudioDecoderFactory> decoder_factory,
     std::optional<AudioCodecPairId> codec_pair_id,
-    rtc::scoped_refptr<FrameDecryptorInterface> frame_decryptor,
+    scoped_refptr<FrameDecryptorInterface> frame_decryptor,
     const webrtc::CryptoOptions& crypto_options,
-    rtc::scoped_refptr<FrameTransformerInterface> frame_transformer) {
+    scoped_refptr<FrameTransformerInterface> frame_transformer) {
   return std::make_unique<ChannelReceive>(
       env, neteq_factory, audio_device_module, rtcp_send_transport, local_ssrc,
       remote_ssrc, jitter_buffer_max_packets, jitter_buffer_fast_playout,

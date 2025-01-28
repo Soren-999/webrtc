@@ -12,6 +12,7 @@
 #define SDK_ANDROID_SRC_JNI_PC_DATA_CHANNEL_H_
 
 #include "api/data_channel_interface.h"
+#include "api/scoped_refptr.h"
 #include "sdk/android/src/jni/jni_helpers.h"
 
 namespace webrtc {
@@ -22,7 +23,7 @@ DataChannelInit JavaToNativeDataChannelInit(JNIEnv* env,
 
 ScopedJavaLocalRef<jobject> WrapNativeDataChannel(
     JNIEnv* env,
-    rtc::scoped_refptr<DataChannelInterface> channel);
+    scoped_refptr<DataChannelInterface> channel);
 
 }  // namespace jni
 }  // namespace webrtc

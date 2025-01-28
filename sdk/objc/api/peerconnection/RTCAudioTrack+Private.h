@@ -9,8 +9,8 @@
  */
 
 #import "RTCAudioTrack.h"
-
 #include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -20,7 +20,7 @@ NS_ASSUME_NONNULL_BEGIN
 
     /** AudioTrackInterface created or passed in at construction. */
     @property(nonatomic, readonly)
-        rtc::scoped_refptr<webrtc::AudioTrackInterface> nativeAudioTrack;
+        webrtc::scoped_refptr<webrtc::AudioTrackInterface> nativeAudioTrack;
 
 /** Initialize an RTCAudioTrack with an id. */
 - (instancetype)initWithFactory:

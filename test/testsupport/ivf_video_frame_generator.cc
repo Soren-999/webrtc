@@ -13,6 +13,7 @@
 #include <limits>
 
 #include "api/environment/environment.h"
+#include "api/scoped_refptr.h"
 #include "api/video/encoded_image.h"
 #include "api/video/i420_buffer.h"
 #include "api/video_codecs/video_codec.h"
@@ -108,13 +109,12 @@ FrameGeneratorInterface::VideoFrameData IvfVideoFrameGenerator::NextFrame() {
                      << kMaxNextFrameWaitTimeout << ". Can't continue";
 
   MutexLock frame_lock(&frame_decode_lock_);
-  rtc::scoped_refptr<VideoFrameBuffer> buffer =
-      next_frame_->video_frame_buffer();
+  scoped_refptr<VideoFrameBuffer> buffer = next_frame_->video_frame_buffer();
   if (width_ != static_cast<size_t>(buffer->width()) ||
       height_ != static_cast<size_t>(buffer->height())) {
     // Video adapter has requested a down-scale. Allocate a new buffer and
     // return scaled version.
-    rtc::scoped_refptr<I420Buffer> scaled_buffer =
+    scoped_refptr<I420Buffer> scaled_buffer =
         I420Buffer::Create(width_, height_);
     scaled_buffer->ScaleFrom(*buffer->ToI420());
     buffer = scaled_buffer;

@@ -115,7 +115,7 @@ struct ConfigHelper {
       : ConfigHelper(rtc::make_ref_counted<MockAudioMixer>(),
                      use_null_audio_processing) {}
 
-  ConfigHelper(rtc::scoped_refptr<MockAudioMixer> audio_mixer,
+  ConfigHelper(scoped_refptr<MockAudioMixer> audio_mixer,
                bool use_null_audio_processing)
       : audio_mixer_(audio_mixer) {
     using ::testing::Invoke;
@@ -162,7 +162,7 @@ struct ConfigHelper {
   }
 
   AudioReceiveStreamInterface::Config& config() { return stream_config_; }
-  rtc::scoped_refptr<MockAudioMixer> audio_mixer() { return audio_mixer_; }
+  scoped_refptr<MockAudioMixer> audio_mixer() { return audio_mixer_; }
   MockChannelReceive* channel_receive() { return channel_receive_; }
 
   void SetupMockForGetStats() {
@@ -192,8 +192,8 @@ struct ConfigHelper {
 
  private:
   PacketRouter packet_router_;
-  rtc::scoped_refptr<AudioState> audio_state_;
-  rtc::scoped_refptr<MockAudioMixer> audio_mixer_;
+  scoped_refptr<AudioState> audio_state_;
+  scoped_refptr<MockAudioMixer> audio_mixer_;
   AudioReceiveStreamInterface::Config stream_config_;
   ::testing::StrictMock<MockChannelReceive>* channel_receive_ = nullptr;
   RtpStreamReceiverController rtp_stream_receiver_controller_;
@@ -417,7 +417,7 @@ TEST(AudioReceiveStreamTest, ReconfigureWithFrameDecryptor) {
     auto recv_stream = helper.CreateAudioReceiveStream();
 
     auto new_config_0 = helper.config();
-    rtc::scoped_refptr<FrameDecryptorInterface> mock_frame_decryptor_0(
+    scoped_refptr<FrameDecryptorInterface> mock_frame_decryptor_0(
         rtc::make_ref_counted<MockFrameDecryptor>());
     new_config_0.frame_decryptor = mock_frame_decryptor_0;
 
@@ -429,7 +429,7 @@ TEST(AudioReceiveStreamTest, ReconfigureWithFrameDecryptor) {
     recv_stream->ReconfigureForTesting(new_config_0);
 
     auto new_config_1 = helper.config();
-    rtc::scoped_refptr<FrameDecryptorInterface> mock_frame_decryptor_1(
+    scoped_refptr<FrameDecryptorInterface> mock_frame_decryptor_1(
         rtc::make_ref_counted<MockFrameDecryptor>());
     new_config_1.frame_decryptor = mock_frame_decryptor_1;
     new_config_1.crypto_options.sframe.require_frame_encryption = true;

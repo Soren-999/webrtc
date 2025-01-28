@@ -71,7 +71,7 @@ webrtc::VideoFrame FakeFrameSource::GetFrame(int width,
   RTC_CHECK_GT(height, 0);
   RTC_CHECK_GT(interval_us, 0);
 
-  rtc::scoped_refptr<webrtc::I420Buffer> buffer(
+  webrtc::scoped_refptr<webrtc::I420Buffer> buffer(
       webrtc::I420Buffer::Create(width, height));
 
   buffer->InitializeData();

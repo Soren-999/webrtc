@@ -14,6 +14,7 @@
 #include <jni.h>
 
 #include "api/peer_connection_interface.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/thread.h"
 
 namespace webrtc {
@@ -22,7 +23,7 @@ namespace jni {
 // Creates java PeerConnectionFactory with specified `pcf`.
 jobject NativeToJavaPeerConnectionFactory(
     JNIEnv* jni,
-    rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface> pcf,
+    scoped_refptr<webrtc::PeerConnectionFactoryInterface> pcf,
     std::unique_ptr<rtc::SocketFactory> socket_factory,
     std::unique_ptr<rtc::Thread> network_thread,
     std::unique_ptr<rtc::Thread> worker_thread,

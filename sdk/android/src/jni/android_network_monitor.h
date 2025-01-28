@@ -20,6 +20,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "rtc_base/network_monitor.h"
 #include "rtc_base/network_monitor_factory.h"
@@ -161,7 +162,7 @@ class AndroidNetworkMonitor : public rtc::NetworkMonitorInterface {
   // of IsAdapterAvailable().
   bool disable_is_adapter_available_ RTC_GUARDED_BY(network_thread_) = false;
 
-  rtc::scoped_refptr<PendingTaskSafetyFlag> safety_flag_
+  scoped_refptr<PendingTaskSafetyFlag> safety_flag_
       RTC_PT_GUARDED_BY(network_thread_) = nullptr;
 
   const FieldTrialsView& field_trials_;

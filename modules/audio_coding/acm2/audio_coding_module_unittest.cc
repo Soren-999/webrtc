@@ -28,6 +28,7 @@
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/neteq/default_neteq_factory.h"
+#include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/acm2/acm_receive_test.h"
 #include "modules/audio_coding/acm2/acm_send_test.h"
@@ -531,7 +532,7 @@ class AcmAbsoluteCaptureTimestamp : public ::testing::Test {
   static constexpr int kNumChannels = 2;
 
   void SetUp() {
-    rtc::scoped_refptr<AudioEncoderFactory> codec_factory =
+    scoped_refptr<AudioEncoderFactory> codec_factory =
         CreateBuiltinAudioEncoderFactory();
     acm_ = AudioCodingModule::Create();
     std::unique_ptr<AudioEncoder> encoder = codec_factory->Create(
@@ -689,7 +690,7 @@ class AcmSenderBitExactnessOldApi : public ::testing::Test,
            absl::string_view payload_checksum_ref,
            int expected_packets,
            test::AcmReceiveTestOldApi::NumOutputChannels expected_channels,
-           rtc::scoped_refptr<AudioDecoderFactory> decoder_factory = nullptr) {
+           scoped_refptr<AudioDecoderFactory> decoder_factory = nullptr) {
     if (!decoder_factory) {
       decoder_factory = CreateBuiltinAudioDecoderFactory();
     }
@@ -991,7 +992,7 @@ TEST_F(AcmSenderBitExactnessNewApi, DISABLED_OpusManyChannels) {
   const auto opus_decoder =
       AudioDecoderMultiChannelOpus::MakeAudioDecoder(*decoder_config);
 
-  rtc::scoped_refptr<AudioDecoderFactory> decoder_factory =
+  scoped_refptr<AudioDecoderFactory> decoder_factory =
       rtc::make_ref_counted<test::AudioDecoderProxyFactory>(opus_decoder.get());
 
   // Set up an EXTERNAL DECODER to parse 4 channels.

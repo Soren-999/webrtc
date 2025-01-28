@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/audio/audio_device.h"
+#include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/time_delta.h"
@@ -205,8 +206,7 @@ void AudioState::UpdateNullAudioPollerState() {
 }
 }  // namespace internal
 
-rtc::scoped_refptr<AudioState> AudioState::Create(
-    const AudioState::Config& config) {
+scoped_refptr<AudioState> AudioState::Create(const AudioState::Config& config) {
   return rtc::make_ref_counted<internal::AudioState>(config);
 }
 }  // namespace webrtc

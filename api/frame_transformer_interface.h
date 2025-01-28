@@ -142,9 +142,9 @@ class FrameTransformerInterface : public RefCountInterface {
       std::unique_ptr<TransformableFrameInterface> transformable_frame) = 0;
 
   virtual void RegisterTransformedFrameCallback(
-      rtc::scoped_refptr<TransformedFrameCallback>) {}
+      scoped_refptr<TransformedFrameCallback>) {}
   virtual void RegisterTransformedFrameSinkCallback(
-      rtc::scoped_refptr<TransformedFrameCallback>,
+      scoped_refptr<TransformedFrameCallback>,
       uint32_t /* ssrc */) {}
   virtual void UnregisterTransformedFrameCallback() {}
   virtual void UnregisterTransformedFrameSinkCallback(uint32_t /* ssrc */) {}
@@ -159,7 +159,7 @@ class FrameTransformerHost {
  public:
   virtual ~FrameTransformerHost() {}
   virtual void SetFrameTransformer(
-      rtc::scoped_refptr<FrameTransformerInterface> frame_transformer) = 0;
+      scoped_refptr<FrameTransformerInterface> frame_transformer) = 0;
   // TODO: bugs.webrtc.org/15929 - To be added:
   // virtual AddIncomingMediaType(RtpCodec codec) = 0;
   // virtual AddOutgoingMediaType(RtpCodec codec) = 0;

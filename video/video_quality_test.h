@@ -18,6 +18,7 @@
 #include "api/environment/environment.h"
 #include "api/fec_controller.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/test/frame_generator_interface.h"
@@ -92,7 +93,7 @@ class VideoQualityTest : public test::CallTest,
   void StopThumbnails();
   void DestroyThumbnailStreams();
   // Helper method for creating a real ADM (using hardware) for all platforms.
-  rtc::scoped_refptr<AudioDeviceModule> CreateAudioDevice();
+  scoped_refptr<AudioDeviceModule> CreateAudioDevice();
   void InitializeAudioDevice(CallConfig* send_call_config,
                              CallConfig* recv_call_config,
                              bool use_real_adm);

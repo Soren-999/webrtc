@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/platform_thread.h"
 
@@ -106,7 +107,7 @@ class AsyncDnsResolver::State : public rtc::RefCountedBase {
     kFinished,  // Request has finished processing
     kDead       // The owning AsyncDnsResolver has been deleted
   };
-  static rtc::scoped_refptr<AsyncDnsResolver::State> Create() {
+  static scoped_refptr<AsyncDnsResolver::State> Create() {
     return rtc::make_ref_counted<AsyncDnsResolver::State>();
   }
 

@@ -205,7 +205,7 @@ inline Val<CheckArgType::kVoidP, const void*> MakeVal(const void* x) {
 
 template <typename T>
 inline Val<CheckArgType::kVoidP, const void*> MakeVal(
-    const rtc::scoped_refptr<T>& p) {
+    const webrtc::scoped_refptr<T>& p) {
   return {p.get()};
 }
 

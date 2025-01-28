@@ -126,7 +126,7 @@ class IceTransportFactory {
   // requires the returned transport to be constructed and destroyed on the
   // network thread and an ICE transport factory that intends to work with a
   // peer connection should offer transports compatible with these assumptions.
-  virtual rtc::scoped_refptr<IceTransportInterface> CreateIceTransport(
+  virtual scoped_refptr<IceTransportInterface> CreateIceTransport(
       const std::string& transport_name,
       int component,
       IceTransportInit init) = 0;

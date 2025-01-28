@@ -20,6 +20,7 @@
 
 #include "api/array_view.h"
 #include "api/candidate.h"
+#include "api/scoped_refptr.h"
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/p2p_transport_channel.h"
 #include "rtc_base/checks.h"
@@ -68,9 +69,9 @@ JsepTransportDescription& JsepTransportDescription::operator=(
 
 JsepTransport::JsepTransport(
     const std::string& mid,
-    const rtc::scoped_refptr<rtc::RTCCertificate>& local_certificate,
-    rtc::scoped_refptr<webrtc::IceTransportInterface> ice_transport,
-    rtc::scoped_refptr<webrtc::IceTransportInterface> rtcp_ice_transport,
+    const webrtc::scoped_refptr<rtc::RTCCertificate>& local_certificate,
+    webrtc::scoped_refptr<webrtc::IceTransportInterface> ice_transport,
+    webrtc::scoped_refptr<webrtc::IceTransportInterface> rtcp_ice_transport,
     std::unique_ptr<webrtc::RtpTransport> unencrypted_rtp_transport,
     std::unique_ptr<webrtc::SrtpTransport> sdes_transport,
     std::unique_ptr<webrtc::DtlsSrtpTransport> dtls_srtp_transport,

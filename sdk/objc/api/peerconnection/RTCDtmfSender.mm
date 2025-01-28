@@ -17,7 +17,7 @@
 #include "rtc_base/time_utils.h"
 
 @implementation RTC_OBJC_TYPE (RTCDtmfSender) {
-  rtc::scoped_refptr<webrtc::DtmfSenderInterface> _nativeDtmfSender;
+  webrtc::scoped_refptr<webrtc::DtmfSenderInterface> _nativeDtmfSender;
 }
 
 - (BOOL)canInsertDtmf {
@@ -62,12 +62,12 @@
 
 #pragma mark - Private
 
-- (rtc::scoped_refptr<webrtc::DtmfSenderInterface>)nativeDtmfSender {
+- (webrtc::scoped_refptr<webrtc::DtmfSenderInterface>)nativeDtmfSender {
   return _nativeDtmfSender;
 }
 
 - (instancetype)initWithNativeDtmfSender:
-    (rtc::scoped_refptr<webrtc::DtmfSenderInterface>)nativeDtmfSender {
+    (webrtc::scoped_refptr<webrtc::DtmfSenderInterface>)nativeDtmfSender {
   NSParameterAssert(nativeDtmfSender);
   self = [super init];
   if (self) {

@@ -62,7 +62,7 @@ bool AddIceCandidates(PeerConnectionWrapper* peer,
   return success;
 }
 
-rtc::scoped_refptr<PeerConnectionFactoryInterface> CreatePeerConnectionFactory(
+scoped_refptr<PeerConnectionFactoryInterface> CreatePeerConnectionFactory(
     rtc::Thread* signaling_thread,
     rtc::Thread* network_thread) {
   PeerConnectionFactoryDependencies pcf_deps;
@@ -81,8 +81,8 @@ rtc::scoped_refptr<PeerConnectionFactoryInterface> CreatePeerConnectionFactory(
   return CreateModularPeerConnectionFactory(std::move(pcf_deps));
 }
 
-rtc::scoped_refptr<PeerConnectionInterface> CreatePeerConnection(
-    const rtc::scoped_refptr<PeerConnectionFactoryInterface>& pcf,
+scoped_refptr<PeerConnectionInterface> CreatePeerConnection(
+    const scoped_refptr<PeerConnectionFactoryInterface>& pcf,
     PeerConnectionObserver* observer,
     rtc::PacketSocketFactory* packet_socket_factory,
     rtc::NetworkManager* network_manager,
@@ -141,13 +141,13 @@ TEST(NetworkEmulationManagerPCTest, Run) {
       emulation.CreateEmulatedNetworkManagerInterface({bob_endpoint});
 
   // Setup peer connections.
-  rtc::scoped_refptr<PeerConnectionFactoryInterface> alice_pcf;
-  rtc::scoped_refptr<PeerConnectionInterface> alice_pc;
+  scoped_refptr<PeerConnectionFactoryInterface> alice_pcf;
+  scoped_refptr<PeerConnectionInterface> alice_pc;
   std::unique_ptr<MockPeerConnectionObserver> alice_observer =
       std::make_unique<MockPeerConnectionObserver>();
 
-  rtc::scoped_refptr<PeerConnectionFactoryInterface> bob_pcf;
-  rtc::scoped_refptr<PeerConnectionInterface> bob_pc;
+  scoped_refptr<PeerConnectionFactoryInterface> bob_pcf;
+  scoped_refptr<PeerConnectionInterface> bob_pc;
   std::unique_ptr<MockPeerConnectionObserver> bob_observer =
       std::make_unique<MockPeerConnectionObserver>();
 
@@ -173,9 +173,9 @@ TEST(NetworkEmulationManagerPCTest, Run) {
                                               std::move(bob_observer));
 
   SendTask(signaling_thread.get(), [&]() {
-    rtc::scoped_refptr<webrtc::AudioSourceInterface> source =
+    scoped_refptr<webrtc::AudioSourceInterface> source =
         alice_pcf->CreateAudioSource(cricket::AudioOptions());
-    rtc::scoped_refptr<AudioTrackInterface> track =
+    scoped_refptr<AudioTrackInterface> track =
         alice_pcf->CreateAudioTrack("audio", source.get());
     alice->AddTransceiver(track);
 
@@ -256,13 +256,13 @@ TEST(NetworkEmulationManagerPCTest, RunTURN) {
       emulation.CreateEmulatedNetworkManagerInterface({bob_endpoint});
 
   // Setup peer connections.
-  rtc::scoped_refptr<PeerConnectionFactoryInterface> alice_pcf;
-  rtc::scoped_refptr<PeerConnectionInterface> alice_pc;
+  scoped_refptr<PeerConnectionFactoryInterface> alice_pcf;
+  scoped_refptr<PeerConnectionInterface> alice_pc;
   std::unique_ptr<MockPeerConnectionObserver> alice_observer =
       std::make_unique<MockPeerConnectionObserver>();
 
-  rtc::scoped_refptr<PeerConnectionFactoryInterface> bob_pcf;
-  rtc::scoped_refptr<PeerConnectionInterface> bob_pc;
+  scoped_refptr<PeerConnectionFactoryInterface> bob_pcf;
+  scoped_refptr<PeerConnectionInterface> bob_pc;
   std::unique_ptr<MockPeerConnectionObserver> bob_observer =
       std::make_unique<MockPeerConnectionObserver>();
 
@@ -288,9 +288,9 @@ TEST(NetworkEmulationManagerPCTest, RunTURN) {
                                               std::move(bob_observer));
 
   SendTask(signaling_thread.get(), [&]() {
-    rtc::scoped_refptr<webrtc::AudioSourceInterface> source =
+    scoped_refptr<webrtc::AudioSourceInterface> source =
         alice_pcf->CreateAudioSource(cricket::AudioOptions());
-    rtc::scoped_refptr<AudioTrackInterface> track =
+    scoped_refptr<AudioTrackInterface> track =
         alice_pcf->CreateAudioTrack("audio", source.get());
     alice->AddTransceiver(track);
 

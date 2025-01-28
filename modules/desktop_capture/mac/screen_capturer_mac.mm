@@ -8,10 +8,11 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include <utility>
-
 #include "modules/desktop_capture/mac/screen_capturer_mac.h"
 
+#include <utility>
+
+#include "api/scoped_refptr.h"
 #include "modules/desktop_capture/mac/desktop_frame_provider.h"
 #include "modules/desktop_capture/mac/window_list_utils.h"
 #include "rtc_base/checks.h"
@@ -149,7 +150,7 @@ rtc::ScopedCFTypeRef<CGImageRef> CreateExcludedWindowRegionImage(
 }  // namespace
 
 ScreenCapturerMac::ScreenCapturerMac(
-    rtc::scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
+    scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
     bool detect_updated_region,
     bool allow_iosurface)
     : detect_updated_region_(detect_updated_region),

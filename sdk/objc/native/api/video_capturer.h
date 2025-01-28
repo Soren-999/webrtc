@@ -21,7 +21,7 @@
 
 namespace webrtc {
 
-rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> ObjCToNativeVideoCapturer(
+scoped_refptr<webrtc::VideoTrackSourceInterface> ObjCToNativeVideoCapturer(
     RTC_OBJC_TYPE(RTCVideoCapturer) * objc_video_capturer,
     rtc::Thread* signaling_thread,
     rtc::Thread* worker_thread);

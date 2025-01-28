@@ -27,6 +27,7 @@
 #include "api/audio/audio_processing_statistics.h"
 #include "api/environment/environment.h"
 #include "api/function_view.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
 #include "modules/audio_processing/aec3/echo_canceller3.h"
 #include "modules/audio_processing/agc/agc_manager_direct.h"
@@ -67,7 +68,7 @@ class AudioProcessingImpl : public AudioProcessing {
                       std::unique_ptr<CustomProcessing> capture_post_processor,
                       std::unique_ptr<CustomProcessing> render_pre_processor,
                       std::unique_ptr<EchoControlFactory> echo_control_factory,
-                      rtc::scoped_refptr<EchoDetector> echo_detector,
+                      scoped_refptr<EchoDetector> echo_detector,
                       std::unique_ptr<CustomAudioAnalyzer> capture_analyzer);
   ~AudioProcessingImpl() override;
   int Initialize() override;
@@ -366,14 +367,14 @@ class AudioProcessingImpl : public AudioProcessing {
   struct Submodules {
     Submodules(std::unique_ptr<CustomProcessing> capture_post_processor,
                std::unique_ptr<CustomProcessing> render_pre_processor,
-               rtc::scoped_refptr<EchoDetector> echo_detector,
+               scoped_refptr<EchoDetector> echo_detector,
                std::unique_ptr<CustomAudioAnalyzer> capture_analyzer)
         : echo_detector(std::move(echo_detector)),
           capture_post_processor(std::move(capture_post_processor)),
           render_pre_processor(std::move(render_pre_processor)),
           capture_analyzer(std::move(capture_analyzer)) {}
     // Accessed internally from capture or during initialization.
-    const rtc::scoped_refptr<EchoDetector> echo_detector;
+    const scoped_refptr<EchoDetector> echo_detector;
     const std::unique_ptr<CustomProcessing> capture_post_processor;
     const std::unique_ptr<CustomProcessing> render_pre_processor;
     const std::unique_ptr<CustomAudioAnalyzer> capture_analyzer;

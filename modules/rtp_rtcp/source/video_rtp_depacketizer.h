@@ -33,7 +33,7 @@ class VideoRtpDepacketizer {
   virtual ~VideoRtpDepacketizer() = default;
   virtual std::optional<ParsedRtpPayload> Parse(
       rtc::CopyOnWriteBuffer rtp_payload) = 0;
-  virtual rtc::scoped_refptr<EncodedImageBuffer> AssembleFrame(
+  virtual scoped_refptr<EncodedImageBuffer> AssembleFrame(
       rtc::ArrayView<const rtc::ArrayView<const uint8_t>> rtp_payloads);
 };
 

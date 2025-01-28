@@ -12,6 +12,7 @@
 
 #include <memory>
 
+#include "api/scoped_refptr.h"
 #include "media/base/fake_frame_source.h"
 #include "pc/test/fake_video_track_renderer.h"
 #include "pc/test/fake_video_track_source.h"
@@ -39,8 +40,8 @@ class VideoTrackTest : public ::testing::Test {
 
  protected:
   rtc::AutoThread main_thread_;
-  rtc::scoped_refptr<FakeVideoTrackSource> video_track_source_;
-  rtc::scoped_refptr<VideoTrack> video_track_;
+  webrtc::scoped_refptr<FakeVideoTrackSource> video_track_source_;
+  webrtc::scoped_refptr<VideoTrack> video_track_;
   cricket::FakeFrameSource frame_source_;
 };
 

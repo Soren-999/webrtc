@@ -116,6 +116,7 @@ if (rtc_include_tests) {
       ":audio_mixer_test_utils",
       "../../api:array_view",
       "../../api:rtp_packet_info",
+      "../../api:scoped_refptr",
       "../../api/audio:audio_mixer_api",
       "../../api/units:timestamp",
       "../../audio/utility:audio_frame_operations",
@@ -134,6 +135,7 @@ if (rtc_include_tests) {
 
       deps = [
         ":audio_mixer_impl",
+        "../../api:scoped_refptr",
         "../../api/audio:audio_mixer_api",
         "../../common_audio",
         "../../rtc_base:stringutils",

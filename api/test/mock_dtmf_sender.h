@@ -35,7 +35,7 @@ static_assert(!std::is_abstract_v<MockDtmfSenderObserver>, "");
 
 class MockDtmfSender : public DtmfSenderInterface {
  public:
-  static rtc::scoped_refptr<MockDtmfSender> Create() {
+  static scoped_refptr<MockDtmfSender> Create() {
     return rtc::make_ref_counted<MockDtmfSender>();
   }
 
@@ -53,7 +53,7 @@ class MockDtmfSender : public DtmfSenderInterface {
   MockDtmfSender() = default;
 };
 
-static_assert(!std::is_abstract_v<rtc::RefCountedObject<MockDtmfSender>>, "");
+static_assert(!std::is_abstract_v<RefCountedObject<MockDtmfSender>>, "");
 
 }  // namespace webrtc
 

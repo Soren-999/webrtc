@@ -12,6 +12,7 @@
 
 #include <string>
 
+#include "api/scoped_refptr.h"
 #include "sdk/android/generated_peerconnection_jni/RtpTransceiver_jni.h"
 #include "sdk/android/generated_rtcerror_jni/RtcError_jni.h"
 #include "sdk/android/native_api/jni/java_types.h"
@@ -62,7 +63,7 @@ RtpTransceiverInit JavaToNativeRtpTransceiverInit(
 
 ScopedJavaLocalRef<jobject> NativeToJavaRtpTransceiver(
     JNIEnv* env,
-    rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+    scoped_refptr<RtpTransceiverInterface> transceiver) {
   if (!transceiver) {
     return nullptr;
   }

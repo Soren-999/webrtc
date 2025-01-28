@@ -16,6 +16,7 @@ rtc_library("repeating_task") {
   deps = [
     "..:logging",
     "..:timeutils",
+    "../../api:scoped_refptr",
     "../../api:sequence_checker",
     "../../api/task_queue",
     "../../api/task_queue:pending_task_safety_flag",

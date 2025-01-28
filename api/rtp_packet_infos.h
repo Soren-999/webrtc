@@ -81,7 +81,7 @@ class RTC_EXPORT RtpPacketInfos {
  private:
   class Data final : public rtc::RefCountedNonVirtual<Data> {
    public:
-    static rtc::scoped_refptr<Data> Create(const vector_type& entries) {
+    static scoped_refptr<Data> Create(const vector_type& entries) {
       // Performance optimization for the empty case.
       if (entries.empty()) {
         return nullptr;
@@ -90,7 +90,7 @@ class RTC_EXPORT RtpPacketInfos {
       return rtc::make_ref_counted<Data>(entries);
     }
 
-    static rtc::scoped_refptr<Data> Create(vector_type&& entries) {
+    static scoped_refptr<Data> Create(vector_type&& entries) {
       // Performance optimization for the empty case.
       if (entries.empty()) {
         return nullptr;
@@ -122,7 +122,7 @@ class RTC_EXPORT RtpPacketInfos {
     }
   }
 
-  rtc::scoped_refptr<Data> data_;
+  scoped_refptr<Data> data_;
 };
 
 }  // namespace webrtc

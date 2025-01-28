@@ -9,8 +9,8 @@
  */
 
 #import "RTCVideoTrack.h"
-
 #include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -19,7 +19,7 @@ NS_ASSUME_NONNULL_BEGIN
 
     /** VideoTrackInterface created or passed in at construction. */
     @property(nonatomic, readonly)
-        rtc::scoped_refptr<webrtc::VideoTrackInterface> nativeVideoTrack;
+        webrtc::scoped_refptr<webrtc::VideoTrackInterface> nativeVideoTrack;
 
 /** Initialize an RTCVideoTrack with its source and an id. */
 - (instancetype)initWithFactory:

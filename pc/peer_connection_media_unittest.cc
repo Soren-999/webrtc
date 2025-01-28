@@ -77,7 +77,7 @@ using ::testing::NotNull;
 using ::testing::Values;
 
 cricket::MediaSendChannelInterface* SendChannelInternal(
-    rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+    scoped_refptr<RtpTransceiverInterface> transceiver) {
   auto transceiver_with_internal = static_cast<
       RefCountedObject<RtpTransceiverProxyWithInternal<RtpTransceiver>>*>(
       transceiver.get());
@@ -87,7 +87,7 @@ cricket::MediaSendChannelInterface* SendChannelInternal(
 }
 
 cricket::MediaReceiveChannelInterface* ReceiveChannelInternal(
-    rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+    scoped_refptr<RtpTransceiverInterface> transceiver) {
   auto transceiver_with_internal = static_cast<
       RefCountedObject<RtpTransceiverProxyWithInternal<RtpTransceiver>>*>(
       transceiver.get());
@@ -97,22 +97,22 @@ cricket::MediaReceiveChannelInterface* ReceiveChannelInternal(
 }
 
 cricket::FakeVideoMediaSendChannel* VideoMediaSendChannel(
-    rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+    scoped_refptr<RtpTransceiverInterface> transceiver) {
   return static_cast<cricket::FakeVideoMediaSendChannel*>(
       SendChannelInternal(transceiver));
 }
 cricket::FakeVideoMediaReceiveChannel* VideoMediaReceiveChannel(
-    rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+    scoped_refptr<RtpTransceiverInterface> transceiver) {
   return static_cast<cricket::FakeVideoMediaReceiveChannel*>(
       ReceiveChannelInternal(transceiver));
 }
 cricket::FakeVoiceMediaSendChannel* VoiceMediaSendChannel(
-    rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+    scoped_refptr<RtpTransceiverInterface> transceiver) {
   return static_cast<cricket::FakeVoiceMediaSendChannel*>(
       SendChannelInternal(transceiver));
 }
 cricket::FakeVoiceMediaReceiveChannel* VoiceMediaReceiveChannel(
-    rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+    scoped_refptr<RtpTransceiverInterface> transceiver) {
   return static_cast<cricket::FakeVoiceMediaReceiveChannel*>(
       ReceiveChannelInternal(transceiver));
 }

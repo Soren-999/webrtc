@@ -9,12 +9,12 @@
  */
 
 #include "objc_audio_device.h"
-#include "objc_audio_device_delegate.h"
 
+#include "api/scoped_refptr.h"
+#include "api/task_queue/default_task_queue_factory.h"
 #import "components/audio/RTCAudioDevice.h"
 #include "modules/audio_device/fine_audio_buffer.h"
-
-#include "api/task_queue/default_task_queue_factory.h"
+#include "objc_audio_device_delegate.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_minmax.h"
 #include "rtc_base/time_utils.h"
@@ -88,8 +88,7 @@ int32_t ObjCAudioDeviceModule::Init() {
   if (![audio_device_ isInitialized]) {
     if (audio_device_delegate_ == nil) {
       audio_device_delegate_ = [[ObjCAudioDeviceDelegate alloc]
-          initWithAudioDeviceModule:rtc::scoped_refptr<ObjCAudioDeviceModule>(
-                                        this)
+          initWithAudioDeviceModule:scoped_refptr<ObjCAudioDeviceModule>(this)
                   audioDeviceThread:thread_];
     }
 

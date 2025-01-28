@@ -175,7 +175,7 @@ bool DtlsTransport::IsDtlsActive() const {
 }
 
 bool DtlsTransport::SetLocalCertificate(
-    const rtc::scoped_refptr<rtc::RTCCertificate>& certificate) {
+    const webrtc::scoped_refptr<rtc::RTCCertificate>& certificate) {
   if (dtls_active_) {
     if (certificate == local_certificate_) {
       // This may happen during renegotiation.
@@ -199,7 +199,7 @@ bool DtlsTransport::SetLocalCertificate(
   return true;
 }
 
-rtc::scoped_refptr<rtc::RTCCertificate> DtlsTransport::GetLocalCertificate()
+webrtc::scoped_refptr<rtc::RTCCertificate> DtlsTransport::GetLocalCertificate()
     const {
   return local_certificate_;
 }

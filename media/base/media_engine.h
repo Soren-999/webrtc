@@ -102,7 +102,7 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface {
   virtual void Init() = 0;
 
   // TODO(solenberg): Remove once VoE API refactoring is done.
-  virtual rtc::scoped_refptr<webrtc::AudioState> GetAudioState() const = 0;
+  virtual webrtc::scoped_refptr<webrtc::AudioState> GetAudioState() const = 0;
 
   virtual std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
       webrtc::Call* /* call */,

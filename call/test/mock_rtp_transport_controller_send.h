@@ -50,7 +50,7 @@ class MockRtpTransportControllerSend
                const RtpSenderObservers&,
                std::unique_ptr<FecController>,
                const RtpSenderFrameEncryptionConfig&,
-               rtc::scoped_refptr<FrameTransformerInterface>),
+               scoped_refptr<FrameTransformerInterface>),
               (override));
   MOCK_METHOD(void,
               DestroyRtpVideoSender,

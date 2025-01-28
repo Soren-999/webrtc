@@ -794,6 +794,7 @@ if (rtc_include_tests) {
       ":video_coding_utility",
       "../../api:mock_video_decoder",
       "../../api:mock_video_encoder",
+      "../../api:scoped_refptr",
       "../../api:simulcast_test_fixture_api",
       "../../api/environment",
       "../../api/environment:environment_factory",

@@ -172,7 +172,7 @@ RtpVideoFrameAssembler::Impl::AssembleFrames(
     payloads.emplace_back(packet->video_payload);
 
     if (packet->is_last_packet_in_frame()) {
-      rtc::scoped_refptr<EncodedImageBuffer> bitstream =
+      scoped_refptr<EncodedImageBuffer> bitstream =
           depacketizer_->AssembleFrame(payloads);
 
       if (!bitstream) {

@@ -179,8 +179,7 @@ class RTC_EXPORT EncodedImage {
     size_ = new_size;
   }
 
-  void SetEncodedData(
-      rtc::scoped_refptr<EncodedImageBufferInterface> encoded_data) {
+  void SetEncodedData(scoped_refptr<EncodedImageBufferInterface> encoded_data) {
     encoded_data_ = encoded_data;
     size_ = encoded_data->size();
   }
@@ -190,7 +189,7 @@ class RTC_EXPORT EncodedImage {
     size_ = 0;
   }
 
-  rtc::scoped_refptr<EncodedImageBufferInterface> GetEncodedData() const {
+  scoped_refptr<EncodedImageBufferInterface> GetEncodedData() const {
     return encoded_data_;
   }
 
@@ -270,7 +269,7 @@ class RTC_EXPORT EncodedImage {
   // limits until the application indicates a change again.
   std::optional<VideoPlayoutDelay> playout_delay_;
 
-  rtc::scoped_refptr<EncodedImageBufferInterface> encoded_data_;
+  scoped_refptr<EncodedImageBufferInterface> encoded_data_;
   size_t size_ = 0;  // Size of encoded frame data.
   uint32_t timestamp_rtp_ = 0;
   std::optional<int> simulcast_index_;

@@ -272,7 +272,7 @@ std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTest(
 
   NetEqTest::DecoderMap codecs = NetEqTest::StandardDecoderMap();
 
-  rtc::scoped_refptr<AudioDecoderFactory> decoder_factory =
+  scoped_refptr<AudioDecoderFactory> decoder_factory =
       CreateBuiltinAudioDecoderFactory();
 
   // Check if a replacement audio file was provided.

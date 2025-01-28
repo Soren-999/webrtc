@@ -43,8 +43,8 @@ class TrackMediaInfoMap {
   void Initialize(
       std::optional<cricket::VoiceMediaInfo> voice_media_info,
       std::optional<cricket::VideoMediaInfo> video_media_info,
-      rtc::ArrayView<rtc::scoped_refptr<RtpSenderInternal>> rtp_senders,
-      rtc::ArrayView<rtc::scoped_refptr<RtpReceiverInternal>> rtp_receivers);
+      rtc::ArrayView<scoped_refptr<RtpSenderInternal>> rtp_senders,
+      rtc::ArrayView<scoped_refptr<RtpReceiverInternal>> rtp_receivers);
 
   const std::optional<cricket::VoiceMediaInfo>& voice_media_info() const {
     RTC_DCHECK(is_initialized_);
@@ -62,13 +62,13 @@ class TrackMediaInfoMap {
   const cricket::VideoReceiverInfo* GetVideoReceiverInfoBySsrc(
       uint32_t ssrc) const;
 
-  rtc::scoped_refptr<AudioTrackInterface> GetAudioTrack(
+  scoped_refptr<AudioTrackInterface> GetAudioTrack(
       const cricket::VoiceSenderInfo& voice_sender_info) const;
-  rtc::scoped_refptr<AudioTrackInterface> GetAudioTrack(
+  scoped_refptr<AudioTrackInterface> GetAudioTrack(
       const cricket::VoiceReceiverInfo& voice_receiver_info) const;
-  rtc::scoped_refptr<VideoTrackInterface> GetVideoTrack(
+  scoped_refptr<VideoTrackInterface> GetVideoTrack(
       const cricket::VideoSenderInfo& video_sender_info) const;
-  rtc::scoped_refptr<VideoTrackInterface> GetVideoTrack(
+  scoped_refptr<VideoTrackInterface> GetVideoTrack(
       const cricket::VideoReceiverInfo& video_receiver_info) const;
 
   // TODO(hta): Remove this function, and redesign the callers not to need it.
@@ -86,17 +86,15 @@ class TrackMediaInfoMap {
   // the inverse of the maps above. One info object always maps to only one
   // track. The use of scoped_refptr<> here ensures the tracks outlive
   // TrackMediaInfoMap.
-  std::map<const cricket::VoiceSenderInfo*,
-           rtc::scoped_refptr<AudioTrackInterface>>
+  std::map<const cricket::VoiceSenderInfo*, scoped_refptr<AudioTrackInterface>>
       audio_track_by_sender_info_;
   std::map<const cricket::VoiceReceiverInfo*,
-           rtc::scoped_refptr<AudioTrackInterface>>
+           scoped_refptr<AudioTrackInterface>>
       audio_track_by_receiver_info_;
-  std::map<const cricket::VideoSenderInfo*,
-           rtc::scoped_refptr<VideoTrackInterface>>
+  std::map<const cricket::VideoSenderInfo*, scoped_refptr<VideoTrackInterface>>
       video_track_by_sender_info_;
   std::map<const cricket::VideoReceiverInfo*,
-           rtc::scoped_refptr<VideoTrackInterface>>
+           scoped_refptr<VideoTrackInterface>>
       video_track_by_receiver_info_;
   // Map of tracks to attachment IDs.
   // Necessary because senders and receivers live on the signaling thread,

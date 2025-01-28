@@ -77,7 +77,7 @@ class ScenarioIceConnectionImpl : public ScenarioIceConnection,
   bool OnTransportChanged(
       const std::string& mid,
       RtpTransportInternal* rtp_transport,
-      rtc::scoped_refptr<DtlsTransport> dtls_transport,
+      scoped_refptr<DtlsTransport> dtls_transport,
       DataChannelTransportInterface* data_channel_transport) override;
 
   void OnRtpPacket(const RtpPacketReceived& packet) override;
@@ -89,7 +89,7 @@ class ScenarioIceConnectionImpl : public ScenarioIceConnection,
   EmulatedNetworkManagerInterface* const manager_;
   rtc::Thread* const signaling_thread_;
   rtc::Thread* const network_thread_;
-  rtc::scoped_refptr<rtc::RTCCertificate> const certificate_
+  scoped_refptr<rtc::RTCCertificate> const certificate_
       RTC_GUARDED_BY(network_thread_);
   cricket::TransportDescription const transport_description_
       RTC_GUARDED_BY(signaling_thread_);
@@ -241,7 +241,7 @@ void ScenarioIceConnectionImpl::SetLocalSdp(SdpType type,
 bool ScenarioIceConnectionImpl::OnTransportChanged(
     const std::string& mid,
     RtpTransportInternal* rtp_transport,
-    rtc::scoped_refptr<DtlsTransport> dtls_transport,
+    scoped_refptr<DtlsTransport> dtls_transport,
     DataChannelTransportInterface* data_channel_transport) {
   RTC_DCHECK_RUN_ON(network_thread_);
   if (rtp_transport == nullptr) {

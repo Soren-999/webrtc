@@ -10,6 +10,7 @@
 
 #include "sdk/android/src/jni/pc/rtc_certificate.h"
 
+#include "api/scoped_refptr.h"
 #include "rtc_base/ref_count.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/rtc_certificate_generator.h"
@@ -48,7 +49,7 @@ JNI_RtcCertificatePem_GenerateCertificate(
     jlong j_expires) {
   rtc::KeyType key_type = JavaToNativeKeyType(jni, j_key_type);
   uint64_t expires = (uint64_t)j_expires;
-  rtc::scoped_refptr<rtc::RTCCertificate> certificate =
+  scoped_refptr<rtc::RTCCertificate> certificate =
       rtc::RTCCertificateGenerator::GenerateCertificate(
           rtc::KeyParams(key_type), expires);
   rtc::RTCCertificatePEM pem = certificate->ToPEM();

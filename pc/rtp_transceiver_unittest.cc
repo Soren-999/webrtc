@@ -20,6 +20,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtp_parameters.h"
+#include "api/scoped_refptr.h"
 #include "api/test/rtc_error_matchers.h"
 #include "media/base/codec_comparators.h"
 #include "media/base/fake_media_engine.h"
@@ -74,7 +75,7 @@ class RtpTransceiverTest : public testing::Test {
   }
 
   PeerConnectionFactoryDependencies dependencies_;
-  rtc::scoped_refptr<ConnectionContext> context_;
+  scoped_refptr<ConnectionContext> context_;
 };
 
 // Checks that a channel cannot be set on a stopped `RtpTransceiver`.
@@ -144,7 +145,7 @@ TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
 
 class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {
  public:
-  static rtc::scoped_refptr<MockRtpReceiverInternal> MockReceiver(
+  static scoped_refptr<MockRtpReceiverInternal> MockReceiver(
       cricket::MediaType media_type) {
     auto receiver = rtc::make_ref_counted<NiceMock<MockRtpReceiverInternal>>();
     EXPECT_CALL(*receiver.get(), media_type())
@@ -152,16 +153,16 @@ class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {
     return receiver;
   }
 
-  static rtc::scoped_refptr<MockRtpSenderInternal> MockSender(
+  static scoped_refptr<MockRtpSenderInternal> MockSender(
       cricket::MediaType media_type) {
     auto sender = rtc::make_ref_counted<NiceMock<MockRtpSenderInternal>>();
     EXPECT_CALL(*sender.get(), media_type()).WillRepeatedly(Return(media_type));
     return sender;
   }
 
-  rtc::scoped_refptr<RtpTransceiver> CreateTransceiver(
-      rtc::scoped_refptr<RtpSenderInternal> sender,
-      rtc::scoped_refptr<RtpReceiverInternal> receiver) {
+  scoped_refptr<RtpTransceiver> CreateTransceiver(
+      scoped_refptr<RtpSenderInternal> sender,
+      scoped_refptr<RtpReceiverInternal> receiver) {
     return rtc::make_ref_counted<RtpTransceiver>(
         RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
             rtc::Thread::Current(), std::move(sender)),
@@ -178,11 +179,11 @@ class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {
 
 // Basic tests for Stop()
 TEST_F(RtpTransceiverUnifiedPlanTest, StopSetsDirection) {
-  rtc::scoped_refptr<MockRtpReceiverInternal> receiver =
+  scoped_refptr<MockRtpReceiverInternal> receiver =
       MockReceiver(cricket::MediaType::MEDIA_TYPE_AUDIO);
-  rtc::scoped_refptr<MockRtpSenderInternal> sender =
+  scoped_refptr<MockRtpSenderInternal> sender =
       MockSender(cricket::MediaType::MEDIA_TYPE_AUDIO);
-  rtc::scoped_refptr<RtpTransceiver> transceiver =
+  scoped_refptr<RtpTransceiver> transceiver =
       CreateTransceiver(sender, receiver);
 
   EXPECT_CALL(*receiver.get(), Stop());
@@ -310,7 +311,7 @@ class RtpTransceiverFilteredCodecPreferencesTest
 #endif  // RTC_ENABLE_H265
 
  protected:
-  rtc::scoped_refptr<RtpTransceiver> transceiver_;
+  scoped_refptr<RtpTransceiver> transceiver_;
 };
 
 TEST_F(RtpTransceiverFilteredCodecPreferencesTest, EmptyByDefault) {
@@ -551,13 +552,13 @@ class RtpTransceiverTestForHeaderExtensions
     transceiver_->ClearChannel();
   }
 
-  rtc::scoped_refptr<MockRtpReceiverInternal> receiver_ =
+  scoped_refptr<MockRtpReceiverInternal> receiver_ =
       MockReceiver(cricket::MediaType::MEDIA_TYPE_AUDIO);
-  rtc::scoped_refptr<MockRtpSenderInternal> sender_ =
+  scoped_refptr<MockRtpSenderInternal> sender_ =
       MockSender(cricket::MediaType::MEDIA_TYPE_AUDIO);
 
   std::vector<RtpHeaderExtensionCapability> extensions_;
-  rtc::scoped_refptr<RtpTransceiver> transceiver_;
+  scoped_refptr<RtpTransceiver> transceiver_;
 };
 
 TEST_F(RtpTransceiverTestForHeaderExtensions, OffersChannelManagerList) {

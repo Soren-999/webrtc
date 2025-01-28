@@ -13,12 +13,13 @@
 #include <limits>
 #include <utility>
 
+#include "api/scoped_refptr.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
 
 // static
-rtc::scoped_refptr<EncodeUsageResource> EncodeUsageResource::Create(
+scoped_refptr<EncodeUsageResource> EncodeUsageResource::Create(
     std::unique_ptr<OveruseFrameDetector> overuse_detector) {
   return rtc::make_ref_counted<EncodeUsageResource>(
       std::move(overuse_detector));

@@ -10,6 +10,7 @@
 
 #include "test/fake_texture_frame.h"
 
+#include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 
 namespace webrtc {
@@ -41,8 +42,8 @@ int FakeNativeBuffer::height() const {
   return height_;
 }
 
-rtc::scoped_refptr<I420BufferInterface> FakeNativeBuffer::ToI420() {
-  rtc::scoped_refptr<I420Buffer> buffer = I420Buffer::Create(width_, height_);
+scoped_refptr<I420BufferInterface> FakeNativeBuffer::ToI420() {
+  scoped_refptr<I420Buffer> buffer = I420Buffer::Create(width_, height_);
   I420Buffer::SetBlack(buffer.get());
   return buffer;
 }

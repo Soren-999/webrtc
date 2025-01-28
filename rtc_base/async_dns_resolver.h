@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "api/async_dns_resolver.h"
+#include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "rtc_base/ref_counted_object.h"
@@ -54,7 +55,7 @@ class RTC_EXPORT AsyncDnsResolver : public AsyncDnsResolverInterface {
  private:
   class State;
   ScopedTaskSafety safety_;          // To check for client going away
-  rtc::scoped_refptr<State> state_;  // To check for "this" going away
+  scoped_refptr<State> state_;       // To check for "this" going away
   AsyncDnsResolverResultImpl result_;
   absl::AnyInvocable<void()> callback_;
 };

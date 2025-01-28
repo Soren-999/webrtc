@@ -17,6 +17,7 @@
 #include "absl/strings/string_view.h"
 #include "api/call/audio_sink.h"
 #include "api/environment/environment.h"
+#include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
 #include "call/packet_receiver.h"
 #include "media/base/media_channel.h"
@@ -110,7 +111,8 @@ bool FakeAudioReceiveStream::DeliverRtp(const uint8_t* packet,
 }
 
 void FakeAudioReceiveStream::SetDepacketizerToDecoderFrameTransformer(
-    rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+    webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        frame_transformer) {
   config_.frame_transformer = std::move(frame_transformer);
 }
 
@@ -132,7 +134,7 @@ void FakeAudioReceiveStream::SetNonSenderRttMeasurement(bool enabled) {
 }
 
 void FakeAudioReceiveStream::SetFrameDecryptor(
-    rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
+    webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
   config_.frame_decryptor = std::move(frame_decryptor);
 }
 
@@ -349,9 +351,9 @@ void FakeVideoSendStream::Stop() {
 }
 
 void FakeVideoSendStream::AddAdaptationResource(
-    rtc::scoped_refptr<webrtc::Resource> /* resource */) {}
+    webrtc::scoped_refptr<webrtc::Resource> /* resource */) {}
 
-std::vector<rtc::scoped_refptr<webrtc::Resource>>
+std::vector<webrtc::scoped_refptr<webrtc::Resource>>
 FakeVideoSendStream::GetAdaptationResources() {
   return {};
 }
@@ -637,7 +639,7 @@ void FakeCall::DestroyFlexfecReceiveStream(
 }
 
 void FakeCall::AddAdaptationResource(
-    rtc::scoped_refptr<webrtc::Resource> /* resource */) {}
+    webrtc::scoped_refptr<webrtc::Resource> /* resource */) {}
 
 webrtc::PacketReceiver* FakeCall::Receiver() {
   return this;

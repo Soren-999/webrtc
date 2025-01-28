@@ -83,9 +83,9 @@ class JsepTransport {
   // description may be set before a local certificate is generated.
   JsepTransport(
       const std::string& mid,
-      const rtc::scoped_refptr<rtc::RTCCertificate>& local_certificate,
-      rtc::scoped_refptr<webrtc::IceTransportInterface> ice_transport,
-      rtc::scoped_refptr<webrtc::IceTransportInterface> rtcp_ice_transport,
+      const webrtc::scoped_refptr<rtc::RTCCertificate>& local_certificate,
+      webrtc::scoped_refptr<webrtc::IceTransportInterface> ice_transport,
+      webrtc::scoped_refptr<webrtc::IceTransportInterface> rtcp_ice_transport,
       std::unique_ptr<webrtc::RtpTransport> unencrypted_rtp_transport,
       std::unique_ptr<webrtc::SrtpTransport> sdes_transport,
       std::unique_ptr<webrtc::DtlsSrtpTransport> dtls_srtp_transport,
@@ -106,13 +106,13 @@ class JsepTransport {
   // Must be called before applying local session description.
   // Needed in order to verify the local fingerprint.
   void SetLocalCertificate(
-      const rtc::scoped_refptr<rtc::RTCCertificate>& local_certificate) {
+      const webrtc::scoped_refptr<rtc::RTCCertificate>& local_certificate) {
     RTC_DCHECK_RUN_ON(network_thread_);
     local_certificate_ = local_certificate;
   }
 
   // Return the local certificate provided by SetLocalCertificate.
-  rtc::scoped_refptr<rtc::RTCCertificate> GetLocalCertificate() const {
+  webrtc::scoped_refptr<rtc::RTCCertificate> GetLocalCertificate() const {
     RTC_DCHECK_RUN_ON(network_thread_);
     return local_certificate_;
   }
@@ -203,11 +203,11 @@ class JsepTransport {
     return nullptr;
   }
 
-  rtc::scoped_refptr<webrtc::DtlsTransport> RtpDtlsTransport() {
+  webrtc::scoped_refptr<webrtc::DtlsTransport> RtpDtlsTransport() {
     return rtp_dtls_transport_;
   }
 
-  rtc::scoped_refptr<webrtc::SctpTransport> SctpTransport() const {
+  webrtc::scoped_refptr<webrtc::SctpTransport> SctpTransport() const {
     return sctp_transport_;
   }
 
@@ -291,7 +291,7 @@ class JsepTransport {
   const std::string mid_;
   // needs-ice-restart bit as described in JSEP.
   bool needs_ice_restart_ RTC_GUARDED_BY(network_thread_) = false;
-  rtc::scoped_refptr<rtc::RTCCertificate> local_certificate_
+  webrtc::scoped_refptr<rtc::RTCCertificate> local_certificate_
       RTC_GUARDED_BY(network_thread_);
   std::unique_ptr<JsepTransportDescription> local_description_
       RTC_GUARDED_BY(network_thread_);
@@ -300,8 +300,9 @@ class JsepTransport {
 
   // Ice transport which may be used by any of upper-layer transports (below).
   // Owned by JsepTransport and guaranteed to outlive the transports below.
-  const rtc::scoped_refptr<webrtc::IceTransportInterface> ice_transport_;
-  const rtc::scoped_refptr<webrtc::IceTransportInterface> rtcp_ice_transport_;
+  const webrtc::scoped_refptr<webrtc::IceTransportInterface> ice_transport_;
+  const webrtc::scoped_refptr<webrtc::IceTransportInterface>
+      rtcp_ice_transport_;
 
   // To avoid downcasting and make it type safe, keep three unique pointers for
   // different SRTP mode and only one of these is non-nullptr.
@@ -309,13 +310,13 @@ class JsepTransport {
   const std::unique_ptr<webrtc::SrtpTransport> sdes_transport_;
   const std::unique_ptr<webrtc::DtlsSrtpTransport> dtls_srtp_transport_;
 
-  const rtc::scoped_refptr<webrtc::DtlsTransport> rtp_dtls_transport_;
+  const webrtc::scoped_refptr<webrtc::DtlsTransport> rtp_dtls_transport_;
   // The RTCP transport is const for all usages, except that it is cleared
   // when RTCP multiplexing is turned on; this happens on the network thread.
-  rtc::scoped_refptr<webrtc::DtlsTransport> rtcp_dtls_transport_
+  webrtc::scoped_refptr<webrtc::DtlsTransport> rtcp_dtls_transport_
       RTC_GUARDED_BY(network_thread_);
 
-  const rtc::scoped_refptr<webrtc::SctpTransport> sctp_transport_;
+  const webrtc::scoped_refptr<webrtc::SctpTransport> sctp_transport_;
 
   RtcpMuxFilter rtcp_mux_negotiator_ RTC_GUARDED_BY(network_thread_);
 

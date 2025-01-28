@@ -52,7 +52,7 @@ class AudioIngress : public AudioMixer::Source {
   AudioIngress(const Environment& env,
                RtpRtcpInterface* rtp_rtcp,
                ReceiveStatistics* receive_statistics,
-               rtc::scoped_refptr<AudioDecoderFactory> decoder_factory);
+               scoped_refptr<AudioDecoderFactory> decoder_factory);
   ~AudioIngress() override;
 
   // Start or stop receiving operation of AudioIngress.

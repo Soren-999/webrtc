@@ -929,7 +929,7 @@ WebRtcVideoSendChannel::~WebRtcVideoSendChannel() {
     delete kv.second;
 }
 
-rtc::scoped_refptr<webrtc::VideoEncoderConfig::EncoderSpecificSettings>
+webrtc::scoped_refptr<webrtc::VideoEncoderConfig::EncoderSpecificSettings>
 WebRtcVideoSendChannel::WebRtcVideoSendStream::ConfigureVideoEncoderSettings(
     const Codec& codec) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
@@ -1753,7 +1753,7 @@ void WebRtcVideoSendChannel::SetInterface(MediaChannelNetworkInterface* iface) {
 
 void WebRtcVideoSendChannel::SetFrameEncryptor(
     uint32_t ssrc,
-    rtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) {
+    webrtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   auto matching_stream = send_streams_.find(ssrc);
   if (matching_stream != send_streams_.end()) {
@@ -2205,7 +2205,7 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::GetRtpParameters() const {
 }
 
 void WebRtcVideoSendChannel::WebRtcVideoSendStream::SetFrameEncryptor(
-    rtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) {
+    webrtc::scoped_refptr<webrtc::FrameEncryptorInterface> frame_encryptor) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   parameters_.config.frame_encryptor = frame_encryptor;
   if (stream_) {
@@ -2622,7 +2622,7 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::FillBitrateInfo(
 
 void WebRtcVideoSendChannel::WebRtcVideoSendStream::
     SetEncoderToPacketizerFrameTransformer(
-        rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
             frame_transformer) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   parameters_.config.frame_transformer = std::move(frame_transformer);
@@ -2709,7 +2709,8 @@ void WebRtcVideoSendChannel::GenerateSendKeyFrame(
 
 void WebRtcVideoSendChannel::SetEncoderToPacketizerFrameTransformer(
     uint32_t ssrc,
-    rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+    webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        frame_transformer) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   auto matching_stream = send_streams_.find(ssrc);
   if (matching_stream != send_streams_.end()) {
@@ -3340,7 +3341,7 @@ void WebRtcVideoReceiveChannel::SetInterface(
 
 void WebRtcVideoReceiveChannel::SetFrameDecryptor(
     uint32_t ssrc,
-    rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
+    webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   auto matching_stream = receive_streams_.find(ssrc);
   if (matching_stream != receive_streams_.end()) {
@@ -3741,7 +3742,7 @@ bool WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::IsDefaultStream()
 }
 
 void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::SetFrameDecryptor(
-    rtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
+    webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) {
   config_.frame_decryptor = frame_decryptor;
   if (stream_) {
     RTC_LOG(LS_INFO)
@@ -3947,7 +3948,7 @@ void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::GenerateKeyFrame() {
 
 void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::
     SetDepacketizerToDecoderFrameTransformer(
-        rtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
             frame_transformer) {
   config_.frame_transformer = frame_transformer;
   if (stream_)
@@ -4049,7 +4050,8 @@ void WebRtcVideoReceiveChannel::RequestRecvKeyFrame(uint32_t ssrc) {
 
 void WebRtcVideoReceiveChannel::SetDepacketizerToDecoderFrameTransformer(
     uint32_t ssrc,
-    rtc::scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer) {
+    webrtc::scoped_refptr<webrtc::FrameTransformerInterface>
+        frame_transformer) {
   RTC_DCHECK(frame_transformer);
   RTC_DCHECK_RUN_ON(&thread_checker_);
   if (ssrc == 0) {

@@ -10,6 +10,8 @@
 
 #include "media/base/fake_video_renderer.h"
 
+#include "api/scoped_refptr.h"
+
 namespace cricket {
 namespace {
 bool CheckFrameColorYuv(const webrtc::VideoFrame& frame) {
@@ -28,7 +30,7 @@ bool CheckFrameColorYuv(const webrtc::VideoFrame& frame) {
   if (!frame.video_frame_buffer()) {
     return false;
   }
-  rtc::scoped_refptr<const webrtc::I420BufferInterface> i420_buffer =
+  webrtc::scoped_refptr<const webrtc::I420BufferInterface> i420_buffer =
       frame.video_frame_buffer()->ToI420();
   // Y
   int y_width = frame.width();

@@ -11,6 +11,7 @@
 #include "sdk/objc/native/src/objc_frame_buffer.h"
 
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #import "base/RTCVideoFrameBuffer.h"
 #import "sdk/objc/api/video_frame_buffer/RTCNativeI420Buffer+Private.h"
 
@@ -72,11 +73,11 @@ int ObjCFrameBuffer::height() const {
   return height_;
 }
 
-rtc::scoped_refptr<I420BufferInterface> ObjCFrameBuffer::ToI420() {
+scoped_refptr<I420BufferInterface> ObjCFrameBuffer::ToI420() {
   return rtc::make_ref_counted<ObjCI420FrameBuffer>([frame_buffer_ toI420]);
 }
 
-rtc::scoped_refptr<VideoFrameBuffer> ObjCFrameBuffer::CropAndScale(
+scoped_refptr<VideoFrameBuffer> ObjCFrameBuffer::CropAndScale(
     int offset_x,
     int offset_y,
     int crop_width,
@@ -107,7 +108,7 @@ id<RTC_OBJC_TYPE(RTCVideoFrameBuffer)> ObjCFrameBuffer::wrapped_frame_buffer()
 }
 
 id<RTC_OBJC_TYPE(RTCVideoFrameBuffer)> ToObjCVideoFrameBuffer(
-    const rtc::scoped_refptr<VideoFrameBuffer>& buffer) {
+    const scoped_refptr<VideoFrameBuffer>& buffer) {
   if (buffer->type() == VideoFrameBuffer::Type::kNative) {
     return static_cast<ObjCFrameBuffer*>(buffer.get())->wrapped_frame_buffer();
   } else {

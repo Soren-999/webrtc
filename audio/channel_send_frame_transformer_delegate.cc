@@ -13,6 +13,8 @@
 #include <utility>
 #include <vector>
 
+#include "api/scoped_refptr.h"
+
 namespace webrtc {
 namespace {
 
@@ -126,7 +128,7 @@ class TransformableOutgoingAudioFrame
 
 ChannelSendFrameTransformerDelegate::ChannelSendFrameTransformerDelegate(
     SendFrameCallback send_frame_callback,
-    rtc::scoped_refptr<FrameTransformerInterface> frame_transformer,
+    scoped_refptr<FrameTransformerInterface> frame_transformer,
     TaskQueueBase* encoder_queue)
     : send_frame_callback_(send_frame_callback),
       frame_transformer_(std::move(frame_transformer)),
@@ -134,7 +136,7 @@ ChannelSendFrameTransformerDelegate::ChannelSendFrameTransformerDelegate(
 
 void ChannelSendFrameTransformerDelegate::Init() {
   frame_transformer_->RegisterTransformedFrameCallback(
-      rtc::scoped_refptr<TransformedFrameCallback>(this));
+      scoped_refptr<TransformedFrameCallback>(this));
 }
 
 void ChannelSendFrameTransformerDelegate::Reset() {
@@ -178,7 +180,7 @@ void ChannelSendFrameTransformerDelegate::OnTransformedFrame(
   MutexLock lock(&send_lock_);
   if (!send_frame_callback_)
     return;
-  rtc::scoped_refptr<ChannelSendFrameTransformerDelegate> delegate(this);
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate(this);
   encoder_queue_->PostTask(
       [delegate = std::move(delegate), frame = std::move(frame)]() mutable {
         delegate->SendFrame(std::move(frame));

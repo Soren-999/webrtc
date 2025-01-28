@@ -10,26 +10,17 @@
 
 #include <memory>
 
-#import "RTCPeerConnectionFactory+Native.h"
-#import "RTCPeerConnectionFactory+Private.h"
-#import "RTCPeerConnectionFactoryOptions+Private.h"
-#import "RTCRtpCapabilities+Private.h"
-
 #import "RTCAudioSource+Private.h"
 #import "RTCAudioTrack+Private.h"
 #import "RTCMediaConstraints+Private.h"
 #import "RTCMediaStream+Private.h"
 #import "RTCPeerConnection+Private.h"
+#import "RTCPeerConnectionFactory+Native.h"
+#import "RTCPeerConnectionFactory+Private.h"
+#import "RTCPeerConnectionFactoryOptions+Private.h"
+#import "RTCRtpCapabilities+Private.h"
 #import "RTCVideoSource+Private.h"
 #import "RTCVideoTrack+Private.h"
-#import "base/RTCLogging.h"
-#import "base/RTCVideoDecoderFactory.h"
-#import "base/RTCVideoEncoderFactory.h"
-#import "helpers/NSString+StdString.h"
-#include "rtc_base/checks.h"
-#include "sdk/objc/native/api/network_monitor_factory.h"
-#include "sdk/objc/native/api/ssl_certificate_verifier.h"
-
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_processing.h"
 #include "api/audio/builtin_audio_processing_builder.h"
@@ -37,13 +28,20 @@
 #include "api/audio_codecs/builtin_audio_encoder_factory.h"
 #include "api/enable_media.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/default_task_queue_factory.h"
 #include "api/transport/field_trial_based_config.h"
+#import "base/RTCLogging.h"
+#import "base/RTCVideoDecoderFactory.h"
+#import "base/RTCVideoEncoderFactory.h"
 #import "components/video_codec/RTCVideoDecoderFactoryH264.h"
 #import "components/video_codec/RTCVideoEncoderFactoryH264.h"
+#import "helpers/NSString+StdString.h"
 #include "media/base/media_constants.h"
-
+#include "rtc_base/checks.h"
+#include "sdk/objc/native/api/network_monitor_factory.h"
 #include "sdk/objc/native/api/objc_audio_device_module.h"
+#include "sdk/objc/native/api/ssl_certificate_verifier.h"
 #include "sdk/objc/native/api/video_decoder_factory.h"
 #include "sdk/objc/native/api/video_encoder_factory.h"
 #include "sdk/objc/native/src/objc_video_decoder_factory.h"
@@ -62,7 +60,7 @@
 
 @synthesize nativeFactory = _nativeFactory;
 
-- (rtc::scoped_refptr<webrtc::AudioDeviceModule>)audioDeviceModule {
+- (webrtc::scoped_refptr<webrtc::AudioDeviceModule>)audioDeviceModule {
 #if defined(WEBRTC_IOS)
   return webrtc::CreateAudioDeviceModule();
 #else
@@ -173,9 +171,9 @@
 
 - (instancetype)
     initWithNativeAudioEncoderFactory:
-        (rtc::scoped_refptr<webrtc::AudioEncoderFactory>)audioEncoderFactory
+        (webrtc::scoped_refptr<webrtc::AudioEncoderFactory>)audioEncoderFactory
             nativeAudioDecoderFactory:
-                (rtc::scoped_refptr<webrtc::AudioDecoderFactory>)
+                (webrtc::scoped_refptr<webrtc::AudioDecoderFactory>)
                     audioDecoderFactory
             nativeVideoEncoderFactory:
                 (std::unique_ptr<webrtc::VideoEncoderFactory>)
@@ -186,7 +184,7 @@
                     audioDeviceModule:
                         (webrtc::AudioDeviceModule *)audioDeviceModule
                 audioProcessingModule:
-                    (rtc::scoped_refptr<webrtc::AudioProcessing>)
+                    (webrtc::scoped_refptr<webrtc::AudioProcessing>)
                         audioProcessingModule {
   webrtc::PeerConnectionFactoryDependencies dependencies;
   dependencies.audio_encoder_factory = std::move(audioEncoderFactory);
@@ -203,9 +201,9 @@
 
 - (instancetype)
     initWithNativeAudioEncoderFactory:
-        (rtc::scoped_refptr<webrtc::AudioEncoderFactory>)audioEncoderFactory
+        (webrtc::scoped_refptr<webrtc::AudioEncoderFactory>)audioEncoderFactory
             nativeAudioDecoderFactory:
-                (rtc::scoped_refptr<webrtc::AudioDecoderFactory>)
+                (webrtc::scoped_refptr<webrtc::AudioDecoderFactory>)
                     audioDecoderFactory
             nativeVideoEncoderFactory:
                 (std::unique_ptr<webrtc::VideoEncoderFactory>)
@@ -216,7 +214,7 @@
                     audioDeviceModule:
                         (webrtc::AudioDeviceModule *)audioDeviceModule
                 audioProcessingModule:
-                    (rtc::scoped_refptr<webrtc::AudioProcessing>)
+                    (webrtc::scoped_refptr<webrtc::AudioProcessing>)
                         audioProcessingModule
              networkControllerFactory:
                  (std::unique_ptr<webrtc::NetworkControllerFactoryInterface>)
@@ -286,7 +284,7 @@
   cricket::AudioOptions options;
   CopyConstraintsIntoAudioOptions(nativeConstraints.get(), &options);
 
-  rtc::scoped_refptr<webrtc::AudioSourceInterface> source =
+  webrtc::scoped_refptr<webrtc::AudioSourceInterface> source =
       _nativeFactory->CreateAudioSource(options);
   return [[RTC_OBJC_TYPE(RTCAudioSource) alloc] initWithFactory:self
                                               nativeAudioSource:source];

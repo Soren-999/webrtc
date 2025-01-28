@@ -9,8 +9,8 @@
  */
 
 #import "RTCMediaStream.h"
-
 #include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -22,7 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
      * is needed to pass to the underlying C++ APIs.
      */
     @property(nonatomic, readonly)
-        rtc::scoped_refptr<webrtc::MediaStreamInterface> nativeMediaStream;
+        webrtc::scoped_refptr<webrtc::MediaStreamInterface> nativeMediaStream;
 
 /** Initialize an RTCMediaStream with an id. */
 - (instancetype)initWithFactory:
@@ -33,7 +33,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)
       initWithFactory:(RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)factory
     nativeMediaStream:
-        (rtc::scoped_refptr<webrtc::MediaStreamInterface>)nativeMediaStream;
+        (webrtc::scoped_refptr<webrtc::MediaStreamInterface>)nativeMediaStream;
 
 @end
 

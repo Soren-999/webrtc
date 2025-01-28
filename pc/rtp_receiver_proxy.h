@@ -33,10 +33,12 @@ namespace webrtc {
 // an implementation detail.
 BEGIN_PROXY_MAP(RtpReceiver)
 PROXY_PRIMARY_THREAD_DESTRUCTOR()
-BYPASS_PROXY_CONSTMETHOD0(rtc::scoped_refptr<MediaStreamTrackInterface>, track)
-PROXY_CONSTMETHOD0(rtc::scoped_refptr<DtlsTransportInterface>, dtls_transport)
+BYPASS_PROXY_CONSTMETHOD0(webrtc::scoped_refptr<MediaStreamTrackInterface>,
+                          track)
+PROXY_CONSTMETHOD0(webrtc::scoped_refptr<DtlsTransportInterface>,
+                   dtls_transport)
 PROXY_CONSTMETHOD0(std::vector<std::string>, stream_ids)
-PROXY_CONSTMETHOD0(std::vector<rtc::scoped_refptr<MediaStreamInterface>>,
+PROXY_CONSTMETHOD0(std::vector<webrtc::scoped_refptr<MediaStreamInterface>>,
                    streams)
 BYPASS_PROXY_CONSTMETHOD0(cricket::MediaType, media_type)
 BYPASS_PROXY_CONSTMETHOD0(std::string, id)
@@ -49,13 +51,13 @@ PROXY_SECONDARY_CONSTMETHOD0(std::vector<RtpSource>, GetSources)
 // TODO(bugs.webrtc.org/12772): Remove.
 PROXY_SECONDARY_METHOD1(void,
                         SetFrameDecryptor,
-                        rtc::scoped_refptr<FrameDecryptorInterface>)
+                        webrtc::scoped_refptr<FrameDecryptorInterface>)
 // TODO(bugs.webrtc.org/12772): Remove.
-PROXY_SECONDARY_CONSTMETHOD0(rtc::scoped_refptr<FrameDecryptorInterface>,
+PROXY_SECONDARY_CONSTMETHOD0(webrtc::scoped_refptr<FrameDecryptorInterface>,
                              GetFrameDecryptor)
 PROXY_SECONDARY_METHOD1(void,
                         SetFrameTransformer,
-                        rtc::scoped_refptr<FrameTransformerInterface>)
+                        webrtc::scoped_refptr<FrameTransformerInterface>)
 END_PROXY_MAP(RtpReceiver)
 
 }  // namespace webrtc

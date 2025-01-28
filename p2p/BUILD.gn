@@ -389,6 +389,7 @@ rtc_library("default_ice_transport_factory") {
     ":p2p_transport_channel",
     "../api:ice_transport_interface",
     "../api:make_ref_counted",
+    "../api:scoped_refptr",
     "../rtc_base:threading",
   ]
 }
@@ -932,6 +933,7 @@ rtc_library("transport_description_factory") {
     ":ice_credentials_iterator",
     ":transport_description",
     "../api:field_trials_view",
+    "../api:scoped_refptr",
     "../rtc_base:logging",
     "../rtc_base:ssl",
   ]
@@ -964,6 +966,7 @@ rtc_library("turn_port") {
     ":port_allocator",
     ":relay_port_factory_interface",
     "../api:async_dns_resolver",
+    "../api:scoped_refptr",
     "../api:turn_customizer",
     "../api/task_queue",
     "../api/task_queue:pending_task_safety_flag",

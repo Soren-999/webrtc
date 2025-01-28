@@ -51,8 +51,8 @@ class WebRtcSessionDescriptionFactory {
       const std::string& session_id,
       bool dtls_enabled,
       std::unique_ptr<rtc::RTCCertificateGeneratorInterface> cert_generator,
-      rtc::scoped_refptr<rtc::RTCCertificate> certificate,
-      std::function<void(const rtc::scoped_refptr<rtc::RTCCertificate>&)>
+      scoped_refptr<rtc::RTCCertificate> certificate,
+      std::function<void(const scoped_refptr<rtc::RTCCertificate>&)>
           on_certificate_ready,
       PayloadTypeSuggester* pt_suggester,
       const FieldTrialsView& field_trials);
@@ -111,7 +111,7 @@ class WebRtcSessionDescriptionFactory {
         : type(type), observer(observer), options(options) {}
 
     Type type;
-    rtc::scoped_refptr<CreateSessionDescriptionObserver> observer;
+    scoped_refptr<CreateSessionDescriptionObserver> observer;
     cricket::MediaSessionOptions options;
   };
 
@@ -130,7 +130,7 @@ class WebRtcSessionDescriptionFactory {
   void Post(absl::AnyInvocable<void() &&> callback);
 
   void OnCertificateRequestFailed();
-  void SetCertificate(rtc::scoped_refptr<rtc::RTCCertificate> certificate);
+  void SetCertificate(scoped_refptr<rtc::RTCCertificate> certificate);
 
   std::queue<CreateSessionDescriptionRequest>
       create_session_description_requests_;
@@ -144,7 +144,7 @@ class WebRtcSessionDescriptionFactory {
   CertificateRequestState certificate_request_state_;
   std::queue<absl::AnyInvocable<void() &&>> callbacks_;
 
-  std::function<void(const rtc::scoped_refptr<rtc::RTCCertificate>&)>
+  std::function<void(const scoped_refptr<rtc::RTCCertificate>&)>
       on_certificate_ready_;
 
   rtc::WeakPtrFactory<WebRtcSessionDescriptionFactory> weak_factory_{this};

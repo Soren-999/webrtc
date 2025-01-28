@@ -14,6 +14,7 @@
 #include <memory>
 
 #include "api/data_channel_interface.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/logging.h"
 #include "sdk/android/generated_peerconnection_jni/DataChannel_jni.h"
 #include "sdk/android/native_api/jni/java_types.h"
@@ -89,7 +90,7 @@ DataChannelInit JavaToNativeDataChannelInit(
 
 ScopedJavaLocalRef<jobject> WrapNativeDataChannel(
     JNIEnv* env,
-    rtc::scoped_refptr<DataChannelInterface> channel) {
+    scoped_refptr<DataChannelInterface> channel) {
   if (!channel)
     return nullptr;
   // Channel is now owned by Java object, and will be freed from there.

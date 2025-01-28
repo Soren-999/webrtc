@@ -10,6 +10,7 @@
 
 #include "sdk/android/native_api/video/video_source.h"
 
+#include "api/scoped_refptr.h"
 #include "sdk/android/src/jni/android_video_track_source.h"
 #include "sdk/android/src/jni/native_capturer_observer.h"
 
@@ -97,13 +98,13 @@ class JavaVideoTrackSourceImpl : public JavaVideoTrackSourceInterface {
   void RemoveEncodedSink(
       rtc::VideoSinkInterface<webrtc::RecordableEncodedFrame>* sink) override {}
 
-  rtc::scoped_refptr<jni::AndroidVideoTrackSource> android_video_track_source_;
+  scoped_refptr<jni::AndroidVideoTrackSource> android_video_track_source_;
   ScopedJavaGlobalRef<jobject> native_capturer_observer_;
 };
 
 }  // namespace
 
-rtc::scoped_refptr<JavaVideoTrackSourceInterface> CreateJavaVideoSource(
+scoped_refptr<JavaVideoTrackSourceInterface> CreateJavaVideoSource(
     JNIEnv* jni,
     rtc::Thread* signaling_thread,
     bool is_screencast,

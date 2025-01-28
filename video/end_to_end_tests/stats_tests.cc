@@ -12,6 +12,7 @@
 #include <optional>
 
 #include "absl/algorithm/container.h"
+#include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/test/simulated_network.h"
 #include "api/test/video/function_video_encoder_factory.h"
@@ -454,7 +455,7 @@ TEST_F(StatsEndToEndTest, TestReceivedRtpPacketStats) {
     VideoReceiveStreamInterface* receive_stream_ = nullptr;
     uint32_t sent_rtp_ = 0;
     TaskQueueBase* const task_queue_;
-    rtc::scoped_refptr<PendingTaskSafetyFlag> task_safety_flag_ =
+    scoped_refptr<PendingTaskSafetyFlag> task_safety_flag_ =
         PendingTaskSafetyFlag::CreateDetached();
   } test(task_queue());
 
@@ -693,7 +694,7 @@ TEST_F(StatsEndToEndTest, VerifyNackStats) {
     VideoSendStream* send_stream_ = nullptr;
     std::optional<int64_t> start_runtime_ms_;
     TaskQueueBase* const task_queue_;
-    rtc::scoped_refptr<PendingTaskSafetyFlag> task_safety_flag_ =
+    scoped_refptr<PendingTaskSafetyFlag> task_safety_flag_ =
         PendingTaskSafetyFlag::CreateDetached();
   } test(task_queue());
 

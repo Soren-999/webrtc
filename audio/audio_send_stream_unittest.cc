@@ -140,8 +140,8 @@ std::unique_ptr<MockAudioEncoder> SetupAudioEncoderMock(
   return nullptr;
 }
 
-rtc::scoped_refptr<MockAudioEncoderFactory> SetupEncoderFactoryMock() {
-  rtc::scoped_refptr<MockAudioEncoderFactory> factory =
+scoped_refptr<MockAudioEncoderFactory> SetupEncoderFactoryMock() {
+  scoped_refptr<MockAudioEncoderFactory> factory =
       rtc::make_ref_counted<MockAudioEncoderFactory>();
   ON_CALL(*factory, GetSupportedEncoders)
       .WillByDefault(Return(std::vector<AudioCodecSpec>(
@@ -331,10 +331,10 @@ struct ConfigHelper {
 
  private:
   RealTimeController time_controller_;
-  rtc::scoped_refptr<AudioState> audio_state_;
+  scoped_refptr<AudioState> audio_state_;
   AudioSendStream::Config stream_config_;
   ::testing::StrictMock<MockChannelSend>* channel_send_ = nullptr;
-  rtc::scoped_refptr<MockAudioProcessing> audio_processing_;
+  scoped_refptr<MockAudioProcessing> audio_processing_;
   AudioProcessingStats audio_processing_stats_;
   ::testing::StrictMock<MockNetworkLinkRtcpObserver> rtcp_observer_;
   ::testing::NiceMock<MockRtpTransportControllerSend> rtp_transport_;
@@ -916,7 +916,7 @@ TEST(AudioSendStreamTest, ReconfigureWithFrameEncryptor) {
     auto send_stream = helper.CreateAudioSendStream();
     auto new_config = helper.config();
 
-    rtc::scoped_refptr<FrameEncryptorInterface> mock_frame_encryptor_0(
+    scoped_refptr<FrameEncryptorInterface> mock_frame_encryptor_0(
         rtc::make_ref_counted<MockFrameEncryptor>());
     new_config.frame_encryptor = mock_frame_encryptor_0;
     EXPECT_CALL(*helper.channel_send(), SetFrameEncryptor(Ne(nullptr)))
@@ -929,7 +929,7 @@ TEST(AudioSendStreamTest, ReconfigureWithFrameEncryptor) {
 
     // Updating frame encryptor to a new object should force a call to the
     // proxy.
-    rtc::scoped_refptr<FrameEncryptorInterface> mock_frame_encryptor_1(
+    scoped_refptr<FrameEncryptorInterface> mock_frame_encryptor_1(
         rtc::make_ref_counted<MockFrameEncryptor>());
     new_config.frame_encryptor = mock_frame_encryptor_1;
     new_config.crypto_options.sframe.require_frame_encryption = true;

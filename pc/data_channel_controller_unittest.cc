@@ -13,6 +13,7 @@
 #include <memory>
 
 #include "api/priority.h"
+#include "api/scoped_refptr.h"
 #include "pc/peer_connection_internal.h"
 #include "pc/sctp_data_channel.h"
 #include "pc/test/mock_peer_connection_internal.h"
@@ -99,7 +100,7 @@ class DataChannelControllerTest : public ::testing::Test {
 
   test::RunLoop run_loop_;
   rtc::Thread network_thread_;
-  rtc::scoped_refptr<NiceMock<MockPeerConnectionInternal>> pc_;
+  scoped_refptr<NiceMock<MockPeerConnectionInternal>> pc_;
 };
 
 TEST_F(DataChannelControllerTest, CreateAndDestroy) {

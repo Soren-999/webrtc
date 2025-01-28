@@ -10,6 +10,7 @@
 
 #include "test/pc/e2e/stats_poller.h"
 
+#include "api/scoped_refptr.h"
 #include "api/stats/rtc_stats_collector_callback.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -41,7 +42,7 @@ class MockStatsObserver : public StatsObserverInterface {
   MOCK_METHOD(void,
               OnStatsReports,
               (absl::string_view pc_label,
-               const rtc::scoped_refptr<const RTCStatsReport>& report));
+               const scoped_refptr<const RTCStatsReport>& report));
 };
 
 TEST(StatsPollerTest, UnregisterParticipantAddedInCtor) {

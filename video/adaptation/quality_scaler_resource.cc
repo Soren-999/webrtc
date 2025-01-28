@@ -13,6 +13,7 @@
 #include <utility>
 
 #include "api/field_trials_view.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/experiments/balanced_degradation_settings.h"
 #include "rtc_base/time_utils.h"
@@ -20,7 +21,7 @@
 namespace webrtc {
 
 // static
-rtc::scoped_refptr<QualityScalerResource> QualityScalerResource::Create() {
+scoped_refptr<QualityScalerResource> QualityScalerResource::Create() {
   return rtc::make_ref_counted<QualityScalerResource>();
 }
 

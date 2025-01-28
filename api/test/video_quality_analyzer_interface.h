@@ -147,7 +147,7 @@ class VideoQualityAnalyzerInterface
   // Peer Connection identified by `pc_label`.
   void OnStatsReports(
       absl::string_view /* pc_label */,
-      const rtc::scoped_refptr<const RTCStatsReport>& /* report */) override {}
+      const scoped_refptr<const RTCStatsReport>& /* report */) override {}
 
   // Will be called before test adds new participant in the middle of a call.
   virtual void RegisterParticipantInCall(absl::string_view /* peer_name */) {}

@@ -26,6 +26,7 @@
 #include "api/audio/echo_detector_creator.h"
 #include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/resampler/include/push_resampler.h"
 #include "common_audio/resampler/push_sinc_resampler.h"
@@ -408,7 +409,7 @@ class ApmTest : public ::testing::Test {
 
   const std::string output_path_;
   const std::string ref_filename_;
-  rtc::scoped_refptr<AudioProcessing> apm_;
+  scoped_refptr<AudioProcessing> apm_;
   Int16FrameData frame_;
   Int16FrameData revframe_;
   std::unique_ptr<ChannelBuffer<float>> float_cb_;
@@ -2620,7 +2621,7 @@ TEST(ApmConfiguration, EchoControlInjection) {
 
 TEST(ApmConfiguration, EchoDetectorInjection) {
   using ::testing::_;
-  rtc::scoped_refptr<test::MockEchoDetector> mock_echo_detector =
+  scoped_refptr<test::MockEchoDetector> mock_echo_detector =
       rtc::make_ref_counted<::testing::StrictMock<test::MockEchoDetector>>();
   EXPECT_CALL(*mock_echo_detector,
               Initialize(/*capture_sample_rate_hz=*/16000, _,
@@ -2683,7 +2684,7 @@ TEST(ApmConfiguration, EchoDetectorInjection) {
                      StreamConfig(48000, 1), frame.data.data());
 }
 
-rtc::scoped_refptr<AudioProcessing> CreateApm(bool mobile_aec) {
+scoped_refptr<AudioProcessing> CreateApm(bool mobile_aec) {
   // Enable residual echo detection, for stats.
   scoped_refptr<AudioProcessing> apm =
       BuiltinAudioProcessingBuilder()
@@ -2720,7 +2721,7 @@ rtc::scoped_refptr<AudioProcessing> CreateApm(bool mobile_aec) {
 
 TEST(MAYBE_ApmStatistics, AECEnabledTest) {
   // Set up APM with AEC3 and process some audio.
-  rtc::scoped_refptr<AudioProcessing> apm = CreateApm(false);
+  scoped_refptr<AudioProcessing> apm = CreateApm(false);
   ASSERT_TRUE(apm);
   AudioProcessing::Config apm_config;
   apm_config.echo_canceller.enabled = true;
@@ -2772,7 +2773,7 @@ TEST(MAYBE_ApmStatistics, AECEnabledTest) {
 
 TEST(MAYBE_ApmStatistics, AECMEnabledTest) {
   // Set up APM with AECM and process some audio.
-  rtc::scoped_refptr<AudioProcessing> apm = CreateApm(true);
+  scoped_refptr<AudioProcessing> apm = CreateApm(true);
   ASSERT_TRUE(apm);
 
   // Set up an audioframe.
