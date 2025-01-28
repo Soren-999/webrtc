@@ -22,6 +22,30 @@
       },
       "revId": "cc9a7f349a4e396f9e43cfe5f03e2d7760deeef3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cbd660_c398f5c6",
+        "filename": "modules/video_coding/timing/timing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-28T09:52:19Z",
+      "side": 1,
+      "message": "Actually the reason is slightly different - CheckDelaysValid is not needed because that invariant is guaranteed by VideoPlayoutDelay type itself.\n\nAdded comment.",
+      "parentUuid": "8eab7fcd_4d9f3e31",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "cc9a7f349a4e396f9e43cfe5f03e2d7760deeef3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
