@@ -26,11 +26,13 @@
 #include "api/rtc_event_log/rtc_event_log.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/transport/stun.h"
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/events/rtc_event_dtls_transport_state.h"
 #include "logging/rtc_event_log/events/rtc_event_dtls_writable_state.h"
 #include "p2p/base/ice_transport_internal.h"
 #include "p2p/base/packet_transport_internal.h"
+#include "p2p/dtls/dtls_stun_piggyback_controller.h"
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "p2p/dtls/dtls_utils.h"
 #include "rtc_base/buffer.h"
@@ -71,8 +73,10 @@ static bool IsRtpPacket(rtc::ArrayView<const uint8_t> payload) {
 }
 
 StreamInterfaceChannel::StreamInterfaceChannel(
-    IceTransportInternal* ice_transport)
+    IceTransportInternal* ice_transport,
+    DtlsStunPiggybackController* dtls_stun_piggyback_controller)
     : ice_transport_(ice_transport),
+      dtls_stun_piggyback_controller_(dtls_stun_piggyback_controller),
       state_(rtc::SS_OPEN),
       packets_(kMaxPendingPackets, kMaxDtlsPacketLen) {}
 
@@ -98,6 +102,14 @@ rtc::StreamResult StreamInterfaceChannel::Write(
     size_t& written,
     int& /* error */) {
   RTC_DCHECK_RUN_ON(&callback_sequence_);
+
+  // If we try to use DTLS-in-STUN, DTLS packets will be sent as part of STUN
+  // packets and are consumed here.
+  if (ice_transport_->config().dtls_handshake_in_stun &&
+      dtls_stun_piggyback_controller_->MaybeConsumePacket(data)) {
+    written = data.size();
+    return rtc::SR_SUCCESS;
+  }
 
   // Always succeeds, since this is an unreliable transport anyway.
   // TODO(zhihuang): Should this block if ice_transport_'s temporarily
@@ -143,17 +155,26 @@ DtlsTransport::DtlsTransport(IceTransportInternal* ice_transport,
                              rtc::SSLProtocolVersion max_version)
     : component_(ice_transport->component()),
       ice_transport_(ice_transport),
-      downward_(NULL),
+      downward_(nullptr),
       srtp_ciphers_(crypto_options.GetSupportedDtlsSrtpCryptoSuites()),
       ssl_max_version_(max_version),
-      event_log_(event_log) {
+      event_log_(event_log),
+      dtls_stun_piggyback_controller_(
+          [this](rtc::ArrayView<const uint8_t> piggybacked_dtls_packet) {
+            if (piggybacked_dtls_callback_ == nullptr) {
+              return;
+            }
+            piggybacked_dtls_callback_(
+                this, rtc::ReceivedPacket(piggybacked_dtls_packet,
+                                          rtc::SocketAddress()));
+          }) {
   RTC_DCHECK(ice_transport_);
   ConnectToIceTransport();
 }
 
 DtlsTransport::~DtlsTransport() {
   if (ice_transport_) {
-    ice_transport_->SetPiggybackDtlsDataCallback(nullptr);
+    ice_transport_->SetDtlsPiggybackingCallbacks(nullptr, nullptr, nullptr);
     ice_transport_->DeregisterReceivedPacketCallback(this);
   }
 }
@@ -362,7 +383,8 @@ bool DtlsTransport::ExportSrtpKeyingMaterial(
 bool DtlsTransport::SetupDtls() {
   RTC_DCHECK(dtls_role_);
   {
-    auto downward = std::make_unique<StreamInterfaceChannel>(ice_transport_);
+    auto downward = std::make_unique<StreamInterfaceChannel>(
+        ice_transport_, &dtls_stun_piggyback_controller_);
     StreamInterfaceChannel* downward_ptr = downward.get();
 
     dtls_ = rtc::SSLStreamAdapter::Create(
@@ -535,20 +557,33 @@ void DtlsTransport::ConnectToIceTransport() {
       this, &DtlsTransport::OnReceivingState);
   ice_transport_->SignalNetworkRouteChanged.connect(
       this, &DtlsTransport::OnNetworkRouteChanged);
-  ice_transport_->SetPiggybackDtlsDataCallback(
-      [this](rtc::PacketTransportInternal* transport,
-             const rtc::ReceivedPacket& packet) {
-        RTC_DCHECK(dtls_active_);
-        RTC_DCHECK(IsDtlsPacket(packet.payload()));
-        if (!dtls_active_) {
-          // Not doing DTLS.
-          return;
-        }
-        if (!IsDtlsPacket(packet.payload())) {
-          return;
-        }
-        OnReadPacket(transport, packet);
+  ice_transport_->SetDtlsPiggybackingCallbacks(
+      [this](StunMessageType stun_message_type) {
+        return dtls_stun_piggyback_controller_.GetDataToPiggyback(
+            stun_message_type);
+      },
+      [this](StunMessageType stun_message_type) {
+        return dtls_stun_piggyback_controller_.GetAckToPiggyback(
+            stun_message_type);
+      },
+      [this](const StunByteStringAttribute* data,
+             const StunByteStringAttribute* ack) {
+        dtls_stun_piggyback_controller_.ReportDataPiggybacked(data, ack);
       });
+
+  SetPiggybackDtlsDataCallback([this](rtc::PacketTransportInternal* transport,
+                                      const rtc::ReceivedPacket& packet) {
+    RTC_DCHECK(dtls_active_);
+    RTC_DCHECK(IsDtlsPacket(packet.payload()));
+    if (!dtls_active_) {
+      // Not doing DTLS.
+      return;
+    }
+    if (!IsDtlsPacket(packet.payload())) {
+      return;
+    }
+    OnReadPacket(ice_transport_, packet);
+  });
 }
 
 // The state transition logic here is as follows:
@@ -580,12 +615,11 @@ void DtlsTransport::OnWritableState(rtc::PacketTransportInternal* transport) {
   // the previous DTLS session state beyond repair and no packet
   // reached the peer.
   if (ice_transport_->config().dtls_handshake_in_stun && dtls_ &&
-      !was_ever_connected_ &&
-      !ice_transport_->IsDtlsPiggybackSupportedByPeer() &&
+      !was_ever_connected_ && !IsDtlsPiggybackSupportedByPeer() &&
       (dtls_state() == webrtc::DtlsTransportState::kConnecting ||
        dtls_state() == webrtc::DtlsTransportState::kNew)) {
     RTC_LOG(LS_INFO) << "DTLS piggybacking not supported, restarting...";
-    ice_transport_->SetPiggybackDtlsDataCallback(nullptr);
+    // ice_transport_->SetDtlsPiggybackingCallbacks(nullptr, nullptr, nullptr);
 
     dtls_.reset(nullptr);
     set_dtls_state(webrtc::DtlsTransportState::kNew);
@@ -753,7 +787,7 @@ void DtlsTransport::OnDtlsEvent(int sig, int err) {
       int ssl_version_bytes;
       bool ret = dtls_->GetSslVersionBytes(&ssl_version_bytes);
       RTC_DCHECK(ret);
-      ice_transport_->SetDtlsHandshakeComplete(
+      dtls_stun_piggyback_controller_.SetDtlsHandshakeComplete(
           dtls_role_ == rtc::SSL_CLIENT,
           ssl_version_bytes == rtc::kDtls13VersionBytes);
       set_dtls_state(webrtc::DtlsTransportState::kConnected);
@@ -934,6 +968,31 @@ void DtlsTransport::ConfigureHandshakeTimeout(bool uses_dtls_in_stun) {
         << ToString()
         << ": no RTT estimate - using default DTLS handshake timeout";
   }
+}
+
+void DtlsTransport::SetPiggybackDtlsDataCallback(
+    absl::AnyInvocable<void(rtc::PacketTransportInternal* transport,
+                            const rtc::ReceivedPacket& packet)> callback) {
+  RTC_DCHECK(callback == nullptr || !piggybacked_dtls_callback_);
+  piggybacked_dtls_callback_ = std::move(callback);
+}
+
+bool DtlsTransport::IsDtlsPiggybackSupportedByPeer() {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_DCHECK(ice_transport_);
+  return ice_transport_->config().dtls_handshake_in_stun &&
+         dtls_stun_piggyback_controller_.state() !=
+             DtlsStunPiggybackController::State::OFF;
+}
+
+bool DtlsTransport::IsDtlsPiggybackHandshaking() {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_DCHECK(ice_transport_);
+  return ice_transport_->config().dtls_handshake_in_stun &&
+         (dtls_stun_piggyback_controller_.state() ==
+              DtlsStunPiggybackController::State::TENTATIVE ||
+          dtls_stun_piggyback_controller_.state() ==
+              DtlsStunPiggybackController::State::CONFIRMED);
 }
 
 }  // namespace cricket
