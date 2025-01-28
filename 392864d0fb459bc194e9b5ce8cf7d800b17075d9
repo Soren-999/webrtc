@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9888193_28c8621a",
+        "filename": "modules/desktop_capture/desktop_frame.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-01-28T13:27:31Z",
+      "side": 1,
+      "message": "a or the scale factor...",
+      "revId": "392864d0fb459bc194e9b5ce8cf7d800b17075d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fd3904_f5bd71c2",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-01-28T13:27:31Z",
+      "side": 1,
+      "message": "returns",
+      "revId": "392864d0fb459bc194e9b5ce8cf7d800b17075d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b41272a_e7c272b7",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-01-28T13:27:31Z",
+      "side": 1,
+      "message": "Can you give an example of what a typical scale factor can be?",
+      "revId": "392864d0fb459bc194e9b5ce8cf7d800b17075d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
