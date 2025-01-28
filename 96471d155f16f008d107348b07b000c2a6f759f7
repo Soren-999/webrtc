@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "374f46eb_82c559b9",
+        "filename": "modules/desktop_capture/desktop_frame.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "Done. For windows, the values are captured in this format https://learn.microsoft.com/en-us/windows/win32/api/shtypes/ne-shtypes-device_scale_factor",
+      "parentUuid": "8176fe68_1713d6d4",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4056a40_96be2b72",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-24T18:21:11Z",
       "side": 1,
       "message": "```suggestion\n  int32_t GetDeviceScaleFactor(int screen_id) const;\n```",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3080d68_1c1521e1",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4056a40_96be2b72",
       "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f27efb_3dc4fe47",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b87e12_4cc53dd4",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ac74daf_6570a75c",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-01-24T18:21:11Z",
       "side": 1,
       "message": "Use a range loop?",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf24dcc_fbe3ea7a",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac74daf_6570a75c",
       "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -103,6 +175,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acaad755_5f3af9e2",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "If each duplicator has a number of screens, we can have a monitor_id that\u0027s greater than the count of the first duplicator.screen_count().\nI\u0027m following the pattern similar to SelectedDesktopSize() as both these functions are called together from frame-\u003ePrepare() in :192.(https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/dxgi_duplicator_controller.cc;l\u003d192;drc\u003d27d34700b83f381c62e3a348de2e6dfdc08364b8).",
+      "parentUuid": "8cb71520_1728059e",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa6722e7_ce5a351e",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-01-24T18:21:11Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5837d899_e12fdf54",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6722e7_ce5a351e",
       "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -137,6 +245,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ccd9bd_60b89184",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10135413_26f35803",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "158c3f89_4adeaafa",
@@ -154,6 +280,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb7916a_ec442910",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "I think so. From the definition in https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-monitorfromwindow, with the flag \u0027MONITOR_DEFAULTTONEAREST\u0027, it should return a monitor that\u0027s nearest to the window.",
+      "parentUuid": "158c3f89_4adeaafa",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7a8ce18_a36545f2",
@@ -167,6 +311,24 @@
       "writtenOn": "2025-01-24T18:21:11Z",
       "side": 1,
       "message": "Document this parameter.",
+      "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f507ac7_49911ce1",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-28T12:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7a8ce18_a36545f2",
       "revId": "96471d155f16f008d107348b07b000c2a6f759f7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
