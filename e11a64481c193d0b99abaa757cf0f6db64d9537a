@@ -105,6 +105,30 @@
       },
       "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b454261_f7d823c2",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-01-28T18:06:16Z",
+      "side": 1,
+      "message": "I understand now. Regarding the Werror in the if statement, can I perform a static_cast of monitor_id to size_type? Since monitor_id is definitely greater than 0 here.",
+      "parentUuid": "750689b2_d4025973",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 72
+      },
+      "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

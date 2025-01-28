@@ -16,6 +16,24 @@
       "message": "This may be invalidated in the \"all screens\" case, and is handled by the if below as well.",
       "revId": "0e4187bbf572034a245274f13068d37164371124",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d7bf3e_afa674a0",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-01-28T18:06:16Z",
+      "side": 1,
+      "message": "Indeed, I shouldn\u0027t have added that DCHECK.",
+      "parentUuid": "c03a227d_86e1f5fa",
+      "revId": "0e4187bbf572034a245274f13068d37164371124",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
