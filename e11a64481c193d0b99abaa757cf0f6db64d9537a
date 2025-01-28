@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd49f938_c664ec63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-01-28T04:49:42Z",
+      "side": 1,
+      "message": "Great! I have now signed the CLA.",
+      "parentUuid": "1eef288b_50ccd24f",
+      "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fd433dd_3e69dc2b",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-27T17:58:01Z",
       "side": 1,
       "message": "Let\u0027s just `return duplicators_[monitor_id].num_frames_captured()` here.",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 72
+      },
+      "revId": "e11a64481c193d0b99abaa757cf0f6db64d9537a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38188ac7_8376b27b",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-01-28T04:49:42Z",
+      "side": 1,
+      "message": "Alright, I have added a DCHECK for monitor_id and have removed the related checks.",
+      "parentUuid": "9fd433dd_3e69dc2b",
       "range": {
         "startLine": 176,
         "startChar": 4,
