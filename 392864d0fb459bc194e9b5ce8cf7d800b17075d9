@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a315983f_eb6f8909",
+        "filename": "modules/desktop_capture/desktop_frame.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-29T11:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9888193_28c8621a",
+      "revId": "392864d0fb459bc194e9b5ce8cf7d800b17075d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43fd3904_f5bd71c2",
@@ -35,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91243cb_c318b39f",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-29T11:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43fd3904_f5bd71c2",
+      "revId": "392864d0fb459bc194e9b5ce8cf7d800b17075d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b41272a_e7c272b7",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-28T13:27:31Z",
       "side": 1,
       "message": "Can you give an example of what a typical scale factor can be?",
+      "revId": "392864d0fb459bc194e9b5ce8cf7d800b17075d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a540d1_ca4a6bcc",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-01-29T11:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b41272a_e7c272b7",
       "revId": "392864d0fb459bc194e9b5ce8cf7d800b17075d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
