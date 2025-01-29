@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc64953a_43f388f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-29T19:35:54Z",
+      "side": 1,
+      "message": "I *think* one of us has to hit CQ+2. So hitting it now just to be sure. Thanks for the submission!",
+      "revId": "d37cc375cd5ea984f01663beeb122adfcee30aba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
