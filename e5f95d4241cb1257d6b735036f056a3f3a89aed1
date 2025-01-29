@@ -93,6 +93,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a0f5b6_4e93da1d",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-01-29T16:55:59Z",
+      "side": 1,
+      "message": "I think it\u0027s better to use else if, assign values to min uniformly, and finally return min.",
+      "parentUuid": "815c5c98_d7559e22",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 8
+      },
+      "revId": "e5f95d4241cb1257d6b735036f056a3f3a89aed1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c47e6c_5f4e6a1a",
@@ -130,6 +154,30 @@
           ]
         }
       ],
+      "revId": "e5f95d4241cb1257d6b735036f056a3f3a89aed1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee56e7ed_59ce6b74",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-01-29T16:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c47e6c_5f4e6a1a",
+      "range": {
+        "startLine": 201,
+        "startChar": 5,
+        "endLine": 201,
+        "endChar": 38
+      },
       "revId": "e5f95d4241cb1257d6b735036f056a3f3a89aed1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
