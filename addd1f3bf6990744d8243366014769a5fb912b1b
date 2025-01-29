@@ -70,6 +70,30 @@
       },
       "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37072b88_4437cf91",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-01-29T17:35:45Z",
+      "side": 1,
+      "message": "Perhaps kFullDesktopScreenId can be static_cast to int?",
+      "parentUuid": "b0a7f02e_d48ee8e2",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
