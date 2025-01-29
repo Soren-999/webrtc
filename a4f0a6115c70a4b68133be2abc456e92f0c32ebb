@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa486895_a1c8887b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-29T21:25:41Z",
+      "side": 1,
+      "message": "The msan failure was better shown by the windows bot. The shutdown happened on the wrong sequence/thread. Test-only problem I would say, I hope/assume the peerconnection close will proxy to the right thread.\n\nPS11 avoids that by not running into that codepath anymore in the first place. As a bonus, the piggybacking controller will be called much less often.",
+      "revId": "a4f0a6115c70a4b68133be2abc456e92f0c32ebb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
