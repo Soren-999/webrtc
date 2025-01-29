@@ -46,6 +46,30 @@
       },
       "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a7f02e_d48ee8e2",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 13849
+      },
+      "writtenOn": "2025-01-29T17:31:38Z",
+      "side": 1,
+      "message": "I was thinking something similar, my concern is that kFullDesktopScreenId is a ScreenId (which is an intptr_t outside of ChromeOS) so I wasn\u0027t sure if that would cause compilation problems for some build environments since |monitor_id| is an int.",
+      "parentUuid": "5d1aa024_598bea88",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
