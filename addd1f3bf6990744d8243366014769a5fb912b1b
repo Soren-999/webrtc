@@ -118,6 +118,30 @@
       },
       "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1a3381_5306d7b6",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-29T17:47:53Z",
+      "side": 1,
+      "message": "It looks like this is the top of the stack that uses a `SourceId`, not sure why this stack switched to an int, but seems like something we could switch to; but perhaps out of scope of this CL, so the less than 0 and else is fine and we can do a quick patch up later.",
+      "parentUuid": "321ec3fa_338bfacc",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
