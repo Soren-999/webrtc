@@ -34,6 +34,87 @@
       "parentUuid": "b16d1747_e1e2d24f",
       "revId": "e5f95d4241cb1257d6b735036f056a3f3a89aed1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82e7ffa_bd0edf9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13849
+      },
+      "writtenOn": "2025-01-29T16:44:33Z",
+      "side": 1,
+      "message": "I\u0027ve left some comments but otherwise lgtm.  Apparently I can\u0027t vote using this account so I\u0027ll need to switch accounts to +1",
+      "revId": "e5f95d4241cb1257d6b735036f056a3f3a89aed1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815c5c98_d7559e22",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 13849
+      },
+      "writtenOn": "2025-01-29T16:44:33Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer that you either assign to min, use else ifs, and return min or move min inside the block when monitor_id \u003c 0 and then return INT64_MAX.",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 8
+      },
+      "revId": "e5f95d4241cb1257d6b735036f056a3f3a89aed1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c47e6c_5f4e6a1a",
+        "filename": "modules/desktop_capture/win/dxgi_duplicator_controller.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 13849
+      },
+      "writtenOn": "2025-01-29T16:44:33Z",
+      "side": 1,
+      "message": "Would it be useful to reference the kFullDesktopScreenId here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/desktop_capture_types.h;drc\u003d0e9556a90cec52c2375c9250269f3abc21e8ca0c;l\u003d44",
+      "range": {
+        "startLine": 201,
+        "startChar": 5,
+        "endLine": 201,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "18b5018e_6ec4701e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/dxgi_duplicator_controller.h",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "  // When monitor_id is kFullDesktopScreenId, meaning capturing all screens, the\n  // minimum GetNumFramesCaptured(int monitor_id) returned by duplicators_.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5f95d4241cb1257d6b735036f056a3f3a89aed1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
