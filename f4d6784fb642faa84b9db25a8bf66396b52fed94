@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "959d5cf7_c1160aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-01-29T03:12:19Z",
+      "side": 1,
+      "message": "ssilkin@, could you approve this? CQ trybot fails due to this CL\u0027s dependency on CL webrtc:375166.",
+      "revId": "f4d6784fb642faa84b9db25a8bf66396b52fed94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
