@@ -142,6 +142,30 @@
       },
       "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47569498_0f98e61a",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-01-29T17:55:26Z",
+      "side": 1,
+      "message": "It seems that kFullDesktopScreenId and int cannot be compared. Currently, it seems that other functions use monitor_id \u003c 0 for checking. In the current CL, should we also maintain consistency first, and then separately patch it later",
+      "parentUuid": "1b1a3381_5306d7b6",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
