@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1aa024_598bea88",
+        "filename": "modules/desktop_capture/win/dxgi_adapter_duplicator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-01-29T17:26:35Z",
+      "side": 1,
+      "message": "Thinking about this. Maybe we add a check like:\n`RTC_CHECK(monitor_id \u003d\u003d kFullDesktopScreenId || monitor_id \u003e\u003d 0)`\n\nAnd then replace `if (monitor_id \u003c 0)` with `if (monitor_id \u003d\u003d kFullDesktopScreenId)`",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "addd1f3bf6990744d8243366014769a5fb912b1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
