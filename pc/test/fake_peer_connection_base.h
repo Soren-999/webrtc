@@ -157,6 +157,12 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
       const override {
     return nullptr;
   }
+  const SessionDescriptionInterface* last_created_offer() const override {
+    return nullptr;
+  }
+  const SessionDescriptionInterface* last_created_answer() const override {
+    return nullptr;
+  }
 
   void RestartIce() override {}
 

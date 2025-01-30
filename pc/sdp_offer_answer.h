@@ -110,6 +110,8 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   const SessionDescriptionInterface* pending_local_description() const override;
   const SessionDescriptionInterface* pending_remote_description()
       const override;
+  const SessionDescriptionInterface* last_created_offer() const;
+  const SessionDescriptionInterface* last_created_answer() const;
 
   bool NeedsIceRestart(const std::string& content_name) const override;
   bool IceRestartPending(const std::string& content_name) const override;
