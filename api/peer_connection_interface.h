@@ -1013,6 +1013,9 @@ class RTC_EXPORT PeerConnectionInterface : public webrtc::RefCountInterface {
   virtual const SessionDescriptionInterface* pending_remote_description()
       const = 0;
 
+  virtual const SessionDescriptionInterface* last_created_offer() const = 0;
+  virtual const SessionDescriptionInterface* last_created_answer() const = 0;
+
   // Tells the PeerConnection that ICE should be restarted. This triggers a need
   // for negotiation and subsequent CreateOffer() calls will act as if
   // RTCOfferAnswerOptions::ice_restart is true.

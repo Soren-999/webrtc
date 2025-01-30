@@ -158,6 +158,14 @@ class MockPeerConnectionInterface : public webrtc::PeerConnectionInterface {
               pending_remote_description,
               (),
               (const, override));
+  MOCK_METHOD(const SessionDescriptionInterface*,
+              last_created_offer,
+              (),
+              (const, override));
+  MOCK_METHOD(const SessionDescriptionInterface*,
+              last_created_answer,
+              (),
+              (const, override));
   MOCK_METHOD(void, RestartIce, (), (override));
   MOCK_METHOD(void,
               CreateOffer,
