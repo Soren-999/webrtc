@@ -66,6 +66,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "689db406_d2c53c4b",
+        "filename": "test/fuzzers/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-30T21:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f48da9e9_55b1bf46",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 44
+      },
+      "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "118160f0_da9480bd",
         "filename": "test/fuzzers/sdp_integration_fuzzer.cc",
         "patchSetId": 1
@@ -77,6 +101,24 @@
       "writtenOn": "2025-01-30T10:12:28Z",
       "side": 1,
       "message": "this dependency looks suspecious...\nlooking into code, \u0027WaitUntil\u0027 looks even more suspecios for a fuzzer.\n\nanyway, that is out of the scope of what this patch fixes.",
+      "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b894a88b_2474e474",
+        "filename": "test/fuzzers/sdp_integration_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-30T21:51:12Z",
+      "side": 1,
+      "message": "The underlying problem here is that this does not inherit from PeerConnectionWrapper which hides that wait. Will check it it can be ported as a f\u0027up, should not be too hard.",
+      "parentUuid": "118160f0_da9480bd",
       "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
