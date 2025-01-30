@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1548a522_234a962f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-30T01:12:19Z",
+      "side": 1,
+      "message": "Figured out the very weird \"missing plugin\" woes.\n\nThe need to manually include of the forward declare might be particularly interesting for you because of environment.\n\nIWYU all the things!",
+      "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
