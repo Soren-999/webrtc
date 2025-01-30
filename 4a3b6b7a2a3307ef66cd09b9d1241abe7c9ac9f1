@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72bbf44_586e81a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-30T17:02:24Z",
+      "side": 1,
+      "message": "Thanks, nice CL!",
+      "revId": "4a3b6b7a2a3307ef66cd09b9d1241abe7c9ac9f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88c50d6_6b0b89e9",
+        "filename": "modules/desktop_capture/win/dxgi_output_duplicator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-01-30T17:02:24Z",
+      "side": 1,
+      "message": "Super nit: the parens are not necessary here",
+      "revId": "4a3b6b7a2a3307ef66cd09b9d1241abe7c9ac9f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
