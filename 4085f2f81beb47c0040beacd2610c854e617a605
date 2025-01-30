@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36e5a01_1f5c24d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-30T18:02:04Z",
+      "side": 1,
+      "message": "WDYT? I do not understand why the test assigns the rtx payload type to the rid but that might be an existing bug that relied on the new order. \n\nSince multicodec simulcast is still behind field trial we could disable the test for the time being and uplift.",
+      "revId": "4085f2f81beb47c0040beacd2610c854e617a605",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e7583e_7eceb426",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-30T18:02:04Z",
+      "side": 1,
+      "message": "this differs slightly from hta\u0027s take in line 240 above (I think). If the code runs out of PTs for RTX it will still add the primary PT. Should not be a practical problem yet.",
+      "revId": "4085f2f81beb47c0040beacd2610c854e617a605",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
