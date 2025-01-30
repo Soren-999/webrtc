@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58618fd_cf763087",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-01-30T08:16:49Z",
+      "side": 1,
+      "message": "These 2 have been moved, it should be `dtls_piggyback_get_ack_` and `dtls_piggyback_report_data_`.\n\nAlso, are dtls_piggyback_get_data_, dtls_piggyback_get_ack_ and dtls_piggyback_report_data_ expected to be either all set or all nullptr?\n\nWhat happens for example if we have dtls_piggyback_get_data_ but not dtls_piggyback_get_ack? If that is not possible, let\u0027s at least add a DCHECK?",
+      "range": {
+        "startLine": 2390,
+        "startChar": 6,
+        "endLine": 2391,
+        "endChar": 43
+      },
+      "revId": "29e639e0a495a537c610182ab9b04aed8cf10426",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb1d855_5af30f63",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-01-30T08:16:49Z",
+      "side": 1,
+      "message": "Nit: `/*dtls_piggyback_get_data\u003d*/nullptr, ...`\n\nIn another CL is OK. 😊",
+      "range": {
+        "startLine": 182,
+        "startChar": 49,
+        "endLine": 182,
+        "endChar": 74
+      },
+      "revId": "29e639e0a495a537c610182ab9b04aed8cf10426",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
