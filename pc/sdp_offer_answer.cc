@@ -5641,4 +5641,16 @@ bool SdpOfferAnswerHandler::ConfiguredForMedia() const {
   return context_->media_engine();
 }
 
+const SessionDescriptionInterface* SdpOfferAnswerHandler::last_created_offer()
+    const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  return last_created_offer_.get();
+}
+
+const SessionDescriptionInterface* SdpOfferAnswerHandler::last_created_answer()
+    const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  return last_created_answer_.get();
+}
+
 }  // namespace webrtc

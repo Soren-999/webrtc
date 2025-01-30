@@ -95,6 +95,8 @@ PROXY_CONSTMETHOD0(const SessionDescriptionInterface*,
                    current_remote_description)
 PROXY_CONSTMETHOD0(const SessionDescriptionInterface*,
                    pending_local_description)
+PROXY_CONSTMETHOD0(const SessionDescriptionInterface*, last_created_offer)
+PROXY_CONSTMETHOD0(const SessionDescriptionInterface*, last_created_answer)
 PROXY_CONSTMETHOD0(const SessionDescriptionInterface*,
                    pending_remote_description)
 PROXY_METHOD0(void, RestartIce)
