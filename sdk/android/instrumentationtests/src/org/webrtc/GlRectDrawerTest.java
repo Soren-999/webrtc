@@ -51,8 +51,8 @@ public class GlRectDrawerTest {
       int width, int height, ByteBuffer actual, ByteBuffer expected) {
     actual.rewind();
     expected.rewind();
-    assertEquals(actual.remaining(), width * ((long) height) * 3L);
-    assertEquals(expected.remaining(), width * ((long) height) * 3L);
+    assertEquals(width * ((long) height) * 3L, actual.remaining());
+    assertEquals(width * ((long) height) * 3L, expected.remaining());
     for (int y = 0; y < height; ++y) {
       for (int x = 0; x < width; ++x) {
         final int actualR = actual.get() & 0xFF;
@@ -75,7 +75,7 @@ public class GlRectDrawerTest {
   // Convert RGBA ByteBuffer to RGB ByteBuffer.
   private static ByteBuffer stripAlphaChannel(ByteBuffer rgbaBuffer) {
     rgbaBuffer.rewind();
-    assertEquals(rgbaBuffer.remaining() % 4, 0);
+assertEquals(rgbaBuffer.remaining() % 4, 0);
     final int numberOfPixels = rgbaBuffer.remaining() / 4;
     final ByteBuffer rgbBuffer = ByteBuffer.allocateDirect(numberOfPixels * 3);
     while (rgbaBuffer.hasRemaining()) {
