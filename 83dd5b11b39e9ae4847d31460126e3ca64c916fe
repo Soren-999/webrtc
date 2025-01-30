@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3baa5572_f59a732f",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-30T19:05:13Z",
+      "side": 1,
+      "message": "obviously calling something that takes an array with a single codec is not great but I don\u0027t want to flip-flop on style for a cherry-pick.\n\nI think we can write this as\nfor (cap : caps) {\n  codec \u003d AssignPayloadType(cap)\n  rtx_codec \u003d AssignRtxPayloadType(codec)\n  push-both\n}\nin a future CL.",
+      "revId": "83dd5b11b39e9ae4847d31460126e3ca64c916fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
