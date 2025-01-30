@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4395872_c8a56a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-01-30T17:03:57Z",
+      "side": 1,
+      "message": "Hello Kári!\n\nCould you PTAL at this simple fix to strong reference being null and crashing when later used in @syncronized block?\n\nThanks a lot in advance,\nYury.",
+      "revId": "293fd435705e069806c78168bea3dba04824dd7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
