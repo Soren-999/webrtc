@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d14866_11e3b7bb",
+        "filename": "sdk/objc/native/src/audio/audio_device_ios.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-01-30T09:14:29Z",
+      "side": 1,
+      "message": "Remove TODO?",
+      "revId": "05c14a6949e3d2bd22869bbf8fa45fd02af8c365",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
