@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f84359_31627fd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-01-30T13:34:28Z",
+      "side": 1,
+      "message": "Hello Kári,\n\nCould you please review this CL where I\u0027ve unified handing of weak fererences in \nPeerConnectionDelegateAdapter. Before chagnes some of the methods had directly used weak references which supposedly caused crashed in some edge-cases. I\u0027ve attached example to the linked issue.\n\nThanks a lot in advance,\nYury.",
+      "revId": "ecb20f70c904e2d3c0e2f12a5dff31449753e106",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
