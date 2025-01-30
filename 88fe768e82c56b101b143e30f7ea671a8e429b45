@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1b19b835_ed512473",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-30T10:12:28Z",
+      "side": 1,
+      "message": "Issues like this increases by doubts using forward declarations in Environment was a right decision. I might revisit that to decrease manual work of resolving dependencies.\n\nEven (accidental) transition dependency on interfaces Environment provide access to might be better than manual work of adding them.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1548a522_234a962f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,46 @@
       "writtenOn": "2025-01-30T01:12:19Z",
       "side": 1,
       "message": "Figured out the very weird \"missing plugin\" woes.\n\nThe need to manually include of the forward declare might be particularly interesting for you because of environment.\n\nIWYU all the things!",
+      "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48da9e9_55b1bf46",
+        "filename": "test/fuzzers/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-30T10:12:28Z",
+      "side": 1,
+      "message": "```suggestion\n    \"../../system_wrappers\",\n```",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 44
+      },
+      "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118160f0_da9480bd",
+        "filename": "test/fuzzers/sdp_integration_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-30T10:12:28Z",
+      "side": 1,
+      "message": "this dependency looks suspecious...\nlooking into code, \u0027WaitUntil\u0027 looks even more suspecios for a fuzzer.\n\nanyway, that is out of the scope of what this patch fixes.",
       "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
