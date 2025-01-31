@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afa007e_afd88d4c",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-01-31T13:03:34Z",
+      "side": 0,
+      "message": "Had to increase this. Post-encode frame dropping ignores (for a good reason; it prevents huge encoded frames) max consec drops. In 1fps test we got 1 more drop with 1000bps.",
+      "range": {
+        "startLine": 240,
+        "startChar": 24,
+        "endLine": 240,
+        "endChar": 28
+      },
+      "revId": "d643be9fdce42d1a46a6445eb8c0253bd6025234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
