@@ -3298,5 +3298,33 @@ TEST(DcSctpSocketTest, ConnectionCanContinueFromSecondInitAck) {
   EXPECT_THAT(msg->payload(), SizeIs(kLargeMessageSize));
 }
 
+TEST(DcSctpSocketTest, DoesNotIncludeDcepInBufferedAmount) {
+  DcSctpOptions options = {
+      .ppid_to_exclude_from_buffered_amount = PPID(50),
+  };
+  SocketUnderTest a("A", options);
+
+  // Simulate that this SCTP stream is used for a data channel that is not
+  // negotiated, and opened with DCEP before the peer connection has been
+  // setup. First, the DATA_CHANNEL_OPEN message is enqueued on the stream.
+  a.socket.Send(DcSctpMessage(StreamID(1), PPID(50), std::vector<uint8_t>(100)),
+                kSendOptions);
+
+  EXPECT_EQ(a.socket.buffered_amount(StreamID(1)), 0u);
+
+  // Then the actual message is enqueued.
+  a.socket.Send(DcSctpMessage(StreamID(1), PPID(53), std::vector<uint8_t>(100)),
+                kSendOptions);
+
+  EXPECT_EQ(a.socket.buffered_amount(StreamID(1)), 100u);
+
+  // Then the peer connection is established.
+  SocketUnderTest z("Z");
+  a.socket.Connect();
+  ExchangeMessages(a, z);
+
+  EXPECT_EQ(a.socket.buffered_amount(StreamID(1)), 0u);
+}
+
 }  // namespace
 }  // namespace dcsctp
