@@ -217,7 +217,8 @@ DcSctpSocket::DcSctpSocket(absl::string_view log_prefix,
                   &callbacks_,
                   options_.mtu,
                   options_.default_stream_priority,
-                  options_.total_buffered_amount_low_threshold) {}
+                  options_.total_buffered_amount_low_threshold,
+                  options_.ppid_to_exclude_from_buffered_amount) {}
 
 std::string DcSctpSocket::log_prefix() const {
   return log_prefix_ + "[" + std::string(ToString(state_)) + "] ";

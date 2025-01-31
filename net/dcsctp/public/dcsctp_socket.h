@@ -607,7 +607,8 @@ class DcSctpSocketInterface {
       rtc::ArrayView<const StreamID> outgoing_streams) = 0;
 
   // Returns the number of bytes of data currently queued to be sent on a given
-  // stream.
+  // stream. If `DcSctpOptions::ppid_to_exclude_from_buffered_amount` is set,
+  // data queued with this PPID will not be included in that number.
   virtual size_t buffered_amount(StreamID stream_id) const = 0;
 
   // Returns the number of buffered outgoing bytes that is considered "low" for

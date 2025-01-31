@@ -33,17 +33,20 @@ namespace dcsctp {
 using ::webrtc::TimeDelta;
 using ::webrtc::Timestamp;
 
-RRSendQueue::RRSendQueue(absl::string_view log_prefix,
-                         DcSctpSocketCallbacks* callbacks,
-                         size_t mtu,
-                         StreamPriority default_priority,
-                         size_t total_buffered_amount_low_threshold)
+RRSendQueue::RRSendQueue(
+    absl::string_view log_prefix,
+    DcSctpSocketCallbacks* callbacks,
+    size_t mtu,
+    StreamPriority default_priority,
+    size_t total_buffered_amount_low_threshold,
+    std::optional<PPID> ppid_to_exclude_from_buffered_amount)
     : log_prefix_(log_prefix),
       callbacks_(*callbacks),
       default_priority_(default_priority),
       scheduler_(log_prefix_, mtu),
-      total_buffered_amount_(
-          [this]() { callbacks_.OnTotalBufferedAmountLow(); }) {
+      total_buffered_amount_(ppid_to_exclude_from_buffered_amount, [this]() {
+        callbacks_.OnTotalBufferedAmountLow();
+      }) {
   total_buffered_amount_.SetLowThreshold(total_buffered_amount_low_threshold);
 }
 
@@ -97,12 +100,27 @@ bool RRSendQueue::IsConsistent() const {
 bool RRSendQueue::OutgoingStream::IsConsistent() const {
   size_t bytes = 0;
   for (const auto& item : items_) {
-    bytes += item.remaining_size;
+    if (!buffered_amount_.ppid_to_exclude().has_value() ||
+        item.message.ppid() != *buffered_amount_.ppid_to_exclude()) {
+      bytes += item.remaining_size;
+    }
   }
   return bytes == buffered_amount_.value();
 }
 
-void RRSendQueue::ThresholdWatcher::Decrease(size_t bytes) {
+void RRSendQueue::ThresholdWatcher::Increase(PPID ppid, size_t bytes) {
+  if (ppid_to_exclude_.has_value() && ppid == *ppid_to_exclude_) {
+    return;
+  }
+
+  value_ += bytes;
+}
+
+void RRSendQueue::ThresholdWatcher::Decrease(PPID ppid, size_t bytes) {
+  if (ppid_to_exclude_.has_value() && ppid == *ppid_to_exclude_) {
+    return;
+  }
+
   RTC_DCHECK(bytes <= value_);
   size_t old_value = value_;
   value_ -= bytes;
@@ -123,8 +141,9 @@ void RRSendQueue::ThresholdWatcher::SetLowThreshold(size_t low_threshold) {
 void RRSendQueue::OutgoingStream::Add(DcSctpMessage message,
                                       MessageAttributes attributes) {
   bool was_active = bytes_to_send_in_next_message() > 0;
-  buffered_amount_.Increase(message.payload().size());
-  parent_.total_buffered_amount_.Increase(message.payload().size());
+  buffered_amount_.Increase(message.ppid(), message.payload().size());
+  parent_.total_buffered_amount_.Increase(message.ppid(),
+                                          message.payload().size());
   OutgoingMessageId message_id = parent_.current_message_id;
   parent_.current_message_id =
       OutgoingMessageId(*parent_.current_message_id + 1);
@@ -186,8 +205,8 @@ std::optional<SendQueue::DataToSend> RRSendQueue::OutgoingStream::Produce(
 
     FSN fsn(item.current_fsn);
     item.current_fsn = FSN(*item.current_fsn + 1);
-    buffered_amount_.Decrease(payload.size());
-    parent_.total_buffered_amount_.Decrease(payload.size());
+    buffered_amount_.Decrease(ppid, payload.size());
+    parent_.total_buffered_amount_.Decrease(ppid, payload.size());
 
     SendQueue::DataToSend chunk(
         item.message_id, Data(stream_id, item.ssn.value_or(SSN(0)), *item.mid,
@@ -224,8 +243,9 @@ std::optional<SendQueue::DataToSend> RRSendQueue::OutgoingStream::Produce(
 
 void RRSendQueue::OutgoingStream::HandleMessageExpired(
     OutgoingStream::Item& item) {
-  buffered_amount_.Decrease(item.remaining_size);
-  parent_.total_buffered_amount_.Decrease(item.remaining_size);
+  buffered_amount_.Decrease(item.message.ppid(), item.remaining_size);
+  parent_.total_buffered_amount_.Decrease(item.message.ppid(),
+                                          item.remaining_size);
   if (item.attributes.lifecycle_id.IsSet()) {
     RTC_DLOG(LS_VERBOSE) << "Triggering OnLifecycleMessageExpired("
                          << item.attributes.lifecycle_id.value() << ", false)";
@@ -326,10 +346,12 @@ void RRSendQueue::OutgoingStream::Reset() {
     // If this message has been partially sent, reset it so that it will be
     // re-sent.
     auto& item = items_.front();
-    buffered_amount_.Increase(item.message.payload().size() -
-                              item.remaining_size);
-    parent_.total_buffered_amount_.Increase(item.message.payload().size() -
-                                            item.remaining_size);
+    buffered_amount_.Increase(
+        item.message.ppid(),
+        item.message.payload().size() - item.remaining_size);
+    parent_.total_buffered_amount_.Increase(
+        item.message.ppid(),
+        item.message.payload().size() - item.remaining_size);
     item.remaining_offset = 0;
     item.remaining_size = item.message.payload().size();
     item.mid = std::nullopt;
