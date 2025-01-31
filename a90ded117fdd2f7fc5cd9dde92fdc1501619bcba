@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91053434_63077cef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-01-31T12:45:34Z",
+      "side": 1,
+      "message": "It would be better to create a reland (revert a revert CL), then patch it locally in a new branch, make changes and upload them. This way changes to the relanded CL would be clearly separated in it\u0027s own patchsets.",
+      "revId": "a90ded117fdd2f7fc5cd9dde92fdc1501619bcba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
