@@ -606,6 +606,61 @@ TEST(RRSendQueueTest, TriggersOnBufferedAmountAtZeroLowWhenSent) {
   EXPECT_EQ(q.buffered_amount(StreamID(1)), 0u);
 }
 
+TEST(RRSendQueueTest, DoesNotIncrementBufferedAmountForAnExcludedPpid) {
+  PPID kExcludedPpid = PPID(50);
+  testing::NiceMock<MockDcSctpSocketCallbacks> cb;
+  RRSendQueue q("", &cb, kMtu, kDefaultPriority, kBufferedAmountLowThreshold,
+                /*ppid_to_exclude_from_buffered_amount=*/kExcludedPpid);
+  q.Add(kNow,
+        DcSctpMessage(StreamID(1), kExcludedPpid, std::vector<uint8_t>(1)));
+  EXPECT_EQ(q.buffered_amount(StreamID(1)), 0u);
+
+  EXPECT_CALL(cb, OnBufferedAmountLow(StreamID(1))).Times(0);
+
+  ASSERT_HAS_VALUE_AND_ASSIGN(SendQueue::DataToSend chunk1,
+                              q.Produce(kNow, kOneFragmentPacketSize));
+  EXPECT_EQ(chunk1.data.stream_id, StreamID(1));
+  EXPECT_THAT(chunk1.data.payload, SizeIs(1));
+  EXPECT_EQ(q.buffered_amount(StreamID(1)), 0u);
+}
+
+TEST(RRSendQueueTest, OnlyIncrementsBufferedAmountForNonExcludedPpid) {
+  // Builds on `DoesNotIncrementBufferedAmountForAnExcludedPpid` and tests
+  // more complicated interactions, mixing excluded and non-excluded PPIDs.
+  PPID kExcludedPpid = PPID(50);
+  PPID kIncludedPpid = PPID(51);
+  testing::NiceMock<MockDcSctpSocketCallbacks> cb;
+  RRSendQueue q("", &cb, kMtu, kDefaultPriority, kBufferedAmountLowThreshold,
+                /*ppid_to_exclude_from_buffered_amount=*/kExcludedPpid);
+  q.Add(kNow,
+        DcSctpMessage(StreamID(1), kIncludedPpid, std::vector<uint8_t>(8)));
+  EXPECT_EQ(q.buffered_amount(StreamID(1)), 8u);
+  q.Add(kNow,
+        DcSctpMessage(StreamID(1), kExcludedPpid, std::vector<uint8_t>(8)));
+  EXPECT_EQ(q.buffered_amount(StreamID(1)), 8u);
+  q.Add(kNow,
+        DcSctpMessage(StreamID(1), kIncludedPpid, std::vector<uint8_t>(8)));
+  EXPECT_EQ(q.buffered_amount(StreamID(1)), 16u);
+
+  ASSERT_HAS_VALUE_AND_ASSIGN(SendQueue::DataToSend chunk1, q.Produce(kNow, 8));
+  EXPECT_EQ(chunk1.data.stream_id, StreamID(1));
+  EXPECT_THAT(chunk1.data.ppid, kIncludedPpid);
+  EXPECT_THAT(chunk1.data.payload, SizeIs(8));
+  EXPECT_EQ(q.buffered_amount(StreamID(1)), 8u);
+
+  ASSERT_HAS_VALUE_AND_ASSIGN(SendQueue::DataToSend chunk2, q.Produce(kNow, 8));
+  EXPECT_EQ(chunk2.data.stream_id, StreamID(1));
+  EXPECT_THAT(chunk2.data.ppid, kExcludedPpid);
+  EXPECT_THAT(chunk2.data.payload, SizeIs(8));
+  EXPECT_EQ(q.buffered_amount(StreamID(1)), 8u);
+
+  ASSERT_HAS_VALUE_AND_ASSIGN(SendQueue::DataToSend chunk3, q.Produce(kNow, 8));
+  EXPECT_EQ(chunk3.data.stream_id, StreamID(1));
+  EXPECT_THAT(chunk3.data.ppid, kIncludedPpid);
+  EXPECT_THAT(chunk3.data.payload, SizeIs(8));
+  EXPECT_EQ(q.buffered_amount(StreamID(1)), 0u);
+}
+
 TEST(RRSendQueueTest, WillRetriggerOnBufferedAmountLowIfAddingMore) {
   testing::NiceMock<MockDcSctpSocketCallbacks> cb;
   RRSendQueue q("", &cb, kMtu, kDefaultPriority, kBufferedAmountLowThreshold);

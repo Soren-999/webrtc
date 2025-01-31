@@ -98,6 +98,10 @@ struct DcSctpOptions {
   // this value, will trigger `DcSctpCallbacks::OnTotalBufferedAmountLow`.
   size_t total_buffered_amount_low_threshold = 1'800'000;
 
+  // If set, packets sent on a stream with this PPID will not increment
+  // buffered_amount on a stream.
+  std::optional<PPID> ppid_to_exclude_from_buffered_amount = std::nullopt;
+
   // Max allowed RTT value. When the RTT is measured and it's found to be larger
   // than this value, it will be discarded and not used for e.g. any RTO
   // calculation. The default value is an extreme maximum but can be adapted

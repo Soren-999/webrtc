@@ -54,11 +54,13 @@ namespace dcsctp {
 //    is the one asking to produce the message.
 class RRSendQueue : public SendQueue {
  public:
-  RRSendQueue(absl::string_view log_prefix,
-              DcSctpSocketCallbacks* callbacks,
-              size_t mtu,
-              StreamPriority default_priority,
-              size_t total_buffered_amount_low_threshold);
+  RRSendQueue(
+      absl::string_view log_prefix,
+      DcSctpSocketCallbacks* callbacks,
+      size_t mtu,
+      StreamPriority default_priority,
+      size_t total_buffered_amount_low_threshold,
+      std::optional<PPID> ppid_to_exclude_from_buffered_amount = std::nullopt);
 
   // Indicates if the buffer is full. Note that it's up to the caller to ensure
   // that the buffer is not full prior to adding new items to it.
@@ -113,19 +115,23 @@ class RRSendQueue : public SendQueue {
   // callback.
   class ThresholdWatcher {
    public:
-    explicit ThresholdWatcher(std::function<void()> on_threshold_reached)
-        : on_threshold_reached_(std::move(on_threshold_reached)) {}
+    explicit ThresholdWatcher(std::optional<PPID> ppid_to_exclude,
+                              std::function<void()> on_threshold_reached)
+        : ppid_to_exclude_(ppid_to_exclude),
+          on_threshold_reached_(std::move(on_threshold_reached)) {}
     // Increases the value.
-    void Increase(size_t bytes) { value_ += bytes; }
+    void Increase(PPID ppid, size_t bytes);
     // Decreases the value and triggers `on_threshold_reached` if it's at or
     // below `low_threshold()`.
-    void Decrease(size_t bytes);
+    void Decrease(PPID ppid, size_t bytes);
 
     size_t value() const { return value_; }
     size_t low_threshold() const { return low_threshold_; }
     void SetLowThreshold(size_t low_threshold);
+    std::optional<PPID> ppid_to_exclude() const { return ppid_to_exclude_; }
 
    private:
+    const std::optional<PPID> ppid_to_exclude_;
     const std::function<void()> on_threshold_reached_;
     size_t value_ = 0;
     size_t low_threshold_ = 0;
@@ -146,7 +152,8 @@ class RRSendQueue : public SendQueue {
           next_unordered_mid_(MID(state ? state->next_unordered_mid : 0)),
           next_ordered_mid_(MID(state ? state->next_ordered_mid : 0)),
           next_ssn_(SSN(state ? state->next_ssn : 0)),
-          buffered_amount_(std::move(on_buffered_amount_low)) {}
+          buffered_amount_(parent_.total_buffered_amount_.ppid_to_exclude(),
+                           std::move(on_buffered_amount_low)) {}
 
     StreamID stream_id() const { return scheduler_stream_->stream_id(); }
 
