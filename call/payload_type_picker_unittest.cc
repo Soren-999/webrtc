@@ -205,9 +205,13 @@ TEST(PayloadTypePicker, VideoGetsTreatedSpecially) {
   // Valid for high range only.
   EXPECT_THAT(picker.SuggestMapping(h264_constrained, nullptr).value(), Ge(96));
   EXPECT_THAT(picker.SuggestMapping(vp9_profile_2, nullptr).value(), Ge(96));
-  // Valud for lower range.
+  // Valid for lower range.
   EXPECT_THAT(picker.SuggestMapping(h264_yuv444, nullptr).value(), Lt(63));
   EXPECT_THAT(picker.SuggestMapping(vp9_profile_3, nullptr).value(), Lt(63));
+  cricket::Codec vp9_profile_3_rtx =
+      cricket::CreateVideoRtxCodec(cricket::Codec::kIdNotSet, vp9_profile_3.id);
+  EXPECT_THAT(picker.SuggestMapping(vp9_profile_3_rtx, nullptr).value(),
+              Lt(63));
 }
 
 TEST(PayloadTypePicker, ChoosingH264Profiles) {
