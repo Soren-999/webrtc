@@ -121,6 +121,24 @@
       "parentUuid": "118160f0_da9480bd",
       "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3070cb8d_4a87c4ff",
+        "filename": "test/fuzzers/sdp_integration_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-31T10:22:52Z",
+      "side": 1,
+      "message": "I\u0027m worried about \u0027Wait\u0027 in fuzzer in general, not that it is surfaced.\nBut that just mean fuzzer won\u0027t run efficiently. Not really an issue. Fuzzers are still helpful even when slow.",
+      "parentUuid": "b894a88b_2474e474",
+      "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
