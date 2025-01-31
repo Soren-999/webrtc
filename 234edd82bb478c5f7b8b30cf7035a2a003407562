@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cbb60f_2d6d4c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-31T18:51:38Z",
+      "side": 1,
+      "message": "more consistency of the \"next to each other\" rule with this.",
+      "revId": "234edd82bb478c5f7b8b30cf7035a2a003407562",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

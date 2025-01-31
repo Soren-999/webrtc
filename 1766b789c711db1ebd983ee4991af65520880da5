@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4fde3e_518062db",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-31T18:51:38Z",
+      "side": 1,
+      "message": "there is similar code in pc/codec_vendor.cc which makes me wonder if \"give me your apt as int\" should be a helper in codec. For f\u0027up in case we want to cherry-pick this too.",
+      "revId": "1766b789c711db1ebd983ee4991af65520880da5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
