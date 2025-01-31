@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab11063a_18ae89ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-01-31T11:31:25Z",
+      "side": 1,
+      "message": "Hello Kári,\n\nPlease take a look at this small refactoring of map population inside RTCNetowrkMonitor.\n\nThanks a lot in advance,\nYury.",
+      "revId": "093ea5e8ea9a164d3a5f984844bbc8f166868650",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
