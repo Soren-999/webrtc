@@ -58,6 +58,15 @@ bool CodecPrefersLowerRange(const cricket::Codec& codec) {
   if (absl::EqualsIgnoreCase(codec.name, cricket::kFlexfecCodecName) ||
       absl::EqualsIgnoreCase(codec.name, cricket::kAv1CodecName)) {
     return true;
+  } else if (absl::EqualsIgnoreCase(codec.name, cricket::kRtxCodecName)) {
+    // For RTX prefer lower range if the associated codec is in that range.
+    std::string associated_pt_str;
+    int associated_pt;
+    return codec.GetParam(cricket::kCodecParamAssociatedPayloadType,
+                          &associated_pt_str) &&
+           rtc::FromString(associated_pt_str, &associated_pt) &&
+           associated_pt >= kFirstDynamicPayloadTypeLowerRange &&
+           associated_pt <= kLastDynamicPayloadTypeLowerRange;
   } else if (absl::EqualsIgnoreCase(codec.name, cricket::kH264CodecName)) {
     std::string profile_level_id;
     std::string packetization_mode;
