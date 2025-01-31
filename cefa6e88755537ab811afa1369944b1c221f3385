@@ -50,6 +50,24 @@
       "message": "+Mirko\n\nCan u take a look at this CL?\n\nAt the same time, if everything is appropriate, please help me submit this CL, because I do not have the corresponding permissions.\n\nThank you!",
       "revId": "cefa6e88755537ab811afa1369944b1c221f3385",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46085a51_c580c573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-01-31T12:55:49Z",
+      "side": 1,
+      "message": "Thanks for the CL. Yes, this LGTM.",
+      "parentUuid": "e8c96c95_42d8e97a",
+      "revId": "cefa6e88755537ab811afa1369944b1c221f3385",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
