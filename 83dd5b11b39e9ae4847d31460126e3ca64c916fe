@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "96094351_139df8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-31T09:19:40Z",
+      "side": 1,
+      "message": "LGTM % minor and nit comment",
+      "revId": "83dd5b11b39e9ae4847d31460126e3ca64c916fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3baa5572_f59a732f",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 9
@@ -14,6 +31,57 @@
       "writtenOn": "2025-01-30T19:05:13Z",
       "side": 1,
       "message": "obviously calling something that takes an array with a single codec is not great but I don\u0027t want to flip-flop on style for a cherry-pick.\n\nI think we can write this as\nfor (cap : caps) {\n  codec \u003d AssignPayloadType(cap)\n  rtx_codec \u003d AssignRtxPayloadType(codec)\n  push-both\n}\nin a future CL.",
+      "revId": "83dd5b11b39e9ae4847d31460126e3ca64c916fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe85ada_5f6fe845",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-31T09:19:40Z",
+      "side": 1,
+      "message": "nit: instead of if-else to avoid nesting\n```\nif (!include_rtx) {\n  output_codecs.push_back(codec);\n  continue;\n}\n```",
+      "revId": "83dd5b11b39e9ae4847d31460126e3ca64c916fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343b4bb2_3b5f2f13",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-31T09:19:40Z",
+      "side": 1,
+      "message": "Can we use new variables for the result of AddRtx and for iterating that result? It\u0027s error-prone that `result` and `codec` both have different meanings depending on where in this code block we are\n\ne.g.\n```\nwebrtc::RTCErrorOr\u003cstd::vector\u003cCodec\u003e\u003e add_rtx_result \u003d AddRtx(...);\nif (add_rtx_result.ok()) {\n  for (const auto\u0026 add_rtx_codec : add_rtx_result.value()) {\n    output_codecs.push_back(add_rtx_codec);\n  }\n} else {\n  ...\n}\n```\n\n(Feel free to think of a better name but \"rtx_codec\" would seem to imply it is the RTX codec but AddRtx interleaves the input codecs with the RTX codecs so it could be either a normal one or an RTX one so I didn\u0027t want to call it rtx)",
+      "revId": "83dd5b11b39e9ae4847d31460126e3ca64c916fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db700b1a_6b9870d0",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-31T09:19:40Z",
+      "side": 1,
+      "message": "Breaking this test is fine since this feature is not shipped but out of curiosity, why does this need to be disabled now?",
       "revId": "83dd5b11b39e9ae4847d31460126e3ca64c916fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

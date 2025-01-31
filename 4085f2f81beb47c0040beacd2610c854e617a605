@@ -33,6 +33,24 @@
       "message": "this differs slightly from hta\u0027s take in line 240 above (I think). If the code runs out of PTs for RTX it will still add the primary PT. Should not be a practical problem yet.",
       "revId": "4085f2f81beb47c0040beacd2610c854e617a605",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e335c7e_93d95d0b",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-31T09:19:40Z",
+      "side": 1,
+      "message": "My understanding: since we haven\u0027t changed the number of codecs we are attempting to add, the risk of running out of PTs have not changed with this CL. What has changed is that prior to this CL, assigning RTX was \"all or nothing\" (either all of them got the RTX or none of them did). But in this case since we\u0027re calling AddRtx multiple times, we can succeed with adding several RTX before we run into the PT exhaustion issue. So it sounds like an improvement to me. Though I suspect if we run out of PTs we\u0027re in a pretty bad state?",
+      "parentUuid": "56e7583e_7eceb426",
+      "revId": "4085f2f81beb47c0040beacd2610c854e617a605",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
