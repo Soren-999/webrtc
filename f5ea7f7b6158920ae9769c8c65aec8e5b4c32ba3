@@ -16,6 +16,24 @@
       "message": "We normally prefer to use \"enum class\", which does not let the enum values clutter up the webrtc namespace. Did you consider this option?",
       "revId": "f5ea7f7b6158920ae9769c8c65aec8e5b4c32ba3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65a1543_d86e212a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3417290
+      },
+      "writtenOn": "2025-02-01T15:45:16Z",
+      "side": 1,
+      "message": "Thank you for your review. I have changed enum to enum class. In addition, I found that there are still some places in this file where enum class is not used.",
+      "parentUuid": "b45f6e0b_9c2a90da",
+      "revId": "f5ea7f7b6158920ae9769c8c65aec8e5b4c32ba3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
