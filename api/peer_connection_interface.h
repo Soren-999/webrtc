@@ -277,14 +277,25 @@ class RTC_EXPORT PeerConnectionInterface : public webrtc::RefCountInterface {
   };
   typedef std::vector<IceServer> IceServers;
 
-  enum IceTransportsType {
-    // TODO(pthatcher): Rename these kTransporTypeXXX, but update
-    // Chromium at the same time.
-    kNone,
-    kRelay,
-    kNoHost,
-    kAll
+  // https://w3c.github.io/webrtc-pc/#rtcicetransportpolicy-enum
+  enum class IceTransportPolicy {
+    kIceTransportPolicyNone,  // Useful nonstandard extension
+    kIceTransportPolicyRelay,
+    kIceTransportPolicyNoHost,  // Useful nonstandard extension
+    kIceTransportPolicyAll
   };
+
+  // TODO(webrtc:393606987): Once Chromium's code is updated, they can be
+  // removed.
+  using IceTransportsType = IceTransportPolicy;
+  static constexpr IceTransportPolicy kNone =
+      IceTransportPolicy::kIceTransportPolicyNone;
+  static constexpr IceTransportPolicy kRelay =
+      IceTransportPolicy::kIceTransportPolicyRelay;
+  static constexpr IceTransportPolicy kNoHost =
+      IceTransportPolicy::kIceTransportPolicyNoHost;
+  static constexpr IceTransportPolicy kAll =
+      IceTransportPolicy::kIceTransportPolicyAll;
 
   // https://tools.ietf.org/html/draft-ietf-rtcweb-jsep-24#section-4.1.1
   enum BundlePolicy {
