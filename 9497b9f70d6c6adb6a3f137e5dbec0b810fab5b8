@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16c5ba4_0491dfec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-02T08:43:04Z",
+      "side": 1,
+      "message": "I\u0027m going to ask you to make this CL quite a bit larger:\nThere are many usages of these constants inside WebRTC. Can you change them all?\n(I count 33 usages of kAll according to cs/)\n\nEasiest way to be sure you know where they are used is to comment out the backwards-compatibility declarations and compile.... once you\u0027ve done the same thing in Chrome, you can add [[deprecated]] to the backwards-compatible declarations so that internal sources can get warnings and we\u0027re safe against them sneaking back in Chrome and WebRTC.",
+      "revId": "9497b9f70d6c6adb6a3f137e5dbec0b810fab5b8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ac09f3_c9037982",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-02T08:43:04Z",
+      "side": 1,
+      "message": "I suspect you want to type these as int not IceTransportPolicy and add conversions, since enum is interchangeable with int, but enum class is not. (If I remember my C++ rightly)",
+      "revId": "9497b9f70d6c6adb6a3f137e5dbec0b810fab5b8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
