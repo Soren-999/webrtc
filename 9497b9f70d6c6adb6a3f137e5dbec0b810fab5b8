@@ -18,6 +18,40 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7812086_a6c77355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-02T08:45:46Z",
+      "side": 1,
+      "message": "Followup: Suggesting shorter k-names",
+      "revId": "9497b9f70d6c6adb6a3f137e5dbec0b810fab5b8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28f8f00_7e556e7c",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-02T08:45:46Z",
+      "side": 1,
+      "message": "FWIW, you will now have to type IceTransportPolicy::kIceTransportPolicyNone every time you use this constant. I think kIceTransportPolicy::kNone is quite long enough - kNone will not be in the webrtc namespace that way.",
+      "revId": "9497b9f70d6c6adb6a3f137e5dbec0b810fab5b8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3ac09f3_c9037982",
