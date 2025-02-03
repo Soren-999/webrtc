@@ -39,6 +39,30 @@
       },
       "revId": "6a5f6b7fe947bb7181020fa9b0fb51007c5101db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3439cf6e_7570ba9c",
+        "filename": "sdk/objc/api/peerconnection/RTCPeerConnection.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-02-03T12:12:58Z",
+      "side": 1,
+      "message": "From that point of view yes, but my motivation was not to even allocate ObjC wrapperrs in case there is no delegate to report to. And I\u0027ve tried to be consistent in all methods - so all of them check pc and delegate and only then doing some allocations and reporting. Let me known if it does not make sence from your point of view, I\u0027ll change rely on Obj-C nil handling.",
+      "parentUuid": "6720fec4_c85155b2",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "6a5f6b7fe947bb7181020fa9b0fb51007c5101db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
