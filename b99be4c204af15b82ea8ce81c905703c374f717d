@@ -16,6 +16,40 @@
       "message": "lets wait for hta@ with this one",
       "revId": "b99be4c204af15b82ea8ce81c905703c374f717d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923b9612_4dfe2fa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-03T08:39:59Z",
+      "side": 1,
+      "message": "This should be a pure refactor with no-change in behavior, right?",
+      "revId": "b99be4c204af15b82ea8ce81c905703c374f717d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6d566c_8bf70325",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-03T08:39:59Z",
+      "side": 1,
+      "message": "I think we should still add the primary codec, yes, and suggest removing this TODO unless people disagree with my assessment, but:\n1. While bad an unexpected not to get the RTX, if we don\u0027t add the primary codec we\u0027re robbing the app of deciding what to do here.\n2. The primary codec\u0027s PT is burnt anyway, we\u0027re not getting it back might as well use it.",
+      "revId": "b99be4c204af15b82ea8ce81c905703c374f717d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
