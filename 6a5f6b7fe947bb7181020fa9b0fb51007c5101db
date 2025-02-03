@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add76cd8_f979497b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-02-03T11:49:04Z",
+      "side": 1,
+      "message": "LGTM, and thanks for filing a bug too with context.\n\nI left one comment about omitting the nil-checks for the delegate, I don\u0027t think we need those.",
+      "revId": "6a5f6b7fe947bb7181020fa9b0fb51007c5101db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6720fec4_c85155b2",
+        "filename": "sdk/objc/api/peerconnection/RTCPeerConnection.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-02-03T11:49:04Z",
+      "side": 1,
+      "message": "Here and elsewhere, I don\u0027t think the explicit nil-check for the delegate should be needed, as we can rely on obj-c semantics when passing a message to nil.",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "6a5f6b7fe947bb7181020fa9b0fb51007c5101db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
