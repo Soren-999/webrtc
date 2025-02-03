@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be30741_5f03aa39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-02-03T11:09:05Z",
+      "side": 1,
+      "message": "Kári, could you PTAL at anothe two CLs which fixes two crashes I\u0027ve observed via Firebase Crashlytics:\n\n1. https://webrtc-review.googlesource.com/c/src/+/375901\n2. https://webrtc-review.googlesource.com/c/src/+/375880",
+      "revId": "535ea9e4658af27955a773d6504a63bd50f5f489",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

@@ -63,6 +63,30 @@
       },
       "revId": "bde715ebc918d54a41ac4033f091396165bbc317",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cadd9f_d89d7bf2",
+        "filename": "sdk/objc/components/network/RTCNetworkMonitor.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-02-03T11:09:05Z",
+      "side": 1,
+      "message": "Actually this was from version with `unique_ptr` I\u0027ve tried initially :) So removed it at all.",
+      "parentUuid": "a2f1f804_164a6b39",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "bde715ebc918d54a41ac4033f091396165bbc317",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
