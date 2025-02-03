@@ -16,6 +16,24 @@
       "message": "Hello Kári,\n\nCould you PTAL at very small optimization in a way statistics dictionary copied in ObjC code.\n\nThanks a lot,\nYury.",
       "revId": "388f695833fa77fbce97327c6941a9fc1c0b320d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3f7d2d_e4475371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-02-03T10:37:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "14c82995_bb7ae093",
+      "revId": "388f695833fa77fbce97327c6941a9fc1c0b320d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
