@@ -13,6 +13,7 @@
 
 #include <stdint.h>
 
+#include <array>
 #include <cstddef>
 #include <map>
 #include <optional>
@@ -248,6 +249,8 @@ class RTC_EXPORT EncodedImage {
   VideoRotation rotation_ = kVideoRotation_0;
   VideoContentType content_type_ = VideoContentType::UNSPECIFIED;
   int qp_ = -1;  // Quantizer value.
+  // Peak signal to noise ratio, Y/U/V components.
+  std::optional<std::array<double, 3>> psnr_;
 
   struct Timing {
     uint8_t flags = VideoSendTiming::kInvalid;

@@ -63,6 +63,7 @@
 #include "call/call.h"
 #include "call/flexfec_receive_stream.h"
 #include "call/packet_receiver.h"
+#include "call/payload_type.h"
 #include "call/payload_type_picker.h"
 #include "call/receive_stream.h"
 #include "call/rtp_config.h"
@@ -2547,6 +2548,11 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::GetPerLayerVideoSenderInfos(
       info.report_block_datas.push_back(*stream_stats.report_block_data);
     }
     info.qp_sum = stream_stats.qp_sum;
+    if (stream_stats.psnr_sum.has_value()) {
+      info.psnr_sum = {(*stream_stats.psnr_sum)[0], (*stream_stats.psnr_sum)[1],
+                       (*stream_stats.psnr_sum)[2]};
+    }
+    info.psnr_measurements = stream_stats.psnr_measurements;
     info.total_encode_time_ms = stream_stats.total_encode_time_ms;
     info.total_encoded_bytes_target = stream_stats.total_encoded_bytes_target;
     info.huge_frames_sent = stream_stats.huge_frames_sent;
@@ -2596,6 +2602,21 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::GetAggregatedVideoSenderInfo(
         info.qp_sum = 0;
       }
       info.qp_sum = *info.qp_sum + *infos[i].qp_sum;
+    }
+    if (infos[i].psnr_sum) {
+      if (!info.psnr_sum) {
+        info.psnr_sum = {0, 0, 0};
+      }
+      (*info.psnr_sum)[0] = (*info.psnr_sum)[0] + (*infos[i].psnr_sum)[0];
+      (*info.psnr_sum)[1] = (*info.psnr_sum)[1] + (*infos[i].psnr_sum)[1];
+      (*info.psnr_sum)[2] = (*info.psnr_sum)[2] + (*infos[i].psnr_sum)[2];
+    }
+    if (infos[i].psnr_measurements) {
+      if (!info.psnr_measurements) {
+        info.psnr_measurements = 0;
+      }
+      info.psnr_measurements =
+          *info.psnr_measurements + *infos[i].psnr_measurements;
     }
     info.frames_encoded += infos[i].frames_encoded;
     info.frames_sent += infos[i].frames_sent;
