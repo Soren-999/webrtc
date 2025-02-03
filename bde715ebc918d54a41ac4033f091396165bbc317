@@ -39,6 +39,30 @@
       },
       "revId": "bde715ebc918d54a41ac4033f091396165bbc317",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f1f804_164a6b39",
+        "filename": "sdk/objc/components/network/RTCNetworkMonitor.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-02-03T10:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40eba156_2253f63c",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "bde715ebc918d54a41ac4033f091396165bbc317",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
