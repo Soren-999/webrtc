@@ -16,6 +16,40 @@
       "message": "BasicPortAllocator is one of the remaining users of the global field trials. \nThough it does take field_trial at construction, that parameter is optional, and PortAllocator fallbacks to the global field trials when passed field_trials is nullptr. I would like to reduce number of places where BasicPortAllocator is created to simplify reliable field trial propagation into it.\n\nIf attached bug can be resolved, i.e., PortAllocator become not injectable, and thus is created only by PeerConnectionFactory, then passing Environment into it would become trivial.",
       "revId": "27939598a78e985061083e788497ecd264e2d85a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f311296b_ff287bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-03T04:27:08Z",
+      "side": 1,
+      "message": "Seems tidier. Go for it.",
+      "revId": "27939598a78e985061083e788497ecd264e2d85a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518d3637_2691a77f",
+        "filename": "pc/peer_connection_bundle_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-03T04:27:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // Each PeerConnection has its own `NetworkManager` which is injected into\n```",
+      "revId": "27939598a78e985061083e788497ecd264e2d85a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
