@@ -9432,8 +9432,10 @@ std::string TestParametersVideoCodecAndAllowI420ConversionToString(
 
 constexpr std::pair<VideoCodecType, bool> kVP8DisallowConversion =
     std::make_pair(kVideoCodecVP8, /*allow_i420_conversion=*/false);
+#if defined(RTC_ENABLE_VP9)
 constexpr std::pair<VideoCodecType, bool> kVP9DisallowConversion =
     std::make_pair(kVideoCodecVP9, /*allow_i420_conversion=*/false);
+#endif  // defined(RTC_ENABLE_VP9)
 constexpr std::pair<VideoCodecType, bool> kAV1AllowConversion =
     std::make_pair(kVideoCodecAV1, /*allow_i420_conversion=*/false);
 #if defined(WEBRTC_USE_H264)
@@ -9447,7 +9449,9 @@ INSTANTIATE_TEST_SUITE_P(
     All,
     VideoStreamEncoderWithRealEncoderTest,
     ::testing::Values(kVP8DisallowConversion,
+#if defined(RTC_ENABLE_VP9)
                       kVP9DisallowConversion,
+#endif  // defined(RTC_ENABLE_VP9)
                       kAV1AllowConversion,
                       kH264AllowConversion),
     TestParametersVideoCodecAndAllowI420ConversionToString);
@@ -9456,7 +9460,9 @@ INSTANTIATE_TEST_SUITE_P(
     All,
     VideoStreamEncoderWithRealEncoderTest,
     ::testing::Values(kVP8DisallowConversion,
+#if defined(RTC_ENABLE_VP9)
                       kVP9DisallowConversion,
+#endif  // defined(RTC_ENABLE_VP9)
                       kAV1AllowConversion),
     TestParametersVideoCodecAndAllowI420ConversionToString);
 #endif
