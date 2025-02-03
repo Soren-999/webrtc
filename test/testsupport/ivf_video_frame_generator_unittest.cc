@@ -199,6 +199,7 @@ TEST_F(IvfVideoFrameGeneratorTest, Vp8DoubleRead) {
   }
 }
 
+#ifdef RTC_ENABLE_VP9
 TEST_F(IvfVideoFrameGeneratorTest, Vp9) {
   CreateTestVideoFile(VideoCodecType::kVideoCodecVP9, CreateVp9Encoder(env_));
   IvfVideoFrameGenerator generator(env_, file_name_, /*fps_hint=*/std::nullopt);
@@ -208,6 +209,7 @@ TEST_F(IvfVideoFrameGeneratorTest, Vp9) {
     EXPECT_GT(I420PSNR(&expected_frame, &actual_frame), kExpectedMinPsnr);
   }
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 #if defined(WEBRTC_USE_H264)
 TEST_F(IvfVideoFrameGeneratorTest, H264) {

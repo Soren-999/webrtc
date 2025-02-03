@@ -267,6 +267,7 @@ void MultiCodecReceiveTest::RunTestWithCodecs(
   });
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(MultiCodecReceiveTest, SingleStreamReceivesVp8Vp9) {
   RunTestWithCodecs({{"VP8", 1}, {"VP9", 1}, {"VP8", 1}});
 }
@@ -274,6 +275,7 @@ TEST_F(MultiCodecReceiveTest, SingleStreamReceivesVp8Vp9) {
 TEST_F(MultiCodecReceiveTest, SingleStreamReceivesVp8Vp9WithTl) {
   RunTestWithCodecs({{"VP8", 2}, {"VP9", 2}, {"VP8", 2}});
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 #if defined(WEBRTC_USE_H264)
 TEST_F(MultiCodecReceiveTest, SingleStreamReceivesVp8H264) {

@@ -179,6 +179,7 @@ TEST(VideoStreamTest, SendsFecWithFlexFec) {
   EXPECT_GT(video_stats.substreams.begin()->second.rtp_stats.fec.packets, 0u);
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST(VideoStreamTest, ResolutionAdaptsToAvailableBandwidth) {
   // Declared before scenario to avoid use after free.
   std::atomic<size_t> num_qvga_frames_(0);
@@ -252,6 +253,7 @@ TEST(VideoStreamTest, ResolutionAdaptsToAvailableBandwidth) {
   EXPECT_GT(num_qvga_frames_, 0u);
   EXPECT_GT(num_vga_frames_, 0u);
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 TEST(VideoStreamTest, SuspendsBelowMinBitrate) {
   const DataRate kMinVideoBitrate = DataRate::KilobitsPerSec(30);

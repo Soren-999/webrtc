@@ -383,7 +383,7 @@ TEST(VideoCodecTestLibvpx, MAYBE_SimulcastVP8) {
   fixture->RunTest(rate_profiles, &rc_thresholds, &quality_thresholds, nullptr);
 }
 
-#if defined(WEBRTC_ANDROID)
+#if defined(WEBRTC_ANDROID) or !defined(RTC_ENABLE_VP9)
 #define MAYBE_SvcVP9 DISABLED_SvcVP9
 #else
 #define MAYBE_SvcVP9 SvcVP9

@@ -170,6 +170,7 @@ struct Vp9TestParams {
 
 using ParameterizationType = std::tuple<Vp9TestParams, bool>;
 
+#if defined(RTC_ENABLE_VP9)
 std::string ParamInfoToStr(
     const testing::TestParamInfo<ParameterizationType>& info) {
   rtc::StringBuilder sb;
@@ -177,6 +178,7 @@ std::string ParamInfoToStr(
      << (std::get<1>(info.param) ? "WithIdentifier" : "WithoutIdentifier");
   return sb.str();
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 }  // namespace
 
@@ -4355,6 +4357,7 @@ TEST_F(VideoSendStreamTest, TestScalabilityModeVp8SimulcastWithoutSimAdapter) {
                      {ScalabilityMode::kL1T2, ScalabilityMode::kL1T2});
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(VideoSendStreamTest, TestTemporalLayersVp9) {
   test::FunctionVideoEncoderFactory encoder_factory(
       [](const Environment& env, const SdpVideoFormat& format) {
@@ -4365,5 +4368,6 @@ TEST_F(VideoSendStreamTest, TestTemporalLayersVp9) {
                      /*num_temporal_layers=*/{2},
                      /*scalability_mode=*/{});
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 }  // namespace webrtc
