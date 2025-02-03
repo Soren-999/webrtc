@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49169a49_8e052663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-02-03T10:08:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ac9c08032bbfdf5d59b7151019d67a689da1158c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ec391f_14c7e82e",
+        "filename": "sdk/objc/api/peerconnection/RTCStatisticsReport.mm",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-02-03T10:08:26Z",
+      "side": 1,
+      "message": "can we write out the type here since it\u0027s not obvious from the right-hand side?",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 15
+      },
+      "revId": "ac9c08032bbfdf5d59b7151019d67a689da1158c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
