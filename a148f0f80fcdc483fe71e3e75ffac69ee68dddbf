@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91cf77bb_914e8302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-03T04:19:10Z",
+      "side": 1,
+      "message": "Code seems clean, as always.\nBut I\u0027m wondering about the choice of only allowing a single PPID to be excluded.\nThis is sufficient for the current WebRTC case, but the previous nonstandard Firefox segmenting system used multiple PPIDs.\nInsisting that only one PPID can be included \"feels\" like a layer violation. Should the argument be an absl::flat_set\u003cppid\u003e rather than a std::optional\u003cppid\u003e?\n\nYes, the overhead of set lookup is higher than that of optional checking. But is it enough higher to matter?",
+      "revId": "a148f0f80fcdc483fe71e3e75ffac69ee68dddbf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
