@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "044730eb_6019ef0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-03T08:57:54Z",
+      "side": 1,
+      "message": "Please also reference chromium:391132280 since this affects that issue too",
+      "revId": "17f62a6d8771e7544724d57307c69514ae37ce5f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8833f197_f0643701",
@@ -67,6 +84,24 @@
       "side": 1,
       "message": "I take it this would improve things for AV1 and some of the H264 codecs, but no matter what we do we\u0027ll have examples of +1 not working.\n\nFor example https://crbug.com/391132280#comment29 shows H264:109 does not get RTX:110. If I modify the fiddle to add an audio m\u003d line too we can see why, since 110 is already used for audio\u0027s `a\u003drtpmap:110 telephone-event/48000`\n\nIt seems to me that the biggest change from Stable to Canary (/w mitigatio applied) is that in Stable we used to start counting the H264 PTs from 102, allowing plenty of codecs to be added before reaching 110. While in Canary, 102 is for some reason not used and H264 starts counting from 107.\n\nDo we understand why this changed?",
       "parentUuid": "9604b1f4_e43936ed",
+      "revId": "17f62a6d8771e7544724d57307c69514ae37ce5f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3da4d05_0d88c56e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-03T08:57:54Z",
+      "side": 1,
+      "message": "Ah as per CL description this brings us a lot closer to Stable\u0027s PTs.\n\nStill this CL starts counting at 103, rather than 102? Heh",
+      "parentUuid": "67541efe_04f06a96",
       "revId": "17f62a6d8771e7544724d57307c69514ae37ce5f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
