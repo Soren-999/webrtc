@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8833f197_f0643701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-03T04:23:01Z",
+      "side": 1,
+      "message": "this will make Cisco\u0027s dependency on \"RTX is PT+1\" work in more cases, but it will still go out the door if renumbering happens.\n\nI don\u0027t like to make it work for them in most cases but not all.\nStill, whatever - this isn\u0027t untidy. Go for it.",
+      "revId": "17f62a6d8771e7544724d57307c69514ae37ce5f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
