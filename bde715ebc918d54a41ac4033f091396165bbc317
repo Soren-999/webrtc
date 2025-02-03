@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e66a0a38_3771e6e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-02-03T10:02:34Z",
+      "side": 1,
+      "message": "Thanks Yury!",
+      "revId": "bde715ebc918d54a41ac4033f091396165bbc317",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40eba156_2253f63c",
+        "filename": "sdk/objc/components/network/RTCNetworkMonitor.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-02-03T10:02:34Z",
+      "side": 1,
+      "message": "nit, imports go before includes. Put this in before rtc_base, separated by newlines above and below.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "bde715ebc918d54a41ac4033f091396165bbc317",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
