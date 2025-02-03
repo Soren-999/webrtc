@@ -63,6 +63,30 @@
       },
       "revId": "6a5f6b7fe947bb7181020fa9b0fb51007c5101db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aab1a48_29c62d87",
+        "filename": "sdk/objc/api/peerconnection/RTCPeerConnection.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-02-03T12:43:09Z",
+      "side": 1,
+      "message": "Ok, reading further down that makes sense, and I agree it seems good to be consistent rather than check only in places where objects are allocated etc. Thanks!",
+      "parentUuid": "3439cf6e_7570ba9c",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "6a5f6b7fe947bb7181020fa9b0fb51007c5101db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
