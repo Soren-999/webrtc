@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf6fd9e_442537da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T17:18:14Z",
+      "side": 1,
+      "message": "Yes! This is basically a compromise between keeping the old +1 pattern and Haralds more readable new logic.",
+      "parentUuid": "923b9612_4dfe2fa7",
+      "revId": "b99be4c204af15b82ea8ce81c905703c374f717d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd6d566c_8bf70325",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-02-03T08:39:59Z",
       "side": 1,
       "message": "I think we should still add the primary codec, yes, and suggest removing this TODO unless people disagree with my assessment, but:\n1. While bad an unexpected not to get the RTX, if we don\u0027t add the primary codec we\u0027re robbing the app of deciding what to do here.\n2. The primary codec\u0027s PT is burnt anyway, we\u0027re not getting it back might as well use it.",
+      "revId": "b99be4c204af15b82ea8ce81c905703c374f717d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ca1780_44a28c6a",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T17:18:14Z",
+      "side": 1,
+      "message": "Convincing argument about the primary codec being burnt!\n\nI do wonder if having rtx for some codecs but not others works in practice... will write a fiddle to find out!",
+      "parentUuid": "fd6d566c_8bf70325",
       "revId": "b99be4c204af15b82ea8ce81c905703c374f717d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
