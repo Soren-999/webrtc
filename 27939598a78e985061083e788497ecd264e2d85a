@@ -50,6 +50,24 @@
       "message": "```suggestion\n    // Each PeerConnection has its own `NetworkManager` which is injected into\n```",
       "revId": "27939598a78e985061083e788497ecd264e2d85a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7909cbf6_084630c8",
+        "filename": "pc/peer_connection_bundle_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T10:06:19Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "518d3637_2691a77f",
+      "revId": "27939598a78e985061083e788497ecd264e2d85a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
