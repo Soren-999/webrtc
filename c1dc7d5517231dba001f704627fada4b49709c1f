@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9fdeaa2_f77920b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-04T18:20:36Z",
+      "side": 1,
+      "message": "do you mind reviewing some test-only cleanup?\n\nThis is a slice from the https://webrtc-review.googlesource.com/c/src/+/376280\nto make latter easier to follow.",
+      "revId": "c1dc7d5517231dba001f704627fada4b49709c1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
