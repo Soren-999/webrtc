@@ -16,6 +16,23 @@
       "message": "While I\u0027ve never observed this log overflow, there was a similar log that overflowed depending on setParameters arguments which I had to fix here so I figured let\u0027s do the same:\nhttps://webrtc-review.googlesource.com/c/src/+/375520",
       "revId": "db33c279c5c1c9fcff571423c24e53c477780110",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64e6789_fda6ac91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-02-05T13:20:40Z",
+      "side": 1,
+      "message": "It improves readability, but significantly harms the debuggability. When you search the log for \"ReconfigureEncoder\", it matches one line only. So you end up with a bunch of header lines without any actual data you are searching for if the parts of the message are separated by newlines.\n\nIt was like that before and was changed to be exactly one line for that reason: https://webrtc-review.googlesource.com/c/src/+/339260\n\nI suggest to leave it as is.",
+      "revId": "db33c279c5c1c9fcff571423c24e53c477780110",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
