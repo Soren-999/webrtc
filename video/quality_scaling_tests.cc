@@ -451,6 +451,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrateIfScalingOff_Vp8) {
   RunBaseTest(&test);
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(QualityScalingTest, AdaptsDownForHighQp_Vp9) {
   // qp_low:1, qp_high:1 -> kHighQp
   test::ScopedKeyValueConfig field_trials(field_trials_,
@@ -592,6 +593,7 @@ TEST_F(QualityScalingTest,
       /*expect_downscale=*/false);
   RunBaseTest(&test);
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 #if defined(WEBRTC_USE_H264)
 TEST_F(QualityScalingTest, AdaptsDownForHighQp_H264) {
