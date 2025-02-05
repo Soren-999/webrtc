@@ -69,6 +69,24 @@
       "parentUuid": "6fc64ba8_e26f2cd1",
       "revId": "d311084d077fafba0736e9635b02f80dc7fc77e4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d809c8e_f814bb7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6515
+      },
+      "writtenOn": "2025-02-05T18:41:37Z",
+      "side": 1,
+      "message": "GDI is definitely required for Desktop capturing since certain desktops can only be captured via GDI.  I have seen cases where DXGI capturing fails (usually driver bugs) so having GDI as a fallback is useful.  WGC uses DXGI under the covers IIRC so I would expect it to fail if DXGI is not working,",
+      "parentUuid": "ed7f752a_3d86b708",
+      "revId": "d311084d077fafba0736e9635b02f80dc7fc77e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
