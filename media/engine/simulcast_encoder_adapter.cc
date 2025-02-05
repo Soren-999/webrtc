@@ -637,6 +637,7 @@ void SimulcastEncoderAdapter::SetRates(
     int stream_idx = layer_context.stream_idx();
     uint32_t stream_bitrate_kbps =
         parameters.bitrate.GetSpatialLayerSum(stream_idx) / 1000;
+    // RTC_LOG(LS_ERROR) << "[" << stream_idx << "] target = " << stream_bitrate_kbps << " kbps";
 
     // Need a key frame if we have not sent this stream before.
     if (stream_bitrate_kbps > 0 && layer_context.is_paused()) {

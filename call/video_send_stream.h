@@ -95,6 +95,7 @@ class VideoSendStream {
     uint64_t total_encoded_bytes_target = 0;
     uint32_t huge_frames_sent = 0;
     std::optional<ScalabilityMode> scalability_mode;
+    std::optional<uint32_t> target_bitrate_bps;
   };
 
   struct Stats {

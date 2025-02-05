@@ -87,13 +87,27 @@ const int64_t kParameterUpdateIntervalMs = 1000;
 constexpr int kDefaultMinScreenSharebps = 1200000;
 
 int GetNumSpatialLayers(const VideoCodec& codec) {
-  if (codec.codecType == kVideoCodecVP9) {
-    return codec.VP9().numberOfSpatialLayers;
-  } else if (codec.codecType == kVideoCodecAV1 &&
-             codec.GetScalabilityMode().has_value()) {
+  if (codec.GetScalabilityMode().has_value()) {
     return ScalabilityModeToNumSpatialLayers(*(codec.GetScalabilityMode()));
-  } else {
-    return 0;
+  }
+  // If scalability mode is not set, infer number of spatial layers from codec
+  // specifics.
+  switch (codec.codecType) {
+    case kVideoCodecVP9:
+      // TODO(filebug): Make sure this can never be 0.
+      return codec.VP9().numberOfSpatialLayers;
+    case kVideoCodecGeneric:
+    case kVideoCodecVP8:
+    case kVideoCodecAV1:
+    case kVideoCodecH264:
+      // Historically, 0 has been reported for codecs that don't support spatial
+      // scalability modes or as a default value. But 0 spatial layers doesn't
+      // make any sense and shouldn't be special handled like this.
+      // TODO(filebug): Remove any assumptions of 0 and return 1 here instead.
+      return 0;
+    default:
+      // Going forward, any new codec we add should support 1.
+      return 1;
   }
 }
 
@@ -1190,14 +1204,13 @@ void VideoStreamEncoder::ReconfigureEncoder() {
         encoder_config_, &codec);
   }
 
-  char log_stream_buf[4 * 1024];
-  rtc::SimpleStringBuilder log_stream(log_stream_buf);
-  log_stream << "ReconfigureEncoder: simulcast streams: ";
+  rtc::StringBuilder log_stream;
+  log_stream << "ReconfigureEncoder: simulcast streams:";
   for (size_t i = 0; i < codec.numberOfSimulcastStreams; ++i) {
     std::optional<ScalabilityMode> scalability_mode =
         codec.simulcastStream[i].GetScalabilityMode();
     if (scalability_mode) {
-      log_stream << "{" << i << ": " << codec.simulcastStream[i].width << "x"
+      log_stream << "\n{" << i << ": " << codec.simulcastStream[i].width << "x"
                  << codec.simulcastStream[i].height << " "
                  << ScalabilityModeToString(*scalability_mode)
                  << ", min_kbps: " << codec.simulcastStream[i].minBitrate
@@ -1217,9 +1230,9 @@ void VideoStreamEncoder::ReconfigureEncoder() {
       || encoder_config_.codec_type == kVideoCodecH265
 #endif
   ) {
-    log_stream << ", spatial layers: ";
+    log_stream << ", spatial layers:";
     for (int i = 0; i < GetNumSpatialLayers(codec); ++i) {
-      log_stream << "{" << i << ": " << codec.spatialLayers[i].width << "x"
+      log_stream << "\n{" << i << ": " << codec.spatialLayers[i].width << "x"
                  << codec.spatialLayers[i].height
                  << ", min_kbps: " << codec.spatialLayers[i].minBitrate
                  << ", target_kbps: " << codec.spatialLayers[i].targetBitrate
@@ -1231,7 +1244,7 @@ void VideoStreamEncoder::ReconfigureEncoder() {
                  << (codec.spatialLayers[i].active ? "true" : "false") << "}";
     }
   }
-  RTC_LOG(LS_INFO) << "[VSE] " << log_stream.str();
+  RTC_LOG(LS_ERROR) << "[VSE] " << log_stream.str();
 
   codec.startBitrate = std::max(encoder_target_bitrate_bps_.value_or(0) / 1000,
                                 codec.minBitrate);
