@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c294b3_1d50a11a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-05T16:36:57Z",
+      "side": 1,
+      "message": "(still needs spec changes before landing... and third party ones)",
+      "revId": "93f57e62cf0141a867039a70e43c65ac779c04af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926da60f_ad4fde03",
+        "filename": "video/send_statistics_proxy.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-05T16:36:57Z",
+      "side": 1,
+      "message": "this should probably be in the other CL but works here as well so lets not move for the sake of moving.",
+      "revId": "93f57e62cf0141a867039a70e43c65ac779c04af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
