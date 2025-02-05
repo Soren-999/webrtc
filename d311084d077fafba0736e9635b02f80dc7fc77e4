@@ -87,6 +87,24 @@
       "parentUuid": "ed7f752a_3d86b708",
       "revId": "d311084d077fafba0736e9635b02f80dc7fc77e4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d2b6e2_e8a81cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-02-05T19:00:28Z",
+      "side": 1,
+      "message": "In addition, before Windows10 1803 (WGC was not available), it seemed that only GDI could be used to capture windows, as DirectX only seemed to be used for capturing screens",
+      "parentUuid": "9d809c8e_f814bb7c",
+      "revId": "d311084d077fafba0736e9635b02f80dc7fc77e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
