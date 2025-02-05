@@ -33,6 +33,24 @@
       "message": "Seems reasonable to me. FWIW, we don\u0027t expect the GDI capturerer to be used that often. The WGC or DirectX capturer\u0027s should be used instead.",
       "revId": "d311084d077fafba0736e9635b02f80dc7fc77e4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc64ba8_e26f2cd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3853334
+      },
+      "writtenOn": "2025-02-05T18:18:49Z",
+      "side": 1,
+      "message": "Yes, I am currently only using GDI on system versions that do not support WGC and DirectX.",
+      "parentUuid": "0214851b_7bccd030",
+      "revId": "d311084d077fafba0736e9635b02f80dc7fc77e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
