@@ -1,7 +1,7 @@
 Name: The ITU G.722 codec, encode and decode part.
 Short Name: g722
-URL:
-Version: 0
+URL: This is the canonical public repository
+Version: N/A
 Date: 2018-06-25
 License: Custom license
 License File: LICENSE
