@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096b6119_05e6dce6",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-06T12:42:18Z",
+      "side": 1,
+      "message": "Good idea, done. I also updated MediaSenderInfo struct to match so that the rest of the plumbing is also \"modern\" in this regard.",
+      "parentUuid": "df24acc8_7573ffd2",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "093bc6b861b50b3379b662803883f6f86f28747c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3213ed23_391c15be",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-06T12:09:37Z",
       "side": 1,
       "message": "http://go/c-readability-advice#initialize-unique-ptr\n\n“For common library types such as std::unique_ptr\u003cT\u003e, std::optional\u003cT\u003e, std::string, and other containers, the default value is guaranteed to be empty.”\n\n\n```suggestion\n    std::optional\u003csize_t\u003e simulcast_index;\n```",
+      "range": {
+        "startLine": 1246,
+        "startChar": 41,
+        "endLine": 1246,
+        "endChar": 57
+      },
+      "revId": "093bc6b861b50b3379b662803883f6f86f28747c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481ea87e_49acec7f",
+        "filename": "video/send_statistics_proxy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-06T12:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3213ed23_391c15be",
       "range": {
         "startLine": 1246,
         "startChar": 41,
@@ -70,6 +118,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa50978_d986ac4c",
+        "filename": "video/send_statistics_proxy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-06T12:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f57777fd_15c2ade6",
+      "range": {
+        "startLine": 1258,
+        "startChar": 38,
+        "endLine": 1258,
+        "endChar": 61
+      },
+      "revId": "093bc6b861b50b3379b662803883f6f86f28747c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1c0286d_877129f2",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-02-06T12:09:37Z",
       "side": 1,
       "message": "http://go/c-readability-advice#avoid-yoda-style-comparisons\n\n“When comparing the result of some computation with an expectation, put the computed (\"actual\") value on the left side of the comparison, and the expectation on the right side”\n\n\n```suggestion\n  EXPECT_EQ(\n      statistics_proxy_-\u003eGetStats().substreams[kFirstSsrc].target_bitrate_bps, 123);\n  EXPECT_EQ(\n      statistics_proxy_-\u003eGetStats().substreams[kSecondSsrc].target_bitrate_bps, 321);\n```",
+      "range": {
+        "startLine": 1523,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 80
+      },
+      "revId": "093bc6b861b50b3379b662803883f6f86f28747c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c1ef18_ce5ef5be",
+        "filename": "video/send_statistics_proxy_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-06T12:42:18Z",
+      "side": 1,
+      "message": "I thought that looked weird, but copied style of other tests in the file. Anyway I can do even better: `EXPECT_THAT(foo, Optional(bar)`.",
+      "parentUuid": "f1c0286d_877129f2",
       "range": {
         "startLine": 1523,
         "startChar": 0,
