@@ -95,6 +95,9 @@ class VideoSendStream {
     uint64_t total_encoded_bytes_target = 0;
     uint32_t huge_frames_sent = 0;
     std::optional<ScalabilityMode> scalability_mode;
+    // The target bitrate is what we tell the encoder to produce. What the
+    // encoder actually produces is the sum of encoded bytes.
+    std::optional<uint32_t> target_bitrate_bps;
   };
 
   struct Stats {
@@ -118,8 +121,11 @@ class VideoSendStream {
     uint32_t frames_dropped_by_rate_limiter = 0;
     uint32_t frames_dropped_by_congestion_window = 0;
     uint32_t frames_dropped_by_encoder = 0;
-    // Bitrate the encoder is currently configured to use due to bandwidth
-    // limitations.
+    // Metric only used by legacy getStats()'s BWE.
+    // - Similar to `StreamStats::target_bitrate_bps` except this is for the
+    //   whole stream as opposed to being per substream (per SSRC).
+    // - Unlike what you would expect, it is not equal to the sum of all
+    //   substream targets and may sometimes over-report e.g. webrtc:392424845.
     int target_media_bitrate_bps = 0;
     // Bitrate the encoder is actually producing.
     int media_bitrate_bps = 0;
