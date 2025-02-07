@@ -16,6 +16,23 @@
       "message": "new codecs shall go into the lower range",
       "revId": "464b9a255ef210a0c047c842db5fc5b342b72209",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf73df78_9aeddb77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-07T15:08:18Z",
+      "side": 1,
+      "message": "This makes sense to me, however the history of why some are upper and some are lower is lost on me, so I\u0027ll defer to hta@ for the final decision and then I\u0027ll RS if he\u0027s happy",
+      "revId": "464b9a255ef210a0c047c842db5fc5b342b72209",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
