@@ -88,6 +88,7 @@ rtc_library("emulated_network") {
     "../time_controller",
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/base:nullability",
+    "//third_party/abseil-cpp/absl/memory",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }
@@ -106,7 +107,6 @@ if (rtc_include_tests && !build_with_chromium) {
       "../../api:libjingle_peerconnection_api",
       "../../api:media_stream_interface",
       "../../api:network_emulation_manager_api",
-      "../../api:packet_socket_factory",
       "../../api:rtc_error_matchers",
       "../../api:scoped_refptr",
       "../../api:simulated_network_api",
@@ -115,7 +115,6 @@ if (rtc_include_tests && !build_with_chromium) {
       "../../api/test/network_emulation",
       "../../api/transport:field_trial_based_config",
       "../../modules/audio_device:test_audio_device_module",
-      "../../p2p:basic_port_allocator",
       "../../p2p:port_allocator",
       "../../pc:pc_test_utils",
       "../../pc:peerconnection_wrapper",
