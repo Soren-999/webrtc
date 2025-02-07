@@ -33,6 +33,24 @@
       "message": "This makes sense to me, however the history of why some are upper and some are lower is lost on me, so I\u0027ll defer to hta@ for the final decision and then I\u0027ll RS if he\u0027s happy",
       "revId": "464b9a255ef210a0c047c842db5fc5b342b72209",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e27e71_c27f9855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-07T15:13:11Z",
+      "side": 1,
+      "message": "old versions of Chrome (and possibly other software) only considered 96-127 as the dynamic range. Fixed in 2020 so Chrome is not a backward compat concern.\n\nAs \"old versions\" do not support \"new codecs\" we put those into the lower range to avoid \"pushing out\" codecs that used to work before in favor of the fancy new stuff.",
+      "parentUuid": "cf73df78_9aeddb77",
+      "revId": "464b9a255ef210a0c047c842db5fc5b342b72209",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
