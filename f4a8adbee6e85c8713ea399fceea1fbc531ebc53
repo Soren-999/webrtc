@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e050ccd1_5afb2417",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-02-08T12:48:28Z",
+      "side": 1,
+      "message": "nit: Maybe `ReleaseNetworkManager`?",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d3857584_891b1899",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/network_emulation_manager.h",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  ReleaseNetworkManager() \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f4a8adbee6e85c8713ea399fceea1fbc531ebc53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c8add2_422c4b5a",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-02-08T12:48:28Z",
+      "side": 1,
+      "message": "Let\u0027s also mark is as absl::Nonnull\u003c...\u003e",
+      "range": {
+        "startLine": 370,
+        "startChar": 10,
+        "endLine": 370,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fab79e67_c2fdeb6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/network_emulation_manager.h",
+              "range": {
+                "startLine": 370,
+                "startChar": 0,
+                "endLine": 371,
+                "endChar": 0
+              },
+              "replacement": "  virtual absl::Nonnull\u003cEmulatedNetworkManagerInterface*\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f4a8adbee6e85c8713ea399fceea1fbc531ebc53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
