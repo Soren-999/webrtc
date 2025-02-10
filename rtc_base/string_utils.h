@@ -32,7 +32,7 @@
 
 #include "absl/strings/string_view.h"
 
-namespace rtc {
+namespace webrtc {
 
 const size_t SIZE_UNKNOWN = static_cast<size_t>(-1);
 
@@ -133,6 +133,16 @@ constexpr auto MakeCompileTimeString(const char (&a)[N]) {
   return rtc_base_string_utils_internal::CompileTimeString<N>(a);
 }
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace rtc {
+using ::webrtc::AbslStringViewCmp;
+using ::webrtc::MakeCompileTimeString;
+using ::webrtc::SIZE_UNKNOWN;
+using ::webrtc::strcpyn;
+using ::webrtc::ToHex;
 }  // namespace rtc
 
 #endif  // RTC_BASE_STRING_UTILS_H_

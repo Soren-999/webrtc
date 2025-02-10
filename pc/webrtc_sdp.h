@@ -35,10 +35,6 @@ namespace cricket {
 class Candidate;
 }  // namespace cricket
 
-namespace rtc {
-class StringBuilder;
-}  // namespace rtc
-
 namespace webrtc {
 class IceCandidateInterface;
 class JsepIceCandidate;
