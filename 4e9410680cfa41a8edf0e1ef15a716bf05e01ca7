@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880eafc2_e0815e4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-10T11:39:42Z",
+      "side": 1,
+      "message": "(I removed the bug reference to 391903235 since 392060821 is already listed as a blockedon bug)",
+      "revId": "4e9410680cfa41a8edf0e1ef15a716bf05e01ca7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2541f259_3f2cc8c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-10T11:39:42Z",
+      "side": 1,
+      "message": "LGTM - I have manually verified that this fixes the issue in Chrome for simulcast, however I still see issues with singlecast default bitrates, let\u0027s follow up on the crbug with next steps",
+      "revId": "4e9410680cfa41a8edf0e1ef15a716bf05e01ca7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b75b647_87c4187d",
+        "filename": "video/config/simulcast.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-10T11:39:42Z",
+      "side": 1,
+      "message": "I\u0027ll see if I can delete this in a follow-up CL since more than 3 temporal layers doesn\u0027t make much sense to me and it sounded from the bug discussion that it was relating to an experiment that doesn\u0027t exist anymore. But not deleting it in this CL SGTM since that part is a separate issue.",
+      "revId": "4e9410680cfa41a8edf0e1ef15a716bf05e01ca7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
