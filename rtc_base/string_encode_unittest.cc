@@ -16,7 +16,7 @@
 #include "rtc_base/strings/string_format.h"
 #include "test/gtest.h"
 
-namespace rtc {
+namespace webrtc {
 
 class HexEncodeTest : public ::testing::Test {
  public:
@@ -329,4 +329,4 @@ TEST(FromString, RoundTrip) {
   RoundTrip(-15l);
 }
 
-}  // namespace rtc
+}  // namespace webrtc

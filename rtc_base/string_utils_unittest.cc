@@ -12,7 +12,7 @@
 
 #include "test/gtest.h"
 
-namespace rtc {
+namespace webrtc {
 
 TEST(string_toHexTest, ToHex) {
   EXPECT_EQ(ToHex(0), "0");
@@ -56,4 +56,4 @@ static_assert(detail::StringEquals(MakeCompileTimeString("abc123").Concat(
                                    "abc123def456ghi"),
               "Strings should concatenate.");
 
-}  // namespace rtc
+}  // namespace webrtc

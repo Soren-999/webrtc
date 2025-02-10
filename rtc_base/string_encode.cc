@@ -17,7 +17,7 @@
 #include "rtc_base/arraysize.h"
 #include "rtc_base/checks.h"
 
-namespace rtc {
+namespace webrtc {
 
 /////////////////////////////////////////////////////////////////////////////
 // String Encoding Utilities
@@ -212,4 +212,4 @@ bool FromString(absl::string_view s, bool* b) {
   return false;
 }
 
-}  // namespace rtc
+}  // namespace webrtc
