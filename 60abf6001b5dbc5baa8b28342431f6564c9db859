@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14737df6_ba1678ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:02:42Z",
+      "side": 1,
+      "message": "+Harald for api/BUILD.gn approval",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
