@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "254e032c_ab090a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T21:21:21Z",
+      "side": 1,
+      "message": "I\u0027m just rabid about error checking....",
+      "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc2e2d3_fea470ec",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Failure to alloc a payload type for RTX is not fatal (things will fallback to plain resend) so this seems ok?",
       "parentUuid": "3cc2e2d3_fea470ec",
+      "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53157a79_d3edd929",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T21:21:21Z",
+      "side": 1,
+      "message": "Checking the particular error type and ignoring that one is OK, but if something else goes wrong, I think we want to know. That\u0027s what the code you changed this from did - ignore RESOURCE_EXHAUSTED and pop up the rest - that\u0027s why the signature was RTCErrorOr\u003c\u003e.",
+      "parentUuid": "d673ea5c_527921c5",
       "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
