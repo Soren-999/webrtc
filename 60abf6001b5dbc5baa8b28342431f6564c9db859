@@ -16,6 +16,125 @@
       "message": "+Harald for api/BUILD.gn approval",
       "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee2ac04_9e30ea7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T10:27:47Z",
+      "side": 1,
+      "message": "Overall, it seems like a good idea. I\u0027m giving +1 so that you can land it when nits and comments have been resolved.",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c1f8d4_c671aac4",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T10:27:47Z",
+      "side": 1,
+      "message": "Add TODO: bug - add [[deprecated]] when not used in Chromium\n(or just add [[deprecated]] directly)",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4e3722_7c2f0c2a",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T10:27:47Z",
+      "side": 1,
+      "message": "This one too.",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd39f431_b74cbf31",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T10:27:47Z",
+      "side": 1,
+      "message": "```suggestion\n  // network emulation layer into PeerConnectionFactory. `endpoints` are\n```\nthe dash confused me.",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a515d45_17d9adbd",
+        "filename": "test/network/emulated_network_manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T10:27:47Z",
+      "side": 1,
+      "message": "Does it still have slots? (if so, just mark this comment as resolved).\nI see that NetworkManagerBase is also marked as having slots.",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2912c4_275c40ec",
+        "filename": "test/network/network_emulation_manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T10:27:47Z",
+      "side": 1,
+      "message": "Are we storing a non-owning pointer to task_queue_ here? Is this safe?\n(Previous code stored a reference to the wrapping object)",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c4b156_59cc566f",
+        "filename": "test/network/network_emulation_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T10:27:47Z",
+      "side": 1,
+      "message": "Nit: Create functions shouldn\u0027t have Interface in their names. You\u0027re not creating an interface, you\u0027re creating an instance.\n```suggestion\n  CreateEmulatedNetworkManager(\n```",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

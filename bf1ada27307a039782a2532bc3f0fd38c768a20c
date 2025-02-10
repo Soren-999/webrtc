@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980c4a4f_7f4a4564",
+        "filename": "test/network/emulated_network_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T10:27:47Z",
+      "side": 0,
+      "message": "Good riddance!",
+      "revId": "bf1ada27307a039782a2532bc3f0fd38c768a20c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
