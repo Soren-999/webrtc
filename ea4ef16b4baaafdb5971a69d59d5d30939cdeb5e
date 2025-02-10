@@ -16,6 +16,57 @@
       "message": "Would you agree with this approach, or would you prefer to keep a structure like PeerNetworkDependencies? (but then that structure would have to pass NetworkManager with ownership)",
       "revId": "ea4ef16b4baaafdb5971a69d59d5d30939cdeb5e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37d9ab1_86e62883",
+        "filename": "api/test/pclf/peer_configurer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-02-10T19:23:53Z",
+      "side": 1,
+      "message": "The idea here was to avoid coupling between PCLF and network emulation framework to keep posibility to use real network for connectivity. So it will be good to keep some alternative to pass real network as connectivity option.",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b3f1936_3f68ce6e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/pclf/peer_configurer.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/test/pclf/peer_configurer.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  explicit PeerConfigurer(NetworkDependencies network_dependencies);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea4ef16b4baaafdb5971a69d59d5d30939cdeb5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
