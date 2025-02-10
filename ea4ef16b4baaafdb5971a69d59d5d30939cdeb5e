@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acf25f8_0b319c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T15:28:02Z",
+      "side": 1,
+      "message": "Would you agree with this approach, or would you prefer to keep a structure like PeerNetworkDependencies? (but then that structure would have to pass NetworkManager with ownership)",
+      "revId": "ea4ef16b4baaafdb5971a69d59d5d30939cdeb5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
