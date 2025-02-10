@@ -104,7 +104,8 @@ class CorruptionDetectionMessage::Builder {
       return std::nullopt;
     }
     for (double sample_value : message_.sample_values_) {
-      if (sample_value < 0.0 || sample_value > 255.0) {
+      // Casting to int because of floating-point precision errors.
+      if (sample_value < 0.0 || static_cast<int>(sample_value) > 255.0) {
         return std::nullopt;
       }
     }
