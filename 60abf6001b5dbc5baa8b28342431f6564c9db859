@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b711375d_ec3cbae0",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:56:42Z",
+      "side": 1,
+      "message": "Done.\n\nIt is not used in chromium, but I choose not to update all usages in WebRTC to make this change focused on introducing new api, rather than using it \u0027everywhere\u0027.\nI\u0027ve only update the unittests that demonstrate and verifies the the new api,",
+      "parentUuid": "70c1f8d4_c671aac4",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca4e3722_7c2f0c2a",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-02-10T10:27:47Z",
       "side": 1,
       "message": "This one too.",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "211946e9_e51b32f7",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca4e3722_7c2f0c2a",
       "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +122,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76d68f1_64b6d220",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:56:42Z",
+      "side": 1,
+      "message": "was added before this change, but remove now now that I touch that line.",
+      "parentUuid": "bd39f431_b74cbf31",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a515d45_17d9adbd",
@@ -99,6 +153,24 @@
       "writtenOn": "2025-02-10T10:27:47Z",
       "side": 1,
       "message": "Does it still have slots? (if so, just mark this comment as resolved).\nI see that NetworkManagerBase is also marked as having slots.",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbac0b53_6e65d610",
+        "filename": "test/network/emulated_network_manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:56:42Z",
+      "side": 1,
+      "message": "rtc::NetworkManager interface has signals, not sure that mean that derived class has slots... probably not - there are not calls to \u0027connect\u0027\nLet me try to remove it and see if any *san tests would complain.",
+      "parentUuid": "9a515d45_17d9adbd",
       "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -120,6 +192,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3accb209_3e23ae1c",
+        "filename": "test/network/network_emulation_manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:56:42Z",
+      "side": 1,
+      "message": "Storing pointer to TaskQueueForTest and to TaskQueueBase are equally unsafe:\nTaskQueueForTest::PostTask uncoditionally forwards the call to TaskQueueBase::PostTask.",
+      "parentUuid": "df2912c4_275c40ec",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21c4b156_59cc566f",
@@ -133,6 +223,24 @@
       "writtenOn": "2025-02-10T10:27:47Z",
       "side": 1,
       "message": "Nit: Create functions shouldn\u0027t have Interface in their names. You\u0027re not creating an interface, you\u0027re creating an instance.\n```suggestion\n  CreateEmulatedNetworkManager(\n```",
+      "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce194b05_1b56e791",
+        "filename": "test/network/network_emulation_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:56:42Z",
+      "side": 1,
+      "message": "I agree, but this part of the api is out of scope of this change.\n(And since this is an api interface function, it is not too trivial to change).",
+      "parentUuid": "21c4b156_59cc566f",
       "revId": "60abf6001b5dbc5baa8b28342431f6564c9db859",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
