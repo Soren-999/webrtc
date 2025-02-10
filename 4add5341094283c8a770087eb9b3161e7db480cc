@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194cb969_1c2babac",
+        "filename": "modules/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-02-10T12:49:40Z",
+      "side": 1,
+      "message": "Hmm, this is interesting and I was not aware of this issue.\n\nIt looks like all the resource files in an iOS built are placed under the same folder `{{bundle_resources_dir}}`.\n\nThis causes the conflict we see on the bots.\n\nI wonder if we should either:\n\n1. Switch to use the same list for all the tests in WebRTC to there is no possibility of conflicts (e.g. 2 rules generating the same files).\n\n2. Update the path at linne 203 and avoid to have the same path for all the test targets.\n\nMaybe let\u0027s try with (2), what happens if you change line 203 to `\"{{bundle_resources_dir}}/{{source_root_relative_dir}}/{{source_file_part}}\"`?",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 39
+      },
+      "revId": "4add5341094283c8a770087eb9b3161e7db480cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
