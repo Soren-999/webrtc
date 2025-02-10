@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a579c95_e2e5465c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T09:52:58Z",
+      "side": 1,
+      "message": "The split of AddRtx into its own function was done because I want to move that part out of media/engine. It (and RED and the others) don\u0027t belong there; when we switch to late PT assigment, life becomes much simpler if we can add RTX at the same time as assigning PTs to the base types.\n\nBut the function that calls it should also move, so this isn\u0027t a bad thing to do.",
+      "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc2e2d3_fea470ec",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-10T09:52:58Z",
+      "side": 1,
+      "message": "Please restore the checking of error types here; I don\u0027t think RESOURCE_EXHAUSTED is the only possible error.",
+      "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
