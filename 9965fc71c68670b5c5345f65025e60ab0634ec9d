@@ -33,6 +33,24 @@
       "message": "Please restore the checking of error types here; I don\u0027t think RESOURCE_EXHAUSTED is the only possible error.",
       "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d673ea5c_527921c5",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-10T19:58:03Z",
+      "side": 1,
+      "message": "Failure to alloc a payload type for RTX is not fatal (things will fallback to plain resend) so this seems ok?",
+      "parentUuid": "3cc2e2d3_fea470ec",
+      "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
