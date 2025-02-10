@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc97b820_c277e072",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:00:21Z",
+      "side": 1,
+      "message": "Done,\n\nI guess Release would be better known than extract (like e.g. https://en.cppreference.com/w/cpp/container/map/extract )\nI can\u0027t describe difference between them that would matter here.\n\nMay difference that Release usually returns \u0027unsafe\u0027 pointer and suggest to take care how you delete it, but here that is true too - if you delete result too soon, then EnableEndpoint function would crash.",
+      "parentUuid": "e050ccd1_5afb2417",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 23
+      },
+      "revId": "f4a8adbee6e85c8713ea399fceea1fbc531ebc53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c8add2_422c4b5a",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "f4a8adbee6e85c8713ea399fceea1fbc531ebc53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cae32aa_d1668e38",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T10:00:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c8add2_422c4b5a",
+      "range": {
+        "startLine": 370,
+        "startChar": 10,
+        "endLine": 370,
+        "endChar": 41
+      },
       "revId": "f4a8adbee6e85c8713ea399fceea1fbc531ebc53",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
