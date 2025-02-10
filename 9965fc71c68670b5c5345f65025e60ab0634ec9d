@@ -86,6 +86,24 @@
       "parentUuid": "d673ea5c_527921c5",
       "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3d7767_34d2fa73",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-10T22:12:03Z",
+      "side": 1,
+      "message": "heh, that is why I split the style change from the cherrypick.\n\nHad to pull the \"no RTX for FEC\" out since we can not have an RTCError ok with a nullopt optional codec value.\n\nChecking the error and breaking does not make sense in the interleaved scheme but we can in the future break, pull \"result\" out of the loop and check result.ok() at the end.\n\nUnlike in your version we add the primary codec if we fail to add RTX. This is debatable but would work. We actually want to return an error when this happens anyway.",
+      "parentUuid": "53157a79_d3edd929",
+      "revId": "9965fc71c68670b5c5345f65025e60ab0634ec9d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
