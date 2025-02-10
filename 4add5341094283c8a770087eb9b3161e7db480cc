@@ -22,6 +22,30 @@
       },
       "revId": "4add5341094283c8a770087eb9b3161e7db480cc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b954f10_128b8a79",
+        "filename": "modules/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-10T14:44:43Z",
+      "side": 1,
+      "message": "(2) solved it. Thanks!\n\nNow I get `modules_unittests.app: code object is not signed at all` on ios_dbg_simulator. What\u0027s causing this?",
+      "parentUuid": "194cb969_1c2babac",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 39
+      },
+      "revId": "4add5341094283c8a770087eb9b3161e7db480cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
