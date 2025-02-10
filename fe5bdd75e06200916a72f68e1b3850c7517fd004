@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88deb8b9_17b81c5a",
+        "filename": "api/array_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-10T12:43:51Z",
+      "side": 1,
+      "message": "For future forwardings I think it is simpler not to mention any template parameters at all:\n\n```suggestion\nusing ::webrtc::ArrayView;\n```",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 47
+      },
+      "revId": "fe5bdd75e06200916a72f68e1b3850c7517fd004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
