@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ad37f8_72a5f835",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-10T17:14:20Z",
+      "side": 1,
+      "message": "Nice catch! Can you please add a unit test demonstrating this bug as well?",
+      "revId": "9633328ee780f9dceeb482254571e7c12ffa63f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
