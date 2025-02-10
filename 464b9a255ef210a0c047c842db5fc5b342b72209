@@ -86,6 +86,24 @@
       "message": "Are you sure RED used to get lower range?\nWhatever, if it works, it\u0027s fine.",
       "revId": "464b9a255ef210a0c047c842db5fc5b342b72209",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd440a8_5c7d281a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-10T19:58:24Z",
+      "side": 1,
+      "message": "yep, *audio* RED: https://webrtc.googlesource.com/src/+/4f26a3c7e8e20e0e0ca4ca67a6ebdf3f5543dc3f\nSurprisingly it still goes there because of the static entry in default_audio_mappings. The new branch still shows the intent of the logic at least.\n\nvideo red has been there forever (and is used by default for P2P)",
+      "parentUuid": "3cf9e23f_afe8a525",
+      "revId": "464b9a255ef210a0c047c842db5fc5b342b72209",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
