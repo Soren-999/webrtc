@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600e6c2c_eba75031",
+        "filename": "sdk/android/api/org/webrtc/EglRenderer.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2025-02-11T14:24:22Z",
+      "side": 1,
+      "message": "I would use `\u003d\u003d` instead of `.equals()` here. It’s a sentinel value, it can be checked for identity.",
+      "range": {
+        "startLine": 664,
+        "startChar": 10,
+        "endLine": 664,
+        "endChar": 32
+      },
+      "revId": "6df6ba229ab337436dfac4d551f2cfa8a229fbdb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
