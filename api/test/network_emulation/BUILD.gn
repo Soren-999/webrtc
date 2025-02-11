@@ -78,3 +78,14 @@ rtc_library("create_cross_traffic") {
     "../../../test/network:emulated_network",
   ]
 }
+
+rtc_source_set("network_dependencies_provider") {
+  visibility = [ "*" ]
+
+  sources = [ "network_dependencies_provider.h" ]
+
+  deps = [
+    "../..:packet_socket_factory",
+    "//third_party/abseil-cpp/absl/base:nullability",
+  ]
+}
