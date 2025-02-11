@@ -91,6 +91,18 @@ TEST(CorruptionDetectionMessageTest, FailsToCreateWhenSampleValueIsTooLarge) {
             std::nullopt);
 }
 
+TEST(CorruptionDetectionMessageTest,
+     DoesNotFailToCreateBecauseOfRoundingErrors) {
+  constexpr double kFloatingPointError = 1e-10;
+  std::vector<double> filtered_samples = {255 + kFloatingPointError,
+                                          0 - kFloatingPointError};
+
+  EXPECT_NE(CorruptionDetectionMessage::Builder()
+                .WithSampleValues(filtered_samples)
+                .Build(),
+            std::nullopt);
+}
+
 TEST(CorruptionDetectionMessageTest, FailsToCreateWhenSampleValueIsTooSmall) {
   const std::vector<double> kSampleValues = {-0.1};
 

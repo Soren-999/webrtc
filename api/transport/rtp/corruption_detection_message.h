@@ -19,6 +19,8 @@
 
 namespace webrtc {
 
+inline constexpr double kFloatingPointErrors = 1e-9;
+
 class CorruptionDetectionMessage {
  public:
   class Builder;
@@ -104,7 +106,8 @@ class CorruptionDetectionMessage::Builder {
       return std::nullopt;
     }
     for (double sample_value : message_.sample_values_) {
-      if (sample_value < 0.0 || sample_value > 255.0) {
+      if (sample_value + kFloatingPointErrors < 0.0 ||
+          sample_value > 255.0 + kFloatingPointErrors) {
         return std::nullopt;
       }
     }
