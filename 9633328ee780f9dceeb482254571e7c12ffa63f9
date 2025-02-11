@@ -16,6 +16,24 @@
       "message": "Nice catch! Can you please add a unit test demonstrating this bug as well?",
       "revId": "9633328ee780f9dceeb482254571e7c12ffa63f9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb147f33_08bd49e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-02-11T10:50:04Z",
+      "side": 1,
+      "message": "Done. Added a cap in halton_frame_sampler.cc as well.",
+      "parentUuid": "57ad37f8_72a5f835",
+      "revId": "9633328ee780f9dceeb482254571e7c12ffa63f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
