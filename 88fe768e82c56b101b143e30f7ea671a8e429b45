@@ -139,6 +139,24 @@
       "parentUuid": "b894a88b_2474e474",
       "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326d27a8_85c24ddf",
+        "filename": "test/fuzzers/sdp_integration_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-11T17:16:13Z",
+      "side": 1,
+      "message": "rtc::Thread::Current()-\u003eProcessMessages(0) seems sufficient but I don\u0027t see a real speedup in local tests.",
+      "parentUuid": "3070cb8d_4a87c4ff",
+      "revId": "88fe768e82c56b101b143e30f7ea671a8e429b45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

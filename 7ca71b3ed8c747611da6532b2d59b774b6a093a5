@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad919b1f_6460136b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-11T17:16:13Z",
+      "side": 1,
+      "message": "one more rubberstamp needed, good bot catching this combo!",
+      "revId": "7ca71b3ed8c747611da6532b2d59b774b6a093a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
