@@ -7,7 +7,7 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
-#include "api/test/network_emulation_manager.h"
+#include "api/test/network_emulation/network_emulation_manager.h"
 
 #include <cstdint>
 #include <memory>
@@ -15,7 +15,7 @@
 #include <utility>
 
 #include "absl/strings/string_view.h"
-#include "api/test/simulated_network.h"
+#include "api/test/network_emulation/simulated_network.h"
 #include "api/units/data_rate.h"
 #include "rtc_base/checks.h"
 #include "test/network/simulated_network.h"

@@ -11,25 +11,6 @@
 #ifndef API_TEST_CREATE_NETWORK_EMULATION_MANAGER_H_
 #define API_TEST_CREATE_NETWORK_EMULATION_MANAGER_H_
 
-#include <memory>
-
-#include "api/field_trials_view.h"
-#include "api/test/network_emulation_manager.h"
-
-namespace webrtc {
-
-// Returns a non-null NetworkEmulationManager instance.
-std::unique_ptr<NetworkEmulationManager> CreateNetworkEmulationManager(
-    NetworkEmulationManagerConfig config = NetworkEmulationManagerConfig());
-
-[[deprecated("Use version with NetworkEmulationManagerConfig)")]]  //
-std::unique_ptr<NetworkEmulationManager>
-CreateNetworkEmulationManager(
-    TimeMode time_mode,
-    EmulatedNetworkStatsGatheringMode stats_gathering_mode =
-        EmulatedNetworkStatsGatheringMode::kDefault,
-    const FieldTrialsView* field_trials = nullptr);
-
-}  // namespace webrtc
+#include "api/test/network_emulation/create_network_emulation_manager.h"
 
 #endif  // API_TEST_CREATE_NETWORK_EMULATION_MANAGER_H_
