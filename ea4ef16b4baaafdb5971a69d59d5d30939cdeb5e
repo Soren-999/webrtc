@@ -69,6 +69,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd375bff_bb55b987",
+        "filename": "api/test/network_emulation_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-11T15:03:24Z",
+      "side": 1,
+      "message": "The empty comment forces new line after the deprecated attribute.\nOtherwise clang-format format it as\n```\n  [[deprecated(\"bugs.webrtc.org/42232556\")]] webrtc::webrtc_pc_e2e::\n      PeerNetworkDependencies\n      network_dependencies() {\n```\n\nwhich I find less readable.",
+      "parentUuid": "13538dcd_a99519ca",
+      "revId": "ea4ef16b4baaafdb5971a69d59d5d30939cdeb5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37d9ab1_86e62883",
