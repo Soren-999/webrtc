@@ -657,19 +657,12 @@ rtc_source_set("frame_generator_api") {
 }
 
 if (rtc_include_tests) {
-  # TODO(srte): Move to network_emulation sub directory.
+  # TODO(srte): Delete this forwarding build rule when unused.
   rtc_library("create_network_emulation_manager") {
     visibility = [ "*" ]
     testonly = true
-    sources = [
-      "test/create_network_emulation_manager.cc",
-      "test/create_network_emulation_manager.h",
-    ]
-    deps = [
-      ":field_trials_view",
-      ":network_emulation_manager_api",
-      "../test/network:emulated_network",
-    ]
+    sources = [ "test/create_network_emulation_manager.h" ]
+    deps = [ "test/network_emulation:create_network_emulation_manager" ]
   }
 
   if (!build_with_chromium) {
@@ -864,48 +857,18 @@ rtc_source_set("bitrate_allocation") {
   ]
 }
 
-# TODO(srte): Move to network_emulation sub directory.
+# TODO(srte): Delete this forwarding build rule when unused.
 rtc_source_set("simulated_network_api") {
   visibility = [ "*" ]
   sources = [ "test/simulated_network.h" ]
-  deps = [
-    "../rtc_base:macromagic",
-    "../rtc_base:random",
-    "transport:ecn_marking",
-    "units:data_rate",
-    "//third_party/abseil-cpp/absl/functional:any_invocable",
-  ]
+  deps = [ "test/network_emulation:simulated_network" ]
 }
 
-# TODO(srte): Move to network_emulation sub directory.
+# TODO(srte): Delete this forwarding build rule when unused.
 rtc_source_set("network_emulation_manager_api") {
   visibility = [ "*" ]
-  sources = [
-    "test/network_emulation_manager.cc",
-    "test/network_emulation_manager.h",
-  ]
-  deps = [
-    ":array_view",
-    ":field_trials_view",
-    ":packet_socket_factory",
-    ":peer_network_dependencies",
-    ":simulated_network_api",
-    ":time_controller",
-    "..//test/network:simulated_network",
-    "../rtc_base:checks",
-    "../rtc_base:ip_address",
-    "../rtc_base:network",
-    "../rtc_base:network_constants",
-    "../rtc_base:socket_address",
-    "../rtc_base:socket_factory",
-    "../rtc_base:threading",
-    "test/network_emulation",
-    "units:data_rate",
-    "units:data_size",
-    "units:timestamp",
-    "//third_party/abseil-cpp/absl/base:nullability",
-    "//third_party/abseil-cpp/absl/strings:string_view",
-  ]
+  sources = [ "test/network_emulation_manager.h" ]
+  deps = [ "test/network_emulation:network_emulation_manager" ]
 }
 
 rtc_source_set("time_controller") {

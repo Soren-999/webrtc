@@ -9,13 +9,13 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "api/test/create_network_emulation_manager.h"
+#include "api/test/network_emulation/create_network_emulation_manager.h"
 
 #include <memory>
 #include <utility>
 
 #include "api/field_trials_view.h"
-#include "api/test/network_emulation_manager.h"
+#include "api/test/network_emulation/network_emulation_manager.h"
 #include "test/network/network_emulation_manager.h"
 
 namespace webrtc {
