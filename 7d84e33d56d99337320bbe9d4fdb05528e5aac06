@@ -16,6 +16,40 @@
       "message": "I\u0027ve recently spent a lot of time investigating this code and reviewed a lot of CLs in this directory, so I think I should step up as an owner here.",
       "revId": "7d84e33d56d99337320bbe9d4fdb05528e5aac06",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a96aff9_5ff3bd89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-02-11T17:04:31Z",
+      "side": 1,
+      "message": "LGTM w/one minor change. Thanks for stepping up here!",
+      "revId": "7d84e33d56d99337320bbe9d4fdb05528e5aac06",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760c72b4_2e34eb50",
+        "filename": "modules/desktop_capture/win/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-02-11T17:04:31Z",
+      "side": 1,
+      "message": "Although it\u0027s redundant, if we\u0027re making a lower-level OWNERS people will often stop there, so can you add myself as well?",
+      "revId": "7d84e33d56d99337320bbe9d4fdb05528e5aac06",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
