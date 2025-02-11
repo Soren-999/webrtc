@@ -16,6 +16,24 @@
       "message": "nit: `const`",
       "revId": "c73d47915981cbf263b8080e5df3dfebdf174791",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3c5b68_7d9f2251",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-11T09:14:57Z",
+      "side": 1,
+      "message": "Added const",
+      "parentUuid": "035a34bc_ec95b76b",
+      "revId": "c73d47915981cbf263b8080e5df3dfebdf174791",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
