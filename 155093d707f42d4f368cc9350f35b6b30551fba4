@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this be subtracted?\n```suggestion\n      if (sample_value - kFloatingPointErrors \u003c 0.0 ||\n```",
       "revId": "155093d707f42d4f368cc9350f35b6b30551fba4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ce5c3a_663df58d",
+        "filename": "api/transport/rtp/corruption_detection_message.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-02-11T12:37:38Z",
+      "side": 1,
+      "message": "No. Because lets say `sample_value` \u003d -0.00000000001. So this should be valid, i.e. not return `nullopt`. If we substract we will get -0.0000000000011 which is going to be `true` and return `nullopt`. Thats why we need to add and then we will get \u003e0 and it will be `false`.\n\nMaybe we can have it on the right side, if you think it will be easier to read such as `sample_value \u003c 0.0 - kFloatingPointErrors`.",
+      "parentUuid": "cb29d8e3_8cf56a19",
+      "revId": "155093d707f42d4f368cc9350f35b6b30551fba4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
