@@ -50,6 +50,7 @@
 #include "media/base/stream_params.h"
 #include "p2p/base/transport_description.h"
 #include "pc/peer_connection_wrapper.h"
+#include "pc/rtp_parameters_conversion.h"
 #include "pc/session_description.h"
 #include "pc/test/fake_audio_capture_module.h"
 #include "pc/test/fake_rtc_certificate_generator.h"
@@ -1252,6 +1253,110 @@ TEST_F(SdpOfferAnswerTest, MsidSignalingUnknownRespondsWithMsidAndKeepsSsrc) {
   EXPECT_EQ(first_stream_serialized, second_stream_serialized);
   EXPECT_TRUE(pc->SetLocalDescription(std::move(reoffer)));
 }
+
+// Runs for each payload type in the valid dynamic ranges.
+class SdpOfferAnswerWithPayloadTypeTest
+    : public SdpOfferAnswerTest,
+      public testing::WithParamInterface<int> {
+ public:
+  SdpOfferAnswerWithPayloadTypeTest() : SdpOfferAnswerTest() {}
+};
+
+TEST_P(SdpOfferAnswerWithPayloadTypeTest,
+       FollowUpOfferDoesNotRepurposePayloadType) {
+  int payload_type = GetParam();
+  std::string payload_type_str = rtc::ToString(payload_type);
+
+  auto pc = CreatePeerConnection();
+  std::string sdp =
+      "v=0\r\n"
+      "o=- 8506393630701383055 2 IN IP4 127.0.0.1\r\n"
+      "s=-\r\n"
+      "t=0 0\r\n"
+      "a=group:BUNDLE 0\r\n"
+      "a=extmap-allow-mixed\r\n"
+      "a=msid-semantic: WMS\r\n"
+      "m=video 9 UDP/TLS/RTP/SAVPF " +
+      payload_type_str +
+      "\r\n"
+      "c=IN IP4 0.0.0.0\r\n"
+      "a=rtcp:9 IN IP4 0.0.0.0\r\n"
+      "a=ice-ufrag:7ZPs\r\n"
+      "a=ice-pwd:3/ZaqZrZaVzg1Tfju5x3CGeJ\r\n"
+      "a=ice-options:trickle\r\n"
+      "a=fingerprint:sha-256 7D:29:C5:B8:D2:30:57:F3:0D:CA:0A:8E:4B:6A:AE:53:26"
+      ":9F:14:DF:47:8E:0C:A3:EC:8D:B1:71:B5:D5:5A:9C\r\n"
+      "a=setup:actpass\r\n"
+      "a=mid:0\r\n"
+      "a=extmap:1 urn:ietf:params:rtp-hdrext:toffset\r\n"
+      "a=extmap:2 "
+      "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time\r\n"
+      "a=extmap:3 urn:3gpp:video-orientation\r\n"
+      "a=extmap:4 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-e"
+      "xtensions-01\r\n"
+      "a=extmap:5 http://www.webrtc.org/experiments/rtp-hdrext/playout-delay"
+      "\r\n"
+      "a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-"
+      "type\r\n"
+      "a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing\r\n"
+      "a=extmap:8 http://www.webrtc.org/experiments/rtp-hdrext/color-space\r\n"
+      "a=extmap:9 urn:ietf:params:rtp-hdrext:sdes:mid\r\n"
+      "a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id\r\n"
+      "a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id\r\n"
+      "a=sendrecv\r\n"
+      "a=msid:- e2628265-b712-40de-81c9-76d49b7079a0\r\n"
+      "a=rtcp-mux\r\n"
+      "a=rtcp-rsize\r\n"
+      "a=rtpmap:" +
+      payload_type_str +
+      " VP9/90000\r\n"
+      "a=rtcp-fb:" +
+      payload_type_str +
+      " goog-remb\r\n"
+      "a=rtcp-fb:" +
+      payload_type_str +
+      " transport-cc\r\n"
+      "a=rtcp-fb:" +
+      payload_type_str +
+      " ccm fir\r\n"
+      "a=rtcp-fb:" +
+      payload_type_str +
+      " nack\r\n"
+      "a=rtcp-fb:" +
+      payload_type_str +
+      " nack pli\r\n"
+      "a=fmtp:" +
+      payload_type_str +
+      " profile-id=0\r\n"
+      "a=ssrc:2245042191 cname:A206VC6FXsn47EwJ\r\n"
+      "a=ssrc:2245042191 msid:- e2628265-b712-40de-81c9-76d49b7079a0\r\n";
+
+  // Set remote offer with given PT for VP9.
+  EXPECT_TRUE(
+      pc->SetRemoteDescription(CreateSessionDescription(SdpType::kOffer, sdp)));
+  // The answer should accept the PT for VP9.
+  auto answer = pc->CreateAnswer();
+  answer->ToString(&sdp);
+  EXPECT_THAT(sdp, testing::HasSubstr("a=rtpmap:" + payload_type_str +
+                                      " VP9/90000\r\n"));
+  EXPECT_THAT(sdp, testing::HasSubstr("a=fmtp:" + payload_type_str +
+                                      " profile-id=0\r\n"));
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(answer)));
+  // The follow-up offer should continue to use the same PT for VP9.
+  auto follow_up_offer = pc->CreateOffer();
+  follow_up_offer->ToString(&sdp);
+  EXPECT_THAT(sdp, testing::HasSubstr("a=rtpmap:" + payload_type_str +
+                                      " VP9/90000\r\n"));
+  EXPECT_THAT(sdp, testing::HasSubstr("a=fmtp:" + payload_type_str +
+                                      " profile-id=0\r\n"));
+}
+
+// TODO(hbos):
+// 1. Also include lower PT range.
+// 2. Make name of test "/X" be X=PT rather than index starting from 0.
+INSTANTIATE_TEST_SUITE_P(SdpOfferAnswerWithPayloadTypeTest,
+                         SdpOfferAnswerWithPayloadTypeTest,
+                         ::testing::Range(96, 128));
 
 // Test variant with boolean order for audio-video and video-audio.
 class SdpOfferAnswerShuffleMediaTypes
