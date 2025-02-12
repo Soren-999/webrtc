@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6435e695_c31b4d47",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-12T09:28:14Z",
+      "side": 1,
+      "message": "Done with bonus:\n- This allowed me explictly to sanity check that no other codec had the same PT because iterating codecs is easy when you don\u0027t deal with massive SDP string.\n- I also added a SLD call at the end of the test to make sure it doesn\u0027t throw, as that was one of the symptoms.",
+      "parentUuid": "f795cac2_092f8308",
+      "revId": "a8d0668d5b8ec3fc48a998d2c24d6627d9351b29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0ecddb1_83de2a22",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I\u0027d go for [35, 127] and return early for the forbidden range [64, 95].\n\nIf we pass for 128 that would be surprising",
       "parentUuid": "a0ecddb1_83de2a22",
+      "revId": "a8d0668d5b8ec3fc48a998d2c24d6627d9351b29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835af940_8b82f7db",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-12T09:28:14Z",
+      "side": 1,
+      "message": "Good suggestions, but I realized I can use ::testing::ValuesIn() with a static function call: GetAllPayloadTypesInValidDynamicRange()",
+      "parentUuid": "86354742_9b5519dd",
       "revId": "a8d0668d5b8ec3fc48a998d2c24d6627d9351b29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
