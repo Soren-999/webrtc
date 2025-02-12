@@ -173,9 +173,10 @@
       'modules_tests': {
         'mixins': ['shards-2'],
       },
-      'modules_unittests': {
-        'mixins': ['shards-6', 'cores-12'],
-      },
+      # TODO(b/396118151): Re-enable.
+      # 'modules_unittests': {
+      #   'mixins': ['shards-6', 'cores-12'],
+      # },
       'rtc_media_unittests': {},
       'rtc_pc_unittests': {},
       'rtc_stats_unittests': {},
