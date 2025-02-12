@@ -22,6 +22,30 @@
       },
       "revId": "6df6ba229ab337436dfac4d551f2cfa8a229fbdb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acd5bdc_054749ad",
+        "filename": "sdk/android/api/org/webrtc/EglRenderer.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 15039
+      },
+      "writtenOn": "2025-02-12T13:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "600e6c2c_eba75031",
+      "range": {
+        "startLine": 664,
+        "startChar": 10,
+        "endLine": 664,
+        "endChar": 32
+      },
+      "revId": "6df6ba229ab337436dfac4d551f2cfa8a229fbdb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
