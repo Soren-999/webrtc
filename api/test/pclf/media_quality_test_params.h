@@ -15,6 +15,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "api/async_dns_resolver.h"
@@ -36,7 +37,6 @@
 #include "api/units/time_delta.h"
 #include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder_factory.h"
-#include "p2p/base/port_allocator.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/network.h"
 #include "rtc_base/rtc_certificate_generator.h"
@@ -56,6 +56,8 @@ namespace webrtc_pc_e2e {
 // can override only some parts of media engine like video encoder/decoder
 // factories.
 struct PeerConnectionFactoryComponents {
+  std::unique_ptr<rtc::NetworkManager> network_manager;
+  rtc::SocketFactory* socket_factory = nullptr;
   std::unique_ptr<RtcEventLogFactoryInterface> event_log_factory;
   std::unique_ptr<FecControllerFactoryInterface> fec_controller_factory;
   std::unique_ptr<NetworkControllerFactoryInterface> network_controller_factory;
@@ -82,15 +84,6 @@ struct PeerConnectionFactoryComponents {
 // so client can't inject its own. Also only network manager can be overridden
 // inside port allocator.
 struct PeerConnectionComponents {
-  PeerConnectionComponents(rtc::NetworkManager* network_manager,
-                           rtc::PacketSocketFactory* packet_socket_factory)
-      : network_manager(network_manager),
-        packet_socket_factory(packet_socket_factory) {
-    RTC_CHECK(network_manager);
-  }
-
-  rtc::NetworkManager* const network_manager;
-  rtc::PacketSocketFactory* const packet_socket_factory;
   std::unique_ptr<webrtc::AsyncDnsResolverFactoryInterface>
       async_dns_resolver_factory;
   std::unique_ptr<rtc::RTCCertificateGeneratorInterface> cert_generator;
@@ -102,15 +95,15 @@ struct PeerConnectionComponents {
 // has a network thread, that will be used to communicate with another peers.
 struct InjectableComponents {
   InjectableComponents(rtc::Thread* network_thread,
-                       rtc::NetworkManager* network_manager,
-                       rtc::PacketSocketFactory* packet_socket_factory)
+                       std::unique_ptr<rtc::NetworkManager> network_manager,
+                       rtc::SocketFactory* socket_factory)
       : network_thread(network_thread),
         worker_thread(nullptr),
         pcf_dependencies(std::make_unique<PeerConnectionFactoryComponents>()),
-        pc_dependencies(
-            std::make_unique<PeerConnectionComponents>(network_manager,
-                                                       packet_socket_factory)) {
+        pc_dependencies(std::make_unique<PeerConnectionComponents>()) {
     RTC_CHECK(network_thread);
+    pcf_dependencies->network_manager = std::move(network_manager);
+    pcf_dependencies->socket_factory = socket_factory;
   }
 
   rtc::Thread* const network_thread;
