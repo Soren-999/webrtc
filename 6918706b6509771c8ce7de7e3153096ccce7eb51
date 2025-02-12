@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9051d1_5661cecb",
+        "filename": "api/transport/rtp/corruption_detection_message.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-02-12T13:12:09Z",
+      "side": 1,
+      "message": "Probably not right now. But we dont know what will be changed in the future and thats why I think it is just better to be on the safe side.",
+      "parentUuid": "2eb7615d_dfcf2fe2",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "6918706b6509771c8ce7de7e3153096ccce7eb51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17d535b6_5558c50b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-12T12:47:48Z",
       "side": 1,
       "message": "Maybe `return rtc::SafeClamp(element_sum / total_weight, 0.0, 255.0)`?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 18
+      },
+      "revId": "6918706b6509771c8ce7de7e3153096ccce7eb51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d40bdf_23eaf7fe",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-02-12T13:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d535b6_5558c50b",
       "range": {
         "startLine": 139,
         "startChar": 0,
