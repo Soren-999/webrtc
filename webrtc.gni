@@ -1242,6 +1242,7 @@ if (is_android) {
                                "suppressed_configs",
                                "visibility",
                              ])
+      deps += [ "//third_party/jni_zero:jni_zero_java" ]
     }
   }
 }
