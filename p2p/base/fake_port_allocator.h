@@ -11,6 +11,7 @@
 #ifndef P2P_BASE_FAKE_PORT_ALLOCATOR_H_
 #define P2P_BASE_FAKE_PORT_ALLOCATOR_H_
 
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <utility>
@@ -18,12 +19,19 @@
 
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
-#include "p2p/base/basic_packet_socket_factory.h"
+#include "api/candidate.h"
+#include "api/field_trials_view.h"
+#include "api/packet_socket_factory.h"
+#include "p2p/base/port.h"
 #include "p2p/base/port_allocator.h"
-#include "p2p/base/udp_port.h"
+#include "p2p/base/port_interface.h"
+#include "p2p/base/stun_port.h"
+#include "rtc_base/async_packet_socket.h"
+#include "rtc_base/checks.h"
+#include "rtc_base/ip_address.h"
 #include "rtc_base/memory/always_valid_pointer.h"
-#include "rtc_base/net_helpers.h"
 #include "rtc_base/net_test_helpers.h"
+#include "rtc_base/network.h"
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/thread.h"
 
@@ -231,12 +239,12 @@ class FakePortAllocator : public cricket::PortAllocator {
  public:
   FakePortAllocator(rtc::Thread* network_thread,
                     rtc::PacketSocketFactory* factory,
-                    webrtc::FieldTrialsView* field_trials)
+                    const webrtc::FieldTrialsView* field_trials)
       : FakePortAllocator(network_thread, factory, nullptr, field_trials) {}
 
   FakePortAllocator(rtc::Thread* network_thread,
                     std::unique_ptr<rtc::PacketSocketFactory> factory,
-                    webrtc::FieldTrialsView* field_trials)
+                    const webrtc::FieldTrialsView* field_trials)
       : FakePortAllocator(network_thread,
                           nullptr,
                           std::move(factory),
@@ -268,7 +276,7 @@ class FakePortAllocator : public cricket::PortAllocator {
   FakePortAllocator(rtc::Thread* network_thread,
                     rtc::PacketSocketFactory* factory,
                     std::unique_ptr<rtc::PacketSocketFactory> owned_factory,
-                    webrtc::FieldTrialsView* field_trials)
+                    const webrtc::FieldTrialsView* field_trials)
       : network_thread_(network_thread),
         factory_(std::move(owned_factory), factory),
         field_trials_(field_trials) {
