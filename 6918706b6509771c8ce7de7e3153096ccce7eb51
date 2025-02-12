@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb7615d_dfcf2fe2",
+        "filename": "api/transport/rtp/corruption_detection_message.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-02-12T12:47:48Z",
+      "side": 1,
+      "message": "Is this needed when values are clamped in `GetFilteredElement`?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "6918706b6509771c8ce7de7e3153096ccce7eb51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d535b6_5558c50b",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-02-12T12:47:48Z",
+      "side": 1,
+      "message": "Maybe `return rtc::SafeClamp(element_sum / total_weight, 0.0, 255.0)`?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 18
+      },
+      "revId": "6918706b6509771c8ce7de7e3153096ccce7eb51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
