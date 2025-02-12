@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32f0e24d_450161f8",
+        "filename": "api/transport/rtp/corruption_detection_message.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-02-12T13:30:06Z",
+      "side": 1,
+      "message": "Is the message supposed to guarantee a particular range of the values?\n\nIf values are supposed to be in the range [0, 255], then I think it would be safer to keep the old code. The new code may violate that range, so the message receiver will also have to handle the rounding errors.\n\nOn the other hand, if the allowed range isn\u0027t specified, then it seems like you could remove the check entirely.",
+      "parentUuid": "3b9051d1_5661cecb",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "6918706b6509771c8ce7de7e3153096ccce7eb51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17d535b6_5558c50b",
         "filename": "video/corruption_detection/halton_frame_sampler.cc",
         "patchSetId": 9
