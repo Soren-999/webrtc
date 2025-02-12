@@ -134,7 +134,16 @@ double GetFilteredElement(int width,
       total_weight += weight;
     }
   }
-  return element_sum / total_weight;
+
+  // Take the rounding errors into consideration.
+  double filtered = element_sum / total_weight;
+  if (filtered > 255) {
+    return 255;
+  }
+  if (filtered < 0) {
+    return 0;
+  }
+  return filtered;
 }
 
 std::vector<FilteredSample> GetSampleValuesForFrame(
