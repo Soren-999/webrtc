@@ -39,6 +39,30 @@
       },
       "revId": "1b6498093bd89b5cae052bd0a38b5818a6db03a3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b70dc4_28d7d901",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-02-12T12:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10519edc_4e0f51b2",
+      "range": {
+        "startLine": 138,
+        "startChar": 35,
+        "endLine": 138,
+        "endChar": 48
+      },
+      "revId": "1b6498093bd89b5cae052bd0a38b5818a6db03a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
