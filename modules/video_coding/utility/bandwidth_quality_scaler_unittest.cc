@@ -90,7 +90,9 @@ class BandwidthQualityScalerTest : public ::testing::Test {
           std::make_unique<BandwidthQualityScaler>(handler_.get());
       bandwidth_quality_scaler_->SetResolutionBitrateLimits(
           EncoderInfoSettings::
-              GetDefaultSinglecastBitrateLimitsWhenQpIsUntrusted());
+              GetDefaultSinglecastBitrateLimitsWhenQpIsUntrusted(
+                  kVideoCodecH265),
+          kVideoCodecH265);
       // Only for testing. Set first_timestamp_ in RateStatistics to 0.
       bandwidth_quality_scaler_->ReportEncodeInfo(0, 0, 0, 0);
     });
@@ -131,7 +133,8 @@ class BandwidthQualityScalerTest : public ::testing::Test {
         GetSinglecastBitrateLimitForResolutionWhenQpIsUntrusted(
             frame_size_pixels,
             EncoderInfoSettings::
-                GetDefaultSinglecastBitrateLimitsWhenQpIsUntrusted());
+                GetDefaultSinglecastBitrateLimitsWhenQpIsUntrusted(
+                    kVideoCodecH265));
   }
 
   void TriggerBandwidthQualityScalerTest(
