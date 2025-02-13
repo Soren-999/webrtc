@@ -86,6 +86,23 @@
       "parentUuid": "c05a53dd_c2ada236",
       "revId": "f4a3ea6e65da15e6cfc78103edade0e8274424da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088bc698_3b3ded3f",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4746,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-13T20:08:11Z",
+      "side": 1,
+      "message": "Not a blocker.\n\nthis is missing a guard for VP9 (see https://webrtc-review.googlesource.com/c/src/+/376221)\n\nAlso we have two VP9 profiles so you are adding two AV1 variants and they are taking the VP9 parameters instead of the AV1 ones. I am surprised that works.\n\nTaking VP8 and adding the AV1 parameters seems like the more accurate test.",
+      "revId": "f4a3ea6e65da15e6cfc78103edade0e8274424da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
