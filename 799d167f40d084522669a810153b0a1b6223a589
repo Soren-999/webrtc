@@ -50,6 +50,24 @@
       "message": "I think even 2 would be sufficient here, but I doubt 10 would actually cause any problems. I will probably end up configuring this to 2 in Firefox, FWIW.",
       "revId": "799d167f40d084522669a810153b0a1b6223a589",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6efc7036_e7077222",
+        "filename": "net/dcsctp/public/dcsctp_options.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T16:11:51Z",
+      "side": 1,
+      "message": "Aren\u0027t most people doing the RFC 6928 \"experiment\" and doing initcwnd\u003d10?",
+      "parentUuid": "a14e3403_2315187c",
+      "revId": "799d167f40d084522669a810153b0a1b6223a589",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
