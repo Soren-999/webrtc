@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12b99da_4d20d582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T17:09:51Z",
+      "side": 1,
+      "message": "Is this guaranteed to be independent of the \"don\u0027t count this PPID\" CL?\n\nDoes it interoperate with other implementations correctly?",
+      "revId": "c9543a42ea94c51712155ea76580529c381d5fe8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ce3a4db_8b7093db",
