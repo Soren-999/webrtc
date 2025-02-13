@@ -33,6 +33,24 @@
       "message": "Ideas for future CLs?\n\nThere seems to be room for improvement regarding UsedPayloadType\u0027s strategy...\n1. It uses the range [kFirstDynamicPayloadTypeLowerRange, kLastDynamicPayloadTypeUpperRange] which includes the illegal PT range in-between the upper and lower ranges.\n2. It\u0027s PT picking strategy is just \"--next_id_\" so it would be possible to enter an illegal PT range even if we are not even close to running out of PTs overall.\n\nI think 2) could be reproduced with a unit test that does the SDP munging on a codec that has payload type 35 or 96 (or higher values if all the PTs in-between are also in use).\n\nWould it make sense to have UsedPayloadTypes use a PayloadTypeSuggester internally to avoid these problems? It can suggest PTs in a loop until there is no collision anymore as opposed to \"--next_id_\". What would also improve consistency between PT suggestions.",
       "revId": "f4a3ea6e65da15e6cfc78103edade0e8274424da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05a53dd_c2ada236",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T14:07:33Z",
+      "side": 1,
+      "message": "Idea for a test:\n\n1. Use TEST_P + SdpOfferAnswerWithPayloadTypeTest in order to test all PTs and start the test by setting remote SDP like in this test:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/sdp_offer_answer_unittest.cc;l\u003d1278;drc\u003d736f58f35f71f0da130c9e26d9cbeede9426e541\n\n2. Create a follow-up offer that replaces the codec name for `payload_type` with SDP munging like in your test here.\n\n3. Attempt to SLD that offer.\n\nMy thinking is that if `payload_type` is 35 then this test will DCHECK crash because (--next_id_) is outside the valid lower range (34) and `payload_type` 96 will not crash but SLD will fail because 95 is outside the valid upper range.",
+      "parentUuid": "5838511c_e2bd875d",
+      "revId": "f4a3ea6e65da15e6cfc78103edade0e8274424da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
