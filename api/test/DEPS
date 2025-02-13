@@ -22,10 +22,6 @@ specific_include_rules = {
     "+rtc_base/socket_address.h",
     "+rtc_base/socket_factory.h",
   ],
-  "peer_network_dependencies\.h": [
-    "+rtc_base/network.h",
-    "+rtc_base/thread.h",
-  ],
   "peerconnection_quality_test_fixture\.h": [
     "+logging/rtc_event_log/rtc_event_log_factory_interface.h",
     "+rtc_base/network.h",
