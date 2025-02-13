@@ -1072,6 +1072,52 @@ TEST_P(PeerConnectionIntegrationTest, EndToEndCallWithoutSsrcOrMsidSignaling) {
   ASSERT_TRUE(ExpectNewFrames(media_expectations));
 }
 
+// the old codec is added to a subsequent offer with a different PT
+// Regression test for https://issues.chromium.org/395077824
+TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
+       MungeOfferCodecAndReOfferWorksVP8) {
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  ConnectFakeSignaling();
+  caller()->AddVideoTrack();
+
+  std::vector<RtpCodecCapability> codecs =
+      caller()
+          ->pc_factory()
+          ->GetRtpReceiverCapabilities(cricket::MEDIA_TYPE_VIDEO)
+          .codecs;
+  codecs.erase(std::remove_if(codecs.begin(), codecs.end(),
+                              [](const RtpCodecCapability& codec) {
+                                return absl::EqualsIgnoreCase(codec.name,
+                                                              "AV1");
+                              }),
+               codecs.end());
+  caller()->pc()->GetTransceivers()[0]->SetCodecPreferences(codecs);
+  auto munger = [](std::unique_ptr<SessionDescriptionInterface>& desc) {
+    auto video = GetFirstVideoContentDescription(desc->description());
+    auto codecs = video->codecs();
+    for (auto&& codec : codecs) {
+      if (codec.name == "VP8") {
+        RTC_LOG(LS_ERROR) << "Remapping VP8 codec " << codec << " to AV1";
+        codec.name = "AV1";
+      }
+    }
+    video->set_codecs(codecs);
+  };
+  caller()->SetGeneratedSdpMunger(munger);
+  caller()->CreateAndSetAndSignalOffer();
+  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); },
+                        ::testing::IsTrue(), {.timeout = kDefaultTimeout}),
+              IsRtcOk());
+  caller()->SetGeneratedSdpMunger(nullptr);
+  auto offer = caller()->CreateOfferAndWait();
+  ASSERT_NE(nullptr, offer);
+  std::string sdp;
+  offer->ToString(&sdp);
+  RTC_LOG(LS_ERROR);
+  // The offer should be acceptable.
+  EXPECT_TRUE(caller()->SetLocalDescriptionAndSendSdpMessage(std::move(offer)));
+}
+
 // Basic end-to-end test, without SSRC signaling. This means that the track
 // was created properly and frames are delivered when the MSIDs are communicated
 // with a=msid lines and no a=ssrc lines.
