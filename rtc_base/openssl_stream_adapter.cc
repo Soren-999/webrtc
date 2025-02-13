@@ -1079,7 +1079,10 @@ SSL_CTX* OpenSSLStreamAdapter::SetupSSLContext() {
   SSL_CTX_set_permute_extensions(ctx, true);
 #endif
 
+#ifndef OPENSSL_IS_BORINGSSL
   SSL_CTX_set_options(ctx, SSL_OP_NO_TICKET);
+#endif
+
   return ctx;
 }
 
