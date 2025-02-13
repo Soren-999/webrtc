@@ -16,6 +16,46 @@
       "message": "hbos@ / sprang@. Please take a look. Thanks!",
       "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38a3e43_06b01d0d",
+        "filename": "modules/video_coding/utility/bandwidth_quality_scaler_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-13T10:16:49Z",
+      "side": 1,
+      "message": "Isn\u0027t this also used for h264?",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b86d83_07a571c0",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-13T10:16:49Z",
+      "side": 1,
+      "message": "Why is this implemented as a lambda?",
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
