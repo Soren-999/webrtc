@@ -16,6 +16,57 @@
       "message": "This should fix the repro case.",
       "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f337e5_855f6750",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T13:33:01Z",
+      "side": 1,
+      "message": "What if you hit this code path instead?\n\nThis happens when time setCodecPreferences() has been called.",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3be7543_bc6ddd7c",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T13:33:01Z",
+      "side": 1,
+      "message": "Since filtered_codecs is modified in several places in the if-else, can we remove all of the above and simply move the \"for each codec in filtered_codecs..\" loop to this line?",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef96d469_e8a7df4e",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4738,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T13:33:01Z",
+      "side": 1,
+      "message": "Can we make a version of the same test but that calls setCodecPreferences() since (as per other comment) that triggers a different code path?",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
