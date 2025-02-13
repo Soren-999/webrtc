@@ -33,6 +33,23 @@
       "message": "Apart from the worries about messaging, I think this looks OK.",
       "revId": "799d167f40d084522669a810153b0a1b6223a589",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14e3403_2315187c",
+        "filename": "net/dcsctp/public/dcsctp_options.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 21549
+      },
+      "writtenOn": "2025-02-13T15:24:25Z",
+      "side": 1,
+      "message": "I think even 2 would be sufficient here, but I doubt 10 would actually cause any problems. I will probably end up configuring this to 2 in Firefox, FWIW.",
+      "revId": "799d167f40d084522669a810153b0a1b6223a589",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
