@@ -212,6 +212,20 @@ void OutstandingData::NackBetweenAckBlocks(
     rtc::ArrayView<const SackChunk::GapAckBlock> gap_ack_blocks,
     bool is_in_fast_recovery,
     OutstandingData::AckInfo& ack_info) {
+  if (is_in_fast_recovery && cumulative_tsn_ack == last_cumulative_tsn_ack_) {
+    // https://datatracker.ietf.org/doc/html/rfc9260#section-7.2.4
+    // "If an endpoint is in Fast Recovery and a SACK chunks arrives that
+    // advances the Cumulative TSN Ack Point, the miss indications are
+    // incremented for all TSNs reported missing in the SACK chunk."
+    //
+    // The SACK is treated as providing no new information about the network's
+    // recovery, and miss indications are not incremented. The sender remains in
+    // fast recovery, waiting for a SACK that does advance the Cumulative TSN
+    // Ack (and thus indicates progress).
+
+    return;
+  }
+
   // Mark everything between the blocks as NACKED/TO_BE_RETRANSMITTED.
   // https://tools.ietf.org/html/rfc4960#section-7.2.4
   // "Mark the DATA chunk(s) with three miss indications for retransmission."
