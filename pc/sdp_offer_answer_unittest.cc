@@ -1537,6 +1537,125 @@ TEST_F(SdpOfferAnswerTest, ReducedSizeNotNegotiated) {
   EXPECT_FALSE(video_send_param.rtcp.reduced_size);
 }
 
+TEST_F(SdpOfferAnswerTest, NoNeedToMunge) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto audio_transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  auto video_transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);
+
+  std::vector<RtpCodecCapability> codec_caps =
+      pc_factory_->GetRtpReceiverCapabilities(cricket::MEDIA_TYPE_VIDEO).codecs;
+  codec_caps.erase(std::remove_if(codec_caps.begin(), codec_caps.end(),
+                                  [](const RtpCodecCapability& codec) {
+                                    return absl::EqualsIgnoreCase(codec.name,
+                                                                  "AV1");
+                                  }),
+                   codec_caps.end());
+  video_transceiver->SetCodecPreferences(codec_caps);
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+
+  // Add AV1 as an additional option.
+  auto& contents = answer->description()->contents();
+  ASSERT_EQ(contents.size(), 2u);
+  auto* video_description = contents[1].media_description();
+  ASSERT_TRUE(video_description);
+  std::vector<cricket::Codec> codecs = video_description->codecs();
+  auto codec = cricket::CreateVideoCodec(SdpVideoFormat("AV1", {}));
+  codec.id = 19;  // IANA reserved payload type, should not conflict.
+  codecs.push_back(codec);
+  video_description->set_codecs(codecs);
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+
+  auto screen_transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);
+  EXPECT_TRUE(screen_transceiver
+                  ->SetDirectionWithError(RtpTransceiverDirection::kSendOnly)
+                  .ok());
+  auto reoffer = caller->CreateOfferAndSetAsLocal();
+  auto& offer_contents = reoffer->description()->contents();
+  ASSERT_EQ(offer_contents.size(), 3u);
+
+  for (const auto& content : offer_contents) {
+    auto* description = content.media_description();
+    // One would expect 19 for AV1 here but since that codec is not used by the
+    // first transceiver?
+    for (const auto& codec : description->codecs()) {
+      RTC_LOG(LS_ERROR) << "REOFFER " << codec.ToString();
+    }
+  }
+}
+
+TEST_F(SdpOfferAnswerTest, NoNeedToMunge2) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  // auto audio_transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  auto video_transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);
+
+  std::vector<RtpCodecCapability> codec_caps =
+      pc_factory_->GetRtpReceiverCapabilities(cricket::MEDIA_TYPE_VIDEO).codecs;
+  codec_caps.erase(std::remove_if(codec_caps.begin(), codec_caps.end(),
+                                  [](const RtpCodecCapability& codec) {
+                                    return absl::EqualsIgnoreCase(codec.name,
+                                                                  "AV1");
+                                  }),
+                   codec_caps.end());
+  video_transceiver->SetCodecPreferences(codec_caps);
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  std::string sdp;
+  offer->ToString(&sdp);
+  RTC_LOG(LS_ERROR) << "OFFER " << sdp;
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+
+  // Add a receive-only transceiver.
+  auto screen_recv_transceiver =
+      callee->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);
+  EXPECT_TRUE(screen_recv_transceiver
+                  ->SetDirectionWithError(RtpTransceiverDirection::kRecvOnly)
+                  .ok());
+  auto recv_offer = callee->CreateOfferAndSetAsLocal();
+  auto& contents = recv_offer->description()->contents();
+  ASSERT_EQ(contents.size(), 2u);
+  auto* video_description = contents[1].media_description();
+  ASSERT_TRUE(video_description);
+  std::vector<cricket::Codec> codecs = video_description->codecs();
+  for (auto& codec : codecs) {
+    if (absl::EqualsIgnoreCase(codec.name, "AV1")) {
+      codec.id = 19;  // IANA reserved payload type, should not conflict.
+      break;
+    }
+  }
+  // Remove RTX for the sake of testing.
+  codecs.erase(std::remove_if(codecs.begin(), codecs.end(),
+                              [](const cricket::Codec& codec) {
+                                return absl::EqualsIgnoreCase(codec.name,
+                                                              "RTX");
+                              }),
+               codecs.end());
+  video_description->set_codecs(codecs);
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(recv_offer)));
+  EXPECT_TRUE(caller->CreateAnswerAndSetAsLocal());
+
+  // auto screen_transceiver =
+  // caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);
+  auto reoffer = caller->CreateOfferAndSetAsLocal();
+  auto& offer_contents = reoffer->description()->contents();
+
+  ASSERT_EQ(offer_contents.size(), 2u);
+
+  for (const auto& content : offer_contents) {
+    auto* description = content.media_description();
+    // One would expect 19 for AV1 here but since that codec is not used by the
+    // first transceiver
+    for (const auto& codec : description->codecs()) {
+      RTC_LOG(LS_ERROR) << "REOFFER " << codec.ToString();
+    }
+  }
+}
 class SdpOfferAnswerMungingTest : public SdpOfferAnswerTest {
  public:
   SdpOfferAnswerMungingTest() : SdpOfferAnswerTest() { metrics::Reset(); }
