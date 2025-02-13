@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dead64ac_8c130551",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T13:47:35Z",
+      "side": 1,
+      "message": "In that case, we\u0027re not adding codecs willy-nilly from \"codecs\" - I don\u0027t think we can encounter this particular problem in that case.\nBut you point out correctly that used_pltypes should be declared in the \"else\" branch, not at the top of the function.",
+      "parentUuid": "82f337e5_855f6750",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3be7543_bc6ddd7c",
         "filename": "pc/codec_vendor.cc",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9506f8e_c37c109c",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T13:47:35Z",
+      "side": 1,
+      "message": "No - the first thing to happen in the else branch is that we pick up the currently negotiated codecs. Then we add the supported codecs that aren\u0027t currently negotiated, one at a time. We don\u0027t want to touch PTs in the currently negotiated codecs (but used_pltypes doesn\u0027t have the API to allow me to declare that).",
+      "parentUuid": "d3be7543_bc6ddd7c",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef96d469_e8a7df4e",
         "filename": "pc/peer_connection_integrationtest.cc",
         "patchSetId": 3
@@ -65,6 +101,24 @@
       "writtenOn": "2025-02-13T13:33:01Z",
       "side": 1,
       "message": "Can we make a version of the same test but that calls setCodecPreferences() since (as per other comment) that triggers a different code path?",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db863b17_6855fc52",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4738,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T13:47:35Z",
+      "side": 1,
+      "message": "Wouldn\u0027t reproduce any currently reported errors (and I think it can\u0027t provoke an error) - good test to add, but doesn\u0027t need to be in this CL.",
+      "parentUuid": "ef96d469_e8a7df4e",
       "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
