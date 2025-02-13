@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b942a8_af5051af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T14:40:28Z",
+      "side": 1,
+      "message": "Looks good, just a few comments/suggestions",
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c38a3e43_06b01d0d",
@@ -37,6 +54,64 @@
         "endLine": 95,
         "endChar": 25
       },
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1c6984_466f90ec",
+        "filename": "modules/video_coding/utility/bandwidth_quality_scaler_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T14:40:28Z",
+      "side": 1,
+      "message": "IIUC this test uses the bitrate limits both for configuring the BW scaler but then also as input to the test itself (GetDefaultSuitableBitrateLimit) so that it knows what how big its frames should be considered so I\u0027m not sure if it matters which codec we pretend that we\u0027re using here as long as we\u0027re not contradicting ourselves.\n\nBut I suppose we could make this a TEST_P to ensure we don\u0027t accidentally introduce a codec-specific regression here? Either that or add a comment explaining why it doesn\u0027t matter",
+      "parentUuid": "c38a3e43_06b01d0d",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd55391d_e2b3ecaa",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T14:40:28Z",
+      "side": 1,
+      "message": "nit: I suggest `|| codec_type \u003d\u003d kVideoCodecH265` over copy-pasting to make it clear values are the same",
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b7c85c_836de545",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T14:40:28Z",
+      "side": 1,
+      "message": "Thoughts:\n1. For consistency, shouldn\u0027t we do \"VP9 or H265\" or else we diverge in behavior potentially?\n2. OTOH if we don\u0027t do this already for VP9 then we\u0027re not JUST aligning on behavior we\u0027re also improving VP9...\n\nStill makes sense to me but should we break this out into a separate follow-up CL for these reasons or do we need all of at once?",
       "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
