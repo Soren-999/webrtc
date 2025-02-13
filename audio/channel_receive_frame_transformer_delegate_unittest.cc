@@ -24,6 +24,7 @@
 #include "api/test/mock_transformable_audio_frame.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/thread.h"
+#include "system_wrappers/include/ntp_time.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -193,7 +194,7 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
 }
 
 TEST(ChannelReceiveFrameTransformerDelegateTest,
-     AudioLevelAbsentWithoutExtension) {
+     AudioLevelAndCaptureTimeAbsentWithoutExtension) {
   rtc::AutoThread main_thread;
   rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<NiceMock<MockFrameTransformer>>();
@@ -223,12 +224,14 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
   auto* audio_frame =
       static_cast<TransformableAudioFrameInterface*>(frame.get());
   EXPECT_FALSE(audio_frame->AudioLevel());
+  EXPECT_FALSE(audio_frame->CaptureTime());
+  EXPECT_FALSE(audio_frame->SenderCaptureTimeOffset());
   EXPECT_EQ(audio_frame->Type(),
             TransformableAudioFrameInterface::FrameType::kAudioFrameCN);
 }
 
 TEST(ChannelReceiveFrameTransformerDelegateTest,
-     AudioLevelPresentWithExtension) {
+     AudioLevelAndCaptureTimePresentWithExtension) {
   rtc::AutoThread main_thread;
   rtc::scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       rtc::make_ref_counted<NiceMock<MockFrameTransformer>>();
@@ -248,6 +251,14 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
   uint8_t audio_level_dbov = 67;
   AudioLevel audio_level(/*voice_activity=*/true, audio_level_dbov);
   header.extension.set_audio_level(audio_level);
+  Timestamp capture_time = Timestamp::Millis(1234);
+  TimeDelta sender_capture_time_offset = TimeDelta::Millis(56);
+  AbsoluteCaptureTime absolute_capture_time = {
+      .absolute_capture_timestamp = Int64MsToUQ32x32(capture_time.ms()),
+      .estimated_capture_clock_offset =
+          Int64MsToUQ32x32(sender_capture_time_offset.ms())};
+  header.extension.absolute_capture_time = absolute_capture_time;
+
   std::unique_ptr<TransformableFrameInterface> frame;
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
@@ -261,6 +272,9 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
   auto* audio_frame =
       static_cast<TransformableAudioFrameInterface*>(frame.get());
   EXPECT_EQ(*audio_frame->AudioLevel(), audio_level_dbov);
+  EXPECT_EQ(*audio_frame->CaptureTime(), capture_time);
+  EXPECT_EQ(*audio_frame->SenderCaptureTimeOffset(),
+            sender_capture_time_offset);
   EXPECT_EQ(audio_frame->Type(),
             TransformableAudioFrameInterface::FrameType::kAudioFrameSpeech);
 }
