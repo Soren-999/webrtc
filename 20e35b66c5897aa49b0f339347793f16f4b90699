@@ -88,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c81ef9_bea4fb91",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T14:03:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f9506f8e_c37c109c",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef96d469_e8a7df4e",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Wouldn\u0027t reproduce any currently reported errors (and I think it can\u0027t provoke an error) - good test to add, but doesn\u0027t need to be in this CL.",
       "parentUuid": "ef96d469_e8a7df4e",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce07529_e1519972",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4738,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T14:03:13Z",
+      "side": 1,
+      "message": "OK SG but please add such a test in a follow-up CL just to be safe.",
+      "parentUuid": "db863b17_6855fc52",
       "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
