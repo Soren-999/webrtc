@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9154f5f1_2f7e7d18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T14:41:02Z",
+      "side": 1,
+      "message": "Can you call out explicitly that this is an implementation of RFC 7053, an extension of the base SCTP protocol?\n\nAlso call out explicitly that a) this doesn\u0027t need negotiation, and b) that this is so safe that it is OK to roll it out as enabled without a way to disable it by default?",
+      "revId": "799d167f40d084522669a810153b0a1b6223a589",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fd9ede_340cf350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T14:41:02Z",
+      "side": 1,
+      "message": "Apart from the worries about messaging, I think this looks OK.",
+      "revId": "799d167f40d084522669a810153b0a1b6223a589",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
