@@ -131,6 +131,24 @@
       "message": "Why is this implemented as a lambda?",
       "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41adc439_e6281a88",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-13T14:43:54Z",
+      "side": 1,
+      "message": "```\nare_all_bitrate_limits_zero \u003d\n    std::all_of(info.resolution_bitrate_limits.begin(),\n                info.resolution_bitrate_limits.end(),\n                [](const VideoEncoder::ResolutionBitrateLimits\u0026 limit) {\n                  return limit.max_bitrate_bps \u003d\u003d 0 \u0026\u0026 limit.min_bitrate_bps \u003d\u003d 0;\n                });\n```",
+      "parentUuid": "f0b86d83_07a571c0",
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
