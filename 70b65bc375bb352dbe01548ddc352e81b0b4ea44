@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad74c4a9_d2bfd6f6",
+        "filename": "modules/video_coding/codecs/vp9/test/vp9_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-13T10:23:53Z",
+      "side": 0,
+      "message": "Disabled refctrl is not even tested right now.\n(Enabled and empty both enable it)",
+      "revId": "70b65bc375bb352dbe01548ddc352e81b0b4ea44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
