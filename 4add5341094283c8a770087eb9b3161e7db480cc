@@ -94,6 +94,30 @@
       },
       "revId": "4add5341094283c8a770087eb9b3161e7db480cc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce2aa9b_583e4e77",
+        "filename": "modules/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-13T07:09:13Z",
+      "side": 1,
+      "message": "closing (ios_dbg_simulator is removed from CQ temporarily).",
+      "parentUuid": "2a8a4943_bfd6afe1",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 39
+      },
+      "revId": "4add5341094283c8a770087eb9b3161e7db480cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
