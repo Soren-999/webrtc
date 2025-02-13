@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea4a636_d89d9c97",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T14:18:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dead64ac_8c130551",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3be7543_bc6ddd7c",
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "OK SG but please add such a test in a follow-up CL just to be safe.",
       "parentUuid": "db863b17_6855fc52",
+      "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9a971d_2e80edf2",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4738,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-13T14:18:20Z",
+      "side": 1,
+      "message": "Will do. https://issues.webrtc.org/396344370 filed.",
+      "parentUuid": "3ce07529_e1519972",
       "revId": "20e35b66c5897aa49b0f339347793f16f4b90699",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
