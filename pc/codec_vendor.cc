@@ -424,6 +424,7 @@ webrtc::RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
     const ContentInfo* current_content,
     const CodecList& codecs) {
   CodecList filtered_codecs;
+  UsedPayloadTypes used_pltypes;  // Used to track filtered_codecs
   CodecList supported_codecs =
       media_description_options.type == MEDIA_TYPE_AUDIO
           ? GetAudioCodecsForOffer(media_description_options.direction)
@@ -450,9 +451,16 @@ webrtc::RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
       const MediaContentDescription* mcd = current_content->media_description();
       for (const Codec& codec : mcd->codecs()) {
         if (webrtc::FindMatchingCodec(mcd->codecs(), codecs.codecs(), codec)) {
+          RTC_LOG(LS_ERROR) << "DEBUG: current codec " << codec;
           filtered_codecs.push_back(codec);
         }
       }
+    }
+    // Note what PTs are already in use.
+    // Note: This may change PTs. This should not happen here, but
+    // UsedPayloadTypes doesn't offer a means to make the distinction.
+    for (auto& codec : filtered_codecs) {
+      used_pltypes.FindAndSetIdUsed(&codec);
     }
     // Add other supported codecs.
     for (const Codec& codec : supported_codecs) {
@@ -462,6 +470,7 @@ webrtc::RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
           !FindMatchingCodec(supported_codecs, filtered_codecs, codec)) {
         // Use the `found_codec` from `codecs` because it has the
         // correctly mapped payload type.
+        RTC_LOG(LS_ERROR) << "DEBUG: Adding supported codec " << *found_codec;
         // This is only done for video since we do not yet have rtx for audio.
         if (media_description_options.type == MEDIA_TYPE_VIDEO &&
             found_codec->GetResiliencyType() == Codec::ResiliencyType::kRtx) {
@@ -479,6 +488,8 @@ webrtc::RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
                                   changed_referenced_codec->id);
           }
         }
+        // Quick fix for b/395077842: Remap the codec if it collides.
+        used_pltypes.FindAndSetIdUsed(&(*found_codec));
         filtered_codecs.push_back(*found_codec);
       }
     }
