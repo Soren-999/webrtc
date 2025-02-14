@@ -396,6 +396,79 @@ TEST_F(RetransmissionQueueTest, RestartsT3RtxOnRetransmitFirstOutstandingTSN) {
   timer_manager_.HandleTimeout(timeout);
 }
 
+TEST_F(RetransmissionQueueTest, CountUnackedBytesWithFastRetransmit) {
+  // A chunk nacked by gap ack blocks is not considered lost until acked
+  // a number of times.
+  RetransmissionQueue queue = CreateQueue();
+  EXPECT_CALL(producer_, Produce)
+      .WillOnce(CreateChunk(OutgoingMessageId(0)))
+      .WillOnce(CreateChunk(OutgoingMessageId(1)))
+      .WillOnce(CreateChunk(OutgoingMessageId(2)))
+      .WillOnce(CreateChunk(OutgoingMessageId(3)))
+      .WillOnce(CreateChunk(OutgoingMessageId(4)))
+      .WillRepeatedly([](Timestamp, size_t) { return std::nullopt; });
+
+  static constexpr Timestamp kStartTime = Timestamp::Seconds(100);
+  now_ = kStartTime;
+
+  EXPECT_THAT(
+      GetSentPacketTSNs(queue),
+      testing::ElementsAre(TSN(10), TSN(11), TSN(12), TSN(13), TSN(14)));
+
+  // Ack 10, 12, after 100ms.
+  now_ += TimeDelta::Millis(100);
+  queue.HandleSack(
+      now_, SackChunk(TSN(10), kArwnd, {SackChunk::GapAckBlock(2, 2)}, {}));
+
+  EXPECT_THAT(queue.GetChunkStatesForTesting(),
+              ElementsAre(Pair(TSN(10), State::kAcked),     //
+                          Pair(TSN(11), State::kNacked),    // inflight
+                          Pair(TSN(12), State::kAcked),     //
+                          Pair(TSN(13), State::kInFlight),  //
+                          Pair(TSN(14), State::kInFlight)));
+
+  EXPECT_EQ(queue.unacked_items(), 3u);
+
+  // Ack 10, 12-13, after 10ms.
+  now_ += TimeDelta::Millis(10);
+  queue.HandleSack(
+      now_, SackChunk(TSN(10), kArwnd, {SackChunk::GapAckBlock(2, 3)}, {}));
+
+  EXPECT_THAT(queue.GetChunkStatesForTesting(),
+              ElementsAre(Pair(TSN(10), State::kAcked),   //
+                          Pair(TSN(11), State::kNacked),  // inflight
+                          Pair(TSN(12), State::kAcked),   //
+                          Pair(TSN(13), State::kAcked),   //
+                          Pair(TSN(14), State::kInFlight)));
+
+  EXPECT_EQ(queue.unacked_items(), 2u);
+
+  // Ack 10, 12-14, after 100 ms.
+  now_ += TimeDelta::Millis(10);
+  queue.HandleSack(
+      now_, SackChunk(TSN(10), kArwnd, {SackChunk::GapAckBlock(2, 4)}, {}));
+
+  EXPECT_THAT(queue.GetChunkStatesForTesting(),
+              ElementsAre(Pair(TSN(10), State::kAcked),              //
+                          Pair(TSN(11), State::kToBeRetransmitted),  //
+                          Pair(TSN(12), State::kAcked),              //
+                          Pair(TSN(13), State::kAcked),              //
+                          Pair(TSN(14), State::kAcked)));
+
+  EXPECT_EQ(queue.unacked_items(), 0u);
+
+  EXPECT_THAT(GetTSNsForFastRetransmit(queue), testing::ElementsAre(TSN(11)));
+
+  EXPECT_THAT(queue.GetChunkStatesForTesting(),
+              ElementsAre(Pair(TSN(10), State::kAcked),     //
+                          Pair(TSN(11), State::kInFlight),  //
+                          Pair(TSN(12), State::kAcked),     //
+                          Pair(TSN(13), State::kAcked),     //
+                          Pair(TSN(14), State::kAcked)));
+
+  EXPECT_EQ(queue.unacked_items(), 1u);
+}
+
 TEST_F(RetransmissionQueueTest, CanOnlyProduceTwoPacketsButWantsToSendThree) {
   RetransmissionQueue queue = CreateQueue();
   EXPECT_CALL(producer_, Produce)
@@ -1019,7 +1092,7 @@ TEST_F(RetransmissionQueueTest, StaysWithinAvailableSize) {
   EXPECT_THAT(chunks_to_send, ElementsAre(Pair(TSN(10), _), Pair(TSN(11), _)));
 }
 
-TEST_F(RetransmissionQueueTest, AccountsNackedAbandonedChunksAsNotOutstanding) {
+TEST_F(RetransmissionQueueTest, AccountsLostAbandonedChunksAsNotOutstanding) {
   RetransmissionQueue queue = CreateQueue();
   EXPECT_CALL(producer_, Produce)
       .WillOnce([this](Timestamp, size_t) {
@@ -1040,7 +1113,6 @@ TEST_F(RetransmissionQueueTest, AccountsNackedAbandonedChunksAsNotOutstanding) {
       })
       .WillRepeatedly([](Timestamp, size_t) { return std::nullopt; });
 
-  // Send and ack first chunk (TSN 10)
   std::vector<std::pair<TSN, Data>> chunks_to_send =
       queue.GetChunksToSend(now_, 1000);
   EXPECT_THAT(chunks_to_send, ElementsAre(Pair(TSN(10), _), Pair(TSN(11), _),
@@ -1053,17 +1125,23 @@ TEST_F(RetransmissionQueueTest, AccountsNackedAbandonedChunksAsNotOutstanding) {
   EXPECT_EQ(queue.unacked_packet_bytes(), (16 + 4) * 3u);
   EXPECT_EQ(queue.unacked_items(), 3u);
 
-  // Mark the message as lost.
-  EXPECT_CALL(producer_, Discard(StreamID(1), kMessageId)).Times(1);
+  // T3-rtx fires, all outstanding data is considered lost.
+  EXPECT_CALL(producer_, Discard(StreamID(1), kMessageId))
+      .Times(1)
+      .WillOnce(Return(true));
   queue.HandleT3RtxTimerExpiry();
+  EXPECT_EQ(queue.cwnd(), options_.mtu);
+  EXPECT_EQ(queue.unacked_items(), 0u);
 
   EXPECT_TRUE(queue.ShouldSendForwardTsn(now_));
 
   EXPECT_THAT(queue.GetChunkStatesForTesting(),
-              ElementsAre(Pair(TSN(9), State::kAcked),       //
-                          Pair(TSN(10), State::kAbandoned),  //
-                          Pair(TSN(11), State::kAbandoned),  //
-                          Pair(TSN(12), State::kAbandoned)));
+              ElementsAre(Pair(TSN(9), State::kAcked),         //
+                          Pair(TSN(10), State::kAbandoned),    // lost
+                          Pair(TSN(11), State::kAbandoned),    // lost
+                          Pair(TSN(12), State::kAbandoned),    // lost
+                          Pair(TSN(13), State::kAbandoned)));  // placeholder
+
   EXPECT_EQ(queue.unacked_packet_bytes(), 0u);
   EXPECT_EQ(queue.unacked_items(), 0u);
 
@@ -1650,6 +1728,44 @@ TEST_F(RetransmissionQueueTest, UpdatesRwndFromSackAndUnackedPayloadBytes) {
               ElementsAre(Pair(TSN(12), State::kAcked)));
 
   EXPECT_EQ(queue.rwnd(), 2000u);
+}
+
+TEST_F(RetransmissionQueueTest, SenderRwndIncreasesWhenChunkRetransmitted) {
+  // The sender's rwnd estimation should not increase just because a chunk
+  // is nacked - only when it's retransmitted.
+  RetransmissionQueue queue = CreateQueue();
+
+  EXPECT_EQ(queue.rwnd(), kArwnd);
+
+  constexpr size_t kChunkSize = 4;
+
+  EXPECT_CALL(producer_, Produce)
+      .WillOnce(CreateChunk(OutgoingMessageId(0)))
+      .WillOnce(CreateChunk(OutgoingMessageId(1)))
+      .WillOnce(CreateChunk(OutgoingMessageId(2)))
+      .WillRepeatedly([](Timestamp, size_t) { return std::nullopt; });
+
+  EXPECT_THAT(GetSentPacketTSNs(queue),
+              testing::ElementsAre(TSN(10), TSN(11), TSN(12)));
+  EXPECT_THAT(queue.GetChunkStatesForTesting(),
+              ElementsAre(Pair(TSN(9), State::kAcked),  //
+                          Pair(TSN(10), State::kInFlight),
+                          Pair(TSN(11), State::kInFlight),
+                          Pair(TSN(12), State::kInFlight)));
+
+  EXPECT_EQ(queue.rwnd(), kArwnd - kChunkSize * 3);
+
+  // Acknowledge TSN = 9, 11.
+  queue.HandleSack(
+      now_, SackChunk(TSN(9), kArwnd, {SackChunk::GapAckBlock(2, 2)}, {}));
+
+  EXPECT_THAT(queue.GetChunkStatesForTesting(),
+              ElementsAre(Pair(TSN(9), State::kAcked),        //
+                          Pair(TSN(10), State::kNacked),      // inflight
+                          Pair(TSN(11), State::kAcked),       //
+                          Pair(TSN(12), State::kInFlight)));  // inflight
+
+  EXPECT_EQ(queue.rwnd(), kArwnd - kChunkSize * 2);
 }
 
 }  // namespace

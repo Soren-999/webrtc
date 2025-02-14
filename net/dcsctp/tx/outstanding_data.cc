@@ -41,18 +41,20 @@ void OutstandingData::Item::Ack() {
   ack_state_ = AckState::kAcked;
 }
 
-OutstandingData::Item::NackAction OutstandingData::Item::Nack(
-    bool retransmit_now) {
-  ack_state_ = AckState::kNacked;
+OutstandingData::Item::NackAction OutstandingData::Item::Nack(bool force_lost) {
+  RTC_DCHECK(ack_state_ == AckState::kInflight);
+  RTC_DCHECK(lifecycle_ == Lifecycle::kActive ||
+             lifecycle_ == Lifecycle::kAbandoned);
+
   ++nack_count_;
-  if (!should_be_retransmitted() && !is_abandoned() &&
-      (retransmit_now || nack_count_ >= kNumberOfNacksForRetransmission)) {
+  if (force_lost || nack_count_ >= kNumberOfNacksForRetransmission) {
     // Nacked enough times - it's considered lost.
+    ack_state_ = AckState::kLost;
     if (num_retransmissions_ < *max_retransmissions_) {
       lifecycle_ = Lifecycle::kToBeRetransmitted;
       return NackAction::kRetransmit;
     }
-    Abandon();
+    Abandon(force_lost);
     return NackAction::kAbandon;
   }
   return NackAction::kNothing;
@@ -60,16 +62,19 @@ OutstandingData::Item::NackAction OutstandingData::Item::Nack(
 
 void OutstandingData::Item::MarkAsRetransmitted() {
   lifecycle_ = Lifecycle::kActive;
-  ack_state_ = AckState::kUnacked;
+  ack_state_ = AckState::kInflight;
 
   nack_count_ = 0;
   ++num_retransmissions_;
 }
 
-void OutstandingData::Item::Abandon() {
+void OutstandingData::Item::Abandon(bool force_lost) {
   RTC_DCHECK(!expires_at_.IsPlusInfinity() ||
              max_retransmissions_ != MaxRetransmits::NoLimit());
   lifecycle_ = Lifecycle::kAbandoned;
+  if (force_lost) {
+    ack_state_ = AckState::kLost;
+  }
 }
 
 bool OutstandingData::Item::has_expired(Timestamp now) const {
@@ -91,7 +96,7 @@ bool OutstandingData::IsConsistent() const {
   UnwrappedTSN tsn = last_cumulative_tsn_ack_;
   for (const Item& item : outstanding_data_) {
     tsn.Increment();
-    if (item.is_outstanding()) {
+    if (item.is_inflight()) {
       actual_unacked_payload_bytes += item.data().size();
       actual_unacked_packet_bytes += GetSerializedChunkSize(item.data());
       ++actual_unacked_items;
@@ -114,7 +119,7 @@ void OutstandingData::AckChunk(AckInfo& ack_info,
   if (!item.is_acked()) {
     size_t serialized_size = GetSerializedChunkSize(item.data());
     ack_info.bytes_acked += serialized_size;
-    if (item.is_outstanding()) {
+    if (item.is_inflight()) {
       unacked_payload_bytes_ -= item.data().size();
       unacked_packet_bytes_ -= serialized_size;
       --unacked_items_;
@@ -245,7 +250,7 @@ void OutstandingData::NackBetweenAckBlocks(
          tsn < cur_block_first_acked && tsn <= max_tsn_to_nack;
          tsn = tsn.next_value()) {
       ack_info.has_packet_loss |=
-          NackItem(tsn, /*retransmit_now=*/false,
+          NackItem(tsn, /*force_lost=*/false,
                    /*do_fast_retransmit=*/!is_in_fast_recovery);
     }
     prev_block_last_acked = UnwrappedTSN::AddTo(cumulative_tsn_ack, block.end);
@@ -258,16 +263,27 @@ void OutstandingData::NackBetweenAckBlocks(
 }
 
 bool OutstandingData::NackItem(UnwrappedTSN tsn,
-                               bool retransmit_now,
+                               bool force_lost,
                                bool do_fast_retransmit) {
   Item& item = GetItem(tsn);
-  if (item.is_outstanding()) {
+
+  // TODO: https://issues.webrtc.org/397172211 - Support nacking acked data.
+  if (item.is_acked() || item.is_lost()) {
+    // If this item has been acked already, it's likely a SACK received out of
+    // order, because we don't currently support reneging acked data (see TODO).
+    // And if it's lost already, it has already been processed.
+    return false;
+  }
+
+  Item::NackAction action = item.Nack(force_lost);
+
+  if (item.is_lost()) {
     unacked_payload_bytes_ -= item.data().size();
     unacked_packet_bytes_ -= GetSerializedChunkSize(item.data());
     --unacked_items_;
   }
 
-  switch (item.Nack(retransmit_now)) {
+  switch (action) {
     case Item::NackAction::kNothing:
       return false;
     case Item::NackAction::kRetransmit:
@@ -280,13 +296,13 @@ bool OutstandingData::NackItem(UnwrappedTSN tsn,
       break;
     case Item::NackAction::kAbandon:
       RTC_DLOG(LS_VERBOSE) << *tsn.Wrap() << " Nacked, resulted in abandoning";
-      AbandonAllFor(item);
+      AbandonAllFor(item, force_lost);
       break;
   }
   return true;
 }
 
-void OutstandingData::AbandonAllFor(const Item& item) {
+void OutstandingData::AbandonAllFor(const Item& item, bool force_lost) {
   // Erase all remaining chunks from the producer, if any.
   if (discard_from_send_queue_(item.data().stream_id, item.message_id())) {
     // There were remaining chunks to be produced for this message. Since the
@@ -325,7 +341,13 @@ void OutstandingData::AbandonAllFor(const Item& item) {
         to_be_fast_retransmitted_.erase(tsn);
         to_be_retransmitted_.erase(tsn);
       }
-      other.Abandon();
+      if (other.is_inflight() && force_lost) {
+        unacked_payload_bytes_ -= other.data().size();
+        unacked_packet_bytes_ -= GetSerializedChunkSize(other.data());
+        --unacked_items_;
+      }
+
+      other.Abandon(force_lost);
     }
   }
 }
@@ -339,7 +361,7 @@ std::vector<std::pair<TSN, Data>> OutstandingData::ExtractChunksThatCanFit(
     UnwrappedTSN tsn = *it;
     Item& item = GetItem(tsn);
     RTC_DCHECK(item.should_be_retransmitted());
-    RTC_DCHECK(!item.is_outstanding());
+    RTC_DCHECK(!item.is_inflight());
     RTC_DCHECK(!item.is_abandoned());
     RTC_DCHECK(!item.is_acked());
 
@@ -400,11 +422,11 @@ void OutstandingData::ExpireOutstandingChunks(Timestamp now) {
     // is either delayed or in-flight and may be received later.
     if (item.is_abandoned()) {
       // Already abandoned.
-    } else if (item.is_nacked() && item.has_expired(now)) {
+    } else if (!item.is_acked() && item.has_expired(now)) {
       RTC_DLOG(LS_VERBOSE) << "Marking nacked chunk " << *tsn.Wrap()
                            << " and message " << *item.data().mid
                            << " as expired";
-      AbandonAllFor(item);
+      AbandonAllFor(item, /*force_lost*/ false);
     } else {
       // A non-expired chunk. No need to iterate any further.
       break;
@@ -441,7 +463,7 @@ std::optional<UnwrappedTSN> OutstandingData::Insert(
     RTC_DLOG(LS_VERBOSE) << "Marking freshly produced chunk " << *tsn.Wrap()
                          << " and message " << *item.data().mid
                          << " as expired";
-    AbandonAllFor(item);
+    AbandonAllFor(item, /*force_lost*/ true);
     RTC_DCHECK(IsConsistent());
     return std::nullopt;
   }
@@ -462,10 +484,11 @@ void OutstandingData::NackAll() {
   }
 
   for (UnwrappedTSN tsn : tsns_to_nack) {
-    NackItem(tsn, /*retransmit_now=*/true,
+    NackItem(tsn, /*force_lost=*/true,
              /*do_fast_retransmit=*/false);
   }
 
+  RTC_DCHECK_EQ(unacked_items_, 0);
   RTC_DCHECK(IsConsistent());
 }
 
@@ -499,10 +522,12 @@ OutstandingData::GetChunkStatesForTesting() const {
       state = State::kToBeRetransmitted;
     } else if (item.is_acked()) {
       state = State::kAcked;
-    } else if (item.is_outstanding()) {
-      state = State::kInFlight;
-    } else {
+    } else if (item.is_nacked()) {
       state = State::kNacked;
+    } else {
+      RTC_DCHECK(item.is_inflight());
+      RTC_DCHECK(!item.is_lost());
+      state = State::kInFlight;
     }
 
     states.emplace_back(tsn.Wrap(), state);
