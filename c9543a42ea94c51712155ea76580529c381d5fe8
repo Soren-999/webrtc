@@ -33,6 +33,24 @@
       "message": "I think we\u0027re going to need to account for rwnd outside of this function.",
       "revId": "c9543a42ea94c51712155ea76580529c381d5fe8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ba5ec6_acde2f56",
+        "filename": "net/dcsctp/tx/retransmission_queue.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-14T12:47:13Z",
+      "side": 1,
+      "message": "Good point - inlined this and made it more clear. Thanks",
+      "parentUuid": "5ce3a4db_8b7093db",
+      "revId": "c9543a42ea94c51712155ea76580529c381d5fe8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
