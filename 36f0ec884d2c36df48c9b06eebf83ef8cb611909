@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2589a9af_9c3eb98c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-14T15:33:13Z",
+      "side": 1,
+      "message": "see also https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/codec_vendor.cc;l\u003d289?q\u003dcodec_vendor.cc which now works because found_codec_with_correct_pt is set. Otherwise it compares the empty parameters of th cap with the \u003cpt\u003e/\u003cpt\u003e\nI am not sure the logic is correct if there is more than one RED codec.",
+      "revId": "36f0ec884d2c36df48c9b06eebf83ef8cb611909",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
