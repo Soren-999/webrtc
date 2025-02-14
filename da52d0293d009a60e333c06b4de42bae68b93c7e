@@ -51,6 +51,24 @@
       "parentUuid": "59226f1e_b3e5e0e2",
       "revId": "da52d0293d009a60e333c06b4de42bae68b93c7e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf97a4ca_87bf7211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-14T09:59:04Z",
+      "side": 1,
+      "message": "Yep. That one. Default profile-id is 0, and there\u0027s a check that comparing with and without profile-id\u003d0 compares equal. So something is not checking before adding.",
+      "parentUuid": "b5a168a8_4e232de9",
+      "revId": "da52d0293d009a60e333c06b4de42bae68b93c7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
