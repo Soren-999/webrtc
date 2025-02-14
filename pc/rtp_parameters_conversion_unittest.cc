@@ -10,12 +10,15 @@
 
 #include "pc/rtp_parameters_conversion.h"
 
-#include <cstdint>
 #include <map>
+#include <optional>
 #include <string>
 
 #include "api/media_types.h"
+#include "api/rtp_parameters.h"
 #include "media/base/codec.h"
+#include "media/base/media_constants.h"
+#include "pc/session_description.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -141,6 +144,11 @@ TEST(RtpParametersConversionTest, ToRtpCapabilities) {
 
   cricket::Codec red = cricket::CreateVideoCodec(102, "red");
   red.clockrate = 90000;
+  // Note: not usually done for video-red.
+  red.SetParam(cricket::kCodecParamNotInNameValueFormat, "101/101");
+
+  cricket::Codec red2 = cricket::CreateVideoCodec(127, "red");
+  red2.clockrate = 90000;
 
   cricket::Codec ulpfec = cricket::CreateVideoCodec(103, "ulpfec");
   ulpfec.clockrate = 90000;
@@ -166,7 +174,7 @@ TEST(RtpParametersConversionTest, ToRtpCapabilities) {
   EXPECT_EQ(3, capabilities.header_extensions[1].preferred_id);
   EXPECT_EQ(0u, capabilities.fec.size());
 
-  capabilities = ToRtpCapabilities({vp8, red, ulpfec, rtx},
+  capabilities = ToRtpCapabilities({vp8, red, red2, ulpfec, rtx},
                                    cricket::RtpHeaderExtensions());
   EXPECT_EQ(4u, capabilities.codecs.size());
   EXPECT_THAT(
