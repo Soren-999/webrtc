@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a855730_c9f78627",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 21549
+      },
+      "writtenOn": "2025-02-14T16:51:24Z",
+      "side": 1,
+      "message": "Maybe comment that the caller filters out cases caused by out-of-order SACKs or NACKs of stuff that\u0027s already marked for retransmissions?",
+      "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5b51ca_097580c7",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 21549
+      },
+      "writtenOn": "2025-02-14T16:51:24Z",
+      "side": 1,
+      "message": "What does it mean for an Item to be abandoned but not lost?",
+      "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa744ac_3d434b6c",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 21549
+      },
+      "writtenOn": "2025-02-14T16:51:24Z",
+      "side": 1,
+      "message": "Maybe mention the possibility that the receiver has reneged as described in https://datatracker.ietf.org/doc/html/rfc9260#section-6.2-2 ?",
+      "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96694e83_ecf13287",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 21549
+      },
+      "writtenOn": "2025-02-14T16:51:24Z",
+      "side": 1,
+      "message": "At what point will we mark this abandoned item lost and free up some rwnd/cwnd? AbandonAllFor can\u0027t do it because it does not process stuff that\u0027s already marked abandoned. The only place I see that might handle this is in NackItem, but are we guaranteed to see a NACK for everything here if we aren\u0027t bothering to retransmit anymore? Or might we need to wait for T3?",
+      "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
