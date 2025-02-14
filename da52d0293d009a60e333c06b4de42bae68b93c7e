@@ -33,6 +33,24 @@
       "message": "Hold off on review. There\u0027s a problem on Android.",
       "revId": "da52d0293d009a60e333c06b4de42bae68b93c7e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a168a8_4e232de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-14T09:06:42Z",
+      "side": 1,
+      "message": "02-14 08:54:57.577 28356 28383 E rtc     : # Fatal error in: ../../media/base/codec_list.cc, line 32\n02-14 08:54:57.577 28356 28383 E rtc     : # last system error: 0\n02-14 08:54:57.577 28356 28383 E rtc     : # Check failed: pt_to_index.count(codec.id) \u003d\u003d 0\n02-14 08:54:57.577 28356 28383 E rtc     : # PT reused in list. First: [98:video/VP9/90000/0;profile-id\u003d0] Second: [98:video/VP9/90000/0]",
+      "parentUuid": "59226f1e_b3e5e0e2",
+      "revId": "da52d0293d009a60e333c06b4de42bae68b93c7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
