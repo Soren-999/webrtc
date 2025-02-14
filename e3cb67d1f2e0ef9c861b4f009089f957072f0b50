@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49a55d7_96b62403",
+        "filename": "media/base/codec_comparators.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-14T19:32:51Z",
+      "side": 1,
+      "message": "note that this is in IsSameRtpCodecIgnoringLevel. Which is kinda true for audio-red since the fmtp specifies the level of redundancy.",
+      "revId": "e3cb67d1f2e0ef9c861b4f009089f957072f0b50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
