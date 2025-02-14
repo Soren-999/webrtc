@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00a2c62_423362fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-14T12:48:56Z",
+      "side": 1,
+      "message": "Yes, it\u0027s independent as that the \"don\u0027t count this PPID\" CL only refers to what\u0027s in the send queue and not what\u0027s actively inflight on the wire, and this number is just what\u0027s on inflight.",
+      "parentUuid": "b12b99da_4d20d582",
+      "revId": "c9543a42ea94c51712155ea76580529c381d5fe8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ce3a4db_8b7093db",
