@@ -410,6 +410,7 @@ EncoderStreamFactory::CreateDefaultVideoStreams(
       if (!api_max_bitrate_bps.has_value()) {
         max_bitrate_bps = sum_max_bitrates_kbps * 1000;
       } else {
+        // .....
         max_bitrate_bps =
             std::min(max_bitrate_bps, sum_max_bitrates_kbps * 1000);
       }
