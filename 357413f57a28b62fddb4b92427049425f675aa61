@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd4a53b_f8459eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-02-14T10:05:13Z",
+      "side": 1,
+      "message": "Having the change as in api/transport/rtp/corruption_detection_message.h could for values less than 0 to end up being 255 because of the `std::floor` call at https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/rtp_rtcp/source/corruption_detection_extension.cc;l\u003d77;bpv\u003d1;bpt\u003d0?q\u003dmodules%2Frtp_rtcp%2Fsource%2Fcorruption_detection_extension.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:third_party%2Fwebrtc%2F. Hence, as discussed over chat with @terelius@webrtc.org we think it is best to remove this and have the clamping only in halton_frame_sampler.",
+      "revId": "357413f57a28b62fddb4b92427049425f675aa61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
