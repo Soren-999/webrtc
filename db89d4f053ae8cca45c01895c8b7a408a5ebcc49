@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21074df1_039a924a",
+        "filename": "test/pc/e2e/peer_connection_e2e_smoke_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-02-14T15:34:00Z",
+      "side": 1,
+      "message": "Please make it in the same style as above. Or change the above one in the same style. Either copy the whole `endpoint-\u003eSetVideoCodecs` call, or change parameters, but not both.\n\nI slightly prefer the style above, since it\u0027s more readable to me, but choose whatever you like.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 52
+      },
+      "revId": "db89d4f053ae8cca45c01895c8b7a408a5ebcc49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa9684f_f62021ec",
+        "filename": "test/pc/e2e/peer_connection_e2e_smoke_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-02-14T15:34:00Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 6
+      },
+      "revId": "db89d4f053ae8cca45c01895c8b7a408a5ebcc49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11403f2c_31805430",
+        "filename": "test/pc/e2e/peer_connection_e2e_smoke_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-02-14T15:34:00Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 6
+      },
+      "revId": "db89d4f053ae8cca45c01895c8b7a408a5ebcc49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba592c6_f2ee13ef",
+        "filename": "test/pc/e2e/peer_connection_e2e_smoke_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-02-14T15:34:00Z",
+      "side": 1,
+      "message": "ditto. Ensure all ifdefs are the same stype.",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 6
+      },
+      "revId": "db89d4f053ae8cca45c01895c8b7a408a5ebcc49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
