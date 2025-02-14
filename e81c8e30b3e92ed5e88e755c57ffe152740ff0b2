@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3964deb4_b5b08900",
+        "filename": "modules/video_coding/utility/bandwidth_quality_scaler_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-14T12:15:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37696158_f1135aeb",
+      "revId": "e81c8e30b3e92ed5e88e755c57ffe152740ff0b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8aa501b_0acfd84c",
