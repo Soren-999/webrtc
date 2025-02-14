@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b4dc92e_64b07395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-14T15:26:38Z",
+      "side": 1,
+      "message": "I have added a note about negotiation!",
+      "parentUuid": "9154f5f1_2f7e7d18",
+      "revId": "799d167f40d084522669a810153b0a1b6223a589",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "93fd9ede_340cf350",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -31,6 +49,23 @@
       "writtenOn": "2025-02-13T14:41:02Z",
       "side": 1,
       "message": "Apart from the worries about messaging, I think this looks OK.",
+      "revId": "799d167f40d084522669a810153b0a1b6223a589",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35eebe13_e3af5b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-14T15:26:38Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
       "revId": "799d167f40d084522669a810153b0a1b6223a589",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -66,6 +101,24 @@
       "side": 1,
       "message": "Aren\u0027t most people doing the RFC 6928 \"experiment\" and doing initcwnd\u003d10?",
       "parentUuid": "a14e3403_2315187c",
+      "revId": "799d167f40d084522669a810153b0a1b6223a589",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37992c9e_2964fd3f",
+        "filename": "net/dcsctp/public/dcsctp_options.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-14T15:26:38Z",
+      "side": 1,
+      "message": "I will keep this at 10, but it\u0027s configurable. No, I don\u0027t think there will be any issues having it at 2, or at 10. Overall, delayed acknowledgment is a source of problems, makes the RTT calculation less correct etc.",
+      "parentUuid": "6efc7036_e7077222",
       "revId": "799d167f40d084522669a810153b0a1b6223a589",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
