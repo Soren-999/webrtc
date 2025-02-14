@@ -210,22 +210,25 @@ class OutstandingData {
     // Acks an item.
     void Ack();
 
-    // Nacks an item. If it has been nacked enough times, or if `retransmit_now`
+    // Nacks an item. If it has been nacked enough times, or if `force_lost`
     // is set, it might be marked for retransmission. If the item has reached
     // its max retransmission value, it will instead be abandoned. The action
     // performed is indicated as return value.
-    NackAction Nack(bool retransmit_now);
+    NackAction Nack(bool force_lost);
 
     // Prepares the item to be retransmitted. Sets it as outstanding and
     // clears all nack counters.
     void MarkAsRetransmitted();
 
     // Marks this item as abandoned.
-    void Abandon();
+    void Abandon(bool force_lost);
 
-    bool is_outstanding() const { return ack_state_ == AckState::kUnacked; }
+    bool is_inflight() const { return ack_state_ == AckState::kInflight; }
     bool is_acked() const { return ack_state_ == AckState::kAcked; }
-    bool is_nacked() const { return ack_state_ == AckState::kNacked; }
+    bool is_nacked() const {
+      return ack_state_ == AckState::kInflight && nack_count_ > 0;
+    }
+    bool is_lost() const { return ack_state_ == AckState::kLost; }
     bool is_abandoned() const { return lifecycle_ == Lifecycle::kAbandoned; }
 
     // Indicates if this chunk should be retransmitted.
@@ -252,12 +255,12 @@ class OutstandingData {
       kAbandoned
     };
     enum class AckState : uint8_t {
-      // The chunk is in-flight.
-      kUnacked,
-      // The chunk has been received and acknowledged.
+      // The chunk is in-flight (potentially nacked few times, but not lost).
+      kInflight,
+      // The chunk has been received and acknowledged - it's no longer inflight.
       kAcked,
-      // The chunk has been nacked and is possibly lost.
-      kNacked
+      // The chunk is considered lost and no longer inflight.
+      kLost
     };
 
     // NOTE: This data structure has been optimized for size, by ordering fields
@@ -276,7 +279,7 @@ class OutstandingData {
     Lifecycle lifecycle_ = Lifecycle::kActive;
     // Indicates the presence of this chunk, if it's in flight (Unacked), has
     // been received (Acked) or is possibly lost (Nacked).
-    AckState ack_state_ = AckState::kUnacked;
+    AckState ack_state_ = AckState::kInflight;
 
     // The number of times the DATA chunk has been nacked (by having received a
     // SACK which doesn't include it). Will be cleared on retransmissions.
@@ -335,15 +338,23 @@ class OutstandingData {
   // "fast retransmitted". This is only done just before going into fast
   // recovery.
   //
+  // If the nacked item should immediately be considered lost, e.g. if the
+  // retransmission timer fires, `force_lost` should be set. If not, nack miss
+  // indications will be used to evaluate if the item really is lost or still
+  // possibly inflight.
+  //
   // Note that since nacking an item may result in it becoming abandoned, which
   // in turn could alter `outstanding_data_`, any iterators are invalidated
   // after having called this method.
-  bool NackItem(UnwrappedTSN tsn, bool retransmit_now, bool do_fast_retransmit);
+  bool NackItem(UnwrappedTSN tsn, bool force_lost, bool do_fast_retransmit);
 
   // Given that a message fragment, `item` has been abandoned, abandon all other
   // fragments that share the same message - both never-before-sent fragments
   // that are still in the SendQueue and outstanding chunks.
-  void AbandonAllFor(const OutstandingData::Item& item);
+  //
+  // The `force_lost` has the same semantics as for `NackItem` and this affects
+  // if the chunks are to be considered in flight after having been abandoned.
+  void AbandonAllFor(const OutstandingData::Item& item, bool force_lost);
 
   std::vector<std::pair<TSN, Data>> ExtractChunksThatCanFit(
       std::set<UnwrappedTSN>& chunks,
