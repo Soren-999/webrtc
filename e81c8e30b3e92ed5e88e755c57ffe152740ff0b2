@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37696158_f1135aeb",
+        "filename": "modules/video_coding/utility/bandwidth_quality_scaler_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-02-14T12:13:41Z",
+      "side": 1,
+      "message": "AV1 always uses SW BRC on all OSes so bandwidth quality scaler will not be used, and should not be tested.",
+      "parentUuid": "faaa772e_d24bee82",
+      "revId": "e81c8e30b3e92ed5e88e755c57ffe152740ff0b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8aa501b_0acfd84c",
         "filename": "rtc_base/experiments/encoder_info_settings.cc",
         "patchSetId": 6
@@ -48,6 +66,24 @@
       "writtenOn": "2025-02-14T09:17:01Z",
       "side": 1,
       "message": "I think for the initial launch we would want H265 and VP9 to have the same bitrates in order to minimize the amount of changes per experiment but should aim to tweak things in the future if necessary. So I\u0027m nit-pick reacting to \"Need to tune\", it sounds like something that we should do in the short term rather than a future consideration.\n\nnit: So I suggest rephrasing the TODO: to \"Consider fine-tuning H.265 to have its own bitrate settings separate from VP9\"",
+      "revId": "e81c8e30b3e92ed5e88e755c57ffe152740ff0b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3550af33_c43a4d10",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-02-14T12:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8aa501b_0acfd84c",
       "revId": "e81c8e30b3e92ed5e88e755c57ffe152740ff0b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
