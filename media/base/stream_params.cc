@@ -22,7 +22,7 @@ namespace cricket {
 namespace {
 
 void AppendSsrcs(rtc::ArrayView<const uint32_t> ssrcs,
-                 rtc::SimpleStringBuilder* sb) {
+                 webrtc::SimpleStringBuilder* sb) {
   *sb << "ssrcs:[";
   const char* delimiter = "";
   for (uint32_t ssrc : ssrcs) {
@@ -33,7 +33,7 @@ void AppendSsrcs(rtc::ArrayView<const uint32_t> ssrcs,
 }
 
 void AppendSsrcGroups(rtc::ArrayView<const SsrcGroup> ssrc_groups,
-                      rtc::SimpleStringBuilder* sb) {
+                      webrtc::SimpleStringBuilder* sb) {
   *sb << "ssrc_groups:";
   const char* delimiter = "";
   for (const SsrcGroup& ssrc_group : ssrc_groups) {
@@ -43,7 +43,7 @@ void AppendSsrcGroups(rtc::ArrayView<const SsrcGroup> ssrc_groups,
 }
 
 void AppendStreamIds(rtc::ArrayView<const std::string> stream_ids,
-                     rtc::SimpleStringBuilder* sb) {
+                     webrtc::SimpleStringBuilder* sb) {
   *sb << "stream_ids:";
   const char* delimiter = "";
   for (const std::string& stream_id : stream_ids) {
@@ -53,7 +53,7 @@ void AppendStreamIds(rtc::ArrayView<const std::string> stream_ids,
 }
 
 void AppendRids(rtc::ArrayView<const RidDescription> rids,
-                rtc::SimpleStringBuilder* sb) {
+                webrtc::SimpleStringBuilder* sb) {
   *sb << "rids:[";
   const char* delimiter = "";
   for (const RidDescription& rid : rids) {
@@ -95,7 +95,7 @@ bool SsrcGroup::has_semantics(const std::string& semantics_in) const {
 
 std::string SsrcGroup::ToString() const {
   char buf[1024];
-  rtc::SimpleStringBuilder sb(buf);
+  webrtc::SimpleStringBuilder sb(buf);
   sb << "{";
   sb << "semantics:" << semantics << ";";
   AppendSsrcs(ssrcs, &sb);
@@ -120,7 +120,7 @@ bool StreamParams::operator==(const StreamParams& other) const {
 
 std::string StreamParams::ToString() const {
   char buf[2 * 1024];
-  rtc::SimpleStringBuilder sb(buf);
+  webrtc::SimpleStringBuilder sb(buf);
   sb << "{";
   if (!id.empty()) {
     sb << "id:" << id << ";";

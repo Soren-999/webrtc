@@ -288,7 +288,7 @@ std::vector<Codec> GetPayloadTypesAndDefaultCodecs(
 }
 
 static std::string CodecVectorToString(const std::vector<Codec>& codecs) {
-  rtc::StringBuilder out;
+  webrtc::StringBuilder out;
   out << "{";
   for (size_t i = 0; i < codecs.size(); ++i) {
     out << codecs[i].ToString();
@@ -748,7 +748,7 @@ bool NonFlexfecReceiveCodecsHaveChanged(std::vector<VideoCodecSettings> before,
 
 std::string CodecSettingsVectorToString(
     const std::vector<VideoCodecSettings>& codecs) {
-  rtc::StringBuilder out;
+  webrtc::StringBuilder out;
   out << "{";
   for (size_t i = 0; i < codecs.size(); ++i) {
     out << codecs[i].codec.ToString();

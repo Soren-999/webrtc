@@ -123,7 +123,7 @@ bool Candidate::MatchesForRemoval(const Candidate& c) const {
 }
 
 std::string Candidate::ToStringInternal(bool sensitive) const {
-  rtc::StringBuilder ost;
+  webrtc::StringBuilder ost;
   std::string address =
       sensitive ? address_.ToSensitiveString() : address_.ToString();
   std::string related_address = sensitive ? related_address_.ToSensitiveString()
@@ -239,7 +239,7 @@ void Candidate::ComputeFoundation(const rtc::SocketAddress& base_address,
   // TURN servers used to obtain them have different IP addresses, or their
   // transport protocols are different.
 
-  rtc::StringBuilder sb;
+  webrtc::StringBuilder sb;
   sb << type_name() << base_address.ipaddr().ToString() << protocol_
      << relay_protocol_;
 

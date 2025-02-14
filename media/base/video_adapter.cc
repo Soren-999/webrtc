@@ -447,7 +447,7 @@ float VideoAdapter::GetMaxFramerate() const {
 }
 
 std::string VideoAdapter::OutputFormatRequest::ToString() const {
-  rtc::StringBuilder oss;
+  webrtc::StringBuilder oss;
   oss << "[ ";
   if (target_landscape_aspect_ratio == Swap(target_portrait_aspect_ratio) &&
       max_landscape_pixel_count == max_portrait_pixel_count) {

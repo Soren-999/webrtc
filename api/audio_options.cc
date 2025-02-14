@@ -20,7 +20,7 @@ namespace cricket {
 namespace {
 
 template <class T>
-void ToStringIfSet(rtc::SimpleStringBuilder* result,
+void ToStringIfSet(webrtc::SimpleStringBuilder* result,
                    const char* key,
                    const std::optional<T>& val) {
   if (val) {
@@ -81,7 +81,7 @@ bool AudioOptions::operator==(const AudioOptions& o) const {
 
 std::string AudioOptions::ToString() const {
   char buffer[1024];
-  rtc::SimpleStringBuilder result(buffer);
+  webrtc::SimpleStringBuilder result(buffer);
   result << "AudioOptions {";
   ToStringIfSet(&result, "aec", echo_cancellation);
 #if defined(WEBRTC_IOS)

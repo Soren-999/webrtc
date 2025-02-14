@@ -74,7 +74,7 @@ std::string VideoFormat::ToString() const {
   }
 
   char buf[256];
-  rtc::SimpleStringBuilder sb(buf);
+  webrtc::SimpleStringBuilder sb(buf);
   sb << fourcc_name << width << "x" << height << "x"
      << IntervalToFpsFloat(interval);
   return sb.str();

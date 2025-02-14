@@ -544,7 +544,7 @@ bool TurnServerConnection::operator<(const TurnServerConnection& c) const {
 
 std::string TurnServerConnection::ToString() const {
   const char* const kProtos[] = {"unknown", "udp", "tcp", "ssltcp"};
-  rtc::StringBuilder ost;
+  webrtc::StringBuilder ost;
   ost << src_.ToSensitiveString() << "-" << dst_.ToSensitiveString() << ":"
       << kProtos[proto_];
   return ost.Release();
@@ -574,7 +574,7 @@ TurnServerAllocation::~TurnServerAllocation() {
 }
 
 std::string TurnServerAllocation::ToString() const {
-  rtc::StringBuilder ost;
+  webrtc::StringBuilder ost;
   ost << "Alloc[" << conn_.ToString() << "]";
   return ost.Release();
 }

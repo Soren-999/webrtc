@@ -523,7 +523,7 @@ void UDPPort::OnStunBindingRequestSucceeded(
           rtc::EmptySocketAddressWithFamily(related_address.family());
     }
 
-    rtc::StringBuilder url;
+    webrtc::StringBuilder url;
     url << "stun:" << stun_server_addr.hostname() << ":"
         << stun_server_addr.port();
     AddAddress(stun_reflected_addr, socket_->GetLocalAddress(), related_address,
@@ -538,7 +538,7 @@ void UDPPort::OnStunBindingOrResolveRequestFailed(
     int error_code,
     absl::string_view reason) {
   if (error_code != STUN_ERROR_NOT_AN_ERROR) {
-    rtc::StringBuilder url;
+    webrtc::StringBuilder url;
     url << "stun:" << stun_server_addr.ToString();
     SignalCandidateError(
         this, IceCandidateErrorEvent(

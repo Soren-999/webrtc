@@ -116,7 +116,7 @@ void ReassemblyQueue::ResetStreamsAndLeaveDeferredReset(
     rtc::ArrayView<const StreamID> stream_ids) {
   RTC_DLOG(LS_VERBOSE) << log_prefix_ << "Resetting streams: ["
                        << webrtc::StrJoin(stream_ids, ",",
-                                          [](rtc::StringBuilder& sb,
+                                          [](rtc::webrtc::StringBuilder& sb,
                                              StreamID sid) { sb << *sid; })
                        << "]";
 
@@ -170,9 +170,8 @@ void ReassemblyQueue::AddReassembledMessage(
   RTC_DLOG(LS_VERBOSE) << log_prefix_ << "Assembled message from TSN=["
                        << webrtc::StrJoin(
                               tsns, ",",
-                              [](rtc::StringBuilder& sb, UnwrappedTSN tsn) {
-                                sb << *tsn.Wrap();
-                              })
+                              [](rtc::webrtc::StringBuilder& sb,
+                                 UnwrappedTSN tsn) { sb << *tsn.Wrap(); })
                        << "], message; stream_id=" << *message.stream_id()
                        << ", ppid=" << *message.ppid()
                        << ", payload=" << message.payload().size() << " bytes";

@@ -361,7 +361,7 @@ constexpr bool kActive = false;
 
 // Helper used for debugging. It reports the media type and the parameters.
 std::string FullMimeType(Codec codec) {
-  rtc::StringBuilder sb;
+  webrtc::StringBuilder sb;
   switch (codec.type) {
     case Codec::Type::kAudio:
       sb << "audio/";

@@ -1327,7 +1327,7 @@ std::string TurnPort::ReconstructServerUrl() {
     case PROTO_TCP:
       break;
   }
-  rtc::StringBuilder url;
+  webrtc::StringBuilder url;
   url << scheme << ":" << server_address_.address.HostAsURIString() << ":"
       << server_address_.address.port() << "?transport=" << transport;
   return url.Release();

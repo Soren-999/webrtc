@@ -151,7 +151,7 @@ webrtc::RTCError JsepTransport::SetLocalJsepTransportDescription(
       jsep_description.transport_desc.GetIceParameters();
   webrtc::RTCError ice_parameters_result = ice_parameters.Validate();
   if (!ice_parameters_result.ok()) {
-    rtc::StringBuilder sb;
+    webrtc::StringBuilder sb;
     sb << "Invalid ICE parameters: " << ice_parameters_result.message();
     return webrtc::RTCError(webrtc::RTCErrorType::INVALID_PARAMETER,
                             sb.Release());
@@ -228,7 +228,7 @@ webrtc::RTCError JsepTransport::SetRemoteJsepTransportDescription(
   webrtc::RTCError ice_parameters_result = ice_parameters.Validate();
   if (!ice_parameters_result.ok()) {
     remote_description_.reset();
-    rtc::StringBuilder sb;
+    webrtc::StringBuilder sb;
     sb << "Invalid ICE parameters: " << ice_parameters_result.message();
     return webrtc::RTCError(webrtc::RTCErrorType::INVALID_PARAMETER,
                             sb.Release());
@@ -355,7 +355,7 @@ webrtc::RTCError JsepTransport::VerifyCertificateFingerprint(
     return webrtc::RTCError::OK();
   }
   char ss_buf[1024];
-  rtc::SimpleStringBuilder desc(ss_buf);
+  webrtc::SimpleStringBuilder desc(ss_buf);
   desc << "Local fingerprint does not match identity. Expected: ";
   desc << fp_tmp->ToString();
   desc << " Got: " << fingerprint->ToString();

@@ -42,7 +42,7 @@ bool IsIceChar(char c) {
 RTCError ValidateIceUfrag(absl::string_view raw_ufrag) {
   if (!(ICE_UFRAG_MIN_LENGTH <= raw_ufrag.size() &&
         raw_ufrag.size() <= ICE_UFRAG_MAX_LENGTH)) {
-    rtc::StringBuilder sb;
+    webrtc::StringBuilder sb;
     sb << "ICE ufrag must be between " << ICE_UFRAG_MIN_LENGTH << " and "
        << ICE_UFRAG_MAX_LENGTH << " characters long.";
     return RTCError(RTCErrorType::SYNTAX_ERROR, sb.Release());
@@ -60,7 +60,7 @@ RTCError ValidateIceUfrag(absl::string_view raw_ufrag) {
 RTCError ValidateIcePwd(absl::string_view raw_pwd) {
   if (!(ICE_PWD_MIN_LENGTH <= raw_pwd.size() &&
         raw_pwd.size() <= ICE_PWD_MAX_LENGTH)) {
-    rtc::StringBuilder sb;
+    webrtc::StringBuilder sb;
     sb << "ICE pwd must be between " << ICE_PWD_MIN_LENGTH << " and "
        << ICE_PWD_MAX_LENGTH << " characters long.";
     return RTCError(RTCErrorType::SYNTAX_ERROR, sb.Release());

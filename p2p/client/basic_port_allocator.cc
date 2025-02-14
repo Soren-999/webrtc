@@ -153,7 +153,7 @@ bool IsAllowedByCandidateFilter(const Candidate& c, uint32_t filter) {
 }
 
 std::string NetworksToString(const std::vector<const rtc::Network*>& networks) {
-  rtc::StringBuilder ost;
+  webrtc::StringBuilder ost;
   for (auto n : networks) {
     ost << n->name() << " ";
   }

@@ -85,7 +85,7 @@ bool ContentGroup::RemoveContentName(absl::string_view content_name) {
 }
 
 std::string ContentGroup::ToString() const {
-  rtc::StringBuilder acc;
+  webrtc::StringBuilder acc;
   acc << semantics_ << "(";
   if (!content_names_.empty()) {
     for (const auto& name : content_names_) {

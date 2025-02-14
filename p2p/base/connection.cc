@@ -951,7 +951,7 @@ void Connection::FailAndPrune() {
 
 void Connection::PrintPingsSinceLastResponse(std::string* s, size_t max) {
   RTC_DCHECK_RUN_ON(network_thread_);
-  rtc::StringBuilder oss;
+  webrtc::StringBuilder oss;
   if (pings_since_last_response_.size() > max) {
     for (size_t i = 0; i < max; i++) {
       const SentPing& ping = pings_since_last_response_[i];
@@ -1385,7 +1385,7 @@ std::string Connection::ToString() const {
       "-",  // candidate pair not selected (false)
       "S",  // selected (true)
   };
-  rtc::StringBuilder ss;
+  webrtc::StringBuilder ss;
   ss << "Conn[" << ToDebugId();
 
   if (!port_) {
