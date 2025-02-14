@@ -16,6 +16,74 @@
       "message": "see also https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/codec_vendor.cc;l\u003d289?q\u003dcodec_vendor.cc which now works because found_codec_with_correct_pt is set. Otherwise it compares the empty parameters of th cap with the \u003cpt\u003e/\u003cpt\u003e\nI am not sure the logic is correct if there is more than one RED codec.",
       "revId": "36f0ec884d2c36df48c9b06eebf83ef8cb611909",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e595a00_15a51e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-14T19:07:53Z",
+      "side": 1,
+      "message": "I don\u0027t think the test tests what you think you are testing...",
+      "revId": "36f0ec884d2c36df48c9b06eebf83ef8cb611909",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a695e410_35e37494",
+        "filename": "pc/rtp_parameters_conversion.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-14T19:07:53Z",
+      "side": 1,
+      "message": "```suggestion\n        // If there are multiple RED codecs, skip all but the first.\n```",
+      "revId": "36f0ec884d2c36df48c9b06eebf83ef8cb611909",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76f07cc_0af38a6d",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-14T19:07:53Z",
+      "side": 1,
+      "message": "red2.clockrate?",
+      "revId": "36f0ec884d2c36df48c9b06eebf83ef8cb611909",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6bc4c0_ba515be6",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-14T19:07:53Z",
+      "side": 1,
+      "message": "don\u0027t you want to add red2 here?",
+      "revId": "36f0ec884d2c36df48c9b06eebf83ef8cb611909",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
