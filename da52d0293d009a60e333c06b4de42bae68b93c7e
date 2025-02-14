@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9497f3_0ffa79d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-14T08:15:48Z",
+      "side": 1,
+      "message": "When writing CodecList, I tried for some consistency checks, and found that they failed in surprising ways. After the fix to the PT collision issue, those inconsistencies have gone away, it seems.",
+      "revId": "da52d0293d009a60e333c06b4de42bae68b93c7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
