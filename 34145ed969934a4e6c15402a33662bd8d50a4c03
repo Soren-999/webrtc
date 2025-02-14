@@ -82,6 +82,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2e9b91_ae159469",
+        "filename": "modules/video_coding/utility/bandwidth_quality_scaler_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-02-14T03:34:08Z",
+      "side": 1,
+      "message": "Done. Make this as parameterized test isntead.",
+      "parentUuid": "4e1c6984_466f90ec",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd55391d_e2b3ecaa",
@@ -99,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94776ab_34c11eb7",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-02-14T03:34:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd55391d_e2b3ecaa",
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45b7c85c_836de545",
@@ -112,6 +154,24 @@
       "writtenOn": "2025-02-13T14:40:28Z",
       "side": 1,
       "message": "Thoughts:\n1. For consistency, shouldn\u0027t we do \"VP9 or H265\" or else we diverge in behavior potentially?\n2. OTOH if we don\u0027t do this already for VP9 then we\u0027re not JUST aligning on behavior we\u0027re also improving VP9...\n\nStill makes sense to me but should we break this out into a separate follow-up CL for these reasons or do we need all of at once?",
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f06d4e_24dd7029",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-02-14T03:34:08Z",
+      "side": 1,
+      "message": "Only H.264 \u0026 H.265 will take this path. For VP9 there is no such thing of QP untrusted as all platforms is currently using SW BRC.\n\nSince this is just trying to update bitrate ranges for H.265 in QP-untrusted mode, there is no impact to other codecs, so it should be OK to be part of this CL?",
+      "parentUuid": "45b7c85c_836de545",
       "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -147,6 +207,24 @@
       "side": 1,
       "message": "```\nare_all_bitrate_limits_zero \u003d\n    std::all_of(info.resolution_bitrate_limits.begin(),\n                info.resolution_bitrate_limits.end(),\n                [](const VideoEncoder::ResolutionBitrateLimits\u0026 limit) {\n                  return limit.max_bitrate_bps \u003d\u003d 0 \u0026\u0026 limit.min_bitrate_bps \u003d\u003d 0;\n                });\n```",
       "parentUuid": "f0b86d83_07a571c0",
+      "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1fb962_a6f6d53e",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-02-14T03:34:08Z",
+      "side": 1,
+      "message": "Acknowledged. I don\u0027t remember why I used lambda...",
+      "parentUuid": "41adc439_e6281a88",
       "revId": "34145ed969934a4e6c15402a33662bd8d50a4c03",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
