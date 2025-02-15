@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37cb4410_17344b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-15T07:49:33Z",
+      "side": 1,
+      "message": "This looks nice. hbos was complaining that my fix and test only covered the branch where sCP was not called, and this one nicely covers the other branch.",
+      "revId": "372fe0e1833a467f36fca9e48e007274a5c59e43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
