@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e97a267_082e6bb4",
+        "filename": "test/pc/e2e/peer_connection_e2e_smoke_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 19999
+      },
+      "writtenOn": "2025-02-16T11:14:28Z",
+      "side": 1,
+      "message": "(see the reason in line 302). I have used clang-format off/on to override the mis-formatting of lines 302-306",
+      "parentUuid": "21074df1_039a924a",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 52
+      },
+      "revId": "db89d4f053ae8cca45c01895c8b7a408a5ebcc49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fa9684f_f62021ec",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-14T15:34:00Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 6
+      },
+      "revId": "db89d4f053ae8cca45c01895c8b7a408a5ebcc49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300105a4_a2f6fb07",
+        "filename": "test/pc/e2e/peer_connection_e2e_smoke_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 19999
+      },
+      "writtenOn": "2025-02-16T11:14:28Z",
+      "side": 1,
+      "message": "The main reason this and the below are different, is that git cl format just keeps changing the format over and over (in case I #ifdef the entire call to bob-\u003eSetVideoCodec()). As \u0027git cl format\u0027 is constantly creating a change, I cannot publish a new version.\n\nMy guess is that clang format doesn\u0027t handle for C++ functor very well. \n\nTo unblock it, I have wrapped the #if defined(..) with clang-format off/on.",
+      "parentUuid": "5fa9684f_f62021ec",
       "range": {
         "startLine": 302,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ecc9e0_c0857276",
+        "filename": "test/pc/e2e/peer_connection_e2e_smoke_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 19999
+      },
+      "writtenOn": "2025-02-16T11:14:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "11403f2c_31805430",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 6
+      },
+      "revId": "db89d4f053ae8cca45c01895c8b7a408a5ebcc49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eba592c6_f2ee13ef",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-14T15:34:00Z",
       "side": 1,
       "message": "ditto. Ensure all ifdefs are the same stype.",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 6
+      },
+      "revId": "db89d4f053ae8cca45c01895c8b7a408a5ebcc49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754341f3_2d8f25db",
+        "filename": "test/pc/e2e/peer_connection_e2e_smoke_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 19999
+      },
+      "writtenOn": "2025-02-16T11:14:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eba592c6_f2ee13ef",
       "range": {
         "startLine": 480,
         "startChar": 0,
