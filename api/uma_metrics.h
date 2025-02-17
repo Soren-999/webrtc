@@ -192,6 +192,7 @@ enum SdpMungingType {
   kIceMode = 23,
   kDtlsSetup = 24,
   kMid = 25,
+  kPayloadTypes = 26,
   kSsrcs = 27,
   // RTP header extension munging.
   kRtpHeaderExtensionRemoved = 40,

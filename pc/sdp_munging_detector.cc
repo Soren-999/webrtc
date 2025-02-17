@@ -323,6 +323,27 @@ SdpMungingType DetermineSdpMungingType(
         return SdpMungingType::kRtpHeaderExtensionModified;
       }
     }
+
+    // Validate codecs. We should have bailed out earlier if codecs were added
+    // or removed.
+    auto last_created_codecs = last_created_media_description->codecs();
+    auto codecs_to_set = media_description_to_set->codecs();
+    if (last_created_codecs.size() == codecs_to_set.size()) {
+      for (size_t i = 0; i < last_created_codecs.size(); i++) {
+        if (last_created_codecs[i] == codecs_to_set[i]) {
+          continue;
+        }
+        // Same codec but id changed.
+        if (last_created_codecs[i].id != codecs_to_set[i].id &&
+            last_created_codecs[i].name == codecs_to_set[i].name &&
+            last_created_codecs[i].params == codecs_to_set[i].params &&
+            last_created_codecs[i].feedback_params ==
+                codecs_to_set[i].feedback_params) {
+          return SdpMungingType::kPayloadTypes;
+        }
+        // TODO: crbug.com/40567530 - compare parameters and feedback changes.
+      }
+    }
   }
 
   // Validate transport descriptions.
