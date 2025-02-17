@@ -39,6 +39,30 @@
       },
       "revId": "6b4f17186f6ca4be0dc7d25f4bed5eaa4ade10d7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9584679b_6eb8b95b",
+        "filename": "test/testsupport/ivf_video_frame_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-17T11:44:48Z",
+      "side": 1,
+      "message": "It is set to ctor to make GetResolution() work, to return resolution from IVF header before decoding started.",
+      "parentUuid": "475b6945_1be2a4ac",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 74
+      },
+      "revId": "6b4f17186f6ca4be0dc7d25f4bed5eaa4ade10d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
