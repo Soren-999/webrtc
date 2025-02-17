@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb76c0b_5a5fe147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-17T21:28:38Z",
+      "side": 1,
+      "message": "not really reviewing the code until it\u0027s no longer WIP :-)",
+      "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a806bc34_45065ca3",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "1: this is what I cover here. Which should not be triggered by reordering (I think) but I might be missing the code for that.\n2: will this even work? If you pass H264 parameters to VP8...\n3: yes, need to cover those. Do AudioCodecsParametersChanged and AudioCodecsFeedbackChanged sound good?\n4: \"I reordered codecs because I don\u0027t like setCodecPreferences\" (or am using clux/sdp-transform which rearranges rtx - something I would like to specifically measure later). Condition there is \"sorted codecs are the same\", still pondering if a faster algorithm is worth it.",
       "parentUuid": "a806bc34_45065ca3",
+      "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b2a530_45eab31e",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-17T21:28:38Z",
+      "side": 1,
+      "message": "2: I was using \"name different\" as shorthand for \"name different, parameters modified to make sense\". Of course params need to fit.\n3: don\u0027t think that case is audio specific, can happen for video too.\n4: \"sorted codecs are the same, unsorted codecs are different\"?",
+      "parentUuid": "6c66583c_f7d20544",
       "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
