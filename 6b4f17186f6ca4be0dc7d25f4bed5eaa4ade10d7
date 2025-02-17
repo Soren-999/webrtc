@@ -104,6 +104,30 @@
       },
       "revId": "6b4f17186f6ca4be0dc7d25f4bed5eaa4ade10d7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2218cf51_815b39bc",
+        "filename": "test/testsupport/ivf_video_frame_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-17T12:14:36Z",
+      "side": 1,
+      "message": "Yes, resolution may change on-the-fly. We want the IVF reader to output decoded resolution without resizing frames unless output resolution is explicitly configured by means of ChangeResolution.",
+      "parentUuid": "8643025b_79403fb3",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 74
+      },
+      "revId": "6b4f17186f6ca4be0dc7d25f4bed5eaa4ade10d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
