@@ -385,11 +385,10 @@ RTC_NORETURN RTC_EXPORT void UnreachableCodeReached();
 // in a particularly convoluted way with an extra ?: because that appears to be
 // the simplest construct that keeps Visual Studio from complaining about
 // condition being unused).
-#define RTC_EAT_STREAM_PARAMETERS(ignored)                             \
-  (true ? true : ((void)(ignored), true))                              \
-      ? static_cast<void>(0)                                           \
-      : ::webrtc::webrtc_checks_impl::FatalLogCall<false>("", 0, "") & \
-            ::webrtc::webrtc_checks_impl::LogStreamer<>()
+#define RTC_EAT_STREAM_PARAMETERS(ignored) \
+  (true ? true : ((void)(ignored), true))  \
+      ? static_cast<void>(0)               \
+      : FatalLogCall<false>("", 0, "") & LogStreamer<>()
 
 // Call RTC_EAT_STREAM_PARAMETERS with an argument that fails to compile if
 // values of the same types as `a` and `b` can't be compared with the given

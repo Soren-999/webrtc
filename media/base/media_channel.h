@@ -93,7 +93,7 @@ static std::string ToStringIfSet(const char* key, const std::optional<T>& val) {
   if (val) {
     str = key;
     str += ": ";
-    str += val ? rtc::ToString(*val) : "";
+    str += val ? webrtc::ToString(*val) : "";
     str += ", ";
   }
   return str;
@@ -864,9 +864,9 @@ struct MediaChannelParameters {
   virtual std::map<std::string, std::string> ToStringMap() const {
     return {{"codecs", VectorToString(codecs)},
             {"extensions", VectorToString(extensions)},
-            {"rtcp", "{reduced_size:" + rtc::ToString(rtcp.reduced_size) +
+            {"rtcp", "{reduced_size:" + webrtc::ToString(rtcp.reduced_size) +
                          ", remote_estimate:" +
-                         rtc::ToString(rtcp.remote_estimate) + "}"}};
+                         webrtc::ToString(rtcp.remote_estimate) + "}"}};
   }
 };
 
@@ -877,7 +877,7 @@ struct SenderParameters : MediaChannelParameters {
  protected:
   std::map<std::string, std::string> ToStringMap() const override {
     auto params = MediaChannelParameters::ToStringMap();
-    params["max_bandwidth_bps"] = rtc::ToString(max_bandwidth_bps);
+    params["max_bandwidth_bps"] = webrtc::ToString(max_bandwidth_bps);
     params["mid"] = (mid.empty() ? "<not set>" : mid);
     params["extmap-allow-mixed"] = extmap_allow_mixed ? "true" : "false";
     return params;

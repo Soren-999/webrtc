@@ -707,7 +707,7 @@ StatsReport* LegacyStatsCollector::PrepareReport(
   StatsReport::Id id(StatsReport::NewIdWithDirection(
       local ? StatsReport::kStatsReportTypeSsrc
             : StatsReport::kStatsReportTypeRemoteSsrc,
-      rtc::ToString(ssrc), direction));
+      ToString(ssrc), direction));
   StatsReport* report = reports_.Find(id);
   if (!report) {
     report = reports_.InsertNew(id);
@@ -1304,7 +1304,7 @@ void LegacyStatsCollector::ExtractSenderInfo() {
       continue;
     }
     const StatsReport::Id stats_id = StatsReport::NewIdWithDirection(
-        StatsReport::kStatsReportTypeSsrc, rtc::ToString(sender->ssrc()),
+        StatsReport::kStatsReportTypeSsrc, ToString(sender->ssrc()),
         StatsReport::kSend);
     StatsReport* report = reports_.FindOrAddNew(stats_id);
     report->AddInt(StatsReport::kStatsValueNameFrameWidthInput,
@@ -1353,7 +1353,7 @@ void LegacyStatsCollector::UpdateStatsFromExistingLocalAudioTracks(
     AudioTrackInterface* track = it.first;
     uint32_t ssrc = it.second;
     StatsReport* report = GetReport(StatsReport::kStatsReportTypeSsrc,
-                                    rtc::ToString(ssrc), StatsReport::kSend);
+                                    ToString(ssrc), StatsReport::kSend);
     if (report == NULL) {
       // This can happen if a local audio track is added to a stream on the
       // fly and the report has not been set up yet. Do nothing in this case.

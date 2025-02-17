@@ -100,7 +100,7 @@ const Codec* GetAssociatedCodecForRtx(const CodecList& codec_list,
   }
 
   int associated_pt;
-  if (!rtc::FromString(associated_pt_str, &associated_pt)) {
+  if (!webrtc::FromString(associated_pt_str, &associated_pt)) {
     RTC_LOG(LS_WARNING) << "Couldn't convert payload type " << associated_pt_str
                         << " of RTX codec " << rtx_codec.id
                         << " to an integer.";
@@ -131,14 +131,14 @@ const Codec* GetAssociatedCodecForRed(const CodecList& codec_list,
     return nullptr;
   }
 
-  std::vector<absl::string_view> redundant_payloads = rtc::split(fmtp, '/');
+  std::vector<absl::string_view> redundant_payloads = webrtc::split(fmtp, '/');
   if (redundant_payloads.size() < 2) {
     return nullptr;
   }
 
   absl::string_view associated_pt_str = redundant_payloads[0];
   int associated_pt;
-  if (!rtc::FromString(associated_pt_str, &associated_pt)) {
+  if (!webrtc::FromString(associated_pt_str, &associated_pt)) {
     RTC_LOG(LS_WARNING) << "Couldn't convert first payload type "
                         << associated_pt_str << " of RED codec " << red_codec.id
                         << " to an integer.";
@@ -196,7 +196,7 @@ void MergeCodecs(const CodecList& reference_codecs,
       }
 
       rtx_codec.params[kCodecParamAssociatedPayloadType] =
-          rtc::ToString(matching_codec->id);
+          webrtc::ToString(matching_codec->id);
       used_pltypes->FindAndSetIdUsed(&rtx_codec);
       offered_codecs.push_back(rtx_codec);
     } else if (reference_codec.GetResiliencyType() ==
@@ -216,8 +216,8 @@ void MergeCodecs(const CodecList& reference_codecs,
         }
 
         red_codec.params[kCodecParamNotInNameValueFormat] =
-            rtc::ToString(matching_codec->id) + "/" +
-            rtc::ToString(matching_codec->id);
+            webrtc::ToString(matching_codec->id) + "/" +
+            webrtc::ToString(matching_codec->id);
       }
       used_pltypes->FindAndSetIdUsed(&red_codec);
       offered_codecs.push_back(red_codec);
@@ -269,7 +269,7 @@ CodecList MatchCodecPreference(
           filtered_codecs.push_back(*found_codec_with_correct_pt);
           red_was_added = is_red_codec ? true : red_was_added;
         }
-        std::string id = rtc::ToString(found_codec_with_correct_pt->id);
+        std::string id = webrtc::ToString(found_codec_with_correct_pt->id);
         // Search for the matching rtx or red codec.
         if (want_red || want_rtx) {
           for (const auto& codec : codecs) {
@@ -290,7 +290,7 @@ CodecList MatchCodecPreference(
                   codec.params.find(cricket::kCodecParamNotInNameValueFormat);
               if (fmtp != codec.params.end()) {
                 std::vector<absl::string_view> redundant_payloads =
-                    rtc::split(fmtp->second, '/');
+                    webrtc::split(fmtp->second, '/');
                 if (!redundant_payloads.empty() &&
                     redundant_payloads[0] == id) {
                   if (!red_was_added) {

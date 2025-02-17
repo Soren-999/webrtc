@@ -166,7 +166,7 @@ bool Codec::GetParam(const std::string& name, int* out) const {
   webrtc::CodecParameterMap::const_iterator iter = params.find(name);
   if (iter == params.end())
     return false;
-  return rtc::FromString(iter->second, out);
+  return webrtc::FromString(iter->second, out);
 }
 
 void Codec::SetParam(const std::string& name, const std::string& value) {
@@ -174,7 +174,7 @@ void Codec::SetParam(const std::string& name, const std::string& value) {
 }
 
 void Codec::SetParam(const std::string& name, int value) {
-  params[name] = rtc::ToString(value);
+  params[name] = webrtc::ToString(value);
 }
 
 bool Codec::RemoveParam(const std::string& name) {

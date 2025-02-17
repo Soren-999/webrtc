@@ -98,47 +98,47 @@ class StringBuilder {
   StringBuilder& operator<<(char c) = delete;
 
   StringBuilder& operator<<(int i) {
-    str_ += rtc::ToString(i);
+    str_ += webrtc::ToString(i);
     return *this;
   }
 
   StringBuilder& operator<<(unsigned i) {
-    str_ += rtc::ToString(i);
+    str_ += webrtc::ToString(i);
     return *this;
   }
 
   StringBuilder& operator<<(long i) {  // NOLINT
-    str_ += rtc::ToString(i);
+    str_ += webrtc::ToString(i);
     return *this;
   }
 
   StringBuilder& operator<<(long long i) {  // NOLINT
-    str_ += rtc::ToString(i);
+    str_ += webrtc::ToString(i);
     return *this;
   }
 
   StringBuilder& operator<<(unsigned long i) {  // NOLINT
-    str_ += rtc::ToString(i);
+    str_ += webrtc::ToString(i);
     return *this;
   }
 
   StringBuilder& operator<<(unsigned long long i) {  // NOLINT
-    str_ += rtc::ToString(i);
+    str_ += webrtc::ToString(i);
     return *this;
   }
 
   StringBuilder& operator<<(float f) {
-    str_ += rtc::ToString(f);
+    str_ += webrtc::ToString(f);
     return *this;
   }
 
   StringBuilder& operator<<(double f) {
-    str_ += rtc::ToString(f);
+    str_ += webrtc::ToString(f);
     return *this;
   }
 
   StringBuilder& operator<<(long double f) {
-    str_ += rtc::ToString(f);
+    str_ += webrtc::ToString(f);
     return *this;
   }
 

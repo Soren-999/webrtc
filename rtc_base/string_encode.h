@@ -24,7 +24,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/string_to_number.h"
 
-namespace rtc {
+namespace webrtc {
 
 //////////////////////////////////////////////////////////////////////
 // String Encoding Utilities
@@ -109,12 +109,26 @@ bool FromString(absl::string_view s, bool* b);
 template <typename T>
 static inline T FromString(absl::string_view str) {
   T val;
-  FromString(str, &val);
+  webrtc::FromString(str, &val);
   return val;
 }
 
 //////////////////////////////////////////////////////////////////////
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace rtc {
+using ::webrtc::FromString;
+using ::webrtc::hex_decode;
+using ::webrtc::hex_decode_with_delimiter;
+using ::webrtc::hex_encode;
+using ::webrtc::hex_encode_with_delimiter;
+using ::webrtc::split;
+using ::webrtc::tokenize;
+using ::webrtc::tokenize_first;
+using ::webrtc::ToString;
 }  // namespace rtc
 
 #endif  // RTC_BASE_STRING_ENCODE_H__

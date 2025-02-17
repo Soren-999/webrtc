@@ -463,7 +463,7 @@ void Connection::OnSendStunPacket(const void* data,
     RTC_LOG(LS_WARNING) << ToString()
                         << ": Failed to send STUN ping "
                            " err="
-                        << err << " id=" << rtc::hex_encode(req->id());
+                        << err << " id=" << webrtc::hex_encode(req->id());
   }
 }
 
@@ -529,8 +529,8 @@ void Connection::OnReadPacket(const rtc::ReceivedPacket& packet) {
     if (msg->integrity() != StunMessage::IntegrityStatus::kIntegrityOk) {
       // "silently" discard the request.
       RTC_LOG(LS_VERBOSE) << ToString() << ": Discarding "
-                          << StunMethodToString(msg->type())
-                          << ", id=" << rtc::hex_encode(msg->transaction_id())
+                          << StunMethodToString(msg->type()) << ", id="
+                          << webrtc::hex_encode(msg->transaction_id())
                           << " with invalid message integrity: "
                           << static_cast<int>(msg->integrity());
       return;
@@ -543,8 +543,8 @@ void Connection::OnReadPacket(const rtc::ReceivedPacket& packet) {
         StunMessage::IntegrityStatus::kIntegrityOk) {
       // "silently" discard the response.
       RTC_LOG(LS_VERBOSE) << ToString() << ": Discarding "
-                          << StunMethodToString(msg->type())
-                          << ", id=" << rtc::hex_encode(msg->transaction_id())
+                          << StunMethodToString(msg->type()) << ", id="
+                          << webrtc::hex_encode(msg->transaction_id())
                           << " with invalid message integrity: "
                           << static_cast<int>(msg->integrity());
       return;
@@ -559,7 +559,7 @@ void Connection::OnReadPacket(const rtc::ReceivedPacket& packet) {
     case STUN_BINDING_REQUEST:
       RTC_LOG_V(sev) << ToString() << ": Received "
                      << StunMethodToString(msg->type())
-                     << ", id=" << rtc::hex_encode(msg->transaction_id());
+                     << ", id=" << webrtc::hex_encode(msg->transaction_id());
       if (remote_ufrag == remote_candidate_.username()) {
         HandleStunBindingOrGoogPingRequest(msg.get());
       } else {
@@ -849,7 +849,8 @@ void Connection::SendResponseMessage(const StunMessage& response) {
     RTC_LOG(LS_ERROR) << ToString() << ": Failed to send "
                       << StunMethodToString(response.type())
                       << ", to=" << addr.ToSensitiveString() << ", err=" << err
-                      << ", id=" << rtc::hex_encode(response.transaction_id());
+                      << ", id="
+                      << webrtc::hex_encode(response.transaction_id());
   } else {
     // Log at LS_INFO if we send a stun ping response on an unwritable
     // connection.
@@ -857,7 +858,7 @@ void Connection::SendResponseMessage(const StunMessage& response) {
     RTC_LOG_V(sev) << ToString() << ": Sent "
                    << StunMethodToString(response.type())
                    << ", to=" << addr.ToSensitiveString()
-                   << ", id=" << rtc::hex_encode(response.transaction_id());
+                   << ", id=" << webrtc::hex_encode(response.transaction_id());
 
     stats_.sent_ping_responses++;
     LogCandidatePairEvent(webrtc::IceCandidatePairEventType::kCheckResponseSent,
@@ -955,12 +956,12 @@ void Connection::PrintPingsSinceLastResponse(std::string* s, size_t max) {
   if (pings_since_last_response_.size() > max) {
     for (size_t i = 0; i < max; i++) {
       const SentPing& ping = pings_since_last_response_[i];
-      oss << rtc::hex_encode(ping.id) << " ";
+      oss << webrtc::hex_encode(ping.id) << " ";
     }
     oss << "... " << (pings_since_last_response_.size() - max) << " more";
   } else {
     for (const SentPing& ping : pings_since_last_response_) {
-      oss << rtc::hex_encode(ping.id) << " ";
+      oss << webrtc::hex_encode(ping.id) << " ";
     }
   }
   *s = oss.Release();
@@ -1082,7 +1083,7 @@ void Connection::Ping(int64_t now,
 
   pings_since_last_response_.push_back(SentPing(req->id(), now, nomination));
   RTC_LOG(LS_VERBOSE) << ToString() << ": Sending STUN ping, id="
-                      << rtc::hex_encode(req->id())
+                      << webrtc::hex_encode(req->id())
                       << ", nomination=" << nomination_;
   requests_.Send(req.release());
   state_ = IceCandidatePairState::IN_PROGRESS;
@@ -1207,7 +1208,7 @@ void Connection::HandlePiggybackCheckAcknowledgementIfAny(StunMessage* msg) {
       rtc::LoggingSeverity sev = !writable() ? rtc::LS_INFO : rtc::LS_VERBOSE;
       RTC_LOG_V(sev) << ToString()
                      << ": Received piggyback STUN ping response, id="
-                     << rtc::hex_encode(request_id);
+                     << webrtc::hex_encode(request_id);
       const int64_t rtt = rtc::TimeMillis() - iter->sent_time;
       ReceivedPingResponse(rtt, request_id, iter->nomination);
     }
@@ -1486,7 +1487,7 @@ void Connection::OnConnectionRequestResponse(StunRequest* request,
     PrintPingsSinceLastResponse(&pings, 5);
     RTC_LOG_V(sev) << ToString() << ": Received "
                    << StunMethodToString(response->type())
-                   << ", id=" << rtc::hex_encode(request->id())
+                   << ", id=" << webrtc::hex_encode(request->id())
                    << ", code=0"  // Makes logging easier to parse.
                       ", rtt="
                    << rtt << ", pings_since_last_response=" << pings;
@@ -1582,7 +1583,7 @@ void Connection::OnConnectionRequestErrorResponse(ConnectionRequest* request,
   int error_code = response->GetErrorCodeValue();
   RTC_LOG(LS_WARNING) << ToString() << ": Received "
                       << StunMethodToString(response->type())
-                      << " id=" << rtc::hex_encode(request->id())
+                      << " id=" << webrtc::hex_encode(request->id())
                       << " code=" << error_code
                       << " rtt=" << request->Elapsed();
 
@@ -1609,7 +1610,7 @@ void Connection::OnConnectionRequestTimeout(ConnectionRequest* request) {
   // Log at LS_INFO if we miss a ping on a writable connection.
   rtc::LoggingSeverity sev = writable() ? rtc::LS_INFO : rtc::LS_VERBOSE;
   RTC_LOG_V(sev) << ToString() << ": Timing-out STUN ping "
-                 << rtc::hex_encode(request->id()) << " after "
+                 << webrtc::hex_encode(request->id()) << " after "
                  << request->Elapsed() << " ms";
 }
 
@@ -1619,7 +1620,7 @@ void Connection::OnConnectionRequestSent(ConnectionRequest* request) {
   rtc::LoggingSeverity sev = !writable() ? rtc::LS_INFO : rtc::LS_VERBOSE;
   RTC_LOG_V(sev) << ToString() << ": Sent "
                  << StunMethodToString(request->msg()->type())
-                 << ", id=" << rtc::hex_encode(request->id())
+                 << ", id=" << webrtc::hex_encode(request->id())
                  << ", use_candidate=" << use_candidate_attr()
                  << ", nomination=" << nomination_;
   stats_.sent_ping_requests_total++;
