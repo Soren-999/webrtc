@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13c86d6_18af409a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-17T05:33:07Z",
+      "side": 1,
+      "message": "The MS case is #2 of the 3 cases outlined below",
+      "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a806bc34_45065ca3",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-17T05:33:07Z",
+      "side": 1,
+      "message": "three cases that will end up in this branch (\"number of codecs the same\"):\n- id different, name \u0026 parameters same (\"I don\u0027t like this number\")\n- id same, name different (\"I want another codec\")\n- id same, name same, params different (\"I want to tweak this codec\")\n\nrearranging codecs without any real change will show up as \"id different\".",
+      "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
