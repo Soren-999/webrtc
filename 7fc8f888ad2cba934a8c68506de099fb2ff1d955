@@ -33,6 +33,24 @@
       "message": "three cases that will end up in this branch (\"number of codecs the same\"):\n- id different, name \u0026 parameters same (\"I don\u0027t like this number\")\n- id same, name different (\"I want another codec\")\n- id same, name same, params different (\"I want to tweak this codec\")\n\nrearranging codecs without any real change will show up as \"id different\".",
       "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c66583c_f7d20544",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-17T15:15:08Z",
+      "side": 1,
+      "message": "1: this is what I cover here. Which should not be triggered by reordering (I think) but I might be missing the code for that.\n2: will this even work? If you pass H264 parameters to VP8...\n3: yes, need to cover those. Do AudioCodecsParametersChanged and AudioCodecsFeedbackChanged sound good?\n4: \"I reordered codecs because I don\u0027t like setCodecPreferences\" (or am using clux/sdp-transform which rearranges rtx - something I would like to specifically measure later). Condition there is \"sorted codecs are the same\", still pondering if a faster algorithm is worth it.",
+      "parentUuid": "a806bc34_45065ca3",
+      "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
