@@ -4742,13 +4742,26 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   auto munger = [](std::unique_ptr<SessionDescriptionInterface>& sdp) {
     auto video = GetFirstVideoContentDescription(sdp->description());
     auto codecs = video->codecs();
+    std::optional<cricket::Codec> replacement_codec;
     for (auto&& codec : codecs) {
-      if (codec.name == "VP9") {
-        RTC_LOG(LS_ERROR) << "Remapping VP9 codec " << codec << " to AV1";
-        codec.name = "AV1";
+      if (codec.name == "AV1") {
+        replacement_codec = codec;
+        break;
       }
     }
-    video->set_codecs(codecs);
+    if (replacement_codec) {
+      for (auto&& codec : codecs) {
+        if (codec.name == "VP9") {
+          RTC_LOG(LS_INFO) << "Remapping VP9 codec " << codec << " to AV1";
+          codec.name = replacement_codec->name;
+          codec.params = replacement_codec->params;
+          break;
+        }
+      }
+      video->set_codecs(codecs);
+    } else {
+      RTC_LOG(LS_INFO) << "Skipping munge, no AV1 codec found";
+    }
   };
   caller()->SetGeneratedSdpMunger(munger);
   caller()->CreateAndSetAndSignalOffer();
