@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a16b3e_7dfc53bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-17T16:07:09Z",
+      "side": 1,
+      "message": "this made the IWYU tool bail out actually.\n\nIt is odd that we have a struct inheriting from a class which has getter but then P2PTC sets directly instead of constructing? There might be internal dragons...",
+      "revId": "75cec30d1fbd3a52d8ac870689e3f58543b7867e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
