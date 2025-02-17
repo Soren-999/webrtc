@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "170a50fd_6a8cc730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-17T11:48:59Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "6b4f17186f6ca4be0dc7d25f4bed5eaa4ade10d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "475b6945_1be2a4ac",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "It is set to ctor to make GetResolution() work, to return resolution from IVF header before decoding started.",
       "parentUuid": "475b6945_1be2a4ac",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 74
+      },
+      "revId": "6b4f17186f6ca4be0dc7d25f4bed5eaa4ade10d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8643025b_79403fb3",
+        "filename": "test/testsupport/ivf_video_frame_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-17T11:48:59Z",
+      "side": 1,
+      "message": "Do we ever expect hese to differ? I\u0027d be inclided to make `original_resolution_` const and just DCHECK\u0027ing here that the frame size matches what the reader reports. Just silently changing it seems fragile.",
+      "parentUuid": "9584679b_6eb8b95b",
       "range": {
         "startLine": 114,
         "startChar": 0,
