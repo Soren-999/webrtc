@@ -17,9 +17,9 @@
 using rtc::ToString;
 
 std::string int2str(int i) {
-  return ToString(i);
+  return webrtc::ToString(i);
 }
 
 std::string size_t2str(size_t i) {
-  return ToString(i);
+  return webrtc::ToString(i);
 }

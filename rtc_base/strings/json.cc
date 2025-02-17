@@ -22,13 +22,13 @@ namespace rtc {
 bool GetStringFromJson(const Json::Value& in, std::string* out) {
   if (!in.isString()) {
     if (in.isBool()) {
-      *out = rtc::ToString(in.asBool());
+      *out = webrtc::ToString(in.asBool());
     } else if (in.isInt()) {
-      *out = rtc::ToString(in.asInt());
+      *out = webrtc::ToString(in.asInt());
     } else if (in.isUInt()) {
-      *out = rtc::ToString(in.asUInt());
+      *out = webrtc::ToString(in.asUInt());
     } else if (in.isDouble()) {
-      *out = rtc::ToString(in.asDouble());
+      *out = webrtc::ToString(in.asDouble());
     } else {
       return false;
     }

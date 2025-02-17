@@ -3318,7 +3318,7 @@ TEST_F(MediaSessionDescriptionFactoryTest,
   EXPECT_NE(used_pl_type, new_h264_pl_type);
   Codec rtx = updated_vcd->codecs()[1];
   int pt_referenced_by_rtx =
-      rtc::FromString<int>(rtx.params[kCodecParamAssociatedPayloadType]);
+      webrtc::FromString<int>(rtx.params[kCodecParamAssociatedPayloadType]);
   EXPECT_EQ(new_h264_pl_type, pt_referenced_by_rtx);
 }
 

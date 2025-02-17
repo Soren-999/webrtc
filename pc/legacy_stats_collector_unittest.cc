@@ -321,72 +321,72 @@ void VerifyVoiceReceiverInfoReport(const StatsReport* report,
   std::string value_in_report;
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameAudioOutputLevel,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.audio_level), value_in_report);
+  EXPECT_EQ(ToString(info.audio_level), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameBytesReceived,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.payload_bytes_received +
-                          info.header_and_padding_bytes_received),
+  EXPECT_EQ(ToString(info.payload_bytes_received +
+                     info.header_and_padding_bytes_received),
             value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameJitterReceived,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.jitter_ms), value_in_report);
+  EXPECT_EQ(ToString(info.jitter_ms), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameJitterBufferMs,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.jitter_buffer_ms), value_in_report);
+  EXPECT_EQ(ToString(info.jitter_buffer_ms), value_in_report);
   EXPECT_TRUE(GetValue(report,
                        StatsReport::kStatsValueNamePreferredJitterBufferMs,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.jitter_buffer_preferred_ms), value_in_report);
+  EXPECT_EQ(ToString(info.jitter_buffer_preferred_ms), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameCurrentDelayMs,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.delay_estimate_ms), value_in_report);
+  EXPECT_EQ(ToString(info.delay_estimate_ms), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameExpandRate,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.expand_rate), value_in_report);
+  EXPECT_EQ(ToString(info.expand_rate), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameSpeechExpandRate,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.speech_expand_rate), value_in_report);
+  EXPECT_EQ(ToString(info.speech_expand_rate), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameAccelerateRate,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.accelerate_rate), value_in_report);
+  EXPECT_EQ(ToString(info.accelerate_rate), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNamePreemptiveExpandRate,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.preemptive_expand_rate), value_in_report);
+  EXPECT_EQ(ToString(info.preemptive_expand_rate), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameSecondaryDecodedRate,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.secondary_decoded_rate), value_in_report);
+  EXPECT_EQ(ToString(info.secondary_decoded_rate), value_in_report);
   EXPECT_TRUE(GetValue(report,
                        StatsReport::kStatsValueNameSecondaryDiscardedRate,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.secondary_discarded_rate), value_in_report);
+  EXPECT_EQ(ToString(info.secondary_discarded_rate), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNamePacketsReceived,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.packets_received), value_in_report);
+  EXPECT_EQ(ToString(info.packets_received), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameDecodingCTSG,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.decoding_calls_to_silence_generator),
+  EXPECT_EQ(ToString(info.decoding_calls_to_silence_generator),
             value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameDecodingCTN,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.decoding_calls_to_neteq), value_in_report);
+  EXPECT_EQ(ToString(info.decoding_calls_to_neteq), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameDecodingNormal,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.decoding_normal), value_in_report);
+  EXPECT_EQ(ToString(info.decoding_normal), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameDecodingPLC,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.decoding_plc), value_in_report);
+  EXPECT_EQ(ToString(info.decoding_plc), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameDecodingCodecPLC,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.decoding_codec_plc), value_in_report);
+  EXPECT_EQ(ToString(info.decoding_codec_plc), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameDecodingCNG,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.decoding_cng), value_in_report);
+  EXPECT_EQ(ToString(info.decoding_cng), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameDecodingPLCCNG,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.decoding_plc_cng), value_in_report);
+  EXPECT_EQ(ToString(info.decoding_plc_cng), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameDecodingMutedOutput,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(info.decoding_muted_output), value_in_report);
+  EXPECT_EQ(ToString(info.decoding_muted_output), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameCodecName,
                        &value_in_report));
 }
@@ -399,29 +399,28 @@ void VerifyVoiceSenderInfoReport(const StatsReport* report,
   EXPECT_EQ(sinfo.codec_name, value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameBytesSent,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(sinfo.payload_bytes_sent +
-                          sinfo.header_and_padding_bytes_sent),
-            value_in_report);
+  EXPECT_EQ(
+      ToString(sinfo.payload_bytes_sent + sinfo.header_and_padding_bytes_sent),
+      value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNamePacketsSent,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(sinfo.packets_sent), value_in_report);
+  EXPECT_EQ(ToString(sinfo.packets_sent), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNamePacketsLost,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(sinfo.packets_lost), value_in_report);
+  EXPECT_EQ(ToString(sinfo.packets_lost), value_in_report);
   EXPECT_TRUE(
       GetValue(report, StatsReport::kStatsValueNameRtt, &value_in_report));
-  EXPECT_EQ(rtc::ToString(sinfo.rtt_ms), value_in_report);
+  EXPECT_EQ(ToString(sinfo.rtt_ms), value_in_report);
   EXPECT_TRUE(
       GetValue(report, StatsReport::kStatsValueNameRtt, &value_in_report));
-  EXPECT_EQ(rtc::ToString(sinfo.rtt_ms), value_in_report);
+  EXPECT_EQ(ToString(sinfo.rtt_ms), value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameJitterReceived,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(sinfo.jitter_ms), value_in_report);
+  EXPECT_EQ(ToString(sinfo.jitter_ms), value_in_report);
   if (sinfo.apm_statistics.delay_median_ms) {
     EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameEchoDelayMedian,
                          &value_in_report));
-    EXPECT_EQ(rtc::ToString(*sinfo.apm_statistics.delay_median_ms),
-              value_in_report);
+    EXPECT_EQ(ToString(*sinfo.apm_statistics.delay_median_ms), value_in_report);
   } else {
     EXPECT_FALSE(GetValue(report, StatsReport::kStatsValueNameEchoDelayMedian,
                           &value_in_report));
@@ -429,7 +428,7 @@ void VerifyVoiceSenderInfoReport(const StatsReport* report,
   if (sinfo.apm_statistics.delay_standard_deviation_ms) {
     EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameEchoDelayStdDev,
                          &value_in_report));
-    EXPECT_EQ(rtc::ToString(*sinfo.apm_statistics.delay_standard_deviation_ms),
+    EXPECT_EQ(ToString(*sinfo.apm_statistics.delay_standard_deviation_ms),
               value_in_report);
   } else {
     EXPECT_FALSE(GetValue(report, StatsReport::kStatsValueNameEchoDelayStdDev,
@@ -438,7 +437,7 @@ void VerifyVoiceSenderInfoReport(const StatsReport* report,
   if (sinfo.apm_statistics.echo_return_loss) {
     EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameEchoReturnLoss,
                          &value_in_report));
-    EXPECT_EQ(rtc::ToString(*sinfo.apm_statistics.echo_return_loss),
+    EXPECT_EQ(ToString(*sinfo.apm_statistics.echo_return_loss),
               value_in_report);
   } else {
     EXPECT_FALSE(GetValue(report, StatsReport::kStatsValueNameEchoReturnLoss,
@@ -448,7 +447,7 @@ void VerifyVoiceSenderInfoReport(const StatsReport* report,
     EXPECT_TRUE(GetValue(report,
                          StatsReport::kStatsValueNameEchoReturnLossEnhancement,
                          &value_in_report));
-    EXPECT_EQ(rtc::ToString(*sinfo.apm_statistics.echo_return_loss_enhancement),
+    EXPECT_EQ(ToString(*sinfo.apm_statistics.echo_return_loss_enhancement),
               value_in_report);
   } else {
     EXPECT_FALSE(GetValue(report,
@@ -459,7 +458,7 @@ void VerifyVoiceSenderInfoReport(const StatsReport* report,
     EXPECT_TRUE(GetValue(report,
                          StatsReport::kStatsValueNameResidualEchoLikelihood,
                          &value_in_report));
-    EXPECT_EQ(rtc::ToString(*sinfo.apm_statistics.residual_echo_likelihood),
+    EXPECT_EQ(ToString(*sinfo.apm_statistics.residual_echo_likelihood),
               value_in_report);
   } else {
     EXPECT_FALSE(GetValue(report,
@@ -470,9 +469,9 @@ void VerifyVoiceSenderInfoReport(const StatsReport* report,
     EXPECT_TRUE(GetValue(
         report, StatsReport::kStatsValueNameResidualEchoLikelihoodRecentMax,
         &value_in_report));
-    EXPECT_EQ(rtc::ToString(
-                  *sinfo.apm_statistics.residual_echo_likelihood_recent_max),
-              value_in_report);
+    EXPECT_EQ(
+        ToString(*sinfo.apm_statistics.residual_echo_likelihood_recent_max),
+        value_in_report);
   } else {
     EXPECT_FALSE(GetValue(
         report, StatsReport::kStatsValueNameResidualEchoLikelihoodRecentMax,
@@ -480,46 +479,46 @@ void VerifyVoiceSenderInfoReport(const StatsReport* report,
   }
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameAudioInputLevel,
                        &value_in_report));
-  EXPECT_EQ(rtc::ToString(sinfo.audio_level), value_in_report);
+  EXPECT_EQ(ToString(sinfo.audio_level), value_in_report);
   EXPECT_TRUE(GetValue(report,
                        StatsReport::kStatsValueNameAnaBitrateActionCounter,
                        &value_in_report));
   ASSERT_TRUE(sinfo.ana_statistics.bitrate_action_counter);
-  EXPECT_EQ(rtc::ToString(*sinfo.ana_statistics.bitrate_action_counter),
+  EXPECT_EQ(ToString(*sinfo.ana_statistics.bitrate_action_counter),
             value_in_report);
   EXPECT_TRUE(GetValue(report,
                        StatsReport::kStatsValueNameAnaChannelActionCounter,
                        &value_in_report));
   ASSERT_TRUE(sinfo.ana_statistics.channel_action_counter);
-  EXPECT_EQ(rtc::ToString(*sinfo.ana_statistics.channel_action_counter),
+  EXPECT_EQ(ToString(*sinfo.ana_statistics.channel_action_counter),
             value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameAnaDtxActionCounter,
                        &value_in_report));
   ASSERT_TRUE(sinfo.ana_statistics.dtx_action_counter);
-  EXPECT_EQ(rtc::ToString(*sinfo.ana_statistics.dtx_action_counter),
+  EXPECT_EQ(ToString(*sinfo.ana_statistics.dtx_action_counter),
             value_in_report);
   EXPECT_TRUE(GetValue(report, StatsReport::kStatsValueNameAnaFecActionCounter,
                        &value_in_report));
   ASSERT_TRUE(sinfo.ana_statistics.fec_action_counter);
-  EXPECT_EQ(rtc::ToString(*sinfo.ana_statistics.fec_action_counter),
+  EXPECT_EQ(ToString(*sinfo.ana_statistics.fec_action_counter),
             value_in_report);
   EXPECT_TRUE(GetValue(
       report, StatsReport::kStatsValueNameAnaFrameLengthIncreaseCounter,
       &value_in_report));
   ASSERT_TRUE(sinfo.ana_statistics.frame_length_increase_counter);
-  EXPECT_EQ(rtc::ToString(*sinfo.ana_statistics.frame_length_increase_counter),
+  EXPECT_EQ(ToString(*sinfo.ana_statistics.frame_length_increase_counter),
             value_in_report);
   EXPECT_TRUE(GetValue(
       report, StatsReport::kStatsValueNameAnaFrameLengthDecreaseCounter,
       &value_in_report));
   ASSERT_TRUE(sinfo.ana_statistics.frame_length_decrease_counter);
-  EXPECT_EQ(rtc::ToString(*sinfo.ana_statistics.frame_length_decrease_counter),
+  EXPECT_EQ(ToString(*sinfo.ana_statistics.frame_length_decrease_counter),
             value_in_report);
   EXPECT_TRUE(GetValue(report,
                        StatsReport::kStatsValueNameAnaUplinkPacketLossFraction,
                        &value_in_report));
   ASSERT_TRUE(sinfo.ana_statistics.uplink_packet_loss_fraction);
-  EXPECT_EQ(rtc::ToString(*sinfo.ana_statistics.uplink_packet_loss_fraction),
+  EXPECT_EQ(ToString(*sinfo.ana_statistics.uplink_packet_loss_fraction),
             value_in_report);
 }
 
@@ -619,7 +618,7 @@ class LegacyStatsCollectorTest : public ::testing::Test {
     EXPECT_EQ(audio_track->id(), track_id);
     std::string ssrc_id =
         ExtractSsrcStatsValue(*reports, StatsReport::kStatsValueNameSsrc);
-    EXPECT_EQ(rtc::ToString(kSsrcOfTrack), ssrc_id);
+    EXPECT_EQ(ToString(kSsrcOfTrack), ssrc_id);
 
     std::string media_type =
         ExtractSsrcStatsValue(*reports, StatsReport::kStatsValueNameMediaType);
@@ -645,7 +644,7 @@ class LegacyStatsCollectorTest : public ::testing::Test {
     EXPECT_EQ(audio_track->id(), track_id);
     ssrc_id =
         ExtractSsrcStatsValue(track_reports, StatsReport::kStatsValueNameSsrc);
-    EXPECT_EQ(rtc::ToString(kSsrcOfTrack), ssrc_id);
+    EXPECT_EQ(ToString(kSsrcOfTrack), ssrc_id);
     if (!voice_info.senders.empty()) {
       VerifyVoiceSenderInfoReport(track_report, voice_info.senders[0]);
     }
@@ -939,7 +938,7 @@ TEST_F(LegacyStatsCollectorTest, ExtractDataInfo) {
   EXPECT_EQ(kDataChannelLabel,
             ExtractStatsValue(StatsReport::kStatsReportTypeDataChannel, reports,
                               StatsReport::kStatsValueNameLabel));
-  EXPECT_EQ(rtc::ToString(kDataChannelId),
+  EXPECT_EQ(ToString(kDataChannelId),
             ExtractStatsValue(StatsReport::kStatsReportTypeDataChannel, reports,
                               StatsReport::kStatsValueNameDataChannelId));
   EXPECT_EQ(kConnectingString,
@@ -974,7 +973,7 @@ TEST_P(StatsCollectorTrackTest, BytesCounterHandles64Bits) {
   stats->GetStats(nullptr, &reports);
 
   EXPECT_EQ(
-      rtc::ToString(kBytesSent),
+      ToString(kBytesSent),
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameBytesSent));
 }
 
@@ -1014,17 +1013,17 @@ TEST_P(StatsCollectorTrackTest, AudioBandwidthEstimationInfoIsReported) {
   stats->GetStats(nullptr, &reports);
 
   EXPECT_EQ(
-      rtc::ToString(kBytesSent),
+      ToString(kBytesSent),
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameBytesSent));
-  EXPECT_EQ(rtc::ToString(kSendBandwidth),
+  EXPECT_EQ(ToString(kSendBandwidth),
             ExtractBweStatsValue(
                 reports, StatsReport::kStatsValueNameAvailableSendBandwidth));
   EXPECT_EQ(
-      rtc::ToString(kRecvBandwidth),
+      ToString(kRecvBandwidth),
       ExtractBweStatsValue(
           reports, StatsReport::kStatsValueNameAvailableReceiveBandwidth));
   EXPECT_EQ(
-      rtc::ToString(kPacerDelay),
+      ToString(kPacerDelay),
       ExtractBweStatsValue(reports, StatsReport::kStatsValueNameBucketDelay));
 }
 
@@ -1063,17 +1062,17 @@ TEST_P(StatsCollectorTrackTest, VideoBandwidthEstimationInfoIsReported) {
   stats->GetStats(nullptr, &reports);
 
   EXPECT_EQ(
-      rtc::ToString(kBytesSent),
+      ToString(kBytesSent),
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameBytesSent));
-  EXPECT_EQ(rtc::ToString(kSendBandwidth),
+  EXPECT_EQ(ToString(kSendBandwidth),
             ExtractBweStatsValue(
                 reports, StatsReport::kStatsValueNameAvailableSendBandwidth));
   EXPECT_EQ(
-      rtc::ToString(kRecvBandwidth),
+      ToString(kRecvBandwidth),
       ExtractBweStatsValue(
           reports, StatsReport::kStatsValueNameAvailableReceiveBandwidth));
   EXPECT_EQ(
-      rtc::ToString(kPacerDelay),
+      ToString(kPacerDelay),
       ExtractBweStatsValue(reports, StatsReport::kStatsValueNameBucketDelay));
 }
 
@@ -1173,7 +1172,7 @@ TEST_P(StatsCollectorTrackTest, TrackAndSsrcObjectExistAfterUpdateSsrcStats) {
 
   std::string ssrc_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameSsrc);
-  EXPECT_EQ(rtc::ToString(kSsrcOfTrack), ssrc_id);
+  EXPECT_EQ(ToString(kSsrcOfTrack), ssrc_id);
 
   std::string track_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameTrackId);
@@ -1307,7 +1306,7 @@ TEST_P(StatsCollectorTrackTest, ReportsFromRemoteTrack) {
 
   std::string ssrc_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameSsrc);
-  EXPECT_EQ(rtc::ToString(kSsrcOfTrack), ssrc_id);
+  EXPECT_EQ(ToString(kSsrcOfTrack), ssrc_id);
 
   std::string track_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameTrackId);
@@ -1371,7 +1370,7 @@ TEST_F(LegacyStatsCollectorTest, IceCandidateReport) {
       ExtractStatsValue(StatsReport::kStatsReportTypeIceLocalCandidate, reports,
                         StatsReport::kStatsValueNameCandidateIPAddress));
   EXPECT_EQ(
-      rtc::ToString(kLocalPort),
+      ToString(kLocalPort),
       ExtractStatsValue(StatsReport::kStatsReportTypeIceLocalCandidate, reports,
                         StatsReport::kStatsValueNameCandidatePortNumber));
   EXPECT_EQ(
@@ -1379,7 +1378,7 @@ TEST_F(LegacyStatsCollectorTest, IceCandidateReport) {
       ExtractStatsValue(StatsReport::kStatsReportTypeIceLocalCandidate, reports,
                         StatsReport::kStatsValueNameCandidateTransportType));
   EXPECT_EQ(
-      rtc::ToString(kPriority),
+      ToString(kPriority),
       ExtractStatsValue(StatsReport::kStatsReportTypeIceLocalCandidate, reports,
                         StatsReport::kStatsValueNameCandidatePriority));
   EXPECT_EQ(
@@ -1400,7 +1399,7 @@ TEST_F(LegacyStatsCollectorTest, IceCandidateReport) {
             ExtractStatsValue(StatsReport::kStatsReportTypeIceRemoteCandidate,
                               reports,
                               StatsReport::kStatsValueNameCandidateIPAddress));
-  EXPECT_EQ(rtc::ToString(kRemotePort),
+  EXPECT_EQ(ToString(kRemotePort),
             ExtractStatsValue(StatsReport::kStatsReportTypeIceRemoteCandidate,
                               reports,
                               StatsReport::kStatsValueNameCandidatePortNumber));
@@ -1408,7 +1407,7 @@ TEST_F(LegacyStatsCollectorTest, IceCandidateReport) {
             ExtractStatsValue(
                 StatsReport::kStatsReportTypeIceRemoteCandidate, reports,
                 StatsReport::kStatsValueNameCandidateTransportType));
-  EXPECT_EQ(rtc::ToString(kPriority),
+  EXPECT_EQ(ToString(kPriority),
             ExtractStatsValue(StatsReport::kStatsReportTypeIceRemoteCandidate,
                               reports,
                               StatsReport::kStatsValueNameCandidatePriority));
@@ -1695,7 +1694,7 @@ TEST_P(StatsCollectorTrackTest, GetStatsAfterRemoveAudioStream) {
   EXPECT_EQ(kLocalTrackId, track_id);
   std::string ssrc_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameSsrc);
-  EXPECT_EQ(rtc::ToString(kSsrcOfTrack), ssrc_id);
+  EXPECT_EQ(ToString(kSsrcOfTrack), ssrc_id);
 
   // Verifies the values in the track report, no value will be changed by the
   // AudioTrackInterface::GetSignalValue() and
@@ -1886,8 +1885,8 @@ TEST_P(StatsCollectorTrackTest, TwoLocalSendersWithSameTrack) {
                                 StatsReport::kStatsValueNameSsrc, 1),
       GetValueInNthReportByType(reports, StatsReport::kStatsReportTypeSsrc,
                                 StatsReport::kStatsValueNameSsrc, 2)};
-  EXPECT_THAT(ssrcs, UnorderedElementsAre(rtc::ToString(kFirstSsrc),
-                                          rtc::ToString(kSecondSsrc)));
+  EXPECT_THAT(
+      ssrcs, UnorderedElementsAre(ToString(kFirstSsrc), ToString(kSecondSsrc)));
 
   // There is one track report with the same track ID as the SSRC reports.
   EXPECT_EQ(
@@ -1917,10 +1916,10 @@ TEST_P(StatsCollectorTrackTest, VerifyVideoSendSsrcStats) {
   StatsReports reports;
   stats->GetStats(nullptr, &reports);
 
-  EXPECT_EQ(rtc::ToString(video_sender_info.frames_encoded),
+  EXPECT_EQ(ToString(video_sender_info.frames_encoded),
             ExtractSsrcStatsValue(reports,
                                   StatsReport::kStatsValueNameFramesEncoded));
-  EXPECT_EQ(rtc::ToString(*video_sender_info.qp_sum),
+  EXPECT_EQ(ToString(*video_sender_info.qp_sum),
             ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameQpSum));
 }
 
@@ -1944,10 +1943,10 @@ TEST_P(StatsCollectorTrackTest, VerifyVideoReceiveSsrcStatsNew) {
   StatsReports reports;
   stats->GetStats(nullptr, &reports);
 
-  EXPECT_EQ(rtc::ToString(video_receiver_info.frames_decoded),
+  EXPECT_EQ(ToString(video_receiver_info.frames_decoded),
             ExtractSsrcStatsValue(reports,
                                   StatsReport::kStatsValueNameFramesDecoded));
-  EXPECT_EQ(rtc::ToString(*video_receiver_info.qp_sum),
+  EXPECT_EQ(ToString(*video_receiver_info.qp_sum),
             ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameQpSum));
 }
 

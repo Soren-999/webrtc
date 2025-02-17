@@ -52,12 +52,12 @@ const int kBalancedLowFrameRateFps = 10;
 
 std::string BalancedFieldTrialConfig() {
   return "WebRTC-Video-BalancedDegradationSettings/pixels:" +
-         rtc::ToString(kBalancedLowResolutionPixels) + "|" +
-         rtc::ToString(kBalancedMediumResolutionPixels) + "|" +
-         rtc::ToString(kBalancedHighResolutionPixels) +
-         ",fps:" + rtc::ToString(kBalancedLowFrameRateFps) + "|" +
-         rtc::ToString(kBalancedMediumFrameRateFps) + "|" +
-         rtc::ToString(kBalancedHighFrameRateFps) + "/";
+         ToString(kBalancedLowResolutionPixels) + "|" +
+         ToString(kBalancedMediumResolutionPixels) + "|" +
+         ToString(kBalancedHighResolutionPixels) +
+         ",fps:" + ToString(kBalancedLowFrameRateFps) + "|" +
+         ToString(kBalancedMediumFrameRateFps) + "|" +
+         ToString(kBalancedHighFrameRateFps) + "/";
 }
 
 // Responsible for adjusting the inputs to VideoStreamAdapter (SetInput), such

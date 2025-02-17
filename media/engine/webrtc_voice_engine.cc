@@ -339,14 +339,14 @@ bool CheckRedParameters(
     return false;
   }
   std::vector<absl::string_view> redundant_payloads =
-      rtc::split(red_parameters->second, '/');
+      webrtc::split(red_parameters->second, '/');
   // 32 is chosen as a maximum upper bound for consistency with the
   // red payload splitter.
   if (redundant_payloads.size() < 2 || redundant_payloads.size() > 32) {
     return false;
   }
   for (auto pt : redundant_payloads) {
-    if (pt != rtc::ToString(send_codec_spec.payload_type)) {
+    if (pt != webrtc::ToString(send_codec_spec.payload_type)) {
       return false;
     }
   }
@@ -412,7 +412,7 @@ std::vector<Codec> LegacyCollectCodecs(
     if (codec.name == kOpusCodecName) {
       if (allocate_pt) {
         std::string red_fmtp =
-            rtc::ToString(codec.id) + "/" + rtc::ToString(codec.id);
+            webrtc::ToString(codec.id) + "/" + webrtc::ToString(codec.id);
         cricket::Codec red_codec = CreateAudioCodec(
             {kRedCodecName, codec.clockrate, codec.channels, {{"", red_fmtp}}});
         red_codec.id = pt_mapper.SuggestMapping(red_codec, nullptr).value();
