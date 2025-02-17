@@ -524,7 +524,7 @@ TEST(LibaomAv1EncoderTest, PostEncodeFrameDrop) {
       VideoFrame::Builder()
           .set_video_frame_buffer(
               test::CreateYuvFrameReader(
-                  test::ResourcePath("photo_1850_1110", "yuv"),
+                  test::ResourcePath("difficult_photo_1850_1110", "yuv"),
                   {.width = 1850, .height = 1110})
                   ->PullFrame())
           .build();
