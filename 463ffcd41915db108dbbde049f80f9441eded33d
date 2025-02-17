@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9f7f82_784004f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-17T18:20:13Z",
+      "side": 1,
+      "message": "Now it seems that \u003cdownstream\u003e tests all pass.",
+      "revId": "463ffcd41915db108dbbde049f80f9441eded33d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
