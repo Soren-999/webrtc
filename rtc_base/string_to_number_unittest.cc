@@ -19,7 +19,7 @@
 #include "absl/strings/string_view.h"
 #include "test/gtest.h"
 
-namespace rtc {
+namespace webrtc {
 
 namespace {
 // clang-format off
@@ -48,13 +48,14 @@ TYPED_TEST_P(BasicNumberTest, TestValidNumbers) {
   constexpr T zero_value = 0;
   const std::string min_string = std::to_string(min_value);
   const std::string max_string = std::to_string(max_value);
-  EXPECT_EQ(min_value, StringToNumber<T>(min_string));
-  EXPECT_EQ(min_value, StringToNumber<T>(min_string.c_str()));
-  EXPECT_EQ(max_value, StringToNumber<T>(max_string));
-  EXPECT_EQ(max_value, StringToNumber<T>(max_string.c_str()));
-  EXPECT_EQ(zero_value, StringToNumber<T>("0"));
-  EXPECT_EQ(zero_value, StringToNumber<T>("-0"));
-  EXPECT_EQ(zero_value, StringToNumber<T>(std::string("-0000000000000")));
+  EXPECT_EQ(min_value, webrtc::StringToNumber<T>(min_string));
+  EXPECT_EQ(min_value, webrtc::StringToNumber<T>(min_string.c_str()));
+  EXPECT_EQ(max_value, webrtc::StringToNumber<T>(max_string));
+  EXPECT_EQ(max_value, webrtc::StringToNumber<T>(max_string.c_str()));
+  EXPECT_EQ(zero_value, webrtc::StringToNumber<T>("0"));
+  EXPECT_EQ(zero_value, webrtc::StringToNumber<T>("-0"));
+  EXPECT_EQ(zero_value,
+            webrtc::StringToNumber<T>(std::string("-0000000000000")));
 }
 
 TYPED_TEST_P(BasicNumberTest, TestInvalidNumbers) {
@@ -71,10 +72,10 @@ TYPED_TEST_P(BasicNumberTest, TestInvalidNumbers) {
       (min_value == 0) ? "-2" : (std::to_string(min_value) + "1");
   // Make the large value approximately ten times larger than the maximum.
   const std::string too_large_string = std::to_string(max_value) + "1";
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(too_low_string));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(too_low_string.c_str()));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(too_large_string));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(too_large_string.c_str()));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(too_low_string));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(too_low_string.c_str()));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(too_large_string));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(too_large_string.c_str()));
 }
 
 TYPED_TEST_P(BasicNumberTest, TestInvalidInputs) {
@@ -86,35 +87,38 @@ TYPED_TEST_P(BasicNumberTest, TestInvalidInputs) {
   const char kBeginningEmbeddedNul[] = {'\0', '1', '2', '3', '4'};
   const char kTrailingEmbeddedNul[] = {'1', '2', '3', '4', '\0'};
 
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(kInvalidCharArray));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string(kInvalidCharArray)));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(kPlusMinusCharArray));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string(kPlusMinusCharArray)));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(kNumberFollowedByCruft));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(kInvalidCharArray));
   EXPECT_EQ(std::nullopt,
-            StringToNumber<T>(std::string(kNumberFollowedByCruft)));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(" 5"));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(" - 5"));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>("- 5"));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(" -5"));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>("5 "));
+            webrtc::StringToNumber<T>(std::string(kInvalidCharArray)));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(kPlusMinusCharArray));
+  EXPECT_EQ(std::nullopt,
+            webrtc::StringToNumber<T>(std::string(kPlusMinusCharArray)));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(kNumberFollowedByCruft));
+  EXPECT_EQ(std::nullopt,
+            webrtc::StringToNumber<T>(std::string(kNumberFollowedByCruft)));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(" 5"));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(" - 5"));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>("- 5"));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(" -5"));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>("5 "));
   // Test various types of empty inputs
-  EXPECT_EQ(std::nullopt, StringToNumber<T>({nullptr, 0}));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(""));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string()));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string("")));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(absl::string_view()));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(absl::string_view(nullptr, 0)));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(absl::string_view("")));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>({nullptr, 0}));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(""));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(std::string()));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(std::string("")));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(absl::string_view()));
+  EXPECT_EQ(std::nullopt,
+            webrtc::StringToNumber<T>(absl::string_view(nullptr, 0)));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(absl::string_view("")));
   // Test strings with embedded nuls.
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(absl::string_view(
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<T>(absl::string_view(
                               kEmbeddedNul, sizeof(kEmbeddedNul))));
   EXPECT_EQ(std::nullopt,
-            StringToNumber<T>(absl::string_view(
+            webrtc::StringToNumber<T>(absl::string_view(
                 kBeginningEmbeddedNul, sizeof(kBeginningEmbeddedNul))));
   EXPECT_EQ(std::nullopt,
-            StringToNumber<T>(absl::string_view(kTrailingEmbeddedNul,
-                                                sizeof(kTrailingEmbeddedNul))));
+            webrtc::StringToNumber<T>(absl::string_view(
+                kTrailingEmbeddedNul, sizeof(kTrailingEmbeddedNul))));
 }
 
 REGISTER_TYPED_TEST_SUITE_P(BasicNumberTest,
@@ -129,10 +133,10 @@ INSTANTIATE_TYPED_TEST_SUITE_P(StringToNumberTest_Integers,
                                IntegerTypes);
 
 TEST(StringToNumberTest, TestSpecificValues) {
-  EXPECT_EQ(std::nullopt, StringToNumber<uint8_t>("256"));
-  EXPECT_EQ(std::nullopt, StringToNumber<uint8_t>("-256"));
-  EXPECT_EQ(std::nullopt, StringToNumber<int8_t>("256"));
-  EXPECT_EQ(std::nullopt, StringToNumber<int8_t>("-256"));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<uint8_t>("256"));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<uint8_t>("-256"));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<int8_t>("256"));
+  EXPECT_EQ(std::nullopt, webrtc::StringToNumber<int8_t>("-256"));
 }
 
-}  // namespace rtc
+}  // namespace webrtc
