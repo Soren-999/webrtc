@@ -60,7 +60,7 @@ struct SetupMessage {
 
   static SetupMessage FromString(absl::string_view sv) {
     SetupMessage result;
-    auto parameters = rtc::split(sv, ',');
+    auto parameters = webrtc::split(sv, ',');
     std::from_chars(parameters[0].data(),
                     parameters[0].data() + parameters[0].size(),
                     result.packet_size, 10);

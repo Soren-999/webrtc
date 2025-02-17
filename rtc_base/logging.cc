@@ -303,7 +303,7 @@ void LogMessage::ConfigureLogging(absl::string_view params) {
   LoggingSeverity debug_level = GetLogToDebug();
 
   std::vector<std::string> tokens;
-  tokenize(params, ' ', &tokens);
+  webrtc::tokenize(params, ' ', &tokens);
 
   for (const std::string& token : tokens) {
     if (token.empty())

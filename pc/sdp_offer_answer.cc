@@ -420,7 +420,7 @@ RTCError FindDuplicateCodecParameters(
     LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
                          "A BUNDLE group contains a codec collision for "
                          "payload_type='" +
-                             rtc::ToString(codec_parameters.payload_type) +
+                             ToString(codec_parameters.payload_type) +
                              ". All codecs must share the same type, "
                              "encoding name, clock rate and parameters.");
   }
@@ -482,7 +482,7 @@ RTCError FindDuplicateHeaderExtensionIds(
         RTCErrorType::INVALID_PARAMETER,
         "A BUNDLE group contains a codec collision for "
         "header extension id=" +
-            rtc::ToString(extension.id) +
+            ToString(extension.id) +
             ". The id must be the same across all bundled media descriptions");
   }
   id_to_extension.insert(std::make_pair(extension.id, extension));
@@ -596,7 +596,7 @@ RTCError ValidatePayloadTypes(const cricket::SessionDescription& description) {
           LOG_AND_RETURN_ERROR(
               RTCErrorType::INVALID_PARAMETER,
               "The media section with MID='" + content.mid() +
-                  "' used an invalid payload type " + rtc::ToString(codec.id) +
+                  "' used an invalid payload type " + ToString(codec.id) +
                   " for codec '" + codec.name + ", rtcp-mux:" +
                   (media_description->rtcp_mux() ? "enabled" : "disabled"));
         }
@@ -1897,7 +1897,7 @@ RTCError SdpOfferAnswerHandler::ApplyLocalDescription(
           if (!result.second) {
             LOG_AND_RETURN_ERROR(
                 RTCErrorType::INVALID_PARAMETER,
-                "Duplicate ssrc " + rtc::ToString(ssrc) + " is not allowed");
+                "Duplicate ssrc " + ToString(ssrc) + " is not allowed");
           }
         }
       }
@@ -5287,11 +5287,11 @@ RTCErrorOr<const cricket::ContentInfo*> SdpOfferAnswerHandler::FindContentInfo(
     if (mediacontent_index < content_size) {
       return &description->description()->contents()[mediacontent_index];
     } else {
-      LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_RANGE,
-                           "Media line index (" +
-                               rtc::ToString(candidate->sdp_mline_index()) +
-                               ") out of range (number of mlines: " +
-                               rtc::ToString(content_size) + ").");
+      LOG_AND_RETURN_ERROR(
+          RTCErrorType::INVALID_RANGE,
+          "Media line index (" + ToString(candidate->sdp_mline_index()) +
+              ") out of range (number of mlines: " + ToString(content_size) +
+              ").");
     }
   }
 

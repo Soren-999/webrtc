@@ -1802,7 +1802,7 @@ class WebRtcSdpTest : public ::testing::Test {
                             int expected_value) {
     webrtc::CodecParameterMap::const_iterator found = params.find(name);
     ASSERT_TRUE(found != params.end());
-    EXPECT_EQ(found->second, rtc::ToString(expected_value));
+    EXPECT_EQ(found->second, webrtc::ToString(expected_value));
   }
 
   void TestDeserializeCodecParams(const CodecParams& params,
@@ -2159,7 +2159,7 @@ TEST_F(WebRtcSdpTest, SerializeWithSctpDataChannelAndNewPort) {
   expected_sdp.append(kSdpSctpDataChannelString);
 
   absl::StrReplaceAll(
-      {{rtc::ToString(kDefaultSctpPort), rtc::ToString(kNewPort)}},
+      {{webrtc::ToString(kDefaultSctpPort), webrtc::ToString(kNewPort)}},
       &expected_sdp);
 
   EXPECT_EQ(expected_sdp, message);
@@ -2903,9 +2903,9 @@ TEST_F(WebRtcSdpTest, DeserializeSdpWithSctpDataChannelAndUnusualPort) {
   // Then get the deserialized JsepSessionDescription.
   std::string sdp_with_data = kSdpString;
   sdp_with_data.append(kSdpSctpDataChannelString);
-  absl::StrReplaceAll(
-      {{rtc::ToString(kDefaultSctpPort), rtc::ToString(kUnusualSctpPort)}},
-      &sdp_with_data);
+  absl::StrReplaceAll({{webrtc::ToString(kDefaultSctpPort),
+                        webrtc::ToString(kUnusualSctpPort)}},
+                      &sdp_with_data);
   JsepSessionDescription jdesc_output(kDummyType);
 
   EXPECT_TRUE(SdpDeserialize(sdp_with_data, &jdesc_output));
@@ -2926,9 +2926,9 @@ TEST_F(WebRtcSdpTest,
   // a=sctp-port
   std::string sdp_with_data = kSdpString;
   sdp_with_data.append(kSdpSctpDataChannelStringWithSctpPort);
-  absl::StrReplaceAll(
-      {{rtc::ToString(kDefaultSctpPort), rtc::ToString(kUnusualSctpPort)}},
-      &sdp_with_data);
+  absl::StrReplaceAll({{webrtc::ToString(kDefaultSctpPort),
+                        webrtc::ToString(kUnusualSctpPort)}},
+                      &sdp_with_data);
   JsepSessionDescription jdesc_output(kDummyType);
 
   EXPECT_TRUE(SdpDeserialize(sdp_with_data, &jdesc_output));

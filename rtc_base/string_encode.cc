@@ -17,7 +17,7 @@
 #include "rtc_base/arraysize.h"
 #include "rtc_base/checks.h"
 
-namespace rtc {
+namespace webrtc {
 
 /////////////////////////////////////////////////////////////////////////////
 // String Encoding Utilities
@@ -80,7 +80,7 @@ void hex_encode_with_delimiter(char* buffer,
 }  // namespace
 
 std::string hex_encode(absl::string_view str) {
-  return hex_encode_with_delimiter(str, 0);
+  return webrtc::hex_encode_with_delimiter(str, 0);
 }
 
 std::string hex_encode_with_delimiter(absl::string_view source,
@@ -131,7 +131,7 @@ size_t hex_decode_with_delimiter(ArrayView<char> cbuffer,
 }
 
 size_t hex_decode(ArrayView<char> buffer, absl::string_view source) {
-  return hex_decode_with_delimiter(buffer, source, 0);
+  return webrtc::hex_decode_with_delimiter(buffer, source, 0);
 }
 
 size_t tokenize(absl::string_view source,
@@ -212,4 +212,4 @@ bool FromString(absl::string_view s, bool* b) {
   return false;
 }
 
-}  // namespace rtc
+}  // namespace webrtc
