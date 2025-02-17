@@ -454,9 +454,7 @@ void ApplySpatialLayerBitrateLimits(
   if (encoder_config.simulcast_layers[*index].max_bitrate_bps <= 0) {
     max_bitrate_bps = bitrate_limits->max_bitrate_bps;
   } else {
-    max_bitrate_bps =
-        std::min(bitrate_limits->max_bitrate_bps,
-                 encoder_config.simulcast_layers[*index].max_bitrate_bps);
+    max_bitrate_bps = encoder_config.simulcast_layers[*index].max_bitrate_bps;
   }
   if (min_bitrate_bps >= max_bitrate_bps) {
     RTC_LOG(LS_WARNING) << "Bitrate limits not used, min_bitrate_bps "
@@ -517,8 +515,7 @@ void ApplyEncoderBitrateLimitsIfSingleActiveStream(
   if (encoder_config_layers[index].max_bitrate_bps <= 0) {
     max_bitrate_bps = encoder_bitrate_limits->max_bitrate_bps;
   } else {
-    max_bitrate_bps = std::min(encoder_bitrate_limits->max_bitrate_bps,
-                               (*streams)[index].max_bitrate_bps);
+    max_bitrate_bps = (*streams)[index].max_bitrate_bps;
   }
   if (min_bitrate_bps >= max_bitrate_bps) {
     RTC_LOG(LS_WARNING) << "Encoder bitrate limits"
