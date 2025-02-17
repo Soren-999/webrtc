@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "056b2156_6cf18044",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-17T12:35:08Z",
+      "side": 1,
+      "message": "I have added a TODO where this is called. Thanks",
+      "parentUuid": "0a855730_c9f78627",
+      "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f5b51ca_097580c7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-14T16:51:24Z",
       "side": 1,
       "message": "What does it mean for an Item to be abandoned but not lost?",
+      "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00536d20_7d1ba96d",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-17T12:35:08Z",
+      "side": 1,
+      "message": "Abandoning just means that it will not be attempted to be retransmitted again. If e.g. a message is sent with limited lifetime and it expires, the message will be abandoned, but any chunks in that message that are inflight and not yet acked can\u0027t be considered lost just yet - we can\u0027t start sending out new chunks from future messages until we have received acknowledgement that includes these chunks (and then can consider them acked or lost, but still abandoned).",
+      "parentUuid": "7f5b51ca_097580c7",
       "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a65db9b_314018b0",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-17T12:35:08Z",
+      "side": 1,
+      "message": "I have filed https://issues.webrtc.org/397172211 to track that separately, as the code didn\u0027t properly support that before this commit either. It requires more work than just allowing acked items to be nacked, so prefering to do that separately.",
+      "parentUuid": "8aa744ac_3d434b6c",
+      "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96694e83_ecf13287",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-02-14T16:51:24Z",
       "side": 1,
       "message": "At what point will we mark this abandoned item lost and free up some rwnd/cwnd? AbandonAllFor can\u0027t do it because it does not process stuff that\u0027s already marked abandoned. The only place I see that might handle this is in NackItem, but are we guaranteed to see a NACK for everything here if we aren\u0027t bothering to retransmit anymore? Or might we need to wait for T3?",
+      "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18117924_7a1e3e42",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-02-17T12:35:08Z",
+      "side": 1,
+      "message": "It\u0027s more likely for an abandoned item to be marked as acked. If a large message is sent in many fragments and the first fragment/chunk is inflight, and the message becomes abandoned (e.g. by limited and expired lifetime), then all chunks will be marked abandoned. The sender will issue a FORWARD-TSN with the TSN\u003dend of the message, and the receiver will SACK it when it arrives. That SACK will be what ultimately acks the abandoned chunks, which then get removed from the retransmission queue. There is certainly no need to wait for T3.",
+      "parentUuid": "96694e83_ecf13287",
       "revId": "cf7ee48b5c4bf68cd1964e559e34c2db611f9188",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
