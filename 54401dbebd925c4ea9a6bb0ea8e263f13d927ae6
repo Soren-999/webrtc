@@ -84,6 +84,24 @@
       "message": "Thanks for uploading this change.\n\nUnfortunately, for the reasons I explained in https://docs.google.com/document/d/1dkYen-klX7-CCs82_qyRMICdjzms6mgcvZly91qip6o/edit?disco\u003dAAABXmwXT2Q, the option implemented in this CL is not a valid one.\n\nHappy to continue the discussion in the design doc.",
       "revId": "54401dbebd925c4ea9a6bb0ea8e263f13d927ae6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897742ca_28603ad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12094
+      },
+      "writtenOn": "2025-02-18T08:30:47Z",
+      "side": 1,
+      "message": "@alessiob@google.com, @olka@chromium.org, the [design doc](https://docs.google.com/document/d/1dkYen-klX7-CCs82_qyRMICdjzms6mgcvZly91qip6o/edit?tab\u003dt.0#heading\u003dh.7nki9mck5t64) has been updated, could you please take a look again? I\u0027ll update this CL after design doc review. Thanks.",
+      "parentUuid": "c39fa2d2_a4b3677a",
+      "revId": "54401dbebd925c4ea9a6bb0ea8e263f13d927ae6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
