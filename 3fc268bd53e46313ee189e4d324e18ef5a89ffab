@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c3182d_9b99d7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-18T07:46:46Z",
+      "side": 1,
+      "message": "Go for it!",
+      "revId": "3fc268bd53e46313ee189e4d324e18ef5a89ffab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb0a6ac_644d8616",
+        "filename": "rtc_base/string_to_number_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-18T07:46:46Z",
+      "side": 1,
+      "message": "why is webrtc:: qualifier required here?\n(interesting to see the evolution of the scripts from CL versions)",
+      "revId": "3fc268bd53e46313ee189e4d324e18ef5a89ffab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
