@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45810ec0_fdf003d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3270879
+      },
+      "writtenOn": "2025-02-18T17:37:58Z",
+      "side": 1,
+      "message": "In the Chromium build, the value of the media_use_openh264 build variable is used to control the OpenH264 dependency. The OpenH264 dependency is no longer controlled by the WebRTC build script for non-standalone builds.\nWe need to implement this approach since H.264 SW encoding dependency can be either enabled or disabled for Chromium Android build.",
+      "revId": "5b7971bec4ad0f3a905d8c1550227cd4d2d27600",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
