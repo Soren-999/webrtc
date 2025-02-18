@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "624a3523_0ea03561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-18T19:07:19Z",
+      "side": 1,
+      "message": "Does this make sense?\n\nthe individual test cases are easy but what happens when you have reordering and modification at the same time...\n\nI think the current code is going to catch shuffling before modification. We have a an API answer to shuffling so should measure and restrict first.",
+      "revId": "e8e74d9d6e87f65d2afd3c0b7a63614b763d0f02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2792c2_a3889e90",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-18T19:07:19Z",
+      "side": 1,
+      "message": "need to be added in Chromium enum.",
+      "revId": "e8e74d9d6e87f65d2afd3c0b7a63614b763d0f02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

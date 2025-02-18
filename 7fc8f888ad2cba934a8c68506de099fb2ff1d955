@@ -86,6 +86,24 @@
       "parentUuid": "6c66583c_f7d20544",
       "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ae7839_4f71e771",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-18T19:07:19Z",
+      "side": 1,
+      "message": "2. I think I got this covered now.\n3. yes, now spelled out with tests!\n4. went for a slightly different strategy... for a move shuffling of payload types we should find the original codec later in the list.",
+      "parentUuid": "17b2a530_45eab31e",
+      "revId": "7fc8f888ad2cba934a8c68506de099fb2ff1d955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
