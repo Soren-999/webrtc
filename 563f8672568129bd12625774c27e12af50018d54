@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feee6a51_e9ad067b",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-18T14:21:53Z",
+      "side": 1,
+      "message": "SG",
+      "parentUuid": "814834c7_5f991beb",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "563f8672568129bd12625774c27e12af50018d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b844d4f5_5563fe9b",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This was from https://source.chromium.org/chromium/_/webrtc/src/+/a99a3ae72a3287c27914113e206073c81018ef0e:modules/video_coding/codecs/vp9/svc_config.cc;l\u003d168;drc\u003d7589689774d232e0de6bf2d9eeccde66a8780b9f",
       "parentUuid": "b844d4f5_5563fe9b",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 49
+      },
+      "revId": "563f8672568129bd12625774c27e12af50018d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28617f6_64f7ecef",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-18T14:21:53Z",
+      "side": 1,
+      "message": "Ok, good. Didn\u0027t know about that logic.",
+      "parentUuid": "709cea25_4302a883",
       "range": {
         "startLine": 66,
         "startChar": 42,
