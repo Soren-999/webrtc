@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18007b38_0ff958a9",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-18T13:29:30Z",
+      "side": 1,
+      "message": "Let\u0027s add 1080p for VP8 and AV1 as well?\n\nfor VP8 should be 5000,  https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/video/config/simulcast.cc;l\u003d83\n\nfor AV1 same as for VP9",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "563f8672568129bd12625774c27e12af50018d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b844d4f5_5563fe9b",
+        "filename": "rtc_base/experiments/encoder_info_settings.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-18T13:29:30Z",
+      "side": 1,
+      "message": "3367000? https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/video/config/simulcast.cc;drc\u003db9f1cffef664cf2f991da8adf85b3b74d49199df;l\u003d112",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 49
+      },
+      "revId": "563f8672568129bd12625774c27e12af50018d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
