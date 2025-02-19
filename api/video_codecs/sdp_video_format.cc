@@ -215,7 +215,15 @@ const SdpVideoFormat SdpVideoFormat::H264() {
   // * packetization-mode (which defaults to 0 but 1 is more common)
   // * level-asymmetry-allowed (which defaults to 0 but 1 is more common)
   // * profile-level-id of which there are many.
-  return SdpVideoFormat(cricket::kH264CodecName, {});
+  return SdpVideoFormat(cricket::kH264CodecName, {cricket::});
+}
+
+const SdpVideoFormat SdpVideoFormat::H265Profile1() {
+  // level-id should be reported in practice but not specified here.
+  return SdpVideoFormat(cricket::kH265CodecName,
+                        {{cricket::kH265FmtpProfileId, 1},
+                         {cricket::kH265FmtpTierFlag, 0},
+                         {cricket::kH265FmtpTxMode, "SRST"}});
 }
 
 const SdpVideoFormat SdpVideoFormat::VP9Profile0() {
