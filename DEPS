@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '4b5fcdcc5c6858aa332584d26ee4a5c9599fce6e',
+  'chromium_revision': '1d6de10ca5d0c8cefa28d19451167c578aba83dd',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@b95fa0e8b2f5b131026edbd597aa62660033eec6',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@b82d7b40d125fd0cfd947e7ad8f82e19db65bc67',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@cd6f832f552dad303595160bbd9acda7113135be',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@41653a672af375f846872f267bae203cfa292ef6',
+    'https://chromium.googlesource.com/chromium/src/third_party@a25d97413b8b02d85790164616686b4f2116c217',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -369,7 +369,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/kotlin_stdlib',
-              'version': 'ltYVzou-DQmkHMLi2Gs1K79yYdC9buusKzYrGH45rOMC',
+              'version': 'fADALCszWeqDGeGpNVcsjfUeS43C43RcRR_k_nxovSEC',
           },
       ],
       'condition': 'checkout_android',
@@ -403,7 +403,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    'https://android.googlesource.com/platform/external/perfetto.git@dfcfdc9c283446ef3ad6036398790c842d458bb0',
+    'https://android.googlesource.com/platform/external/perfetto.git@245820b2b912adf17b6a530f0ff5b09abe537bf4',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + '426b2e025aa59c23a1b6e19fbacd6b4a11bfad16',
   'src/third_party/libvpx/source/libvpx':
@@ -462,7 +462,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@c93bccdfe219b05d3b2dc0cf5214c1a900b15a94',
+    'https://chromium.googlesource.com/chromium/src/tools@2f4948fdda77d9b4b8e6b364c75fe5462bf2581b',
 
   'src/third_party/espresso': {
       'packages': [
