@@ -16,6 +16,23 @@
       "message": "we ran into some ... challlenges... so i\u0027d like this to be guarded by \"is BoringSSL\".",
       "revId": "feedb7c497fd80b39e23775221e85d6f4a24f01a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ca2b02_43f67ad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-19T09:48:43Z",
+      "side": 1,
+      "message": "This is a change in behavior when BoringSSL is used (no longer calls SSL_NO_OP_TICKET). Please extend the description to say why it\u0027s a good idea - the referenced bug doesn\u0027t say.",
+      "revId": "feedb7c497fd80b39e23775221e85d6f4a24f01a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
