@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9d2f45_7a34360c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-19T12:32:52Z",
+      "side": 1,
+      "message": "If I understand correctly this may have implications as to whether different AV1 codecs are considered the same PT or different PTs which may have backwards compat implications.\n\nSo I wonder if we need a kill switch and to have integration tests showing both the old and the new behavior regarding PTs and that negotiation still works between a \"new version\" client and an \"old version\" client?\n\nPT assignments are scary!",
+      "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
