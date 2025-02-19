@@ -19,7 +19,7 @@
 { include: ['"json/value.h"', "private", '"rtc_base/strings/json.h"', "public"] },
 
 # LIBSRTP overrides
-{ include: ['"rdbx.h"', "private", '"third_party/libsrtp/include/srtp_priv.h"', "public"] },
+{ include: ['"third_party/libsrtp/include/srtp_priv.h"', "public"] },
 
 # pthread internals
 { include: ['<bits/pthread_types.h>', "private", '<pthread.h>', "public"] },
