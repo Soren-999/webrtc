@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c989fcc_a4ef1fea",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-19T16:45:32Z",
+      "side": 1,
+      "message": "ifdef ENABLE_EXTERNAL_AUTH?",
+      "revId": "3af2249b5cf719be2416dc6aa941acedc2d7a61e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
