@@ -334,6 +334,7 @@ bool SrtpTransport::UnprotectRtcp(rtc::CopyOnWriteBuffer& buffer) {
   }
 }
 
+#if 0
 bool SrtpTransport::GetRtpAuthParams(uint8_t** key,
                                      int* key_len,
                                      int* tag_len) {
@@ -345,6 +346,7 @@ bool SrtpTransport::GetRtpAuthParams(uint8_t** key,
   RTC_CHECK(send_session_);
   return send_session_->GetRtpAuthParams(key, key_len, tag_len);
 }
+#endif
 
 bool SrtpTransport::GetSrtpOverhead(int* srtp_overhead) const {
   if (!IsSrtpActive()) {

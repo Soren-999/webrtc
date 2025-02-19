@@ -91,8 +91,10 @@ class SrtpSession {
                                                               int* out_len);
   bool UnprotectRtcp(rtc::CopyOnWriteBuffer& buffer);
 
+#if 0
   // Helper method to get authentication params.
   bool GetRtpAuthParams(uint8_t** key, int* key_len, int* tag_len);
+#endif
 
   int GetSrtpOverhead() const;
 

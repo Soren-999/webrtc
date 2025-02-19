@@ -453,6 +453,7 @@ bool SrtpSession::UnprotectRtcp(void* p, int in_len, int* out_len) {
   return true;
 }
 
+#if 0
 bool SrtpSession::GetRtpAuthParams(uint8_t** key, int* key_len, int* tag_len) {
   RTC_DCHECK(thread_checker_.IsCurrent());
   RTC_DCHECK(IsExternalAuthActive());
@@ -480,6 +481,7 @@ bool SrtpSession::GetRtpAuthParams(uint8_t** key, int* key_len, int* tag_len) {
   *tag_len = rtp_auth_tag_len_;
   return true;
 }
+#endif
 
 int SrtpSession::GetSrtpOverhead() const {
   return rtp_auth_tag_len_;

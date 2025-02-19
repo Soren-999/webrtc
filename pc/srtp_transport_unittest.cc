@@ -99,6 +99,7 @@ class SrtpTransportTest : public ::testing::Test, public sigslot::has_slots<> {
     }
   }
 
+#if 0
   // With external auth enabled, SRTP doesn't write the auth tag and
   // unprotect would fail. Check accessing the information about the
   // tag instead, similar to what the actual code would do that relies
@@ -126,6 +127,7 @@ class SrtpTransportTest : public ::testing::Test, public sigslot::has_slots<> {
     EXPECT_EQ(160 / 8, key_len);  // Length of SHA-1 is 160 bits.
     EXPECT_EQ(overhead, tag_len);
   }
+#endif
 
   void TestSendRecvRtpPacket(int crypto_suite) {
     size_t rtp_len = sizeof(kPcmuFrame);
@@ -150,26 +152,33 @@ class SrtpTransportTest : public ::testing::Test, public sigslot::has_slots<> {
     // that the packet can be successfully received and decrypted.
     ASSERT_TRUE(srtp_transport1_->SendRtpPacket(&rtp_packet1to2, options,
                                                 cricket::PF_SRTP_BYPASS));
+#if 0
     if (srtp_transport1_->IsExternalAuthActive()) {
       TestRtpAuthParams(srtp_transport1_.get(), crypto_suite);
     } else {
-      ASSERT_TRUE(rtp_sink2_.last_recv_rtp_packet().data());
-      EXPECT_EQ(0, memcmp(rtp_sink2_.last_recv_rtp_packet().data(),
-                          original_rtp_data, rtp_len));
-      // Get the encrypted packet from underneath packet transport and verify
-      // the data is actually encrypted.
-      auto fake_rtp_packet_transport = static_cast<rtc::FakePacketTransport*>(
-          srtp_transport1_->rtp_packet_transport());
-      EXPECT_NE(0, memcmp(fake_rtp_packet_transport->last_sent_packet()->data(),
-                          original_rtp_data, rtp_len));
+#endif
+    ASSERT_TRUE(rtp_sink2_.last_recv_rtp_packet().data());
+    EXPECT_EQ(0, memcmp(rtp_sink2_.last_recv_rtp_packet().data(),
+                        original_rtp_data, rtp_len));
+    // Get the encrypted packet from underneath packet transport and verify
+    // the data is actually encrypted.
+    auto fake_rtp_packet_transport = static_cast<rtc::FakePacketTransport*>(
+        srtp_transport1_->rtp_packet_transport());
+    EXPECT_NE(0, memcmp(fake_rtp_packet_transport->last_sent_packet()->data(),
+                        original_rtp_data, rtp_len));
+#if 0
     }
+#endif
 
     // Do the same thing in the opposite direction;
     ASSERT_TRUE(srtp_transport2_->SendRtpPacket(&rtp_packet2to1, options,
                                                 cricket::PF_SRTP_BYPASS));
+#if 0
     if (srtp_transport2_->IsExternalAuthActive()) {
       TestRtpAuthParams(srtp_transport2_.get(), crypto_suite);
-    } else {
+    } else
+#endif
+    {
       ASSERT_TRUE(rtp_sink1_.last_recv_rtp_packet().data());
       EXPECT_EQ(0, memcmp(rtp_sink1_.last_recv_rtp_packet().data(),
                           original_rtp_data, rtp_len));
@@ -179,7 +188,6 @@ class SrtpTransportTest : public ::testing::Test, public sigslot::has_slots<> {
                           original_rtp_data, rtp_len));
     }
   }
-
   void TestSendRecvRtcpPacket(int crypto_suite) {
     size_t rtcp_len = sizeof(::kRtcpReport);
     size_t packet_size = rtcp_len + 4 + rtc::rtcp_auth_tag_len(crypto_suite);
