@@ -16,6 +16,24 @@
       "message": "Dead code should die.",
       "revId": "b83dda0e401a30039ec9f1ebe067ba745ca1deac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522f3a19_513feeed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-02-19T19:38:30Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "c3552999_11519840",
+      "revId": "b83dda0e401a30039ec9f1ebe067ba745ca1deac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
