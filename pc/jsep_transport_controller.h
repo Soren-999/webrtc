@@ -121,7 +121,6 @@ class JsepTransportController : public PayloadTypeSuggester,
     PeerConnectionInterface::RtcpMuxPolicy rtcp_mux_policy =
         PeerConnectionInterface::kRtcpMuxPolicyRequire;
     bool disable_encryption = false;
-    bool enable_external_auth = false;
     // Used to inject the ICE/DTLS transports created externally.
     IceTransportFactory* ice_transport_factory = nullptr;
     cricket::DtlsTransportFactory* dtls_transport_factory = nullptr;

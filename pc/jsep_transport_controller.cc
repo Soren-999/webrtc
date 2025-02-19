@@ -592,9 +592,6 @@ std::unique_ptr<SrtpTransport> JsepTransportController::CreateSdesTransport(
   if (rtcp_dtls_transport) {
     srtp_transport->SetRtcpPacketTransport(rtcp_dtls_transport);
   }
-  if (config_.enable_external_auth) {
-    srtp_transport->EnableExternalAuth();
-  }
   return srtp_transport;
 }
 
@@ -606,9 +603,6 @@ JsepTransportController::CreateDtlsSrtpTransport(
   RTC_DCHECK_RUN_ON(network_thread_);
   auto dtls_srtp_transport = std::make_unique<DtlsSrtpTransport>(
       rtcp_dtls_transport == nullptr, env_.field_trials());
-  if (config_.enable_external_auth) {
-    dtls_srtp_transport->EnableExternalAuth();
-  }
 
   dtls_srtp_transport->SetDtlsTransports(rtp_dtls_transport,
                                          rtcp_dtls_transport);
@@ -1101,20 +1095,11 @@ JsepTransportController::MergeEncryptedHeaderExtensionIdsForBundles(
 
 int JsepTransportController::GetRtpAbsSendTimeHeaderExtensionId(
     const cricket::ContentInfo& content_info) {
-  if (!config_.enable_external_auth) {
-    return -1;
-  }
-
-  const cricket::MediaContentDescription* content_desc =
-      content_info.media_description();
-
-  const RtpExtension* send_time_extension =
-      RtpExtension::FindHeaderExtensionByUri(
-          content_desc->rtp_header_extensions(), RtpExtension::kAbsSendTimeUri,
-          config_.crypto_options.srtp.enable_encrypted_rtp_header_extensions
-              ? RtpExtension::kPreferEncryptedExtension
-              : RtpExtension::kDiscardEncryptedExtension);
-  return send_time_extension ? send_time_extension->id : -1;
+  // TODO: Delete
+  // if (!config_.enable_external_auth) {
+  //   return -1;
+  // }
+  return -1;
 }
 
 const cricket::JsepTransport* JsepTransportController::GetJsepTransportForMid(
