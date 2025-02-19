@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21857cac_635bd776",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-02-19T14:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "970a0f12_94113b51",
+      "revId": "dcd37be376a00150568b270410e67f3def97e2e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4e824f6_b74e56d1",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-19T14:02:22Z",
       "side": 1,
       "message": "Let\u0027s make this SdpVideoFormat::H265Profile1() and specify kH265FmtpProfileId as \"1\" which is a common profile (supported by both my macOS and my Win laptop). There are other profiles too but I suspect this is the most common one (my Win laptop can *receive* profile-id\u003d2 but not send it, interestingly enough).\n\nLet\u0027s also do tier-flag\u003d0;tx-mode\u003dSRST, this probably doesn\u0027t matter for testing purposes but seems sensible to default to what I see on my devices. The other constants that I see here[1] are not specified on my machiens so let\u0027s not specify them here either.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/media/base/media_constants.cc;l\u003d118;drc\u003da65c453f9e43a37ed56b20f335ca8b5f87fe5c33",
+      "revId": "dcd37be376a00150568b270410e67f3def97e2e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f37f78e_800154c7",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-02-19T14:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e824f6_b74e56d1",
       "revId": "dcd37be376a00150568b270410e67f3def97e2e9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
