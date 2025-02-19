@@ -218,6 +218,14 @@ const SdpVideoFormat SdpVideoFormat::H264() {
   return SdpVideoFormat(cricket::kH264CodecName, {});
 }
 
+const SdpVideoFormat SdpVideoFormat::H265Profile1() {
+  // level-id should be reported in practice but not specified here.
+  return SdpVideoFormat(cricket::kH265CodecName,
+                        {{cricket::kH265FmtpProfileId, "1"},
+                         {cricket::kH265FmtpTierFlag, "0"},
+                         {cricket::kH265FmtpTxMode, "SRST"}});
+}
+
 const SdpVideoFormat SdpVideoFormat::VP9Profile0() {
   return SdpVideoFormat(
       cricket::kVp9CodecName,
