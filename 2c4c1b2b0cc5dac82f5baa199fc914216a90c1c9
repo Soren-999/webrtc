@@ -22,6 +22,30 @@
       },
       "revId": "2c4c1b2b0cc5dac82f5baa199fc914216a90c1c9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8310ea_9bcf82ba",
+        "filename": "modules/desktop_capture/win/dxgi_output_duplicator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-02-19T10:12:39Z",
+      "side": 1,
+      "message": "I tried adding logging and this is not triggered when you change scale from the settings but it is if you change resolution from the settings. I guess that is because the reason behind reinitializing the DxgiOutputDuplicators is that the frame size might change if the resolution changes but that should not change if the scale changes.",
+      "parentUuid": "82b429bd_4528d072",
+      "range": {
+        "startLine": 422,
+        "startChar": 42,
+        "endLine": 422,
+        "endChar": 64
+      },
+      "revId": "2c4c1b2b0cc5dac82f5baa199fc914216a90c1c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
