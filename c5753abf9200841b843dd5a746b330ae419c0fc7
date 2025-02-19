@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ef1599_1c1e749e",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-19T14:31:20Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need to be with citation marks (`\"1\"` and `\"0\"`) since this is a string map?",
+      "revId": "c5753abf9200841b843dd5a746b330ae419c0fc7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
