@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e402758_54eb721e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-19T19:24:34Z",
+      "side": 1,
+      "message": "I see that this is not used anywhere, and is untested. Will it be used in a later CL, or is it provided as a convenience for downstream users?\n\nI see that you\u0027ve chosen to represent the default values for the parameters explicitly. Is that a reasonable strategy, or should we just omit them and let other code fill in the defaults when needed?",
+      "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0984bb3c_e0ba0b98",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-19T19:24:34Z",
+      "side": 1,
+      "message": "RFC 7798 section 7.2 says that \"When profile-id is not present, a value of 1 (i.e.,\nthe Main profile) MUST be inferred\". Is it better to leave it off?",
+      "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f35a185_e710747f",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-19T19:24:34Z",
+      "side": 1,
+      "message": "Same source: \"If no tier-flag is present, a value of 0 MUST be inferred\"",
+      "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7bff31_0331ad0d",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-19T19:24:34Z",
+      "side": 1,
+      "message": "Section 7.1: \"When not present, the value of tx-mode is inferred to be equal\n         to \"SRST\".\"",
+      "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
