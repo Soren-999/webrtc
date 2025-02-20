@@ -33,6 +33,92 @@
       "message": "Appreciate a look at these changes.",
       "revId": "c008435d9e0bfe000b87dcb6a26358d112a0e809",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b31310_515ddc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-02-20T11:40:48Z",
+      "side": 1,
+      "message": "Nice. I have one nit. But, I also think you need to reconsider one of the unit tests.",
+      "revId": "c008435d9e0bfe000b87dcb6a26358d112a0e809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df402be5_4c5a522e",
+        "filename": "docs/faq.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-02-20T11:40:48Z",
+      "side": 1,
+      "message": "```suggestion\nThe currently supported voice codecs are G.711, G.722, and Opus, while VP8\n```",
+      "range": {
+        "startLine": 167,
+        "startChar": 48,
+        "endLine": 167,
+        "endChar": 68
+      },
+      "revId": "c008435d9e0bfe000b87dcb6a26358d112a0e809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd556880_a6c65df0",
+        "filename": "modules/audio_coding/neteq/red_payload_splitter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-02-20T11:40:48Z",
+      "side": 1,
+      "message": "There is no longer a payload type 3, so this for loop should stop at 2, right?\n\nBut see my comment below.",
+      "range": {
+        "startLine": 289,
+        "startChar": 27,
+        "endLine": 289,
+        "endChar": 28
+      },
+      "revId": "c008435d9e0bfe000b87dcb6a26358d112a0e809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3108c3_5b322224",
+        "filename": "modules/audio_coding/neteq/red_payload_splitter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-02-20T11:40:48Z",
+      "side": 1,
+      "message": "The value of this test is questionable now. It looks like the purpose of the test was to verify that the iLBC packet got dropped, it will now do essentially nothing. Maybe change the test to have the fourth codec (PT\u003d3) be PCM-A or PCM16? For the purposes of the test, I think you want to find another NB (8 ksps) codec.",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 77
+      },
+      "revId": "c008435d9e0bfe000b87dcb6a26358d112a0e809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
