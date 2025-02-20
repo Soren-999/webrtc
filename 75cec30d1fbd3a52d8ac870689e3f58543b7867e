@@ -33,6 +33,24 @@
       "message": "Danil, maybe you can find and slay the internal dragon if there is one ;-)",
       "revId": "75cec30d1fbd3a52d8ac870689e3f58543b7867e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce3ce41_f1e1ff74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-20T08:42:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e65aaaf1_3f671fa4",
+      "revId": "75cec30d1fbd3a52d8ac870689e3f58543b7867e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
