@@ -88,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d73662_b1156b7e",
+        "filename": "audio/audio_state_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-20T14:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98f0f22_8c8d5dea",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22327ad5_f1062aae",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "But \"to only call... if .... which makes\" is not possible to parse as English, so obviously something else is wrong!",
       "parentUuid": "0106b0bc_1c6b20d9",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1d62ce_6354519b",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-20T14:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf5c108_c98dc644",
       "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
