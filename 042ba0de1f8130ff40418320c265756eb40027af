@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d2e44d_15e700fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-20T13:11:11Z",
+      "side": 1,
+      "message": "I don\u0027t really like #ifdef in the include list (it breaks the way git cl format sorts dependencies), but if you have to, you have to :-(",
+      "revId": "042ba0de1f8130ff40418320c265756eb40027af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
