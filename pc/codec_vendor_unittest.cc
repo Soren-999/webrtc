@@ -35,7 +35,7 @@ Codec CreateRedAudioCodec(absl::string_view encoding_id) {
 
 const Codec kAudioCodecs1[] = {CreateAudioCodec(111, "opus", 48000, 2),
                                CreateRedAudioCodec("111"),
-                               CreateAudioCodec(102, "iLBC", 8000, 1),
+                               CreateAudioCodec(102, "G722", 16000, 1),
                                CreateAudioCodec(0, "PCMU", 8000, 1),
                                CreateAudioCodec(8, "PCMA", 8000, 1),
                                CreateAudioCodec(107, "CN", 48000, 1)};
@@ -43,11 +43,11 @@ const Codec kAudioCodecs1[] = {CreateAudioCodec(111, "opus", 48000, 2),
 const Codec kAudioCodecs2[] = {
     CreateAudioCodec(126, "foo", 16000, 1),
     CreateAudioCodec(0, "PCMU", 8000, 1),
-    CreateAudioCodec(127, "iLBC", 8000, 1),
+    CreateAudioCodec(127, "G722", 16000, 1),
 };
 
 const Codec kAudioCodecsAnswer[] = {
-    CreateAudioCodec(102, "iLBC", 8000, 1),
+    CreateAudioCodec(102, "G722", 16000, 1),
     CreateAudioCodec(0, "PCMU", 8000, 1),
 };
 
@@ -64,17 +64,17 @@ TEST(CodecVendorTest, TestSetAudioCodecs) {
   const std::vector<Codec> sendrecv_codecs = MAKE_VECTOR(kAudioCodecsAnswer);
   const std::vector<Codec> no_codecs;
 
-  RTC_CHECK_EQ(send_codecs[2].name, "iLBC")
+  RTC_CHECK_EQ(send_codecs[2].name, "G722")
       << "Please don't change shared test data!";
-  RTC_CHECK_EQ(recv_codecs[2].name, "iLBC")
+  RTC_CHECK_EQ(recv_codecs[2].name, "G722")
       << "Please don't change shared test data!";
   // Alter iLBC send codec to have zero channels, to test that that is handled
   // properly.
   send_codecs[2].channels = 0;
 
-  // Alter iLBC receive codec to be lowercase, to test that case conversions
+  // Alter PCMU receive codec to be lowercase, to test that case conversions
   // are handled properly.
-  recv_codecs[2].name = "ilbc";
+  recv_codecs[1].name = "pcmu";
 
   // Test proper merge
   codec_vendor.set_audio_codecs(send_codecs, recv_codecs);
