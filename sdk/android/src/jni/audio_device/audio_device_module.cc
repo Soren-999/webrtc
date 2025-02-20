@@ -298,8 +298,11 @@ class AndroidAudioDeviceModule : public AudioDeviceModule {
     RTC_DLOG(LS_INFO) << __FUNCTION__;
     if (!initialized_)
       return -1;
-    if (!Recording())
-      return 0;
+    if (!always_call_audio_input_stop_recording_) {
+      if (!Recording()) {
+        return 0;
+      }
+    }
     audio_device_buffer_->StopRecording();
     int32_t result = input_->StopRecording();
     RTC_DLOG(LS_INFO) << "output: " << result;
@@ -588,6 +591,10 @@ class AndroidAudioDeviceModule : public AudioDeviceModule {
     return 0;
   }
 
+  void set_always_call_audio_input_stop_recording(bool value) {
+    always_call_audio_input_stop_recording_ = value;
+  }
+
  private:
   SequenceChecker thread_checker_;
 
@@ -601,6 +608,11 @@ class AndroidAudioDeviceModule : public AudioDeviceModule {
   std::unique_ptr<AudioDeviceBuffer> audio_device_buffer_;
 
   bool initialized_;
+  // Default behaviour is to only call AudioInput->StopRecording() if
+  // AudioInput->Recording() which makes it impossble to "undo" InitRecording()
+  // w/o StartRecording(). Using this bool, AudioInput->StopRecording() will
+  // always be called.
+  bool always_call_audio_input_stop_recording_ = false;
 };
 
 }  // namespace
@@ -660,6 +672,21 @@ rtc::scoped_refptr<AudioDeviceModule> CreateAudioDeviceModuleFromInputAndOutput(
   return rtc::make_ref_counted<AndroidAudioDeviceModule>(
       audio_layer, is_stereo_playout_supported, is_stereo_record_supported,
       playout_delay_ms, std::move(audio_input), std::move(audio_output));
+}
+
+rtc::scoped_refptr<AudioDeviceModule>
+CreateAudioDeviceModuleFromInputAndOutputAndExtraConfig(
+    AndroidAudioDeviceModuleConfig config,
+    std::unique_ptr<AudioInput> audio_input,
+    std::unique_ptr<AudioOutput> audio_output) {
+  RTC_DLOG(LS_INFO) << __FUNCTION__;
+  auto val = rtc::make_ref_counted<AndroidAudioDeviceModule>(
+      config.audio_layer, config.is_stereo_playout_supported,
+      config.is_stereo_record_supported, config.playout_delay_ms,
+      std::move(audio_input), std::move(audio_output));
+  val->set_always_call_audio_input_stop_recording(
+      config.always_call_audio_input_stop_recording);
+  return val;
 }
 
 }  // namespace jni

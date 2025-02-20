@@ -103,6 +103,25 @@ rtc::scoped_refptr<AudioDeviceModule> CreateAudioDeviceModuleFromInputAndOutput(
     std::unique_ptr<AudioInput> audio_input,
     std::unique_ptr<AudioOutput> audio_output);
 
+struct AndroidAudioDeviceModuleConfig {
+  AudioDeviceModule::AudioLayer audio_layer;
+  bool is_stereo_playout_supported;
+  bool is_stereo_record_supported;
+  uint16_t playout_delay_ms;
+
+  // Default behaviour is to only call AudioInput->StopRecording() if
+  // AudioInput->Recording() == TRUE.
+  // This makes it impossble to "undo" InitRecording() // w/o StartRecording().
+  // Using this bool, AudioInput->StopRecording() will always be called.
+  bool always_call_audio_input_stop_recording = true;
+};
+
+rtc::scoped_refptr<AudioDeviceModule>
+CreateAudioDeviceModuleFromInputAndOutputAndExtraConfig(
+    AndroidAudioDeviceModuleConfig config,
+    std::unique_ptr<AudioInput> audio_input,
+    std::unique_ptr<AudioOutput> audio_output);
+
 }  // namespace jni
 
 }  // namespace webrtc
