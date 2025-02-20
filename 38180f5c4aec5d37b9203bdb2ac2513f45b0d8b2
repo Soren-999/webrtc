@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73f929b_19055025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-20T14:32:21Z",
+      "side": 1,
+      "message": "Some suggestions.",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f80ef6_f916b434",
+        "filename": "audio/audio_state_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-20T14:32:21Z",
+      "side": 1,
+      "message": "Do you need to use ::testing::InSequence here? I think gmock\u0027s default is that calls can occur in any order.",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22327ad5_f1062aae",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-20T14:32:21Z",
+      "side": 1,
+      "message": "Under what conditions do we need to prevent StopRecording() from being called?\nIf there are none, I would suggest just changing to the new behavior - no flag.",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce903c42_b6fe0803",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-20T14:32:21Z",
+      "side": 1,
+      "message": "```suggestion\n  // AudioInput-\u003eRecording() is called, which makes it impossble to \"undo\" InitRecording()\n```",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754f9f3e_47261e29",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-20T14:32:21Z",
+      "side": 1,
+      "message": "This is a butt-ugly format (a thousand args). Can you move at least the 3 first arguments into AndroidAudioDeviceModuleConfig and have a cleaner call?",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
