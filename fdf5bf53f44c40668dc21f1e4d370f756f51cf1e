@@ -16,6 +16,24 @@
       "message": "If I understand correctly this may have implications as to whether different AV1 codecs are considered the same PT or different PTs which may have backwards compat implications.\n\nSo I wonder if we need a kill switch and to have integration tests showing both the old and the new behavior regarding PTs and that negotiation still works between a \"new version\" client and an \"old version\" client?\n\nPT assignments are scary!",
       "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d705691_f0f74cae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-20T13:01:39Z",
+      "side": 1,
+      "message": "this has implications on matching. There is a backward compat problem here because we have two offers (with different profiles) that we generate right now (with recvonly) two PTs for the same level-idx, tier but profiles 0 and 1 respectively.\n\nNo change in behavior WRT for now.",
+      "parentUuid": "bc9d2f45_7a34360c",
+      "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
