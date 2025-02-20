@@ -283,10 +283,6 @@ TEST(RedPayloadSplitter, TwoPacketsThreePayloads) {
 // 0 = CNGnb
 // 1 = PCMu
 // 2 = DTMF (AVT)
-// 3 = iLBC
-// We expect the method CheckRedPayloads to discard the iLBC packet, since it
-// is a non-CNG, non-DTMF payload of another type than the first speech payload
-// found in the list (which is PCMu).
 TEST(RedPayloadSplitter, CheckRedPayloads) {
   const Environment env = CreateEnvironment();
   PacketList packet_list;
@@ -304,7 +300,6 @@ TEST(RedPayloadSplitter, CheckRedPayloads) {
   decoder_database.RegisterPayload(1, SdpAudioFormat("pcmu", 8000, 1));
   decoder_database.RegisterPayload(2,
                                    SdpAudioFormat("telephone-event", 8000, 1));
-  decoder_database.RegisterPayload(3, SdpAudioFormat("ilbc", 8000, 1));
 
   RedPayloadSplitter splitter;
   splitter.CheckRedPayloads(&packet_list, decoder_database);
