@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33f311c_2d2ef0f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-20T12:56:21Z",
+      "side": 1,
+      "message": "This is the most data-driven test I\u0027ve suggested, but it should definitely capture anything that changes our codec and PT assignment.\nI\u0027ve tried to make the error messages produce code that can be pasted back into the test.\nWDYT?",
+      "revId": "9ef80b45ace8562c1bdd962aade5ba879421f378",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
