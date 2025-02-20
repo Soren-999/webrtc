@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f10d62a_5215b567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-20T14:40:39Z",
+      "side": 1,
+      "message": "thanks and PTAL",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f80ef6_f916b434",
@@ -35,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f8844d_00b47cf9",
+        "filename": "audio/audio_state_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-20T14:40:39Z",
+      "side": 1,
+      "message": "do you insist ?\nthe testcase fails w/o the patch and works afterwards...",
+      "parentUuid": "61f80ef6_f916b434",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22327ad5_f1062aae",
@@ -48,6 +83,24 @@
       "writtenOn": "2025-02-20T14:32:21Z",
       "side": 1,
       "message": "Under what conditions do we need to prevent StopRecording() from being called?\nIf there are none, I would suggest just changing to the new behavior - no flag.",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054175b9_63ba23c7",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-20T14:40:39Z",
+      "side": 1,
+      "message": "there are 10 implementations inside of google,\nthere are unknown number of implementations in the world.\nI don\u0027t date modifying default behaviour...\n(even if I think the previous is a disaster).",
+      "parentUuid": "22327ad5_f1062aae",
       "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -71,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0106b0bc_1c6b20d9",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-20T14:40:39Z",
+      "side": 1,
+      "message": "the suggestion is not correct!",
+      "parentUuid": "ce903c42_b6fe0803",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "754f9f3e_47261e29",
         "filename": "sdk/android/src/jni/audio_device/audio_device_module.h",
         "patchSetId": 1
@@ -82,6 +153,24 @@
       "writtenOn": "2025-02-20T14:32:21Z",
       "side": 1,
       "message": "This is a butt-ugly format (a thousand args). Can you move at least the 3 first arguments into AndroidAudioDeviceModuleConfig and have a cleaner call?",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e9f3c9_c7e9b3eb",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-20T14:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754f9f3e_47261e29",
       "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
