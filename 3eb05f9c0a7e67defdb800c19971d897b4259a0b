@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf4a949_f9bd7a4a",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-02-20T15:36:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b89d6690_f0213e29",
+      "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f35a185_e710747f",
@@ -70,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7858cee8_2ebac707",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-02-20T15:36:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f35a185_e710747f",
+      "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f7bff31_0331ad0d",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-02-19T19:24:34Z",
       "side": 1,
       "message": "Section 7.1: \"When not present, the value of tx-mode is inferred to be equal\n         to \"SRST\".\"",
+      "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1403fcfb_da4dccb4",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-02-20T15:36:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f7bff31_0331ad0d",
       "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
