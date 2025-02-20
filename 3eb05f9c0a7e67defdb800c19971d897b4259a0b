@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b89d6690_f0213e29",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-20T08:44:35Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong preference, it sounds like we could just leave it empty and all of these should be inferred, but I kind of like them being set because in practise this is what we expose in getCapabilities() and SDP",
+      "parentUuid": "0984bb3c_e0ba0b98",
+      "revId": "3eb05f9c0a7e67defdb800c19971d897b4259a0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f35a185_e710747f",
         "filename": "api/video_codecs/sdp_video_format.cc",
         "patchSetId": 5
