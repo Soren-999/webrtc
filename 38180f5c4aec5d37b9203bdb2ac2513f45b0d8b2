@@ -195,6 +195,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b07fdf3_4760ad4d",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-20T19:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccc2502a_b4a73f09",
+      "revId": "38180f5c4aec5d37b9203bdb2ac2513f45b0d8b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce903c42_b6fe0803",
