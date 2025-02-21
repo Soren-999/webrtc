@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d92900_9eb4bc0e",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-02-21T19:08:05Z",
+      "side": 1,
+      "message": "Yes, I think send_codec_ should be removed in the future.",
+      "parentUuid": "620d3682_dd08cf14",
+      "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1469aa10_8242a84d",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-02-21T12:39:09Z",
       "side": 1,
       "message": "There\u0027s a `MemorySanitizer: use-of-uninitialized-uninitialized-value` here according to linux_msan bot.\n\nCould it be that this callback gets invoked after `next_format` has one out of scope? Wondering if it would help to `caller()-\u003epc()-\u003eclose()` before this TEST_P function goes out of scope",
+      "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bba922_22eaa910",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-02-21T19:08:05Z",
+      "side": 1,
+      "message": "Added `sender-\u003eSetEncoderSelector(nullptr)` and `caller()-\u003epc()-\u003eClose()`.\nHowever, since the issue did not occur in my environment even with `is_msan\u003dtrue`, I\u0027m not sure if this will work correctly.",
+      "parentUuid": "1469aa10_8242a84d",
       "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
