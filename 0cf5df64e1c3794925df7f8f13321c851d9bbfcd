@@ -18,6 +18,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a50f7d8_0f2c4489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-21T10:42:03Z",
+      "side": 1,
+      "message": "Thanks! Now just to defeat cpplint and submit....",
+      "revId": "0cf5df64e1c3794925df7f8f13321c851d9bbfcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340a027c_74d0b1c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-21T10:42:03Z",
+      "side": 1,
+      "message": "Me too :-) I thought about having the outputs be type literals rather than strings, but found that I\u0027d have to make separate \"to string\" functions for that to work with the copy/paste requirement.",
+      "parentUuid": "a1082e25_99a68729",
+      "revId": "0cf5df64e1c3794925df7f8f13321c851d9bbfcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72e6b317_03c909c0",
@@ -35,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc8b1da7_e4ea98d4",
+        "filename": "pc/peer_connection_stability_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-21T10:42:03Z",
+      "side": 1,
+      "message": "Good point. I renamed the type to ResultingCodecList and the function to DumpAsResultingCodecList, with a comment explaining the use of copy/paste into source code.",
+      "parentUuid": "72e6b317_03c909c0",
+      "revId": "0cf5df64e1c3794925df7f8f13321c851d9bbfcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74a7c280_daa8a74e",
@@ -48,6 +101,24 @@
       "writtenOn": "2025-02-21T10:07:05Z",
       "side": 1,
       "message": "And a comment here about kChangeThis? IIUC when you update the test result you would manually change this when you copy-paste it into this .cc file? (At first I thought it would be string-replaced somewhere else but that wasn\u0027t the case)",
+      "revId": "0cf5df64e1c3794925df7f8f13321c851d9bbfcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed3a5c4_95e22830",
+        "filename": "pc/peer_connection_stability_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-21T10:42:03Z",
+      "side": 1,
+      "message": "Added a TODO to use a stringifier - \"next CL\".",
+      "parentUuid": "74a7c280_daa8a74e",
       "revId": "0cf5df64e1c3794925df7f8f13321c851d9bbfcd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
