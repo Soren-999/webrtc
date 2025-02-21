@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1082e25_99a68729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-21T10:07:05Z",
+      "side": 1,
+      "message": "I typically prefer more types and less strings, but for this test I can see the appeal that you just want to copy-paste from the terminal without need to reformat, so why not. LGTM % nit comment!",
+      "revId": "0cf5df64e1c3794925df7f8f13321c851d9bbfcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e6b317_03c909c0",
+        "filename": "pc/peer_connection_stability_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-21T10:07:05Z",
+      "side": 1,
+      "message": "It\u0027s not really clear what the vector of strings arguments are until you see how this method is used later, can you either add a comment or rename the variable names e.g. `caller_local_codec_list`",
+      "revId": "0cf5df64e1c3794925df7f8f13321c851d9bbfcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a7c280_daa8a74e",
+        "filename": "pc/peer_connection_stability_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-21T10:07:05Z",
+      "side": 1,
+      "message": "And a comment here about kChangeThis? IIUC when you update the test result you would manually change this when you copy-paste it into this .cc file? (At first I thought it would be string-replaced somewhere else but that wasn\u0027t the case)",
+      "revId": "0cf5df64e1c3794925df7f8f13321c851d9bbfcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
