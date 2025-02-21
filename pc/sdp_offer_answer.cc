@@ -814,7 +814,7 @@ cricket::MediaDescriptionOptions GetMediaDescriptionOptionsForTransceiver(
       auto send_codecs = transceiver->sender_internal()->GetSendCodecs();
       for (const cricket::Codec& codec : send_codecs) {
         if (codec.MatchesRtpCodec(*encoding.codec)) {
-          send_rid.payload_types.push_back(codec.id);
+          send_rid.codecs.push_back(codec);
           break;
         }
       }

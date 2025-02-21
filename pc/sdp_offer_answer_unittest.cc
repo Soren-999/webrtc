@@ -655,8 +655,7 @@ TEST_F(SdpOfferAnswerTest, SimulcastAnswerWithNoRidsIsRejected) {
   EXPECT_TRUE(pc->SetRemoteDescription(std::move(rejected_answer)));
 }
 
-// TODO: bugs.webrtc.org/362277533 - reenable before launch.
-TEST_F(SdpOfferAnswerTest, DISABLED_SimulcastOfferWithMixedCodec) {
+TEST_F(SdpOfferAnswerTest, SimulcastOfferWithMixedCodec) {
   auto pc = CreatePeerConnection(
       FieldTrials::CreateNoGlobal("WebRTC-MixedCodecSimulcast/Enabled/"));
 

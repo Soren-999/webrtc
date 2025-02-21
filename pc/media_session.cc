@@ -470,6 +470,26 @@ webrtc::RTCError AssignCodecIdsAndLinkRed(
   return webrtc::RTCError::OK();
 }
 
+// Should this return webrtc::RTCError?
+void ModifyRidDescriptionsFromCodecsToPayloadTypes(
+    const std::vector<Codec>& codecs_to_include,
+    MediaDescriptionOptions& media_description_options) {
+  for (auto& sender_options : media_description_options.sender_options) {
+    for (auto& rid : sender_options.rids) {
+      for (const auto& codec : rid.codecs) {
+        for (const auto& included_codec : codecs_to_include) {
+          if (!included_codec.MatchesRtpCodec(codec.ToCodecParameters())) {
+            continue;
+          }
+          rid.payload_types.push_back(included_codec.id);
+          break;
+        }
+      }
+      rid.codecs.clear();
+    }
+  }
+}
+
 // Adds all extensions from `reference_extensions` to `offered_extensions` that
 // don't already exist in `offered_extensions` and ensures the IDs don't
 // collide. If an extension is added, it's also added to
@@ -1260,6 +1280,9 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForOffer(
   }
   AssignCodecIdsAndLinkRed(pt_suggester_, media_description_options.mid,
                            codecs_to_include);
+  ModifyRidDescriptionsFromCodecsToPayloadTypes(
+      codecs_to_include,
+      const_cast<MediaDescriptionOptions&>(media_description_options));
   std::unique_ptr<MediaContentDescription> content_description;
   if (media_description_options.type == MEDIA_TYPE_AUDIO) {
     content_description = std::make_unique<AudioContentDescription>();
@@ -1450,6 +1473,9 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForAnswer(
   }
   AssignCodecIdsAndLinkRed(pt_suggester_, media_description_options.mid,
                            codecs_to_include);
+  ModifyRidDescriptionsFromCodecsToPayloadTypes(
+      codecs_to_include,
+      const_cast<MediaDescriptionOptions&>(media_description_options));
   // RFC 8888 support. Only answer with "ack ccfb" if offer has it and
   // experiment is enabled.
   if (offer_content_description->rtcp_fb_ack_ccfb()) {

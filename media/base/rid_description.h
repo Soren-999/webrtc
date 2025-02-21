@@ -15,6 +15,8 @@
 #include <string>
 #include <vector>
 
+#include "media/base/codec.h"
+
 namespace cricket {
 
 enum class RidDirection { kSend, kReceive };
@@ -76,6 +78,10 @@ struct RidDescription final {
   // The list of codec payload types for this stream.
   // It should be a subset of the payloads supported for the media section.
   std::vector<int> payload_types;
+  // Set by GetMediaDescriptionOptionsForTransceiver() when the codec is known
+  // but the codec has not been assigned a payload type yet. In a later step,
+  // `codecs` is converted into `payload_types`.
+  std::vector<Codec> codecs;
 
   // Contains key-value pairs for restrictions.
   // The keys are not validated against a known set.
