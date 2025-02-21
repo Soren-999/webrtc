@@ -22,6 +22,23 @@
       },
       "revId": "ab80f2ac458d1a958a36860ef42ba4fd08f9049f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1979900_72d9cb37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-21T15:21:44Z",
+      "side": 1,
+      "message": "lgtm. what could possibly go wrong? :p",
+      "revId": "ab80f2ac458d1a958a36860ef42ba4fd08f9049f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
