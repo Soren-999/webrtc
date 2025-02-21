@@ -16,6 +16,40 @@
       "message": "done, PTAL",
       "revId": "83966cd1f7ca306ffe3489bb1da50b2846eee8ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf400b1d_f0331f41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-21T07:45:41Z",
+      "side": 1,
+      "message": "Go for it!",
+      "revId": "83966cd1f7ca306ffe3489bb1da50b2846eee8ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fce0633_a7724eb6",
+        "filename": "audio/audio_state.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-21T07:45:41Z",
+      "side": 1,
+      "message": "I assume from this code that calling InitRecording() twice is harmless\n(otherwise SetRecording(true); SetRecording(false); SetRecording(true) would be harmful).",
+      "revId": "83966cd1f7ca306ffe3489bb1da50b2846eee8ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
