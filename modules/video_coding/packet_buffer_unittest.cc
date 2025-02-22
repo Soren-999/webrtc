@@ -859,6 +859,86 @@ TEST_F(PacketBufferH264FrameGap, DoesntCrashWhenTryToClearBefore1stPacket) {
   InsertH264(32896, kKeyFrame, kFirst, kLast, 123, 0, 0, false);
 }
 
+TEST_F(PacketBufferH264FrameGap, SpsPpsIdrIsKeyframeFrameMissing) {
+  InsertH264(0, kDeltaFrame, kFirst, kNotLast, 1001);
+  InsertH264(1, kDeltaFrame, kNotFirst, kLast, 1001);
+
+  auto packet = std::make_unique<PacketBuffer::Packet>();
+  packet->video_header.codec = kVideoCodecH264;
+  packet->sequence_number = 3;
+  packet->timestamp = 1002;
+  auto& h264_header =
+      packet->video_header.video_type_header.emplace<RTPVideoHeaderH264>();
+  h264_header.nalus = {{H264::NaluType::kSei}};
+  packet->video_header.is_first_packet_in_frame = true;
+  packet->video_header.is_last_packet_in_frame = false;
+  IgnoreResult(packet_buffer_.InsertPacket(std::move(packet)));
+
+  auto second_packet = std::make_unique<PacketBuffer::Packet>();
+  second_packet->video_header.codec = kVideoCodecH264;
+  second_packet->sequence_number = 4;
+  second_packet->timestamp = 1002;
+  auto& second_h264_header = second_packet->video_header.video_type_header
+                                 .emplace<RTPVideoHeaderH264>();
+  second_h264_header.nalus = {{H264::NaluType::kIdr}};
+  second_packet->video_header.is_first_packet_in_frame = false;
+  second_packet->video_header.is_last_packet_in_frame = true;
+  EXPECT_THAT(packet_buffer_.InsertPacket(std::move(second_packet)).packets,
+              SizeIs(0));
+
+  auto lost_packet = std::make_unique<PacketBuffer::Packet>();
+  lost_packet->video_header.codec = kVideoCodecH264;
+  lost_packet->sequence_number = 2;
+  lost_packet->timestamp = 1002;
+
+  auto& lost_h264_header =
+      lost_packet->video_header.video_type_header.emplace<RTPVideoHeaderH264>();
+  lost_h264_header.nalus = {{H264::NaluType::kSps}, {H264::NaluType::kPps}};
+  lost_packet->video_header.is_first_packet_in_frame = true;
+  EXPECT_THAT(packet_buffer_.InsertPacket(std::move(lost_packet)).packets,
+              SizeIs(3));
+}
+
+TEST_F(PacketBufferH264FrameGap, SpsPpsIdrIsKeyframeFrameMissingWrap) {
+  InsertH264(65533, kDeltaFrame, kFirst, kNotLast, 1001);
+  InsertH264(65534, kDeltaFrame, kNotFirst, kLast, 1001);
+
+  auto packet = std::make_unique<PacketBuffer::Packet>();
+  packet->video_header.codec = kVideoCodecH264;
+  packet->sequence_number = 0;
+  packet->timestamp = 1002;
+  auto& h264_header =
+      packet->video_header.video_type_header.emplace<RTPVideoHeaderH264>();
+  h264_header.nalus = {{H264::NaluType::kSei}};
+  packet->video_header.is_first_packet_in_frame = true;
+  packet->video_header.is_last_packet_in_frame = false;
+  IgnoreResult(packet_buffer_.InsertPacket(std::move(packet)));
+
+  auto second_packet = std::make_unique<PacketBuffer::Packet>();
+  second_packet->video_header.codec = kVideoCodecH264;
+  second_packet->sequence_number = 1;
+  second_packet->timestamp = 1002;
+  auto& second_h264_header = second_packet->video_header.video_type_header
+                                 .emplace<RTPVideoHeaderH264>();
+  second_h264_header.nalus = {{H264::NaluType::kIdr}};
+  second_packet->video_header.is_first_packet_in_frame = false;
+  second_packet->video_header.is_last_packet_in_frame = true;
+  EXPECT_THAT(packet_buffer_.InsertPacket(std::move(second_packet)).packets,
+              SizeIs(0));
+
+  auto lost_packet = std::make_unique<PacketBuffer::Packet>();
+  lost_packet->video_header.codec = kVideoCodecH264;
+  lost_packet->sequence_number = 65535;
+  lost_packet->timestamp = 1002;
+
+  auto& lost_h264_header =
+      lost_packet->video_header.video_type_header.emplace<RTPVideoHeaderH264>();
+  lost_h264_header.nalus = {{H264::NaluType::kSps}, {H264::NaluType::kPps}};
+  lost_packet->video_header.is_first_packet_in_frame = true;
+  EXPECT_THAT(packet_buffer_.InsertPacket(std::move(lost_packet)).packets,
+              SizeIs(3));
+}
+
 }  // namespace
 }  // namespace video_coding
 }  // namespace webrtc

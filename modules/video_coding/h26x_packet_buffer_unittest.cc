@@ -37,6 +37,7 @@ using H264::NaluType::kAud;
 using H264::NaluType::kFuA;
 using H264::NaluType::kIdr;
 using H264::NaluType::kPps;
+using H264::NaluType::kSei;
 using H264::NaluType::kSlice;
 using H264::NaluType::kSps;
 using H264::NaluType::kStapA;
@@ -72,6 +73,7 @@ class H264Packet {
   H264Packet& Pps(std::vector<uint8_t> payload = {9, 9, 9},
                   int pps_id = -1,
                   int sps_id = -1);
+  H264Packet& Sei(std::vector<uint8_t> payload = {9, 9, 9});
   H264Packet& Aud();
   H264Packet& Marker();
   H264Packet& AsFirstFragment();
@@ -150,6 +152,13 @@ H264Packet& H264Packet::Pps(std::vector<uint8_t> payload,
   nalu_info.pps_id = pps_id;
   nalu_info.sps_id = sps_id;
   h264_header.nalus.push_back(nalu_info);
+  nalu_payloads_.push_back(std::move(payload));
+  return *this;
+}
+
+H264Packet& H264Packet::Sei(std::vector<uint8_t> payload) {
+  auto& h264_header = H264Header();
+  h264_header.nalus.push_back(MakeNaluInfo(kSei));
   nalu_payloads_.push_back(std::move(payload));
   return *this;
 }
@@ -1272,6 +1281,67 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterLoss) {
                                     .Build())
                   .packets,
               SizeIs(1));
+}
+
+TEST(H26xPacketBufferTest, SpsPpsIdrIsKeyFrameMissing) {
+  ExecuteSpsPpsIdrIsKeyFrameMissing(/*h264_allow_idr_only_keyframes=*/false);
+}
+
+TEST(H26xPacketBufferTest, SpsPpsIdrIsKeyFrameMissingWithIdrOnly) {
+  ExecuteSpsPpsIdrIsKeyFrameMissing(/*h264_allow_idr_only_keyframes=*/true);
+}
+
+void ExecuteSpsPpsIdrIsKeyFrameMissing(bool h264_allow_idr_only_keyframes) {
+  H26xPacketBuffer packet_buffer(h264_allow_idr_only_keyframes);
+
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264StapA)
+                                            .Slice()
+                                            .Slice()
+                                            .SeqNum(0)
+                                            .Time(0)
+                                            .AsFirstPacket()
+                                            .Build()));
+
+  EXPECT_THAT(packet_buffer
+                  .InsertPacket(H264Packet(kH264StapA)
+                                    .Slice()
+                                    .Slice()
+                                    .SeqNum(1)
+                                    .Time(0)
+                                    .Marker()
+                                    .Build())
+                  .packets,
+              SizeIs(2));
+
+  RTC_UNUSED(packet_buffer.InsertPacket(H264Packet(kH264StapA)
+                                            .Sei()
+                                            .Sei()
+                                            .SeqNum(3)
+                                            .Time(1)
+                                            .AsFirstPacket()
+                                            .Build()));
+
+  EXPECT_THAT(packet_buffer
+                  .InsertPacket(H264Packet(kH264StapA)
+                                    .Sei()
+                                    .Idr()
+                                    .SeqNum(4)
+                                    .Time(1)
+                                    .Marker()
+                                    .Build())
+                  .packets,
+              SizeIs(0));
+
+  EXPECT_THAT(packet_buffer
+                  .InsertPacket(H264Packet(kH264StapA)
+                                    .Sps()
+                                    .Pps()
+                                    .SeqNum(2)
+                                    .Time(1)
+                                    .AsFirstPacket()
+                                    .Build())
+                  .packets,
+              SizeIs(3));
 }
 
 #ifdef RTC_ENABLE_H265

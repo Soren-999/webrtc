@@ -351,6 +351,13 @@ std::vector<std::unique_ptr<PacketBuffer::Packet>> PacketBuffer::FindFrames(
       if (is_h264_descriptor) {
         // Warn if this is an unsafe frame.
         if (has_h264_idr && (!has_h264_sps || !has_h264_pps)) {
+          if (missing_packets_.find(start_seq_num - 1) !=
+              std::end(missing_packets_)) {
+            // There is still a missing packet in front of current sequence,
+            // wait for it as it may contain sps/pps
+            return found_frames;
+          }
+
           RTC_LOG(LS_WARNING)
               << "Received H.264-IDR frame "
                  "(SPS: "
