@@ -646,16 +646,37 @@ void CodecVendor::NegotiateCodecs(const CodecList& local_codecs,
   }
 }
 
+TypedCodecVendor::TypedCodecVendor(MediaEngineInterface* media_engine,
+                                   MediaType type,
+                                   bool is_sender,
+                                   bool rtx_enabled) {
+  if (type == MEDIA_TYPE_AUDIO) {
+    if (is_sender) {
+      codecs_ = CodecList(media_engine->voice().send_codecs());
+    } else {
+      codecs_ = CodecList(media_engine->voice().recv_codecs());
+    }
+  } else {
+    if (is_sender) {
+      codecs_ = CodecList(media_engine->video().send_codecs(rtx_enabled));
+    } else {
+      codecs_ = CodecList(media_engine->video().recv_codecs(rtx_enabled));
+    }
+  }
+}
+
 CodecVendor::CodecVendor(MediaEngineInterface* media_engine, bool rtx_enabled) {
   // Null media_engine is permitted in order to allow unit testing where
   // the codecs are explicitly set by the test.
   if (media_engine) {
-    audio_send_codecs_ = CodecList(media_engine->voice().send_codecs());
-    audio_recv_codecs_ = CodecList(media_engine->voice().recv_codecs());
-    video_send_codecs_ =
-        CodecList(media_engine->video().send_codecs(rtx_enabled));
-    video_recv_codecs_ =
-        CodecList(media_engine->video().recv_codecs(rtx_enabled));
+    audio_send_codecs_ = TypedCodecVendor(media_engine, MEDIA_TYPE_AUDIO,
+                                          /* is_sender= */ true, rtx_enabled);
+    audio_recv_codecs_ = TypedCodecVendor(media_engine, MEDIA_TYPE_AUDIO,
+                                          /* is_sender= */ false, rtx_enabled);
+    video_send_codecs_ = TypedCodecVendor(media_engine, MEDIA_TYPE_VIDEO,
+                                          /* is_sender= */ true, rtx_enabled);
+    video_recv_codecs_ = TypedCodecVendor(media_engine, MEDIA_TYPE_VIDEO,
+                                          /* is_sender= */ false, rtx_enabled);
     ComputeAudioCodecsIntersectionAndUnion();
     ComputeVideoCodecsIntersectionAndUnion();
   }
@@ -666,17 +687,17 @@ const CodecList& CodecVendor::audio_sendrecv_codecs() const {
 }
 
 const CodecList& CodecVendor::audio_send_codecs() const {
-  return audio_send_codecs_;
+  return audio_send_codecs_.codecs();
 }
 
 const CodecList& CodecVendor::audio_recv_codecs() const {
-  return audio_recv_codecs_;
+  return audio_recv_codecs_.codecs();
 }
 
 void CodecVendor::set_audio_codecs(const CodecList& send_codecs,
                                    const CodecList& recv_codecs) {
-  audio_send_codecs_ = send_codecs;
-  audio_recv_codecs_ = recv_codecs;
+  audio_send_codecs_.set_codecs(send_codecs);
+  audio_recv_codecs_.set_codecs(recv_codecs);
   ComputeAudioCodecsIntersectionAndUnion();
 }
 
@@ -685,17 +706,17 @@ const CodecList& CodecVendor::video_sendrecv_codecs() const {
 }
 
 const CodecList& CodecVendor::video_send_codecs() const {
-  return video_send_codecs_;
+  return video_send_codecs_.codecs();
 }
 
 const CodecList& CodecVendor::video_recv_codecs() const {
-  return video_recv_codecs_;
+  return video_recv_codecs_.codecs();
 }
 
 void CodecVendor::set_video_codecs(const CodecList& send_codecs,
                                    const CodecList& recv_codecs) {
-  video_send_codecs_ = send_codecs;
-  video_recv_codecs_ = recv_codecs;
+  video_send_codecs_.set_codecs(send_codecs);
+  video_recv_codecs_.set_codecs(recv_codecs);
   ComputeVideoCodecsIntersectionAndUnion();
 }
 // Getting codecs for an offer involves these steps:
@@ -789,9 +810,9 @@ const CodecList& CodecVendor::GetVideoCodecsForOffer(
     case RtpTransceiverDirection::kInactive:
       return video_sendrecv_codecs_;
     case RtpTransceiverDirection::kSendOnly:
-      return video_send_codecs_;
+      return video_send_codecs_.codecs();
     case RtpTransceiverDirection::kRecvOnly:
-      return video_recv_codecs_;
+      return video_recv_codecs_.codecs();
   }
   RTC_CHECK_NOTREACHED();
 }
@@ -808,9 +829,9 @@ const CodecList& CodecVendor::GetVideoCodecsForAnswer(
       return GetVideoCodecsForOffer(
           webrtc::RtpTransceiverDirectionReversed(offer));
     case RtpTransceiverDirection::kSendOnly:
-      return video_send_codecs_;
+      return video_send_codecs_.codecs();
     case RtpTransceiverDirection::kRecvOnly:
-      return video_recv_codecs_;
+      return video_recv_codecs_.codecs();
   }
   RTC_CHECK_NOTREACHED();
 }
@@ -824,9 +845,9 @@ const CodecList& CodecVendor::GetAudioCodecsForOffer(
     case RtpTransceiverDirection::kInactive:
       return audio_sendrecv_codecs_;
     case RtpTransceiverDirection::kSendOnly:
-      return audio_send_codecs_;
+      return audio_send_codecs_.codecs();
     case RtpTransceiverDirection::kRecvOnly:
-      return audio_recv_codecs_;
+      return audio_recv_codecs_.codecs();
   }
   RTC_CHECK_NOTREACHED();
 }
@@ -843,9 +864,9 @@ const CodecList& CodecVendor::GetAudioCodecsForAnswer(
       return GetAudioCodecsForOffer(
           webrtc::RtpTransceiverDirectionReversed(offer));
     case RtpTransceiverDirection::kSendOnly:
-      return audio_send_codecs_;
+      return audio_send_codecs_.codecs();
     case RtpTransceiverDirection::kRecvOnly:
-      return audio_recv_codecs_;
+      return audio_recv_codecs_.codecs();
   }
   RTC_CHECK_NOTREACHED();
 }
@@ -854,16 +875,18 @@ void CodecVendor::ComputeAudioCodecsIntersectionAndUnion() {
   audio_sendrecv_codecs_.clear();
   all_audio_codecs_.clear();
   // Compute the audio codecs union.
-  for (const Codec& send : audio_send_codecs_) {
+  for (const Codec& send : audio_send_codecs_.codecs()) {
     all_audio_codecs_.push_back(send);
-    if (!FindMatchingCodec(audio_send_codecs_, audio_recv_codecs_, send)) {
+    if (!FindMatchingCodec(audio_send_codecs_.codecs(),
+                           audio_recv_codecs_.codecs(), send)) {
       // It doesn't make sense to have an RTX codec we support sending but not
       // receiving.
       RTC_DCHECK(send.GetResiliencyType() != Codec::ResiliencyType::kRtx);
     }
   }
-  for (const Codec& recv : audio_recv_codecs_) {
-    if (!FindMatchingCodec(audio_recv_codecs_, audio_send_codecs_, recv)) {
+  for (const Codec& recv : audio_recv_codecs_.codecs()) {
+    if (!FindMatchingCodec(audio_recv_codecs_.codecs(),
+                           audio_send_codecs_.codecs(), recv)) {
       all_audio_codecs_.push_back(recv);
     }
   }
@@ -873,7 +896,7 @@ void CodecVendor::ComputeAudioCodecsIntersectionAndUnion() {
   // expensive than decoding, and prioritizing a codec in the send list probably
   // means it's a codec we can handle efficiently.
   std::vector<Codec> audio_sendrecv_codecs_vector;
-  NegotiateCodecs(audio_recv_codecs_, audio_send_codecs_,
+  NegotiateCodecs(audio_recv_codecs_.codecs(), audio_send_codecs_.codecs(),
                   &audio_sendrecv_codecs_vector, true);
   audio_sendrecv_codecs_ = CodecList(audio_sendrecv_codecs_vector);
 }
@@ -882,8 +905,8 @@ void CodecVendor::ComputeVideoCodecsIntersectionAndUnion() {
   video_sendrecv_codecs_.clear();
 
   // Use ComputeCodecsUnion to avoid having duplicate payload IDs
-  all_video_codecs_ = ComputeCodecsUnion(CodecList(video_recv_codecs_),
-                                         CodecList(video_send_codecs_));
+  all_video_codecs_ = ComputeCodecsUnion(video_recv_codecs_.codecs(),
+                                         video_send_codecs_.codecs());
 
   // Use NegotiateCodecs to merge our codec lists, since the operation is
   // essentially the same. Put send_codecs as the offered_codecs, which is the
@@ -894,7 +917,7 @@ void CodecVendor::ComputeVideoCodecsIntersectionAndUnion() {
   // send and receive codecs, |video_sendrecv_codecs_| will contain the lower
   // level of the two for that profile.
   std::vector<Codec> video_sendrecv_codecs_vector;
-  NegotiateCodecs(video_recv_codecs_, video_send_codecs_,
+  NegotiateCodecs(video_recv_codecs_.codecs(), video_send_codecs_.codecs(),
                   &video_sendrecv_codecs_vector, true);
   video_sendrecv_codecs_ = CodecList(video_sendrecv_codecs_vector);
 }
