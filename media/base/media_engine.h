@@ -108,8 +108,13 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface {
       webrtc::Call* /* call */,
       const MediaConfig& /* config */,
       const AudioOptions& /* options */,
-      const webrtc::CryptoOptions& /* crypto_options */,
-      webrtc::AudioCodecPairId /* codec_pair_id */) = 0;
+      const webrtc::CryptoOptions& /* crypto_options */) = 0;
+  [[deprecated]] virtual std::unique_ptr<VoiceMediaSendChannelInterface>
+  CreateSendChannel(webrtc::Call* /* call */,
+                    const MediaConfig& /* config */,
+                    const AudioOptions& /* options */,
+                    const webrtc::CryptoOptions& /* crypto_options */,
+                    webrtc::AudioCodecPairId /* codec_pair_id */) = 0;
 
   virtual std::unique_ptr<VoiceMediaReceiveChannelInterface>
   CreateReceiveChannel(webrtc::Call* /* call */,

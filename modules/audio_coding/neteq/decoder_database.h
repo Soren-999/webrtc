@@ -42,8 +42,11 @@ class DecoderDatabase {
    public:
     DecoderInfo(const Environment& env,
                 const SdpAudioFormat& audio_format,
-                std::optional<AudioCodecPairId> codec_pair_id,
                 AudioDecoderFactory* factory);
+    [[deprecated]] DecoderInfo(const Environment& env,
+                               const SdpAudioFormat& audio_format,
+                               std::optional<AudioCodecPairId> codec_pair_id,
+                               AudioDecoderFactory* factory);
     DecoderInfo(DecoderInfo&&);
     ~DecoderInfo();
 
@@ -86,7 +89,7 @@ class DecoderDatabase {
    private:
     const Environment env_;
     const SdpAudioFormat audio_format_;
-    const std::optional<AudioCodecPairId> codec_pair_id_;
+    [[deprecated]] const std::optional<AudioCodecPairId> codec_pair_id_;
     AudioDecoderFactory* const factory_;
     mutable std::unique_ptr<AudioDecoder> decoder_;
 
@@ -109,8 +112,12 @@ class DecoderDatabase {
   static const uint8_t kRtpPayloadTypeError = 0xFF;
 
   DecoderDatabase(const Environment& env,
-                  scoped_refptr<AudioDecoderFactory> decoder_factory,
-                  std::optional<AudioCodecPairId> codec_pair_id);
+                  scoped_refptr<AudioDecoderFactory> decoder_factory);
+
+  [[deprecated]] DecoderDatabase(
+      const Environment& env,
+      scoped_refptr<AudioDecoderFactory> decoder_factory,
+      std::optional<AudioCodecPairId> codec_pair_id);
 
   virtual ~DecoderDatabase();
 
@@ -192,7 +199,7 @@ class DecoderDatabase {
   int active_cng_decoder_type_;
   mutable std::unique_ptr<ComfortNoiseDecoder> active_cng_decoder_;
   scoped_refptr<AudioDecoderFactory> decoder_factory_;
-  const std::optional<AudioCodecPairId> codec_pair_id_;
+  [[deprecated]] const std::optional<AudioCodecPairId> codec_pair_id_;
 };
 
 }  // namespace webrtc

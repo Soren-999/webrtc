@@ -40,6 +40,9 @@ struct RTC_EXPORT AudioDecoderL16 {
   static void AppendSupportedDecoders(std::vector<AudioCodecSpec>* specs);
   static std::unique_ptr<AudioDecoder> MakeAudioDecoder(
       const Config& config,
+      const FieldTrialsView* field_trials = nullptr);
+  [[deprecated]] static std::unique_ptr<AudioDecoder> MakeAudioDecoder(
+      const Config& config,
       std::optional<AudioCodecPairId> codec_pair_id = std::nullopt,
       const FieldTrialsView* field_trials = nullptr);
 };

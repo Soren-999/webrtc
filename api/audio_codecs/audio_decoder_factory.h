@@ -45,10 +45,13 @@ class AudioDecoderFactory : public RefCountInterface {
   // Note: Implementations need to be robust against combinations other than
   // one encoder, one decoder getting the same ID; such decoders must still
   // work.
-  virtual absl::Nullable<std::unique_ptr<AudioDecoder>> Create(
+  [[deprecated]] virtual absl::Nullable<std::unique_ptr<AudioDecoder>> Create(
       const Environment& env,
       const SdpAudioFormat& format,
       std::optional<AudioCodecPairId> codec_pair_id) = 0;
+  virtual absl::Nullable<std::unique_ptr<AudioDecoder>> Create(
+      const Environment& env,
+      const SdpAudioFormat& format) = 0;
 };
 
 }  // namespace webrtc

@@ -44,7 +44,7 @@ class AudioEncoderFactory : public RefCountInterface {
     // Note: Implementations need to be robust against combinations other than
     // one encoder, one decoder getting the same ID; such encoders must still
     // work.
-    std::optional<AudioCodecPairId> codec_pair_id;
+    [[deprecated]] std::optional<AudioCodecPairId> codec_pair_id;
   };
 
   // Returns a prioritized list of audio codecs, to use for signaling etc.

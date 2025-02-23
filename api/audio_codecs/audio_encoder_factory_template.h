@@ -68,20 +68,18 @@ absl::Nullable<std::unique_ptr<AudioEncoder>> CreateEncoder(
   return Trait::MakeAudioEncoder(env, config, options);
 }
 
-template <typename Trait,
-          typename = std::enable_if_t<std::is_convertible_v<
-              decltype(Trait::MakeAudioEncoder(
-                  std::declval<typename Trait::Config>(),
-                  int{},
-                  std::declval<std::optional<AudioCodecPairId>>())),
-              std::unique_ptr<AudioEncoder>>>>
+template <
+    typename Trait,
+    typename = std::enable_if_t<std::is_convertible_v<
+        decltype(Trait::MakeAudioEncoder(std::declval<typename Trait::Config>(),
+                                         int{})),
+        std::unique_ptr<AudioEncoder>>>>
 absl::Nullable<std::unique_ptr<AudioEncoder>> CreateEncoder(
     Rank0,
     const Environment& /* env */,
     const typename Trait::Config& config,
     const AudioEncoderFactory::Options& options) {
-  return Trait::MakeAudioEncoder(config, options.payload_type,
-                                 options.codec_pair_id);
+  return Trait::MakeAudioEncoder(config, options.payload_type, std::nullopt);
 }
 
 // Inductive case: Called with n + 1 template parameters; calls subroutines

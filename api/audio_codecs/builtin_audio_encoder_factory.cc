@@ -50,6 +50,13 @@ struct NotAdvertised {
   static std::unique_ptr<AudioEncoder> MakeAudioEncoder(
       const Config& config,
       int payload_type,
+      const FieldTrialsView* field_trials = nullptr) {
+    return T::MakeAudioEncoder(config, payload_type, codec_pair_id,
+                               field_trials);
+  }
+  [[deprecated]] static std::unique_ptr<AudioEncoder> MakeAudioEncoder(
+      const Config& config,
+      int payload_type,
       std::optional<AudioCodecPairId> codec_pair_id = std::nullopt,
       const FieldTrialsView* field_trials = nullptr) {
     return T::MakeAudioEncoder(config, payload_type, codec_pair_id,

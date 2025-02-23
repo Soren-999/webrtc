@@ -45,7 +45,11 @@ struct RTC_EXPORT AudioEncoderG711 {
   static std::unique_ptr<AudioEncoder> MakeAudioEncoder(
       const Config& config,
       int payload_type,
-      std::optional<AudioCodecPairId> codec_pair_id = std::nullopt,
+      const FieldTrialsView* field_trials = nullptr);
+  [[deprecated]] static std::unique_ptr<AudioEncoder> MakeAudioEncoder(
+      const Config& config,
+      int payload_type,
+      std::optional<AudioCodecPairId> codec_pair_id,
       const FieldTrialsView* field_trials = nullptr);
 };
 

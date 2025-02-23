@@ -43,7 +43,10 @@ struct NotAdvertised {
       std::vector<AudioCodecSpec>* /* specs */) {
     // Don't advertise support for anything.
   }
-  static std::unique_ptr<AudioDecoder> MakeAudioDecoder(
+  static std::unique_ptr<AudioDecoder> MakeAudioDecoder(const Config& config) {
+    return T::MakeAudioDecoder(config, std::nullopt);
+  }
+  [[deprecated]] static std::unique_ptr<AudioDecoder> MakeAudioDecoder(
       const Config& config,
       std::optional<AudioCodecPairId> codec_pair_id = std::nullopt) {
     return T::MakeAudioDecoder(config, codec_pair_id);

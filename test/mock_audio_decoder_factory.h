@@ -49,6 +49,9 @@ class MockAudioDecoderFactory : public AudioDecoderFactory {
   MOCK_METHOD(bool, IsSupportedDecoder, (const SdpAudioFormat&), (override));
   MOCK_METHOD(std::unique_ptr<AudioDecoder>,
               Create,
+              (const Environment&, const SdpAudioFormat&)(override));
+  MOCK_METHOD(std::unique_ptr<AudioDecoder>,
+              [[deprecated]] Create,
               (const Environment&,
                const SdpAudioFormat&,
                std::optional<AudioCodecPairId>),

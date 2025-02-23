@@ -42,8 +42,13 @@ struct Helper<> {
 
   static absl::Nullable<std::unique_ptr<AudioDecoder>> MakeAudioDecoder(
       const Environment& /* env */,
-      const SdpAudioFormat& /* format */,
-      std::optional<AudioCodecPairId> /* codec_pair_id */) {
+      const SdpAudioFormat& /* format */) {
+    return nullptr;
+  }
+  [[deprecated]] static absl::Nullable<std::unique_ptr<AudioDecoder>>
+  MakeAudioDecoder(const Environment& /* env */,
+                   const SdpAudioFormat& /* format */,
+                   std::optional<AudioCodecPairId> /* codec_pair_id */) {
     return nullptr;
   }
 };
@@ -56,10 +61,23 @@ template <typename Trait,
           typename = std::enable_if_t<std::is_convertible_v<
               decltype(Trait::MakeAudioDecoder(
                   std::declval<Environment>(),
+                  std::declval<typename Trait::Config>())),
+              std::unique_ptr<AudioDecoder>>>>
+absl::Nullable<std::unique_ptr<AudioDecoder>> CreateDecoder(
+    Rank1,
+    const Environment& env,
+    const typename Trait::Config& config) {
+  return Trait::MakeAudioDecoder(env, config);
+}
+
+template <typename Trait,
+          typename = std::enable_if_t<std::is_convertible_v<
+              decltype(Trait::MakeAudioDecoder(
+                  std::declval<Environment>(),
                   std::declval<typename Trait::Config>(),
                   std::declval<std::optional<AudioCodecPairId>>())),
               std::unique_ptr<AudioDecoder>>>>
-absl::Nullable<std::unique_ptr<AudioDecoder>> CreateDecoder(
+[[deprecated]] absl::Nullable<std::unique_ptr<AudioDecoder>> CreateDecoder(
     Rank1,
     const Environment& env,
     const typename Trait::Config& config,
@@ -70,10 +88,35 @@ absl::Nullable<std::unique_ptr<AudioDecoder>> CreateDecoder(
 template <typename Trait,
           typename = std::enable_if_t<std::is_convertible_v<
               decltype(Trait::MakeAudioDecoder(
+                  std::declval<typename Trait::Config>())),
+              std::unique_ptr<AudioDecoder>>>>
+absl::Nullable<std::unique_ptr<AudioDecoder>> CreateDecoder(
+    Rank0,
+    const Environment& /* env */,
+    const typename Trait::Config& config) {
+  return Trait::MakeAudioDecoder(config);
+}
+
+template <typename Trait,
+          typename = std::enable_if_t<std::is_convertible_v<
+              decltype(Trait::MakeAudioDecoder(
+                  std::declval<typename Trait::Config>())),
+              std::unique_ptr<AudioDecoder>>>>
+[[deprecated]] absl::Nullable<std::unique_ptr<AudioDecoder>> CreateDecoder(
+    Rank0,
+    const Environment& /* env */,
+    const typename Trait::Config& config,
+    std::optional<AudioCodecPairId> codec_pair_id) {
+  return Trait::MakeAudioDecoder(config);
+}
+
+template <typename Trait,
+          typename = std::enable_if_t<std::is_convertible_v<
+              decltype(Trait::MakeAudioDecoder(
                   std::declval<typename Trait::Config>(),
                   std::declval<std::optional<AudioCodecPairId>>())),
               std::unique_ptr<AudioDecoder>>>>
-absl::Nullable<std::unique_ptr<AudioDecoder>> CreateDecoder(
+[[deprecated]] absl::Nullable<std::unique_ptr<AudioDecoder>> CreateDecoder(
     Rank0,
     const Environment& /* env */,
     const typename Trait::Config& config,

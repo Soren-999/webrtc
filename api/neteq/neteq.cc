@@ -15,11 +15,16 @@
 namespace webrtc {
 
 NetEq::Config::Config() = default;
+// Avoid error messages because Config has a deprecated member.
+// TODO: issues.webrtc.org/398550915 - remove member and pragma.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 NetEq::Config::Config(const Config&) = default;
 NetEq::Config::Config(Config&&) = default;
 NetEq::Config::~Config() = default;
 NetEq::Config& NetEq::Config::operator=(const Config&) = default;
 NetEq::Config& NetEq::Config::operator=(Config&&) = default;
+#pragma clang diagnostic pop
 
 std::string NetEq::Config::ToString() const {
   char buf[1024];

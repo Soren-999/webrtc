@@ -17,7 +17,7 @@
 
 namespace webrtc {
 
-class AudioCodecPairId final {
+class [[deprecated]] AudioCodecPairId final {
  public:
   // Copyable, but not default constructible.
   AudioCodecPairId() = delete;
