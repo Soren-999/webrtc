@@ -16,6 +16,24 @@
       "message": "likely you want to remove this TODO too",
       "revId": "01d6b9da4aa001233a00d614950465f7400e627d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e670d3cf_abfaaf9c",
+        "filename": "api/stats/rtc_stats_report.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-24T21:32:20Z",
+      "side": 1,
+      "message": "that comment makes no sense... anymore, thanks for catching that!\n\nI wonder if there is an eay way to automatically detect \"removed include with comment above it\" in IWYU...",
+      "parentUuid": "f0acf8a7_165f5026",
+      "revId": "01d6b9da4aa001233a00d614950465f7400e627d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
