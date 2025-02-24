@@ -4607,8 +4607,8 @@ TEST_F(WebRtcSdpTest, TestDeserializeRemovesRidsWithInvalidCodec) {
   const std::vector<RidDescription>& rids = media->streams()[0].rids();
   EXPECT_EQ(1ul, rids.size());
   EXPECT_EQ("1", rids[0].rid);
-  EXPECT_EQ(1ul, rids[0].payload_types.size());
-  EXPECT_EQ(120, rids[0].payload_types[0]);
+  EXPECT_EQ(1ul, rids[0].deserialized_payload_types.size());
+  EXPECT_EQ(120, rids[0].deserialized_payload_types[0]);
 }
 
 // Ignores duplicate rid lines

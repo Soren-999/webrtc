@@ -140,8 +140,9 @@ RTCErrorOr<SimulcastLayerList> ParseSimulcastLayerList(const std::string& str) {
 
 webrtc::RTCError ParseRidPayloadList(const std::string& payload_list,
                                      RidDescription* rid_description) {
+  RTC_LOG(LS_ERROR) << "[hobo] ParseRidPayloadList: " << payload_list;
   RTC_DCHECK(rid_description);
-  std::vector<int>& payload_types = rid_description->payload_types;
+  std::vector<int>& payload_types = rid_description->deserialized_payload_types;
   // Check that the description doesn't have any payload types or restrictions.
   // If the pt= field is specified, it must be first and must not repeat.
   if (!payload_types.empty()) {
@@ -266,6 +267,7 @@ SimulcastSdpSerializer::DeserializeSimulcastDescription(
 }
 
 std::string SimulcastSdpSerializer::SerializeRidDescription(
+    const cricket::MediaContentDescription& media_desc,
     const RidDescription& rid_description) const {
   RTC_DCHECK(!rid_description.rid.empty());
   RTC_DCHECK(rid_description.direction == RidDirection::kSend ||
@@ -277,7 +279,27 @@ std::string SimulcastSdpSerializer::SerializeRidDescription(
                   ? kSendDirection
                   : kReceiveDirection);
 
-  const auto& payload_types = rid_description.payload_types;
+  // Lookup payload type of the RID's codecs.
+  std::vector<int> payload_types;
+  for (const cricket::Codec& codec : rid_description.codecs) {
+    // We cannot trust `codec.id` (even if has a value) but the
+    // MediaContentDescription has an up-to-date view of codecs being negotiated
+    // and their corresponding payload types.
+    const auto it = std::find_if(
+        media_desc.codecs().begin(), media_desc.codecs().end(),
+        [&codec](const cricket::Codec& m_section_codec) {
+          return m_section_codec.MatchesRtpCodec(codec.ToCodecParameters());
+        });
+    // The desired codec from setParameters() may not have been negotiated, e.g.
+    // if excluded with setCodecPreferences().
+    if (it == media_desc.codecs().end() ||
+        it->id == cricket::Codec::kIdNotSet) {
+      RTC_DCHECK_NE(it->id, cricket::Codec::kIdNotSet);
+      break;
+    }
+    payload_types.push_back(it->id);
+  }
+
   const auto& restrictions = rid_description.restrictions;
 
   // First property is separated by ' ', the next ones by ';'.
