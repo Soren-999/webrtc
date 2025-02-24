@@ -121,6 +121,24 @@
       "parentUuid": "49bba922_22eaa910",
       "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199d66b8_fdd19b9b",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-24T12:20:09Z",
+      "side": 1,
+      "message": "Or maybe nulling is the problem, perhaps you have to...?\n\n```\ntesting::Mock::VerifyAndClearExpectations(*encoder_selector_ptr);\n```",
+      "parentUuid": "c8791ea2_1d9236a7",
+      "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
