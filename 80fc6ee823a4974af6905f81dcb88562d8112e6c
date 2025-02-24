@@ -157,6 +157,24 @@
       "parentUuid": "199d66b8_fdd19b9b",
       "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfcc7ca_e8037ef0",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-24T14:27:33Z",
+      "side": 1,
+      "message": "Nevermind, clearing expectations won\u0027t help I thought the issue was something else.\n\nLooking at the logs the race is between a read of `encoder_selector_` on the encoder queue[1] and a write on the signaling thread[2]. You can avoid this write by simply not calling `SetEncoderSelector(nullptr)`. I think the call to `close()` will ensure everything will be torn down before the test goes out of scope anyway.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/video/video_stream_encoder.cc;l\u003d2352;drc\u003d0ebd67f89d68599179914f445c8ad31967b49933\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/rtp_sender.cc;l\u003d180;drc\u003d68f4e27794b90adc776c1684b30daf5a8221809a",
+      "parentUuid": "49b4595d_677d6bb7",
+      "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
