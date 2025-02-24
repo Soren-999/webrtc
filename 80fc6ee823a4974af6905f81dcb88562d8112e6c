@@ -103,6 +103,24 @@
       "parentUuid": "1469aa10_8242a84d",
       "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8791ea2_1d9236a7",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-24T12:09:09Z",
+      "side": 1,
+      "message": "Good news: linux_msan issue is fixed (no more use-of-uninitialized-value)\n\nBad news: now linux_tsan2 complains about heap-use-after-free referring to MockEncoderSelector::OnAvailableBitrate which I find strange considering you\u0027re nulling it before the mock encoder goes out of scope, but hey, at least it\u0027s a test-only problem in\nPeerConnectionIntegrationTest/PeerConnectionIntegrationTest.EndToEndRtpSenderVideoEncoderSelectorSwitchCodec/1\n\nLike Jonas wrote in the other comment, the old problem that caused the revert seems to be fixed",
+      "parentUuid": "49bba922_22eaa910",
+      "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
