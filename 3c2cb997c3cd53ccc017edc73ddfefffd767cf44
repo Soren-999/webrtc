@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00eab61a_ca084bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-24T11:46:48Z",
+      "side": 1,
+      "message": "FYI:\na) Retested old patch (that got reverted) \u003d\u003e got no video\nb) Tested this patch (same scenario) \u003d\u003e Found no problem\n\nThis seems promising!",
+      "revId": "3c2cb997c3cd53ccc017edc73ddfefffd767cf44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
