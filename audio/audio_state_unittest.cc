@@ -401,7 +401,6 @@ TEST_P(AudioStateTest, CallStopRecordingIfRecordingIsInitialized) {
 
   audio_state->SetRecording(false);
 
-  EXPECT_CALL(*adm, RecordingIsInitialized()).WillOnce(testing::Return(true));
   EXPECT_CALL(*adm, StopRecording());
   audio_state->SetRecording(false);
 }
