@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '673317c28947d2821b8e6004d1b3969afd4a8037',
+  'chromium_revision': 'a81424446e8be83618e76aa39a00dfd462b2b468',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@16f8a644ff35bafa1b2977862edfd2438b169823',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@8e0146cabd430eb0114c1a14dc4cf1ea314de221',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@7f5cacb256e02939c0769e6ffeff24f0547d8379',
+    'https://chromium.googlesource.com/chromium/src/testing@99f07d357d3fdbab3434e284896a03965b97d9b7',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@40b57d81d1718f72fee830e8e1c6233c2ed93a9d',
+    'https://chromium.googlesource.com/chromium/src/third_party@d3d5faa94854f5c39d8174c1f4a94bc5d6b4aca7',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -168,7 +168,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@94c5d7a8edc09f0680aee57548c0b5d400c2840d',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@7f56829772d01907478433e4fbe07fddc95edad4',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@feff25d5173114f1f47b5c063f8bdb910812bcfa',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@62e217a12ee1133833d9890b2f7adde900e4efbd',
 
@@ -303,7 +303,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@f945c74073a4295c04bb9353e10d20c7679099d5',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@33522b8bbe6540c2af0936a0ac837bb985c97f12',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@fbce2a76c00cd2e5aeffe3c2e71d44c284ec52d6',
   'src/third_party/flatbuffers/src':
@@ -389,7 +389,7 @@ deps = {
   'src/third_party/libFuzzer/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer.git@e31b99917861f891308269c36a32363b120126bb',
   'src/third_party/fuzztest/src':
-    'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@5db0cff401c0ed4cc7c28fc512501460862a0f86',
+    'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@c7651e47efd1df4eb3eaf729a1562520973b6f8c',
   'src/third_party/libjpeg_turbo':
     'https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git@927aabfcd26897abb9776ecf2a6c38ea5bb52ab6',
   'src/third_party/libsrtp':
@@ -403,7 +403,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    'https://android.googlesource.com/platform/external/perfetto.git@453a8a40196bea0033d205a6d0c1a0075aee65b1',
+    'https://android.googlesource.com/platform/external/perfetto.git@002342271af5793d1e54d33ed3b23efb0baef43a',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + '426b2e025aa59c23a1b6e19fbacd6b4a11bfad16',
   'src/third_party/libvpx/source/libvpx':
@@ -429,7 +429,7 @@ deps = {
   },
 
   'src/third_party/openh264/src':
-    'https://chromium.googlesource.com/external/github.com/cisco/openh264@33f7f48613258446decb33b3575fc0a3c9ed14e3',
+    'https://chromium.googlesource.com/external/github.com/cisco/openh264@652bdb7719f30b52b08e506645a7322ff1b2cc6f',
 
   'src/third_party/re2/src':
     'https://chromium.googlesource.com/external/github.com/google/re2.git@6dcd83d60f7944926bfd308cc13979fc53dd69ca',
@@ -462,7 +462,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@3a142de5f401e2557ac8a35bbb481e3f6187c4f8',
+    'https://chromium.googlesource.com/chromium/src/tools@74c3bbb61d77c3284777a8f269857f6248f3daed',
 
   'src/third_party/espresso': {
       'packages': [
