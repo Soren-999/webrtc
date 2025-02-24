@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a415aef5_a85940e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-02-24T12:37:00Z",
+      "side": 1,
+      "message": "Hello,\n\nThis is a small change to make the generated AAR file usable in Android projects. While we don’t have any working tests, you can verify it by following the steps in the bug report.\n\nCould you take a quick look when you get a chance? Thanks again for your help!",
+      "revId": "e5ddcd2fc10fce1d5bfc23b5cb8381e112e5cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
