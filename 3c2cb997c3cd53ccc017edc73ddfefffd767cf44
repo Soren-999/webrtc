@@ -16,6 +16,52 @@
       "message": "FYI:\na) Retested old patch (that got reverted) \u003d\u003e got no video\nb) Tested this patch (same scenario) \u003d\u003e Found no problem\n\nThis seems promising!",
       "revId": "3c2cb997c3cd53ccc017edc73ddfefffd767cf44",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8948c91_144436e9",
+        "filename": "call/rtp_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-24T11:50:25Z",
+      "side": 1,
+      "message": "in which scenario would requesting index \u003e\u003d config.size() make sense ?\n(especially since there is a DCHECK)",
+      "range": {
+        "startLine": 244,
+        "startChar": 54,
+        "endLine": 244,
+        "endChar": 55
+      },
+      "revId": "3c2cb997c3cd53ccc017edc73ddfefffd767cf44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7979b113_931dd95b",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-02-24T11:50:25Z",
+      "side": 1,
+      "message": "split this into a separate function that can be unit tested w/o all the rest ?",
+      "range": {
+        "startLine": 1444,
+        "startChar": 25,
+        "endLine": 1444,
+        "endChar": 36
+      },
+      "revId": "3c2cb997c3cd53ccc017edc73ddfefffd767cf44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
