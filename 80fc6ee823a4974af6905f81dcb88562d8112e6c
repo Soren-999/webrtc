@@ -139,6 +139,24 @@
       "parentUuid": "c8791ea2_1d9236a7",
       "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b4595d_677d6bb7",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-24T12:45:54Z",
+      "side": 1,
+      "message": "FTR I also tried but I am also unable to reproduce msan and tsan issues locally but that\u0027s what I would try:\n\n```\n  MockEncoderSelector* encoder_selector_ptr \u003d encoder_selector.get();\n  sender-\u003eSetEncoderSelector(std::move(encoder_selector));\n\n  /* ... expect same stuff as before ... */\n\n  testing::Mock::VerifyAndClearExpectations(encoder_selector_ptr);\n  sender-\u003eSetEncoderSelector(nullptr);\n  caller()-\u003epc()-\u003eClose();\n}\n```",
+      "parentUuid": "199d66b8_fdd19b9b",
+      "revId": "80fc6ee823a4974af6905f81dcb88562d8112e6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
