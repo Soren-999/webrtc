@@ -45,9 +45,17 @@ class SimulcastSdpSerializer {
   RTCErrorOr<cricket::SimulcastDescription> DeserializeSimulcastDescription(
       absl::string_view string) const;
 
+  // TODO(hbos): DELETE!
+  std::string SerializeRidDescription(
+      const cricket::RidDescription& rid_description) const {
+    return SerializeRidDescription(cricket::VideoContentDescription(),
+                                   rid_description);
+  }
+
   // Serialization for the RID description according to
   // https://tools.ietf.org/html/draft-ietf-mmusic-rid-15#section-10
   std::string SerializeRidDescription(
+      const cricket::MediaContentDescription& media_desc,
       const cricket::RidDescription& rid_description) const;
 
   // Deserialization for the RidDescription according to

@@ -90,7 +90,8 @@ void ExpectEqual(const SimulcastDescription& expected,
 void ExpectEqual(const RidDescription& expected, const RidDescription& actual) {
   EXPECT_EQ(expected.rid, actual.rid);
   EXPECT_EQ(expected.direction, actual.direction);
-  ExpectEqual(expected.payload_types, actual.payload_types);
+  ExpectEqual(expected.deserialized_payload_types,
+              actual.deserialized_payload_types);
   ExpectEqual(expected.restrictions, actual.restrictions);
 }
 }  // namespace
@@ -318,14 +319,14 @@ TEST_F(RidDescriptionSdpSerializerTest, Serialize_OnlyDirectionReceive) {
 // Test serialization for RidDescription with format list.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_FormatList) {
   RidDescription rid_description("3", RidDirection::kSend);
-  rid_description.payload_types = {102, 101};
+  rid_description.deserialized_payload_types = {102, 101};
   TestSerialization(rid_description, "3 send pt=102,101");
 }
 
 // Test serialization for RidDescription with format list.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_FormatListSingleFormat) {
   RidDescription rid_description("4", RidDirection::kReceive);
-  rid_description.payload_types = {100};
+  rid_description.deserialized_payload_types = {100};
   TestSerialization(rid_description, "4 recv pt=100");
 }
 
@@ -342,7 +343,7 @@ TEST_F(RidDescriptionSdpSerializerTest, Serialize_AttributeList) {
 // Note: restriction list will be sorted because it is stored in a map.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_FormatAndAttributeList) {
   RidDescription rid_description("6", RidDirection::kSend);
-  rid_description.payload_types = {103, 104};
+  rid_description.deserialized_payload_types = {103, 104};
   rid_description.restrictions["max-mbps"] = "108000";
   rid_description.restrictions["max-br"] = "64000";
   TestSerialization(rid_description,
@@ -353,7 +354,7 @@ TEST_F(RidDescriptionSdpSerializerTest, Serialize_FormatAndAttributeList) {
 // Note: restriction list will be sorted because it is stored in a map.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_RestrictionWithoutValue) {
   RidDescription rid_description("7", RidDirection::kReceive);
-  rid_description.payload_types = {103};
+  rid_description.deserialized_payload_types = {103};
   rid_description.restrictions["max-width"] = "1280";
   rid_description.restrictions["max-height"] = "720";
   rid_description.restrictions["max-myval"] = "";
@@ -376,14 +377,14 @@ TEST_F(RidDescriptionSdpSerializerTest, Deserialize_SimpleReceiveCase) {
 // Test simulcast deserialization with single format.
 TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithFormat) {
   RidDescription rid_description("3", RidDirection::kSend);
-  rid_description.payload_types = {101};
+  rid_description.deserialized_payload_types = {101};
   TestDeserialization("3 send pt=101", rid_description);
 }
 
 // Test simulcast deserialization with multiple formats.
 TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithMultipleFormats) {
   RidDescription rid_description("4", RidDirection::kSend);
-  rid_description.payload_types = {103, 104, 101, 102};
+  rid_description.deserialized_payload_types = {103, 104, 101, 102};
   TestDeserialization("4 send pt=103,104,101,102", rid_description);
 }
 
@@ -417,7 +418,7 @@ TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithCustomRestrictions) {
 // Test simulcast deserialization with multiple formats and restrictions.
 TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithFormatAndRestrictions) {
   RidDescription rid_description("8", RidDirection::kSend);
-  rid_description.payload_types = {104, 103};
+  rid_description.deserialized_payload_types = {104, 103};
   rid_description.restrictions["max-height"] = "720";
   rid_description.restrictions["max-width"] = "1920";
   TestDeserialization("8 send pt=104,103;max-height=720;max-width=1920",
@@ -427,7 +428,7 @@ TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithFormatAndRestrictions) {
 // Test simulcast deserialization with restriction that has no value.
 TEST_F(RidDescriptionSdpSerializerTest, Deserialize_RestrictionHasNoValue) {
   RidDescription rid_description("9", RidDirection::kReceive);
-  rid_description.payload_types = {104};
+  rid_description.deserialized_payload_types = {104};
   rid_description.restrictions["max-height"];
   rid_description.restrictions["max-width"] = "1920";
   TestDeserialization("9 recv pt=104;max-height;max-width=1920",
