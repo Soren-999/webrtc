@@ -20,8 +20,10 @@ RidDescription::~RidDescription() = default;
 RidDescription& RidDescription::operator=(const RidDescription& other) =
     default;
 bool RidDescription::operator==(const RidDescription& other) const {
+  // Uh oh... how would you do operator== with Codec if it's id is borked?
+  // Another codec match?
   return rid == other.rid && direction == other.direction &&
-         payload_types == other.payload_types &&
+         deserialized_payload_types == other.deserialized_payload_types &&
          restrictions == other.restrictions;
 }
 

@@ -48,6 +48,7 @@ class SimulcastSdpSerializer {
   // Serialization for the RID description according to
   // https://tools.ietf.org/html/draft-ietf-mmusic-rid-15#section-10
   std::string SerializeRidDescription(
+      const cricket::MediaContentDescription& media_desc,
       const cricket::RidDescription& rid_description) const;
 
   // Deserialization for the RidDescription according to

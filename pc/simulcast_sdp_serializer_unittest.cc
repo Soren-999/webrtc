@@ -90,7 +90,8 @@ void ExpectEqual(const SimulcastDescription& expected,
 void ExpectEqual(const RidDescription& expected, const RidDescription& actual) {
   EXPECT_EQ(expected.rid, actual.rid);
   EXPECT_EQ(expected.direction, actual.direction);
-  ExpectEqual(expected.payload_types, actual.payload_types);
+  ExpectEqual(expected.deserialized_payload_types,
+              actual.deserialized_payload_types);
   ExpectEqual(expected.restrictions, actual.restrictions);
 }
 }  // namespace
@@ -295,10 +296,12 @@ class RidDescriptionSdpSerializerTest : public TestWithParam<const char*> {
   // Runs a test for serializing RidDescriptions.
   // `rid_description` - The RidDescription to serialize.
   // `expected` - The expected output string to compare to.
-  void TestSerialization(const RidDescription& rid_description,
+  void TestSerialization(const cricket::MediaContentDescription& media_desc,
+                         const RidDescription& rid_description,
                          const std::string& expected) const {
     SimulcastSdpSerializer serializer;
-    auto result = serializer.SerializeRidDescription(rid_description);
+    auto result =
+        serializer.SerializeRidDescription(media_desc, rid_description);
     EXPECT_EQ(expected, result);
   }
 };
@@ -306,27 +309,38 @@ class RidDescriptionSdpSerializerTest : public TestWithParam<const char*> {
 // Test serialization for RidDescription that only specifies send.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_OnlyDirectionSend) {
   RidDescription rid_description("1", RidDirection::kSend);
-  TestSerialization(rid_description, "1 send");
+  TestSerialization(cricket::VideoContentDescription(), rid_description,
+                    "1 send");
 }
 
 // Test serialization for RidDescription that only specifies receive.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_OnlyDirectionReceive) {
   RidDescription rid_description("2", RidDirection::kReceive);
-  TestSerialization(rid_description, "2 recv");
+  TestSerialization(cricket::VideoContentDescription(), rid_description,
+                    "2 recv");
 }
 
 // Test serialization for RidDescription with format list.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_FormatList) {
+  cricket::Codec vp8 = cricket::CreateVideoCodec(101, "VP8");
+  cricket::Codec vp9 = cricket::CreateVideoCodec(102, "VP9");
+  cricket::VideoContentDescription video_desc;
+  video_desc.set_codecs({vp8, vp9});
+
   RidDescription rid_description("3", RidDirection::kSend);
-  rid_description.payload_types = {102, 101};
-  TestSerialization(rid_description, "3 send pt=102,101");
+  rid_description.codecs = {vp9, vp8};
+  TestSerialization(video_desc, rid_description, "3 send pt=102,101");
 }
 
 // Test serialization for RidDescription with format list.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_FormatListSingleFormat) {
+  cricket::Codec vp8 = cricket::CreateVideoCodec(100, "VP8");
+  cricket::VideoContentDescription video_desc;
+  video_desc.set_codecs({vp8});
+
   RidDescription rid_description("4", RidDirection::kReceive);
-  rid_description.payload_types = {100};
-  TestSerialization(rid_description, "4 recv pt=100");
+  rid_description.codecs = {vp8};
+  TestSerialization(video_desc, rid_description, "4 recv pt=100");
 }
 
 // Test serialization for RidDescription with restriction list.
@@ -335,29 +349,39 @@ TEST_F(RidDescriptionSdpSerializerTest, Serialize_AttributeList) {
   RidDescription rid_description("5", RidDirection::kSend);
   rid_description.restrictions["max-width"] = "1280";
   rid_description.restrictions["max-height"] = "720";
-  TestSerialization(rid_description, "5 send max-height=720;max-width=1280");
+  TestSerialization(cricket::VideoContentDescription(), rid_description,
+                    "5 send max-height=720;max-width=1280");
 }
 
 // Test serialization for RidDescription with format list and attribute list.
 // Note: restriction list will be sorted because it is stored in a map.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_FormatAndAttributeList) {
+  cricket::Codec vp8 = cricket::CreateVideoCodec(103, "VP8");
+  cricket::Codec vp9 = cricket::CreateVideoCodec(104, "VP9");
+  cricket::VideoContentDescription video_desc;
+  video_desc.set_codecs({vp8, vp9});
+
   RidDescription rid_description("6", RidDirection::kSend);
-  rid_description.payload_types = {103, 104};
+  rid_description.codecs = {vp8, vp9};
   rid_description.restrictions["max-mbps"] = "108000";
   rid_description.restrictions["max-br"] = "64000";
-  TestSerialization(rid_description,
+  TestSerialization(video_desc, rid_description,
                     "6 send pt=103,104;max-br=64000;max-mbps=108000");
 }
 
 // Test serialization for attribute list that has key with no value.
 // Note: restriction list will be sorted because it is stored in a map.
 TEST_F(RidDescriptionSdpSerializerTest, Serialize_RestrictionWithoutValue) {
+  cricket::Codec vp8 = cricket::CreateVideoCodec(103, "VP8");
+  cricket::VideoContentDescription video_desc;
+  video_desc.set_codecs({vp8});
+
   RidDescription rid_description("7", RidDirection::kReceive);
-  rid_description.payload_types = {103};
+  rid_description.codecs = {vp8};
   rid_description.restrictions["max-width"] = "1280";
   rid_description.restrictions["max-height"] = "720";
   rid_description.restrictions["max-myval"] = "";
-  TestSerialization(rid_description,
+  TestSerialization(video_desc, rid_description,
                     "7 recv pt=103;max-height=720;max-myval;max-width=1280");
 }
 
@@ -376,14 +400,14 @@ TEST_F(RidDescriptionSdpSerializerTest, Deserialize_SimpleReceiveCase) {
 // Test simulcast deserialization with single format.
 TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithFormat) {
   RidDescription rid_description("3", RidDirection::kSend);
-  rid_description.payload_types = {101};
+  rid_description.deserialized_payload_types = {101};
   TestDeserialization("3 send pt=101", rid_description);
 }
 
 // Test simulcast deserialization with multiple formats.
 TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithMultipleFormats) {
   RidDescription rid_description("4", RidDirection::kSend);
-  rid_description.payload_types = {103, 104, 101, 102};
+  rid_description.deserialized_payload_types = {103, 104, 101, 102};
   TestDeserialization("4 send pt=103,104,101,102", rid_description);
 }
 
@@ -417,7 +441,7 @@ TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithCustomRestrictions) {
 // Test simulcast deserialization with multiple formats and restrictions.
 TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithFormatAndRestrictions) {
   RidDescription rid_description("8", RidDirection::kSend);
-  rid_description.payload_types = {104, 103};
+  rid_description.deserialized_payload_types = {104, 103};
   rid_description.restrictions["max-height"] = "720";
   rid_description.restrictions["max-width"] = "1920";
   TestDeserialization("8 send pt=104,103;max-height=720;max-width=1920",
@@ -427,7 +451,7 @@ TEST_F(RidDescriptionSdpSerializerTest, Deserialize_WithFormatAndRestrictions) {
 // Test simulcast deserialization with restriction that has no value.
 TEST_F(RidDescriptionSdpSerializerTest, Deserialize_RestrictionHasNoValue) {
   RidDescription rid_description("9", RidDirection::kReceive);
-  rid_description.payload_types = {104};
+  rid_description.deserialized_payload_types = {104};
   rid_description.restrictions["max-height"];
   rid_description.restrictions["max-width"] = "1920";
   TestDeserialization("9 recv pt=104;max-height;max-width=1920",
