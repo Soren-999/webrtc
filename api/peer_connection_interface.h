@@ -989,9 +989,9 @@ class RTC_EXPORT PeerConnectionInterface : public webrtc::RefCountInterface {
     }
   }
 
-  // NOTE: For the following 6 methods, it's only safe to dereference the
-  // SessionDescriptionInterface on signaling_thread() (for example, calling
-  // ToString).
+  // NOTE: For the following methods returning a pointer to a session
+  // description, it's only safe to dereference the SessionDescriptionInterface
+  // on signaling_thread() (for example, calling ToString).
 
   // Returns the more recently applied description; "pending" if it exists, and
   // otherwise "current". See below.
@@ -1012,6 +1012,12 @@ class RTC_EXPORT PeerConnectionInterface : public webrtc::RefCountInterface {
       const = 0;
   virtual const SessionDescriptionInterface* pending_remote_description()
       const = 0;
+
+  // Returns the session description object for the last created offer / last
+  // created answer. Similar to the W3C [[LastCreatedOffer]] /
+  // [[LastCreatedAnswer]] slots but those are defined as serialized strings.
+  virtual const SessionDescriptionInterface* last_created_offer() const = 0;
+  virtual const SessionDescriptionInterface* last_created_answer() const = 0;
 
   // Tells the PeerConnection that ICE should be restarted. This triggers a need
   // for negotiation and subsequent CreateOffer() calls will act as if

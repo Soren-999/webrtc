@@ -199,6 +199,8 @@ class PeerConnection : public PeerConnectionInternal,
   const SessionDescriptionInterface* pending_local_description() const override;
   const SessionDescriptionInterface* pending_remote_description()
       const override;
+  const SessionDescriptionInterface* last_created_offer() const override;
+  const SessionDescriptionInterface* last_created_answer() const override;
 
   void RestartIce() override;
 
