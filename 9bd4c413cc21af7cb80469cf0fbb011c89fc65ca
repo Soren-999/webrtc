@@ -34,6 +34,24 @@
       "parentUuid": "60be3c38_37d10e32",
       "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23376dff_d4a9cfbe",
+        "filename": "modules/video_coding/packet_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-02-25T08:13:27Z",
+      "side": 1,
+      "message": "Do you have any other suggestion how to resolve it?\nH26x packet buffer would wait for the sps/pps to be received, so the behavior here is not consistent.",
+      "parentUuid": "400b5297_985ef9b9",
+      "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
