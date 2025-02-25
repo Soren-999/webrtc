@@ -70,6 +70,24 @@
       "parentUuid": "23376dff_d4a9cfbe",
       "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16b2b17_594cd253",
+        "filename": "modules/video_coding/packet_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-02-25T13:08:10Z",
+      "side": 1,
+      "message": "Ah right, it passes but it treat as a delta frame in this case. Test should use `PacketBufferH264Test(false)` instead of true. Worked on changing this test to use `PacketBufferH264ParameterizedTest` template, to execute it with both configurations.\n\nWith the `false` set here, this test will fail.\n\nNow it\u0027s passing because it treats it as a delta frame. Should also add a check that it will be treated as a IDR.\n\nBut the question is, which behavior should be correct here PacketBuffer, or H26xPacketBuffer. To wait for the SPS or not.",
+      "parentUuid": "2ff9b488_cf0f7f19",
+      "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
