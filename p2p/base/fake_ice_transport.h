@@ -342,7 +342,7 @@ class FakeIceTransport : public IceTransportInternal {
         }
       }
     }
-    rtc::SentPacket sent_packet(options.packet_id, rtc::TimeMillis());
+    rtc::SentPacket sent_packet(options.packet_id, webrtc::TimeMillis());
     SignalSentPacket(this, sent_packet);
     return static_cast<int>(len);
   }
@@ -448,7 +448,7 @@ class FakeIceTransport : public IceTransportInternal {
 
   void ReceivePacketInternal(const rtc::CopyOnWriteBuffer& packet) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    auto now = rtc::TimeMicros();
+    auto now = webrtc::TimeMicros();
     if (packet_recv_filter_func_ && packet_recv_filter_func_(packet, now)) {
       RTC_DLOG(LS_INFO) << name_
                         << ": dropping packet at receiver len=" << packet.size()

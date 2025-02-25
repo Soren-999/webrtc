@@ -174,7 +174,7 @@ class FakeNetworkInterface : public MediaChannelNetworkInterface {
             webrtc::RtpPacketReceived parsed_packet;
             if (parsed_packet.Parse(packet)) {
               parsed_packet.set_arrival_time(
-                  webrtc::Timestamp::Micros(rtc::TimeMicros()));
+                  webrtc::Timestamp::Micros(webrtc::TimeMicros()));
               dest_->OnPacketReceived(std::move(parsed_packet));
             } else {
               RTC_DCHECK_NOTREACHED();

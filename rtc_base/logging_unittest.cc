@@ -324,16 +324,16 @@ TEST(LogTest, Perf) {
   str.reserve(120000);
   static const int kRepetitions = 1000;
 
-  int64_t start = TimeMillis(), finish;
+  int64_t start = webrtc::TimeMillis(), finish;
   for (int i = 0; i < kRepetitions; ++i) {
     LogMessageForTesting(__FILE__, __LINE__, LS_VERBOSE).stream() << message;
   }
-  finish = TimeMillis();
+  finish = webrtc::TimeMillis();
 
   LogMessage::RemoveLogToStream(&stream);
 
   EXPECT_EQ(str.size(), (message.size() + logging_overhead) * kRepetitions);
-  RTC_LOG(LS_INFO) << "Total log time: " << TimeDiff(finish, start)
+  RTC_LOG(LS_INFO) << "Total log time: " << webrtc::TimeDiff(finish, start)
                    << " ms "
                       " total bytes logged: "
                    << str.size();

@@ -26,7 +26,7 @@ Timestamp GetTimeFromClockVariant(const ClockVariant& clock) {
   return absl::visit(
       absl::Overload{
           [](const absl::monostate&) {
-            return Timestamp::Micros(rtc::TimeMicros());
+            return Timestamp::Micros(TimeMicros());
           },
           [](SimulatedClock* clock) { return clock->CurrentTime(); },
           [](TimeController* time_controller) {

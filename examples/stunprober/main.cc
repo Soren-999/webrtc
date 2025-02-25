@@ -130,7 +130,7 @@ int main(int argc, char* argv[]) {
   }
 
   rtc::InitializeSSL();
-  rtc::InitRandom(rtc::Time32());
+  rtc::InitRandom(webrtc::Time32());
   webrtc::test::ScopedKeyValueConfig field_trials;
   rtc::PhysicalSocketServer socket_server;
   rtc::AutoSocketServerThread thread(&socket_server);

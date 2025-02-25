@@ -19,12 +19,12 @@
 #include "rtc_base/thread.h"
 #include "test/gtest.h"
 
-namespace rtc {
+namespace webrtc {
 using ::webrtc::TimeDelta;
 
 TEST(TimeTest, TimeInMs) {
   int64_t ts_earlier = TimeMillis();
-  Thread::SleepMs(100);
+  rtc::Thread::SleepMs(100);
   int64_t ts_now = TimeMillis();
   // Allow for the thread to wakeup ~20ms early.
   EXPECT_GE(ts_now, ts_earlier + 80);
@@ -57,10 +57,10 @@ TEST(TimeTest, Intervals) {
 
 TEST(TimeTest, TestTimeDiff64) {
   int64_t ts_diff = 100;
-  int64_t ts_earlier = rtc::TimeMillis();
+  int64_t ts_earlier = TimeMillis();
   int64_t ts_later = ts_earlier + ts_diff;
-  EXPECT_EQ(ts_diff, rtc::TimeDiff(ts_later, ts_earlier));
-  EXPECT_EQ(-ts_diff, rtc::TimeDiff(ts_earlier, ts_later));
+  EXPECT_EQ(ts_diff, TimeDiff(ts_later, ts_earlier));
+  EXPECT_EQ(-ts_diff, TimeDiff(ts_earlier, ts_later));
 }
 
 class TmToSeconds : public ::testing::Test {
@@ -95,7 +95,7 @@ class TmToSeconds : public ::testing::Test {
       tm.tm_hour = rtc::CreateRandomId() % 24;
       tm.tm_min = rtc::CreateRandomId() % 60;
       tm.tm_sec = rtc::CreateRandomId() % 60;
-      int64_t t = rtc::TmToSeconds(tm);
+      int64_t t = TmToSeconds(tm);
       EXPECT_TRUE(t >= 0);
 
       // Now damage a random field and check that TmToSeconds is unhappy.
@@ -134,7 +134,7 @@ class TmToSeconds : public ::testing::Test {
           tm.tm_sec = 60;
           break;
       }
-      EXPECT_EQ(rtc::TmToSeconds(tm), -1);
+      EXPECT_EQ(TmToSeconds(tm), -1);
     }
     // Check consistency with the system gmtime_r.  With time_t, we can only
     // portably test dates until 2038, which is achieved by the % 0x80000000.
@@ -147,7 +147,7 @@ class TmToSeconds : public ::testing::Test {
 #else
       std::tm tm;
       EXPECT_TRUE(gmtime_r(&t, &tm));
-      EXPECT_TRUE(rtc::TmToSeconds(tm) == t);
+      EXPECT_TRUE(TmToSeconds(tm) == t);
 #endif
     }
   }
@@ -160,7 +160,7 @@ TEST_F(TmToSeconds, TestTmToSeconds) {
 // Test that all the time functions exposed by TimeUtils get time from the
 // fake clock when it's set.
 TEST(FakeClock, TimeFunctionsUseFakeClock) {
-  FakeClock clock;
+  rtc::FakeClock clock;
   SetClockForTesting(&clock);
 
   clock.SetTime(webrtc::Timestamp::Micros(987654));
@@ -176,12 +176,12 @@ TEST(FakeClock, TimeFunctionsUseFakeClock) {
 }
 
 TEST(FakeClock, InitialTime) {
-  FakeClock clock;
+  rtc::FakeClock clock;
   EXPECT_EQ(0, clock.TimeNanos());
 }
 
 TEST(FakeClock, SetTime) {
-  FakeClock clock;
+  rtc::FakeClock clock;
   clock.SetTime(webrtc::Timestamp::Micros(123));
   EXPECT_EQ(123000, clock.TimeNanos());
   clock.SetTime(webrtc::Timestamp::Micros(456));
@@ -189,7 +189,7 @@ TEST(FakeClock, SetTime) {
 }
 
 TEST(FakeClock, AdvanceTime) {
-  FakeClock clock;
+  rtc::FakeClock clock;
   clock.AdvanceTime(webrtc::TimeDelta::Micros(1u));
   EXPECT_EQ(1000, clock.TimeNanos());
   clock.AdvanceTime(webrtc::TimeDelta::Micros(2222u));
@@ -207,14 +207,14 @@ TEST(FakeClock, AdvanceTime) {
 TEST(FakeClock, SettingTimeWakesThreads) {
   int64_t real_start_time_ms = TimeMillis();
 
-  ThreadProcessingFakeClock clock;
+  rtc::ThreadProcessingFakeClock clock;
   SetClockForTesting(&clock);
 
-  std::unique_ptr<Thread> worker(Thread::CreateWithSocketServer());
+  std::unique_ptr<rtc::Thread> worker(rtc::Thread::CreateWithSocketServer());
   worker->Start();
 
   // Post an event that won't be executed for 10 seconds.
-  Event message_handler_dispatched;
+  rtc::Event message_handler_dispatched;
   worker->PostDelayedTask(
       [&message_handler_dispatched] { message_handler_dispatched.Set(); },
       TimeDelta::Seconds(60));
@@ -222,7 +222,7 @@ TEST(FakeClock, SettingTimeWakesThreads) {
   // Wait for a bit for the worker thread to be started and enter its socket
   // select(). Otherwise this test would be trivial since the worker thread
   // would process the event as soon as it was started.
-  Thread::Current()->SleepMs(1000);
+  rtc::Thread::Current()->SleepMs(1000);
 
   // Advance the fake clock, expecting the worker thread to wake up
   // and dispatch the message instantly.
@@ -238,4 +238,4 @@ TEST(FakeClock, SettingTimeWakesThreads) {
   EXPECT_LT(real_end_time_ms - real_start_time_ms, 10000);
 }
 
-}  // namespace rtc
+}  // namespace webrtc
