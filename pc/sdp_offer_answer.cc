@@ -645,8 +645,8 @@ std::vector<RtpEncodingParameters> GetSendEncodingsFromRemoteDescription(
         desc.receive_rids().begin(), desc.receive_rids().end(),
         [&layer](const RidDescription& rid) { return rid.rid == layer.rid; });
     if (rid_desc != desc.receive_rids().end() &&
-        !rid_desc->payload_types.empty()) {
-      int payload_type = rid_desc->payload_types[0];
+        !rid_desc->deserialized_payload_types.empty()) {
+      int payload_type = rid_desc->deserialized_payload_types[0];
       auto codec = std::find_if(desc.codecs().begin(), desc.codecs().end(),
                                 [payload_type](const cricket::Codec& codec) {
                                   return codec.id == payload_type;
@@ -814,7 +814,7 @@ cricket::MediaDescriptionOptions GetMediaDescriptionOptionsForTransceiver(
       auto send_codecs = transceiver->sender_internal()->GetSendCodecs();
       for (const cricket::Codec& codec : send_codecs) {
         if (codec.MatchesRtpCodec(*encoding.codec)) {
-          send_rid.payload_types.push_back(codec.id);
+          send_rid.codecs.push_back(codec);
           break;
         }
       }
