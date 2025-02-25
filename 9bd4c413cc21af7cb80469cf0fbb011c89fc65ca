@@ -88,6 +88,24 @@
       "parentUuid": "2ff9b488_cf0f7f19",
       "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ccff7e_bd6d3cef",
+        "filename": "modules/video_coding/packet_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-02-25T13:17:12Z",
+      "side": 1,
+      "message": "If `sps_pps_idr_is_h264_keyframe_` is true then `PacketBuffer` should never hand out a keyframe without its SPS/PPS.",
+      "parentUuid": "f16b2b17_594cd253",
+      "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
