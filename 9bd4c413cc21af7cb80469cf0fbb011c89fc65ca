@@ -124,6 +124,24 @@
       "parentUuid": "b3ccff7e_bd6d3cef",
       "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77a6344_da0548eb",
+        "filename": "modules/video_coding/packet_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-02-25T13:58:08Z",
+      "side": 1,
+      "message": "Ok in that case I believe it should be enough for us to enable the `WebRTC-SpsPpsIdrIsH264Keyframe` flag through the SDP. Thank you @philipel@chromium.org",
+      "parentUuid": "6d9013b2_21ebe3e7",
+      "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
