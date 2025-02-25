@@ -8,8 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#ifndef P2P_BASE_MOCK_ICE_TRANSPORT_H_
-#define P2P_BASE_MOCK_ICE_TRANSPORT_H_
+#ifndef P2P_TEST_MOCK_ICE_TRANSPORT_H_
+#define P2P_TEST_MOCK_ICE_TRANSPORT_H_
 
 #include <memory>
 #include <string>
@@ -83,4 +83,4 @@ class MockIceTransport : public IceTransportInternal {
 
 }  // namespace cricket
 
-#endif  // P2P_BASE_MOCK_ICE_TRANSPORT_H_
+#endif  // P2P_TEST_MOCK_ICE_TRANSPORT_H_

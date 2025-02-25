@@ -8,8 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#ifndef P2P_BASE_FAKE_ICE_TRANSPORT_H_
-#define P2P_BASE_FAKE_ICE_TRANSPORT_H_
+#ifndef P2P_TEST_FAKE_ICE_TRANSPORT_H_
+#define P2P_TEST_FAKE_ICE_TRANSPORT_H_
 
 #include <cstddef>
 #include <map>
@@ -513,4 +513,4 @@ class FakeIceTransportWrapper : public webrtc::IceTransportInterface {
 
 }  // namespace cricket
 
-#endif  // P2P_BASE_FAKE_ICE_TRANSPORT_H_
+#endif  // P2P_TEST_FAKE_ICE_TRANSPORT_H_
