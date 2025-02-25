@@ -1879,6 +1879,16 @@ const SessionDescriptionInterface* PeerConnection::pending_remote_description()
   return sdp_handler_->pending_remote_description();
 }
 
+const SessionDescriptionInterface* PeerConnection::last_created_offer() const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  return sdp_handler_->last_created_offer();
+}
+
+const SessionDescriptionInterface* PeerConnection::last_created_answer() const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  return sdp_handler_->last_created_answer();
+}
+
 void PeerConnection::Close() {
   RTC_DCHECK_RUN_ON(signaling_thread());
   TRACE_EVENT0("webrtc", "PeerConnection::Close");

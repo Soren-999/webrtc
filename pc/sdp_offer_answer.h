@@ -45,6 +45,7 @@
 #include "pc/connection_context.h"
 #include "pc/data_channel_controller.h"
 #include "pc/jsep_transport_controller.h"
+#include "pc/media_options.h"
 #include "pc/media_session.h"
 #include "pc/media_stream_observer.h"
 #include "pc/peer_connection_internal.h"
@@ -110,6 +111,8 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   const SessionDescriptionInterface* pending_local_description() const override;
   const SessionDescriptionInterface* pending_remote_description()
       const override;
+  const SessionDescriptionInterface* last_created_offer() const;
+  const SessionDescriptionInterface* last_created_answer() const;
 
   bool NeedsIceRestart(const std::string& content_name) const override;
   bool IceRestartPending(const std::string& content_name) const override;

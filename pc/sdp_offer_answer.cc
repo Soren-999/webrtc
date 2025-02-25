@@ -67,6 +67,7 @@
 #include "pc/dtls_transport.h"
 #include "pc/jsep_transport_controller.h"
 #include "pc/legacy_stats_collector.h"
+#include "pc/media_options.h"
 #include "pc/media_session.h"
 #include "pc/media_stream.h"
 #include "pc/media_stream_observer.h"
@@ -5639,6 +5640,18 @@ bool SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
 
 bool SdpOfferAnswerHandler::ConfiguredForMedia() const {
   return context_->media_engine();
+}
+
+const SessionDescriptionInterface* SdpOfferAnswerHandler::last_created_offer()
+    const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  return last_created_offer_.get();
+}
+
+const SessionDescriptionInterface* SdpOfferAnswerHandler::last_created_answer()
+    const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  return last_created_answer_.get();
 }
 
 }  // namespace webrtc
