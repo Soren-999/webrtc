@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694cfa36_4b62bb6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-25T18:58:06Z",
+      "side": 1,
+      "message": "Aiming a bit weaker than the pointer comparison for this:\n  https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/sdp_munging_detector.cc;l\u003d249?q\u003dsdp_munging_detector\n  \nDoes the plan make sense? Thinking of something similar to the transaction id we have on the sender",
+      "revId": "d9c3b38b16e0a09a9bf38ffafbf78e6e77212ccf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
