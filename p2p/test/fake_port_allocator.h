@@ -8,8 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#ifndef P2P_BASE_FAKE_PORT_ALLOCATOR_H_
-#define P2P_BASE_FAKE_PORT_ALLOCATOR_H_
+#ifndef P2P_TEST_FAKE_PORT_ALLOCATOR_H_
+#define P2P_TEST_FAKE_PORT_ALLOCATOR_H_
 
 #include <memory>
 #include <string>
@@ -288,4 +288,4 @@ class FakePortAllocator : public cricket::PortAllocator {
 
 }  // namespace cricket
 
-#endif  // P2P_BASE_FAKE_PORT_ALLOCATOR_H_
+#endif  // P2P_TEST_FAKE_PORT_ALLOCATOR_H_
