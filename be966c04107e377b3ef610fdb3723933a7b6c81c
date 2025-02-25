@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f21cf2d_79f8da81",
+        "filename": "common_video/h265/h265_bitstream_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-25T13:32:02Z",
+      "side": 1,
+      "message": "nit: This can be moved under if() it is used at. Some is true for some other vars.",
+      "range": {
+        "startLine": 391,
+        "startChar": 16,
+        "endLine": 391,
+        "endChar": 36
+      },
+      "revId": "be966c04107e377b3ef610fdb3723933a7b6c81c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
