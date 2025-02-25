@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8c1d84_5470c45a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-02-25T09:39:43Z",
+      "side": 1,
+      "message": "Add `[CfM M132]` prefix to the description? Similar to https://chromium-review.googlesource.com/c/chromium/src/+/6287449",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "1716c47a118b1219c3e3f3d32bca7a9f05edfb5b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
