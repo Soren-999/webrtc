@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fd63a7_3163f84d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-25T08:31:06Z",
+      "side": 1,
+      "message": "It turned out that we have dependencies on the integer values of the cricket:: enum, but not on the webrtc:: enum, so it was simpler to rearrange the webrtc:: enum to match the cricket one.",
+      "revId": "b4f9bcbab3bddbe9431921bb9214a67f9d367d29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ea897b_dc383bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-25T08:31:06Z",
+      "side": 1,
+      "message": "It turned out that we depended on the integer values of cricket::MediaType, but so far it seems that nothing depends on the values of webrtc::MediaType, so let\u0027s try to harmonize them this way.",
+      "revId": "b4f9bcbab3bddbe9431921bb9214a67f9d367d29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
