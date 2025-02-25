@@ -106,6 +106,24 @@
       "parentUuid": "f16b2b17_594cd253",
       "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9013b2_21ebe3e7",
+        "filename": "modules/video_coding/packet_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-02-25T13:48:52Z",
+      "side": 1,
+      "message": "Ok, got it. So even though `Received H.264-IDR frame (SPS: 0, PPS: 0). Treating as delta frame since WebRTC-SpsPpsIdrIsH264Keyframe is enabled.` would be logged. Packet buffer won\u0027t actually push the frame to the decoder as the delta frame.\n\nCould we think about logging it differently then? As it\u0027s quit misleading.",
+      "parentUuid": "b3ccff7e_bd6d3cef",
+      "revId": "9bd4c413cc21af7cb80469cf0fbb011c89fc65ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
