@@ -110,6 +110,30 @@
       },
       "revId": "3c2cb997c3cd53ccc017edc73ddfefffd767cf44",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca22e60c_1c8d7dc0",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-25T07:26:16Z",
+      "side": 1,
+      "message": "The latest patch set fails the following peerconnection_unittests:\n\nPeerConnectionEncodingsIntegrationTest.SetParametersRejectsNonNegotiatedCodecParameterVideo\n\nPeerConnectionEncodingsIntegrationTest.SetParametersRejectsNonRemotelyNegotiatedCodecParameterVideo",
+      "parentUuid": "3c104e13_d2e2b215",
+      "range": {
+        "startLine": 1444,
+        "startChar": 25,
+        "endLine": 1444,
+        "endChar": 36
+      },
+      "revId": "3c2cb997c3cd53ccc017edc73ddfefffd767cf44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
