@@ -1712,7 +1712,7 @@ void BuildRtpContentAttributes(const MediaContentDescription* media_desc,
     for (const RidDescription& rid_description : track.rids()) {
       InitAttrLine(kAttributeRid, &os);
       os << kSdpDelimiterColon
-         << serializer.SerializeRidDescription(rid_description);
+         << serializer.SerializeRidDescription(*media_desc, rid_description);
       AddLine(os.str(), message);
     }
   }
@@ -1720,7 +1720,7 @@ void BuildRtpContentAttributes(const MediaContentDescription* media_desc,
   for (const RidDescription& rid_description : media_desc->receive_rids()) {
     InitAttrLine(kAttributeRid, &os);
     os << kSdpDelimiterColon
-       << serializer.SerializeRidDescription(rid_description);
+       << serializer.SerializeRidDescription(*media_desc, rid_description);
     AddLine(os.str(), message);
   }
 
@@ -2420,7 +2420,7 @@ static void RemoveInvalidRidDescriptions(const std::vector<int>& payload_types,
     // from the "m=" line is discarded from the set of values in the
     // "pt=".  If no values are left in the "pt=" parameter after this
     // processing, then the "a=rid" line is discarded.
-    if (rid.payload_types.empty()) {
+    if (rid.deserialized_payload_types.empty()) {
       // If formats were not specified, rid should not be removed.
       continue;
     }
@@ -2428,21 +2428,22 @@ static void RemoveInvalidRidDescriptions(const std::vector<int>& payload_types,
     // Note: Spec does not mention how to handle duplicate formats.
     // Media section does not handle duplicates either.
     std::set<int> removed_formats;
-    for (int payload_type : rid.payload_types) {
+    for (int payload_type : rid.deserialized_payload_types) {
       if (!absl::c_linear_search(payload_types, payload_type)) {
         removed_formats.insert(payload_type);
       }
     }
 
-    rid.payload_types.erase(
-        std::remove_if(rid.payload_types.begin(), rid.payload_types.end(),
+    rid.deserialized_payload_types.erase(
+        std::remove_if(rid.deserialized_payload_types.begin(),
+                       rid.deserialized_payload_types.end(),
                        [&removed_formats](int format) {
                          return removed_formats.count(format) > 0;
                        }),
-        rid.payload_types.end());
+        rid.deserialized_payload_types.end());
 
     // If all formats were removed then remove the rid alogether.
-    if (rid.payload_types.empty()) {
+    if (rid.deserialized_payload_types.empty()) {
       to_remove.insert(rid.rid);
     }
   }
@@ -3301,7 +3302,7 @@ bool ParseContent(absl::string_view message,
         }
         RTCErrorOr<RidDescription> error_or_rid_description =
             deserializer.DeserializeRidDescription(
-                line->substr(kRidPrefixLength));
+                *media_desc, line->substr(kRidPrefixLength));
 
         // Malformed a=rid lines are discarded.
         if (!error_or_rid_description.ok()) {
