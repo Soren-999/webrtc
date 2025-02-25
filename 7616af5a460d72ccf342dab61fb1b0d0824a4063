@@ -16,6 +16,23 @@
       "message": "Another no-behavior-change-expected. Just moving closer to the shape I want.",
       "revId": "7616af5a460d72ccf342dab61fb1b0d0824a4063",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791d441b_cd23e190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-25T12:48:33Z",
+      "side": 1,
+      "message": "I thought I had already approved this... +1",
+      "revId": "7616af5a460d72ccf342dab61fb1b0d0824a4063",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
