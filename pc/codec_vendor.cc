@@ -162,6 +162,8 @@ const Codec* GetAssociatedCodecForRed(const CodecList& codec_list,
 void MergeCodecs(const CodecList& reference_codecs,
                  CodecList& offered_codecs,
                  UsedPayloadTypes* used_pltypes) {
+  RTC_LOG(LS_ERROR) << "DEBUG: Merge reference_codecs" << reference_codecs;
+  RTC_LOG(LS_ERROR) << "DEBUG: Merge offered_codecs" << offered_codecs;
   // Add all new codecs that are not RTX/RED codecs.
   // The two-pass splitting of the loops means preferring payload types
   // of actual codecs with respect to collisions.
@@ -224,6 +226,7 @@ void MergeCodecs(const CodecList& reference_codecs,
     }
   }
   offered_codecs.CheckConsistency();
+  RTC_LOG(LS_ERROR) << "DEBUG: Merged codecs" << offered_codecs;
 }
 
 // `codecs` is a full list of codecs with correct payload type mappings, which
@@ -525,6 +528,7 @@ webrtc::RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
           ? GetAudioCodecsForAnswer(offer_rtd, answer_rtd)
           : GetVideoCodecsForAnswer(offer_rtd, answer_rtd);
   if (!media_description_options.codec_preferences.empty()) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Matching with codec preferences";
     filtered_codecs = MatchCodecPreference(
         media_description_options.codec_preferences, codecs, supported_codecs);
   } else {
@@ -547,6 +551,7 @@ webrtc::RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
         }
       }
     }
+    RTC_LOG(LS_ERROR) << "DEBUG: filtered_codecs" << filtered_codecs;
     // Add other supported codecs.
     CodecList other_codecs;
     for (const Codec& codec : supported_codecs) {
@@ -555,6 +560,9 @@ webrtc::RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
         // We should use the local codec with local parameters and the codec id
         // would be correctly mapped in `NegotiateCodecs`.
         other_codecs.push_back(codec);
+        RTC_LOG(LS_ERROR) << "DEBUG: Adding supported codec " << codec;
+      } else {
+        RTC_LOG(LS_ERROR) << "DEBUG: Ignoring supported codec " << codec;
       }
     }
 
@@ -582,6 +590,9 @@ void CodecVendor::NegotiateCodecs(const CodecList& local_codecs,
                                   const CodecList& offered_codecs,
                                   std::vector<Codec>* negotiated_codecs,
                                   bool keep_offer_order) {
+  RTC_LOG(LS_ERROR) << "DEBUG: Negotiate local = " << local_codecs;
+  RTC_LOG(LS_ERROR) << "DEBUG: Negotiate offered = " << offered_codecs;
+  std::map<int, int> pt_mapping_table;
   for (const Codec& ours : local_codecs) {
     std::optional<Codec> theirs =
         FindMatchingCodec(local_codecs, offered_codecs, ours);
@@ -592,13 +603,6 @@ void CodecVendor::NegotiateCodecs(const CodecList& local_codecs,
       NegotiatePacketization(ours, *theirs, &negotiated);
       negotiated.IntersectFeedbackParams(*theirs);
       if (negotiated.GetResiliencyType() == Codec::ResiliencyType::kRtx) {
-        const auto apt_it =
-            theirs->params.find(kCodecParamAssociatedPayloadType);
-        // webrtc::FindMatchingCodec shouldn't return something with no apt
-        // value.
-        RTC_DCHECK(apt_it != theirs->params.end());
-        negotiated.SetParam(kCodecParamAssociatedPayloadType, apt_it->second);
-
         // We support parsing the declarative rtx-time parameter.
         const auto rtx_time_it = theirs->params.find(kCodecParamRtxTime);
         if (rtx_time_it != theirs->params.end()) {
@@ -623,9 +627,39 @@ void CodecVendor::NegotiateCodecs(const CodecList& local_codecs,
         NegotiateTxMode(ours, *theirs, &negotiated);
       }
 #endif
+      // Use their ID, if available.
+      RTC_LOG(LS_ERROR) << "Changing PT " << negotiated.id << " to "
+                        << theirs->id;
+      pt_mapping_table.insert({negotiated.id, theirs->id});
       negotiated.id = theirs->id;
       negotiated.name = theirs->name;
       negotiated_codecs->push_back(std::move(negotiated));
+    }
+  }
+  // Fix up apt parameters that point to other PTs.
+  for (Codec& negotiated : *negotiated_codecs) {
+    if (negotiated.GetResiliencyType() == Codec::ResiliencyType::kRtx) {
+      // Change the apt value according to the pt mapping table.
+      // This avoids changing to apt values that don't exist any more.
+      std::string apt_str;
+      if (!negotiated.GetParam(kCodecParamAssociatedPayloadType, &apt_str)) {
+        RTC_LOG(LS_WARNING) << "No apt value";
+        continue;
+      }
+      int apt_value;
+      if (!rtc::FromString(apt_str, &apt_value)) {
+        RTC_LOG(LS_WARNING) << "Unconvertable apt value";
+        continue;
+      }
+      if (pt_mapping_table.count(apt_value) != 1) {
+        RTC_LOG(LS_WARNING) << "Unmapped apt value " << apt_value;
+        continue;
+      }
+      RTC_LOG(LS_ERROR) << "DEBUG: Changing RTX APT from " << apt_value
+                        << " to " << pt_mapping_table.at(apt_value)
+                        << " for codec " << negotiated;
+      negotiated.SetParam(kCodecParamAssociatedPayloadType,
+                          pt_mapping_table.at(apt_value));
     }
   }
   if (keep_offer_order) {
@@ -770,12 +804,34 @@ void CodecVendor::GetCodecsForAnswer(
       }
     } else if (IsMediaContentOfType(&content, MEDIA_TYPE_VIDEO)) {
       CodecList offered_codecs(content.media_description()->codecs());
+      std::vector<Codec> pending_rtx_codecs;
       for (const Codec& offered_video_codec : offered_codecs) {
         if (!FindMatchingCodec(offered_codecs, filtered_offered_video_codecs,
                                offered_video_codec) &&
             FindMatchingCodec(offered_codecs, all_video_codecs(),
                               offered_video_codec)) {
+          // Special case: If it's an RTX codec, and the APT points to
+          // a codec that is not yet in the codec list, put it aside.
+          if (offered_video_codec.GetResiliencyType() ==
+                  Codec::ResiliencyType::kRtx &&
+              !GetAssociatedCodecForRtx(filtered_offered_video_codecs,
+                                        offered_video_codec)) {
+            RTC_LOG(LS_ERROR) << "DEBUG: Pushing codec " << offered_video_codec
+                              << " to Pending";
+            pending_rtx_codecs.push_back(offered_video_codec);
+            continue;
+          }
+          RTC_LOG(LS_ERROR) << "DEBUG: Pushing codec " << offered_video_codec;
           filtered_offered_video_codecs.push_back(offered_video_codec);
+        }
+      }
+      // If the associated codec showed up later in the codec list,
+      // append the corresponding RTX codec.
+      for (const Codec& codec : pending_rtx_codecs) {
+        if (GetAssociatedCodecForRtx(filtered_offered_video_codecs, codec)) {
+          RTC_LOG(LS_ERROR)
+              << "DEBUG: Pushing pending codec " << codec << " to answer";
+          filtered_offered_video_codecs.push_back(codec);
         }
       }
     }
@@ -785,6 +841,7 @@ void CodecVendor::GetCodecsForAnswer(
   // `remote_offer`.
   MergeCodecs(filtered_offered_audio_codecs, audio_codec_list, &used_pltypes);
   MergeCodecs(filtered_offered_video_codecs, video_codec_list, &used_pltypes);
+  RTC_LOG(LS_ERROR) << "DEBUG: video codecs " << video_codec_list;
   *audio_codecs = audio_codec_list.codecs();
   *video_codecs = video_codec_list.codecs();
 }
