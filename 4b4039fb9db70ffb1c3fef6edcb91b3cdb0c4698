@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2b4403_fd1f229f",
+        "filename": "p2p/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-26T21:03:13Z",
+      "side": 1,
+      "message": "boo sigslot!",
+      "revId": "4b4039fb9db70ffb1c3fef6edcb91b3cdb0c4698",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
