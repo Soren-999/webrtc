@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ff50e5_23980999",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-26T08:52:29Z",
+      "side": 1,
+      "message": "We\u0027ll need to do that on the signaling thread to avoid horrors but I assume it\u0027s just about putting the method call in the right place.\n\nI feel like our \"proxy\" objects are just foot guns, part of me wants them to just CHECK-crash if you call them, but that\u0027s not what we do for other methods so let\u0027s not here either.\n\nBut now I\u0027m ranting :D ignore me.\n\nSpeaking of rant, wow that\u0027s a lot of #include file updates the IWYU bot must be aggressive",
+      "revId": "31fc47688de564be4a079d624651768b6846587c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf058d7_eee7f311",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-26T08:52:29Z",
+      "side": 1,
+      "message": "I\u0027m a little lost, why do we need to do stuff like this in Chromium versus WebRTC? I thought we would just expose an enum or something...",
+      "revId": "31fc47688de564be4a079d624651768b6846587c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7174a5f1_3ac2cd09",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-26T08:52:29Z",
+      "side": 1,
+      "message": "(I would have thought that there would be some downstream dependency on overriding this interfaces forcing us to have default impls of these, but I searched and I couldn\u0027t find any outside of WebRTC internally or in chromium so I think we\u0027re good)",
+      "revId": "31fc47688de564be4a079d624651768b6846587c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
