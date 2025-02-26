@@ -33,6 +33,75 @@
       "message": "PTAL ?",
       "revId": "d10e0637a255c0c579bc96349dcbe1f1271bac99",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8088c7c7_93bfd2ba",
+        "filename": "audio/audio_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-02-26T15:07:26Z",
+      "side": 1,
+      "message": "This check doesn\u0027t seem strictly necessary, just call UpdateNullAudioPollerState directly.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "d10e0637a255c0c579bc96349dcbe1f1271bac99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa08321b_4fb059a9",
+        "filename": "audio/audio_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-02-26T15:07:26Z",
+      "side": 1,
+      "message": "I suppose we will call this repeatedly if SetRecording(false) is called multiple times (even though Recording() and RecordingIsInitialized() is false). But it should be fine/safe?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 25
+      },
+      "revId": "d10e0637a255c0c579bc96349dcbe1f1271bac99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6714a3c0_9e13a3f5",
+        "filename": "call/test/mock_audio_receive_stream.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-02-26T15:07:26Z",
+      "side": 1,
+      "message": "nit: fix",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "d10e0637a255c0c579bc96349dcbe1f1271bac99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

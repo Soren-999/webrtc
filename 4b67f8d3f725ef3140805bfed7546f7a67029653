@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99b9a32_fb31d123",
+        "filename": "audio/audio_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-02-26T15:07:26Z",
+      "side": 0,
+      "message": "Wow ths was ugly :)",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "4b67f8d3f725ef3140805bfed7546f7a67029653",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
