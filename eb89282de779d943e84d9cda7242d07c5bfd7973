@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "542a94c1_4ed47e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-02-26T11:38:57Z",
+      "side": 1,
+      "message": "sprang@: Moved you to cc, since Harald owns the other files and reviewed the whole thing (which is quite small and focused on encoded transforms, on which Harald is an expert). Still, feel free to review and I\u0027ll happily incorporate any comments you may have in a follow-up CL if necessary.",
+      "revId": "eb89282de779d943e84d9cda7242d07c5bfd7973",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
