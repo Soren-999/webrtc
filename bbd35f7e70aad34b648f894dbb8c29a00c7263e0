@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e59a8e4_e820c1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-26T18:06:54Z",
+      "side": 1,
+      "message": "This will require disabling at least one WPT test before landing, but it looks OK to me.",
+      "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
