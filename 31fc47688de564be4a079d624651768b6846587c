@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8b5578_67a37431",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-26T16:48:36Z",
+      "side": 1,
+      "message": "This is a problem in general for these methods but they are all DCHECK-d. I wonder why they are not marked as guarded-by ...\n\nIWYU is getting there, we will be better off afterwards. There is one remaining failure here which I can\u0027t figure out and can not reproduce locally but I think that is a tool issue. Will add the suppression before landing but keep the bot in the loop until then.",
+      "parentUuid": "94ff50e5_23980999",
+      "revId": "31fc47688de564be4a079d624651768b6846587c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf058d7_eee7f311",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-26T08:52:29Z",
       "side": 1,
       "message": "I\u0027m a little lost, why do we need to do stuff like this in Chromium versus WebRTC? I thought we would just expose an enum or something...",
+      "revId": "31fc47688de564be4a079d624651768b6846587c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5ceb09_145ccf35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-26T16:48:36Z",
+      "side": 1,
+      "message": "ah I forgot to show how it works in Chromium:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6285737\nwhich should also give you pointers to what Chromium does in the normal case. Not happy with that but ... we can work on that!\n\nWhat I still need to check is whether my plan actually works and this lets us avoid the munging detection.",
+      "parentUuid": "7bf058d7_eee7f311",
       "revId": "31fc47688de564be4a079d624651768b6846587c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
