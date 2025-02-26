@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5326838_d2b26202",
+        "filename": "rtc_base/weak_ptr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-26T21:49:19Z",
+      "side": 1,
+      "message": "I am surprised the preprocessor allows this self-include. It works because of the include guards but if this was tool-generated check the tool ;-)",
+      "revId": "d01d07d8aa39fc31f1b566bae9aeb2cf2a0c90df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
