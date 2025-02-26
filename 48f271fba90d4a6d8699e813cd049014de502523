@@ -34,6 +34,29 @@
       "parentUuid": "c0d6a9ac_d371426b",
       "revId": "48f271fba90d4a6d8699e813cd049014de502523",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a9d2cd_5368eced",
+        "filename": "stats/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-02-26T10:31:20Z",
+      "side": 1,
+      "message": "Let\u0027s remove this dependency. I think rtc_base:rtc_json is supposed to wrap the jsoncpp targets.\n\nSee https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/strings/json.h;l\u003d18;drc\u003dedc5d89a546f17a4f2ac23e88ff47db9eb7a91bd https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/BUILD.gn;l\u003d791;drc\u003dd9593037dd859d8a1befa5a02ef4c7774a124c4e",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "48f271fba90d4a6d8699e813cd049014de502523",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
