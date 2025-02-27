@@ -16,6 +16,23 @@
       "message": "Just cleanup.",
       "revId": "5f18d3314cd05310a31d8ad67f517e796380f23e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4d46e6_b1110cc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-27T12:15:46Z",
+      "side": 1,
+      "message": "LGTM assuming this is a pure refactoring",
+      "revId": "5f18d3314cd05310a31d8ad67f517e796380f23e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
