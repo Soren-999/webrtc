@@ -85,7 +85,7 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
 }
 
 - (void)dealloc {
-  if (_nativeRtpReceiver) {
+  if (_nativeRtpReceiver && _delegate) {
     _nativeRtpReceiver->SetObserver(nullptr);
   }
 }
@@ -116,6 +116,12 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
   _nativeRtpReceiver->SetFrameDecryptor(frameDecryptor);
 }
 
+- (void)setDelegate:(id<RTCRtpReceiverDelegate>)delegate {
+  _observer.reset(new webrtc::RtpReceiverDelegateAdapter(self));
+  _delegate = delegate;
+  _nativeRtpReceiver->SetObserver(_observer.get());
+}
+
 #pragma mark - Private
 
 - (rtc::scoped_refptr<webrtc::RtpReceiverInterface>)nativeRtpReceiver {
@@ -133,8 +139,6 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
     RTCLogInfo(@"RTC_OBJC_TYPE(RTCRtpReceiver)(%p): created receiver: %@",
                self,
                self.description);
-    _observer.reset(new webrtc::RtpReceiverDelegateAdapter(self));
-    _nativeRtpReceiver->SetObserver(_observer.get());
   }
   return self;
 }
