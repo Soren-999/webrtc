@@ -775,12 +775,29 @@ void CodecVendor::GetCodecsForAnswer(
       }
     } else if (IsMediaContentOfType(&content, MEDIA_TYPE_VIDEO)) {
       CodecList offered_codecs(content.media_description()->codecs());
+      std::vector<Codec> pending_rtx_codecs;
       for (const Codec& offered_video_codec : offered_codecs) {
         if (!FindMatchingCodec(offered_codecs, filtered_offered_video_codecs,
                                offered_video_codec) &&
             FindMatchingCodec(offered_codecs, all_video_codecs(),
                               offered_video_codec)) {
+          // Special case: If it's an RTX codec, and the APT points to
+          // a codec that is not yet in the codec list, put it aside.
+          if (offered_video_codec.GetResiliencyType() ==
+                  Codec::ResiliencyType::kRtx &&
+              !GetAssociatedCodecForRtx(filtered_offered_video_codecs,
+                                        offered_video_codec)) {
+            pending_rtx_codecs.push_back(offered_video_codec);
+            continue;
+          }
           filtered_offered_video_codecs.push_back(offered_video_codec);
+        }
+      }
+      // If the associated codec showed up later in the codec list,
+      // append the corresponding RTX codec.
+      for (const Codec& codec : pending_rtx_codecs) {
+        if (GetAssociatedCodecForRtx(filtered_offered_video_codecs, codec)) {
+          filtered_offered_video_codecs.push_back(codec);
         }
       }
     }
