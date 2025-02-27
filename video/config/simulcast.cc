@@ -197,6 +197,8 @@ int GetDefaultSimulcastTemporalLayers(VideoCodecType codec) {
     case webrtc::kVideoCodecH265:
       return 1;
   }
+  RTC_DCHECK_NOTREACHED() << "Unsupported codec.";
+  return 1;
 }
 
 std::vector<SimulcastFormat> GetSimulcastFormats(
