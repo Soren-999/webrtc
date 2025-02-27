@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88fc76f5_d8475e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-27T19:17:41Z",
+      "side": 1,
+      "message": "ISAC vestiges found while looking at what we would do if someone munged CN/48000 (which I think is a no-op?)",
+      "revId": "67589609f65d5608ea906af740ee810703d9a55f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
