@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca569d78_d340bcdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-27T12:19:37Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "805c6bc7_67e57906",
@@ -52,6 +69,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac149fa_829ef36c",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-27T12:19:37Z",
+      "side": 1,
+      "message": "Yep, that was a debug log that I forgot to mark as debug. Removing.",
+      "parentUuid": "805c6bc7_67e57906",
+      "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7f0f249_2506503f",
@@ -65,6 +100,24 @@
       "writtenOn": "2025-02-27T12:08:19Z",
       "side": 1,
       "message": "Maybe log here instead?\n\nDo we always log or should we make sure only to log if PT changes to avoid \"changing from X to X\" logs?",
+      "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51961e3_2df82a2a",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-27T12:19:37Z",
+      "side": 1,
+      "message": "I don\u0027t think we should log except for debugging. Remapping is (unfortunately) normal in the current design.",
+      "parentUuid": "a7f0f249_2506503f",
       "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
