@@ -95,6 +95,12 @@ enum {
   // Exclude link-local network interfaces
   // from considertaion after adapter enumeration.
   PORTALLOCATOR_DISABLE_LINK_LOCAL_NETWORKS = 0x10000,
+
+  // Don't allocate kHost candidate (but allow STUN).
+  // This is useful on IOS when "local network access permission"
+  // has not been granted. Using DISABLE_HOST one can use STUN candidates
+  // without kHost candidates, so that IOS is kept happy.
+  PORTALLOCATOR_DISABLE_HOST = 0x20000,
 };
 
 // Defines various reasons that have caused ICE regathering.

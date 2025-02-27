@@ -1446,6 +1446,12 @@ void AllocationSequence::CreateUDPPorts() {
     return;
   }
 
+  if (IsFlagSet(PORTALLOCATOR_DISABLE_HOST)) {
+    RTC_LOG(LS_VERBOSE)
+        << "AllocationSequence: Host candidates disabled, skipping UDPPort.";
+    return;
+  }
+
   // TODO(mallinath) - Remove UDPPort creating socket after shared socket
   // is enabled completely.
   std::unique_ptr<UDPPort> port;
@@ -1528,7 +1534,9 @@ void AllocationSequence::CreateStunPorts() {
     return;
   }
 
-  if (IsFlagSet(PORTALLOCATOR_ENABLE_SHARED_SOCKET)) {
+  if (IsFlagSet(PORTALLOCATOR_ENABLE_SHARED_SOCKET) &&
+      !IsFlagSet(PORTALLOCATOR_DISABLE_HOST)) {
+    // The stun candidates are handled by the UDPPort.
     return;
   }
 
@@ -1538,16 +1546,29 @@ void AllocationSequence::CreateStunPorts() {
     return;
   }
 
-  std::unique_ptr<StunPort> port = StunPort::Create(
-      {.network_thread = session_->network_thread(),
-       .socket_factory = session_->socket_factory(),
-       .network = network_,
-       .ice_username_fragment = session_->username(),
-       .ice_password = session_->password(),
-       .field_trials = session_->allocator()->field_trials()},
-      session_->allocator()->min_port(), session_->allocator()->max_port(),
-      config_->StunServers(),
-      session_->allocator()->stun_candidate_keepalive_interval());
+  std::unique_ptr<StunPort> port;
+  if (IsFlagSet(PORTALLOCATOR_DISABLE_HOST)) {
+    port = StunPort::Create(
+        {.network_thread = session_->network_thread(),
+         .socket_factory = session_->socket_factory(),
+         .network = network_,
+         .ice_username_fragment = session_->username(),
+         .ice_password = session_->password(),
+         .field_trials = session_->allocator()->field_trials()},
+        udp_socket_.get(), config_->StunServers(),
+        session_->allocator()->stun_candidate_keepalive_interval());
+  } else {
+    port = StunPort::Create(
+        {.network_thread = session_->network_thread(),
+         .socket_factory = session_->socket_factory(),
+         .network = network_,
+         .ice_username_fragment = session_->username(),
+         .ice_password = session_->password(),
+         .field_trials = session_->allocator()->field_trials()},
+        session_->allocator()->min_port(), session_->allocator()->max_port(),
+        config_->StunServers(),
+        session_->allocator()->stun_candidate_keepalive_interval());
+  }
   if (port) {
     port->SetIceTiebreaker(session_->allocator()->ice_tiebreaker());
     session_->AddAllocatedPort(port.release(), this);

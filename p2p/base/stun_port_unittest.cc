@@ -212,7 +212,8 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
   void CreateSharedUdpPort(
       const rtc::SocketAddress& server_addr,
       rtc::AsyncPacketSocket* socket,
-      const webrtc::FieldTrialsView* field_trials = nullptr) {
+      const webrtc::FieldTrialsView* field_trials = nullptr,
+      bool udp_port = true) {
     if (socket) {
       socket_.reset(socket);
     } else {
@@ -226,15 +227,26 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
         });
     ServerAddresses stun_servers;
     stun_servers.insert(server_addr);
-    stun_port_ = cricket::UDPPort::Create(
-        {.network_thread = &thread_,
-         .socket_factory = socket_factory(),
-         .network = network_,
-         .ice_username_fragment = rtc::CreateRandomString(16),
-         .ice_password = rtc::CreateRandomString(22),
-         .field_trials = field_trials},
-        socket_.get(), false, std::nullopt);
-    stun_port_->set_server_addresses(stun_servers);
+    if (udp_port) {
+      stun_port_ = cricket::UDPPort::Create(
+          {.network_thread = &thread_,
+           .socket_factory = socket_factory(),
+           .network = network_,
+           .ice_username_fragment = rtc::CreateRandomString(16),
+           .ice_password = rtc::CreateRandomString(22),
+           .field_trials = field_trials},
+          socket_.get(), false, std::nullopt);
+      stun_port_->set_server_addresses(stun_servers);
+    } else {
+      stun_port_ = cricket::StunPort::Create(
+          {.network_thread = &thread_,
+           .socket_factory = socket_factory(),
+           .network = network_,
+           .ice_username_fragment = rtc::CreateRandomString(16),
+           .ice_password = rtc::CreateRandomString(22),
+           .field_trials = field_trials},
+          socket_.get(), stun_servers, stun_keepalive_delay_);
+    }
     ASSERT_TRUE(stun_port_ != NULL);
     stun_port_->SetIceTiebreaker(kTiebreakerDefault);
     stun_port_->SignalPortComplete.connect(this,
@@ -328,6 +340,15 @@ class FakeClockBase {
 
 class StunPortTest : public FakeClockBase, public StunPortTestBase {};
 
+// Test both UDPPort and StunPort using shared socket.
+class StunPortSharedSocketTest
+    : public StunPortTest,
+      public ::testing::WithParamInterface</* use UDPPort */ bool> {};
+
+INSTANTIATE_TEST_SUITE_P(StunPortSharedSocketTest,
+                         StunPortSharedSocketTest,
+                         ::testing::Values(true, false));
+
 // Test that we can create a STUN port.
 TEST_F(StunPortTest, TestCreateStunPort) {
   CreateStunPort(kStunServerAddr1);
@@ -336,9 +357,13 @@ TEST_F(StunPortTest, TestCreateStunPort) {
 }
 
 // Test that we can create a UDP port.
-TEST_F(StunPortTest, TestCreateUdpPort) {
-  CreateSharedUdpPort(kStunServerAddr1, nullptr, nullptr);
-  EXPECT_EQ(IceCandidateType::kHost, port()->Type());
+TEST_P(StunPortSharedSocketTest, TestCreateUdpPort) {
+  CreateSharedUdpPort(kStunServerAddr1, nullptr, nullptr, GetParam());
+  if (GetParam()) {
+    EXPECT_EQ(IceCandidateType::kHost, port()->Type());
+  } else {
+    EXPECT_EQ(IceCandidateType::kSrflx, port()->Type());
+  }
   EXPECT_EQ(0U, port()->Candidates().size());
 }
 
@@ -505,19 +530,25 @@ TEST_F(StunPortTest, TestKeepAliveResponse) {
 }
 
 // Test that a local candidate can be generated using a shared socket.
-TEST_F(StunPortTest, TestSharedSocketPrepareAddress) {
-  CreateSharedUdpPort(kStunServerAddr1, nullptr, nullptr);
+TEST_P(StunPortSharedSocketTest, TestSharedSocketPrepareAddress) {
+  CreateSharedUdpPort(kStunServerAddr1, nullptr, nullptr, GetParam());
   PrepareAddress();
   EXPECT_THAT(
       webrtc::WaitUntil([&] { return done(); }, IsTrue(),
                         {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
                          .clock = &fake_clock}),
       webrtc::IsRtcOk());
-  ASSERT_EQ(2U, port()->Candidates().size());
-  EXPECT_EQ(port()->Candidates()[0].type(), IceCandidateType::kHost);
-  EXPECT_TRUE(kPrivateIP.EqualIPs(port()->Candidates()[0].address()));
-  EXPECT_EQ(port()->Candidates()[1].type(), IceCandidateType::kSrflx);
-  EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[1].address()));
+  if (GetParam()) {
+    ASSERT_EQ(2U, port()->Candidates().size());
+    EXPECT_EQ(port()->Candidates()[0].type(), IceCandidateType::kHost);
+    EXPECT_TRUE(kPrivateIP.EqualIPs(port()->Candidates()[0].address()));
+    EXPECT_EQ(port()->Candidates()[1].type(), IceCandidateType::kSrflx);
+    EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[1].address()));
+  } else {
+    ASSERT_EQ(1U, port()->Candidates().size());
+    EXPECT_EQ(port()->Candidates()[0].type(), IceCandidateType::kSrflx);
+    EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[0].address()));
+  }
 }
 
 // Test that we still get a local candidate with invalid stun server hostname.
@@ -543,32 +574,35 @@ TEST_F(StunPortTestWithRealClock,
 
 // Test that a stun candidate (srflx candidate) is generated whose address is
 // equal to that of a local candidate if mDNS obfuscation is enabled.
-TEST_F(StunPortTest, TestStunCandidateGeneratedWithMdnsObfuscationEnabled) {
+TEST_P(StunPortSharedSocketTest,
+       TestStunCandidateGeneratedWithMdnsObfuscationEnabled) {
   EnableMdnsObfuscation();
-  CreateSharedUdpPort(kStunServerAddr1, nullptr);
+  CreateSharedUdpPort(kStunServerAddr1, nullptr, nullptr, GetParam());
   PrepareAddress();
   EXPECT_THAT(
       webrtc::WaitUntil([&] { return done(); }, IsTrue(),
                         {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
                          .clock = &fake_clock}),
       webrtc::IsRtcOk());
-  ASSERT_EQ(2U, port()->Candidates().size());
 
-  // One of the generated candidates is a local candidate and the other is a
-  // stun candidate.
-  EXPECT_NE(port()->Candidates()[0].type(), port()->Candidates()[1].type());
-  if (port()->Candidates()[0].is_local()) {
+  int srfx_index = 0;
+  if (GetParam()) {
+    ASSERT_EQ(2U, port()->Candidates().size());
+    EXPECT_NE(port()->Candidates()[0].type(), port()->Candidates()[1].type());
+    if (port()->Candidates()[0].is_local()) {
+      // One of the generated candidates is a local candidate and the other is a
+      // stun candidate.
+      srfx_index = 1;
+    }
     EXPECT_EQ(kMsdnAddress.HostAsSensitiveURIString(),
-              port()->Candidates()[0].address().HostAsSensitiveURIString());
-    EXPECT_TRUE(port()->Candidates()[1].is_stun());
-    EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[1].address()));
-  } else {
-    EXPECT_TRUE(port()->Candidates()[0].is_stun());
-    EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[0].address()));
-    EXPECT_TRUE(port()->Candidates()[1].is_local());
-    EXPECT_EQ(kMsdnAddress.HostAsSensitiveURIString(),
-              port()->Candidates()[1].address().HostAsSensitiveURIString());
+              port()
+                  ->Candidates()[1 - srfx_index]
+                  .address()
+                  .HostAsSensitiveURIString());
   }
+
+  EXPECT_TRUE(port()->Candidates()[srfx_index].is_stun());
+  EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[srfx_index].address()));
 }
 
 // Test that the same address is added only once if two STUN servers are in
@@ -657,9 +691,9 @@ TEST_F(StunPortTest, TestStunPortGetStunKeepaliveLifetime) {
 // Test that the stun_keepalive_lifetime is set correctly based on the network
 // type on a shared STUN port (UDPPort). Also test that it will be updated
 // if the network type changes.
-TEST_F(StunPortTest, TestUdpPortGetStunKeepaliveLifetime) {
+TEST_P(StunPortSharedSocketTest, TestUdpPortGetStunKeepaliveLifetime) {
   // Lifetime for the default (unknown) network type is `kInfiniteLifetime`.
-  CreateSharedUdpPort(kStunServerAddr1, nullptr);
+  CreateSharedUdpPort(kStunServerAddr1, nullptr, nullptr, GetParam());
   EXPECT_EQ(kInfiniteLifetime, port()->stun_keepalive_lifetime());
   // Lifetime for the cellular network is `kHighCostPortKeepaliveLifetimeMs`.
   SetNetworkType(rtc::ADAPTER_TYPE_CELLULAR);
@@ -668,7 +702,7 @@ TEST_F(StunPortTest, TestUdpPortGetStunKeepaliveLifetime) {
 
   // Lifetime for the wifi network type is `kInfiniteLifetime`.
   SetNetworkType(rtc::ADAPTER_TYPE_WIFI);
-  CreateSharedUdpPort(kStunServerAddr2, nullptr);
+  CreateSharedUdpPort(kStunServerAddr2, nullptr, nullptr, GetParam());
   EXPECT_EQ(kInfiniteLifetime, port()->stun_keepalive_lifetime());
 }
 
@@ -738,9 +772,9 @@ class MockAsyncPacketSocket : public rtc::AsyncPacketSocket {
 };
 
 // Test that outbound packets inherit the dscp value assigned to the socket.
-TEST_F(StunPortTest, TestStunPacketsHaveDscpPacketOption) {
+TEST_P(StunPortSharedSocketTest, TestStunPacketsHaveDscpPacketOption) {
   MockAsyncPacketSocket* socket = new MockAsyncPacketSocket();
-  CreateSharedUdpPort(kStunServerAddr1, socket);
+  CreateSharedUdpPort(kStunServerAddr1, socket, nullptr, GetParam());
   EXPECT_CALL(*socket, GetLocalAddress()).WillRepeatedly(Return(kPrivateIP));
   EXPECT_CALL(*socket, GetState())
       .WillRepeatedly(Return(rtc::AsyncPacketSocket::STATE_BOUND));

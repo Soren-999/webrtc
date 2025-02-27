@@ -269,6 +269,7 @@ Connection* UDPPort::CreateConnection(const Candidate& address,
   // See also the definition of MdnsNameRegistrationStatus::kNotStarted in
   // port.h.
   RTC_DCHECK(!SharedSocket() || Candidates()[0].is_local() ||
+             type() == webrtc::IceCandidateType::kSrflx ||
              mdns_name_registration_status() !=
                  MdnsNameRegistrationStatus::kNotStarted);
 
@@ -513,7 +514,8 @@ void UDPPort::OnStunBindingRequestSucceeded(
   // address and mDNS obfuscation is not enabled, or if the same address has
   // been added by another STUN server, then discarding the stun address.
   // For STUN, related address is the local socket address.
-  if ((!SharedSocket() || stun_reflected_addr != socket_->GetLocalAddress() ||
+  if ((!SharedSocket() || type() == webrtc::IceCandidateType::kSrflx ||
+       stun_reflected_addr != socket_->GetLocalAddress() ||
        Network()->GetMdnsResponder() != nullptr) &&
       !HasStunCandidateWithAddress(stun_reflected_addr)) {
     rtc::SocketAddress related_address = socket_->GetLocalAddress();
@@ -626,6 +628,20 @@ std::unique_ptr<StunPort> StunPort::Create(
 }
 
 std::unique_ptr<StunPort> StunPort::Create(
+    const PortParametersRef& args,
+    rtc::AsyncPacketSocket* socket,
+    const ServerAddresses& servers,
+    std::optional<int> stun_keepalive_interval) {
+  // Using `new` to access a non-public constructor.
+  auto port = absl::WrapUnique(new StunPort(args, socket, servers));
+  port->set_stun_keepalive_delay(stun_keepalive_interval);
+  if (!port->Init()) {
+    return nullptr;
+  }
+  return port;
+}
+
+std::unique_ptr<StunPort> StunPort::Create(
     webrtc::TaskQueueBase* thread,
     rtc::PacketSocketFactory* factory,
     const rtc::Network* network,
@@ -654,6 +670,13 @@ StunPort::StunPort(const PortParametersRef& args,
               min_port,
               max_port,
               false) {
+  set_server_addresses(servers);
+}
+
+StunPort::StunPort(const PortParametersRef& args,
+                   rtc::AsyncPacketSocket* socket,
+                   const ServerAddresses& servers)
+    : UDPPort(args, webrtc::IceCandidateType::kSrflx, socket, false) {
   set_server_addresses(servers);
 }
 

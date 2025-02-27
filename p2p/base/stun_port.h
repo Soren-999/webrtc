@@ -291,6 +291,13 @@ class StunPort : public UDPPort {
       uint16_t max_port,
       const ServerAddresses& servers,
       std::optional<int> stun_keepalive_interval);
+
+  static std::unique_ptr<StunPort> Create(
+      const PortParametersRef& args,
+      rtc::AsyncPacketSocket* socket,
+      const ServerAddresses& servers,
+      std::optional<int> stun_keepalive_interval);
+
   [[deprecated("Pass arguments using PortParametersRef")]] static std::
       unique_ptr<StunPort>
       Create(webrtc::TaskQueueBase* thread,
@@ -303,12 +310,17 @@ class StunPort : public UDPPort {
              const ServerAddresses& servers,
              std::optional<int> stun_keepalive_interval,
              const webrtc::FieldTrialsView* field_trials);
+
   void PrepareAddress() override;
 
  protected:
   StunPort(const PortParametersRef& args,
            uint16_t min_port,
            uint16_t max_port,
+           const ServerAddresses& servers);
+
+  StunPort(const PortParametersRef& args,
+           rtc::AsyncPacketSocket* socket,
            const ServerAddresses& servers);
 };
 
