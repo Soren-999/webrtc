@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "41715fee_f3d0a871",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-27T12:20:41Z",
+      "side": 1,
+      "message": "It does proxy block-invoke on the signaling thread though so it might be error prone, I added a comment on it",
+      "parentUuid": "fc5ceb09_145ccf35",
+      "revId": "31fc47688de564be4a079d624651768b6846587c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7174a5f1_3ac2cd09",
