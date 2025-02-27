@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd52333_3b669bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-27T17:31:22Z",
+      "side": 1,
+      "message": "surprised the compiler did not point out \"hey you are not returning from this function but I can see you are returning from every enum value so that is fine\".",
+      "revId": "55fc33849427df5a4f9845a222b29afed322fee2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
