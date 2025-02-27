@@ -16,6 +16,57 @@
       "message": "This will require disabling at least one WPT test before landing, but it looks OK to me.",
       "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfff15a4_9a89b371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-27T12:08:19Z",
+      "side": 1,
+      "message": "LGTM % logging comments",
+      "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "805c6bc7_67e57906",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-27T12:08:19Z",
+      "side": 1,
+      "message": "This seems like the wrong place to log this since at this point we haven\u0027t changed anything, only inserted it into a local variable map, and then what happens next seems dependent on other logic.",
+      "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f0f249_2506503f",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-27T12:08:19Z",
+      "side": 1,
+      "message": "Maybe log here instead?\n\nDo we always log or should we make sure only to log if PT changes to avoid \"changing from X to X\" logs?",
+      "revId": "bbd35f7e70aad34b648f894dbb8c29a00c7263e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
