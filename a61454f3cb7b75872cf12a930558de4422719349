@@ -16,6 +16,23 @@
       "message": "Thank you, the new version reads properly. If version 1 did the right thing, I was not able to parse it. Go forth!",
       "revId": "a61454f3cb7b75872cf12a930558de4422719349",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145ce71d_f8d4eebc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-27T12:17:32Z",
+      "side": 1,
+      "message": "Rubberstamp (not my area)",
+      "revId": "a61454f3cb7b75872cf12a930558de4422719349",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
