@@ -33,6 +33,41 @@
       "message": "LGTM assuming this is a pure refactoring",
       "revId": "5f18d3314cd05310a31d8ad67f517e796380f23e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ff507e_9c6c7151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-27T12:23:04Z",
+      "side": 1,
+      "message": "It is. That static function in the API irritated me.",
+      "parentUuid": "9c4d46e6_b1110cc6",
+      "revId": "5f18d3314cd05310a31d8ad67f517e796380f23e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b76197_3e35876d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-27T12:23:04Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5f18d3314cd05310a31d8ad67f517e796380f23e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
