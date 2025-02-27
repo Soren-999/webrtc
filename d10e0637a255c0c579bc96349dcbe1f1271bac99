@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f148fb9_20fea311",
+        "filename": "audio/audio_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-02-27T14:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8088c7c7_93bfd2ba",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "d10e0637a255c0c579bc96349dcbe1f1271bac99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa08321b_4fb059a9",
@@ -81,6 +105,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d0a927_979c3af8",
+        "filename": "audio/audio_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-02-27T14:01:25Z",
+      "side": 1,
+      "message": "exactly...i think it\u0027s fine...",
+      "parentUuid": "fa08321b_4fb059a9",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 25
+      },
+      "revId": "d10e0637a255c0c579bc96349dcbe1f1271bac99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6714a3c0_9e13a3f5",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-02-26T15:07:26Z",
       "side": 1,
       "message": "nit: fix",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "d10e0637a255c0c579bc96349dcbe1f1271bac99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3ae4a9_edcf383b",
+        "filename": "call/test/mock_audio_receive_stream.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-02-27T14:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6714a3c0_9e13a3f5",
       "range": {
         "startLine": 2,
         "startChar": 18,
