@@ -51,6 +51,24 @@
       "parentUuid": "d5daba01_441b3b04",
       "revId": "92ca8b5288c51e7dbd306fe855eb187c343410c0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd2f181_501f5790",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-02-28T11:11:06Z",
+      "side": 1,
+      "message": "Actually - if we were to move the `ParseAndValidateIceServersFromConfiguration()` so that it becomes part of checking the configuration parameters, we could get rid of `PeerConnection::Create()` and even `PeerConnection::Initialize()` too and remove need for an error return value. I.e. we could just use the `PeerConnection` constructor.\n\nThat would in turn cause a compilation error for anyone that might be using the Create() method without the factory.",
+      "parentUuid": "bde2112b_3d7c755a",
+      "revId": "92ca8b5288c51e7dbd306fe855eb187c343410c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
