@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9ef954_cbfeb3a9",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 37
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-02-28T10:07:02Z",
+      "side": 1,
+      "message": "Is this to avoid binary size regressions?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "0352a3383f2c007613c8bc1d1313eee1a02035f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0148be_156984b3",
+        "filename": "modules/video_coding/DEPS",
+        "patchSetId": 37
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-02-28T10:07:02Z",
+      "side": 1,
+      "message": "I think we can now remove this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "0352a3383f2c007613c8bc1d1313eee1a02035f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3724a9ab_87c7b73c",
+        "filename": "modules/video_coding/black_frame_decoder.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-02-28T10:07:02Z",
+      "side": 1,
+      "message": "While this is unlikely to change, I wonder if it is better to extract in a function and reuse?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 76
+      },
+      "revId": "0352a3383f2c007613c8bc1d1313eee1a02035f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
