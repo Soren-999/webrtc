@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "becb2e54_7c85ed8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-28T11:48:45Z",
+      "side": 1,
+      "message": "On a related note, we have discussed how it might make sense for AV1 to have default QP thresholds in WebRTC to avoid the referenced bug because WebRTC provides its own AV1 encoder and the HW would probably produce roughly the same QP.\n\nBut for H.265 our thinking is that because this codec is Chromium-only, Chromium\u0027s RTCVideoEncoder should provide the QP thresholds for H.265 rather than assume WebRTC has sensible defaults.",
+      "revId": "e551b0b5023ca78501469907a88ec73818d9ec0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
