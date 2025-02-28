@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88820ac1_595cf2c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-28T10:45:10Z",
+      "side": 1,
+      "message": "I like this direction. We can still have initialization failure, but that\u0027s a smaller failure set.\n\nThe presumption is that nobody calls RTCPeerConnection::Create() directly, everyone uses the factory. That may be presumptous, so I think we should break them in prod if they do AND have config errors.",
+      "revId": "92ca8b5288c51e7dbd306fe855eb187c343410c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5daba01_441b3b04",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-28T10:45:10Z",
+      "side": 1,
+      "message": "any objections to making these RTC_CHECK?\nIf Create() is called from the factory, it means that there\u0027s a bug in the factory; if someone else is calling Create(), we\u0027re changing semantics on them, and we want to alert them even if they only test in production.",
+      "revId": "92ca8b5288c51e7dbd306fe855eb187c343410c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
