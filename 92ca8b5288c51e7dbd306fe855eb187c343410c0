@@ -33,6 +33,24 @@
       "message": "any objections to making these RTC_CHECK?\nIf Create() is called from the factory, it means that there\u0027s a bug in the factory; if someone else is calling Create(), we\u0027re changing semantics on them, and we want to alert them even if they only test in production.",
       "revId": "92ca8b5288c51e7dbd306fe855eb187c343410c0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde2112b_3d7c755a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-02-28T11:06:06Z",
+      "side": 1,
+      "message": "We could do that. My thinking was that PeerConnection::Create isn\u0027t exposed via the api/ directory whereas the factory is, so there\u0027s no change in the API behavior, but are you aware of code that might be doing that _and_ not checking arguments?\nIf so, that makes maintaining the webrtc code a bit more guesswork 😊\n\nFor the allocator specifically, the Initialize() method below would crash on a nullptr deref if not set, so there\u0027ll be an immediate crash without the DCHECK.",
+      "parentUuid": "d5daba01_441b3b04",
+      "revId": "92ca8b5288c51e7dbd306fe855eb187c343410c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
