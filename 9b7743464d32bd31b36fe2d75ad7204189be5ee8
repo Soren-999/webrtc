@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d1bde7_bb3bd8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-28T11:54:28Z",
+      "side": 1,
+      "message": "Changing stuff around so that we\u0027re explicit about what is trusted and what is not came out rather nice, actually.",
+      "revId": "9b7743464d32bd31b36fe2d75ad7204189be5ee8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
