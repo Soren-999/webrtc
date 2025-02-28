@@ -87,6 +87,24 @@
       "parentUuid": "2dd2f181_501f5790",
       "revId": "92ca8b5288c51e7dbd306fe855eb187c343410c0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c97f53_512f8a8e",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-02-28T12:11:15Z",
+      "side": 1,
+      "message": "Sounds good, I\u0027ll follow up with that.\n\nFor this CL I\u0027ve now changed the allocator dcheck to be a RTC_CHECK and added a TODO for the rest.",
+      "parentUuid": "1c4e4d19_a9faa7db",
+      "revId": "92ca8b5288c51e7dbd306fe855eb187c343410c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
