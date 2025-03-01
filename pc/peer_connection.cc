@@ -514,10 +514,9 @@ rtc::scoped_refptr<PeerConnection> PeerConnection::Create(
   // The PeerConnection constructor consumes some, but not all, dependencies.
   auto pc = rtc::make_ref_counted<PeerConnection>(
       configuration, env, context, options, is_unified_plan, std::move(call),
-      dependencies, dtls_enabled);
+      dependencies, stun_servers, turn_servers, dtls_enabled);
   pc->Initialize(std::move(dependencies.cert_generator),
-                 std::move(dependencies.video_bitrate_allocator_factory),
-                 stun_servers, turn_servers);
+                 std::move(dependencies.video_bitrate_allocator_factory));
   return pc;
 }
 
@@ -529,12 +528,15 @@ PeerConnection::PeerConnection(
     bool is_unified_plan,
     std::unique_ptr<Call> call,
     PeerConnectionDependencies& dependencies,
+    const cricket::ServerAddresses& stun_servers,
+    const std::vector<cricket::RelayServerConfig>& turn_servers,
     bool dtls_enabled)
     : env_(env),
       context_(context),
       options_(options),
       observer_(dependencies.observer),
       is_unified_plan_(is_unified_plan),
+      dtls_enabled_(dtls_enabled),
       configuration_(configuration),
       async_dns_resolver_factory_(
           std::move(dependencies.async_dns_resolver_factory)),
@@ -556,13 +558,14 @@ PeerConnection::PeerConnection(
       // Due to this constraint session id `session_id_` is max limited to
       // LLONG_MAX.
       session_id_(rtc::ToString(rtc::CreateRandomId64() & LLONG_MAX)),
-      dtls_enabled_(dtls_enabled),
       data_channel_controller_(this),
       message_handler_(signaling_thread()),
       weak_factory_(this) {
   // Field trials specific to the peerconnection should be owned by the `env`,
   RTC_DCHECK(dependencies.trials == nullptr);
 
+  transport_controller_copy_ =
+      InitializeNetworkThread(stun_servers, turn_servers);
   const int delay_ms = configuration_.report_usage_pattern_delay_ms
                            ? *configuration_.report_usage_pattern_delay_ms
                            : REPORT_USAGE_PATTERN_DELAY_MS;
@@ -633,31 +636,31 @@ PeerConnection::~PeerConnection() {
   data_channel_controller_.PrepareForShutdown();
 }
 
-void PeerConnection::Initialize(
-    std::unique_ptr<rtc::RTCCertificateGeneratorInterface> cert_generator,
-    std::unique_ptr<webrtc::VideoBitrateAllocatorFactory>
-        video_bitrate_allocator_factory,
+JsepTransportController* PeerConnection::InitializeNetworkThread(
     const cricket::ServerAddresses& stun_servers,
     const std::vector<cricket::RelayServerConfig>& turn_servers) {
   RTC_DCHECK_RUN_ON(signaling_thread());
 
   NoteServerUsage(usage_pattern_, stun_servers, turn_servers);
+  return network_thread()->BlockingCall([&, config = &configuration_] {
+    RTC_DCHECK_RUN_ON(network_thread());
+    RTC_DCHECK(network_thread_safety_->alive());
+    InitializePortAllocatorResult pa_result =
+        InitializePortAllocator_n(stun_servers, turn_servers, *config);
+    // Send information about IPv4/IPv6 status.
+    PeerConnectionAddressFamilyCounter address_family =
+        pa_result.enable_ipv6 ? kPeerConnection_IPv6 : kPeerConnection_IPv4;
+    RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.IPMetrics", address_family,
+                              kPeerConnectionAddressFamilyCounter_Max);
+    return InitializeTransportController_n(*config);
+  });
+}
 
-  // Network thread initialization.
-  transport_controller_copy_ =
-      network_thread()->BlockingCall([&, config = &configuration_] {
-        RTC_DCHECK_RUN_ON(network_thread());
-        RTC_DCHECK(network_thread_safety_->alive());
-        InitializePortAllocatorResult pa_result =
-            InitializePortAllocator_n(stun_servers, turn_servers, *config);
-        // Send information about IPv4/IPv6 status.
-        PeerConnectionAddressFamilyCounter address_family =
-            pa_result.enable_ipv6 ? kPeerConnection_IPv6 : kPeerConnection_IPv4;
-        RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.IPMetrics",
-                                  address_family,
-                                  kPeerConnectionAddressFamilyCounter_Max);
-        return InitializeTransportController_n(*config);
-      });
+void PeerConnection::Initialize(
+    std::unique_ptr<rtc::RTCCertificateGeneratorInterface> cert_generator,
+    std::unique_ptr<webrtc::VideoBitrateAllocatorFactory>
+        video_bitrate_allocator_factory) {
+  RTC_DCHECK_RUN_ON(signaling_thread());
 
   if (call_ptr_) {
     worker_thread()->BlockingCall([this, tc = transport_controller_copy_] {
