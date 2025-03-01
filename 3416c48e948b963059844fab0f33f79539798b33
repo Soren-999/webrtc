@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc15c83_612a434f",
+        "filename": "pc/ice_server_parsing.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-01T17:29:50Z",
+      "side": 1,
+      "message": "moved from peer_connection.cc",
+      "revId": "3416c48e948b963059844fab0f33f79539798b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bf0dfb_ac0c6952",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-01T17:29:50Z",
+      "side": 1,
+      "message": "This validation step was moved to here from `Initialize()`. Moving it is one of the steps required to make `Initialize()` return `void` and eventually become a part of the ctor steps.",
+      "revId": "3416c48e948b963059844fab0f33f79539798b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "317acd08_b033dd4a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-01T17:29:50Z",
+      "side": 1,
+      "message": "This perf trace was in Initialize but moved here to make sure it also convers construction. More work is moving out of Initialize() now and into the constructor.",
+      "revId": "3416c48e948b963059844fab0f33f79539798b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fe73aa_ab11e98a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-01T17:29:50Z",
+      "side": 1,
+      "message": "The `network_thread_safety_` flag was previously initialized on the network thread inside a blocking call to the network thread. I believe that\u0027s code from since before we had `CreateAttachedToTaskQueue()`. Now `network_thread_safety_ and `worker_thread_safety_` are constructed in the same fashion.",
+      "revId": "3416c48e948b963059844fab0f33f79539798b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

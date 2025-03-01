@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713145a9_9ad0c41c",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-01T17:29:50Z",
+      "side": 0,
+      "message": "This function moved to `ice_server_parsing.cc` with the exception of the `usage_pattern` part of it which stays here as `NoteServerUsage()`.",
+      "revId": "4030180fc54091af5c79a7a3b42664b225c4bd02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

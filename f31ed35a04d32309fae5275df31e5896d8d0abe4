@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62ba480_88418082",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-01T17:29:50Z",
+      "side": 1,
+      "message": "The `configuration_` member is now initialized as part of construction. Previously it was set inside of Initialize().",
+      "revId": "f31ed35a04d32309fae5275df31e5896d8d0abe4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
