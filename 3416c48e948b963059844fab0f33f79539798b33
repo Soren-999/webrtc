@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "951e8f5f_cd5488af",
+        "filename": "pc/ice_server_parsing.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-01T20:23:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ecc15c83_612a434f",
+      "revId": "3416c48e948b963059844fab0f33f79539798b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49bf0dfb_ac0c6952",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-01T17:29:50Z",
       "side": 1,
       "message": "This validation step was moved to here from `Initialize()`. Moving it is one of the steps required to make `Initialize()` return `void` and eventually become a part of the ctor steps.",
+      "revId": "3416c48e948b963059844fab0f33f79539798b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe02ede4_31bc83df",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-01T20:23:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49bf0dfb_ac0c6952",
       "revId": "3416c48e948b963059844fab0f33f79539798b33",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0a164e4_c74a10bb",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-01T20:23:11Z",
+      "side": 1,
+      "message": "But do change the name of the trace event to PeerConnection::Create.",
+      "parentUuid": "317acd08_b033dd4a",
+      "revId": "3416c48e948b963059844fab0f33f79539798b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99fe73aa_ab11e98a",
         "filename": "pc/peer_connection.cc",
         "patchSetId": 7
@@ -65,6 +119,24 @@
       "writtenOn": "2025-03-01T17:29:50Z",
       "side": 1,
       "message": "The `network_thread_safety_` flag was previously initialized on the network thread inside a blocking call to the network thread. I believe that\u0027s code from since before we had `CreateAttachedToTaskQueue()`. Now `network_thread_safety_ and `worker_thread_safety_` are constructed in the same fashion.",
+      "revId": "3416c48e948b963059844fab0f33f79539798b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab753604_84865557",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-01T20:23:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "99fe73aa_ab11e98a",
       "revId": "3416c48e948b963059844fab0f33f79539798b33",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

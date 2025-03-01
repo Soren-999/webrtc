@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c6592c_79cf5706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-01T20:23:11Z",
+      "side": 1,
+      "message": "This looks good. One nit and one worry - if you tell me you\u0027ve understood what the worry is about and that it\u0027s OK, I\u0027m happy.",
+      "revId": "0f62e295c56d861df51093309099207d72ae82a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69f77d9_b9233a7c",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-01T20:23:11Z",
+      "side": 1,
+      "message": "I remember there was a particular reason for this odd thing, I think it was a test for a race condition, but don\u0027t remember details. Somewhat skeptical about moving it around without checking all the implications of that move - the new place is at least a couple of blocking thread calls earlier than the old place, I think.\n\n(The whole message_handler_ thing is remnants of a really old pattern that have not been wholly purged yet, I think).",
+      "revId": "0f62e295c56d861df51093309099207d72ae82a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562b865d_d995fe1e",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-01T20:23:11Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "0f62e295c56d861df51093309099207d72ae82a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
