@@ -304,10 +304,9 @@ PeerConnectionFactory::CreatePeerConnectionOrError(
   // which will point to the network thread (and not the factory's
   // worker_thread()).  All such methods have thread checks though, so the code
   // should still be clear (outside of macro expansion).
-  rtc::scoped_refptr<PeerConnectionInterface> result_proxy =
+  return rtc::scoped_refptr<PeerConnectionInterface>(
       PeerConnectionProxy::Create(signaling_thread(), network_thread(),
-                                  std::move(pc));
-  return result_proxy;
+                                  std::move(pc)));
 }
 
 rtc::scoped_refptr<MediaStreamInterface>
