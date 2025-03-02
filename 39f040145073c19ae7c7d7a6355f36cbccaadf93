@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c2e0944_461661bc",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-02T15:43:18Z",
+      "side": 1,
+      "message": "the number was never sent so I hope this just changed the \"label\" attached to the number. But Johannes will tell us!",
+      "parentUuid": "2e352d1f_c5563223",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a3bd34c_88882f23",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 3
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0467e740_f0003d27",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-02T15:43:18Z",
+      "side": 1,
+      "message": "it will trigger on a *change* between createOffer/createAnswer and SLD.\nNote that the feedback param \"0\" is not a thing we have a constant for even which is somewhat confusing.",
+      "parentUuid": "3a3bd34c_88882f23",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "760c0700_1839221c",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 3
@@ -83,6 +119,24 @@
       "writtenOn": "2025-03-02T08:25:44Z",
       "side": 1,
       "message": "What about the opposite case here (false-\u003etrue)?\nSame comment on the 2 other FEC params.",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8887c3_13a357f5",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-02T15:43:18Z",
+      "side": 1,
+      "message": "Not measured at the moment. I think it is hard to measure at the same time since the semantics of \"0\" is either \"not present as a parameter\" or \"present as 0\".\n\nThese modifications will be a subset of what we capture initially. I doubt people turn this off and on dynamically.",
+      "parentUuid": "760c0700_1839221c",
       "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
