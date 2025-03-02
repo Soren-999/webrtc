@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0bed55_6bc370e9",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-02T03:13:00Z",
+      "side": 1,
+      "message": "note: needs to be renamed in Chromium.",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

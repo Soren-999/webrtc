@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b982d46_a2ad870f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-02T03:13:00Z",
+      "side": 1,
+      "message": "I think we have a good list, we should be able to decide what we can restrict soon?",
+      "revId": "00582b1179e99a2dfb9178f27e4a9a20427e1687",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
