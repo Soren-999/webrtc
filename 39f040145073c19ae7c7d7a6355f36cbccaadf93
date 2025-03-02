@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c765ea9_fa9d4778",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-02T15:51:43Z",
+      "side": 1,
+      "message": "Yes, that was why I suggested to let the warning say \"changed\" rather than \"enabled\".",
+      "parentUuid": "0467e740_f0003d27",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "760c0700_1839221c",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 3
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Not measured at the moment. I think it is hard to measure at the same time since the semantics of \"0\" is either \"not present as a parameter\" or \"present as 0\".\n\nThese modifications will be a subset of what we capture initially. I doubt people turn this off and on dynamically.",
       "parentUuid": "760c0700_1839221c",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cb3ab0_970db947",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-02T15:51:43Z",
+      "side": 1,
+      "message": "OK, we\u0027ll let the other changes fall into the \"other SDP modifications\" bucket if they occur.",
+      "parentUuid": "cc8887c3_13a357f5",
       "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
