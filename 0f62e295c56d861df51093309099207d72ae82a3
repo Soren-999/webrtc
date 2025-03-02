@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "724204ca_55c8afb8",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-02T17:31:29Z",
+      "side": 1,
+      "message": "Going through some of the history I see that we started out by doing a `signaling_thread()-\u003ePostDelayed()` call (not using message_handler_). When the message handler goes out of scope, it will cancel any outstanding tasks. Perhaps that\u0027s the race condition that you\u0027re remembering - i.e. that a pending task had a pointer to `this`, which could try to access a deleted PC instance. The message_handler_ fixes that.\n\nThe callback itself is here scheduled to execute every X seconds (default 60) and then call `OnInterestingUsage()`. Every minute is interesting! 😊 But at least here, there\u0027s not a behavioral change from before since the async task is only queued to run asynchronously after returning from the Create() method.",
+      "parentUuid": "e69f77d9_b9233a7c",
+      "revId": "0f62e295c56d861df51093309099207d72ae82a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "562b865d_d995fe1e",
         "filename": "pc/sdp_offer_answer.h",
         "patchSetId": 10
