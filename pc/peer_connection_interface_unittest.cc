@@ -3756,6 +3756,39 @@ TEST_P(PeerConnectionInterfaceTest,
             DegradationPreference::MAINTAIN_RESOLUTION);
 }
 
+// Validation for https://issues.webrtc.org/issues/398857495 - Call object is
+// expected to be destoryed on the worker_thread. To trigger the issue we need
+// a distinct worker_thread so that the d'tor can detect running on the wrong
+// thread.
+// We then trigger a failure in validating pre-requisites, which is the scenario
+// in which the object was destroyed on the wrong thread.
+TEST_P(PeerConnectionInterfaceTest,
+       TestCallObjectDestructionOnConfigurationValidationFailure) {
+  std::unique_ptr<rtc::Thread> worker_thread = rtc::Thread::Create();
+  worker_thread->Start();
+  rtc::scoped_refptr<PeerConnectionFactoryInterface> pc_factory(
+      CreatePeerConnectionFactory(
+          rtc::Thread::Current(), worker_thread.get(), rtc::Thread::Current(),
+          fake_audio_capture_module_, CreateBuiltinAudioEncoderFactory(),
+          CreateBuiltinAudioDecoderFactory(),
+          std::make_unique<VideoEncoderFactoryTemplate<
+              LibvpxVp8EncoderTemplateAdapter, LibvpxVp9EncoderTemplateAdapter,
+              OpenH264EncoderTemplateAdapter,
+              LibaomAv1EncoderTemplateAdapter>>(),
+          std::make_unique<VideoDecoderFactoryTemplate<
+              LibvpxVp8DecoderTemplateAdapter, LibvpxVp9DecoderTemplateAdapter,
+              OpenH264DecoderTemplateAdapter, Dav1dDecoderTemplateAdapter>>(),
+          nullptr /* audio_mixer */, nullptr /* audio_processing */));
+
+  PeerConnectionInterface::RTCConfiguration config;
+  config.sdp_semantics = sdp_semantics_;
+  PeerConnectionDependencies pc_dependencies(nullptr);
+
+  auto result = pc_factory->CreatePeerConnectionOrError(
+      config, std::move(pc_dependencies));
+  EXPECT_FALSE(result.ok());
+}
+
 INSTANTIATE_TEST_SUITE_P(PeerConnectionInterfaceTest,
                          PeerConnectionInterfaceTest,
                          Values(SdpSemantics::kPlanB_DEPRECATED,
