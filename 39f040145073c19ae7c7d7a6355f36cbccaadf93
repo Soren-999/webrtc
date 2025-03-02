@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fe3ce937_caa9cba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-02T08:25:44Z",
+      "side": 1,
+      "message": "I think APIs for controlling these things MAY continue to evolve, and I\u0027d like to not have to change the munge-detection code if they do.\nOtherwise fine, except that I\u0027d like Johannes\u0027 opinion on reusing 67.",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7a0bed55_6bc370e9",
         "filename": "api/uma_metrics.h",
         "patchSetId": 3
@@ -14,6 +31,58 @@
       "writtenOn": "2025-03-02T03:13:00Z",
       "side": 1,
       "message": "note: needs to be renamed in Chromium.",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e352d1f_c5563223",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-02T08:25:44Z",
+      "side": 1,
+      "message": "is it worth it to reuse the number?\n(I take it this was used earlier but then repurposed for Cbr)",
+      "parentUuid": "7a0bed55_6bc370e9",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3bd34c_88882f23",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-02T08:25:44Z",
+      "side": 1,
+      "message": "This will trigger both on true -\u003e false and false -\u003e true. I\u0027m not sure we have C++ API to change the default, pretty sure we don\u0027t have JS API, but don\u0027t trust that.\n```suggestion\n    RTC_LOG(LS_WARNING) \u003c\u003c \"SDP munging: audio nack changed.\";\n```",
+      "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760c0700_1839221c",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-02T08:25:44Z",
+      "side": 1,
+      "message": "What about the opposite case here (false-\u003etrue)?\nSame comment on the 2 other FEC params.",
       "revId": "39f040145073c19ae7c7d7a6355f36cbccaadf93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
