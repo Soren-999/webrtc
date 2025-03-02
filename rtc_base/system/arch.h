@@ -89,6 +89,16 @@
 #elif defined(__EMSCRIPTEN__)
 #define WEBRTC_ARCH_32_BITS
 #define WEBRTC_ARCH_LITTLE_ENDIAN
+#elif defined(__s390x__)
+#define WEBRTC_ARCH_CPU_S390_FAMILY 1
+#define WEBRTC_ARCH_CPU_S390X 1
+#define WEBRTC_ARCH_CPU_64_BITS 1
+#define WEBRTC_ARCH_CPU_BIG_ENDIAN 1
+#elif defined(__s390__)
+#define WEBRTC_ARCH_CPU_S390_FAMILY 1
+#define WEBRTC_ARCH_CPU_S390 1
+#define WEBRTC_ARCH_CPU_31_BITS 1
+#define WEBRTC_ARCH_CPU_BIG_ENDIAN 1
 #else
 #error Please add support for your architecture in rtc_base/system/arch.h
 #endif
