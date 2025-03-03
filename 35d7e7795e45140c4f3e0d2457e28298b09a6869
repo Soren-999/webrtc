@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6567eb17_496acd87",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-03T08:21:25Z",
+      "side": 1,
+      "message": "this is just moved up here (was below member variables for some reason)",
+      "revId": "35d7e7795e45140c4f3e0d2457e28298b09a6869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793ce248_40f7b686",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-03T08:21:25Z",
+      "side": 1,
+      "message": "`dtls_enabled_` is depended upon by objects that are initialized/constructed in `InitializeTransportController_n()`, so moving it up here. Also, these bool properties are simple to construct whereas things get more complex, meaning having more dependencies on other member variables, below.",
+      "revId": "35d7e7795e45140c4f3e0d2457e28298b09a6869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdd04ed_8a1bf39f",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-03T08:21:25Z",
+      "side": 1,
+      "message": "`sdp_handler_` depends on `transport_controller_` so needs to move with it.",
+      "revId": "35d7e7795e45140c4f3e0d2457e28298b09a6869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

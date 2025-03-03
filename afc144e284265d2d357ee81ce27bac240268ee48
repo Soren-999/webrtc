@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed02cff_4fd30967",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-03T08:21:25Z",
+      "side": 0,
+      "message": "Changing this to by-ref which is consistent with the constructor. Moving the object actually involves several unnecessary operations.",
+      "revId": "afc144e284265d2d357ee81ce27bac240268ee48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37090570_b3b2af6d",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-03T08:21:25Z",
+      "side": 0,
+      "message": "Construction of `transport_controller_` depends on some of the member variables below such as `payload_type_picker_`. Since transport_controller_ is constructed post construction of the PC object, this hasn\u0027t been a problem but I figured that since I\u0027m updating the construction steps I might as well make the class layout more consistent with the dependencies.",
+      "revId": "afc144e284265d2d357ee81ce27bac240268ee48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
