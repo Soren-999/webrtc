@@ -811,12 +811,14 @@ TEST_P(PeerConnectionMediaAnswerDirectionTest, VerifyRejected) {
   if (send_media_) {
     callee->AddAudioTrack("a");
   }
+  RTC_LOG(LS_ERROR) << "DEBUG: Offer " << *offer;
   ASSERT_TRUE(callee->SetRemoteDescription(std::move(offer)));
 
   // Create the answer according to the test parameters.
   RTCOfferAnswerOptions options;
   options.offer_to_receive_audio = offer_to_receive_;
   auto answer = callee->CreateAnswer(options);
+  RTC_LOG(LS_ERROR) << "DEBUG: answer " << *answer;
 
   // The media section is rejected if and only if offer_to_receive is explicitly
   // set to 0 and there is no media to send.
