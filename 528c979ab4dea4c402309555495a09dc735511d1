@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c338d35_e2e31338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-03T10:13:10Z",
+      "side": 1,
+      "message": "A small matter of taste.... (and Google C++ style advice)...",
+      "revId": "528c979ab4dea4c402309555495a09dc735511d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cadc8e6_8a9a4bc2",
+        "filename": "p2p/dtls/dtls_stun_piggyback_callbacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-03T10:13:10Z",
+      "side": 1,
+      "message": "Just because I hate structs, can you make this a class?\nIt could take a constructor that takes the two callbacks as args, and have the callbacks be const, as well as having accessors.\nThe class would be default assignable and movable, but not changeable.",
+      "revId": "528c979ab4dea4c402309555495a09dc735511d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
