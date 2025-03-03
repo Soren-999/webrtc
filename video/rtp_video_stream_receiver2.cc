@@ -593,6 +593,7 @@ bool RtpVideoStreamReceiver2::OnReceivedPayloadData(
     if (now - last_logged_failed_to_parse_dd_ > TimeDelta::Seconds(1)) {
       last_logged_failed_to_parse_dd_ = now;
       RTC_LOG(LS_WARNING) << "ssrc: " << rtp_packet.Ssrc()
+                          << ", timestamp: " << rtp_packet.Timestamp()
                           << " Failed to parse dependency descriptor.";
     }
     if (video_structure_ == nullptr &&
