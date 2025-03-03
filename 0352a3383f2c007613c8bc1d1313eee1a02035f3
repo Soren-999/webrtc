@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13b9de70_02c8e09a",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 37
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-03-03T04:45:57Z",
+      "side": 1,
+      "message": "Whether dav1d is included in webrtc seems... complicated. Note that the goal for this is to be available in Chromium (behind flag)",
+      "parentUuid": "33ecd441_96231cde",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "0352a3383f2c007613c8bc1d1313eee1a02035f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c0148be_156984b3",
         "filename": "modules/video_coding/DEPS",
         "patchSetId": 37
@@ -61,6 +85,30 @@
       "writtenOn": "2025-02-28T10:07:02Z",
       "side": 1,
       "message": "I think we can now remove this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "0352a3383f2c007613c8bc1d1313eee1a02035f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c18d40_cc04ac50",
+        "filename": "modules/video_coding/DEPS",
+        "patchSetId": 37
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-03-03T04:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0148be_156984b3",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -84,6 +132,30 @@
       "writtenOn": "2025-02-28T10:07:02Z",
       "side": 1,
       "message": "While this is unlikely to change, I wonder if it is better to extract in a function and reuse?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 76
+      },
+      "revId": "0352a3383f2c007613c8bc1d1313eee1a02035f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51fb655d_f3cfdd48",
+        "filename": "modules/video_coding/black_frame_decoder.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-03-03T04:45:57Z",
+      "side": 1,
+      "message": "can I pledge doing this as clean-up after we merge this one? You know my record ;-)",
+      "parentUuid": "3724a9ab_87c7b73c",
       "range": {
         "startLine": 62,
         "startChar": 0,
