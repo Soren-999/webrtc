@@ -11,8 +11,8 @@ include_rules = [
 ]
 
 specific_include_rules = {
-  "multiplex_encoder_adapter\.cc": [
-    "+media/base",
+  "black_frame_decoder\.cc": [
+    "+third_party/dav1d",
   ],
   ".*test.*\.cc": [
      "+media/base",
