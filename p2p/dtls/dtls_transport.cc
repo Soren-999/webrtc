@@ -179,7 +179,8 @@ DtlsTransport::DtlsTransport(IceTransportInternal* ice_transport,
 
 DtlsTransport::~DtlsTransport() {
   if (ice_transport_) {
-    ice_transport_->SetDtlsPiggybackingCallbacks(nullptr, nullptr, nullptr);
+    ice_transport_->SetDtlsStunPiggybackCallbacks(
+        {.send_data = nullptr, .recv_data = nullptr});
     ice_transport_->DeregisterReceivedPacketCallback(this);
   }
 }
@@ -563,20 +564,20 @@ void DtlsTransport::ConnectToIceTransport() {
       this, &DtlsTransport::OnReceivingState);
   ice_transport_->SignalNetworkRouteChanged.connect(
       this, &DtlsTransport::OnNetworkRouteChanged);
-  ice_transport_->SetDtlsPiggybackingCallbacks(
-      [this](StunMessageType stun_message_type) {
-        return dtls_stun_piggyback_controller_.GetDataToPiggyback(
-            stun_message_type);
-      },
-      [this](StunMessageType stun_message_type) {
-        return dtls_stun_piggyback_controller_.GetAckToPiggyback(
-            stun_message_type);
-      },
-      [this](const StunByteStringAttribute* data,
-             const StunByteStringAttribute* ack) {
-        dtls_stun_piggyback_controller_.ReportDataPiggybacked(data, ack);
-      });
-
+  ice_transport_->SetDtlsStunPiggybackCallbacks({
+      .send_data =
+          [&](auto stun_message_type) {
+            auto data = dtls_stun_piggyback_controller_.GetDataToPiggyback(
+                stun_message_type);
+            auto ack = dtls_stun_piggyback_controller_.GetAckToPiggyback(
+                stun_message_type);
+            return std::make_pair(data, ack);
+          },
+      .recv_data =
+          [&](auto data, auto ack) {
+            dtls_stun_piggyback_controller_.ReportDataPiggybacked(data, ack);
+          },
+  });
   SetPiggybackDtlsDataCallback([this](rtc::PacketTransportInternal* transport,
                                       const rtc::ReceivedPacket& packet) {
     RTC_DCHECK(dtls_active_);
@@ -625,7 +626,8 @@ void DtlsTransport::OnWritableState(rtc::PacketTransportInternal* transport) {
       (dtls_state() == webrtc::DtlsTransportState::kConnecting ||
        dtls_state() == webrtc::DtlsTransportState::kNew)) {
     RTC_LOG(LS_INFO) << "DTLS piggybacking not supported, restarting...";
-    ice_transport_->SetDtlsPiggybackingCallbacks(nullptr, nullptr, nullptr);
+    ice_transport_->SetDtlsStunPiggybackCallbacks(
+        {.send_data = nullptr, .recv_data = nullptr});
 
     downward_->SetDtlsStunPiggybackController(nullptr);
     dtls_.reset(nullptr);
