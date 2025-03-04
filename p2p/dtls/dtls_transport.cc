@@ -109,8 +109,7 @@ rtc::StreamResult StreamInterfaceChannel::Write(
 
   // If we try to use DTLS-in-STUN, DTLS packets will be sent as part of STUN
   // packets and are consumed here.
-  if (ice_transport_->config().dtls_handshake_in_stun &&
-      dtls_stun_piggyback_controller_ &&
+  if (dtls_stun_piggyback_controller_ &&
       dtls_stun_piggyback_controller_->MaybeConsumePacket(data)) {
     written = data.size();
     return rtc::SR_SUCCESS;
@@ -385,7 +384,7 @@ bool DtlsTransport::ExportSrtpKeyingMaterial(
   return dtls_ ? dtls_->ExportSrtpKeyingMaterial(keying_material) : false;
 }
 
-bool DtlsTransport::SetupDtls() {
+bool DtlsTransport::SetupDtls(bool disable_piggybacking) {
   RTC_DCHECK(dtls_role_);
   {
     auto downward = std::make_unique<StreamInterfaceChannel>(ice_transport_);
@@ -403,6 +402,9 @@ bool DtlsTransport::SetupDtls() {
     }
     downward_ = downward_ptr;
   }
+
+  dtls_stun_piggyback_controller_.SetEnabled(
+      !disable_piggybacking && ice_transport_->config().dtls_handshake_in_stun);
 
   dtls_->SetIdentity(local_certificate_->identity()->Clone());
   dtls_->SetMaxProtocolVersion(ssl_max_version_);
@@ -617,7 +619,7 @@ void DtlsTransport::OnWritableState(rtc::PacketTransportInternal* transport) {
   // Recreate the DTLS session. Note: this assumes we can consider
   // the previous DTLS session state beyond repair and no packet
   // reached the peer.
-  if (ice_transport_->config().dtls_handshake_in_stun && dtls_ &&
+  if (dtls_stun_piggyback_controller_.GetEnabled() && dtls_ &&
       !was_ever_connected_ && !IsDtlsPiggybackSupportedByPeer() &&
       (dtls_state() == webrtc::DtlsTransportState::kConnecting ||
        dtls_state() == webrtc::DtlsTransportState::kNew)) {
@@ -628,7 +630,7 @@ void DtlsTransport::OnWritableState(rtc::PacketTransportInternal* transport) {
     set_dtls_state(webrtc::DtlsTransportState::kNew);
     set_writable(false);
 
-    if (!SetupDtls()) {
+    if (!SetupDtls(/* disable_piggybacking= */ true)) {
       RTC_LOG(LS_ERROR)
           << "Failed to setup DTLS again after attempted piggybacking.";
       set_dtls_state(webrtc::DtlsTransportState::kFailed);
@@ -856,10 +858,9 @@ void DtlsTransport::MaybeStartDtls() {
   RTC_DCHECK(ice_transport_);
   //  When adding the DTLS handshake in STUN we want to call StartSSL even
   //  before the ICE transport is ready.
-  bool start_early_for_dtls_in_stun =
-      ice_transport_->config().dtls_handshake_in_stun;
-  if (dtls_ && (ice_transport_->writable() || start_early_for_dtls_in_stun)) {
-    ConfigureHandshakeTimeout(start_early_for_dtls_in_stun);
+  if (dtls_ && (ice_transport_->writable() ||
+                dtls_stun_piggyback_controller_.GetEnabled())) {
+    ConfigureHandshakeTimeout();
 
     if (dtls_->StartSSL()) {
       // This should never fail:
@@ -947,8 +948,9 @@ void DtlsTransport::OnDtlsHandshakeError(rtc::SSLHandshakeError error) {
   SendDtlsHandshakeError(error);
 }
 
-void DtlsTransport::ConfigureHandshakeTimeout(bool uses_dtls_in_stun) {
+void DtlsTransport::ConfigureHandshakeTimeout() {
   RTC_DCHECK(dtls_);
+  bool uses_dtls_in_stun = dtls_stun_piggyback_controller_.GetEnabled();
   std::optional<int> rtt_ms = ice_transport_->GetRttEstimate();
   if (uses_dtls_in_stun) {
     // Configure a very high timeout to effectively disable the DTLS timeout
@@ -984,19 +986,17 @@ void DtlsTransport::SetPiggybackDtlsDataCallback(
 bool DtlsTransport::IsDtlsPiggybackSupportedByPeer() {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   RTC_DCHECK(ice_transport_);
-  return ice_transport_->config().dtls_handshake_in_stun &&
-         dtls_stun_piggyback_controller_.state() !=
-             DtlsStunPiggybackController::State::OFF;
+  return dtls_stun_piggyback_controller_.state() !=
+         DtlsStunPiggybackController::State::OFF;
 }
 
 bool DtlsTransport::IsDtlsPiggybackHandshaking() {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   RTC_DCHECK(ice_transport_);
-  return ice_transport_->config().dtls_handshake_in_stun &&
-         (dtls_stun_piggyback_controller_.state() ==
-              DtlsStunPiggybackController::State::TENTATIVE ||
-          dtls_stun_piggyback_controller_.state() ==
-              DtlsStunPiggybackController::State::CONFIRMED);
+  return dtls_stun_piggyback_controller_.state() ==
+             DtlsStunPiggybackController::State::TENTATIVE ||
+         dtls_stun_piggyback_controller_.state() ==
+             DtlsStunPiggybackController::State::CONFIRMED;
 }
 
 }  // namespace cricket
