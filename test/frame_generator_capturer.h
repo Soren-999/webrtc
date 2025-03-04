@@ -11,7 +11,6 @@
 #define TEST_FRAME_GENERATOR_CAPTURER_H_
 
 #include <cstddef>
-#include <cstdint>
 #include <memory>
 #include <optional>
 
@@ -75,6 +74,7 @@ class FrameGeneratorCapturer : public TestVideoCapturer {
   void AddOrUpdateSink(rtc::VideoSinkInterface<VideoFrame>* sink,
                        const rtc::VideoSinkWants& wants) override;
   void RemoveSink(rtc::VideoSinkInterface<VideoFrame>* sink) override;
+  void RequestRefreshFrame() override;
 
   void ForceFrame();
   void SetFakeRotation(VideoRotation rotation);
@@ -89,11 +89,12 @@ class FrameGeneratorCapturer : public TestVideoCapturer {
 
   Clock* const clock_;
   RepeatingTaskHandle frame_task_;
-  bool sending_;
+  bool sending_ RTC_GUARDED_BY(&lock_);
   SinkWantsObserver* sink_wants_observer_ RTC_GUARDED_BY(&lock_);
 
   Mutex lock_;
   std::unique_ptr<FrameGeneratorInterface> frame_generator_;
+  FrameGeneratorInterface::VideoFrameData last_frame_captured_;
 
   int source_fps_ RTC_GUARDED_BY(&lock_);
   int target_capture_fps_ RTC_GUARDED_BY(&lock_);
