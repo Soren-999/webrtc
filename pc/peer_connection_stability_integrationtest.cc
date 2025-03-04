@@ -429,10 +429,10 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [96:video/VP8/90000/0]",
             "2 [97:video/rtx/90000/0;apt=96]",
             "2 "
-            "[103:video/H264/90000/"
+            "[102:video/H264/90000/"
             "0;level-asymmetry-allowed=1;packetization-mode=1;profile-level-id="
             "42001f]",
-            "2 [104:video/rtx/90000/0;apt=103]",
+            "2 [104:video/rtx/90000/0;apt=102]",
             "2 "
             "[107:video/H264/90000/"
             "0;level-asymmetry-allowed=1;packetization-mode=0;profile-level-id="
