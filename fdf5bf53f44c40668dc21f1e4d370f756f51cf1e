@@ -52,6 +52,40 @@
       "parentUuid": "9d705691_f0f74cae",
       "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80a4125_79ac0c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-04T17:56:44Z",
+      "side": 1,
+      "message": "Hm. I\u0027m a bit afraid of this one.\nThe question is if we use the compare function to check what we can aend, or only to decide what we can answer with in an offer.\n\nThat\u0027s a question I\u0027ll leave to hbos to answer....",
+      "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d944e88_f2ef1732",
+        "filename": "media/base/codec_comparators_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-04T17:56:44Z",
+      "side": 1,
+      "message": "```suggestion\n  // AV1 entries with same profile and different tier are seen as equal.\n```",
+      "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
