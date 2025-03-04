@@ -1584,6 +1584,7 @@ rtc_library("rtp_transceiver") {
   deps = [
     ":channel",
     ":channel_interface",
+    ":codec_vendor",
     ":connection_context",
     ":proxy",
     ":rtp_media_utils",

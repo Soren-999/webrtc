@@ -65,6 +65,9 @@
 #include "test/gmock.h"
 
 namespace webrtc {
+// Temporary pragma until we have revectored codec getting to CodecVendor
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 
 using cricket::FakeMediaEngine;
 using RTCConfiguration = PeerConnectionInterface::RTCConfiguration;
@@ -2116,5 +2119,5 @@ INSTANTIATE_TEST_SUITE_P(PeerConnectionMediaTest,
                          PeerConnectionMediaTest,
                          Values(SdpSemantics::kPlanB_DEPRECATED,
                                 SdpSemantics::kUnifiedPlan));
-
+#pragma clang diagnostic pop
 }  // namespace webrtc

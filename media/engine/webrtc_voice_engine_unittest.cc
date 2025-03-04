@@ -202,6 +202,10 @@ std::vector<cricket::Codec> AddIdToCodecs(
   return codecs;
 }
 
+// Temporary pragma until we have revectored codec getting to CodecVendor
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+
 std::vector<cricket::Codec> ReceiveCodecsWithId(
     cricket::WebRtcVoiceEngine& engine) {
   webrtc::PayloadTypePicker pt_mapper;
@@ -4218,4 +4222,5 @@ TEST(WebRtcVoiceEngineTest, CollectRecvCodecsWithLatePtAssignment) {
     EXPECT_EQ(find_codec({"telephone-event", 32000, 1}), -1);
     EXPECT_GE(find_codec({"telephone-event", 48000, 1}), num_specs);
   }
+#pragma clang diagnostic pop
 }

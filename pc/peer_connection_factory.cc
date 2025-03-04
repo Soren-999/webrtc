@@ -129,17 +129,18 @@ void PeerConnectionFactory::SetOptions(const Options& options) {
 RtpCapabilities PeerConnectionFactory::GetRtpSenderCapabilities(
     cricket::MediaType kind) const {
   RTC_DCHECK_RUN_ON(signaling_thread());
+  cricket::CodecVendor codec_vendor(media_engine(), context_->use_rtx());
   switch (kind) {
     case cricket::MEDIA_TYPE_AUDIO: {
       cricket::Codecs cricket_codecs;
-      cricket_codecs = media_engine()->voice().send_codecs();
+      cricket_codecs = codec_vendor.audio_send_codecs().codecs();
       auto extensions =
           GetDefaultEnabledRtpHeaderExtensions(media_engine()->voice());
       return ToRtpCapabilities(cricket_codecs, extensions);
     }
     case cricket::MEDIA_TYPE_VIDEO: {
       cricket::Codecs cricket_codecs;
-      cricket_codecs = media_engine()->video().send_codecs(context_->use_rtx());
+      cricket_codecs = codec_vendor.video_send_codecs().codecs();
       auto extensions =
           GetDefaultEnabledRtpHeaderExtensions(media_engine()->video());
       return ToRtpCapabilities(cricket_codecs, extensions);
@@ -156,17 +157,18 @@ RtpCapabilities PeerConnectionFactory::GetRtpSenderCapabilities(
 RtpCapabilities PeerConnectionFactory::GetRtpReceiverCapabilities(
     cricket::MediaType kind) const {
   RTC_DCHECK_RUN_ON(signaling_thread());
+  cricket::CodecVendor codec_vendor(media_engine(), context_->use_rtx());
   switch (kind) {
     case cricket::MEDIA_TYPE_AUDIO: {
       cricket::Codecs cricket_codecs;
-      cricket_codecs = media_engine()->voice().recv_codecs();
+      cricket_codecs = codec_vendor.audio_recv_codecs().codecs();
       auto extensions =
           GetDefaultEnabledRtpHeaderExtensions(media_engine()->voice());
       return ToRtpCapabilities(cricket_codecs, extensions);
     }
     case cricket::MEDIA_TYPE_VIDEO: {
       cricket::Codecs cricket_codecs =
-          media_engine()->video().recv_codecs(context_->use_rtx());
+          codec_vendor.video_recv_codecs().codecs();
       auto extensions =
           GetDefaultEnabledRtpHeaderExtensions(media_engine()->video());
       return ToRtpCapabilities(cricket_codecs, extensions);

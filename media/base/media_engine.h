@@ -122,8 +122,8 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface {
   // + protection codecs, and assigns PT numbers that may have to be
   // reassigned.
   // TODO: https://issues.webrtc.org/360058654 - deprecate and remove.
-  virtual const std::vector<Codec>& send_codecs() const = 0;
-  virtual const std::vector<Codec>& recv_codecs() const = 0;
+  [[deprecated]] virtual const std::vector<Codec>& send_codecs() const = 0;
+  [[deprecated]] virtual const std::vector<Codec>& recv_codecs() const = 0;
 
   // Starts AEC dump using existing file, a maximum file size in bytes can be
   // specified. Logging is stopped just before the size limit is exceeded.
@@ -164,16 +164,18 @@ class VideoEngineInterface : public RtpHeaderExtensionQueryInterface {
   // + protection codecs, and assigns PT numbers that may have to be
   // reassigned.
   // TODO: https://issues.webrtc.org/360058654 - deprecate and remove.
-  virtual std::vector<Codec> send_codecs() const = 0;
-  virtual std::vector<Codec> recv_codecs() const = 0;
+  [[deprecated]] virtual std::vector<Codec> send_codecs() const = 0;
+  [[deprecated]] virtual std::vector<Codec> recv_codecs() const = 0;
   // As above, but if include_rtx is false, don't include RTX codecs.
   // TODO(bugs.webrtc.org/13931): Remove default implementation once
   // upstream subclasses have converted.
-  virtual std::vector<Codec> send_codecs(bool include_rtx) const {
+  [[deprecated]] virtual std::vector<Codec> send_codecs(
+      bool include_rtx) const {
     RTC_DCHECK(include_rtx);
     return send_codecs();
   }
-  virtual std::vector<Codec> recv_codecs(bool include_rtx) const {
+  [[deprecated]] virtual std::vector<Codec> recv_codecs(
+      bool include_rtx) const {
     RTC_DCHECK(include_rtx);
     return recv_codecs();
   }

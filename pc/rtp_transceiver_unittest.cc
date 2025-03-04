@@ -221,6 +221,15 @@ class RtpTransceiverFilteredCodecPreferencesTest
     RtpCodecCapability rtx_codec;
   };
 
+  // This function must be called after modifying the media factory's
+  // capabilities, since the transceiver picks up codecs from the factory
+  // at transceiver create time.
+  void RecreateTransceiver() {
+    transceiver_ =
+        CreateTransceiver(MockSender(cricket::MediaType::MEDIA_TYPE_VIDEO),
+                          MockReceiver(cricket::MediaType::MEDIA_TYPE_VIDEO));
+  }
+
   // For H264, the profile and level IDs are entangled. This function uses
   // profile-level-id values that are not equal even when levels are ignored.
   H264CodecCapabilities ConfigureH264CodecCapabilities() {
@@ -264,6 +273,9 @@ class RtpTransceiverFilteredCodecPreferencesTest
         capabilities.cricket_sendrecv_codec, capabilities.recvonly_codec));
     EXPECT_FALSE(IsSameRtpCodecIgnoringLevel(
         capabilities.cricket_sendonly_codec, capabilities.recvonly_codec));
+    // Because RtpTransceiver buffers codec information in a CodecVendor,
+    // we must recreate it after changing the supported codecs.
+    RecreateTransceiver();
     return capabilities;
   }
 
@@ -300,6 +312,9 @@ class RtpTransceiverFilteredCodecPreferencesTest
                        {ScalabilityMode::kL1T1}));
     media_engine()->SetVideoSendCodecs({cricket_sendonly_codec});
     media_engine()->SetVideoRecvCodecs({cricket_recvonly_codec});
+    // Because RtpTransceiver buffers codec information in a CodecVendor,
+    // we must recreate it after changing the supported codecs.
+    RecreateTransceiver();
     return {
         .cricket_sendonly_codec = cricket_sendonly_codec,
         .sendonly_codec = ToRtpCodecCapability(cricket_sendonly_codec),
@@ -446,6 +461,9 @@ TEST_F(RtpTransceiverFilteredCodecPreferencesTest,
   // level IDs in either direction, while the High profile is "truly" recvonly.
   media_engine()->SetVideoSendCodecs({baseline_3_1});
   media_engine()->SetVideoRecvCodecs({baseline_5_2, high_3_1});
+  // Because RtpTransceiver buffers codec information in a CodecVendor,
+  // we must recreate it after changing the supported codecs.
+  RecreateTransceiver();
 
   // Prefer to "sendrecv" Baseline 5.2. Even though we can only send 3.1 this
   // codec is not filtered out due to 5.2 and 3.1 being compatible when ignoring

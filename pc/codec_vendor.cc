@@ -771,6 +771,8 @@ TypedCodecVendor::TypedCodecVendor(MediaEngineInterface* media_engine,
                                    MediaType type,
                                    bool is_sender,
                                    bool rtx_enabled) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
   if (type == MEDIA_TYPE_AUDIO) {
     if (is_sender) {
       codecs_ =
@@ -788,6 +790,7 @@ TypedCodecVendor::TypedCodecVendor(MediaEngineInterface* media_engine,
           media_engine->video().recv_codecs(rtx_enabled));
     }
   }
+#pragma clang diagnostic pop
 }
 
 CodecVendor::CodecVendor(MediaEngineInterface* media_engine, bool rtx_enabled) {
