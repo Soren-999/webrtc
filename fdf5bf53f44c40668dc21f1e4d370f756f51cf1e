@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b02055_70499f3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-04T18:06:50Z",
+      "side": 1,
+      "message": "Yes. This makes negotiation a bit more flexible with our own offer/answer while not changing that behavior. The *other change* we would need for spec compliance is the scary one since we need to remove a codec we offer potentially (since we would then offer two codecs to which we should reply with only one).",
+      "parentUuid": "d80a4125_79ac0c87",
+      "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d944e88_f2ef1732",
@@ -84,6 +102,24 @@
       "writtenOn": "2025-03-04T17:56:44Z",
       "side": 1,
       "message": "```suggestion\n  // AV1 entries with same profile and different tier are seen as equal.\n```",
+      "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a494b827_aee65556",
+        "filename": "media/base/codec_comparators_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-04T18:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d944e88_f2ef1732",
       "revId": "fdf5bf53f44c40668dc21f1e4d370f756f51cf1e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
