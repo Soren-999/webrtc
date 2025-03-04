@@ -108,6 +108,16 @@ class DtlsIceIntegrationTest
                                false),
         client_dtls_stun_piggyback_(std::get<0>(GetParam())),
         server_dtls_stun_piggyback_(std::get<1>(GetParam())) {
+    // Enable(or disable) the dtls_in_stun parameter before
+    // DTLS is negotiated.
+    cricket::IceConfig client_config;
+    client_config.dtls_handshake_in_stun = client_dtls_stun_piggyback_;
+    client_ice_->SetIceConfig(client_config);
+
+    cricket::IceConfig server_config;
+    server_config.dtls_handshake_in_stun = server_dtls_stun_piggyback_;
+    server_ice_->SetIceConfig(server_config);
+
     // Setup ICE.
     client_ice_->SetIceParameters(client_ice_parameters_);
     client_ice_->SetRemoteIceParameters(server_ice_parameters_);
@@ -165,14 +175,6 @@ class DtlsIceIntegrationTest
 };
 
 TEST_P(DtlsIceIntegrationTest, SmokeTest) {
-  cricket::IceConfig client_config;
-  client_config.dtls_handshake_in_stun = client_dtls_stun_piggyback_;
-  client_ice_->SetIceConfig(client_config);
-
-  cricket::IceConfig server_config;
-  server_config.dtls_handshake_in_stun = server_dtls_stun_piggyback_;
-  server_ice_->SetIceConfig(server_config);
-
   client_ice_->MaybeStartGathering();
   server_ice_->MaybeStartGathering();
 
@@ -197,12 +199,14 @@ TEST_P(DtlsIceIntegrationTest, SmokeTest) {
 INSTANTIATE_TEST_SUITE_P(
     DtlsStunPiggybackingIntegrationTest,
     DtlsIceIntegrationTest,
-    ::testing::Values(
-        std::make_tuple(false, false, rtc::SSL_PROTOCOL_DTLS_12),
-        std::make_tuple(true, false, rtc::SSL_PROTOCOL_DTLS_12),
-        std::make_tuple(false, true, rtc::SSL_PROTOCOL_DTLS_12),
-        std::make_tuple(true, true, rtc::SSL_PROTOCOL_DTLS_12),
-        // Skip negative cases that are behaving similar for DTLS 1.3
-        std::make_tuple(true, true, rtc::SSL_PROTOCOL_DTLS_13)));
+    ::testing::Values(std::make_tuple(false, false, rtc::SSL_PROTOCOL_DTLS_12),
+                      std::make_tuple(true, false, rtc::SSL_PROTOCOL_DTLS_12),
+                      std::make_tuple(false, true, rtc::SSL_PROTOCOL_DTLS_12),
+                      std::make_tuple(true, true, rtc::SSL_PROTOCOL_DTLS_12),
+
+                      std::make_tuple(false, false, rtc::SSL_PROTOCOL_DTLS_13),
+                      std::make_tuple(true, false, rtc::SSL_PROTOCOL_DTLS_13),
+                      std::make_tuple(false, true, rtc::SSL_PROTOCOL_DTLS_13),
+                      std::make_tuple(true, true, rtc::SSL_PROTOCOL_DTLS_13)));
 
 }  // namespace cricket

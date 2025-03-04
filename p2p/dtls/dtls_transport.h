@@ -228,9 +228,6 @@ class DtlsTransport : public DtlsTransportInternal {
     return sb.Release();
   }
 
-  void SetPiggybackDtlsDataCallback(
-      absl::AnyInvocable<void(rtc::PacketTransportInternal* transport,
-                              const rtc::ReceivedPacket& packet)> callback);
   bool IsDtlsPiggybackSupportedByPeer();
 
  private:
@@ -245,16 +242,19 @@ class DtlsTransport : public DtlsTransportInternal {
   void OnReceivingState(rtc::PacketTransportInternal* transport);
   void OnDtlsEvent(int sig, int err);
   void OnNetworkRouteChanged(std::optional<rtc::NetworkRoute> network_route);
-  bool SetupDtls();
+  bool SetupDtls(bool disable_piggybacking = false);
   void MaybeStartDtls();
   bool HandleDtlsPacket(rtc::ArrayView<const uint8_t> payload);
   void OnDtlsHandshakeError(rtc::SSLHandshakeError error);
-  void ConfigureHandshakeTimeout(bool uses_dtls_in_stun);
+  void ConfigureHandshakeTimeout();
 
   void set_receiving(bool receiving);
   void set_writable(bool writable);
   // Sets the DTLS state, signaling if necessary.
   void set_dtls_state(webrtc::DtlsTransportState state);
+  void SetPiggybackDtlsDataCallback(
+      absl::AnyInvocable<void(rtc::PacketTransportInternal* transport,
+                              const rtc::ReceivedPacket& packet)> callback);
 
   RTC_NO_UNIQUE_ADDRESS webrtc::SequenceChecker thread_checker_;
 
