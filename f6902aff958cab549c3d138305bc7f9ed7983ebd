@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e025c18_d295508f",
+        "filename": "media/base/codec_comparators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:43:42Z",
+      "side": 0,
+      "message": "I\u0027m not an AV1 expert but this looks wrong to me, IIUC you might be able to do one tier without being able to do the other tier? And what\u0027s the difference between \"IDX\" and \"ID\"?",
+      "revId": "f6902aff958cab549c3d138305bc7f9ed7983ebd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

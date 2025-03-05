@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4775b3b3_205b2835",
+        "filename": "media/base/codec_comparators_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:43:42Z",
+      "side": 1,
+      "message": "ssilkin@ should they be equal?\n\nFor H265 \"profile-id\" and \"level-id\" are entirely separate so you can have same \"profile-id\" without having the same \"level-id\" and still have a compatible call.\n\nBut for AV1 I don\u0027t know what the rules are.",
+      "revId": "d72e62ca8860c1008c08f7ea2500ed7cafc4c89f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
