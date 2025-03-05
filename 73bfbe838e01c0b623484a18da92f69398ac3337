@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6726c77_974175cc",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:11:30Z",
+      "side": 1,
+      "message": "nit: value_or(0)",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1944074_1657a80d",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:11:30Z",
+      "side": 1,
+      "message": "nit: value_or(1)",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8a692d_3434e157",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:11:30Z",
+      "side": 1,
+      "message": "(This line looks like an edge case bug-fix rather than refactoring?)",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4943b2b1_0906ea90",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:11:30Z",
+      "side": 1,
+      "message": "This (and similar invokations) are the \"meat\" of this CL, just checking, is this expected to be a pure refactoring or a refactoring-ish?",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55511f31_9eb0bab4",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:11:30Z",
+      "side": 1,
+      "message": "DEBUG logs: delete before landing",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2392d12_ed023cc6",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:11:30Z",
+      "side": 1,
+      "message": "DEBUG delete!",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9a1397_c835dda2",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:11:30Z",
+      "side": 1,
+      "message": "\"Because RtpTransceiver buffers codec information in a CodecVendor, we must recreate it after changing the supported codecs.\"\n    \nHoping the answer is no but: Could this have implications outside of testing?\n\nI\u0027m wondering about Chrome and the populating of HW codecs. IIUC most platforms will \"block-invoke\" to get HW capabilities, but I think there was some edge case like on Android(?) where it was async and RTCRtpReceiver.getCapabilities could return different things before and after HW capabilities query, in case that could impact transceivers in any way...",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
