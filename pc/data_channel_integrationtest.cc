@@ -1476,11 +1476,16 @@ TEST_F(DataChannelIntegrationTestUnifiedPlan,
 
 class DataChannelIntegrationTestUnifiedPlanFieldTrials
     : public DataChannelIntegrationTestUnifiedPlan,
-      public ::testing::WithParamInterface<
-          std::tuple</* callee-DTLS-active=*/bool, std::string>> {
+      public ::testing::WithParamInterface<std::tuple<
+          /* callee-DTLS-active=*/bool,
+          /* caller-field-trials=*/std::string,
+          /* callee-field-trials=*/std::string,
+          /* callee2-field-trials=*/std::string>> {
  protected:
   DataChannelIntegrationTestUnifiedPlanFieldTrials() {
-    SetFieldTrials(std::get<1>(GetParam()));
+    SetFieldTrials(kCallerName, std::get<1>(GetParam()));
+    SetFieldTrials(kCalleeName, std::get<2>(GetParam()));
+    SetFieldTrials("Callee2", std::get<3>(GetParam()));
   }
 
  private:
@@ -1489,6 +1494,8 @@ class DataChannelIntegrationTestUnifiedPlanFieldTrials
 INSTANTIATE_TEST_SUITE_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
                          DataChannelIntegrationTestUnifiedPlanFieldTrials,
                          Combine(testing::Bool(),
+                                 Values("", "WebRTC-ForceDtls13/Enabled/"),
+                                 Values("", "WebRTC-ForceDtls13/Enabled/"),
                                  Values("", "WebRTC-ForceDtls13/Enabled/")));
 
 TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials, DtlsRestart) {
