@@ -343,6 +343,7 @@ void DcSctpSocket::CreateTransmissionControlBlock(
       capabilities.negotiated_maximum_incoming_streams;
   metrics_.negotiated_maximum_outgoing_streams =
       capabilities.negotiated_maximum_outgoing_streams;
+  RTC_LOG(LS_ERROR) << "tcb_ " << tcb_ << "rwnd=" << a_rwnd;
   tcb_ = std::make_unique<TransmissionControlBlock>(
       timer_manager_, log_prefix_, options_, capabilities, callbacks_,
       send_queue_, my_verification_tag, my_initial_tsn, peer_verification_tag,
@@ -355,11 +356,13 @@ void DcSctpSocket::RestoreFromState(const DcSctpSocketHandoverState& state) {
   CallbackDeferrer::ScopedDeferrer deferrer(callbacks_);
 
   if (state_ != State::kClosed) {
+    RTC_LOG(LS_ERROR) << "CLOSED";
     callbacks_.OnError(ErrorKind::kUnsupportedOperation,
                        "Only closed socket can be restored from state");
   } else {
     if (state.socket_state ==
         DcSctpSocketHandoverState::SocketState::kConnected) {
+      RTC_LOG(LS_ERROR) << "CONNECTED!";
       VerificationTag my_verification_tag =
           VerificationTag(state.my_verification_tag);
       connect_params_.verification_tag = my_verification_tag;
@@ -477,13 +480,16 @@ StreamPriority DcSctpSocket::GetStreamPriority(StreamID stream_id) const {
 
 SendStatus DcSctpSocket::Send(DcSctpMessage message,
                               const SendOptions& send_options) {
+  RTC_LOG(LS_ERROR) << "SEND!";
   CallbackDeferrer::ScopedDeferrer deferrer(callbacks_);
   SendStatus send_status = InternalSend(message, send_options);
-  if (send_status != SendStatus::kSuccess)
+  if (send_status != SendStatus::kSuccess) {
     return send_status;
+  }
   Timestamp now = callbacks_.Now();
   ++metrics_.tx_messages_count;
   send_queue_.Add(now, std::move(message), send_options);
+  RTC_LOG(LS_ERROR) << "ADDED TO SQ " << tcb_;
   if (tcb_ != nullptr)
     tcb_->SendBufferedPackets(now);
   RTC_DCHECK(IsConsistent());
@@ -513,6 +519,7 @@ std::vector<SendStatus> DcSctpSocket::SendMany(
 
 SendStatus DcSctpSocket::InternalSend(const DcSctpMessage& message,
                                       const SendOptions& send_options) {
+  RTC_LOG(LS_ERROR) << "INTERNAL SEND " << message.payload().size();
   LifecycleId lifecycle_id = send_options.lifecycle_id;
   if (message.payload().empty()) {
     if (lifecycle_id.IsSet()) {
@@ -551,8 +558,10 @@ SendStatus DcSctpSocket::InternalSend(const DcSctpMessage& message,
     }
     callbacks_.OnError(ErrorKind::kResourceExhaustion,
                        "Unable to send message as the send queue is full");
+    RTC_LOG(LS_ERROR) << "full...";
     return SendStatus::kErrorResourceExhaustion;
   }
+  RTC_LOG(LS_ERROR) << "SUCCESS";
   return SendStatus::kSuccess;
 }
 

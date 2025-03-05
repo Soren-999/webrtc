@@ -889,6 +889,8 @@ void SctpDataChannel::MaybeSendOnBufferedAmountChanged() {
   size_t actual_buffer_amount = controller_->buffered_amount(*id_n_);
   if (actual_buffer_amount > expected_buffer_amount_) {
     RTC_DLOG(LS_ERROR) << "Actual buffer_amount larger than expected";
+    RTC_LOG(LS_ERROR) << "ACTUAL=" << actual_buffer_amount
+                      << " EXPECTED=" << expected_buffer_amount_;
     return;
   }
 

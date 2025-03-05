@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "net/dcsctp/public/types.h"
+#include "rtc_base/logging.h"
 
 namespace dcsctp {
 
@@ -23,6 +24,7 @@ PacketSender::PacketSender(DcSctpSocketCallbacks& callbacks,
 
 bool PacketSender::Send(SctpPacket::Builder& builder, bool write_checksum) {
   if (builder.empty()) {
+    RTC_LOG(LS_ERROR) << "nothing to send?";
     return false;
   }
 

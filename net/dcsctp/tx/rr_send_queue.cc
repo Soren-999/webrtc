@@ -526,6 +526,7 @@ void RRSendQueue::AddHandoverState(DcSctpSocketHandoverState& state) {
 }
 
 void RRSendQueue::RestoreFromState(const DcSctpSocketHandoverState& state) {
+  RTC_LOG(LS_ERROR) << "SEND QUEUE RestoreFromState with " << streams_.size();
   for (const DcSctpSocketHandoverState::OutgoingStream& state_stream :
        state.tx.streams) {
     StreamID stream_id(state_stream.id);

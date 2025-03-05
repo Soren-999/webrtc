@@ -74,6 +74,7 @@ rtc_library("stream_reset_handler") {
 
 rtc_library("packet_sender") {
   deps = [
+    "../../../rtc_base:logging",
     "../packet:sctp_packet",
     "../public:socket",
     "../public:types",

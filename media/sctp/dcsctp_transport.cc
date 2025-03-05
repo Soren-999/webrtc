@@ -700,12 +700,11 @@ void DcSctpTransport::OnTransportWritableState(
     rtc::PacketTransportInternal* transport) {
   RTC_DCHECK_RUN_ON(network_thread_);
   RTC_DCHECK_EQ(transport_, transport);
-  RTC_DLOG(LS_VERBOSE) << debug_name_
-                       << "->OnTransportWritableState(), writable="
-                       << transport->writable() << " socket: "
-                       << (socket_ ? std::to_string(
-                                         static_cast<int>(socket_->state()))
-                                   : "UNSET");
+  RTC_LOG(LS_ERROR) << debug_name_ << "->OnTransportWritableState(), writable="
+                    << transport->writable() << " socket: "
+                    << (socket_
+                            ? std::to_string(static_cast<int>(socket_->state()))
+                            : "UNSET");
   MaybeConnectSocket();
 }
 
@@ -745,6 +744,18 @@ void DcSctpTransport::OnTransportReadPacket(
 void DcSctpTransport::MaybeConnectSocket() {
   if (transport_ && transport_->writable() && socket_ &&
       socket_->state() == dcsctp::SocketState::kClosed) {
+    RTC_LOG(LS_ERROR) << "RESTORE STATE";
+    dcsctp::DcSctpSocketHandoverState fake_state;
+    fake_state.socket_state =
+        dcsctp::DcSctpSocketHandoverState::SocketState::kConnected;
+    fake_state.capabilities.negotiated_maximum_incoming_streams = 1024;
+    fake_state.capabilities.negotiated_maximum_outgoing_streams = 1024;
+    fake_state.my_verification_tag = 123;
+    fake_state.my_initial_tsn = 456;
+    fake_state.peer_verification_tag = 123;
+    fake_state.peer_initial_tsn = 456;
+    socket_->RestoreFromState(fake_state);
+    // Not necessary.
     socket_->Connect();
   }
 }

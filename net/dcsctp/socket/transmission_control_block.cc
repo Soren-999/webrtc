@@ -209,6 +209,7 @@ void TransmissionControlBlock::MaybeSendFastRetransmit() {
 
 void TransmissionControlBlock::SendBufferedPackets(SctpPacket::Builder& builder,
                                                    Timestamp now) {
+  RTC_LOG(LS_ERROR) << "BURST " << options_.max_burst;
   for (int packet_idx = 0; packet_idx < options_.max_burst; ++packet_idx) {
     // Only add control chunks to the first packet that is sent, if sending
     // multiple packets in one go (as allowed by the congestion window).
@@ -241,6 +242,7 @@ void TransmissionControlBlock::SendBufferedPackets(SctpPacket::Builder& builder,
 
     auto chunks =
         retransmission_queue_.GetChunksToSend(now, builder.bytes_remaining());
+    RTC_LOG(LS_ERROR) << "CHUNKS " << chunks.size();
 
     if (!chunks.empty()) {
       // https://datatracker.ietf.org/doc/html/rfc9260#section-8.3
@@ -265,14 +267,15 @@ void TransmissionControlBlock::SendBufferedPackets(SctpPacket::Builder& builder,
     bool write_checksum =
         !capabilities_.zero_checksum || cookie_echo_chunk_.has_value();
     if (!packet_sender_.Send(builder, write_checksum)) {
-      break;
+      RTC_LOG(LS_ERROR) << "SENDER FAILED TO ЅEND";
+      // break;
     }
-
+    RTC_LOG(LS_ERROR) << "NO COOKIE? " << cookie_echo_chunk_.has_value();
     if (cookie_echo_chunk_.has_value()) {
       // https://tools.ietf.org/html/rfc4960#section-5.1
       // "...  until the COOKIE ACK is returned the sender MUST NOT send any
       // other packets to the peer."
-      break;
+      // break;
     }
   }
 }
