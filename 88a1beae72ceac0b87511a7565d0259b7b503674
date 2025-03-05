@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8822e383_4beddc3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-05T17:34:35Z",
+      "side": 1,
+      "message": "Spec issue closed, branch happened. I will do a PSA once this ships and sticks.",
+      "revId": "88a1beae72ceac0b87511a7565d0259b7b503674",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

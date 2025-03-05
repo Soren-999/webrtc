@@ -68,6 +68,24 @@
       "message": "Planning to merge after M135 branch.\n\niceTransport.getRemoteCandidates()  does not return prflx candidates so we are good on that too. I\u0027ll add a WPT!",
       "revId": "feca2ca4983cec0e45a179ee9e9ab20357114dae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f554bf76_8d5de0cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-05T17:34:35Z",
+      "side": 1,
+      "message": "https://jsfiddle.net/fippo/e16qb9a5/7/ -- getSelectedCandidatePair does return a selected candidate pair for prflx, will verify it still behaves nicely with this change.",
+      "parentUuid": "858753e3_5467a6ca",
+      "revId": "feca2ca4983cec0e45a179ee9e9ab20357114dae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
