@@ -771,21 +771,23 @@ TypedCodecVendor::TypedCodecVendor(MediaEngineInterface* media_engine,
                                    MediaType type,
                                    bool is_sender,
                                    bool rtx_enabled) {
+  // TODO: https://issues.webrtc.org/360058654 - move codec selection here
+  // when field trial WebRTC-PayloadTypesInTransport is enabled.
   if (type == MEDIA_TYPE_AUDIO) {
     if (is_sender) {
-      codecs_ =
-          CodecList::CreateFromTrustedData(media_engine->voice().send_codecs());
+      codecs_ = CodecList::CreateFromTrustedData(
+          media_engine->voice().LegacySendCodecs());
     } else {
-      codecs_ =
-          CodecList::CreateFromTrustedData(media_engine->voice().recv_codecs());
+      codecs_ = CodecList::CreateFromTrustedData(
+          media_engine->voice().LegacyRecvCodecs());
     }
   } else {
     if (is_sender) {
       codecs_ = CodecList::CreateFromTrustedData(
-          media_engine->video().send_codecs(rtx_enabled));
+          media_engine->video().LegacySendCodecs(rtx_enabled));
     } else {
       codecs_ = CodecList::CreateFromTrustedData(
-          media_engine->video().recv_codecs(rtx_enabled));
+          media_engine->video().LegacyRecvCodecs(rtx_enabled));
     }
   }
 }

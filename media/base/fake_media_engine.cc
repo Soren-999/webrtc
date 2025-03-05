@@ -567,10 +567,10 @@ FakeVoiceEngine::CreateReceiveChannel(
                                                      call->network_thread());
   return ch;
 }
-const std::vector<Codec>& FakeVoiceEngine::send_codecs() const {
+const std::vector<Codec>& FakeVoiceEngine::LegacySendCodecs() const {
   return send_codecs_;
 }
-const std::vector<Codec>& FakeVoiceEngine::recv_codecs() const {
+const std::vector<Codec>& FakeVoiceEngine::LegacyRecvCodecs() const {
   return recv_codecs_;
 }
 void FakeVoiceEngine::SetCodecs(const std::vector<Codec>& codecs) {
@@ -640,11 +640,11 @@ FakeVideoEngine::CreateReceiveChannel(
                                                      call->network_thread());
   return ch;
 }
-std::vector<Codec> FakeVideoEngine::send_codecs(bool /* use_rtx */) const {
+std::vector<Codec> FakeVideoEngine::LegacySendCodecs(bool /* use_rtx */) const {
   return send_codecs_;
 }
 
-std::vector<Codec> FakeVideoEngine::recv_codecs(bool /* use_rtx */) const {
+std::vector<Codec> FakeVideoEngine::LegacyRecvCodecs(bool /* use_rtx */) const {
   return recv_codecs_;
 }
 

@@ -787,8 +787,9 @@ class FakeVoiceEngine : public VoiceEngineInterface {
 
   // TODO(ossu): For proper testing, These should either individually settable
   //             or the voice engine should reference mockable factories.
-  const std::vector<Codec>& send_codecs() const override;
-  const std::vector<Codec>& recv_codecs() const override;
+  // TODO: https://issues.webrtc.org/360058654 - stop faking codecs here.
+  const std::vector<Codec>& LegacySendCodecs() const override;
+  const std::vector<Codec>& LegacyRecvCodecs() const override;
   void SetCodecs(const std::vector<Codec>& codecs);
   void SetRecvCodecs(const std::vector<Codec>& codecs);
   void SetSendCodecs(const std::vector<Codec>& codecs);
@@ -829,10 +830,14 @@ class FakeVideoEngine : public VideoEngineInterface {
   FakeVideoMediaSendChannel* GetSendChannel(size_t index);
   FakeVideoMediaReceiveChannel* GetReceiveChannel(size_t index);
 
-  std::vector<Codec> send_codecs() const override { return send_codecs(true); }
-  std::vector<Codec> recv_codecs() const override { return recv_codecs(true); }
-  std::vector<Codec> send_codecs(bool include_rtx) const override;
-  std::vector<Codec> recv_codecs(bool include_rtx) const override;
+  std::vector<Codec> LegacySendCodecs() const override {
+    return LegacySendCodecs(true);
+  }
+  std::vector<Codec> LegacyRecvCodecs() const override {
+    return LegacyRecvCodecs(true);
+  }
+  std::vector<Codec> LegacySendCodecs(bool include_rtx) const override;
+  std::vector<Codec> LegacyRecvCodecs(bool include_rtx) const override;
   void SetSendCodecs(const std::vector<Codec>& codecs);
   void SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetCapture(bool capture);

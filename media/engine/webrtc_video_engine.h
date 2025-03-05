@@ -116,10 +116,15 @@ class WebRtcVideoEngine : public VideoEngineInterface {
       const VideoOptions& options,
       const webrtc::CryptoOptions& crypto_options) override;
 
-  std::vector<Codec> send_codecs() const override { return send_codecs(true); }
-  std::vector<Codec> recv_codecs() const override { return recv_codecs(true); }
-  std::vector<Codec> send_codecs(bool include_rtx) const override;
-  std::vector<Codec> recv_codecs(bool include_rtx) const override;
+  // TODO: https://issues.webrtc.org/360058654 - remove Legacy functions.
+  std::vector<Codec> LegacySendCodecs() const override {
+    return LegacySendCodecs(true);
+  }
+  std::vector<Codec> LegacyRecvCodecs() const override {
+    return LegacyRecvCodecs(true);
+  }
+  std::vector<Codec> LegacySendCodecs(bool include_rtx) const override;
+  std::vector<Codec> LegacyRecvCodecs(bool include_rtx) const override;
   std::vector<webrtc::RtpHeaderExtensionCapability> GetRtpHeaderExtensions()
       const override;
 
