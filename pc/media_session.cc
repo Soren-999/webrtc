@@ -693,7 +693,8 @@ MediaSessionDescriptionFactory::MediaSessionDescriptionFactory(
           transport_desc_factory_->trials().IsEnabled(
               "WebRTC-PayloadTypesInTransport")) {
   RTC_CHECK(transport_desc_factory_);
-  codec_vendor_ = std::make_unique<CodecVendor>(media_engine, rtx_enabled);
+  codec_vendor_ = std::make_unique<CodecVendor>(
+      media_engine, rtx_enabled, transport_desc_factory_->trials());
 }
 
 RtpHeaderExtensions

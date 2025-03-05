@@ -815,6 +815,12 @@ class FakeVoiceEngine : public VoiceEngineInterface {
   // TODO: https://issues.webrtc.org/360058654 - stop faking codecs here.
   const std::vector<Codec>& LegacySendCodecs() const override;
   const std::vector<Codec>& LegacyRecvCodecs() const override;
+  webrtc::AudioEncoderFactory* encoder_factory() const override {
+    return nullptr;
+  }
+  webrtc::AudioDecoderFactory* decoder_factory() const override {
+    return nullptr;
+  }
   void SetCodecs(const std::vector<Codec>& codecs);
   void SetRecvCodecs(const std::vector<Codec>& codecs);
   void SetSendCodecs(const std::vector<Codec>& codecs);
