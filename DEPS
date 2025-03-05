@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '0b0f98e25677ab1b663e17a9643117d835911a69',
+  'chromium_revision': 'd067ef625d45a2e9f9122a6580d344fc39ef7c05',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -66,7 +66,7 @@ deps = {
   'src/base':
     'https://chromium.googlesource.com/chromium/src/base@8150736c56427e274d146dd570fd5e61ee2526be',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@7b4fc9a18ad558a21aee79296bdde2e41271267c',
+    'https://chromium.googlesource.com/chromium/src/build@03fc1723170269f6368e1733ee81a7a780e3af7e',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@135baa82105d87576f14ecbcb0b9cd0875de85fe',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -79,9 +79,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@dea5a3445b94c77d8b9b000202f338684b973f2c',
+    'https://chromium.googlesource.com/chromium/src/testing@877a05d432c40bd5499bb705751c62e6492908f7',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@ca03ff08bedea2efacc2724efdb1f67e2d33441b',
+    'https://chromium.googlesource.com/chromium/src/third_party@f983da9840b71647486bbd045350e73b035e3480',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -308,7 +308,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@757f994823ea53c3978947e116da115b59ea413e',
+    'https://boringssl.googlesource.com/boringssl.git@a57d1b883707d1246f7e6fe4488c8dc4eba0ee00',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@0dfd77492fdb0dcd06027c5842095e2e908adc90',
   'src/third_party/catapult':
@@ -484,7 +484,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@5aabab2f7f9ee649d71acc2c5e0b031ae4cf10d0',
+    'https://chromium.googlesource.com/chromium/src/tools@a5364a933398cfacb8f2430582e8e18ef54d3dd6',
 
   'src/third_party/espresso': {
       'packages': [
