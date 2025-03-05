@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34cd0fbe_2a718ce9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T14:18:26Z",
+      "side": 1,
+      "message": "I think we have two problems:\n\n1. https://w3c.github.io/webrtc-pc/#dfn-codec-dictionary-match asumes that \"media format\" and \"highest complying bitstream level\" are separate things, such that we can do \u003d\u003d comparison for media formats and ignore levels because levels are \"\u003c\u003d\" compared elsewhere as part of SDP negotiation.\n\n2. AV1 says that its media format includes profile and tier which can be \"\u003c\u003d\". So in that sense, this is more like what the dictionary match algoirhtm thinks is a level?\n\nSo maybe what this CL is trying to do is correct, but we would still need to make sure profiles are not \"upgraded\" as part of negotiation, only \"downgraded\". See the test suite for VideoCodecsOfferH265LevelIdTest. Can we do something similar for AV1?",
+      "parentUuid": "a3a42e1a_2fd2534f",
+      "revId": "d72e62ca8860c1008c08f7ea2500ed7cafc4c89f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4775b3b3_205b2835",
         "filename": "media/base/codec_comparators_unittest.cc",
         "patchSetId": 3
