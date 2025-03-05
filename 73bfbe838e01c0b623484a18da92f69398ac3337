@@ -176,6 +176,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1ac5ff_139b80ce",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:37:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18fe2a8b_3f29118a",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55511f31_9eb0bab4",
@@ -277,6 +295,24 @@
       "side": 1,
       "message": "What\u0027s being done here is that the test writes into the media engine\u0027s codec list after the RtpTransceiver has been created.\n\nI couldn\u0027t find any non-test code that writes into the media engine\u0027s codec list like this. Those lists are created when the media engine is instantiated, and I think people who actually change capabilities would have to recreate the media engine - the poking into the codec list doesn\u0027t add any encoders or decoders that can handle the format.\n\nSo I think we\u0027re safe. But that\u0027s what internal tests are for.",
       "parentUuid": "bd9a1397_c835dda2",
+      "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ab9809_8f9020b6",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:37:15Z",
+      "side": 1,
+      "message": "I think so too, chasing down the getCapabilities call lead me to pc/peer_connection_factory.cc changes as well and those look like the same \"refactoring\" too.",
+      "parentUuid": "ff6f3b7b_628fe1c6",
       "revId": "73bfbe838e01c0b623484a18da92f69398ac3337",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
