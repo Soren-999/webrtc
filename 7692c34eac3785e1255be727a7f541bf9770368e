@@ -18,6 +18,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa2d666_72e18cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-05T06:40:00Z",
+      "side": 1,
+      "message": "None of the \"assymetric\" tests in DtlsTransport-tests with packet loss works w/o this patch.\n\nBefore cl:\nOne of the peers discover that other does not support piggybacking,\n*does* not set correct timeout \u003d\u003e test time out.",
+      "parentUuid": "17399492_0f819d24",
+      "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b682bcd4_91f19fa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-05T06:40:00Z",
+      "side": 1,
+      "message": "thanks and PTAL",
+      "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "729bdcfa_b870ffa7",
@@ -31,6 +66,24 @@
       "writtenOn": "2025-03-04T22:24:45Z",
       "side": 1,
       "message": "Decided to add this back? Why in this CL?",
+      "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a733a8d8_7f64a71d",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-05T06:40:00Z",
+      "side": 1,
+      "message": "i never decided to skip them...that must have been filippo.\nBut they add 3s test time...and dtls13 is sufficiently diffent.",
+      "parentUuid": "729bdcfa_b870ffa7",
       "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ef0c9c_bd57ec8a",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-05T06:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0833d11b_baec3913",
+      "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4764a8f0_ef9a4fdd",
@@ -65,6 +136,24 @@
       "writtenOn": "2025-03-04T22:24:45Z",
       "side": 1,
       "message": "```suggestion\n  // but is also set to FALSE before restarting handshake.\n```",
+      "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae702fa_cb7affd8",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-05T06:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4764a8f0_ef9a4fdd",
       "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +175,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e403ee77_18fb0a87",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-05T06:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a38808a_b2233985",
+      "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f86cfd7_da04f4ec",
@@ -103,6 +210,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9330bb52_9ba20380",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-05T06:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f86cfd7_da04f4ec",
+      "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68214240_284896e1",
@@ -116,6 +241,24 @@
       "writtenOn": "2025-03-04T22:24:45Z",
       "side": 1,
       "message": "```suggestion\n      FAIL() \u003c\u003c \"Unknown dtls version bytes: \"\n```",
+      "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d628067a_e25db703",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-05T06:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68214240_284896e1",
       "revId": "7692c34eac3785e1255be727a7f541bf9770368e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
