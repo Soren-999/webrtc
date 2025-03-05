@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3a42e1a_2fd2534f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-05T12:45:08Z",
+      "side": 1,
+      "message": "On the other hand this quote makes it sound like we\u0027re happy to use the PT in one direction to mean one version of the codec and the SAME PT in the other direction to mean another version of the codec, even if those codecs are not compatible.\n\nSounds scary... are we prepared for that?",
+      "revId": "d72e62ca8860c1008c08f7ea2500ed7cafc4c89f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4775b3b3_205b2835",
         "filename": "media/base/codec_comparators_unittest.cc",
         "patchSetId": 3
