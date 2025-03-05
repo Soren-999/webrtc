@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa45e282_4d1ab9e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-05T08:28:26Z",
+      "side": 1,
+      "message": "May want to check out go/webrtc-pt-redesign for background on why this exact deprecation...",
+      "revId": "26783d95c742eb84b860221dab897f517ee56dfb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
