@@ -33,6 +33,24 @@
       "message": "I hope this is true in all cases.",
       "revId": "710ae29135417c0fb7a8fe7abe2ce724c4e00d56",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e232eb_041d7b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-06T21:27:36Z",
+      "side": 1,
+      "message": "updated the commit message with the symbol to search for!",
+      "parentUuid": "3eddd97c_b1536421",
+      "revId": "710ae29135417c0fb7a8fe7abe2ce724c4e00d56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
