@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b11161a_89fd3fb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-06T11:15:35Z",
+      "side": 1,
+      "message": "Now approved, consider this for later...",
+      "revId": "689df4e753c0d3161a8692bb3db01aa6b5b0e267",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5d0862_7dd7ef31",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-06T11:15:35Z",
+      "side": 1,
+      "message": "Naming: MakePassiveSctpOffer sounds like you\u0027re creating an offer, which you aren\u0027t doing. And it\u0027s the DTLS you\u0027re modifying, not the SCTP.\n\nSuggest \"MakeOfferHavePassiveDtlsRole\" instead.",
+      "revId": "689df4e753c0d3161a8692bb3db01aa6b5b0e267",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
