@@ -22,6 +22,30 @@
       },
       "revId": "c081d5744385f0a5cd7e44345032875c3c2ea58e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80be6e5_199e6cbd",
+        "filename": "sdk/android/src/java/org/webrtc/HardwareVideoEncoder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 22134
+      },
+      "writtenOn": "2025-03-06T09:17:27Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "1d2ebf2b_ae51e192",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 65
+      },
+      "revId": "c081d5744385f0a5cd7e44345032875c3c2ea58e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
