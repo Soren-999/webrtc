@@ -16,6 +16,24 @@
       "message": "Hello, @terelius@webrtc.org . I noticed that your pending [CL](https://webrtc-review.googlesource.com/c/src/+/373885) could be implemented using conditional checkouts, so I went ahead and did that. Could you take a look? Thanks!",
       "revId": "a2b46f3fc5033183ec601258c05af48f650ddbe6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb14b86e_bcc2cb1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-03-06T09:40:45Z",
+      "side": 1,
+      "message": "The goal is to not checkout //base at all, but sure, we can land this while waiting for the remaining dependencies to be fixed.",
+      "parentUuid": "9a7ee9dc_f5a5dd7b",
+      "revId": "a2b46f3fc5033183ec601258c05af48f650ddbe6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
