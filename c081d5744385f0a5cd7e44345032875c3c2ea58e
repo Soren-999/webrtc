@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2ebf2b_ae51e192",
+        "filename": "sdk/android/src/java/org/webrtc/HardwareVideoEncoder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2025-03-06T09:04:51Z",
+      "side": 1,
+      "message": "While you’re here, oculd you add the exception to this logging statement (using the `Logging.e(String, String, Throwable)` overload)",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 65
+      },
+      "revId": "c081d5744385f0a5cd7e44345032875c3c2ea58e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
