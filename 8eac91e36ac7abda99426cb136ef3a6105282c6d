@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b03c758_8515c6ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-03-06T09:31:03Z",
+      "side": 1,
+      "message": "Nit: \"useful\"",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09642f23_23601602",
+        "filename": "video/corruption_detection/evaluation/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-03-06T09:31:03Z",
+      "side": 1,
+      "message": "Line 23-27 can be removed since you already say this in the function comment.",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d85f467_48478dda",
+        "filename": "video/corruption_detection/evaluation/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-03-06T09:31:03Z",
+      "side": 1,
+      "message": "`GetY4mFilepath()` or `y4m_filepath()`, see https://google.github.io/styleguide/cppguide.html#Function_Names",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac8a53b_57909469",
+        "filename": "video/corruption_detection/evaluation/utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-03-06T09:31:03Z",
+      "side": 1,
+      "message": "Nit: Separate the arrange, act and assert blocks by a blank lines",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b55c870_661337cd",
+        "filename": "video/corruption_detection/evaluation/utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-03-06T09:31:03Z",
+      "side": 1,
+      "message": "`ASSERT`",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1204ed_b0367b17",
+        "filename": "video/corruption_detection/evaluation/utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-03-06T09:31:03Z",
+      "side": 1,
+      "message": "`only_luma_content`?",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
