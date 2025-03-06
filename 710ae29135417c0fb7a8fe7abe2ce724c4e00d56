@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472c29e1_886721a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-06T19:21:13Z",
+      "side": 1,
+      "message": "I wonder if we can get rid of this... the rationale for this was lower SRTP overhead (4 bytes instead of 10) for audio-only calls.",
+      "revId": "710ae29135417c0fb7a8fe7abe2ce724c4e00d56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
