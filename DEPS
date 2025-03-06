@@ -62,9 +62,10 @@ vars = {
 }
 
 deps = {
-  # TODO(kjellander): Move this to be Android-only.
-  'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@6da5c23bd5b75b7c191a816823581ff9a71b5588',
+  'src/base': {
+    'url': 'https://chromium.googlesource.com/chromium/src/base@6da5c23bd5b75b7c191a816823581ff9a71b5588',
+    'condition': 'checkout_fuzzer'
+  },
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@03fc1723170269f6368e1733ee81a7a780e3af7e',
   'src/buildtools':
