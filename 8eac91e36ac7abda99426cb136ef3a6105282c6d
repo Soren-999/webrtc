@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14391d62_3e4331f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-07T11:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b03c758_8515c6ab",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09642f23_23601602",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-06T09:31:03Z",
       "side": 1,
       "message": "Line 23-27 can be removed since you already say this in the function comment.",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb18fe1_72180158",
+        "filename": "video/corruption_detection/evaluation/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-07T11:31:41Z",
+      "side": 1,
+      "message": "Done. Am a slow learner hehe, got the same comment 2 days ago :/",
+      "parentUuid": "09642f23_23601602",
       "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6fdf83b_11bfc493",
+        "filename": "video/corruption_detection/evaluation/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-07T11:31:41Z",
+      "side": 1,
+      "message": "Done. Also making the return type string_view so we dont need to copy the string everytime this is called.",
+      "parentUuid": "6d85f467_48478dda",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fac8a53b_57909469",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-03-06T09:31:03Z",
       "side": 1,
       "message": "Nit: Separate the arrange, act and assert blocks by a blank lines",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad959bc_b2eb6f01",
+        "filename": "video/corruption_detection/evaluation/utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-07T11:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac8a53b_57909469",
       "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +158,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1879c23_40237ac0",
+        "filename": "video/corruption_detection/evaluation/utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-07T11:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b55c870_661337cd",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f1204ed_b0367b17",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-03-06T09:31:03Z",
       "side": 1,
       "message": "`only_luma_content`?",
+      "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41dce72a_f4b7ee50",
+        "filename": "video/corruption_detection/evaluation/utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-07T11:31:41Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "parentUuid": "7f1204ed_b0367b17",
       "revId": "8eac91e36ac7abda99426cb136ef3a6105282c6d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
