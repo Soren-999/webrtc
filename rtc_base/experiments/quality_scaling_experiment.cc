@@ -20,6 +20,9 @@
 
 namespace webrtc {
 namespace {
+
+// This experiment controls QP thresholds for VP8, VP9, H264 and Generic codecs.
+// Generic includes H265X but not standard H265.
 constexpr char kFieldTrial[] = "WebRTC-Video-QualityScaling";
 constexpr int kMinQp = 1;
 constexpr int kMaxVp8Qp = 127;
@@ -27,7 +30,21 @@ constexpr int kMaxVp9Qp = 255;
 constexpr int kMaxH264Qp = 51;
 constexpr int kMaxGenericQp = 255;
 
+// This experiment controls QP thresholds for standard H265 (not H265X).
+// - Only for debugging or actual experimentation; once the appropriate QP
+//   thresholds have been found for a given encoder implementation, it is the
+//   responsibility of that encoder implementation to provide the QP values, not
+//   this field trial.
+constexpr char kFieldTrialH265[] = "WebRTC-H265-QualityScaling";
+
 #if !defined(WEBRTC_IOS)
+// On non-iOS, this default string is used unless explicitly overriden.
+// TODO(https://crbug.com/400338987): For use cases that does not explicitly
+// turn the QP experiment on (e.g. Chrome), it does not make sense for this QP
+// threshold to override the QP thresholds provided by the encoder
+// implementation - we should trust that an encoder implementation that reports
+// its own QP thresholds would know best, and only use these as a fallback for
+// when the encoder does not specify any.
 constexpr char kDefaultQualityScalingSetttings[] =
     "Enabled-29,95,149,205,24,37,26,36,0.9995,0.9999,1";
 #endif
@@ -42,14 +59,32 @@ std::optional<VideoEncoder::QpThresholds> GetThresholds(int low,
   return std::optional<VideoEncoder::QpThresholds>(
       VideoEncoder::QpThresholds(low, high));
 }
+
+std::optional<VideoEncoder::QpThresholds> ParseExperimentalH265QpThresholds(
+    const FieldTrialsView& field_trials) {
+  std::string experiment = field_trials.Lookup(kFieldTrialH265);
+  if (!absl::StartsWith(experiment, "Enabled")) {
+    return std::nullopt;
+  }
+  int low_qp = 0, high_qp = 0;
+  if (sscanf(experiment.c_str(), "Enabled-%d,%d", &low_qp, &high_qp) != 2) {
+    RTC_LOG(LS_ERROR) << "Unable to parse QP thresholds from field trial "
+                      << kFieldTrialH265;
+    return std::nullopt;
+  }
+  RTC_LOG(LS_INFO) << "QP thresholds: low: " << low_qp << ", high: " << high_qp;
+  return VideoEncoder::QpThresholds(low_qp, high_qp);
+}
 }  // namespace
 
 bool QualityScalingExperiment::Enabled(const FieldTrialsView& field_trials) {
+  return
 #if defined(WEBRTC_IOS)
-  return absl::StartsWith(field_trials.Lookup(kFieldTrial), "Enabled");
+      absl::StartsWith(field_trials.Lookup(kFieldTrial), "Enabled") ||
 #else
-  return !absl::StartsWith(field_trials.Lookup(kFieldTrial), "Disabled");
+      !absl::StartsWith(field_trials.Lookup(kFieldTrial), "Disabled") ||
 #endif
+      absl::StartsWith(field_trials.Lookup(kFieldTrialH265), "Enabled");
 }
 
 std::optional<QualityScalingExperiment::Settings>
@@ -75,6 +110,9 @@ QualityScalingExperiment::ParseSettings(const FieldTrialsView& field_trials) {
 std::optional<VideoEncoder::QpThresholds>
 QualityScalingExperiment::GetQpThresholds(VideoCodecType codec_type,
                                           const FieldTrialsView& field_trials) {
+  if (codec_type == kVideoCodecH265) {
+    return ParseExperimentalH265QpThresholds(field_trials);
+  }
   const auto settings = ParseSettings(field_trials);
   if (!settings)
     return std::nullopt;
