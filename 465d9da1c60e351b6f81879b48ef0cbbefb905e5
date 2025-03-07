@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6995f8c6_9d5741e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-03-07T10:22:33Z",
+      "side": 1,
+      "message": "Hi, PTAL at this merge.",
+      "revId": "465d9da1c60e351b6f81879b48ef0cbbefb905e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
