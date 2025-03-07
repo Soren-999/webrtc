@@ -1511,7 +1511,9 @@ class DataChannelIntegrationTestUnifiedPlanFieldTrials
 // when it works for this testcase...
 static const char* kTrialsVariants[] = {
     "",
+    // "WebRTC-IceHandshakeDtls/Enabled/",
     "WebRTC-ForceDtls13/Enabled/",
+    // "WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/Enabled/",
 };
 
 INSTANTIATE_TEST_SUITE_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
@@ -1521,7 +1523,8 @@ INSTANTIATE_TEST_SUITE_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
                                  ValuesIn(kTrialsVariants),
                                  ValuesIn(kTrialsVariants)));
 
-TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials, DtlsRestart) {
+TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
+       DtlsRestartOneCalleAtATime) {
   RTCConfiguration config;
   ASSERT_TRUE(CreatePeerConnectionWrappersWithConfig(config, config));
   PeerConnectionDependencies dependencies(nullptr);
@@ -1574,10 +1577,10 @@ TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials, DtlsRestart) {
             PeerConnectionInterface::kHaveRemotePrAnswer);
   EXPECT_EQ(callee()->pc()->signaling_state(),
             PeerConnectionInterface::kHaveLocalPrAnswer);
-  EXPECT_THAT(WaitUntil([&] { return caller()->data_channel()->state(); },
+  ASSERT_THAT(WaitUntil([&] { return caller()->data_channel()->state(); },
                         Eq(DataChannelInterface::kOpen)),
               IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return callee()->data_channel()->state(); },
+  ASSERT_THAT(WaitUntil([&] { return callee()->data_channel()->state(); },
                         Eq(DataChannelInterface::kOpen)),
               IsRtcOk());
 
@@ -1647,11 +1650,222 @@ TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials, DtlsRestart) {
             PeerConnectionInterface::kStable);
   EXPECT_EQ(callee2->pc()->signaling_state(), PeerConnectionInterface::kStable);
 
-  EXPECT_THAT(
+  ASSERT_THAT(
       WaitUntil([&] { return caller()->pc()->peer_connection_state(); },
                 Eq(PeerConnectionInterface::PeerConnectionState::kConnected)),
       IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return callee2->pc()->peer_connection_state(); },
+                Eq(PeerConnectionInterface::PeerConnectionState::kConnected)),
+      IsRtcOk());
+
+  ASSERT_THAT(WaitUntil([&] { return caller_sent_on_dc.load(); }, Ne(0)),
+              IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return callee2_sent_on_dc.load(); }, Ne(0)),
+              IsRtcOk());
   EXPECT_THAT(
+      WaitUntil([&] { return caller()->data_observer()->last_message(); },
+                Eq("KENT")),
+      IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return callee2->data_observer()->last_message(); },
+                Eq("KESO")),
+      IsRtcOk());
+
+  if (callee_active) {
+    EXPECT_THAT(caller()->dtls_transport_role(),
+                Eq(DtlsTransportTlsRole::kServer));
+    EXPECT_THAT(callee2->dtls_transport_role(),
+                Eq(DtlsTransportTlsRole::kClient));
+  } else {
+    EXPECT_THAT(caller()->dtls_transport_role(),
+                Eq(DtlsTransportTlsRole::kClient));
+    EXPECT_THAT(callee2->dtls_transport_role(),
+                Eq(DtlsTransportTlsRole::kServer));
+  }
+}
+
+TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
+       DtlsRestartTwoActiveCallees) {
+  RTCConfiguration config;
+
+  static const rtc::SocketAddress turn_server_1_internal_address{"88.88.88.0",
+                                                                 3478};
+  static const rtc::SocketAddress turn_server_1_external_address{"88.88.88.1",
+                                                                 0};
+  cricket::TestTurnServer* turn_server_1 = CreateTurnServer(
+      turn_server_1_internal_address, turn_server_1_external_address);
+
+  // Bypass permission check on received packets so media can be sent before
+  // the candidate is signaled.
+  SendTask(network_thread(), [turn_server_1] {
+    turn_server_1->set_enable_permission_checks(false);
+  });
+
+  PeerConnectionInterface::IceServer ice_server_1;
+  ice_server_1.urls.push_back("turn:88.88.88.0:3478");
+  ice_server_1.username = "test";
+  ice_server_1.password = "test";
+  config.servers.push_back(ice_server_1);
+  config.type = PeerConnectionInterface::kRelay;
+  config.presume_writable_when_fully_relayed = true;
+
+  ASSERT_TRUE(CreatePeerConnectionWrappersWithConfig(config, config));
+  PeerConnectionDependencies dependencies(nullptr);
+  std::unique_ptr<FakeRTCCertificateGenerator> cert_generator(
+      new FakeRTCCertificateGenerator());
+  cert_generator->use_alternate_key();
+  dependencies.cert_generator = std::move(cert_generator);
+  auto callee2 = CreatePeerConnectionWrapper("Callee2", nullptr, &config,
+                                             std::move(dependencies), nullptr,
+                                             /*reset_encoder_factory=*/false,
+                                             /*reset_decoder_factory=*/false);
+
+  const bool callee_active = std::get<0>(GetParam());
+  ConnectFakeSignaling();
+
+  DataChannelInit dc_init;
+  dc_init.negotiated = true;
+  dc_init.id = 77;
+  caller()->CreateDataChannel("label", &dc_init);
+  callee()->CreateDataChannel("label", &dc_init);
+  callee2->CreateDataChannel("label", &dc_init);
+
+  std::unique_ptr<SessionDescriptionInterface> offer;
+  callee()->SetReceivedSdpMunger(
+      [&](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+        if (callee_active) {
+          MakeOfferHavePassiveDtlsRole(sdp);
+        } else {
+          MakeActiveSctpOffer(sdp);
+        }
+        offer = sdp->Clone();
+      });
+  callee()->SetGeneratedSdpMunger(
+      [&](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+        SetSdpType(sdp, SdpType::kPrAnswer);
+        if (callee_active) {
+          MakeActiveSctpOffer(sdp);
+        } else {
+          MakeOfferHavePassiveDtlsRole(sdp);
+        }
+      });
+  bool first_answer = true;
+  std::unique_ptr<SessionDescriptionInterface> answer;
+  caller()->SetReceivedSdpMunger(
+      [&](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+        if (first_answer) {
+          first_answer = false;
+        } else {
+          answer = std::move(sdp);
+        }
+      });
+  caller()->CreateAndSetAndSignalOffer();
+  std::string offer_sdp;
+  EXPECT_TRUE(offer->ToString(&offer_sdp));
+  callee2->set_signaling_message_receiver(caller());
+  callee2->ReceiveSdpMessage(SdpType::kOffer, offer_sdp);
+
+  ASSERT_FALSE(HasFailure());
+  EXPECT_EQ(caller()->pc()->signaling_state(),
+            PeerConnectionInterface::kHaveRemotePrAnswer);
+  EXPECT_EQ(callee()->pc()->signaling_state(),
+            PeerConnectionInterface::kHaveLocalPrAnswer);
+  EXPECT_EQ(callee2->pc()->signaling_state(), PeerConnectionInterface::kStable);
+  ASSERT_THAT(WaitUntil([&] { return caller()->data_channel()->state(); },
+                        Eq(DataChannelInterface::kOpen)),
+              IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return callee()->data_channel()->state(); },
+                        Eq(DataChannelInterface::kOpen)),
+              IsRtcOk());
+
+  ASSERT_THAT(
+      WaitUntil([&] { return caller()->pc()->peer_connection_state(); },
+                Eq(PeerConnectionInterface::PeerConnectionState::kConnected)),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return callee()->pc()->peer_connection_state(); },
+                Eq(PeerConnectionInterface::PeerConnectionState::kConnected)),
+      IsRtcOk());
+
+  auto candidate = caller()->last_gathered_ice_candidate();
+  std::string ice_sdp;
+  EXPECT_TRUE(candidate->ToString(&ice_sdp));
+  RTC_LOG(LS_INFO) << "KESO: " << ice_sdp;
+  callee2->ReceiveIceMessage(candidate->sdp_mid(), candidate->sdp_mline_index(),
+                             ice_sdp);
+
+  ASSERT_THAT(
+      WaitUntil(
+          [&] { return callee2->pc()->standardized_ice_connection_state(); },
+          Eq(PeerConnectionInterface::kIceConnectionConnected)),
+      IsRtcOk());
+
+  if (callee_active) {
+    ASSERT_THAT(caller()->dtls_transport_role(),
+                Eq(DtlsTransportTlsRole::kServer));
+    ASSERT_THAT(callee()->dtls_transport_role(),
+                Eq(DtlsTransportTlsRole::kClient));
+  } else {
+    ASSERT_THAT(caller()->dtls_transport_role(),
+                Eq(DtlsTransportTlsRole::kClient));
+    ASSERT_THAT(callee()->dtls_transport_role(),
+                Eq(DtlsTransportTlsRole::kServer));
+  }
+  ASSERT_THAT(callee2->dtls_transport_role(), Eq(std::nullopt));
+
+  std::atomic<int> caller_sent_on_dc(0);
+  caller()->set_connection_change_callback(
+      [&](PeerConnectionInterface::PeerConnectionState new_state) {
+        if (new_state ==
+            PeerConnectionInterface::PeerConnectionState::kConnected) {
+          caller()->data_channel()->SendAsync(
+              DataBuffer("KESO"), [&](RTCError err) {
+                caller_sent_on_dc.store(err.ok() ? 1 : -1);
+              });
+        }
+      });
+
+  std::atomic<int> callee2_sent_on_dc(0);
+  callee2->set_connection_change_callback(
+      [&](PeerConnectionInterface::PeerConnectionState new_state) {
+        if (new_state ==
+                PeerConnectionInterface::PeerConnectionState::kConnected &&
+            callee2->data_channel()->state() == DataChannelInterface::kOpen) {
+          callee2->data_channel()->SendAsync(
+              DataBuffer("KENT"), [&](RTCError err) {
+                callee2_sent_on_dc.store(err.ok() ? 1 : -1);
+              });
+        }
+      });
+
+  callee2->data_observer()->set_state_change_callback(
+      [&](DataChannelInterface::DataState new_state) {
+        if (callee2->pc()->peer_connection_state() ==
+                PeerConnectionInterface::PeerConnectionState::kConnected &&
+            new_state == DataChannelInterface::kOpen) {
+          callee2->data_channel()->SendAsync(
+              DataBuffer("KENT"), [&](RTCError err) {
+                callee2_sent_on_dc.store(err.ok() ? 1 : -1);
+              });
+        }
+      });
+
+  // Now switch to callee2!
+  first_answer = true;
+  ASSERT_THAT(answer, testing::Not(testing::IsNull()));
+  std::string answer_sdp;
+  EXPECT_TRUE(answer->ToString(&answer_sdp));
+  caller()->ReceiveSdpMessage(SdpType::kAnswer, answer_sdp);
+
+  EXPECT_EQ(caller()->pc()->signaling_state(),
+            PeerConnectionInterface::kStable);
+
+  ASSERT_THAT(
+      WaitUntil([&] { return caller()->pc()->peer_connection_state(); },
+                Eq(PeerConnectionInterface::PeerConnectionState::kConnected)),
+      IsRtcOk());
+  ASSERT_THAT(
       WaitUntil([&] { return callee2->pc()->peer_connection_state(); },
                 Eq(PeerConnectionInterface::PeerConnectionState::kConnected)),
       IsRtcOk());
