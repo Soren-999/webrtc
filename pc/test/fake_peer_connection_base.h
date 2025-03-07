@@ -351,9 +351,12 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
       bool fire_callback = true) override {
     return RTCError(RTCErrorType::INTERNAL_ERROR, "");
   }
-  void StartSctpTransport(int local_port,
-                          int remote_port,
-                          int max_message_size) override {}
+  void StartSctpTransport(
+      int local_port,
+      int remote_port,
+      int max_message_size,
+      std::optional<absl::string_view> local_cookie,
+      std::optional<absl::string_view> remote_cookie) override {}
 
   void AddRemoteCandidate(absl::string_view mid,
                           const cricket::Candidate& candidate) override {}
