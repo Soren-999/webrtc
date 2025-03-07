@@ -44,19 +44,19 @@ void ThreadProcessingFakeClock::AdvanceTime(webrtc::TimeDelta delta) {
 }
 
 ScopedBaseFakeClock::ScopedBaseFakeClock() {
-  prev_clock_ = SetClockForTesting(this);
+  prev_clock_ = webrtc::SetClockForTesting(this);
 }
 
 ScopedBaseFakeClock::~ScopedBaseFakeClock() {
-  SetClockForTesting(prev_clock_);
+  webrtc::SetClockForTesting(prev_clock_);
 }
 
 ScopedFakeClock::ScopedFakeClock() {
-  prev_clock_ = SetClockForTesting(this);
+  prev_clock_ = webrtc::SetClockForTesting(this);
 }
 
 ScopedFakeClock::~ScopedFakeClock() {
-  SetClockForTesting(prev_clock_);
+  webrtc::SetClockForTesting(prev_clock_);
 }
 
 }  // namespace rtc

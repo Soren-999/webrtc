@@ -47,19 +47,21 @@ class RTCCertificateTest : public ::testing::Test {
   //   As a result, ExpiresSeconds and HasExpiredSeconds are used instead of
   // RTCCertificate::Expires and ::HasExpired for ms -> s conversion.
 
-  uint64_t NowSeconds() const { return TimeNanos() / kNumNanosecsPerSec; }
+  uint64_t NowSeconds() const {
+    return webrtc::TimeNanos() / webrtc::kNumNanosecsPerSec;
+  }
 
   uint64_t ExpiresSeconds(const scoped_refptr<RTCCertificate>& cert) const {
     uint64_t exp_ms = cert->Expires();
-    uint64_t exp_s = exp_ms / kNumMillisecsPerSec;
+    uint64_t exp_s = exp_ms / webrtc::kNumMillisecsPerSec;
     // Make sure this did not result in loss of precision.
-    RTC_CHECK_EQ(exp_s * kNumMillisecsPerSec, exp_ms);
+    RTC_CHECK_EQ(exp_s * webrtc::kNumMillisecsPerSec, exp_ms);
     return exp_s;
   }
 
   bool HasExpiredSeconds(const scoped_refptr<RTCCertificate>& cert,
                          uint64_t now_s) const {
-    return cert->HasExpired(now_s * kNumMillisecsPerSec);
+    return cert->HasExpired(now_s * webrtc::kNumMillisecsPerSec);
   }
 
   // An RTC_CHECK ensures that `expires_s` this is in valid range of time_t as

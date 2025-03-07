@@ -25,7 +25,7 @@
 #include <minwinbase.h>
 #endif
 
-namespace rtc {
+namespace webrtc {
 
 #if defined(WEBRTC_WIN) || defined(WINUWP)
 // FileTime (January 1st 1601) to Unix time (January 1st 1970)
@@ -237,7 +237,7 @@ int64_t TimeUTCMicros() {
   struct timeval time;
   gettimeofday(&time, nullptr);
   // Convert from second (1.0) and microsecond (1e-6).
-  return (static_cast<int64_t>(time.tv_sec) * rtc::kNumMicrosecsPerSec +
+  return (static_cast<int64_t>(time.tv_sec) * kNumMicrosecsPerSec +
           time.tv_usec);
 #elif defined(WEBRTC_WIN)
   FILETIME ft;
@@ -255,4 +255,4 @@ int64_t TimeUTCMillis() {
   return TimeUTCMicros() / kNumMicrosecsPerMillisec;
 }
 
-}  // namespace rtc
+}  // namespace webrtc

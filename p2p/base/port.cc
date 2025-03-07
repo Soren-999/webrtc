@@ -816,10 +816,10 @@ void Port::PostDestroyIfDead(bool delayed) {
 
 void Port::DestroyIfDead() {
   RTC_DCHECK_RUN_ON(thread_);
-  bool dead =
-      (state_ == State::INIT || state_ == State::PRUNED) &&
-      connections_.empty() &&
-      rtc::TimeMillis() - last_time_all_connections_removed_ >= timeout_delay_;
+  bool dead = (state_ == State::INIT || state_ == State::PRUNED) &&
+              connections_.empty() &&
+              webrtc::TimeMillis() - last_time_all_connections_removed_ >=
+                  timeout_delay_;
   if (dead) {
     Destroy();
   }
@@ -889,7 +889,7 @@ bool Port::OnConnectionDestroyed(Connection* conn) {
   // fails and is removed before kPortTimeoutDelay, then this message will
   // not cause the Port to be destroyed.
   if (connections_.empty()) {
-    last_time_all_connections_removed_ = rtc::TimeMillis();
+    last_time_all_connections_removed_ = webrtc::TimeMillis();
     PostDestroyIfDead(/*delayed=*/true);
   }
 

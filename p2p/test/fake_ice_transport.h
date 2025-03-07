@@ -346,7 +346,7 @@ class FakeIceTransport : public IceTransportInternal {
       SendPacketInternal(packet, options, flags);
     }
 
-    rtc::SentPacket sent_packet(options.packet_id, rtc::TimeMillis());
+    rtc::SentPacket sent_packet(options.packet_id, webrtc::TimeMillis());
     SignalSentPacket(this, sent_packet);
     return static_cast<int>(len);
   }
@@ -535,7 +535,7 @@ class FakeIceTransport : public IceTransportInternal {
 
   void ReceivePacketInternal(const rtc::CopyOnWriteBuffer& packet) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    auto now = rtc::TimeMicros();
+    auto now = webrtc::TimeMicros();
     if (auto msg = GetStunMessage(packet)) {
       const auto* dtls_piggyback_attr =
           msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);

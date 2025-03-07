@@ -248,7 +248,7 @@ class PseudoTcpTest : public PseudoTcpTestBase {
     // Prepare the receive stream.
     recv_stream_.ReserveSize(size);
     // Connect and wait until connected.
-    start = rtc::Time32();
+    start = webrtc::Time32();
     EXPECT_EQ(0, Connect());
     EXPECT_THAT(webrtc::WaitUntil(
                     [&] { return have_connected_; }, IsTrue(),
@@ -260,7 +260,7 @@ class PseudoTcpTest : public PseudoTcpTestBase {
                     [&] { return have_disconnected_; }, IsTrue(),
                     {.timeout = webrtc::TimeDelta::Millis(kTransferTimeoutMs)}),
                 webrtc::IsRtcOk());
-    elapsed = rtc::Time32() - start;
+    elapsed = webrtc::Time32() - start;
     recv_stream_.GetSize(&received);
     // Ensure we closed down OK and we got the right data.
     // TODO(?): Ensure the errors are cleared properly.
@@ -377,7 +377,7 @@ class PseudoTcpTestPingPong : public PseudoTcpTestBase {
     // Prepare the receive stream.
     recv_stream_.ReserveSize(size);
     // Connect and wait until connected.
-    start = rtc::Time32();
+    start = webrtc::Time32();
     EXPECT_EQ(0, Connect());
     EXPECT_THAT(webrtc::WaitUntil(
                     [&] { return have_connected_; }, IsTrue(),
@@ -389,7 +389,7 @@ class PseudoTcpTestPingPong : public PseudoTcpTestBase {
                     [&] { return have_disconnected_; }, IsTrue(),
                     {.timeout = webrtc::TimeDelta::Millis(kTransferTimeoutMs)}),
                 webrtc::IsRtcOk());
-    elapsed = rtc::TimeSince(start);
+    elapsed = webrtc::TimeSince(start);
     RTC_LOG(LS_INFO) << "Performed " << iterations << " pings in " << elapsed
                      << " ms";
   }

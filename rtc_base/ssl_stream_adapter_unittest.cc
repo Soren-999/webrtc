@@ -634,8 +634,8 @@ class SSLStreamAdapterTestBase : public ::testing::Test,
     // Now wait for the handshake to timeout (or fail after an hour of simulated
     // time).
     while (client_ssl_->GetState() == rtc::SS_OPENING &&
-           (rtc::TimeDiff(clock_.TimeNanos(), time_start) <
-            3600 * rtc::kNumNanosecsPerSec)) {
+           (webrtc::TimeDiff(clock_.TimeNanos(), time_start) <
+            3600 * webrtc::kNumNanosecsPerSec)) {
       EXPECT_THAT(webrtc::WaitUntil(
                       [&] {
                         return !((client_ssl_->GetState() == rtc::SS_OPEN) &&

@@ -173,7 +173,7 @@ void StunProber::Requester::SendStunRequest() {
     return;
   }
 
-  request.sent_time_ms = rtc::TimeMillis();
+  request.sent_time_ms = webrtc::TimeMillis();
 
   num_request_sent_++;
   RTC_DCHECK(static_cast<size_t>(num_request_sent_) <= server_ips_.size());
@@ -181,7 +181,7 @@ void StunProber::Requester::SendStunRequest() {
 
 void StunProber::Requester::Request::ProcessResponse(
     rtc::ArrayView<const uint8_t> payload) {
-  int64_t now = rtc::TimeMillis();
+  int64_t now = webrtc::TimeMillis();
   rtc::ByteBufferReader message(payload);
   cricket::StunMessage stun_response;
   if (!stun_response.Read(&message)) {
@@ -454,7 +454,7 @@ int StunProber::get_wake_up_interval_ms() {
 
 void StunProber::MaybeScheduleStunRequests() {
   RTC_DCHECK_RUN_ON(thread_);
-  int64_t now = rtc::TimeMillis();
+  int64_t now = webrtc::TimeMillis();
 
   if (Done()) {
     thread_->PostDelayedTask(
