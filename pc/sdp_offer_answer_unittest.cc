@@ -2428,4 +2428,44 @@ TEST_F(SdpOfferAnswerMungingTest, VideoCodecsRtcpFb) {
       ElementsAre(Pair(SdpMungingType::kVideoCodecsRtcpFb, 1)));
 }
 
+TEST_F(SdpOfferAnswerTest, Snap) {
+  auto pc1 = CreatePeerConnection();
+  auto pc2 = CreatePeerConnection();
+  EXPECT_TRUE(pc1->pc()->CreateDataChannelOrError("dc", nullptr).ok());
+  auto offer = pc1->CreateOfferAndSetAsLocal();
+  ASSERT_NE(offer, nullptr);
+  std::string sdp;
+  EXPECT_TRUE(offer->ToString(&sdp));
+  RTC_LOG(LS_ERROR) << "OFFER " << sdp;
+
+  {
+    auto& contents = offer->description()->contents();
+    ASSERT_EQ(contents.size(), 1u);
+    auto* media_description = contents[0].media_description();
+    ASSERT_TRUE(media_description);
+    auto* sctp_description = media_description->as_sctp();
+    ASSERT_TRUE(sctp_description);
+    EXPECT_TRUE(sctp_description->snap_cookie());
+  }
+
+  RTCError error;
+  EXPECT_TRUE(pc2->SetRemoteDescription(std::move(offer)));
+  auto answer = pc2->CreateAnswerAndSetAsLocal();
+  ASSERT_NE(answer, nullptr);
+  EXPECT_TRUE(answer->ToString(&sdp));
+  RTC_LOG(LS_ERROR) << "ANSWER" << sdp;
+
+  {
+    auto& contents = answer->description()->contents();
+    ASSERT_EQ(contents.size(), 1u);
+    auto* media_description = contents[0].media_description();
+    ASSERT_TRUE(media_description);
+    auto* sctp_description = media_description->as_sctp();
+    ASSERT_TRUE(sctp_description);
+    EXPECT_TRUE(sctp_description->snap_cookie());
+  }
+
+  EXPECT_TRUE(pc1->SetRemoteDescription(std::move(answer)));
+}
+
 }  // namespace webrtc
