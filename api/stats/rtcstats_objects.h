@@ -336,6 +336,7 @@ class RTC_EXPORT RTCOutboundRtpStreamStats final
   std::optional<uint64_t> header_bytes_sent;
   std::optional<uint64_t> retransmitted_bytes_sent;
   std::optional<double> target_bitrate;
+  std::optional<int> max_bitrate_bps;
   std::optional<uint32_t> frames_encoded;
   std::optional<uint32_t> key_frames_encoded;
   std::optional<double> total_encode_time;

@@ -2573,6 +2573,7 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::GetPerLayerVideoSenderInfos(
     info.huge_frames_sent = stream_stats.huge_frames_sent;
     info.scalability_mode = stream_stats.scalability_mode;
     info.target_bitrate = stream_stats.target_bitrate;
+    info.max_bitrate_bps = stats.target_media_bitrate_bps;
     infos.push_back(info);
   }
   return infos;
