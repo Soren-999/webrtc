@@ -145,8 +145,12 @@ void SctpTransport::Clear() {
 
 void SctpTransport::Start(int local_port,
                           int remote_port,
-                          int max_message_size) {
+                          int max_message_size,
+                          std::optional<absl::string_view> local_cookie,
+                          std::optional<absl::string_view> remote_cookie) {
   RTC_DCHECK_RUN_ON(owner_thread_);
+  RTC_LOG(LS_ERROR) << "COOKIE L=" << local_cookie.value_or("<not set>")
+                    << " R=" << remote_cookie.value_or("<not set>");
   info_ = SctpTransportInformation(info_.state(), info_.dtls_transport(),
                                    max_message_size, info_.MaxChannels());
 

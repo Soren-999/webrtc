@@ -63,7 +63,13 @@ class SctpTransport : public SctpTransportInterface,
   void Clear();
   // Initialize the cricket::SctpTransport. This can be called from
   // the signaling thread.
-  void Start(int local_port, int remote_port, int max_message_size);
+  // But IS IT?
+  // Also update to struct here, same same.
+  void Start(int local_port,
+             int remote_port,
+             int max_message_size,
+             std::optional<absl::string_view> local_cookie,
+             std::optional<absl::string_view> remote_cookie);
 
   // TODO(https://bugs.webrtc.org/10629): Move functions that need
   // internal() to be functions on the SctpTransport interface,
