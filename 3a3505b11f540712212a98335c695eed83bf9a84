@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275d3f62_b3e70b53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-09T21:59:06Z",
+      "side": 1,
+      "message": "```suggestion\nby a friend of mine.\n```",
+      "revId": "3a3505b11f540712212a98335c695eed83bf9a84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17cc59f_0db80b8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-09T21:59:06Z",
+      "side": 1,
+      "message": "Given that these test cases don\u0027t work yet, should you hold off submitting these CLs until you have them working, or is that going to take unreasonably long?",
+      "revId": "3a3505b11f540712212a98335c695eed83bf9a84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d06c41b_4c35ec45",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-09T21:59:06Z",
+      "side": 1,
+      "message": "I take it these are the cases that don\u0027t work yet?\nAdd TODO and bug number for fixing them, and possibly words about why they don\u0027t work.",
+      "revId": "3a3505b11f540712212a98335c695eed83bf9a84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940b171c_b8d3e85c",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-09T21:59:06Z",
+      "side": 1,
+      "message": "These test cases are already incredibly long for a test case. Are there things you can do to make them more compact (like spinning some of these code blocks into helper functions)?",
+      "revId": "3a3505b11f540712212a98335c695eed83bf9a84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92eece7_f6279796",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-09T21:59:06Z",
+      "side": 1,
+      "message": "MakeActiveSctpOffer needs to be renamed to MakeOfferHaveActiveDtlsRole too.",
+      "revId": "3a3505b11f540712212a98335c695eed83bf9a84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
