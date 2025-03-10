@@ -43,6 +43,7 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/task_utils/repeating_task.h"
 #include "system_wrappers/include/clock.h"
+#include "test/network/network_emulation_manager.h"
 
 namespace webrtc {
 namespace {
@@ -621,7 +622,6 @@ EmulatedEndpointImpl::EmulatedEndpointImpl(
       prefix, prefix_length, options_.type);
   network_->AddIP(options_.ip);
 
-  enabled_state_checker_.Detach();
   RTC_LOG(LS_INFO) << "Created emulated endpoint " << options_.log_name
                    << "; id=" << options_.id;
 }
@@ -776,25 +776,35 @@ void EmulatedEndpointImpl::OnPacketReceived(EmulatedIpPacket packet) {
 }
 
 void EmulatedEndpointImpl::Enable() {
-  RTC_DCHECK_RUN_ON(&enabled_state_checker_);
+  MutexLock lock(&enable_state_mutex_);
   RTC_CHECK(!is_enabled_);
   is_enabled_ = true;
+  RTC_CHECK(network_manager_ != nullptr);
+  network_manager_->UpdateNetworks();
 }
 
 void EmulatedEndpointImpl::Disable() {
-  RTC_DCHECK_RUN_ON(&enabled_state_checker_);
+  MutexLock lock(&enable_state_mutex_);
   RTC_CHECK(is_enabled_);
   is_enabled_ = false;
+  RTC_CHECK(network_manager_ != nullptr);
+  network_manager_->UpdateNetworks();
 }
 
 bool EmulatedEndpointImpl::Enabled() const {
-  RTC_DCHECK_RUN_ON(&enabled_state_checker_);
+  MutexLock lock(&enable_state_mutex_);
   return is_enabled_;
 }
 
 EmulatedNetworkStats EmulatedEndpointImpl::stats() const {
   RTC_DCHECK_RUN_ON(task_queue_);
   return stats_builder_.Build();
+}
+
+void EmulatedEndpointImpl::AssociateWith(
+    absl::Nonnull<test::EmulatedNetworkManager*> network_manager) {
+  MutexLock lock(&enable_state_mutex_);
+  network_manager_ = network_manager;
 }
 
 EmulatedEndpointImpl* EndpointsContainer::LookupByLocalAddress(
