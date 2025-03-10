@@ -368,6 +368,9 @@ class RTC_EXPORT RTCOutboundRtpStreamStats final
 
   // RTX ssrc. Only present if RTX is negotiated.
   std::optional<uint32_t> rtx_ssrc;
+
+  // Timestamp of when the stat object was created.
+  std::optional<Timestamp> stats_creation_timestamp;
 };
 
 // https://w3c.github.io/webrtc-stats/#remoteinboundrtpstats-dict*
