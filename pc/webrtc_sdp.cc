@@ -183,6 +183,9 @@ static const char kAttributeInactive[] = "inactive";
 static const char kAttributeSctpPort[] = "sctp-port";
 static const char kAttributeMaxMessageSize[] = "max-message-size";
 static const int kDefaultSctpMaxMessageSize = 65536;
+// draft-todosnap
+static const char kAttributeSctpSnap[] = "sctp-init";
+
 // draft-ietf-mmusic-sdp-simulcast-13
 // a=simulcast
 static const char kAttributeSimulcast[] = "simulcast";
@@ -1275,6 +1278,14 @@ bool ParseSctpMaxMessageSize(absl::string_view line,
   return true;
 }
 
+bool ParseSctpSnapCookie(absl::string_view line,
+                         std::string* cookie,
+                         SdpParseError* error) {
+  // draft-todo-snap
+  // a=sctp-init:CookieMonster
+  return GetValue(line, kAttributeSctpSnap, cookie, error);
+}
+
 bool ParseExtmap(absl::string_view line,
                  RtpExtension* extmap,
                  SdpParseError* error) {
@@ -1326,7 +1337,7 @@ static void BuildSctpContentAttributes(
     const cricket::SctpDataContentDescription* data_desc) {
   StringBuilder os;
   if (data_desc->use_sctpmap()) {
-    // draft-ietf-mmusic-sctp-sdp-04
+    // draft-ietf-mmusic-sctp-sdp-04 (legacy)
     // a=sctpmap:sctpmap-number  protocol  [streams]
     StringBuilder os;
     InitAttrLine(kAttributeSctpmap, &os);
@@ -1343,6 +1354,13 @@ static void BuildSctpContentAttributes(
     if (data_desc->max_message_size() != kDefaultSctpMaxMessageSize) {
       InitAttrLine(kAttributeMaxMessageSize, &os);
       os << kSdpDelimiterColon << data_desc->max_message_size();
+      AddLine(os.str(), message);
+    }
+    // draft-todo-snap
+    auto snap_cookie = data_desc->snap_cookie();
+    if (snap_cookie.has_value()) {
+      InitAttrLine(kAttributeSctpSnap, &os);
+      os << kSdpDelimiterColon << *snap_cookie;
       AddLine(os.str(), message);
     }
   }
@@ -3179,6 +3197,13 @@ bool ParseContent(absl::string_view message,
           return false;
         }
         media_desc->as_sctp()->set_max_message_size(max_message_size);
+      } else if (HasAttribute(*line, kAttributeSctpSnap)) {
+        // draft-todo-snap
+        std::string cookie;
+        if (!ParseSctpSnapCookie(*line, &cookie, error)) {
+          return false;
+        }
+        media_desc->as_sctp()->set_snap_cookie(cookie);
       } else if (HasAttribute(*line, kAttributeSctpmap)) {
         // Ignore a=sctpmap: from early versions of draft-ietf-mmusic-sctp-sdp
         continue;

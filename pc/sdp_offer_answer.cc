@@ -5053,9 +5053,16 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
             std::min(local_sctp_description->max_message_size(),
                      remote_sctp_description->max_message_size());
       }
+      RTC_LOG(LS_ERROR)
+          << "START SCTP " << (source == cricket::CS_LOCAL ? "local" : "remote")
+          << " local snap "
+          << local_sctp_description->snap_cookie().value_or("<unset>")
+          << " remote snap "
+          << remote_sctp_description->snap_cookie().value_or("<unset>");
       pc_->StartSctpTransport(local_sctp_description->port(),
-                              remote_sctp_description->port(),
-                              max_message_size);
+                              remote_sctp_description->port(), max_message_size,
+                              local_sctp_description->snap_cookie(),
+                              remote_sctp_description->snap_cookie());
     }
   }
 

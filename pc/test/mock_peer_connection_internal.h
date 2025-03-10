@@ -267,7 +267,14 @@ class MockPeerConnectionInternal : public PeerConnectionInternal {
                const RtpTransceiverInit&,
                bool),
               (override));
-  MOCK_METHOD(void, StartSctpTransport, (int, int, int), (override));
+  MOCK_METHOD(void,
+              StartSctpTransport,
+              (int,
+               int,
+               int,
+               std::optional<absl::string_view>,
+               std::optional<absl::string_view>),
+              (override));
   MOCK_METHOD(void,
               AddRemoteCandidate,
               (absl::string_view, const cricket::Candidate&),

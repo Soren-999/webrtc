@@ -104,9 +104,13 @@ class PeerConnectionSdpMethods {
                  bool fire_callback = true) = 0;
   // Asynchronously calls SctpTransport::Start() on the network thread for
   // `sctp_mid()` if set. Called as part of setting the local description.
-  virtual void StartSctpTransport(int local_port,
-                                  int remote_port,
-                                  int max_message_size) = 0;
+  // Should take a struct argument for extensibility.
+  virtual void StartSctpTransport(
+      int local_port,
+      int remote_port,
+      int max_message_size,
+      std::optional<absl::string_view> local_cookie,
+      std::optional<absl::string_view> remote_cookie) = 0;
 
   // Asynchronously adds a remote candidate on the network thread.
   virtual void AddRemoteCandidate(absl::string_view mid,
