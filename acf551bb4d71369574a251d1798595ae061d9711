@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8381dfeb_c6aeccc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-03-10T09:50:12Z",
+      "side": 1,
+      "message": "Thank you for the patch.\n\nHave you filled the contributor license? See the top of https://webrtc.org/support/contributing",
+      "revId": "acf551bb4d71369574a251d1798595ae061d9711",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7edf79bc_0fd8efdf",
+        "filename": "AUTHORS",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-03-10T09:50:12Z",
+      "side": 1,
+      "message": "Is your surname just K? I think a full name is required here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "acf551bb4d71369574a251d1798595ae061d9711",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
