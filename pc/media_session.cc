@@ -1269,7 +1269,7 @@ RTCError MediaSessionDescriptionFactory::AddDataContentForOffer(
   data->set_protocol(secure_transport ? kMediaProtocolUdpDtlsSctp
                                       : kMediaProtocolSctp);
   data->set_use_sctpmap(session_options.use_obsolete_sctp_sdp);
-  data->set_max_message_size(kSctpSendBufferSize);
+  data->set_max_message_size(webrtc::kSctpSendBufferSize);
 
   auto error = CreateContentOffer(media_description_options, session_options,
                                   RtpHeaderExtensions(), ssrc_generator(),
@@ -1475,10 +1475,11 @@ RTCError MediaSessionDescriptionFactory::AddDataContentForAnswer(
     // we do not implement infinite size messages, reply with
     // kSctpSendBufferSize.
     if (offer_data_description->max_message_size() <= 0) {
-      data_answer->as_sctp()->set_max_message_size(kSctpSendBufferSize);
+      data_answer->as_sctp()->set_max_message_size(webrtc::kSctpSendBufferSize);
     } else {
-      data_answer->as_sctp()->set_max_message_size(std::min(
-          offer_data_description->max_message_size(), kSctpSendBufferSize));
+      data_answer->as_sctp()->set_max_message_size(
+          std::min(offer_data_description->max_message_size(),
+                   webrtc::kSctpSendBufferSize));
     }
     if (!CreateMediaContentAnswer(
             offer_data_description, media_description_options, session_options,

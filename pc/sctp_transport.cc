@@ -143,14 +143,13 @@ void SctpTransport::Clear() {
   UpdateInformation(SctpTransportState::kClosed);
 }
 
-void SctpTransport::Start(int local_port,
-                          int remote_port,
-                          int max_message_size) {
+void SctpTransport::Start(const SctpOptions& options) {
   RTC_DCHECK_RUN_ON(owner_thread_);
-  info_ = SctpTransportInformation(info_.state(), info_.dtls_transport(),
-                                   max_message_size, info_.MaxChannels());
+  info_ =
+      SctpTransportInformation(info_.state(), info_.dtls_transport(),
+                               options.max_message_size, info_.MaxChannels());
 
-  if (!internal()->Start(local_port, remote_port, max_message_size)) {
+  if (!internal()->Start(options)) {
     RTC_LOG(LS_ERROR) << "Failed to push down SCTP parameters, closing.";
     UpdateInformation(SctpTransportState::kClosed);
   }

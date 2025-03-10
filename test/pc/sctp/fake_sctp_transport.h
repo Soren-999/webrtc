@@ -26,10 +26,10 @@ class FakeSctpTransport : public cricket::SctpTransportInternal {
   void SetOnConnectedCallback(std::function<void()> callback) override {}
   void SetDataChannelSink(webrtc::DataChannelSink* sink) override {}
   void SetDtlsTransport(cricket::DtlsTransportInternal* transport) override {}
-  bool Start(int local_port, int remote_port, int max_message_size) override {
-    local_port_.emplace(local_port);
-    remote_port_.emplace(remote_port);
-    max_message_size_ = max_message_size;
+  bool Start(const webrtc::SctpOptions& options) override {
+    local_port_.emplace(options.local_port);
+    remote_port_.emplace(options.remote_port);
+    max_message_size_ = options.max_message_size;
     return true;
   }
   bool OpenStream(int sid, webrtc::PriorityValue priority) override {

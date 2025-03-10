@@ -56,9 +56,7 @@ class DcSctpTransport : public cricket::SctpTransportInternal,
   void SetOnConnectedCallback(std::function<void()> callback) override;
   void SetDataChannelSink(DataChannelSink* sink) override;
   void SetDtlsTransport(cricket::DtlsTransportInternal* transport) override;
-  bool Start(int local_sctp_port,
-             int remote_sctp_port,
-             int max_message_size) override;
+  bool Start(const SctpOptions& options) override;
   bool OpenStream(int sid, PriorityValue priority) override;
   bool ResetStream(int sid) override;
   RTCError SendData(int sid,
