@@ -69,6 +69,24 @@
       "parentUuid": "478c19c2_06510b9f",
       "revId": "f2f3c83ca5ae2588c1d8c17a5ba966198b22ceb3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84ffb9c_b21a9974",
+        "filename": "test/pc/e2e/analyzer/video/video_quality_metrics_reporter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-10T21:52:28Z",
+      "side": 1,
+      "message": "ok after reading through b/40644448 I think you are right indeed",
+      "parentUuid": "ce90d806_6098b169",
+      "revId": "f2f3c83ca5ae2588c1d8c17a5ba966198b22ceb3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
