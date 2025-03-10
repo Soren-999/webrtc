@@ -26,6 +26,7 @@
 #include "api/rtp_sender_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/units/data_rate.h"
+#include "api/units/timestamp.h"
 #include "api/video/video_content_type.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_source_interface.h"
@@ -99,6 +100,8 @@ class VideoSendStream {
     // The target bitrate is what we tell the encoder to produce. What the
     // encoder actually produces is the sum of encoded bytes.
     std::optional<DataRate> target_bitrate;
+    // Timestamp when the stream stat was created.
+    Timestamp stats_creation_timestamp = Timestamp::Zero();
   };
 
   struct Stats {

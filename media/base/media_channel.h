@@ -403,6 +403,7 @@ struct MediaSenderInfo {
   std::optional<bool> active;
   // https://w3c.github.io/webrtc-stats/#dom-rtcoutboundrtpstreamstats-totalpacketsenddelay
   webrtc::TimeDelta total_packet_send_delay = webrtc::TimeDelta::Zero();
+  webrtc::Timestamp stats_creation_timestamp = webrtc::Timestamp::Zero();
 };
 
 struct MediaReceiverInfo {
