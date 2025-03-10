@@ -24,7 +24,7 @@
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread_annotations.h"
 
-namespace rtc {
+namespace webrtc {
 
 ///////////////////////////////////////////////////////////////////////////////
 // StreamInterface is a generic asynchronous stream interface, supporting read,
@@ -139,7 +139,7 @@ class RTC_EXPORT StreamInterface {
 #pragma clang diagnostic pop
   }
 
-  RTC_NO_UNIQUE_ADDRESS webrtc::SequenceChecker callback_sequence_{
+  RTC_NO_UNIQUE_ADDRESS SequenceChecker callback_sequence_{
       webrtc::SequenceChecker::kDetached};
 
  private:
@@ -147,6 +147,15 @@ class RTC_EXPORT StreamInterface {
       RTC_GUARDED_BY(&callback_sequence_) = nullptr;
 };
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace rtc {
+using ::webrtc::StreamEvent;
+using ::webrtc::StreamInterface;
+using ::webrtc::StreamResult;
+using ::webrtc::StreamState;
 }  // namespace rtc
 
 #endif  // RTC_BASE_STREAM_H_
