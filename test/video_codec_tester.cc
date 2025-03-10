@@ -16,12 +16,14 @@
 #include <tuple>
 #include <utility>
 
-#include "absl/strings/match.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/test/create_frame_generator.h"
 #include "api/test/frame_generator_interface.h"
+#include "api/units/data_rate.h"
+#include "api/units/data_size.h"
+#include "api/units/frequency.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/builtin_video_bitrate_allocator_factory.h"
@@ -37,6 +39,7 @@
 #include "modules/video_coding/codecs/av1/av1_svc_config.h"
 #include "modules/video_coding/codecs/h264/include/h264.h"
 #include "modules/video_coding/codecs/vp9/svc_config.h"
+#include "modules/video_coding/include/video_codec_initializer.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "modules/video_coding/include/video_error_codes.h"
 #include "modules/video_coding/svc/scalability_mode_util.h"
@@ -47,7 +50,9 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/time_utils.h"
+#include "system_wrappers/include/field_trial.h"
 #include "system_wrappers/include/sleep.h"
+#include "test/explicit_key_value_config.h"
 #include "test/testsupport/file_utils.h"
 #include "test/testsupport/frame_reader.h"
 #include "test/testsupport/video_frame_writer.h"
@@ -60,6 +65,7 @@ namespace test {
 namespace {
 using CodedVideoSource = VideoCodecTester::CodedVideoSource;
 using VideoSourceSettings = VideoCodecTester::VideoSourceSettings;
+using VideoFormat = VideoCodecTester::VideoFormat;
 using EncodingSettings = VideoCodecTester::EncodingSettings;
 using LayerSettings = EncodingSettings::LayerSettings;
 using LayerId = VideoCodecTester::LayerId;
@@ -111,24 +117,22 @@ class VideoSource {
                                YuvFrameReaderImpl::RepeatMode::kPingPong);
     } else {
       yuv_reader_ = CreateYuvFrameReader(
-          source_settings_.file_path, source_settings_.resolution,
+          source_settings_.file_path, source_settings_.format.resolution,
           YuvFrameReaderImpl::RepeatMode::kPingPong);
     }
     RTC_CHECK(ivf_reader_ || yuv_reader_);
   }
 
-  VideoFrame PullFrame(uint32_t timestamp_rtp,
-                       Resolution output_resolution,
-                       Frequency output_framerate) {
+  VideoFrame PullFrame(uint32_t timestamp_rtp, VideoFormat output_format) {
     // If the source and output frame rates differ, resampling is performed by
     // skipping or repeating source frames.
-    time_delta_ = time_delta_.value_or(1 / source_settings_.framerate);
+    time_delta_ = time_delta_.value_or(1 / source_settings_.format.framerate);
     int seek = 0;
     while (time_delta_->us() <= 0) {
-      *time_delta_ += 1 / source_settings_.framerate;
+      *time_delta_ += 1 / source_settings_.format.framerate;
       ++seek;
     }
-    *time_delta_ -= 1 / output_framerate;
+    *time_delta_ -= 1 / output_format.framerate;
 
     if (seek > 0 || last_frame_ == nullptr) {
       rtc::scoped_refptr<VideoFrameBuffer> buffer;
@@ -144,8 +148,9 @@ class VideoSource {
       last_frame_ = buffer;
     }
 
-    rtc::scoped_refptr<VideoFrameBuffer> buffer = ScaleFrame(
-        last_frame_, output_resolution.width, output_resolution.height);
+    rtc::scoped_refptr<VideoFrameBuffer> buffer =
+        ScaleFrame(last_frame_, output_format.resolution.width,
+                   output_format.resolution.height);
     return VideoFrame::Builder()
         .set_video_frame_buffer(buffer)
         .set_rtp_timestamp(timestamp_rtp)
@@ -279,10 +284,10 @@ class TesterY4mWriter {
   void Write(const VideoFrame& frame, int spatial_idx) {
     task_queue_.PostTask([this, frame, spatial_idx] {
       if (y4m_writers_.find(spatial_idx) == y4m_writers_.end()) {
-        std::string file_path =
+        std::string video_path =
             base_path_ + "-s" + std::to_string(spatial_idx) + ".y4m";
         Y4mVideoFrameWriterImpl* y4m_writer = new Y4mVideoFrameWriterImpl(
-            file_path, frame.width(), frame.height(), /*fps=*/30);
+            video_path, frame.width(), frame.height(), /*fps=*/30);
         RTC_CHECK(y4m_writer);
 
         y4m_writers_[spatial_idx] =
@@ -502,7 +507,7 @@ class VideoCodecAnalyzer : public VideoCodecTester::VideoCodecStats {
       bool is_svc = false;
       if (!encoding_settings_.empty()) {
         ScalabilityMode scalability_mode =
-            encoding_settings_.at(timestamp_rtp).scalability_mode;
+            encoding_settings_.at(timestamp_rtp).scalability_modes[0];
         if (kFullSvcScalabilityModes.count(scalability_mode) > 0 ||
             (kKeySvcScalabilityModes.count(scalability_mode) > 0 &&
              temporal_unit_frames.at(0).keyframe)) {
@@ -762,14 +767,14 @@ class VideoCodecAnalyzer : public VideoCodecTester::VideoCodecStats {
                             std::optional<LayerId> layer_id) const {
     int base_spatial_idx;
     if (layer_id.has_value()) {
-      bool is_svc =
-          kFullSvcScalabilityModes.count(encoding_settings.scalability_mode);
+      bool is_svc = kFullSvcScalabilityModes.count(
+          encoding_settings.scalability_modes[0]);
       base_spatial_idx = is_svc ? 0 : layer_id->spatial_idx;
     } else {
-      int num_spatial_layers =
-          ScalabilityModeToNumSpatialLayers(encoding_settings.scalability_mode);
+      int num_spatial_layers = ScalabilityModeToNumSpatialLayers(
+          encoding_settings.scalability_modes[0]);
       int num_temporal_layers = ScalabilityModeToNumTemporalLayers(
-          encoding_settings.scalability_mode);
+          encoding_settings.scalability_modes[0]);
       layer_id = LayerId({.spatial_idx = num_spatial_layers - 1,
                           .temporal_idx = num_temporal_layers - 1});
       base_spatial_idx = 0;
@@ -798,9 +803,9 @@ class VideoCodecAnalyzer : public VideoCodecTester::VideoCodecStats {
       RTC_CHECK(layer_settings != encoding_settings.layers_settings.end())
           << "framerate is not specified for layer sidx="
           << layer_id->spatial_idx << " tidx=" << layer_id->temporal_idx;
-      return layer_settings->second.framerate;
+      return layer_settings->second.format.framerate;
     }
-    return encoding_settings.layers_settings.rbegin()->second.framerate;
+    return encoding_settings.layers_settings.rbegin()->second.format.framerate;
   }
 
   SamplesStatsCounter::StatsSample StatsSample(double value,
@@ -1083,10 +1088,8 @@ class Encoder : public EncodedImageCallback {
   void Configure(const EncodingSettings& es) {
     const LayerSettings& top_layer_settings =
         es.layers_settings.rbegin()->second;
-    const int num_spatial_layers =
-        ScalabilityModeToNumSpatialLayers(es.scalability_mode);
     const int num_temporal_layers =
-        ScalabilityModeToNumTemporalLayers(es.scalability_mode);
+        ScalabilityModeToNumTemporalLayers(es.scalability_modes[0]);
     DataRate total_bitrate = std::accumulate(
         es.layers_settings.begin(), es.layers_settings.end(), DataRate::Zero(),
         [](DataRate acc, const std::pair<const LayerId, LayerSettings> layer) {
@@ -1094,17 +1097,17 @@ class Encoder : public EncodedImageCallback {
         });
 
     VideoCodec vc;
-    vc.width = top_layer_settings.resolution.width;
-    vc.height = top_layer_settings.resolution.height;
+    vc.width = top_layer_settings.format.resolution.width;
+    vc.height = top_layer_settings.format.resolution.height;
     vc.startBitrate = total_bitrate.kbps();
     vc.maxBitrate = total_bitrate.kbps();
     vc.minBitrate = 0;
-    vc.maxFramerate = top_layer_settings.framerate.hertz<uint32_t>();
+    vc.maxFramerate = top_layer_settings.format.framerate.hertz<uint32_t>();
     vc.active = true;
-    vc.numberOfSimulcastStreams = 0;
+    vc.numberOfSimulcastStreams = es.scalability_modes.size();
     vc.mode = es.content_type;
     vc.SetFrameDropEnabled(es.frame_drop);
-    vc.SetScalabilityMode(es.scalability_mode);
+    vc.SetScalabilityMode(es.scalability_modes[0]);
     vc.SetVideoEncoderComplexity(VideoCodecComplexity::kComplexityNormal);
 
     vc.codecType = PayloadStringToCodecType(es.sdp_video_format.name);
@@ -1137,13 +1140,10 @@ class Encoder : public EncodedImageCallback {
         break;
     }
 
-    bool is_simulcast =
-        num_spatial_layers > 1 &&
-        (vc.codecType == kVideoCodecVP8 || vc.codecType == kVideoCodecH264 ||
-         vc.codecType == kVideoCodecH265);
-    if (is_simulcast) {
-      vc.numberOfSimulcastStreams = num_spatial_layers;
-      for (int sidx = 0; sidx < num_spatial_layers; ++sidx) {
+    if (vc.numberOfSimulcastStreams > 1) {
+      for (int sidx = 0; sidx < vc.numberOfSimulcastStreams; ++sidx) {
+        const int num_temporal_layers =
+            ScalabilityModeToNumTemporalLayers(es.scalability_modes[sidx]);
         auto tl0_settings = es.layers_settings.find(
             LayerId{.spatial_idx = sidx, .temporal_idx = 0});
         auto tlx_settings = es.layers_settings.find(LayerId{
@@ -1155,8 +1155,8 @@ class Encoder : public EncodedImageCallback {
               return acc + layer.second.bitrate;
             });
         SimulcastStream& ss = vc.simulcastStream[sidx];
-        ss.width = tl0_settings->second.resolution.width;
-        ss.height = tl0_settings->second.resolution.height;
+        ss.width = tl0_settings->second.format.resolution.width;
+        ss.height = tl0_settings->second.format.resolution.height;
         ss.numberOfTemporalLayers = num_temporal_layers;
         ss.maxBitrate = total_bitrate.kbps();
         ss.targetBitrate = total_bitrate.kbps();
@@ -1178,11 +1178,14 @@ class Encoder : public EncodedImageCallback {
 
   void SetRates(const EncodingSettings& es) {
     VideoEncoder::RateControlParameters rc;
+    int num_simulcast_streams = es.scalability_modes.size();
     int num_spatial_layers =
-        ScalabilityModeToNumSpatialLayers(es.scalability_mode);
-    int num_temporal_layers =
-        ScalabilityModeToNumTemporalLayers(es.scalability_mode);
+        num_simulcast_streams > 1
+            ? num_simulcast_streams
+            : ScalabilityModeToNumSpatialLayers(es.scalability_modes[0]);
     for (int sidx = 0; sidx < num_spatial_layers; ++sidx) {
+      int num_temporal_layers = ScalabilityModeToNumTemporalLayers(
+          es.scalability_modes[num_simulcast_streams > 1 ? sidx : 0]);
       for (int tidx = 0; tidx < num_temporal_layers; ++tidx) {
         auto layers_settings = es.layers_settings.find(
             {.spatial_idx = sidx, .temporal_idx = tidx});
@@ -1193,7 +1196,7 @@ class Encoder : public EncodedImageCallback {
       }
     }
     rc.framerate_fps =
-        es.layers_settings.rbegin()->second.framerate.hertz<double>();
+        es.layers_settings.rbegin()->second.format.framerate.hertz<double>();
     encoder_->SetRates(rc);
   }
 
@@ -1201,7 +1204,7 @@ class Encoder : public EncodedImageCallback {
     for (auto [layer_id, layer] : a.layers_settings) {
       const auto& other_layer = b.layers_settings.at(layer_id);
       if (layer.bitrate != other_layer.bitrate ||
-          layer.framerate != other_layer.framerate) {
+          layer.format.framerate != other_layer.format.framerate) {
         return false;
       }
     }
@@ -1272,201 +1275,6 @@ class Encoder : public EncodedImageCallback {
   Mutex mutex_;
 };
 
-void ConfigureSimulcast(const FieldTrialsView& field_trials, VideoCodec* vc) {
-  int num_spatial_layers =
-      ScalabilityModeToNumSpatialLayers(*vc->GetScalabilityMode());
-  int num_temporal_layers =
-      ScalabilityModeToNumTemporalLayers(*vc->GetScalabilityMode());
-
-  if (num_spatial_layers == 1) {
-    SimulcastStream* ss = &vc->simulcastStream[0];
-    ss->width = vc->width;
-    ss->height = vc->height;
-    ss->numberOfTemporalLayers = num_temporal_layers;
-    ss->maxBitrate = vc->maxBitrate;
-    ss->targetBitrate = vc->maxBitrate;
-    ss->minBitrate = vc->minBitrate;
-    ss->qpMax = vc->qpMax;
-    ss->active = true;
-    return;
-  }
-
-  VideoEncoderConfig encoder_config;
-  encoder_config.codec_type = vc->codecType;
-  encoder_config.number_of_streams = num_spatial_layers;
-  encoder_config.simulcast_layers.resize(num_spatial_layers);
-  VideoEncoder::EncoderInfo encoder_info;
-  auto stream_factory =
-      rtc::make_ref_counted<EncoderStreamFactory>(encoder_info);
-  const std::vector<VideoStream> streams = stream_factory->CreateEncoderStreams(
-      field_trials, vc->width, vc->height, encoder_config);
-  vc->numberOfSimulcastStreams = streams.size();
-  RTC_CHECK_LE(vc->numberOfSimulcastStreams, num_spatial_layers);
-  if (vc->numberOfSimulcastStreams < num_spatial_layers) {
-    vc->SetScalabilityMode(LimitNumSpatialLayers(*vc->GetScalabilityMode(),
-                                                 vc->numberOfSimulcastStreams));
-  }
-
-  for (int i = 0; i < vc->numberOfSimulcastStreams; ++i) {
-    SimulcastStream* ss = &vc->simulcastStream[i];
-    ss->width = streams[i].width;
-    ss->height = streams[i].height;
-    ss->numberOfTemporalLayers = num_temporal_layers;
-    ss->maxBitrate = streams[i].max_bitrate_bps / 1000;
-    ss->targetBitrate = streams[i].target_bitrate_bps / 1000;
-    ss->minBitrate = streams[i].min_bitrate_bps / 1000;
-    ss->qpMax = vc->qpMax;
-    ss->active = true;
-  }
-}
-
-void SetDefaultCodecSpecificSettings(VideoCodec* vc, int num_temporal_layers) {
-  switch (vc->codecType) {
-    case kVideoCodecVP8:
-      *(vc->VP8()) = VideoEncoder::GetDefaultVp8Settings();
-      vc->VP8()->SetNumberOfTemporalLayers(num_temporal_layers);
-      break;
-    case kVideoCodecVP9: {
-      *(vc->VP9()) = VideoEncoder::GetDefaultVp9Settings();
-      vc->VP9()->SetNumberOfTemporalLayers(num_temporal_layers);
-    } break;
-    case kVideoCodecH264: {
-      *(vc->H264()) = VideoEncoder::GetDefaultH264Settings();
-      vc->H264()->SetNumberOfTemporalLayers(num_temporal_layers);
-    } break;
-    case kVideoCodecAV1:
-    case kVideoCodecH265:
-      break;
-    case kVideoCodecGeneric:
-      RTC_CHECK_NOTREACHED();
-  }
-}
-
-std::tuple<std::vector<DataRate>, ScalabilityMode>
-SplitBitrateAndUpdateScalabilityMode(const Environment& env,
-                                     std::string codec_type,
-                                     ScalabilityMode scalability_mode,
-                                     int width,
-                                     int height,
-                                     std::vector<DataRate> layer_bitrate,
-                                     Frequency framerate,
-                                     VideoCodecMode content_type) {
-  int num_spatial_layers = ScalabilityModeToNumSpatialLayers(scalability_mode);
-  int num_temporal_layers =
-      ScalabilityModeToNumTemporalLayers(scalability_mode);
-
-  int num_bitrates = static_cast<int>(layer_bitrate.size());
-  RTC_CHECK(num_bitrates == 1 || num_bitrates == num_spatial_layers ||
-            num_bitrates == num_spatial_layers * num_temporal_layers);
-
-  if (num_bitrates == num_spatial_layers * num_temporal_layers) {
-    return std::make_tuple(layer_bitrate, scalability_mode);
-  }
-
-  DataRate total_bitrate = std::accumulate(
-      layer_bitrate.begin(), layer_bitrate.end(), DataRate::Zero());
-
-  VideoCodec vc;
-  vc.codecType = PayloadStringToCodecType(codec_type);
-  vc.width = width;
-  vc.height = height;
-  vc.startBitrate = total_bitrate.kbps();
-  vc.maxBitrate = total_bitrate.kbps();
-  vc.minBitrate = 0;
-  vc.maxFramerate = framerate.hertz();
-  vc.numberOfSimulcastStreams = 0;
-  vc.mode = content_type;
-  vc.SetScalabilityMode(scalability_mode);
-  SetDefaultCodecSpecificSettings(&vc, num_temporal_layers);
-
-  if (num_bitrates == num_spatial_layers) {
-    switch (vc.codecType) {
-      case kVideoCodecVP8:
-      case kVideoCodecH264:
-      case kVideoCodecH265:
-        vc.numberOfSimulcastStreams = num_spatial_layers;
-        for (int sidx = 0; sidx < num_spatial_layers; ++sidx) {
-          SimulcastStream* ss = &vc.simulcastStream[sidx];
-          ss->width = width >> (num_spatial_layers - sidx - 1);
-          ss->height = height >> (num_spatial_layers - sidx - 1);
-          ss->maxFramerate = vc.maxFramerate;
-          ss->numberOfTemporalLayers = num_temporal_layers;
-          ss->maxBitrate = layer_bitrate[sidx].kbps();
-          ss->targetBitrate = layer_bitrate[sidx].kbps();
-          ss->minBitrate = 0;
-          ss->qpMax = 0;
-          ss->active = true;
-        }
-        break;
-      case kVideoCodecVP9:
-      case kVideoCodecAV1:
-        for (int sidx = num_spatial_layers - 1; sidx >= 0; --sidx) {
-          SpatialLayer* ss = &vc.spatialLayers[sidx];
-          ss->width = width >> (num_spatial_layers - sidx - 1);
-          ss->height = height >> (num_spatial_layers - sidx - 1);
-          ss->maxFramerate = vc.maxFramerate;
-          ss->numberOfTemporalLayers = num_temporal_layers;
-          ss->maxBitrate = layer_bitrate[sidx].kbps();
-          ss->targetBitrate = layer_bitrate[sidx].kbps();
-          ss->minBitrate = 0;
-          ss->qpMax = 0;
-          ss->active = true;
-        }
-        break;
-      case kVideoCodecGeneric:
-        RTC_CHECK_NOTREACHED();
-    }
-  } else {
-    switch (vc.codecType) {
-      case kVideoCodecVP8:
-      case kVideoCodecH264:
-      case kVideoCodecH265:
-        ConfigureSimulcast(env.field_trials(), &vc);
-        break;
-      case kVideoCodecVP9: {
-        const std::vector<SpatialLayer> spatialLayers = GetVp9SvcConfig(vc);
-        for (size_t i = 0; i < spatialLayers.size(); ++i) {
-          vc.spatialLayers[i] = spatialLayers[i];
-          vc.spatialLayers[i].active = true;
-        }
-      } break;
-      case kVideoCodecAV1: {
-        bool result =
-            SetAv1SvcConfig(vc, num_spatial_layers, num_temporal_layers);
-        RTC_CHECK(result) << "SetAv1SvcConfig failed";
-      } break;
-      case kVideoCodecGeneric:
-        RTC_CHECK_NOTREACHED();
-    }
-
-    if (*vc.GetScalabilityMode() != scalability_mode) {
-      RTC_LOG(LS_WARNING) << "Scalability mode changed from "
-                          << ScalabilityModeToString(scalability_mode) << " to "
-                          << ScalabilityModeToString(*vc.GetScalabilityMode());
-      num_spatial_layers =
-          ScalabilityModeToNumSpatialLayers(*vc.GetScalabilityMode());
-      num_temporal_layers =
-          ScalabilityModeToNumTemporalLayers(*vc.GetScalabilityMode());
-    }
-  }
-
-  std::unique_ptr<VideoBitrateAllocator> bitrate_allocator =
-      CreateBuiltinVideoBitrateAllocatorFactory()->Create(env, vc);
-  VideoBitrateAllocation bitrate_allocation =
-      bitrate_allocator->Allocate(VideoBitrateAllocationParameters(
-          total_bitrate.bps(), framerate.hertz<double>()));
-
-  std::vector<DataRate> bitrates;
-  for (int sidx = 0; sidx < num_spatial_layers; ++sidx) {
-    for (int tidx = 0; tidx < num_temporal_layers; ++tidx) {
-      int bitrate_bps = bitrate_allocation.GetBitrate(sidx, tidx);
-      bitrates.push_back(DataRate::BitsPerSec(bitrate_bps));
-    }
-  }
-
-  return std::make_tuple(bitrates, *vc.GetScalabilityMode());
-}
-
 }  // namespace
 
 void VideoCodecStats::Stream::LogMetrics(
@@ -1531,36 +1339,191 @@ void VideoCodecStats::Stream::LogMetrics(
 EncodingSettings VideoCodecTester::CreateEncodingSettings(
     const Environment& env,
     std::string codec_type,
-    std::string scalability_name,
-    int width,
-    int height,
-    std::vector<DataRate> bitrate,
-    Frequency framerate,
+    std::vector<ScalabilityMode> scalability_modes,
+    std::vector<VideoFormat> video_formats,
+    std::vector<DataRate> bitrates,
     bool screencast,
     bool frame_drop) {
+  int num_simulcast_streams = static_cast<int>(scalability_modes.size());
+  if (num_simulcast_streams > 1) {
+    for (ScalabilityMode const& scalability_mode : scalability_modes) {
+      // Simulcast with multiple spatial layers is not supported.
+      RTC_CHECK_EQ(ScalabilityModeToNumSpatialLayers(scalability_mode), 1u);
+    }
+  }
+
+  int total_num_layers = 0;
+  for (int sidx = 0; sidx < num_simulcast_streams; ++sidx) {
+    total_num_layers +=
+        ScalabilityModeToNumSpatialLayers(scalability_modes[sidx]) *
+        ScalabilityModeToNumTemporalLayers(scalability_modes[sidx]);
+  }
+
+  int num_spatial_layers =
+      num_simulcast_streams > 1
+          ? num_simulcast_streams
+          : ScalabilityModeToNumSpatialLayers(scalability_modes[0]);
+  int num_bitrates = static_cast<int>(bitrates.size());
+  VideoBitrateAllocation bitrate_allocation;
+  if (num_bitrates < total_num_layers) {
+    VideoCodec vc;
+    if (num_bitrates == 1) {
+      VideoEncoderConfig ec;
+      ec.codec_type = PayloadStringToCodecType(codec_type);
+      ec.video_format = SdpVideoFormat(codec_type);
+      ec.content_type = screencast
+                            ? VideoEncoderConfig::ContentType::kScreen
+                            : VideoEncoderConfig::ContentType::kRealtimeVideo;
+      ec.number_of_streams = num_simulcast_streams;
+      for (int sidx = 0; sidx < num_simulcast_streams; ++sidx) {
+        VideoStream stream;
+        stream.scalability_mode = scalability_modes[sidx];
+        stream.num_temporal_layers =
+            ScalabilityModeToNumTemporalLayers(scalability_modes[sidx]);
+        stream.active = true;
+        ec.simulcast_layers.push_back(stream);
+      }
+
+      if (ec.codec_type == VideoCodecType::kVideoCodecVP9) {
+        // Required by EncoderStreamFactory::CreateDefaultVideoStreams.
+        VideoCodecVP9 vp9 = VideoEncoder::GetDefaultVp9Settings();
+        vp9.numberOfSpatialLayers =
+            ScalabilityModeToNumSpatialLayers(scalability_modes[0]);
+        vp9.numberOfTemporalLayers =
+            ScalabilityModeToNumTemporalLayers(scalability_modes[0]);
+        ec.encoder_specific_settings = rtc::make_ref_counted<
+            VideoEncoderConfig::Vp9EncoderSpecificSettings>(vp9);
+      }
+
+      VideoEncoder::EncoderInfo encoder_info;
+      ExplicitKeyValueConfig field_trials(field_trial::GetFieldTrialString());
+      auto encoder_stream_factory =
+          rtc::make_ref_counted<cricket::EncoderStreamFactory>(encoder_info);
+      std::vector<VideoStream> streams =
+          encoder_stream_factory->CreateEncoderStreams(
+              field_trials, video_formats.back().resolution.width,
+              video_formats.back().resolution.height, ec);
+      vc = VideoCodecInitializer::SetupCodec(field_trials, ec, streams);
+
+      if (vc.numberOfSimulcastStreams > 1) {
+        if (vc.numberOfSimulcastStreams < num_simulcast_streams) {
+          RTC_LOG(LS_INFO) << "Number of simulcast streams reduced from "
+                           << num_simulcast_streams << " to "
+                           << vc.numberOfSimulcastStreams;
+          for (unsigned char sidx = 0; sidx < vc.numberOfSimulcastStreams;
+               ++sidx) {
+            int num_spatial_layers = ScalabilityModeToNumSpatialLayers(
+                *vc.simulcastStream[sidx].GetScalabilityMode());
+            RTC_CHECK_EQ(num_spatial_layers,
+                         1);  // Simulcast with only one spatial layer is
+                              // supported for now.
+          }
+          num_simulcast_streams = vc.numberOfSimulcastStreams;
+          num_spatial_layers = vc.numberOfSimulcastStreams;
+        }
+      } else {
+        int adjusted_num_spatial_layers =
+            ScalabilityModeToNumSpatialLayers(*vc.GetScalabilityMode());
+        if (adjusted_num_spatial_layers < num_spatial_layers) {
+          RTC_LOG(LS_INFO) << "Number of spatial layers reduced from "
+                           << num_spatial_layers << " to "
+                           << adjusted_num_spatial_layers;
+          num_spatial_layers = adjusted_num_spatial_layers;
+        }
+      }
+    } else {
+      RTC_CHECK_EQ(num_bitrates, num_spatial_layers);
+      RTC_CHECK_EQ(video_formats.size(), num_spatial_layers);
+      vc.codecType = PayloadStringToCodecType(codec_type);
+      vc.width = video_formats.back().resolution.width;
+      vc.height = video_formats.back().resolution.height;
+      vc.startBitrate = vc.maxBitrate =
+          absl::c_accumulate(bitrates, DataRate::Zero()).kbps();
+      vc.minBitrate = 0;
+      vc.maxFramerate = video_formats.back().framerate.hertz<uint32_t>();
+      vc.active = true;
+      vc.numberOfSimulcastStreams = num_simulcast_streams;
+      vc.mode = screencast ? VideoCodecMode::kScreensharing
+                           : VideoCodecMode::kRealtimeVideo;
+
+      if ((vc.codecType == kVideoCodecAV1 || vc.codecType == kVideoCodecVP9) &&
+          vc.numberOfSimulcastStreams == 1) {
+        // VideoCodec::spatialLayers[] ordered from high to low resolutions.
+        for (int sidx = num_spatial_layers - 1; sidx >= 0; --sidx) {
+          SpatialLayer& ss = vc.spatialLayers[sidx];
+          ss.width = video_formats[sidx].resolution.width;
+          ss.height = video_formats[sidx].resolution.width;
+          ss.maxFramerate = vc.maxFramerate;
+          ss.numberOfTemporalLayers =
+              ScalabilityModeToNumTemporalLayers(scalability_modes[sidx]);
+          ss.maxBitrate = bitrates[sidx].kbps();
+          ss.targetBitrate = bitrates[sidx].kbps();
+          ss.minBitrate = 0;
+          ss.active = true;
+        }
+      } else {
+        // VideoCodec::simulcastStream[] ordered from low to high resolutions.
+        for (int sidx = 0; sidx < num_simulcast_streams; ++sidx) {
+          SimulcastStream& ss = vc.simulcastStream[sidx];
+          ss.width = video_formats[sidx].resolution.width;
+          ss.height = video_formats[sidx].resolution.width;
+          ss.maxFramerate = video_formats[sidx].framerate.hertz<uint32_t>();
+          ss.numberOfTemporalLayers =
+              ScalabilityModeToNumTemporalLayers(scalability_modes[sidx]);
+          ss.maxBitrate = bitrates[sidx].kbps();
+          ss.targetBitrate = bitrates[sidx].kbps();
+          ss.minBitrate = 0;
+          ss.active = true;
+        }
+      }
+    }
+
+    std::unique_ptr<VideoBitrateAllocator> bitrate_allocator =
+        CreateBuiltinVideoBitrateAllocatorFactory()->Create(env, vc);
+    DataRate total_bitrate = absl::c_accumulate(bitrates, DataRate::Zero());
+    bitrate_allocation =
+        bitrate_allocator->Allocate(VideoBitrateAllocationParameters(
+            total_bitrate.bps(),
+            video_formats.back().framerate.hertz<double>()));
+  } else {
+    RTC_CHECK_EQ(num_bitrates, total_num_layers);
+    int stidx = 0;
+    for (int sidx = 0; sidx < num_spatial_layers; ++sidx) {
+      int num_temporal_layers = ScalabilityModeToNumTemporalLayers(
+          scalability_modes[num_simulcast_streams > 1 ? sidx : 0]);
+      for (int tidx = 0; tidx < num_temporal_layers; ++tidx) {
+        bitrate_allocation.SetBitrate(sidx, tidx, bitrates[stidx].bps());
+        ++stidx;
+      }
+    }
+  }
+
   VideoCodecMode content_type = screencast ? VideoCodecMode::kScreensharing
                                            : VideoCodecMode::kRealtimeVideo;
 
-  auto [adjusted_bitrate, scalability_mode] =
-      SplitBitrateAndUpdateScalabilityMode(
-          env, codec_type, *ScalabilityModeFromString(scalability_name), width,
-          height, bitrate, framerate, content_type);
-
-  int num_spatial_layers = ScalabilityModeToNumSpatialLayers(scalability_mode);
-  int num_temporal_layers =
-      ScalabilityModeToNumTemporalLayers(scalability_mode);
-
   std::map<LayerId, LayerSettings> layers_settings;
   for (int sidx = 0; sidx < num_spatial_layers; ++sidx) {
-    int layer_width = width >> (num_spatial_layers - sidx - 1);
-    int layer_height = height >> (num_spatial_layers - sidx - 1);
+    int num_temporal_layers = ScalabilityModeToNumTemporalLayers(
+        scalability_modes[num_simulcast_streams > 1 ? sidx : 0]);
     for (int tidx = 0; tidx < num_temporal_layers; ++tidx) {
+      VideoFormat format;
+      if (video_formats.size() > 1) {
+        RTC_CHECK_EQ(static_cast<int>(video_formats.size()),
+                     num_spatial_layers);
+        format = video_formats[sidx];
+      } else {
+        format = video_formats.back();
+        format.resolution.width >>= (num_spatial_layers - sidx - 1);
+        format.resolution.height >>= (num_spatial_layers - sidx - 1);
+        format.framerate =
+            format.framerate / (1 << (num_temporal_layers - tidx - 1));
+      }
+
       layers_settings.emplace(
           LayerId{.spatial_idx = sidx, .temporal_idx = tidx},
-          LayerSettings{
-              .resolution = {.width = layer_width, .height = layer_height},
-              .framerate = framerate / (1 << (num_temporal_layers - tidx - 1)),
-              .bitrate = adjusted_bitrate[sidx * num_temporal_layers + tidx]});
+          LayerSettings{.format = format,
+                        .bitrate = DataRate::KilobitsPerSec(
+                            bitrate_allocation.GetBitrate(sidx, tidx))});
     }
   }
 
@@ -1576,7 +1539,7 @@ EncodingSettings VideoCodecTester::CreateEncodingSettings(
   }
 
   return EncodingSettings{.sdp_video_format = sdp_video_format,
-                          .scalability_mode = scalability_mode,
+                          .scalability_modes = scalability_modes,
                           .content_type = content_type,
                           .frame_drop = frame_drop,
                           .layers_settings = layers_settings};
@@ -1588,7 +1551,7 @@ std::map<uint32_t, EncodingSettings> VideoCodecTester::CreateFrameSettings(
     uint32_t timestamp_rtp) {
   std::map<uint32_t, EncodingSettings> frame_settings;
   Frequency framerate =
-      encoding_settings.layers_settings.rbegin()->second.framerate;
+      encoding_settings.layers_settings.rbegin()->second.format.framerate;
   for (int frame_num = 0; frame_num < num_frames; ++frame_num) {
     frame_settings.emplace(timestamp_rtp, encoding_settings);
     timestamp_rtp += k90kHz / framerate;
@@ -1632,8 +1595,8 @@ VideoCodecTester::RunEncodeTest(
   for (const auto& [timestamp_rtp, frame_settings] : encoding_settings) {
     const EncodingSettings::LayerSettings& top_layer =
         frame_settings.layers_settings.rbegin()->second;
-    VideoFrame source_frame = video_source.PullFrame(
-        timestamp_rtp, top_layer.resolution, top_layer.framerate);
+    VideoFrame source_frame =
+        video_source.PullFrame(timestamp_rtp, top_layer.format);
     encoder.Encode(source_frame, frame_settings,
                    [](const EncodedImage& encoded_frame) {});
   }
@@ -1660,7 +1623,7 @@ VideoCodecTester::RunEncodeDecodeTest(
   encoder.Initialize(frame_settings);
 
   int num_spatial_layers =
-      ScalabilityModeToNumSpatialLayers(frame_settings.scalability_mode);
+      ScalabilityModeToNumSpatialLayers(frame_settings.scalability_modes[0]);
   std::vector<std::unique_ptr<Decoder>> decoders;
   for (int sidx = 0; sidx < num_spatial_layers; ++sidx) {
     auto decoder = std::make_unique<Decoder>(env, decoder_factory,
@@ -1672,8 +1635,8 @@ VideoCodecTester::RunEncodeDecodeTest(
   for (const auto& [timestamp_rtp, frame_settings] : encoding_settings) {
     const EncodingSettings::LayerSettings& top_layer =
         frame_settings.layers_settings.rbegin()->second;
-    VideoFrame source_frame = video_source.PullFrame(
-        timestamp_rtp, top_layer.resolution, top_layer.framerate);
+    VideoFrame source_frame =
+        video_source.PullFrame(timestamp_rtp, top_layer.format);
     encoder.Encode(
         source_frame, frame_settings,
         [&decoders, source_frame](const EncodedImage& encoded_frame) {

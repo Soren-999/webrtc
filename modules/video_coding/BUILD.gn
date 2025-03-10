@@ -985,6 +985,7 @@ if (rtc_include_tests) {
       "../../api/video:resolution",
       "../../api/video_codecs:builtin_video_decoder_factory",
       "../../api/video_codecs:builtin_video_encoder_factory",
+      "../../api/video_codecs:scalability_mode",
       "../../modules/video_coding/svc:scalability_mode_util",
       "../../rtc_base:logging",
       "../../rtc_base:stringutils",
@@ -997,6 +998,7 @@ if (rtc_include_tests) {
       "../../test:video_codec_tester",
       "//third_party/abseil-cpp/absl/flags:flag",
       "//third_party/abseil-cpp/absl/functional:any_invocable",
+      "//third_party/abseil-cpp/absl/strings:strings",
     ]
 
     if (is_android) {

@@ -19,14 +19,15 @@
 #include "api/test/metrics/global_metrics_logger_and_exporter.h"
 #include "api/units/data_rate.h"
 #include "api/units/frequency.h"
-#include "api/video/resolution.h"
 #include "api/video_codecs/builtin_video_decoder_factory.h"
 #include "api/video_codecs/builtin_video_encoder_factory.h"
+#include "api/video_codecs/scalability_mode.h"
 #if defined(WEBRTC_ANDROID)
 #include "modules/video_coding/codecs/test/android_codec_factory_helper.h"
 #endif
 #include "modules/video_coding/svc/scalability_mode_util.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/string_encode.h"
 #include "rtc_base/strings/string_builder.h"
 #include "test/explicit_key_value_config.h"
 #include "test/field_trial.h"
@@ -39,9 +40,10 @@ ABSL_FLAG(std::string,
           input_path,
           webrtc::test::ResourcePath("FourPeople_1280x720_30", "yuv"),
           "Path to input video file.");
-ABSL_FLAG(int, input_width, 1280, "Input video width.");
-ABSL_FLAG(int, input_height, 720, "Input video height.");
-ABSL_FLAG(double, input_framerate_fps, 30, "Input video framerate, fps.");
+ABSL_FLAG(std::string,
+          input_format,
+          "1280x720x30",
+          "Input video resolution and frame rate in format WxHxFPS.");
 ABSL_FLAG(std::string,
           encoder,
           "libaom-av1",
@@ -52,18 +54,19 @@ ABSL_FLAG(std::string,
           "dav1d",
           "Decoder: dav1d, libvpx-vp9, libvpx-vp8, ffmpeg-h264, hw-vp8, "
           "hw-vp9, hw-av1, hw-h264, hw-h265");
-ABSL_FLAG(std::string, scalability_mode, "L1T1", "Scalability mode.");
-ABSL_FLAG(std::optional<int>, width, std::nullopt, "Encode width.");
-ABSL_FLAG(std::optional<int>, height, std::nullopt, "Encode height.");
+ABSL_FLAG(std::vector<std::string>,
+          scalability_mode,
+          {"L1T1"},
+          "Scalability mode.");
+ABSL_FLAG(std::vector<std::string>,
+          format,
+          {},
+          "Encode video format in form WxHxFPS.");
 ABSL_FLAG(std::vector<std::string>,
           bitrate_kbps,
           {"1024"},
           "Encode target bitrate per layer (l0t0,l0t1,...l1t0,l1t1 and so on) "
           "in kbps.");
-ABSL_FLAG(std::optional<double>,
-          framerate_fps,
-          std::nullopt,
-          "Encode target frame rate of the top temporal layer in fps.");
 ABSL_FLAG(bool, screencast, false, "Enable screen encoding mode.");
 ABSL_FLAG(bool, frame_drop, true, "Enable frame dropping.");
 ABSL_FLAG(int,
@@ -86,6 +89,7 @@ namespace {
 using ::testing::Combine;
 using ::testing::Values;
 using VideoSourceSettings = VideoCodecTester::VideoSourceSettings;
+using VideoFormat = VideoCodecTester::VideoFormat;
 using EncodingSettings = VideoCodecTester::EncodingSettings;
 using VideoCodecStats = VideoCodecTester::VideoCodecStats;
 using Filter = VideoCodecStats::Filter;
@@ -93,21 +97,19 @@ using PacingMode = VideoCodecTester::PacingSettings::PacingMode;
 
 struct VideoInfo {
   std::string name;
-  Resolution resolution;
-  Frequency framerate;
+  VideoFormat format;
 };
 
 VideoInfo kFourPeople_1280x720_30 = {
     .name = "FourPeople_1280x720_30",
-    .resolution = {.width = 1280, .height = 720},
-    .framerate = Frequency::Hertz(30)};
+    .format = {.resolution{.width = 1280, .height = 720},
+               .framerate = Frequency::Hertz(30)}};
 
 static constexpr Frequency k90kHz = Frequency::Hertz(90000);
 
 VideoSourceSettings ToSourceSettings(VideoInfo video_info) {
   return VideoSourceSettings{.file_path = ResourcePath(video_info.name, "yuv"),
-                             .resolution = video_info.resolution,
-                             .framerate = video_info.framerate};
+                             .format = video_info.format};
 }
 
 std::string CodecNameToCodecType(std::string name) {
@@ -318,9 +320,10 @@ TEST_P(SpatialQualityTest, SpatialQuality) {
   VideoSourceSettings source_settings = ToSourceSettings(video_info);
 
   EncodingSettings encoding_settings = VideoCodecTester::CreateEncodingSettings(
-      env, codec_type, /*scalability_mode=*/"L1T1", width, height,
-      {DataRate::KilobitsPerSec(bitrate_kbps)},
-      Frequency::Hertz(framerate_fps));
+      env, codec_type, {ScalabilityMode::kL1T1},
+      {VideoFormat{.resolution = Resolution{.width = width, .height = height},
+                   .framerate = Frequency::Hertz(framerate_fps)}},
+      {DataRate::KilobitsPerSec(bitrate_kbps)});
 
   std::map<uint32_t, EncodingSettings> frame_settings =
       VideoCodecTester::CreateFrameSettings(encoding_settings, num_frames);
@@ -371,43 +374,43 @@ INSTANTIATE_TEST_SUITE_P(
     SpatialQualityTest::TestParamsToString);
 
 class BitrateAdaptationTest
-    : public ::testing::TestWithParam<
-          std::tuple</*codec_type=*/std::string,
-                     /*codec_impl=*/std::string,
-                     VideoInfo,
-                     std::pair</*bitrate_kbps=*/int, /*bitrate_kbps=*/int>>> {
+    : public ::testing::TestWithParam<std::tuple<
+          /*codec_type=*/std::string,
+          /*codec_impl=*/std::string,
+          VideoInfo,
+          std::pair</*bitrate_kbps=*/DataRate, /*bitrate_kbps=*/DataRate>>> {
  public:
   static std::string TestParamsToString(
       const ::testing::TestParamInfo<BitrateAdaptationTest::ParamType>& info) {
     auto [codec_type, codec_impl, video_info, bitrate_kbps] = info.param;
     return std::string(codec_type + codec_impl + video_info.name +
-                       std::to_string(bitrate_kbps.first) + "kbps" +
-                       std::to_string(bitrate_kbps.second) + "kbps");
+                       std::to_string(bitrate_kbps.first.kbps<int>()) + "kbps" +
+                       std::to_string(bitrate_kbps.second.kbps<int>()) +
+                       "kbps");
   }
 };
 
 TEST_P(BitrateAdaptationTest, BitrateAdaptation) {
-  auto [codec_type, codec_impl, video_info, bitrate_kbps] = GetParam();
+  auto [codec_type, codec_impl, video_info, bitrate] = GetParam();
   const Environment env = CreateEnvironment();
 
   int duration_s = 10;  // Duration of fixed rate interval.
-  int num_frames =
-      static_cast<int>(duration_s * video_info.framerate.hertz<double>());
+  int num_frames = duration_s * video_info.format.framerate.hertz();
 
   VideoSourceSettings source_settings = ToSourceSettings(video_info);
 
   EncodingSettings encoding_settings = VideoCodecTester::CreateEncodingSettings(
-      env, codec_type, /*scalability_mode=*/"L1T1",
-      /*width=*/640, /*height=*/360,
-      {DataRate::KilobitsPerSec(bitrate_kbps.first)},
-      /*framerate=*/Frequency::Hertz(30));
+      env, codec_type, {ScalabilityMode::kL1T1},
+      {VideoFormat{.resolution = Resolution{.width = 640, .height = 360},
+                   .framerate = Frequency::Hertz(30)}},
+      {bitrate.first});
 
   EncodingSettings encoding_settings2 =
       VideoCodecTester::CreateEncodingSettings(
-          env, codec_type, /*scalability_mode=*/"L1T1",
-          /*width=*/640, /*height=*/360,
-          {DataRate::KilobitsPerSec(bitrate_kbps.second)},
-          /*framerate=*/Frequency::Hertz(30));
+          env, codec_type, {ScalabilityMode::kL1T1},
+          {VideoFormat{.resolution = Resolution{.width = 640, .height = 360},
+                       .framerate = Frequency::Hertz(30)}},
+          {bitrate.second});
 
   std::map<uint32_t, EncodingSettings> frame_settings =
       VideoCodecTester::CreateFrameSettings(encoding_settings, num_frames);
@@ -440,42 +443,46 @@ TEST_P(BitrateAdaptationTest, BitrateAdaptation) {
       {{"codec_type", codec_type},
        {"codec_impl", codec_impl},
        {"video_name", video_info.name},
-       {"rate_profile", std::to_string(bitrate_kbps.first) + "," +
-                            std::to_string(bitrate_kbps.second)}});
+       {"rate_profile", std::to_string(bitrate.first.kbps<int>()) + "," +
+                            std::to_string(bitrate.second.kbps<int>())}});
 }
 
-INSTANTIATE_TEST_SUITE_P(All,
-                         BitrateAdaptationTest,
-                         Combine(Values("AV1", "VP9", "VP8", "H264", "H265"),
+INSTANTIATE_TEST_SUITE_P(
+    All,
+    BitrateAdaptationTest,
+    Combine(Values("AV1", "VP9", "VP8", "H264", "H265"),
 #if defined(WEBRTC_ANDROID)
-                                 Values("builtin", "mediacodec"),
+            Values("builtin", "mediacodec"),
 #else
-                                 Values("builtin"),
+            Values("builtin"),
 #endif
-                                 Values(kFourPeople_1280x720_30),
-                                 Values(std::pair(1024, 512),
-                                        std::pair(512, 1024))),
-                         BitrateAdaptationTest::TestParamsToString);
+            Values(kFourPeople_1280x720_30),
+            Values(std::pair(DataRate::KilobitsPerSec(1024),
+                             DataRate::KilobitsPerSec(512)),
+                   std::pair(DataRate::KilobitsPerSec(512),
+                             DataRate::KilobitsPerSec(1024)))),
+    BitrateAdaptationTest::TestParamsToString);
 
 class FramerateAdaptationTest
-    : public ::testing::TestWithParam<std::tuple</*codec_type=*/std::string,
-                                                 /*codec_impl=*/std::string,
-                                                 VideoInfo,
-                                                 std::pair<double, double>>> {
+    : public ::testing::TestWithParam<
+          std::tuple</*codec_type=*/std::string,
+                     /*codec_impl=*/std::string,
+                     VideoInfo,
+                     std::pair<Frequency, Frequency>>> {
  public:
   static std::string TestParamsToString(
       const ::testing::TestParamInfo<FramerateAdaptationTest::ParamType>&
           info) {
-    auto [codec_type, codec_impl, video_info, framerate_fps] = info.param;
+    auto [codec_type, codec_impl, video_info, framerate] = info.param;
     return std::string(
         codec_type + codec_impl + video_info.name +
-        std::to_string(static_cast<int>(1000 * framerate_fps.first)) + "mhz" +
-        std::to_string(static_cast<int>(1000 * framerate_fps.second)) + "mhz");
+        std::to_string(framerate.first.millihertz<int>()) + "mhz" +
+        std::to_string(framerate.second.millihertz<int>()) + "mhz");
   }
 };
 
 TEST_P(FramerateAdaptationTest, FramerateAdaptation) {
-  auto [codec_type, codec_impl, video_info, framerate_fps] = GetParam();
+  auto [codec_type, codec_impl, video_info, framerate] = GetParam();
   const Environment env = CreateEnvironment();
 
   int duration_s = 10;  // Duration of fixed rate interval.
@@ -483,26 +490,26 @@ TEST_P(FramerateAdaptationTest, FramerateAdaptation) {
   VideoSourceSettings source_settings = ToSourceSettings(video_info);
 
   EncodingSettings encoding_settings = VideoCodecTester::CreateEncodingSettings(
-      env, codec_type, /*scalability_mode=*/"L1T1",
-      /*width=*/640, /*height=*/360,
-      /*bitrate=*/{DataRate::KilobitsPerSec(512)},
-      Frequency::Hertz(framerate_fps.first));
+      env, codec_type, {ScalabilityMode::kL1T1},
+      {VideoFormat{.resolution = Resolution{.width = 640, .height = 360},
+                   .framerate = framerate.first}},
+      {DataRate::KilobitsPerSec(512)});
 
   EncodingSettings encoding_settings2 =
       VideoCodecTester::CreateEncodingSettings(
-          env, codec_type, /*scalability_mode=*/"L1T1",
-          /*width=*/640, /*height=*/360,
-          /*bitrate=*/{DataRate::KilobitsPerSec(512)},
-          Frequency::Hertz(framerate_fps.second));
+          env, codec_type, {ScalabilityMode::kL1T1},
+          {VideoFormat{.resolution = Resolution{.width = 640, .height = 360},
+                       .framerate = framerate.second}},
+          {DataRate::KilobitsPerSec(512)});
 
-  int num_frames = static_cast<int>(duration_s * framerate_fps.first);
+  int num_frames = duration_s * framerate.first.hertz();
   std::map<uint32_t, EncodingSettings> frame_settings =
       VideoCodecTester::CreateFrameSettings(encoding_settings, num_frames);
 
-  uint32_t timestamp_rtp = frame_settings.rbegin()->first +
-                           k90kHz / Frequency::Hertz(framerate_fps.first);
+  uint32_t timestamp_rtp =
+      frame_settings.rbegin()->first + k90kHz / framerate.first;
 
-  num_frames = static_cast<int>(duration_s * framerate_fps.second);
+  num_frames = duration_s * framerate.second.hertz();
   std::map<uint32_t, EncodingSettings> frame_settings2 =
       VideoCodecTester::CreateFrameSettings(encoding_settings2, num_frames,
                                             timestamp_rtp);
@@ -529,21 +536,32 @@ TEST_P(FramerateAdaptationTest, FramerateAdaptation) {
       {{"codec_type", codec_type},
        {"codec_impl", codec_impl},
        {"video_name", video_info.name},
-       {"rate_profile", std::to_string(framerate_fps.first) + "," +
-                            std::to_string(framerate_fps.second)}});
+       {"rate_profile", std::to_string(framerate.first.hertz<int>()) + "," +
+                            std::to_string(framerate.second.hertz<int>())}});
 }
 
-INSTANTIATE_TEST_SUITE_P(All,
-                         FramerateAdaptationTest,
-                         Combine(Values("AV1", "VP9", "VP8", "H264", "H265"),
+INSTANTIATE_TEST_SUITE_P(
+    All,
+    FramerateAdaptationTest,
+    Combine(Values("AV1", "VP9", "VP8", "H264", "H265"),
 #if defined(WEBRTC_ANDROID)
-                                 Values("builtin", "mediacodec"),
+            Values("builtin", "mediacodec"),
 #else
-                                 Values("builtin"),
+            Values("builtin"),
 #endif
-                                 Values(kFourPeople_1280x720_30),
-                                 Values(std::pair(30, 15), std::pair(15, 30))),
-                         FramerateAdaptationTest::TestParamsToString);
+            Values(kFourPeople_1280x720_30),
+            Values(std::pair(Frequency::Hertz(30), Frequency::Hertz(15)),
+                   std::pair(Frequency::Hertz(15), Frequency::Hertz(30)))),
+    FramerateAdaptationTest::TestParamsToString);
+
+VideoFormat VideoFormatFromString(std::string str) {
+  std::vector<absl::string_view> fmt = rtc::split(str, 'x');
+  RTC_CHECK_EQ(fmt.size(), 3u);
+  return VideoFormat{
+      .resolution = Resolution{.width = std::stoi(std::string(fmt[0])),
+                               .height = std::stoi(std::string(fmt[1]))},
+      .framerate = Frequency::Hertz(std::stof(std::string(fmt[2])))};
+}
 
 TEST(VideoCodecTest, DISABLED_EncodeDecode) {
   ScopedFieldTrials field_trials(absl::GetFlag(FLAGS_field_trials));
@@ -553,29 +571,38 @@ TEST(VideoCodecTest, DISABLED_EncodeDecode) {
 
   VideoSourceSettings source_settings{
       .file_path = absl::GetFlag(FLAGS_input_path),
-      .resolution = {.width = absl::GetFlag(FLAGS_input_width),
-                     .height = absl::GetFlag(FLAGS_input_height)},
-      .framerate =
-          Frequency::Hertz<double>(absl::GetFlag(FLAGS_input_framerate_fps))};
+      .format = VideoFormatFromString(absl::GetFlag(FLAGS_input_format))};
+
+  std::vector<std::string> scalability_mode_str =
+      absl::GetFlag(FLAGS_scalability_mode);
+  std::vector<ScalabilityMode> scalability_modes;
+  std::transform(scalability_mode_str.begin(), scalability_mode_str.end(),
+                 std::back_inserter(scalability_modes),
+                 [](const std::string& str) {
+                   return ScalabilityModeFromString(str).value();
+                 });
+
+  std::vector<std::string> video_format_str = absl::GetFlag(FLAGS_format);
+  if (video_format_str.empty()) {
+    video_format_str.push_back(absl::GetFlag(FLAGS_input_format));
+  }
+  std::vector<VideoFormat> video_formats;
+  std::transform(video_format_str.begin(), video_format_str.end(),
+                 std::back_inserter(video_formats), [](const std::string& str) {
+                   return VideoFormatFromString(str);
+                 });
 
   std::vector<std::string> bitrate_str = absl::GetFlag(FLAGS_bitrate_kbps);
-  std::vector<DataRate> bitrate;
+  std::vector<DataRate> bitrates;
   std::transform(bitrate_str.begin(), bitrate_str.end(),
-                 std::back_inserter(bitrate), [](const std::string& str) {
+                 std::back_inserter(bitrates), [](const std::string& str) {
                    return DataRate::KilobitsPerSec(std::stoi(str));
                  });
 
-  Frequency framerate = Frequency::Hertz<double>(
-      absl::GetFlag(FLAGS_framerate_fps)
-          .value_or(absl::GetFlag(FLAGS_input_framerate_fps)));
-
   EncodingSettings encoding_settings = VideoCodecTester::CreateEncodingSettings(
       env, CodecNameToCodecType(absl::GetFlag(FLAGS_encoder)),
-      absl::GetFlag(FLAGS_scalability_mode),
-      absl::GetFlag(FLAGS_width).value_or(absl::GetFlag(FLAGS_input_width)),
-      absl::GetFlag(FLAGS_height).value_or(absl::GetFlag(FLAGS_input_height)),
-      {bitrate}, framerate, absl::GetFlag(FLAGS_screencast),
-      absl::GetFlag(FLAGS_frame_drop));
+      scalability_modes, video_formats, bitrates,
+      absl::GetFlag(FLAGS_screencast), absl::GetFlag(FLAGS_frame_drop));
 
   int num_frames = absl::GetFlag(FLAGS_num_frames);
   int key_interval = absl::GetFlag(FLAGS_key_interval);
@@ -585,7 +612,7 @@ TEST(VideoCodecTest, DISABLED_EncodeDecode) {
     encoding_settings.keyframe =
         (key_interval > 0 && (frame_num % key_interval) == 0);
     frame_settings.emplace(timestamp_rtp, encoding_settings);
-    timestamp_rtp += k90kHz / framerate;
+    timestamp_rtp += k90kHz / video_formats.back().framerate;
   }
 
   std::unique_ptr<VideoCodecStats> stats;
@@ -610,11 +637,13 @@ TEST(VideoCodecTest, DISABLED_EncodeDecode) {
                     /*metadata=*/{});
 
   // Log metrics sliced on spatial and temporal layer.
-  ScalabilityMode scalability_mode =
-      *ScalabilityModeFromString(absl::GetFlag(FLAGS_scalability_mode));
-  int num_spatial_layers = ScalabilityModeToNumSpatialLayers(scalability_mode);
+  int num_simulcast_streams = static_cast<int>(scalability_modes.size());
+  int num_spatial_layers =
+      num_simulcast_streams > 1
+          ? num_simulcast_streams
+          : ScalabilityModeToNumSpatialLayers(scalability_modes[0]);
   int num_temporal_layers =
-      ScalabilityModeToNumTemporalLayers(scalability_mode);
+      ScalabilityModeToNumTemporalLayers(scalability_modes[0]);
   for (int sidx = 0; sidx < num_spatial_layers; ++sidx) {
     for (int tidx = 0; tidx < num_temporal_layers; ++tidx) {
       std::string metric_name_prefix =

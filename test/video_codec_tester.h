@@ -27,6 +27,7 @@
 #include "api/units/frequency.h"
 #include "api/video/encoded_image.h"
 #include "api/video/resolution.h"
+#include "api/video_codecs/scalability_mode.h"
 #include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder_factory.h"
 
@@ -48,16 +49,20 @@ class VideoCodecTester {
     }
   };
 
+  struct VideoFormat {
+    Resolution resolution;
+    Frequency framerate;
+  };
+
   struct EncodingSettings {
     SdpVideoFormat sdp_video_format = SdpVideoFormat::VP8();
-    ScalabilityMode scalability_mode = ScalabilityMode::kL1T1;
+    std::vector<ScalabilityMode> scalability_modes = {ScalabilityMode::kL1T1};
     VideoCodecMode content_type = VideoCodecMode::kRealtimeVideo;
     bool frame_drop = true;
     bool keyframe = false;
 
     struct LayerSettings {
-      Resolution resolution;
-      Frequency framerate;
+      VideoFormat format;
       DataRate bitrate;
     };
     std::map<LayerId, LayerSettings> layers_settings;
@@ -160,8 +165,7 @@ class VideoCodecTester {
 
   struct VideoSourceSettings {
     std::string file_path;
-    Resolution resolution;
-    Frequency framerate;
+    VideoFormat format;
   };
 
   struct DecoderSettings {
@@ -190,19 +194,18 @@ class VideoCodecTester {
   };
 
   // A helper function that creates `EncodingSettings` from the given
-  // parameters. `bitrate` is either total, or per-spatial layer or per-spatial
-  // and per-temporal layer. If layer bitrates are not explicitly specified,
-  // then the codec-specific rate allocators used to distribute the total
-  // bitrate across spatial or/and temporal layers.
-  static EncodingSettings CreateEncodingSettings(const Environment& env,
-                                                 std::string codec_type,
-                                                 std::string scalability_name,
-                                                 int width,
-                                                 int height,
-                                                 std::vector<DataRate> bitrate,
-                                                 Frequency framerate,
-                                                 bool screencast = false,
-                                                 bool frame_drop = true);
+  // parameters. `bitrates` is either total, or per-spatial layer or
+  // per-temporal layer. If layer bitrates are not explicitly specified, then
+  // the codec-specific rate allocators used to distribute the total bitrate
+  // across spatial or/and temporal layers.
+  static EncodingSettings CreateEncodingSettings(
+      const Environment& env,
+      std::string codec_type,
+      std::vector<ScalabilityMode> scalability_modes,
+      std::vector<VideoFormat> video_format,
+      std::vector<DataRate> bitrates,
+      bool screencast = false,
+      bool frame_drop = true);
 
   // A helper function that creates a map of RTP timestamps to
   // `EncodingSettings` for the given number of frames.

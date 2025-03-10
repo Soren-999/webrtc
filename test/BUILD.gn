@@ -1403,9 +1403,11 @@ rtc_library("video_codec_tester") {
     "../api/video:resolution",
     "../api/video:video_bitrate_allocator",
     "../api/video:video_frame",
+    "../api/video_codecs:scalability_mode",
     "../api/video_codecs:video_codecs_api",
     "../media:media_constants",
     "../modules/video_coding:video_codec_interface",
+    "../modules/video_coding:video_coding",
     "../modules/video_coding:video_coding_utility",
     "../modules/video_coding:webrtc_h264",
     "../modules/video_coding:webrtc_vp9_helpers",
@@ -1419,9 +1421,10 @@ rtc_library("video_codec_tester") {
     "../rtc_base:timeutils",
     "../rtc_base/synchronization:mutex",
     "../system_wrappers",
+    "../system_wrappers:field_trial",
+    "../test:explicit_key_value_config",
     "../test:fileutils",
     "../video/config:streams_config",
-    "//third_party/abseil-cpp/absl/strings",
     "//third_party/libyuv",
   ]
 }
