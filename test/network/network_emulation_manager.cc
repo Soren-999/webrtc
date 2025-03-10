@@ -144,18 +144,11 @@ EmulatedEndpointImpl* NetworkEmulationManagerImpl::CreateEndpoint(
 }
 
 void NetworkEmulationManagerImpl::EnableEndpoint(EmulatedEndpoint* endpoint) {
-  EmulatedNetworkManager* network_manager =
-      endpoint_to_network_manager_[endpoint];
-  RTC_CHECK(network_manager);
-  network_manager->EnableEndpoint(static_cast<EmulatedEndpointImpl*>(endpoint));
+  static_cast<EmulatedEndpointImpl*>(endpoint)->Enable();
 }
 
 void NetworkEmulationManagerImpl::DisableEndpoint(EmulatedEndpoint* endpoint) {
-  EmulatedNetworkManager* network_manager =
-      endpoint_to_network_manager_[endpoint];
-  RTC_CHECK(network_manager);
-  network_manager->DisableEndpoint(
-      static_cast<EmulatedEndpointImpl*>(endpoint));
+  static_cast<EmulatedEndpointImpl*>(endpoint)->Disable();
 }
 
 EmulatedRoute* NetworkEmulationManagerImpl::CreateRoute(
@@ -313,13 +306,8 @@ NetworkEmulationManagerImpl::CreateEmulatedNetworkManagerInterface(
   auto network_manager = std::make_unique<EmulatedNetworkManager>(
       time_controller_.get(), task_queue_.Get(), endpoints_container.get());
   for (auto* endpoint : endpoints) {
-    // Associate endpoint with network manager.
-    bool insertion_result =
-        endpoint_to_network_manager_.insert({endpoint, network_manager.get()})
-            .second;
-    RTC_CHECK(insertion_result)
-        << "Endpoint ip=" << endpoint->GetPeerLocalAddress().ToString()
-        << " is already used for another network";
+    static_cast<EmulatedEndpointImpl*>(endpoint)->AssociateWith(
+        network_manager.get());
   }
 
   EmulatedNetworkManagerInterface* out = network_manager.get();
