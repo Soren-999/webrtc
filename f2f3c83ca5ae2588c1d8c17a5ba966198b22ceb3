@@ -16,6 +16,23 @@
       "message": "is that https://issues.webrtc.org/issues/40644448 ? :-)",
       "revId": "f2f3c83ca5ae2588c1d8c17a5ba966198b22ceb3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478c19c2_06510b9f",
+        "filename": "test/pc/e2e/analyzer/video/video_quality_metrics_reporter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-10T17:45:53Z",
+      "side": 1,
+      "message": "isn\u0027t the right thing (apart from finally fixing that old bug but that is tricky) to look for bytes_sent \u003c prev_bytes_sent?",
+      "revId": "f2f3c83ca5ae2588c1d8c17a5ba966198b22ceb3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
