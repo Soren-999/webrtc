@@ -87,6 +87,24 @@
       "parentUuid": "ce90d806_6098b169",
       "revId": "f2f3c83ca5ae2588c1d8c17a5ba966198b22ceb3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23bb9fdb_3860a194",
+        "filename": "test/pc/e2e/analyzer/video/video_quality_metrics_reporter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-10T22:54:15Z",
+      "side": 1,
+      "message": "I tried fixing it once but it is complicated since the proxy is owned by the send stream which is recreated when switching the codec. It has been a while so the details are a bit hazy.",
+      "parentUuid": "e84ffb9c_b21a9974",
+      "revId": "f2f3c83ca5ae2588c1d8c17a5ba966198b22ceb3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
