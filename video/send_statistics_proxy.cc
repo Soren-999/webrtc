@@ -795,6 +795,7 @@ VideoSendStream::StreamStats* SendStatisticsProxy::GetStatsEntry(
 
   // Insert new entry and return ptr.
   VideoSendStream::StreamStats* entry = &stats_.substreams[ssrc];
+  entry.stats_creation_timestamp = clock_.CurrentTime();
   if (is_media) {
     entry->type = VideoSendStream::StreamStats::StreamType::kMedia;
   } else if (is_rtx) {
