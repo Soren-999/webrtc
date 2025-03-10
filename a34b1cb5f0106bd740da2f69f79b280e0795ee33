@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7feecec6_54ade8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-10T08:12:22Z",
+      "side": 1,
+      "message": "Yep, I think this looks better (more readable) now. Go for it!",
+      "revId": "a34b1cb5f0106bd740da2f69f79b280e0795ee33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2aca741_3af34118",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-10T08:12:22Z",
+      "side": 1,
+      "message": "I recommend using 192.0.2.0/24 addresses (RFC 5737) if you want something that is invalid and will remain so. 88.88.88 is delegated to Telenor Norway.",
+      "revId": "a34b1cb5f0106bd740da2f69f79b280e0795ee33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79310aa5_62a2013f",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-10T08:12:22Z",
+      "side": 1,
+      "message": "I assume you know that ASSERT in a subroutine aborts the subroutine, but the test continues...",
+      "revId": "a34b1cb5f0106bd740da2f69f79b280e0795ee33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a3b095_0971c6ee",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-10T08:12:22Z",
+      "side": 1,
+      "message": "If you want to abort the test here if the function failed, add ASSERT_NO_FATAL_FAILURE() around it, or ASSERT(!Has{|Nonfatal|Fatal}Failure()) afer it. https://google.github.io/googletest/advanced.html#checking-for-failures-in-the-current-test\nIf you don\u0027t care, just go on.",
+      "revId": "a34b1cb5f0106bd740da2f69f79b280e0795ee33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
