@@ -138,18 +138,18 @@ class EmulatedNetworkManagerInterface {
   // Returns network manager that have to be injected into
   // WebRTC to properly setup network emulation. Returned manager is owned by
   // EmulatedNetworkManagerInterface implementation.
-  // Deprecated in favor of injecting NetworkManager into PeerConnectionFactory
-  // instead of creating and injecting BasicPortAllocator into PeerConnection.
-  [[deprecated("bugs.webrtc.org/42232556")]]  //
+  // NOTE: For PeerConnection tests, inject NetworkManager into
+  // PeerConnectionFactory instead of creating and injecting BasicPortAllocator
+  // into PeerConnection.
   virtual absl::Nonnull<rtc::NetworkManager*>
   network_manager() = 0;
 
   // Returns packet socket factory that have to be injected
   // into WebRTC to properly setup network emulation. Returned factory is owned
   // by EmulatedNetworkManagerInterface implementation.
-  // Deprecated in favor of injecting SocketFactory into PeerConnectionFactory
-  // instead of creating and injecting BasicPortAllocator into PeerConnection.
-  [[deprecated("bugs.webrtc.org/42232556")]]  //
+  // NOTE: For PeerConnection tests, inject NetworkManager into
+  // PeerConnectionFactory instead of creating and injecting BasicPortAllocator
+  // into PeerConnection.
   virtual absl::Nonnull<rtc::PacketSocketFactory*>
   packet_socket_factory() = 0;
 
