@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e477b49e_7339cd71",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T15:09:35Z",
+      "side": 1,
+      "message": "```suggestion\n    // DTLS 1.3 delay if networkBehavior.queue_delay_ms \u003d 100ms\n```",
+      "revId": "fc55a25a02d28562c1f4d1613b9aac7a904ee2c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037dc910_e98ab1e3",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T15:09:35Z",
+      "side": 1,
+      "message": "```suggestion\n    // - unless both peers support dtls in stun, in which case it passes\n```",
+      "revId": "fc55a25a02d28562c1f4d1613b9aac7a904ee2c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
