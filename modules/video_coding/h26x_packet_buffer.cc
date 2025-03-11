@@ -129,6 +129,12 @@ H26xPacketBuffer::InsertResult H26xPacketBuffer::InsertPacket(
   InsertResult result;
 
   int64_t unwrapped_seq_num = packet->sequence_number;
+  if (last_assembled_key_frame_timestamp_.has_value() &&
+      AheadOrAt(last_assembled_key_frame_timestamp_.value(),
+                packet->timestamp)) {
+    // The incoming `packet` is older than last assembled key frame.
+    return result;
+  }
   auto& packet_slot = GetPacket(unwrapped_seq_num);
   if (packet_slot != nullptr &&
       AheadOrAt(packet_slot->timestamp, packet->timestamp)) {
@@ -321,6 +327,10 @@ bool H26xPacketBuffer::MaybeAssembleFrame(int64_t start_seq_num_unwrapped,
     }
 
     result.packets.push_back(std::move(packet));
+  }
+
+  if (!result.packets.empty() && has_idr) {
+    last_assembled_key_frame_timestamp_ = result.packets.back()->timestamp;
   }
 
   return true;
