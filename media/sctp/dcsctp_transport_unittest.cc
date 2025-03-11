@@ -25,6 +25,7 @@
 #include "net/dcsctp/public/mock_dcsctp_socket_factory.h"
 #include "net/dcsctp/public/types.h"
 #include "p2p/dtls/fake_dtls_transport.h"
+#include "p2p/test/fake_ice_transport.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/thread.h"
 #include "test/gmock.h"
@@ -45,6 +46,8 @@ namespace {
 
 constexpr char kTransportName[] = "transport";
 constexpr int kComponent = 77;
+constexpr int kSctpPort = 5000;
+constexpr int kMaxMessageSize = 256 * 1024;
 
 const PriorityValue kDefaultPriority = PriorityValue(Priority::kLow);
 
@@ -68,7 +71,8 @@ static_assert(!std::is_abstract_v<MockDataChannelSink>);
 class Peer {
  public:
   Peer()
-      : fake_dtls_transport_(kTransportName, kComponent),
+      : fake_ice_transport_(kTransportName, kComponent),
+        fake_dtls_transport_(&fake_ice_transport_),
         simulated_clock_(1000),
         env_(CreateEnvironment(&simulated_clock_)) {
     auto socket_ptr = std::make_unique<dcsctp::MockDcSctpSocket>();
@@ -87,6 +91,7 @@ class Peer {
     sctp_transport_->SetOnConnectedCallback([this]() { sink_.OnConnected(); });
   }
 
+  cricket::FakeIceTransport fake_ice_transport_;
   cricket::FakeDtlsTransport fake_dtls_transport_;
   webrtc::SimulatedClock simulated_clock_;
   Environment env_;
@@ -108,7 +113,23 @@ TEST(DcSctpTransportTest, OpenSequence) {
   EXPECT_CALL(peer_a.sink_, OnReadyToSend);
   EXPECT_CALL(peer_a.sink_, OnConnected);
 
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
+}
+
+TEST(DcSctpTransportTest, OpenSequenceIceNotWritable) {
+  rtc::AutoThread main_thread;
+  Peer peer_a;
+  peer_a.fake_dtls_transport_.SetWritable(true);
+  // Underlying ICE transport is not ready for unspecified reasons.
+  peer_a.fake_ice_transport_.SetWritable(false);
+
+  EXPECT_CALL(peer_a.sink_, OnReadyToSend).Times(0);
+  EXPECT_CALL(peer_a.sink_, OnConnected).Times(0);
+  EXPECT_CALL(*peer_a.socket_, Connect)
+      .Times(0)
+      .WillOnce(Invoke(peer_a.sctp_transport_.get(),
+                       &dcsctp::DcSctpSocketCallbacks::OnConnected));
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
 }
 
 // Tests that the close sequence invoked from one end results in the stream to
@@ -138,8 +159,8 @@ TEST(DcSctpTransportTest, CloseSequence) {
     EXPECT_CALL(peer_b.sink_, OnChannelClosed(1));
   }
 
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
-  peer_b.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
+  peer_b.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
   peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
   peer_b.sctp_transport_->OpenStream(1, kDefaultPriority);
   peer_a.sctp_transport_->ResetStream(1);
@@ -180,8 +201,8 @@ TEST(DcSctpTransportTest, CloseSequenceSimultaneous) {
     EXPECT_CALL(peer_b.sink_, OnChannelClosed(1));
   }
 
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
-  peer_b.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
+  peer_b.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
   peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
   peer_b.sctp_transport_->OpenStream(1, kDefaultPriority);
   peer_a.sctp_transport_->ResetStream(1);
@@ -217,7 +238,7 @@ TEST(DcSctpTransportTest, SetStreamPriority) {
   EXPECT_CALL(*peer_a.socket_, Send(_, _)).Times(0);
 
   peer_a.sctp_transport_->OpenStream(1, PriorityValue(1337));
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
   peer_a.sctp_transport_->OpenStream(2, PriorityValue(3141));
 }
 
@@ -227,7 +248,7 @@ TEST(DcSctpTransportTest, DiscardMessageClosedChannel) {
 
   EXPECT_CALL(*peer_a.socket_, Send(_, _)).Times(0);
 
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
 
   SendDataParams params;
   rtc::CopyOnWriteBuffer payload;
@@ -242,7 +263,7 @@ TEST(DcSctpTransportTest, DiscardMessageClosingChannel) {
   EXPECT_CALL(*peer_a.socket_, Send(_, _)).Times(0);
 
   peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
   peer_a.sctp_transport_->ResetStream(1);
 
   SendDataParams params;
@@ -260,7 +281,7 @@ TEST(DcSctpTransportTest, SendDataOpenChannel) {
   EXPECT_CALL(*peer_a.socket_, options()).WillOnce(ReturnPointee(&options));
 
   peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
 
   SendDataParams params;
   rtc::CopyOnWriteBuffer payload;
@@ -276,7 +297,7 @@ TEST(DcSctpTransportTest, DeliversMessage) {
       .Times(1);
 
   peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
 
   static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport_.get())
       ->OnMessageReceived(
@@ -290,7 +311,7 @@ TEST(DcSctpTransportTest, DropMessageWithUnknownPpid) {
   EXPECT_CALL(peer_a.sink_, OnDataReceived(_, _, _)).Times(0);
 
   peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->Start(5000, 5000, 256 * 1024);
+  peer_a.sctp_transport_->Start(kSctpPort, kSctpPort, kMaxMessageSize);
 
   static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport_.get())
       ->OnMessageReceived(
