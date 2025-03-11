@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5044ca49_6d6ba293",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-11T12:23:02Z",
+      "side": 1,
+      "message": "Not saying this is high prio, but for non-bundle (ugh...), wouldn\u0027t we need a PT suggester per-mid as well?\n\nSeparate question from refactoring though, just raising the question.",
+      "revId": "80f4a82abe7a7f5dc317352f6b14161bdef7d718",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9488e9a1_52ab7b50",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-11T12:23:02Z",
+      "side": 1,
+      "message": "Any reason to prefer pointers over references for the return values of this one?",
+      "revId": "80f4a82abe7a7f5dc317352f6b14161bdef7d718",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
