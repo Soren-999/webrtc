@@ -1241,7 +1241,7 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterReordering) {
                                     .Marker()
                                     .Build())
                   .packets,
-              SizeIs(2));
+              IsEmpty());
 }
 
 TEST(H26xPacketBufferTest, AssembleFrameAfterLoss) {
