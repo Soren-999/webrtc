@@ -1621,11 +1621,11 @@ class DataChannelIntegrationTestUnifiedPlanFieldTrials
   }
 };
 
-// TODO(webrtc:367395350/jonaso): Add "WebRTC-IceHandshakeDtls/Enabled/"...
-// when it works for this testcase...
 static const char* kTrialsVariants[] = {
     "",
     "WebRTC-ForceDtls13/Enabled/",
+    "WebRTC-IceHandshakeDtls/Enabled/",
+    "WebRTC-ForceDtls13/Enabled/WebRTC-IceHandshakeDtls/Enabled/",
 };
 
 INSTANTIATE_TEST_SUITE_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,

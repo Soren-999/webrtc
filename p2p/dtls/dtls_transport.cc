@@ -411,9 +411,6 @@ bool DtlsTransport::SetupDtls(bool disable_piggybacking) {
     downward_ = downward_ptr;
   }
 
-  if (!enable_piggybacking) {
-    ice_transport_->ResetDtlsStunPiggybackCallbacks();
-  }
   dtls_stun_piggyback_controller_.SetEnabled(enable_piggybacking);
 
   dtls_->SetIdentity(local_certificate_->identity()->Clone());
@@ -882,7 +879,9 @@ void DtlsTransport::MaybeStartDtls() {
     }
     RTC_LOG(LS_INFO) << ToString()
                      << ": DtlsTransport: Started DTLS handshake active="
-                     << IsDtlsActive();
+                     << IsDtlsActive() << " role="
+                     << (*dtls_role_ == rtc::SSL_SERVER ? "server" : "client");
+
     set_dtls_state(webrtc::DtlsTransportState::kConnecting);
     // Now that the handshake has started, we can process a cached ClientHello
     // (if one exists).
