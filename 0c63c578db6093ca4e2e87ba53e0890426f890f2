@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd0c4b1_a8ba255b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-11T09:51:00Z",
+      "side": 1,
+      "message": "as discussed offline, undid part where association endpoint-\u003enetwork manager is stored inside endpoint rather than in network manager. (That part is not relevant for the main purpose of this change)",
+      "revId": "0c63c578db6093ca4e2e87ba53e0890426f890f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
