@@ -16,6 +16,91 @@
       "message": "new version, nothing undeprecated!",
       "revId": "b77e83d7059d763bc6f88e75432e4bf4938b4630",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2d04e2_7a7d4a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T11:40:12Z",
+      "side": 1,
+      "message": "A few style comments....",
+      "revId": "b77e83d7059d763bc6f88e75432e4bf4938b4630",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a3eca2_e965d5dc",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T11:40:12Z",
+      "side": 1,
+      "message": "```suggestion\nvoid P2PTransportChannel::SendPeriodicPingUntilDtlsConnected() {\n```\n\nSame for variable name.",
+      "revId": "b77e83d7059d763bc6f88e75432e4bf4938b4630",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9850aac_20e831e6",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T11:40:12Z",
+      "side": 1,
+      "message": "This (setting the flag false, sending a ping and then setting the flag true) looks quite odd; it seems like you\u0027re reusing the flag as a lock - but since you\u0027re already on the only thread that will access it, you know nobody else will touch it, so why?\n\nWould be more natural to set the periodic_ping member to false next to the return statement.",
+      "revId": "b77e83d7059d763bc6f88e75432e4bf4938b4630",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfa1a7c_a11ade0b",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T11:40:12Z",
+      "side": 1,
+      "message": "This comment tells you nothing about *why* it is copied; it will age quickly.\nSuggest deleting.",
+      "revId": "b77e83d7059d763bc6f88e75432e4bf4938b4630",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821fee09_6a9b4fc4",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T11:40:12Z",
+      "side": 1,
+      "message": "If you need these constants in two places, move them to a header file.\n\n(note: having ICE-over-DTLS code in the *base* directory indicates that your layering is crumbling - this is a bad sign.)",
+      "revId": "b77e83d7059d763bc6f88e75432e4bf4938b4630",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
