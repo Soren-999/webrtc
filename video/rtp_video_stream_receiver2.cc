@@ -870,7 +870,15 @@ void RtpVideoStreamReceiver2::OnInsertedPacket(
     // packet. Document that assumption with the DCHECKs.
     RTC_DCHECK_EQ(frame_boundary, packet->is_first_packet_in_frame());
     int64_t unwrapped_rtp_seq_num = packet->sequence_number;
-    RTC_DCHECK_GT(packet_infos_.count(unwrapped_rtp_seq_num), 0);
+    VideoCodecType codec = packet->codec();
+    if ((codec == kVideoCodecH264 || codec == kVideoCodecH265) &&
+        packet_infos_.count(unwrapped_rtp_seq_num) == 0) {
+      RTC_LOG(LS_WARNING)
+          << "H.26x frame is assembled with sequence number lower "
+             "than the last decoded frame. Ignoring.";
+      frame_boundary = packet->is_last_packet_in_frame();
+      continue;
+    }
     RtpPacketInfo& packet_info = packet_infos_[unwrapped_rtp_seq_num];
     if (packet->is_first_packet_in_frame()) {
       first_packet = packet.get();
