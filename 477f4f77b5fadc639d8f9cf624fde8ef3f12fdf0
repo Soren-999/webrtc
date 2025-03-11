@@ -16,6 +16,24 @@
       "message": "Comment says \"old/duplicate\"; if duplicates are possible, should this be \"\u003c\u003d\" instead of \"\u003c\"",
       "revId": "477f4f77b5fadc639d8f9cf624fde8ef3f12fdf0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcd5cb3_f8fabec8",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-03-11T12:15:32Z",
+      "side": 1,
+      "message": "Good catch!\n\nDue to the check below we would still not try to assemble part of an old frame, but comparing using `\u003c\u003d` is more in line with what is intended, updated.",
+      "parentUuid": "9d12470a_f9940cd1",
+      "revId": "477f4f77b5fadc639d8f9cf624fde8ef3f12fdf0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
