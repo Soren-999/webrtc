@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a62c35b_175830b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T11:04:47Z",
+      "side": 1,
+      "message": "I note that we had exactly 2 .pump files in the repo, and this deletes one of them.\nCan we delete the other one too? (base/test/mock_callback.h.pump)",
+      "revId": "27bed25416284ba16d42fd4c2da366b50f9edd1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
