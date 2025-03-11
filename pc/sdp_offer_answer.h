@@ -84,7 +84,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
       std::unique_ptr<webrtc::VideoBitrateAllocatorFactory>
           video_bitrate_allocator_factory,
       ConnectionContext* context,
-      PayloadTypeSuggester* pt_suggester);
+      cricket::CodecLookupHelper* codec_lookup_helper);
 
   void ResetSessionDescFactory() {
     RTC_DCHECK_RUN_ON(signaling_thread());
@@ -219,7 +219,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
       std::unique_ptr<webrtc::VideoBitrateAllocatorFactory>
           video_bitrate_allocator_factory,
       ConnectionContext* context,
-      PayloadTypeSuggester* pt_suggester);
+      cricket::CodecLookupHelper* codec_lookup_helper);
 
   rtc::Thread* signaling_thread() const;
   rtc::Thread* network_thread() const;
