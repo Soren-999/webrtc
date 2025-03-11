@@ -176,7 +176,7 @@ P2PTransportChannel::P2PTransportChannel(
         owned_dns_resolver_factory,
     webrtc::RtcEventLog* event_log,
     IceControllerFactoryInterface* ice_controller_factory,
-    ActiveIceControllerFactoryInterface* active_ice_controller_factory,
+    webrtc::ActiveIceControllerFactoryInterface* active_ice_controller_factory,
     const webrtc::FieldTrialsView* field_trials)
     : transport_name_(transport_name),
       component_(component),
@@ -233,8 +233,8 @@ P2PTransportChannel::P2PTransportChannel(
                    : ""};
 
   if (active_ice_controller_factory) {
-    ActiveIceControllerFactoryArgs active_args{args,
-                                               /* ice_agent= */ this};
+    webrtc::ActiveIceControllerFactoryArgs active_args{args,
+                                                       /* ice_agent= */ this};
     ice_controller_ = active_ice_controller_factory->Create(active_args);
   } else {
     ice_controller_ = std::make_unique<WrappingActiveIceController>(

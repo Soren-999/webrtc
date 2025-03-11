@@ -19,10 +19,10 @@
 
 namespace cricket {
 
-class MockActiveIceController : public cricket::ActiveIceControllerInterface {
+class MockActiveIceController : public ActiveIceControllerInterface {
  public:
   explicit MockActiveIceController(
-      const cricket::ActiveIceControllerFactoryArgs& /* args */) {}
+      const webrtc::ActiveIceControllerFactoryArgs& /* args */) {}
   ~MockActiveIceController() override = default;
 
   MOCK_METHOD(void, SetIceConfig, (const cricket::IceConfig&), (override));
@@ -70,20 +70,24 @@ class MockActiveIceController : public cricket::ActiveIceControllerInterface {
               (override));
 };
 
+}  // namespace cricket
+
+namespace webrtc {
+
 class MockActiveIceControllerFactory
-    : public cricket::ActiveIceControllerFactoryInterface {
+    : public ActiveIceControllerFactoryInterface {
  public:
   ~MockActiveIceControllerFactory() override = default;
 
   std::unique_ptr<cricket::ActiveIceControllerInterface> Create(
-      const cricket::ActiveIceControllerFactoryArgs& args) {
+      const ActiveIceControllerFactoryArgs& args) {
     RecordActiveIceControllerCreated();
-    return std::make_unique<MockActiveIceController>(args);
+    return std::make_unique<cricket::MockActiveIceController>(args);
   }
 
   MOCK_METHOD(void, RecordActiveIceControllerCreated, ());
 };
 
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_TEST_MOCK_ACTIVE_ICE_CONTROLLER_H_

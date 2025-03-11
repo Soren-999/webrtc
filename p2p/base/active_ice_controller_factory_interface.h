@@ -17,23 +17,23 @@
 #include "p2p/base/ice_agent_interface.h"
 #include "p2p/base/ice_controller_factory_interface.h"
 
-namespace cricket {
+namespace webrtc {
 
 // An active ICE controller may be constructed with the same arguments as a
 // legacy ICE controller. Additionally, an ICE agent must be provided for the
 // active ICE controller to interact with.
 struct ActiveIceControllerFactoryArgs {
-  IceControllerFactoryArgs legacy_args;
-  IceAgentInterface* ice_agent;
+  cricket::IceControllerFactoryArgs legacy_args;
+  cricket::IceAgentInterface* ice_agent;
 };
 
 class ActiveIceControllerFactoryInterface {
  public:
   virtual ~ActiveIceControllerFactoryInterface() = default;
-  virtual std::unique_ptr<ActiveIceControllerInterface> Create(
+  virtual std::unique_ptr<cricket::ActiveIceControllerInterface> Create(
       const ActiveIceControllerFactoryArgs&) = 0;
 };
 
-}  // namespace cricket
+}  //  namespace webrtc
 
 #endif  // P2P_BASE_ACTIVE_ICE_CONTROLLER_FACTORY_INTERFACE_H_

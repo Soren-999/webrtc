@@ -22,11 +22,12 @@ namespace cricket {
 class IceTransportInternal;
 class PortAllocator;
 class IceControllerFactoryInterface;
-class ActiveIceControllerFactoryInterface;
+
 }  // namespace cricket
 
 namespace webrtc {
 class FieldTrialsView;
+class ActiveIceControllerFactoryInterface;
 
 // An ICE transport, as represented to the outside world.
 // This object is refcounted, and is therefore alive until the
@@ -85,12 +86,10 @@ struct IceTransportInit final {
   //   2. If not, a default active ICE controller is used, wrapping over the
   //      supplied or the default legacy ICE controller.
   void set_active_ice_controller_factory(
-      cricket::ActiveIceControllerFactoryInterface*
-          active_ice_controller_factory) {
+      ActiveIceControllerFactoryInterface* active_ice_controller_factory) {
     active_ice_controller_factory_ = active_ice_controller_factory;
   }
-  cricket::ActiveIceControllerFactoryInterface*
-  active_ice_controller_factory() {
+  ActiveIceControllerFactoryInterface* active_ice_controller_factory() {
     return active_ice_controller_factory_;
   }
 
@@ -104,8 +103,7 @@ struct IceTransportInit final {
   AsyncDnsResolverFactoryInterface* async_dns_resolver_factory_ = nullptr;
   RtcEventLog* event_log_ = nullptr;
   cricket::IceControllerFactoryInterface* ice_controller_factory_ = nullptr;
-  cricket::ActiveIceControllerFactoryInterface* active_ice_controller_factory_ =
-      nullptr;
+  ActiveIceControllerFactoryInterface* active_ice_controller_factory_ = nullptr;
   const FieldTrialsView* field_trials_ = nullptr;
   // TODO(https://crbug.com/webrtc/12657): Redesign to have const members.
 };

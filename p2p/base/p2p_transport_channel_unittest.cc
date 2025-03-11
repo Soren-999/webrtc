@@ -7190,7 +7190,7 @@ TEST(P2PTransportChannel, InjectActiveIceController) {
       rtc::CreateDefaultSocketServer();
   rtc::AutoSocketServerThread main_thread(socket_server.get());
   rtc::BasicPacketSocketFactory packet_socket_factory(socket_server.get());
-  MockActiveIceControllerFactory factory;
+  webrtc::MockActiveIceControllerFactory factory;
   FakePortAllocator pa(rtc::Thread::Current(), &packet_socket_factory,
                        &env.field_trials());
   EXPECT_CALL(factory, RecordActiveIceControllerCreated()).Times(1);
