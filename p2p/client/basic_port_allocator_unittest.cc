@@ -304,7 +304,7 @@ class BasicPortAllocatorTestBase : public ::testing::Test,
                            const SocketAddress& pattern) {
     return address.ipaddr() == pattern.ipaddr() &&
            ((pattern.port() == 0 &&
-             (address.port() != 0 || IPIsAny(address.ipaddr()))) ||
+             (address.port() != 0 || webrtc::IPIsAny(address.ipaddr()))) ||
             (pattern.port() != 0 && address.port() == pattern.port()));
   }
 
@@ -566,7 +566,7 @@ class BasicPortAllocatorTest : public FakeClockBase,
     if (!stun_candidate_addr.IsNil()) {
       rtc::SocketAddress related_address(host_candidate_addr, 0);
       if (host_candidate_addr.IsNil()) {
-        related_address.SetIP(rtc::GetAnyIP(stun_candidate_addr.family()));
+        related_address.SetIP(webrtc::GetAnyIP(stun_candidate_addr.family()));
       }
       EXPECT_TRUE(HasCandidateWithRelatedAddr(
           candidates_, IceCandidateType::kSrflx, "udp",
@@ -793,15 +793,15 @@ TEST_F(BasicPortAllocatorTest, TestBasic) {
 
 // Tests that our network filtering works properly.
 TEST_F(BasicPortAllocatorTest, TestIgnoreOnlyLoopbackNetworkByDefault) {
-  AddInterface(SocketAddress(IPAddress(0x12345600U), 0), "test_eth0",
+  AddInterface(SocketAddress(rtc::IPAddress(0x12345600U), 0), "test_eth0",
                rtc::ADAPTER_TYPE_ETHERNET);
-  AddInterface(SocketAddress(IPAddress(0x12345601U), 0), "test_wlan0",
+  AddInterface(SocketAddress(rtc::IPAddress(0x12345601U), 0), "test_wlan0",
                rtc::ADAPTER_TYPE_WIFI);
-  AddInterface(SocketAddress(IPAddress(0x12345602U), 0), "test_cell0",
+  AddInterface(SocketAddress(rtc::IPAddress(0x12345602U), 0), "test_cell0",
                rtc::ADAPTER_TYPE_CELLULAR);
-  AddInterface(SocketAddress(IPAddress(0x12345603U), 0), "test_vpn0",
+  AddInterface(SocketAddress(rtc::IPAddress(0x12345603U), 0), "test_vpn0",
                rtc::ADAPTER_TYPE_VPN);
-  AddInterface(SocketAddress(IPAddress(0x12345604U), 0), "test_lo",
+  AddInterface(SocketAddress(rtc::IPAddress(0x12345604U), 0), "test_lo",
                rtc::ADAPTER_TYPE_LOOPBACK);
   ASSERT_TRUE(CreateSession(ICE_CANDIDATE_COMPONENT_RTP));
   session_->set_flags(PORTALLOCATOR_DISABLE_STUN | PORTALLOCATOR_DISABLE_RELAY |
@@ -820,11 +820,11 @@ TEST_F(BasicPortAllocatorTest, TestIgnoreOnlyLoopbackNetworkByDefault) {
 }
 
 TEST_F(BasicPortAllocatorTest, TestIgnoreNetworksAccordingToIgnoreMask) {
-  AddInterface(SocketAddress(IPAddress(0x12345600U), 0), "test_eth0",
+  AddInterface(SocketAddress(rtc::IPAddress(0x12345600U), 0), "test_eth0",
                rtc::ADAPTER_TYPE_ETHERNET);
-  AddInterface(SocketAddress(IPAddress(0x12345601U), 0), "test_wlan0",
+  AddInterface(SocketAddress(rtc::IPAddress(0x12345601U), 0), "test_wlan0",
                rtc::ADAPTER_TYPE_WIFI);
-  AddInterface(SocketAddress(IPAddress(0x12345602U), 0), "test_cell0",
+  AddInterface(SocketAddress(rtc::IPAddress(0x12345602U), 0), "test_cell0",
                rtc::ADAPTER_TYPE_CELLULAR);
   allocator_->SetNetworkIgnoreMask(rtc::ADAPTER_TYPE_ETHERNET |
                                    rtc::ADAPTER_TYPE_LOOPBACK |
@@ -847,8 +847,8 @@ TEST_F(BasicPortAllocatorTest, TestIgnoreNetworksAccordingToIgnoreMask) {
 // both Wi-Fi and cell interfaces are available, only Wi-Fi is used.
 TEST_F(BasicPortAllocatorTest,
        WifiUsedInsteadOfCellWhenCostlyNetworksDisabled) {
-  SocketAddress wifi(IPAddress(0x12345600U), 0);
-  SocketAddress cell(IPAddress(0x12345601U), 0);
+  SocketAddress wifi(rtc::IPAddress(0x12345600U), 0);
+  SocketAddress cell(rtc::IPAddress(0x12345601U), 0);
   AddInterface(wifi, "test_wlan0", rtc::ADAPTER_TYPE_WIFI);
   AddInterface(cell, "test_cell0", rtc::ADAPTER_TYPE_CELLULAR);
   // Disable all but UDP candidates to make the test simpler.
@@ -875,9 +875,9 @@ TEST_F(BasicPortAllocatorTest,
 // this to be on the safe side.
 TEST_F(BasicPortAllocatorTest,
        UnknownInterfaceUsedInsteadOfCellWhenCostlyNetworksDisabled) {
-  SocketAddress cell(IPAddress(0x12345601U), 0);
-  SocketAddress unknown1(IPAddress(0x12345602U), 0);
-  SocketAddress unknown2(IPAddress(0x12345603U), 0);
+  SocketAddress cell(rtc::IPAddress(0x12345601U), 0);
+  SocketAddress unknown1(rtc::IPAddress(0x12345602U), 0);
+  SocketAddress unknown2(rtc::IPAddress(0x12345603U), 0);
   AddInterface(cell, "test_cell0", rtc::ADAPTER_TYPE_CELLULAR);
   AddInterface(unknown1, "test_unknown0", rtc::ADAPTER_TYPE_UNKNOWN);
   AddInterface(unknown2, "test_unknown1", rtc::ADAPTER_TYPE_UNKNOWN);
@@ -907,10 +907,10 @@ TEST_F(BasicPortAllocatorTest,
 // interface is used.
 TEST_F(BasicPortAllocatorTest,
        WifiUsedInsteadOfUnknownOrCellWhenCostlyNetworksDisabled) {
-  SocketAddress wifi(IPAddress(0x12345600U), 0);
-  SocketAddress cellular(IPAddress(0x12345601U), 0);
-  SocketAddress unknown1(IPAddress(0x12345602U), 0);
-  SocketAddress unknown2(IPAddress(0x12345603U), 0);
+  SocketAddress wifi(rtc::IPAddress(0x12345600U), 0);
+  SocketAddress cellular(rtc::IPAddress(0x12345601U), 0);
+  SocketAddress unknown1(rtc::IPAddress(0x12345602U), 0);
+  SocketAddress unknown2(rtc::IPAddress(0x12345603U), 0);
   AddInterface(wifi, "test_wlan0", rtc::ADAPTER_TYPE_WIFI);
   AddInterface(cellular, "test_cell0", rtc::ADAPTER_TYPE_CELLULAR);
   AddInterface(unknown1, "test_unknown0", rtc::ADAPTER_TYPE_UNKNOWN);
@@ -938,7 +938,7 @@ TEST_F(BasicPortAllocatorTest,
 // connection is always better than no connection.
 TEST_F(BasicPortAllocatorTest,
        CellUsedWhenCostlyNetworksDisabledButThereAreNoOtherInterfaces) {
-  SocketAddress cellular(IPAddress(0x12345601U), 0);
+  SocketAddress cellular(rtc::IPAddress(0x12345601U), 0);
   AddInterface(cellular, "test_cell0", rtc::ADAPTER_TYPE_CELLULAR);
   // Disable all but UDP candidates to make the test simpler.
   allocator().set_flags(cricket::PORTALLOCATOR_DISABLE_STUN |
@@ -965,7 +965,7 @@ TEST_F(BasicPortAllocatorTest,
 TEST_F(BasicPortAllocatorTest,
        CellNotRemovedWhenCostlyNetworksDisabledAndWifiIsLinkLocal) {
   SocketAddress wifi_link_local("169.254.0.1", 0);
-  SocketAddress cellular(IPAddress(0x12345601U), 0);
+  SocketAddress cellular(rtc::IPAddress(0x12345601U), 0);
   AddInterface(wifi_link_local, "test_wlan0", rtc::ADAPTER_TYPE_WIFI);
   AddInterface(cellular, "test_cell0", rtc::ADAPTER_TYPE_CELLULAR);
 
@@ -995,9 +995,9 @@ TEST_F(BasicPortAllocatorTest,
 // gathered.
 TEST_F(BasicPortAllocatorTest,
        CellRemovedWhenCostlyNetworksDisabledAndBothWifisPresent) {
-  SocketAddress wifi(IPAddress(0x12345600U), 0);
+  SocketAddress wifi(rtc::IPAddress(0x12345600U), 0);
   SocketAddress wifi_link_local("169.254.0.1", 0);
-  SocketAddress cellular(IPAddress(0x12345601U), 0);
+  SocketAddress cellular(rtc::IPAddress(0x12345601U), 0);
   AddInterface(wifi, "test_wlan0", rtc::ADAPTER_TYPE_WIFI);
   AddInterface(wifi_link_local, "test_wlan1", rtc::ADAPTER_TYPE_WIFI);
   AddInterface(cellular, "test_cell0", rtc::ADAPTER_TYPE_CELLULAR);
@@ -2790,7 +2790,7 @@ TEST_F(BasicPortAllocatorTest, HostCandidateAddressIsReplacedByHostname) {
     } else if (candidate.is_stun()) {
       // For a srflx candidate, the related address should be set to 0.0.0.0 or
       // ::0
-      EXPECT_TRUE(IPIsAny(raddr.ipaddr()));
+      EXPECT_TRUE(webrtc::IPIsAny(raddr.ipaddr()));
       EXPECT_EQ(raddr.port(), 0);
       ++num_srflx_candidates;
     } else if (candidate.is_relay()) {

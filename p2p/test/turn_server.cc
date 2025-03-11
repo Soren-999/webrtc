@@ -694,7 +694,7 @@ void TurnServerAllocation::HandleCreatePermissionRequest(
   }
 
   if (server_->reject_private_addresses_ &&
-      rtc::IPIsPrivate(peer_attr->GetAddress().ipaddr())) {
+      webrtc::IPIsPrivate(peer_attr->GetAddress().ipaddr())) {
     SendErrorResponse(msg, STUN_ERROR_FORBIDDEN, STUN_ERROR_REASON_FORBIDDEN);
     return;
   }

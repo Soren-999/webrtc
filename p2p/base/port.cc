@@ -561,7 +561,7 @@ bool Port::IsCompatibleAddress(const rtc::SocketAddress& addr) {
   }
   // Link-local IPv6 ports can only connect to other link-local IPv6 ports.
   if (ip.family() == AF_INET6 &&
-      (IPIsLinkLocal(ip) != IPIsLinkLocal(addr.ipaddr()))) {
+      (webrtc::IPIsLinkLocal(ip) != webrtc::IPIsLinkLocal(addr.ipaddr()))) {
     return false;
   }
   return true;

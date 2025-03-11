@@ -547,7 +547,7 @@ void TurnPort::OnSocketConnect(rtc::AsyncPacketSocket* socket) {
                           << ", rather than an address associated with network:"
                           << Network()->ToString()
                           << ". Still allowing it since it's localhost.";
-    } else if (IPIsAny(Network()->GetBestIP())) {
+    } else if (webrtc::IPIsAny(Network()->GetBestIP())) {
       RTC_LOG(LS_WARNING)
           << ToString() << ": Socket is bound to the address:"
           << socket_address.ToSensitiveNameAndAddressString()
