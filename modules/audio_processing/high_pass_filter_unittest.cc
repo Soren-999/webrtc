@@ -128,6 +128,34 @@ std::vector<float> CreateVector(const rtc::ArrayView<const float>& array_view) {
   }
   return v;
 }
+
+float DcSignalAtenuation(float sampleRate) {
+  constexpr int kNumChannels = 1;
+  HighPassFilter high_pass_filter(sampleRate, kNumChannels);
+  std::vector<std::vector<float>> audio_data(
+      1, std::vector<float>(sampleRate / 100));
+
+  constexpr float kMaxDcLevel = 32767.0f;
+  float energy_before_filtering;
+  float energy_after_filtering;
+  for (int run = 0; run < 2; ++run) {
+    // Set input.
+    energy_before_filtering = 0.0f;
+    for (unsigned int sample = 0; sample < audio_data[0].size(); ++sample) {
+      audio_data[0][sample] = kMaxDcLevel;
+      energy_before_filtering += audio_data[0][sample] * audio_data[0][sample];
+    }
+
+    high_pass_filter.Process(&audio_data);
+    energy_after_filtering = 0.0f;
+    for (unsigned int sample = 0; sample < audio_data[0].size(); ++sample) {
+      energy_after_filtering += audio_data[0][sample] * audio_data[0][sample];
+    }
+  }
+  const float attenuation_db =
+      10.0f * std::log10(energy_before_filtering / energy_after_filtering);
+  return attenuation_db;
+}
 }  // namespace
 
 TEST(HighPassFilterAccuracyTest, ResetWithAudioBufferInterface) {
@@ -298,4 +326,15 @@ TEST(HighPassFilterAccuracyTest, MonoConverged) {
   }
 }
 
+TEST(HighPassFilterAccuracyTest, DcSignalAtenuation16) {
+  EXPECT_GE(DcSignalAtenuation(16000), 47.3f);
+}
+
+TEST(HighPassFilterAccuracyTest, DcSignalAtenuation32) {
+  EXPECT_GE(DcSignalAtenuation(32000), 47.3f);
+}
+
+TEST(HighPassFilterAccuracyTest, DcSignalAtenuation48) {
+  EXPECT_GE(DcSignalAtenuation(48000), 47.3f);
+}
 }  // namespace webrtc
