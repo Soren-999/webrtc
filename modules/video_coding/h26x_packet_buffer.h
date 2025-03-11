@@ -102,6 +102,9 @@ class H26xPacketBuffer {
   // Map from sps_video_parameter_set_id to the SPS payload associated with this
   // ID.
   std::map<int, SpsInfo> sps_data_;
+
+  // Latest assmembled IRAP picture's timestamp.
+  uint32_t last_assembled_key_frame_timestamp_ = 0;
 };
 
 }  // namespace webrtc
