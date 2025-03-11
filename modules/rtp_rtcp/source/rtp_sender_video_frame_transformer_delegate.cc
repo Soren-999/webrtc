@@ -113,9 +113,6 @@ class TransformableVideoSenderFrame : public TransformableVideoFrameInterface {
   const RTPVideoHeader& GetHeader() const { return header_; }
   uint8_t GetPayloadType() const override { return payload_type_; }
   std::optional<VideoCodecType> GetCodecType() const { return codec_type_; }
-  std::optional<Timestamp> GetCaptureTimeIdentifier() const override {
-    return presentation_timestamp_;
-  }
   std::optional<Timestamp> GetPresentationTimestamp() const override {
     return presentation_timestamp_;
   }
