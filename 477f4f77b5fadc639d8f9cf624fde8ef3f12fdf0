@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d12470a_f9940cd1",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-11T11:59:52Z",
+      "side": 1,
+      "message": "Comment says \"old/duplicate\"; if duplicates are possible, should this be \"\u003c\u003d\" instead of \"\u003c\"",
+      "revId": "477f4f77b5fadc639d8f9cf624fde8ef3f12fdf0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
