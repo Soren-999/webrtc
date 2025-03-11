@@ -16,6 +16,24 @@
       "message": "re deprecation: usually when we have something in deprecation, there\u0027s two ways to do things, and that\u0027s usually a bad thing.\n\ndanilchap@ seems to be the last one to touch the bug about packet_socket_factory. I\u0027ll ask his opinion.",
       "revId": "7042239fba2f6f66a77d8b9888d752986ac5c2bd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3457ca_e057a928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-11T08:08:07Z",
+      "side": 1,
+      "message": "I\u0027ve deprecated these two functions because I\u0027m working on removing them, please do not use them.\nI\u0027m removing them specifically to reduce number if places where BasicPortAllocator is constructed.\n\nLooks like this test do need to construct PortAllocator, so instead of using deprecated functions add two pairs of variables - one to keep ownership of the network manager, another one to create own basicpacketsocketfactory using socket factory from the emulated network.",
+      "parentUuid": "66685eca_b325fc54",
+      "revId": "7042239fba2f6f66a77d8b9888d752986ac5c2bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
