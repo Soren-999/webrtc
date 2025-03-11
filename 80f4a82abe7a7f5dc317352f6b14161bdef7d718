@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00601c5_44f3f39a",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T12:33:57Z",
+      "side": 1,
+      "message": "The PT suggester\u0027s lookup function takes a MID argument, so that\u0027s handled.\n(PayloadTypeSuggester resolves this to the per-transport PT registry)",
+      "parentUuid": "5044ca49_6d6ba293",
+      "revId": "80f4a82abe7a7f5dc317352f6b14161bdef7d718",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9488e9a1_52ab7b50",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-11T12:23:02Z",
       "side": 1,
       "message": "Any reason to prefer pointers over references for the return values of this one?",
+      "revId": "80f4a82abe7a7f5dc317352f6b14161bdef7d718",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261831cd_0e7c655c",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-11T12:33:57Z",
+      "side": 1,
+      "message": "When I tried to return references to a pure virtual class, the compiler barked at me, so I stopped doing that. May want to try again (to understand the bark), but not in this CL.",
+      "parentUuid": "9488e9a1_52ab7b50",
       "revId": "80f4a82abe7a7f5dc317352f6b14161bdef7d718",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
