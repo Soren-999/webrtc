@@ -39,6 +39,30 @@
       },
       "revId": "0c63c578db6093ca4e2e87ba53e0890426f890f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3bf914_3c454473",
+        "filename": "test/network/network_emulation_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-11T15:00:32Z",
+      "side": 1,
+      "message": "For the desired scenario I need 1:1 mapping:\nscenario is reconnection support, i.e. new network manager (new pc) for the same endpoint. When new network manager is used, old one is no longer needed.",
+      "parentUuid": "c75b66e8_1fba9bfb",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 32
+      },
+      "revId": "0c63c578db6093ca4e2e87ba53e0890426f890f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
