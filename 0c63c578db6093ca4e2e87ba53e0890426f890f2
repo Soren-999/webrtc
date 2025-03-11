@@ -16,6 +16,29 @@
       "message": "as discussed offline, undid part where association endpoint-\u003enetwork manager is stored inside endpoint rather than in network manager. (That part is not relevant for the main purpose of this change)",
       "revId": "0c63c578db6093ca4e2e87ba53e0890426f890f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75b66e8_1fba9bfb",
+        "filename": "test/network/network_emulation_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-03-11T14:56:32Z",
+      "side": 1,
+      "message": "I\u0027m thinking, do we need 1:n mappning here or 1:1 will be enough?",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 32
+      },
+      "revId": "0c63c578db6093ca4e2e87ba53e0890426f890f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
