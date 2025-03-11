@@ -269,7 +269,8 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
           owned_dns_resolver_factory,
       webrtc::RtcEventLog* event_log,
       IceControllerFactoryInterface* ice_controller_factory,
-      ActiveIceControllerFactoryInterface* active_ice_controller_factory,
+      webrtc::ActiveIceControllerFactoryInterface*
+          active_ice_controller_factory,
       const webrtc::FieldTrialsView* field_trials);
 
   bool IsGettingPorts() {
