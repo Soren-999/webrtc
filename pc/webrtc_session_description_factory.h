@@ -54,7 +54,7 @@ class WebRtcSessionDescriptionFactory {
       rtc::scoped_refptr<rtc::RTCCertificate> certificate,
       std::function<void(const rtc::scoped_refptr<rtc::RTCCertificate>&)>
           on_certificate_ready,
-      PayloadTypeSuggester* pt_suggester,
+      cricket::CodecLookupHelper* codec_lookup_helper,
       const FieldTrialsView& field_trials);
   ~WebRtcSessionDescriptionFactory();
 

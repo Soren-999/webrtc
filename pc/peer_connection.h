@@ -728,6 +728,8 @@ class PeerConnection : public PeerConnectionInternal,
   // Accessed on both signaling and network thread. Const after Initialize().
   std::unique_ptr<RtpTransmissionManager> rtp_manager_;
 
+  std::unique_ptr<cricket::CodecLookupHelper> codec_lookup_helper_;
+
   // This variable needs to be the last one in the class.
   WeakPtrFactory<PeerConnection> weak_factory_;
 };
