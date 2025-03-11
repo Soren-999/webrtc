@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500cd69e_cf469f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-11T08:42:58Z",
+      "side": 1,
+      "message": "This looks like a workaround to a known bug rather than a fix, I would very much prefer that we fix the bug instead as that bug is exposed to the web platform as well",
+      "revId": "7d06a230b95937e76a08480ccbc866175e35a73a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
