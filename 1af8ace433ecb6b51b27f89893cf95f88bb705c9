@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98061a0e_91c90117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-12T11:50:08Z",
+      "side": 1,
+      "message": "I have manually verified this in Chrome as well",
+      "revId": "1af8ace433ecb6b51b27f89893cf95f88bb705c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
