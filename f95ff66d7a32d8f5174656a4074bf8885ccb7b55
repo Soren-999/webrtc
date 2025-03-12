@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09dd960_2c08ffb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-12T15:22:36Z",
+      "side": 1,
+      "message": "Can you also reference chromium:402520966 ?",
+      "revId": "f95ff66d7a32d8f5174656a4074bf8885ccb7b55",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
