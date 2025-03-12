@@ -392,6 +392,12 @@ Codec CreateAudioCodec(int id,
                        const std::string& name,
                        int clockrate,
                        size_t channels) {
+  if (clockrate == 0) {
+    // This happens in tests.
+    RTC_LOG(LS_WARNING) << "Trying to create codec " << name
+                        << " with clockrate 0. Patching to 8000.";
+    clockrate = 8000;
+  }
   return Codec(Codec::Type::kAudio, id, name, clockrate, channels);
 }
 
