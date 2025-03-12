@@ -126,7 +126,7 @@ static const rtc::RTCCertificatePEM kEcdsaPems[] = {
         "-----END CERTIFICATE-----\n")};
 
 class FakeRTCCertificateGenerator
-    : public rtc::RTCCertificateGeneratorInterface {
+    : public webrtc::RTCCertificateGeneratorInterface {
  public:
   FakeRTCCertificateGenerator() : should_fail_(false), should_wait_(false) {}
 

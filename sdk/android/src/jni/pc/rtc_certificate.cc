@@ -49,8 +49,8 @@ JNI_RtcCertificatePem_GenerateCertificate(
   rtc::KeyType key_type = JavaToNativeKeyType(jni, j_key_type);
   uint64_t expires = (uint64_t)j_expires;
   rtc::scoped_refptr<rtc::RTCCertificate> certificate =
-      rtc::RTCCertificateGenerator::GenerateCertificate(
-          rtc::KeyParams(key_type), expires);
+      RTCCertificateGenerator::GenerateCertificate(rtc::KeyParams(key_type),
+                                                   expires);
   rtc::RTCCertificatePEM pem = certificate->ToPEM();
   return Java_RtcCertificatePem_Constructor(
       jni, NativeToJavaString(jni, pem.private_key()),

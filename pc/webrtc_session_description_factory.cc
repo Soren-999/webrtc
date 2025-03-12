@@ -115,7 +115,7 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
     const SdpStateProvider* sdp_info,
     const std::string& session_id,
     bool dtls_enabled,
-    std::unique_ptr<rtc::RTCCertificateGeneratorInterface> cert_generator,
+    std::unique_ptr<RTCCertificateGeneratorInterface> cert_generator,
     rtc::scoped_refptr<rtc::RTCCertificate> certificate,
     std::function<void(const rtc::scoped_refptr<rtc::RTCCertificate>&)>
         on_certificate_ready,
