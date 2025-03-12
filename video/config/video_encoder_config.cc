@@ -82,8 +82,10 @@ std::string VideoEncoderConfig::ToString() const {
   ss << ", frame_drop_enabled: " << frame_drop_enabled;
   ss << ", encoder_specific_settings: ";
   ss << (encoder_specific_settings != nullptr ? "(ptr)" : "NULL");
-
   ss << ", min_transmit_bitrate_bps: " << min_transmit_bitrate_bps;
+  for (int n = 0; n < number_of_streams; ++n) {
+    ss << ", simulcast_layers[" << n << "]: " << simulcast_layers[n].ToString();
+  }
   ss << '}';
   return ss.str();
 }
