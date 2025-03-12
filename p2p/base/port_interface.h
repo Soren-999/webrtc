@@ -75,7 +75,8 @@ class PortInterface {
   virtual void PrepareAddress() = 0;
 
   // Returns the connection to the given address or NULL if none exists.
-  virtual Connection* GetConnection(const rtc::SocketAddress& remote_addr) = 0;
+  virtual Connection* GetConnection(
+      const webrtc::SocketAddress& remote_addr) = 0;
 
   // Creates a new connection to the given address.
   enum CandidateOrigin { ORIGIN_THIS_PORT, ORIGIN_OTHER_PORT, ORIGIN_MESSAGE };
@@ -95,7 +96,7 @@ class PortInterface {
   // that of a connection or an address that has sent to us already.
   virtual int SendTo(const void* data,
                      size_t size,
-                     const rtc::SocketAddress& addr,
+                     const webrtc::SocketAddress& addr,
                      const rtc::PacketOptions& options,
                      bool payload) = 0;
 
@@ -103,7 +104,7 @@ class PortInterface {
   // address that doesn't correspond to any current connection.  To turn this
   // into a real connection, call CreateConnection.
   sigslot::signal6<PortInterface*,
-                   const rtc::SocketAddress&,
+                   const webrtc::SocketAddress&,
                    ProtocolType,
                    IceMessage*,
                    const std::string&,
@@ -113,7 +114,7 @@ class PortInterface {
   // Sends a response message (normal or error) to the given request.  One of
   // these methods should be called as a response to SignalUnknownAddress.
   virtual void SendBindingErrorResponse(StunMessage* message,
-                                        const rtc::SocketAddress& addr,
+                                        const webrtc::SocketAddress& addr,
                                         int error_code,
                                         absl::string_view reason) = 0;
 
@@ -131,7 +132,7 @@ class PortInterface {
   // through this port.
   virtual void EnablePortPackets() = 0;
   sigslot::
-      signal4<PortInterface*, const char*, size_t, const rtc::SocketAddress&>
+      signal4<PortInterface*, const char*, size_t, const webrtc::SocketAddress&>
           SignalReadPacket;
 
   // Emitted each time a packet is sent on this port.
@@ -180,7 +181,7 @@ class PortInterface {
   // remote_username contains the remote fragment of the STUN username.
   virtual bool GetStunMessage(const char* data,
                               size_t size,
-                              const rtc::SocketAddress& addr,
+                              const webrtc::SocketAddress& addr,
                               std::unique_ptr<IceMessage>* out_msg,
                               std::string* out_username) = 0;
 
@@ -192,7 +193,7 @@ class PortInterface {
   virtual std::string CreateStunUsername(
       absl::string_view remote_username) const = 0;
 
-  virtual bool MaybeIceRoleConflict(const rtc::SocketAddress& addr,
+  virtual bool MaybeIceRoleConflict(const webrtc::SocketAddress& addr,
                                     IceMessage* stun_msg,
                                     absl::string_view remote_ufrag) = 0;
 
