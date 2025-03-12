@@ -63,6 +63,17 @@ rtc_library("media_quality_test_params") {
   ]
 }
 
+rtc_source_set("peer_network_dependencies") {
+  visibility = [ "*" ]
+  sources = [ "peer_network_dependencies.h" ]
+  deps = [
+    "../../../rtc_base:network",
+    "../../../rtc_base:socket_factory",
+    "../../../rtc_base:threading",
+    "//third_party/abseil-cpp/absl/base:nullability",
+  ]
+}
+
 rtc_library("peer_configurer") {
   visibility = [ "*" ]
   testonly = true
@@ -73,6 +84,7 @@ rtc_library("peer_configurer") {
   deps = [
     ":media_configuration",
     ":media_quality_test_params",
+    ":peer_network_dependencies",
     "../..:async_dns_resolver",
     "../..:create_peer_connection_quality_test_frame_generator",
     "../..:fec_controller_api",
