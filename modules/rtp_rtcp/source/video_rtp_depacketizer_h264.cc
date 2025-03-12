@@ -254,6 +254,9 @@ std::optional<VideoRtpDepacketizer::ParsedRtpPayload> ParseFuaNalu(
                "unit with original type: "
             << static_cast<int>(nalu.type);
       }
+    } else if (original_nal_type == H264::NaluType::kSei ||
+               original_nal_type == H264::NaluType::kAud) {
+      is_first_packet_in_frame = true;
     }
     uint8_t original_nal_header = fnri | original_nal_type;
     rtp_payload =

@@ -218,6 +218,10 @@ std::optional<VideoRtpDepacketizer::ParsedRtpPayload> ParseFuNalu(
       if (first_slice_segment_in_pic_flag.value_or(false)) {
         is_first_packet_in_frame = true;
       }
+    } else if ((original_nal_type >= H265::NaluType::kVps &&
+                original_nal_type <= H265::NaluType::kAud) ||
+               original_nal_type == H265::NaluType::kPrefixSei) {
+      is_first_packet_in_frame = true;
     }
     rtp_payload = rtp_payload.Slice(
         kH265FuHeaderSizeBytes, rtp_payload.size() - kH265FuHeaderSizeBytes);
