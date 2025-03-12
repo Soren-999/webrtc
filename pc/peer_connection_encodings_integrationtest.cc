@@ -359,8 +359,7 @@ class PeerConnectionEncodingsIntegrationTest : public ::testing::Test {
       rtc::scoped_refptr<PeerConnectionTestWrapper> pc_wrapper) {
     auto callback = rtc::make_ref_counted<MockRTCStatsCollectorCallback>();
     pc_wrapper->pc()->GetStats(callback.get());
-    RTC_CHECK(WaitUntil([&]() { return callback->called(); }, testing::IsTrue())
-                  .ok());
+    RTC_CHECK(WaitUntil([&]() { return callback->called(); }, IsTrue()).ok());
     return callback->report();
   }
 
