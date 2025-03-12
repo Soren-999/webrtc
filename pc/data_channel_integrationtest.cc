@@ -1506,7 +1506,7 @@ class DataChannelIntegrationTestUnifiedPlanFieldTrials
   }
 
   std::unique_ptr<PeerConnectionIntegrationWrapper> SetupCallee2AndDc(
-      bool addTurn) {
+      bool addTurn = false) {
     RTCConfiguration config;
     if (addTurn) {
       static const rtc::SocketAddress turn_server_1_internal_address{
@@ -1621,11 +1621,11 @@ class DataChannelIntegrationTestUnifiedPlanFieldTrials
   }
 };
 
-// TODO(webrtc:367395350/jonaso): Add "WebRTC-IceHandshakeDtls/Enabled/"...
-// when it works for this testcase...
 static const char* kTrialsVariants[] = {
     "",
     "WebRTC-ForceDtls13/Enabled/",
+    "WebRTC-IceHandshakeDtls/Enabled/",
+    "WebRTC-ForceDtls13/Enabled/WebRTC-IceHandshakeDtls/Enabled/",
 };
 
 INSTANTIATE_TEST_SUITE_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
@@ -1637,9 +1637,19 @@ INSTANTIATE_TEST_SUITE_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
 
 TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
        DtlsRestartOneCalleAtATime) {
-  auto callee2 = SetupCallee2AndDc(/* addTurn= */ false);
-
   const bool callee_active = std::get<0>(GetParam());
+  if (callee_active &&
+      (absl::StrContains(std::get<1>(GetParam()),
+                         "WebRTC-IceHandshakeDtls/Enabled/") ||
+       absl::StrContains(std::get<2>(GetParam()),
+                         "WebRTC-IceHandshakeDtls/Enabled/") ||
+       absl::StrContains(std::get<3>(GetParam()),
+                         "WebRTC-IceHandshakeDtls/Enabled/"))) {
+    GTEST_SKIP() << "DtlsInStun not supported for this scenario when callee(s) "
+                    "are active";
+  }
+  auto callee2 = SetupCallee2AndDc();
+
   std::unique_ptr<SessionDescriptionInterface> offer;
   callee()->SetReceivedSdpMunger(
       [&](std::unique_ptr<SessionDescriptionInterface>& sdp) {
@@ -1698,9 +1708,19 @@ TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
 
 TEST_P(DataChannelIntegrationTestUnifiedPlanFieldTrials,
        DtlsRestartTwoActiveCallees) {
+  const bool callee_active = std::get<0>(GetParam());
+  if (callee_active &&
+      (absl::StrContains(std::get<1>(GetParam()),
+                         "WebRTC-IceHandshakeDtls/Enabled/") ||
+       absl::StrContains(std::get<2>(GetParam()),
+                         "WebRTC-IceHandshakeDtls/Enabled/") ||
+       absl::StrContains(std::get<3>(GetParam()),
+                         "WebRTC-IceHandshakeDtls/Enabled/"))) {
+    GTEST_SKIP() << "DtlsInStun not supported for this scenario when callee(s) "
+                    "are active";
+  }
   auto callee2 = SetupCallee2AndDc(/* addTurn= */ true);
 
-  const bool callee_active = std::get<0>(GetParam());
   std::unique_ptr<SessionDescriptionInterface> offer;
   callee()->SetReceivedSdpMunger(
       [&](std::unique_ptr<SessionDescriptionInterface>& sdp) {
