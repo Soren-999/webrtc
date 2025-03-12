@@ -76,6 +76,16 @@ using ::testing::HasSubstr;
 using ::testing::NotNull;
 using ::testing::Values;
 
+RtpTransceiver* RtpTransceiverInternal(
+    rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
+  auto transceiver_with_internal = static_cast<
+      RefCountedObject<RtpTransceiverProxyWithInternal<RtpTransceiver>>*>(
+      transceiver.get());
+  auto transceiver_internal =
+      static_cast<RtpTransceiver*>(transceiver_with_internal->internal());
+  return transceiver_internal;
+}
+
 cricket::MediaSendChannelInterface* SendChannelInternal(
     rtc::scoped_refptr<RtpTransceiverInterface> transceiver) {
   auto transceiver_with_internal = static_cast<
@@ -1546,15 +1556,24 @@ TEST_F(PeerConnectionMediaTestUnifiedPlan,
       audio_codecs.back().id + 1, cricket::kRedCodecName, 0, 1));
   audio_codecs.push_back(cricket::CreateAudioCodec(
       audio_codecs.back().id + 1, cricket::kUlpfecCodecName, 0, 1));
-  fake_engine->SetAudioCodecs(audio_codecs);
+  RTC_LOG(LS_ERROR) << "DEBUG: Setting codecs ";
+  for (auto& codec : audio_codecs) {
+    RTC_LOG(LS_ERROR) << "DEBUG: " << codec;
+  }
 
   auto caller = CreatePeerConnectionWithAudio(std::move(fake_engine));
 
-  auto transceiver = caller->pc()->GetTransceivers().front();
+  auto transceiver =
+      RtpTransceiverInternal(caller->pc()->GetTransceivers().front());
+  transceiver->codec_vendor()->set_audio_codecs(audio_codecs, audio_codecs);
   auto codecs =
       caller->pc_factory()
           ->GetRtpSenderCapabilities(cricket::MediaType::MEDIA_TYPE_AUDIO)
           .codecs;
+  RTC_LOG(LS_ERROR) << "DEBUG: Getting codecs ";
+  for (auto& codec : codecs) {
+    RTC_LOG(LS_ERROR) << "DEBUG: " << codec;
+  }
   auto codecs_only_rtx_red_fec = codecs;
   auto it = std::remove_if(codecs_only_rtx_red_fec.begin(),
                            codecs_only_rtx_red_fec.end(),
@@ -1564,6 +1583,9 @@ TEST_F(PeerConnectionMediaTestUnifiedPlan,
                                       codec.name == cricket::kUlpfecCodecName);
                            });
   codecs_only_rtx_red_fec.erase(it, codecs_only_rtx_red_fec.end());
+  for (auto& codec : codecs_only_rtx_red_fec) {
+    RTC_LOG(LS_ERROR) << "DEBUG: rtx codec " << codec;
+  }
 
   auto result = transceiver->SetCodecPreferences(codecs_only_rtx_red_fec);
   EXPECT_EQ(RTCErrorType::INVALID_MODIFICATION, result.type());

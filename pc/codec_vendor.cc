@@ -803,6 +803,7 @@ const CodecList& CodecVendor::audio_recv_codecs() const {
 
 void CodecVendor::set_audio_codecs(const CodecList& send_codecs,
                                    const CodecList& recv_codecs) {
+  RTC_LOG(LS_ERROR) << "DEBUG: Set codecs";
   audio_send_codecs_.set_codecs(send_codecs);
   audio_recv_codecs_.set_codecs(recv_codecs);
 }
@@ -830,6 +831,7 @@ RTCError CodecVendor::GetCodecsForOffer(
     const std::vector<const ContentInfo*>& current_active_contents,
     CodecList& audio_codecs,
     CodecList& video_codecs) const {
+  RTC_LOG(LS_ERROR) << "DEBUG: GetCodecsForOffer";
   // First - get all codecs from the current description if the media type
   // is used. Add them to `used_pltypes` so the payload type is not reused if a
   // new media type is added.
@@ -1002,6 +1004,7 @@ CodecList CodecVendor::all_audio_codecs() const {
   // Compute the audio codecs union.
   CodecList codecs;
   for (const Codec& send : audio_send_codecs_.codecs()) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Adding send codec" << send;
     codecs.push_back(send);
     if (!FindMatchingCodec(audio_send_codecs_.codecs(),
                            audio_recv_codecs_.codecs(), send)) {
@@ -1013,6 +1016,7 @@ CodecList CodecVendor::all_audio_codecs() const {
   for (const Codec& recv : audio_recv_codecs_.codecs()) {
     if (!FindMatchingCodec(audio_recv_codecs_.codecs(),
                            audio_send_codecs_.codecs(), recv)) {
+      RTC_LOG(LS_ERROR) << "DEBUG: Adding recv codec" << recv;
       codecs.push_back(recv);
     }
   }
