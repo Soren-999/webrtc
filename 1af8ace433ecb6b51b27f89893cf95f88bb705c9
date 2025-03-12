@@ -18,6 +18,46 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4997aff9_944a4ed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-03-12T12:48:57Z",
+      "side": 1,
+      "message": "LGTM, PTAL at the nit.",
+      "revId": "1af8ace433ecb6b51b27f89893cf95f88bb705c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d213c0_0825cb76",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-03-12T12:48:57Z",
+      "side": 1,
+      "message": "style nit:\n\n    bool RtpVideoStreamReceiver2::UseH26xPacketBuffer(\n        std::optional\u003cVideoCodecType\u003e codec) const {\n      RTC_DCHECK_RUN_ON(\u0026packet_sequence_checker_);\n      if (codec \u003d\u003d kVideoCodecH265) {\n        return true;\n      }\n\n      if (codec \u003d\u003d kVideoCodecH264) {\n        return env_.field_trials().IsEnabled(\"WebRTC-Video-H26xPacketBuffer\");\n      }\n\n      return false;\n    }",
+      "range": {
+        "startLine": 1182,
+        "startChar": 0,
+        "endLine": 1194,
+        "endChar": 1
+      },
+      "revId": "1af8ace433ecb6b51b27f89893cf95f88bb705c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca35e5a_a6106b06",
