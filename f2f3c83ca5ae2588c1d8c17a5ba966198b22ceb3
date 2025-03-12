@@ -105,6 +105,24 @@
       "parentUuid": "e84ffb9c_b21a9974",
       "revId": "f2f3c83ca5ae2588c1d8c17a5ba966198b22ceb3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794d2465_86d09226",
+        "filename": "test/pc/e2e/analyzer/video/video_quality_metrics_reporter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-12T09:34:34Z",
+      "side": 1,
+      "message": "yes, proper fix does look complicated and impacts quite a bit of layers",
+      "parentUuid": "23bb9fdb_3860a194",
+      "revId": "f2f3c83ca5ae2588c1d8c17a5ba966198b22ceb3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

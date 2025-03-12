@@ -34,6 +34,24 @@
       "parentUuid": "500cd69e_cf469f24",
       "revId": "7d06a230b95937e76a08480ccbc866175e35a73a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c84b6a_1e160ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-12T09:34:34Z",
+      "side": 1,
+      "message": "So the ssrcs are not changing. We use a \"pc_label\" to make sure the prev object and the curr object are referring to the same outbound-rtp stats object which seems to work alright.\n\nThis is definitely a work around, I added a TODO to remove the code once a proper fix is done.",
+      "parentUuid": "68aae929_588d102e",
+      "revId": "7d06a230b95937e76a08480ccbc866175e35a73a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
