@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf9b13d_70cc902d",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-12T12:02:27Z",
+      "side": 1,
+      "message": "I think it should be nested. If it\u0027s \"end\", it\u0027s a surprise if the ID is not \"id not set\", but if it\u0027s end and not a surprise, it should not be checked further.\nRewritten.",
+      "parentUuid": "601b8a52_e5b39a29",
+      "revId": "2d03c8c6321d9aebbfc9209ec65c2f3441f0951e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a24679_35824848",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-12T11:38:26Z",
       "side": 1,
       "message": "(possible -\u003e on an end() value)",
+      "revId": "2d03c8c6321d9aebbfc9209ec65c2f3441f0951e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3915864f_dbc40b35",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-12T12:02:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41a24679_35824848",
       "revId": "2d03c8c6321d9aebbfc9209ec65c2f3441f0951e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
