@@ -1,0 +1,223 @@
+/*
+ *  Copyright 2025 The WebRTC project authors. All Rights Reserved.
+ *
+ *  Use of this source code is governed by a BSD-style license
+ *  that can be found in the LICENSE file in the root of the source
+ *  tree. An additional intellectual property rights grant can be found
+ *  in the file PATENTS.  All contributing project authors may
+ *  be found in the AUTHORS file in the root of the source tree.
+ */
+
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <memory>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
+
+#include "api/audio_codecs/builtin_audio_decoder_factory.h"
+#include "api/audio_codecs/builtin_audio_encoder_factory.h"
+#include "api/data_channel_interface.h"
+#include "api/field_trials.h"
+#include "api/field_trials_view.h"
+#include "api/jsep.h"
+#include "api/make_ref_counted.h"
+#include "api/rtc_error.h"
+#include "api/scoped_refptr.h"
+#include "api/test/rtc_error_matchers.h"
+#include "api/units/time_delta.h"
+#include "p2p/base/transport_description.h"
+#include "pc/sdp_utils.h"
+#include "pc/test/mock_peer_connection_observers.h"
+#include "pc/test/peer_connection_test_wrapper.h"
+#include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
+#include "rtc_base/physical_socket_server.h"
+#include "rtc_base/thread.h"
+#include "rtc_base/time_utils.h"
+#include "test/gmock.h"
+#include "test/gtest.h"
+#include "test/wait_until.h"
+
+// Like peerconnection_encodings_integrationtest but WARP.
+
+using ::testing::IsTrue;
+using ::testing::Values;
+
+namespace webrtc {
+
+class PeerConnectionWarpTest
+    : public ::testing::TestWithParam<
+          std::tuple</*field_trials=*/std::string,
+                     /*signal_candidates_from_client=*/bool,
+                     /*dtls_role=*/cricket::ConnectionRole>> {
+ public:
+  PeerConnectionWarpTest()
+      : background_thread_(std::make_unique<rtc::Thread>(&pss_)) {
+    RTC_CHECK(background_thread_->Start());
+  }
+
+  scoped_refptr<PeerConnectionTestWrapper> CreatePc(
+      std::unique_ptr<FieldTrialsView> field_trials = nullptr) {
+    auto pc_wrapper = make_ref_counted<PeerConnectionTestWrapper>(
+        "pc", &pss_, background_thread_.get(), background_thread_.get());
+    pc_wrapper->CreatePc({}, CreateBuiltinAudioEncoderFactory(),
+                         CreateBuiltinAudioDecoderFactory(),
+                         std::move(field_trials));
+    return pc_wrapper;
+  }
+
+  void SignalIceCandidates(
+      rtc::scoped_refptr<PeerConnectionTestWrapper> from_pc_wrapper,
+      rtc::scoped_refptr<PeerConnectionTestWrapper> to_pc_wrapper) {
+    from_pc_wrapper->SignalOnIceCandidateReady.connect(
+        to_pc_wrapper.get(), &PeerConnectionTestWrapper::AddIceCandidate);
+  }
+
+  void Negotiate(
+      rtc::scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper,
+      rtc::scoped_refptr<PeerConnectionTestWrapper> remote_pc_wrapper,
+      cricket::ConnectionRole remote_role) {
+    std::unique_ptr<SessionDescriptionInterface> offer =
+        CreateOffer(local_pc_wrapper);
+    rtc::scoped_refptr<MockSetSessionDescriptionObserver> p1 =
+        SetLocalDescription(local_pc_wrapper, offer.get());
+    std::unique_ptr<SessionDescriptionInterface> modified_offer =
+        offer->Clone();
+    // Modify offer role to get desired remote role.
+    if (remote_role == cricket::CONNECTIONROLE_PASSIVE) {
+      auto& transport_infos = offer->description()->transport_infos();
+      ASSERT_TRUE(!transport_infos.empty());
+      transport_infos[0].description.connection_role =
+          cricket::CONNECTIONROLE_ACTIVE;
+    }
+    rtc::scoped_refptr<MockSetSessionDescriptionObserver> p2 =
+        SetRemoteDescription(remote_pc_wrapper, modified_offer.get());
+    EXPECT_TRUE(Await({p1, p2}));
+    std::unique_ptr<SessionDescriptionInterface> answer =
+        CreateAnswer(remote_pc_wrapper);
+    p1 = SetLocalDescription(remote_pc_wrapper, answer.get());
+    p2 = SetRemoteDescription(local_pc_wrapper, answer.get());
+    EXPECT_TRUE(Await({p1, p2}));
+  }
+
+  bool WaitForDataChannelOpen(
+      rtc::scoped_refptr<webrtc::DataChannelInterface> dc) {
+    return WaitUntil(
+               [&] {
+                 return dc->state() == DataChannelInterface::DataState::kOpen;
+               },
+               IsTrue(), {.timeout = webrtc::TimeDelta::Millis(5000)})
+        .ok();
+  }
+
+ protected:
+  std::unique_ptr<SessionDescriptionInterface> CreateOffer(
+      rtc::scoped_refptr<PeerConnectionTestWrapper> pc_wrapper) {
+    auto observer =
+        rtc::make_ref_counted<MockCreateSessionDescriptionObserver>();
+    pc_wrapper->pc()->CreateOffer(observer.get(), {});
+    EXPECT_THAT(WaitUntil([&] { return observer->called(); }, IsTrue()),
+                IsRtcOk());
+    return observer->MoveDescription();
+  }
+
+  std::unique_ptr<SessionDescriptionInterface> CreateAnswer(
+      rtc::scoped_refptr<PeerConnectionTestWrapper> pc_wrapper) {
+    auto observer =
+        rtc::make_ref_counted<MockCreateSessionDescriptionObserver>();
+    pc_wrapper->pc()->CreateAnswer(observer.get(), {});
+    EXPECT_THAT(WaitUntil([&] { return observer->called(); }, IsTrue()),
+                IsRtcOk());
+    return observer->MoveDescription();
+  }
+
+  rtc::scoped_refptr<MockSetSessionDescriptionObserver> SetLocalDescription(
+      rtc::scoped_refptr<PeerConnectionTestWrapper> pc_wrapper,
+      SessionDescriptionInterface* sdp) {
+    auto observer = rtc::make_ref_counted<MockSetSessionDescriptionObserver>();
+    pc_wrapper->pc()->SetLocalDescription(
+        observer.get(), CloneSessionDescription(sdp).release());
+    return observer;
+  }
+
+  rtc::scoped_refptr<MockSetSessionDescriptionObserver> SetRemoteDescription(
+      rtc::scoped_refptr<PeerConnectionTestWrapper> pc_wrapper,
+      SessionDescriptionInterface* sdp) {
+    auto observer = rtc::make_ref_counted<MockSetSessionDescriptionObserver>();
+    pc_wrapper->pc()->SetRemoteDescription(
+        observer.get(), CloneSessionDescription(sdp).release());
+    return observer;
+  }
+
+  // To avoid ICE candidates arriving before the remote endpoint has received
+  // the offer it is important to SetLocalDescription() and
+  // SetRemoteDescription() are kicked off without awaiting in-between. This
+  // helper is used to await multiple observers.
+  bool Await(std::vector<rtc::scoped_refptr<MockSetSessionDescriptionObserver>>
+                 observers) {
+    for (auto& observer : observers) {
+      auto result = WaitUntil([&] { return observer->called(); }, IsTrue());
+
+      if (!result.ok() || !observer->result()) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  rtc::PhysicalSocketServer pss_;
+  std::unique_ptr<rtc::Thread> background_thread_;
+};
+
+TEST_P(PeerConnectionWarpTest, BaselineDataChannel) {
+  std::string trials = std::get<0>(GetParam());
+  bool skip_candidates_from_caller = std::get<1>(GetParam());
+  cricket::ConnectionRole role = std::get<2>(GetParam());
+  std::string role_string;
+  ASSERT_TRUE(cricket::ConnectionRoleToString(role, &role_string));
+
+  rtc::scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper =
+      CreatePc(FieldTrials::CreateNoGlobal(trials));
+  rtc::scoped_refptr<PeerConnectionTestWrapper> remote_pc_wrapper =
+      CreatePc(FieldTrials::CreateNoGlobal(trials));
+
+  if (!skip_candidates_from_caller) {
+    SignalIceCandidates(local_pc_wrapper, remote_pc_wrapper);
+  }
+  SignalIceCandidates(remote_pc_wrapper, local_pc_wrapper);
+
+  auto dc = local_pc_wrapper->CreateDataChannel("test", {});
+  uint64_t start_time = rtc::TimeNanos();
+  Negotiate(local_pc_wrapper, remote_pc_wrapper, role);
+  EXPECT_TRUE(WaitForDataChannelOpen(dc));
+  uint64_t open_time = rtc::TimeNanos();
+  uint64_t setup_time = open_time - start_time;
+  RTC_LOG(LS_INFO) << "Datachannel open took "
+                   << (setup_time / rtc::kNumNanosecsPerMillisec) << "ms"
+                   << " emulate_server=" << skip_candidates_from_caller
+                   << " role=" << role_string << " trials=\"" << trials << "\"";
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    PeerConnectionWarpTest,
+    PeerConnectionWarpTest,
+    ::testing::Combine(
+        testing::Values(  // Field trials to use.
+            "",
+            "WebRTC-IceHandshakeDtls/Enabled/",
+            "WebRTC-ForceDtls13/Enabled/",
+            "WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/Enabled/"),
+        testing::Bool(),  // Whether to skip signaling candidates from first
+                          // connection.
+        testing::Values(
+            // Default, other side will send
+            // the DTLS handshake.
+            cricket::CONNECTIONROLE_ACTIVE,
+            // Local side will send the DTLS
+            // handshake.
+            cricket::CONNECTIONROLE_PASSIVE)));
+
+}  // namespace webrtc
