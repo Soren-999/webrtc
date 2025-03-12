@@ -210,6 +210,7 @@ TEST_P(PeerConnectionDataChannelTest, SctpContentAndTransportNameSetCorrectly) {
   caller->pc()->CreateDataChannelOrError("dc", nullptr);
 
   auto offer = caller->CreateOffer();
+  RTC_LOG(LS_ERROR) << "DEBUG: Offer " << *offer;
   const auto& offer_contents = offer->description()->contents();
   ASSERT_EQ(cricket::MEDIA_TYPE_AUDIO,
             offer_contents[0].media_description()->type());

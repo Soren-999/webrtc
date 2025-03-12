@@ -32,7 +32,10 @@ class TypedCodecVendor {
                    bool rtx_enabled,
                    const webrtc::FieldTrialsView& trials);
   const CodecList& codecs() const { return codecs_; }
-  void set_codecs(const CodecList& codecs) { codecs_ = codecs; }
+  void set_codecs(const CodecList& codecs) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Setting codecs to " << codecs;
+    codecs_ = codecs;
+  }
   // For easy initialization, copying is allowed.
   TypedCodecVendor(const TypedCodecVendor& from) = default;
   TypedCodecVendor& operator=(const TypedCodecVendor& from) = default;
