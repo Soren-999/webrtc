@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef94855_c4dcf155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-12T15:09:07Z",
+      "side": 1,
+      "message": "disconnecting (a bit) back PCLF and NetworkEmulation, as discussed offline a while ago.\n\nDo you find this change an improvment?",
+      "revId": "53f5fbacc60d2363b0b2b6674c67fee2d5f407fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
