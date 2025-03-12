@@ -16,6 +16,40 @@
       "message": "Couldn\u0027t catch them all, but this fixes most of the issues with tests when the field trial is enabled. Mostly it\u0027s about looking at how the tests inject codecs.",
       "revId": "2d03c8c6321d9aebbfc9209ec65c2f3441f0951e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601b8a52_e5b39a29",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-12T11:38:26Z",
+      "side": 1,
+      "message": "Should this be \"||\", not \"\u0026\u0026\"? Otherwise it\u0027s possible for apt_it to be end() but still get dereferenced below",
+      "revId": "2d03c8c6321d9aebbfc9209ec65c2f3441f0951e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a24679_35824848",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-12T11:38:26Z",
+      "side": 1,
+      "message": "(possible -\u003e on an end() value)",
+      "revId": "2d03c8c6321d9aebbfc9209ec65c2f3441f0951e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
