@@ -22,6 +22,30 @@
       },
       "revId": "3bc1bd33c6693bdf852c1fb020bc7ea9fff815ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de57b49_4fb0508f",
+        "filename": "video/config/video_encoder_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-13T11:21:35Z",
+      "side": 1,
+      "message": "I would like it be logged like \"simulcast_layers[n]: {...}\". I need `n` for that.",
+      "parentUuid": "c399d256_cbb241ae",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "3bc1bd33c6693bdf852c1fb020bc7ea9fff815ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
