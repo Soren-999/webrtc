@@ -90,6 +90,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ab569da6_40f4f0e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T20:47:42Z",
+      "side": 1,
+      "message": "Sorry to be such a slow learner!",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7a4cc46a_6231c0a0",
         "filename": "call/rtp_video_sender.cc",
         "patchSetId": 3
@@ -142,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1e3605a_a31e52a9",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T20:47:42Z",
+      "side": 1,
+      "message": "But then why do we need the counters separately, why don\u0027t we just use the Stats::substreams member?",
+      "parentUuid": "582dfcba_752dcab1",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5734083_2db31592",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 3
@@ -177,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3984661_0c118d6d",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T20:47:42Z",
+      "side": 1,
+      "message": "The one in SendStatisticsProxy.",
+      "parentUuid": "f18bd4c2_1b9b7a53",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b19992_cebfa7db",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 3
@@ -206,6 +259,24 @@
       "side": 1,
       "message": "You mean we could separate this into a SetStats and a SetCounters ?",
       "parentUuid": "a7b19992_cebfa7db",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47693376_43c73bbc",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T20:47:42Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we do SetStats at all if the counters that are reset when the VideoSendStream is recreated are all in the counters parameters. Either the stats are unchanged between the Get and the Set (in which case no update should be needed), or they are changed (in which case the argument for just having a stats structure is stronger).",
+      "parentUuid": "1fc90596_8b9900c2",
       "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
