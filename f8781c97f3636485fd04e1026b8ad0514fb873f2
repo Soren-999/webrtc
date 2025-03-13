@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c42735ce_3746a561",
+        "filename": "test/frame_generator_capturer_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-13T12:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c3084dc_24246dbd",
+      "range": {
+        "startLine": 103,
+        "startChar": 40,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "f8781c97f3636485fd04e1026b8ad0514fb873f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9f7a8034_117301f3",
         "filename": "test/frame_generator_capturer_unittest.cc",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-13T10:23:53Z",
       "side": 1,
       "message": "nit: Please add a comment which shows how 11 is calculated.",
+      "range": {
+        "startLine": 118,
+        "startChar": 40,
+        "endLine": 118,
+        "endChar": 42
+      },
+      "revId": "f8781c97f3636485fd04e1026b8ad0514fb873f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc47cc7d_aba97b7e",
+        "filename": "test/frame_generator_capturer_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-13T12:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f7a8034_117301f3",
       "range": {
         "startLine": 118,
         "startChar": 40,
