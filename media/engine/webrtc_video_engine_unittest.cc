@@ -429,6 +429,8 @@ class WebRtcVideoEngineTest : public ::testing::Test {
   void AddSupportedVideoCodecType(
       const std::string& name,
       const std::vector<webrtc::ScalabilityMode>& scalability_modes = {});
+  void AddSupportedVideoCodec(webrtc::SdpVideoFormat format);
+
   std::unique_ptr<VideoMediaSendChannelInterface>
   SetSendParamsWithAllSupportedCodecs();
 
@@ -496,6 +498,15 @@ TEST_F(WebRtcVideoEngineTest,
     ASSERT_TRUE(codec.GetParam(kCodecParamAssociatedPayloadType,
                                &associated_payload_type));
     EXPECT_EQ(codec.id, associated_payload_type + 1);
+  }
+}
+
+TEST_F(WebRtcVideoEngineTest, SupportingTwoKindsOfVp9IsOk) {
+  AddSupportedVideoCodec(webrtc::SdpVideoFormat("VP9", {{"profile-id", "0"}}));
+  AddSupportedVideoCodec(webrtc::SdpVideoFormat("VP9", {{"profile-id", "1"}}));
+  AddSupportedVideoCodecType("VP9");  // No parameters
+  for (const Codec& codec : engine_.LegacySendCodecs()) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Codec " << codec;
   }
 }
 
@@ -937,6 +948,12 @@ void WebRtcVideoEngineTest::AddSupportedVideoCodecType(
     const std::vector<webrtc::ScalabilityMode>& scalability_modes) {
   encoder_factory_->AddSupportedVideoCodecType(name, scalability_modes);
   decoder_factory_->AddSupportedVideoCodecType(name);
+}
+
+void WebRtcVideoEngineTest::AddSupportedVideoCodec(
+    webrtc::SdpVideoFormat format) {
+  encoder_factory_->AddSupportedVideoCodec(format);
+  decoder_factory_->AddSupportedVideoCodec(format);
 }
 
 std::unique_ptr<VideoMediaSendChannelInterface>

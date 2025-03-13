@@ -246,6 +246,7 @@ std::vector<Codec> GetPayloadTypesAndDefaultCodecs(
   webrtc::PayloadTypePicker pt_mapper;
   std::vector<Codec> output_codecs;
   for (const auto& supported_format : supported_formats) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Supported format " << supported_format;
     webrtc::RTCErrorOr<Codec> result =
         AssignPayloadType(supported_format, pt_mapper, trials);
     if (!result.ok()) {
