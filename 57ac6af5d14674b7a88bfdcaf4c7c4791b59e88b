@@ -34,6 +34,24 @@
       "parentUuid": "d076f15b_911e5264",
       "revId": "57ac6af5d14674b7a88bfdcaf4c7c4791b59e88b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fdf9e9_5b092175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-03-13T07:40:51Z",
+      "side": 1,
+      "message": "| I am afraid we cannot mandate H.264\u0027s sps-pps-idr-is-keyframe for all ISVs.\n\nYou are right, we can\u0027t. But we have exactly 0 interest in making things work for those who won\u0027t use it, because **it cannot be fixed**. The H264 RTP spec is fundamentally broken, and no heuristic on the receive side will ever do the right thing for all use cases.\n\nThe only thing we can do is to recommend:\n - using `sps-pps-idr-is-keyframe` to avoid incomplete keyframes (although SEI NALUs can still be lost).\n - using another codec (although AFAIK H265 have the same issue with SEI).\n - using the DependencyDescriptor. This is the only solution that would make H264 (and H265 IIUC) work reliably.",
+      "parentUuid": "1b4e59c5_6a8c5027",
+      "revId": "57ac6af5d14674b7a88bfdcaf4c7c4791b59e88b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
