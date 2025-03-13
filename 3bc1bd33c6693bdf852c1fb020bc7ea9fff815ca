@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c399d256_cbb241ae",
+        "filename": "video/config/video_encoder_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2025-03-13T11:04:02Z",
+      "side": 1,
+      "message": "maybe for (const webrtc::VideoStream\u0026 layer : simulcast_layers) { ...",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "3bc1bd33c6693bdf852c1fb020bc7ea9fff815ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
