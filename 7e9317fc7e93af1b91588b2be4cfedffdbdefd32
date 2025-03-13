@@ -72,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6541a123_4ab88caa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-13T19:50:22Z",
+      "side": 1,
+      "message": "I hope this is not an optimal solution.\nGood thing about this solution is that it is \"simple\" and it is a solution.\n\nAnother solution would be to implement a \u0027ResetVideoSendStream\u0027 instead of calling \u0027DestroyVideoSendStream\u0027 then \u0027CreateVideoSendStream\u0027. This sounds painful to implement and it\u0027s not clear to me that the code would look any better.",
+      "parentUuid": "83856983_58dcbff6",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7a4cc46a_6231c0a0",
         "filename": "call/rtp_video_sender.cc",
         "patchSetId": 3
@@ -106,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "582dfcba_752dcab1",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-13T19:50:22Z",
+      "side": 1,
+      "message": "Guess the map of counters_by_ssrc could be moved to the Stats structure above but it would be a bit redundant with Stats::substreams member (the counters are used to fill the substream StreamStats).\n\nShould I remove this struct and split \u0027GetStatsAndCounters\u0027in 2 methods ?",
+      "parentUuid": "57472f72_cf2af34e",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5734083_2db31592",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 3
@@ -123,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f18bd4c2_1b9b7a53",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-13T19:50:22Z",
+      "side": 1,
+      "message": "What mutex are you refering to ?",
+      "parentUuid": "f5734083_2db31592",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b19992_cebfa7db",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 3
@@ -134,6 +188,24 @@
       "writtenOn": "2025-03-13T17:51:49Z",
       "side": 1,
       "message": "Why does this interchange have to set the stats as well as the stream\u0027s counters?",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc90596_8b9900c2",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-13T19:50:22Z",
+      "side": 1,
+      "message": "You mean we could separate this into a SetStats and a SetCounters ?",
+      "parentUuid": "a7b19992_cebfa7db",
       "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
