@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61231e9e_6b8f081f",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 22311
+      },
+      "writtenOn": "2025-03-13T00:11:47Z",
+      "side": 1,
+      "message": "Should the DTLS transport be considered writable when its underlying ICE transport is not writable? TBH, the fact that the SCTP transport needs to know about the status of the ICE transport feels like a layer violation.",
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
