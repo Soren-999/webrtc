@@ -16,6 +16,24 @@
       "message": "I am afraid we cannot mandate H.264\u0027s sps-pps-idr-is-keyframe for all ISVs.\n\nUnder that precondition, reverting the CL means we need to immediately add same is_first_packet_in_frame parsing for H.264 in h26x_packet_buffer.\n\nThat needs to be done first before you land this revert CL.",
       "revId": "57ac6af5d14674b7a88bfdcaf4c7c4791b59e88b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4e59c5_6a8c5027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-03-13T03:08:56Z",
+      "side": 1,
+      "message": "I think about this again... Since this revert will fix the potential H.265 issue in the pattern of a frame with {Fu-Prefix-Sei, Fu-Prefix-Sei, Fu-Non-IDR, Fu-Non-IDR}, Let\u0027s land this first.",
+      "parentUuid": "d076f15b_911e5264",
+      "revId": "57ac6af5d14674b7a88bfdcaf4c7c4791b59e88b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
