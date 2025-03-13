@@ -162,6 +162,11 @@ class RtpVideoSender : public RtpVideoSenderInterface,
       std::vector<StreamPacketInfo> packet_feedback_vector)
       RTC_LOCKS_EXCLUDED(mutex_) override;
 
+  std::map<uint32_t, StreamDataCounters> GetSendStreamDataCounters() const
+      RTC_LOCKS_EXCLUDED(mutex_) override;
+  void SetSendStreamDataCounters(
+      std::map<uint32_t, StreamDataCounters> counters) override;
+
  private:
   bool IsActiveLocked() RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_);
   void SetActiveModulesLocked(bool sending)

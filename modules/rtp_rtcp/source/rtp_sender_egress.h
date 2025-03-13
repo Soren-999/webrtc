@@ -80,6 +80,10 @@ class RtpSenderEgress {
   RtpSendRates GetSendRates(Timestamp now) const;
   void GetDataCounters(StreamDataCounters* rtp_stats,
                        StreamDataCounters* rtx_stats) const;
+  void SetDataCounters(uint32_t ssrc,
+                       std::optional<uint32_t> rtx_ssrc,
+                       const StreamDataCounters& rtp_stats,
+                       const StreamDataCounters& rtx_stats);
 
   void ForceIncludeSendPacketsInAllocation(bool part_of_allocation);
 
