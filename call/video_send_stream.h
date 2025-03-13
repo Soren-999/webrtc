@@ -155,6 +155,11 @@ class VideoSendStream {
     std::optional<bool> power_efficient_encoder;
   };
 
+  struct StatsAndCounters {
+    Stats stats;
+    std::map<uint32_t, StreamDataCounters> counters;
+  };
+
   struct Config {
    public:
     Config() = delete;
@@ -255,6 +260,11 @@ class VideoSendStream {
                                        SetParametersCallback callback) = 0;
 
   virtual Stats GetStats() = 0;
+
+  // TODO: b/40644448 - Make these pure virtual.
+  virtual StatsAndCounters GetStatsAndCounters() { return StatsAndCounters(); }
+  virtual void SetStatsAndCounters(const StatsAndCounters& stats_and_counters) {
+  }
 
   virtual void GenerateKeyFrame(const std::vector<std::string>& rids) = 0;
 

@@ -403,6 +403,13 @@ class RtpRtcpInterface : public RtcpFeedbackSenderInterface {
       StreamDataCounters* rtp_counters,
       StreamDataCounters* rtx_counters) const = 0;
 
+  // TODO: b/40644448 - Make this pure virtual.
+  virtual void SetSendStreamDataCounters(
+      uint32_t ssrc,
+      std::optional<uint32_t> rtx_ssrc,
+      const StreamDataCounters& rtp_counters,
+      const StreamDataCounters& rtx_counters) {}
+
   // A snapshot of Report Blocks with additional data of interest to statistics.
   // Within this list, the sender-source SSRC pair is unique and per-pair the
   // ReportBlockData represents the latest Report Block that was received for

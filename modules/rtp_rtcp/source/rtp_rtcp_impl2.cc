@@ -526,6 +526,15 @@ void ModuleRtpRtcpImpl2::GetSendStreamDataCounters(
   rtp_sender_->packet_sender.GetDataCounters(rtp_counters, rtx_counters);
 }
 
+void ModuleRtpRtcpImpl2::SetSendStreamDataCounters(
+    uint32_t ssrc,
+    std::optional<uint32_t> rtx_ssrc,
+    const StreamDataCounters& rtp_counters,
+    const StreamDataCounters& rtx_counters) {
+  rtp_sender_->packet_sender.SetDataCounters(ssrc, rtx_ssrc, rtp_counters,
+                                             rtx_counters);
+}
+
 // Received RTCP report.
 std::vector<ReportBlockData> ModuleRtpRtcpImpl2::GetLatestReportBlockData()
     const {
