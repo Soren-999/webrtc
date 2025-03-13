@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08685850_3fc4d5f4",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-13T14:59:14Z",
+      "side": 1,
+      "message": "I went back and looked at the W3C definition of the DTLS transport state:\n  https://w3c.github.io/webrtc-pc/#rtcdtlstransportstate-enum\nThe DTLS state does not care about the ICE transport state. We are done with DTLS negotiation so ready to send on that one.\n\nThe SCTP transport has been listening to the wrong event. Didn\u0027t make a difference... until now.",
+      "parentUuid": "62e6f2d5_79cd3868",
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04d63830_aa451b5b",
         "filename": "pc/peer_connection_warp_integrationtest.cc",
         "patchSetId": 10
@@ -85,6 +103,24 @@
           ]
         }
       ],
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f09c611_119abcf5",
+        "filename": "pc/peer_connection_warp_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-13T14:59:14Z",
+      "side": 1,
+      "message": "it is a data_channel_integrationtest.cc but that file already exists and uses a different peerconnection wrapper (of which we have too many).\n\ndata_channel_dtls_integrationtest.cc?",
+      "parentUuid": "04d63830_aa451b5b",
       "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -206,6 +242,30 @@
           ]
         }
       ],
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c944e601_6eda0fc5",
+        "filename": "pc/peer_connection_warp_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-13T14:59:14Z",
+      "side": 1,
+      "message": "we run into https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/p2p/base/p2p_transport_channel.cc;l\u003d1584?q\u003dp2p_transport_channel\u0026ss\u003dchromium\nwhich subsequently gets ignored by\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/p2p/dtls/dtls_transport.cc;l\u003d122-123;drc\u003de08e8c85cbaa594c61e0235319dcc08b1ed3560e;bpv\u003d1;bpt\u003d1\nwhich (I think) means\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/media/sctp/dcsctp_transport.cc;l\u003d457-458;drc\u003de08e8c85cbaa594c61e0235319dcc08b1ed3560e;bpv\u003d1;bpt\u003d1\nhas no chance of seeing or reacting to the error (will validate, this sounds like we should fix it regardless)\n\nThe way to make it fail would be to introduce a setup time constraint - reverting the first PS causes one case to exceed a 100ms (3x \u0027normal\u0027) setup time. But any such magic number will lead to test flakyness.",
+      "parentUuid": "3c63e973_8bfb6d65",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 19
+      },
       "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
