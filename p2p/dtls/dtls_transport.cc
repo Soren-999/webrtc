@@ -115,8 +115,12 @@ rtc::StreamResult StreamInterfaceChannel::Write(
   // TODO(zhihuang): Should this block if ice_transport_'s temporarily
   // unwritable?
   rtc::PacketOptions packet_options;
-  ice_transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
-                             data.size(), packet_options);
+  int ret = ice_transport_->SendPacket(
+      reinterpret_cast<const char*>(data.data()), data.size(), packet_options);
+  if (ret < 0) {
+    errror = -ret;
+    return webrtc::SR_BLOCK;
+  }
   written = data.size();
   return webrtc::SR_SUCCESS;
 }
