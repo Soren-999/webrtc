@@ -16,6 +16,23 @@
       "message": "no particular reason...",
       "revId": "16356a5bc813843799089ddd2e4ca2f3b56e9de1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3be80cd_6f88e4c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-03-13T07:58:55Z",
+      "side": 1,
+      "message": "Wow, that\u0027s quite a lot of changes. Good cleanup!",
+      "revId": "16356a5bc813843799089ddd2e4ca2f3b56e9de1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
