@@ -575,6 +575,17 @@ VideoSendStream::Stats VideoSendStreamImpl::GetStats() {
   return stats_proxy_.GetStats();
 }
 
+VideoSendStream::StatsAndCounters VideoSendStreamImpl::GetStatsAndCounters() {
+  return {.stats = stats_proxy_.GetStats(),
+          .counters = rtp_video_sender_->GetSendStreamDataCounters()};
+}
+
+void VideoSendStreamImpl::SetStatsAndCounters(
+    const StatsAndCounters& stats_and_counters) {
+  stats_proxy_.SetStats(stats_and_counters.stats);
+  rtp_video_sender_->SetSendStreamDataCounters(stats_and_counters.counters);
+}
+
 std::optional<float> VideoSendStreamImpl::GetPacingFactorOverride() const {
   return configured_pacing_factor_;
 }

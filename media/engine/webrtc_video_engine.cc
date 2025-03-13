@@ -2654,7 +2654,9 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::
 
 void WebRtcVideoSendChannel::WebRtcVideoSendStream::RecreateWebRtcStream() {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  webrtc::VideoSendStream::StatsAndCounters stats_and_counters;
   if (stream_ != NULL) {
+    stats_and_counters = stream_->GetStatsAndCounters();
     call_->DestroyVideoSendStream(stream_);
   }
 
@@ -2690,7 +2692,7 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::RecreateWebRtcStream() {
 
   stream_ = call_->CreateVideoSendStream(std::move(config),
                                          parameters_.encoder_config.Copy());
-
+  stream_->SetStatsAndCounters(std::move(stats_and_counters));
   parameters_.encoder_config.encoder_specific_settings = NULL;
 
   // Calls stream_->StartPerRtpStream() to start the VideoSendStream

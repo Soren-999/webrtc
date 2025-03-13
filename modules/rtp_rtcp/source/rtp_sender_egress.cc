@@ -350,6 +350,23 @@ void RtpSenderEgress::GetDataCounters(StreamDataCounters* rtp_stats,
   *rtx_stats = rtx_rtp_stats_;
 }
 
+void RtpSenderEgress::SetDataCounters(uint32_t ssrc,
+                                      std::optional<uint32_t> rtx_ssrc,
+                                      const StreamDataCounters& rtp_stats,
+                                      const StreamDataCounters& rtx_stats) {
+  RTC_DCHECK_RUN_ON(worker_queue_);
+  rtp_stats_ = rtp_stats;
+  if (rtp_stats_callback_) {
+    rtp_stats_callback_->DataCountersUpdated(rtp_stats, ssrc);
+  }
+  if (rtx_ssrc.has_value()) {
+    rtx_rtp_stats_ = rtx_stats;
+    if (rtp_stats_callback_) {
+      rtp_stats_callback_->DataCountersUpdated(rtx_stats, *rtx_ssrc);
+    }
+  }
+}
+
 void RtpSenderEgress::ForceIncludeSendPacketsInAllocation(
     bool part_of_allocation) {
   RTC_DCHECK_RUN_ON(worker_queue_);
