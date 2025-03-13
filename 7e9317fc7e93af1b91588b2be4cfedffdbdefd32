@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e563d2f_20f93816",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T17:51:49Z",
+      "side": 1,
+      "message": "Since the bug is public:\n\n```suggestion\nBug: webrtc:40644448\n```",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e8a264f3_1f8e82e6",
@@ -20,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "83856983_58dcbff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T17:51:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this is an optimal solution ... please explain.",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7a4cc46a_6231c0a0",
         "filename": "call/rtp_video_sender.cc",
         "patchSetId": 3
@@ -31,6 +65,57 @@
       "writtenOn": "2025-03-13T16:25:20Z",
       "side": 1,
       "message": "made me wonder why we don\u0027t have send counters for FEC but existing problem, flexfec is still behind trial and I *think* ulpfec will show up on the primary ssrc.",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57472f72_cf2af34e",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T17:51:49Z",
+      "side": 1,
+      "message": "Why isn\u0027t this struct just part of the Stats structure above?\nAlso, explain what the map is mapping (I think it\u0027s ssrcs, but be explicit!)",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5734083_2db31592",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T17:51:49Z",
+      "side": 1,
+      "message": "This access is guarded by a mutex. Does there need to be a guard against concurrent access to the stats structure between the Get and the Set?",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b19992_cebfa7db",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-13T17:51:49Z",
+      "side": 1,
+      "message": "Why does this interchange have to set the stats as well as the stream\u0027s counters?",
       "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
