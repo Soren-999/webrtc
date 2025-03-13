@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f76c8e_021bf4a3",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-03-13T08:26:13Z",
+      "side": 0,
+      "message": "not part of change, please revert and submit cleanup cl instead.",
+      "range": {
+        "startLine": 362,
+        "startChar": 62,
+        "endLine": 362,
+        "endChar": 69
+      },
+      "revId": "01f2ec6508c80b0924048e85dd9b4057ecdd8806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

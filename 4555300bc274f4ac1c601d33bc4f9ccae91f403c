@@ -34,6 +34,180 @@
       "parentUuid": "61231e9e_6b8f081f",
       "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e6f2d5_79cd3868",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-03-13T08:26:13Z",
+      "side": 1,
+      "message": "I agree...i.e. we should fix dtls_transport not to emit writable until\nboth ice has been writable (once?) and dtls is ready...this is same I said verbally ?",
+      "parentUuid": "e5282195_795c5fe8",
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d63830_aa451b5b",
+        "filename": "pc/peer_connection_warp_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-03-13T08:26:13Z",
+      "side": 1,
+      "message": "i\u0027m not happy about adding \"warp\" into the file name.\nlet\u0027s have a name that describes what it does instead.\n\nmaybe datachannel_setup ?",
+      "fixSuggestions": [
+        {
+          "fixId": "e80268fa_252d9188",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "// Like peerconnection_encodings_integrationtest but WARP. This test is designed\n// to test the setup of a data channel, including the negotiation of the\n// data channel and the establishment of the data channel.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c63e973_8bfb6d65",
+        "filename": "pc/peer_connection_warp_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-03-13T08:26:13Z",
+      "side": 1,
+      "message": "the test should PASS/FAIL or else it is useless,\n\nwhat is happening when we signal too early ?\ndoes that lead to sctp sending packets into /dev/null ?\nif that is the case, the test should be able to check that there were\nno retransmits ? (or something similar)\n\nthe test should FAIL before fix and PASS with fix applied.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c7666703_a5e35cf4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/media_types.h\"\n"
+            },
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "#include \"pc/test/test_peer.h\"\n"
+            },
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::Eq;\n"
+            },
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  rtc::scoped_refptr\u003cPeerConnectionTestWrapper\u003e CreatePc(\n"
+            },
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "  bool skip_candidates_from_caller \u003d std::get\u003c1\u003e(GetParam());  // Unused.\n  cricket::ConnectionRole role \u003d std::get\u003c2\u003e(GetParam());      // Unused.\n"
+            },
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "  TestPeer local_peer(local_pc_wrapper);\n  TestPeer remote_peer(remote_pc_wrapper);\n"
+            },
+            {
+              "path": "pc/peer_connection_warp_integrationtest.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "  local_peer.AddDataChannel(\"test\",cricket::MEDIA_TYPE_DATA);\n  local_peer.Negotiate();\n  remote_peer.Negotiate();\n\n  EXPECT_THAT(local_peer.data_channel()-\u003estate(),\n              Eq(DataChannelInterface::DataState::kOpen));\n  EXPECT_THAT(remote_peer.data_channel()-\u003estate(),\n              Eq(DataChannelInterface::DataState::kOpen));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
