@@ -16,6 +16,24 @@
       "message": "Should the DTLS transport be considered writable when its underlying ICE transport is not writable? TBH, the fact that the SCTP transport needs to know about the status of the ICE transport feels like a layer violation.",
       "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5282195_795c5fe8",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-13T00:33:16Z",
+      "side": 1,
+      "message": "I might be working around emitting the DTLS connected too early but that is the current definition. And the web-ish DTLSTransport won\u0027t change state when the underlying ice transport disconnects.\n\nUsing peerconnection_state() is not the right thing either, why would we wait for unbundled audio/video to start sending datachannel.",
+      "parentUuid": "61231e9e_6b8f081f",
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
