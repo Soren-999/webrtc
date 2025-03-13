@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ad359d_829d7525",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-13T09:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68eb851e_3da0d6c7",
+      "revId": "1fe72a45cd7bca245a5a93e36c4bbdf3340806c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c930b79_5df00ef7",
@@ -69,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e9a935_c31ef620",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-13T09:54:52Z",
+      "side": 1,
+      "message": "I think so yes...",
+      "parentUuid": "5c930b79_5df00ef7",
+      "revId": "1fe72a45cd7bca245a5a93e36c4bbdf3340806c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0768421c_1615fdb7",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-03-13T09:38:43Z",
       "side": 1,
       "message": "why isn\u0027t this case supported?\n(callee active is the normal way to initiate DTLS without dtls-in-stun)",
+      "revId": "1fe72a45cd7bca245a5a93e36c4bbdf3340806c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adff9387_3431e729",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-13T09:54:52Z",
+      "side": 1,
+      "message": "Long-ish story...\nI this scenario...the 2 clients with *the same offer* are simulataniously dtls connecting to the same dtls server. W/o dtls-in-stun, they doing it one-at-a-time (with a dtls-restart inbetween). It obiously possible to support this case...but I don\u0027t think it\u0027s worth the effort...the app from the friend of mine is already aware of this and handles is...",
+      "parentUuid": "0768421c_1615fdb7",
       "revId": "1fe72a45cd7bca245a5a93e36c4bbdf3340806c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
