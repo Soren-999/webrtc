@@ -76,7 +76,7 @@ class EncodedFrame : public EncodedImage {
   }
   void SetFrameInstrumentationData(
       const std::optional<
-          absl::variant<FrameInstrumentationSyncData, FrameInstrumentationData>>
+          std::variant<FrameInstrumentationSyncData, FrameInstrumentationData>>
           frame_instrumentation) {
     _codecSpecificInfo.frame_instrumentation_data = frame_instrumentation;
   }

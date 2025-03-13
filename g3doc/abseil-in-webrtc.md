@@ -38,7 +38,6 @@ on a monolithic Abseil build target that will generate a shared library.
 * `absl::is_trivially_copy_constructible`,
   `absl::is_trivially_copy_assignable`, and
   `absl::is_trivially_destructible` from `absl/meta/type_traits.h`.
-* `absl::variant` and related stuff from `absl/types/variant.h`.
 * The functions in `absl/algorithm/algorithm.h` and
   `absl/algorithm/container.h`.
 * `absl/base/const_init.h` for mutex initialization.
@@ -61,9 +60,9 @@ on a monolithic Abseil build target that will generate a shared library.
 
 *Use `webrtc::Mutex` instead.*
 
-### `absl::optional`
+### `absl::optional` and `absl::variant`
 
-*Use `std::optional` instead.*
+*Use `std::optional` and `std::variant` directly.*
 
 ### `absl::Span`
 
