@@ -134,9 +134,11 @@ TypedCodecVendor::TypedCodecVendor(MediaEngineInterface* media_engine,
       }
     } else {
       if (is_sender) {
+        RTC_LOG(LS_ERROR) << "DEBUG: Sender codecs set";
         codecs_ = CodecList::CreateFromTrustedData(
             media_engine->video().LegacySendCodecs(rtx_enabled));
       } else {
+        RTC_LOG(LS_ERROR) << "DEBUG: Receiver codecs set";
         codecs_ = CodecList::CreateFromTrustedData(
             media_engine->video().LegacyRecvCodecs(rtx_enabled));
       }
