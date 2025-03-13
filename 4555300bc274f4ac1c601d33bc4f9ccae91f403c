@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8edac771_bd7f3a21",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-13T15:49:11Z",
+      "side": 1,
+      "message": "Argh, we are *not* \"ready to send\" even though the DTLS transport is writable!\nI can give it a try with *just* listening to ReadyToSend which would avoid the ice transport check.",
+      "parentUuid": "08685850_3fc4d5f4",
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04d63830_aa451b5b",
         "filename": "pc/peer_connection_warp_integrationtest.cc",
         "patchSetId": 10
