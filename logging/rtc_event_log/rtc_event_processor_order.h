@@ -453,6 +453,20 @@ class TieBreaker<LoggedRtcpPacketReceiverReport> {
 };
 
 template <>
+class TieBreaker<LoggedRtcpPacketSenderReport> {
+ public:
+  static constexpr int type_order(PacketDirection direction) {
+    return static_cast<int>(direction == PacketDirection::kIncomingPacket
+                                ? TypeOrder::RtcpIn
+                                : TypeOrder::RtcpOut);
+  }
+  static std::optional<uint16_t> transport_seq_num_accessor(
+      const LoggedRtcpPacketReceiverReport&) {
+    return std::optional<uint16_t>();
+  }
+};
+
+template <>
 class TieBreaker<LoggedAlrStateEvent> {
  public:
   static constexpr int type_order = static_cast<int>(TypeOrder::AlrState);
