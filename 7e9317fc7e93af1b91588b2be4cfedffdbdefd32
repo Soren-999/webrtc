@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7edaf49_f9398eb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-13T18:04:38Z",
+      "side": 1,
+      "message": "clickable even for me as b/, someone understood and fixed that problem!",
+      "parentUuid": "9e563d2f_20f93816",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e8a264f3_1f8e82e6",
