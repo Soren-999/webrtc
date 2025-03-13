@@ -107,6 +107,8 @@ class VideoSendStreamImpl : public webrtc::VideoSendStream,
   void ReconfigureVideoEncoder(VideoEncoderConfig config,
                                SetParametersCallback callback) override;
   Stats GetStats() override;
+  StatsAndCounters GetStatsAndCounters() override;
+  void SetStatsAndCounters(const StatsAndCounters& stats_and_counters) override;
 
   void StopPermanentlyAndGetRtpStates(RtpStateMap* rtp_state_map,
                                       RtpPayloadStateMap* payload_state_map);

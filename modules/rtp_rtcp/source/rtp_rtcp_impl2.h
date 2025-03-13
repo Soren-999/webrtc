@@ -198,6 +198,12 @@ class ModuleRtpRtcpImpl2 final : public RtpRtcpInterface,
       StreamDataCounters* rtp_counters,
       StreamDataCounters* rtx_counters) const override;
 
+  void SetSendStreamDataCounters(
+      uint32_t ssrc,
+      std::optional<uint32_t> rtx_ssrc,
+      const StreamDataCounters& rtp_counters,
+      const StreamDataCounters& rtx_counters) override;
+
   // A snapshot of the most recent Report Block with additional data of
   // interest to statistics. Used to implement RTCRemoteInboundRtpStreamStats.
   // Within this list, the `ReportBlockData::source_ssrc()`, which is the SSRC

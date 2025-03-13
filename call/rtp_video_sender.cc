@@ -500,6 +500,36 @@ RtpVideoSender::RtpVideoSender(
   }
 }
 
+std::map<uint32_t, StreamDataCounters>
+RtpVideoSender::GetSendStreamDataCounters() const {
+  std::map<uint32_t, StreamDataCounters> result;
+  for (const RtpStreamSender& stream : rtp_streams_) {
+    StreamDataCounters rtp_counter;
+    StreamDataCounters rtx_counter;
+    stream.rtp_rtcp->GetSendStreamDataCounters(&rtp_counter, &rtx_counter);
+    result[stream.rtp_rtcp->SSRC()] = rtp_counter;
+    if (stream.rtp_rtcp->RtxSsrc().has_value()) {
+      result[*stream.rtp_rtcp->RtxSsrc()] = rtx_counter;
+    }
+  }
+  return result;
+}
+
+void RtpVideoSender::SetSendStreamDataCounters(
+    const std::map<uint32_t, StreamDataCounters>& counters) {
+  for (const RtpStreamSender& stream : rtp_streams_) {
+    uint32_t ssrc = stream.rtp_rtcp->SSRC();
+    std::optional<uint32_t> rtx_ssrc = stream.rtp_rtcp->RtxSsrc();
+    auto it = counters.find(ssrc);
+    auto it_rtx =
+        rtx_ssrc.has_value() ? counters.find(*rtx_ssrc) : counters.end();
+    stream.rtp_rtcp->SetSendStreamDataCounters(
+        ssrc, rtx_ssrc,
+        it == counters.end() ? StreamDataCounters() : it->second,
+        it_rtx == counters.end() ? StreamDataCounters() : it_rtx->second);
+  }
+}
+
 RtpVideoSender::~RtpVideoSender() {
   RTC_DCHECK_RUN_ON(&transport_checker_);
   SetActiveModulesLocked(/*sending=*/false);

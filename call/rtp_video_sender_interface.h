@@ -61,6 +61,14 @@ class RtpVideoSenderInterface : public EncodedImageCallback,
 
   // Implements FecControllerOverride.
   void SetFecAllowed(bool fec_allowed) override = 0;
+
+  // TODO: b/40644448 - Make these pure virtual.
+  virtual std::map<uint32_t, StreamDataCounters> GetSendStreamDataCounters()
+      const {
+    return std::map<uint32_t, StreamDataCounters>();
+  }
+  virtual void SetSendStreamDataCounters(
+      const std::map<uint32_t, StreamDataCounters>& counters) {}
 };
 }  // namespace webrtc
 #endif  // CALL_RTP_VIDEO_SENDER_INTERFACE_H_
