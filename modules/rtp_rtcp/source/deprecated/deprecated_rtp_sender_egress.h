@@ -112,7 +112,7 @@ class DEPRECATED_RtpSenderEgress {
 
   TransportFeedbackObserver* const transport_feedback_observer_;
   SendPacketObserver* const send_packet_observer_;
-  StreamDataCountersCallback* const rtp_stats_callback_;
+  StreamDataCountersCallback* const rtp_stats_callback_ RTC_GUARDED_BY(lock_);
   BitrateStatisticsObserver* const bitrate_callback_;
 
   mutable Mutex lock_;
@@ -120,8 +120,6 @@ class DEPRECATED_RtpSenderEgress {
   bool force_part_of_allocation_ RTC_GUARDED_BY(lock_);
   uint32_t timestamp_offset_ RTC_GUARDED_BY(lock_);
 
-  StreamDataCounters rtp_stats_ RTC_GUARDED_BY(lock_);
-  StreamDataCounters rtx_rtp_stats_ RTC_GUARDED_BY(lock_);
   // One element per value in RtpPacketMediaType, with index matching value.
   std::vector<BitrateTracker> send_rates_ RTC_GUARDED_BY(lock_);
 

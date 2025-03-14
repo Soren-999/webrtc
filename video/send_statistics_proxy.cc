@@ -1348,6 +1348,13 @@ void SendStatisticsProxy::OnReportBlockDataUpdated(
   stats->report_block_data = std::move(report_block);
 }
 
+StreamDataCounters SendStatisticsProxy::GetDataCounters(uint32_t ssrc) const {
+  MutexLock lock(&mutex_);
+  auto it = stats_.counters_by_ssrc.find(ssrc);
+  return it == stats_.counters_by_ssrc.end() ? StreamDataCounters()
+                                             : it->second;
+}
+
 void SendStatisticsProxy::DataCountersUpdated(
     const StreamDataCounters& counters,
     uint32_t ssrc) {
@@ -1360,6 +1367,7 @@ void SendStatisticsProxy::DataCountersUpdated(
     // Bitrate stats are summed for all SSRCs. Use fec stats from media update.
     return;
   }
+  stats_.counters_by_ssrc[ssrc] = counters;
 
   stats->rtp_stats = counters;
   if (uma_container_->first_rtp_stats_time_ms_ == -1) {
