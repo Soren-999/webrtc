@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c82615e_e25eb3a3",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_egress.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-14T11:03:35Z",
+      "side": 0,
+      "message": "I see where they\u0027re moved from, but I don\u0027t see where they\u0027re moved to?\nAre they merged with vars already present in the proxy?",
+      "revId": "0d3b3844b4fb5d90733a1ad04ff0d948313dbfe9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
