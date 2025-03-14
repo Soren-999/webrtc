@@ -165,6 +165,8 @@ DtlsTransport::DtlsTransport(IceTransportInternal* ice_transport,
           }) {
   RTC_DCHECK(ice_transport_);
   ConnectToIceTransport();
+  dtls_in_stun_ =
+      ice_transport_->field_trials()->IsEnabled("WebRTC-IceHandshakeDtls");
 }
 
 DtlsTransport::~DtlsTransport() {
@@ -970,13 +972,13 @@ bool DtlsTransport::IsDtlsPiggybackSupportedByPeer() {
                            DtlsStunPiggybackController::State::OFF);
 }
 
-bool DtlsTransport::IsDtlsPiggybackHandshaking() {
+bool DtlsTransport::WasDtlsCompletedByPiggybacking() {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   RTC_DCHECK(ice_transport_);
   return dtls_in_stun_ && (dtls_stun_piggyback_controller_.state() ==
-                               DtlsStunPiggybackController::State::TENTATIVE ||
+                               DtlsStunPiggybackController::State::COMPLETE ||
                            dtls_stun_piggyback_controller_.state() ==
-                               DtlsStunPiggybackController::State::CONFIRMED);
+                               DtlsStunPiggybackController::State::PENDING);
 }
 
 }  // namespace cricket

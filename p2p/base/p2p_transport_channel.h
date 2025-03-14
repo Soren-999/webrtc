@@ -249,7 +249,7 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
   }
 
   const webrtc::FieldTrialsView* field_trials() const override {
-    return field_trials_;
+    return field_trials_.get();
   }
 
   void ResetDtlsStunPiggybackCallbacks() override;
@@ -514,7 +514,9 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
   // Parsed field trials.
   IceFieldTrials ice_field_trials_;
   // Unparsed field trials.
-  const webrtc::FieldTrialsView* field_trials_;
+  webrtc::AlwaysValidPointer<const webrtc::FieldTrialsView,
+                             webrtc::FieldTrialBasedConfig>
+      field_trials_;
 
   // A dictionary of attributes that will be reflected to peer.
   StunDictionaryWriter stun_dict_writer_;
