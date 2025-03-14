@@ -1268,6 +1268,11 @@ RTCError MediaSessionDescriptionFactory::AddDataContentForOffer(
                                       : kMediaProtocolSctp);
   data->set_use_sctpmap(session_options.use_obsolete_sctp_sdp);
   data->set_max_message_size(webrtc::kSctpSendBufferSize);
+  std::vector<uint8_t> example_offer_cookie = {
+      0x01, 0x00, 0x00, 0x1e, 0x89, 0x6c, 0xdd, 0x1d, 0x00, 0x50,
+      0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x79, 0x65, 0x1d,
+      0xc0, 0x00, 0x00, 0x04, 0x80, 0x08, 0x00, 0x06, 0x82, 0xc0};
+  data->set_snap_cookie(example_offer_cookie);
 
   auto error = CreateContentOffer(media_description_options, session_options,
                                   RtpHeaderExtensions(), ssrc_generator(),
@@ -1491,6 +1496,15 @@ RTCError MediaSessionDescriptionFactory::AddDataContentForAnswer(
     // Respond with sctpmap if the offer uses sctpmap.
     bool offer_uses_sctpmap = offer_data_description->use_sctpmap();
     data_answer->as_sctp()->set_use_sctpmap(offer_uses_sctpmap);
+
+    // Respond with SNAP cookie if the offer had a SNAP cookie.
+    if (offer_data_description->snap_cookie().has_value()) {
+      std::vector<uint8_t> example_answer_cookie = {
+          0x01, 0x00, 0x00, 0x1e, 0x5f, 0xb3, 0x74, 0x74, 0x00, 0x50,
+          0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xa1, 0xaa, 0xdc, 0x74,
+          0xc0, 0x00, 0x00, 0x04, 0x80, 0x08, 0x00, 0x06, 0x82, 0xc0};
+      data_answer->as_sctp()->set_snap_cookie(example_answer_cookie);
+    }
   } else {
     RTC_DCHECK_NOTREACHED() << "Non-SCTP data content found";
   }
