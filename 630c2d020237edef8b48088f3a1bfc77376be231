@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7093b0_8f4826a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-14T20:59:41Z",
+      "side": 1,
+      "message": "while we are changing signature, lets allow returning an RTCError?\n\nThis would allow enforcing things like \"you do not change the sctp-port without a DTLS restart\" (at the cost of a blocking call)",
+      "revId": "630c2d020237edef8b48088f3a1bfc77376be231",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
