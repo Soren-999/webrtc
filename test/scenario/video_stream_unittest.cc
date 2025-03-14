@@ -176,7 +176,11 @@ TEST(VideoStreamTest, SendsFecWithFlexFec) {
   s.RunFor(TimeDelta::Seconds(5));
   VideoSendStream::Stats video_stats;
   route->first()->SendTask([&]() { video_stats = video->send()->GetStats(); });
-  EXPECT_GT(video_stats.substreams.begin()->second.rtp_stats.fec.packets, 0u);
+  for (const auto& [ssrc, substream] : video_stats.substreams) {
+    if (substream.type == VideoSendStream::StreamStats::StreamType::kFlexfec) {
+      EXPECT_GT(substream.rtp_stats.fec.packets, 0u);
+    }
+  }
 }
 
 TEST(VideoStreamTest, ResolutionAdaptsToAvailableBandwidth) {
