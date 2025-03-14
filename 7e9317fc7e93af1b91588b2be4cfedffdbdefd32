@@ -299,6 +299,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8db277d_9b671ce9",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-14T08:09:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb6bdc9c_752f21f1",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5734083_2db31592",
@@ -370,6 +388,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5173fc_e7646f6a",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-14T08:09:01Z",
+      "side": 1,
+      "message": "Yes, it\u0027s the \"stats get updated\" case I\u0027m worried about. But suggest adding a TODO - ideally we would \"lock\" stats updates in such a way that updates from other sources couldn\u0027t happen until the destroy/create was finished, but that might take longer than we\u0027d like to keep a lock (there are probably blocking calls in there somewhere).",
+      "parentUuid": "2fc75c71_55a65102",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b19992_cebfa7db",
@@ -437,6 +473,24 @@
       "side": 1,
       "message": "So the stats and the counters are reset between the Get and the Set. The stats structure is not stronger than the counters, it\u0027s more the other way around. The counters are the source of truth to partly fill the stats structure.",
       "parentUuid": "47693376_43c73bbc",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca001fb6_5eba7605",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-14T08:09:01Z",
+      "side": 1,
+      "message": "Heh. This design is not optimal, but let\u0027s sort that out another time...",
+      "parentUuid": "ec777ee9_5c59d0af",
       "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
