@@ -665,6 +665,8 @@ void DcSctpTransport::ConnectTransportSignals() {
   }
   transport_->SignalWritableState.connect(
       this, &DcSctpTransport::OnTransportWritableState);
+  transport_->SignalReadyToSend.connect(
+      this, &DcSctpTransport::OnTransportWritableState);
   transport_->RegisterReceivedPacketCallback(
       this, [&](rtc::PacketTransportInternal* transport,
                 const rtc::ReceivedPacket& packet) {
@@ -699,9 +701,12 @@ void DcSctpTransport::OnTransportWritableState(
     rtc::PacketTransportInternal* transport) {
   RTC_DCHECK_RUN_ON(network_thread_);
   RTC_DCHECK_EQ(transport_, transport);
-  RTC_DLOG(LS_VERBOSE) << debug_name_
-                       << "->OnTransportWritableState(), writable="
-                       << transport->writable() << " socket: "
+  RTC_DLOG(LS_VERBOSE) << debug_name_ << "->OnTransportWritableState(),"
+                       << " dtls writable=" << transport_->writable()
+                       << " ice writable="
+                       << (transport_->ice_transport() &&
+                           transport_->ice_transport()->writable())
+                       << " socket: "
                        << (socket_ ? std::to_string(
                                          static_cast<int>(socket_->state()))
                                    : "UNSET");
@@ -745,7 +750,8 @@ void DcSctpTransport::OnTransportReadPacket(
 }
 
 void DcSctpTransport::MaybeConnectSocket() {
-  if (transport_ && transport_->writable() && socket_ &&
+  if (transport_ && transport_->writable() && transport_->ice_transport() &&
+      transport_->ice_transport()->writable() && socket_ &&
       socket_->state() == dcsctp::SocketState::kClosed) {
     socket_->Connect();
   }
