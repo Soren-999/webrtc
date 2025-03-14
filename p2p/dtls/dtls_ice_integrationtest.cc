@@ -9,29 +9,36 @@
  */
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <tuple>
 
 #include "api/candidate.h"
 #include "api/crypto/crypto_options.h"
+#include "api/environment/environment.h"
+#include "api/environment/environment_factory.h"
 #include "api/scoped_refptr.h"
 #include "api/test/create_network_emulation_manager.h"
-#include "api/test/create_time_controller.h"
+#include "api/test/network_emulation/network_emulation_interfaces.h"
 #include "api/test/network_emulation_manager.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/test/simulated_network.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
 #include "p2p/base/basic_packet_socket_factory.h"
+#include "p2p/base/connection_info.h"
 #include "p2p/base/ice_transport_internal.h"
 #include "p2p/base/p2p_transport_channel.h"
 #include "p2p/base/port_allocator.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/client/basic_port_allocator.h"
 #include "p2p/dtls/dtls_transport.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/fake_clock.h"
 #include "rtc_base/fake_network.h"
+#include "rtc_base/logging.h"
+#include "rtc_base/network.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/ssl_fingerprint.h"
@@ -53,10 +60,12 @@ namespace cricket {
 
 using ::testing::IsTrue;
 using ::webrtc::BuiltInNetworkBehaviorConfig;
+using ::webrtc::CreateEnvironment;
 using ::webrtc::EmulatedEndpoint;
 using ::webrtc::EmulatedEndpointConfig;
 using ::webrtc::EmulatedNetworkManagerInterface;
 using ::webrtc::EmulatedNetworkNode;
+using ::webrtc::Environment;
 using ::webrtc::NetworkEmulationManager;
 
 class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
@@ -93,6 +102,7 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
     std::unique_ptr<rtc::SSLFingerprint> remote_fingerprint;
 
     webrtc::test::ExplicitKeyValueConfig field_trials;
+    Environment env = CreateEnvironment(&field_trials);
     bool dtls_stun_piggyback;
   };
 
@@ -138,7 +148,7 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
     thread(ep)->BlockingCall([&]() {
       if (network_emulation_manager_ == nullptr) {
         ep.allocator = std::make_unique<BasicPortAllocator>(
-            &network_manager_, socket_factory_.get());
+            ep.env, &network_manager_, socket_factory_.get());
       } else {
         ep.network_manager =
             ep.emulated_network_manager->ReleaseNetworkManager();
@@ -146,7 +156,7 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
             std::make_unique<rtc::BasicPacketSocketFactory>(
                 ep.emulated_network_manager->socket_factory());
         ep.allocator = std::make_unique<BasicPortAllocator>(
-            ep.network_manager.get(), ep.packet_socket_factory.get());
+            ep.env, ep.network_manager.get(), ep.packet_socket_factory.get());
       }
       ep.allocator->set_flags(ep.allocator->flags() |
                               cricket::PORTALLOCATOR_DISABLE_TCP);
