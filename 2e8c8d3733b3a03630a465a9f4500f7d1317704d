@@ -16,6 +16,23 @@
       "message": "Accidental indeed, thanks for fixing!",
       "revId": "2e8c8d3733b3a03630a465a9f4500f7d1317704d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7821b3f1_0be6b8f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7529
+      },
+      "writtenOn": "2025-03-14T18:47:03Z",
+      "side": 1,
+      "message": "Harald, do you mind giving the additional +1 and submitting to the CQ? Thanks!",
+      "revId": "2e8c8d3733b3a03630a465a9f4500f7d1317704d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
