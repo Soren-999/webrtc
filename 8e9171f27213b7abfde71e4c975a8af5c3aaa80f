@@ -16,6 +16,57 @@
       "message": "I think this is ready for review (at long last).",
       "revId": "8e9171f27213b7abfde71e4c975a8af5c3aaa80f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550cf118_c6e24dce",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-14T10:11:51Z",
+      "side": 1,
+      "message": "why are we using count() here and not find()?",
+      "revId": "8e9171f27213b7abfde71e4c975a8af5c3aaa80f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebe7064_e1d00c7b",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-14T10:11:51Z",
+      "side": 1,
+      "message": "an alternative to `count()` or `find()` could be to just use this call to `insert()` to know (check the return value) if an item was replaced or not. If an item was replaced, we have a duplicate.\n(that pattern is used in many places in the code base)",
+      "revId": "8e9171f27213b7abfde71e4c975a8af5c3aaa80f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711fffd7_746bd7fe",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-14T10:11:51Z",
+      "side": 1,
+      "message": "same here for count()/find() or rather just using the call to insert() (less code).",
+      "revId": "8e9171f27213b7abfde71e4c975a8af5c3aaa80f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
