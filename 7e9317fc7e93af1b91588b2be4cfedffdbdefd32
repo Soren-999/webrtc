@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3a2bbaf8_d94017be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-14T07:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7edaf49_f9398eb9",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8a264f3_1f8e82e6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -135,6 +153,24 @@
       "writtenOn": "2025-03-13T23:19:56Z",
       "side": 1,
       "message": "flipping back to +1.",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8e91e6_52fa2bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-14T07:20:05Z",
+      "side": 1,
+      "message": "thanks for the comments, I\u0027m not super happy with this fix and I\u0027m happy it is being challenged",
+      "parentUuid": "ab569da6_40f4f0e9",
       "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -247,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb6bdc9c_752f21f1",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-14T07:20:05Z",
+      "side": 1,
+      "message": "\u003e why don\u0027t we just use the Stats::substreams member\n\nSome of the substreams stats are just a view of the stats computed by the counters.\nIf we just update the substreams then part of the stats will get replaced by the values coming from the counters.",
+      "parentUuid": "185bb021_9d8ff65d",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5734083_2db31592",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 3
@@ -300,6 +354,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fc75c71_55a65102",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-14T07:20:05Z",
+      "side": 1,
+      "message": "We are copying the stats in the Get so concurrent access shouldn\u0027t be an issue. Then SendStatisticsProxy is deleted in DestroyVideoSendStream. I guess what could happen is that between the Get and DestroyVideoSendStream the stats get updated and this upate won\u0027t be taken to the Set. Worst case we are going to miss a few bytes_sent ?",
+      "parentUuid": "e3984661_0c118d6d",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b19992_cebfa7db",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 3
@@ -347,6 +419,24 @@
       "side": 1,
       "message": "I don\u0027t understand why we do SetStats at all if the counters that are reset when the VideoSendStream is recreated are all in the counters parameters. Either the stats are unchanged between the Get and the Set (in which case no update should be needed), or they are changed (in which case the argument for just having a stats structure is stronger).",
       "parentUuid": "1fc90596_8b9900c2",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec777ee9_5c59d0af",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-14T07:20:05Z",
+      "side": 1,
+      "message": "So the stats and the counters are reset between the Get and the Set. The stats structure is not stronger than the counters, it\u0027s more the other way around. The counters are the source of truth to partly fill the stats structure.",
+      "parentUuid": "47693376_43c73bbc",
       "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
