@@ -217,8 +217,12 @@ void DEPRECATED_RtpSenderEgress::GetDataCounters(
     StreamDataCounters* rtp_stats,
     StreamDataCounters* rtx_stats) const {
   MutexLock lock(&lock_);
-  *rtp_stats = rtp_stats_;
-  *rtx_stats = rtx_rtp_stats_;
+  if (rtp_stats_callback_) {
+    *rtp_stats = rtp_stats_callback_->GetDataCounters(ssrc_);
+    if (rtx_ssrc_.has_value()) {
+      *rtx_stats = rtp_stats_callback_->GetDataCounters(*rtx_ssrc_);
+    }
+  }
 }
 
 void DEPRECATED_RtpSenderEgress::ForceIncludeSendPacketsInAllocation(
@@ -329,26 +333,25 @@ bool DEPRECATED_RtpSenderEgress::SendPacketToNetwork(
 void DEPRECATED_RtpSenderEgress::UpdateRtpStats(const RtpPacketToSend& packet) {
   Timestamp now = env_.clock().CurrentTime();
 
-  StreamDataCounters* counters =
-      packet.Ssrc() == rtx_ssrc_ ? &rtx_rtp_stats_ : &rtp_stats_;
-
-  counters->MaybeSetFirstPacketTime(now);
-
-  if (packet.packet_type() == RtpPacketMediaType::kForwardErrorCorrection) {
-    counters->fec.AddPacket(packet);
-  }
-
-  if (packet.packet_type() == RtpPacketMediaType::kRetransmission) {
-    counters->retransmitted.AddPacket(packet);
-  }
-  counters->transmitted.AddPacket(packet);
-
   RTC_DCHECK(packet.packet_type().has_value());
   send_rates_[static_cast<size_t>(*packet.packet_type())].Update(packet.size(),
                                                                  now);
 
   if (rtp_stats_callback_) {
-    rtp_stats_callback_->DataCountersUpdated(*counters, packet.Ssrc());
+    StreamDataCounters counters =
+        rtp_stats_callback_->GetDataCounters(packet.Ssrc());
+
+    counters.MaybeSetFirstPacketTime(now);
+
+    if (packet.packet_type() == RtpPacketMediaType::kForwardErrorCorrection) {
+      counters.fec.AddPacket(packet);
+    }
+
+    if (packet.packet_type() == RtpPacketMediaType::kRetransmission) {
+      counters.retransmitted.AddPacket(packet);
+    }
+    counters.transmitted.AddPacket(packet);
+    rtp_stats_callback_->DataCountersUpdated(counters, packet.Ssrc());
   }
 }
 

@@ -346,8 +346,12 @@ RtpSendRates RtpSenderEgress::GetSendRates(Timestamp now) const {
 void RtpSenderEgress::GetDataCounters(StreamDataCounters* rtp_stats,
                                       StreamDataCounters* rtx_stats) const {
   RTC_DCHECK_RUN_ON(worker_queue_);
-  *rtp_stats = rtp_stats_;
-  *rtx_stats = rtx_rtp_stats_;
+  if (rtp_stats_callback_) {
+    *rtp_stats = rtp_stats_callback_->GetDataCounters(ssrc_);
+    if (rtx_ssrc_.has_value()) {
+      *rtx_stats = rtp_stats_callback_->GetDataCounters(*rtx_ssrc_);
+    }
+  }
 }
 
 void RtpSenderEgress::ForceIncludeSendPacketsInAllocation(
@@ -460,29 +464,26 @@ void RtpSenderEgress::UpdateRtpStats(Timestamp now,
                                      size_t packet_size) {
   RTC_DCHECK_RUN_ON(worker_queue_);
 
+  if (rtp_stats_callback_) {
+    StreamDataCounters counters =
+        rtp_stats_callback_->GetDataCounters(packet_ssrc);
+
+    counters.MaybeSetFirstPacketTime(now);
+    if (packet_type == RtpPacketMediaType::kForwardErrorCorrection) {
+      counters.fec.Add(counter);
+    } else if (packet_type == RtpPacketMediaType::kRetransmission) {
+      counters.retransmitted.Add(counter);
+    }
+    counters.transmitted.Add(counter);
+    rtp_stats_callback_->DataCountersUpdated(counters, packet_ssrc);
+  }
+
   // TODO(bugs.webrtc.org/11581): send_rates_ should be touched only on the
   // worker thread.
   RtpSendRates send_rates;
-
-  StreamDataCounters* counters =
-      packet_ssrc == rtx_ssrc_ ? &rtx_rtp_stats_ : &rtp_stats_;
-
-  counters->MaybeSetFirstPacketTime(now);
-
-  if (packet_type == RtpPacketMediaType::kForwardErrorCorrection) {
-    counters->fec.Add(counter);
-  } else if (packet_type == RtpPacketMediaType::kRetransmission) {
-    counters->retransmitted.Add(counter);
-  }
-  counters->transmitted.Add(counter);
-
   send_rates_[static_cast<size_t>(packet_type)].Update(packet_size, now);
   if (bitrate_callback_) {
     send_rates = GetSendRates(now);
-  }
-
-  if (rtp_stats_callback_) {
-    rtp_stats_callback_->DataCountersUpdated(*counters, packet_ssrc);
   }
 
   // The bitrate_callback_ and rtp_stats_callback_ pointers in practice point
