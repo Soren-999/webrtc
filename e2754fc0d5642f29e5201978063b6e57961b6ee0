@@ -33,6 +33,24 @@
       "message": "We might consider whether this should be an error.... but agree with not doing behavior change and API change in the same CL.",
       "revId": "e2754fc0d5642f29e5201978063b6e57961b6ee0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de07d4f0_1889170e",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2948,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-14T23:08:42Z",
+      "side": 1,
+      "message": "From the (only) usage here\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/sdp_offer_answer.cc;l\u003d5043?q\u003dsdp_offer_answer.cc\nI think we can DCHECK it, updated.",
+      "parentUuid": "262c0d35_ca3ce7dc",
+      "revId": "e2754fc0d5642f29e5201978063b6e57961b6ee0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
