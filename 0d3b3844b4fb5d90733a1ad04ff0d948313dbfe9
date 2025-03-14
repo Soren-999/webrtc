@@ -16,6 +16,24 @@
       "message": "I see where they\u0027re moved from, but I don\u0027t see where they\u0027re moved to?\nAre they merged with vars already present in the proxy?",
       "revId": "0d3b3844b4fb5d90733a1ad04ff0d948313dbfe9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63be65b_2d106948",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_egress.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-14T13:26:33Z",
+      "side": 0,
+      "message": "Exactly yes, this is the existing code that updates the proxy counters:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/video/send_statistics_proxy.cc;l\u003d1364\n\nUpdated the description trying to be more explicit about it.",
+      "parentUuid": "9c82615e_e25eb3a3",
+      "revId": "0d3b3844b4fb5d90733a1ad04ff0d948313dbfe9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
