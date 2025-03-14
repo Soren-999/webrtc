@@ -346,8 +346,15 @@ RtpSendRates RtpSenderEgress::GetSendRates(Timestamp now) const {
 void RtpSenderEgress::GetDataCounters(StreamDataCounters* rtp_stats,
                                       StreamDataCounters* rtx_stats) const {
   RTC_DCHECK_RUN_ON(worker_queue_);
-  *rtp_stats = rtp_stats_;
-  *rtx_stats = rtx_rtp_stats_;
+  if (rtp_stats_callback_) {
+    *rtp_stats = rtp_stats_callback_->GetDataCounters(ssrc_);
+    if (rtx_ssrc_.has_value()) {
+      *rtx_stats = rtp_stats_callback_->GetDataCounters(*rtx_ssrc_);
+    }
+  } else {
+    *rtp_stats = rtp_stats_;
+    *rtx_stats = rtx_rtp_stats_;
+  }
 }
 
 void RtpSenderEgress::ForceIncludeSendPacketsInAllocation(
@@ -464,6 +471,13 @@ void RtpSenderEgress::UpdateRtpStats(Timestamp now,
   // worker thread.
   RtpSendRates send_rates;
 
+  if (rtp_stats_callback_) {
+    if (packet_ssrc == rtx_ssrc_) {
+      rtx_rtp_stats_ = rtp_stats_callback_->GetDataCounters(packet_ssrc);
+    } else {
+      rtp_stats_ = rtp_stats_callback_->GetDataCounters(packet_ssrc);
+    }
+  }
   StreamDataCounters* counters =
       packet_ssrc == rtx_ssrc_ ? &rtx_rtp_stats_ : &rtp_stats_;
 
@@ -482,6 +496,7 @@ void RtpSenderEgress::UpdateRtpStats(Timestamp now,
   }
 
   if (rtp_stats_callback_) {
+    RTC_LOG(LS_INFO) << "--> UpdateRtpStats";
     rtp_stats_callback_->DataCountersUpdated(*counters, packet_ssrc);
   }
 
