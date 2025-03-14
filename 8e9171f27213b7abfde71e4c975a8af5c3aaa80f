@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e4a2cf_a9c9b96a",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-14T10:53:07Z",
+      "side": 1,
+      "message": "Because I hate creating iterators that don\u0027t iterate, can\u0027t stand typing \"container.end()\", and contains() is a c++23 feature....",
+      "parentUuid": "550cf118_c6e24dce",
+      "revId": "8e9171f27213b7abfde71e4c975a8af5c3aaa80f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ebe7064_e1d00c7b",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86074cea_43eab423",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-14T10:53:07Z",
+      "side": 1,
+      "message": "That works.",
+      "parentUuid": "0ebe7064_e1d00c7b",
+      "revId": "8e9171f27213b7abfde71e4c975a8af5c3aaa80f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711fffd7_746bd7fe",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-03-14T10:11:51Z",
       "side": 1,
       "message": "same here for count()/find() or rather just using the call to insert() (less code).",
+      "revId": "8e9171f27213b7abfde71e4c975a8af5c3aaa80f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbd21bb_d917ad7a",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-14T10:53:07Z",
+      "side": 1,
+      "message": "insert() works here (although I find that syntax cumbersome too)\nsuccess \u003d insert(id).second; if (!success) give error",
+      "parentUuid": "711fffd7_746bd7fe",
       "revId": "8e9171f27213b7abfde71e4c975a8af5c3aaa80f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
