@@ -16,6 +16,24 @@
       "message": "You and Evan might want to have a conversation about tools that deal with namespaces?",
       "revId": "7f980aeb79b15d42d8de2c4f5c17514d148ec1af",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a07bee_d2de1c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7529
+      },
+      "writtenOn": "2025-03-14T06:55:07Z",
+      "side": 1,
+      "message": "Happy to! We\u0027re about to start applying the CLs in https://issues.webrtc.org/issues/42232595 to our internal repo. Will have more info soon on whether that causes any issues, but so far it looks good (no problems expected).",
+      "parentUuid": "b05ac5de_033c5ee0",
+      "revId": "7f980aeb79b15d42d8de2c4f5c17514d148ec1af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
