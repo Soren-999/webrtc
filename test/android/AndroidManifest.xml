@@ -36,6 +36,7 @@ be found in the AUTHORS file in the root of the source tree.
                 android:configChanges="orientation|keyboardHidden"
                 android:requestLegacyExternalStorage="true"
                 android:memtagMode="sync"
+                android:exported="true"
                 android:process=":test_process">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
