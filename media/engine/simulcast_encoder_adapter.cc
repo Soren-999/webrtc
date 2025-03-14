@@ -319,9 +319,9 @@ int SimulcastEncoderAdapter::InitEncode(
     return WEBRTC_VIDEO_CODEC_ERR_PARAMETER;
   }
 
-  int ret = VerifyCodec(codec_settings);
-  if (ret < 0) {
-    return ret;
+  int valid = VerifyCodec(codec_settings);
+  if (valid < 0) {
+    return valid;
   }
 
   Release();
