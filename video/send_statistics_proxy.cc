@@ -1348,6 +1348,13 @@ void SendStatisticsProxy::OnReportBlockDataUpdated(
   stats->report_block_data = std::move(report_block);
 }
 
+StreamDataCounters SendStatisticsProxy::GetDataCounters(uint32_t ssrc) const {
+  MutexLock lock(&mutex_);
+  auto it = stats_.substreams.find(ssrc);
+  return it != stats_.substreams.end() ? it->second.rtp_stats
+                                       : StreamDataCounters();
+}
+
 void SendStatisticsProxy::DataCountersUpdated(
     const StreamDataCounters& counters,
     uint32_t ssrc) {
