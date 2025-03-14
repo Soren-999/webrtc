@@ -141,15 +141,14 @@ class RtpSenderEgress {
   std::optional<uint16_t> last_sent_rtx_seq_ RTC_GUARDED_BY(worker_queue_);
 
   SendPacketObserver* const send_packet_observer_;
-  StreamDataCountersCallback* const rtp_stats_callback_;
+  StreamDataCountersCallback* const rtp_stats_callback_
+      RTC_GUARDED_BY(worker_queue_);
   BitrateStatisticsObserver* const bitrate_callback_;
 
   bool media_has_been_sent_ RTC_GUARDED_BY(worker_queue_);
   bool force_part_of_allocation_ RTC_GUARDED_BY(worker_queue_);
   uint32_t timestamp_offset_ RTC_GUARDED_BY(worker_queue_);
 
-  StreamDataCounters rtp_stats_ RTC_GUARDED_BY(worker_queue_);
-  StreamDataCounters rtx_rtp_stats_ RTC_GUARDED_BY(worker_queue_);
   // One element per value in RtpPacketMediaType, with index matching value.
   std::vector<BitrateTracker> send_rates_ RTC_GUARDED_BY(worker_queue_);
   std::optional<std::pair<FecProtectionParams, FecProtectionParams>>

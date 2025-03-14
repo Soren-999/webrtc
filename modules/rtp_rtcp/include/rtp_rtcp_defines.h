@@ -380,6 +380,7 @@ class StreamDataCountersCallback {
  public:
   virtual ~StreamDataCountersCallback() {}
 
+  virtual StreamDataCounters GetDataCounters(uint32_t ssrc) const = 0;
   virtual void DataCountersUpdated(const StreamDataCounters& counters,
                                    uint32_t ssrc) = 0;
 };
