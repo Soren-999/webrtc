@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ce3040_9acd3df6",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-14T21:23:48Z",
+      "side": 1,
+      "message": "how does that even work? Follow-up in https://webrtc-review.googlesource.com/c/src/+/381321",
+      "revId": "c839686a8393d0be15c929687cfefd41004c3753",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
