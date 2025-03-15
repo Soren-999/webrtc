@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb76df9_76622351",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-15T17:20:56Z",
+      "side": 1,
+      "message": "cheated by renaming the two \"ret\" below to \"result\" ;-)",
+      "parentUuid": "df5c2a3c_3256fc13",
+      "revId": "86c92d50755345bd4645888cfb93848b336348a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4ccfe3_a380aff6",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-15T04:34:16Z",
       "side": 1,
       "message": "A better name would be `semi_last_packet`, as the last packet is after the block ends.",
+      "revId": "86c92d50755345bd4645888cfb93848b336348a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c624fb3_0f26d9b5",
+        "filename": "modules/rtp_rtcp/source/rtp_packetizer_av1.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-15T17:20:56Z",
+      "side": 1,
+      "message": "good catch, thanks!",
+      "parentUuid": "5b4ccfe3_a380aff6",
       "revId": "86c92d50755345bd4645888cfb93848b336348a7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
