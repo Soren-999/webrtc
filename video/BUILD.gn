@@ -71,7 +71,9 @@ rtc_library("video") {
   ]
 
   deps = [
+    ":decode_synchronizer",
     ":frame_cadence_adapter",
+    ":frame_decode_scheduler",
     ":frame_dumping_decoder",
     ":task_queue_frame_decode_scheduler",
     ":unique_timestamp_counter",
@@ -100,12 +102,15 @@ rtc_library("video") {
     "../api/task_queue:pending_task_safety_flag",
     "../api/transport/rtp:corruption_detection_message",
     "../api/transport/rtp:dependency_descriptor",
+    "../api/transport/rtp:rtp_source",
     "../api/units:data_rate",
     "../api/units:frequency",
     "../api/units:time_delta",
     "../api/units:timestamp",
+    "../api/video:encoded_frame",
     "../api/video:encoded_image",
     "../api/video:recordable_encoded_frame",
+    "../api/video:render_resolution",
     "../api/video:video_bitrate_allocation",
     "../api/video:video_bitrate_allocator",
     "../api/video:video_codec_constants",
@@ -169,6 +174,7 @@ rtc_library("video") {
     "../rtc_base/experiments:normalize_simulcast_size_experiment",
     "../rtc_base/experiments:rate_control_settings",
     "../rtc_base/synchronization:mutex",
+    "../rtc_base/system:file_wrapper",
     "../rtc_base/system:no_unique_address",
     "../rtc_base/task_utils:repeating_task",
     "../system_wrappers",
