@@ -3710,6 +3710,7 @@ RTCError SdpOfferAnswerHandler::ValidateSessionDescription(
   }
 
   // Validate that there are no collisions of bundled payload types.
+  RTC_LOG(LS_ERROR) << "DEBUG: Validate description " << *sdesc;
   error = ValidateBundledPayloadTypes(*sdesc->description());
   // TODO(bugs.webrtc.org/14420): actually reject.
   RTC_HISTOGRAM_BOOLEAN("WebRTC.PeerConnection.ValidBundledPayloadTypes",

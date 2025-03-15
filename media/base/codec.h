@@ -82,13 +82,19 @@ struct RTC_EXPORT Codec {
     kRtx,
   };
   // Value of "id" if it's not explicitly set. Exposed for tests.
-  static const int kIdNotSet = -1;
+  static constexpr int kIdNotSet = -1;
 
   Type type;
   int id;
   std::string name;
   int clockrate;
 
+  // Associated RTX codec. If set to kNotSet (which should only happen when
+  // the id is also kNotSet), this is a request to assign an RTX codec when
+  // the id is assigned. If set to any other value, any list containing this
+  // codec should also contain an RTX codec with its apt= parameter pointing to
+  // this codec. Only used under the WebRTC-PayloadTypesInTransport field trial.
+  std::optional<int> rtx_pt;
   // Audio only
   // Can be used to override the target bitrate in the encoder.
   // TODO(orphis): Remove in favor of alternative APIs
