@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284bff86_9c72cf19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-16T00:37:10Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/381321 was a \"fool me once...\"\n\nI flipped https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/BUILD.gn;l\u003d376\nand rage-compiled. I would say this is about 20% of the shadowing issues. Picked files where I understood the semantics enough to come up with reasonable names.\n\nLets skip IWYU for this, hard enough to review.",
+      "revId": "16b55872b8a91bc8d44751e5a083ac06f9fc8c67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
