@@ -16,6 +16,23 @@
       "message": "https://webrtc-review.googlesource.com/c/src/+/381321 was a \"fool me once...\"\n\nI flipped https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/BUILD.gn;l\u003d376\nand rage-compiled. I would say this is about 20% of the shadowing issues. Picked files where I understood the semantics enough to come up with reasonable names.\n\nLets skip IWYU for this, hard enough to review.",
       "revId": "16b55872b8a91bc8d44751e5a083ac06f9fc8c67",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d94d14_61c48efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-16T00:45:19Z",
+      "side": 1,
+      "message": "Seems to make sense, and in some places makes misunderstandings a lot less likely.\nKeep\u0027em coming.",
+      "revId": "16b55872b8a91bc8d44751e5a083ac06f9fc8c67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
