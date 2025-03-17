@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7048c4_26e63897",
+        "filename": ".gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-03-17T11:59:10Z",
+      "side": 1,
+      "message": "Yes, this is to enable a Chromium Rust crate with some useful macros (https://source.chromium.org/chromium/chromium/src/+/main:build/config/rust.gni;l\u003d43-54;drc\u003dfe7854cda7fd84bc115c000bf63dd47cb37a474b).",
+      "parentUuid": "17c64d6c_b8b136f5",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 25
+      },
+      "revId": "2f15dd2c35a60d6cd109210d6490bd9e806b147b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30e5866c_973df14f",

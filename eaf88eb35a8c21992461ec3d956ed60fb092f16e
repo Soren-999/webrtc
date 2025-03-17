@@ -70,6 +70,24 @@
       "parentUuid": "6ab81e6b_d7399f60",
       "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd708f7_96d165da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-03-17T11:59:10Z",
+      "side": 1,
+      "message": "Ok, trying now on PS#4.",
+      "parentUuid": "2881e504_636a7c40",
+      "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
