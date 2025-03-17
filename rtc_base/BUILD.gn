@@ -6,6 +6,9 @@
 # in the file PATENTS.  All contributing project authors may
 # be found in the AUTHORS file in the root of the source tree.
 
+import("//build/config/rust.gni")
+import("//build/rust/rust_static_library.gni")
+import("//build/rust/rust_unit_test.gni")
 import("../webrtc.gni")
 
 if (is_android) {
@@ -2211,5 +2214,20 @@ if (is_android) {
   java_cpp_enum("network_monitor_enums") {
     sources = [ "network_monitor.h" ]
     visibility = [ "*" ]
+  }
+}
+
+rust_static_library("rust_example") {
+  allow_unsafe = true  # Unsafe needed for FFI.
+  sources = [ "rust_example.rs" ]
+  crate_root = "rust_example.rs"
+}
+
+if (can_build_rust_unit_tests) {
+  rust_unit_test("rust_example_test") {
+    testonly = true
+    sources = [ "rust_example_test.rs" ]
+    crate_root = "rust_example_test.rs"
+    deps = [ ":rust_example" ]
   }
 }

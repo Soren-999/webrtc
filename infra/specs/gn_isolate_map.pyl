@@ -100,6 +100,10 @@
     "label": "//:rtc_unittests",
     "type": "console_test_launcher",
   },
+  "rust_example_test": {
+    "label": "//rtc_base:rust_example_test",
+    "type": "console_test_launcher",
+  },
   "sdk_framework_unittests": {
     "label": "//sdk:sdk_framework_unittests",
     "type": "console_test_launcher",
