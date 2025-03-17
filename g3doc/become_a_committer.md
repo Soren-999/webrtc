@@ -75,6 +75,14 @@ recommended to apply for WebRTC committer rights obtaining process.
 6.  Also as any contributor you must sign and return the
     [Contributor License Agreement][4]
 
+## WebRTC Committers expiration
+
+If a WebRTC committer doesn't engage in any activity on Gerrit (upload a CL,
+code review, etc..) for more that 1 year, they will be removed from the list of
+WebRTC committers. An email will be sent one week before the expiration date and
+the committer will have 7 days to generate Gerrit activity and maintain their
+WebRTC Committer status.
+
 [1]: https://webrtc.googlesource.com/src/+/refs/heads/main/docs/faq.md#to-be-a-contributor_do-i-need-to-sign-any-agreements
 [2]: https://chromium.googlesource.com/chromium/src/+/refs/heads/main/styleguide/c++/c++.md
 [3]: https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md
