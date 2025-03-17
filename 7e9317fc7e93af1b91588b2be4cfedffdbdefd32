@@ -406,6 +406,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e20d57_f1aed410",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-17T13:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5173fc_e7646f6a",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b19992_cebfa7db",
@@ -491,6 +509,24 @@
       "side": 1,
       "message": "Heh. This design is not optimal, but let\u0027s sort that out another time...",
       "parentUuid": "ec777ee9_5c59d0af",
+      "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fee393_1403116c",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-17T13:24:42Z",
+      "side": 1,
+      "message": "Design is a bit more straight forward now that https://webrtc-review.googlesource.com/c/src/+/381241 as been submitted.",
+      "parentUuid": "ca001fb6_5eba7605",
       "revId": "7e9317fc7e93af1b91588b2be4cfedffdbdefd32",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
