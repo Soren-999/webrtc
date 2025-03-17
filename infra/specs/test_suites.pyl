@@ -77,6 +77,7 @@
       'peerconnection_unittests': {
         'mixins': ['shards-4'],
       },
+      'rtc_base_rust_tests': {},
       'rtc_media_unittests': {},
       'rtc_p2p_unittests': {},
       'rtc_pc_unittests': {},
