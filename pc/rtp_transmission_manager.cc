@@ -38,6 +38,7 @@ RtpTransmissionManager::RtpTransmissionManager(
     const Environment& env,
     bool is_unified_plan,
     ConnectionContext* context,
+    cricket::CodecLookupHelper* codec_lookup_helper,
     UsagePattern* usage_pattern,
     PeerConnectionObserver* observer,
     LegacyStatsCollectorInterface* legacy_stats,
@@ -45,6 +46,7 @@ RtpTransmissionManager::RtpTransmissionManager(
     : env_(env),
       is_unified_plan_(is_unified_plan),
       context_(context),
+      codec_lookup_helper_(codec_lookup_helper),
       usage_pattern_(usage_pattern),
       observer_(observer),
       legacy_stats_(legacy_stats),
@@ -304,7 +306,7 @@ RtpTransmissionManager::CreateAndAddTransceiver(
   auto transceiver = RtpTransceiverProxyWithInternal<RtpTransceiver>::Create(
       signaling_thread(),
       rtc::make_ref_counted<RtpTransceiver>(
-          sender, receiver, context_,
+          sender, receiver, context_, codec_lookup_helper_,
           sender->media_type() == cricket::MEDIA_TYPE_AUDIO
               ? media_engine()->voice().GetRtpHeaderExtensions()
               : media_engine()->video().GetRtpHeaderExtensions(),
