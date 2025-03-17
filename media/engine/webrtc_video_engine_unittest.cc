@@ -10138,6 +10138,7 @@ TEST_F(WebRtcVideoChannelTest, SetsRidsOnSendStream) {
   EXPECT_THAT(config.rtp.rids, ElementsAreArray(rids));
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(WebRtcVideoChannelBaseTest, EncoderSelectorSwitchCodec) {
   Codec vp9 = GetEngineCodec("VP9");
 
@@ -10165,6 +10166,7 @@ TEST_F(WebRtcVideoChannelBaseTest, EncoderSelectorSwitchCodec) {
   // Deregister the encoder selector in case it's called during test tear-down.
   send_channel_->SetEncoderSelector(kSsrc, nullptr);
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecast) {
   cricket::VideoSenderParameters parameters;

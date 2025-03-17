@@ -654,6 +654,7 @@ TEST_F(SdpOfferAnswerTest, SimulcastAnswerWithNoRidsIsRejected) {
   EXPECT_TRUE(pc->SetRemoteDescription(std::move(rejected_answer)));
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(SdpOfferAnswerTest, SimulcastOfferWithMixedCodec) {
   auto pc = CreatePeerConnection(
       FieldTrials::CreateNoGlobal("WebRTC-MixedCodecSimulcast/Enabled/"));
@@ -757,6 +758,7 @@ TEST_F(SdpOfferAnswerTest, SimulcastAnswerWithPayloadType) {
 
   EXPECT_TRUE(pc->SetLocalDescription(std::move(answer)));
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 TEST_F(SdpOfferAnswerTest, ExpectAllSsrcsSpecifiedInSsrcGroupFid) {
   auto pc = CreatePeerConnection();

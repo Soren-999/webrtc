@@ -150,6 +150,7 @@ TEST_F(PeerConnectionSVCIntegrationTest,
   EXPECT_TRUE(result.ok());
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(PeerConnectionSVCIntegrationTest,
        SetParametersAcceptsL3T3WithVP9AfterNegotiation) {
   ASSERT_TRUE(CreatePeerConnectionWrappers());
@@ -175,6 +176,7 @@ TEST_F(PeerConnectionSVCIntegrationTest,
   auto result = transceiver->sender()->SetParameters(parameters);
   EXPECT_TRUE(result.ok());
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 TEST_F(PeerConnectionSVCIntegrationTest,
        SetParametersRejectsL3T3WithVP8AfterNegotiation) {
@@ -230,6 +232,7 @@ TEST_F(PeerConnectionSVCIntegrationTest,
   EXPECT_EQ(result.type(), RTCErrorType::INVALID_MODIFICATION);
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(PeerConnectionSVCIntegrationTest, FallbackToL1Tx) {
   ASSERT_TRUE(CreatePeerConnectionWrappers());
   ConnectFakeSignaling();
@@ -296,6 +299,7 @@ TEST_F(PeerConnectionSVCIntegrationTest, FallbackToL1Tx) {
   EXPECT_TRUE(
       absl::StartsWith(*parameters.encodings[0].scalability_mode, "L1T"));
 }
+#endif  // defined(RTC_ENABLE_VP9)
 }  // namespace
 
 }  // namespace webrtc

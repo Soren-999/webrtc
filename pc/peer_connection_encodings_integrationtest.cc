@@ -16,7 +16,6 @@
 #include <optional>
 #include <set>
 #include <string>
-#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -97,6 +96,7 @@ namespace {
 // by using simulated time.
 constexpr TimeDelta kLongTimeoutForRampingUp = TimeDelta::Minutes(1);
 
+#ifdef RTC_ENABLE_VP9
 // The max bitrate 1500 kbps may be subject to change in the future. What we're
 // interested in here is that all code paths that result in L1T3 result in the
 // same target bitrate which does not exceed this limit.
@@ -108,7 +108,7 @@ auto EncoderImplementationIs(absl::string_view impl) {
                &RTCOutboundRtpStreamStats::encoder_implementation,
                Optional(StrEq(impl)));
 }
-
+#endif  // defined(RTC_ENABLE_VP9)
 template <typename M>
 auto ScalabilityModeIs(M matcher) {
   return Field("scalability_mode", &RTCOutboundRtpStreamStats::scalability_mode,
@@ -210,6 +210,7 @@ std::string GetCurrentCodecMimeType(
              : "";
 }
 
+#if defined(RTC_ENABLE_VP9)
 const RTCOutboundRtpStreamStats* FindOutboundRtpByRid(
     const std::vector<const RTCOutboundRtpStreamStats*>& outbound_rtps,
     const absl::string_view& rid) {
@@ -220,6 +221,7 @@ const RTCOutboundRtpStreamStats* FindOutboundRtpByRid(
   }
   return nullptr;
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 }  // namespace
 
@@ -645,6 +647,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
 // TODO(https://crbug.com/webrtc/14889): When legacy VP9 SVC path has been
 // deprecated and removed, update this test to assert that simulcast is used
 // (i.e. VP9 is not treated differently than VP8).
+#ifdef RTC_ENABLE_VP9
 TEST_F(PeerConnectionEncodingsIntegrationTest,
        VP9_LegacySvcWhenScalabilityModeNotSpecified) {
   rtc::scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper = CreatePc();
@@ -1317,6 +1320,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest, VP9_TargetBitrate_StandardL1T3) {
   DataRate target_bitrate = DataRate::BitsPerSec(*outbound_rtp->target_bitrate);
   EXPECT_LE(target_bitrate.kbps(), kVp9ExpectedMaxBitrateForL1T3.kbps());
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 TEST_F(PeerConnectionEncodingsIntegrationTest,
        SimulcastProducesUniqueSsrcAndRtxSsrcs) {
@@ -1425,6 +1429,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   EXPECT_STRCASEEQ(("audio/" + pcmu->name).c_str(), codec_name.c_str());
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(PeerConnectionEncodingsIntegrationTest,
        EncodingParameterCodecIsSetByAddTransceiverVideo) {
   rtc::scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper = CreatePc();
@@ -1471,6 +1476,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   EXPECT_STRCASEEQ(("video/" + vp9->name).c_str(), codec_name.c_str());
   EXPECT_EQ(outbound_rtps[0]->scalability_mode.value(), "L3T3");
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 TEST_F(PeerConnectionEncodingsIntegrationTest,
        EncodingParameterCodecIsSetBySetParametersBeforeNegotiationAudio) {
@@ -1558,6 +1564,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   EXPECT_STRCASEEQ(("audio/" + pcmu->name).c_str(), codec_name.c_str());
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(PeerConnectionEncodingsIntegrationTest,
        EncodingParameterCodecIsSetBySetParametersBeforeNegotiationVideo) {
   rtc::scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper = CreatePc();
@@ -1654,6 +1661,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   EXPECT_STRCASEEQ(("video/" + vp9->name).c_str(), codec_name.c_str());
   EXPECT_EQ(outbound_rtps[0]->scalability_mode.value(), "L3T3");
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 TEST_F(PeerConnectionEncodingsIntegrationTest,
        AddTransceiverRejectsUnknownCodecParameterAudio) {
@@ -2201,6 +2209,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   EXPECT_FALSE(parameters.encodings[1].codec);
 }
 
+#if defined(RTC_ENABLE_VP9)
 TEST_F(PeerConnectionEncodingsIntegrationTest,
        AddTransceiverRejectsMixedCodecSimulcast) {
   // Mixed Codec Simulcast is not yet supported, so we ensure that we reject
@@ -2272,6 +2281,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
       local_pc_wrapper->pc()->AddTransceiver(cricket::MEDIA_TYPE_VIDEO, init);
   ASSERT_TRUE(transceiver_or_error.ok());
 }
+#endif  // defined(RTC_ENABLE_VP9)
 
 TEST_F(PeerConnectionEncodingsIntegrationTest, ScaleToParameterChecking) {
   rtc::scoped_refptr<PeerConnectionTestWrapper> pc_wrapper = CreatePc();
@@ -3062,7 +3072,9 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
 INSTANTIATE_TEST_SUITE_P(StandardPath,
                          PeerConnectionEncodingsIntegrationParameterizedTest,
                          ::testing::Values("VP8",
+#ifdef RTC_ENABLE_VP9
                                            "VP9",
+#endif  // defined(RTC_ENABLE_VP9)
 #if defined(WEBRTC_USE_H264)
                                            "H264",
 #endif  // defined(WEBRTC_USE_H264)
