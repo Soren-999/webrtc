@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e94ccd3_a6546b2b",
+        "filename": "g3doc/become_a_committer.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-17T09:49:22Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\nIf a WebRTC committer isn\u0027t active on Gerrit (e.g. by uploading a CL, or\nparticipating in code reviews) for more than 1 year, they will lose their status\nas a WebRTC Committer and removed from the list of committers. An email will be\nsent one week before the expiration date, giving the committer 7 days to \ndemonstrate activity and maintain their WebRTC Committer status.\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "9b8d7ef41fe3e41731688eef0432d417fef5d7a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
