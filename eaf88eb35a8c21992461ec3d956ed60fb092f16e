@@ -106,6 +106,24 @@
       "parentUuid": "4dd708f7_96d165da",
       "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3284c3_4a264827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-03-17T12:08:52Z",
+      "side": 1,
+      "message": "Thanks for surfacing this! I think we are in a much better shape now!",
+      "parentUuid": "e53ef56d_0d3e2b4e",
+      "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
