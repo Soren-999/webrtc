@@ -1,0 +1,9 @@
+specific_include_rules = {
+  "environment\.h": [
+    "+system_wrappers/include/clock.h",
+  ],
+  "environment_factory\.h": [
+    "+system_wrappers/include/clock.h",
+  ],
+}
+
