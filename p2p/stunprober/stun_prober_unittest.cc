@@ -59,7 +59,7 @@ class StunProberTest : public ::testing::Test {
     rtc::InitializeSSL();
   }
 
-  static constexpr int pings_per_ip = 3;
+  static constexpr int kPingsPerIp = 3;
 
   void set_expected_result(int result) { result_ = result; }
 
@@ -108,14 +108,14 @@ class StunProberTest : public ::testing::Test {
     std::set<std::string> srflx_addresses;
     srflx_addresses.insert(kStunMappedAddr.ToString());
     const uint32_t total_pings_tried =
-        static_cast<uint32_t>(pings_per_ip * addrs.size());
+        static_cast<uint32_t>(kPingsPerIp * addrs.size());
 
     // The reported total_pings should not count for pings sent to the
     // kFailedStunAddr.
-    const uint32_t total_pings_reported = total_pings_tried - pings_per_ip;
+    const uint32_t total_pings_reported = total_pings_tried - kPingsPerIp;
 
     StartProbing(socket_factory.get(), addrs, std::move(networks), shared_mode,
-                 3, pings_per_ip);
+                 3, kPingsPerIp);
 
     WAIT(stopped_, 1000);
 
@@ -165,7 +165,7 @@ TEST_F(StunProberTest, ResolveNonexistentHostname) {
   addrs.push_back(webrtc::SocketAddress("nonexistent.test", 3478));
   RunProber(false, addrs, false);
   // One server is pinged
-  EXPECT_EQ(stats().raw_num_request_sent, pings_per_ip);
+  EXPECT_EQ(stats().raw_num_request_sent, kPingsPerIp);
 }
 
 TEST_F(StunProberTest, ResolveExistingHostname) {
@@ -176,8 +176,8 @@ TEST_F(StunProberTest, ResolveExistingHostname) {
   RunProber(false, addrs, false);
   // Two servers are pinged, only one responds.
   // TODO(bugs.webrtc.org/15559): Figure out why this doesn't always work
-  // EXPECT_EQ(stats().raw_num_request_sent, pings_per_ip * 2);
-  EXPECT_EQ(stats().num_request_sent, pings_per_ip);
+  // EXPECT_EQ(stats().raw_num_request_sent, kPingsPerIp * 2);
+  EXPECT_EQ(stats().num_request_sent, kPingsPerIp);
 }
 
 }  // namespace stunprober
