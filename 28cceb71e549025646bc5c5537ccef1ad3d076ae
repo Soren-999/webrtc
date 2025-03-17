@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "134b403a_ec5c29a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-17T08:35:47Z",
+      "side": 1,
+      "message": "Let\u0027s go then. Fiddling comment added, so not triggering the autosubmit.",
+      "revId": "28cceb71e549025646bc5c5537ccef1ad3d076ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5394af_a52b1523",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-17T08:35:47Z",
+      "side": 1,
+      "message": "```suggestion\n// Test scenario where DTLS is partially transferred with\n```",
+      "revId": "28cceb71e549025646bc5c5537ccef1ad3d076ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
