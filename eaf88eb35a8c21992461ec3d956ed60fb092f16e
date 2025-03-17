@@ -52,6 +52,24 @@
       "parentUuid": "8b00492f_96265fbc",
       "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2881e504_636a7c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-17T11:09:02Z",
+      "side": 1,
+      "message": "\u003e I wonder if we can remove this in favor of https://webrtc-review.googlesource.com/c/src/+/381101?\n\nPretty sure this is needed, a way to be sure is to remove the lines in DEPS and see if it breaks \u0027linux_libfuzzer_rel\u0027 bot",
+      "parentUuid": "6ab81e6b_d7399f60",
+      "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
