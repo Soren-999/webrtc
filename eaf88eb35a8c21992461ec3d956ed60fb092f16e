@@ -34,6 +34,24 @@
       "parentUuid": "d437caab_c1590666",
       "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab81e6b_d7399f60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-03-17T10:50:38Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure about this commit, shouldn\u0027t this be updated in order to use rust in all bots ?\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/DEPS;l\u003d2008-2013?q\u003df:deps%20f:webrtc\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nInteresting... It looks like Chromium is not doing this: https://source.chromium.org/search?q\u003d%22tools%2Frust%2Fupdate_rust.py%22%20f:DEPS\u0026sq\u003d\u0026ss\u003dchromium.\n\nI wonder if we can remove this in favor of https://webrtc-review.googlesource.com/c/src/+/381101?\n\n\u003e also if enable_rust should always be used maybe set the value in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/.gn\n\nTrying now on PS#3.",
+      "parentUuid": "8b00492f_96265fbc",
+      "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
