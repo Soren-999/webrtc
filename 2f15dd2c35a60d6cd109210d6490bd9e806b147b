@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c64d6c_b8b136f5",
+        "filename": ".gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-17T11:11:54Z",
+      "side": 1,
+      "message": "is this one about rust as well ?",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 25
+      },
+      "revId": "2f15dd2c35a60d6cd109210d6490bd9e806b147b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e5866c_973df14f",
+        "filename": "tools_webrtc/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-17T11:11:54Z",
+      "side": 1,
+      "message": "so this will be removed in a follow up CL ?",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 6
+      },
+      "revId": "2f15dd2c35a60d6cd109210d6490bd9e806b147b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
