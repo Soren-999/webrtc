@@ -22,6 +22,7 @@
 # As a general guideline, only targets in api/ should have public visibility.
 
 import("//build/config/linux/pkg_config.gni")
+import("//build/config/rust.gni")
 import("//build/config/sanitizers/sanitizers.gni")
 import("webrtc.gni")
 if (rtc_enable_protobuf) {
@@ -80,6 +81,9 @@ if (!build_with_chromium) {
         "video:sv_loopback",
         "video:video_loopback",
       ]
+      if (can_build_rust_unit_tests) {
+        deps += [ "rtc_base:rtc_base_rust_tests" ]
+      }
       if (use_libfuzzer) {
         deps += [ "test/fuzzers" ]
       }
