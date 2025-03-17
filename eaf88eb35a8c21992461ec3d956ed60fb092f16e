@@ -88,6 +88,24 @@
       "parentUuid": "2881e504_636a7c40",
       "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53ef56d_0d3e2b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-17T12:05:17Z",
+      "side": 1,
+      "message": "bot is green nice !",
+      "parentUuid": "4dd708f7_96d165da",
+      "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
