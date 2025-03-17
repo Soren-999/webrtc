@@ -84,6 +84,7 @@
       'rtc_unittests': {
         'mixins': ['shards-6'],
       },
+      'rust_example_test': {},
       'slow_peer_connection_unittests': {},
       'svc_tests': {
         'mixins': ['shards-4'],
