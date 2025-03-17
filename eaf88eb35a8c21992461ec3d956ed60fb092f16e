@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure about this commit, shouldn\u0027t this be updated in order to use rust in all bots ?\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/DEPS;l\u003d2008-2013?q\u003df:deps%20f:webrtc\u0026ss\u003dchromium%2Fchromium%2Fsrc",
       "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b00492f_96265fbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-17T09:54:56Z",
+      "side": 1,
+      "message": "also if enable_rust should always be used maybe set the value in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/.gn",
+      "parentUuid": "d437caab_c1590666",
+      "revId": "eaf88eb35a8c21992461ec3d956ed60fb092f16e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
