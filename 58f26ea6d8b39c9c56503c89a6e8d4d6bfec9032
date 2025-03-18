@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand the now-empty \"group(\"p2p\")\" statement at the top of p2p/BUILD.gn, but it seems that it doesn\u0027t compile without it.",
       "revId": "58f26ea6d8b39c9c56503c89a6e8d4d6bfec9032",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a754c0_bbe4f914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-03-18T07:43:32Z",
+      "side": 1,
+      "message": "Is the error caused by https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/BUILD.gn;l\u003d582;drc\u003d989dfe373094bc609a2784027cc995f3be4db184 (the reference to that group target)?",
+      "parentUuid": "e29ed049_d44779e6",
+      "revId": "58f26ea6d8b39c9c56503c89a6e8d4d6bfec9032",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
