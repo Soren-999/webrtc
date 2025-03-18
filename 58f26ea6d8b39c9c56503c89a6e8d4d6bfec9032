@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29ed049_d44779e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-18T02:50:19Z",
+      "side": 1,
+      "message": "I don\u0027t understand the now-empty \"group(\"p2p\")\" statement at the top of p2p/BUILD.gn, but it seems that it doesn\u0027t compile without it.",
+      "revId": "58f26ea6d8b39c9c56503c89a6e8d4d6bfec9032",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
