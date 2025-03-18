@@ -51,6 +51,23 @@
       "message": "For the \"no codecs modified\" case, it wouldn\u0027t be too computationally expensive to match the feedback mechanism lists of the codecs from the two descriptoins. that would detect munging for any feedback mechanism (nack, ack, nack ccb and so on).\n\nThis CL is good, it whittles away at the \"others\" category.",
       "revId": "a7c501fa01dec2430635cec7fff9ae11ee92cb2e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f247fe_8ed23761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-18T22:19:04Z",
+      "side": 1,
+      "message": "it actually turns out that RRTR is sent when one does this:\nhttps://jsfiddle.net/fippo/4ar6debt/1/\n\nYou should talk to meet to stop using this in recent Chromium at least :-)",
+      "revId": "a7c501fa01dec2430635cec7fff9ae11ee92cb2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
