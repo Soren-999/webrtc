@@ -77,7 +77,7 @@ class StunProber::Requester : public sigslot::has_slots<> {
   // socket mode, it'll be all the resolved IP addresses. For non-shared mode,
   // it'll just be a single address.
   Requester(StunProber* prober,
-            rtc::AsyncPacketSocket* socket,
+            webrtc::AsyncPacketSocket* socket,
             const std::vector<webrtc::SocketAddress>& server_ips);
   ~Requester() override;
 
@@ -89,7 +89,7 @@ class StunProber::Requester : public sigslot::has_slots<> {
   // and move to the next one.
   void SendStunRequest();
 
-  void OnStunResponseReceived(rtc::AsyncPacketSocket* socket,
+  void OnStunResponseReceived(webrtc::AsyncPacketSocket* socket,
                               const rtc::ReceivedPacket& packet);
 
   const std::vector<Request*>& requests() { return requests_; }
@@ -105,7 +105,7 @@ class StunProber::Requester : public sigslot::has_slots<> {
   StunProber* prober_;
 
   // The socket for this session.
-  std::unique_ptr<rtc::AsyncPacketSocket> socket_;
+  std::unique_ptr<webrtc::AsyncPacketSocket> socket_;
 
   // Temporary SocketAddress and buffer for RecvFrom.
   webrtc::SocketAddress addr_;
@@ -121,7 +121,7 @@ class StunProber::Requester : public sigslot::has_slots<> {
 
 StunProber::Requester::Requester(
     StunProber* prober,
-    rtc::AsyncPacketSocket* socket,
+    webrtc::AsyncPacketSocket* socket,
     const std::vector<webrtc::SocketAddress>& server_ips)
     : prober_(prober),
       socket_(socket),
@@ -209,7 +209,7 @@ void StunProber::Requester::Request::ProcessResponse(
 }
 
 void StunProber::Requester::OnStunResponseReceived(
-    rtc::AsyncPacketSocket* socket,
+    webrtc::AsyncPacketSocket* socket,
     const rtc::ReceivedPacket& packet) {
   RTC_DCHECK(thread_checker_.IsCurrent());
   RTC_DCHECK(socket_);
@@ -258,7 +258,7 @@ void StunProber::ObserverAdapter::OnFinished(StunProber* stunprober,
   callback_(stunprober, status);
 }
 
-StunProber::StunProber(rtc::PacketSocketFactory* socket_factory,
+StunProber::StunProber(webrtc::PacketSocketFactory* socket_factory,
                        rtc::Thread* thread,
                        std::vector<const rtc::Network*> networks)
     : interval_ms_(0),
@@ -344,7 +344,7 @@ bool StunProber::ResolveServerName(const webrtc::SocketAddress& addr) {
   return true;
 }
 
-void StunProber::OnSocketReady(rtc::AsyncPacketSocket* socket,
+void StunProber::OnSocketReady(webrtc::AsyncPacketSocket* socket,
                                const webrtc::SocketAddress& addr) {
   total_ready_sockets_++;
   if (total_ready_sockets_ == total_socket_required()) {
@@ -387,7 +387,7 @@ void StunProber::CreateSockets() {
 
   // Prepare all the sockets beforehand. All of them will bind to "any" address.
   while (sockets_.size() < total_socket_required()) {
-    std::unique_ptr<rtc::AsyncPacketSocket> socket(
+    std::unique_ptr<webrtc::AsyncPacketSocket> socket(
         socket_factory_->CreateUdpSocket(webrtc::SocketAddress(INADDR_ANY, 0),
                                          0, 0));
     if (!socket) {
@@ -396,7 +396,7 @@ void StunProber::CreateSockets() {
     }
     // Chrome and WebRTC behave differently in terms of the state of a socket
     // once returned from PacketSocketFactory::CreateUdpSocket.
-    if (socket->GetState() == rtc::AsyncPacketSocket::STATE_BINDING) {
+    if (socket->GetState() == webrtc::AsyncPacketSocket::STATE_BINDING) {
       socket->SignalAddressReady.connect(this, &StunProber::OnSocketReady);
     } else {
       OnSocketReady(socket.get(), webrtc::SocketAddress(INADDR_ANY, 0));

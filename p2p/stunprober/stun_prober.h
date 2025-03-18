@@ -20,8 +20,10 @@
 #include <vector>
 
 #include "api/async_dns_resolver.h"
+#include "api/packet_socket_factory.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
+#include "rtc_base/async_packet_socket.h"
 #include "rtc_base/network.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/system/rtc_export.h"
@@ -29,8 +31,7 @@
 #include "rtc_base/thread.h"
 
 namespace rtc {
-class AsyncPacketSocket;
-class PacketSocketFactory;
+
 class Thread;
 class NetworkManager;
 class AsyncResolverInterface;
@@ -99,7 +100,7 @@ class RTC_EXPORT StunProber : public sigslot::has_slots<> {
     std::set<std::string> srflx_addrs;
   };
 
-  StunProber(rtc::PacketSocketFactory* socket_factory,
+  StunProber(webrtc::PacketSocketFactory* socket_factory,
              rtc::Thread* thread,
              std::vector<const rtc::Network*> networks);
   ~StunProber() override;
@@ -172,7 +173,7 @@ class RTC_EXPORT StunProber : public sigslot::has_slots<> {
   bool ResolveServerName(const webrtc::SocketAddress& addr);
   void OnServerResolved(const webrtc::AsyncDnsResolverResult& resolver);
 
-  void OnSocketReady(rtc::AsyncPacketSocket* socket,
+  void OnSocketReady(webrtc::AsyncPacketSocket* socket,
                      const webrtc::SocketAddress& addr);
 
   void CreateSockets();
@@ -223,7 +224,7 @@ class RTC_EXPORT StunProber : public sigslot::has_slots<> {
   std::vector<webrtc::SocketAddress> servers_;
 
   // Weak references.
-  rtc::PacketSocketFactory* socket_factory_;
+  webrtc::PacketSocketFactory* socket_factory_;
   rtc::Thread* thread_;
 
   // Accumulate all resolved addresses.
@@ -235,7 +236,7 @@ class RTC_EXPORT StunProber : public sigslot::has_slots<> {
   webrtc::SequenceChecker thread_checker_;
 
   // Temporary storage for created sockets.
-  std::vector<rtc::AsyncPacketSocket*> sockets_;
+  std::vector<webrtc::AsyncPacketSocket*> sockets_;
   // This tracks how many of the sockets are ready.
   size_t total_ready_sockets_ = 0;
 

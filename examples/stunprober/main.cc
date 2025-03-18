@@ -132,10 +132,10 @@ int main(int argc, char* argv[]) {
   rtc::InitializeSSL();
   rtc::InitRandom(rtc::Time32());
   webrtc::test::ScopedKeyValueConfig field_trials;
-  rtc::PhysicalSocketServer socket_server;
+  webrtc::PhysicalSocketServer socket_server;
   rtc::AutoSocketServerThread thread(&socket_server);
   auto socket_factory =
-      std::make_unique<rtc::BasicPacketSocketFactory>(&socket_server);
+      std::make_unique<webrtc::BasicPacketSocketFactory>(&socket_server);
   std::unique_ptr<rtc::BasicNetworkManager> network_manager(
       new rtc::BasicNetworkManager(&socket_server, &field_trials));
   std::vector<const rtc::Network*> networks = network_manager->GetNetworks();

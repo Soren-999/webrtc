@@ -47,7 +47,7 @@ const webrtc::SocketAddress kStunMappedAddr("77.77.77.77", 0);
 class StunProberTest : public ::testing::Test {
  public:
   StunProberTest()
-      : ss_(std::make_unique<rtc::VirtualSocketServer>()),
+      : ss_(std::make_unique<webrtc::VirtualSocketServer>()),
         main_(ss_.get()),
         result_(StunProber::SUCCESS),
         stun_server_1_(
@@ -63,13 +63,13 @@ class StunProberTest : public ::testing::Test {
 
   void set_expected_result(int result) { result_ = result; }
 
-  void CreateProber(rtc::PacketSocketFactory* socket_factory,
+  void CreateProber(webrtc::PacketSocketFactory* socket_factory,
                     std::vector<const rtc::Network*> networks) {
     prober_ = std::make_unique<StunProber>(socket_factory, &main_,
                                            std::move(networks));
   }
 
-  void StartProbing(rtc::PacketSocketFactory* socket_factory,
+  void StartProbing(webrtc::PacketSocketFactory* socket_factory,
                     const std::vector<webrtc::SocketAddress>& addrs,
                     std::vector<const rtc::Network*> networks,
                     bool shared_socket,
@@ -102,7 +102,7 @@ class StunProberTest : public ::testing::Test {
     networks.push_back(&ipv4_network1);
 
     auto socket_factory =
-        std::make_unique<rtc::BasicPacketSocketFactory>(ss_.get());
+        std::make_unique<webrtc::BasicPacketSocketFactory>(ss_.get());
 
     // Set up the expected results for verification.
     std::set<std::string> srflx_addresses;
@@ -140,7 +140,7 @@ class StunProberTest : public ::testing::Test {
     stopped_ = true;
   }
 
-  std::unique_ptr<rtc::VirtualSocketServer> ss_;
+  std::unique_ptr<webrtc::VirtualSocketServer> ss_;
   rtc::AutoSocketServerThread main_;
   std::unique_ptr<StunProber> prober_;
   int result_ = 0;
