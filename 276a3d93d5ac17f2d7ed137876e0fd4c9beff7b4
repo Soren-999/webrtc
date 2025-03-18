@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786a4003_36f96208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-03-18T03:17:25Z",
+      "side": 1,
+      "message": "Overall looks good, but seems like a few unit tests are complaining.\nNot a fault of this CL but I\u0027m starting to think we have too many places hardcoding the expected output, we should look into that as a followup.",
+      "revId": "276a3d93d5ac17f2d7ed137876e0fd4c9beff7b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdb347d_c11766d1",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-03-18T03:17:25Z",
+      "side": 1,
+      "message": "Nit: I would comment on why this reduces false positives, i.e. that for small kernel sizes the 0.2 threshold might cut off an unexpectedly large part of the total filter weight near to the samples.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "276a3d93d5ac17f2d7ed137876e0fd4c9beff7b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
