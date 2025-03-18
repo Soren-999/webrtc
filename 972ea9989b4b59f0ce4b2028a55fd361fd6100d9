@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be95583_7a201e23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-03-18T12:49:51Z",
+      "side": 1,
+      "message": "Hi Sergey,\nHere\u0027s the CL to enabled the adaptive convergence detection for VP8 screenshare.",
+      "revId": "972ea9989b4b59f0ce4b2028a55fd361fd6100d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
