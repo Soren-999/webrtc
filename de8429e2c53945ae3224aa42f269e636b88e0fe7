@@ -16,6 +16,24 @@
       "message": "What abseil revision does WebRTC use when it\u0027s built outside of a Chromium checkout? The approach we adopted in Chromium was\n\n* (behavior change) update the abseil revision, so that it includes the aliasing to std::variant\n* wait and see if anything regresses, e.g. binary size\n* (no-op) update usages of absl::variant to std::variant\n\nIn other words, this CL as is might not be a no-op",
       "revId": "de8429e2c53945ae3224aa42f269e636b88e0fe7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e915e0_e14d2a96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 21539
+      },
+      "writtenOn": "2025-03-18T23:45:23Z",
+      "side": 1,
+      "message": "I just created a standalone webrtc checkout and checked third_party/abseil-cpp/absl/base/options.h. It still has `#define ABSL_OPTION_USE_STD_VARIANT 0`, so this CL is changing behavior.",
+      "parentUuid": "c623e874_52e638ff",
+      "revId": "de8429e2c53945ae3224aa42f269e636b88e0fe7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
