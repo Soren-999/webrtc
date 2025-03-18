@@ -767,7 +767,8 @@ void DtlsTransport::OnSentPacket(rtc::PacketTransportInternal* /* transport */,
 void DtlsTransport::OnReadyToSend(
     rtc::PacketTransportInternal* /* transport */) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
-  if (writable()) {
+  RTC_DCHECK(ice_transport_);
+  if (writable() && ice_transport_->writable()) {
     SignalReadyToSend(this);
   }
 }
@@ -916,7 +917,7 @@ void DtlsTransport::set_writable(bool writable) {
   }
   RTC_LOG(LS_VERBOSE) << ToString() << ": set_writable to: " << writable;
   writable_ = writable;
-  if (writable_) {
+  if (writable_ && ice_transport_->writable()) {
     SignalReadyToSend(this);
   }
   SignalWritableState(this);

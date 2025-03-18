@@ -105,6 +105,7 @@ class DcSctpTransport : public cricket::SctpTransportInternal,
   // Transport callbacks
   void ConnectTransportSignals();
   void DisconnectTransportSignals();
+  void OnTransportReadyToSend(rtc::PacketTransportInternal* transport);
   void OnTransportWritableState(rtc::PacketTransportInternal* transport);
   void OnTransportReadPacket(rtc::PacketTransportInternal* transport,
                              const rtc::ReceivedPacket& packet);
