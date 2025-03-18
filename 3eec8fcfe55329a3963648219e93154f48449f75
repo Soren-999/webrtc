@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b94437_5115ccef",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-18T11:27:46Z",
+      "side": 1,
+      "message": "Changed to callback_\u003dnullptr. Need to reset callback_ to avoid potential usage of an old callback.",
+      "parentUuid": "ba732e5f_bcf9bac8",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "3eec8fcfe55329a3963648219e93154f48449f75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba46156_ac8ee3cd",
@@ -64,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa79b3d_02dd069b",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-18T11:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba46156_ac8ee3cd",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "3eec8fcfe55329a3963648219e93154f48449f75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ba599d0_c303b032",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-03-18T08:42:57Z",
       "side": 1,
       "message": "Maybe I\u0027m missing something, but don\u0027t you need to block somewhere to ensure that the callback has been run before end of test execution?",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "3eec8fcfe55329a3963648219e93154f48449f75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f0405d_17b566e0",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-18T11:27:46Z",
+      "side": 1,
+      "message": "Dav1d doesn\u0027t buffer frames. Callback is expected to be called before Decode() returns.",
+      "parentUuid": "2ba599d0_c303b032",
       "range": {
         "startLine": 99,
         "startChar": 17,
