@@ -663,8 +663,8 @@ void DcSctpTransport::ConnectTransportSignals() {
   if (!transport_) {
     return;
   }
-  transport_->SignalWritableState.connect(
-      this, &DcSctpTransport::OnTransportWritableState);
+  transport_->SignalReadyToSend.connect(
+      this, &DcSctpTransport::OnTransportReadyToSend);
   transport_->RegisterReceivedPacketCallback(
       this, [&](rtc::PacketTransportInternal* transport,
                 const rtc::ReceivedPacket& packet) {
@@ -689,22 +689,21 @@ void DcSctpTransport::DisconnectTransportSignals() {
   if (!transport_) {
     return;
   }
-  transport_->SignalWritableState.disconnect(this);
+  transport_->SignalReadyToSend.disconnect(this);
   transport_->DeregisterReceivedPacketCallback(this);
   transport_->SetOnCloseCallback(nullptr);
   transport_->UnsubscribeDtlsTransportState(this);
 }
 
-void DcSctpTransport::OnTransportWritableState(
+void DcSctpTransport::OnTransportReadyToSend(
     rtc::PacketTransportInternal* transport) {
   RTC_DCHECK_RUN_ON(network_thread_);
   RTC_DCHECK_EQ(transport_, transport);
-  RTC_DLOG(LS_VERBOSE) << debug_name_
-                       << "->OnTransportWritableState(), writable="
-                       << transport->writable() << " socket: "
-                       << (socket_ ? std::to_string(
-                                         static_cast<int>(socket_->state()))
-                                   : "UNSET");
+  RTC_LOG(LS_VERBOSE) << debug_name_ << "->OnTransportReadyToSend(),"
+                      << " writable=" << transport_->writable() << " socket:"
+                      << (socket_ ? std::to_string(
+                                        static_cast<int>(socket_->state()))
+                                  : "UNSET");
   MaybeConnectSocket();
 }
 
