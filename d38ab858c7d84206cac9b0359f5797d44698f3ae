@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331d77d4_6a7d626f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21414
+      },
+      "writtenOn": "2025-03-18T13:59:13Z",
+      "side": 1,
+      "message": "Hello All.\n\nI created dedicated CL instead of abandoned https://webrtc-review.googlesource.com/c/src/+/195621 (don\u0027t have \"Add Patch Set\" permission).",
+      "revId": "d38ab858c7d84206cac9b0359f5797d44698f3ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
