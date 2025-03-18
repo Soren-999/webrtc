@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ef8449_59ddef5b",
+        "filename": "media/sctp/dcsctp_transport_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-18T21:41:06Z",
+      "side": 1,
+      "message": "I wanted to write a variant of this that does not connect if the underlying ice transport not connected but SetWritable on the fake DTLS transport sets writable on the underlying ICE transport and emits the signal.",
+      "revId": "f83db3a6933528ef046e40ff7f8453376533b31f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

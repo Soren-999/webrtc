@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd29bc7e_197d2f14",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-18T21:41:06Z",
+      "side": 1,
+      "message": "While changing writable is hard because of the W3C implications, we are in  control of when we consider ourselves \"ready to send\". Which is when DTLS is writable *and* the ice transport is writable.\n\nThis is what I did in PS15 (by accident... I wanted a new CL) . The SCTP behavior is not easily testable since setting the fake dtls transport writable sets its underlying ICE transport writable.\n\n\"WARP tests\" split to https://webrtc-review.googlesource.com/c/src/+/381640",
+      "parentUuid": "8edac771_bd7f3a21",
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04d63830_aa451b5b",
         "filename": "pc/peer_connection_warp_integrationtest.cc",
         "patchSetId": 10
@@ -139,6 +157,24 @@
       "side": 1,
       "message": "it is a data_channel_integrationtest.cc but that file already exists and uses a different peerconnection wrapper (of which we have too many).\n\ndata_channel_dtls_integrationtest.cc?",
       "parentUuid": "04d63830_aa451b5b",
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d631bf8_0ed53be1",
+        "filename": "pc/peer_connection_warp_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-18T21:41:06Z",
+      "side": 1,
+      "message": "Removed for now. They will be back at some point.",
+      "parentUuid": "9f09c611_119abcf5",
       "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -302,6 +338,30 @@
       "side": 1,
       "message": "Confirmed the above, one of the tests here with params\n    BaselineDataChannel/12  # GetParam() \u003d (\"WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/Enabled/\", false, 1)\ntriggers:\n(p2p_transport_channel.cc:1584): FIPPO ENOTCONN\n(dtls_transport.cc:120): FIPPO RET -1\n\nSplit to https://webrtc-review.googlesource.com/c/src/+/381120",
       "parentUuid": "c944e601_6eda0fc5",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 19
+      },
+      "revId": "4555300bc274f4ac1c601d33bc4f9ccae91f403c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2c352d_f0e54fec",
+        "filename": "pc/peer_connection_warp_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-18T21:41:06Z",
+      "side": 1,
+      "message": "We should add logging (the DTLS packets you let pass... they get dropped there too) but lets discuss in the other CL. Too many cans of worms!",
+      "parentUuid": "c8f02365_75dfe9c2",
       "range": {
         "startLine": 204,
         "startChar": 0,
