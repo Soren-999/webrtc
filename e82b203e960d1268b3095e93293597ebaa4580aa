@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15961b25_0b9322b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-19T20:07:23Z",
+      "side": 1,
+      "message": "Harald asked what the status is :-)\nLet me know if it is easier to have the changes done on your end than to review them, this is mechanical.",
+      "revId": "e82b203e960d1268b3095e93293597ebaa4580aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
