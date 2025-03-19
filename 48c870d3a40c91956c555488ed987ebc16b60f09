@@ -56,6 +56,30 @@
       },
       "revId": "48c870d3a40c91956c555488ed987ebc16b60f09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3692f193_5610dddc",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T22:32:42Z",
+      "side": 1,
+      "message": "Xcode 15.4 (at least) has in `Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/Headers/SCStream.h`:\n```\n/*!\n @abstract userDidStopStream:\n @param stream the SCStream object\n @discussion notifies the delegate that the stream was stopped by the user from the control center module\n */\n- (void)userDidStopStream:(SCStream *)stream NS_SWIFT_NAME(userDidStopStream(_:)) API_AVAILABLE(macos(14.4));\n```\n\n...but it appears to be gone in Xcode 16",
+      "parentUuid": "17143980_74947128",
+      "range": {
+        "startLine": 456,
+        "startChar": 8,
+        "endLine": 456,
+        "endChar": 25
+      },
+      "revId": "48c870d3a40c91956c555488ed987ebc16b60f09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
