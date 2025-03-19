@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd0ad62_972cde4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T14:47:02Z",
+      "side": 1,
+      "message": "I seem to have made all the bots happy, but lost your +1 in the process. Care to re-approve?",
+      "revId": "9abd6b139c5cb0eb167c2e4404e4cee4395b46fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
