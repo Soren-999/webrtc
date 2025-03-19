@@ -68,6 +68,18 @@ SdpMungingType DetermineTransportModification(
         transport_infos_to_set[i].description.transport_options) {
       RTC_LOG(LS_WARNING) << "SDP munging: ice_options does not match last "
                              "created description.";
+      bool created_renomination =
+          absl::c_find(
+              last_created_transport_infos[i].description.transport_options,
+              cricket::ICE_OPTION_RENOMINATION) !=
+          last_created_transport_infos[i].description.transport_options.end();
+      bool set_renomination =
+          absl::c_find(transport_infos_to_set[i].description.transport_options,
+                       cricket::ICE_OPTION_RENOMINATION) !=
+          transport_infos_to_set[i].description.transport_options.end();
+      if (!created_renomination && set_renomination) {
+        return SdpMungingType::kIceOptionsRenomination;
+      }
       return SdpMungingType::kIceOptions;
     }
   }
