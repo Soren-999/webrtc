@@ -17,7 +17,30 @@
 
 namespace webrtc {
 
-enum class MediaType { AUDIO, VIDEO, DATA, UNSUPPORTED, ANY };
+enum class MediaType {
+  AUDIO,
+  VIDEO,
+  DATA,
+  UNSUPPORTED,
+  ANY,
+  // Backwards compatibility values for cricket::MediaType users
+  // TODO: https://issues.webrtc.org/42222911 - deprecate and remove
+  MEDIA_TYPE_AUDIO = AUDIO,
+  MEDIA_TYPE_VIDEO = VIDEO,
+  MEDIA_TYPE_DATA = DATA,
+  MEDIA_TYPE_UNSUPPORTED = UNSUPPORTED,
+};
+
+RTC_EXPORT std::string MediaTypeToString(MediaType type);
+
+template <typename Sink>
+void AbslStringify(Sink& sink, MediaType type) {
+  sink.Append(MediaTypeToString(type));
+}
+
+extern const char kMediaTypeAudio[];
+extern const char kMediaTypeVideo[];
+extern const char kMediaTypeData[];
 
 }  // namespace webrtc
 
@@ -27,18 +50,33 @@ enum class MediaType { AUDIO, VIDEO, DATA, UNSUPPORTED, ANY };
 
 namespace cricket {
 
-enum MediaType {
-  MEDIA_TYPE_AUDIO = static_cast<int>(webrtc::MediaType::AUDIO),
-  MEDIA_TYPE_VIDEO = static_cast<int>(webrtc::MediaType::VIDEO),
-  MEDIA_TYPE_DATA = static_cast<int>(webrtc::MediaType::DATA),
-  MEDIA_TYPE_UNSUPPORTED = static_cast<int>(webrtc::MediaType::UNSUPPORTED),
+using MediaType = webrtc::MediaType;
+using webrtc::kMediaTypeAudio;
+using webrtc::kMediaTypeData;
+using webrtc::kMediaTypeVideo;
+using webrtc::MediaTypeToString;
+
+// Backwards compatibility values for cricket::MediaType users
+// TODO: https://issues.webrtc.org/42222911 - deprecate and remove
+constexpr MediaType MEDIA_TYPE_AUDIO = webrtc::MediaType::AUDIO;
+constexpr MediaType MEDIA_TYPE_VIDEO = webrtc::MediaType::VIDEO;
+constexpr MediaType MEDIA_TYPE_DATA = webrtc::MediaType::DATA;
+constexpr MediaType MEDIA_TYPE_UNSUPPORTED = webrtc::MediaType::UNSUPPORTED;
+
+// Implicit conversion operator that allows cricket::MediaType to be used
+// where an int is expected.
+// TODO: https://issues.webrtc.org/42222911 - deprecate and remove
+class MediaTypeToInt {
+ public:
+  MediaTypeToInt(MediaType type)  // NOLINT: Explicit
+      : value_(static_cast<int>(type)) {}
+  operator int() {  // NOLINT: Explicit
+    return value_;
+  }
+
+ private:
+  int value_;
 };
-
-extern const char kMediaTypeAudio[];
-extern const char kMediaTypeVideo[];
-extern const char kMediaTypeData[];
-
-RTC_EXPORT std::string MediaTypeToString(MediaType type);
 
 }  // namespace cricket
 
