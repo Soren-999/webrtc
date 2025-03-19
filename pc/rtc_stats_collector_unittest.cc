@@ -87,7 +87,6 @@
 #include "rtc_base/ssl_identity.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/string_encode.h"
-#include "rtc_base/strings/json.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
@@ -3222,8 +3221,7 @@ class RTCStatsCollectorTestWithParamKind
         return "A";
       case cricket::MEDIA_TYPE_VIDEO:
         return "V";
-      case cricket::MEDIA_TYPE_DATA:
-      case cricket::MEDIA_TYPE_UNSUPPORTED:
+      default:
         RTC_DCHECK_NOTREACHED();
         return "?";
     }
@@ -3235,8 +3233,7 @@ class RTCStatsCollectorTestWithParamKind
         return "audio";
       case cricket::MEDIA_TYPE_VIDEO:
         return "video";
-      case cricket::MEDIA_TYPE_DATA:
-      case cricket::MEDIA_TYPE_UNSUPPORTED:
+      default:
         RTC_DCHECK_NOTREACHED();
         return "";
     }
@@ -3285,7 +3282,7 @@ class RTCStatsCollectorTestWithParamKind
         return;
       }
       case cricket::MEDIA_TYPE_DATA:
-      case cricket::MEDIA_TYPE_UNSUPPORTED:
+      default:
         RTC_DCHECK_NOTREACHED();
     }
   }

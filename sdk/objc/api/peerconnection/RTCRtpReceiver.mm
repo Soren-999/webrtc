@@ -150,6 +150,8 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
       return RTCRtpMediaTypeData;
     case cricket::MEDIA_TYPE_UNSUPPORTED:
       return RTCRtpMediaTypeUnsupported;
+    case webrtc::MediaType::ANY:
+      return RTCRtpMediaTypeAny;
   }
 }
 
