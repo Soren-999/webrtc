@@ -17,7 +17,19 @@
 
 namespace webrtc {
 
-enum class MediaType { AUDIO, VIDEO, DATA, UNSUPPORTED, ANY };
+enum class MediaType {
+  AUDIO,
+  VIDEO,
+  DATA,
+  UNSUPPORTED,
+  ANY,
+  // Backwards compatibility values for cricket::MediaType users
+  // TODO: https://issues.webrtc.org/42222911 - deprecate and remove
+  MEDIA_TYPE_AUDIO = AUDIO,
+  MEDIA_TYPE_VIDEO = VIDEO,
+  MEDIA_TYPE_DATA = DATA,
+  MEDIA_TYPE_UNSUPPORTED = UNSUPPORTED,
+};
 
 }  // namespace webrtc
 
@@ -27,12 +39,14 @@ enum class MediaType { AUDIO, VIDEO, DATA, UNSUPPORTED, ANY };
 
 namespace cricket {
 
-enum MediaType {
-  MEDIA_TYPE_AUDIO = static_cast<int>(webrtc::MediaType::AUDIO),
-  MEDIA_TYPE_VIDEO = static_cast<int>(webrtc::MediaType::VIDEO),
-  MEDIA_TYPE_DATA = static_cast<int>(webrtc::MediaType::DATA),
-  MEDIA_TYPE_UNSUPPORTED = static_cast<int>(webrtc::MediaType::UNSUPPORTED),
-};
+using MediaType = webrtc::MediaType;
+
+// Backwards compatibility values for cricket::MediaType users
+// TODO: https://issues.webrtc.org/42222911 - deprecate and remove
+constexpr MediaType MEDIA_TYPE_AUDIO = webrtc::MediaType::AUDIO;
+constexpr MediaType MEDIA_TYPE_VIDEO = webrtc::MediaType::VIDEO;
+constexpr MediaType MEDIA_TYPE_DATA = webrtc::MediaType::DATA;
+constexpr MediaType MEDIA_TYPE_UNSUPPORTED = webrtc::MediaType::UNSUPPORTED;
 
 extern const char kMediaTypeAudio[];
 extern const char kMediaTypeVideo[];
