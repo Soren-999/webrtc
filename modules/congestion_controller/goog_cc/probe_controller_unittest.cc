@@ -37,6 +37,7 @@ namespace {
 constexpr DataRate kMinBitrate = DataRate::BitsPerSec(100);
 constexpr DataRate kStartBitrate = DataRate::BitsPerSec(300);
 constexpr DataRate kMaxBitrate = DataRate::BitsPerSec(10000);
+constexpr DataRate kMbpsMultiplier = DataRate::KilobitsPerSec(1000);
 
 constexpr TimeDelta kExponentialProbingTimeout = TimeDelta::Seconds(5);
 
@@ -699,7 +700,6 @@ TEST(ProbeControllerTest, TestExponentialProbingOverflow) {
   ASSERT_THAT(
       probe_controller->OnNetworkAvailability({.network_available = true}),
       IsEmpty());
-  const DataRate kMbpsMultiplier = DataRate::KilobitsPerSec(1000);
   auto probes = probe_controller->SetBitrates(kMinBitrate, 10 * kMbpsMultiplier,
                                               100 * kMbpsMultiplier,
                                               fixture.CurrentTime());
@@ -723,10 +723,9 @@ TEST(ProbeControllerTest, TestAllocatedBitrateCap) {
   ASSERT_THAT(
       probe_controller->OnNetworkAvailability({.network_available = true}),
       IsEmpty());
-  const DataRate kMbpsMultiplier = DataRate::KilobitsPerSec(1000);
-  const DataRate kMaxBitrate = 100 * kMbpsMultiplier;
+  const DataRate max_bitrate = 100 * kMbpsMultiplier;
   auto probes = probe_controller->SetBitrates(
-      kMinBitrate, 10 * kMbpsMultiplier, kMaxBitrate, fixture.CurrentTime());
+      kMinBitrate, 10 * kMbpsMultiplier, max_bitrate, fixture.CurrentTime());
 
   // Configure ALR for periodic probing.
   probe_controller->EnablePeriodicAlrProbing(true);
