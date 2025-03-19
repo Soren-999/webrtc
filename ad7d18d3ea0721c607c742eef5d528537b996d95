@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f18cc4_35576607",
+        "filename": "api/media_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-03-19T08:04:44Z",
+      "side": 1,
+      "message": "These should be marked deprecated with an exception in the using statement.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d311544c_5960c6c7",
+        "filename": "api/media_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-03-19T08:04:44Z",
+      "side": 1,
+      "message": "Are these actually used? Perhaps can be deleted?",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcf5e62_75c49ca6",
+        "filename": "api/media_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-03-19T08:04:44Z",
+      "side": 1,
+      "message": "I would mark this as deprecated",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ee286a_6fe297eb",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-03-19T08:04:44Z",
+      "side": 1,
+      "message": "cricket:: shouldn\u0027t be needed as its exposed in the webrtc namespace.",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3776dc54_49a90d09",
+        "filename": "pc/peer_connection_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-03-19T08:04:44Z",
+      "side": 1,
+      "message": "Perhaps replace these already in this CL",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 34
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
