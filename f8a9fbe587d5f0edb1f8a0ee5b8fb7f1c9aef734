@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d088c65a_801ff924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21414
+      },
+      "writtenOn": "2025-03-19T04:27:41Z",
+      "side": 1,
+      "message": "Fixed presubmit error (added AUTHORS)",
+      "revId": "f8a9fbe587d5f0edb1f8a0ee5b8fb7f1c9aef734",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
