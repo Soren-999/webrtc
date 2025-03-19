@@ -46,6 +46,30 @@
       },
       "revId": "ff4562138c80e939b07ce5e875c285a709e56a8f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63eb9dad_143a1162",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:32:03Z",
+      "side": 1,
+      "message": "The main issue without macros is that you need to check availability in two places; both `ScreenCapturerSckAvailable` and `CreateScreenCapturerSck`. Because if the latter uses `ScreenCapturerSckAvailable`, the compiler doesn\u0027t know you won\u0027t create `ScreenCapturerSck` on macOS \u003c 14 (assuming your deployment target is \u003c 14). It is just a regular runtime check.\n\n\nThe simplified availability function version renders\n`@available does not guard availability here; use if (@available) instead  clang(-Wunsupported-availability-guard)`\n\nI\u0027ll instead do:\n```\n  static bool sonomaOrHigher \u003d ([] {\n    if (@available(macOS 14.0, *)) {\n      return true;\n    }\n    return false;\n  })();\n  return sonomaOrHigher;\n```\n\nIMHO the macros help as they avoid multiple definitions of availability of these APIs. But it sounds like you prefer the two definitions over a macro, so I\u0027ve made that change. I\u0027ve also tightened things a bit per Johannes\u0027 suggestion.",
+      "parentUuid": "239851cb_00f2ddc5",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "revId": "ff4562138c80e939b07ce5e875c285a709e56a8f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
