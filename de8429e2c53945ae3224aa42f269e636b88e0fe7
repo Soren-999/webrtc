@@ -52,6 +52,24 @@
       "parentUuid": "a1e915e0_e14d2a96",
       "revId": "de8429e2c53945ae3224aa42f269e636b88e0fe7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5eeeef_b91e3f78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-19T08:44:28Z",
+      "side": 1,
+      "message": "in theory yes, this does change behavior, but in practice it is noop.\n\nchromium-\u003ewebrtc rolls are a bit behind right now, so standalone WebRTC currently uses older version of abseil. So binary size bot shows a binary size increase.\n\nHowever for webrtc compiled within chromium or internally this change would be a noop.",
+      "parentUuid": "4e4e6410_460e7c9b",
+      "revId": "de8429e2c53945ae3224aa42f269e636b88e0fe7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
