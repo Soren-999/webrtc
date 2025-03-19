@@ -89,6 +89,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938a5af2_677e7c24",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:32:58Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/365093 adds `updateConfiguration`.\nI\u0027ve reordered the callback and the reconfigure.",
+      "parentUuid": "4677fcbd_f0258d57",
+      "revId": "aed2ae1208c4837a31f3427720d7f6c814021fef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5773f68f_b947010b",
@@ -112,6 +130,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e078375_4798a2c8",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5773f68f_b947010b",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 46
+      },
+      "revId": "aed2ae1208c4837a31f3427720d7f6c814021fef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abf8741_44f96048",
@@ -125,6 +167,30 @@
       "writtenOn": "2024-10-16T23:33:43Z",
       "side": 1,
       "message": "NIT: The break/return pairing is a little subtle here, it may be better to be a bit more explicit and set a bool e.g. `needs_processing \u003d false` that is set `true` in the Complete/Started case and then checked to trigger a return?",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 3
+      },
+      "revId": "aed2ae1208c4837a31f3427720d7f6c814021fef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709b8673_483ef70b",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5abf8741_44f96048",
       "range": {
         "startLine": 391,
         "startChar": 0,
