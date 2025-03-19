@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "522da112_3ce667d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:33:30Z",
+      "side": 1,
+      "message": "I don\u0027t have a good way of testing `DelegatedSourceListController` as Firefox doesn\u0027t use it and I\u0027m not set up to build Chromium. Would it be fine to leave full integration of `DelegatedSourceListController` as future work?\n\nI\u0027ll note I did play with it a bit, and had a half-written refactor to use those APIs in Firefox, for both pipewire and SCK. I do remember one issue: the SCContentSharingPicker wouldn\u0027t let itself be closed by the application, only the user, so I couldn\u0027t get `EnsureHidden` to work.",
+      "parentUuid": "0ff1ece9_52ced8a5",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "966d97bb0ec1b69e98b5f05750170c6424a346fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41f12f96_a285a893",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -156,6 +180,30 @@
       "writtenOn": "2024-10-17T00:00:21Z",
       "side": 1,
       "message": "I believe this also interacts poorly with some of the existing code.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "966d97bb0ec1b69e98b5f05750170c6424a346fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00dec6b9_f6df7229",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:33:30Z",
+      "side": 1,
+      "message": "Isn\u0027t this what [BaseCapturerPipeWire::Start](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/linux/wayland/base_capturer_pipewire.cc;l\u003d148;drc\u003d058bfe3ae37a7a245f9c8c6c03f4f7ac48fe179d) does too?",
+      "parentUuid": "41f12f96_a285a893",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -241,6 +289,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c91709_5caf936f",
+        "filename": "modules/desktop_capture/desktop_capturer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:33:30Z",
+      "side": 1,
+      "message": "It is.",
+      "parentUuid": "94138ef6_0ba6956f",
+      "range": {
+        "startLine": 115,
+        "startChar": 50,
+        "endLine": 115,
+        "endChar": 71
+      },
+      "revId": "966d97bb0ec1b69e98b5f05750170c6424a346fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53544dd9_43409a20",
@@ -264,6 +336,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "832e1a07_5a3d3b92",
+        "filename": "modules/desktop_capture/desktop_capturer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:33:30Z",
+      "side": 1,
+      "message": "With the picker, no. But it would be trivial to add.",
+      "parentUuid": "53544dd9_43409a20",
+      "range": {
+        "startLine": 125,
+        "startChar": 13,
+        "endLine": 125,
+        "endChar": 37
+      },
+      "revId": "966d97bb0ec1b69e98b5f05750170c6424a346fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61a1c638_86ec191d",
@@ -277,6 +373,30 @@
       "writtenOn": "2024-10-17T11:16:25Z",
       "side": 1,
       "message": "Shouldn\u0027t this call be conditioned on `capture_options_.allow_sck_system_picker()`?",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 43
+      },
+      "revId": "966d97bb0ec1b69e98b5f05750170c6424a346fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2116b976_61c76432",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:33:30Z",
+      "side": 1,
+      "message": "Makes sense to me.",
+      "parentUuid": "61a1c638_86ec191d",
       "range": {
         "startLine": 189,
         "startChar": 2,
