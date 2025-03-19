@@ -22,7 +22,6 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
-#include "absl/base/nullability.h"
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
@@ -57,6 +56,7 @@
 #include "p2p/base/stun_dictionary.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/client/basic_port_allocator.h"
+#include "p2p/dtls/dtls_stun_piggyback_callbacks.h"
 #include "p2p/test/fake_port_allocator.h"
 #include "p2p/test/mock_active_ice_controller.h"
 #include "p2p/test/mock_ice_controller.h"
@@ -65,6 +65,7 @@
 #include "p2p/test/stun_server.h"
 #include "p2p/test/test_stun_server.h"
 #include "p2p/test/test_turn_server.h"
+#include "rtc_base/buffer.h"
 #include "rtc_base/byte_buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/dscp.h"
@@ -4830,7 +4831,7 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionFromUnknownAddress) {
   uint32_t prflx_priority = ICE_TYPE_PREFERENCE_PRFLX << 24;
   request.AddAttribute(std::make_unique<StunUInt32Attribute>(STUN_ATTR_PRIORITY,
                                                              prflx_priority));
-  TestUDPPort* port = static_cast<TestUDPPort*>(GetPort(&ch));
+  UDPPort* port = static_cast<UDPPort*>(GetPort(&ch));
   port->SignalUnknownAddress(port, webrtc::SocketAddress("1.1.1.1", 1),
                              webrtc::PROTO_UDP, &request, kIceUfrag[1], false);
   Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);

@@ -11,71 +11,30 @@
 #ifndef P2P_TEST_FAKE_PORT_ALLOCATOR_H_
 #define P2P_TEST_FAKE_PORT_ALLOCATOR_H_
 
+#include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
-#include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
-#include "p2p/base/basic_packet_socket_factory.h"
+#include "api/candidate.h"
+#include "api/field_trials_view.h"
+#include "api/packet_socket_factory.h"
+#include "p2p/base/port.h"
 #include "p2p/base/port_allocator.h"
-#include "p2p/base/udp_port.h"
+#include "p2p/base/port_interface.h"
+#include "p2p/base/stun_port.h"
+#include "rtc_base/checks.h"
+#include "rtc_base/ip_address.h"
 #include "rtc_base/memory/always_valid_pointer.h"
-#include "rtc_base/net_helpers.h"
 #include "rtc_base/net_test_helpers.h"
-#include "rtc_base/socket_factory.h"
+#include "rtc_base/network.h"
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/thread.h"
 
 namespace cricket {
-
-class TestUDPPort : public UDPPort {
- public:
-  static TestUDPPort* Create(const PortParametersRef& args,
-                             uint16_t min_port,
-                             uint16_t max_port,
-                             bool emit_localhost_for_anyaddress) {
-    TestUDPPort* port = new TestUDPPort(args, min_port, max_port,
-                                        emit_localhost_for_anyaddress);
-    if (!port->Init()) {
-      delete port;
-      port = nullptr;
-    }
-    return port;
-  }
-
-  static std::unique_ptr<TestUDPPort> Create(
-      const PortParametersRef& args,
-      webrtc::AsyncPacketSocket* socket,
-      bool emit_localhost_for_anyaddress) {
-    auto port = absl::WrapUnique(
-        new TestUDPPort(args, socket, emit_localhost_for_anyaddress));
-    if (!port->Init()) {
-      return nullptr;
-    }
-    return port;
-  }
-
- protected:
-  TestUDPPort(const PortParametersRef& args,
-              uint16_t min_port,
-              uint16_t max_port,
-              bool emit_localhost_for_anyaddress)
-      : UDPPort(args,
-                webrtc::IceCandidateType::kHost,
-                min_port,
-                max_port,
-                emit_localhost_for_anyaddress) {}
-
-  TestUDPPort(const PortParametersRef& args,
-              webrtc::AsyncPacketSocket* socket,
-              bool emit_localhost_for_anyaddress)
-      : UDPPort(args,
-                webrtc::IceCandidateType::kHost,
-                socket,
-                emit_localhost_for_anyaddress) {}
-};
 
 // A FakePortAllocatorSession can be used with either a real or fake socket
 // factory. It gathers a single loopback port, using IPv6 if available and
@@ -125,13 +84,13 @@ class FakePortAllocatorSession : public PortAllocatorSession {
           (rtc::HasIPv6Enabled() && (flags() & PORTALLOCATOR_ENABLE_IPV6))
               ? ipv6_network_
               : ipv4_network_;
-      port_.reset(TestUDPPort::Create({.network_thread = network_thread_,
-                                       .socket_factory = factory_,
-                                       .network = &network,
-                                       .ice_username_fragment = username(),
-                                       .ice_password = password(),
-                                       .field_trials = field_trials_},
-                                      0, 0, false));
+      port_ = UDPPort::Create({.network_thread = network_thread_,
+                               .socket_factory = factory_,
+                               .network = &network,
+                               .ice_username_fragment = username(),
+                               .ice_password = password(),
+                               .field_trials = field_trials_},
+                              0, 0, false, std::nullopt);
       RTC_DCHECK(port_);
       port_->SetIceTiebreaker(allocator_->ice_tiebreaker());
       port_->SubscribePortDestroyed(
