@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad69f1b8_f76b618d",
+        "filename": "modules/desktop_capture/screen_capturer_mac_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:31:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49263a5e_3eb4ebca",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "8312376b602d13e6ea0c91b989801425587d1677",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "542c960e_010e6b5f",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "I don\u0027t know if this is appropriate here, but in Chrome we use CGPreflightScreenCaptureAccess() to check this, see [1](https://source.chromium.org/chromium/chromium/src/+/main:ui/base/cocoa/permissions_utils.mm;drc\u003d6849bf6b37e96bd1c38a5f77f7deaa28b53779c4;bpv\u003d1;bpt\u003d1;l\u003d109).",
       "parentUuid": "542c960e_010e6b5f",
+      "range": {
+        "startLine": 145,
+        "startChar": 35,
+        "endLine": 145,
+        "endChar": 78
+      },
+      "revId": "8312376b602d13e6ea0c91b989801425587d1677",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f6cf57_e553f880",
+        "filename": "modules/desktop_capture/screen_capturer_mac_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:31:47Z",
+      "side": 1,
+      "message": "I\u0027ll use this to skip only when TCC is missing, thanks.",
+      "parentUuid": "f8e11930_5c3e48dc",
       "range": {
         "startLine": 145,
         "startChar": 35,
