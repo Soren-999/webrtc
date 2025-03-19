@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42a08b0_7b903b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T00:04:39Z",
+      "side": 1,
+      "message": "It\u0027s a bit YOLO, but seems like this part wasn\u0027t needed after all?",
+      "revId": "67bac61c492e070f8daa7f92f5211e35d03cfa0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
