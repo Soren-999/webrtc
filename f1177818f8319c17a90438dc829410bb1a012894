@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dedb886_c94dae04",
+        "filename": "modules/desktop_capture/mac/desktop_frame_iosurface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f953b11f_3cac693d",
+      "revId": "f1177818f8319c17a90438dc829410bb1a012894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1099efe6_a7e5532d",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-11T16:55:35Z",
       "side": 1,
       "message": "Please document the new parameters.  What does `data` point to?",
+      "revId": "f1177818f8319c17a90438dc829410bb1a012894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded3f766_d71f163c",
+        "filename": "modules/desktop_capture/mac/desktop_frame_iosurface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1099efe6_a7e5532d",
       "revId": "f1177818f8319c17a90438dc829410bb1a012894",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
