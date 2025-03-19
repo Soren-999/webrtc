@@ -16,6 +16,24 @@
       "message": "davidben: PTAL, copied from your Chromium change. With that we get the 1200+ bytes handshakes which are going to become an issue for DTLS-in-STUN I am working on with jonaso@\n\nChromium/WebRTC itself works out of the box which is great!\nBut I wonder if there is anything we could put into getStats that would allow the API to tell \"this is using PQC\". We have https://w3c.github.io/webrtc-stats/#dom-rtctransportstats-dtlscipher but that does not change from what I can see.",
       "revId": "e49988517fc97fb42398a65a098210ddc3483803",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e627dc_b153b145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T16:21:22Z",
+      "side": 1,
+      "message": "Are there JS libraries to parse https://w3c.github.io/webrtc-stats/#dom-rtccertificatestats-base64certificate ??",
+      "parentUuid": "367990e5_5badd8eb",
+      "revId": "e49988517fc97fb42398a65a098210ddc3483803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
