@@ -248,6 +248,9 @@ class OpenSSLStreamAdapter final : public webrtc::SSLStreamAdapter {
   // 1 == Max
   // 2 == Enabled (both min and max)
   const int force_dtls_13_ = 0;
+
+  // Experimental flag to enable Post-Quantum Cryptography TLS.
+  const bool enable_dtls_pqc_ = false;
 };
 
 /////////////////////////////////////////////////////////////////////////////
