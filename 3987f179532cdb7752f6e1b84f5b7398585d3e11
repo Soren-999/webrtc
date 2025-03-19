@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "948fbcc9_05846b12",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54489fc_d76ae27d",
+      "range": {
+        "startLine": 42,
+        "startChar": 63,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "3987f179532cdb7752f6e1b84f5b7398585d3e11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bbf1d2b_e13b2735",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-10-16T21:02:52Z",
       "side": 1,
       "message": "Looks like the scope of this lock changed, I think it\u0027s probably best to keep it how it was, as otherwise we could be holding this lock while waiting for the `latest_frame_lock_` which could then lead to a potential deadlock.",
+      "revId": "3987f179532cdb7752f6e1b84f5b7398585d3e11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd733270_6c8ab434",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-19T23:32:29Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/365088 clarifies this. I\u0027ve reordered and moved it here.",
+      "parentUuid": "3bbf1d2b_e13b2735",
       "revId": "3987f179532cdb7752f6e1b84f5b7398585d3e11",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
