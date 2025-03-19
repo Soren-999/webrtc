@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "54212937_a5a01ac1",
+        "filename": "api/media_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T08:08:01Z",
+      "side": 1,
+      "message": "Thought I should get it committable first and do that in the next CL.\nIt turns out I need one set of names to handle cricket::MEDIA_TYPE_XXX and a different set of names to handle cricket::MediaType::MEDIA_TYPE_XXX - both occur in the code (which surprised me!)",
+      "parentUuid": "65f18cc4_35576607",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d311544c_5960c6c7",
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "063111c8_d41f436e",
+        "filename": "api/media_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T08:08:01Z",
+      "side": 1,
+      "message": "Next CL. Once we mark it as deprecated, we have to change all the usages in webrtc and Chrome too.",
+      "parentUuid": "fdcf5e62_75c49ca6",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0ee286a_6fe297eb",
         "filename": "api/rtp_parameters.h",
         "patchSetId": 4
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34575243_11e19864",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T08:08:01Z",
+      "side": 1,
+      "message": "Yep, I can revert this - it was from an earlier iteration.",
+      "parentUuid": "a0ee286a_6fe297eb",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3776dc54_49a90d09",
         "filename": "pc/peer_connection_factory.cc",
         "patchSetId": 4
@@ -106,6 +178,30 @@
       "writtenOn": "2025-03-19T08:04:44Z",
       "side": 1,
       "message": "Perhaps replace these already in this CL",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 34
+      },
+      "revId": "ad7d18d3ea0721c607c742eef5d528537b996d95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ab0ced_a11e655a",
+        "filename": "pc/peer_connection_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T08:08:01Z",
+      "side": 1,
+      "message": "Keeping it as small as possible.",
+      "parentUuid": "3776dc54_49a90d09",
       "range": {
         "startLine": 162,
         "startChar": 18,
