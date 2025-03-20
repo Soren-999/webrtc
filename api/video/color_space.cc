@@ -198,7 +198,6 @@ std::string ColorSpace::AsString() const {
     PRINT_ENUM_CASE(RangeID, kInvalid)
     PRINT_ENUM_CASE(RangeID, kLimited)
     PRINT_ENUM_CASE(RangeID, kFull)
-    PRINT_ENUM_CASE(RangeID, kDerived)
   }
   ss << "}";
   return ss.str();
@@ -247,7 +246,7 @@ bool ColorSpace::set_matrix_from_uint8(uint8_t enum_value) {
 
 bool ColorSpace::set_range_from_uint8(uint8_t enum_value) {
   constexpr RangeID kRangeIds[] = {RangeID::kInvalid, RangeID::kLimited,
-                                   RangeID::kFull, RangeID::kDerived};
+                                   RangeID::kFull};
   constexpr uint64_t enum_bitmask = CreateEnumBitmask(kRangeIds);
 
   return SetFromUint8(enum_value, enum_bitmask, &range_);

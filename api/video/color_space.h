@@ -105,8 +105,6 @@ class RTC_EXPORT ColorSpace {
     kLimited = 1,
     // Full RGB color range with RGB values from 0 to 255.
     kFull = 2,
-    // Range is defined by MatrixCoefficients/TransferCharacteristics.
-    kDerived = 3,
     // When adding/removing entries here, please make sure to do the
     // corresponding change to kRangeIds.
   };
