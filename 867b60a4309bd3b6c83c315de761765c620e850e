@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8764898_ab0e5380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-20T23:41:01Z",
+      "side": 1,
+      "message": "Overall seems resaonable at a high level; but I\u0027ll defer to kron@ or tovep@ as Objective-C/SCK experts.",
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64196695_e3ec3afc",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-20T23:41:01Z",
+      "side": 1,
+      "message": "For readability/debugability, I\u0027d prefer to split up the comparison and the increment/decrement. Same for --handle_count_ below",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078ca1c8_af96b518",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-20T23:41:01Z",
+      "side": 1,
+      "message": "NIT: kMaximumStreamCount",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af183f8_3c7ab17e",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-20T23:41:01Z",
+      "side": 1,
+      "message": "This should be done via a helper function, and IMO, the extra logic to cleanly separate while nice only adds extra code complexity that I don\u0027t think is needed.",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
