@@ -12,6 +12,8 @@
 
 #include <string.h>
 
+#include <cstdint>
+
 #include "test/gtest.h"
 
 namespace webrtc {

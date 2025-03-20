@@ -13,8 +13,8 @@
 #include <stdlib.h>
 
 #include <algorithm>
-#include <cstdint>
 
+#include "modules/desktop_capture/desktop_geometry.h"
 #include "test/gtest.h"
 
 namespace webrtc {
