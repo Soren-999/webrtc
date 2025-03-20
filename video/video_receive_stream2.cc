@@ -85,6 +85,9 @@ class WebRtcRecordableEncodedFrame : public RecordableEncodedFrame {
     if (frame.ColorSpace()) {
       color_space_ = *frame.ColorSpace();
     }
+    if (frame.Rotation()) {
+      transformation_ = *frame.Rotation();
+    }
   }
 
   // VideoEncodedSinkInterface::FrameBuffer
@@ -95,6 +98,10 @@ class WebRtcRecordableEncodedFrame : public RecordableEncodedFrame {
 
   std::optional<webrtc::ColorSpace> color_space() const override {
     return color_space_;
+  }
+
+  std::optional<webrtc::VideoRotation> rotation() const override {
+    return transformation_;
   }
 
   VideoCodecType codec() const override { return codec_; }
@@ -114,6 +121,7 @@ class WebRtcRecordableEncodedFrame : public RecordableEncodedFrame {
   bool is_key_frame_;
   EncodedResolution resolution_;
   std::optional<webrtc::ColorSpace> color_space_;
+  std::optional<webrtc::VideoRotation> transformation_;
 };
 
 RenderResolution InitialDecoderResolution(const FieldTrialsView& field_trials) {

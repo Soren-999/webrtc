@@ -145,6 +145,11 @@ class RTC_EXPORT EncodedImage {
     color_space_ = color_space;
   }
 
+  const webrtc::VideoRotation* Rotation() const { return &rotation_; }
+  void SetRotation(const std::optional<webrtc::VideoRotation>& rotation) {
+    rotation_ = rotation.value_or(kVideoRotation_0);
+  }
+
   std::optional<VideoPlayoutDelay> PlayoutDelay() const {
     return playout_delay_;
   }
