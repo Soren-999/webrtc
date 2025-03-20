@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba0aebb_1973fe64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-20T08:06:07Z",
+      "side": 1,
+      "message": "```suggestion\n```\ndon\u0027t reference persons in CL descriptions. They last forever.",
+      "revId": "23d5a9340a8a5f86b5b07a530059b2e93f5d1e9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3cef63_8b4634f7",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-20T08:06:07Z",
+      "side": 1,
+      "message": "```suggestion\n    // so as to not confuse other part of stack (such as sctp).\n```",
+      "revId": "23d5a9340a8a5f86b5b07a530059b2e93f5d1e9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee43263f_a51364ca",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-20T08:06:07Z",
+      "side": 1,
+      "message": "```suggestion\n  // used to prevent \"spurious\" Dtls::Writable with DTLS-in-STUN,\n```",
+      "revId": "23d5a9340a8a5f86b5b07a530059b2e93f5d1e9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406c2f9b_72728a63",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-20T08:06:07Z",
+      "side": 1,
+      "message": "```suggestion\n  // where DTLS can become writable before stun. This can confuse other parts\n```",
+      "revId": "23d5a9340a8a5f86b5b07a530059b2e93f5d1e9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
