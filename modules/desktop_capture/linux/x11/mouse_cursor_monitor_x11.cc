@@ -10,6 +10,7 @@
 
 #include "modules/desktop_capture/linux/x11/mouse_cursor_monitor_x11.h"
 
+#include <X11/X.h>
 #include <X11/Xlib.h>
 #include <X11/extensions/Xfixes.h>
 #include <X11/extensions/xfixeswire.h>
