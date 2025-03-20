@@ -352,7 +352,7 @@ class EventLogger final {
   webrtc::Mutex mutex_;
   std::vector<TraceEvent> trace_events_ RTC_GUARDED_BY(mutex_);
   rtc::PlatformThread logging_thread_;
-  rtc::Event shutdown_event_;
+  webrtc::Event shutdown_event_;
   webrtc::SequenceChecker thread_checker_;
   FILE* output_file_ = nullptr;
   bool output_file_owned_ = false;
