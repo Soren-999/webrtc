@@ -19,6 +19,8 @@
 #include "api/video/encoded_frame.h"
 #include "common_video/test/utilities.h"
 #include "modules/video_coding/decoder_database.h"
+#include "modules/video_coding/include/video_coding_defines.h"
+#include "modules/video_coding/include/video_error_codes.h"
 #include "modules/video_coding/timing/timing.h"
 #include "system_wrappers/include/clock.h"
 #include "test/gmock.h"

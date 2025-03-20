@@ -10,6 +10,7 @@
 
 #include "modules/video_coding/codecs/av1/dav1d_decoder.h"
 
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <utility>
