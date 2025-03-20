@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d15a859_ec6bcdd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-20T10:13:19Z",
+      "side": 1,
+      "message": "After running into some issues trying to apply (and review) iwyu, I find these forward declarations do more harm than good.",
+      "revId": "cf2eeed07ba6d47366e9e43348d030dd5c8cd65e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
