@@ -5200,15 +5200,20 @@ bool SdpOfferAnswerHandler::UseCandidate(
 
   rtc::Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
+  const Candidate& c = candidate->candidate();
+  RTCError error = VerifyCandidate(c);
+  if (!error.ok()) {
+    RTC_LOG(LS_WARNING) << "Invalid candidate: " << c.ToString();
+    return true;
+  }
+
   RTCErrorOr<const ContentInfo*> result =
       FindContentInfo(remote_description(), candidate);
   if (!result.ok())
     return false;
 
-  const Candidate& c = candidate->candidate();
-  RTCError error = VerifyCandidate(c);
-  if (!error.ok()) {
-    RTC_LOG(LS_WARNING) << "Invalid candidate: " << c.ToString();
+  if (result.value()->rejected) {
+    // Silently ignore candidates added to rejected m-lines.
     return true;
   }
 
