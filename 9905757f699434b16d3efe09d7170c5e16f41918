@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c57ed7_c84e6f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-20T17:06:34Z",
+      "side": 1,
+      "message": "I think this seems fine now with the slight rename.",
+      "revId": "9905757f699434b16d3efe09d7170c5e16f41918",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b098015b_ff9165ed",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-20T17:06:34Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t catch this earlier, but for function vars, naming style is to do e.g. `has_frame_to_process` (For all of these)",
+      "range": {
+        "startLine": 379,
+        "startChar": 7,
+        "endLine": 379,
+        "endChar": 24
+      },
+      "revId": "9905757f699434b16d3efe09d7170c5e16f41918",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
