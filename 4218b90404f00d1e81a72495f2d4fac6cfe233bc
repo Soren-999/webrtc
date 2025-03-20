@@ -34,6 +34,24 @@
       "parentUuid": "bb691557_6401952d",
       "revId": "4218b90404f00d1e81a72495f2d4fac6cfe233bc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90314846_66303b11",
+        "filename": "modules/congestion_controller/goog_cc/robust_throughput_estimator_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-20T08:58:33Z",
+      "side": 1,
+      "message": "Another way is to rewrite this block: introduce a new generic matcher Near (I wish gtest had such a generic rather than double specific matcher):\nMATCHER_P2(IsNear, v, margin, \"\") { return v - margin \u003c\u003d arg \u0026\u0026 arg \u003c\u003d v + margin; }\n\nThen variable wont\u0027t be needed at all:\nEXPECT_THAT(throughput_estimator.bitrate(), IsNear(send_rate, 0.05 * send_rate));\nSuch comparison would also nicely handle nullopt special case that is smaller than any value.",
+      "parentUuid": "ebfc6e15_c64574ed",
+      "revId": "4218b90404f00d1e81a72495f2d4fac6cfe233bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
