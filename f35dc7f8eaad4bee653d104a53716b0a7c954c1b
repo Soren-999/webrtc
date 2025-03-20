@@ -16,6 +16,23 @@
       "message": "I bet this one has internal usage, why else would the header be in API.\nThe cheap alternative would be to rename codec_name to codec_name_to_set in the fixture_impl.cc",
       "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bbdf47_5fdce823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-20T23:18:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t look right to me. I would assume that the codec name pops up in some debug printout somewhere. We could rename it to test_codec_name or somethng, but where does the codec_name that it shadows live?",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
