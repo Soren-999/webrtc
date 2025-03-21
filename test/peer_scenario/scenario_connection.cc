@@ -139,6 +139,7 @@ ScenarioIceConnectionImpl::ScenarioIceConnectionImpl(
       network_manager_(manager_->ReleaseNetworkManager()),
       packet_socket_factory_(manager_->socket_factory()),
       port_allocator_(std::make_unique<cricket::BasicPortAllocator>(
+          env,
           network_manager_.get(),
           &packet_socket_factory_)),
       jsep_controller_(
