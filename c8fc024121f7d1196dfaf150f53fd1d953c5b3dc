@@ -139,6 +139,24 @@
       "parentUuid": "3a670936_eb0bc791",
       "revId": "c8fc024121f7d1196dfaf150f53fd1d953c5b3dc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71195631_15188d85",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7759,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-03-21T12:42:15Z",
+      "side": 1,
+      "message": "Err... I have no memory of this place. Especially in my current jetlagged condition.\nIf I have to guess what this was about then `OnBitrateUpdatedAndWaitForManagedResources()` was required to run for some sort of state update but it returned early if the bitrate hadn\u0027t changed..?\nAnyway I have no problem with removing this code if the tests still work, quite likely refactorings have changed underlying behavior over the years.\nIt\u0027s a testament to our code often not being written with testability in mind :/",
+      "parentUuid": "25ecb52f_a3003ad7",
+      "revId": "c8fc024121f7d1196dfaf150f53fd1d953c5b3dc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
