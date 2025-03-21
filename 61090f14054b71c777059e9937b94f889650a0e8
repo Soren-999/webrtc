@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2386efd0_eddef0d7",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-03-21T10:58:59Z",
+      "side": 0,
+      "message": "I think we can still keep this comment, this is to understand why we assing monitor per frame and not just have it assigned globally.",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 78
+      },
+      "revId": "61090f14054b71c777059e9937b94f889650a0e8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
