@@ -12,27 +12,38 @@
 
 #include <memory>
 #include <optional>
+#include <string>
+#include <tuple>
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
+#include "api/environment/environment.h"
+#include "api/environment/environment_factory.h"
 #include "api/video/encoded_image.h"
 #include "api/video/video_frame.h"
 #include "api/video_codecs/video_decoder.h"
 #include "modules/video_coding/include/video_error_codes.h"
+#include "test/explicit_key_value_config.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
 namespace webrtc {
+namespace test {
 namespace {
 
+using ::testing::make_tuple;
 using ::testing::NotNull;
+using ::testing::TestWithParam;
+using ::testing::tuple;
+using ::testing::Values;
 
 class TestAv1Decoder : public DecodedImageCallback {
  public:
   using DecodeCallback =
       absl::AnyInvocable<void(const VideoFrame& decoded_frame)>;
 
-  TestAv1Decoder() : decoder_(CreateDav1dDecoder()) {
+  explicit TestAv1Decoder(const Environment& env)
+      : decoder_(CreateDav1dDecoder(env)) {
     if (decoder_ == nullptr) {
       ADD_FAILURE() << "Failed to create decoder";
       return;
@@ -76,7 +87,12 @@ class TestAv1Decoder : public DecodedImageCallback {
   DecodeCallback callback_;
 };
 
-TEST(Dav1dDecoderTest, DeliversRenderResolution) {
+using Dav1dDecoderResolutionTest =
+    TestWithParam<tuple<std::string /*field_trials*/,
+                        int /*expected_width*/,
+                        int /*expected_height*/>>;
+
+TEST_P(Dav1dDecoderResolutionTest, CropDecodedResolution) {
   // Verifies that dav1d decoder sets render resolution in decoded frame and
   // that the decoder wrapper removes padding.
 
@@ -89,16 +105,35 @@ TEST(Dav1dDecoderTest, DeliversRenderResolution) {
   EncodedImage encoded_frame;
   encoded_frame.SetEncodedData(EncodedImageBuffer::Create(data, sizeof(data)));
 
-  TestAv1Decoder decoder;
+  std::string field_trials = std::get<0>(GetParam());
+  int expected_width = std::get<1>(GetParam());
+  int expected_height = std::get<2>(GetParam());
+
+  const Environment env =
+      CreateEnvironment(std::make_unique<ExplicitKeyValueConfig>(field_trials));
+  TestAv1Decoder decoder(env);
   int num_decoded_frames = 0;
-  decoder.Decode(encoded_frame,
-                 [&num_decoded_frames](const VideoFrame& decoded_frame) {
-                   EXPECT_EQ(decoded_frame.width(), 32);
-                   EXPECT_EQ(decoded_frame.height(), 16);
-                   ++num_decoded_frames;
-                 });
+  decoder.Decode(encoded_frame, [&](const VideoFrame& decoded_frame) {
+    EXPECT_EQ(decoded_frame.width(), expected_width);
+    EXPECT_EQ(decoded_frame.height(), expected_height);
+    ++num_decoded_frames;
+  });
   EXPECT_EQ(num_decoded_frames, 1);
 }
 
+INSTANTIATE_TEST_SUITE_P(
+    CropDecodedResolution,
+    Dav1dDecoderResolutionTest,
+    Values(make_tuple("",
+                      /*expected_width=*/32,
+                      /*expected_height=*/16),
+           make_tuple("WebRTC-Dav1dDecoder-CropToRenderResolution/Disabled/",
+                      /*expected_width=*/36,
+                      /*expected_height=*/20),
+           make_tuple("WebRTC-Dav1dDecoder-CropToRenderResolution/Enabled/",
+                      /*expected_width=*/32,
+                      /*expected_height=*/16)));
+
 }  // namespace
+}  // namespace test
 }  // namespace webrtc
