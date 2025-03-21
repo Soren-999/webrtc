@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6321f3_14f3c274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-21T14:58:06Z",
+      "side": 1,
+      "message": "I see tests that output resolution match render resolution.\nAny planned test to verified it does that with cropping rather than with scaling?",
+      "revId": "e388285d3547604a4a1e1e9f7af2bb306f69e1d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada5b47f_f2f1d768",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-21T14:58:06Z",
+      "side": 1,
+      "message": "I think testing::tuple is an alias to std::tuple - normally you should prefer std types. (same for make_tuple)\n\nBut, I do not think tuple is appropriate here anyway.\nmake_tuple should be avoided even more than tuple ( go/totw/238 )",
+      "revId": "e388285d3547604a4a1e1e9f7af2bb306f69e1d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde71201_276cc842",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-21T14:58:06Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Structs_vs._Tuples\n\n“Prefer to use a struct instead of a pair or a tuple whenever the elements can have meaningful names.”\n\nThough, I\u0027m not sure parametrized test is justified here in the first place.\n\nIn particular it puts expectation values a bit away from the data.\nAnother way is to add a bit more functions to the TestAv1Decoder, e.g. it may track number of decoded frames and keep a copy of the last one.\n\nThen put data[] into constant:\n\nconstexpr uint8_t kAv1FrameWith36x20EncodededAnd32x16RenderResolution[] \u003d {...};\n\nor helper function\n\nEncodedImage Av1FrameWith36x20EncodededAnd32x16RenderResolution() {...}\n\n\nAnd then have 3 small tests:\n\nTEST(Dav1dDecoderTest, CropDecodedResolutionByDefault) {\n  TestAv1Decoder decoder(CreateEnvironment());\n  decoder.Decode(Av1FrameWith36x20EncodededAnd32x16RenderResolution());\n  \n  ASSERT_EQ(decoder.num_decoded_frames(), 1);\n  EXPECT_EQ(decoder.last_frame().width(), 32);\n  EXPECT_EQ(decoder.last_frame().height(), 16);\n}\n\nTEST(Dav1dDecoderTest, KeepsFrameResolutionWhenCropIsDisabled) {\n  TestAv1Decoder decoder(CreateEnvironment(std::make_unique\u003cExplicitKeyValueConfig\u003e(\".../Disabled/\")));\n  decoder.Decode(Av1FrameWith36x20EncodededAnd32x16RenderResolution());\n  \n  ASSERT_EQ(decoder.num_decoded_frames(), 1);\n  EXPECT_EQ(decoder.last_frame().width(), 36);\n  EXPECT_EQ(decoder.last_frame().height(), 20);\n}",
+      "range": {
+        "startLine": 91,
+        "startChar": 18,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "e388285d3547604a4a1e1e9f7af2bb306f69e1d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f69c06a_06e370d5",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-21T14:58:06Z",
+      "side": 1,
+      "message": "Environment prefers to be the 1st parameter.\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/api/environment/environment.h#38",
+      "revId": "e388285d3547604a4a1e1e9f7af2bb306f69e1d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
