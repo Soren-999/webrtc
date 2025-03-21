@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764f76c4_d893efb2",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-03-21T00:12:03Z",
+      "side": 1,
+      "message": "Should we add a test for this regression?",
+      "range": {
+        "startLine": 472,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 20
+      },
+      "revId": "5e9a1174300ebc0263f1394dfbbec7319699ecfb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c1c20a_73636c55",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-03-21T00:12:03Z",
+      "side": 1,
+      "message": "```suggestion\n  // WgcCaptureSession supports capturing a window as well as a screen.\n  // If it is a window, `source_id` is the HWND of the window to be\n  // captured, which is never `0`\u0027. If it is a screen, `source_id` is a number\n  // in a 0-based monitor index.\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "5e9a1174300ebc0263f1394dfbbec7319699ecfb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
