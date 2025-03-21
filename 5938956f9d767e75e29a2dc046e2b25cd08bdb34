@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "5938956f9d767e75e29a2dc046e2b25cd08bdb34",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72855336_0cfab752",
+        "filename": "modules/video_coding/codecs/av1/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-21T15:57:38Z",
+      "side": 1,
+      "message": "```suggestion\n    \"../../../../api/environment\",\n```\n\nThat what tool prefer to add when dependency is missing:\n\n`python3 ./tools_webrtc/gn_check_autofix.py -C out/Default`",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "5938956f9d767e75e29a2dc046e2b25cd08bdb34",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98e818f_79874a42",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-21T15:57:38Z",
+      "side": 1,
+      "message": "if you switch to std::optional, then this become simpler:\n\n```suggestion\n    decoded_frame_ \u003d std::move(decoded_frame);\n```\nor\n```suggestion\n    decoded_frame_.emplace(std::move(decoded_frame));\n```",
+      "revId": "5938956f9d767e75e29a2dc046e2b25cd08bdb34",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eff15dc_2389244f",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-21T15:57:38Z",
+      "side": 1,
+      "message": "or optional\n\nhttps://abseil.io/tips/123\n\n```suggestion\n  std::optional\u003cVideoFrame\u003e decoded_frame_;\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "5938956f9d767e75e29a2dc046e2b25cd08bdb34",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
