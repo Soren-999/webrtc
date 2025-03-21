@@ -76,8 +76,8 @@ VideoEncoder::Settings DefaultEncoderSettings() {
 
 class TestAv1Decoder {
  public:
-  explicit TestAv1Decoder(int decoder_id)
-      : decoder_id_(decoder_id), decoder_(CreateDav1dDecoder()) {
+  explicit TestAv1Decoder(int decoder_id, const Environment& env)
+      : decoder_id_(decoder_id), decoder_(CreateDav1dDecoder(env)) {
     if (decoder_ == nullptr) {
       ADD_FAILURE() << "Failed to create a decoder#" << decoder_id_;
       return;
@@ -137,7 +137,7 @@ class TestAv1Decoder {
 
 TEST(LibaomAv1Test, EncodeDecode) {
   const Environment env = CreateEnvironment();
-  TestAv1Decoder decoder(0);
+  TestAv1Decoder decoder(0, env);
   std::unique_ptr<VideoEncoder> encoder = CreateLibaomAv1Encoder(env);
   VideoCodec codec_settings = DefaultCodecSettings();
   ASSERT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
