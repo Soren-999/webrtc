@@ -105,6 +105,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e17052_6f2f5582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-21T03:28:03Z",
+      "side": 1,
+      "message": "taking the shortcut",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff9326ca_2eac8afa",
