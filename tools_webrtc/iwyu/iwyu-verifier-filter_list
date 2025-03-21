@@ -1,0 +1,7 @@
+# These files are ignored by the iwyu-verfier bot.
+examples/androidnativeapi/jni/
+examples/androidvoip/jni/
+examples/objc/
+examples/objcnativeapi/objc/
+test/ios/
+test/mac/
