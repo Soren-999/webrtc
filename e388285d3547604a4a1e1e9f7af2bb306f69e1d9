@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "215e8186_c5d1e7e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-21T15:51:01Z",
+      "side": 1,
+      "message": "That would require some pixel-level matching test. That would be good to have. But not strictly necessary at this point given that cropping is the only implemented functionality for now. I tested cropping with real encoder and decoder using video_codec_perf_tests in scope of https://webrtc-review.googlesource.com/c/src/+/381340.",
+      "parentUuid": "ff6321f3_14f3c274",
+      "revId": "e388285d3547604a4a1e1e9f7af2bb306f69e1d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ada5b47f_f2f1d768",
         "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
         "patchSetId": 5
@@ -60,6 +78,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7cfb48e9_3b83d425",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-21T15:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde71201_276cc842",
+      "range": {
+        "startLine": 91,
+        "startChar": 18,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "e388285d3547604a4a1e1e9f7af2bb306f69e1d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9f69c06a_06e370d5",
         "filename": "modules/video_coding/codecs/av1/libaom_av1_unittest.cc",
         "patchSetId": 5
@@ -71,6 +113,24 @@
       "writtenOn": "2025-03-21T14:58:06Z",
       "side": 1,
       "message": "Environment prefers to be the 1st parameter.\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/api/environment/environment.h#38",
+      "revId": "e388285d3547604a4a1e1e9f7af2bb306f69e1d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789661bc_62f872c1",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-21T15:51:01Z",
+      "side": 1,
+      "message": "Swapped",
+      "parentUuid": "9f69c06a_06e370d5",
       "revId": "e388285d3547604a4a1e1e9f7af2bb306f69e1d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
