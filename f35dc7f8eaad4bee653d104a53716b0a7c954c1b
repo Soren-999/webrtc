@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a386cc0_c7e25e4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T01:46:14Z",
+      "side": 1,
+      "message": "and it makes it totally confusing what\u0027s actually happening, because the same name (CreateConfig) is used with different parameters in different test files.",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a4b011e0_bfee36ed",
@@ -49,6 +66,109 @@
       "side": 1,
       "message": "The VideoCodecTestFixture ::Config struct has a codec_name member which is also used by SetCodecSettings.",
       "parentUuid": "f4bbdf47_5fdce823",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9996a48_0181c2ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T01:46:14Z",
+      "side": 1,
+      "message": "Yes, and that\u0027s what this parameter to SetCodecSettings() sets. The parameter looks to be used. I\u0027m surprised the bots didn\u0027t barf at this.",
+      "parentUuid": "5119c0ea_e1fb038b",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2e83f3_90fd11c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T01:46:14Z",
+      "side": 1,
+      "message": "Suggesting a different angle of attack.",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9326ca_2eac8afa",
+        "filename": "api/test/videocodec_test_fixture.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T01:46:14Z",
+      "side": 1,
+      "message": "A nicer refactoring (if you want to remove the parameter) would be to make this constructor take a codec name.",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f8bf8a_b5d3975e",
+        "filename": "api/test/videocodec_test_fixture.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T01:46:14Z",
+      "side": 1,
+      "message": "And mark this one const, as it\u0027s set at construction time and should have no reason to change, ever.",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f56803f_97619dd2",
+        "filename": "modules/video_coding/codecs/test/videocodec_test_fixture_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T01:46:14Z",
+      "side": 1,
+      "message": "the shorter fix is to rename the codec argument to codec_in.",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66a7e4c_1040c2da",
+        "filename": "modules/video_coding/codecs/test/videocodec_test_libvpx.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T01:46:14Z",
+      "side": 1,
+      "message": "Now this is a Bad Bad shadowing - CreateConfig in the av1 case takes a filename parameter, here you\u0027re making it take a codec name parameter.",
       "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
