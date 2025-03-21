@@ -2629,6 +2629,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "//third_party/abseil-cpp/absl/memory",
       "//third_party/abseil-cpp/absl/strings",
       "//third_party/abseil-cpp/absl/strings:string_view",
+      "//third_party/jsoncpp:jsoncpp",
     ]
 
     # These deps are kept separately because they can't be automatically
