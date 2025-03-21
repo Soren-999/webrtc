@@ -947,17 +947,20 @@ if (rtc_include_tests) {
       "test/fake_port_allocator.h",
     ]
     deps = [
-      ":basic_packet_socket_factory",
-      ":connection",
+      ":port",
       ":port_allocator",
-      ":udp_port",
-      "../rtc_base:net_helpers",
+      ":port_interface",
+      ":stun_port",
+      "../api:candidate",
+      "../api:field_trials_view",
+      "../api:packet_socket_factory",
+      "../rtc_base:checks",
+      "../rtc_base:ip_address",
       "../rtc_base:net_test_helpers",
-      "../rtc_base:socket_factory",
+      "../rtc_base:network",
       "../rtc_base:task_queue_for_test",
       "../rtc_base:threading",
       "../rtc_base/memory:always_valid_pointer",
-      "//third_party/abseil-cpp/absl/memory",
       "//third_party/abseil-cpp/absl/strings:string_view",
     ]
   }
