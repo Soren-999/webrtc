@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62deaa79_2d5e6d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T11:02:37Z",
+      "side": 1,
+      "message": "Seems straightforward, but the bots are red.\nExpecting to approve when the bots are happy.",
+      "revId": "f77d7f724bc2e19b95b2a61e3c0d2b627898984a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4abefc_b43543a5",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-21T11:02:37Z",
+      "side": 1,
+      "message": "Is it zero if it\u0027s unset, or zero when it\u0027s the first layer? Not that the test cares much, but it\u0027s nice to have an opinion on this.",
+      "revId": "f77d7f724bc2e19b95b2a61e3c0d2b627898984a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
