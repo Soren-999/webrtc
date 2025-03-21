@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "50e89bfb_460cbb35",
+        "filename": "modules/video_coding/codecs/av1/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-21T16:12:41Z",
+      "side": 1,
+      "message": "removed :environment",
+      "parentUuid": "72855336_0cfab752",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "5938956f9d767e75e29a2dc046e2b25cd08bdb34",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e98e818f_79874a42",
         "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
         "patchSetId": 7
@@ -71,6 +95,30 @@
       "writtenOn": "2025-03-21T15:57:38Z",
       "side": 1,
       "message": "or optional\n\nhttps://abseil.io/tips/123\n\n```suggestion\n  std::optional\u003cVideoFrame\u003e decoded_frame_;\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "5938956f9d767e75e29a2dc046e2b25cd08bdb34",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c67e58d_22083e59",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-21T16:12:41Z",
+      "side": 1,
+      "message": "switched to optional",
+      "parentUuid": "8eff15dc_2389244f",
       "range": {
         "startLine": 86,
         "startChar": 7,
