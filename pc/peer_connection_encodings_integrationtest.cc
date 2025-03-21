@@ -338,6 +338,9 @@ class PeerConnectionEncodingsIntegrationTest : public ::testing::Test {
     std::unique_ptr<SessionDescriptionInterface> answer =
         CreateAnswer(remote_pc_wrapper);
     EXPECT_TRUE(answer);
+    if (!answer) {
+      return;
+    }
     p1 = SetLocalDescription(remote_pc_wrapper, answer.get());
     // Modify the answer before handoff because `local_pc_wrapper` should still
     // send simulcast.

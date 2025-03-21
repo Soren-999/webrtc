@@ -734,16 +734,6 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
   cricket::StreamParamsVec current_streams =
       GetCurrentStreamParams(current_active_contents);
 
-  cricket::CodecList offer_audio_codecs;
-  cricket::CodecList offer_video_codecs;
-
-  // TODO: issues.webrtc.org/360058654 - Get codecs when we know the right mid.
-  RTCError error = codec_lookup_helper_->CodecVendor("")->GetCodecsForOffer(
-      current_active_contents, offer_audio_codecs, offer_video_codecs);
-  if (!error.ok()) {
-    return error;
-  }
-
   AudioVideoRtpHeaderExtensions extensions_with_ids =
       GetOfferedRtpHeaderExtensionsWithIds(
           current_active_contents, session_options.offer_extmap_allow_mixed,
@@ -764,7 +754,18 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
     }
     switch (media_description_options.type) {
       case cricket::MEDIA_TYPE_AUDIO:
-      case cricket::MEDIA_TYPE_VIDEO:
+      case cricket::MEDIA_TYPE_VIDEO: {
+        cricket::CodecList offer_audio_codecs;
+        cricket::CodecList offer_video_codecs;
+
+        RTCError error =
+            codec_lookup_helper_->CodecVendor(media_description_options.mid)
+                ->GetCodecsForOffer(current_active_contents, offer_audio_codecs,
+                                    offer_video_codecs);
+        if (!error.ok()) {
+          return error;
+        }
+
         error = AddRtpContentForOffer(
             media_description_options, session_options, current_content,
             current_description,
@@ -776,22 +777,29 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
                 : offer_video_codecs,
             &current_streams, offer.get(), &ice_credentials);
         break;
-      case cricket::MEDIA_TYPE_DATA:
-        error = AddDataContentForOffer(media_description_options,
-                                       session_options, current_content,
-                                       current_description, &current_streams,
-                                       offer.get(), &ice_credentials);
+      }
+      case cricket::MEDIA_TYPE_DATA: {
+        RTCError error = AddDataContentForOffer(
+            media_description_options, session_options, current_content,
+            current_description, &current_streams, offer.get(),
+            &ice_credentials);
+        if (!error.ok()) {
+          return error;
+        }
+
         break;
-      case cricket::MEDIA_TYPE_UNSUPPORTED:
-        error = AddUnsupportedContentForOffer(
+      }
+      case cricket::MEDIA_TYPE_UNSUPPORTED: {
+        RTCError error = AddUnsupportedContentForOffer(
             media_description_options, session_options, current_content,
             current_description, offer.get(), &ice_credentials);
+        if (!error.ok()) {
+          return error;
+        }
         break;
+      }
       default:
         RTC_DCHECK_NOTREACHED();
-    }
-    if (!error.ok()) {
-      return error;
     }
     ++msection_index;
   }

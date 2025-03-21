@@ -130,8 +130,10 @@ const Codec* GetAssociatedCodecForRed(const CodecList& codec_list,
                                       const Codec& red_codec) {
   std::string fmtp;
   if (!red_codec.GetParam(kCodecParamNotInNameValueFormat, &fmtp)) {
-    // Don't log for video/RED where this is normal.
-    if (red_codec.type == Codec::Type::kAudio) {
+    // Don't log for video/RED where this is normal, or for ID kIdNotSet where
+    // it isn't allocated yet
+    if (red_codec.type == Codec::Type::kAudio &&
+        red_codec.id != Codec::kIdNotSet) {
       RTC_LOG(LS_WARNING) << "RED codec " << red_codec.id
                           << " is missing an associated payload type.";
     }
@@ -619,6 +621,8 @@ webrtc::RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
         used_pltypes.FindAndSetIdUsed(&codec);
       }
       // Add other supported codecs.
+      RTC_LOG(LS_ERROR) << "DEBUG: Supported codecs for offer "
+                        << supported_codecs;
       for (const Codec& codec : supported_codecs) {
         std::optional<Codec> found_codec =
             FindMatchingCodec(supported_codecs, codecs, codec);
@@ -804,6 +808,7 @@ const CodecList& CodecVendor::audio_recv_codecs() const {
 
 void CodecVendor::set_audio_codecs(const CodecList& send_codecs,
                                    const CodecList& recv_codecs) {
+  RTC_LOG(LS_ERROR) << "DEBUG: set_audio_codecs" << send_codecs << recv_codecs;
   audio_send_codecs_.set_codecs(send_codecs);
   audio_recv_codecs_.set_codecs(recv_codecs);
 }
@@ -831,6 +836,7 @@ RTCError CodecVendor::GetCodecsForOffer(
     const std::vector<const webrtc::ContentInfo*>& current_active_contents,
     CodecList& audio_codecs,
     CodecList& video_codecs) const {
+  RTC_LOG(LS_ERROR) << "DEBUG: GetCodecsForOffer on " << this;
   // First - get all codecs from the current description if the media type
   // is used. Add them to `used_pltypes` so the payload type is not reused if a
   // new media type is added.
