@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "863a5c6a_da01ee14",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-03-21T00:27:12Z",
+      "side": 1,
+      "message": "We have test case of GetHmonitorFromDeviceIndex in the ScreenCaptureUtilsTest, which would be sufficient to use the API here.",
+      "parentUuid": "764f76c4_d893efb2",
+      "range": {
+        "startLine": 472,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 20
+      },
+      "revId": "5e9a1174300ebc0263f1394dfbbec7319699ecfb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c1c20a_73636c55",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-21T00:12:03Z",
       "side": 1,
       "message": "```suggestion\n  // WgcCaptureSession supports capturing a window as well as a screen.\n  // If it is a window, `source_id` is the HWND of the window to be\n  // captured, which is never `0`\u0027. If it is a screen, `source_id` is a number\n  // in a 0-based monitor index.\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "5e9a1174300ebc0263f1394dfbbec7319699ecfb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4ec46e_cdade5b2",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-03-21T00:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c1c20a_73636c55",
       "range": {
         "startLine": 33,
         "startChar": 2,
