@@ -33,6 +33,24 @@
       "message": "Doesn\u0027t look right to me. I would assume that the codec name pops up in some debug printout somewhere. We could rename it to test_codec_name or somethng, but where does the codec_name that it shadows live?",
       "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5119c0ea_e1fb038b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-21T01:26:40Z",
+      "side": 1,
+      "message": "The VideoCodecTestFixture ::Config struct has a codec_name member which is also used by SetCodecSettings.",
+      "parentUuid": "f4bbdf47_5fdce823",
+      "revId": "f35dc7f8eaad4bee653d104a53716b0a7c954c1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
