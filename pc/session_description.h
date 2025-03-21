@@ -331,7 +331,8 @@ class SctpDataContentDescription : public MediaContentDescription {
       : MediaContentDescription(o),
         use_sctpmap_(o.use_sctpmap_),
         port_(o.port_),
-        max_message_size_(o.max_message_size_) {}
+        max_message_size_(o.max_message_size_),
+        snap_cookie_(o.snap_cookie_) {}
   cricket::MediaType type() const override { return cricket::MEDIA_TYPE_DATA; }
   SctpDataContentDescription* as_sctp() override { return this; }
   const SctpDataContentDescription* as_sctp() const override { return this; }
@@ -350,6 +351,12 @@ class SctpDataContentDescription : public MediaContentDescription {
   void set_max_message_size(int max_message_size) {
     max_message_size_ = max_message_size;
   }
+  std::optional<const std::vector<uint8_t>> snap_cookie() const {
+    return snap_cookie_;
+  }
+  void set_snap_cookie(std::optional<const std::vector<uint8_t>> snap_cookie) {
+    snap_cookie_ = snap_cookie;
+  }
 
  private:
   SctpDataContentDescription* CloneInternal() const override {
@@ -360,6 +367,9 @@ class SctpDataContentDescription : public MediaContentDescription {
   int port_ = 5000;
   // draft-ietf-mmusic-sdp-sctp-23: Max message size default is 64K
   int max_message_size_ = 64 * 1024;
+
+  // draft-todo-snap
+  std::optional<std::vector<uint8_t>> snap_cookie_;
 };
 
 class UnsupportedContentDescription : public MediaContentDescription {

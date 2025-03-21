@@ -1694,6 +1694,13 @@ TEST_F(MediaSessionDescriptionFactoryTest,
   EXPECT_EQ(webrtc::kSctpSendBufferSize, dcd_answer->max_message_size());
 }
 
+// Add SNAP tests here:
+// - two calls to createOffer without SLD get different cookie
+// - subsequent createOffer after SLD retains old cookie
+// - offer without cookie yields answer without cookie
+// - subsequent createOffer after offer without cookie has new cookie (or stale
+// cookie?)
+
 // Verifies that the order of the media contents in the offer is preserved in
 // the answer.
 TEST_F(MediaSessionDescriptionFactoryTest, TestCreateAnswerContentOrder) {
