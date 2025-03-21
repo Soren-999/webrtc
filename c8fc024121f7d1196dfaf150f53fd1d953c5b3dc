@@ -157,6 +157,24 @@
       "parentUuid": "25ecb52f_a3003ad7",
       "revId": "c8fc024121f7d1196dfaf150f53fd1d953c5b3dc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dace331e_9edefc3c",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7759,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-21T13:47:09Z",
+      "side": 1,
+      "message": "Re-added the \"wait\" part of it which might increase resistance to flakyness.",
+      "parentUuid": "71195631_15188d85",
+      "revId": "c8fc024121f7d1196dfaf150f53fd1d953c5b3dc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
