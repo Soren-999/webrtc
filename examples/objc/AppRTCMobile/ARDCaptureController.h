@@ -10,6 +10,7 @@
 
 #import "sdk/objc/components/capturer/RTCCameraVideoCapturer.h"
 
+// edit
 @class ARDSettingsModel;
 
 // Controls the camera. Handles starting the capture, switching cameras etc.
