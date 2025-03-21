@@ -2612,6 +2612,7 @@ TEST_F(RTCStatsCollectorTest, CollectRTCOutboundRtpStreamStats_Video) {
   video_media_info.senders.push_back(cricket::VideoSenderInfo());
   video_media_info.senders[0].local_stats.push_back(cricket::SsrcSenderInfo());
   video_media_info.senders[0].local_stats[0].ssrc = 1;
+  video_media_info.senders[0].simulcast_index = 0;
   video_media_info.senders[0].firs_received = 2;
   video_media_info.senders[0].plis_received = 3;
   video_media_info.senders[0].nacks_received = 4;
@@ -2670,6 +2671,7 @@ TEST_F(RTCStatsCollectorTest, CollectRTCOutboundRtpStreamStats_Video) {
   expected_video.media_source_id = "SV50";
   // `expected_video.remote_id` should be undefined.
   expected_video.mid = "VideoMid";
+  expected_video.simulcast_index = 0;
   expected_video.ssrc = 1;
   expected_video.kind = "video";
   expected_video.transport_id = "TTransportName1";
