@@ -1,0 +1,10 @@
+{
+  "filter_list": [
+    "examples/androidnativeapi/jni/",
+    "examples/androidvoip/jni/",
+    "examples/objc/",
+    "examples/objcnativeapi/objc/",
+    "test/ios/",
+    "test/mac/"
+  ]
+}
