@@ -1006,6 +1006,7 @@ TEST_P(PeerConnectionSignalingTest, ReceiveFlexFec) {
   ASSERT_NE(answer->description()->contents()[0].media_description(), nullptr);
   auto codecs =
       answer->description()->contents()[0].media_description()->codecs();
+  RTC_LOG(LS_ERROR) << "DEBUG: Answer is " << *answer;
   ASSERT_EQ(codecs.size(), 2u);
   EXPECT_EQ(codecs[1].name, "flexfec-03");
 

@@ -14,16 +14,19 @@
 
 #include <functional>
 #include <map>
+#include <unordered_set>
 #include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/field_trials_view.h"
 #include "api/media_types.h"
+#include "api/video_codecs/sdp_video_format.h"
 #include "media/base/codec.h"
 #include "media/base/codec_list.h"
 #include "media/base/media_constants.h"
 #include "media/base/media_engine.h"
+#include "rtc_base/logging.h"
 
 namespace cricket {
 
@@ -93,6 +96,68 @@ std::vector<Codec> CollectAudioCodecs(
   return out;
 }
 
+// Get the default set of supported codecs.
+// is_decoder_factory is needed to keep track of the implict assumption that any
+// H264 decoder also supports constrained base line profile.
+// Also, is_decoder_factory is used to decide whether FlexFEC video format
+// should be advertised as supported.
+template <class T>
+std::vector<webrtc::SdpVideoFormat> GetDefaultSupportedFormats(
+    const T* factory,
+    bool is_decoder_factory,
+    const webrtc::FieldTrialsView& trials) {
+  if (!factory) {
+    return {};
+  }
+
+  std::vector<webrtc::SdpVideoFormat> supported_formats =
+      factory->GetSupportedFormats();
+  if (is_decoder_factory) {
+    AddH264ConstrainedBaselineProfileToSupportedFormats(&supported_formats);
+  }
+
+  if (supported_formats.empty())
+    return supported_formats;
+
+  supported_formats.push_back(webrtc::SdpVideoFormat(kRedCodecName));
+  supported_formats.push_back(webrtc::SdpVideoFormat(kUlpfecCodecName));
+  // flexfec-03 is always supported as receive codec and as send codec
+  // only if WebRTC-FlexFEC-03-Advertised is enabled
+  if (is_decoder_factory || trials.IsEnabled("WebRTC-FlexFEC-03-Advertised")) {
+    webrtc::SdpVideoFormat flexfec_format(kFlexfecCodecName);
+    // This value is currently arbitrarily set to 10 seconds. (The unit
+    // is microseconds.) This parameter MUST be present in the SDP, but
+    // we never use the actual value anywhere in our code however.
+    // TODO(brandtr): Consider honouring this value in the sender and receiver.
+    flexfec_format.parameters = {{kFlexfecFmtpRepairWindow, "10000000"}};
+    supported_formats.push_back(flexfec_format);
+  }
+  return supported_formats;
+}
+
+std::vector<Codec> CollectVideoCodecs(
+    const std::vector<webrtc::SdpVideoFormat>& supported_formats,
+    bool include_rtx) {
+  std::unordered_set<int> used_payload_types;
+  std::vector<Codec> output_codecs;
+  for (const auto& supported_format : supported_formats) {
+    cricket::Codec codec = CreateVideoCodec(supported_format);
+    if (include_rtx) {
+      Codec::ResiliencyType resiliency_type = codec.GetResiliencyType();
+      // FEC codecs do not use retransmission.
+      if (resiliency_type == Codec::ResiliencyType::kFlexfec ||
+          resiliency_type == Codec::ResiliencyType::kUlpfec) {
+        // Do not mark
+      } else {
+        // Mark the codec as needing its RTX when PT is allocated
+        codec.rtx_pt = cricket::Codec::kIdNotSet;
+      }
+    }
+    output_codecs.push_back(codec);
+  }
+  return output_codecs;
+}
+
 }  // namespace
 
 TypedCodecVendor::TypedCodecVendor(MediaEngineInterface* media_engine,
@@ -121,14 +186,32 @@ TypedCodecVendor::TypedCodecVendor(MediaEngineInterface* media_engine,
         }
       }
     } else {
-      // Use legacy mechanisms for getting codecs from video engine.
-      // TODO: https://issues.webrtc.org/360058654 - apply late assign to video.
       if (is_sender) {
-        codecs_ = CodecList::CreateFromTrustedData(
-            media_engine->video().LegacySendCodecs(rtx_enabled));
+        if (media_engine->video().encoder_factory()) {
+          codecs_ = CodecList::CreateFromTrustedData(
+              CollectVideoCodecs(GetDefaultSupportedFormats(
+                                     media_engine->video().encoder_factory(),
+                                     /* is_decoder_factory= */ false, trials),
+                                 rtx_enabled));
+        } else {
+          RTC_LOG(LS_WARNING)
+              << "No video encoder factory. Should only happen in tests.";
+        }
       } else {
-        codecs_ = CodecList::CreateFromTrustedData(
-            media_engine->video().LegacyRecvCodecs(rtx_enabled));
+        if (media_engine->video().decoder_factory()) {
+          codecs_ = CodecList::CreateFromTrustedData(
+              CollectVideoCodecs(GetDefaultSupportedFormats(
+                                     media_engine->video().encoder_factory(),
+                                     /* is_decoder_factory= */ true, trials),
+                                 rtx_enabled));
+          RTC_LOG(LS_ERROR) << "DEBUG: decoder codecs populated";
+          for (const auto& codec : codecs_) {
+            RTC_LOG(LS_ERROR) << "DEBUG: decoder " << codec;
+          }
+        } else {
+          RTC_LOG(LS_WARNING)
+              << "No video decoder factory. Should only happen in tests.";
+        }
       }
     }
   } else {

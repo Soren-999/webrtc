@@ -67,6 +67,11 @@ RtpTransceiverProxyRefPtr TransceiverList::FindByMid(
     const std::string& mid) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   for (auto transceiver : transceivers_) {
+    if (transceiver->mid()) {
+      RTC_LOG(LS_ERROR) << "DEBUG: Transceiver mid is " << *transceiver->mid();
+    } else {
+      RTC_LOG(LS_ERROR) << "DEBUG: Transceiver without a mid";
+    }
     if (transceiver->mid() == mid) {
       return transceiver;
     }
