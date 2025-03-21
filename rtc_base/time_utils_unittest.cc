@@ -24,7 +24,7 @@ using ::webrtc::TimeDelta;
 
 TEST(TimeTest, TimeInMs) {
   int64_t ts_earlier = TimeMillis();
-  Thread::SleepMs(100);
+  webrtc::Thread::SleepMs(100);
   int64_t ts_now = TimeMillis();
   // Allow for the thread to wakeup ~20ms early.
   EXPECT_GE(ts_now, ts_earlier + 80);
@@ -210,7 +210,8 @@ TEST(FakeClock, SettingTimeWakesThreads) {
   webrtc::ThreadProcessingFakeClock clock;
   SetClockForTesting(&clock);
 
-  std::unique_ptr<Thread> worker(Thread::CreateWithSocketServer());
+  std::unique_ptr<webrtc::Thread> worker(
+      webrtc::Thread::CreateWithSocketServer());
   worker->Start();
 
   // Post an event that won't be executed for 10 seconds.
@@ -222,7 +223,7 @@ TEST(FakeClock, SettingTimeWakesThreads) {
   // Wait for a bit for the worker thread to be started and enter its socket
   // select(). Otherwise this test would be trivial since the worker thread
   // would process the event as soon as it was started.
-  Thread::Current()->SleepMs(1000);
+  webrtc::Thread::Current()->SleepMs(1000);
 
   // Advance the fake clock, expecting the worker thread to wake up
   // and dispatch the message instantly.
