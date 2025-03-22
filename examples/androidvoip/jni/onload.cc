@@ -15,6 +15,7 @@
 
 namespace webrtc_examples {
 
+// edit
 extern "C" jint JNIEXPORT JNICALL JNI_OnLoad(JavaVM* jvm, void* reserved) {
   webrtc::InitAndroid(jvm);
   RTC_CHECK(rtc::InitializeSSL()) << "Failed to InitializeSSL()";

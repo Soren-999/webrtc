@@ -12,6 +12,7 @@
 
 @class ARDSettingsModel;
 
+// edit
 // Controls the camera. Handles starting the capture, switching cameras etc.
 @interface ARDCaptureController : NSObject
 
