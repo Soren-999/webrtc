@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '9bdc05711b747c153b2aec321a1c30a314a226cb',
+  'chromium_revision': 'b205898a58b667edbc6486a93d26cc7dd21358b1',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -81,7 +81,7 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@ebe5a8098212c1678288ffd83a9c18532a87a570',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@00081737ee963bdda22313e29558aa32b030dfe8',
+    'https://chromium.googlesource.com/chromium/src/third_party@fae8b991cd4b7962bdbef793cf6aad22053c1abc',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -354,7 +354,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/googletest/src':
-    'https://chromium.googlesource.com/external/github.com/google/googletest.git@e7b26b72461e0bfcb5a2a9c1cafd849108f834ae',
+    'https://chromium.googlesource.com/external/github.com/google/googletest.git@2ae29b52fdff88c52fef655fa0d245fc514ca35b',
   'src/third_party/icu': {
     'url': 'https://chromium.googlesource.com/chromium/deps/icu.git@c9fb4b3a6fb54aa8c20a03bbcaa0a4a985ffd34b',
   },
