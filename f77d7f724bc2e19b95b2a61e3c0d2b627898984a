@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b224fb1f_171f1e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-22T06:40:46Z",
+      "side": 1,
+      "message": "Yes, the problem of tests that violate expected invariants has bitten me too...",
+      "parentUuid": "6eefba74_86a20d37",
+      "revId": "f77d7f724bc2e19b95b2a61e3c0d2b627898984a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b4abefc_b43543a5",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "No strong opinion but as discussed this seems consistent with RID being simulcast-only, so I think it should be missing if only a single SSRC exists.",
       "parentUuid": "8b4abefc_b43543a5",
+      "revId": "f77d7f724bc2e19b95b2a61e3c0d2b627898984a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbccc11b_af339223",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-22T06:40:46Z",
+      "side": 1,
+      "message": "so since this test is emulating a video stream with no simulcast, it seems logical that the test should set it to std::nullopt and test that the same is delivered downstream?",
+      "parentUuid": "3d514686_99804800",
       "revId": "f77d7f724bc2e19b95b2a61e3c0d2b627898984a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
