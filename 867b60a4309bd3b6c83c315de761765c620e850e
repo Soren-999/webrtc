@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ce2a10b_4fde6261",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-24T18:14:05Z",
+      "side": 1,
+      "message": "Not done/uploaded.",
+      "parentUuid": "9ed63175_23684e7b",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "078ca1c8_af96b518",
         "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
         "patchSetId": 6
@@ -114,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef96d601_713f433b",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-24T18:14:05Z",
+      "side": 1,
+      "message": "Not done/uploaded.",
+      "parentUuid": "7803546f_3204998a",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9af183f8_3c7ab17e",
         "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
         "patchSetId": 6
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "It\u0027s so good when reading logs though. I lifted it out to a helper (the struct is to get rid of the stringstream since the type is a typedef to NSUInteger) with `operator\u003c\u003c` for now. Let me know what you think.",
       "parentUuid": "9af183f8_3c7ab17e",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552e674b_1134eb59",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-24T18:14:05Z",
+      "side": 1,
+      "message": "Doesn\u0027t look done/uploaded",
+      "parentUuid": "6c5eb6f3_ac81f892",
       "range": {
         "startLine": 192,
         "startChar": 22,

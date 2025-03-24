@@ -286,6 +286,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e865704a_1e9616c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-03-24T18:14:05Z",
+      "side": 1,
+      "message": "In general, I\u0027d prefer if we could adapt to the newer API shapes as we attempt a ~slow migration. However, given that the API shape is problematic for your use case (with EnsureHidden), and therefore some re-work is likely needed, I think it\u0027s okay to do as a followup.",
+      "parentUuid": "32fe50e9_86e84972",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "966d97bb0ec1b69e98b5f05750170c6424a346fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4a17f134_d562a874",
