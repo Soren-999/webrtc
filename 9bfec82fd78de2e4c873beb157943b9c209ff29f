@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a11256d_5c66be4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-03-24T18:13:52Z",
+      "side": 1,
+      "message": "@Ilya, can you see it again as it looks your previous approval was reset? If possible, also commit as I might not be able to commit it either.",
+      "revId": "9bfec82fd78de2e4c873beb157943b9c209ff29f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
