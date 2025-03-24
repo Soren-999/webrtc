@@ -34,6 +34,29 @@
       "parentUuid": "2b226cb2_e671aec6",
       "revId": "723e219e80b67c30c2828728cdbc2d372a8f4897",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc7b56f_2f02eb1c",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 3950910
+      },
+      "writtenOn": "2025-03-24T22:12:19Z",
+      "side": 1,
+      "message": "Note that render width and render height are not a cropping rectangle.  The specification states: \"The render size is provided as a hint to the application about the desired display size.\"\n\nThis can be ambiguously interperted, but libavcodec notably treats render_width/render_height as a PAR (see: libdav1d.c in libavcodec).\n\nJames Zern confirmed that the AV1 render size fields were carried over from VP10 (and thus VP9), and thus considered the AV1 definitions to be equivalent, as defined in: https://issues.webmproject.org/issues/42330035\n\nAOM CWG proposal CWG-D038 seeked to address this limitation.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 72
+      },
+      "revId": "723e219e80b67c30c2828728cdbc2d372a8f4897",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
