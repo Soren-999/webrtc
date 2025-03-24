@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9bd141e_29e6a37a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-24T03:15:11Z",
+      "side": 1,
+      "message": "Still waiting for the redefinition, which is waiting for an internal CL, but might as well get the approval for this one.\n\nDoes not capture implicit namespace or the cricket::MediaType::MEDIA_TYPE_* form, but gets a bunch of stuff out of the way.",
+      "revId": "d562aaa6402de1b6eb7922541ec0e7b4475cedd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
