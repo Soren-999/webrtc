@@ -122,6 +122,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff0c0ae_3be9cd26",
+        "filename": "modules/desktop_capture/mac/desktop_frame_iosurface.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T16:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2769c5f8_451e60a2",
+      "revId": "f1177818f8319c17a90438dc829410bb1a012894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e50d150_9720a296",
@@ -135,6 +153,24 @@
       "writtenOn": "2024-10-11T16:55:35Z",
       "side": 1,
       "message": "Technically ptrdiff_t since you are using it for pointer arithmetic.",
+      "revId": "f1177818f8319c17a90438dc829410bb1a012894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636724e7_a47b906e",
+        "filename": "modules/desktop_capture/mac/desktop_frame_iosurface.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T16:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e50d150_9720a296",
       "revId": "f1177818f8319c17a90438dc829410bb1a012894",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -156,6 +192,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ef44d5_60f82d7c",
+        "filename": "modules/desktop_capture/mac/desktop_frame_iosurface.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T16:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26a4c2f2_6f7c318b",
+      "revId": "f1177818f8319c17a90438dc829410bb1a012894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae48b396_baa6f428",
@@ -173,6 +227,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c40e62_e9fc697f",
+        "filename": "modules/desktop_capture/mac/desktop_frame_iosurface.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T16:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae48b396_baa6f428",
+      "revId": "f1177818f8319c17a90438dc829410bb1a012894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "745c433e_841d3ef5",
@@ -186,6 +258,24 @@
       "writtenOn": "2024-10-11T16:55:35Z",
       "side": 1,
       "message": "Because you\u0027re passing size_t values as narrower types, use checked_cast here from rtc_base/numerics/safe_conversions.h to assert there is no overflow.",
+      "revId": "f1177818f8319c17a90438dc829410bb1a012894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21548934_0c127276",
+        "filename": "modules/desktop_capture/mac/desktop_frame_iosurface.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T16:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745c433e_841d3ef5",
       "revId": "f1177818f8319c17a90438dc829410bb1a012894",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
