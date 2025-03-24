@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "194b05bb_a71810b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-24T12:58:13Z",
+      "side": 1,
+      "message": "desktop_capture might be necessary too, it has a lot of platform-specific code and a linux bot may not be able to work correctly",
+      "revId": "01dcbeabf3c0d5c70f5197e891c454e32144f869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "503cae06_2b6c578e",
