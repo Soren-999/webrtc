@@ -360,7 +360,7 @@ int RunClient() {
 }
 
 int main(int argc, char** argv) {
-  rtc::InitializeSSL();
+  webrtc::InitializeSSL();
   absl::ParseCommandLine(argc, argv);
 
   // Make sure that higher severity number means more logs by reversing the

@@ -111,7 +111,7 @@ H264SpsPpsTracker::FixedBitstream H264SpsPpsTracker::CopyAndFixBitstream(
   }
 
   if (h264_header.packetization_type == kH264StapA) {
-    rtc::ByteBufferReader nalu(bitstream.subview(1));
+    ByteBufferReader nalu(bitstream.subview(1));
     while (nalu.Length() > 0) {
       required_size += sizeof(start_code_h264);
 
@@ -155,7 +155,7 @@ H264SpsPpsTracker::FixedBitstream H264SpsPpsTracker::CopyAndFixBitstream(
 
   // Copy the rest of the bitstream and insert start codes.
   if (h264_header.packetization_type == kH264StapA) {
-    rtc::ByteBufferReader nalu(bitstream.subview(1));
+    ByteBufferReader nalu(bitstream.subview(1));
     while (nalu.Length() > 0) {
       fixed.bitstream.AppendData(start_code_h264);
 

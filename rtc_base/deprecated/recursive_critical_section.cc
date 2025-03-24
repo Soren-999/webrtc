@@ -23,7 +23,7 @@
 #define RTC_CS_DEBUG_CODE(x)
 #endif  // !RTC_DCHECK_IS_ON
 
-namespace rtc {
+namespace webrtc {
 
 RecursiveCriticalSection::RecursiveCriticalSection() {
 #if defined(WEBRTC_WIN)
@@ -215,4 +215,4 @@ CritScope::~CritScope() {
   cs_->Leave();
 }
 
-}  // namespace rtc
+}  // namespace webrtc

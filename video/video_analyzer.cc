@@ -411,24 +411,24 @@ void VideoAnalyzer::Wait() {
 
 void VideoAnalyzer::StartMeasuringCpuProcessTime() {
   MutexLock lock(&cpu_measurement_lock_);
-  cpu_time_ -= rtc::GetProcessCpuTimeNanos();
+  cpu_time_ -= GetProcessCpuTimeNanos();
   wallclock_time_ -= rtc::SystemTimeNanos();
 }
 
 void VideoAnalyzer::StopMeasuringCpuProcessTime() {
   MutexLock lock(&cpu_measurement_lock_);
-  cpu_time_ += rtc::GetProcessCpuTimeNanos();
+  cpu_time_ += GetProcessCpuTimeNanos();
   wallclock_time_ += rtc::SystemTimeNanos();
 }
 
 void VideoAnalyzer::StartExcludingCpuThreadTime() {
   MutexLock lock(&cpu_measurement_lock_);
-  cpu_time_ += rtc::GetThreadCpuTimeNanos();
+  cpu_time_ += GetThreadCpuTimeNanos();
 }
 
 void VideoAnalyzer::StopExcludingCpuThreadTime() {
   MutexLock lock(&cpu_measurement_lock_);
-  cpu_time_ -= rtc::GetThreadCpuTimeNanos();
+  cpu_time_ -= GetThreadCpuTimeNanos();
 }
 
 double VideoAnalyzer::GetCpuUsagePercent() {
@@ -538,7 +538,7 @@ void VideoAnalyzer::PollStats() {
     audio_jitter_buffer_ms_.AddSample(receive_stats.jitter_buffer_ms);
   }
 
-  memory_usage_.AddSample(rtc::GetProcessResidentSizeBytes());
+  memory_usage_.AddSample(GetProcessResidentSizeBytes());
 }
 
 bool VideoAnalyzer::CompareFrames() {

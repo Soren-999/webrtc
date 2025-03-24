@@ -19,7 +19,7 @@ namespace webrtc_sequence_checker_internal {
 
 SequenceCheckerImpl::SequenceCheckerImpl(bool attach_to_current_thread)
     : attached_(attach_to_current_thread),
-      valid_thread_(rtc::CurrentThreadRef()),
+      valid_thread_(CurrentThreadRef()),
       valid_queue_(TaskQueueBase::Current()) {}
 
 SequenceCheckerImpl::SequenceCheckerImpl(TaskQueueBase* attached_queue)
@@ -29,7 +29,7 @@ SequenceCheckerImpl::SequenceCheckerImpl(TaskQueueBase* attached_queue)
 
 bool SequenceCheckerImpl::IsCurrent() const {
   const TaskQueueBase* const current_queue = TaskQueueBase::Current();
-  const rtc::PlatformThreadRef current_thread = rtc::CurrentThreadRef();
+  const rtc::PlatformThreadRef current_thread = CurrentThreadRef();
   MutexLock scoped_lock(&lock_);
   if (!attached_) {  // Previously detached.
     attached_ = true;
@@ -40,7 +40,7 @@ bool SequenceCheckerImpl::IsCurrent() const {
   if (valid_queue_) {
     return valid_queue_ == current_queue;
   }
-  return rtc::IsThreadRefEqual(valid_thread_, current_thread);
+  return IsThreadRefEqual(valid_thread_, current_thread);
 }
 
 void SequenceCheckerImpl::Detach() {

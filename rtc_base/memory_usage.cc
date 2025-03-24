@@ -29,7 +29,7 @@
 
 #include "rtc_base/logging.h"
 
-namespace rtc {
+namespace webrtc {
 
 int64_t GetProcessResidentSizeBytes() {
 #if defined(WEBRTC_LINUX)
@@ -82,4 +82,4 @@ int64_t GetProcessResidentSizeBytes() {
 #endif
 }
 
-}  // namespace rtc
+}  // namespace webrtc

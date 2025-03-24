@@ -71,7 +71,7 @@ bool DirectTransport::SendRtp(rtc::ArrayView<const uint8_t> data,
     sent_packet.info.included_in_feedback = options.included_in_feedback;
     sent_packet.info.included_in_allocation = options.included_in_allocation;
     sent_packet.info.packet_size_bytes = data.size();
-    sent_packet.info.packet_type = rtc::PacketType::kData;
+    sent_packet.info.packet_type = PacketType::kData;
     send_call_->OnSentPacket(sent_packet);
   }
 

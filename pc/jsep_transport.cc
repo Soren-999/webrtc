@@ -176,7 +176,7 @@ webrtc::RTCError JsepTransport::SetLocalJsepTransportDescription(
                             ice_parameters.ufrag, ice_parameters.pwd);
   local_description_.reset(new JsepTransportDescription(jsep_description));
 
-  rtc::SSLFingerprint* local_fp =
+  webrtc::SSLFingerprint* local_fp =
       local_description_->transport_desc.identity_fingerprint.get();
 
   if (!local_fp) {
@@ -336,7 +336,7 @@ bool JsepTransport::GetStats(TransportStats* stats) const {
 
 webrtc::RTCError JsepTransport::VerifyCertificateFingerprint(
     const webrtc::RTCCertificate* certificate,
-    const rtc::SSLFingerprint* fingerprint) const {
+    const webrtc::SSLFingerprint* fingerprint) const {
   TRACE_EVENT0("webrtc", "JsepTransport::VerifyCertificateFingerprint");
   RTC_DCHECK_RUN_ON(network_thread_);
   if (!fingerprint) {
@@ -347,9 +347,9 @@ webrtc::RTCError JsepTransport::VerifyCertificateFingerprint(
     return webrtc::RTCError(webrtc::RTCErrorType::INVALID_PARAMETER,
                             "Fingerprint provided but no identity available.");
   }
-  std::unique_ptr<rtc::SSLFingerprint> fp_tmp =
-      rtc::SSLFingerprint::CreateUnique(fingerprint->algorithm,
-                                        *certificate->identity());
+  std::unique_ptr<webrtc::SSLFingerprint> fp_tmp =
+      webrtc::SSLFingerprint::CreateUnique(fingerprint->algorithm,
+                                           *certificate->identity());
   RTC_DCHECK(fp_tmp.get() != NULL);
   if (*fp_tmp == *fingerprint) {
     return webrtc::RTCError::OK();
@@ -416,7 +416,7 @@ void JsepTransport::SetRemoteIceParameters(
 webrtc::RTCError JsepTransport::SetNegotiatedDtlsParameters(
     DtlsTransportInternal* dtls_transport,
     std::optional<webrtc::SSLRole> dtls_role,
-    rtc::SSLFingerprint* remote_fingerprint) {
+    webrtc::SSLFingerprint* remote_fingerprint) {
   RTC_DCHECK(dtls_transport);
   return dtls_transport->SetRemoteParameters(
       remote_fingerprint->algorithm, remote_fingerprint->digest.cdata(),
@@ -485,15 +485,15 @@ webrtc::RTCError JsepTransport::NegotiateAndSetDtlsParameters(
                             "Applying an answer transport description "
                             "without applying any offer.");
   }
-  std::unique_ptr<rtc::SSLFingerprint> remote_fingerprint;
+  std::unique_ptr<webrtc::SSLFingerprint> remote_fingerprint;
   std::optional<webrtc::SSLRole> negotiated_dtls_role;
 
-  rtc::SSLFingerprint* local_fp =
+  webrtc::SSLFingerprint* local_fp =
       local_description_->transport_desc.identity_fingerprint.get();
-  rtc::SSLFingerprint* remote_fp =
+  webrtc::SSLFingerprint* remote_fp =
       remote_description_->transport_desc.identity_fingerprint.get();
   if (remote_fp && local_fp) {
-    remote_fingerprint = std::make_unique<rtc::SSLFingerprint>(*remote_fp);
+    remote_fingerprint = std::make_unique<webrtc::SSLFingerprint>(*remote_fp);
     webrtc::RTCError error =
         NegotiateDtlsRole(local_description_type,
                           local_description_->transport_desc.connection_role,
@@ -508,7 +508,7 @@ webrtc::RTCError JsepTransport::NegotiateAndSetDtlsParameters(
         "Local fingerprint supplied when caller didn't offer DTLS.");
   } else {
     // We are not doing DTLS
-    remote_fingerprint = std::make_unique<rtc::SSLFingerprint>(
+    remote_fingerprint = std::make_unique<webrtc::SSLFingerprint>(
         "", rtc::ArrayView<const uint8_t>());
   }
   // Now that we have negotiated everything, push it downward.

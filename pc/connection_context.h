@@ -75,7 +75,7 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   const Environment& env() const { return env_; }
 
   // Accessors only used from the PeerConnectionFactory class
-  rtc::NetworkManager* default_network_manager() {
+  NetworkManager* default_network_manager() {
     RTC_DCHECK_RUN_ON(signaling_thread_);
     return default_network_manager_.get();
   }
@@ -126,9 +126,9 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   // TODO(bugs.webrtc.org/12666): This variable is used from both the signaling
   // and worker threads. See if we can't restrict usage to a single thread.
   UniqueRandomIdGenerator ssrc_generator_;
-  std::unique_ptr<rtc::NetworkMonitorFactory> const network_monitor_factory_
+  std::unique_ptr<NetworkMonitorFactory> const network_monitor_factory_
       RTC_GUARDED_BY(signaling_thread_);
-  std::unique_ptr<rtc::NetworkManager> default_network_manager_
+  std::unique_ptr<NetworkManager> default_network_manager_
       RTC_GUARDED_BY(signaling_thread_);
   std::unique_ptr<MediaFactory> const call_factory_
       RTC_GUARDED_BY(worker_thread());

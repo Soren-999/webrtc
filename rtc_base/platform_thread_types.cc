@@ -32,7 +32,7 @@ typedef HRESULT(WINAPI* RTC_SetThreadDescription)(HANDLE hThread,
 #include "rtc_base/checks.h"
 #endif
 
-namespace rtc {
+namespace webrtc {
 
 PlatformThreadId CurrentThreadId() {
 #if defined(WEBRTC_WIN)
@@ -123,4 +123,4 @@ void SetCurrentThreadName(const char* name) {
 #endif
 }
 
-}  // namespace rtc
+}  // namespace webrtc

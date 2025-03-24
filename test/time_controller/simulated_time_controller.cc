@@ -37,7 +37,7 @@ bool RemoveByValue(C* vec, typename C::value_type val) {
 namespace sim_time_impl {
 
 SimulatedTimeControllerImpl::SimulatedTimeControllerImpl(Timestamp start_time)
-    : thread_id_(rtc::CurrentThreadId()), current_time_(start_time) {}
+    : thread_id_(CurrentThreadId()), current_time_(start_time) {}
 
 SimulatedTimeControllerImpl::~SimulatedTimeControllerImpl() = default;
 
@@ -63,7 +63,7 @@ std::unique_ptr<Thread> SimulatedTimeControllerImpl::CreateThread(
 }
 
 void SimulatedTimeControllerImpl::YieldExecution() {
-  if (rtc::CurrentThreadId() == thread_id_) {
+  if (CurrentThreadId() == thread_id_) {
     TaskQueueBase* yielding_from = TaskQueueBase::Current();
     // Since we might continue execution on a process thread, we should reset
     // the thread local task queue reference. This ensures that thread checkers
@@ -86,7 +86,7 @@ void SimulatedTimeControllerImpl::RunReadyRunners() {
   // by Thread::Current().
   SimulatedThread::CurrentThreadSetter set_current(dummy_thread_.get());
   MutexLock lock(&lock_);
-  RTC_DCHECK_EQ(rtc::CurrentThreadId(), thread_id_);
+  RTC_DCHECK_EQ(CurrentThreadId(), thread_id_);
   Timestamp current_time = CurrentTime();
   // Clearing `ready_runners_` in case this is a recursive call:
   // RunReadyRunners -> Run -> Event::Wait -> Yield ->RunReadyRunners

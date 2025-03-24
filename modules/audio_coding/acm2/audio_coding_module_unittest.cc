@@ -644,7 +644,7 @@ class AcmSenderBitExactnessOldApi : public ::testing::Test,
         payload_type_(0),
         last_sequence_number_(0),
         last_timestamp_(0),
-        payload_checksum_(rtc::MessageDigestFactory::Create(rtc::DIGEST_MD5)) {}
+        payload_checksum_(MessageDigestFactory::Create(DIGEST_MD5)) {}
 
   // Sets up the test::AcmSendTest object. Returns true on success, otherwise
   // false.
@@ -803,7 +803,7 @@ class AcmSenderBitExactnessOldApi : public ::testing::Test,
   uint8_t payload_type_;
   uint16_t last_sequence_number_;
   uint32_t last_timestamp_;
-  std::unique_ptr<rtc::MessageDigest> payload_checksum_;
+  std::unique_ptr<MessageDigest> payload_checksum_;
   const std::string kTestFileMono32kHz =
       webrtc::test::ResourcePath("audio_coding/testfile32kHz", "pcm");
   const std::string kTestFileFakeStereo32kHz =

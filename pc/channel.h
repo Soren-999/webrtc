@@ -229,7 +229,7 @@ class BaseChannel : public ChannelInterface,
   // From RtpTransportInternal
   void OnWritableState(bool writable);
 
-  void OnNetworkRouteChanged(std::optional<rtc::NetworkRoute> network_route);
+  void OnNetworkRouteChanged(std::optional<webrtc::NetworkRoute> network_route);
 
   bool SendPacket(bool rtcp,
                   rtc::CopyOnWriteBuffer* packet,

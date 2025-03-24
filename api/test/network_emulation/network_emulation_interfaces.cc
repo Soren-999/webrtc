@@ -31,7 +31,7 @@ EmulatedIpPacket::EmulatedIpPacket(const SocketAddress& from,
       to(to),
       data(data),
       headers_size(to.ipaddr().overhead() + application_overhead +
-                   cricket::kUdpHeaderSize),
+                   kUdpHeaderSize),
       arrival_time(arrival_time),
       ecn(ecn) {
   RTC_DCHECK(to.family() == AF_INET || to.family() == AF_INET6);

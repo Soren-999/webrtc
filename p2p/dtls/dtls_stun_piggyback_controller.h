@@ -86,7 +86,8 @@ class DtlsStunPiggybackController {
 
   std::set<uint16_t> handshake_messages_received_
       RTC_GUARDED_BY(sequence_checker_);
-  rtc::ByteBufferWriter handshake_ack_writer_ RTC_GUARDED_BY(sequence_checker_);
+  webrtc::ByteBufferWriter handshake_ack_writer_
+      RTC_GUARDED_BY(sequence_checker_);
 
   // In practice this will be the network thread.
   RTC_NO_UNIQUE_ADDRESS webrtc::SequenceChecker sequence_checker_;

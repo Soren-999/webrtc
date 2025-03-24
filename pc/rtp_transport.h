@@ -107,8 +107,7 @@ class RtpTransport : public RtpTransportInternal {
   flat_set<uint32_t> GetSsrcsForSink(RtpPacketSinkInterface* sink);
 
   // Overridden by SrtpTransport.
-  virtual void OnNetworkRouteChanged(
-      std::optional<rtc::NetworkRoute> network_route);
+  virtual void OnNetworkRouteChanged(std::optional<NetworkRoute> network_route);
   virtual void OnRtpPacketReceived(const rtc::ReceivedPacket& packet);
   virtual void OnRtcpPacketReceived(const rtc::ReceivedPacket& packet);
   // Overridden by SrtpTransport and DtlsSrtpTransport.

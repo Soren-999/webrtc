@@ -182,7 +182,7 @@ PlatformThread PlatformThread::SpawnThread(
   auto start_thread_function_ptr =
       new std::function<void()>([thread_function = std::move(thread_function),
                                  name = std::string(name), attributes] {
-        rtc::SetCurrentThreadName(name.c_str());
+        SetCurrentThreadName(name.c_str());
         SetPriority(attributes.priority);
         thread_function();
       });

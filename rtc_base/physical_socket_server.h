@@ -147,7 +147,7 @@ class RTC_EXPORT PhysicalSocketServer : public SocketServer {
   // Kept as a member variable just for efficiency.
   std::vector<uint64_t> current_dispatcher_keys_;
   Signaler* signal_wakeup_;  // Assigned in constructor only
-  rtc::RecursiveCriticalSection crit_;
+  RecursiveCriticalSection crit_;
 #if defined(WEBRTC_WIN)
   const WSAEVENT socket_ev_;
 #endif

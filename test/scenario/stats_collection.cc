@@ -139,7 +139,7 @@ void CallStatsCollector::AddStats(Call::Stats sample) {
     stats_.pacer_delay.AddSample(TimeDelta::Millis(sample.pacer_delay_ms));
   if (sample.rtt_ms > 0)
     stats_.round_trip_time.AddSample(TimeDelta::Millis(sample.rtt_ms));
-  stats_.memory_usage.AddSample(rtc::GetProcessResidentSizeBytes());
+  stats_.memory_usage.AddSample(GetProcessResidentSizeBytes());
 }
 
 void AudioReceiveStatsCollector::AddStats(

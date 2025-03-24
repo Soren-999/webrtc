@@ -39,7 +39,7 @@ const int64_t kNanosecsPerFiletime = 100;
 }  // namespace
 #endif
 
-namespace rtc {
+namespace webrtc {
 
 int64_t GetProcessCpuTimeNanos() {
 #if defined(WEBRTC_FUCHSIA)
@@ -142,4 +142,4 @@ int64_t GetThreadCpuTimeNanos() {
   return -1;
 }
 
-}  // namespace rtc
+}  // namespace webrtc

@@ -12,7 +12,7 @@
 
 #include <string.h>
 
-namespace rtc {
+namespace webrtc {
 
 ByteBufferWriter::ByteBufferWriter() : ByteBufferWriterT() {}
 
@@ -167,4 +167,4 @@ bool ByteBufferReader::Consume(size_t size) {
   return true;
 }
 
-}  // namespace rtc
+}  // namespace webrtc

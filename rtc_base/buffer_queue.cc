@@ -15,7 +15,7 @@
 
 #include <algorithm>
 
-namespace rtc {
+namespace webrtc {
 
 BufferQueue::BufferQueue(size_t capacity, size_t default_size)
     : capacity_(capacity), default_size_(default_size) {}
@@ -82,4 +82,4 @@ bool BufferQueue::WriteBack(const void* buffer,
   return true;
 }
 
-}  // namespace rtc
+}  // namespace webrtc

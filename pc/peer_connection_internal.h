@@ -197,7 +197,7 @@ class PeerConnectionInternal : public PeerConnectionInterface,
   virtual bool GetLocalCertificate(
       const std::string& transport_name,
       rtc::scoped_refptr<RTCCertificate>* certificate) = 0;
-  virtual std::unique_ptr<rtc::SSLCertChain> GetRemoteSSLCertChain(
+  virtual std::unique_ptr<SSLCertChain> GetRemoteSSLCertChain(
       const std::string& transport_name) = 0;
 
   // Returns true if there was an ICE restart initiated by the remote offer.

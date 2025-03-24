@@ -15,7 +15,7 @@
 namespace rtc {
 
 PacketOptions::PacketOptions() = default;
-PacketOptions::PacketOptions(DiffServCodePoint dscp) : dscp(dscp) {}
+PacketOptions::PacketOptions(webrtc::DiffServCodePoint dscp) : dscp(dscp) {}
 PacketOptions::PacketOptions(const PacketOptions& other) = default;
 PacketOptions::~PacketOptions() = default;
 
@@ -69,7 +69,7 @@ void AsyncPacketSocket::NotifyPacketReceived(
 
 void CopySocketInformationToPacketInfo(size_t packet_size_bytes,
                                        const AsyncPacketSocket& socket_from,
-                                       rtc::PacketInfo* info) {
+                                       PacketInfo* info) {
   info->packet_size_bytes = packet_size_bytes;
   info->ip_overhead_bytes = socket_from.GetLocalAddress().ipaddr().overhead();
 }
