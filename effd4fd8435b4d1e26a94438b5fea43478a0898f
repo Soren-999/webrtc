@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a7d0f9_f4b35bdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-24T14:57:51Z",
+      "side": 1,
+      "message": "I haven\u0027t seen a good way to test this... this changes how\n  https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/media/sctp/dcsctp_transport.cc;l\u003d434;bpv\u003d1;bpt\u003d1?q\u003dDcSctpTransport::SendPacketWithStatus\nis handled. If the DTLS transport is connected but the ICE transport is not it will return kTemporaryFailure (which is not really implemented?)\n\nSurprisingly this improves the \"startup time\".",
+      "revId": "effd4fd8435b4d1e26a94438b5fea43478a0898f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
