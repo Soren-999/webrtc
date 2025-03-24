@@ -39,6 +39,30 @@
       },
       "revId": "9905757f699434b16d3efe09d7170c5e16f41918",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757dcb7e_f993487c",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T16:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b098015b_ff9165ed",
+      "range": {
+        "startLine": 379,
+        "startChar": 7,
+        "endLine": 379,
+        "endChar": 24
+      },
+      "revId": "9905757f699434b16d3efe09d7170c5e16f41918",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
