@@ -89,6 +89,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23087e3d_a3715a4e",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T18:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ce2a10b_4fde6261",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "078ca1c8_af96b518",
@@ -160,6 +184,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3bc1e20_0766e51c",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T18:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef96d601_713f433b",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af183f8_3c7ab17e",
@@ -221,6 +269,30 @@
       "side": 1,
       "message": "Doesn\u0027t look done/uploaded",
       "parentUuid": "6c5eb6f3_ac81f892",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "867b60a4309bd3b6c83c315de761765c620e850e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8d7b1c_a0537677",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T18:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "552e674b_1134eb59",
       "range": {
         "startLine": 192,
         "startChar": 22,

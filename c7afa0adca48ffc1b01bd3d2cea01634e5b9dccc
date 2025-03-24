@@ -16,6 +16,24 @@
       "message": "Looks like an upload got missed?",
       "revId": "c7afa0adca48ffc1b01bd3d2cea01634e5b9dccc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b081fe87_af4fab2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-03-24T18:31:46Z",
+      "side": 1,
+      "message": "Sorry for that. Operator error re `git stash`.",
+      "parentUuid": "8c318b59_2b08cfd8",
+      "revId": "c7afa0adca48ffc1b01bd3d2cea01634e5b9dccc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
