@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd6c13c_cd61ec19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3963554
+      },
+      "writtenOn": "2025-03-24T03:01:07Z",
+      "side": 1,
+      "message": "380320: Format fuzzer documentation | https://webrtc-review.googlesource.com/c/src/+/380320",
+      "revId": "21677334ecde41b5feee28f9aca67b9bbb4cbdab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
