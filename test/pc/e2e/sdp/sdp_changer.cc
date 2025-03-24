@@ -114,7 +114,7 @@ void SignalingInterceptor::FillSimulcastContext(
     SessionDescriptionInterface* offer) {
   for (auto& content : offer->description()->contents()) {
     MediaContentDescription* media_desc = content.media_description();
-    if (media_desc->type() != cricket::MediaType::MEDIA_TYPE_VIDEO) {
+    if (media_desc->type() != webrtc::MediaType::VIDEO) {
       continue;
     }
     if (media_desc->HasSimulcast()) {
@@ -170,7 +170,7 @@ LocalAndRemoteSdp SignalingInterceptor::PatchOffer(
   for (auto& content : offer->description()->contents()) {
     context_.mids_order.push_back(content.mid());
     MediaContentDescription* media_desc = content.media_description();
-    if (media_desc->type() != cricket::MediaType::MEDIA_TYPE_VIDEO) {
+    if (media_desc->type() != webrtc::MediaType::VIDEO) {
       continue;
     }
     if (content.media_description()->streams().empty()) {
@@ -315,8 +315,7 @@ LocalAndRemoteSdp SignalingInterceptor::PatchVp9Offer(
   }
 
   for (auto& content : offer->description()->contents()) {
-    if (content.media_description()->type() !=
-        cricket::MediaType::MEDIA_TYPE_VIDEO) {
+    if (content.media_description()->type() != webrtc::MediaType::VIDEO) {
       // We are interested in only video tracks
       continue;
     }
@@ -365,7 +364,7 @@ LocalAndRemoteSdp SignalingInterceptor::PatchAnswer(
     const VideoCodecConfig& first_codec) {
   for (auto& content : answer->description()->contents()) {
     MediaContentDescription* media_desc = content.media_description();
-    if (media_desc->type() != cricket::MediaType::MEDIA_TYPE_VIDEO) {
+    if (media_desc->type() != webrtc::MediaType::VIDEO) {
       continue;
     }
     if (content.media_description()->direction() !=

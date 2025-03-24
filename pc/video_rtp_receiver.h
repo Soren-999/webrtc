@@ -69,7 +69,7 @@ class VideoRtpReceiver : public RtpReceiverInternal {
   std::vector<rtc::scoped_refptr<MediaStreamInterface>> streams()
       const override;
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_VIDEO;
+    return webrtc::MediaType::VIDEO;
   }
 
   std::string id() const override { return id_; }

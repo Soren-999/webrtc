@@ -47,7 +47,7 @@ public class RtpSenderTest {
   @Test
   @SmallTest
   public void testSetDegradationPreference() throws Exception {
-    RtpTransceiver transceiver = pc.addTransceiver(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO);
+    RtpTransceiver transceiver = pc.addTransceiver(MediaStreamTrack.MediaType.webrtc::MediaType::VIDEO);
     RtpSender sender = transceiver.getSender();
 
     RtpParameters parameters = sender.getParameters();

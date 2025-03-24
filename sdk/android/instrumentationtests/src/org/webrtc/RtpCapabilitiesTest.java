@@ -107,7 +107,7 @@ public class RtpCapabilitiesTest {
   @SmallTest
   public void testGetSenderCapabilities() {
     RtpCapabilities capabilities =
-        factory.getRtpSenderCapabilities(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO);
+        factory.getRtpSenderCapabilities(MediaStreamTrack.MediaType.webrtc::MediaType::VIDEO);
     List<String> codecNames = new ArrayList<>();
     for (RtpCapabilities.CodecCapability codec : capabilities.getCodecs()) {
       codecNames.add(codec.name);
@@ -123,7 +123,7 @@ public class RtpCapabilitiesTest {
   @SmallTest
   public void testGetReceiverCapabilities() {
     RtpCapabilities capabilities =
-        factory.getRtpReceiverCapabilities(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO);
+        factory.getRtpReceiverCapabilities(MediaStreamTrack.MediaType.webrtc::MediaType::VIDEO);
     List<String> codecNames = new ArrayList<>();
     for (RtpCapabilities.CodecCapability codec : capabilities.getCodecs()) {
       codecNames.add(codec.name);
@@ -144,10 +144,10 @@ public class RtpCapabilitiesTest {
     RtpTransceiverInit init = new RtpTransceiverInit(
         RtpTransceiver.RtpTransceiverDirection.SEND_ONLY, Collections.emptyList(), encodings);
     RtpTransceiver transceiver =
-        pc.addTransceiver(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO, init);
+        pc.addTransceiver(MediaStreamTrack.MediaType.webrtc::MediaType::VIDEO, init);
 
     RtpCapabilities capabilities =
-        factory.getRtpSenderCapabilities(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO);
+        factory.getRtpSenderCapabilities(MediaStreamTrack.MediaType.webrtc::MediaType::VIDEO);
     RtpCapabilities.CodecCapability targetCodec = null;
     for (RtpCapabilities.CodecCapability codec : capabilities.getCodecs()) {
       if (codec.name.equals("VP8")) {
@@ -187,7 +187,7 @@ public class RtpCapabilitiesTest {
 
     // Set an invalid codec preference and check that an error is returned.
     RtpCapabilities audioCapabilities =
-            factory.getRtpSenderCapabilities(MediaStreamTrack.MediaType.MEDIA_TYPE_AUDIO);
+            factory.getRtpSenderCapabilities(MediaStreamTrack.MediaType.webrtc::MediaType::AUDIO);
     assertNotNull(audioCapabilities);
     RtpCapabilities.CodecCapability audioCodec = audioCapabilities.getCodecs().get(0);
 

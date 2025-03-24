@@ -1123,7 +1123,7 @@ public class PeerConnection {
    * the track.
    *
    * <p>If MediaType is specified then a transceiver will be added based upon that type.
-   * This can be either MEDIA_TYPE_AUDIO or MEDIA_TYPE_VIDEO.
+   * This can be either webrtc::MediaType::AUDIO or webrtc::MediaType::VIDEO.
    *
    * <p>Optionally, an RtpTransceiverInit structure can be specified to configure
    * the transceiver from construction. If not specified, the transceiver will

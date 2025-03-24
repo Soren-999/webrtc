@@ -413,7 +413,7 @@ class VoiceChannel : public BaseChannel {
   }
 
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_AUDIO;
+    return webrtc::MediaType::AUDIO;
   }
 
  private:
@@ -482,7 +482,7 @@ class VideoChannel : public BaseChannel {
   }
 
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_VIDEO;
+    return webrtc::MediaType::VIDEO;
   }
 
  private:

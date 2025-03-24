@@ -30,8 +30,8 @@ public class MediaStreamTrack {
 
   // Must be kept in sync with cricket::MediaType.
   public enum MediaType {
-    MEDIA_TYPE_AUDIO(0),
-    MEDIA_TYPE_VIDEO(1);
+    webrtc::MediaType::AUDIO(0),
+    webrtc::MediaType::VIDEO(1);
 
     private final int nativeIndex;
 

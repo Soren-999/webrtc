@@ -504,7 +504,7 @@ class FakeVoiceMediaReceiveChannel
     return this;
   }
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_AUDIO;
+    return webrtc::MediaType::AUDIO;
   }
 
   bool SetReceiverParameters(const AudioReceiverParameters& params) override;
@@ -596,7 +596,7 @@ class FakeVoiceMediaSendChannel
   }
   VoiceMediaSendChannelInterface* AsVoiceSendChannel() override { return this; }
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_AUDIO;
+    return webrtc::MediaType::AUDIO;
   }
 
   bool SetSenderParameters(const AudioSenderParameter& params) override;
@@ -674,7 +674,7 @@ class FakeVideoMediaReceiveChannel
     return nullptr;
   }
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_VIDEO;
+    return webrtc::MediaType::VIDEO;
   }
 
   const std::vector<Codec>& recv_codecs() const;
@@ -748,7 +748,7 @@ class FakeVideoMediaSendChannel
     return nullptr;
   }
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_VIDEO;
+    return webrtc::MediaType::VIDEO;
   }
 
   const std::vector<Codec>& send_codecs() const;

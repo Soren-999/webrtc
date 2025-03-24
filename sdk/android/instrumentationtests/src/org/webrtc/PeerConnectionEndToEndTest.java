@@ -408,7 +408,7 @@ public class PeerConnectionEndToEndTest {
     // TODO(bugs.webrtc.org/8491): Remove NoSynchronizedMethodCheck suppression.
     @SuppressWarnings("NoSynchronizedMethodCheck")
     public synchronized void onFirstPacketReceived(MediaStreamTrack.MediaType mediaType) {
-      if (mediaType == MediaStreamTrack.MediaType.MEDIA_TYPE_AUDIO) {
+      if (mediaType == MediaStreamTrack.MediaType.webrtc::MediaType::AUDIO) {
         expectedFirstAudioPacket--;
       } else {
         expectedFirstVideoPacket--;

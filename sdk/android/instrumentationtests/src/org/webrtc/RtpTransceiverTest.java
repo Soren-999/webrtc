@@ -55,7 +55,7 @@ public class RtpTransceiverTest {
     RtpTransceiverInit init = new RtpTransceiverInit(
         RtpTransceiver.RtpTransceiverDirection.SEND_ONLY, Collections.emptyList(), encodings);
     RtpTransceiver transceiver =
-        pc.addTransceiver(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO, init);
+        pc.addTransceiver(MediaStreamTrack.MediaType.webrtc::MediaType::VIDEO, init);
 
     RtpSender sender = transceiver.getSender();
     RtpParameters parameters = sender.getParameters();
