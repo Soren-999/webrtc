@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deeb8464_0d6243f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-24T18:11:40Z",
+      "side": 1,
+      "message": "Starting next chunk of migrating away from the global field string.",
+      "revId": "6edbaf600ac75a9e6115b1d34f64a4394d8505c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
