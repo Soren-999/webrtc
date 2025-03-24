@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b226cb2_e671aec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-03-24T01:08:58Z",
+      "side": 1,
+      "message": "Hi Sergey,\n\nDuring the review of https://chromium-review.googlesource.com/c/chromium/src/+/5657575 it was decided that frame-size instead of render-size should be used as a cropping mechanism. Is this changed?",
+      "revId": "723e219e80b67c30c2828728cdbc2d372a8f4897",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
