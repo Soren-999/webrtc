@@ -16,6 +16,24 @@
       "message": "Hi Sergey,\n\nDuring the review of https://chromium-review.googlesource.com/c/chromium/src/+/5657575 it was decided that frame-size instead of render-size should be used as a cropping mechanism. Is this changed?",
       "revId": "723e219e80b67c30c2828728cdbc2d372a8f4897",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d035f11d_d41e8cd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-24T08:24:24Z",
+      "side": 1,
+      "message": "Thanks for pointing to that CL, Jianlin.\n\nI might be missing something, but padding to min CU/TU/whatever_block_size is not always sufficient. Some HW pads beyond that (180-\u003e256, for example, is what I saw in practice).\n\nUsing render resolution for cropping is a workaround until we have a proper way for signaling cropping in AV1 (via metadata) or WebRTC. I\u0027m adding FT in https://webrtc-review.googlesource.com/c/src/+/382241 people can use to disable it.\n\nIf you know a valid use case(s) this could break, please let me know.",
+      "parentUuid": "2b226cb2_e671aec6",
+      "revId": "723e219e80b67c30c2828728cdbc2d372a8f4897",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
