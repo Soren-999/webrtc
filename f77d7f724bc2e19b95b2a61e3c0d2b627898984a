@@ -105,6 +105,24 @@
       "parentUuid": "3d514686_99804800",
       "revId": "f77d7f724bc2e19b95b2a61e3c0d2b627898984a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d436c7b_73b7d895",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-24T08:33:33Z",
+      "side": 1,
+      "message": "The test on this layer is kind of \"garbage in, garbage out\" but I agree that we should make the info structs represent what we expect to see in the corresponding scenario in the real world so I updated the test.\n\nrtc_stats_collector_unittest.cc now creates and expects a simulcast stream, so expecting that the simulcast_index exists makes sense (garbage matches reality).\n\nAs for testing that \"singlecast means nullopt\", this is already covered by the rtc_stats_collector_integrationtest.cc which is singlecast-only and thus we are expecting it to be missing in the real world singlecast scenario.\n\nAs always the testing could be improved further but I think this coverage is \"on par\" with the testing of the other metrics in this codebase. I think for the really amazing tests we should invest that into web platform tests rather than garbage in garbage out unittests.",
+      "parentUuid": "fbccc11b_af339223",
+      "revId": "f77d7f724bc2e19b95b2a61e3c0d2b627898984a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
