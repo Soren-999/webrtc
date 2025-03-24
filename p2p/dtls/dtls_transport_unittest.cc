@@ -614,6 +614,21 @@ TEST_F(DtlsTransportTest, KeyingMaterialExporter) {
   EXPECT_EQ(client1_out, client2_out);
 }
 
+TEST_F(DtlsTransportTest, IceNoLongerWritable) {
+  PrepareDtls(rtc::KT_DEFAULT);
+  ASSERT_TRUE(Connect());
+  client1_.fake_ice_transport()->SetWritable(false);
+
+  rtc::PacketOptions options;
+  int flags = 0;
+  char packet[] = {1, 2, 3, 4};
+
+  int ret = client1_.dtls_transport()->SendPacket(packet, std::size(packet),
+                                                  options, flags);
+  EXPECT_EQ(ret, -1);
+  EXPECT_EQ(client1_.dtls_transport()->GetError(), webrtc::SR_BLOCK);
+}
+
 enum HandshakeTestEvent {
   EV_CLIENT_SEND = 0,
   EV_SERVER_SEND = 1,
@@ -1445,6 +1460,31 @@ TEST_P(DtlsTransportDtlsInStunTest, PartiallyPiggybacked) {
 
   EXPECT_FALSE(client1_.dtls_transport()->writable() &&
                client2_.dtls_transport()->writable());
+
+  // The DTLS 1.3 client can not use the ICE transport to send the DTLS
+  // packet unwrapped.
+  if (std::get<0>(GetParam()).max_protocol_version ==
+      webrtc::SSL_PROTOCOL_DTLS_13) {
+    if (std::get<0>(GetParam()).ssl_role == webrtc::SSL_CLIENT) {
+      int received_binding_requests =
+          client2_.fake_ice_transport()->GetCountOfReceivedStunMessages(
+              STUN_BINDING_REQUEST);
+      client1_.SendIcePing();
+      ASSERT_TRUE(WaitUntil([&] {
+        return client2_.fake_ice_transport()->GetCountOfReceivedStunMessages(
+                   STUN_BINDING_REQUEST) == received_binding_requests + 1;
+      }));
+    } else {
+      int received_binding_requests =
+          client1_.fake_ice_transport()->GetCountOfReceivedStunMessages(
+              STUN_BINDING_REQUEST);
+      client2_.SendIcePing();
+      ASSERT_TRUE(WaitUntil([&] {
+        return client1_.fake_ice_transport()->GetCountOfReceivedStunMessages(
+                   STUN_BINDING_REQUEST) == received_binding_requests + 1;
+      }));
+    }
+  }
 
   EXPECT_TRUE(WaitUntil([&] {
     return client1_.dtls_transport()->writable() &&
