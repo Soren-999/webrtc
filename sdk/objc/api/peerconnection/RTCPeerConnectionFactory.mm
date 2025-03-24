@@ -433,9 +433,9 @@
 
 + (cricket::MediaType)mediaTypeForKind:(NSString *)kind {
   if (kind == kRTCMediaStreamTrackKindAudio) {
-    return cricket::MEDIA_TYPE_AUDIO;
+    return webrtc::MediaType::AUDIO;
   } else if (kind == kRTCMediaStreamTrackKindVideo) {
-    return cricket::MEDIA_TYPE_VIDEO;
+    return webrtc::MediaType::VIDEO;
   } else {
     RTC_DCHECK_NOTREACHED();
     return cricket::MEDIA_TYPE_UNSUPPORTED;

@@ -336,12 +336,11 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
         std::move(voice_media_receive_channel), mid, kDefaultSrtpRequired,
         CryptoOptions(), context_->ssrc_generator(), transport_name);
     auto transceiver =
-        GetOrCreateFirstTransceiverOfType(cricket::MEDIA_TYPE_AUDIO)
-            ->internal();
+        GetOrCreateFirstTransceiverOfType(webrtc::MediaType::AUDIO)->internal();
     if (transceiver->channel()) {
       // This transceiver already has a channel, create a new one.
       transceiver =
-          CreateTransceiverOfType(cricket::MEDIA_TYPE_AUDIO)->internal();
+          CreateTransceiverOfType(webrtc::MediaType::AUDIO)->internal();
     }
     RTC_DCHECK(!transceiver->channel());
     transceiver->SetChannel(std::move(voice_channel),
@@ -370,12 +369,11 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
         std::move(video_media_receive_channel), mid, kDefaultSrtpRequired,
         CryptoOptions(), context_->ssrc_generator(), transport_name);
     auto transceiver =
-        GetOrCreateFirstTransceiverOfType(cricket::MEDIA_TYPE_VIDEO)
-            ->internal();
+        GetOrCreateFirstTransceiverOfType(webrtc::MediaType::VIDEO)->internal();
     if (transceiver->channel()) {
       // This transceiver already has a channel, create a new one.
       transceiver =
-          CreateTransceiverOfType(cricket::MEDIA_TYPE_VIDEO)->internal();
+          CreateTransceiverOfType(webrtc::MediaType::VIDEO)->internal();
     }
     RTC_DCHECK(!transceiver->channel());
     transceiver->SetChannel(std::move(video_channel),

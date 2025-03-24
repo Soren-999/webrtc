@@ -298,7 +298,7 @@ class AudioContentDescription : public RtpMediaContentDescription {
     RTC_DCHECK(cricket::IsRtpProtocol(protocol));
     protocol_ = std::string(protocol);
   }
-  cricket::MediaType type() const override { return cricket::MEDIA_TYPE_AUDIO; }
+  cricket::MediaType type() const override { return webrtc::MediaType::AUDIO; }
   AudioContentDescription* as_audio() override { return this; }
   const AudioContentDescription* as_audio() const override { return this; }
 
@@ -314,7 +314,7 @@ class VideoContentDescription : public RtpMediaContentDescription {
     RTC_DCHECK(cricket::IsRtpProtocol(protocol));
     protocol_ = std::string(protocol);
   }
-  cricket::MediaType type() const override { return cricket::MEDIA_TYPE_VIDEO; }
+  cricket::MediaType type() const override { return webrtc::MediaType::VIDEO; }
   VideoContentDescription* as_video() override { return this; }
   const VideoContentDescription* as_video() const override { return this; }
 

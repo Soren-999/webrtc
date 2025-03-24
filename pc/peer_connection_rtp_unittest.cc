@@ -346,11 +346,11 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan, AddTransceiverCallsOnTrack) {
   auto caller = CreatePeerConnection();
   auto callee = CreatePeerConnection();
 
-  auto audio_transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  auto audio_transceiver = caller->AddTransceiver(webrtc::MediaType::AUDIO);
   RtpTransceiverInit video_transceiver_init;
   video_transceiver_init.stream_ids = {kStreamId1, kStreamId2};
   auto video_transceiver =
-      caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO, video_transceiver_init);
+      caller->AddTransceiver(webrtc::MediaType::VIDEO, video_transceiver_init);
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
@@ -400,7 +400,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan, SetDirectionCallsOnTrack) {
   auto caller = CreatePeerConnection();
   auto callee = CreatePeerConnection();
 
-  auto transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  auto transceiver = caller->AddTransceiver(webrtc::MediaType::AUDIO);
   EXPECT_TRUE(
       transceiver->SetDirectionWithError(RtpTransceiverDirection::kInactive)
           .ok());
@@ -431,7 +431,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan, SetDirectionHoldCallsOnTrackTwice) {
   auto caller = CreatePeerConnection();
   auto callee = CreatePeerConnection();
 
-  auto transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  auto transceiver = caller->AddTransceiver(webrtc::MediaType::AUDIO);
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
   EXPECT_EQ(0u, caller->observer()->on_track_transceivers_.size());
@@ -502,7 +502,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan,
 TEST_F(PeerConnectionRtpTestUnifiedPlan,
        ChangeDirectionInAnswerResultsInRemoveTrackEvent) {
   auto caller = CreatePeerConnection();
-  caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  caller->AddTransceiver(webrtc::MediaType::AUDIO);
   auto callee = CreatePeerConnection();
   callee->AddAudioTrack("audio_track", {});
 
@@ -803,8 +803,8 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan, TracksDoNotEndWhenSsrcChanges) {
   // Caller offers to receive audio and video.
   RtpTransceiverInit init;
   init.direction = RtpTransceiverDirection::kRecvOnly;
-  caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO, init);
-  caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO, init);
+  caller->AddTransceiver(webrtc::MediaType::AUDIO, init);
+  caller->AddTransceiver(webrtc::MediaType::VIDEO, init);
 
   // Callee wants to send audio and video tracks.
   callee->AddTrack(callee->CreateAudioTrack("audio_track"), {});
@@ -957,7 +957,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan,
        AddTransceiverHasCorrectInitProperties) {
   auto caller = CreatePeerConnection();
 
-  auto transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  auto transceiver = caller->AddTransceiver(webrtc::MediaType::AUDIO);
   EXPECT_EQ(std::nullopt, transceiver->mid());
   EXPECT_FALSE(transceiver->stopped());
   EXPECT_EQ(RtpTransceiverDirection::kSendRecv, transceiver->direction());
@@ -970,8 +970,8 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan,
        AddAudioTransceiverCreatesAudioSenderAndReceiver) {
   auto caller = CreatePeerConnection();
 
-  auto transceiver = caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
-  EXPECT_EQ(cricket::MEDIA_TYPE_AUDIO, transceiver->media_type());
+  auto transceiver = caller->AddTransceiver(webrtc::MediaType::AUDIO);
+  EXPECT_EQ(webrtc::MediaType::AUDIO, transceiver->media_type());
 
   ASSERT_TRUE(transceiver->sender());
   EXPECT_EQ(cricket::MEDIA_TYPE_AUDIO, transceiver->sender()->media_type());

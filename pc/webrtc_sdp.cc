@@ -1410,10 +1410,10 @@ void BuildMediaLine(const cricket::MediaType media_type,
   // fmt is a list of payload type numbers that MAY be used in the session.
   std::string type;
   std::string fmt;
-  if (media_type == cricket::MEDIA_TYPE_AUDIO ||
-      media_type == cricket::MEDIA_TYPE_VIDEO) {
-    type = media_type == cricket::MEDIA_TYPE_AUDIO ? kSdpMediaTypeAudio
-                                                   : kSdpMediaTypeVideo;
+  if (media_type == webrtc::MediaType::AUDIO ||
+      media_type == webrtc::MediaType::VIDEO) {
+    type = media_type == webrtc::MediaType::AUDIO ? kMediaTypeAudio
+                                                  : kMediaTypeVideo;
     for (const cricket::Codec& codec : media_desc->codecs()) {
       fmt.append(" ");
       fmt.append(rtc::ToString(codec.id));
@@ -1880,7 +1880,7 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
   RTC_DCHECK(message != NULL);
   RTC_DCHECK(media_desc != NULL);
   StringBuilder os;
-  if (media_type == cricket::MEDIA_TYPE_VIDEO) {
+  if (media_type == webrtc::MediaType::VIDEO) {
     for (const cricket::Codec& codec : media_desc->codecs()) {
       // RFC 4566
       // a=rtpmap:<payload type> <encoding name>/<clock rate>
@@ -1895,7 +1895,7 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       AddRtcpFbLines(codec, message);
       AddFmtpLine(codec, message);
     }
-  } else if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+  } else if (media_type == webrtc::MediaType::AUDIO) {
     std::vector<int> ptimes;
     std::vector<int> maxptimes;
     int max_minptime = 0;
@@ -2720,12 +2720,12 @@ bool ParseMediaDescription(
     }
     if (media_type == kSdpMediaTypeVideo) {
       content = ParseContentDescription(
-          message, cricket::MEDIA_TYPE_VIDEO, mline_index, protocol,
+          message, webrtc::MediaType::VIDEO, mline_index, protocol,
           payload_types, pos, &content_name, &bundle_only,
           &section_msid_signaling, &transport, candidates, error);
     } else if (media_type == kSdpMediaTypeAudio) {
       content = ParseContentDescription(
-          message, cricket::MEDIA_TYPE_AUDIO, mline_index, protocol,
+          message, webrtc::MediaType::AUDIO, mline_index, protocol,
           payload_types, pos, &content_name, &bundle_only,
           &section_msid_signaling, &transport, candidates, error);
     } else if (media_type == kSdpMediaTypeData &&
@@ -2880,7 +2880,7 @@ cricket::Codec GetCodecWithPayloadType(
   if (codec)
     return *codec;
   // Return empty codec with `payload_type`.
-  if (type == cricket::MEDIA_TYPE_AUDIO) {
+  if (type == webrtc::MediaType::AUDIO) {
     return cricket::CreateAudioCodec(payload_type, "", 0, 0);
   } else {
     return cricket::CreateVideoCodec(payload_type, "");
@@ -3009,7 +3009,7 @@ bool ParseContent(absl::string_view message,
   RTC_DCHECK(content_name != NULL);
   RTC_DCHECK(transport != NULL);
 
-  if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+  if (media_type == webrtc::MediaType::AUDIO) {
     MaybeCreateStaticPayloadAudioCodecs(payload_types, media_desc);
   }
 
@@ -3396,7 +3396,7 @@ bool ParseContent(absl::string_view message,
       })) {
     return ParseFailed("Failed to parse codecs correctly.", error);
   }
-  if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+  if (media_type == webrtc::MediaType::AUDIO) {
     AddAudioAttribute(kCodecParamMaxPTime, maxptime_as_string, media_desc);
     AddAudioAttribute(kCodecParamPTime, ptime_as_string, media_desc);
   }

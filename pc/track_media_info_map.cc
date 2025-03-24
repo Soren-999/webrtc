@@ -59,7 +59,7 @@ void GetAudioAndVideoTrackBySsrc(
     // TODO(deadbeef): `ssrc` should be removed in favor of `GetParameters`.
     uint32_t ssrc = rtp_sender->ssrc();
     if (ssrc != 0) {
-      if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+      if (media_type == webrtc::MediaType::AUDIO) {
         RTC_DCHECK(local_audio_track_by_ssrc->find(ssrc) ==
                    local_audio_track_by_ssrc->end());
         (*local_audio_track_by_ssrc)[ssrc] =
@@ -79,15 +79,15 @@ void GetAudioAndVideoTrackBySsrc(
     RtpParameters params = rtp_receiver->GetParameters();
     for (const RtpEncodingParameters& encoding : params.encodings) {
       if (!encoding.ssrc) {
-        if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+        if (media_type == webrtc::MediaType::AUDIO) {
           *unsignaled_audio_track = static_cast<AudioTrackInterface*>(track);
         } else {
-          RTC_DCHECK(media_type == cricket::MEDIA_TYPE_VIDEO);
+          RTC_DCHECK(media_type == webrtc::MediaType::VIDEO);
           *unsignaled_video_track = static_cast<VideoTrackInterface*>(track);
         }
         continue;
       }
-      if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+      if (media_type == webrtc::MediaType::AUDIO) {
         RTC_DCHECK(remote_audio_track_by_ssrc->find(*encoding.ssrc) ==
                    remote_audio_track_by_ssrc->end());
         (*remote_audio_track_by_ssrc)[*encoding.ssrc] =

@@ -368,7 +368,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
   void OnChanged() override;
 
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_AUDIO;
+    return webrtc::MediaType::AUDIO;
   }
   std::string track_kind() const override {
     return MediaStreamTrackInterface::kAudioKind;
@@ -430,7 +430,7 @@ class VideoRtpSender : public RtpSenderBase {
   void OnChanged() override;
 
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_VIDEO;
+    return webrtc::MediaType::VIDEO;
   }
   std::string track_kind() const override {
     return MediaStreamTrackInterface::kVideoKind;

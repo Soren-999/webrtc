@@ -394,7 +394,7 @@ TEST_F(PeerConnectionMediaTestPlanB, SimulcastOffer) {
   options.num_simulcast_layers = 3;
   auto offer = caller->CreateOffer(options);
   auto* description =
-      GetFirstMediaContent(offer->description(), cricket::MEDIA_TYPE_VIDEO)
+      GetFirstMediaContent(offer->description(), webrtc::MediaType::VIDEO)
           ->media_description();
   ASSERT_EQ(1u, description->streams().size());
   ASSERT_TRUE(description->streams()[0].get_ssrc_group("SIM"));
@@ -421,7 +421,7 @@ TEST_F(PeerConnectionMediaTestPlanB, SimulcastAnswer) {
   options.num_simulcast_layers = 3;
   auto answer = callee->CreateAnswer(options);
   auto* description =
-      GetFirstMediaContent(answer->description(), cricket::MEDIA_TYPE_VIDEO)
+      GetFirstMediaContent(answer->description(), webrtc::MediaType::VIDEO)
           ->media_description();
   ASSERT_EQ(1u, description->streams().size());
   ASSERT_TRUE(description->streams()[0].get_ssrc_group("SIM"));
@@ -699,7 +699,7 @@ TEST_P(PeerConnectionMediaOfferDirectionTest, VerifyDirection) {
   auto offer = caller->CreateOffer(options);
 
   auto* content =
-      GetFirstMediaContent(offer->description(), cricket::MEDIA_TYPE_AUDIO);
+      GetFirstMediaContent(offer->description(), webrtc::MediaType::AUDIO);
   if (expected_direction_ == RtpTransceiverDirection::kInactive) {
     EXPECT_FALSE(content);
   } else {
@@ -785,7 +785,7 @@ TEST_P(PeerConnectionMediaAnswerDirectionTest, VerifyDirection) {
   auto expected_direction =
       RtpTransceiverDirectionFromSendRecv(negotiate_send, negotiate_recv);
   EXPECT_EQ(expected_direction,
-            GetMediaContentDirection(answer.get(), cricket::MEDIA_TYPE_AUDIO));
+            GetMediaContentDirection(answer.get(), webrtc::MediaType::AUDIO));
 }
 
 // Tests that the media section is rejected if and only if the callee has no
@@ -846,9 +846,9 @@ TEST_P(PeerConnectionMediaTest, OfferHasDifferentDirectionForAudioVideo) {
   auto offer = caller->CreateOffer(options);
 
   EXPECT_EQ(RtpTransceiverDirection::kRecvOnly,
-            GetMediaContentDirection(offer.get(), cricket::MEDIA_TYPE_AUDIO));
+            GetMediaContentDirection(offer.get(), webrtc::MediaType::AUDIO));
   EXPECT_EQ(RtpTransceiverDirection::kSendOnly,
-            GetMediaContentDirection(offer.get(), cricket::MEDIA_TYPE_VIDEO));
+            GetMediaContentDirection(offer.get(), webrtc::MediaType::VIDEO));
 }
 
 TEST_P(PeerConnectionMediaTest, AnswerHasDifferentDirectionsForAudioVideo) {
@@ -870,9 +870,9 @@ TEST_P(PeerConnectionMediaTest, AnswerHasDifferentDirectionsForAudioVideo) {
   auto answer = callee->CreateAnswer(options);
 
   EXPECT_EQ(RtpTransceiverDirection::kRecvOnly,
-            GetMediaContentDirection(answer.get(), cricket::MEDIA_TYPE_AUDIO));
+            GetMediaContentDirection(answer.get(), webrtc::MediaType::AUDIO));
   EXPECT_EQ(RtpTransceiverDirection::kSendOnly,
-            GetMediaContentDirection(answer.get(), cricket::MEDIA_TYPE_VIDEO));
+            GetMediaContentDirection(answer.get(), webrtc::MediaType::VIDEO));
 }
 
 void AddComfortNoiseCodecsToSend(cricket::FakeMediaEngine* media_engine) {
@@ -1162,8 +1162,8 @@ TEST_P(PeerConnectionMediaTest, AnswerHasSameMidsAsOffer) {
   auto callee = CreatePeerConnectionWithAudioVideo();
 
   auto offer = caller->CreateOffer();
-  RenameContent(offer->description(), cricket::MEDIA_TYPE_AUDIO, kAudioMid);
-  RenameContent(offer->description(), cricket::MEDIA_TYPE_VIDEO, kVideoMid);
+  RenameContent(offer->description(), webrtc::MediaType::AUDIO, kAudioMid);
+  RenameContent(offer->description(), webrtc::MediaType::VIDEO, kVideoMid);
   ASSERT_TRUE(callee->SetRemoteDescription(std::move(offer)));
 
   auto answer = callee->CreateAnswer();

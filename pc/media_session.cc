@@ -556,8 +556,8 @@ bool SetCodecsInAnswer(
     cricket::StreamParamsVec* current_streams,
     MediaContentDescription* answer,
     const FieldTrialsView& field_trials) {
-  RTC_DCHECK(offer->type() == cricket::MEDIA_TYPE_AUDIO ||
-             offer->type() == cricket::MEDIA_TYPE_VIDEO);
+  RTC_DCHECK(offer->type() == webrtc::MediaType::AUDIO ||
+             offer->type() == webrtc::MediaType::VIDEO);
   answer->AddCodecs(local_codecs);
   answer->set_protocol(offer->protocol());
   if (!AddStreamParams(media_description_options.sender_options,
@@ -763,15 +763,15 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
       // Media type must match unless this media section is being recycled.
     }
     switch (media_description_options.type) {
-      case cricket::MEDIA_TYPE_AUDIO:
-      case cricket::MEDIA_TYPE_VIDEO:
+      case webrtc::MediaType::AUDIO:
+      case webrtc::MediaType::VIDEO:
         error = AddRtpContentForOffer(
             media_description_options, session_options, current_content,
             current_description,
-            media_description_options.type == cricket::MEDIA_TYPE_AUDIO
+            media_description_options.type == webrtc::MediaType::AUDIO
                 ? extensions_with_ids.audio
                 : extensions_with_ids.video,
-            media_description_options.type == cricket::MEDIA_TYPE_AUDIO
+            media_description_options.type == webrtc::MediaType::AUDIO
                 ? offer_audio_codecs
                 : offer_video_codecs,
             &current_streams, offer.get(), &ice_credentials);
@@ -959,12 +959,12 @@ MediaSessionDescriptionFactory::CreateAnswerOrError(
         RtpHeaderExtensionsFromCapabilities(
             UnstoppedRtpHeaderExtensionCapabilities(header_extensions_in));
     switch (media_description_options.type) {
-      case cricket::MEDIA_TYPE_AUDIO:
-      case cricket::MEDIA_TYPE_VIDEO:
+      case webrtc::MediaType::AUDIO:
+      case webrtc::MediaType::VIDEO:
         error = AddRtpContentForAnswer(
             media_description_options, session_options, offer_content, offer,
             current_content, current_description, bundle_transport,
-            media_description_options.type == cricket::MEDIA_TYPE_AUDIO
+            media_description_options.type == webrtc::MediaType::AUDIO
                 ? answer_audio_codecs
                 : answer_video_codecs,
             header_extensions, &current_streams, answer.get(),
@@ -1094,7 +1094,7 @@ MediaSessionDescriptionFactory::GetOfferedRtpHeaderExtensionsWithIds(
   // Add them to `used_ids` so the local ids are not reused if a new media
   // type is added.
   for (const cricket::ContentInfo* content : current_active_contents) {
-    if (IsMediaContentOfType(content, cricket::MEDIA_TYPE_AUDIO)) {
+    if (IsMediaContentOfType(content, webrtc::MediaType::AUDIO)) {
       MergeRtpHdrExts(content->media_description()->rtp_header_extensions(),
                       enable_encrypted_rtp_header_extensions_,
                       &offered_extensions.audio, &all_encountered_extensions,

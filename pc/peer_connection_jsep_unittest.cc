@@ -133,24 +133,24 @@ TEST_F(PeerConnectionJsepTest, EmptyInitialOffer) {
 // section.
 TEST_F(PeerConnectionJsepTest, AudioOnlyInitialOffer) {
   auto caller = CreatePeerConnection();
-  caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  caller->AddTransceiver(webrtc::MediaType::AUDIO);
 
   auto offer = caller->CreateOffer();
   auto contents = offer->description()->contents();
   ASSERT_EQ(1u, contents.size());
-  EXPECT_EQ(cricket::MEDIA_TYPE_AUDIO, contents[0].media_description()->type());
+  EXPECT_EQ(webrtc::MediaType::AUDIO, contents[0].media_description()->type());
 }
 
 // Test than an initial offer with one video track generates one video media
 // section
 TEST_F(PeerConnectionJsepTest, VideoOnlyInitialOffer) {
   auto caller = CreatePeerConnection();
-  caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);
+  caller->AddTransceiver(webrtc::MediaType::VIDEO);
 
   auto offer = caller->CreateOffer();
   auto contents = offer->description()->contents();
   ASSERT_EQ(1u, contents.size());
-  EXPECT_EQ(cricket::MEDIA_TYPE_VIDEO, contents[0].media_description()->type());
+  EXPECT_EQ(webrtc::MediaType::VIDEO, contents[0].media_description()->type());
 }
 
 // Test that an initial offer with one data channel generates one data media
@@ -182,11 +182,11 @@ TEST_F(PeerConnectionJsepTest, MultipleDataChannelsCreateOnlyOneDataSection) {
 // JSEP section 5.2.1.
 TEST_F(PeerConnectionJsepTest, MediaSectionsInInitialOfferOrderedCorrectly) {
   auto caller = CreatePeerConnection();
-  caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);
-  caller->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  caller->AddTransceiver(webrtc::MediaType::VIDEO);
+  caller->AddTransceiver(webrtc::MediaType::AUDIO);
   RtpTransceiverInit init;
   init.direction = RtpTransceiverDirection::kSendOnly;
-  caller->AddTransceiver(cricket::MEDIA_TYPE_VIDEO, init);
+  caller->AddTransceiver(webrtc::MediaType::VIDEO, init);
 
   auto offer = caller->CreateOffer();
   auto contents = offer->description()->contents();
@@ -194,19 +194,19 @@ TEST_F(PeerConnectionJsepTest, MediaSectionsInInitialOfferOrderedCorrectly) {
 
   const MediaContentDescription* media_description1 =
       contents[0].media_description();
-  EXPECT_EQ(cricket::MEDIA_TYPE_VIDEO, media_description1->type());
+  EXPECT_EQ(webrtc::MediaType::VIDEO, media_description1->type());
   EXPECT_EQ(RtpTransceiverDirection::kSendRecv,
             media_description1->direction());
 
   const MediaContentDescription* media_description2 =
       contents[1].media_description();
-  EXPECT_EQ(cricket::MEDIA_TYPE_AUDIO, media_description2->type());
+  EXPECT_EQ(webrtc::MediaType::AUDIO, media_description2->type());
   EXPECT_EQ(RtpTransceiverDirection::kSendRecv,
             media_description2->direction());
 
   const MediaContentDescription* media_description3 =
       contents[2].media_description();
-  EXPECT_EQ(cricket::MEDIA_TYPE_VIDEO, media_description3->type());
+  EXPECT_EQ(webrtc::MediaType::VIDEO, media_description3->type());
   EXPECT_EQ(RtpTransceiverDirection::kSendOnly,
             media_description3->direction());
 }

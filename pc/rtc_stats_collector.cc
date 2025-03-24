@@ -137,7 +137,7 @@ std::string RTCInboundRtpStreamStatsIDFromSSRC(const std::string& transport_id,
   char buf[1024];
   SimpleStringBuilder sb(buf);
   sb << 'I' << transport_id
-     << (media_type == cricket::MEDIA_TYPE_AUDIO ? 'A' : 'V') << ssrc;
+     << (media_type == webrtc::MediaType::AUDIO ? 'A' : 'V') << ssrc;
   return sb.str();
 }
 
@@ -147,7 +147,7 @@ std::string RTCOutboundRtpStreamStatsIDFromSSRC(const std::string& transport_id,
   char buf[1024];
   SimpleStringBuilder sb(buf);
   sb << 'O' << transport_id
-     << (media_type == cricket::MEDIA_TYPE_AUDIO ? 'A' : 'V') << ssrc;
+     << (media_type == webrtc::MediaType::AUDIO ? 'A' : 'V') << ssrc;
   return sb.str();
 }
 
@@ -156,7 +156,7 @@ std::string RTCRemoteInboundRtpStreamStatsIdFromSourceSsrc(
     uint32_t source_ssrc) {
   char buf[1024];
   SimpleStringBuilder sb(buf);
-  sb << "RI" << (media_type == cricket::MEDIA_TYPE_AUDIO ? 'A' : 'V')
+  sb << "RI" << (media_type == webrtc::MediaType::AUDIO ? 'A' : 'V')
      << source_ssrc;
   return sb.str();
 }
@@ -166,7 +166,7 @@ std::string RTCRemoteOutboundRTPStreamStatsIDFromSSRC(
     uint32_t source_ssrc) {
   char buf[1024];
   SimpleStringBuilder sb(buf);
-  sb << "RO" << (media_type == cricket::MEDIA_TYPE_AUDIO ? 'A' : 'V')
+  sb << "RO" << (media_type == webrtc::MediaType::AUDIO ? 'A' : 'V')
      << source_ssrc;
   return sb.str();
 }
@@ -176,7 +176,7 @@ std::string RTCMediaSourceStatsIDFromKindAndAttachment(
     int attachment_id) {
   char buf[1024];
   SimpleStringBuilder sb(buf);
-  sb << 'S' << (media_type == cricket::MEDIA_TYPE_AUDIO ? 'A' : 'V')
+  sb << 'S' << (media_type == webrtc::MediaType::AUDIO ? 'A' : 'V')
      << attachment_id;
   return sb.str();
 }
@@ -453,7 +453,7 @@ std::unique_ptr<RTCInboundRtpStreamStats> CreateInboundAudioStreamStats(
     RTCStatsReport* report) {
   auto inbound_audio = std::make_unique<RTCInboundRtpStreamStats>(
       /*id=*/RTCInboundRtpStreamStatsIDFromSSRC(
-          transport_id, cricket::MEDIA_TYPE_AUDIO, voice_receiver_info.ssrc()),
+          transport_id, webrtc::MediaType::AUDIO, voice_receiver_info.ssrc()),
       timestamp);
   SetInboundRTPStreamStatsFromMediaReceiverInfo(voice_receiver_info,
                                                 inbound_audio.get());
@@ -599,8 +599,8 @@ CreateInboundRTPStreamStatsFromVideoReceiverInfo(
     Timestamp timestamp,
     RTCStatsReport* report) {
   auto inbound_video = std::make_unique<RTCInboundRtpStreamStats>(
-      RTCInboundRtpStreamStatsIDFromSSRC(
-          transport_id, cricket::MEDIA_TYPE_VIDEO, video_receiver_info.ssrc()),
+      RTCInboundRtpStreamStatsIDFromSSRC(transport_id, webrtc::MediaType::VIDEO,
+                                         video_receiver_info.ssrc()),
       timestamp);
   SetInboundRTPStreamStatsFromMediaReceiverInfo(video_receiver_info,
                                                 inbound_video.get());
@@ -749,7 +749,7 @@ CreateOutboundRTPStreamStatsFromVoiceSenderInfo(
     RTCStatsReport* report) {
   auto outbound_audio = std::make_unique<RTCOutboundRtpStreamStats>(
       RTCOutboundRtpStreamStatsIDFromSSRC(
-          transport_id, cricket::MEDIA_TYPE_AUDIO, voice_sender_info.ssrc()),
+          transport_id, webrtc::MediaType::AUDIO, voice_sender_info.ssrc()),
       timestamp);
   SetOutboundRTPStreamStatsFromMediaSenderInfo(voice_sender_info,
                                                outbound_audio.get());
@@ -784,7 +784,7 @@ CreateOutboundRTPStreamStatsFromVideoSenderInfo(
     RTCStatsReport* report) {
   auto outbound_video = std::make_unique<RTCOutboundRtpStreamStats>(
       RTCOutboundRtpStreamStatsIDFromSSRC(
-          transport_id, cricket::MEDIA_TYPE_VIDEO, video_sender_info.ssrc()),
+          transport_id, webrtc::MediaType::VIDEO, video_sender_info.ssrc()),
       timestamp);
   SetOutboundRTPStreamStatsFromMediaSenderInfo(video_sender_info,
                                                outbound_video.get());
@@ -887,7 +887,7 @@ ProduceRemoteInboundRtpStreamStatsFromReportBlockData(
       arrival_timestamp);
   remote_inbound->ssrc = report_block.source_ssrc();
   remote_inbound->kind =
-      media_type == cricket::MEDIA_TYPE_AUDIO ? "audio" : "video";
+      media_type == webrtc::MediaType::AUDIO ? "audio" : "video";
   remote_inbound->packets_lost = report_block.cumulative_lost();
   remote_inbound->fraction_lost = report_block.fraction_lost();
   if (report_block.num_rtts() > 0) {

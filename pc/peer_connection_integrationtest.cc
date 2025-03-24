@@ -621,7 +621,7 @@ TEST_P(PeerConnectionIntegrationTest, AudioToVideoUpgrade) {
   } else {
     callee()->SetRemoteOfferHandler([this] {
       callee()
-          ->GetFirstTransceiverOfType(cricket::MEDIA_TYPE_VIDEO)
+          ->GetFirstTransceiverOfType(webrtc::MediaType::VIDEO)
           ->StopInternal();
     });
   }
@@ -657,7 +657,7 @@ TEST_P(PeerConnectionIntegrationTest, AudioToVideoUpgrade) {
       // the offer, but by default it is send only.
       auto transceivers = caller()->pc()->GetTransceivers();
       ASSERT_EQ(2U, transceivers.size());
-      ASSERT_EQ(cricket::MEDIA_TYPE_VIDEO,
+      ASSERT_EQ(webrtc::MediaType::VIDEO,
                 transceivers[1]->receiver()->media_type());
       transceivers[1]->sender()->SetTrack(
           caller()->CreateLocalVideoTrack().get());
@@ -842,7 +842,7 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsAudioSection) {
     // rejected in the answer.
     callee()->SetRemoteOfferHandler([this] {
       callee()
-          ->GetFirstTransceiverOfType(cricket::MEDIA_TYPE_AUDIO)
+          ->GetFirstTransceiverOfType(webrtc::MediaType::AUDIO)
           ->StopInternal();
     });
   }
@@ -867,7 +867,7 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsAudioSection) {
     // The caller's transceiver should have stopped after receiving the answer,
     // and thus no longer listed in transceivers.
     EXPECT_EQ(nullptr,
-              caller()->GetFirstTransceiverOfType(cricket::MEDIA_TYPE_AUDIO));
+              caller()->GetFirstTransceiverOfType(webrtc::MediaType::AUDIO));
   }
 }
 
@@ -888,7 +888,7 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsVideoSection) {
     // rejected in the answer.
     callee()->SetRemoteOfferHandler([this] {
       callee()
-          ->GetFirstTransceiverOfType(cricket::MEDIA_TYPE_VIDEO)
+          ->GetFirstTransceiverOfType(webrtc::MediaType::VIDEO)
           ->StopInternal();
     });
   }
@@ -913,7 +913,7 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsVideoSection) {
     // The caller's transceiver should have stopped after receiving the answer,
     // and thus is no longer present.
     EXPECT_EQ(nullptr,
-              caller()->GetFirstTransceiverOfType(cricket::MEDIA_TYPE_VIDEO));
+              caller()->GetFirstTransceiverOfType(webrtc::MediaType::VIDEO));
   }
 }
 
@@ -989,7 +989,7 @@ TEST_P(PeerConnectionIntegrationTest, VideoRejectedInSubsequentOffer) {
         });
   } else {
     caller()
-        ->GetFirstTransceiverOfType(cricket::MEDIA_TYPE_VIDEO)
+        ->GetFirstTransceiverOfType(webrtc::MediaType::VIDEO)
         ->StopInternal();
   }
   caller()->CreateAndSetAndSignalOffer();
@@ -2332,7 +2332,7 @@ TEST_P(PeerConnectionIntegrationTest,
   } else {
     callee()->SetRemoteOfferHandler([this] {
       callee()
-          ->GetFirstTransceiverOfType(cricket::MEDIA_TYPE_VIDEO)
+          ->GetFirstTransceiverOfType(webrtc::MediaType::VIDEO)
           ->StopInternal();
     });
   }
@@ -2355,7 +2355,7 @@ TEST_P(PeerConnectionIntegrationTest,
   } else {
     // The caller's transceiver is stopped, so we need to add another track.
     auto caller_transceiver =
-        caller()->GetFirstTransceiverOfType(cricket::MEDIA_TYPE_VIDEO);
+        caller()->GetFirstTransceiverOfType(webrtc::MediaType::VIDEO);
     EXPECT_EQ(nullptr, caller_transceiver.get());
     caller()->AddVideoTrack();
   }
@@ -2426,7 +2426,7 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
        MediaFlowsAfterEarlyWarmupWithAddTransceiver) {
   ASSERT_TRUE(CreatePeerConnectionWrappers());
   ConnectFakeSignaling();
-  auto audio_result = caller()->pc()->AddTransceiver(cricket::MEDIA_TYPE_AUDIO);
+  auto audio_result = caller()->pc()->AddTransceiver(webrtc::MediaType::AUDIO);
   ASSERT_EQ(RTCErrorType::NONE, audio_result.error().type());
   auto caller_audio_sender = audio_result.MoveValue()->sender();
   auto video_result = caller()->pc()->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);

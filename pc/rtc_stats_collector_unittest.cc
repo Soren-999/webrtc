@@ -317,11 +317,11 @@ rtc::scoped_refptr<MediaStreamTrackInterface> CreateFakeTrack(
     const std::string& track_id,
     MediaStreamTrackInterface::TrackState track_state,
     bool create_fake_audio_processor = false) {
-  if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+  if (media_type == webrtc::MediaType::AUDIO) {
     return FakeAudioTrackForStats::Create(track_id, track_state,
                                           create_fake_audio_processor);
   } else {
-    RTC_DCHECK_EQ(media_type, cricket::MEDIA_TYPE_VIDEO);
+    RTC_DCHECK_EQ(media_type, webrtc::MediaType::VIDEO);
     return FakeVideoTrackForStats::Create(track_id, track_state, nullptr);
   }
 }
@@ -334,9 +334,9 @@ rtc::scoped_refptr<MockRtpSenderInternal> CreateMockSender(
     std::vector<std::string> local_stream_ids) {
   RTC_DCHECK(!track ||
              (track->kind() == MediaStreamTrackInterface::kAudioKind &&
-              media_type == cricket::MEDIA_TYPE_AUDIO) ||
+              media_type == webrtc::MediaType::AUDIO) ||
              (track->kind() == MediaStreamTrackInterface::kVideoKind &&
-              media_type == cricket::MEDIA_TYPE_VIDEO));
+              media_type == webrtc::MediaType::VIDEO));
   auto sender = rtc::make_ref_counted<MockRtpSenderInternal>();
   EXPECT_CALL(*sender, track()).WillRepeatedly(Return(track));
   EXPECT_CALL(*sender, ssrc()).WillRepeatedly(Return(ssrc));
@@ -372,8 +372,8 @@ rtc::scoped_refptr<MockRtpReceiverInternal> CreateMockReceiver(
   EXPECT_CALL(*receiver, media_type())
       .WillRepeatedly(
           Return(track->kind() == MediaStreamTrackInterface::kAudioKind
-                     ? cricket::MEDIA_TYPE_AUDIO
-                     : cricket::MEDIA_TYPE_VIDEO));
+                     ? webrtc::MediaType::AUDIO
+                     : webrtc::MediaType::VIDEO));
   EXPECT_CALL(*receiver, GetParameters()).WillRepeatedly(Invoke([ssrc]() {
     RtpParameters params;
     params.encodings.push_back(RtpEncodingParameters());
@@ -438,7 +438,7 @@ class RTCStatsCollectorWrapper {
     }
 
     rtc::scoped_refptr<MediaStreamTrackInterface> track;
-    if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+    if (media_type == webrtc::MediaType::AUDIO) {
       track = CreateFakeTrack(media_type, track_id,
                               MediaStreamTrackInterface::kLive);
       if (add_stream) {
@@ -473,7 +473,7 @@ class RTCStatsCollectorWrapper {
     pc_->mutable_remote_streams()->AddStream(remote_stream);
 
     rtc::scoped_refptr<MediaStreamTrackInterface> track;
-    if (media_type == cricket::MEDIA_TYPE_AUDIO) {
+    if (media_type == webrtc::MediaType::AUDIO) {
       track = CreateFakeTrack(media_type, track_id,
                               MediaStreamTrackInterface::kLive);
       remote_stream->AddTrack(rtc::scoped_refptr<AudioTrackInterface>(
@@ -529,7 +529,7 @@ class RTCStatsCollectorWrapper {
 
       voice_media_info.senders.push_back(voice_sender_info);
       rtc::scoped_refptr<MockRtpSenderInternal> rtp_sender = CreateMockSender(
-          cricket::MEDIA_TYPE_AUDIO,
+          webrtc::MediaType::AUDIO,
           rtc::scoped_refptr<MediaStreamTrackInterface>(local_audio_track),
           voice_sender_info.local_stats[0].ssrc,
           voice_sender_info.local_stats[0].ssrc + 10, local_stream_ids);
@@ -568,7 +568,7 @@ class RTCStatsCollectorWrapper {
       video_media_info.senders.push_back(video_sender_info);
       video_media_info.aggregated_senders.push_back(video_sender_info);
       rtc::scoped_refptr<MockRtpSenderInternal> rtp_sender = CreateMockSender(
-          cricket::MEDIA_TYPE_VIDEO,
+          webrtc::MediaType::VIDEO,
           rtc::scoped_refptr<MediaStreamTrackInterface>(local_video_track),
           video_sender_info.local_stats[0].ssrc,
           video_sender_info.local_stats[0].ssrc + 10, local_stream_ids);

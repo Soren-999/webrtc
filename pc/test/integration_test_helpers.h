@@ -714,7 +714,7 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
 
   void NegotiateCorruptionDetectionHeader() {
     for (const auto& transceiver : pc()->GetTransceivers()) {
-      if (transceiver->media_type() != cricket::MEDIA_TYPE_VIDEO) {
+      if (transceiver->media_type() != webrtc::MediaType::VIDEO) {
         continue;
       }
       auto extensions = transceiver->GetHeaderExtensionsToNegotiate();
@@ -925,7 +925,7 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
       // Note - we don't check for direction here. This function is called
       // before direction is set, and in that case, we should not remove
       // the renderer.
-      if (transceiver->receiver()->media_type() == cricket::MEDIA_TYPE_VIDEO) {
+      if (transceiver->receiver()->media_type() == webrtc::MediaType::VIDEO) {
         active_renderers.insert(transceiver->receiver()->track()->id());
       }
     }
@@ -1027,7 +1027,7 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
   void OnAddTrack(rtc::scoped_refptr<RtpReceiverInterface> receiver,
                   const std::vector<rtc::scoped_refptr<MediaStreamInterface>>&
                       streams) override {
-    if (receiver->media_type() == cricket::MEDIA_TYPE_VIDEO) {
+    if (receiver->media_type() == webrtc::MediaType::VIDEO) {
       rtc::scoped_refptr<VideoTrackInterface> video_track(
           static_cast<VideoTrackInterface*>(receiver->track().get()));
       ASSERT_TRUE(fake_video_renderers_.find(video_track->id()) ==
@@ -1038,7 +1038,7 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
   }
   void OnRemoveTrack(
       rtc::scoped_refptr<RtpReceiverInterface> receiver) override {
-    if (receiver->media_type() == cricket::MEDIA_TYPE_VIDEO) {
+    if (receiver->media_type() == webrtc::MediaType::VIDEO) {
       auto it = fake_video_renderers_.find(receiver->track()->id());
       if (it != fake_video_renderers_.end()) {
         fake_video_renderers_.erase(it);
