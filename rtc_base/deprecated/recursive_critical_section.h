@@ -40,7 +40,7 @@
 #include <dispatch/dispatch.h>
 #endif
 
-namespace rtc {
+namespace webrtc {
 
 // NOTE: This class is deprecated. Please use webrtc::Mutex instead!
 // Search using https://www.google.com/?q=recursive+lock+considered+harmful
@@ -81,7 +81,7 @@ class RTC_LOCKABLE RecursiveCriticalSection {
 #else
   mutable pthread_mutex_t mutex_;
 #endif
-  mutable PlatformThreadRef thread_;  // Only used by RTC_DCHECKs.
+  mutable rtc::PlatformThreadRef thread_;  // Only used by RTC_DCHECKs.
   mutable int recursion_count_;       // Only used by RTC_DCHECKs.
 #else  // !defined(WEBRTC_WIN) && !defined(WEBRTC_POSIX)
 #error Unsupported platform.
@@ -102,6 +102,13 @@ class RTC_SCOPED_LOCKABLE CritScope {
   const RecursiveCriticalSection* const cs_;
 };
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace rtc {
+using ::webrtc::CritScope;
+using ::webrtc::RecursiveCriticalSection;
 }  // namespace rtc
 
 #endif  // RTC_BASE_DEPRECATED_RECURSIVE_CRITICAL_SECTION_H_

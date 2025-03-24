@@ -35,7 +35,7 @@ class ResultSink {
 
  private:
   FILE* output_fp_;
-  std::unique_ptr<rtc::MessageDigest> digest_;
+  std::unique_ptr<MessageDigest> digest_;
 };
 
 template <typename T>

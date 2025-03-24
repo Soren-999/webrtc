@@ -166,8 +166,8 @@ class ReceiveStatisticsProxy : public VideoStreamBufferControllerStatsObserver,
   const uint32_t remote_ssrc_;
   RateStatistics decode_fps_estimator_ RTC_GUARDED_BY(main_thread_);
   RateStatistics renders_fps_estimator_ RTC_GUARDED_BY(main_thread_);
-  rtc::RateTracker render_fps_tracker_ RTC_GUARDED_BY(main_thread_);
-  rtc::RateTracker render_pixel_tracker_ RTC_GUARDED_BY(main_thread_);
+  RateTracker render_fps_tracker_ RTC_GUARDED_BY(main_thread_);
+  RateTracker render_pixel_tracker_ RTC_GUARDED_BY(main_thread_);
   SampleCounter sync_offset_counter_ RTC_GUARDED_BY(main_thread_);
   SampleCounter decode_time_counter_ RTC_GUARDED_BY(main_thread_);
   SampleCounter jitter_delay_counter_ RTC_GUARDED_BY(main_thread_);

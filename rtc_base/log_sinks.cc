@@ -18,7 +18,7 @@
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 
-namespace rtc {
+namespace webrtc {
 
 FileRotatingLogSink::FileRotatingLogSink(absl::string_view log_dir_path,
                                          absl::string_view log_prefix,
@@ -83,4 +83,4 @@ CallSessionFileRotatingLogSink::CallSessionFileRotatingLogSink(
 
 CallSessionFileRotatingLogSink::~CallSessionFileRotatingLogSink() {}
 
-}  // namespace rtc
+}  // namespace webrtc

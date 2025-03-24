@@ -154,7 +154,7 @@ class TestMainImpl : public TestMain {
 #endif
 
     // Initialize SSL which are used by several tests.
-    rtc::InitializeSSL();
+    InitializeSSL();
     SSLStreamAdapter::EnableTimeCallbackForTesting();
 
     return 0;

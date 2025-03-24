@@ -35,10 +35,9 @@ SimulatedNetwork::Config CreateSimulationConfig(
   return sim_config;
 }
 
-rtc::RouteEndpoint CreateRouteEndpoint(uint16_t network_id,
-                                       uint16_t adapter_id) {
-  return rtc::RouteEndpoint(rtc::ADAPTER_TYPE_UNKNOWN, adapter_id, network_id,
-                            /* uses_turn = */ false);
+RouteEndpoint CreateRouteEndpoint(uint16_t network_id, uint16_t adapter_id) {
+  return RouteEndpoint(rtc::ADAPTER_TYPE_UNKNOWN, adapter_id, network_id,
+                       /* uses_turn = */ false);
 }
 }  // namespace
 
@@ -90,7 +89,7 @@ bool NetworkNodeTransport::SendRtp(rtc::ArrayView<const uint8_t> packet,
   sent_packet.info.included_in_allocation = options.included_in_allocation;
   sent_packet.send_time_ms = send_time_ms;
   sent_packet.info.packet_size_bytes = packet.size();
-  sent_packet.info.packet_type = rtc::PacketType::kData;
+  sent_packet.info.packet_type = PacketType::kData;
   sender_call_->OnSentPacket(sent_packet);
 
   MutexLock lock(&mutex_);
@@ -121,7 +120,7 @@ void NetworkNodeTransport::Connect(EmulatedEndpoint* endpoint,
                                    const SocketAddress& receiver_address,
                                    DataSize packet_overhead) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  rtc::NetworkRoute route;
+  NetworkRoute route;
   route.connected = true;
   // We assume that the address will be unique in the lower bytes.
   route.local = CreateRouteEndpoint(
@@ -133,8 +132,7 @@ void NetworkNodeTransport::Connect(EmulatedEndpoint* endpoint,
           receiver_address.ipaddr().v4AddressAsHostOrderInteger()),
       adapter_id_);
   route.packet_overhead = packet_overhead.bytes() +
-                          receiver_address.ipaddr().overhead() +
-                          cricket::kUdpHeaderSize;
+                          receiver_address.ipaddr().overhead() + kUdpHeaderSize;
   {
     // Only IPv4 address is supported.
     RTC_CHECK_EQ(receiver_address.family(), AF_INET);

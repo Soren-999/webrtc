@@ -46,7 +46,7 @@ SSL_SESSION* NewSslSession(SSL_CTX* ssl_ctx) {
 
 }  // namespace
 
-namespace rtc {
+namespace webrtc {
 
 TEST(OpenSSLSessionCache, DTLSModeSetCorrectly) {
   SSL_CTX* ssl_ctx = NewDtlsContext();
@@ -110,4 +110,4 @@ TEST(OpenSSLSessionCache, AddToExistingReplacesPrevious) {
   SSL_CTX_free(ssl_ctx);
 }
 
-}  // namespace rtc
+}  // namespace webrtc

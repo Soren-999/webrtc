@@ -261,7 +261,7 @@ class SendStatisticsProxy : public VideoStreamEncoderObserver,
     void AddSendDelay(Timestamp now, TimeDelta send_delay);
 
     Timestamp resolution_update = Timestamp::MinusInfinity();
-    rtc::RateTracker encoded_frame_rate;
+    RateTracker encoded_frame_rate;
 
     std::deque<SendDelayEntry> send_delays;
 
@@ -302,8 +302,8 @@ class SendStatisticsProxy : public VideoStreamEncoderObserver,
   ExpFilter encode_time_ RTC_GUARDED_BY(mutex_);
   QualityLimitationReasonTracker quality_limitation_reason_tracker_
       RTC_GUARDED_BY(mutex_);
-  rtc::RateTracker media_byte_rate_tracker_ RTC_GUARDED_BY(mutex_);
-  rtc::RateTracker encoded_frame_rate_tracker_ RTC_GUARDED_BY(mutex_);
+  RateTracker media_byte_rate_tracker_ RTC_GUARDED_BY(mutex_);
+  RateTracker encoded_frame_rate_tracker_ RTC_GUARDED_BY(mutex_);
   // Trackers mapped by ssrc.
   std::map<uint32_t, Trackers> trackers_ RTC_GUARDED_BY(mutex_);
 
@@ -361,7 +361,7 @@ class SendStatisticsProxy : public VideoStreamEncoderObserver,
     SampleCounter bw_resolutions_disabled_counter_;
     SampleCounter delay_counter_;
     SampleCounter max_delay_counter_;
-    rtc::RateTracker input_frame_rate_tracker_;
+    RateTracker input_frame_rate_tracker_;
     RateCounter input_fps_counter_;
     RateCounter sent_fps_counter_;
     RateAccCounter total_byte_counter_;

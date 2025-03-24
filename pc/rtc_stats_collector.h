@@ -102,8 +102,8 @@ class RTCStatsCollector : public RefCountInterface {
   ~RTCStatsCollector();
 
   struct CertificateStatsPair {
-    std::unique_ptr<rtc::SSLCertificateStats> local;
-    std::unique_ptr<rtc::SSLCertificateStats> remote;
+    std::unique_ptr<SSLCertificateStats> local;
+    std::unique_ptr<SSLCertificateStats> remote;
 
     CertificateStatsPair Copy() const;
   };

@@ -38,7 +38,7 @@ constexpr size_t kLengthFieldSize = 2;
 std::vector<rtc::ArrayView<const uint8_t>> ParseStapA(
     rtc::ArrayView<const uint8_t> data) {
   std::vector<rtc::ArrayView<const uint8_t>> nal_units;
-  rtc::ByteBufferReader reader(data);
+  ByteBufferReader reader(data);
   if (!reader.Consume(kNalHeaderSize)) {
     return nal_units;
   }

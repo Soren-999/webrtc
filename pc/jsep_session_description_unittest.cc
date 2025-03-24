@@ -265,7 +265,7 @@ TEST_F(JsepSessionDescriptionTest, AddCandidateDuplicates) {
 TEST_F(JsepSessionDescriptionTest, AddHostnameCandidate) {
   webrtc::Candidate c;
   c.set_component(cricket::ICE_CANDIDATE_COMPONENT_RTP);
-  c.set_protocol(cricket::UDP_PROTOCOL_NAME);
+  c.set_protocol(webrtc::UDP_PROTOCOL_NAME);
   c.set_address(webrtc::SocketAddress("example.local", 1234));
   c.set_type(IceCandidateType::kHost);
   const size_t audio_index = 0;
@@ -296,7 +296,7 @@ TEST_F(JsepSessionDescriptionTest, SerializeDeserialize) {
 TEST_F(JsepSessionDescriptionTest, SerializeDeserializeWithHostnameCandidate) {
   webrtc::Candidate c;
   c.set_component(cricket::ICE_CANDIDATE_COMPONENT_RTP);
-  c.set_protocol(cricket::UDP_PROTOCOL_NAME);
+  c.set_protocol(webrtc::UDP_PROTOCOL_NAME);
   c.set_address(webrtc::SocketAddress("example.local", 1234));
   c.set_type(IceCandidateType::kHost);
   const size_t audio_index = 0;

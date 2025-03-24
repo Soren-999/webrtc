@@ -413,13 +413,13 @@ class VideoCodecTestFixtureImpl::CpuProcessTime final {
 
   void Start() {
     if (config_.measure_cpu) {
-      cpu_time_ -= rtc::GetProcessCpuTimeNanos();
+      cpu_time_ -= GetProcessCpuTimeNanos();
       wallclock_time_ -= rtc::SystemTimeNanos();
     }
   }
   void Stop() {
     if (config_.measure_cpu) {
-      cpu_time_ += rtc::GetProcessCpuTimeNanos();
+      cpu_time_ += GetProcessCpuTimeNanos();
       wallclock_time_ += rtc::SystemTimeNanos();
     }
   }

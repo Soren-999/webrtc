@@ -16,11 +16,6 @@
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/async_socket.h"
-namespace rtc {
-struct HttpAuthContext;
-class ByteBufferReader;
-class ByteBufferWriter;
-}  // namespace rtc
 
 namespace webrtc {
 
