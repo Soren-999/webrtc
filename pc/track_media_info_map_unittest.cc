@@ -51,7 +51,7 @@ RtpParameters CreateRtpParametersWithSsrcs(
 }
 
 rtc::scoped_refptr<MockRtpSenderInternal> CreateMockRtpSender(
-    cricket::MediaType media_type,
+    webrtc::MediaType media_type,
     std::initializer_list<uint32_t> ssrcs,
     rtc::scoped_refptr<MediaStreamTrackInterface> track) {
   uint32_t first_ssrc;
@@ -73,7 +73,7 @@ rtc::scoped_refptr<MockRtpSenderInternal> CreateMockRtpSender(
 }
 
 rtc::scoped_refptr<MockRtpReceiverInternal> CreateMockRtpReceiver(
-    cricket::MediaType media_type,
+    webrtc::MediaType media_type,
     std::initializer_list<uint32_t> ssrcs,
     rtc::scoped_refptr<MediaStreamTrackInterface> track) {
   auto receiver = rtc::make_ref_counted<MockRtpReceiverInternal>();
@@ -119,8 +119,8 @@ class TrackMediaInfoMapTest : public ::testing::Test {
                              MediaStreamTrackInterface* local_track) {
     rtc::scoped_refptr<MockRtpSenderInternal> rtp_sender = CreateMockRtpSender(
         local_track->kind() == MediaStreamTrackInterface::kAudioKind
-            ? cricket::MEDIA_TYPE_AUDIO
-            : cricket::MEDIA_TYPE_VIDEO,
+            ? webrtc::MediaType::AUDIO
+            : webrtc::MediaType::VIDEO,
         ssrcs, rtc::scoped_refptr<MediaStreamTrackInterface>(local_track));
     rtp_senders_.push_back(rtp_sender);
 
@@ -148,8 +148,8 @@ class TrackMediaInfoMapTest : public ::testing::Test {
                                MediaStreamTrackInterface* remote_track) {
     auto rtp_receiver = CreateMockRtpReceiver(
         remote_track->kind() == MediaStreamTrackInterface::kAudioKind
-            ? cricket::MEDIA_TYPE_AUDIO
-            : cricket::MEDIA_TYPE_VIDEO,
+            ? webrtc::MediaType::AUDIO
+            : webrtc::MediaType::VIDEO,
         ssrcs, rtc::scoped_refptr<MediaStreamTrackInterface>(remote_track));
     rtp_receivers_.push_back(rtp_receiver);
 
