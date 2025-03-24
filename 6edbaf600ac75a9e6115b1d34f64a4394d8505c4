@@ -16,6 +16,40 @@
       "message": "Starting next chunk of migrating away from the global field string.",
       "revId": "6edbaf600ac75a9e6115b1d34f64a4394d8505c4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "facc4433_dfb2dd65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-24T18:20:13Z",
+      "side": 1,
+      "message": "+1, but wonder if we can simplify some more even now.",
+      "revId": "6edbaf600ac75a9e6115b1d34f64a4394d8505c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b37a7a3_4430f7f2",
+        "filename": "p2p/client/basic_port_allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-24T18:20:13Z",
+      "side": 1,
+      "message": "Can we initialize env_ to something intelligent here, so that it is never null?\nIf we can do env_(field_trials), we can skip the field_trials_ variable.\n\nOr is that a bad idea, since we expect to deprecate and remove this one?\n(There\u0027s one downstream reference apart from Chromium that I can find)",
+      "revId": "6edbaf600ac75a9e6115b1d34f64a4394d8505c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
