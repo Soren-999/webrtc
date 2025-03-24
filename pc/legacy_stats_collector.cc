@@ -1060,7 +1060,7 @@ void LegacyStatsCollector::ExtractBweInfo() {
   auto transceivers = pc_->GetTransceiversInternal();
   std::vector<cricket::VideoMediaSendChannelInterface*> video_media_channels;
   for (const auto& transceiver : transceivers) {
-    if (transceiver->media_type() != cricket::MEDIA_TYPE_VIDEO) {
+    if (transceiver->media_type() != webrtc::MediaType::VIDEO) {
       continue;
     }
     auto* video_channel = transceiver->internal()->channel();
@@ -1193,11 +1193,11 @@ class VideoChannelStatsGatherer final : public ChannelStatsGatherer {
 std::unique_ptr<ChannelStatsGatherer> CreateChannelStatsGatherer(
     cricket::ChannelInterface* channel) {
   RTC_DCHECK(channel);
-  if (channel->media_type() == cricket::MEDIA_TYPE_AUDIO) {
+  if (channel->media_type() == webrtc::MediaType::AUDIO) {
     return std::make_unique<VoiceChannelStatsGatherer>(
         channel->AsVoiceChannel());
   } else {
-    RTC_DCHECK_EQ(channel->media_type(), cricket::MEDIA_TYPE_VIDEO);
+    RTC_DCHECK_EQ(channel->media_type(), webrtc::MediaType::VIDEO);
     return std::make_unique<VideoChannelStatsGatherer>(
         channel->AsVideoChannel());
   }

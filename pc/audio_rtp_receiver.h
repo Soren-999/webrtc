@@ -83,7 +83,7 @@ class AudioRtpReceiver : public ObserverInterface,
       const override;
 
   cricket::MediaType media_type() const override {
-    return cricket::MEDIA_TYPE_AUDIO;
+    return webrtc::MediaType::AUDIO;
   }
 
   std::string id() const override { return id_; }
