@@ -104,7 +104,7 @@ rtc::StreamResult StreamInterfaceChannel::Read(rtc::ArrayView<uint8_t> buffer,
 rtc::StreamResult StreamInterfaceChannel::Write(
     rtc::ArrayView<const uint8_t> data,
     size_t& written,
-    int& /* error */) {
+    int& error) {
   RTC_DCHECK_RUN_ON(&callback_sequence_);
 
   // If we use DTLS-in-STUN, DTLS packets will be sent as part of STUN
@@ -114,8 +114,12 @@ rtc::StreamResult StreamInterfaceChannel::Write(
   }
 
   rtc::PacketOptions packet_options;
-  ice_transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
-                             data.size(), packet_options);
+  int ret = ice_transport_->SendPacket(
+      reinterpret_cast<const char*>(data.data()), data.size(), packet_options);
+  if (ret < 0) {
+    error = ice_transport_->GetError();
+    return webrtc::SR_BLOCK;
+  }
   written = data.size();
   return webrtc::SR_SUCCESS;
 }

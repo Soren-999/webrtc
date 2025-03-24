@@ -341,6 +341,10 @@ class FakeIceTransport : public webrtc::IceTransportInternal {
     if (!dest_) {
       return -1;
     }
+    if (!writable_) {
+      error_ = webrtc::SR_BLOCK;
+      return -1;
+    }
 
     send_packet_.AppendData(data, len);
     if (!combine_outgoing_packets_ || send_packet_.size() > len) {
@@ -369,7 +373,7 @@ class FakeIceTransport : public webrtc::IceTransportInternal {
     }
   }
 
-  int GetError() override { return 0; }
+  int GetError() override { return error_; }
 
   rtc::CopyOnWriteBuffer last_sent_packet() {
     RTC_DCHECK_RUN_ON(network_thread_);
@@ -632,6 +636,7 @@ class FakeIceTransport : public webrtc::IceTransportInternal {
   DtlsStunPiggybackCallbacks dtls_stun_piggyback_callbacks_;
   std::map<int, int> received_stun_messages_per_type;
   webrtc::test::ExplicitKeyValueConfig field_trials_;
+  int error_ = 0;
 };
 
 class FakeIceTransportWrapper : public webrtc::IceTransportInterface {

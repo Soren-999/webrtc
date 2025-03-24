@@ -614,6 +614,21 @@ TEST_F(DtlsTransportTest, KeyingMaterialExporter) {
   EXPECT_EQ(client1_out, client2_out);
 }
 
+TEST_F(DtlsTransportTest, IceNoLongerWritable) {
+  PrepareDtls(rtc::KT_DEFAULT);
+  ASSERT_TRUE(Connect());
+  client1_.fake_ice_transport()->SetWritable(false);
+
+  rtc::PacketOptions options;
+  int flags = 0;
+  char packet[] = {1, 2, 3, 4};
+
+  int ret = client1_.dtls_transport()->SendPacket(packet, std::size(packet),
+                                                  options, flags);
+  EXPECT_EQ(ret, -1);
+  EXPECT_EQ(client1_.dtls_transport()->GetError(), webrtc::SR_BLOCK);
+}
+
 enum HandshakeTestEvent {
   EV_CLIENT_SEND = 0,
   EV_SERVER_SEND = 1,
