@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'a91475bea1762dbebf032a5805763e6bc25d8cb3',
+  'chromium_revision': 'fed5d5a5726a7e2b2501eb49b8bebcb8cc71fdc0',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,7 +64,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@de7d8591eafe88f08e1640bacefef616d248aff5',
+    'https://chromium.googlesource.com/chromium/src/base@f3d6a4f4fc5897eae43edb720db2ee0017271a2f',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@e23778d8c3c7de860427d2fb647f3763c1608d76',
   'src/buildtools':
@@ -79,9 +79,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@ffd29db50868c127d63416d7b4965f60a4b25b38',
+    'https://chromium.googlesource.com/chromium/src/testing@7fcd8a83354a1204f4d0f8a59191fe7da2926dfc',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@93e18a03bdca73ea1c3ff1f64c2b714bf68dffc4',
+    'https://chromium.googlesource.com/chromium/src/third_party@73624642e8720f65b91bc561bbab1e0032de76d4',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -426,7 +426,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    'https://android.googlesource.com/platform/external/perfetto.git@7da1b1676f326e67cc3eb38774daf3154f876fd0',
+    'https://android.googlesource.com/platform/external/perfetto.git@662b74ec39f711313fcc3d0e2a9d5513d95ef0b3',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'eb785a9363664a402b6336dfe96aad27fb33ffa8',
   'src/third_party/libvpx/source/libvpx':
@@ -485,7 +485,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@faddccf27b4422de3acfeab6b20373bfaf7d6685',
+    'https://chromium.googlesource.com/chromium/src/tools@30e11338b19ad904647bf638cedfac120ace08d3',
 
   'src/third_party/espresso': {
       'packages': [
