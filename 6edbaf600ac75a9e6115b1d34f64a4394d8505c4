@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d1914a_3d7b23eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-24T18:48:28Z",
+      "side": 1,
+      "message": "I have such simplification in draft of the test-only FakePortAllocator, but prefer not to do the same in prod BasicPortAllocator.",
+      "parentUuid": "facc4433_dfb2dd65",
+      "revId": "6edbaf600ac75a9e6115b1d34f64a4394d8505c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b37a7a3_4430f7f2",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-24T18:20:13Z",
       "side": 1,
       "message": "Can we initialize env_ to something intelligent here, so that it is never null?\nIf we can do env_(field_trials), we can skip the field_trials_ variable.\n\nOr is that a bad idea, since we expect to deprecate and remove this one?\n(There\u0027s one downstream reference apart from Chromium that I can find)",
+      "revId": "6edbaf600ac75a9e6115b1d34f64a4394d8505c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a90e9d0_e3e318c9",
+        "filename": "p2p/client/basic_port_allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-24T18:48:28Z",
+      "side": 1,
+      "message": "prefer not to in production code.\nconstruction of the fresh Environment is intentionally poisoned to prevent creating a new one instead of propagating. To be able to creat Environment here would need to allow that poison both in BasicPortAllocator and all public targets that indirectly depend on it (maybe there won\u0027t be that many, but still prefer not to) \n\nSure eventually we\u0027ll need to use non-optional webrtc::Environment to be able to remove fallback to the global field trials.\n\n(I\u0027m aware of internal uses too and have drafts to change them. Most of the downstream and webrtc uses I\u0027ve cleaned using bugs.webrtc.org/42232556 as an excuse)",
+      "parentUuid": "3b37a7a3_4430f7f2",
       "revId": "6edbaf600ac75a9e6115b1d34f64a4394d8505c4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
