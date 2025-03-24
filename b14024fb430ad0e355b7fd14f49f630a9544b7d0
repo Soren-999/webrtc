@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad18d639_564c2944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-24T18:12:09Z",
+      "side": 1,
+      "message": "In general, if a function can fail, failure should be noted, so I\u0027m all in favor.\nBut can you find a way to write a test that exercises the codepath?",
+      "revId": "b14024fb430ad0e355b7fd14f49f630a9544b7d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
