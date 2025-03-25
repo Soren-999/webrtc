@@ -33,6 +33,23 @@
       "message": "In fact...a test would be nice!",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee5ee51_c7432f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5602
+      },
+      "writtenOn": "2025-03-25T14:09:03Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
