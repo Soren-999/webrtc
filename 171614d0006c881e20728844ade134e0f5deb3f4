@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70abbf8_f2183af7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-25T08:25:01Z",
+      "side": 1,
+      "message": "This fix looks very safe to me. But it\u0027s a shame we don\u0027t know why this happens, I wonder if it affects quality in practice? Especially if we use the DD and sps flag",
+      "revId": "171614d0006c881e20728844ade134e0f5deb3f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
