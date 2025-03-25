@@ -33,6 +33,24 @@
       "message": "May be keep both test that enables and disables the field trial (in addition to the default behavior test).\n\nE.g. if default changes, then other two tests won\u0027t need to change making change clearer to read.",
       "revId": "e0df7218636abb8ec8bc4595d82eb26ce6da967b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37f0d85_6d0e67c3",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-25T08:30:34Z",
+      "side": 1,
+      "message": "Added DoesNotCropToRenderResolutionWhenCropIsDisabled",
+      "parentUuid": "07b1f4c5_210403aa",
+      "revId": "e0df7218636abb8ec8bc4595d82eb26ce6da967b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
