@@ -25,7 +25,7 @@ enum class MediaType {
   ANY,
   // Backwards compatibility values for webrtc::MediaType users
   // TODO: https://issues.webrtc.org/42222911 - deprecate and remove
-  MEDIA_TYPE_AUDIO = AUDIO,
+  MEDIA_TYPE_AUDIO [[deprecated("Use AUDIO")]] = AUDIO,
   MEDIA_TYPE_VIDEO = VIDEO,
   MEDIA_TYPE_DATA = DATA,
   MEDIA_TYPE_UNSUPPORTED = UNSUPPORTED,
@@ -50,7 +50,7 @@ extern const char kMediaTypeData[];
 
 namespace cricket {
 
-using MediaType = webrtc::MediaType;
+using MediaType [[deprecated]] = webrtc::MediaType;
 using webrtc::kMediaTypeAudio;
 using webrtc::kMediaTypeData;
 using webrtc::kMediaTypeVideo;
@@ -58,10 +58,11 @@ using webrtc::MediaTypeToString;
 
 // Backwards compatibility values for webrtc::MediaType users
 // TODO: https://issues.webrtc.org/42222911 - deprecate and remove
-constexpr MediaType MEDIA_TYPE_AUDIO = webrtc::MediaType::AUDIO;
-constexpr MediaType MEDIA_TYPE_VIDEO = webrtc::MediaType::VIDEO;
-constexpr MediaType MEDIA_TYPE_DATA = webrtc::MediaType::DATA;
-constexpr MediaType MEDIA_TYPE_UNSUPPORTED = webrtc::MediaType::UNSUPPORTED;
+[[deprecated]] constexpr MediaType MEDIA_TYPE_AUDIO = webrtc::MediaType::AUDIO;
+[[deprecated]] constexpr MediaType MEDIA_TYPE_VIDEO = webrtc::MediaType::VIDEO;
+[[deprecated]] constexpr MediaType MEDIA_TYPE_DATA = webrtc::MediaType::DATA;
+[[deprecated]] constexpr MediaType MEDIA_TYPE_UNSUPPORTED =
+    webrtc::MediaType::UNSUPPORTED;
 
 }  // namespace cricket
 
