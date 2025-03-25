@@ -285,7 +285,7 @@ const webrtc::Candidate& Connection::remote_candidate() const {
   return remote_candidate_;
 }
 
-const rtc::Network* Connection::network() const {
+const webrtc::Network* Connection::network() const {
   RTC_DCHECK(port_) << ToDebugId() << ": port_ null in network()";
   return port()->Network();
 }
@@ -1429,7 +1429,7 @@ const webrtc::IceCandidatePairDescription& Connection::ToLogDescription() {
   }
   const webrtc::Candidate& local = local_candidate();
   const webrtc::Candidate& remote = remote_candidate();
-  const rtc::Network* network = port()->Network();
+  const webrtc::Network* network = port()->Network();
   log_description_ = webrtc::IceCandidatePairDescription(
       GetRtcEventLogCandidateType(local), GetRtcEventLogCandidateType(remote));
   log_description_->local_relay_protocol =

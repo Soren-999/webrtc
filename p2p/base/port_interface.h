@@ -25,10 +25,11 @@
 #include "p2p/base/transport_description.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/callback_list.h"
+#include "rtc_base/network.h"
 #include "rtc_base/socket_address.h"
 
 namespace rtc {
-class Network;
+
 struct PacketOptions;
 }  // namespace rtc
 namespace cricket {
@@ -56,7 +57,7 @@ class PortInterface {
   virtual ~PortInterface();
 
   virtual IceCandidateType Type() const = 0;
-  virtual const rtc::Network* Network() const = 0;
+  virtual const Network* Network() const = 0;
 
   // Methods to set/get ICE role and tiebreaker values.
   virtual void SetIceRole(cricket::IceRole role) = 0;
