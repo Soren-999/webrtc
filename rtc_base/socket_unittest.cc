@@ -46,7 +46,7 @@
 #include "test/wait_until.h"
 
 #define MAYBE_SKIP_IPV6                        \
-  if (!::rtc::HasIPv6Enabled()) {              \
+  if (!::webrtc::HasIPv6Enabled()) {           \
     RTC_LOG(LS_INFO) << "No IPv6... skipping"; \
     return;                                    \
   }

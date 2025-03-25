@@ -303,7 +303,7 @@ TEST(NatTest, TestPhysicalIPv4) {
 }
 
 TEST(NatTest, TestPhysicalIPv6) {
-  if (HasIPv6Enabled()) {
+  if (webrtc::HasIPv6Enabled()) {
     TestPhysicalInternal(webrtc::SocketAddress("::1", 0));
   } else {
     RTC_LOG(LS_WARNING) << "No IPv6, skipping";
@@ -346,7 +346,7 @@ TEST(NatTest, TestVirtualIPv4) {
 }
 
 TEST(NatTest, TestVirtualIPv6) {
-  if (HasIPv6Enabled()) {
+  if (webrtc::HasIPv6Enabled()) {
     TestVirtualInternal(AF_INET6);
   } else {
     RTC_LOG(LS_WARNING) << "No IPv6, skipping";

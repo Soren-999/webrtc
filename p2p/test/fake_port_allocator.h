@@ -121,7 +121,7 @@ class FakePortAllocatorSession : public webrtc::PortAllocatorSession {
 
   void StartGettingPorts() override {
     if (!port_) {
-      rtc::Network& network = (rtc::HasIPv6Enabled() &&
+      rtc::Network& network = (webrtc::HasIPv6Enabled() &&
                                (flags() & webrtc::PORTALLOCATOR_ENABLE_IPV6))
                                   ? ipv6_network_
                                   : ipv4_network_;

@@ -28,7 +28,7 @@
 #endif
 #endif  // defined(WEBRTC_POSIX) && !defined(__native_client__)
 
-namespace rtc {
+namespace webrtc {
 
 bool HasIPv4Enabled() {
 #if defined(WEBRTC_POSIX) && !defined(__native_client__)
@@ -108,4 +108,4 @@ bool HasIPv6Enabled() {
   return true;
 #endif
 }
-}  // namespace rtc
+}  // namespace webrtc
