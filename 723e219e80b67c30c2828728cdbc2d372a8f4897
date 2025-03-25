@@ -57,6 +57,30 @@
       },
       "revId": "723e219e80b67c30c2828728cdbc2d372a8f4897",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d84447_8ef0ad09",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-25T07:59:02Z",
+      "side": 1,
+      "message": "Thanks for sharing the proposal. https://webrtc-review.googlesource.com/c/src/+/382640 - Do not crop to render resolution by default.",
+      "parentUuid": "fbc7b56f_2f02eb1c",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 72
+      },
+      "revId": "723e219e80b67c30c2828728cdbc2d372a8f4897",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
