@@ -47,7 +47,7 @@ class Dav1dDecoder : public VideoDecoder {
   Dav1dContext* context_ = nullptr;
   DecodedImageCallback* decode_complete_callback_ = nullptr;
 
-  const bool crop_to_render_resolution_ = true;
+  const bool crop_to_render_resolution_ = false;
 };
 
 class ScopedDav1dData {
@@ -80,7 +80,7 @@ void NullFreeCallback(const uint8_t* /* buffer */, void* /* opaque */) {}
 Dav1dDecoder::Dav1dDecoder() = default;
 
 Dav1dDecoder::Dav1dDecoder(const Environment& env)
-    : crop_to_render_resolution_(!env.field_trials().IsDisabled(
+    : crop_to_render_resolution_(env.field_trials().IsEnabled(
           "WebRTC-Dav1dDecoder-CropToRenderResolution")) {}
 
 Dav1dDecoder::~Dav1dDecoder() {
