@@ -431,7 +431,7 @@ bool PeerConnectionInterface::RTCConfiguration::operator==(
     std::optional<int> report_usage_pattern_delay_ms;
     std::optional<int> stable_writable_connection_ping_interval_ms;
     VpnPreference vpn_preference;
-    std::vector<rtc::NetworkMask> vpn_list;
+    std::vector<NetworkMask> vpn_list;
     PortAllocatorConfig port_allocator_config;
     std::optional<TimeDelta> pacer_burst_interval;
   };

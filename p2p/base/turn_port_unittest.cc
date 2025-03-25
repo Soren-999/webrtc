@@ -271,7 +271,7 @@ class TurnPortTest : public ::testing::Test,
     return socket;
   }
 
-  rtc::Network* MakeNetwork(const SocketAddress& addr) {
+  webrtc::Network* MakeNetwork(const SocketAddress& addr) {
     networks_.emplace_back("unittest", "unittest", addr.ipaddr(), 32);
     networks_.back().AddIP(addr.ipaddr());
     return &networks_.back();
@@ -291,7 +291,7 @@ class TurnPortTest : public ::testing::Test,
                                        password, server_address);
   }
 
-  bool CreateTurnPortWithNetwork(const rtc::Network* network,
+  bool CreateTurnPortWithNetwork(const webrtc::Network* network,
                                  absl::string_view username,
                                  absl::string_view password,
                                  const ProtocolAddress& server_address) {
@@ -302,7 +302,7 @@ class TurnPortTest : public ::testing::Test,
   // Version of CreateTurnPort that takes all possible parameters; all other
   // helper methods call this, such that "SetIceRole" and "ConnectSignals" (and
   // possibly other things in the future) only happen in one place.
-  bool CreateTurnPortWithAllParams(const rtc::Network* network,
+  bool CreateTurnPortWithAllParams(const webrtc::Network* network,
                                    absl::string_view username,
                                    absl::string_view password,
                                    const ProtocolAddress& server_address) {
@@ -949,7 +949,7 @@ class TurnPortTest : public ::testing::Test,
   // When a "create port" helper method is called with an IP, we create a
   // Network with that IP and add it to this list. Using a list instead of a
   // vector so that when it grows, pointers aren't invalidated.
-  std::list<rtc::Network> networks_;
+  std::list<webrtc::Network> networks_;
   std::unique_ptr<TurnPortTestVirtualSocketServer> ss_;
   webrtc::AutoSocketServerThread main_;
   std::unique_ptr<webrtc::AsyncPacketSocket> socket_;
@@ -1197,7 +1197,7 @@ TEST_F(TurnPortTest, TurnTcpAllocationNotDiscardedIfNotBoundToBestIP) {
 
   // Set up a network with kLocalAddr1 as the "best" IP, and kLocalAddr2 as an
   // alternate.
-  rtc::Network* network = MakeNetwork(kLocalAddr1);
+  webrtc::Network* network = MakeNetwork(kLocalAddr1);
   network->AddIP(kLocalAddr2.ipaddr());
   ASSERT_EQ(kLocalAddr1.ipaddr(), network->GetBestIP());
 

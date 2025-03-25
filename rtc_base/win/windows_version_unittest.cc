@@ -13,7 +13,7 @@
 #include "rtc_base/gunit.h"
 #include "rtc_base/logging.h"
 
-namespace rtc {
+namespace webrtc {
 namespace rtc_win {
 namespace {
 
@@ -44,4 +44,4 @@ TEST(WindowsVersion, ProcessorModelName) {
 
 }  // namespace
 }  // namespace rtc_win
-}  // namespace rtc
+}  // namespace webrtc

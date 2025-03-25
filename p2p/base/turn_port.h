@@ -231,7 +231,7 @@ class TurnPort : public Port {
   [[deprecated("Pass arguments using PortParametersRef")]] TurnPort(
       webrtc::TaskQueueBase* thread,
       webrtc::PacketSocketFactory* factory,
-      const rtc::Network* network,
+      const webrtc::Network* network,
       webrtc::AsyncPacketSocket* socket,
       absl::string_view username,
       absl::string_view password,
@@ -247,7 +247,7 @@ class TurnPort : public Port {
   [[deprecated("Pass arguments using PortParametersRef")]] TurnPort(
       webrtc::TaskQueueBase* thread,
       webrtc::PacketSocketFactory* factory,
-      const rtc::Network* network,
+      const webrtc::Network* network,
       uint16_t min_port,
       uint16_t max_port,
       absl::string_view username,

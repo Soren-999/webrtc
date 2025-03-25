@@ -177,7 +177,7 @@ class RTC_EXPORT Port : public webrtc::PortInterface,
   struct PortParametersRef {
     webrtc::TaskQueueBase* network_thread;
     webrtc::PacketSocketFactory* socket_factory;
-    const rtc::Network* network;
+    const webrtc::Network* network;
     absl::string_view ice_username_fragment;
     absl::string_view ice_password;
     const webrtc::FieldTrialsView* field_trials;
@@ -201,7 +201,7 @@ class RTC_EXPORT Port : public webrtc::PortInterface,
   // conflict in the value of the 2-tuple, make sure that the implementation
   // that relies on this 2-tuple for RTTI is properly changed.
   webrtc::IceCandidateType Type() const override;
-  const rtc::Network* Network() const override;
+  const webrtc::Network* Network() const override;
 
   // Methods to set/get ICE role and tiebreaker values.
   IceRole GetIceRole() const override;
@@ -468,7 +468,7 @@ class RTC_EXPORT Port : public webrtc::PortInterface,
   // distinct.
   void DestroyConnectionInternal(Connection* conn, bool async);
 
-  void OnNetworkTypeChanged(const rtc::Network* network);
+  void OnNetworkTypeChanged(const webrtc::Network* network);
 
   webrtc::TaskQueueBase* const thread_;
   webrtc::PacketSocketFactory* const factory_;
@@ -477,7 +477,7 @@ class RTC_EXPORT Port : public webrtc::PortInterface,
       field_trials_;
   const webrtc::IceCandidateType type_;
   bool send_retransmit_count_attribute_;
-  const rtc::Network* network_;
+  const webrtc::Network* network_;
   uint16_t min_port_;
   uint16_t max_port_;
   std::string content_name_;
