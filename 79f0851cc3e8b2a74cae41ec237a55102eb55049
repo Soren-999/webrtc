@@ -16,6 +16,23 @@
       "message": "(please see previous message...)",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6abb5f5_e6661121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-03-25T10:06:37Z",
+      "side": 1,
+      "message": "In fact...a test would be nice!",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
