@@ -39,13 +39,13 @@ namespace test {
 static const int kChunksPerSecond = 1000 / AudioProcessing::kChunkSizeMs;
 
 struct Int16Frame {
-  void SetFormat(int sample_rate_hz, int num_channels) {
-    this->sample_rate_hz = sample_rate_hz;
+  void SetFormat(int _sample_rate_hz, int _num_channels) {
+    this->sample_rate_hz = _sample_rate_hz;
     samples_per_channel =
-        rtc::CheckedDivExact(sample_rate_hz, kChunksPerSecond);
-    this->num_channels = num_channels;
-    config = StreamConfig(sample_rate_hz, num_channels);
-    data.resize(num_channels * samples_per_channel);
+        rtc::CheckedDivExact(_sample_rate_hz, kChunksPerSecond);
+    this->num_channels = _num_channels;
+    config = StreamConfig(_sample_rate_hz, _num_channels);
+    data.resize(_num_channels * samples_per_channel);
   }
 
   void CopyTo(ChannelBuffer<float>* dest) {

@@ -129,9 +129,9 @@ void NoiseEstimator::PreUpdate(
       } else {
         // Use pink noise estimate.
         float use_band = i < kStartBand ? kStartBand : i;
-        float denom = PowApproximation(use_band, parametric_exp);
-        RTC_DCHECK_NE(denom, 0.f);
-        parametric_noise_spectrum_[i] = parametric_num / denom;
+        float power = PowApproximation(use_band, parametric_exp);
+        RTC_DCHECK_NE(power, 0.f);
+        parametric_noise_spectrum_[i] = parametric_num / power;
       }
     }
 
