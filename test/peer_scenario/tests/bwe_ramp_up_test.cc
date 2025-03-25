@@ -209,7 +209,7 @@ INSTANTIATE_TEST_SUITE_P(
 
 class MockRtpSenderObserver : public RtpSenderObserverInterface {
  public:
-  MOCK_METHOD(void, OnFirstPacketSent, (cricket::MediaType));
+  MOCK_METHOD(void, OnFirstPacketSent, (webrtc::MediaType));
 };
 
 // Test that caller and callee BWE rampup even if no media packets are sent.
@@ -222,7 +222,7 @@ TEST_P(BweRampupWithInitialProbeTest, BweRampUpBothDirectionsWithoutMedia) {
   PeerScenarioClient* caller = s.CreateClient({});
   PeerScenarioClient* callee = s.CreateClient({});
 
-  auto transceiver = caller->pc()->AddTransceiver(cricket::MEDIA_TYPE_VIDEO);
+  auto transceiver = caller->pc()->AddTransceiver(webrtc::MediaType::VIDEO);
   ASSERT_TRUE(transceiver.error().ok());
 
   MockRtpSenderObserver observer;
