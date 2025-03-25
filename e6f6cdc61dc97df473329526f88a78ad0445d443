@@ -16,6 +16,24 @@
       "message": "I don\u0027t see this cl fixing anything.\nWe can add new error/return codes...but they should *FIX* something.\n\nIf you have a follow up, let me know what it is.",
       "revId": "e6f6cdc61dc97df473329526f88a78ad0445d443",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4a0208_62e1ac1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-25T18:20:23Z",
+      "side": 1,
+      "message": "If we go back to PS11 and look at how\n  DtlsTransportDtlsInStunTest/DtlsTransportDtlsInStunTest.PartiallyPiggybacked/63\nfails what happens is the following:\nC1 sends a 32 byte STUN packet (type\u003d0x1) to C2, with just an ACK\nC2 sends a 252 byte STUN packet (type\u003d0x1) to C1 with a 216 byte DTLS client hello\nC1 sends a 660 byte STUN packet (type\u003d0x101) to C2 with the  620 byte DTLS server hello\nC2 wants to send a 448 byte STUN packet (0x101) to C1 but since the ICE transport is not writable it fails.\n\nIt never does a resend (because STUN is driven manually) and the plain resend of the 620 byte DTLS server hello does not trigger a response (since the DTLS state is complete on C2).\n\nThe writable setting of the fake ice transport is \"too late\" in relation to DTLS-in-STUN. The connection seems to do it correctly (Connection::OnConnectionRequestResponse, ReceivedPingResponse is called before dtls_stun_piggyback_callbacks_.recv_data), fixed the test to match behavior.\n\nReverting the !dtls_stun_piggyback_controller_ bit (not done) makes a lot of the DtlsDoesNotSignalWritableUnlessIceWritableOnce tests fail. We silently dropped those packets before, now we give negative feedback which confuses the TLS adapter? (ICE is writable but DTLS is not)\n\nCan split the improvements to the fake ice transports from this CL.",
+      "parentUuid": "6e8d3825_7b8e361f",
+      "revId": "e6f6cdc61dc97df473329526f88a78ad0445d443",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
