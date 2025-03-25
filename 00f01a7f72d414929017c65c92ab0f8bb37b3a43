@@ -16,6 +16,24 @@
       "message": "Thanks for adding the test!\n\nSo the logic of bailing out on piggyback controller is that the pbc will send a duplicate packet, so we don\u0027t need to error out?\n\nBut what if both paths return failed?\n(That may be for another CL to explore)",
       "revId": "00f01a7f72d414929017c65c92ab0f8bb37b3a43",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2eafff2_6030a582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-25T00:02:04Z",
+      "side": 1,
+      "message": "Done (but it is quite hard to understand that this goes via the real TLS code without actually sprinkling logging).\n\nProblem is this breaks the dtls-in-stun code:\nhttps://webrtc-review.googlesource.com/c/src/+/381120?checksPatchset\u003d10\u0026tab\u003dchecks\nwhich currently runs into the \"bad branch\" where the packets get silently dropped currently. This confuses the DTLS state machine which thinks \"oh my write failed\" (and then ignores the response it gets)?!\n\nAdapted for that by not returning an error when the packet was captured but I think this is not the right solution - we should capture, *ping* and bail out for piggybacking.\n\nThen I had to adapt the tests *again* (this time one which relied on sending DTLS when STUN was not writable) but I think this is correct and matches the \"real world\" a bit better now. And it won\u0027t happen if we explictly ping for piggybacking either ;-)",
+      "parentUuid": "f8fd0b1b_a9a500b9",
+      "revId": "00f01a7f72d414929017c65c92ab0f8bb37b3a43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
