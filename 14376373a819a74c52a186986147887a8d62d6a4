@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7414ce5b_cdfb58ca",
+        "filename": "tools_webrtc/iwyu/apply-include-cleaner",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-25T23:23:11Z",
+      "side": 1,
+      "message": "this makes assumptions about WORKDIR, is that ok?",
+      "revId": "14376373a819a74c52a186986147887a8d62d6a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
