@@ -17,16 +17,16 @@ namespace {
 
 TEST(MediaTypeTest, Assignment) {
   webrtc::MediaType type_w;
-  cricket::MediaType type_c;
+  webrtc::MediaType type_c;
   // If this compiles, the test passes.
   type_w = webrtc::MediaType::VIDEO;
   type_c = webrtc::MediaType::VIDEO;
   type_w = type_c;
   type_c = type_w;
   // The older constant names.
-  type_w = cricket::MediaType::MEDIA_TYPE_VIDEO;
+  type_w = webrtc::MediaType::MEDIA_TYPE_VIDEO;
   type_w = cricket::MEDIA_TYPE_VIDEOO;
-  type_c = cricket::MediaType::MEDIA_TYPE_VIDEO;
+  type_c = webrtc::MediaType::MEDIA_TYPE_VIDEO;
   type_c = cricket::MEDIA_TYPE_VIDEO;
 }
 
@@ -37,14 +37,14 @@ TEST(MediaTypeTest, AutomaticConversionFromInteger) {
 
 TEST(MediaTypeTest, AutomaticConversionToInteger) {
   webrtc::MediaType type_w;
-  cricket::MediaType type_c;
+  webrtc::MediaType type_c;
   int type_i;
   // If this compiles, the test passes.
   type_w = webrtc::MediaType::VIDEO;
   type_c = webrtc::MediaType::VIDEO;
   type_i = webrtc::MediaType::VIDEO;
   // Explicitly invoking the converter works.
-  type_i = cricket::MediaTypeToInt(webrtc::MediaType::VIDEO);
+  type_i = webrtc::MediaTypeToInt(webrtc::MediaType::VIDEO);
   type_i = type_w;
   type_i = type_c;
 }
