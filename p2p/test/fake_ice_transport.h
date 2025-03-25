@@ -341,6 +341,10 @@ class FakeIceTransport : public webrtc::IceTransportInternal {
     if (!dest_) {
       return -1;
     }
+    if (!writable_) {
+      error_ = webrtc::SR_BLOCK;
+      return -1;
+    }
 
     send_packet_.AppendData(data, len);
     if (!combine_outgoing_packets_ || send_packet_.size() > len) {
@@ -369,7 +373,7 @@ class FakeIceTransport : public webrtc::IceTransportInternal {
     }
   }
 
-  int GetError() override { return 0; }
+  int GetError() override { return error_; }
 
   rtc::CopyOnWriteBuffer last_sent_packet() {
     RTC_DCHECK_RUN_ON(network_thread_);
@@ -493,7 +497,7 @@ class FakeIceTransport : public webrtc::IceTransportInternal {
     if (writable_ == writable) {
       return;
     }
-    RTC_LOG(LS_INFO) << "Change writable_ to " << writable;
+    RTC_LOG(LS_INFO) << name_ << " change writable_ to " << writable;
     writable_ = writable;
     if (writable_) {
       SignalReadyToSend(this);
@@ -552,16 +556,16 @@ class FakeIceTransport : public webrtc::IceTransportInternal {
                         << StunMethodToString(msg->type())
                         << " attr: " << (dtls_piggyback_attr != nullptr)
                         << " ack: " << (dtls_piggyback_ack != nullptr);
-      if (!dtls_stun_piggyback_callbacks_.empty()) {
-        dtls_stun_piggyback_callbacks_.recv_data(dtls_piggyback_attr,
-                                                 dtls_piggyback_ack);
-      }
-
       if (msg->type() == STUN_BINDING_RESPONSE) {
         if (!rtt_estimate_ && last_sent_ping_timestamp_) {
           rtt_estimate_ = (now - *last_sent_ping_timestamp_) / 1000;
         }
         set_writable(true);
+      }
+
+      if (!dtls_stun_piggyback_callbacks_.empty()) {
+        dtls_stun_piggyback_callbacks_.recv_data(dtls_piggyback_attr,
+                                                 dtls_piggyback_ack);
       }
 
       received_stun_messages_per_type[msg->type()]++;
@@ -632,6 +636,7 @@ class FakeIceTransport : public webrtc::IceTransportInternal {
   DtlsStunPiggybackCallbacks dtls_stun_piggyback_callbacks_;
   std::map<int, int> received_stun_messages_per_type;
   webrtc::test::ExplicitKeyValueConfig field_trials_;
+  int error_ = 0;
 };
 
 class FakeIceTransportWrapper : public webrtc::IceTransportInterface {
