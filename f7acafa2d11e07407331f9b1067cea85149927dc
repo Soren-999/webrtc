@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480e7106_fde5aeab",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-26T13:49:03Z",
+      "side": 1,
+      "message": "TODO: discuss.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "451ec4e5_84058010",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/corruption_detection/halton_frame_sampler.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "  if (std_dev \u003d\u003d 0.0) {\n    RTC_LOG(LS_WARNING)\n        \u003c\u003c \"Standard deviation \u003d 0 yields improper Gaussian weights.\";\n    return data[row * stride + column];\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f7acafa2d11e07407331f9b1067cea85149927dc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

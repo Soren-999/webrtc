@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f977275f_74bda01b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-26T13:49:03Z",
+      "side": 1,
+      "message": "I think it is more robust now. \n\nThe checks: `EXPECT_THAT(frame_instrumentation_data1.sample_values, ElementsAre(...));`\nin frame_instrumentation_generator_unittest.cc seems to be out of the scope of the test cases. So I am deleting those.",
+      "parentUuid": "786a4003_36f96208",
+      "revId": "276a3d93d5ac17f2d7ed137876e0fd4c9beff7b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bdb347d_c11766d1",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-18T03:17:25Z",
       "side": 1,
       "message": "Nit: I would comment on why this reduces false positives, i.e. that for small kernel sizes the 0.2 threshold might cut off an unexpectedly large part of the total filter weight near to the samples.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "276a3d93d5ac17f2d7ed137876e0fd4c9beff7b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075b8ad4_2f011cf8",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-03-26T13:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bdb347d_c11766d1",
       "range": {
         "startLine": 118,
         "startChar": 0,
