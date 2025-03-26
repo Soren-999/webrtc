@@ -16,6 +16,69 @@
       "message": "Seems we can land this now that Chromium is updated.",
       "revId": "181a006c6933d6c6887df223e314e9998a4eef1f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6242d00a_6d01f255",
+        "filename": "api/media_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-26T17:55:30Z",
+      "side": 1,
+      "message": "I wonder if using ABSL_DEPRECATE_AND_INLINE()\nwould trigger bots to generate some of refactoring CLs...\n```suggestion\n  MEDIA_TYPE_AUDIO ABSL_DEPRECATE_AND_INLINE() \u003d AUDIO,\n```",
+      "revId": "181a006c6933d6c6887df223e314e9998a4eef1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c5ea60_c04f4f0b",
+        "filename": "api/media_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-26T17:55:30Z",
+      "side": 1,
+      "message": "at least for type alias `ABSL_DEPRECATE_AND_INLINE()` is officially supported.\nfor forwarding constants - not so sure.\n```suggestion\nusing MediaType ABSL_DEPRECATE_AND_INLINE() \u003d webrtc::MediaType;\n```\n\nhttp://go/cpp-inliner/quick-start#absl-deprecate-and-inline",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 56
+      },
+      "revId": "181a006c6933d6c6887df223e314e9998a4eef1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b99a2e_c4391449",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-26T17:55:30Z",
+      "side": 1,
+      "message": "in .cc file I would recommend to add alias instead:\n```suggestion\nusing rtc::UniqueRandomIdGenerator;\nusing ::webrtc::MediaType;\nusing webrtc::PayloadTypeSuggester;\n```\n\nSuch line would be simpler to remove when this file switch to webrtc namespace.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "181a006c6933d6c6887df223e314e9998a4eef1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
