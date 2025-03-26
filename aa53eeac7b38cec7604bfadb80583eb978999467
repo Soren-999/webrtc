@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb731833_c8bf04fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21076
+      },
+      "writtenOn": "2025-03-26T02:23:52Z",
+      "side": 1,
+      "message": "Some person tells me tons of this messages are shown in ChromeOS. \nI think it\u0027s reasonable to reduce the log level.",
+      "revId": "aa53eeac7b38cec7604bfadb80583eb978999467",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
