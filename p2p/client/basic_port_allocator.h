@@ -56,18 +56,6 @@ class RTC_EXPORT BasicPortAllocator : public webrtc::PortAllocator {
       absl::Nullable<webrtc::TurnCustomizer*> turn_customizer = nullptr,
       absl::Nullable<RelayPortFactoryInterface*> relay_port_factory = nullptr);
 
-  // The NetworkManager is a mandatory argument. The other arguments are
-  // optional. All pointers are owned by caller and must have a life time
-  // that exceeds that of BasicPortAllocator.
-  // Deprecated, prefer constructor above.
-  // TODO: bugs.webrtc.org/405883462 - mark [[deprecated]] or remove when
-  // chromium migrated not to use this constructor.
-  BasicPortAllocator(rtc::NetworkManager* network_manager,
-                     webrtc::PacketSocketFactory* socket_factory,
-                     webrtc::TurnCustomizer* customizer = nullptr,
-                     RelayPortFactoryInterface* relay_port_factory = nullptr,
-                     const webrtc::FieldTrialsView* field_trials = nullptr);
-
   BasicPortAllocator(const BasicPortAllocator&) = delete;
   BasicPortAllocator& operator=(const BasicPortAllocator&) = delete;
 
@@ -106,19 +94,13 @@ class RTC_EXPORT BasicPortAllocator : public webrtc::PortAllocator {
   void SetVpnList(const std::vector<rtc::NetworkMask>& vpn_list) override;
 
   const webrtc::FieldTrialsView* field_trials() const {
-    return field_trials_.get();
+    return &env_.field_trials();
   }
 
  private:
   bool MdnsObfuscationEnabled() const override;
 
-  // TODO: bugs.webrtc.org/405883462 - Make Environment non-optional and remove
-  // `field_trials_` member when BasicPortAllocator without 'Environment' is
-  // removed.
-  std::optional<webrtc::Environment> env_;
-  webrtc::AlwaysValidPointer<const webrtc::FieldTrialsView,
-                             webrtc::FieldTrialBasedConfig>
-      field_trials_;
+  const webrtc::Environment env_;
   rtc::NetworkManager* network_manager_;
   // Always externally-owned pointer to a socket factory.
   webrtc::PacketSocketFactory* const socket_factory_;
