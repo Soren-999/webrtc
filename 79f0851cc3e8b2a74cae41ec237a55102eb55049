@@ -122,6 +122,24 @@
       "parentUuid": "b1ae512b_513bf7cd",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc1f852_fac04c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5602
+      },
+      "writtenOn": "2025-03-26T17:17:51Z",
+      "side": 1,
+      "message": "\u003e which i hope is what SSL_get_group_name returns\n\nIt is not. P-256 and friends have far too many names and the one that the IETF uses is not the typical one. I suspect it is too late to change that now, though we can add another API if that\u0027s what WebRTC needs.",
+      "parentUuid": "e7114ae0_07ee27ad",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
