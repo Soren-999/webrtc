@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772f9d64_b82a0eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-26T03:08:24Z",
+      "side": 1,
+      "message": "breaks Chromium compile, will fix there",
+      "revId": "538d6b73e2855d4616f7faa2557d4091e58b8301",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
