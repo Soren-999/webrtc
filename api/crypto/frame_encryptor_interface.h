@@ -11,9 +11,12 @@
 #ifndef API_CRYPTO_FRAME_ENCRYPTOR_INTERFACE_H_
 #define API_CRYPTO_FRAME_ENCRYPTOR_INTERFACE_H_
 
+#include <cstddef>
+#include <cstdint>
+
 #include "api/array_view.h"
 #include "api/media_types.h"
-#include "rtc_base/ref_count.h"
+#include "api/ref_count.h"
 
 namespace webrtc {
 

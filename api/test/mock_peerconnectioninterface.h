@@ -41,6 +41,7 @@
 #include "api/transport/bitrate_settings.h"
 #include "api/transport/network_control.h"
 #include "rtc_base/ref_counted_object.h"
+#include "rtc_base/thread.h"
 #include "test/gmock.h"
 
 namespace webrtc {

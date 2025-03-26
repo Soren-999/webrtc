@@ -11,6 +11,7 @@
 
 #include <cstdint>
 
+#include "api/transport/ecn_marking.h"
 #include "api/units/data_rate.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
