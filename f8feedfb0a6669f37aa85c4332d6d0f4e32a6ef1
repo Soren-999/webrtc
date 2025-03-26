@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce617cbc_a37a9763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6290
+      },
+      "writtenOn": "2025-03-26T20:06:55Z",
+      "side": 1,
+      "message": "No-op, just add a random comment to retain committer access.",
+      "revId": "f8feedfb0a6669f37aa85c4332d6d0f4e32a6ef1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
