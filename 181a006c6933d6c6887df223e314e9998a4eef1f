@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dc5527d7_878c37d8",
+        "filename": "api/media_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-26T18:07:48Z",
+      "side": 1,
+      "message": "Let\u0027s apply this one, and not do the others at this time, since we don\u0027t know if they work.",
+      "parentUuid": "41c5ea60_c04f4f0b",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 56
+      },
+      "revId": "181a006c6933d6c6887df223e314e9998a4eef1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e4b99a2e_c4391449",
         "filename": "pc/codec_vendor.cc",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2025-03-26T17:55:30Z",
       "side": 1,
       "message": "in .cc file I would recommend to add alias instead:\n```suggestion\nusing rtc::UniqueRandomIdGenerator;\nusing ::webrtc::MediaType;\nusing webrtc::PayloadTypeSuggester;\n```\n\nSuch line would be simpler to remove when this file switch to webrtc namespace.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "181a006c6933d6c6887df223e314e9998a4eef1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98add43_4084585d",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-26T18:07:48Z",
+      "side": 1,
+      "message": "Evan has promised to make an extre-namespace-stripper, so I\u0027m not so worried about that.",
+      "parentUuid": "e4b99a2e_c4391449",
       "range": {
         "startLine": 56,
         "startChar": 0,
