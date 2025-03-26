@@ -11,6 +11,7 @@
 #include "video/corruption_detection/frame_instrumentation_generator.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <iterator>
 #include <optional>
