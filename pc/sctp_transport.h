@@ -63,6 +63,7 @@ class SctpTransport : public SctpTransportInterface,
   void Clear();
   // Initialize the cricket::SctpTransport. This can be called from
   // the signaling thread.
+  // But IS IT?
   void Start(const SctpOptions& options);
 
   // TODO(https://bugs.webrtc.org/10629): Move functions that need
