@@ -140,6 +140,24 @@
       "parentUuid": "e7114ae0_07ee27ad",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51952b76_fb650698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-26T18:05:30Z",
+      "side": 1,
+      "message": "Bummer. The numeric group id should be fine though? \nSimilar precedence but now I wonder why we exposed the dtls version as a string (readability most likely)",
+      "parentUuid": "8dc1f852_fac04c0a",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
