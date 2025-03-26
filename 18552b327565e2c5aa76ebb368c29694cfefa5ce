@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d9c91c5d_f0854203",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-26T06:48:40Z",
+      "side": 1,
+      "message": "few years ago style guide was relaxed related to abbreviations and short names in general:\n\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules\n“Generally speaking, descriptiveness should be proportional to the name\u0027s scope of visibility. For example, n may be a fine name within a 5-line function”\n\nSame time I don\u0027t mind expanding them, esspecially when there is also another reason to do so.",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "18552b327565e2c5aa76ebb368c29694cfefa5ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3750cae4_8b75b0de",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
