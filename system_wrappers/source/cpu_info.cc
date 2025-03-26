@@ -20,6 +20,7 @@
 #include <zircon/syscalls.h>
 #endif
 
+#include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
 namespace internal {
