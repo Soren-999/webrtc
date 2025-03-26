@@ -104,6 +104,7 @@ rtc_library("video") {
     "../api/units:frequency",
     "../api/units:time_delta",
     "../api/units:timestamp",
+    "../api/video:encoded_frame",
     "../api/video:encoded_image",
     "../api/video:recordable_encoded_frame",
     "../api/video:video_bitrate_allocation",
