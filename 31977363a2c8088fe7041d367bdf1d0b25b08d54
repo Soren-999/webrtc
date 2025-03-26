@@ -45,6 +45,23 @@
       },
       "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368c1d0f_9ee845a2",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-26T14:19:14Z",
+      "side": 1,
+      "message": "do you need to be guard this member too?\n\nIf it always accessed on the same thread or task queue consider adding and guarding with a SequenceChecker.",
+      "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
