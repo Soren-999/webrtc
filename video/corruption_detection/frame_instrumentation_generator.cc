@@ -11,6 +11,7 @@
 #include "video/corruption_detection/frame_instrumentation_generator.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <iterator>
 #include <optional>
@@ -77,10 +78,12 @@ FrameInstrumentationGenerator::FrameInstrumentationGenerator(
     : video_codec_type_(video_codec_type) {}
 
 void FrameInstrumentationGenerator::OnCapturedFrame(VideoFrame frame) {
+  mutex_.Lock();
   while (captured_frames_.size() >= kMaxPendingFrames) {
     captured_frames_.pop();
   }
   captured_frames_.push(frame);
+  mutex_.Unlock();
 }
 
 std::optional<
@@ -88,6 +91,7 @@ std::optional<
 FrameInstrumentationGenerator::OnEncodedImage(
     const EncodedImage& encoded_image) {
   uint32_t rtp_timestamp_encoded_image = encoded_image.RtpTimestamp();
+  mutex_.Lock();
   while (!captured_frames_.empty() &&
          IsNewerTimestamp(rtp_timestamp_encoded_image,
                           captured_frames_.front().rtp_timestamp())) {
@@ -97,9 +101,11 @@ FrameInstrumentationGenerator::OnEncodedImage(
       captured_frames_.front().rtp_timestamp() != rtp_timestamp_encoded_image) {
     RTC_LOG(LS_VERBOSE) << "No captured frames for RTC timestamp "
                         << rtp_timestamp_encoded_image << ".";
+    mutex_.Unlock();
     return std::nullopt;
   }
   VideoFrame captured_frame = captured_frames_.front();
+  mutex_.Unlock();
 
   int layer_id = GetLayerId(encoded_image);
 
