@@ -16,6 +16,69 @@
       "message": "Per, could you please take a look?",
       "revId": "d6f5c1347135e6a2192dc39b67bca57672c0c8c3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db9c968_0f573324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-03-26T08:44:21Z",
+      "side": 1,
+      "message": "Thanks for this CL",
+      "revId": "d6f5c1347135e6a2192dc39b67bca57672c0c8c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc237a10_f0086ad4",
+        "filename": "modules/audio_processing/aec3/matched_filter_avx2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-03-26T08:44:21Z",
+      "side": 1,
+      "message": "Maybe instead use the abbreviation acum as that is used above (e.g., in s_acum).\n\nOtherwise I would probably vote to keep the verbose name as it better describes what is done. That could also be solved by adding a comment though.",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "d6f5c1347135e6a2192dc39b67bca57672c0c8c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b7e5c3_88ea6066",
+        "filename": "modules/audio_processing/ns/noise_estimator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-03-26T08:44:21Z",
+      "side": 1,
+      "message": "I would vote to use another name, e.g., parametric_denom (which seems to match the meaning of parametric_num).\n\nthe name power is a bit misleading as it can be interpreted as signal power, which this value does not represent.",
+      "range": {
+        "startLine": 132,
+        "startChar": 14,
+        "endLine": 132,
+        "endChar": 19
+      },
+      "revId": "d6f5c1347135e6a2192dc39b67bca57672c0c8c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
