@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b426b5f_bbf3425c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-26T09:16:21Z",
+      "side": 1,
+      "message": "Seems to make sense!",
+      "revId": "1940e9a56da9986642a684f39735df1259069924",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de78ab47_35d0810a",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-26T09:16:21Z",
+      "side": 1,
+      "message": "Do you need to delete the last sentence, or are callbacks called from CheckResponse?",
+      "revId": "1940e9a56da9986642a684f39735df1259069924",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8f7a6e_6f7e814a",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-26T09:16:21Z",
+      "side": 1,
+      "message": "Recommended practice is to make this an AbslStringify operator immediately, which will allow you to just \u003c\u003c the DtlsTransportState rather than calling a function.",
+      "revId": "1940e9a56da9986642a684f39735df1259069924",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c39ca02_7b1f1c23",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-26T09:16:21Z",
+      "side": 1,
+      "message": "like here.",
+      "revId": "1940e9a56da9986642a684f39735df1259069924",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
