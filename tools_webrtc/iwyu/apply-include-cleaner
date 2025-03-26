@@ -63,6 +63,7 @@ usage() {
   echo " -r : Remove non-required includes from .h file"
   echo " -d <n> : Set debug level to <n>"
   echo " -w : Specify the workdir (out/Default if not specified)"
+  echo " -p : Specify prefix for WebRTC path. Typically 'third_party/webrtc'"
   echo " -h : Print this help message"
 }
 
@@ -71,14 +72,16 @@ INCLUDE_ARGS=""
 GMOCK_INCLUDES="--extra-arg=-I../../third_party/googletest/src/googlemock/include/"
 GTEST_INCLUDES="--extra-arg=-I../../third_party/googletest/src/googletest/include/"
 CHECK_MODE=false
+PREFIX=""
 
-while getopts 'd:rncw:h' opts; do
+while getopts 'd:rncwp:h' opts; do
   case "${opts}" in
     n) COMMAND=" --print=changes" ;;
     c) COMMAND=" --print=changes" ; CHECK_MODE=true ;;
     r) INCLUDE_ARGS=" --remove" ;;
     d) DEBUG=${OPTARG};if [ $DEBUG -gt 0 ]; then set -x; fi  ;;
     w) WORKDIR=${OPTARG} ;;
+    p) PREFIX=${OPTARG} ;;
     h) usage; exit 1 ;;
     *) error "Unexpected option ${opts}" ;;
   esac
@@ -129,6 +132,12 @@ do
       sed "${INPLACE_ARG[@]}" -e "s@^#include \"${INCLUDE}\/${INCLUDE}\.h@#include \"test\/${INCLUDE}\.h@g" $FILE
     fi
   done
+  if [[ ! -z $PREFIX ]]; then
+    for WEBRTC_PATH in "api" "audio" "call" "common_audio" "common_video" "logging" "media" "net" \
+	    "p2p" "pc" "rtc_base" "stats" "system_wrappers" "video"; do
+      sed "${INPLACE_ARG[@]}" -e "s@^#include \"${WEBRTC_PATH}\/@#include \"${PREFIX}\/${WEBRTC_PATH}/@g" $FILE
+    done
+  fi
 
   echo "${OUTPUT}"
   HAS_OUTPUT=$HAS_OUTPUT || [[ ! -z $OUTPUT ]]
