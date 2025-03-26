@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de595a6_8003437c",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-26T14:17:06Z",
+      "side": 1,
+      "message": "prefer autolocking instead of manual Lock/Unlock\n\n\n\n```suggestion\n  MutexLock lock(\u0026mutex_);\n  while (captured_frames_.size() \u003e\u003d kMaxPendingFrames) {\n    captured_frames_.pop();\n  }\n  captured_frames_.push(frame);\n```",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175db1b9_8a8ed0e9",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-26T14:17:06Z",
+      "side": 1,
+      "message": "This block might be good idea to separate into own small private function that retuns optional\u003cVideoFrame\u003e\n\n\n\n```suggestion\n  std::optional\u003cVideoFrame\u003e captured_frame;\n  {\n    MutexLock lock(\u0026mutex_);\n    while (!captured_frames_.empty() \u0026\u0026\n           IsNewerTimestamp(rtp_timestamp_encoded_image,\n                            captured_frames_.front().rtp_timestamp())) {\n      captured_frames_.pop();\n    }\n    if (captured_frames_.empty() ||\n        captured_frames_.front().rtp_timestamp() !\u003d rtp_timestamp_encoded_image) {\n      RTC_LOG(LS_VERBOSE) \u003c\u003c \"No captured frames for RTC timestamp \"\n                          \u003c\u003c rtp_timestamp_encoded_image \u003c\u003c \".\";\n      return std::nullopt;\n    }\n    captured_frame \u003d captured_frames_.front();\n  }\n  RTC_DCHECK(captured_frame.has_value());\n```",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
