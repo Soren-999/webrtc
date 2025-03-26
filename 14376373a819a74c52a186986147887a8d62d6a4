@@ -51,6 +51,24 @@
       "parentUuid": "7414ce5b_cdfb58ca",
       "revId": "14376373a819a74c52a186986147887a8d62d6a4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bc760e_6557c886",
+        "filename": "tools_webrtc/iwyu/apply-include-cleaner",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-26T07:35:44Z",
+      "side": 1,
+      "message": "Yes assumption about WORKDIR should be fine.\nAs long as these hacks are just about gtest and gmock, I think it is fine to add extra code in this file.",
+      "parentUuid": "5b8f2689_e5f4146a",
+      "revId": "14376373a819a74c52a186986147887a8d62d6a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
