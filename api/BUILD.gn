@@ -1317,6 +1317,7 @@ if (rtc_include_tests) {
       ":rtp_parameters",
       "../api:scoped_refptr",
       "../rtc_base:refcount",
+      "../rtc_base:threading",
       "../test:test_support",
       "adaptation:resource_adaptation_api",
       "transport:bandwidth_estimation_settings",
@@ -1348,6 +1349,7 @@ if (rtc_include_tests) {
     testonly = true
     sources = [ "test/mock_session_description_interface.h" ]
     deps = [
+      ":candidate",
       ":libjingle_peerconnection_api",
       "../test:test_support",
     ]
@@ -1361,6 +1363,7 @@ if (rtc_include_tests) {
       ":array_view",
       ":frame_transformer_interface",
       "../test:test_support",
+      "units:time_delta",
       "units:timestamp",
     ]
   }
@@ -1417,6 +1420,7 @@ if (rtc_include_tests) {
       ":frame_transformer_interface",
       "../api/units:timestamp",
       "../test:test_support",
+      "units:time_delta",
     ]
   }
 
