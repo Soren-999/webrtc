@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e0a1eb_4f2f80f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21076
+      },
+      "writtenOn": "2025-03-26T17:17:55Z",
+      "side": 1,
+      "message": "Ah, I need CR stamps from two owners.\nHenrik, could you review this? Thanks.",
+      "revId": "1f4cf9d289c91306409334814e3ce86653cf21fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
