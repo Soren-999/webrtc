@@ -10,10 +10,17 @@
 
 #include "video/config/simulcast.h"
 
+#include <cstddef>
+#include <vector>
+
+#include "api/units/data_rate.h"
+#include "api/video/resolution.h"
+#include "api/video/video_codec_type.h"
 #include "media/base/media_constants.h"
 #include "test/explicit_key_value_config.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "video/config/video_encoder_config.h"
 
 namespace webrtc {
 namespace {
