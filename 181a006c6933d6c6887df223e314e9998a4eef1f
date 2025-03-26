@@ -127,6 +127,30 @@
       },
       "revId": "181a006c6933d6c6887df223e314e9998a4eef1f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f78bf6a_c594e398",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-26T18:15:47Z",
+      "side": 1,
+      "message": "Ack, I think history would be better, and merge conflicts less likely when main body of the .cc file is unchanged.",
+      "parentUuid": "f98add43_4084585d",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "181a006c6933d6c6887df223e314e9998a4eef1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
