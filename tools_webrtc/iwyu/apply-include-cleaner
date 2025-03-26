@@ -69,6 +69,8 @@ usage() {
 COMMAND=" --edit"
 INCLUDE_ARGS=""
 CHECK_MODE=false
+EXTRA_ARGS="--extra-arg=-I../../third_party/googletest/src/googlemock/include/
+            --extra-arg=-I../../third_party/googletest/src/googletest/include/"
 
 while getopts 'd:rncw:h' opts; do
   case "${opts}" in
@@ -107,7 +109,7 @@ done
 HAS_OUTPUT=false
 for FILE in "$@"
 do
-  OUTPUT=$($CLEANER -p $WORKDIR $INCLUDE_ARGS $COMMAND $FILE)
+  OUTPUT=$($CLEANER -p $WORKDIR $INCLUDE_ARGS $COMMAND $FILE $EXTRA_ARGS)
 
   # include-cleaner does not support custom mappings for certain deps
   # this ensures that the gtest/gmock deps it inserts are replaced

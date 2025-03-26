@@ -18,7 +18,6 @@
 #include "api/array_view.h"
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/media_types.h"
-#include "test/gmock.h"
 
 namespace webrtc {
 
