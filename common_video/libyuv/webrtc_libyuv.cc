@@ -10,12 +10,21 @@
 
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 
+#include <cstddef>
 #include <cstdint>
 
+#include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
+#include "api/video/video_frame.h"
+#include "api/video/video_frame_buffer.h"
 #include "common_video/include/video_frame_buffer.h"
+#include "libyuv/compare.h"
+#include "libyuv/convert.h"
+#include "libyuv/convert_from.h"
+#include "libyuv/planar_functions.h"
+#include "libyuv/scale.h"
+#include "libyuv/video_common.h"
 #include "rtc_base/checks.h"
-#include "third_party/libyuv/include/libyuv.h"
 
 namespace webrtc {
 
