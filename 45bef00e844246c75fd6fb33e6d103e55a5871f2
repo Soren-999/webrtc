@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff70b65e_cf33d45e",
+        "filename": "sdk/android/api/org/webrtc/EglBase.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-03-27T15:57:27Z",
+      "side": 1,
+      "message": "Is it safe to add EGL_WINDOW_BIT unconditionally?",
+      "range": {
+        "startLine": 135,
+        "startChar": 38,
+        "endLine": 135,
+        "endChar": 61
+      },
+      "revId": "45bef00e844246c75fd6fb33e6d103e55a5871f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
