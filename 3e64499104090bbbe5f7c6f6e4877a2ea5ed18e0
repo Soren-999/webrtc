@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b6b45b_b8dafbd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-27T11:51:51Z",
+      "side": 1,
+      "message": "This seems like it could be scripted, and run once in a while. Many obsolete dependencies were located.",
+      "revId": "3e64499104090bbbe5f7c6f6e4877a2ea5ed18e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
