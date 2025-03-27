@@ -158,6 +158,24 @@
       "parentUuid": "8dc1f852_fac04c0a",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd8e326_b1965e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-27T06:26:02Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to have the mapping table from code to IANA registered name in the WebRTC code, if we\u0027re the only ones that need to refer to IANA registered names. (We need a consistent set of names to refer to, and we\u0027ve used IANA in other instances.)",
+      "parentUuid": "51952b76_fb650698",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
