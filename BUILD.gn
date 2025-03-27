@@ -663,6 +663,11 @@ if (rtc_include_tests && !build_with_chromium) {
       "test/network:network_emulation_unittests",
     ]
 
+    fuzztests = [
+      "Base64Test.Base64DecodeNeverCrashes",
+      "Base64Test.EncodeDecodeAlwaysValid",
+    ]
+
     data = rtc_unittests_resources
 
     if (rtc_enable_protobuf) {
