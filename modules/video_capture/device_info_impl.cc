@@ -158,6 +158,7 @@ int32_t DeviceInfoImpl::GetBestMatchedCapability(
                 if (capability.height == requested.height &&
                     capability.width == requested.width &&
                     capability.maxFPS >= requested.maxFPS) {
+                  bestVideoType = capability.videoType;
                   bestformatIndex = tmp;
                 }
               } else  // Better frame rate
