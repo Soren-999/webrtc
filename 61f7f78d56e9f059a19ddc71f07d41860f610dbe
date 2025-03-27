@@ -34,6 +34,24 @@
       "parentUuid": "cd588391_48c6ddc8",
       "revId": "61f7f78d56e9f059a19ddc71f07d41860f610dbe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276e4b39_ceb89f63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-03-27T13:33:34Z",
+      "side": 1,
+      "message": "Ok. It did include some headers, which I find unrelated to this change, but if it makes the bot happy.",
+      "parentUuid": "32dfe76e_09bb0129",
+      "revId": "61f7f78d56e9f059a19ddc71f07d41860f610dbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
