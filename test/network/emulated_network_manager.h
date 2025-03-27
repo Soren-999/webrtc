@@ -44,7 +44,7 @@ class EmulatedNetworkManager : public EmulatedNetworkManagerInterface {
   absl::Nonnull<rtc::SocketFactory*> socket_factory() override {
     return socket_server_;
   }
-  absl::Nonnull<std::unique_ptr<rtc::NetworkManager>> ReleaseNetworkManager()
+  absl::Nonnull<std::unique_ptr<NetworkManager>> ReleaseNetworkManager()
       override;
 
   std::vector<EmulatedEndpoint*> endpoints() const override {
