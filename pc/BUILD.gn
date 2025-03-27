@@ -883,6 +883,7 @@ rtc_library("connection_context") {
     ":media_factory",
     "../api:libjingle_peerconnection_api",
     "../api:media_stream_interface",
+    "../api:packet_socket_factory",
     "../api:refcountedbase",
     "../api:scoped_refptr",
     "../api:sequence_checker",

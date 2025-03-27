@@ -92,7 +92,7 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
               dtls_in_stun ? "WebRTC-IceHandshakeDtls/Enabled/" : ""))),
           dtls_stun_piggyback(dtls_in_stun) {}
     webrtc::EmulatedNetworkManagerInterface* emulated_network_manager = nullptr;
-    std::unique_ptr<rtc::NetworkManager> network_manager;
+    std::unique_ptr<webrtc::NetworkManager> network_manager;
     std::unique_ptr<webrtc::BasicPacketSocketFactory> packet_socket_factory;
     std::unique_ptr<webrtc::PortAllocator> allocator;
     std::unique_ptr<webrtc::IceTransportInternal> ice;

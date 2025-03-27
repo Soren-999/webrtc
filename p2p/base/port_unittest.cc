@@ -537,14 +537,15 @@ class PortTest : public ::testing::Test, public sigslot::has_slots<> {
                      std::move(port2), false, false, true, true);
   }
 
-  rtc::Network* MakeNetwork(const SocketAddress& addr) {
+  webrtc::Network* MakeNetwork(const SocketAddress& addr) {
     networks_.emplace_back("unittest", "unittest", addr.ipaddr(), 32);
     networks_.back().AddIP(addr.ipaddr());
     return &networks_.back();
   }
 
-  rtc::Network* MakeNetworkMultipleAddrs(const SocketAddress& global_addr,
-                                         const SocketAddress& link_local_addr) {
+  webrtc::Network* MakeNetworkMultipleAddrs(
+      const SocketAddress& global_addr,
+      const SocketAddress& link_local_addr) {
     networks_.emplace_back("unittest", "unittest", global_addr.ipaddr(), 32,
                            webrtc::ADAPTER_TYPE_UNKNOWN);
     networks_.back().AddIP(link_local_addr.ipaddr());
@@ -910,7 +911,7 @@ class PortTest : public ::testing::Test, public sigslot::has_slots<> {
     return port;
   }
   // Overload to create a test port given an rtc::Network directly.
-  std::unique_ptr<TestPort> CreateTestPort(const rtc::Network* network,
+  std::unique_ptr<TestPort> CreateTestPort(const webrtc::Network* network,
                                            absl::string_view username,
                                            absl::string_view password) {
     Port::PortParametersRef args = {.network_thread = &main_,
@@ -945,7 +946,7 @@ class PortTest : public ::testing::Test, public sigslot::has_slots<> {
   // When a "create port" helper method is called with an IP, we create a
   // Network with that IP and add it to this list. Using a list instead of a
   // vector so that when it grows, pointers aren't invalidated.
-  std::list<rtc::Network> networks_;
+  std::list<webrtc::Network> networks_;
   std::unique_ptr<webrtc::VirtualSocketServer> ss_;
   webrtc::AutoSocketServerThread main_;
   webrtc::BasicPacketSocketFactory socket_factory_;
@@ -2327,7 +2328,7 @@ TEST_F(PortTest, TestUseCandidateAttribute) {
 // change, the network cost of the local candidates will change. Also tests that
 // the remote network costs are updated with the stun binding requests.
 TEST_F(PortTest, TestNetworkCostChange) {
-  rtc::Network* test_network = MakeNetwork(kLocalAddr1);
+  webrtc::Network* test_network = MakeNetwork(kLocalAddr1);
   auto lport = CreateTestPort(test_network, "lfrag", "lpass");
   auto rport = CreateTestPort(test_network, "rfrag", "rpass");
   lport->SetIceRole(cricket::ICEROLE_CONTROLLING);
@@ -2390,7 +2391,7 @@ TEST_F(PortTest, TestNetworkCostChange) {
 }
 
 TEST_F(PortTest, TestNetworkInfoAttribute) {
-  rtc::Network* test_network = MakeNetwork(kLocalAddr1);
+  webrtc::Network* test_network = MakeNetwork(kLocalAddr1);
   auto lport = CreateTestPort(test_network, "lfrag", "lpass");
   auto rport = CreateTestPort(test_network, "rfrag", "rpass");
   lport->SetIceRole(cricket::ICEROLE_CONTROLLING);
