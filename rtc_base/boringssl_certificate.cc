@@ -10,7 +10,11 @@
 
 #include "rtc_base/boringssl_certificate.h"
 
-#include "absl/strings/string_view.h"
+#include <cstdint>
+#include <cstring>
+#include <memory>
+#include <string>
+#include <utility>
 
 #if defined(WEBRTC_WIN)
 // Must be included first before openssl headers.
@@ -18,6 +22,7 @@
 #endif                       // WEBRTC_WIN
 
 #include <openssl/asn1.h>
+#include <openssl/base.h>
 #include <openssl/bytestring.h>
 #include <openssl/digest.h>
 #include <openssl/evp.h>
@@ -26,11 +31,8 @@
 #include <openssl/rand.h>
 #include <time.h>
 
-#include <cstring>
-#include <memory>
-#include <utility>
-#include <vector>
-
+#include "absl/strings/string_view.h"
+#include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/logging.h"
@@ -38,6 +40,8 @@
 #include "rtc_base/openssl_digest.h"
 #include "rtc_base/openssl_key_pair.h"
 #include "rtc_base/openssl_utility.h"
+#include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_identity.h"
 
 namespace rtc {
 namespace {
@@ -343,10 +347,15 @@ bool BoringSSLCertificate::GetSignatureDigestAlgorithm(
 }
 
 bool BoringSSLCertificate::ComputeDigest(absl::string_view algorithm,
-                                         unsigned char* digest,
-                                         size_t size,
-                                         size_t* length) const {
-  return ComputeDigest(cert_buffer_.get(), algorithm, digest, size, length);
+                                         Buffer& digest) const {
+  size_t length = 0;
+  RTC_DCHECK_GT(digest.capacity(), 0);
+  if (!ComputeDigest(cert_buffer_.get(), algorithm, digest.data(),
+                     digest.capacity(), &length)) {
+    return false;
+  }
+  digest.SetSize(length);
+  return true;
 }
 
 bool BoringSSLCertificate::ComputeDigest(const CRYPTO_BUFFER* cert_buffer,

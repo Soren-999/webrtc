@@ -10,6 +10,14 @@
 
 #include "rtc_base/openssl_certificate.h"
 
+#include <cstdint>
+#include <string>
+
+#include "absl/strings/string_view.h"
+#include "rtc_base/buffer.h"
+#include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_identity.h"
+
 #if defined(WEBRTC_WIN)
 // Must be included first before openssl headers.
 #include "rtc_base/win32.h"  // NOLINT
@@ -210,10 +218,15 @@ bool OpenSSLCertificate::GetSignatureDigestAlgorithm(
 }
 
 bool OpenSSLCertificate::ComputeDigest(absl::string_view algorithm,
-                                       unsigned char* digest,
-                                       size_t size,
-                                       size_t* length) const {
-  return ComputeDigest(x509_, algorithm, digest, size, length);
+                                       Buffer& digest) const {
+  size_t length;
+  RTC_DCHECK_GT(digest.capacity(), 0);
+  if (!ComputeDigest(x509_, algorithm, digest.data(), digest.capacity(),
+                     &length)) {
+    return false;
+  }
+  digest.SetSize(length);
+  return true;
 }
 
 bool OpenSSLCertificate::ComputeDigest(const X509* x509,

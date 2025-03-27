@@ -11,10 +11,13 @@
 #ifndef RTC_BASE_FAKE_SSL_IDENTITY_H_
 #define RTC_BASE_FAKE_SSL_IDENTITY_H_
 
+#include <cstdint>
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "absl/strings/string_view.h"
+#include "rtc_base/buffer.h"
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_identity.h"
 
@@ -36,9 +39,7 @@ class FakeSSLCertificate : public rtc::SSLCertificate {
   int64_t CertificateExpirationTime() const override;
   bool GetSignatureDigestAlgorithm(std::string* algorithm) const override;
   bool ComputeDigest(absl::string_view algorithm,
-                     unsigned char* digest,
-                     size_t size,
-                     size_t* length) const override;
+                     rtc::Buffer& digest) const override;
 
   void SetCertificateExpirationTime(int64_t expiration_time);
 
