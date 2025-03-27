@@ -343,10 +343,15 @@ bool BoringSSLCertificate::GetSignatureDigestAlgorithm(
 }
 
 bool BoringSSLCertificate::ComputeDigest(absl::string_view algorithm,
-                                         unsigned char* digest,
-                                         size_t size,
-                                         size_t* length) const {
-  return ComputeDigest(cert_buffer_.get(), algorithm, digest, size, length);
+                                         Buffer& digest) const {
+  size_t length = 0;
+  RTC_DCHECK_GT(digest.capacity(), 0);
+  if (!ComputeDigest(cert_buffer_.get(), algorithm, digest.data(),
+                     digest.capacity(), &length)) {
+    return false;
+  }
+  digest.SetSize(length);
+  return true;
 }
 
 bool BoringSSLCertificate::ComputeDigest(const CRYPTO_BUFFER* cert_buffer,
