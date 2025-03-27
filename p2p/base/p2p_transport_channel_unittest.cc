@@ -208,7 +208,7 @@ webrtc::Candidate CreateUdpCandidate(IceCandidateType type,
 
 std::unique_ptr<cricket::BasicPortAllocator> CreateBasicPortAllocator(
     const Environment& env,
-    rtc::NetworkManager* network_manager,
+    webrtc::NetworkManager* network_manager,
     webrtc::PacketSocketFactory* socket_factory,
     const cricket::ServerAddresses& stun_servers,
     const webrtc::SocketAddress& turn_server_udp,

@@ -441,7 +441,7 @@ void Enable();
 
 // Gets histograms and clears all samples.
 void GetAndReset(
-    std::map<std::string, std::unique_ptr<SampleInfo>, rtc::AbslStringViewCmp>*
+    std::map<std::string, std::unique_ptr<SampleInfo>, AbslStringViewCmp>*
         histograms);
 
 // Functions below are mainly for testing.

@@ -56,7 +56,7 @@ namespace webrtc_pc_e2e {
 // can override only some parts of media engine like video encoder/decoder
 // factories.
 struct PeerConnectionFactoryComponents {
-  std::unique_ptr<rtc::NetworkManager> network_manager;
+  std::unique_ptr<NetworkManager> network_manager;
   SocketFactory* socket_factory = nullptr;
   std::unique_ptr<RtcEventLogFactoryInterface> event_log_factory;
   std::unique_ptr<FecControllerFactoryInterface> fec_controller_factory;
@@ -94,7 +94,7 @@ struct PeerConnectionComponents {
 // has a network thread, that will be used to communicate with another peers.
 struct InjectableComponents {
   InjectableComponents(Thread* network_thread,
-                       std::unique_ptr<rtc::NetworkManager> network_manager,
+                       std::unique_ptr<NetworkManager> network_manager,
                        SocketFactory* socket_factory)
       : network_thread(network_thread),
         worker_thread(nullptr),
