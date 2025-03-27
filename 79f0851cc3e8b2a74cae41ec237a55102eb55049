@@ -176,6 +176,24 @@
       "parentUuid": "51952b76_fb650698",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9ac6fc_fd5fbf11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-27T15:50:55Z",
+      "side": 1,
+      "message": "So we\u0027d need an equivalent to SSL_CIPHER_standard_name which is what we use for https://w3c.github.io/webrtc-stats/#dom-rtctransportstats-dtlsrole\n\nI\u0027d still argue that this is for humans and the numeric id would be fine (for UMA you would use it anyway, for stats it is easier to compare numbers too)",
+      "parentUuid": "3dd8e326_b1965e26",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
