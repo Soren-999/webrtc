@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61192c0_a5ac38f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-27T16:05:16Z",
+      "side": 1,
+      "message": "Unblocks https://chromium-review.googlesource.com/c/chromium/src/+/6393749",
+      "revId": "d6bcc357c7a202a4fabc3c790f00c8de123458d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
