@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47513e3_79eb25c0",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-03-27T16:01:05Z",
+      "side": 1,
+      "message": "Do we need to wrap this in `use_libfuzzer`?\n\n(I am not familiar with the `fuzztest` param of rtc_test).",
+      "range": {
+        "startLine": 666,
+        "startChar": 0,
+        "endLine": 669,
+        "endChar": 5
+      },
+      "revId": "0d9c606da3b2a22cd5ba6a3ea337675c15881256",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3e872e_42541dc3",
+        "filename": "rtc_base/base64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-03-27T16:01:05Z",
+      "side": 1,
+      "message": "Nit: I think we can remove this (having that only in the header is enough).",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "0d9c606da3b2a22cd5ba6a3ea337675c15881256",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
