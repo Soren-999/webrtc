@@ -511,9 +511,6 @@ POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     FieldTrial('WebRTC-Audio-StableTargetAdaptation',
                42221061,
                INDEFINITE),
-    FieldTrial('WebRTC-Audio-iOS-Holding',
-               42233253,
-               date(2024, 4, 1)),
     FieldTrial('WebRTC-AudioDevicePlayoutBufferSizeFactor',
                42221006,
                date(2024, 4, 1)),
@@ -899,7 +896,7 @@ POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
 ])  # yapf: disable
 
 POLICY_EXEMPT_FIELD_TRIALS_DIGEST: str = \
-    '936929707bc1d3db75b6702394ca3b69ef328410'
+    'a266eb1e36f0a5be024b84e85c27a29cf5e690cb'
 
 REGISTERED_FIELD_TRIALS: FrozenSet[FieldTrial] = ACTIVE_FIELD_TRIALS.union(
     POLICY_EXEMPT_FIELD_TRIALS)
