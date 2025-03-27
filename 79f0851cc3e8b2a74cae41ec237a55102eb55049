@@ -194,6 +194,24 @@
       "parentUuid": "3dd8e326_b1965e26",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3704157_a2a5f266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-27T16:33:43Z",
+      "side": 1,
+      "message": "for UMA we keep the mapping table in the XML file :-)",
+      "parentUuid": "8e9ac6fc_fd5fbf11",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
