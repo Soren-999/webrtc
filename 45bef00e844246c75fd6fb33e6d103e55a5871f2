@@ -22,6 +22,30 @@
       },
       "revId": "45bef00e844246c75fd6fb33e6d103e55a5871f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996fa205_41cd1e81",
+        "filename": "sdk/android/api/org/webrtc/EglBase.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 15039
+      },
+      "writtenOn": "2025-03-27T17:39:52Z",
+      "side": 1,
+      "message": "Yes, we did an internal phased rollout last month before setting this here unconditionally.",
+      "parentUuid": "ff70b65e_cf33d45e",
+      "range": {
+        "startLine": 135,
+        "startChar": 38,
+        "endLine": 135,
+        "endChar": 61
+      },
+      "revId": "45bef00e844246c75fd6fb33e6d103e55a5871f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
