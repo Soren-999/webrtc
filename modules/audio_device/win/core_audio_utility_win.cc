@@ -705,9 +705,9 @@ int NumberOfActiveDevices(EDataFlow data_flow) {
 
 uint32_t GetAudioClientVersion() {
   uint32_t version = 1;
-  if (rtc::rtc_win::GetVersion() >= rtc::rtc_win::VERSION_WIN10) {
+  if (webrtc::rtc_win::GetVersion() >= webrtc::rtc_win::VERSION_WIN10) {
     version = 3;
-  } else if (rtc::rtc_win::GetVersion() >= rtc::rtc_win::VERSION_WIN8) {
+  } else if (webrtc::rtc_win::GetVersion() >= webrtc::rtc_win::VERSION_WIN8) {
     version = 2;
   }
   return version;

@@ -86,7 +86,7 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   const webrtc::Candidate& remote_candidate() const override;
 
   // Return local network for this connection.
-  virtual const rtc::Network* network() const;
+  virtual const webrtc::Network* network() const;
   // Return generation for this connection.
   virtual int generation() const;
 

@@ -73,6 +73,7 @@
 #include "rtc_base/network_route.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
 #include "rtc_base/trace_event.h"
 
@@ -116,7 +117,7 @@ rtc::RouteEndpoint CreateRouteEndpointFromCandidate(
   if (!local && adapter_type == rtc::ADAPTER_TYPE_UNKNOWN) {
     bool vpn;
     std::tie(adapter_type, vpn) =
-        rtc::Network::GuessAdapterFromNetworkCost(candidate.network_cost());
+        webrtc::Network::GuessAdapterFromNetworkCost(candidate.network_cost());
   }
 
   // TODO(bugs.webrtc.org/9446) : Rewrite if information about remote network
@@ -434,9 +435,9 @@ IceTransportState P2PTransportChannel::ComputeState() const {
     return IceTransportState::STATE_FAILED;
   }
 
-  std::set<const rtc::Network*> networks;
+  std::set<const webrtc::Network*> networks;
   for (Connection* connection : active_connections) {
-    const rtc::Network* network = connection->network();
+    const webrtc::Network* network = connection->network();
     if (networks.find(network) == networks.end()) {
       networks.insert(network);
     } else {
