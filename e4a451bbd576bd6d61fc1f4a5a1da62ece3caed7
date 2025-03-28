@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09e6439_41dbe4d1",
+        "filename": "tools_webrtc/iwyu/iwyu-verifier-filter_list.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-28T11:27:32Z",
+      "side": 1,
+      "message": "let\u0027s remove this one then",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "e4a451bbd576bd6d61fc1f4a5a1da62ece3caed7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2c33de_e5127bac",
+        "filename": "tools_webrtc/iwyu/iwyu-verifier-filter_list.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-03-28T11:27:32Z",
+      "side": 1,
+      "message": "this one seems to work fine on the iwyu_verifier bot:\nhttps://ci.chromium.org/ui/p/webrtc/builders/try/iwyu_verifier/475/overview",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "e4a451bbd576bd6d61fc1f4a5a1da62ece3caed7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
