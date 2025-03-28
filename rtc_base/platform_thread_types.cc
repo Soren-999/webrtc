@@ -11,8 +11,11 @@
 #include "rtc_base/platform_thread_types.h"
 
 #if defined(WEBRTC_LINUX)
+#include <asm/unistd_64.h>
+#include <linux/prctl.h>
+#include <pthread.h>
 #include <sys/prctl.h>
-#include <sys/syscall.h>
+#include <unistd.h>
 #endif
 
 #if defined(WEBRTC_WIN)
@@ -32,7 +35,7 @@ typedef HRESULT(WINAPI* RTC_SetThreadDescription)(HANDLE hThread,
 #include "rtc_base/checks.h"
 #endif
 
-namespace rtc {
+namespace webrtc {
 
 PlatformThreadId CurrentThreadId() {
 #if defined(WEBRTC_WIN)
@@ -123,4 +126,4 @@ void SetCurrentThreadName(const char* name) {
 #endif
 }
 
-}  // namespace rtc
+}  // namespace webrtc
