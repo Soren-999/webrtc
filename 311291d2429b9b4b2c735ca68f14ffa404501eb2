@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f4bdd9_8b441517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-28T13:15:39Z",
+      "side": 1,
+      "message": "Removes some of the uglier parts of codec negotiation (and gathers some of the ugliness into fewer places)",
+      "revId": "311291d2429b9b4b2c735ca68f14ffa404501eb2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
