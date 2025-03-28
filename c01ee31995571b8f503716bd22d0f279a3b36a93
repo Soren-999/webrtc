@@ -16,6 +16,24 @@
       "message": "danil: should we get rid of arraysize in favor of std::size after IWYU and shadow are done?",
       "revId": "c01ee31995571b8f503716bd22d0f279a3b36a93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4e8dac_09b61351",
+        "filename": "common_audio/signal_processing/signal_processing_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-28T20:53:42Z",
+      "side": 1,
+      "message": "I see it as one of the cleanup project - that is macro that also violate style guide for the macro and is replacble by an std function.\nI think there is one or two usecases where arraysize works while std::size doesn\u0027t, but imho new code should prefer std::size.\nMay be would help to wait until c++20 std::ssize in some cases.\n\nBtw, why do you use arraysize here where std::size would work too?\n\n(Will do full review on Monday)",
+      "parentUuid": "02f4bee1_b11e29e8",
+      "revId": "c01ee31995571b8f503716bd22d0f279a3b36a93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
