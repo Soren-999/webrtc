@@ -61,8 +61,7 @@ class CodecVendor {
       const MediaDescriptionOptions& media_description_options,
       const MediaSessionOptions& session_options,
       const webrtc::ContentInfo* current_content,
-      webrtc::PayloadTypeSuggester& pt_suggester,
-      const CodecList& codecs);
+      webrtc::PayloadTypeSuggester& pt_suggester);
 
   webrtc::RTCErrorOr<Codecs> GetNegotiatedCodecsForAnswer(
       const MediaDescriptionOptions& media_description_options,

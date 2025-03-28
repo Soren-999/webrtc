@@ -118,7 +118,6 @@ class MediaSessionDescriptionFactory {
       const ContentInfo* current_content,
       const SessionDescription* current_description,
       const cricket::RtpHeaderExtensions& header_extensions,
-      const cricket::CodecList& codecs,
       cricket::StreamParamsVec* current_streams,
       SessionDescription* desc,
       cricket::IceCredentialsIterator* ice_credentials) const;

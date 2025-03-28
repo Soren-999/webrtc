@@ -738,12 +738,6 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
   cricket::CodecList offer_video_codecs;
 
   // TODO: issues.webrtc.org/360058654 - Get codecs when we know the right mid.
-  RTCError error = codec_lookup_helper_->CodecVendor("")->GetCodecsForOffer(
-      current_active_contents, offer_audio_codecs, offer_video_codecs);
-  if (!error.ok()) {
-    return error;
-  }
-
   AudioVideoRtpHeaderExtensions extensions_with_ids =
       GetOfferedRtpHeaderExtensionsWithIds(
           current_active_contents, session_options.offer_extmap_allow_mixed,
@@ -762,6 +756,7 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
       current_content = &current_description->contents()[msection_index];
       // Media type must match unless this media section is being recycled.
     }
+    RTCError error;
     switch (media_description_options.type) {
       case webrtc::MediaType::AUDIO:
       case webrtc::MediaType::VIDEO:
@@ -771,9 +766,6 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
             media_description_options.type == webrtc::MediaType::AUDIO
                 ? extensions_with_ids.audio
                 : extensions_with_ids.video,
-            media_description_options.type == webrtc::MediaType::AUDIO
-                ? offer_audio_codecs
-                : offer_video_codecs,
             &current_streams, offer.get(), &ice_credentials);
         break;
       case webrtc::MediaType::DATA:
@@ -1195,7 +1187,6 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForOffer(
     const ContentInfo* current_content,
     const SessionDescription* current_description,
     const cricket::RtpHeaderExtensions& header_extensions,
-    const cricket::CodecList& codecs,
     cricket::StreamParamsVec* current_streams,
     SessionDescription* session_description,
     cricket::IceCredentialsIterator* ice_credentials) const {
@@ -1207,7 +1198,7 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForOffer(
   RTCErrorOr<std::vector<cricket::Codec>> error_or_filtered_codecs =
       codec_lookup_helper_->CodecVendor(mid)->GetNegotiatedCodecsForOffer(
           media_description_options, session_options, current_content,
-          *codec_lookup_helper_->PayloadTypeSuggester(), codecs);
+          *codec_lookup_helper_->PayloadTypeSuggester());
   if (!error_or_filtered_codecs.ok()) {
     return error_or_filtered_codecs.MoveError();
   }
