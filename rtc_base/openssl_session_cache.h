@@ -17,6 +17,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "openssl/base.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/string_utils.h"
 
@@ -63,7 +64,7 @@ class OpenSSLSessionCache final {
   // Map of hostnames to SSL_SESSIONs; holds references to the SSL_SESSIONs,
   // which are cleaned up when the factory is destroyed.
   // TODO(juberti): Add LRU eviction to keep the cache from growing forever.
-  std::map<std::string, SSL_SESSION*, rtc::AbslStringViewCmp> sessions_;
+  std::map<std::string, SSL_SESSION*, webrtc::AbslStringViewCmp> sessions_;
   // The cache should never be copied or assigned directly.
 };
 

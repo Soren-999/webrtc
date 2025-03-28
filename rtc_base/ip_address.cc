@@ -212,7 +212,7 @@ std::string InterfaceAddress::ToString() const {
   std::string result = IPAddress::ToString();
 
   if (family() == AF_INET6)
-    result += "|flags:0x" + rtc::ToHex(ipv6_flags());
+    result += "|flags:0x" + ToHex(ipv6_flags());
 
   return result;
 }

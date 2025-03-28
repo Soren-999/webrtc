@@ -168,7 +168,7 @@ class RegKey {
 
 #endif  // !defined(WINUWP)
 
-namespace rtc {
+namespace webrtc {
 namespace rtc_win {
 namespace {
 
@@ -442,4 +442,4 @@ Version GetVersion() {
 }
 
 }  // namespace rtc_win
-}  // namespace rtc
+}  // namespace webrtc
