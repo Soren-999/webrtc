@@ -295,6 +295,7 @@ std::string SimulcastSdpSerializer::SerializeRidDescription(
     // if excluded with setCodecPreferences().
     if (it == media_desc.codecs().end() ||
         it->id == cricket::Codec::kIdNotSet) {
+      RTC_DCHECK(it != media_desc.codecs().end());
       RTC_DCHECK_NE(it->id, cricket::Codec::kIdNotSet);
       break;
     }
