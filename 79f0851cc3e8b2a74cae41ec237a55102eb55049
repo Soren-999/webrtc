@@ -212,6 +212,24 @@
       "parentUuid": "8e9ac6fc_fd5fbf11",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2634632e_d1b282f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-28T18:25:31Z",
+      "side": 1,
+      "message": "For non-UMA we only have to keep the groups we support and negotiate? That would be doable in WebRTC",
+      "parentUuid": "c3704157_a2a5f266",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
