@@ -874,7 +874,6 @@ rtc_library("data_channel_utils") {
 }
 
 rtc_library("connection_context") {
-  visibility = [ ":*" ]
   sources = [
     "connection_context.cc",
     "connection_context.h",
@@ -882,12 +881,11 @@ rtc_library("connection_context") {
   deps = [
     ":media_factory",
     "../api:libjingle_peerconnection_api",
-    "../api:media_stream_interface",
+    "../api:packet_socket_factory",
     "../api:refcountedbase",
     "../api:scoped_refptr",
     "../api:sequence_checker",
     "../api/environment",
-    "../api/neteq:neteq_api",
     "../api/transport:sctp_transport_factory_interface",
     "../media:media_engine",
     "../media:rtc_data_sctp_transport_factory",
@@ -896,7 +894,6 @@ rtc_library("connection_context") {
     "../rtc_base:crypto_random",
     "../rtc_base:macromagic",
     "../rtc_base:network",
-    "../rtc_base:rtc_certificate_generator",
     "../rtc_base:socket_factory",
     "../rtc_base:socket_server",
     "../rtc_base:threading",

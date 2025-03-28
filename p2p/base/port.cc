@@ -165,7 +165,7 @@ Port::~Port() {
 IceCandidateType Port::Type() const {
   return type_;
 }
-const rtc::Network* Port::Network() const {
+const webrtc::Network* Port::Network() const {
   return network_;
 }
 
@@ -852,7 +852,7 @@ void Port::SubscribePortDestroyed(
 void Port::SendPortDestroyed(Port* port) {
   port_destroyed_callback_list_.Send(port);
 }
-void Port::OnNetworkTypeChanged(const rtc::Network* network) {
+void Port::OnNetworkTypeChanged(const webrtc::Network* network) {
   RTC_DCHECK(network == network_);
 
   UpdateNetworkCost();
@@ -860,7 +860,7 @@ void Port::OnNetworkTypeChanged(const rtc::Network* network) {
 
 std::string Port::ToString() const {
   rtc::StringBuilder ss;
-  ss << "Port[" << rtc::ToHex(reinterpret_cast<uintptr_t>(this)) << ":"
+  ss << "Port[" << webrtc::ToHex(reinterpret_cast<uintptr_t>(this)) << ":"
      << content_name_ << ":" << component_ << ":" << generation_ << ":"
      << webrtc::IceCandidateTypeToString(type_) << ":" << network_->ToString()
      << "]";
