@@ -11,11 +11,13 @@
 #ifndef RTC_BASE_IFADDRS_CONVERTER_H_
 #define RTC_BASE_IFADDRS_CONVERTER_H_
 
+// IWYU pragma: begin_exports
 #if defined(WEBRTC_ANDROID)
 #include "rtc_base/ifaddrs_android.h"
 #else
 #include <ifaddrs.h>
 #endif  // WEBRTC_ANDROID
+// IWYU pragma: end_exports
 
 #include "rtc_base/ip_address.h"
 
