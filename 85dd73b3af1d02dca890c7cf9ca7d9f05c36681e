@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45ed8d8_3218f753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-03-28T13:38:54Z",
+      "side": 1,
+      "message": "Chromium builds will pass with https://chromium-review.googlesource.com/c/chromium/src/+/6407655",
+      "revId": "85dd73b3af1d02dca890c7cf9ca7d9f05c36681e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
