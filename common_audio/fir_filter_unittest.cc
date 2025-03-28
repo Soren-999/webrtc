@@ -15,18 +15,18 @@
 #include <memory>
 
 #include "common_audio/fir_filter_factory.h"
+#include "rtc_base/arraysize.h"
 #include "test/gtest.h"
 
 namespace webrtc {
 namespace {
 
 static const float kCoefficients[] = {0.2f, 0.3f, 0.5f, 0.7f, 0.11f};
-static const size_t kCoefficientsLength =
-    sizeof(kCoefficients) / sizeof(kCoefficients[0]);
+static const size_t kCoefficientsLength = arraysize(kCoefficients);
 
 static const float kInput[] = {1.f, 2.f, 3.f, 4.f, 5.f,
                                6.f, 7.f, 8.f, 9.f, 10.f};
-static const size_t kInputLength = sizeof(kInput) / sizeof(kInput[0]);
+static const size_t kInputLength = arraysize(kInput);
 
 void VerifyOutput(const float* expected_output,
                   const float* output,
@@ -38,20 +38,20 @@ void VerifyOutput(const float* expected_output,
 }  // namespace
 
 TEST(FIRFilterTest, FilterAsIdentity) {
-  const float kCoefficients[] = {1.f, 0.f, 0.f, 0.f, 0.f};
+  const float kCoefficientsTested[] = {1.f, 0.f, 0.f, 0.f, 0.f};
   float output[kInputLength];
-  std::unique_ptr<FIRFilter> filter(
-      CreateFirFilter(kCoefficients, kCoefficientsLength, kInputLength));
+  std::unique_ptr<FIRFilter> filter(CreateFirFilter(
+      kCoefficientsTested, arraysize(kCoefficientsTested), kInputLength));
   filter->Filter(kInput, kInputLength, output);
 
   VerifyOutput(kInput, output, kInputLength);
 }
 
 TEST(FIRFilterTest, FilterUsedAsScalarMultiplication) {
-  const float kCoefficients[] = {5.f, 0.f, 0.f, 0.f, 0.f};
+  const float kCoefficientsTested[] = {5.f, 0.f, 0.f, 0.f, 0.f};
   float output[kInputLength];
-  std::unique_ptr<FIRFilter> filter(
-      CreateFirFilter(kCoefficients, kCoefficientsLength, kInputLength));
+  std::unique_ptr<FIRFilter> filter(CreateFirFilter(
+      kCoefficientsTested, arraysize(kCoefficientsTested), kInputLength));
   filter->Filter(kInput, kInputLength, output);
 
   EXPECT_FLOAT_EQ(5.f, output[0]);
@@ -61,10 +61,10 @@ TEST(FIRFilterTest, FilterUsedAsScalarMultiplication) {
 }
 
 TEST(FIRFilterTest, FilterUsedAsInputShifting) {
-  const float kCoefficients[] = {0.f, 0.f, 0.f, 0.f, 1.f};
+  const float kCoefficientsTested[] = {0.f, 0.f, 0.f, 0.f, 1.f};
   float output[kInputLength];
-  std::unique_ptr<FIRFilter> filter(
-      CreateFirFilter(kCoefficients, kCoefficientsLength, kInputLength));
+  std::unique_ptr<FIRFilter> filter(CreateFirFilter(
+      kCoefficientsTested, arraysize(kCoefficientsTested), kInputLength));
   filter->Filter(kInput, kInputLength, output);
 
   EXPECT_FLOAT_EQ(0.f, output[0]);
@@ -151,39 +151,39 @@ TEST(FIRFilterTest, VerifySampleBasedVsBlockBasedFiltering) {
 }
 
 TEST(FIRFilterTest, SimplestHighPassFilter) {
-  const float kCoefficients[] = {1.f, -1.f};
-  const size_t kCoefficientsLength =
-      sizeof(kCoefficients) / sizeof(kCoefficients[0]);
+  const float kCoefficientsTested[] = {1.f, -1.f};
 
   float kConstantInput[] = {1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f};
   const size_t kConstantInputLength =
       sizeof(kConstantInput) / sizeof(kConstantInput[0]);
 
   float output[kConstantInputLength];
-  std::unique_ptr<FIRFilter> filter(CreateFirFilter(
-      kCoefficients, kCoefficientsLength, kConstantInputLength));
+  std::unique_ptr<FIRFilter> filter(
+      CreateFirFilter(kCoefficientsTested, arraysize(kCoefficientsTested),
+                      kConstantInputLength));
   filter->Filter(kConstantInput, kConstantInputLength, output);
   EXPECT_FLOAT_EQ(1.f, output[0]);
-  for (size_t i = kCoefficientsLength - 1; i < kConstantInputLength; ++i) {
+  for (size_t i = arraysize(kCoefficientsTested) - 1; i < kConstantInputLength;
+       ++i) {
     EXPECT_FLOAT_EQ(0.f, output[i]);
   }
 }
 
 TEST(FIRFilterTest, SimplestLowPassFilter) {
-  const float kCoefficients[] = {1.f, 1.f};
-  const size_t kCoefficientsLength =
-      sizeof(kCoefficients) / sizeof(kCoefficients[0]);
+  const float kCoefficientsTested[] = {1.f, 1.f};
 
   float kHighFrequencyInput[] = {-1.f, 1.f, -1.f, 1.f, -1.f, 1.f, -1.f, 1.f};
   const size_t kHighFrequencyInputLength =
       sizeof(kHighFrequencyInput) / sizeof(kHighFrequencyInput[0]);
 
   float output[kHighFrequencyInputLength];
-  std::unique_ptr<FIRFilter> filter(CreateFirFilter(
-      kCoefficients, kCoefficientsLength, kHighFrequencyInputLength));
+  std::unique_ptr<FIRFilter> filter(
+      CreateFirFilter(kCoefficientsTested, arraysize(kCoefficientsTested),
+                      kHighFrequencyInputLength));
   filter->Filter(kHighFrequencyInput, kHighFrequencyInputLength, output);
   EXPECT_FLOAT_EQ(-1.f, output[0]);
-  for (size_t i = kCoefficientsLength - 1; i < kHighFrequencyInputLength; ++i) {
+  for (size_t i = arraysize(kCoefficientsTested) - 1;
+       i < kHighFrequencyInputLength; ++i) {
     EXPECT_FLOAT_EQ(0.f, output[i]);
   }
 }
