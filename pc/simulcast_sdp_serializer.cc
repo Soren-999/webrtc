@@ -293,9 +293,11 @@ std::string SimulcastSdpSerializer::SerializeRidDescription(
         });
     // The desired codec from setParameters() may not have been negotiated, e.g.
     // if excluded with setCodecPreferences().
-    if (it == media_desc.codecs().end() ||
-        it->id == cricket::Codec::kIdNotSet) {
-      RTC_DCHECK_NE(it->id, cricket::Codec::kIdNotSet);
+    if (it == media_desc.codecs().end()) {
+      break;
+    }
+    if (it->id == cricket::Codec::kIdNotSet) {
+      RTC_DCHECK_NOTREACHED();
       break;
     }
     payload_types.push_back(it->id);
