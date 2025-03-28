@@ -111,7 +111,7 @@ cricket::Codec CreateRedAudioCodec(absl::string_view encoding_id) {
 const cricket::Codec kAudioCodecs1[] = {
     cricket::CreateAudioCodec(111, "opus", 48000, 2),
     CreateRedAudioCodec("111"),
-    cricket::CreateAudioCodec(102, "G722", 16000, 1),
+    cricket::CreateAudioCodec(103, "G722", 16000, 1),
     cricket::CreateAudioCodec(0, "PCMU", 8000, 1),
     cricket::CreateAudioCodec(8, "PCMA", 8000, 1),
     cricket::CreateAudioCodec(107, "CN", 48000, 1)};
@@ -123,7 +123,7 @@ const cricket::Codec kAudioCodecs2[] = {
 };
 
 const cricket::Codec kAudioCodecsAnswer[] = {
-    cricket::CreateAudioCodec(102, "G722", 16000, 1),
+    cricket::CreateAudioCodec(103, "G722", 16000, 1),
     cricket::CreateAudioCodec(0, "PCMU", 8000, 1),
 };
 

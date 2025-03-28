@@ -166,6 +166,94 @@ const Codec* GetAssociatedCodecForRed(const CodecList& codec_list,
 // Adds all codecs from `reference_codecs` to `offered_codecs` that don't
 // already exist in `offered_codecs` and ensure the payload types don't
 // collide.
+RTCError MergeCodecs(const CodecList& reference_codecs,
+                     const std::string& mid,
+                     CodecList& offered_codecs,
+                     PayloadTypeSuggester& pt_suggester) {
+  // Add all new codecs that are not RTX/RED codecs.
+  // The two-pass splitting of the loops means preferring payload types
+  // of actual codecs with respect to collisions.
+  for (const Codec& reference_codec : reference_codecs) {
+    if (reference_codec.GetResiliencyType() != Codec::ResiliencyType::kRtx &&
+        reference_codec.GetResiliencyType() != Codec::ResiliencyType::kRed &&
+        !FindMatchingCodec(reference_codecs, offered_codecs, reference_codec)) {
+      Codec codec = reference_codec;
+      RTCErrorOr<webrtc::PayloadType> suggestion =
+          pt_suggester.SuggestPayloadType(mid, codec);
+      if (!suggestion.ok()) {
+        return suggestion.MoveError();
+      }
+      codec.id = suggestion.value();
+      offered_codecs.push_back(codec);
+    }
+  }
+
+  // Add all new RTX or RED codecs.
+  for (const Codec& reference_codec : reference_codecs) {
+    if (reference_codec.GetResiliencyType() == Codec::ResiliencyType::kRtx &&
+        !FindMatchingCodec(reference_codecs, offered_codecs, reference_codec)) {
+      Codec rtx_codec = reference_codec;
+      const Codec* associated_codec =
+          GetAssociatedCodecForRtx(reference_codecs, rtx_codec);
+      if (!associated_codec) {
+        continue;
+      }
+      // Find a codec in the offered list that matches the reference codec.
+      // Its payload type may be different than the reference codec.
+      std::optional<Codec> matching_codec = FindMatchingCodec(
+          reference_codecs, offered_codecs, *associated_codec);
+      if (!matching_codec) {
+        RTC_LOG(LS_WARNING)
+            << "Couldn't find matching " << associated_codec->name << " codec.";
+        continue;
+      }
+
+      rtx_codec.params[kCodecParamAssociatedPayloadType] =
+          rtc::ToString(matching_codec->id);
+      RTCErrorOr<webrtc::PayloadType> suggestion =
+          pt_suggester.SuggestPayloadType(mid, rtx_codec);
+      if (!suggestion.ok()) {
+        return suggestion.MoveError();
+      }
+      rtx_codec.id = suggestion.value();
+      offered_codecs.push_back(rtx_codec);
+    } else if (reference_codec.GetResiliencyType() ==
+                   Codec::ResiliencyType::kRed &&
+               !FindMatchingCodec(reference_codecs, offered_codecs,
+                                  reference_codec)) {
+      Codec red_codec = reference_codec;
+      const Codec* associated_codec =
+          GetAssociatedCodecForRed(reference_codecs, red_codec);
+      if (associated_codec) {
+        std::optional<Codec> matching_codec = FindMatchingCodec(
+            reference_codecs, offered_codecs, *associated_codec);
+        if (!matching_codec) {
+          RTC_LOG(LS_WARNING) << "Couldn't find matching "
+                              << associated_codec->name << " codec.";
+          continue;
+        }
+
+        red_codec.params[kCodecParamNotInNameValueFormat] =
+            rtc::ToString(matching_codec->id) + "/" +
+            rtc::ToString(matching_codec->id);
+      }
+      RTCErrorOr<webrtc::PayloadType> suggestion =
+          pt_suggester.SuggestPayloadType(mid, red_codec);
+      if (!suggestion.ok()) {
+        return suggestion.MoveError();
+      }
+      red_codec.id = suggestion.value();
+      offered_codecs.push_back(red_codec);
+    }
+  }
+  offered_codecs.CheckConsistency();
+  return RTCError::OK();
+}
+
+// Adds all codecs from `reference_codecs` to `offered_codecs` that don't
+// already exist in `offered_codecs` and ensure the payload types don't
+// collide.
+// OLD VERSION - uses UsedPayloadTypes
 void MergeCodecs(const CodecList& reference_codecs,
                  CodecList& offered_codecs,
                  UsedPayloadTypes* used_pltypes) {
@@ -573,8 +661,27 @@ webrtc::RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
     const MediaDescriptionOptions& media_description_options,
     const MediaSessionOptions& session_options,
     const webrtc::ContentInfo* current_content,
-    PayloadTypeSuggester& pt_suggester,
-    const CodecList& codecs) {
+    PayloadTypeSuggester& pt_suggester) {
+  CodecList codecs;
+  std::string mid = media_description_options.mid;
+  // If current content exists and is not being recycled, use its codecs.
+  if (current_content && current_content->mid() == mid) {
+    RTCErrorOr<CodecList> checked_codec_list =
+        CodecList::Create(current_content->media_description()->codecs());
+    if (!checked_codec_list.ok()) {
+      return checked_codec_list.MoveError();
+    }
+    // Use MergeCodecs in order to handle PT clashes.
+    MergeCodecs(checked_codec_list.value(), mid, codecs, pt_suggester);
+  }
+  // Add our codecs that are not in the current description.
+  if (media_description_options.type == webrtc::MediaType::AUDIO) {
+    RTC_LOG(LS_ERROR) << "DEBUG: all audio codecs " << all_audio_codecs();
+    MergeCodecs(all_audio_codecs(), mid, codecs, pt_suggester);
+  } else {
+    MergeCodecs(all_video_codecs(), mid, codecs, pt_suggester);
+  }
+  RTC_LOG(LS_ERROR) << "DEBUG: codecs after merge all " << codecs;
   CodecList filtered_codecs;
   CodecList supported_codecs =
       media_description_options.type == webrtc::MediaType::AUDIO
@@ -675,8 +782,9 @@ webrtc::RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
     }
     filtered_codecs = codecs_from_arg.MoveValue();
   }
-  AssignCodecIdsAndLinkRed(&pt_suggester, media_description_options.mid,
+  AssignCodecIdsAndLinkRed(&pt_suggester, mid,
                            filtered_codecs.writable_codecs());
+  RTC_LOG(LS_ERROR) << "DEBUG: final codecs " << filtered_codecs;
   return filtered_codecs.codecs();
 }
 
@@ -820,30 +928,6 @@ void CodecVendor::set_video_codecs(const CodecList& send_codecs,
                                    const CodecList& recv_codecs) {
   video_send_codecs_.set_codecs(send_codecs);
   video_recv_codecs_.set_codecs(recv_codecs);
-}
-// Getting codecs for an offer involves these steps:
-//
-// 1. Construct payload type -> codec mappings for current description.
-// 2. Add any reference codecs that weren't already present
-// 3. For each individual media description (m= section), filter codecs based
-//    on the directional attribute (happens in another method).
-RTCError CodecVendor::GetCodecsForOffer(
-    const std::vector<const webrtc::ContentInfo*>& current_active_contents,
-    CodecList& audio_codecs,
-    CodecList& video_codecs) const {
-  // First - get all codecs from the current description if the media type
-  // is used. Add them to `used_pltypes` so the payload type is not reused if a
-  // new media type is added.
-  UsedPayloadTypes used_pltypes;
-  auto error = MergeCodecsFromDescription(current_active_contents, audio_codecs,
-                                          video_codecs, &used_pltypes);
-  if (!error.ok()) {
-    return error;
-  }
-  // Add our codecs that are not in the current description.
-  MergeCodecs(all_audio_codecs(), audio_codecs, &used_pltypes);
-  MergeCodecs(all_video_codecs(), video_codecs, &used_pltypes);
-  return RTCError::OK();
 }
 
 // Getting codecs for an answer involves these steps:
