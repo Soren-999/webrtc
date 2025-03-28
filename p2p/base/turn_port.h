@@ -38,6 +38,7 @@
 #include "rtc_base/dscp.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/network.h"
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/socket.h"
@@ -244,7 +245,7 @@ class TurnPort : public Port {
   [[deprecated("Pass arguments using PortParametersRef")]] TurnPort(
       webrtc::TaskQueueBase* thread,
       webrtc::PacketSocketFactory* factory,
-      const rtc::Network* network,
+      const webrtc::Network* network,
       webrtc::AsyncPacketSocket* socket,
       absl::string_view username,
       absl::string_view password,
@@ -260,7 +261,7 @@ class TurnPort : public Port {
   [[deprecated("Pass arguments using PortParametersRef")]] TurnPort(
       webrtc::TaskQueueBase* thread,
       webrtc::PacketSocketFactory* factory,
-      const rtc::Network* network,
+      const webrtc::Network* network,
       uint16_t min_port,
       uint16_t max_port,
       absl::string_view username,

@@ -159,7 +159,7 @@ ConnectionContext::ConnectionContext(
   if (!default_network_manager_) {
     // If network_monitor_factory_ is non-null, it will be used to create a
     // network monitor while on the network thread.
-    default_network_manager_ = std::make_unique<rtc::BasicNetworkManager>(
+    default_network_manager_ = std::make_unique<BasicNetworkManager>(
         env, socket_factory, network_monitor_factory_.get());
   }
   if (!default_socket_factory_) {
