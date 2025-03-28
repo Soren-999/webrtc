@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f4bee1_b11e29e8",
+        "filename": "common_audio/signal_processing/signal_processing_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-28T20:09:07Z",
+      "side": 1,
+      "message": "danil: should we get rid of arraysize in favor of std::size after IWYU and shadow are done?",
+      "revId": "c01ee31995571b8f503716bd22d0f279a3b36a93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
