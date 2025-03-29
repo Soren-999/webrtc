@@ -273,13 +273,31 @@ RTCErrorOr<webrtc::PayloadType> JsepTransportController::SuggestPayloadType(
     auto local_result =
         transport->local_payload_types().LookupPayloadType(codec);
     if (local_result.ok()) {
+      RTC_LOG(LS_ERROR) << "DEBUG: Returning local result";
       return local_result;
     }
     auto remote_result =
         transport->remote_payload_types().LookupPayloadType(codec);
     if (remote_result.ok()) {
-      return remote_result;
+      auto local_result =
+          transport->local_payload_types().LookupCodec(remote_result.value());
+      if (local_result.ok()) {
+        // Already in use, possibly for something else.
+        RTC_LOG(LS_ERROR) << "DEBUG: Ignoring remote - PT "
+                          << static_cast<int>(remote_result.value())
+                          << " already in use";
+      } else {
+        // Tell the local payload type registry that we've taken this
+        RTC_DCHECK(local_result.error().type() ==
+                   RTCErrorType::INVALID_PARAMETER);
+        RTC_LOG(LS_ERROR) << "DEBUG: Using remote - PT "
+                          << static_cast<int>(remote_result.value())
+                          << " for codec " << codec;
+        AddLocalMapping(mid, remote_result.value(), codec);
+        return remote_result;
+      }
     }
+    RTC_LOG(LS_ERROR) << "DEBUG: Suggesting mapping";
     return payload_type_picker_.SuggestMapping(
         codec, &transport->local_payload_types());
   }

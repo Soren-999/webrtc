@@ -204,6 +204,10 @@ RTCErrorOr<PayloadType> PayloadTypePicker::SuggestMapping(
   // Test compatibility: If the codec contains a PT, and it is free, use it.
   // This saves having to rewrite tests that set the codec ID themselves.
   // Codecs with unassigned IDs should have -1 as their id.
+  if (codec.id >= 0) {
+    RTC_LOG(LS_ERROR) << "DEBUG: PT " << codec.id << " has count "
+                      << seen_payload_types_.count(PayloadType(codec.id));
+  }
   if (codec.id >= 0 && codec.id <= kLastDynamicPayloadTypeUpperRange &&
       seen_payload_types_.count(PayloadType(codec.id)) == 0) {
     AddMapping(PayloadType(codec.id), codec);
@@ -217,9 +221,12 @@ RTCErrorOr<PayloadType> PayloadTypePicker::SuggestMapping(
         auto result = excluder->LookupCodec(entry.payload_type());
         if (result.ok() &&
             !MatchesWithReferenceAttributes(result.value(), codec)) {
+          RTC_LOG(LS_ERROR) << "DEBUG: Excluded mapping to " << result.value();
           continue;
         }
       }
+      RTC_LOG(LS_ERROR) << "DEBUG: Mapped " << codec << " to "
+                        << entry.payload_type();
       return entry.payload_type();
     }
   }
@@ -229,6 +236,8 @@ RTCErrorOr<PayloadType> PayloadTypePicker::SuggestMapping(
   if (found_pt.ok()) {
     AddMapping(found_pt.value(), codec);
   }
+  RTC_LOG(LS_ERROR) << "DEBUG: New ID assigned to " << codec << ": "
+                    << found_pt;
   return found_pt;
 }
 
