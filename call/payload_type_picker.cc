@@ -220,6 +220,8 @@ RTCErrorOr<PayloadType> PayloadTypePicker::SuggestMapping(
           continue;
         }
       }
+      RTC_LOG(LS_ERROR) << "DEBUG: Mapped " << codec << " to "
+                        << entry.payload_type();
       return entry.payload_type();
     }
   }
