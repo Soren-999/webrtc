@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5111643_4ed33e44",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-31T13:58:42Z",
+      "side": 1,
+      "message": "because these types can be cheaply initialized (unlike VideoFrame), may be do not wrap them into optional. See https://abseil.io/tips/141 for some reasons why that makes code subtle\n\n```suggestion\n  int layer_id \u003d 0;\n  int sequence_index \u003d 0;\n  bool communicate_upper_bits \u003d false;\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "df3a3f98d80b6c0bf9a8ed32887ed37fac3594ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
