@@ -70,6 +70,24 @@
       "parentUuid": "8a4e8dac_09b61351",
       "revId": "c01ee31995571b8f503716bd22d0f279a3b36a93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6cb67a_3a33d5be",
+        "filename": "common_audio/signal_processing/signal_processing_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-31T16:10:09Z",
+      "side": 1,
+      "message": "tbh I think \u003citerator\u003e is a bit more correct because we are dealing with c-arrays,\nwhile header \u003carray\u003e is for c++ std::array type (and thus defines std::size for std::array\u003cT, N\u003e type)\n\nIn practice I do not think it matters.",
+      "parentUuid": "3b5249a6_504e8583",
+      "revId": "c01ee31995571b8f503716bd22d0f279a3b36a93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
