@@ -96,6 +96,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa1b054_2129e7df",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-03-31T13:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8efc5fe2_501118ee",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "175db1b9_8a8ed0e9",
@@ -174,6 +198,24 @@
       "side": 1,
       "message": "+1, I think it needs to be guarded. Afaict we would even need the lock, not just a sequence check. In case simulcast with HW is used, I don\u0027t think there\u0027s any guarantee either of which thread is used - or even that only one thread at a time calls `OnEncodedImage`.",
       "parentUuid": "368c1d0f_9ee845a2",
+      "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a1c1c4_7ef8015c",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-03-31T13:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2778ffca_b275aebf",
       "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
