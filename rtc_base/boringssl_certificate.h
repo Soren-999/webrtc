@@ -58,10 +58,13 @@ class BoringSSLCertificate final : public SSLCertificate {
 
   // Compute the digest of the certificate given `algorithm`.
   bool ComputeDigest(absl::string_view algorithm,
-                     unsigned char* digest,
-                     size_t size,
-                     size_t* length) const override;
+                     rtc::Buffer& digest) const override;
 
+  bool GetSignatureDigestAlgorithm(std::string* algorithm) const override;
+
+  int64_t CertificateExpirationTime() const override;
+
+ private:
   // Compute the digest of a certificate as a CRYPTO_BUFFER.
   static bool ComputeDigest(const CRYPTO_BUFFER* cert_buffer,
                             absl::string_view algorithm,
@@ -69,11 +72,6 @@ class BoringSSLCertificate final : public SSLCertificate {
                             size_t size,
                             size_t* length);
 
-  bool GetSignatureDigestAlgorithm(std::string* algorithm) const override;
-
-  int64_t CertificateExpirationTime() const override;
-
- private:
   // A handle to the DER encoded certificate data.
   bssl::UniquePtr<CRYPTO_BUFFER> cert_buffer_;
 };
