@@ -244,6 +244,9 @@ class JsepTransportController : public PayloadTypeSuggester,
   RTCError AddLocalMapping(const std::string& mid,
                            PayloadType payload_type,
                            const cricket::Codec& codec) override;
+  const PayloadTypePicker& PayloadTypePickerForTesting() const {
+    return payload_type_picker_;
+  }
 
   bool GetStats(const std::string& mid, cricket::TransportStats* stats) const;
 
