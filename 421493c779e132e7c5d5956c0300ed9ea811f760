@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563ec65a_68b20632",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-31T16:36:07Z",
+      "side": 1,
+      "message": "split from https://webrtc-review.googlesource.com/c/src/+/381860",
+      "revId": "421493c779e132e7c5d5956c0300ed9ea811f760",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0d2911_d20ea2bc",
+        "filename": "rtc_base/strings/json.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-31T16:36:07Z",
+      "side": 1,
+      "message": "video_replay needs both.",
+      "revId": "421493c779e132e7c5d5956c0300ed9ea811f760",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5d4b76_845cdadc",
+        "filename": "rtc_tools/video_replay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-31T16:36:07Z",
+      "side": 1,
+      "message": "oddly presubmit complains this has no owner?!\nAnd ofc it points to the old bug number but that just means we need to get rid of the few places where it is still used. Sadly see below.",
+      "revId": "421493c779e132e7c5d5956c0300ed9ea811f760",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
