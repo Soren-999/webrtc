@@ -12,12 +12,17 @@
 #ifndef MODULES_VIDEO_CODING_CODECS_VP9_LIBVPX_VP9_DECODER_H_
 #define MODULES_VIDEO_CODING_CODECS_VP9_LIBVPX_VP9_DECODER_H_
 
+#include <cstdint>
+
+#include "api/video/color_space.h"
+#include "api/video/encoded_image.h"
+#include "vpx/vpx_codec.h"
+#include "vpx/vpx_image.h"
 #ifdef RTC_ENABLE_VP9
 
 #include "api/video_codecs/video_decoder.h"
 #include "modules/video_coding/codecs/vp9/include/vp9.h"
 #include "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.h"
-#include "vpx/vp8cx.h"
 
 namespace webrtc {
 

@@ -11,6 +11,8 @@
 
 #include <memory>
 
+#include "modules/video_coding/svc/simulcast_to_svc_converter.h"
+
 #ifdef RTC_ENABLE_VP9
 
 #include <algorithm>
