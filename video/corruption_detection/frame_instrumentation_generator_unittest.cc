@@ -15,14 +15,21 @@
 #include <optional>
 #include <vector>
 
+<<<<<<< HEAD   (04413d PipeWire capture: Clean latest_available_frame on capture st)
 #include "absl/types/variant.h"
+||||||| BASE
+=======
+#include "api/make_ref_counted.h"
+>>>>>>> CHANGE (4447d6 Protect queue in FrameInstrumentationGenerator with a mutex)
 #include "api/scoped_refptr.h"
+#include "api/video/corruption_detection_filter_settings.h"
 #include "api/video/encoded_image.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_type.h"
 #include "common_video/frame_instrumentation_data.h"
+#include "rtc_base/ref_counted_object.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -709,7 +716,7 @@ TEST(FrameInstrumentationGeneratorTest, QueuesAtMostThreeInputFrames) {
   for (int i = 0; i < 4; ++i) {
     generator->OnCapturedFrame(
         VideoFrame::Builder()
-            .set_video_frame_buffer(rtc::make_ref_counted<TestBuffer>(
+            .set_video_frame_buffer(make_ref_counted<TestBuffer>(
                 kDefaultScaledWidth, kDefaultScaledHeight,
                 &frames_destroyed[i]))
             .set_rtp_timestamp(1 + (33 * i))
