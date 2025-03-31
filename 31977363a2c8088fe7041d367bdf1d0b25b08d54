@@ -158,6 +158,24 @@
       "message": "do you need to be guard this member too?\n\nIf it always accessed on the same thread or task queue consider adding and guarding with a SequenceChecker.",
       "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2778ffca_b275aebf",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-03-31T09:29:48Z",
+      "side": 1,
+      "message": "+1, I think it needs to be guarded. Afaict we would even need the lock, not just a sequence check. In case simulcast with HW is used, I don\u0027t think there\u0027s any guarantee either of which thread is used - or even that only one thread at a time calls `OnEncodedImage`.",
+      "parentUuid": "368c1d0f_9ee845a2",
+      "revId": "31977363a2c8088fe7041d367bdf1d0b25b08d54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
