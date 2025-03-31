@@ -34,6 +34,24 @@
       "parentUuid": "02f4bee1_b11e29e8",
       "revId": "c01ee31995571b8f503716bd22d0f279a3b36a93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d5c14e_37610a98",
+        "filename": "common_audio/signal_processing/signal_processing_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-03-31T10:49:54Z",
+      "side": 1,
+      "message": "for arraysize I\u0027ve filed http://issues.webrtc.org/407433458 as a low priority cleanup.\nLeft unassigned for anyone willing to pick up.",
+      "parentUuid": "8a4e8dac_09b61351",
+      "revId": "c01ee31995571b8f503716bd22d0f279a3b36a93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
