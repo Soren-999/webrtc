@@ -8,25 +8,31 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <cstdint>
 #include <memory>
+#include <optional>
+#include <ostream>
 #include <string>
 #include <vector>
 
+#include "absl/strings/string_view.h"
 #include "api/rtp_packet_info.h"
 #include "api/rtp_packet_infos.h"
 #include "api/test/create_frame_generator.h"
+#include "api/test/frame_generator_interface.h"
 #include "api/test/metrics/metric.h"
 #include "api/test/metrics/metrics_logger.h"
-#include "api/test/metrics/stdout_metrics_exporter.h"
+#include "api/test/video_quality_analyzer_interface.h"
+#include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame.h"
-#include "common_video/libyuv/include/webrtc_libyuv.h"
-#include "rtc_tools/frame_analyzer/video_geometry_aligner.h"
+#include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/sleep.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/pc/e2e/analyzer/video/default_video_quality_analyzer.h"
+#include "test/pc/e2e/analyzer/video/default_video_quality_analyzer_shared_objects.h"
 
 namespace webrtc {
 namespace {
@@ -38,8 +44,6 @@ using ::testing::UnorderedElementsAre;
 using ::webrtc::test::DefaultMetricsLogger;
 using ::webrtc::test::ImprovementDirection;
 using ::webrtc::test::Metric;
-using ::webrtc::test::MetricsExporter;
-using ::webrtc::test::StdoutMetricsExporter;
 using ::webrtc::test::Unit;
 
 constexpr int kAnalyzerMaxThreadsCount = 1;
@@ -181,147 +185,147 @@ TEST(DefaultVideoQualityAnalyzerMetricNamesTest, MetricNamesForP2PAreCorrect) {
       metrics,
       UnorderedElementsAre(
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "psnr_dB",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "ssim",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "transport_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "total_delay_incl_transport",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "time_between_rendered_frames",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "harmonic_framerate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "encode_frame_rate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "encode_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "time_between_freezes",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "freeze_time_ms",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "pixels_per_frame",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "min_psnr_dB",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "decode_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "receive_to_render_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "dropped_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "frames_in_flight",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "rendered_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "max_skipped",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "target_encode_bitrate",
               .unit = Unit::kKilobitsPerSecond,
               .improvement_direction = ImprovementDirection::kNeitherIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "qp_sl0",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "rendered_frame_qp",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "actual_encode_bitrate",
               .unit = Unit::kKilobitsPerSecond,
               .improvement_direction = ImprovementDirection::kNeitherIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "capture_frame_rate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "num_encoded_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "num_decoded_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "num_send_key_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "num_recv_key_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "recv_key_frame_size_bytes",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video",
+              .test_case = "test_case",
               .name = "recv_delta_frame_size_bytes",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
@@ -360,294 +364,294 @@ TEST(DefaultVideoQualityAnalyzerMetricNamesTest,
       UnorderedElementsAre(
           // Bob
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "psnr_dB",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "ssim",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "transport_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "total_delay_incl_transport",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "time_between_rendered_frames",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "harmonic_framerate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "encode_frame_rate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "encode_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "time_between_freezes",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "freeze_time_ms",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "pixels_per_frame",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "min_psnr_dB",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "decode_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "receive_to_render_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "dropped_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "frames_in_flight",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "rendered_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "max_skipped",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "target_encode_bitrate",
               .unit = Unit::kKilobitsPerSecond,
               .improvement_direction = ImprovementDirection::kNeitherIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "qp_sl0",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "rendered_frame_qp",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "actual_encode_bitrate",
               .unit = Unit::kKilobitsPerSecond,
               .improvement_direction = ImprovementDirection::kNeitherIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "capture_frame_rate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "num_encoded_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "num_decoded_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "num_send_key_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "num_recv_key_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "recv_key_frame_size_bytes",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_bob",
+              .test_case = "test_case",
               .name = "recv_delta_frame_size_bytes",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
 
           // Charlie
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "psnr_dB",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "ssim",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "transport_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "total_delay_incl_transport",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "time_between_rendered_frames",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "harmonic_framerate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "encode_frame_rate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "encode_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "time_between_freezes",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "freeze_time_ms",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "pixels_per_frame",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "min_psnr_dB",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "decode_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "receive_to_render_time",
               .unit = Unit::kMilliseconds,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "dropped_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "frames_in_flight",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "rendered_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "max_skipped",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "target_encode_bitrate",
               .unit = Unit::kKilobitsPerSecond,
               .improvement_direction = ImprovementDirection::kNeitherIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "qp_sl0",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "rendered_frame_qp",
               .unit = Unit::kUnitless,
               .improvement_direction = ImprovementDirection::kSmallerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "actual_encode_bitrate",
               .unit = Unit::kKilobitsPerSecond,
               .improvement_direction = ImprovementDirection::kNeitherIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "capture_frame_rate",
               .unit = Unit::kHertz,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "num_encoded_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "num_decoded_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "num_send_key_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "num_recv_key_frames",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "recv_key_frame_size_bytes",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
           MetricValidationInfo{
-              .test_case = "test_case/alice_video_alice_charlie",
+              .test_case = "test_case",
               .name = "recv_delta_frame_size_bytes",
               .unit = Unit::kCount,
               .improvement_direction = ImprovementDirection::kBiggerIsBetter},
@@ -685,10 +689,7 @@ TEST(DefaultVideoQualityAnalyzerMetricNamesTest,
   std::vector<std::string> metrics =
       ToTestCases(metrics_logger.GetCollectedMetrics());
   EXPECT_THAT(metrics, SizeIs(59));
-  EXPECT_THAT(metrics, Contains("test_case/alice_video_alice_bob").Times(29));
-  EXPECT_THAT(metrics,
-              Contains("test_case/alice_video_alice_charlie").Times(29));
-  EXPECT_THAT(metrics, Contains("test_case").Times(1));
+  EXPECT_THAT(metrics, Contains("test_case").Times(59));
 }
 
 }  // namespace
