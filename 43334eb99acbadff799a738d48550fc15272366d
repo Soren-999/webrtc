@@ -39,6 +39,30 @@
       },
       "revId": "43334eb99acbadff799a738d48550fc15272366d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f8e5f3_a5d1de0f",
+        "filename": "pc/legacy_stats_collector_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-01T15:44:11Z",
+      "side": 1,
+      "message": "Much nicer!",
+      "parentUuid": "59f7483f_d36a0ba7",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 15
+      },
+      "revId": "43334eb99acbadff799a738d48550fc15272366d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
