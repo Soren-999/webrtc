@@ -14,21 +14,19 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <algorithm>
 #include <memory>
+#include <optional>
 #include <string>
-#include <type_traits>
 #include <utility>
 #include <vector>
 
+#include "absl/algorithm/container.h"
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
 #include "api/media_types.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_transceiver_direction.h"
-#include "api/rtp_transceiver_interface.h"
 #include "media/base/codec.h"
-#include "media/base/media_channel.h"
 #include "media/base/media_constants.h"
 #include "media/base/rid_description.h"
 #include "media/base/stream_params.h"
@@ -331,7 +329,8 @@ class SctpDataContentDescription : public MediaContentDescription {
       : MediaContentDescription(o),
         use_sctpmap_(o.use_sctpmap_),
         port_(o.port_),
-        max_message_size_(o.max_message_size_) {}
+        max_message_size_(o.max_message_size_),
+        snap_cookie_(o.snap_cookie_) {}
   webrtc::MediaType type() const override { return webrtc::MediaType::DATA; }
   SctpDataContentDescription* as_sctp() override { return this; }
   const SctpDataContentDescription* as_sctp() const override { return this; }
@@ -350,6 +349,12 @@ class SctpDataContentDescription : public MediaContentDescription {
   void set_max_message_size(int max_message_size) {
     max_message_size_ = max_message_size;
   }
+  std::optional<const std::vector<uint8_t>> snap_cookie() const {
+    return snap_cookie_;
+  }
+  void set_snap_cookie(std::optional<const std::vector<uint8_t>> snap_cookie) {
+    snap_cookie_ = snap_cookie;
+  }
 
  private:
   SctpDataContentDescription* CloneInternal() const override {
@@ -360,6 +365,9 @@ class SctpDataContentDescription : public MediaContentDescription {
   int port_ = 5000;
   // draft-ietf-mmusic-sdp-sctp-23: Max message size default is 64K
   int max_message_size_ = 64 * 1024;
+
+  // draft-todo-snap
+  std::optional<std::vector<uint8_t>> snap_cookie_;
 };
 
 class UnsupportedContentDescription : public MediaContentDescription {
