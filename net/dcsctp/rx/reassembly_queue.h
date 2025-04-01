@@ -13,6 +13,7 @@
 #include <stddef.h>
 
 #include <cstdint>
+#include <deque>
 #include <memory>
 #include <set>
 #include <string>
@@ -82,8 +83,9 @@ class ReassemblyQueue {
   // retrieved by calling `FlushMessages`.
   bool HasMessages() const { return !reassembled_messages_.empty(); }
 
-  // Returns any reassembled messages.
-  std::vector<DcSctpMessage> FlushMessages();
+  // Returns the next reassembled message or nullopt if there are no messages
+  // ready.
+  std::optional<DcSctpMessage> GetNextMessage();
 
   // Handle a ForwardTSN chunk, when the sender has indicated that the received
   // (this class) should forget about some chunks. This is used to implement
@@ -146,9 +148,9 @@ class ReassemblyQueue {
   const size_t watermark_bytes_;
   UnwrappedTSN::Unwrapper tsn_unwrapper_;
 
-  // Messages that have been reassembled, and will be returned by
-  // `FlushMessages`.
-  std::vector<DcSctpMessage> reassembled_messages_;
+  // Messages that have been reassembled, and will be consumed from by
+  // `GetNextMessage`.
+  std::deque<DcSctpMessage> reassembled_messages_;
 
   // If present, "deferred reset processing" mode is active.
   std::optional<DeferredResetStreams> deferred_reset_streams_;
