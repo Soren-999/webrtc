@@ -224,7 +224,8 @@ std::string DcSctpSocket::log_prefix() const {
 }
 
 bool DcSctpSocket::IsConsistent() const {
-  if (tcb_ != nullptr && tcb_->reassembly_queue().HasMessages()) {
+  if (tcb_ != nullptr && (!options_.enable_receive_pull_mode &&
+                          tcb_->reassembly_queue().HasMessages())) {
     return false;
   }
   switch (state_) {
@@ -1471,10 +1472,33 @@ void DcSctpSocket::HandleCookieAck(
 }
 
 void DcSctpSocket::MaybeDeliverMessages() {
-  for (auto& message : tcb_->reassembly_queue().FlushMessages()) {
-    ++metrics_.rx_messages_count;
-    callbacks_.OnMessageReceived(std::move(message));
+  if (options_.enable_receive_pull_mode) {
+    if (tcb_->reassembly_queue().HasMessages()) {
+      callbacks_.OnMessageReady();
+    }
+    return;
   }
+
+  while (std::optional<DcSctpMessage> message =
+             tcb_->reassembly_queue().GetNextMessage()) {
+    ++metrics_.rx_messages_count;
+    callbacks_.OnMessageReceived(*std::move(message));
+  }
+}
+
+bool DcSctpSocket::HasMessageReady() const {
+  return tcb_ != nullptr && tcb_->reassembly_queue().HasMessages();
+}
+
+std::optional<DcSctpMessage> DcSctpSocket::GetNextMessage() {
+  if (tcb_ == nullptr) {
+    return std::nullopt;
+  }
+  std::optional<DcSctpMessage> ret = tcb_->reassembly_queue().GetNextMessage();
+  if (ret.has_value()) {
+    ++metrics_.rx_messages_count;
+  }
+  return ret;
 }
 
 void DcSctpSocket::HandleSack(const CommonHeader& /* header */,

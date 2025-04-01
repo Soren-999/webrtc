@@ -84,6 +84,8 @@ class DcSctpSocket : public DcSctpSocketInterface {
 
   // Implementation of `DcSctpSocketInterface`.
   void ReceivePacket(rtc::ArrayView<const uint8_t> data) override;
+  virtual bool HasMessageReady() const override;
+  std::optional<DcSctpMessage> GetNextMessage() override;
   void HandleTimeout(TimeoutID timeout_id) override;
   void Connect() override;
   void RestoreFromState(const DcSctpSocketHandoverState& state) override;
