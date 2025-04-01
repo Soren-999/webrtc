@@ -105,6 +105,8 @@ class RTC_EXPORT BasicPortAllocator : public webrtc::PortAllocator {
 
   void SetVpnList(const std::vector<webrtc::NetworkMask>& vpn_list) override;
 
+  const std::optional<webrtc::Environment>& env() const { return env_; }
+
   const webrtc::FieldTrialsView* field_trials() const {
     return field_trials_.get();
   }

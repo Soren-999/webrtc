@@ -73,14 +73,12 @@ class RTC_EXPORT UDPPort : public Port {
              absl::string_view username,
              absl::string_view password,
              bool emit_local_for_anyaddress,
-             std::optional<int> stun_keepalive_interval,
-             const webrtc::FieldTrialsView* field_trials = nullptr) {
+             std::optional<int> stun_keepalive_interval) {
     return Create({.network_thread = thread,
                    .socket_factory = factory,
                    .network = network,
                    .ice_username_fragment = username,
-                   .ice_password = password,
-                   .field_trials = field_trials},
+                   .ice_password = password},
                   socket, emit_local_for_anyaddress, stun_keepalive_interval);
   }
 
@@ -110,14 +108,12 @@ class RTC_EXPORT UDPPort : public Port {
              absl::string_view username,
              absl::string_view password,
              bool emit_local_for_anyaddress,
-             std::optional<int> stun_keepalive_interval,
-             const webrtc::FieldTrialsView* field_trials = nullptr) {
+             std::optional<int> stun_keepalive_interval) {
     return Create({.network_thread = thread,
                    .socket_factory = factory,
                    .network = network,
                    .ice_username_fragment = username,
-                   .ice_password = password,
-                   .field_trials = field_trials},
+                   .ice_password = password},
                   min_port, max_port, emit_local_for_anyaddress,
                   stun_keepalive_interval);
   }
