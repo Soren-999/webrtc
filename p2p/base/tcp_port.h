@@ -19,7 +19,6 @@
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
 #include "api/candidate.h"
-#include "api/field_trials_view.h"
 #include "api/packet_socket_factory.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -69,14 +68,12 @@ class TCPPort : public Port {
              uint16_t max_port,
              absl::string_view username,
              absl::string_view password,
-             bool allow_listen,
-             const webrtc::FieldTrialsView* field_trials = nullptr) {
+             bool allow_listen) {
     return Create({.network_thread = thread,
                    .socket_factory = factory,
                    .network = network,
                    .ice_username_fragment = username,
-                   .ice_password = password,
-                   .field_trials = field_trials},
+                   .ice_password = password},
                   min_port, max_port, allow_listen);
   }
   ~TCPPort() override;
