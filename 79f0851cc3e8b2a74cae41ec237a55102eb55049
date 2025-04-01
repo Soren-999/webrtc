@@ -248,6 +248,24 @@
       "parentUuid": "2634632e_d1b282f3",
       "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f986cd_69525d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5602
+      },
+      "writtenOn": "2025-04-01T21:26:05Z",
+      "side": 1,
+      "message": "\u003e For non-UMA we only have to keep the groups we support and negotiate? That would be doable in WebRTC\n\nEh, to avoid having to update stuff downstream as things get added, I think we can just add a function in BoringSSL like `SSL_CIPHER_standard_name`. Is that a request to do so? We can certainly add something. (We probably should have just used the standard name but ah well here we are.)",
+      "parentUuid": "e9f55db0_319692dd",
+      "revId": "79f0851cc3e8b2a74cae41ec237a55102eb55049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
