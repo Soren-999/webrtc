@@ -1739,8 +1739,10 @@ void RTCStatsCollector::ProduceAudioRTPStreamStats_n(
   // remote endpoint providing metrics about the remote outbound streams.
   for (const cricket::VoiceReceiverInfo& voice_receiver_info :
        stats.track_media_info_map.voice_media_info()->receivers) {
-    if (!voice_receiver_info.connected())
+    if (!voice_receiver_info.connected() ||
+        !stats.current_direction.has_value()) {
       continue;
+    }
     // Inbound.
     auto inbound_audio = CreateInboundAudioStreamStats(
         *stats.track_media_info_map.voice_media_info(), voice_receiver_info,
@@ -1785,8 +1787,10 @@ void RTCStatsCollector::ProduceAudioRTPStreamStats_n(
   std::map<std::string, RTCOutboundRtpStreamStats*> audio_outbound_rtps;
   for (const cricket::VoiceSenderInfo& voice_sender_info :
        stats.track_media_info_map.voice_media_info()->senders) {
-    if (!voice_sender_info.connected())
+    if (!voice_sender_info.connected() ||
+        !stats.current_direction.has_value()) {
       continue;
+    }
     auto outbound_audio = CreateOutboundRTPStreamStatsFromVoiceSenderInfo(
         transport_id, mid, *stats.track_media_info_map.voice_media_info(),
         voice_sender_info, timestamp, report);
@@ -1842,8 +1846,10 @@ void RTCStatsCollector::ProduceVideoRTPStreamStats_n(
   // Inbound and remote-outbound.
   for (const cricket::VideoReceiverInfo& video_receiver_info :
        stats.track_media_info_map.video_media_info()->receivers) {
-    if (!video_receiver_info.connected())
+    if (!video_receiver_info.connected() ||
+        !stats.current_direction.has_value()) {
       continue;
+    }
     auto inbound_video = CreateInboundRTPStreamStatsFromVideoReceiverInfo(
         transport_id, mid, *stats.track_media_info_map.video_media_info(),
         video_receiver_info, timestamp, report);
@@ -1880,8 +1886,10 @@ void RTCStatsCollector::ProduceVideoRTPStreamStats_n(
   std::map<std::string, RTCOutboundRtpStreamStats*> video_outbound_rtps;
   for (const cricket::VideoSenderInfo& video_sender_info :
        stats.track_media_info_map.video_media_info()->senders) {
-    if (!video_sender_info.connected())
+    if (!video_sender_info.connected() ||
+        !stats.current_direction.has_value()) {
       continue;
+    }
     auto outbound_video = CreateOutboundRTPStreamStatsFromVideoSenderInfo(
         transport_id, mid, *stats.track_media_info_map.video_media_info(),
         video_sender_info, timestamp, report);
