@@ -1222,7 +1222,10 @@ if (!build_with_chromium) {
       "test_flags.cc",
       "test_flags.h",
     ]
-    deps = [ "//third_party/abseil-cpp/absl/flags:flag" ]
+    deps = [
+      "../rtc_base/system:rtc_export",
+      "//third_party/abseil-cpp/absl/flags:flag",
+    ]
   }
 
   rtc_library("test_common") {
