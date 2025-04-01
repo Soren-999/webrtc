@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e6d210ef_05167752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-01T06:40:52Z",
+      "side": 1,
+      "message": "Looks good.",
+      "revId": "421493c779e132e7c5d5956c0300ed9ea811f760",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3a0d2911_d20ea2bc",
         "filename": "rtc_base/strings/json.h",
         "patchSetId": 1
@@ -48,6 +65,24 @@
       "writtenOn": "2025-03-31T16:36:07Z",
       "side": 1,
       "message": "oddly presubmit complains this has no owner?!\nAnd ofc it points to the old bug number but that just means we need to get rid of the few places where it is still used. Sadly see below.",
+      "revId": "421493c779e132e7c5d5956c0300ed9ea811f760",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3808c4_05ad949a",
+        "filename": "rtc_tools/video_replay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-01T06:40:52Z",
+      "side": 1,
+      "message": "I don\u0027t think webrtc:8982 is a correct format - it should be issues.webrtc.org/8982\nAnd yes, there is a redirector that makes the old links resolve to buganizer.",
+      "parentUuid": "df5d4b76_845cdadc",
       "revId": "421493c779e132e7c5d5956c0300ed9ea811f760",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
