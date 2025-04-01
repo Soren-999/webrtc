@@ -137,11 +137,6 @@ class StringBuilder {
     return *this;
   }
 
-  StringBuilder& operator<<(long double f) {
-    str_ += rtc::ToString(f);
-    return *this;
-  }
-
   const std::string& str() const { return str_; }
 
   void Clear() { str_.clear(); }
