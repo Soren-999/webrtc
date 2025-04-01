@@ -321,6 +321,9 @@ class ChannelSend : public ChannelSendInterface,
   mutable Mutex bitrate_accountant_mutex_;
   AudioBitrateAccountant bitrate_accountant_
       RTC_GUARDED_BY(bitrate_accountant_mutex_);
+
+  mutable Mutex target_bitrate_mutex_;
+  int target_bitrate_bps_ = -1;
 };
 
 const int kTelephoneEventAttenuationdB = 10;
@@ -656,7 +659,8 @@ void ChannelSend::OnBitrateAllocation(BitrateAllocationUpdate update) {
 }
 
 int ChannelSend::GetTargetBitrate() const {
-  return audio_coding_->GetTargetBitrate();
+  MutexLock lock(&target_bitrate_mutex_);
+  return target_bitrate_bps_;
 }
 
 void ChannelSend::OnReportBlockDataUpdated(ReportBlockData report_block) {
@@ -889,14 +893,20 @@ void ChannelSend::ProcessAndEncodeAudio(
         // transmission. Otherwise, it will return without invoking the
         // callback.
         int32_t encoded_bytes = audio_coding_->Add10MsData(*audio_frame);
-        MutexLock lock(&bitrate_accountant_mutex_);
-        if (encoded_bytes < 0) {
-          RTC_DLOG(LS_ERROR) << "ACM::Add10MsData() failed.";
-          bitrate_accountant_.Reset();
-          return;
+        {
+          MutexLock lock(&bitrate_accountant_mutex_);
+          if (encoded_bytes < 0) {
+            RTC_DLOG(LS_ERROR) << "ACM::Add10MsData() failed.";
+            bitrate_accountant_.Reset();
+            return;
+          }
+          bitrate_accountant_.UpdateBpsEstimate(DataSize::Bytes(encoded_bytes),
+                                                TimeDelta::Millis(10));
         }
-        bitrate_accountant_.UpdateBpsEstimate(DataSize::Bytes(encoded_bytes),
-                                              TimeDelta::Millis(10));
+        {
+          MutexLock lock(&target_bitrate_mutex_);
+          target_bitrate_bps_ = audio_coding_->GetTargetBitrate();
+        }
       });
 }
 
