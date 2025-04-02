@@ -2834,7 +2834,7 @@ TEST_F(BasicPortAllocatorTest, HostCandidateAddressIsReplacedByHostname) {
 TEST_F(BasicPortAllocatorTest, TestUseTurnServerAsStunSever) {
   ServerAddresses stun_servers;
   stun_servers.insert(kStunAddr);
-  PortConfiguration port_config(stun_servers, "", "");
+  PortConfiguration port_config(stun_servers, "", "", env_.field_trials());
   webrtc::RelayServerConfig turn_servers =
       CreateTurnServers(kTurnUdpIntAddr, kTurnTcpIntAddr);
   port_config.AddRelay(turn_servers);
@@ -2848,7 +2848,7 @@ TEST_F(BasicPortAllocatorTest, TestDoNotUseTurnServerAsStunSever) {
   ServerAddresses stun_servers;
   stun_servers.insert(kStunAddr);
   PortConfiguration port_config(stun_servers, "" /* user_name */,
-                                "" /* password */, &field_trials);
+                                "" /* password */, field_trials);
   webrtc::RelayServerConfig turn_servers =
       CreateTurnServers(kTurnUdpIntAddr, kTurnTcpIntAddr);
   port_config.AddRelay(turn_servers);
