@@ -66,6 +66,12 @@ class MockIceTransport : public IceTransportInternal {
       const cricket::IceParameters& /* ice_params */) override {}
   void SetRemoteIceParameters(
       const cricket::IceParameters& /* ice_params */) override {}
+  cricket::IceParameters* local_ice_parameters() const override {
+    return nullptr;
+  }
+  cricket::IceParameters* remote_ice_parameters() const override {
+    return nullptr;
+  }
   void SetRemoteIceMode(cricket::IceMode /* mode */) override {}
   void SetIceConfig(const IceConfig& config) override { ice_config_ = config; }
   const IceConfig& config() const override { return ice_config_; }
