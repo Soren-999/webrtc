@@ -16,6 +16,24 @@
       "message": "isn\u0027t this EXPECT_THAT(*der, Equals(std::vector\u003cuint8_t\u003e{ders[i]})?",
       "revId": "fe20b8feceefa806d94ff4f6a6c8b1372e550f27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c3687f_2c37b293",
+        "filename": "pc/legacy_stats_collector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-02T21:44:47Z",
+      "side": 1,
+      "message": "that would require checking der.has_value() and then convert in another way.",
+      "parentUuid": "dabcf171_b463d78a",
+      "revId": "fe20b8feceefa806d94ff4f6a6c8b1372e550f27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
