@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "552b153e_93a0ce71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3958661
+      },
+      "writtenOn": "2025-04-02T19:23:53Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "3509fa4b_d3e8e045",
+      "revId": "eee5a6be65ab41ff8a9b0ab40210635621877b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19587379_b216f610",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-04-02T14:26:26Z",
       "side": 1,
       "message": "Please make this more explicit. If I read the code correctly, `frame.rotation()` returns a `webrtc::VideoRotation` object, so this if statement in practice checks if the value is different from `kVideoRotation_0 \u003d 0`?\n\nIf that is the intent, I suggest using `if (frame.rotation() !\u003d VideoRotation::kVideoRotation_0) {` instead.",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "eee5a6be65ab41ff8a9b0ab40210635621877b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c21d6cf_fecae07b",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 3958661
+      },
+      "writtenOn": "2025-04-02T19:23:53Z",
+      "side": 1,
+      "message": "That is the correct intent, changed to if not 0-rotation.",
+      "parentUuid": "19587379_b216f610",
       "range": {
         "startLine": 88,
         "startChar": 8,
