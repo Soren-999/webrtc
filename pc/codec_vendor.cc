@@ -209,7 +209,7 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
       }
 
       rtx_codec.params[kCodecParamAssociatedPayloadType] =
-          rtc::ToString(matching_codec->id);
+          absl::StrCat(matching_codec->id);
       RTCErrorOr<webrtc::PayloadType> suggestion =
           pt_suggester.SuggestPayloadType(mid, rtx_codec);
       if (!suggestion.ok()) {
@@ -234,8 +234,8 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
         }
 
         red_codec.params[kCodecParamNotInNameValueFormat] =
-            rtc::ToString(matching_codec->id) + "/" +
-            rtc::ToString(matching_codec->id);
+            absl::StrCat(matching_codec->id) + "/" +
+            absl::StrCat(matching_codec->id);
       }
       RTCErrorOr<webrtc::PayloadType> suggestion =
           pt_suggester.SuggestPayloadType(mid, red_codec);
