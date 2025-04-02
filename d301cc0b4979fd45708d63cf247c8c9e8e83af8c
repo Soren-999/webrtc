@@ -153,6 +153,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b70218_81d879d8",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3414,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T12:12:52Z",
+      "side": 1,
+      "message": "There is no ::testing::HasSize. Boo.",
+      "parentUuid": "ab0d5304_d78090b3",
+      "range": {
+        "startLine": 3414,
+        "startChar": 2,
+        "endLine": 3414,
+        "endChar": 13
+      },
+      "revId": "d301cc0b4979fd45708d63cf247c8c9e8e83af8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "011785eb_2f7d2ba2",
