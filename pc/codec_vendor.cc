@@ -12,6 +12,7 @@
 #include <stddef.h>
 
 #include <algorithm>
+#include <array>
 #include <map>
 #include <optional>
 #include <string>
@@ -21,6 +22,7 @@
 
 #include "absl/algorithm/container.h"
 #include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
 #include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/media_types.h"
@@ -42,7 +44,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/string_encode.h"
-#include "rtc_base/strings/string_builder.h"
+#include "rtc_base/strings/str_join.h"
 #include "rtc_base/unique_id_generator.h"
 
 #ifdef RTC_ENABLE_H265
@@ -209,7 +211,7 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
       }
 
       rtx_codec.params[kCodecParamAssociatedPayloadType] =
-          rtc::ToString(matching_codec->id);
+          absl::StrCat(matching_codec->id);
       RTCErrorOr<webrtc::PayloadType> suggestion =
           pt_suggester.SuggestPayloadType(mid, rtx_codec);
       if (!suggestion.ok()) {
@@ -233,9 +235,10 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
           continue;
         }
 
+        std::array<int, 2> payload_types = {matching_codec->id,
+                                            matching_codec->id};
         red_codec.params[kCodecParamNotInNameValueFormat] =
-            rtc::ToString(matching_codec->id) + "/" +
-            rtc::ToString(matching_codec->id);
+            webrtc::StrJoin(payload_types, "/");
       }
       RTCErrorOr<webrtc::PayloadType> suggestion =
           pt_suggester.SuggestPayloadType(mid, red_codec);
@@ -310,9 +313,10 @@ void MergeCodecs(const CodecList& reference_codecs,
           continue;
         }
 
+        std::array<int, 2> payload_types = {matching_codec->id,
+                                            matching_codec->id};
         red_codec.params[kCodecParamNotInNameValueFormat] =
-            absl::StrCat(matching_codec->id) + "/" +
-            absl::StrCat(matching_codec->id);
+            webrtc::StrJoin(payload_types, "/");
       }
       used_pltypes->FindAndSetIdUsed(&red_codec);
       offered_codecs.push_back(red_codec);
@@ -607,10 +611,10 @@ webrtc::RTCError AssignCodecIdsAndLinkRed(
       if (codec.type == Codec::Type::kAudio &&
           absl::EqualsIgnoreCase(codec.name, kRedCodecName)) {
         if (codec.params.empty()) {
-          char buffer[100];
-          rtc::SimpleStringBuilder param(buffer);
-          param << codec_payload_type << "/" << codec_payload_type;
-          codec.SetParam(kCodecParamNotInNameValueFormat, param.str());
+          std::array<int, 2> payload_types = {codec_payload_type,
+                                              codec_payload_type};
+          codec.SetParam(kCodecParamNotInNameValueFormat,
+                         webrtc::StrJoin(payload_types, "/"));
         }
       }
     }
