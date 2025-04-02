@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92892e88_ae6513d1",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T11:11:40Z",
+      "side": 1,
+      "message": "We have some, but I find macros nonpleasing to the eye :-)",
+      "parentUuid": "831df402_95fc6706",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 29
+      },
+      "revId": "d301cc0b4979fd45708d63cf247c8c9e8e83af8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae5b11f_3bc724b4",
@@ -81,6 +105,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0d5304_d78090b3",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3414,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T11:11:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "eae5b11f_3bc724b4",
+      "range": {
+        "startLine": 3414,
+        "startChar": 2,
+        "endLine": 3414,
+        "endChar": 13
+      },
+      "revId": "d301cc0b4979fd45708d63cf247c8c9e8e83af8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203ad394_5ccfd02a",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3414,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T11:11:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "eae5b11f_3bc724b4",
+      "range": {
+        "startLine": 3414,
+        "startChar": 2,
+        "endLine": 3414,
+        "endChar": 13
+      },
+      "revId": "d301cc0b4979fd45708d63cf247c8c9e8e83af8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "011785eb_2f7d2ba2",
@@ -94,6 +166,54 @@
       "writtenOn": "2025-04-02T11:03:42Z",
       "side": 1,
       "message": "```suggestion\n  ASSERT_THAT(answer_acd-\u003ecodecs(), HasSize(Gt(0)));\n```",
+      "range": {
+        "startLine": 4709,
+        "startChar": 2,
+        "endLine": 4709,
+        "endChar": 13
+      },
+      "revId": "d301cc0b4979fd45708d63cf247c8c9e8e83af8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca78cca_4b4fe8d5",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4709,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T11:11:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "011785eb_2f7d2ba2",
+      "range": {
+        "startLine": 4709,
+        "startChar": 2,
+        "endLine": 4709,
+        "endChar": 13
+      },
+      "revId": "d301cc0b4979fd45708d63cf247c8c9e8e83af8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd9c9ce_ad9b162a",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4709,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T11:11:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "011785eb_2f7d2ba2",
       "range": {
         "startLine": 4709,
         "startChar": 2,
@@ -135,6 +255,24 @@
       "side": 1,
       "message": "Ah yes, let\u0027s wait for https://chromium-review.googlesource.com/c/chromium/src/+/6424660 and then delete this part?",
       "parentUuid": "2b4b390a_0b310d4e",
+      "revId": "d301cc0b4979fd45708d63cf247c8c9e8e83af8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2950a87c_42052ac3",
+        "filename": "rtc_base/net_test_helpers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T11:11:40Z",
+      "side": 1,
+      "message": "Yes, it was a quickfix so that I could patch this CL into Chrome and run WPT tests.\nLeaving in; if Evan beats me to it, I\u0027ll rebase.",
+      "parentUuid": "29451b38_c35fd3ec",
       "revId": "d301cc0b4979fd45708d63cf247c8c9e8e83af8c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
