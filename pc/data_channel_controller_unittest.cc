@@ -25,6 +25,7 @@ namespace webrtc {
 
 namespace {
 
+using ::testing::_;
 using ::testing::NiceMock;
 using ::testing::Return;
 
@@ -54,6 +55,21 @@ class MockDataChannelTransport : public DataChannelTransportInterface {
               SetBufferedAmountLowThreshold,
               (int channel_id, size_t bytes),
               (override));
+};
+
+struct MockDataChannelEventObserver {
+  MOCK_METHOD(void,
+              OnMessage,
+              (const DataChannelEventObserver::Message& message));
+};
+
+struct DataChannelEventObserverForTesting : public DataChannelEventObserver {
+  explicit DataChannelEventObserverForTesting(MockDataChannelEventObserver* obs)
+      : obs(obs) {
+    RTC_CHECK(obs);
+  }
+  void OnMessage(const Message& message) override { obs->OnMessage(message); }
+  MockDataChannelEventObserver* obs;
 };
 
 // Convenience class for tests to ensure that shutdown methods for DCC
@@ -230,6 +246,29 @@ TEST_F(DataChannelControllerTest, NoStreamIdReuseWhileClosing) {
                          "label3", InternalDataChannelInit(DataChannelInit()))
                       .MoveValue();
   EXPECT_EQ(channel3->id(), channel1->id());
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotifiedOnStringMessageSent) {
+  NiceMock<MockDataChannelTransport> transport;
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  dcc.SetEventObserver(
+      std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+
+  auto ret = dcc.InternalCreateDataChannelWithProxy(
+      "TestingSomeSendStuff",
+      InternalDataChannelInit(DataChannelInit{.negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  EXPECT_CALL(mock_observer, OnMessage(_));
+  network_thread_.BlockingCall([&]() {
+    dcc.SendData(StreamId(5), {.type = DataMessageType::kText},
+                 rtc::CopyOnWriteBuffer("Hello!"));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
 }
 
 }  // namespace
