@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'c87b2ac78e319fa0d37257c0cbff9c83c836c155',
+  'chromium_revision': '2608207a96015700b75fe8e4529a3f5b22a60eb1',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@a049c8974891204ffeb50c49dd949e0dd8d81589',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@0616eee922c984d94e98fefa12997c2cfdb8371a',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@66a91bf619258af2512b2d93216d7859395d3028',
+    'https://chromium.googlesource.com/chromium/src/testing@cb5a3fb7e9984220aa515095626edb2000bf8e6f',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@ee428b2cc373a430f499005b782c9ed473fe10da',
+    'https://chromium.googlesource.com/chromium/src/third_party@3b76328dc6a414ba3ee2cf82f22f877ede184c13',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -485,7 +485,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@1b9b9ace3d4615a467854f28ff11496ab4abf4a0',
+    'https://chromium.googlesource.com/chromium/src/tools@6cd47d23ceecd121e73796574cdd10402970e76c',
 
   'src/third_party/espresso': {
       'packages': [
@@ -622,15 +622,15 @@ deps = {
       'packages': [
         {
           'package': 'infra/tools/luci/cas/${{platform}}',
-          'version': 'git_revision:7a44078a668bc9f75dd6e40a332450e76f2f7399',
+          'version': 'git_revision:eef34c694bdab861ded59a7e34ddf4d97e013c90',
         },
         {
           'package': 'infra/tools/luci/isolate/${{platform}}',
-          'version': 'git_revision:7a44078a668bc9f75dd6e40a332450e76f2f7399',
+          'version': 'git_revision:eef34c694bdab861ded59a7e34ddf4d97e013c90',
         },
         {
           'package': 'infra/tools/luci/swarming/${{platform}}',
-          'version': 'git_revision:7a44078a668bc9f75dd6e40a332450e76f2f7399',
+          'version': 'git_revision:eef34c694bdab861ded59a7e34ddf4d97e013c90',
         }
       ],
       'dep_type': 'cipd',
