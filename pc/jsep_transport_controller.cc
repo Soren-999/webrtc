@@ -273,6 +273,7 @@ RTCErrorOr<webrtc::PayloadType> JsepTransportController::SuggestPayloadType(
     auto local_result =
         transport->local_payload_types().LookupPayloadType(codec);
     if (local_result.ok()) {
+      RTC_LOG(LS_ERROR) << "DEBUG: Returning local result";
       return local_result;
     }
     auto remote_result =
@@ -294,6 +295,7 @@ RTCErrorOr<webrtc::PayloadType> JsepTransportController::SuggestPayloadType(
         return remote_result;
       }
     }
+    RTC_LOG(LS_ERROR) << "DEBUG: Suggesting mapping";
     return payload_type_picker_.SuggestMapping(
         codec, &transport->local_payload_types());
   }

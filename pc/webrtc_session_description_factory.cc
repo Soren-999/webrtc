@@ -340,6 +340,12 @@ void WebRtcSessionDescriptionFactory::InternalCreateAnswer(
     }
   }
 
+  RTC_LOG(LS_ERROR) << "DEBUG: Remote description "
+                    << *sdp_info_->remote_description();
+  if (sdp_info_->local_description()) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Current local description "
+                      << *sdp_info_->local_description();
+  }
   auto result = session_desc_factory_.CreateAnswerOrError(
       sdp_info_->remote_description()
           ? sdp_info_->remote_description()->description()
