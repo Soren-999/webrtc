@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e24d01_c2ce96c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-02T16:22:38Z",
+      "side": 1,
+      "message": "Race between\n  https://webrtc-review.googlesource.com/c/src/+/383400\nand\n  https://webrtc-review.googlesource.com/c/src/+/383800\n  \nmight need No-Try?",
+      "revId": "9023f304a0d21b26c76126b1b2115c45f1f92dbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
