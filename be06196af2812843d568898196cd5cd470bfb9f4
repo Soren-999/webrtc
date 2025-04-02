@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce663127_f8ec263b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T23:23:53Z",
+      "side": 1,
+      "message": "Not sure what you accomplish apart from tidier interfaces, but that\u0027s rarely a Bad Thing. But don\u0027t continue the tradition of putting fake functions inside a mock.",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0bace55_bb9fddfa",
@@ -37,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3456835c_a168715c",
+        "filename": "p2p/base/ice_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T23:23:53Z",
+      "side": 1,
+      "message": "Might as well. I can\u0027t find any internal usages.\n(move \u003d add new, change chrome, delete old)",
+      "parentUuid": "e0bace55_bb9fddfa",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8c3a708_f9e5fac2",
         "filename": "p2p/base/ice_transport_internal.h",
         "patchSetId": 1
@@ -48,6 +83,75 @@
       "writtenOn": "2025-04-02T21:06:35Z",
       "side": 1,
       "message": "I prefer local_ice_parameters() but would agree to making it consistent with  SetIceParameters et al that do not say \"local\"",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396a89b9_8106acb9",
+        "filename": "p2p/base/ice_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T23:23:53Z",
+      "side": 1,
+      "message": "I think since we have SetRemoteIcePaarameters, it is SetIceParameters that\u0027s the odd one out.",
+      "parentUuid": "d8c3a708_f9e5fac2",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910f4980_f44d89e3",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T23:23:53Z",
+      "side": 1,
+      "message": "This is just a rename, happy to see that.",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28678070_3bbfded9",
+        "filename": "p2p/test/mock_ice_transport.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T23:23:53Z",
+      "side": 1,
+      "message": "This is a mock. Please use MOCK_METHOD whenever you can.\n(In nice mocks, pointer-returning functions return null by default. In non-nice mocks, they just emit a stern-looking log message.)",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60f43fd_ac4e499c",
+        "filename": "p2p/test/mock_ice_transport.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T23:23:53Z",
+      "side": 1,
+      "message": "Feel free to apply MOCK-and-burn tactics on more functions here :-)\n(and nice mocks are recommended by https://google.github.io/googletest/gmock_cook_book.html if anyone complains)",
       "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
