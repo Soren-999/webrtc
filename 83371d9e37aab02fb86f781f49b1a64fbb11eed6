@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04941e51_970f5502",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-02T19:49:13Z",
+      "side": 1,
+      "message": "do not forget #include \"absl/strings/str_cat.h\nand \"absl/strings/str_format.h\"",
+      "revId": "83371d9e37aab02fb86f781f49b1a64fbb11eed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
