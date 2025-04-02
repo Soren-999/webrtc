@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabcf171_b463d78a",
+        "filename": "pc/legacy_stats_collector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-02T18:10:27Z",
+      "side": 1,
+      "message": "isn\u0027t this EXPECT_THAT(*der, Equals(std::vector\u003cuint8_t\u003e{ders[i]})?",
+      "revId": "fe20b8feceefa806d94ff4f6a6c8b1372e550f27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
