@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0e2ed3_6f102fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-02T21:06:35Z",
+      "side": 1,
+      "message": "This will allow DTLS transport to ask for the size of the local and remote ufrag which allows calculating a DTLS-in-STUN MTU. Still need to work out the prflx case for that.",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bace55_bb9fddfa",
+        "filename": "p2p/base/ice_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-02T21:06:35Z",
+      "side": 1,
+      "message": "drive-by question: remoting seems to be the only user of this, shall we move them to Set*IceParameters and then remove?",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c3a708_f9e5fac2",
+        "filename": "p2p/base/ice_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-02T21:06:35Z",
+      "side": 1,
+      "message": "I prefer local_ice_parameters() but would agree to making it consistent with  SetIceParameters et al that do not say \"local\"",
+      "revId": "be06196af2812843d568898196cd5cd470bfb9f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
