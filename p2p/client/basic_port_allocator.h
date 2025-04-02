@@ -92,9 +92,7 @@ class RTC_EXPORT BasicPortAllocator : public webrtc::PortAllocator {
 
   void SetVpnList(const std::vector<webrtc::NetworkMask>& vpn_list) override;
 
-  const webrtc::FieldTrialsView* field_trials() const {
-    return &env_.field_trials();
-  }
+  const webrtc::Environment& env() const { return env_; }
 
  private:
   bool MdnsObfuscationEnabled() const override;
@@ -313,7 +311,7 @@ struct RTC_EXPORT PortConfiguration {
   PortConfiguration(const ServerAddresses& stun_servers,
                     absl::string_view username,
                     absl::string_view password,
-                    const webrtc::FieldTrialsView* field_trials = nullptr);
+                    const webrtc::FieldTrialsView& field_trials);
 
   // Returns addresses of both the explicitly configured STUN servers,
   // and TURN servers that should be used as STUN servers.
