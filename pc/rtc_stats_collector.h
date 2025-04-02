@@ -113,6 +113,7 @@ class RTCStatsCollector : public RefCountInterface {
       RTCStatsReport* partial_report);
   virtual void ProducePartialResultsOnNetworkThreadImpl(
       Timestamp timestamp,
+      bool is_unified_plan,
       const std::map<std::string, cricket::TransportStats>&
           transport_stats_by_name,
       const std::map<std::string, CertificateStatsPair>& transport_cert_stats,
@@ -214,12 +215,15 @@ class RTCStatsCollector : public RefCountInterface {
   // other metrics.
   void ProduceRTPStreamStats_n(
       Timestamp timestamp,
+      bool is_unified_plan,
       const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
       RTCStatsReport* report) const;
   void ProduceAudioRTPStreamStats_n(Timestamp timestamp,
+                                    bool is_unified_plan,
                                     const RtpTransceiverStatsInfo& stats,
                                     RTCStatsReport* report) const;
   void ProduceVideoRTPStreamStats_n(Timestamp timestamp,
+                                    bool is_unified_plan,
                                     const RtpTransceiverStatsInfo& stats,
                                     RTCStatsReport* report) const;
   // Produces `RTCTransportStats`.
@@ -242,6 +246,7 @@ class RTCStatsCollector : public RefCountInterface {
   void ProducePartialResultsOnSignalingThread(Timestamp timestamp);
   void ProducePartialResultsOnNetworkThread(
       Timestamp timestamp,
+      bool is_unified_plan,
       std::optional<std::string> sctp_transport_name);
   // Merges `network_report_` into `partial_report_` and completes the request.
   // This is a NO-OP if `network_report_` is null.

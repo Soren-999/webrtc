@@ -1248,12 +1248,12 @@ void RTCStatsCollector::GetStatsReportInternal(
     // `network_report_event_`.
     network_report_event_.Reset();
     rtc::scoped_refptr<RTCStatsCollector> collector(this);
-    network_thread_->PostTask([collector,
-                               sctp_transport_name = pc_->sctp_transport_name(),
-                               timestamp]() mutable {
-      collector->ProducePartialResultsOnNetworkThread(
-          timestamp, std::move(sctp_transport_name));
-    });
+    network_thread_->PostTask(
+        [collector, sctp_transport_name = pc_->sctp_transport_name(),
+         is_unified_plan = pc_->IsUnifiedPlan(), timestamp]() mutable {
+          collector->ProducePartialResultsOnNetworkThread(
+              timestamp, is_unified_plan, std::move(sctp_transport_name));
+        });
     ProducePartialResultsOnSignalingThread(timestamp);
   }
 }
@@ -1302,6 +1302,7 @@ void RTCStatsCollector::ProducePartialResultsOnSignalingThreadImpl(
 
 void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
     Timestamp timestamp,
+    bool is_unified_plan,
     std::optional<std::string> sctp_transport_name) {
   TRACE_EVENT0("webrtc",
                "RTCStatsCollector::ProducePartialResultsOnNetworkThread");
@@ -1329,9 +1330,9 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
   std::map<std::string, CertificateStatsPair> transport_cert_stats =
       PrepareTransportCertificateStats_n(transport_stats_by_name);
 
-  ProducePartialResultsOnNetworkThreadImpl(timestamp, transport_stats_by_name,
-                                           transport_cert_stats,
-                                           network_report_.get());
+  ProducePartialResultsOnNetworkThreadImpl(
+      timestamp, is_unified_plan, transport_stats_by_name, transport_cert_stats,
+      network_report_.get());
 
   // Signal that it is now safe to touch `network_report_` on the signaling
   // thread, and post a task to merge it into the final results.
@@ -1343,6 +1344,7 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
 
 void RTCStatsCollector::ProducePartialResultsOnNetworkThreadImpl(
     Timestamp timestamp,
+    bool is_unified_plan,
     const std::map<std::string, cricket::TransportStats>&
         transport_stats_by_name,
     const std::map<std::string, CertificateStatsPair>& transport_cert_stats,
@@ -1355,7 +1357,8 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThreadImpl(
                                     call_stats_, partial_report);
   ProduceTransportStats_n(timestamp, transport_stats_by_name,
                           transport_cert_stats, partial_report);
-  ProduceRTPStreamStats_n(timestamp, transceiver_stats_infos_, partial_report);
+  ProduceRTPStreamStats_n(timestamp, is_unified_plan, transceiver_stats_infos_,
+                          partial_report);
 }
 
 void RTCStatsCollector::MergeNetworkReport_s() {
@@ -1704,6 +1707,7 @@ void RTCStatsCollector::ProduceAudioPlayoutStats_s(
 
 void RTCStatsCollector::ProduceRTPStreamStats_n(
     Timestamp timestamp,
+    bool is_unified_plan,
     const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
     RTCStatsReport* report) const {
   RTC_DCHECK_RUN_ON(network_thread_);
@@ -1711,9 +1715,9 @@ void RTCStatsCollector::ProduceRTPStreamStats_n(
 
   for (const RtpTransceiverStatsInfo& stats : transceiver_stats_infos) {
     if (stats.media_type == webrtc::MediaType::AUDIO) {
-      ProduceAudioRTPStreamStats_n(timestamp, stats, report);
+      ProduceAudioRTPStreamStats_n(timestamp, is_unified_plan, stats, report);
     } else if (stats.media_type == webrtc::MediaType::VIDEO) {
-      ProduceVideoRTPStreamStats_n(timestamp, stats, report);
+      ProduceVideoRTPStreamStats_n(timestamp, is_unified_plan, stats, report);
     } else {
       RTC_DCHECK_NOTREACHED();
     }
@@ -1722,6 +1726,7 @@ void RTCStatsCollector::ProduceRTPStreamStats_n(
 
 void RTCStatsCollector::ProduceAudioRTPStreamStats_n(
     Timestamp timestamp,
+    bool is_unified_plan,
     const RtpTransceiverStatsInfo& stats,
     RTCStatsReport* report) const {
   RTC_DCHECK_RUN_ON(network_thread_);
@@ -1739,8 +1744,10 @@ void RTCStatsCollector::ProduceAudioRTPStreamStats_n(
   // remote endpoint providing metrics about the remote outbound streams.
   for (const cricket::VoiceReceiverInfo& voice_receiver_info :
        stats.track_media_info_map.voice_media_info()->receivers) {
-    if (!voice_receiver_info.connected())
+    if (!voice_receiver_info.connected() ||
+        (is_unified_plan && !stats.current_direction.has_value())) {
       continue;
+    }
     // Inbound.
     auto inbound_audio = CreateInboundAudioStreamStats(
         *stats.track_media_info_map.voice_media_info(), voice_receiver_info,
@@ -1785,8 +1792,10 @@ void RTCStatsCollector::ProduceAudioRTPStreamStats_n(
   std::map<std::string, RTCOutboundRtpStreamStats*> audio_outbound_rtps;
   for (const cricket::VoiceSenderInfo& voice_sender_info :
        stats.track_media_info_map.voice_media_info()->senders) {
-    if (!voice_sender_info.connected())
+    if (!voice_sender_info.connected() ||
+        (is_unified_plan && !stats.current_direction.has_value())) {
       continue;
+    }
     auto outbound_audio = CreateOutboundRTPStreamStatsFromVoiceSenderInfo(
         transport_id, mid, *stats.track_media_info_map.voice_media_info(),
         voice_sender_info, timestamp, report);
@@ -1827,6 +1836,7 @@ void RTCStatsCollector::ProduceAudioRTPStreamStats_n(
 
 void RTCStatsCollector::ProduceVideoRTPStreamStats_n(
     Timestamp timestamp,
+    bool is_unified_plan,
     const RtpTransceiverStatsInfo& stats,
     RTCStatsReport* report) const {
   RTC_DCHECK_RUN_ON(network_thread_);
@@ -1842,8 +1852,10 @@ void RTCStatsCollector::ProduceVideoRTPStreamStats_n(
   // Inbound and remote-outbound.
   for (const cricket::VideoReceiverInfo& video_receiver_info :
        stats.track_media_info_map.video_media_info()->receivers) {
-    if (!video_receiver_info.connected())
+    if (!video_receiver_info.connected() ||
+        (is_unified_plan && !stats.current_direction.has_value())) {
       continue;
+    }
     auto inbound_video = CreateInboundRTPStreamStatsFromVideoReceiverInfo(
         transport_id, mid, *stats.track_media_info_map.video_media_info(),
         video_receiver_info, timestamp, report);
@@ -1880,8 +1892,10 @@ void RTCStatsCollector::ProduceVideoRTPStreamStats_n(
   std::map<std::string, RTCOutboundRtpStreamStats*> video_outbound_rtps;
   for (const cricket::VideoSenderInfo& video_sender_info :
        stats.track_media_info_map.video_media_info()->senders) {
-    if (!video_sender_info.connected())
+    if (!video_sender_info.connected() ||
+        (is_unified_plan && !stats.current_direction.has_value())) {
       continue;
+    }
     auto outbound_video = CreateOutboundRTPStreamStatsFromVideoSenderInfo(
         transport_id, mid, *stats.track_media_info_map.video_media_info(),
         video_sender_info, timestamp, report);
