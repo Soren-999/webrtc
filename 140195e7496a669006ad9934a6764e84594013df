@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06f8a28_b5e51a64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "That shouldn\u0027t happen unless the compile step would also break.\nTry tools_webrtc/iwyu/apply-include-cleaner on the relevant files.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80951560_573dba41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "I\u0027m unhappy with the bug description - it just says \"Implement DataChannel logging in chrome/webrtc_internals\".\nI would expect either a brief design in the bug (what the components are going to be) or a link to a design document.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ab977a08_849075ee",
@@ -54,6 +88,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d66ecd2f_890a43c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "That was a LOT of commentary ... main points are\n1) I want to see the design\n2) I think you should surface errors and control messages too.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "373e8331_856b12b0",
         "filename": "api/data_channel_event_output.h",
         "patchSetId": 6
@@ -65,6 +116,58 @@
       "writtenOn": "2025-04-03T11:37:18Z",
       "side": 1,
       "message": "may be add a TODO with link to the issue so that in 5 years there would be trace if there is still ongoing development for this class.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aaa4033_91d26f87",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "No Maybe about it. We have dozens of this kind of comment heading up code that hasn\u0027t changed for a decade.",
+      "parentUuid": "373e8331_856b12b0",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f1197b_3305b18b",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "We have a lot of classes in api/ with Interface in the name, and then we make the main implementation drop the Interface part. Here I expect that you want to have the main implementation in Chrome. But still - calling it Interface when it is one might actually be easier to read.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8672d47_795993c6",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "why is this a new enum and not DataMessageType from api/transport/data_channel_transport_interface.h ?",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -88,6 +191,23 @@
         "endLine": 30,
         "endChar": 28
       },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e045c5a9_8e722610",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "What is this the timestamp of? The time the message was sent to / received from the underlying medium (whether that\u0027s socket, dcSCTP API, or something else)?\nIf you only want one timestamp per message, it is fine with a generic name, but the API comment should explain what it means for sending and receiving.",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -140,6 +260,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e3d677d_5afda763",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "have you decided that you don\u0027t need protocol? (it\u0027s a somewhat-silly part of the spec, in my opinion, but it\u0027s there, and people might use it.)",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a68fec_8b6d48f7",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "Isn\u0027t this normally \"using DataChannelEventObserver::Message::Direction\"?",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cb1339_6b8515b0",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "This kind of if-jump is usually a sign of \"I couldn\u0027t be bothered to figure out the threading\". Which thread is this called from?",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34ee5311_126721d5",
         "filename": "pc/data_channel_controller.cc",
         "patchSetId": 6
@@ -172,6 +343,57 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0cb990_59b18f72",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "There\u0027s no thread jump here. Are we OK with calling Chrome code directly from the network thread, or should we PostMessage?",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb508ec_bbe4cceb",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "Under what circumstances would you expect building the observer message to fail? And what happens if it does?",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adaac5d1_aff7b3f1",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "Same comment here.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "908f043b_3b2387b0",
@@ -191,6 +413,23 @@
         "endLine": 517,
         "endChar": 13
       },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b694787_6a3f33c1",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "Here\u0027s where you\u0027ll have an easier time reusing DataMessageType.",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -231,6 +470,57 @@
         "endLine": 149,
         "endChar": 35
       },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920b50a6_87a7dd37",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "Isn\u0027t the recommended practice for matchers to fill them with other matchers?\nI would expect gmock to give you the power to show which field didn\u0027t match.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2af6e0_2123b681",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you need to hide the mock in a fake.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2349419d_defe4966",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "Deriving a struct from a class looks iffy, even if legal. Keep it a class with all members public; it looks cleaner.",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -347,6 +637,74 @@
         "endLine": 345,
         "endChar": 22
       },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81b1eb6_840ab241",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "I think it\u0027s a mistake to not surface transport failures to webrtc-internals.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c3842e_ae755099",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "This cries out for a constructor that takes *all* the arguments. Or a builder.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d2588a_658dfec1",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "I think this is the wrong approach, actually. webrtc-internals is for debugging, seeing control messages can be vitally important for debugging.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ecabf2_0b0dd64d",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:25:54Z",
+      "side": 1,
+      "message": "Same comment here. If we get this kind of error, it needs flagging in webrtc-internals.",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
