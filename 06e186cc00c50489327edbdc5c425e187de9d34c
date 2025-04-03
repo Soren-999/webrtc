@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaaf0add_4eee7041",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T12:08:36Z",
+      "side": 1,
+      "message": "This file is using features from python 3.9\nIf this isn\u0027t available in some environment lemme know and I\u0027ll modify accordingly...",
+      "revId": "06e186cc00c50489327edbdc5c425e187de9d34c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

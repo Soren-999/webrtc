@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190a4a5c_09c8d132",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T12:08:36Z",
+      "side": 1,
+      "message": "(dunno how to select multiple lines so commenting on this but relevant till line 195)\n\nIdeally, we could also differ the file manipulations here to some thread executor but idk - this might be over engineering :shrug:",
+      "revId": "d1d42734a6bf53047f2da63504a1542b1a631071",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
