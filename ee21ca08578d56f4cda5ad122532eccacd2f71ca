@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1451ffb7_e3d2b7ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T16:37:53Z",
+      "side": 1,
+      "message": "hehe, yeah it\u0027s definitely longer but feels more maintainable in terms of integrating more advanced mechanisms in case we need those.",
+      "parentUuid": "d62eef93_4e080c33",
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b2b2d8a_57847cb1",
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba096dac_d4432f89",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T16:37:53Z",
+      "side": 1,
+      "message": "I assume with the tradition of prefixing with underscores, right?",
+      "parentUuid": "8b2b2d8a_57847cb1",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e0a53e0_02f1b2a1",
         "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
         "patchSetId": 3
@@ -71,6 +113,30 @@
       "writtenOn": "2025-04-03T12:51:26Z",
       "side": 1,
       "message": "Let\u0027s remove this since it is the default: https://github.com/llvm/llvm-project/issues/68200.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 5
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5cc125_4080441a",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T16:37:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e0a53e0_02f1b2a1",
       "range": {
         "startLine": 84,
         "startChar": 0,
@@ -123,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "960e829f_196ae3e4",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T16:37:53Z",
+      "side": 1,
+      "message": "yeah this is done by overriding the `__truediv__` method:\nhttps://github.com/python/cpython/blob/main/Lib/pathlib/__init__.py#L172-L176",
+      "parentUuid": "47e24565_bed58ee0",
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eee46c81_26f6a812",
         "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
         "patchSetId": 3
@@ -134,6 +218,30 @@
       "writtenOn": "2025-04-03T12:51:26Z",
       "side": 1,
       "message": "nit: Failed",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 21
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa38a25_b67893e3",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T16:37:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eee46c81_26f6a812",
       "range": {
         "startLine": 181,
         "startChar": 14,
@@ -157,6 +265,30 @@
       "writtenOn": "2025-04-03T12:51:26Z",
       "side": 1,
       "message": "Should we check if args.print is set before writing the file ?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 46
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e366c3df_71ac3814",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T16:37:53Z",
+      "side": 1,
+      "message": "Yeah it\u0027s probably nicer as this is explicit, but `print` implies that the include binary doesn\u0027t modify any file so `modified_content` is guaranteed to be equalt to `content`.",
+      "parentUuid": "952f9e3a_79f48504",
       "range": {
         "startLine": 204,
         "startChar": 0,
@@ -204,6 +336,30 @@
       "side": 1,
       "message": "Ah I see, this is the description of the flag, let\u0027s dissociate the fail_on_changes flag from the print flag, I think it make more sense.\n\nNote that this flag is meant for the iwyu_verifier bot, I\u0027ll update the bot to use the script when it is submitted.",
       "parentUuid": "2a1a52f7_2d560898",
+      "range": {
+        "startLine": 250,
+        "startChar": 29,
+        "endLine": 250,
+        "endChar": 39
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b85909_9a90ebb9",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T16:37:53Z",
+      "side": 1,
+      "message": "Yeah I figured that this is how we provide the red signal when running from the bot.\nSo my suggestion is to modify `fail-on-changes` to `check-for-changes`/`bot-execution` or something similar for the explicitness (which also implies printing), and decouple the `print` variable from it completely.",
+      "parentUuid": "e33dac54_228c165f",
       "range": {
         "startLine": 250,
         "startChar": 29,
