@@ -100,6 +100,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da348e46_d7f3b3c3",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T17:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba096dac_d4432f89",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e0a53e0_02f1b2a1",
@@ -384,6 +408,30 @@
       "side": 1,
       "message": "Yeah I figured that this is how we provide the red signal when running from the bot.\nSo my suggestion is to modify `fail-on-changes` to `check-for-changes`/`bot-execution` or something similar for the explicitness (which also implies printing), and decouple the `print` variable from it completely.",
       "parentUuid": "e33dac54_228c165f",
+      "range": {
+        "startLine": 250,
+        "startChar": 29,
+        "endLine": 250,
+        "endChar": 39
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21896d2_6f2cef07",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-03T17:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b85909_9a90ebb9",
       "range": {
         "startLine": 250,
         "startChar": 29,
