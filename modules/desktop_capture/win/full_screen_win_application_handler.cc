@@ -157,19 +157,30 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
     auto left_pos = title.find(kDocumentTitleSeparator);
     auto right_pos = title.rfind(kDocumentTitleSeparator);
     constexpr size_t kSeparatorLength = arraysize(kDocumentTitleSeparator) - 1;
-    if (left_pos == std::string::npos || right_pos == std::string::npos)
-      return title;
 
-    if (right_pos > left_pos + kSeparatorLength) {
-      auto result_len = right_pos - left_pos - kSeparatorLength;
-      auto document = absl::string_view(title).substr(
-          left_pos + kSeparatorLength, result_len);
-      return std::string(absl::StripAsciiWhitespace(document));
-    } else {
-      auto document = absl::string_view(title).substr(
-          left_pos + kSeparatorLength, std::wstring::npos);
-      return std::string(absl::StripAsciiWhitespace(document));
+    size_t result_len;
+    if (left_pos != std::string::npos && right_pos != std::string::npos) {
+      if (right_pos > left_pos + kSeparatorLength) {
+        result_len = right_pos - left_pos - kSeparatorLength;
+        auto document = absl::string_view(title).substr(
+            left_pos + kSeparatorLength, result_len);
+        title = std::string(absl::StripAsciiWhitespace(document));
+      } else {
+        auto document = absl::string_view(title).substr(
+            left_pos + kSeparatorLength, std::wstring::npos);
+        title = std::string(absl::StripAsciiWhitespace(document));
+      }
     }
+
+    left_pos = title.find("[");
+    right_pos = title.rfind("]");
+    if (left_pos == std::string::npos || right_pos == std::string::npos ||
+        right_pos <= left_pos) {
+      return title;
+    }
+
+    result_len = right_pos - left_pos - 1;
+    return title.substr(left_pos + 1, result_len);
   }
 
   bool IsEditorWindow(HWND window) const {
