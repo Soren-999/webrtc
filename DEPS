@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '479c058ca2d23d2f71640a4a816dcda8487efa5f',
+  'chromium_revision': '0cbbe960a433205f2fcf0a1a0aec0ce933950c62',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -33,7 +33,7 @@ vars = {
 
   # By default, download the fuchsia sdk from the public sdk directory.
   'fuchsia_sdk_cipd_prefix': 'fuchsia/sdk/core/',
-  'fuchsia_version': 'version:27.20250326.5.1',
+  'fuchsia_version': 'version:27.20250402.5.1',
   # By default, download the fuchsia images from the fuchsia GCS bucket.
   'fuchsia_images_bucket': 'fuchsia',
   'checkout_fuchsia': False,
@@ -66,7 +66,7 @@ deps = {
   'src/base':
     'https://chromium.googlesource.com/chromium/src/base@b0ecf00319ecd3ab74bec7d3adf567acacba506a',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@2950487dcd103d8ed1022ebed91ebe2c44e01d5a',
+    'https://chromium.googlesource.com/chromium/src/build@7dd726954de9fa37ea295ba5df0f251a75d8b572',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@4b3b2242db3a2124c5251d4123eb424fafbbee7b',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -79,9 +79,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@31101839b3b56d782701d9db174ea022b201edef',
+    'https://chromium.googlesource.com/chromium/src/testing@645272745fbe024c5d1273ff7958197f4b31edb6',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@61b45617a8ffc0aaa16d24913991c4cfb65d15de',
+    'https://chromium.googlesource.com/chromium/src/third_party@8c78aabe796e7c7791158aed4994436c870e0496',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -485,7 +485,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@252128f6c36f9f2eb52eba52e845ecb78bcc03d6',
+    'https://chromium.googlesource.com/chromium/src/tools@77b18b4d927217b95fbf419de7a325158eddecf6',
 
   'src/third_party/espresso': {
       'packages': [
