@@ -258,6 +258,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647c495a_7127691a",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:39:25Z",
+      "side": 1,
+      "message": "I\u0027ve copy-pasted too much, I meant something like this:\n\n```\nclass MockDataChannelEventObserver : public DataChannelEventObserver {\n public: MOCK_METHOD(...); }\n...\n\nTEST_F(...) {\n  auto observer \u003d std::make_unique\u003cMockDataChannelEventObserver\u003e();\n  Message expected_message;\n  ...\n  EXPECT_THAT(*ovserver, OnMessage(MessageEq(exepcted_message));\n\n  ... (create dcc)\n  dcc.SetEventObserver(std::move(observer));\n  network_thread_.BlockingCall([\u0026] { ...  });\n  \n  // cleanup\n}\n```",
+      "parentUuid": "6c33d10f_d40d7f3d",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b6c00aa_05f73cd9",
