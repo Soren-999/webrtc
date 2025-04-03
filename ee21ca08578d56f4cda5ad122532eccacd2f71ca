@@ -154,6 +154,30 @@
       },
       "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33dac54_228c165f",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-04-03T12:55:39Z",
+      "side": 1,
+      "message": "Ah I see, this is the description of the flag, let\u0027s dissociate the fail_on_changes flag from the print flag, I think it make more sense.\n\nNote that this flag is meant for the iwyu_verifier bot, I\u0027ll update the bot to use the script when it is submitted.",
+      "parentUuid": "2a1a52f7_2d560898",
+      "range": {
+        "startLine": 250,
+        "startChar": 29,
+        "endLine": 250,
+        "endChar": 39
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
