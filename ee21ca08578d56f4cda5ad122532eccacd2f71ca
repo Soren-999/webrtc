@@ -349,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ed254fa_f36a39c1",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-04-03T17:29:51Z",
+      "side": 1,
+      "message": "I took a quick look and I also think we should check args.print here.\n\nI am not sure I get this correctly though, here is my understanding. If the user of this wrapper script sets args.print, the expectation is that we don\u0027t override files. But at the moment, we tell iwyu to not override, then we take the modified_content and we override it regardless of args.print.\n\nIs that accurate?",
+      "parentUuid": "1189ef32_d9374041",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 46
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a1a52f7_2d560898",
         "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
         "patchSetId": 3
