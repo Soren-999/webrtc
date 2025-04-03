@@ -28,6 +28,7 @@ using ::testing::ElementsAre;
 using ::testing::IsEmpty;
 using ::testing::Not;
 using ::testing::SizeIs;
+using ::testing::TestWithParam;
 using ::testing::Values;
 
 struct CreateVideoStreamParams {
@@ -368,11 +369,10 @@ struct OverrideStreamSettingsTestParams {
   std::vector<VideoStream> expected_streams;
 };
 
-class EncoderStreamFactoryOverrideStreamSettinsTest
-    : public ::testing::TestWithParam<
-          std::tuple<OverrideStreamSettingsTestParams, VideoCodecType>> {};
+using EncoderStreamFactoryOverrideStreamSettingsTest =
+    TestWithParam<std::tuple<OverrideStreamSettingsTestParams, VideoCodecType>>;
 
-TEST_P(EncoderStreamFactoryOverrideStreamSettinsTest, OverrideStreamSettings) {
+TEST_P(EncoderStreamFactoryOverrideStreamSettingsTest, OverrideStreamSettings) {
   OverrideStreamSettingsTestParams test_params = std::get<0>(GetParam());
   VideoEncoderConfig encoder_config;
   encoder_config.codec_type = std::get<1>(GetParam());
@@ -397,8 +397,8 @@ TEST_P(EncoderStreamFactoryOverrideStreamSettinsTest, OverrideStreamSettings) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    Screencast,
-    EncoderStreamFactoryOverrideStreamSettinsTest,
+    Vp8H264Screencast,
+    EncoderStreamFactoryOverrideStreamSettingsTest,
     Combine(Values(OverrideStreamSettingsTestParams{
                 .input_resolution = {.width = 1920, .height = 1080},
                 .content_type = VideoEncoderConfig::ContentType::kScreen,
@@ -431,7 +431,48 @@ INSTANTIATE_TEST_SUITE_P(
                           .max_bitrate_bps = 2'500'000,
                           .scalability_mode = ScalabilityMode::kL1T2})}}),
             Values(VideoCodecType::kVideoCodecVP8,
-                   VideoCodecType::kVideoCodecAV1)));
+                   VideoCodecType::kVideoCodecH264)));
+
+INSTANTIATE_TEST_SUITE_P(
+    Av1Vp9H265Screencast,
+    EncoderStreamFactoryOverrideStreamSettingsTest,
+    Combine(Values(OverrideStreamSettingsTestParams{
+                .input_resolution = {.width = 1920, .height = 1080},
+                .content_type = VideoEncoderConfig::ContentType::kScreen,
+                .requested_streams =
+                    {CreateVideoStream(
+                         {.max_framerate_fps = 5,
+                          .max_bitrate_bps = 420'000,
+                          .scale_resolution_down_by = 1,
+                          .scalability_mode = ScalabilityMode::kL1T2}),
+                     CreateVideoStream(
+                         {.max_framerate_fps = 30,
+                          .max_bitrate_bps = 2'500'000,
+                          .scale_resolution_down_by = 1,
+                          .scalability_mode = ScalabilityMode::kL1T2})},
+                .expected_streams =
+                    {CreateVideoStream(
+                         {.width = 1920,
+                          .height = 1080,
+                          .max_framerate_fps = 5,
+                          .min_bitrate_bps = 30'000,
+                          .target_bitrate_bps = 420'000,
+                          .max_bitrate_bps = 420'000,
+                          .scalability_mode = ScalabilityMode::kL1T2}),
+                     CreateVideoStream(
+                         {.width = 1920,
+                          .height = 1080,
+                          .max_framerate_fps = 30,
+                          .min_bitrate_bps = 769'000,
+                          .target_bitrate_bps = 2'500'000,
+                          .max_bitrate_bps = 2'500'000,
+                          .scalability_mode = ScalabilityMode::kL1T2})}}),
+            Values(
+#ifdef RTC_ENABLE_H265
+                webrtc::kVideoCodecH265,
+#endif
+                VideoCodecType::kVideoCodecAV1,
+                VideoCodecType::kVideoCodecVP9)));
 
 TEST(EncoderStreamFactory, VP9TemporalLayerCountTransferToStreamSettings) {
   VideoEncoderConfig encoder_config;
