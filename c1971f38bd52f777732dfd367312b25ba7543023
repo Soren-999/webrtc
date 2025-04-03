@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54cb7099_918a26a0",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-04-03T18:17:47Z",
+      "side": 1,
+      "message": "let\u0027s remove this as well",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 61
+      },
+      "revId": "c1971f38bd52f777732dfd367312b25ba7543023",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

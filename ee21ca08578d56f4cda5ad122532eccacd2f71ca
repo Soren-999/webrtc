@@ -373,6 +373,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "146f41a3_0ff15497",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-04-03T18:17:47Z",
+      "side": 1,
+      "message": "so modified_content always \u003d\u003d content when args.print is set so the file is never overwritten in this case, probably would be good to add a comment explaining this",
+      "parentUuid": "0ed254fa_f36a39c1",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 46
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a1a52f7_2d560898",
         "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
         "patchSetId": 3
@@ -456,6 +480,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "62b85909_9a90ebb9",
+      "range": {
+        "startLine": 250,
+        "startChar": 29,
+        "endLine": 250,
+        "endChar": 39
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abf9ed3_28fd6e03",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 12299
+      },
+      "writtenOn": "2025-04-03T18:17:47Z",
+      "side": 1,
+      "message": "looks good",
+      "parentUuid": "b21896d2_6f2cef07",
       "range": {
         "startLine": 250,
         "startChar": 29,
