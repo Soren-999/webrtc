@@ -282,6 +282,9 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
     return false;
   }
 
+  void SetDataChannelEventObserver(
+      std::unique_ptr<DataChannelEventObserver> observer) override {}
+
   void StopRtcEventLog() override {}
 
   void Close() override {}

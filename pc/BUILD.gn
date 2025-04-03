@@ -930,6 +930,7 @@ rtc_source_set("data_channel_controller") {
     "../rtc_base:macromagic",
     "../rtc_base:ssl_adapter",
     "../rtc_base:threading",
+    "../rtc_base:timeutils",
     "../rtc_base:weak_ptr",
     "//third_party/abseil-cpp/absl/algorithm:container",
   ]
@@ -2661,6 +2662,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":sctp_data_channel",
       "../api:priority",
       "../rtc_base:null_socket_server",
+      "../rtc_base:rtc_base_tests_utils",
       "../test:run_loop",
       "../test:test_support",
     ]
@@ -2833,6 +2835,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:candidate",
       "../api:create_frame_generator",
       "../api:create_peerconnection_factory",
+      "../api:data_channel_message_output",
       "../api:dtls_transport_interface",
       "../api:field_trials_view",
       "../api:field_trials_view",
