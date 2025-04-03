@@ -11,6 +11,7 @@
 #ifndef PC_DATA_CHANNEL_CONTROLLER_H_
 #define PC_DATA_CHANNEL_CONTROLLER_H_
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -99,6 +100,8 @@ class DataChannelController : public SctpDataChannelControllerInterface,
   // At some point in time, a data channel has existed.
   bool HasUsedDataChannels() const;
 
+  void SetEventObserver(std::unique_ptr<DataChannelEventObserver> observer);
+
  protected:
   rtc::Thread* network_thread() const;
   rtc::Thread* signaling_thread() const;
@@ -140,6 +143,13 @@ class DataChannelController : public SctpDataChannelControllerInterface,
 
   void set_data_channel_transport(DataChannelTransportInterface* transport);
 
+  std::optional<DataChannelEventObserver::Message> BuildObserverMessage(
+      StreamId sid,
+      DataMessageType type,
+      const rtc::CopyOnWriteBuffer& payload,
+      DataChannelEventObserver::Message::Direction direction) const
+      RTC_RUN_ON(network_thread());
+
   // Plugin transport used for data channels.  Pointer may be accessed and
   // checked from any thread, but the object may only be touched on the
   // network thread.
@@ -155,6 +165,8 @@ class DataChannelController : public SctpDataChannelControllerInterface,
   };
   DataChannelUsage channel_usage_ RTC_GUARDED_BY(signaling_thread()) =
       DataChannelUsage::kNeverUsed;
+
+  std::unique_ptr<DataChannelEventObserver> event_observer_;
 
   // Owning PeerConnection.
   PeerConnectionInternal* const pc_;

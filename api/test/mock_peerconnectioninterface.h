@@ -232,6 +232,10 @@ class MockPeerConnectionInterface : public webrtc::PeerConnectionInterface {
               StartRtcEventLog,
               (std::unique_ptr<RtcEventLogOutput>),
               (override));
+  MOCK_METHOD(void,
+              SetDataChannelEventObserver,
+              (std::unique_ptr<DataChannelEventObserver>),
+              (override));
   MOCK_METHOD(void, StopRtcEventLog, (), (override));
   MOCK_METHOD(void, Close, (), (override));
   MOCK_METHOD(rtc::Thread*, signaling_thread, (), (const, override));
