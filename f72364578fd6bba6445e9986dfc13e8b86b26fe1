@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7efed3db_6c4fa3c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T12:41:38Z",
+      "side": 1,
+      "message": "and do get someone who\u0027s capable of running PowerPoint in Arabic to check that it works for them - shouldn\u0027t be a problem, but with RTL languages, you never know...",
+      "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ecbc17b_4a70fe0e",
