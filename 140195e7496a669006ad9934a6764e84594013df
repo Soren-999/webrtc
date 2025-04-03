@@ -33,6 +33,298 @@
       "message": "Aaaand add the reviewers. PTAL at my earlier comment :)",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48dda8a7_929755b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "Not familiar enough with data channel to evaluate general idea of this patch, so focusing on readability/recommended [api] practices.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373e8331_856b12b0",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "may be add a TODO with link to the issue so that in 5 years there would be trace if there is still ongoing development for this class.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd03ed5_d3336ba6",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "please consider Timesetamp type instead\n\nas it is now it is unclear what are the units of this field (ms? ns?)\n`unix` suggests the epoch, so that might be good to keep until/unless we\u0027ll get Timestamp-like type with fixed epoch\n\n```suggestion\n    Timestamp unix_timestamp() const { return unix_timestamp_; }\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49907c3_2fb5d8c5",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "prefer pass/return absl::string_view instead\n\n```suggestion\n    absl::string_view label() const { return label_; }\n    void set_label(absl::string_view l) { label_ \u003d std::string(l); }\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b9cf9b_3572dba9",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "either pass by value and move, or use ArrayView instead of reference to the vector\n\n\n```suggestion\n    void set_data(std::vector\u003cuint8_t\u003e d) { data_ \u003d std::move(d); }\n```\n\n```suggestion\n    void set_data(ArrayView\u003cconst uint8_t\u003e d) { data_.assign(d.begin(), d.end()); }\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ee5311_126721d5",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "avoid auto as type is not obvious from the context.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad038543_5757018d",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "prefer explicit test:\n\n\n```suggestion\n        message.has_value()) {\n```\n\nif you prefer to be implicit, you do not need 2nd clause at all:\n`if (std::optional\u003c...\u003e message \u003d\n            BuildObserverMessage(sid, params.type, payload, Direction::kSend))`",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "908f043b_3b2387b0",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "I think beeing explicit here helps\n```suggestion\n    return std::nullopt;\n```",
+      "range": {
+        "startLine": 517,
+        "startChar": 11,
+        "endLine": 517,
+        "endChar": 13
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45613109_319ea316",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "comment duplicating two other comments:\nas of now you get `payload` by reference, then you create a temporary std::vector, pass const reference to it, and internally it is copied to another std::vector,\ni.e. there are 2 copies here right now.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b095ac4_081f5fe4",
+        "filename": "pc/data_channel_controller.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "rather than passing const reference to CowBuffer, prefer to pass ArrayView\u003cconst uint8_t\u003e\n\nor pass CowBuffer by value (it is not that expensive to copy), though in such case it would make sense to change message to store COWBuffer too to avoid a copy.",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c33d10f_d40d7f3d",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "this doesn\u0027t smell too good.\n\nanother approach is to structure test differently: set expectation first, pass the observer to class under test later:\n\n```\nclass MockDataChannelEventObserver : public DataChannelEventObserver {\n public: MOCK_METHOD(...); }\n...\n\nTEST_F(...) {\n  auto observer \u003d std::make_unique\u003cMockDataChannelEventObserver\u003e();\n  Message expected_message;\n  EXPECT_THAT(*ovserver, OnMessage(MessageEq(exepcted_message));\n  \n  dcc.SetEventObserver(\n      std::make_unique\u003cDataChannelEventObserverForTesting\u003e(\u0026mock_observer));\n   network_thread_.BlockingCall([\u0026] { ...  });\n  \n}\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6c00aa_05f73cd9",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Type_deduction\n\n“Use type deduction only if it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer. Do not use it merely to avoid the inconvenience of writing an explicit type.”",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 6
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7671aab0_55f80f68",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "http://go/totw/150\n\n“If the behavior you are mocking doesn\u0027t depend on the method arguments, you can now omit the list of argument matchers:”\n\n\n```suggestion\n  EXPECT_CALL(mock_observer, OnMessage).Times(0);\n```",
+      "range": {
+        "startLine": 342,
+        "startChar": 38,
+        "endLine": 342,
+        "endChar": 41
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db79c0dd_8a1a0133",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-03T11:37:18Z",
+      "side": 1,
+      "message": "CoWBuffer lives in webrtc namespace now\n```suggestion\n                 CopyOnWriteBuffer(\"beepboop!\"));\n```\n\n(but you likely won\u0027t need it at all if you follow my other comments)",
+      "range": {
+        "startLine": 345,
+        "startChar": 17,
+        "endLine": 345,
+        "endChar": 22
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
