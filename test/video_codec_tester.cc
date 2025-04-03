@@ -325,8 +325,15 @@ class TesterIvfWriter {
         ivf_file_writers_[spatial_idx] = std::move(ivf_writer);
       }
 
+      // IVF writer splits superframe into spatial layer frames. We want to dump
+      // whole superframe so that decoders can correctly decode the dump. Reset
+      // spatial index to get desired behavior.
+      EncodedImage frame_copy = encoded_frame;
+      frame_copy.SetSpatialIndex(std::nullopt);
+      frame_copy.SetSpatialLayerFrameSize(0, 0);
+
       // To play: ffplay -vcodec vp8|vp9|av1|hevc|h264 filename
-      ivf_file_writers_.at(spatial_idx)->WriteFrame(encoded_frame, codec_type);
+      ivf_file_writers_.at(spatial_idx)->WriteFrame(frame_copy, codec_type);
     });
   }
 
