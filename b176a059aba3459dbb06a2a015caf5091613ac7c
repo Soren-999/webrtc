@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01719594_4a5a87c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-04T06:57:10Z",
+      "side": 1,
+      "message": "Gaargh.",
+      "revId": "b176a059aba3459dbb06a2a015caf5091613ac7c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba2e121_1281f30b",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-04T06:57:10Z",
+      "side": 1,
+      "message": "You don\u0027t have to do this. Just call pc_-\u003eIsUnifiedPlan().",
+      "revId": "b176a059aba3459dbb06a2a015caf5091613ac7c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
