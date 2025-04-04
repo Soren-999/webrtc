@@ -37,7 +37,7 @@
 #include "api/crypto/crypto_options.h"
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/crypto/frame_encryptor_interface.h"
-#include "api/field_trials_view.h"
+#include "api/environment/environment.h"
 #include "api/frame_transformer_interface.h"
 #include "api/media_types.h"
 #include "api/rtc_error.h"
@@ -48,7 +48,6 @@
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
-#include "api/task_queue/task_queue_factory.h"
 #include "api/transport/rtp/rtp_source.h"
 #include "call/audio_send_stream.h"
 #include "call/audio_state.h"
@@ -59,7 +58,6 @@
 #include "media/base/media_config.h"
 #include "media/base/media_engine.h"
 #include "media/base/stream_params.h"
-#include "modules/async_audio_processing/async_audio_processing.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
@@ -83,14 +81,13 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
 
  public:
   WebRtcVoiceEngine(
-      webrtc::TaskQueueFactory* task_queue_factory,
-      webrtc::AudioDeviceModule* adm,
-      const rtc::scoped_refptr<webrtc::AudioEncoderFactory>& encoder_factory,
-      const rtc::scoped_refptr<webrtc::AudioDecoderFactory>& decoder_factory,
-      rtc::scoped_refptr<webrtc::AudioMixer> audio_mixer,
-      rtc::scoped_refptr<webrtc::AudioProcessing> audio_processing,
-      std::unique_ptr<webrtc::AudioFrameProcessor> owned_audio_frame_processor,
-      const webrtc::FieldTrialsView& trials);
+      const webrtc::Environment& env,
+      webrtc::scoped_refptr<webrtc::AudioDeviceModule> adm,
+      webrtc::scoped_refptr<webrtc::AudioEncoderFactory> encoder_factory,
+      webrtc::scoped_refptr<webrtc::AudioDecoderFactory> decoder_factory,
+      webrtc::scoped_refptr<webrtc::AudioMixer> audio_mixer,
+      webrtc::scoped_refptr<webrtc::AudioProcessing> audio_processing,
+      std::unique_ptr<webrtc::AudioFrameProcessor> audio_frame_processor);
 
   WebRtcVoiceEngine() = delete;
   WebRtcVoiceEngine(const WebRtcVoiceEngine&) = delete;
@@ -146,7 +143,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
   // easily at any time.
   void ApplyOptions(const AudioOptions& options);
 
-  webrtc::TaskQueueFactory* const task_queue_factory_;
+  const webrtc::Environment env_;
   std::unique_ptr<webrtc::TaskQueueBase, webrtc::TaskQueueDeleter>
       low_priority_worker_queue_;
 

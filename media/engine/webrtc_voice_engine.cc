@@ -30,6 +30,7 @@
 #include "absl/functional/any_invocable.h"
 #include "absl/functional/bind_front.h"
 #include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
 #include "absl/strings/string_view.h"
 #include "api/audio/audio_frame.h"
 #include "api/audio/audio_frame_processor.h"
@@ -45,6 +46,7 @@
 #include "api/call/audio_sink.h"
 #include "api/crypto/crypto_options.h"
 #include "api/crypto/frame_decryptor_interface.h"
+#include "api/environment/environment.h"
 #include "api/field_trials_view.h"
 #include "api/frame_transformer_interface.h"
 #include "api/make_ref_counted.h"
@@ -113,7 +115,9 @@
 namespace cricket {
 namespace {
 
+using ::webrtc::Environment;
 using ::webrtc::ParseRtpSsrc;
+using ::webrtc::scoped_refptr;
 
 constexpr size_t kMaxUnsignaledRecvStreams = 4;
 
@@ -453,25 +457,25 @@ std::vector<Codec> LegacyCollectCodecs(
 }  // namespace
 
 WebRtcVoiceEngine::WebRtcVoiceEngine(
-    webrtc::TaskQueueFactory* task_queue_factory,
-    webrtc::AudioDeviceModule* adm,
-    const rtc::scoped_refptr<webrtc::AudioEncoderFactory>& encoder_factory,
-    const rtc::scoped_refptr<webrtc::AudioDecoderFactory>& decoder_factory,
-    rtc::scoped_refptr<webrtc::AudioMixer> audio_mixer,
-    rtc::scoped_refptr<webrtc::AudioProcessing> audio_processing,
-    std::unique_ptr<webrtc::AudioFrameProcessor> audio_frame_processor,
-    const webrtc::FieldTrialsView& trials)
-    : task_queue_factory_(task_queue_factory),
-      adm_(adm),
-      encoder_factory_(encoder_factory),
-      decoder_factory_(decoder_factory),
-      audio_mixer_(audio_mixer),
-      apm_(audio_processing),
+    const Environment& env,
+    scoped_refptr<webrtc::AudioDeviceModule> adm,
+    scoped_refptr<webrtc::AudioEncoderFactory> encoder_factory,
+    scoped_refptr<webrtc::AudioDecoderFactory> decoder_factory,
+    scoped_refptr<webrtc::AudioMixer> audio_mixer,
+    scoped_refptr<webrtc::AudioProcessing> audio_processing,
+    std::unique_ptr<webrtc::AudioFrameProcessor> audio_frame_processor)
+    : env_(env),
+      adm_(std::move(adm)),
+      encoder_factory_(std::move(encoder_factory)),
+      decoder_factory_(std::move(decoder_factory)),
+      audio_mixer_(std::move(audio_mixer)),
+      apm_(std::move(audio_processing)),
       audio_frame_processor_(std::move(audio_frame_processor)),
       minimized_remsampling_on_mobile_trial_enabled_(
-          trials.IsEnabled("WebRTC-Audio-MinimizeResamplingOnMobile")),
+          env_.field_trials().IsEnabled(
+              "WebRTC-Audio-MinimizeResamplingOnMobile")),
       payload_types_in_transport_trial_enabled_(
-          trials.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+          env_.field_trials().IsEnabled("WebRTC-PayloadTypesInTransport")) {
   RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::WebRtcVoiceEngine";
   RTC_DCHECK(decoder_factory);
   RTC_DCHECK(encoder_factory);
@@ -498,7 +502,7 @@ void WebRtcVoiceEngine::Init() {
 
   // TaskQueue expects to be created/destroyed on the same thread.
   RTC_DCHECK(!low_priority_worker_queue_);
-  low_priority_worker_queue_ = task_queue_factory_->CreateTaskQueue(
+  low_priority_worker_queue_ = env_.task_queue_factory().CreateTaskQueue(
       "rtc-low-prio", webrtc::TaskQueueFactory::Priority::LOW);
 
   // Load our audio codec lists.
@@ -522,7 +526,8 @@ void WebRtcVoiceEngine::Init() {
   // No ADM supplied? Create a default one.
   if (!adm_) {
     adm_ = webrtc::AudioDeviceModule::Create(
-        webrtc::AudioDeviceModule::kPlatformDefaultAudio, task_queue_factory_);
+        webrtc::AudioDeviceModule::kPlatformDefaultAudio,
+        &env_.task_queue_factory());
   }
 #endif  // WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE
   RTC_CHECK(adm());
@@ -541,7 +546,7 @@ void WebRtcVoiceEngine::Init() {
     if (audio_frame_processor_) {
       config.async_audio_processing_factory =
           rtc::make_ref_counted<webrtc::AsyncAudioProcessing::Factory>(
-              std::move(audio_frame_processor_), *task_queue_factory_);
+              std::move(audio_frame_processor_), env_.task_queue_factory());
     }
     audio_state_ = webrtc::AudioState::Create(config);
   }
