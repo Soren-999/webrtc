@@ -138,6 +138,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda4ef77_ecfe9a18",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aaa4033_91d26f87",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f1197b_3305b18b",
@@ -155,6 +173,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "044c25ae_71ca7f39",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Renamed it to `DataChannelEventObserverInterface`",
+      "parentUuid": "c6f1197b_3305b18b",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8672d47_795993c6",
@@ -168,6 +204,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "why is this a new enum and not DataMessageType from api/transport/data_channel_transport_interface.h ?",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b767b202_28e0fa3f",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "The `Message` type only represent messages, which can be either a string or a binary blob.\n\nIf the observer interface were to be extended to include control messages or negotiation information they would have their own types and their own callbacks.",
+      "parentUuid": "c8672d47_795993c6",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -195,6 +249,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4752d15_2399c340",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Updated it to `unix_timestamp_ms`.\n\nWe want to be able to correlate logs, and the timestamp that is used for that in other logs (.har) is a unix timestamp. AFAIK the `Timestamp` type does not have an epoch.",
+      "parentUuid": "9bd03ed5_d3336ba6",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e045c5a9_8e722610",
@@ -212,6 +290,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb7dfe4_99dc2d43",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Added comment.",
+      "parentUuid": "e045c5a9_8e722610",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c49907c3_2fb5d8c5",
@@ -225,6 +321,30 @@
       "writtenOn": "2025-04-03T11:37:18Z",
       "side": 1,
       "message": "prefer pass/return absl::string_view instead\n\n```suggestion\n    absl::string_view label() const { return label_; }\n    void set_label(absl::string_view l) { label_ \u003d std::string(l); }\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ee7b0f_b4651743",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49907c3_2fb5d8c5",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -258,6 +378,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9bfd28_7f2a9283",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b9cf9b_3572dba9",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e3d677d_5afda763",
@@ -271,6 +415,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "have you decided that you don\u0027t need protocol? (it\u0027s a somewhat-silly part of the spec, in my opinion, but it\u0027s there, and people might use it.)",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae55356b_1b166779",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "We have discussed the format and noone mentioned the need or want for `protocol`.",
+      "parentUuid": "4e3d677d_5afda763",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -292,6 +454,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "733f37e1_d3a33a54",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Not if you refer to a class member",
+      "parentUuid": "85a68fec_8b6d48f7",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22cb1339_6b8515b0",
@@ -305,6 +485,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "This kind of if-jump is usually a sign of \"I couldn\u0027t be bothered to figure out the threading\". Which thread is this called from?",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbada9dd_375734c5",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "In prod it\u0027s called from the network thread, in tests it was called from the main thread. Anyhow, I removed this check and posted to the network thread in my tests instead.",
+      "parentUuid": "22cb1339_6b8515b0",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -326,6 +524,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4a688d_4a9003ef",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ee5311_126721d5",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad038543_5757018d",
@@ -343,6 +559,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59df8dab_e35a66bf",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Went with the 2nd option",
+      "parentUuid": "ad038543_5757018d",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a0cb990_59b18f72",
@@ -356,6 +590,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "There\u0027s no thread jump here. Are we OK with calling Chrome code directly from the network thread, or should we PostMessage?",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31694a7d_318844d1",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "I talked to Tommi, and the networking thread is the correct thread to use in this case.",
+      "parentUuid": "7a0cb990_59b18f72",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -379,6 +631,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf750510_d3fe7071",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Assuming you have found the channel in `sctp_data_channels_n_` it shouldn\u0027t be able to fail. `SendData` is called from the channel itself, so it must exist in `sctp_data_channels_n_`, and in `OnDataReceived` we also check that we have found it before calling `BuildObserverMessage`.\n\nIt can also \"fail\" by not being the correct type.\n\nWe have two options I think:\n1. Keep as is, we have the type check and iterator check in one place.\n2. Move the type and iterator check to the call site, then `BuildObserverMessage` wouldn\u0027t have to return an optional.",
+      "parentUuid": "5cb508ec_bbe4cceb",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adaac5d1_aff7b3f1",
         "filename": "pc/data_channel_controller.cc",
         "patchSetId": 6
@@ -396,6 +666,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d9840222_6ba7c96d",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Answered above",
+      "parentUuid": "adaac5d1_aff7b3f1",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "908f043b_3b2387b0",
         "filename": "pc/data_channel_controller.cc",
         "patchSetId": 6
@@ -407,6 +695,30 @@
       "writtenOn": "2025-04-03T11:37:18Z",
       "side": 1,
       "message": "I think beeing explicit here helps\n```suggestion\n    return std::nullopt;\n```",
+      "range": {
+        "startLine": 517,
+        "startChar": 11,
+        "endLine": 517,
+        "endChar": 13
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20775e81_9655ee72",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908f043b_3b2387b0",
       "range": {
         "startLine": 517,
         "startChar": 11,
@@ -451,6 +763,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "237b7dc1_e0c94a97",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Fixed by changing to ArrayView.",
+      "parentUuid": "45613109_319ea316",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b095ac4_081f5fe4",
@@ -464,6 +794,30 @@
       "writtenOn": "2025-04-03T11:37:18Z",
       "side": 1,
       "message": "rather than passing const reference to CowBuffer, prefer to pass ArrayView\u003cconst uint8_t\u003e\n\nor pass CowBuffer by value (it is not that expensive to copy), though in such case it would make sense to change message to store COWBuffer too to avoid a copy.",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb73b49_943a20e7",
+        "filename": "pc/data_channel_controller.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Updated to `ArrayView`.",
+      "parentUuid": "3b095ac4_081f5fe4",
       "range": {
         "startLine": 149,
         "startChar": 6,
@@ -491,6 +845,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3b19a1_d3490d14",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "I have tried getting sensible error messages from gmock several times, but AFAIK it\u0027s not possible. When an EXPECT/ASSERT fail it will simply print the object you tested, regardless of what matcher you use.",
+      "parentUuid": "920b50a6_87a7dd37",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2af6e0_2123b681",
@@ -510,6 +882,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ff5a381_7ed06549",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "When `SetEventObserver` is called it consumes the object (unique_ptr), so we need some object that we can hold onto in the test and mock against.\n\nI guess I could let `DataChannelControllerForTest` or `DataChannelControllerTest` implement it, but I think this is a bit cleaner.",
+      "parentUuid": "ad2af6e0_2123b681",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2349419d_defe4966",
         "filename": "pc/data_channel_controller_unittest.cc",
         "patchSetId": 6
@@ -521,6 +911,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "Deriving a struct from a class looks iffy, even if legal. Keep it a class with all members public; it looks cleaner.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223e0377_6b6b1030",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2349419d_defe4966",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -572,6 +980,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb15066e_7f645789",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Good to know, although I think it can quickly become less readable if you have expect multiple calls.",
+      "parentUuid": "647c495a_7127691a",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b6c00aa_05f73cd9",
@@ -585,6 +1017,30 @@
       "writtenOn": "2025-04-03T11:37:18Z",
       "side": 1,
       "message": "https://google.github.io/styleguide/cppguide.html#Type_deduction\n\n“Use type deduction only if it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer. Do not use it merely to avoid the inconvenience of writing an explicit type.”",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 6
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceac6404_6b6a04f7",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Not sure if `RTCErrorOr\u003crtc::scoped_refptr\u003cDataChannelInterface\u003e\u003e` is easier to read. Anyhow, update it.",
+      "parentUuid": "1b6c00aa_05f73cd9",
       "range": {
         "startLine": 270,
         "startChar": 2,
@@ -620,6 +1076,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "536a6541_dd18a1f8",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Updated and good to know, thanks!",
+      "parentUuid": "7671aab0_55f80f68",
+      "range": {
+        "startLine": 342,
+        "startChar": 38,
+        "endLine": 342,
+        "endChar": 41
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "db79c0dd_8a1a0133",
         "filename": "pc/data_channel_controller_unittest.cc",
         "patchSetId": 6
@@ -631,6 +1111,30 @@
       "writtenOn": "2025-04-03T11:37:18Z",
       "side": 1,
       "message": "CoWBuffer lives in webrtc namespace now\n```suggestion\n                 CopyOnWriteBuffer(\"beepboop!\"));\n```\n\n(but you likely won\u0027t need it at all if you follow my other comments)",
+      "range": {
+        "startLine": 345,
+        "startChar": 17,
+        "endLine": 345,
+        "endChar": 22
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7396c1a9_b5f6d2fb",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "updated",
+      "parentUuid": "db79c0dd_8a1a0133",
       "range": {
         "startLine": 345,
         "startChar": 17,
@@ -658,6 +1162,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0cfeef_b74b0e80",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "That would be future work, possible with native integration into DevTools as well.",
+      "parentUuid": "b81b1eb6_840ab241",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c3842e_ae755099",
@@ -671,6 +1193,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "This cries out for a constructor that takes *all* the arguments. Or a builder.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2327cf_e09a2ec0",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "This message type is not a primitive that should be used outside of WebRTC, and I expect noone to instantiate one of these themselves. Since this lives in api/ we want to have getters/setter, otherwise a struct would have been convenient.",
+      "parentUuid": "11c3842e_ae755099",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -694,6 +1234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b64f0d0d_ea027945",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "That could be followup work.",
+      "parentUuid": "c4d2588a_658dfec1",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7ecabf2_0b0dd64d",
         "filename": "pc/data_channel_controller_unittest.cc",
         "patchSetId": 6
@@ -705,6 +1263,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "Same comment here. If we get this kind of error, it needs flagging in webrtc-internals.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feda5fde_c947b370",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-04T13:15:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "c7ecabf2_0b0dd64d",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
