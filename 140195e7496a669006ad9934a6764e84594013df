@@ -863,6 +863,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fee7f5e_0711fd65",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-04T13:32:42Z",
+      "side": 1,
+      "message": "if you add AbslStringify for your type (see https://abseil.io/tips/215)\ngtest would use it to print the object.",
+      "parentUuid": "7b3b19a1_d3490d14",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2af6e0_2123b681",
@@ -994,6 +1012,30 @@
       "side": 1,
       "message": "Good to know, although I think it can quickly become less readable if you have expect multiple calls.",
       "parentUuid": "647c495a_7127691a",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43da44af_a9716148",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-04T13:32:42Z",
+      "side": 1,
+      "message": "Another trick that can make test readable - do not expect calls, instead save messages (Requires them to be copyable), and verify them later.\n\n\n```\nTEST_F(...) {\n  std::vector\u003cMessage\u003e messages;\n  auto stub \u003d std::make_unique\u003cObserverMock\u003e();\n  ON_CALL(*stub, OnMessage).WillByDefault[\u0026](const Messsage\u0026 m) { messages.push_back(m); });\n  tested_obest \u003d Create(..., std::move(stub));\n  \n  ...\n  ASSERT_THAT(messages, IsEmpty());\n  tested_object.Run();\n  ASSERT_THAT(messages, SizeIs(1));\n  EXPECT_THAT(messages.back(), MessageEq(...)); // or test message fields individually instead of introducing expected_message variable. bonus - nicer error messages showing exact fields mismatches\n  \n  tested_object.AnotherCall();\n  ASSERT_THAT(messages, SizeIs(2));\n  EXPECT_THAT(messages.back(), ...);\n}\n```",
+      "parentUuid": "cb15066e_7f645789",
       "range": {
         "startLine": 70,
         "startChar": 0,
