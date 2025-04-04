@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21fbeb4b_aaa5f9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-04T09:44:47Z",
+      "side": 1,
+      "message": "Yes, I have tested it manually. Couldn\u0027t find any other w",
+      "parentUuid": "e963844c_0aec2118",
+      "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ecbc17b_4a70fe0e",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-03T12:40:54Z",
       "side": 1,
       "message": "Please add a function-level comment saying that \"this works for powerpoint\" Perhaps even \"and must be updated whenever PowerPoint changes its title format\".",
+      "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cc0043_8806c1bd",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-04T09:44:47Z",
+      "side": 1,
+      "message": "Since this function is inside FullScreenPowerPointHandler, maybe the first comment is not needed?",
+      "parentUuid": "9ecbc17b_4a70fe0e",
       "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +122,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daef660c_ff91cdb3",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-04T09:44:47Z",
+      "side": 1,
+      "message": "It does not. Good find. I don\u0027t think we need right_pos at all, I\u0027m going to remove it.",
+      "parentUuid": "64b0d1e8_c80ed591",
+      "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ec62f0e_ba49d5d2",
@@ -103,6 +157,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5d0968_2a2e2dd7",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-04T09:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec62f0e_ba49d5d2",
+      "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14ea9af5_7ef8abd4",
@@ -116,6 +188,24 @@
       "writtenOn": "2025-04-03T12:40:54Z",
       "side": 1,
       "message": "why not just \"return title.substr(left_pos + 1, right_pos - left_pos - 1)\"?",
+      "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20104e1_7e851d68",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-04T09:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ea9af5_7ef8abd4",
       "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
