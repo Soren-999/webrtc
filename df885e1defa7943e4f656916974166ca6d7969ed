@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c36d06_bbf65968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6192
+      },
+      "writtenOn": "2025-04-04T14:39:06Z",
+      "side": 1,
+      "message": "Fix the issue introduced by https://chromium-review.googlesource.com/c/chromium/src/+/6421778",
+      "revId": "df885e1defa7943e4f656916974166ca6d7969ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
