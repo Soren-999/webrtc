@@ -40,6 +40,30 @@
       ],
       "revId": "f7acafa2d11e07407331f9b1067cea85149927dc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83079fd6_fd3291b4",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-04-04T09:28:03Z",
+      "side": 1,
+      "message": "This makes sense to me. If it\u0027s exactly zero, it should just be the one raw sample.",
+      "parentUuid": "480e7106_fde5aeab",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 28
+      },
+      "revId": "f7acafa2d11e07407331f9b1067cea85149927dc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
