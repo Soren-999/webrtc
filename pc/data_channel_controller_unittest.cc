@@ -16,6 +16,7 @@
 #include "pc/peer_connection_internal.h"
 #include "pc/sctp_data_channel.h"
 #include "pc/test/mock_peer_connection_internal.h"
+#include "rtc_base/fake_clock.h"
 #include "rtc_base/null_socket_server.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -25,8 +26,21 @@ namespace webrtc {
 
 namespace {
 
+using Message = DataChannelEventObserverInterface::Message;
+using ::testing::_;
 using ::testing::NiceMock;
 using ::testing::Return;
+
+constexpr uint8_t kSomeData[] = {5, 4, 3, 2, 1};
+
+MATCHER_P(MessageEq, expected, "") {
+  return arg.unix_timestamp_ms() == expected.unix_timestamp_ms() &&
+         arg.datachannel_id() == expected.datachannel_id() &&
+         arg.label() == expected.label() &&
+         arg.direction() == expected.direction() &&
+         arg.data_type() == expected.data_type() &&
+         arg.data() == expected.data();
+}
 
 class MockDataChannelTransport : public DataChannelTransportInterface {
  public:
@@ -54,6 +68,23 @@ class MockDataChannelTransport : public DataChannelTransportInterface {
               SetBufferedAmountLowThreshold,
               (int channel_id, size_t bytes),
               (override));
+};
+
+struct MockDataChannelEventObserver {
+  MOCK_METHOD(void,
+              OnMessage,
+              (const DataChannelEventObserverInterface::Message& message));
+};
+
+class DataChannelEventObserverForTesting
+    : public DataChannelEventObserverInterface {
+ public:
+  explicit DataChannelEventObserverForTesting(MockDataChannelEventObserver* obs)
+      : obs(obs) {
+    RTC_CHECK(obs);
+  }
+  void OnMessage(const Message& message) override { obs->OnMessage(message); }
+  MockDataChannelEventObserver* obs;
 };
 
 // Convenience class for tests to ensure that shutdown methods for DCC
@@ -90,12 +121,15 @@ class DataChannelControllerTest : public ::testing::Test {
     ON_CALL(*pc_, signaling_thread)
         .WillByDefault(Return(rtc::Thread::Current()));
     ON_CALL(*pc_, network_thread).WillByDefault(Return(&network_thread_));
+    ON_CALL(*pc_, worker_thread).WillByDefault(Return(&network_thread_));
   }
 
   ~DataChannelControllerTest() override {
     run_loop_.Flush();
     network_thread_.Stop();
   }
+
+  ScopedBaseFakeClock clock_;
 
   test::RunLoop run_loop_;
   rtc::Thread network_thread_;
@@ -230,6 +264,248 @@ TEST_F(DataChannelControllerTest, NoStreamIdReuseWhileClosing) {
                          "label3", InternalDataChannelInit(DataChannelInit()))
                       .MoveValue();
   EXPECT_EQ(channel3->id(), channel1->id());
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotifiedOnStringMessageSent) {
+  NiceMock<MockDataChannelTransport> transport;
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  network_thread_.BlockingCall([&]() {
+    dcc.SetEventObserver(
+        std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+  });
+
+  auto ret = dcc.InternalCreateDataChannelWithProxy(
+      "TestingSomeSendStuff",
+      InternalDataChannelInit(DataChannelInit{.negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  clock_.SetTime(Timestamp::Millis(123));
+  Message expected_message;
+  expected_message.set_unix_timestamp_ms(123);
+  expected_message.set_datachannel_id(5);
+  expected_message.set_label("TestingSomeSendStuff");
+  expected_message.set_direction(Message::Direction::kSend);
+  expected_message.set_data_type(Message::DataType::kString);
+  expected_message.set_data(kSomeData);
+
+  EXPECT_CALL(mock_observer, OnMessage(MessageEq(expected_message)));
+  network_thread_.BlockingCall([&]() {
+    dcc.SendData(StreamId(5), {.type = DataMessageType::kText},
+                 CopyOnWriteBuffer(kSomeData));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotifiedOnBinaryMessageSent) {
+  NiceMock<MockDataChannelTransport> transport;
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  network_thread_.BlockingCall([&]() {
+    dcc.SetEventObserver(
+        std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+  });
+
+  auto ret = dcc.InternalCreateDataChannelWithProxy(
+      "TestingSomeSendStuff",
+      InternalDataChannelInit(DataChannelInit{.negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  clock_.SetTime(Timestamp::Millis(123));
+  Message expected_message;
+  expected_message.set_unix_timestamp_ms(123);
+  expected_message.set_datachannel_id(5);
+  expected_message.set_label("TestingSomeSendStuff");
+  expected_message.set_direction(Message::Direction::kSend);
+  expected_message.set_data_type(Message::DataType::kBinary);
+  expected_message.set_data(kSomeData);
+
+  EXPECT_CALL(mock_observer, OnMessage(MessageEq(expected_message)));
+  network_thread_.BlockingCall([&]() {
+    dcc.SendData(StreamId(5), {.type = DataMessageType::kBinary},
+                 CopyOnWriteBuffer(kSomeData));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotNotifiedOnControlMessageSent) {
+  NiceMock<MockDataChannelTransport> transport;
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  network_thread_.BlockingCall([&]() {
+    dcc.SetEventObserver(
+        std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+  });
+
+  RTCErrorOr<rtc::scoped_refptr<DataChannelInterface>> ret =
+      dcc.InternalCreateDataChannelWithProxy(
+          "TestingSomeSendStuff", InternalDataChannelInit(DataChannelInit{
+                                      .negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  EXPECT_CALL(mock_observer, OnMessage(_)).Times(0);
+  network_thread_.BlockingCall([&]() {
+    dcc.SendData(StreamId(5), {.type = DataMessageType::kControl},
+                 CopyOnWriteBuffer(kSomeData));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotNotifiedOnTransportFailed) {
+  NiceMock<MockDataChannelTransport> transport;
+  ON_CALL(transport, SendData)
+      .WillByDefault(Return(RTCError(RTCErrorType::INVALID_STATE)));
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  network_thread_.BlockingCall([&]() {
+    dcc.SetEventObserver(
+        std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+  });
+
+  RTCErrorOr<rtc::scoped_refptr<DataChannelInterface>> ret =
+      dcc.InternalCreateDataChannelWithProxy(
+          "TestingSomeSendStuff", InternalDataChannelInit(DataChannelInit{
+                                      .negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  EXPECT_CALL(mock_observer, OnMessage(_)).Times(0);
+  network_thread_.BlockingCall([&]() {
+    dcc.SendData(StreamId(5), {.type = DataMessageType::kText},
+                 CopyOnWriteBuffer(kSomeData));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotifiedOnStringMessageReceived) {
+  NiceMock<MockDataChannelTransport> transport;
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  network_thread_.BlockingCall([&]() {
+    dcc.SetEventObserver(
+        std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+  });
+
+  RTCErrorOr<rtc::scoped_refptr<DataChannelInterface>> ret =
+      dcc.InternalCreateDataChannelWithProxy(
+          "TestingSomeReceiveStuff", InternalDataChannelInit(DataChannelInit{
+                                         .negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  clock_.SetTime(Timestamp::Millis(123));
+  Message expected_message;
+  expected_message.set_unix_timestamp_ms(123);
+  expected_message.set_datachannel_id(5);
+  expected_message.set_label("TestingSomeReceiveStuff");
+  expected_message.set_direction(Message::Direction::kReceive);
+  expected_message.set_data_type(Message::DataType::kString);
+  expected_message.set_data(kSomeData);
+
+  EXPECT_CALL(mock_observer, OnMessage(MessageEq(expected_message)));
+  network_thread_.BlockingCall([&]() {
+    dcc.OnDataReceived(5, DataMessageType::kText, CopyOnWriteBuffer(kSomeData));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotifiedOnBinaryMessageReceived) {
+  NiceMock<MockDataChannelTransport> transport;
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  network_thread_.BlockingCall([&]() {
+    dcc.SetEventObserver(
+        std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+  });
+
+  RTCErrorOr<rtc::scoped_refptr<DataChannelInterface>> ret =
+      dcc.InternalCreateDataChannelWithProxy(
+          "TestingSomeReceiveStuff", InternalDataChannelInit(DataChannelInit{
+                                         .negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  clock_.SetTime(Timestamp::Millis(123));
+  Message expected_message;
+  expected_message.set_unix_timestamp_ms(123);
+  expected_message.set_datachannel_id(5);
+  expected_message.set_label("TestingSomeReceiveStuff");
+  expected_message.set_direction(Message::Direction::kReceive);
+  expected_message.set_data_type(Message::DataType::kBinary);
+  expected_message.set_data(kSomeData);
+
+  EXPECT_CALL(mock_observer, OnMessage(MessageEq(expected_message)));
+  network_thread_.BlockingCall([&]() {
+    dcc.OnDataReceived(5, DataMessageType::kBinary,
+                       CopyOnWriteBuffer(kSomeData));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotNotifiedOnControlMessageReceived) {
+  NiceMock<MockDataChannelTransport> transport;
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  network_thread_.BlockingCall([&]() {
+    dcc.SetEventObserver(
+        std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+  });
+
+  RTCErrorOr<rtc::scoped_refptr<DataChannelInterface>> ret =
+      dcc.InternalCreateDataChannelWithProxy(
+          "TestingSomeReceiveStuff", InternalDataChannelInit(DataChannelInit{
+                                         .negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  EXPECT_CALL(mock_observer, OnMessage(_)).Times(0);
+  network_thread_.BlockingCall([&]() {
+    dcc.OnDataReceived(5, DataMessageType::kControl,
+                       CopyOnWriteBuffer(kSomeData));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
+}
+
+TEST_F(DataChannelControllerTest, ObserverNotNotifiedOnUnknownId) {
+  NiceMock<MockDataChannelTransport> transport;
+  DataChannelControllerForTest dcc(pc_.get(), &transport);
+  MockDataChannelEventObserver mock_observer;
+  network_thread_.BlockingCall([&]() {
+    dcc.SetEventObserver(
+        std::make_unique<DataChannelEventObserverForTesting>(&mock_observer));
+  });
+
+  RTCErrorOr<rtc::scoped_refptr<DataChannelInterface>> ret =
+      dcc.InternalCreateDataChannelWithProxy(
+          "TestingSomeReceiveStuff", InternalDataChannelInit(DataChannelInit{
+                                         .negotiated = true, .id = 5}));
+  ASSERT_TRUE(ret.ok());
+  auto channel = ret.MoveValue();
+
+  EXPECT_CALL(mock_observer, OnMessage(_)).Times(0);
+  network_thread_.BlockingCall([&]() {
+    dcc.OnDataReceived(3, DataMessageType::kText, CopyOnWriteBuffer(kSomeData));
+  });
+
+  channel->Close();
+  run_loop_.Flush();
 }
 
 }  // namespace
