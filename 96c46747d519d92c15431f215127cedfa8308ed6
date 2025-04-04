@@ -16,6 +16,24 @@
       "message": "I miss a test case that fails w/o the patch, and works when patch is applied.",
       "revId": "96c46747d519d92c15431f215127cedfa8308ed6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c600096_aa093ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5670
+      },
+      "writtenOn": "2025-04-04T13:04:16Z",
+      "side": 1,
+      "message": "I\u0027ll see about adding tests for this class separately.",
+      "parentUuid": "a5015b13_c10a55c3",
+      "revId": "96c46747d519d92c15431f215127cedfa8308ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
