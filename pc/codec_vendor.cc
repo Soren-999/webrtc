@@ -244,7 +244,20 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
         return suggestion.MoveError();
       }
       red_codec.id = suggestion.value();
-      offered_codecs.push_back(red_codec);
+      // The rewrite of the parameter may have turned the RED codec into
+      // one that is already present.
+      bool skip = false;
+      for (const Codec& present_codec : offered_codecs) {
+        if (present_codec.id == red_codec.id) {
+          RTC_DCHECK(
+              webrtc::MatchesWithReferenceAttributes(present_codec, red_codec));
+          skip = true;
+          break;
+        }
+      }
+      if (!skip) {
+        offered_codecs.push_back(red_codec);
+      }
     }
   }
   offered_codecs.CheckConsistency();
@@ -255,6 +268,7 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
 // already exist in `offered_codecs` and ensure the payload types don't
 // collide.
 // OLD VERSION - uses UsedPayloadTypes
+/*
 void MergeCodecs(const CodecList& reference_codecs,
                  CodecList& offered_codecs,
                  UsedPayloadTypes* used_pltypes) {
@@ -321,6 +335,7 @@ void MergeCodecs(const CodecList& reference_codecs,
   }
   offered_codecs.CheckConsistency();
 }
+*/
 
 // `codecs` is a full list of codecs with correct payload type mappings, which
 // don't conflict with mappings of the other media type; `supported_codecs` is
@@ -640,9 +655,11 @@ webrtc::RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
   }
   // Add our codecs that are not in the current description.
   if (media_description_options.type == webrtc::MediaType::AUDIO) {
-    MergeCodecs(all_audio_codecs(), mid, codecs, pt_suggester);
+    MergeCodecs(audio_recv_codecs(), mid, codecs, pt_suggester);
+    MergeCodecs(audio_send_codecs(), mid, codecs, pt_suggester);
   } else {
-    MergeCodecs(all_video_codecs(), mid, codecs, pt_suggester);
+    MergeCodecs(video_recv_codecs(), mid, codecs, pt_suggester);
+    MergeCodecs(video_send_codecs(), mid, codecs, pt_suggester);
   }
   CodecList filtered_codecs;
   CodecList supported_codecs =
@@ -769,9 +786,11 @@ webrtc::RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
   }
   // Add all our supported codecs
   if (media_description_options.type == webrtc::MediaType::AUDIO) {
-    MergeCodecs(all_audio_codecs(), mid, codecs, pt_suggester);
+    MergeCodecs(audio_recv_codecs(), mid, codecs, pt_suggester);
+    MergeCodecs(audio_send_codecs(), mid, codecs, pt_suggester);
   } else {
-    MergeCodecs(all_video_codecs(), mid, codecs, pt_suggester);
+    MergeCodecs(video_recv_codecs(), mid, codecs, pt_suggester);
+    MergeCodecs(video_send_codecs(), mid, codecs, pt_suggester);
   }
   CodecList filtered_codecs;
   CodecList negotiated_codecs;
@@ -964,6 +983,7 @@ CodecList CodecVendor::GetAudioCodecsForAnswer(
   RTC_CHECK_NOTREACHED();
 }
 
+/*
 CodecList CodecVendor::all_video_codecs() const {
   CodecList all_codecs;
   UsedPayloadTypes used_payload_types;
@@ -1000,6 +1020,7 @@ CodecList CodecVendor::all_audio_codecs() const {
   }
   return codecs;
 }
+*/
 
 CodecList CodecVendor::audio_sendrecv_codecs() const {
   // Use NegotiateCodecs to merge our codec lists, since the operation is

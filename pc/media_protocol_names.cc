@@ -15,6 +15,8 @@
 
 #include <string>
 
+#include "absl/strings/string_view.h"
+
 namespace cricket {
 
 // The official registry of RTP parameters is at
