@@ -174,7 +174,6 @@ rtc_library("video_adapter") {
     "../rtc_base:timeutils",
     "../rtc_base/synchronization:mutex",
     "../rtc_base/system:rtc_export",
-    "../system_wrappers:field_trial",
   ]
 }
 
@@ -543,7 +542,6 @@ rtc_library("rtc_internal_video_codecs") {
     "../rtc_base:checks",
     "../rtc_base:logging",
     "../rtc_base/system:rtc_export",
-    "../system_wrappers:field_trial",
     "../test:fake_video_codecs",
     "//third_party/abseil-cpp/absl/container:inlined_vector",
     "//third_party/abseil-cpp/absl/strings",
@@ -614,7 +612,6 @@ rtc_library("rtc_audio_video") {
     "../api/task_queue",
     "../api/task_queue:pending_task_safety_flag",
     "../api/transport:bitrate_settings",
-    "../api/transport:field_trial_based_config",
     "../api/transport/rtp:rtp_source",
     "../api/units:data_rate",
     "../api/units:time_delta",
@@ -801,7 +798,6 @@ rtc_library("rtc_data_sctp_transport_factory") {
     deps += [
       ":rtc_data_dcsctp_transport",
       "../system_wrappers",
-      "../system_wrappers:field_trial",
     ]
   }
 }
