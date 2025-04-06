@@ -226,6 +226,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a465ded_3c747cd8",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-06T11:36:56Z",
+      "side": 1,
+      "message": "Well - DataType is a true subset of DataMessageType. The only time you use it in this code is for translating from DataMessageType. The overhead of reusing it is that you will have to add a \"default: notreached\" to switch statements that switch on it.\nAnd if you add a form of message for controls too, you need the third enum value.",
+      "parentUuid": "b767b202_28e0fa3f",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bd03ed5_d3336ba6",
@@ -433,6 +451,24 @@
       "side": 1,
       "message": "We have discussed the format and noone mentioned the need or want for `protocol`.",
       "parentUuid": "4e3d677d_5afda763",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e74b37f_9ae3c7c5",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-06T11:36:56Z",
+      "side": 1,
+      "message": "Consider it mentioned :-) \"We\" probably includes just a small subset of all libwebrtc users.",
+      "parentUuid": "ae55356b_1b166779",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -916,6 +952,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "217cf7d1_09aa779d",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-06T11:36:56Z",
+      "side": 1,
+      "message": "Ah, it\u0027s the \"hold on to a reference to the mock but give away ownership\" quandary.\nNot happy, but accepting.",
+      "parentUuid": "3ff5a381_7ed06549",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2349419d_defe4966",
@@ -1259,6 +1313,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14e00c38_f41a8f98",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-06T11:36:56Z",
+      "side": 1,
+      "message": "Well - it\u0027s used in Chromium, since that\u0027s where the logs are consumed. And it\u0027s part of api/, so we\u0027re implicitly saying that other consumers may want to consume it too.\nTests for logging code are the only likely instantiators outside of WebRTC, but just the tests made me make this comment.",
+      "parentUuid": "1d2327cf_e09a2ec0",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4d2588a_658dfec1",
         "filename": "pc/data_channel_controller_unittest.cc",
         "patchSetId": 6
@@ -1288,6 +1360,24 @@
       "side": 1,
       "message": "That could be followup work.",
       "parentUuid": "c4d2588a_658dfec1",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15037fef_390ba689",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-06T11:36:56Z",
+      "side": 1,
+      "message": "I\u0027m happy to see a TODO: issue - extend to log control messages.",
+      "parentUuid": "b64f0d0d_ea027945",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
