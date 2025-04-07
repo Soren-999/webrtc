@@ -16,6 +16,24 @@
       "message": "Wondered whether you should return false in keeping with the default implementation (proving that nobody cares about the return value at the moment), but decided that it\u0027s OK.",
       "revId": "5854a40f459df21dbb47d7ff7814102665a4e9b3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95377e2_6937c44c",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-07T11:51:56Z",
+      "side": 1,
+      "message": "looking up the current return value would have been clever!\nnow changed...",
+      "parentUuid": "db03c507_22945344",
+      "revId": "5854a40f459df21dbb47d7ff7814102665a4e9b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
