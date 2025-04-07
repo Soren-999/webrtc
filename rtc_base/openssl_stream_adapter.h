@@ -259,6 +259,7 @@ class OpenSSLStreamAdapter final : public SSLStreamAdapter {
 
   int retransmission_count_ = 0;
 
+  const bool split_handshake_evenly_ = false;
   // Experimental flag to enable Post-Quantum Cryptography TLS.
   const bool enable_dtls_pqc_ = false;
 };
