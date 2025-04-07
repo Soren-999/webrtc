@@ -10,12 +10,11 @@
 
 #include "modules/video_coding/codecs/av1/dav1d_decoder.h"
 
+#include <cstdint>
 #include <memory>
 #include <optional>
-#include <string>
 #include <utility>
 
-#include "absl/functional/any_invocable.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
