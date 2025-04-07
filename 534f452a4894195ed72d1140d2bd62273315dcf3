@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80fc12e_1391fa46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-07T22:03:38Z",
+      "side": 1,
+      "message": "Thanks for this CL and for addressing this issue!",
+      "revId": "534f452a4894195ed72d1140d2bd62273315dcf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdeeaf59_96dabd4c",
+        "filename": "common_audio/fir_filter_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-07T22:03:38Z",
+      "side": 1,
+      "message": "Thanks for looking into this.\n\nHowever, I think this code, and the code below, could be simplifies a lot by instead using std::array\u003cfloat, instead as that bundles the size.\n\nE.g., make this \nconstexpr std::array\u003cfloat, 5\u003e kCoefficients[] \u003d {0.2f, 0.3f, 0.5f, 0.7f, 0.11f};\n\nThe same thing would then hold for the arrays.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 67
+      },
+      "revId": "534f452a4894195ed72d1140d2bd62273315dcf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c967e436_f955d139",
+        "filename": "common_audio/vad/vad_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-07T22:03:38Z",
+      "side": 1,
+      "message": "Somewhat nit, but maybe instead use kInvalidRates as that better follows the naming in WebRtcVad_ValidRateAndFrameLength\n\nSame comment that kFrameLengthsWithInvalid maybe would be better named as kInvalidFrameLengths",
+      "range": {
+        "startLine": 133,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "534f452a4894195ed72d1140d2bd62273315dcf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
