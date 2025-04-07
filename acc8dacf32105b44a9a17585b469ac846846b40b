@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1a9acf_97cf408b",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "137d077c_709d1db4",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "acc8dacf32105b44a9a17585b469ac846846b40b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "063b3078_937f5d04",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-04T13:47:06Z",
       "side": 1,
       "message": "iwyu\n\n#include \"absl/strings/string_view.h\"\n#include \"api/array_view.h\"\n\n(Odd that iwyu_verifier bot haven\u0027t spot this issue...)",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "acc8dacf32105b44a9a17585b469ac846846b40b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a231307_f376f0b6",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Probably because of me using a `No-iwyu:` tag in the description. I will take another stab at using it, but the magical `webrtc_cclean` script caused that error message when I ran it. Maybe I\u0027m using it wrong.",
+      "parentUuid": "063b3078_937f5d04",
       "range": {
         "startLine": 43,
         "startChar": 4,
@@ -89,6 +137,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aa141292_1623deef",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "073f230b_a31779aa",
+      "range": {
+        "startLine": 511,
+        "startChar": 57,
+        "endLine": 511,
+        "endChar": 61
+      },
+      "revId": "acc8dacf32105b44a9a17585b469ac846846b40b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "466a23b2_120ee344",
         "filename": "pc/data_channel_controller.h",
         "patchSetId": 9
@@ -100,6 +172,30 @@
       "writtenOn": "2025-04-04T13:47:06Z",
       "side": 1,
       "message": "ArrayView is in webrtc namespace now (rtc::ArrayView is a legacy alias)\n```suggestion\n      ArrayView\u003cconst uint8_t\u003e payload,\n```",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 11
+      },
+      "revId": "acc8dacf32105b44a9a17585b469ac846846b40b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2408769a_e947ffe6",
+        "filename": "pc/data_channel_controller.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "466a23b2_120ee344",
       "range": {
         "startLine": 151,
         "startChar": 7,
@@ -123,6 +219,30 @@
       "writtenOn": "2025-04-04T13:47:06Z",
       "side": 1,
       "message": "can you please review all new \u0027auto\u0027 if they can be understood from the context.",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 6
+      },
+      "revId": "acc8dacf32105b44a9a17585b469ac846846b40b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d64b31_e72ab485",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Done, here and for all other tests added in this CL.",
+      "parentUuid": "4b33c481_e115d69d",
       "range": {
         "startLine": 309,
         "startChar": 2,
@@ -158,6 +278,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b68d7f27_71ff84a5",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86970ad9_93638e45",
+      "range": {
+        "startLine": 343,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 54
+      },
+      "revId": "acc8dacf32105b44a9a17585b469ac846846b40b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "981e72f5_924a297e",
         "filename": "pc/peer_connection.h",
         "patchSetId": 9
@@ -169,6 +313,30 @@
       "writtenOn": "2025-04-04T13:47:06Z",
       "side": 1,
       "message": "adding \u0027Interface\u0027 suffix to the function doesn\u0027t smell right.\n(But \u0027Interface\u0027 for the type that is interface looks right)\n\n```suggestion\n  void SetDataChannelEventObserver(\n```",
+      "range": {
+        "startLine": 265,
+        "startChar": 34,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "acc8dacf32105b44a9a17585b469ac846846b40b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e44ac6_a42df4e8",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Oops, search replace error, fixed.",
+      "parentUuid": "981e72f5_924a297e",
       "range": {
         "startLine": 265,
         "startChar": 34,

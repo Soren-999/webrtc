@@ -917,6 +917,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c334c1_0bd96af1",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Sure, but it\u0027s both invasive and it will print the object no matter what the matcher cares about.",
+      "parentUuid": "4fee7f5e_0711fd65",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2af6e0_2123b681",
@@ -966,6 +984,24 @@
       "side": 1,
       "message": "Ah, it\u0027s the \"hold on to a reference to the mock but give away ownership\" quandary.\nNot happy, but accepting.",
       "parentUuid": "3ff5a381_7ed06549",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deffce0c_e8ad0224",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "I updated the tests according to Danils comment, so now we don\u0027t have this quandry anymore 😊",
+      "parentUuid": "217cf7d1_09aa779d",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -1090,6 +1126,30 @@
       "side": 1,
       "message": "Another trick that can make test readable - do not expect calls, instead save messages (Requires them to be copyable), and verify them later.\n\n\n```\nTEST_F(...) {\n  std::vector\u003cMessage\u003e messages;\n  auto stub \u003d std::make_unique\u003cObserverMock\u003e();\n  ON_CALL(*stub, OnMessage).WillByDefault[\u0026](const Messsage\u0026 m) { messages.push_back(m); });\n  tested_obest \u003d Create(..., std::move(stub));\n  \n  ...\n  ASSERT_THAT(messages, IsEmpty());\n  tested_object.Run();\n  ASSERT_THAT(messages, SizeIs(1));\n  EXPECT_THAT(messages.back(), MessageEq(...)); // or test message fields individually instead of introducing expected_message variable. bonus - nicer error messages showing exact fields mismatches\n  \n  tested_object.AnotherCall();\n  ASSERT_THAT(messages, SizeIs(2));\n  EXPECT_THAT(messages.back(), ...);\n}\n```",
       "parentUuid": "cb15066e_7f645789",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c11d2c_1772e871",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "That is cleaner, updated!",
+      "parentUuid": "43da44af_a9716148",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -1331,6 +1391,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "116fa8e9_66ca9b86",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "Sorry, was I meant to say is that it will not be instantiated outside of WebRTC, it will ofc be used by others. What you say about testing is probably true though. Many (most?) types living in api/ are not primitives, yet they still end up being piped through many layers of non-WebRTC code unfortunately 😞\n\nI lean towards keeping the message type \"clean\", WDYT?",
+      "parentUuid": "14e00c38_f41a8f98",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4d2588a_658dfec1",
         "filename": "pc/data_channel_controller_unittest.cc",
         "patchSetId": 6
@@ -1378,6 +1456,24 @@
       "side": 1,
       "message": "I\u0027m happy to see a TODO: issue - extend to log control messages.",
       "parentUuid": "b64f0d0d_ea027945",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb49be5_f89f35b5",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T11:06:58Z",
+      "side": 1,
+      "message": "We haven\u0027t decided if or when that would be done, should I still add a TODO?",
+      "parentUuid": "15037fef_390ba689",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
