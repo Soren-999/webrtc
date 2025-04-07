@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dec0cce6_64edb9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-07T11:43:22Z",
+      "side": 1,
+      "message": "I think we should have tests. Breaking the parsing code (left bracket, right bracket...) out of the Windows-specific code (HWND...) would facilitate such testing; it\u0027s also better for code organization.\n\nSince this CL has already landed, this suggestion is for a follow-up.",
+      "parentUuid": "21fbeb4b_aaa5f9d6",
+      "revId": "f72364578fd6bba6445e9986dfc13e8b86b26fe1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ecbc17b_4a70fe0e",
         "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
         "patchSetId": 4

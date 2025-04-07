@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90873dba_8cc838fc",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-07T11:43:22Z",
+      "side": 1,
+      "message": "I wonder how \"left bracket\" works in the context of RTL languages like Hebrew and Arabic. We might want to use first/last or opener/closer instead.",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 25
+      },
+      "revId": "20843d17ab8916a087c6a61a10c7463c0761d108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
