@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52697c66_819a06ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T14:10:26Z",
+      "side": 1,
+      "message": "Misconfigured script from my side, should have applied the tool correctly now.",
+      "parentUuid": "a06f8a28_b5e51a64",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80951560_573dba41",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "I\u0027m unhappy with the bug description - it just says \"Implement DataChannel logging in chrome/webrtc_internals\".\nI would expect either a brief design in the bug (what the components are going to be) or a link to a design document.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c183d590_bcd8a121",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T14:10:26Z",
+      "side": 1,
+      "message": "Added a short description to the bug.",
+      "parentUuid": "80951560_573dba41",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -1510,6 +1546,24 @@
       "side": 1,
       "message": "It\u0027s fine to have a TODO: evaluate if we need control message logging - the important thing is that we don\u0027t forget.",
       "parentUuid": "feb49be5_f89f35b5",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3200eb5a_e53f18ac",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-07T14:10:26Z",
+      "side": 1,
+      "message": "Added a todo in `data_channel_event_observer_interface.h`",
+      "parentUuid": "2d6bc266_1c8a66f7",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
