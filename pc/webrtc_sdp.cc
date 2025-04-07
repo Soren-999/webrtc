@@ -56,6 +56,7 @@
 #include "pc/simulcast_description.h"
 #include "pc/simulcast_sdp_serializer.h"
 #include "rtc_base/arraysize.h"
+#include "rtc_base/base64.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/ip_address.h"
@@ -182,6 +183,9 @@ static const char kAttributeInactive[] = "inactive";
 static const char kAttributeSctpPort[] = "sctp-port";
 static const char kAttributeMaxMessageSize[] = "max-message-size";
 static const int kDefaultSctpMaxMessageSize = 65536;
+// draft-todosnap
+static const char kAttributeSctpSnap[] = "sctp-init";
+
 // draft-ietf-mmusic-sdp-simulcast-13
 // a=simulcast
 static const char kAttributeSimulcast[] = "simulcast";
@@ -1273,6 +1277,32 @@ bool ParseSctpMaxMessageSize(absl::string_view line,
   return true;
 }
 
+bool ParseSctpSnapCookie(absl::string_view line,
+                         std::vector<uint8_t>* cookie,
+                         SdpParseError* error) {
+  // draft-todo-snap
+  // a=sctp-init:<base64("CookieMonster")>
+  std::string base64_cookie;
+  if (!GetValue(line, kAttributeSctpSnap, &base64_cookie, error)) {
+    return false;
+  }
+  std::optional<std::string> decoded_cookie = Base64Decode(base64_cookie);
+  if (!decoded_cookie) {
+    return ParseFailed(line, "Base64 decoding of sctp-init failed.", error);
+  }
+  *cookie =
+      std::vector<uint8_t>(decoded_cookie->begin(), decoded_cookie->end());
+  return true;
+}
+
+void WriteSctpSnapCookie(const std::vector<uint8_t>& cookie,
+                         StringBuilder* os) {
+  // draft-todo-snap
+  // a=sctp-init:<base64("CookieMonster")>
+  InitAttrLine(kAttributeSctpSnap, os);
+  *os << kSdpDelimiterColon << Base64Encode(cookie);
+}
+
 bool ParseExtmap(absl::string_view line,
                  RtpExtension* extmap,
                  SdpParseError* error) {
@@ -1324,7 +1354,7 @@ static void BuildSctpContentAttributes(
     const SctpDataContentDescription* data_desc) {
   StringBuilder os;
   if (data_desc->use_sctpmap()) {
-    // draft-ietf-mmusic-sctp-sdp-04
+    // draft-ietf-mmusic-sctp-sdp-04 (legacy)
     // a=sctpmap:sctpmap-number  protocol  [streams]
     InitAttrLine(kAttributeSctpmap, &os);
     os << kSdpDelimiterColon << data_desc->port() << kSdpDelimiterSpace
@@ -1340,6 +1370,12 @@ static void BuildSctpContentAttributes(
     if (data_desc->max_message_size() != kDefaultSctpMaxMessageSize) {
       InitAttrLine(kAttributeMaxMessageSize, &os);
       os << kSdpDelimiterColon << data_desc->max_message_size();
+      AddLine(os.str(), message);
+    }
+    // draft-todo-snap
+    auto snap_cookie = data_desc->snap_cookie();
+    if (snap_cookie.has_value()) {
+      WriteSctpSnapCookie(*snap_cookie, &os);
       AddLine(os.str(), message);
     }
   }
@@ -3166,6 +3202,13 @@ bool ParseContent(absl::string_view message,
           return false;
         }
         media_desc->as_sctp()->set_max_message_size(max_message_size);
+      } else if (HasAttribute(*line, kAttributeSctpSnap)) {
+        // draft-todo-snap
+        std::vector<uint8_t> cookie;
+        if (!ParseSctpSnapCookie(*line, &cookie, error)) {
+          return false;
+        }
+        media_desc->as_sctp()->set_snap_cookie(cookie);
       } else if (HasAttribute(*line, kAttributeSctpmap)) {
         // Ignore a=sctpmap: from early versions of draft-ietf-mmusic-sctp-sdp
         continue;
