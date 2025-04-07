@@ -1717,6 +1717,15 @@ void PeerConnection::StopRtcEventLog() {
   worker_thread()->BlockingCall([this] { StopRtcEventLog_w(); });
 }
 
+void PeerConnection::SetDataChannelEventObserver(
+    std::unique_ptr<DataChannelEventObserverInterface> observer) {
+  network_thread()->PostTask(SafeTask(
+      network_thread_safety_, [this, obs = std::move(observer)]() mutable {
+        RTC_DCHECK_RUN_ON(network_thread());
+        data_channel_controller_.SetEventObserver(std::move(obs));
+      }));
+}
+
 rtc::scoped_refptr<DtlsTransportInterface>
 PeerConnection::LookupDtlsTransportByMid(const std::string& mid) {
   RTC_DCHECK_RUN_ON(network_thread());

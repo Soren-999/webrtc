@@ -165,6 +165,9 @@ PROXY_METHOD2(bool,
               int64_t)
 PROXY_METHOD1(bool, StartRtcEventLog, std::unique_ptr<RtcEventLogOutput>)
 PROXY_METHOD0(void, StopRtcEventLog)
+PROXY_METHOD1(void,
+              SetDataChannelEventObserver,
+              std::unique_ptr<DataChannelEventObserverInterface>)
 PROXY_METHOD0(void, Close)
 PROXY_METHOD0(NetworkControllerInterface*, GetNetworkController)
 BYPASS_PROXY_CONSTMETHOD0(rtc::Thread*, signaling_thread)
