@@ -226,6 +226,24 @@
       "parentUuid": "5f3e040d_3a278e4e",
       "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ccb5f4_8177886b",
+        "filename": "modules/video_coding/utility/qp_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T21:25:59Z",
+      "side": 1,
+      "message": "I think rules extra empty before \u0027platform\u0027 specific rules helps `git cl format` not to get confused which includes it allowed to reorder.",
+      "parentUuid": "060d753b_292888f0",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

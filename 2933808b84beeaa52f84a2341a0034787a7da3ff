@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be31c4b_9051e946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T21:25:59Z",
+      "side": 1,
+      "message": "ptal at Android (sdk/Android) compilation failures",
+      "revId": "2933808b84beeaa52f84a2341a0034787a7da3ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
