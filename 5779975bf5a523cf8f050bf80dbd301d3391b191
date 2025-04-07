@@ -34,6 +34,24 @@
       "parentUuid": "2170a5d4_c5e7d0be",
       "revId": "5779975bf5a523cf8f050bf80dbd301d3391b191",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f56451_81c703d2",
+        "filename": "modules/video_coding/codecs/interface/libvpx_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T20:21:39Z",
+      "side": 1,
+      "message": "yeah, it feels a bit like an attempt to support a system libvpx (similar for libopus) but then that isn\u0027t how Chromium works.",
+      "parentUuid": "4525624a_8fc805ed",
+      "revId": "5779975bf5a523cf8f050bf80dbd301d3391b191",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4665495b_eaf8e9c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T20:21:39Z",
+      "side": 1,
+      "message": "try and hope it sticks, curse (or sob) and split if it does not?",
+      "parentUuid": "e9357cf2_5ae904b2",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3831fd4_4e3fd3d5",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-07T19:27:37Z",
       "side": 1,
       "message": "same here - move this #ifdef and resort includes",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0fb19c_5158798f",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_decoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T20:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3831fd4_4e3fd3d5",
       "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76221f73_bb37e0a3",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T20:21:39Z",
+      "side": 1,
+      "message": "Done. I wonder if it should be third_party/libvpx/source/libvpx/vpx/ but will try that as a follow-up (and it might not even be guaranteed as you pointed out above; maybe the mozilla build config)",
+      "parentUuid": "94961f79_099ae93e",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f1cbde_f82d23f3",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-04-07T19:27:37Z",
       "side": 1,
       "message": "ditto",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabd3f2e_53d76b25",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T20:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f1cbde_f82d23f3",
       "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2f3227a3_4f9845fa",
+        "filename": "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T20:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20996398_3f1b2d63",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f3e040d_3a278e4e",
         "filename": "modules/video_coding/utility/qp_parser.h",
         "patchSetId": 8
@@ -116,6 +206,24 @@
       "writtenOn": "2025-04-07T19:27:37Z",
       "side": 1,
       "message": "may be also move this include just before thread_annotations.h\n\nand add an empty line before #ifdef RTC_ENABLE_H265 for future updates\n\nhttps://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md\n\n“Place platform-specific #includes in their own section below the “normal” #includes.”",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060d753b_292888f0",
+        "filename": "modules/video_coding/utility/qp_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T20:21:39Z",
+      "side": 1,
+      "message": "Done. Feels like git cl format should be smart enough to do this on its own.",
+      "parentUuid": "5f3e040d_3a278e4e",
       "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
