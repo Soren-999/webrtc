@@ -11,6 +11,7 @@
 #include "modules/desktop_capture/desktop_capture_options.h"
 
 #include "api/make_ref_counted.h"
+#include "rtc_base/logging.h"
 
 #if defined(WEBRTC_MAC) && !defined(WEBRTC_IOS)
 #include "modules/desktop_capture/mac/full_screen_mac_application_handler.h"
@@ -51,6 +52,7 @@ DesktopCaptureOptions DesktopCaptureOptions::CreateDefault() {
       rtc::make_ref_counted<FullScreenWindowDetector>(
           CreateFullScreenMacApplicationHandler));
 #elif defined(WEBRTC_WIN)
+  RTC_LOG(LS_ERROR) << __func__;
   result.set_full_screen_window_detector(
       rtc::make_ref_counted<FullScreenWindowDetector>(
           CreateFullScreenWinApplicationHandler));

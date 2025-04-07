@@ -187,7 +187,8 @@ WgcCapturerWin::WgcCapturerWin(
     : options_(options),
       source_factory_(std::move(source_factory)),
       source_enumerator_(std::move(source_enumerator)),
-      allow_delayed_capturable_check_(allow_delayed_capturable_check) {
+      allow_delayed_capturable_check_(allow_delayed_capturable_check),
+      full_screen_window_detector_(options.full_screen_window_detector()) {
   if (!core_messaging_library_)
     core_messaging_library_ = LoadLibraryW(kCoreMessagingDll);
 
@@ -228,10 +229,22 @@ bool WgcCapturerWin::GetSourceList(SourceList* sources) {
 }
 
 bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
-  capture_source_ = source_factory_->CreateCaptureSource(id);
+  RTC_LOG(LS_ERROR) << "id " << id; 
+  const DesktopCapturer::SourceId full_screen_source =
+      full_screen_window_detector_
+          ? full_screen_window_detector_->FindFullScreenWindow(id)
+          : 0;
+  
+  RTC_LOG(LS_ERROR) << "full_screen_source " << full_screen_source; 
+  // if (full_screen_source && full_screen_source != id) {
+  //   RTC_LOG(LS_ERROR) << __func__;
+  //   // fullscreen_usage_logged_ = true;
+  //   // LogDesktopCapturerFullscreenDetectorUsage();
+  // }
+  capture_source_ = source_factory_->CreateCaptureSource(
+      full_screen_source ? full_screen_source : id);
   if (allow_delayed_capturable_check_)
     return true;
-
   return capture_source_->IsCapturable();
 }
 
