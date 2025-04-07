@@ -29,13 +29,13 @@ using webrtc::RTCErrorType;
 
 namespace {
 
-RTCError CheckInputConsistency(const std::vector<Codec>& codecs) {
+RTCError CheckInputConsistency(const std::vector<webrtc::Codec>& codecs) {
   std::map<int, int> pt_to_index;
   // Create a map of payload type to index, and ensure
   // that there are no duplicates.
   for (size_t i = 0; i < codecs.size(); i++) {
-    const Codec& codec = codecs[i];
-    if (codec.id != Codec::kIdNotSet) {
+    const webrtc::Codec& codec = codecs[i];
+    if (codec.id != webrtc::Codec::kIdNotSet) {
       bool inserted = pt_to_index.insert({codec.id, i}).second;
       if (!inserted) {
         LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
@@ -43,12 +43,12 @@ RTCError CheckInputConsistency(const std::vector<Codec>& codecs) {
       }
     }
   }
-  for (const Codec& codec : codecs) {
+  for (const webrtc::Codec& codec : codecs) {
     switch (codec.GetResiliencyType()) {
-      case Codec::ResiliencyType::kRed:
+      case webrtc::Codec::ResiliencyType::kRed:
         // Check that the target codec exists
         break;
-      case Codec::ResiliencyType::kRtx: {
+      case webrtc::Codec::ResiliencyType::kRtx: {
         // Check that the target codec exists
         const auto apt_it = codec.params.find(kCodecParamAssociatedPayloadType);
         // Not true - there's a test that deliberately injects a wrong
@@ -56,7 +56,7 @@ RTCError CheckInputConsistency(const std::vector<Codec>& codecs) {
         // TODO: https://issues.webrtc.org/384756622 - reject codec earlier and
         // enable check. RTC_DCHECK(apt_it != codec.params.end()); Until that is
         // fixed:
-        if (codec.id == Codec::kIdNotSet) {
+        if (codec.id == webrtc::Codec::kIdNotSet) {
           // Should not have an apt parameter.
           if (apt_it != codec.params.end()) {
             RTC_LOG(LS_WARNING) << "Surprising condition: RTX codec without "
@@ -77,7 +77,7 @@ RTCError CheckInputConsistency(const std::vector<Codec>& codecs) {
           LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
                                "Non-numeric argument to rtx apt parameter");
         }
-        if (codec.id != Codec::kIdNotSet &&
+        if (codec.id != webrtc::Codec::kIdNotSet &&
             pt_to_index.count(associated_pt) != 1) {
           RTC_LOG(LS_WARNING)
               << "Surprising condition: RTX codec APT not found: " << codec
@@ -97,7 +97,7 @@ RTCError CheckInputConsistency(const std::vector<Codec>& codecs) {
         // expected or not.
         break;
       }
-      case Codec::ResiliencyType::kNone:
+      case webrtc::Codec::ResiliencyType::kNone:
         break;  // nothing to see here
       default:
         break;  // don't know what to check yet
@@ -109,7 +109,8 @@ RTCError CheckInputConsistency(const std::vector<Codec>& codecs) {
 }  // namespace
 
 // static
-RTCErrorOr<CodecList> CodecList::Create(const std::vector<Codec>& codecs) {
+RTCErrorOr<CodecList> CodecList::Create(
+    const std::vector<webrtc::Codec>& codecs) {
   RTCError error = CheckInputConsistency(codecs);
   if (!error.ok()) {
     return error;

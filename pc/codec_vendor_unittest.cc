@@ -28,20 +28,19 @@
 namespace webrtc {
 namespace {
 
-cricket::Codec CreateRedAudioCodec(absl::string_view encoding_id) {
-  cricket::Codec red = cricket::CreateAudioCodec(63, "red", 48000, 2);
+Codec CreateRedAudioCodec(absl::string_view encoding_id) {
+  Codec red = CreateAudioCodec(63, "red", 48000, 2);
   red.SetParam(cricket::kCodecParamNotInNameValueFormat,
                std::string(encoding_id) + '/' + std::string(encoding_id));
   return red;
 }
 
-const cricket::Codec kAudioCodecs1[] = {
-    cricket::CreateAudioCodec(111, "opus", 48000, 2),
-    CreateRedAudioCodec("111"),
-    cricket::CreateAudioCodec(102, "G722", 16000, 1),
-    cricket::CreateAudioCodec(0, "PCMU", 8000, 1),
-    cricket::CreateAudioCodec(8, "PCMA", 8000, 1),
-    cricket::CreateAudioCodec(107, "CN", 48000, 1)};
+const Codec kAudioCodecs1[] = {CreateAudioCodec(111, "opus", 48000, 2),
+                               CreateRedAudioCodec("111"),
+                               CreateAudioCodec(102, "G722", 16000, 1),
+                               CreateAudioCodec(0, "PCMU", 8000, 1),
+                               CreateAudioCodec(8, "PCMA", 8000, 1),
+                               CreateAudioCodec(107, "CN", 48000, 1)};
 
 const cricket::Codec kAudioCodecs2[] = {
     cricket::CreateAudioCodec(126, "foo", 16000, 1),
@@ -65,8 +64,7 @@ TEST(CodecVendorTest, TestSetAudioCodecs) {
   // the send codecs and a number-of-channels of 0 and 1 should be equivalent
   // (set to 1). This equals what happens when the send codecs are used in an
   // offer and the receive codecs are used in the following answer.
-  const std::vector<cricket::Codec> sendrecv_codecs =
-      MAKE_VECTOR(kAudioCodecsAnswer);
+  const std::vector<Codec> sendrecv_codecs = MAKE_VECTOR(kAudioCodecsAnswer);
   cricket::CodecList no_codecs;
 
   RTC_CHECK_EQ(send_codecs[2].name, "G722")

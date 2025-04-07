@@ -375,7 +375,7 @@ std::vector<Codec> LegacyCollectCodecs(
                                                           {48000, false}};
 
   for (const auto& spec : specs) {
-    cricket::Codec codec = CreateAudioCodec(spec.format);
+    cricket::Codec codec = webrtc::CreateAudioCodec(spec.format);
     if (allocate_pt) {
       auto pt_or_error = pt_mapper.SuggestMapping(codec, nullptr);
       // We need to do some extra stuff before adding the main codecs to out.
@@ -1390,7 +1390,7 @@ bool WebRtcVoiceSendChannel::SetSenderParameters(
 
 std::optional<Codec> WebRtcVoiceSendChannel::GetSendCodec() const {
   if (send_codec_spec_) {
-    return CreateAudioCodec(send_codec_spec_->format);
+    return webrtc::CreateAudioCodec(send_codec_spec_->format);
   }
   return std::nullopt;
 }
@@ -1456,8 +1456,8 @@ bool WebRtcVoiceSendChannel::SetSendCodecs(
       if (voice_codec.bitrate > 0) {
         send_codec_spec->target_bitrate_bps = voice_codec.bitrate;
       }
-      send_codec_spec->nack_enabled = HasNack(voice_codec);
-      send_codec_spec->enable_non_sender_rtt = HasRrtr(voice_codec);
+      send_codec_spec->nack_enabled = webrtc::HasNack(voice_codec);
+      send_codec_spec->enable_non_sender_rtt = webrtc::HasRrtr(voice_codec);
       bitrate_config = GetBitrateConfigForCodec(voice_codec);
       break;
     }
