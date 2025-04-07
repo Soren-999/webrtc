@@ -16,6 +16,24 @@
       "message": "Rather than introducing locks - can we start examining and declaring the threading model for this class? Methods should be called from known threads, variables similarly should be accessed from consistent contexts etc. There\u0027s a risk of masking performance problems or architectural regressions by adding locks that can be grabbed regardless of the calling context.",
       "revId": "4447d6b800c1af20955844f082e1cb29158a7790",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a9d433_cc11b6e5",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-04-07T14:50:43Z",
+      "side": 1,
+      "message": "It\u0027s quite tricky in this class, since we need to access data both on the encoder queue and on completely unknown threads that do the callback from (HW) encoders. To make matters worse, we need this logic to be called _before_ sending this bitstream for packetization.\n\nThe only way I can see to avoid this is to always post the task back to the encoder queue on the callback - but that has historically lead so some issues with both latency and buffer pool usage. That\u0027s iirc the reason why the callback we do today is done _after_ packetization (`RunPostEncode`) that uses a copy of the `EncodedImage` instance with the actual data removed.\n\nWe felt it was out of scope in this CL to make a big change where we copy the bitstream data and post it to the encoder queue, just to work around the race in this class.",
+      "parentUuid": "a76c0a0e_f81e90eb",
+      "revId": "4447d6b800c1af20955844f082e1cb29158a7790",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
