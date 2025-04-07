@@ -16,6 +16,24 @@
       "message": "Makes sense based on offline analysis. But I presume some tests will break because of this?",
       "revId": "9d8628284ef58fa320f4af74267e474dbb1b4985",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee861774_251049b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-04-07T12:39:41Z",
+      "side": 1,
+      "message": "Dry Run is passing, so I think actually it is OK in this case.",
+      "parentUuid": "7509b08b_ef19e187",
+      "revId": "9d8628284ef58fa320f4af74267e474dbb1b4985",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
