@@ -262,6 +262,9 @@ class PeerConnection : public PeerConnectionInternal,
   bool StartRtcEventLog(std::unique_ptr<RtcEventLogOutput> output) override;
   void StopRtcEventLog() override;
 
+  void SetDataChannelEventObserver(
+      std::unique_ptr<DataChannelEventObserverInterface> observer) override;
+
   void Close() override;
 
   Thread* signaling_thread() const final {
