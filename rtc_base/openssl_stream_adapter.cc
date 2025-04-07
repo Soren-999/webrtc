@@ -64,6 +64,8 @@
 #error "webrtc requires at least OpenSSL version 1.1.0, to support DTLS-SRTP"
 #endif
 
+#include "system_wrappers/include/field_trial.h"
+
 namespace {
 // Value specified in RFC 5764.
 static constexpr absl::string_view kDtlsSrtpExporterLabel =
@@ -275,7 +277,7 @@ static long stream_ctrl(BIO* b, int cmd, long num, void* ptr) {
       // The handshake doesn't actually need to send packets above 1k,
       // so this seems like a sensible value that should work in most cases.
       // Webrtc uses the same value for video packets.
-      return 1200;
+      return StringToNumber<long>(webrtc::field_trial::FindFullName("WebRTC-DtlsMtu")).value_or(1200);
     default:
       return 0;
   }
@@ -301,6 +303,7 @@ OpenSSLStreamAdapter::OpenSSLStreamAdapter(
       ssl_mode_(webrtc::SSL_MODE_DTLS),
       ssl_max_version_(webrtc::SSL_PROTOCOL_DTLS_12),
       force_dtls_13_(GetForceDtls13(field_trials)),
+      split_handshake_evenly_(field_trials && field_trials->IsEnabled("WebRTC-DtlsSplitEvenly")),
       enable_dtls_pqc_(field_trials &&
                        field_trials->IsEnabled("WebRTC-EnableDtlsPqc")) {
   stream_->SetEventCallback(
@@ -1111,6 +1114,7 @@ SSL_CTX* OpenSSLStreamAdapter::SetupSSLContext() {
 
 #ifdef OPENSSL_IS_BORINGSSL
   SSL_CTX_set_permute_extensions(ctx, true);
+  SSL_CTX_set_split_handshake_evenly(ctx, split_handshake_evenly_);
 #endif
 
 #if defined(OPENSSL_IS_BORINGSSL) || (OPENSSL_VERSION_NUMBER >= 0x30000000L)
