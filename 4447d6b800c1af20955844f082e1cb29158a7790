@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76c0a0e_f81e90eb",
+        "filename": "video/corruption_detection/frame_instrumentation_generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-07T14:13:13Z",
+      "side": 1,
+      "message": "Rather than introducing locks - can we start examining and declaring the threading model for this class? Methods should be called from known threads, variables similarly should be accessed from consistent contexts etc. There\u0027s a risk of masking performance problems or architectural regressions by adding locks that can be grabbed regardless of the calling context.",
+      "revId": "4447d6b800c1af20955844f082e1cb29158a7790",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
