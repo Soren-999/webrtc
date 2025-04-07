@@ -229,6 +229,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05786708_25c28568",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-07T12:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "960e829f_196ae3e4",
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee46c81_26f6a812",
@@ -432,6 +450,30 @@
       "writtenOn": "2025-04-07T06:45:14Z",
       "side": 1,
       "message": "Thanks!",
+      "parentUuid": "eb2623a0_90fb5228",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 46
+      },
+      "revId": "ee21ca08578d56f4cda5ad122532eccacd2f71ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1859c8c7_8b15942b",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-04-07T12:44:02Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "eb2623a0_90fb5228",
       "range": {
         "startLine": 204,
