@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3077598a_4a4dd350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "few more style comments, nothing major.\notherwise style lg\n(still I have no opinion on the general design of this observer)",
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc1e7a4_7e4c3f8f",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "```suggestion\n    // handed over to the transport, if `direction` is `kReceive` then it\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e465eee1_bbdf5a30",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "Is there need to set the observer dynamically on the created PeerConnection, or would it enough to (optionally) set one in PeerConnectionDependencies\n\nor may be it would be enough to add an extra method to the PeerConnectionObserver",
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b976cd61_e6774485",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "please make it a class.\n\nhttps://google.github.io/styleguide/cppguide.html#Structs_vs._Classes\n\n“Use a struct only for passive objects that carry data; everything else is a class.\n\nThe struct and class keywords behave almost identically in C++. We add our own semantic meanings to each keyword, so you should use the appropriate keyword for the data-type you\u0027re defining.”",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 6
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2abe1d3_345e1553",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "why make the observer a member of the fixture?\nEspecially that it is unused.\n\nhttps://abseil.io/tips/122\n\n“If you are using fixtures, try to avoid fixture member variables”",
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723f6ac2_7e01045d",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "I think you can omit name of the struct here.\n```suggestion\n          \"TestingSomeSendStuff\", InternalDataChannelInit({\n```",
+      "range": {
+        "startLine": 278,
+        "startChar": 58,
+        "endLine": 278,
+        "endChar": 73
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fff6caa_27c00dc6",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "```suggestion\n  ASSERT_THAT(message, SizeIs(1));;\n```\n\nhttp://go/c-readability-advice#expect-that-vs-other-expect-",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 33
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82a81df_61980ca9",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "prefer alias symbols from the testing namespace:\n\nusing ::testing::ElementsAreArray;",
+      "range": {
+        "startLine": 298,
+        "startChar": 34,
+        "endLine": 298,
+        "endChar": 61
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998d7520_69611e35",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T18:14:09Z",
+      "side": 1,
+      "message": "ASSERT_THAT(messages, IsEmpty());",
+      "range": {
+        "startLine": 365,
+        "startChar": 2,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
