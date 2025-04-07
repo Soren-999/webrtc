@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2170a5d4_c5e7d0be",
+        "filename": "modules/video_coding/codecs/interface/libvpx_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T18:45:29Z",
+      "side": 1,
+      "message": "wondering if ^ should be \n  third_party/libvpx/source/libvpx/vpx/...\nand they should be pragma\u0027d IWYU-export so we include them via this interface?",
+      "revId": "5779975bf5a523cf8f050bf80dbd301d3391b191",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
