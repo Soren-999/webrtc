@@ -16,6 +16,24 @@
       "message": "wondering if ^ should be \n  third_party/libvpx/source/libvpx/vpx/...\nand they should be pragma\u0027d IWYU-export so we include them via this interface?",
       "revId": "5779975bf5a523cf8f050bf80dbd301d3391b191",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4525624a_8fc805ed",
+        "filename": "modules/video_coding/codecs/interface/libvpx_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T19:27:37Z",
+      "side": 1,
+      "message": "Probably not.\n\nThere are no promises that in other (non-chromium) codebases libvpx is also located in \u0027third_party/libvpx/source/libvpx/vpx/.\u0027\n\nSo changing how headers from another library are included might be a bit tricky.\n\nRe-exporting libvpx symbols in the libvpx_interface.h might be a good idea, that part I\u0027m not sure, but prefer not to try that in this already large change.",
+      "parentUuid": "2170a5d4_c5e7d0be",
+      "revId": "5779975bf5a523cf8f050bf80dbd301d3391b191",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

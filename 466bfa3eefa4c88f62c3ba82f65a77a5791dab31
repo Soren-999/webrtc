@@ -16,6 +16,108 @@
       "message": "217 code owners! Happy to split the manual changes to a separate CL but not sure this really helps.",
       "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9357cf2_5ae904b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T19:27:37Z",
+      "side": 1,
+      "message": "with so many changes and requirements for manual changes it might be safer to do all subfolders first. But I won\u0027t insist.",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3831fd4_4e3fd3d5",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_decoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T19:27:37Z",
+      "side": 1,
+      "message": "same here - move this #ifdef and resort includes",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94961f79_099ae93e",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T19:27:37Z",
+      "side": 1,
+      "message": "this ifdef breaks include list... please move it to the top of the file, before any include",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f1cbde_f82d23f3",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T19:27:37Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20996398_3f1b2d63",
+        "filename": "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T19:27:37Z",
+      "side": 1,
+      "message": "ditto\n\n(long term it smells better to remove this file-wide #ifdefs altogether and make sure this library is not accidentally dependent on)",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3e040d_3a278e4e",
+        "filename": "modules/video_coding/utility/qp_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-07T19:27:37Z",
+      "side": 1,
+      "message": "may be also move this include just before thread_annotations.h\n\nand add an empty line before #ifdef RTC_ENABLE_H265 for future updates\n\nhttps://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md\n\n“Place platform-specific #includes in their own section below the “normal” #includes.”",
+      "revId": "466bfa3eefa4c88f62c3ba82f65a77a5791dab31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
