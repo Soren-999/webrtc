@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d413bf9_e620c0d4",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T18:21:57Z",
+      "side": 0,
+      "message": "in plan-b this is not set. direction() is 3 which is \"inactive\".",
+      "revId": "ac195125d2658fa7174c71b60f38b9ae6cd302ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

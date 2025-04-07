@@ -33,6 +33,24 @@
       "message": "You don\u0027t have to do this. Just call pc_-\u003eIsUnifiedPlan().",
       "revId": "b176a059aba3459dbb06a2a015caf5091613ac7c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aea63fe_340427c4",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-07T18:21:57Z",
+      "side": 1,
+      "message": "You have to but you should not have to! Reverted and made\nhttps://webrtc-review.googlesource.com/c/src/+/384500",
+      "parentUuid": "cba2e121_1281f30b",
+      "revId": "b176a059aba3459dbb06a2a015caf5091613ac7c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
