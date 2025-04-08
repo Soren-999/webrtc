@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '51d8de2e23157a881295d66229207a4c2c59261a',
+  'chromium_revision': 'feaca280d7d13e96f74d741f02270c9ebc6bba60',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -64,24 +64,24 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@ba07f5793d399f94e0a25035fd34dfadec0c2cba',
+    'https://chromium.googlesource.com/chromium/src/base@fa51c912d915e157695d30c4b369b93edf4d9ccc',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@49491ecc7ae52b980a0bd3ad06cbde9c93af09ab',
+    'https://chromium.googlesource.com/chromium/src/build@95794d6fdcd7b4f8c4f0d534db27a5bf920d1d3a',
   'src/buildtools':
-    'https://chromium.googlesource.com/chromium/src/buildtools@f8eeb23fa50b2b2bdfa9c341a1ed9b3d529770c4',
+    'https://chromium.googlesource.com/chromium/src/buildtools@9f61cc436c33b7fc64371efc4ec5260e6e1d6a05',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
   'src/examples/androidtests/third_party/gradle': {
     'url': 'https://chromium.googlesource.com/external/github.com/gradle/gradle.git@f2d1fb54a951d8b11d25748e4711bec8d128d7e3',
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@b34016d87da2725776c6528f55d84271fe50aeec',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@52321f3df17a73295efed86428323b460c9fb6b0',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@1a7694fe60ba82e9be2937bfa0b584ebc8fcde5b',
+    'https://chromium.googlesource.com/chromium/src/testing@803e127f59ebed5dfb9ef00263a55e0abeb08218',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@6c42d519bd3bbd33551d237e3d9bbacdf7a44223',
+    'https://chromium.googlesource.com/chromium/src/third_party@d9105dd42b81119560988564a4ca2bd6e61acea4',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -165,7 +165,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@37f6e68a107df43b7d7e044fd36a13cbae3413f2',
   'src/third_party/libc++/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@4e8b01e3c1c22a50f8eb5290f6a65859d5886205',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@c79b6718f6f27bd3576c719ee2989767e8fac5ad',
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@94c5d7a8edc09f0680aee57548c0b5d400c2840d',
   'src/third_party/llvm-libc/src':
@@ -256,7 +256,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/error_prone',
-               'version': 'muHOjW6H-gb8j6gY4sUylWC1paxyWPRMAeYZ1Ok8KkwC',
+               'version': 'ZK9e0tqXwlyM9VSS1O09u8kkCtk-SfKOTtSXyAq22-UC',
           },
       ],
       'condition': 'checkout_android',
@@ -332,7 +332,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@2f6261b64f89d5676c93c68acdfd2c22ea1418a9',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@40930a435c85dd5339201516010b654d5590938d',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -485,7 +485,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@ee4bf25686a66030bb86ca18fd4bf78541e7a429',
+    'https://chromium.googlesource.com/chromium/src/tools@7797b7a1ed9bf58e7ba840d8847a44d8dc3c8806',
 
   'src/third_party/espresso': {
       'packages': [
@@ -535,7 +535,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/manifest_merger',
-               'version': 'vHfVYpJ8u72iZgoN6s-BvRweZgVkKP-j_QbT8eSgc3gC',
+               'version': 'MBIQRTQ6FavhzrjRrKgZHXpedUncW5cLxVQjYvkSnHgC',
           },
       ],
       'condition': 'checkout_android',
