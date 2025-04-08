@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34de8367_c20dbe02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-08T14:32:51Z",
+      "side": 1,
+      "message": "I\u0027ve checked it won\u0027t break our internal bot: https://webrtc-review.googlesource.com/c/src/+/385300",
+      "revId": "cdd9b478e15ac948d227e5ab6bf6a2deb8fb0620",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
