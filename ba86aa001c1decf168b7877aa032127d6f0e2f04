@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16915140_eb062534",
+        "filename": "pc/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-08T16:26:46Z",
+      "side": 1,
+      "message": "so this depends on test/peer_scenario which pulls in test/scenario which pulls in scenario_resources which has the \"difficult\" image.\nAdded by gn_check_autofix but removing it still works? Weird...",
+      "revId": "ba86aa001c1decf168b7877aa032127d6f0e2f04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
