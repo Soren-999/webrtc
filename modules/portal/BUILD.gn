@@ -113,7 +113,7 @@ if ((is_linux || is_chromeos) && rtc_use_pipewire) {
       "../../rtc_base:logging",
       "../../rtc_base:sanitizer",
       "../../rtc_base/system:rtc_export",
-      "//third_party/abseil-cpp/absl/strings:string_view",
+      "//third_party/abseil-cpp/absl/strings",
     ]
 
     if (!rtc_link_pipewire) {
