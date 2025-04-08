@@ -226,15 +226,15 @@ TEST_P(JsepTransport2WithRtcpMux, SetIceParameters) {
   auto fake_ice_transport = static_cast<cricket::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
   EXPECT_EQ(cricket::ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
-  EXPECT_EQ(kIceUfrag1, fake_ice_transport->ice_ufrag());
-  EXPECT_EQ(kIcePwd1, fake_ice_transport->ice_pwd());
+  EXPECT_EQ(kIceUfrag1, fake_ice_transport->local_ice_parameters()->ufrag);
+  EXPECT_EQ(kIcePwd1, fake_ice_transport->local_ice_parameters()->pwd);
   if (!rtcp_mux_enabled) {
     fake_ice_transport = static_cast<cricket::FakeIceTransport*>(
         jsep_transport_->rtcp_dtls_transport()->ice_transport());
     ASSERT_TRUE(fake_ice_transport);
     EXPECT_EQ(cricket::ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
-    EXPECT_EQ(kIceUfrag1, fake_ice_transport->ice_ufrag());
-    EXPECT_EQ(kIcePwd1, fake_ice_transport->ice_pwd());
+    EXPECT_EQ(kIceUfrag1, fake_ice_transport->local_ice_parameters()->ufrag);
+    EXPECT_EQ(kIcePwd1, fake_ice_transport->local_ice_parameters()->pwd);
   }
 
   jsep_description.transport_desc =
@@ -246,15 +246,15 @@ TEST_P(JsepTransport2WithRtcpMux, SetIceParameters) {
   fake_ice_transport = static_cast<cricket::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
   EXPECT_EQ(cricket::ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
-  EXPECT_EQ(kIceUfrag2, fake_ice_transport->remote_ice_ufrag());
-  EXPECT_EQ(kIcePwd2, fake_ice_transport->remote_ice_pwd());
+  EXPECT_EQ(kIceUfrag2, fake_ice_transport->remote_ice_parameters()->ufrag);
+  EXPECT_EQ(kIcePwd2, fake_ice_transport->remote_ice_parameters()->pwd);
   if (!rtcp_mux_enabled) {
     fake_ice_transport = static_cast<cricket::FakeIceTransport*>(
         jsep_transport_->rtcp_dtls_transport()->ice_transport());
     ASSERT_TRUE(fake_ice_transport);
     EXPECT_EQ(cricket::ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
-    EXPECT_EQ(kIceUfrag2, fake_ice_transport->remote_ice_ufrag());
-    EXPECT_EQ(kIcePwd2, fake_ice_transport->remote_ice_pwd());
+    EXPECT_EQ(kIceUfrag2, fake_ice_transport->remote_ice_parameters()->ufrag);
+    EXPECT_EQ(kIcePwd2, fake_ice_transport->remote_ice_parameters()->pwd);
   }
 }
 
@@ -1266,9 +1266,9 @@ TEST_F(JsepTransport2Test, SetIceParametersWithRenomination) {
   auto fake_ice_transport = static_cast<cricket::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
   EXPECT_EQ(cricket::ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
-  EXPECT_EQ(kIceUfrag1, fake_ice_transport->ice_ufrag());
-  EXPECT_EQ(kIcePwd1, fake_ice_transport->ice_pwd());
-  EXPECT_TRUE(fake_ice_transport->ice_parameters().renomination);
+  EXPECT_EQ(kIceUfrag1, fake_ice_transport->local_ice_parameters()->ufrag);
+  EXPECT_EQ(kIcePwd1, fake_ice_transport->local_ice_parameters()->pwd);
+  EXPECT_TRUE(fake_ice_transport->local_ice_parameters()->renomination);
 
   jsep_description.transport_desc =
       cricket::TransportDescription(kIceUfrag2, kIcePwd2);
@@ -1280,9 +1280,9 @@ TEST_F(JsepTransport2Test, SetIceParametersWithRenomination) {
   fake_ice_transport = static_cast<cricket::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
   EXPECT_EQ(cricket::ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
-  EXPECT_EQ(kIceUfrag2, fake_ice_transport->remote_ice_ufrag());
-  EXPECT_EQ(kIcePwd2, fake_ice_transport->remote_ice_pwd());
-  EXPECT_TRUE(fake_ice_transport->remote_ice_parameters().renomination);
+  EXPECT_EQ(kIceUfrag2, fake_ice_transport->remote_ice_parameters()->ufrag);
+  EXPECT_EQ(kIcePwd2, fake_ice_transport->remote_ice_parameters()->pwd);
+  EXPECT_TRUE(fake_ice_transport->remote_ice_parameters()->renomination);
 }
 
 }  // namespace
