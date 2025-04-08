@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4083614_0f9aea4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-08T12:17:41Z",
+      "side": 1,
+      "message": "happy to accept suggestions !\n\n1) there will (in real life) very very few collisions...w/o PQC there should be none theoretically.\n2) I though crc32 is very cheap to compute (isn\u0027t there an assembler instruction to do it??)",
+      "parentUuid": "694d7cec_35a93eb7",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "244baa32_015559e6",
@@ -31,6 +49,23 @@
       "writtenOn": "2025-04-08T11:54:05Z",
       "side": 1,
       "message": "A few comments. The one that is \"sticky\" (in terms of \"protocol backwards compatibility will lock this in once deployed\") is choice of hash.",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3673c3_296bb5eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-08T12:17:41Z",
+      "side": 1,
+      "message": "thanks and PTAL",
       "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ebd433_643761ec",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-08T12:17:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a37ad7a3_58936c0a",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b6ed5b_303c48ee",
@@ -65,6 +118,24 @@
       "writtenOn": "2025-04-08T11:54:05Z",
       "side": 1,
       "message": "and here you put it back again. Wouldn\u0027t it be simpler to left-shift the packet list by 1?",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e797eb_eaaf2928",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-08T12:17:41Z",
+      "side": 1,
+      "message": "I was stuck in the existing container that was choosen...that\ndidn\u0027t have left-shift by 4....changing...",
+      "parentUuid": "a2b6ed5b_303c48ee",
       "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -103,6 +174,42 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7221a007_d588f470",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-08T12:17:41Z",
+      "side": 1,
+      "message": "the DtlsPiggyBackController::Get{Data/Ack}ToPiggyBack return a string_view\nwe could change that (would be nice!\u003d but let\u0027s do that in a follow up...",
+      "parentUuid": "5dfd9272_4f0de0be",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce7bff0_a81396d8",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-08T12:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b52179d_81b64aa1",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e8fbe2c_faf458cf",
@@ -120,6 +227,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6847aa74_073584ce",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-08T12:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e8fbe2c_faf458cf",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3836c01e_2b66fa79",
@@ -133,6 +258,24 @@
       "writtenOn": "2025-04-08T11:54:05Z",
       "side": 1,
       "message": "I thought I saw this code in some other CL. Has it been out for a while, is it duplicated, or what?",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29170d9e_0faf1a0c",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-08T12:17:41Z",
+      "side": 1,
+      "message": "As I commented in description...\nI started with this restriction...that I found out that I didn\u0027t need it after some refactoriungs...(never checked why!)...no it is needed (didn\u0027t check why)...\nBut I think the restrictions are \"reasonable\"...i.e. it is ok that feature doesn\u0027t work for that case.",
+      "parentUuid": "3836c01e_2b66fa79",
       "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
