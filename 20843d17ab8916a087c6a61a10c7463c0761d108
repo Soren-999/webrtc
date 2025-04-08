@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be17ebe7_e75dde12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-08T15:03:39Z",
+      "side": 1,
+      "message": "Another thing to consider - changes here affect what we are capturing; the user instructs us to capture one window, and with some heuristics we employ, we capture something else.\n\nPhrased this way, the risks should probably be clear, but let me be explicit nonetheless - if this misfires, we have two risks:\n- [Major] What if the heuristics have a false-positive we capture the wrong thing?\n- [Minor] What if the heuristics have a false-negative and we fail to transition to capturing the right thing?\n\nThis is worrying, especially given the absence of tests (and the inherent difficulty of producing full coverage, given the dependency on multiple third-party software).\n\nI think we should:\n1. Add a feature-flag. A killswitch.\n2. Make the flag switch between the old, established behavior and the new one. (That is, not just turn off the new heuristic; we should also be able to turn on the old heuristic.)\n\nIn this, I think #1 is more important than #2.\n\nIf I am right, this is important enough to do immediately.\nIf I am wrong, please let me know.",
+      "revId": "20843d17ab8916a087c6a61a10c7463c0761d108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90873dba_8cc838fc",
         "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
         "patchSetId": 6
