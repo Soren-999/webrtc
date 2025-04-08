@@ -360,9 +360,9 @@ TEST_P(MatchedFilterTest, PreEchoEstimation) {
       signal_echo_delay_buffer.Delay(render.View(0, 0), capture[0]);
       signal_pre_echo_delay_buffer.Delay(render.View(0, 0),
                                          capture_with_pre_echo);
-      for (size_t k = 0; k < capture[0].size(); ++k) {
+      for (size_t l = 0; l < capture[0].size(); ++l) {
         constexpr float gain_pre_echo = 0.8f;
-        capture[0][k] += gain_pre_echo * capture_with_pre_echo[k];
+        capture[0][l] += gain_pre_echo * capture_with_pre_echo[l];
       }
       render_delay_buffer->Insert(render);
       if (k == 0) {

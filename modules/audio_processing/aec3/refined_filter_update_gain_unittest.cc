@@ -164,8 +164,8 @@ void RunFilterUpdateTest(const Environment& env,
     std::for_each(e_refined.begin(), e_refined.end(),
                   [](float& a) { a = SafeClamp(a, -32768.f, 32767.f); });
     fft.ZeroPaddedFft(e_refined, Aec3Fft::Window::kRectangular, &E_refined);
-    for (size_t k = 0; k < kBlockSize; ++k) {
-      s[k] = kScale * s_scratch[k + kFftLengthBy2];
+    for (size_t l = 0; l < kBlockSize; ++l) {
+      s[l] = kScale * s_scratch[l + kFftLengthBy2];
     }
 
     // Apply the coarse filter.
