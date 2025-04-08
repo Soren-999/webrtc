@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f659f91a_4f86cff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-04-08T16:14:13Z",
+      "side": 1,
+      "message": "I agree that a killswitch would be a good thing to have.\n\nHowever, I\u0027m not sure it\u0027s worth the effort to be able to select both the old and new logic. I just realized I added a metric that tracks the usage of this feature. It\u0027s very low on Windows.\nhttps://uma.googleplex.com/p/chrome/timeline_v2?sid\u003d095a64bd4ff1f38dbf86911da5031bf0",
+      "parentUuid": "be17ebe7_e75dde12",
+      "revId": "20843d17ab8916a087c6a61a10c7463c0761d108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90873dba_8cc838fc",
         "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
         "patchSetId": 6
