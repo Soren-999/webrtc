@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdb5632_617c28bc",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-04-08T08:25:43Z",
+      "side": 1,
+      "message": "Maybe call this \"label\" (we can afford it!). It shows up in editors as intellisense, so there is actually value to spell it out.",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "b19e7e998e80c0b2f1b8074be07b5181e5734235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d46d48_9924780e",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-04-08T08:25:43Z",
+      "side": 1,
+      "message": "Same here. We can afford \"direction\"",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "b19e7e998e80c0b2f1b8074be07b5181e5734235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
