@@ -527,6 +527,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63eea996_3a6675eb",
+        "filename": "api/data_channel_event_output.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T09:05:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e74b37f_9ae3c7c5",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a68fec_8b6d48f7",
@@ -737,6 +755,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27d4f4b_c1165072",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T09:05:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf750510_d3fe7071",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adaac5d1_aff7b3f1",
@@ -832,6 +868,24 @@
       "writtenOn": "2025-04-03T12:25:54Z",
       "side": 1,
       "message": "Here\u0027s where you\u0027ll have an easier time reusing DataMessageType.",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cc1427_603a8f34",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T09:05:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5b694787_6a3f33c1",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -1617,6 +1671,24 @@
       "side": 1,
       "message": "Ditto.",
       "parentUuid": "c7ecabf2_0b0dd64d",
+      "revId": "140195e7496a669006ad9934a6764e84594013df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee53cca3_a87e7fea",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T09:05:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "feda5fde_c947b370",
       "revId": "140195e7496a669006ad9934a6764e84594013df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
