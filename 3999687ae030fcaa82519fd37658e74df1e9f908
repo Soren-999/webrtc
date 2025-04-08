@@ -60,6 +60,72 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dbae4f25_160ba3bb",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:27:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "efc1e7a4_7e4c3f8f",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edc0984b_717ddfa5",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "api/data_channel_event_observer_interface.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 72
+              },
+              "replacement": "    // handed over to the transport, if `direction` is `kReceive` then it"
+            }
+          ]
+        }
+      ],
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb84243_460e3262",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:27:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "efc1e7a4_7e4c3f8f",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e465eee1_bbdf5a30",
         "filename": "api/peer_connection_interface.h",
         "patchSetId": 14
