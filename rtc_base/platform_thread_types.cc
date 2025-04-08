@@ -50,7 +50,8 @@ PlatformThreadId CurrentThreadId() {
   return static_cast<PlatformThreadId>(pthread_self());
 #else
   // Default implementation for nacl and solaris.
-  return reinterpret_cast<PlatformThreadId>(pthread_self());
+  return 0;
+  // return reinterpret_cast<PlatformThreadId>(pthread_self());
 #endif
 #endif  // defined(WEBRTC_POSIX)
 }
