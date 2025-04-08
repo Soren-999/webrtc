@@ -73,6 +73,30 @@
       },
       "revId": "6aee2bece4771b5b8813e7b96a6a1c6a8f3ebfae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b83197_8a83bc1c",
+        "filename": "modules/desktop_capture/mac/desktop_frame_iosurface.mm",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-08T20:38:58Z",
+      "side": 1,
+      "message": "That would be unexpected, since it would essentially mean we\u0027d have to read outside the buffer (for .x \u003c 0 just outside the row, but for .y \u003c 0 definitely), no? Firefox, which has been using most of this code for a while, has public crash-stats but I see no such crashes, though https://bugzilla.mozilla.org/show_bug.cgi?id\u003d1938065 seems tangentially related.\nThere are out-of-bounds `RTC_CHECK`s below though. I\u0027m happy to leave this to them.",
+      "parentUuid": "40d59c1f_4e423267",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "6aee2bece4771b5b8813e7b96a6a1c6a8f3ebfae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
