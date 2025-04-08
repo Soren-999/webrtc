@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ed9135_1047d935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-08T03:39:15Z",
+      "side": 1,
+      "message": "lets abandon in favor of https://webrtc-review.googlesource.com/c/src/+/385122 ?",
+      "revId": "bad5df480d6f8d5547058132951d345b5fce2054",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
