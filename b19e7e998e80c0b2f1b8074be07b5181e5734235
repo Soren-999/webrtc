@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bca9cc9_a4f27bd1",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T08:34:44Z",
+      "side": 1,
+      "message": "This class was brought to you by AI studio! 😄\n\nNah, you are right, updated",
+      "parentUuid": "dbdb5632_617c28bc",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "b19e7e998e80c0b2f1b8074be07b5181e5734235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94d46d48_9924780e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-08T08:25:43Z",
       "side": 1,
       "message": "Same here. We can afford \"direction\"",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "b19e7e998e80c0b2f1b8074be07b5181e5734235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b04a5d_e33a7dbc",
+        "filename": "api/data_channel_event_observer_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T08:34:44Z",
+      "side": 1,
+      "message": "Updated :)",
+      "parentUuid": "94d46d48_9924780e",
       "range": {
         "startLine": 52,
         "startChar": 33,
