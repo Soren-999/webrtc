@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694d7cec_35a93eb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-08T11:54:05Z",
+      "side": 1,
+      "message": "not sure crc32 is the ideal hash. What we\u0027re doing here is avoiding collisions, not detecting single bit errors.",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "244baa32_015559e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-08T11:54:05Z",
+      "side": 1,
+      "message": "A few comments. The one that is \"sticky\" (in terms of \"protocol backwards compatibility will lock this in once deployed\") is choice of hash.",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37ad7a3_58936c0a",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-08T11:54:05Z",
+      "side": 1,
+      "message": "First you insert it, then you delete it ... this seems strange.",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b6ed5b_303c48ee",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-08T11:54:05Z",
+      "side": 1,
+      "message": "and here you put it back again. Wouldn\u0027t it be simpler to left-shift the packet list by 1?",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b52179d_81b64aa1",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-08T11:54:05Z",
+      "side": 1,
+      "message": "Name \"AsArrayOfUint32\" seems wrong. The function takes an array and returns a string, it should be \"ConvertUint32ArrayToString\" or something like that.",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dfd9272_4f0de0be",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-08T11:54:05Z",
+      "side": 1,
+      "message": "using std::string when the data isn\u0027t bytes (aka signed int8) doesn\u0027t make me happy. vector\u003cuint8_t\u003e is the same data structure, but more in fitting with what this is really for.",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8fbe2c_faf458cf",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-08T11:54:05Z",
+      "side": 1,
+      "message": "```suggestion\nstd::vector\u003cuint8_t\u003e FakeDtlsPacket(unsigned packet_number) {\n```",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3836c01e_2b66fa79",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-08T11:54:05Z",
+      "side": 1,
+      "message": "I thought I saw this code in some other CL. Has it been out for a while, is it duplicated, or what?",
+      "revId": "a633cbfe56856cd69fb8f80069a0ab582bbc8818",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
