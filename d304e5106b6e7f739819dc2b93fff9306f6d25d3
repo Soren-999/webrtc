@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357a800a_be3f3bd2",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-04-08T16:38:49Z",
+      "side": 1,
+      "message": "Multivar absl::StrCat is banned by the style guide unfortunately: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/g3doc/abseil-in-webrtc.md;drc\u003da1ebcbce7455a20a8b54eb1ed3ea7cb158f6a0d5;l\u003d72. However, it appears as though `rtc::SimpleStringBuilder` is suggested as an alternative that may give us a similarly more contained concat (though I did not look into the class).\n\n`str_replace` methods are allowed.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 74
+      },
+      "revId": "d304e5106b6e7f739819dc2b93fff9306f6d25d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
