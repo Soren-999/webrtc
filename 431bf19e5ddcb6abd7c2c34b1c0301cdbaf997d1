@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667f10ac_38b1f374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-08T22:08:48Z",
+      "side": 1,
+      "message": "The W3C spec now allows to comply to the AOM spec?",
+      "revId": "431bf19e5ddcb6abd7c2c34b1c0301cdbaf997d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
