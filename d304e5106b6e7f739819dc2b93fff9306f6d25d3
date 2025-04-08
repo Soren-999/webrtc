@@ -22,6 +22,30 @@
       },
       "revId": "d304e5106b6e7f739819dc2b93fff9306f6d25d3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d79cd47_4c55c170",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-08T17:55:58Z",
+      "side": 1,
+      "message": "webrtc::StrJoin from rtc_base/strings/str_join.h should be just the right tool.",
+      "parentUuid": "357a800a_be3f3bd2",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 74
+      },
+      "revId": "d304e5106b6e7f739819dc2b93fff9306f6d25d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
