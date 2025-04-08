@@ -75,6 +75,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4190bd20_bd7ea565",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:10:49Z",
+      "side": 1,
+      "message": "Yes, it will have to be dynamic since logging can start at any time. Another option would be to always inject it with PeerConnectionDependencies and only do something with the output if logging is enabled, but in that case you would start copying messages that there is a 99.99% chance that noone is listening to.",
+      "parentUuid": "e465eee1_bbdf5a30",
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b976cd61_e6774485",
@@ -88,6 +106,30 @@
       "writtenOn": "2025-04-07T18:14:09Z",
       "side": 1,
       "message": "please make it a class.\n\nhttps://google.github.io/styleguide/cppguide.html#Structs_vs._Classes\n\n“Use a struct only for passive objects that carry data; everything else is a class.\n\nThe struct and class keywords behave almost identically in C++. We add our own semantic meanings to each keyword, so you should use the appropriate keyword for the data-type you\u0027re defining.”",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 6
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637734b4_ba06994e",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b976cd61_e6774485",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -117,6 +159,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eed84fad_77304918",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:10:49Z",
+      "side": 1,
+      "message": "Initially I added it as a member but then decided against it, just forgot to remove it. Updated.",
+      "parentUuid": "d2abe1d3_345e1553",
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "723f6ac2_7e01045d",
         "filename": "pc/data_channel_controller_unittest.cc",
         "patchSetId": 14
@@ -128,6 +188,30 @@
       "writtenOn": "2025-04-07T18:14:09Z",
       "side": 1,
       "message": "I think you can omit name of the struct here.\n```suggestion\n          \"TestingSomeSendStuff\", InternalDataChannelInit({\n```",
+      "range": {
+        "startLine": 278,
+        "startChar": 58,
+        "endLine": 278,
+        "endChar": 73
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9c6eac_31cc1bc6",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:10:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "723f6ac2_7e01045d",
       "range": {
         "startLine": 278,
         "startChar": 58,
@@ -151,6 +235,30 @@
       "writtenOn": "2025-04-07T18:14:09Z",
       "side": 1,
       "message": "```suggestion\n  ASSERT_THAT(message, SizeIs(1));;\n```\n\nhttp://go/c-readability-advice#expect-that-vs-other-expect-",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 33
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3404af57_7a3663b6",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fff6caa_27c00dc6",
       "range": {
         "startLine": 292,
         "startChar": 2,
@@ -186,6 +294,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "12c6bbfc_54ce46fa",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82a81df_61980ca9",
+      "range": {
+        "startLine": 298,
+        "startChar": 34,
+        "endLine": 298,
+        "endChar": 61
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "998d7520_69611e35",
         "filename": "pc/data_channel_controller_unittest.cc",
         "patchSetId": 14
@@ -197,6 +329,30 @@
       "writtenOn": "2025-04-07T18:14:09Z",
       "side": 1,
       "message": "ASSERT_THAT(messages, IsEmpty());",
+      "range": {
+        "startLine": 365,
+        "startChar": 2,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "3999687ae030fcaa82519fd37658e74df1e9f908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60444a2_542a4257",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-04-08T07:10:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "998d7520_69611e35",
       "range": {
         "startLine": 365,
         "startChar": 2,
