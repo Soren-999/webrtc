@@ -46,6 +46,30 @@
       },
       "revId": "d304e5106b6e7f739819dc2b93fff9306f6d25d3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a6ad28_f478c6b1",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-04-09T08:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d79cd47_4c55c170",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 74
+      },
+      "revId": "d304e5106b6e7f739819dc2b93fff9306f6d25d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
