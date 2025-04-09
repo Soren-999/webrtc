@@ -36,7 +36,8 @@ class RTC_EXPORT DesktopCaptureOptions {
   // Returns instance of DesktopCaptureOptions with default parameters. On Linux
   // also initializes X window connection. x_display() will be set to null if
   // X11 connection failed (e.g. DISPLAY isn't set).
-  static DesktopCaptureOptions CreateDefault();
+  static DesktopCaptureOptions CreateDefault(
+      bool use_heuristic_fullscreen_windows = true);
 
   DesktopCaptureOptions();
   DesktopCaptureOptions(const DesktopCaptureOptions& options);

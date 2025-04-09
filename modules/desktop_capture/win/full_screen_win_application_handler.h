@@ -18,7 +18,8 @@
 namespace webrtc {
 
 std::unique_ptr<FullScreenApplicationHandler>
-CreateFullScreenWinApplicationHandler(DesktopCapturer::SourceId sourceId);
+CreateFullScreenWinApplicationHandler(bool use_heuristic_fullscreen_windows,
+                                      DesktopCapturer::SourceId sourceId);
 
 }  // namespace webrtc
 

@@ -36,7 +36,8 @@ DesktopCaptureOptions& DesktopCaptureOptions::operator=(
     DesktopCaptureOptions&& options) = default;
 
 // static
-DesktopCaptureOptions DesktopCaptureOptions::CreateDefault() {
+DesktopCaptureOptions DesktopCaptureOptions::CreateDefault(
+    bool use_heuristic_fullscreen_windows) {
   DesktopCaptureOptions result;
 #if defined(WEBRTC_USE_X11)
   result.set_x_display(SharedXDisplay::CreateDefault());
@@ -51,9 +52,11 @@ DesktopCaptureOptions DesktopCaptureOptions::CreateDefault() {
       rtc::make_ref_counted<FullScreenWindowDetector>(
           CreateFullScreenMacApplicationHandler));
 #elif defined(WEBRTC_WIN)
-  result.set_full_screen_window_detector(
-      rtc::make_ref_counted<FullScreenWindowDetector>(
-          CreateFullScreenWinApplicationHandler));
+  if (use_heuristic_fullscreen_windows) {
+    result.set_full_screen_window_detector(
+        rtc::make_ref_counted<FullScreenWindowDetector>(
+            CreateFullScreenWinApplicationHandler));
+  }
 #endif
   return result;
 }
