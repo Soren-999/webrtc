@@ -279,7 +279,9 @@ std::wstring GetPathByWindowId(HWND window_id) {
 }  // namespace
 
 std::unique_ptr<FullScreenApplicationHandler>
-CreateFullScreenWinApplicationHandler(DesktopCapturer::SourceId source_id) {
+CreateFullScreenWinApplicationHandler(
+    bool use_heuristic_fullscreen_powerpoint_windows,
+    DesktopCapturer::SourceId source_id) {
   std::unique_ptr<FullScreenApplicationHandler> result;
   HWND hwnd = reinterpret_cast<HWND>(source_id);
   std::wstring exe_path = GetPathByWindowId(hwnd);
@@ -287,7 +289,8 @@ CreateFullScreenWinApplicationHandler(DesktopCapturer::SourceId source_id) {
   std::transform(file_name.begin(), file_name.end(), file_name.begin(),
                  std::towupper);
 
-  if (file_name == L"POWERPNT.EXE") {
+  if (file_name == L"POWERPNT.EXE" &&
+      use_heuristic_fullscreen_powerpoint_windows) {
     result = std::make_unique<FullScreenPowerPointHandler>(source_id);
   } else if (file_name == L"SOFFICE.BIN" &&
              absl::EndsWith(WindowText(hwnd), "OpenOffice Impress")) {

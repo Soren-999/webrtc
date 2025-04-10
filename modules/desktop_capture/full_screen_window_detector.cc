@@ -16,8 +16,11 @@
 namespace webrtc {
 
 FullScreenWindowDetector::FullScreenWindowDetector(
-    ApplicationHandlerFactory application_handler_factory)
+    ApplicationHandlerFactory application_handler_factory,
+    bool use_heuristic_fullscreen_powerpoint_windows)
     : application_handler_factory_(application_handler_factory),
+      use_heuristic_fullscreen_powerpoint_windows_(
+          use_heuristic_fullscreen_powerpoint_windows),
       last_update_time_ms_(0),
       previous_source_id_(0),
       no_handler_source_id_(0) {}
@@ -72,9 +75,11 @@ void FullScreenWindowDetector::CreateApplicationHandlerIfNeeded(
   }
 
   if (app_handler_ == nullptr || app_handler_->GetSourceId() != source_id) {
-    app_handler_ = application_handler_factory_
-                       ? application_handler_factory_(source_id)
-                       : nullptr;
+    app_handler_ =
+        application_handler_factory_
+            ? application_handler_factory_(
+                  source_id, use_heuristic_fullscreen_powerpoint_windows_)
+            : nullptr;
   }
 
   if (app_handler_ == nullptr) {

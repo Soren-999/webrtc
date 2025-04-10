@@ -36,7 +36,12 @@ class RTC_EXPORT DesktopCaptureOptions {
   // Returns instance of DesktopCaptureOptions with default parameters. On Linux
   // also initializes X window connection. x_display() will be set to null if
   // X11 connection failed (e.g. DISPLAY isn't set).
-  static DesktopCaptureOptions CreateDefault();
+  // TODO(crbug.com/409473386): Remove variable
+  // `use_heuristic_fullscreen_windows` once the feature is available in stable
+  // for some milestones. `use_heuristic_fullscreen_windows` controls if we
+  // create the FullScreenPowerPointHandler class or not.
+  static DesktopCaptureOptions CreateDefault(
+      bool use_heuristic_fullscreen_windows = true);
 
   DesktopCaptureOptions();
   DesktopCaptureOptions(const DesktopCaptureOptions& options);
