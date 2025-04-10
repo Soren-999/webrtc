@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be20f024_e9b975e3",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-10T21:29:14Z",
+      "side": 1,
+      "message": "Same comment about default values as in the other file.",
+      "range": {
+        "startLine": 45,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724b50b5_7b065e14",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-10T21:29:14Z",
+      "side": 1,
+      "message": "Would it be better to mark it `const bool` and set it from the ctor, thereby ensuring there are no bugs around setting it too late compared to when it\u0027s read?",
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad18f19_a418c8da",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-10T21:29:14Z",
+      "side": 1,
+      "message": "Seems like you could pass `use_heuristic_fullscreen_powerpoint_windows_` as a parameter here rather than call a setter.",
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ccf29b_3b24ba71",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-10T21:29:14Z",
+      "side": 1,
+      "message": "nit: Is the default value necessary? (The concern raised here is that it could be masking a place in the code which we might have neglected to edit.)",
+      "range": {
+        "startLine": 44,
+        "startChar": 54,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2379043b_374b13e9",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-10T21:29:14Z",
+      "side": 1,
+      "message": "Mark it const.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
