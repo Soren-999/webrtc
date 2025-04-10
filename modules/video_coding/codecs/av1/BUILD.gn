@@ -56,6 +56,8 @@ rtc_library("libaom_av1_encoder") {
   sources = [ "libaom_av1_encoder.cc" ]
   deps = [
     "../..:video_codec_interface",
+    "../..:video_coding_utility",
+    "../../:frame_sampler",
     "../../../../api:field_trials_view",
     "../../../../api:scoped_refptr",
     "../../../../api/environment",
