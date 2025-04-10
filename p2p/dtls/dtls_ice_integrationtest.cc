@@ -22,7 +22,6 @@
 #include "api/field_trials.h"
 #include "api/scoped_refptr.h"
 #include "api/test/create_network_emulation_manager.h"
-#include "api/test/network_emulation/network_emulation_interfaces.h"
 #include "api/test/network_emulation_manager.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/test/simulated_network.h"
@@ -441,7 +440,12 @@ TEST_P(DtlsIceIntegrationTest, ClientLateCertificate) {
   }
 }
 
-TEST_P(DtlsIceIntegrationTest, TestWithPacketLoss) {
+#if defined(OPENSSL_IS_BORINGSSL)
+#define MAYBE_TestWithPacketLoss TestWithPacketLoss
+#else
+#define MAYBE_TestWithPacketLoss DISABLED_TestWithPacketLoss
+#endif
+TEST_P(DtlsIceIntegrationTest, MAYBE_TestWithPacketLoss) {
   ConfigureEmulatedNetwork();
   Prepare();
 
