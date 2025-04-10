@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd85850_30fd0b0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-04-10T13:09:12Z",
+      "side": 1,
+      "message": "LGTM\n\nIt would have been nice to have the option as a separate entry in DesktopCaptureOptions. But the code that handles FullScreenApplicationHandler is rather complicated so I could not find a nice way to achieve that.\nI think that your CL looks good given that this code will be removed once it\u0027s been verified to be safe.",
+      "revId": "bd837e95022d0e0987a01bb10f95b6cc7a5abd43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922199fb_b55c46ee",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-04-10T13:09:12Z",
+      "side": 1,
+      "message": "I think that `UseHeuristicFullscreenPowerPointWindows` is more clear.",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "bd837e95022d0e0987a01bb10f95b6cc7a5abd43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
