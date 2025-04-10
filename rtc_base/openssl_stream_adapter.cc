@@ -890,6 +890,12 @@ int OpenSSLStreamAdapter::BeginSSL() {
   SSL_set_app_data(ssl_, this);
 
   SSL_set_bio(ssl_, bio, bio);  // the SSL object owns the bio now.
+
+  // Use SSL_set_mtu to configure MTU insted of
+  // BIO_CTRL_DGRAM_QUERY_MTU
+  SSL_set_options(ssl_, SSL_OP_NO_QUERY_MTU);
+  SSL_set_mtu(ssl_, dtls_mtu_);
+
 #ifdef OPENSSL_IS_BORINGSSL
   if (ssl_mode_ == webrtc::SSL_MODE_DTLS) {
     DTLSv1_set_initial_timeout_duration(ssl_, dtls_handshake_timeout_ms_);
@@ -901,6 +907,15 @@ int OpenSSLStreamAdapter::BeginSSL() {
                                 SSL_GROUP_SECP256R1, SSL_GROUP_SECP384R1};
     if (!SSL_set1_group_ids(ssl_, kGroups, std::size(kGroups))) {
       RTC_LOG(LS_WARNING) << "Failed to call SSL_set1_group_ids.";
+      return -1;
+    }
+    // TODO(jonaso,webrtc:367395350): Add more clever handling of MTU
+    // (such as automatic packetization smoothing).
+    // Also, add an interface so that can be controlled from DtlsTransport
+    // instead.
+    dtls_mtu_ = 800;
+    if (!SSL_set_mtu(ssl_, dtls_mtu_)) {
+      RTC_LOG(LS_WARNING) << "Failed to call SSL_set_mtu.";
       return -1;
     }
   }
@@ -1123,6 +1138,7 @@ SSL_CTX* OpenSSLStreamAdapter::SetupSSLContext() {
 #if defined(OPENSSL_IS_BORINGSSL) || (OPENSSL_VERSION_NUMBER >= 0x30000000L)
   SSL_CTX_set_options(ctx, SSL_OP_NO_TICKET);
 #endif
+
   return ctx;
 }
 

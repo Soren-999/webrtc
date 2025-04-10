@@ -252,6 +252,9 @@ class OpenSSLStreamAdapter final : public SSLStreamAdapter {
   // be too aggressive for low bandwidth links.
   int dtls_handshake_timeout_ms_ = 50;
 
+  // MTU configured for dtls.
+  int dtls_mtu_ = 1200;
+
   // 0 == Disabled
   // 1 == Max
   // 2 == Enabled (both min and max)
