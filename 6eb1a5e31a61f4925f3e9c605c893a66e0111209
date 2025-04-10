@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8791fcdf_0d8662f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T08:16:25Z",
+      "side": 1,
+      "message": "go for it!",
+      "revId": "6eb1a5e31a61f4925f3e9c605c893a66e0111209",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd465a90_cad862d6",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T08:16:25Z",
+      "side": 1,
+      "message": "```suggestion\n    RTC_CHECK(SSL_set_mtu(ssl_, dtls_mtu_)) \u003c\u003c \"Call to SSL_set_mtu failed.\";\n```\n\nI see that the same logical error is present in the existing code....",
+      "revId": "6eb1a5e31a61f4925f3e9c605c893a66e0111209",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
