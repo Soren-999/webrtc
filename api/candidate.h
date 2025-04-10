@@ -191,8 +191,11 @@ class RTC_EXPORT Candidate {
   void set_tcptype(absl::string_view tcptype) { Assign(tcptype_, tcptype); }
 
   // The name of the transport channel of this candidate.
-  // TODO(phoglund): remove.
+  // TODO(tommi): remove.
+  // private:
   const std::string& transport_name() const { return transport_name_; }
+
+  // public:
   void set_transport_name(absl::string_view transport_name) {
     Assign(transport_name_, transport_name);
   }

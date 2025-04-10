@@ -573,6 +573,7 @@ class PeerConnection : public PeerConnectionInternal,
       const cricket::IceCandidateErrorEvent& event)
       RTC_RUN_ON(signaling_thread());
   void OnTransportControllerCandidatesRemoved(
+      absl::string_view transport_name,
       const std::vector<Candidate>& candidates) RTC_RUN_ON(signaling_thread());
   void OnTransportControllerCandidateChanged(
       const cricket::CandidatePairChangeEvent& event)
