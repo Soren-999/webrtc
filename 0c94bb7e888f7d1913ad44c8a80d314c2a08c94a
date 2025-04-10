@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601655e9_c8af25ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T07:42:21Z",
+      "side": 1,
+      "message": "Looks much nicer than the BIO thing, but I want to know that it actually works as intended.",
+      "revId": "0c94bb7e888f7d1913ad44c8a80d314c2a08c94a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c077cf53_59ce68aa",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T07:42:21Z",
+      "side": 1,
+      "message": "RTC_DCHECK_NOTREACHED()",
+      "revId": "0c94bb7e888f7d1913ad44c8a80d314c2a08c94a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba6b1ea_01fd4de7",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T07:42:21Z",
+      "side": 1,
+      "message": "Does this work as intended for both OpenSSL and BoringSSL?",
+      "revId": "0c94bb7e888f7d1913ad44c8a80d314c2a08c94a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8165ead3_1734a94c",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T07:42:21Z",
+      "side": 1,
+      "message": "Add a comment about why 800 is the right number. It seems magical.",
+      "revId": "0c94bb7e888f7d1913ad44c8a80d314c2a08c94a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca961491_c09e0a77",
+        "filename": "rtc_base/ssl_stream_adapter_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T07:42:21Z",
+      "side": 1,
+      "message": "I feel like there should be a check somewhere that records the maximum MTU seen, and an assert that this is \u003c\u003d the MTU set here.\n\nDoes this test ever try to generate packets \u003e 300 bytes?",
+      "revId": "0c94bb7e888f7d1913ad44c8a80d314c2a08c94a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
