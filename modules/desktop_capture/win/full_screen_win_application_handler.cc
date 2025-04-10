@@ -287,7 +287,8 @@ CreateFullScreenWinApplicationHandler(DesktopCapturer::SourceId source_id) {
   std::transform(file_name.begin(), file_name.end(), file_name.begin(),
                  std::towupper);
 
-  if (file_name == L"POWERPNT.EXE") {
+  if (file_name == L"POWERPNT.EXE" &&
+      GetHeuristicFullScreenPowerPointWindows()) {
     result = std::make_unique<FullScreenPowerPointHandler>(source_id);
   } else if (file_name == L"SOFFICE.BIN" &&
              absl::EndsWith(WindowText(hwnd), "OpenOffice Impress")) {

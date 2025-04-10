@@ -40,7 +40,8 @@ class FullScreenWindowDetector
           DesktopCapturer::SourceId sourceId)>;
 
   FullScreenWindowDetector(
-      ApplicationHandlerFactory application_handler_factory);
+      ApplicationHandlerFactory application_handler_factory,
+      bool use_heuristic_fullscreen_powerpoint_windows = true);
 
   FullScreenWindowDetector(const FullScreenWindowDetector&) = delete;
   FullScreenWindowDetector& operator=(const FullScreenWindowDetector&) = delete;
@@ -67,6 +68,7 @@ class FullScreenWindowDetector
   void CreateApplicationHandlerIfNeeded(DesktopCapturer::SourceId source_id);
 
   ApplicationHandlerFactory application_handler_factory_;
+  bool use_heuristic_fullscreen_powerpoint_windows_;
 
   int64_t last_update_time_ms_;
   DesktopCapturer::SourceId previous_source_id_;
