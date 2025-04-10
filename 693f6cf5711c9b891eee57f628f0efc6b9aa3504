@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808e51c5_afa9fe6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-04-10T06:57:42Z",
+      "side": 1,
+      "message": "Hi @alcooper@chromium.org, this is my second bot failure with the iwyu_verifier, but this time looking into what changes it does, when I run it (using `apply-include-header` from Fedora), it does:\n```\n+#include \u003cgio/gio.h\u003e\n+#include \u003cglib-object.h\u003e\n+#include \u003cglib.h\u003e\n+#include \u003cglibconfig.h\u003e\n \n+#include \u003ccstdint\u003e\n #include \u003cstring\u003e\n+#include \u003cvector\u003e\n \n #include \"absl/strings/str_replace.h\"\n #include \"absl/strings/string_view.h\"\n+#include \"modules/portal/portal_request_response.h\"\n #include \"modules/portal/scoped_glib.h\"\n #include \"rtc_base/logging.h\"\n #include \"rtc_base/strings/str_join.h\"\n```\nWhich I don\u0027t think is neccessary, some headers are not needed and some of the remaining ones are already included from `xdg_desktop_portal_utils.h`. I\u0027m afraid that unless these changes are added, the bot will keep complaining, unless we skip it.",
+      "revId": "693f6cf5711c9b891eee57f628f0efc6b9aa3504",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
