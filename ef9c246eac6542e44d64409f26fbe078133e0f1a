@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cde6e5_b6f7bd8e",
+        "filename": "modules/rtp_rtcp/source/create_video_rtp_depacketizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-10T20:53:40Z",
+      "side": 1,
+      "message": "it feels like this one should be following the \"guard yourself\" pattern too? Noted for follow-up.",
+      "revId": "ef9c246eac6542e44d64409f26fbe078133e0f1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
