@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462200ab_20fb3f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-10T22:40:28Z",
+      "side": 1,
+      "message": "split from https://webrtc-review.googlesource.com/c/src/+/381860\n-- at this CL size it was possible to actually understand what is going wrong ;-)",
+      "revId": "ce1168651a450791ace2a80d5aba9513a6981e48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
