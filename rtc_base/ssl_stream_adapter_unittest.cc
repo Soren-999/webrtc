@@ -1259,6 +1259,13 @@ TEST_F(SSLStreamAdapterTestDTLS, TestDTLSTransfer) {
   TestTransfer(100);
 }
 
+TEST_F(SSLStreamAdapterTestDTLS, TestSetMTU) {
+  SetMtu(400);
+  client_ssl_->SetMTU(300);
+  server_ssl_->SetMTU(300);
+  TestHandshake();
+}
+
 TEST_F(SSLStreamAdapterTestDTLS, TestDTLSTransferWithLoss) {
   TestHandshake();
   SetLoss(10);
