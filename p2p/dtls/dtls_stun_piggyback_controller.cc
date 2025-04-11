@@ -67,6 +67,7 @@ void DtlsStunPiggybackController::CapturePacket(
   if (!webrtc::IsDtlsPacket(data)) {
     return;
   }
+  RTC_LOG(LS_ERROR) << "MSG " << data.size();
 
   // BoringSSL writes burst of packets...but the interface
   // is made for 1-packet at a time. Use the writing_packets_ variable to keep
