@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5597207a_4600d056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-11T15:43:07Z",
+      "side": 1,
+      "message": "I still have to care about openssl sadly. I wonder whether \"BoringSSL sends a DTLS alert when fingerprint validation fails which causes the remote to go to failed \" is worth an extra test because it is a cool feature.",
+      "revId": "81964ad0063f7162ce877e3b681f512ad404c183",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
