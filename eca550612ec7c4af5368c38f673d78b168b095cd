@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5513a808_d78d5080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-11T16:03:54Z",
+      "side": 1,
+      "message": "I think you\u0027re right we can get rid of the mutex. The proxy is a singleton so the caller thread could possibly have a shorter lifetime, but I think the reset when the handle count reaches 0 works well enough.",
+      "revId": "eca550612ec7c4af5368c38f673d78b168b095cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

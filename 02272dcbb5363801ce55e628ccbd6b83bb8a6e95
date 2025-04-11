@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb2f96b_2231ec8d",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-11T16:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c098d4e_30e608c2",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8741e97_f88ad3f8",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-04-11T12:44:47Z",
       "side": 1,
       "message": "if possible, it would be better to know if this is (or can be) consistently called from the same thread (and not use a Mutex). Grabbing a lock, querying a value, releasing the lock and then return the value that could now be out of sync, is a pattern that would be good to avoid.",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3fdaad_af0249c9",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-11T16:03:54Z",
+      "side": 1,
+      "message": "I\u0027ll add a commit to add a sequence checker to this backend first, then make the proposed change here.",
+      "parentUuid": "f8741e97_f88ad3f8",
       "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +122,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9346d9_282318e4",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-11T16:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "411cd147_29dfb36b",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff4bd7a_652b97e0",
@@ -99,6 +153,24 @@
       "writtenOn": "2025-04-11T12:44:47Z",
       "side": 1,
       "message": "If a mutex is truly needed, can we have some documentation here that explains why?",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77ed978_bb7c0d39",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-11T16:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff4bd7a_652b97e0",
       "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -122,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05364d87_bd9f0493",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-11T16:03:54Z",
+      "side": 1,
+      "message": "With `make_unique`: `In template: calling a private constructor of class \u0027webrtc::SckPickerHandle\u0027`\n\nI\u0027d rather use `unique_ptr(new ...)` than open up a path for creating a handle that bypasses the source id check.",
+      "parentUuid": "fc6ed7d7_d60b5dea",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52dad12f_ef12ff7a",
         "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
         "patchSetId": 13
@@ -133,6 +223,24 @@
       "writtenOn": "2025-04-11T12:44:47Z",
       "side": 1,
       "message": "nit: empty line\nI think that `git cl format` should be able to fix this for you, but I might be wrong.",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "447a8b47_c7e03dad",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-11T16:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52dad12f_ef12ff7a",
       "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
