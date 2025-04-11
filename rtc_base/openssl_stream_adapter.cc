@@ -1115,6 +1115,7 @@ SSL_CTX* OpenSSLStreamAdapter::SetupSSLContext() {
   SSL_CTX_set_verify(ctx, mode, nullptr);
   SSL_CTX_set_cert_verify_callback(ctx, SSLVerifyCallback, nullptr);
 #endif
+  SSL_CTX_set_msg_callback(ctx, OpenSSLStreamAdapter::SSLMsgCallback);
 
   // Select list of available ciphers. Note that !SHA256 and !SHA384 only
   // remove HMAC-SHA256 and HMAC-SHA384 cipher suites, not GCM cipher suites
@@ -1237,6 +1238,32 @@ int OpenSSLStreamAdapter::SSLVerifyCallback(X509_STORE_CTX* store, void* arg) {
   return 1;
 }
 #endif  // !OPENSSL_IS_BORINGSSL
+
+void OpenSSLStreamAdapter::SSLMsgCallback(int write_p,
+                                          int version,
+                                          int content_type,
+                                          const void* buf,
+                                          size_t len,
+                                          SSL* ssl,
+                                          void* arg) {
+  OpenSSLStreamAdapter* stream =
+      reinterpret_cast<OpenSSLStreamAdapter*>(SSL_get_app_data(ssl));
+  stream->SSLMsgCallback(write_p, version, content_type, buf, len);
+}
+
+void OpenSSLStreamAdapter::SSLMsgCallback(int write_p,
+                                          int version,
+                                          int content_type,
+                                          const void* buf,
+                                          size_t len) {
+  RTC_DLOG(LS_INFO) << "MsgCallback"
+                    << " this=" << this << " write_p=" << write_p
+                    << " version= " << ToHex(version)
+                    << " content_type=" << content_type << " buf len=" << len
+                    << " buf="
+                    << webrtc::hex_encode(absl::string_view(
+                           (const char*)buf, std::min(len, 32lu)));
+}
 
 bool OpenSSLStreamAdapter::IsBoringSsl() {
 #ifdef OPENSSL_IS_BORINGSSL

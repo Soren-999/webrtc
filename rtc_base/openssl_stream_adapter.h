@@ -198,6 +198,18 @@ class OpenSSLStreamAdapter final : public SSLStreamAdapter {
   // SSL_CTX_set_cert_verify_callback.
   static int SSLVerifyCallback(X509_STORE_CTX* store, void* arg);
 #endif
+  static void SSLMsgCallback(int write_p,
+                             int version,
+                             int content_type,
+                             const void* buf,
+                             size_t len,
+                             SSL* ssl,
+                             void* arg);
+  void SSLMsgCallback(int write_p,
+                      int version,
+                      int content_type,
+                      const void* buf,
+                      size_t len);
 
   bool WaitingToVerifyPeerCertificate() const {
     return GetClientAuthEnabled() && !peer_certificate_verified_;
