@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc641f5_416330e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-11T16:08:46Z",
+      "side": 1,
+      "message": "```suggestion\nThe following tests failed since OpenSSL does not have an API to trigger a DTLS alert when the certificate validation of the fingerprint which arrives after the handshake fails:\n```",
+      "revId": "5657ae1dbd6db8d7ef89c3a7250f160133b35e84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e396e422_cf5dec57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-11T16:08:46Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "5657ae1dbd6db8d7ef89c3a7250f160133b35e84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e3fa4c_2cd08e27",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-11T16:08:46Z",
+      "side": 1,
+      "message": "```suggestion\n              expected_final_state \u003d\u003d DtlsTransportState::kFailed \u0026\u0026\n```\narithmetic AND looks out of place here.",
+      "revId": "5657ae1dbd6db8d7ef89c3a7250f160133b35e84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
