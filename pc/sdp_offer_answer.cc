@@ -2457,7 +2457,7 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
                                               : last_created_answer_.get());
 
   if (!disable_sdp_munging_checks_ &&
-      pc_->trials().IsEnabled("WebRTC-NoSdpMangleUfrag")) {
+      !pc_->trials().IsDisabled("WebRTC-NoSdpMangleUfrag")) {
     if (sdp_munging_type == kIceUfrag || sdp_munging_type == kIcePwd) {
       RTC_LOG(LS_ERROR) << "Rejecting SDP because of ufrag modification";
       observer->OnSetLocalDescriptionComplete(
