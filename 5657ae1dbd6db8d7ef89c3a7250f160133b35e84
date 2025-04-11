@@ -20,6 +20,60 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d2a3f127_ac92451e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-11T17:44:31Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9fc641f5_416330e7",
+      "revId": "5657ae1dbd6db8d7ef89c3a7250f160133b35e84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1d488d_7ffcbd01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-11T17:44:31Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9fc641f5_416330e7",
+      "fixSuggestions": [
+        {
+          "fixId": "0ea671d5_1b76f5d9",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "/COMMIT_MSG",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 172
+              },
+              "replacement": "The following tests failed since OpenSSL does not have an API to trigger a DTLS alert when the certificate validation of the fingerprint which arrives after the handshake fails:"
+            }
+          ]
+        }
+      ],
+      "revId": "5657ae1dbd6db8d7ef89c3a7250f160133b35e84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e396e422_cf5dec57",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -48,6 +102,60 @@
       "writtenOn": "2025-04-11T16:08:46Z",
       "side": 1,
       "message": "```suggestion\n              expected_final_state \u003d\u003d DtlsTransportState::kFailed \u0026\u0026\n```\narithmetic AND looks out of place here.",
+      "revId": "5657ae1dbd6db8d7ef89c3a7250f160133b35e84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d28da6_d4ba9eb4",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-11T17:44:31Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d3e3fa4c_2cd08e27",
+      "fixSuggestions": [
+        {
+          "fixId": "9de2ba0b_1e45b90e",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport_unittest.cc",
+              "range": {
+                "startLine": 1273,
+                "startChar": 0,
+                "endLine": 1273,
+                "endChar": 67
+              },
+              "replacement": "              expected_final_state \u003d\u003d DtlsTransportState::kFailed \u0026\u0026"
+            }
+          ]
+        }
+      ],
+      "revId": "5657ae1dbd6db8d7ef89c3a7250f160133b35e84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a537409_8edacd55",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-11T17:44:31Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d3e3fa4c_2cd08e27",
       "revId": "5657ae1dbd6db8d7ef89c3a7250f160133b35e84",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
