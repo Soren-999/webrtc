@@ -16,6 +16,125 @@
       "message": "Not sure where I can find the list of owners for absl stuff in webrtc. I see the canonical absl owners but then presubmit suggested Tommi who is not on that list. Confused. Oh well, I\u0027ll do as it says.",
       "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2d045a_fc67714e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-11T12:44:47Z",
+      "side": 1,
+      "message": "one question: are the locks necessary?\notherwise some minor things below",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c098d4e_30e608c2",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-11T12:44:47Z",
+      "side": 1,
+      "message": "```suggestion\n    static SckPickerProxy* g_picker \u003d new SckPickerProxy();\n```",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8741e97_f88ad3f8",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-11T12:44:47Z",
+      "side": 1,
+      "message": "if possible, it would be better to know if this is (or can be) consistently called from the same thread (and not use a Mutex). Grabbing a lock, querying a value, releasing the lock and then return the value that could now be out of sync, is a pattern that would be good to avoid.",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411cd147_29dfb36b",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-11T12:44:47Z",
+      "side": 1,
+      "message": "use annotations to enforce this instead",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff4bd7a_652b97e0",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-11T12:44:47Z",
+      "side": 1,
+      "message": "If a mutex is truly needed, can we have some documentation here that explains why?",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6ed7d7_d60b5dea",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-11T12:44:47Z",
+      "side": 1,
+      "message": "use std::make_unique",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52dad12f_ef12ff7a",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-11T12:44:47Z",
+      "side": 1,
+      "message": "nit: empty line\nI think that `git cl format` should be able to fix this for you, but I might be wrong.",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
