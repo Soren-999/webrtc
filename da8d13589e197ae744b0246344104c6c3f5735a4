@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab84d6b_e96b7d4b",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-04-11T08:54:21Z",
+      "side": 1,
+      "message": "optional nit: use \u0026\u0026 instead of nested ifs to avoid nesting too much",
+      "revId": "da8d13589e197ae744b0246344104c6c3f5735a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
