@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "943e96c2_0986c554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-04-11T14:03:56Z",
+      "side": 1,
+      "message": "Thanks for the review.",
+      "revId": "7ebbb650685024f65a4786ddc72614d66260f4fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ee5d37c_3ad1d453",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-04-11T13:52:39Z",
       "side": 1,
       "message": "is dropping extension intended?",
+      "revId": "7ebbb650685024f65a4786ddc72614d66260f4fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b015cd_23360921",
+        "filename": "video/corruption_detection/evaluation/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-04-11T14:03:56Z",
+      "side": 1,
+      "message": "Yes, I did it to prevent people expecting that the `y4m_filepath_` file is going to have the \".y4m\" extension. This is because of how the Windows function `GetTempFileNameW` is defined (see the doc https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettempfilenamew). It is used in `TempFilename`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/test/testsupport/file_utils.cc;l\u003d116;drc\u003ddaf96cfd6dbf7524ea6bed4c3f1f9d0c207ee457.",
+      "parentUuid": "3ee5d37c_3ad1d453",
       "revId": "7ebbb650685024f65a4786ddc72614d66260f4fd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
