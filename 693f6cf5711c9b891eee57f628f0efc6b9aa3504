@@ -70,6 +70,24 @@
       "parentUuid": "9277e614_29292ab2",
       "revId": "693f6cf5711c9b891eee57f628f0efc6b9aa3504",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d120e3f_b57c8690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-04-11T06:12:17Z",
+      "side": 1,
+      "message": "Both \u003cvector\u003e and \u003cstdint.h\u003e are already included from the main header file. I will skip the bot then.",
+      "parentUuid": "4d811bee_56409f38",
+      "revId": "693f6cf5711c9b891eee57f628f0efc6b9aa3504",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
