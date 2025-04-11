@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4330170b_a7a85b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6542
+      },
+      "writtenOn": "2025-04-11T06:50:17Z",
+      "side": 1,
+      "message": "drive-by observations",
+      "revId": "b72c961201aee8377ca2e41b9c6c8f96ee9a7c96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48fe5bb_b0f0a049",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 6542
+      },
+      "writtenOn": "2025-04-11T06:50:17Z",
+      "side": 1,
+      "message": "rtc:: left here",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 5
+      },
+      "revId": "b72c961201aee8377ca2e41b9c6c8f96ee9a7c96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e518e034_78e205dd",
+        "filename": "rtc_base/network/received_packet.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 6542
+      },
+      "writtenOn": "2025-04-11T06:50:17Z",
+      "side": 1,
+      "message": "rtc::",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "b72c961201aee8377ca2e41b9c6c8f96ee9a7c96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
