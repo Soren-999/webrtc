@@ -28,6 +28,7 @@
 #include "common_video/h264/h264_common.h"
 #include "common_video/h264/pps_parser.h"
 #include "common_video/h264/sps_parser.h"
+#include "common_video/h265/h265_common.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/video_coding/codecs/h264/include/h264_globals.h"
 #include "modules/video_coding/h264_sprop_parameter_sets.h"
@@ -35,9 +36,6 @@
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/sequence_number_util.h"
-#ifdef RTC_ENABLE_H265
-#include "common_video/h265/h265_common.h"
-#endif
 
 namespace webrtc {
 namespace {

@@ -28,9 +28,7 @@
 #include "rtc_base/system/unused.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
-#ifdef RTC_ENABLE_H265
 #include "common_video/h265/h265_common.h"
-#endif
 
 namespace webrtc {
 namespace {

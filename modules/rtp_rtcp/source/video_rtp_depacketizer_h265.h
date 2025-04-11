@@ -11,6 +11,11 @@
 #ifndef MODULES_RTP_RTCP_SOURCE_VIDEO_RTP_DEPACKETIZER_H265_H_
 #define MODULES_RTP_RTCP_SOURCE_VIDEO_RTP_DEPACKETIZER_H265_H_
 
+// Everything declared/defined in this header is only required when WebRTC is
+// build with H265 support, please do not move anything out of the
+// #ifdef unless needed and tested.
+#ifdef RTC_ENABLE_H265
+
 #include <optional>
 
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer.h"
@@ -26,4 +31,5 @@ class VideoRtpDepacketizerH265 : public VideoRtpDepacketizer {
 };
 }  // namespace webrtc
 
+#endif  // RTC_ENABLE_H265
 #endif  // MODULES_RTP_RTCP_SOURCE_VIDEO_RTP_DEPACKETIZER_H265_H_

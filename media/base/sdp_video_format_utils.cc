@@ -18,9 +18,7 @@
 
 #include "api/rtp_parameters.h"
 #include "api/video_codecs/h264_profile_level_id.h"
-#ifdef RTC_ENABLE_H265
 #include "api/video_codecs/h265_profile_tier_level.h"
-#endif
 #include "absl/algorithm/container.h"
 #include "media/base/media_constants.h"
 #include "rtc_base/checks.h"

@@ -42,10 +42,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/sequence_number_unwrapper.h"
-
-#ifdef RTC_ENABLE_H265
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer_h265.h"
-#endif
 
 namespace webrtc {
 namespace {

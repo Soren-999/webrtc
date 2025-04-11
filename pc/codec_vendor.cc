@@ -45,10 +45,7 @@
 #include "rtc_base/string_encode.h"
 #include "rtc_base/strings/str_join.h"
 #include "rtc_base/strings/string_builder.h"
-
-#ifdef RTC_ENABLE_H265
 #include "api/video_codecs/h265_profile_tier_level.h"
-#endif
 
 namespace webrtc {
 

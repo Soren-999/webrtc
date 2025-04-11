@@ -20,10 +20,7 @@
 #include "common_video/h264/h264_bitstream_parser.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
-
-#ifdef RTC_ENABLE_H265
 #include "common_video/h265/h265_bitstream_parser.h"
-#endif
 
 namespace webrtc {
 class QpParser {

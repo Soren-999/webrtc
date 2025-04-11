@@ -23,10 +23,8 @@
 #include "api/media_types.h"
 #include "api/rtp_parameters.h"
 #include "api/video_codecs/h264_profile_level_id.h"
+#include "api/video_codecs/h265_profile_tier_level.h"
 #include "api/video_codecs/sdp_video_format.h"
-#ifdef RTC_ENABLE_H265
-#include "api/video_codecs/h265_profile_tier_level.h"  // IWYU pragma: keep
-#endif
 #include "media/base/codec_comparators.h"
 #include "media/base/media_constants.h"
 #include "rtc_base/checks.h"
