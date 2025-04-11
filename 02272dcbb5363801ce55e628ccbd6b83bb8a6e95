@@ -210,6 +210,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22277902_702c75e2",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-11T16:35:33Z",
+      "side": 1,
+      "message": "ok, sounds good",
+      "parentUuid": "05364d87_bd9f0493",
+      "revId": "02272dcbb5363801ce55e628ccbd6b83bb8a6e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52dad12f_ef12ff7a",
