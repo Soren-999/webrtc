@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "767b7a3c_9ed685b7",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-11T07:01:26Z",
+      "side": 1,
+      "message": "These will all be bulked fixed soon 😊",
+      "parentUuid": "a48fe5bb_b0f0a049",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 5
+      },
+      "revId": "b72c961201aee8377ca2e41b9c6c8f96ee9a7c96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e518e034_78e205dd",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-11T06:50:17Z",
       "side": 1,
       "message": "rtc::",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "b72c961201aee8377ca2e41b9c6c8f96ee9a7c96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2342988_1627fb73",
+        "filename": "rtc_base/network/received_packet.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-11T07:01:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e518e034_78e205dd",
       "range": {
         "startLine": 40,
         "startChar": 19,
