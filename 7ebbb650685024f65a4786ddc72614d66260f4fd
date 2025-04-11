@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee5d37c_3ad1d453",
+        "filename": "video/corruption_detection/evaluation/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-11T13:52:39Z",
+      "side": 1,
+      "message": "is dropping extension intended?",
+      "revId": "7ebbb650685024f65a4786ddc72614d66260f4fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
