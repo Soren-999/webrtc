@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87556b55_9f1964f5",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-11T10:16:39Z",
+      "side": 1,
+      "message": "Since this value comes from chromium which we can\u0027t land before this change, I think we need to keep this default value. I can add a TODO to remove the default value after the chromium one lands.",
+      "parentUuid": "be20f024_e9b975e3",
+      "range": {
+        "startLine": 45,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "724b50b5_7b065e14",
         "filename": "modules/desktop_capture/full_screen_application_handler.h",
         "patchSetId": 8
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa01b8e6_a5261963",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-11T10:16:39Z",
+      "side": 1,
+      "message": "Responded in the other comment",
+      "parentUuid": "724b50b5_7b065e14",
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ad18f19_a418c8da",
         "filename": "modules/desktop_capture/full_screen_window_detector.cc",
         "patchSetId": 8
@@ -54,6 +96,24 @@
       "writtenOn": "2025-04-10T21:29:14Z",
       "side": 1,
       "message": "Seems like you could pass `use_heuristic_fullscreen_powerpoint_windows_` as a parameter here rather than call a setter.",
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5fe7800_a22cccff",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-11T10:16:39Z",
+      "side": 1,
+      "message": "I was trying that but don\u0027t think it\u0027s cleaner. The application_handler_factory_ is set here in DesktopCaptureOptions (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/desktop_capture_options.cc;l\u003d55;drc\u003d105711e9ad318f659c0cc061aa683fc656dd91f0) and could be either CreateFullScreenWinApplicationHandler or CreateFullScreenMacApplicationHandler. It would require adding an argument at both these places and would require adding argument in the definition of ApplicationHandlerFactory(https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/full_screen_window_detector.h;l\u003d38;drc\u003d97feff2d9eed6515ad696d48b94856fcc9cdde1c).",
+      "parentUuid": "4ad18f19_a418c8da",
       "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -81,6 +141,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e070365d_aad40ea7",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-11T10:16:39Z",
+      "side": 1,
+      "message": "Done, but we had to add a default \u0027true\u0027 for Mac (https://webrtc-review.googlesource.com/c/src/+/385700/8..9/modules/desktop_capture/desktop_capture_options.cc)",
+      "parentUuid": "e7ccf29b_3b24ba71",
+      "range": {
+        "startLine": 44,
+        "startChar": 54,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2379043b_374b13e9",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-04-10T21:29:14Z",
       "side": 1,
       "message": "Mark it const.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb21262_1b1e6aa9",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-11T10:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2379043b_374b13e9",
       "range": {
         "startLine": 71,
         "startChar": 2,
