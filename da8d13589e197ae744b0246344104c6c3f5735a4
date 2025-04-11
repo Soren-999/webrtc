@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf43f550_6c695c46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-11T08:59:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "da8d13589e197ae744b0246344104c6c3f5735a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ab84d6b_e96b7d4b",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-04-11T08:54:21Z",
       "side": 1,
       "message": "optional nit: use \u0026\u0026 instead of nested ifs to avoid nesting too much",
+      "revId": "da8d13589e197ae744b0246344104c6c3f5735a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea2861c_1fd009a8",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-11T08:59:26Z",
+      "side": 1,
+      "message": "Makes sense for the 2 first ones. I want to have the third if level (type of mod) separate because it\u0027s going to expand over time.",
+      "parentUuid": "2ab84d6b_e96b7d4b",
       "revId": "da8d13589e197ae744b0246344104c6c3f5735a4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
