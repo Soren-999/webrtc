@@ -16,6 +16,29 @@
       "message": "Could you run the internal bot please?",
       "revId": "985f018a8331c50a447133a516d9761f76da4290",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64525908_d7528612",
+        "filename": "api/test/metrics/chrome_perf_dashboard_metrics_exporter_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-14T08:19:17Z",
+      "side": 1,
+      "message": "I would have hoped this would have some export but looks like this catapult library doesn\u0027t export it so fine to leave it.",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "985f018a8331c50a447133a516d9761f76da4290",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
