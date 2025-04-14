@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff7aa6f_ef32acb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-14T09:11:46Z",
+      "side": 1,
+      "message": "thanks and PTAL",
+      "revId": "9fc6f2829123678edbb3932f90ebe1975dee3bfc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47513882_02194324",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-04-14T08:42:09Z",
       "side": 1,
       "message": "Sorry if the test already covers this, it was a bit hard for me to follow. But it seems like there is a change in behaviour, and I want to make sure it\u0027s WAI.\n\nBefore, if msg was too big to fit *both* attr and ack, neither would be added.\n\nNow, if ack can fit but attr can\u0027t, just ack will be added but not attr.\n\nDoes a test cover the case when ack is included but attr isnt?\n\nAnother diff, which I guess is WAI: before an empty ack would never be sent, while now it can be. And I suppose it\u0027s quite likely that when an empty ack is sent, attr won\u0027t be added, since the message was already too big to fit the ack data.",
+      "range": {
+        "startLine": 625,
+        "startChar": 6,
+        "endLine": 625,
+        "endChar": 12
+      },
+      "revId": "9fc6f2829123678edbb3932f90ebe1975dee3bfc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7318d77d_7e5f3297",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-14T09:11:46Z",
+      "side": 1,
+      "message": "this is what the new \"almost full\" test case does.\nthat tests fails w/o this patch.\n\nthen sending of an empty ACK is though not tested...\nit\u0027s a corner case...if we had unit tests of Connection it would\nobviously be easy to add...now it\u0027s hard 😞",
+      "parentUuid": "47513882_02194324",
       "range": {
         "startLine": 625,
         "startChar": 6,
@@ -108,6 +149,30 @@
           ]
         }
       ],
+      "revId": "9fc6f2829123678edbb3932f90ebe1975dee3bfc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f3cecf_469cec8a",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-14T09:11:46Z",
+      "side": 1,
+      "message": "well spotted, added test that uses the åqc.",
+      "parentUuid": "e84c5a9c_31c28a1c",
+      "range": {
+        "startLine": 904,
+        "startChar": 13,
+        "endLine": 904,
+        "endChar": 38
+      },
       "revId": "9fc6f2829123678edbb3932f90ebe1975dee3bfc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
