@@ -39,6 +39,30 @@
       },
       "revId": "985f018a8331c50a447133a516d9761f76da4290",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846acdbb_a837bd3e",
+        "filename": "api/test/metrics/chrome_perf_dashboard_metrics_exporter_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-14T15:53:33Z",
+      "side": 1,
+      "message": "this one is actually interesting... the file is generated and only appears in out/:\n./out/Default/gen/tracing/tracing/proto/histogram.pb.h\n\nWe need to live with it but I noted it in the commit message so the next person cursing this has a better chance of finding out why.",
+      "parentUuid": "64525908_d7528612",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "985f018a8331c50a447133a516d9761f76da4290",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
