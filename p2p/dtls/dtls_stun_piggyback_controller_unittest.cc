@@ -64,13 +64,6 @@ std::string AsAckAttribute(const std::vector<uint32_t>& list) {
   return std::string(writer.DataAsStringView());
 }
 
-std::vector<uint8_t> FakeDtlsPacket(uint16_t packet_number) {
-  auto packet = dtls_flight1;
-  packet[17] = static_cast<uint8_t>(packet_number >> 8);
-  packet[18] = static_cast<uint8_t>(packet_number & 255);
-  return packet;
-}
-
 }  // namespace
 
 namespace webrtc {
@@ -349,7 +342,11 @@ TEST_F(DtlsStunPiggybackControllerTest, DontSendAckedPackets) {
 }
 
 TEST_F(DtlsStunPiggybackControllerTest, LimitAckSize) {
-  std::vector<uint8_t> dtls_flight5 = FakeDtlsPacket(0x5487);
+  const std::vector<uint8_t> dtls_flight5 = {
+      0x16, 0xfe, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  //
+      0x00, 0x05,                                            // seq=5
+      0x00, 0x0c, 0x0e, 0x00, 0x00, 0x00, 0x54, 0x87, 0x00,  // msg_seq=0x5487
+      0x00, 0x00, 0x00, 0x00, 0x00};
 
   server_.ReportDataPiggybacked(
       WrapInStun(STUN_ATTR_META_DTLS_IN_STUN, dtls_flight1).get(), nullptr);
