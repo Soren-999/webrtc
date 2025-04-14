@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8095796e_66e7a68a",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2025-04-14T08:42:09Z",
+      "side": 1,
+      "message": "Is this equivalent to calling the StunByteStringAttribute(uint16_t type) constructor?",
+      "range": {
+        "startLine": 622,
+        "startChar": 24,
+        "endLine": 623,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc8384a0_b162fc1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/connection.cc",
+              "range": {
+                "startLine": 621,
+                "startChar": 0,
+                "endLine": 622,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/base/connection.cc",
+              "range": {
+                "startLine": 623,
+                "startChar": 0,
+                "endLine": 624,
+                "endChar": 0
+              },
+              "replacement": "          STUN_ATTR_META_DTLS_IN_STUN_ACK));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "12ede0893418b02566e25e9ac909fc21944daf2d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
