@@ -38,13 +38,6 @@ class AsyncSSLServerSocket : public BufferedReadAdapter {
   void ProcessInput(char* data, size_t* len) override;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::AsyncProxyServerSocket;
-using ::webrtc::AsyncSSLServerSocket;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_SERVER_SOCKET_ADAPTERS_H_

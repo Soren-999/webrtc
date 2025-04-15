@@ -56,12 +56,5 @@ class SampleCounterWithVariance : public SampleCounter {
   int64_t sum_squared_ = 0;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::SampleCounter;
-using ::webrtc::SampleCounterWithVariance;
-}  // namespace rtc
+}  // namespace webrtc
 #endif  // RTC_BASE_NUMERICS_SAMPLE_COUNTER_H_

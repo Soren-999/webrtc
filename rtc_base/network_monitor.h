@@ -133,16 +133,6 @@ class NetworkMonitorInterface {
   std::function<void()> networks_changed_callback_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::NetworkBinderInterface;
-using ::webrtc::NetworkBindingResult;
-using ::webrtc::NetworkMonitorInterface;
-using ::webrtc::NetworkPreference;
-using ::webrtc::NetworkPreferenceToString;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_NETWORK_MONITOR_H_

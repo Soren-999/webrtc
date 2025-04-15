@@ -478,12 +478,6 @@ class VirtualSocketServer : public SocketServer {
   bool sending_blocked_ RTC_GUARDED_BY(mutex_) = false;
 };
 
-}  // namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::VirtualSocketServer;
 }
 
 #endif  // RTC_BASE_VIRTUAL_SOCKET_SERVER_H_

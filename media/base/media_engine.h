@@ -236,22 +236,6 @@ RtpParameters CreateRtpParametersWithEncodings(StreamParams sp);
 std::vector<RtpExtension> GetDefaultEnabledRtpHeaderExtensions(
     const RtpHeaderExtensionQueryInterface& query_interface);
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::CheckRtpParametersInvalidModificationAndValues;
-using ::webrtc::CheckRtpParametersValues;
-using ::webrtc::CheckScalabilityModeValues;
-using ::webrtc::CompositeMediaEngine;
-using ::webrtc::CreateRtpParametersWithEncodings;
-using ::webrtc::CreateRtpParametersWithOneEncoding;
-using ::webrtc::GetDefaultEnabledRtpHeaderExtensions;
-using ::webrtc::MediaEngineInterface;
-using ::webrtc::RtpHeaderExtensionQueryInterface;
-using ::webrtc::VideoEngineInterface;
-using ::webrtc::VoiceEngineInterface;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_BASE_MEDIA_ENGINE_H_

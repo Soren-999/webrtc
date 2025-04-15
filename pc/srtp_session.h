@@ -161,13 +161,6 @@ class SrtpSession {
   bool dump_plain_rtp_ = false;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::ProhibitLibsrtpInitialization;
-using ::webrtc::SrtpSession;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_SRTP_SESSION_H_

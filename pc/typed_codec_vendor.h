@@ -41,12 +41,6 @@ class TypedCodecVendor {
   CodecList codecs_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::TypedCodecVendor;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_TYPED_CODEC_VENDOR_H_

@@ -140,12 +140,6 @@ class RollingAccumulator {
   std::vector<T> samples_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::RollingAccumulator;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_ROLLING_ACCUMULATOR_H_

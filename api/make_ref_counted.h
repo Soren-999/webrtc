@@ -121,10 +121,4 @@ absl_nonnull scoped_refptr<FinalRefCountedObject<T>> make_ref_counted(
 
 }  // namespace webrtc
 
-namespace rtc {
-// Backwards compatibe alias.
-// TODO: bugs.webrtc.org/42225969 - deprecate and remove.
-using ::webrtc::make_ref_counted;
-}  // namespace rtc
-
 #endif  // API_MAKE_REF_COUNTED_H_

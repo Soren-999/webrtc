@@ -124,21 +124,6 @@ class FirewallManager {
   std::vector<FirewallSocketServer*> servers_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::FD_ANY;
-using ::webrtc::FD_IN;
-using ::webrtc::FD_OUT;
-using ::webrtc::FirewallDirection;
-using ::webrtc::FirewallManager;
-using ::webrtc::FirewallProtocol;
-using ::webrtc::FirewallSocketServer;
-using ::webrtc::FP_ANY;
-using ::webrtc::FP_TCP;
-using ::webrtc::FP_UDP;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_FIREWALL_SOCKET_SERVER_H_

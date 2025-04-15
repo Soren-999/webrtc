@@ -116,14 +116,6 @@ class PlatformThread final {
   bool joinable_ = false;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::PlatformThread;
-using ::webrtc::ThreadAttributes;
-using ::webrtc::ThreadPriority;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_PLATFORM_THREAD_H_

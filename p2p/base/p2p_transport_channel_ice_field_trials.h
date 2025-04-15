@@ -76,12 +76,6 @@ struct IceFieldTrials {
   bool answer_goog_delta = true;  // answer GOOG DELTA
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::IceFieldTrials;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_P2P_TRANSPORT_CHANNEL_ICE_FIELD_TRIALS_H_

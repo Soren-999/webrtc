@@ -115,15 +115,6 @@ struct MediaSessionOptions {
   bool use_obsolete_sctp_sdp = true;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::kDefaultRtcpCname;
-using ::webrtc::MediaDescriptionOptions;
-using ::webrtc::MediaSessionOptions;
-using ::webrtc::SenderOptions;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_MEDIA_OPTIONS_H_

@@ -163,15 +163,6 @@ class TestTurnServer : public TurnAuthInterface {
   SequenceChecker thread_checker_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::kTestRealm;
-using ::webrtc::kTestSoftware;
-using ::webrtc::TestTurnRedirector;
-using ::webrtc::TestTurnServer;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_TEST_TEST_TURN_SERVER_H_

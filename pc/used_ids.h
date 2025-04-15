@@ -183,14 +183,6 @@ class UsedRtpHeaderExtensionIds : public UsedIds<RtpExtension> {
   int next_extension_id_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::UsedIds;
-using ::webrtc::UsedPayloadTypes;
-using ::webrtc::UsedRtpHeaderExtensionIds;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_USED_IDS_H_

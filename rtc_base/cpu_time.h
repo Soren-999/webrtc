@@ -23,13 +23,6 @@ int64_t GetProcessCpuTimeNanos();
 // Time base is unknown, therefore use only to calculate deltas.
 int64_t GetThreadCpuTimeNanos();
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::GetProcessCpuTimeNanos;
-using ::webrtc::GetThreadCpuTimeNanos;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_CPU_TIME_H_

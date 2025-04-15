@@ -37,12 +37,6 @@ class NetworkMonitorFactory {
   NetworkMonitorFactory();
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::NetworkMonitorFactory;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_NETWORK_MONITOR_FACTORY_H_

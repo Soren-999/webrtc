@@ -63,12 +63,6 @@ class EncoderStreamFactory
   const std::optional<VideoSourceRestrictions> restrictions_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::EncoderStreamFactory;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // VIDEO_CONFIG_ENCODER_STREAM_FACTORY_H_

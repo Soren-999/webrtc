@@ -132,12 +132,5 @@ class VideoSourceInterface {
   virtual void RequestRefreshFrame() {}
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::VideoSinkWants;
-using ::webrtc::VideoSourceInterface;
-}  // namespace rtc
+}  // namespace webrtc
 #endif  // API_VIDEO_VIDEO_SOURCE_INTERFACE_H_

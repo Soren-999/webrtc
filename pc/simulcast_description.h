@@ -110,14 +110,6 @@ class SimulcastDescription final {
   SimulcastLayerList receive_layers_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::SimulcastDescription;
-using ::webrtc::SimulcastLayer;
-using ::webrtc::SimulcastLayerList;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_SIMULCAST_DESCRIPTION_H_

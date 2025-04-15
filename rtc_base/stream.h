@@ -147,26 +147,6 @@ class RTC_EXPORT StreamInterface {
       RTC_GUARDED_BY(&callback_sequence_) = nullptr;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::SE_CLOSE;
-using ::webrtc::SE_OPEN;
-using ::webrtc::SE_READ;
-using ::webrtc::SE_WRITE;
-using ::webrtc::SR_BLOCK;
-using ::webrtc::SR_EOS;
-using ::webrtc::SR_ERROR;
-using ::webrtc::SR_SUCCESS;
-using ::webrtc::SS_CLOSED;
-using ::webrtc::SS_OPEN;
-using ::webrtc::SS_OPENING;
-using ::webrtc::StreamEvent;
-using ::webrtc::StreamInterface;
-using ::webrtc::StreamResult;
-using ::webrtc::StreamState;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_STREAM_H_

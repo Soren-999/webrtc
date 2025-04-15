@@ -202,13 +202,6 @@ class StunDictionaryWriter {
   std::map<uint16_t, std::unique_ptr<StunAttribute>> tombstones_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::StunDictionaryView;
-using ::webrtc::StunDictionaryWriter;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_STUN_DICTIONARY_H_

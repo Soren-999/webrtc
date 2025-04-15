@@ -59,17 +59,6 @@ bool IsThreadRefEqual(const PlatformThreadRef& a, const PlatformThreadRef& b);
 // Sets the current thread name.
 void SetCurrentThreadName(const char* name);
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::CurrentThreadId;
-using ::webrtc::CurrentThreadRef;
-using ::webrtc::IsThreadRefEqual;
-using ::webrtc::PlatformThreadId;
-using ::webrtc::PlatformThreadRef;
-using ::webrtc::SetCurrentThreadName;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_PLATFORM_THREAD_TYPES_H_

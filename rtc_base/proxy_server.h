@@ -88,13 +88,6 @@ class ProxyServer : public sigslot::has_slots<> {
   std::vector<std::unique_ptr<ProxyBinding>> bindings_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::ProxyBinding;
-using ::webrtc::ProxyServer;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_PROXY_SERVER_H_

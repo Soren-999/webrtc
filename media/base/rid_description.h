@@ -92,13 +92,6 @@ struct RidDescription final {
   std::map<std::string, std::string> restrictions;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::RidDescription;
-using ::webrtc::RidDirection;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_BASE_RID_DESCRIPTION_H_

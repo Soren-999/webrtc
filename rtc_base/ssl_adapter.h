@@ -123,15 +123,6 @@ RTC_EXPORT bool InitializeSSL();
 // Call to cleanup additional threads, and also the main thread.
 RTC_EXPORT bool CleanupSSL();
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::CleanupSSL;
-using ::webrtc::InitializeSSL;
-using ::webrtc::SSLAdapter;
-using ::webrtc::SSLAdapterFactory;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_SSL_ADAPTER_H_

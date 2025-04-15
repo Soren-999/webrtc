@@ -730,18 +730,4 @@ inline const char* AdaptString(const std::string& str) {
 
 }  // namespace webrtc
 
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::LoggingSeverity;
-using ::webrtc::LogLineRef;
-using ::webrtc::LogMessage;
-using ::webrtc::LogSink;
-using ::webrtc::LS_ERROR;
-using ::webrtc::LS_INFO;
-using ::webrtc::LS_NONE;
-using ::webrtc::LS_VERBOSE;
-using ::webrtc::LS_WARNING;
-}  // namespace rtc
-
 #endif  // RTC_BASE_LOGGING_H_

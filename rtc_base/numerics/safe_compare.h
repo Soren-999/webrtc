@@ -170,17 +170,6 @@ RTC_SAFECMP_MAKE_FUN(Gt)
 RTC_SAFECMP_MAKE_FUN(Ge)
 #undef RTC_SAFECMP_MAKE_FUN
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::SafeEq;
-using ::webrtc::SafeGe;
-using ::webrtc::SafeGt;
-using ::webrtc::SafeLe;
-using ::webrtc::SafeLt;
-using ::webrtc::SafeNe;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_NUMERICS_SAFE_COMPARE_H_

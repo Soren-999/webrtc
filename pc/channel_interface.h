@@ -101,12 +101,6 @@ class ChannelInterface {
   virtual bool SetRtpTransport(RtpTransportInternal* rtp_transport) = 0;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::ChannelInterface;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_CHANNEL_INTERFACE_H_

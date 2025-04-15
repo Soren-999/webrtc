@@ -77,12 +77,6 @@ class DtlsStunPiggybackCallbacks {
       recv_data_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::DtlsStunPiggybackCallbacks;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_DTLS_DTLS_STUN_PIGGYBACK_CALLBACKS_H_

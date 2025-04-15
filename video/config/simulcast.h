@@ -49,15 +49,6 @@ std::vector<VideoStream> GetSimulcastConfig(
     const FieldTrialsView& trials,
     VideoCodecType codec);
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::BoostMaxSimulcastLayer;
-using ::webrtc::GetSimulcastConfig;
-using ::webrtc::GetTotalMaxBitrate;
-using ::webrtc::LimitSimulcastLayerCount;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // VIDEO_CONFIG_SIMULCAST_H_

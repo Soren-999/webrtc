@@ -641,41 +641,6 @@ class RTC_EXPORT PortAllocator : public sigslot::has_slots<> {
   uint64_t tiebreaker_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::CF_ALL;
-using ::webrtc::CF_HOST;
-using ::webrtc::CF_NONE;
-using ::webrtc::CF_REFLEXIVE;
-using ::webrtc::CF_RELAY;
-using ::webrtc::IceRegatheringReason;
-using ::webrtc::kDefaultMaxIPv6Networks;
-using ::webrtc::kDefaultPortAllocatorFlags;
-using ::webrtc::kDefaultStepDelay;
-using ::webrtc::kMinimumStepDelay;
-using ::webrtc::PortAllocator;
-using ::webrtc::PORTALLOCATOR_DISABLE_ADAPTER_ENUMERATION;
-using ::webrtc::PORTALLOCATOR_DISABLE_COSTLY_NETWORKS;
-using ::webrtc::PORTALLOCATOR_DISABLE_DEFAULT_LOCAL_CANDIDATE;
-using ::webrtc::PORTALLOCATOR_DISABLE_LINK_LOCAL_NETWORKS;
-using ::webrtc::PORTALLOCATOR_DISABLE_RELAY;
-using ::webrtc::PORTALLOCATOR_DISABLE_STUN;
-using ::webrtc::PORTALLOCATOR_DISABLE_TCP;
-using ::webrtc::PORTALLOCATOR_DISABLE_UDP;
-using ::webrtc::PORTALLOCATOR_DISABLE_UDP_RELAY;
-using ::webrtc::PORTALLOCATOR_ENABLE_ANY_ADDRESS_PORTS;
-using ::webrtc::PORTALLOCATOR_ENABLE_IPV6;
-using ::webrtc::PORTALLOCATOR_ENABLE_IPV6_ON_WIFI;
-using ::webrtc::PORTALLOCATOR_ENABLE_SHARED_SOCKET;
-using ::webrtc::PORTALLOCATOR_ENABLE_STUN_RETRANSMIT_ATTRIBUTE;
-using ::webrtc::PortAllocatorSession;
-using ::webrtc::PortList;
-using ::webrtc::RelayCredentials;
-using ::webrtc::RelayServerConfig;
-using ::webrtc::TlsCertPolicy;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_PORT_ALLOCATOR_H_

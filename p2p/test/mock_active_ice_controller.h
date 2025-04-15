@@ -82,13 +82,6 @@ class MockActiveIceControllerFactory
   MOCK_METHOD(void, RecordActiveIceControllerCreated, ());
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::MockActiveIceController;
-using ::webrtc::MockActiveIceControllerFactory;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_TEST_MOCK_ACTIVE_ICE_CONTROLLER_H_

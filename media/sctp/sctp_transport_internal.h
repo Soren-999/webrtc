@@ -148,18 +148,6 @@ class SctpTransportInternal {
   virtual void set_debug_name_for_testing(const char* debug_name) = 0;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::kMaxSctpSid;
-using ::webrtc::kMaxSctpStreams;
-using ::webrtc::kMinSctpSid;
-using ::webrtc::kSctpDefaultPort;
-using ::webrtc::kSpecMaxSctpSid;
-using ::webrtc::SctpErrorCauseCode;
-using ::webrtc::SctpTransportInternal;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_SCTP_SCTP_TRANSPORT_INTERNAL_H_

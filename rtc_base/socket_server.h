@@ -64,12 +64,6 @@ class SocketServer : public SocketFactory {
   NetworkBinderInterface* network_binder_ = nullptr;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::SocketServer;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_SOCKET_SERVER_H_
