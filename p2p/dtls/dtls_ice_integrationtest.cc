@@ -116,12 +116,16 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
         server_(std::get<1>(GetParam()),
                 std::get<2>(GetParam()) == webrtc::SSL_PROTOCOL_DTLS_13 &&
                     std::get<5>(GetParam())),
-        client_ice_parameters_("c_ufrag",
-                               "c_icepwd_something_something",
-                               false),
-        server_ice_parameters_("s_ufrag",
-                               "s_icepwd_something_something",
-                               false) {}
+        client_ice_parameters_(
+            "c_ufrag",
+            "c_icepwd_something_something",
+            /*renomination=*/false,
+            /*dtls_handshake_in_stun=*/std::get<0>(GetParam())),
+        server_ice_parameters_(
+            "s_ufrag",
+            "s_icepwd_something_something",
+            /*renomination=*/false,
+            /*dtls_handshake_in_stun=*/std::get<1>(GetParam())) {}
 
   void ConfigureEmulatedNetwork() {
     network_emulation_manager_ = webrtc::CreateNetworkEmulationManager(

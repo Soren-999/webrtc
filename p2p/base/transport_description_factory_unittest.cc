@@ -344,7 +344,7 @@ TEST_F(TransportDescriptionFactoryTest, AddsTrickleIceOption) {
 // Test CreateOffer with IceCredentialsIterator.
 TEST_F(TransportDescriptionFactoryTest, CreateOfferIceCredentialsIterator) {
   std::vector<webrtc::IceParameters> credentials = {
-      webrtc::IceParameters("kalle", "anka", false)};
+      webrtc::IceParameters("kalle", "anka", false, false)};
   webrtc::IceCredentialsIterator credentialsIterator(credentials);
   webrtc::TransportOptions options;
   std::unique_ptr<TransportDescription> offer =
@@ -360,7 +360,7 @@ TEST_F(TransportDescriptionFactoryTest, CreateAnswerIceCredentialsIterator) {
       f1_.CreateOffer(options, nullptr, &ice_credentials_);
 
   std::vector<webrtc::IceParameters> credentials = {
-      webrtc::IceParameters("kalle", "anka", false)};
+      webrtc::IceParameters("kalle", "anka", false, false)};
   webrtc::IceCredentialsIterator credentialsIterator(credentials);
   std::unique_ptr<TransportDescription> answer = f1_.CreateAnswer(
       offer.get(), options, false, nullptr, &credentialsIterator);

@@ -3026,8 +3026,14 @@ PeerConnection::InitializeUnDemuxablePacketHandler() {
   };
 }
 
+bool PeerConnection::CanAttemptDtlsStunPiggybacking() const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  return CanAttemptDtlsStunPiggybacking(configuration_);
+}
+
 bool PeerConnection::CanAttemptDtlsStunPiggybacking(
-    const RTCConfiguration& configuration) {
+    const RTCConfiguration& configuration) const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
   // Enable DTLS-in-STUN only if no certificates were passed those
   // may be RSA certificates and this feature only works with small
   // ECDSA certificates. Determining the type of the key is
