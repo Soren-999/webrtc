@@ -75,6 +75,8 @@ void DtlsStunPiggybackController::CapturePacket(
     pending_packet_pos_ = 0;
     pending_packets_.clear();
     writing_packets_ = true;
+    handshake_messages_received_.clear();
+    handshake_ack_writer_.Clear();
   }
 
   pending_packets_.push_back(std::make_pair(
