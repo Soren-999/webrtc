@@ -571,6 +571,18 @@ int DtlsTransportInternalImpl::SendPacket(const char* data,
   }
 }
 
+void DtlsTransportInternalImpl::DisableDtlsInStun() {
+  dtls_in_stun_ = false;
+  if (ice_transport_) {
+    ConfigureHandshakeTimeout();
+    ice_transport_->ResetDtlsStunPiggybackCallbacks();
+    ice_transport_->DeregisterReceivedPacketCallback(this);
+  }
+  if (downward_) {
+    downward_->SetDtlsStunPiggybackController(nullptr);
+  }
+}
+
 webrtc::IceTransportInternal* DtlsTransportInternalImpl::ice_transport() {
   return ice_transport_;
 }

@@ -420,6 +420,8 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
     return {};
   }
 
+  bool CanAttemptDtlsStunPiggybacking() const override { return false; }
+
  protected:
   test::ScopedKeyValueConfig field_trials_;
   PayloadTypePicker payload_type_picker_;
