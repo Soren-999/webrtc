@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dff9f61_ec4e84c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-15T15:10:36Z",
+      "side": 1,
+      "message": "Yay! less namespaces",
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9230d769_fd1831ee",
+        "filename": "call/adaptation/test/mock_resource_listener.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-15T15:10:36Z",
+      "side": 1,
+      "message": "I guess namespace should be removed here (this block is already in WebRTC namespace)\n```suggestion\n              (scoped_refptr\u003cResource\u003e resource,\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dea4b28_9543ff8d",
+        "filename": "call/adaptation/video_source_restrictions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-15T15:10:36Z",
+      "side": 1,
+      "message": "```suggestion\n  // These map to VideoSinkWants\u0027s `max_pixel_count` and\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43e7a94_44ecf3a1",
+        "filename": "call/fake_network_pipe_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-15T15:10:36Z",
+      "side": 1,
+      "message": "```suggestion\n              (CopyOnWriteBuffer packet),\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c91410b_d5babcbf",
+        "filename": "call/test/mock_audio_receive_stream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-15T15:10:36Z",
+      "side": 1,
+      "message": "```suggestion\n              (scoped_refptr\u003cFrameTransformerInterface\u003e),\n              (override));\n  MOCK_METHOD(void,\n              SetDecoderMap,\n              ((std::map\u003cint, SdpAudioFormat\u003e)),\n              (override));\n  MOCK_METHOD(void, SetNackHistory, (int), (override));\n  MOCK_METHOD(void, SetRtcpMode, (RtcpMode), (override));\n  MOCK_METHOD(void, SetNonSenderRttMeasurement, (bool), (override));\n  MOCK_METHOD(void,\n              SetFrameDecryptor,\n              (scoped_refptr\u003cFrameDecryptorInterface\u003e),\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 71
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f709667_24a5276e",
+        "filename": "call/test/mock_rtp_transport_controller_send.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-15T15:10:36Z",
+      "side": 1,
+      "message": "```suggestion\n               scoped_refptr\u003cFrameTransformerInterface\u003e),\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e0de44_58b690cb",
+        "filename": "call/test/mock_rtp_transport_controller_send.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-15T15:10:36Z",
+      "side": 1,
+      "message": "```suggestion\n  MOCK_METHOD(void, OnSentPacket, (const SentPacketInfo\u0026), (override));\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 41,
+        "endLine": 100,
+        "endChar": 49
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
