@@ -16,6 +16,24 @@
       "message": "Overall looks fine, but the logic in this wrapper keeps getting more complex. Would it be possible to add unit test coverage for this (e.g. using an injected MockLibvpxInterface)?\n\nI haven\u0027t had time to look in detail as I\u0027m OOO and I\u0027ll be unavailble until April. Suggest finding another reviewer if you want this landed quickly.",
       "revId": "58cc8fb8eaa4f331fe85d2cac5b3a8ae7a8f8a5c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49b4282_862709af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-04-15T12:45:32Z",
+      "side": 1,
+      "message": "Added the test. PTAL.",
+      "parentUuid": "0cda6365_05209e50",
+      "revId": "58cc8fb8eaa4f331fe85d2cac5b3a8ae7a8f8a5c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
