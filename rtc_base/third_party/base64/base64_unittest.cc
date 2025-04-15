@@ -1452,6 +1452,3 @@ TEST(Base64, GetNextBase64Char) {
   EXPECT_FALSE(webrtc::Base64::GetNextBase64Char('&', &next_char));
   EXPECT_FALSE(webrtc::Base64::GetNextBase64Char('Z', nullptr));
 }
-
-}  // namespace
-}  // namespace rtc
