@@ -39,11 +39,13 @@
 #include "p2p/dtls/dtls_stun_piggyback_controller.h"
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "p2p/dtls/dtls_utils.h"
+#include "rtc_base/async_packet_socket.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/network/ecn_marking.h"
 #include "rtc_base/network/received_packet.h"
+#include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/socket.h"
@@ -568,6 +570,16 @@ int DtlsTransportInternalImpl::SendPacket(const char* data,
     default:
       RTC_DCHECK_NOTREACHED();
       return -1;
+  }
+}
+
+void DtlsTransportInternalImpl::DisableDtlsInStun() {
+  dtls_in_stun_ = false;
+  if (ice_transport_) {
+    ice_transport_->ResetDtlsStunPiggybackCallbacks();
+  }
+  if (downward_) {
+    downward_->SetDtlsStunPiggybackController(nullptr);
   }
 }
 
