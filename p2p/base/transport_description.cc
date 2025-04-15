@@ -88,7 +88,8 @@ RTCError ValidateIcePwd(absl::string_view raw_pwd) {
 RTCErrorOr<IceParameters> IceParameters::Parse(absl::string_view raw_ufrag,
                                                absl::string_view raw_pwd) {
   IceParameters parameters(std::string(raw_ufrag), std::string(raw_pwd),
-                           /* renomination= */ false);
+                           /*renomination=*/false,
+                           /*dtls_handshake_in_stun=*/false);
   auto result = parameters.Validate();
   if (!result.ok()) {
     return result;
