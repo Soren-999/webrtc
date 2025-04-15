@@ -516,6 +516,16 @@ void P2PTransportChannel::SetRemoteIceParameters(
   // Updating the remote ICE candidate generation could change the sort order.
   ice_controller_->OnSortAndSwitchRequest(
       IceSwitchReason::REMOTE_CANDIDATE_GENERATION_CHANGE);
+
+  // Turn off DTLS in STUN piggybacking.
+  if (config_.dtls_handshake_in_stun && !ice_params.dtls_handshake_in_stun) {
+    config_.dtls_handshake_in_stun = false;
+    // Treat this as if receiving STUN without data or ack.
+    if (!dtls_stun_piggyback_callbacks_.empty()) {
+      dtls_stun_piggyback_callbacks_.recv_data(nullptr, nullptr);
+    }
+    ResetDtlsStunPiggybackCallbacks();
+  }
 }
 
 void P2PTransportChannel::SetRemoteIceMode(IceMode mode) {

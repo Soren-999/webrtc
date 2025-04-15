@@ -27,7 +27,8 @@ IceCredentialsIterator::~IceCredentialsIterator() = default;
 IceParameters IceCredentialsIterator::CreateRandomIceCredentials() {
   return IceParameters(webrtc::CreateRandomString(webrtc::ICE_UFRAG_LENGTH),
                        webrtc::CreateRandomString(webrtc::ICE_PWD_LENGTH),
-                       false);
+                       /*renomination=*/false,
+                       /*dtls_handshake_in_stun=*/false);
 }
 
 IceParameters IceCredentialsIterator::GetIceCredentials() {
