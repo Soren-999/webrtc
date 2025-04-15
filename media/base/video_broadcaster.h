@@ -79,12 +79,6 @@ class VideoBroadcaster : public VideoSourceBase,
       RTC_GUARDED_BY(sinks_and_wants_lock_);
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::VideoBroadcaster;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // MEDIA_BASE_VIDEO_BROADCASTER_H_

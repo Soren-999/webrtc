@@ -102,13 +102,6 @@ class RTC_SCOPED_LOCKABLE CritScope {
   const RecursiveCriticalSection* const cs_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::CritScope;
-using ::webrtc::RecursiveCriticalSection;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_DEPRECATED_RECURSIVE_CRITICAL_SECTION_H_

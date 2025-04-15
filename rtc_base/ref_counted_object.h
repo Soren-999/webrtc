@@ -86,11 +86,4 @@ class FinalRefCountedObject final : public T {
 
 }  // namespace webrtc
 
-// Backwards compatibe aliases.
-// TODO: https://issues.webrtc.org/42225969 - deprecate and remove.
-namespace rtc {
-using ::webrtc::FinalRefCountedObject;
-using ::webrtc::RefCountedObject;
-}  // namespace rtc
-
 #endif  // RTC_BASE_REF_COUNTED_OBJECT_H_

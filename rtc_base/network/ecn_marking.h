@@ -13,8 +13,4 @@
 // // TODO: bugs.webrtc.org/42225697 - delete this file.
 #include "api/transport/ecn_marking.h"
 
-namespace rtc {
-using ::webrtc::EcnMarking;
-}  // namespace rtc
-
 #endif  // RTC_BASE_NETWORK_ECN_MARKING_H_

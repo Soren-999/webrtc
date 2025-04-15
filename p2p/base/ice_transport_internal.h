@@ -435,32 +435,6 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
       candidate_pair_change_callback_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::Candidates;
-using ::webrtc::ContinualGatheringPolicy;
-using ::webrtc::GATHER_CONTINUALLY;
-using ::webrtc::GATHER_ONCE;
-using ::webrtc::IceConfig;
-using ::webrtc::IceConnectionState;
-using ::webrtc::IceGatheringState;
-using ::webrtc::IceTransportInternal;
-using ::webrtc::IceTransportStats;
-using ::webrtc::kIceConnectionCompleted;
-using ::webrtc::kIceConnectionConnected;
-using ::webrtc::kIceConnectionConnecting;
-using ::webrtc::kIceConnectionFailed;
-using ::webrtc::kIceGatheringComplete;
-using ::webrtc::kIceGatheringGathering;
-using ::webrtc::kIceGatheringNew;
-using ::webrtc::NominationMode;
-using ::webrtc::VerifyCandidate;
-using ::webrtc::VerifyCandidates;
-
-using IceTransportState = ::webrtc::IceTransportStateInternal;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_ICE_TRANSPORT_INTERNAL_H_

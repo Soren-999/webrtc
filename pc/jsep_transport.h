@@ -327,13 +327,6 @@ class JsepTransport {
   PayloadTypeRecorder local_payload_types_ RTC_GUARDED_BY(network_thread_);
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::JsepTransport;
-using ::webrtc::JsepTransportDescription;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_JSEP_TRANSPORT_H_

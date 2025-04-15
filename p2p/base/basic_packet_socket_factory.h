@@ -53,12 +53,6 @@ class RTC_EXPORT BasicPacketSocketFactory : public PacketSocketFactory {
   SocketFactory* socket_factory_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::BasicPacketSocketFactory;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // P2P_BASE_BASIC_PACKET_SOCKET_FACTORY_H_

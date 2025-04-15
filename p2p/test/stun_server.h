@@ -63,13 +63,6 @@ class StunServer {
   std::unique_ptr<AsyncUDPSocket> socket_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::STUN_SERVER_PORT;
-using ::webrtc::StunServer;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_TEST_STUN_SERVER_H_

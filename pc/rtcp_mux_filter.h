@@ -73,12 +73,6 @@ class RtcpMuxFilter {
   bool offer_enable_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::RtcpMuxFilter;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_RTCP_MUX_FILTER_H_

@@ -172,12 +172,6 @@ class BasicIceController : public IceControllerInterface {
   int64_t initial_select_timestamp_ms_ = 0;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::BasicIceController;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_BASIC_ICE_CONTROLLER_H_

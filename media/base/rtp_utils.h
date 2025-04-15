@@ -74,32 +74,6 @@ ApplyPacketOptions(uint8_t* data,
                    const PacketTimeUpdateParams& packet_time_params,
                    uint64_t time_us);
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::ApplyPacketOptions;
-using ::webrtc::GetRtcpSsrc;
-using ::webrtc::GetRtcpType;
-using ::webrtc::InferRtpPacketType;
-using ::webrtc::IsValidRtpPacketSize;
-using ::webrtc::IsValidRtpPayloadType;
-using ::webrtc::kMaxRtpPacketLen;
-using ::webrtc::kMinRtcpPacketLen;
-using ::webrtc::kMinRtpPacketLen;
-using ::webrtc::kRtcpTypeApp;
-using ::webrtc::kRtcpTypeBye;
-using ::webrtc::kRtcpTypePSFB;
-using ::webrtc::kRtcpTypeRR;
-using ::webrtc::kRtcpTypeRTPFB;
-using ::webrtc::kRtcpTypeSDES;
-using ::webrtc::kRtcpTypeSR;
-using ::webrtc::RtcpTypes;
-using ::webrtc::RtpPacketType;
-using ::webrtc::RtpPacketTypeToString;
-using ::webrtc::UpdateRtpAbsSendTimeExtension;
-using ::webrtc::ValidateRtpHeader;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_BASE_RTP_UTILS_H_

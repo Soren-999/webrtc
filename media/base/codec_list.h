@@ -83,12 +83,6 @@ class CodecList {
   std::vector<Codec> codecs_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::CodecList;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_BASE_CODEC_LIST_H_

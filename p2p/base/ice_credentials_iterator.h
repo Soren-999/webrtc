@@ -32,12 +32,6 @@ class IceCredentialsIterator {
   std::vector<IceParameters> pooled_ice_credentials_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::IceCredentialsIterator;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_ICE_CREDENTIALS_ITERATOR_H_

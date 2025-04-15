@@ -32,12 +32,6 @@ class SctpTransportFactory : public SctpTransportFactoryInterface {
   Thread* network_thread_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::SctpTransportFactory;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_SCTP_SCTP_TRANSPORT_FACTORY_H__

@@ -49,12 +49,6 @@ class AsyncStunTCPSocket : public AsyncTCPSocketBase {
   size_t GetExpectedLength(const void* data, size_t len, int* pad_bytes);
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::AsyncStunTCPSocket;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_ASYNC_STUN_TCP_SOCKET_H_

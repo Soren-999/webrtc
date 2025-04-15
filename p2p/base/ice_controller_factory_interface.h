@@ -38,13 +38,6 @@ class IceControllerFactoryInterface {
       const IceControllerFactoryArgs& args) = 0;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::IceControllerFactoryArgs;
-using ::webrtc::IceControllerFactoryInterface;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_ICE_CONTROLLER_FACTORY_INTERFACE_H_

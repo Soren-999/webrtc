@@ -32,13 +32,6 @@ inline uint32_t ComputeCrc32(absl::string_view str) {
   return ComputeCrc32(str.data(), str.size());
 }
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::ComputeCrc32;
-using ::webrtc::UpdateCrc32;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_CRC32_H_

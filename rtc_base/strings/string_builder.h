@@ -161,13 +161,6 @@ class StringBuilder {
   std::string str_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::SimpleStringBuilder;
-using ::webrtc::StringBuilder;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_STRINGS_STRING_BUILDER_H_

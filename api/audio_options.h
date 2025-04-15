@@ -68,12 +68,6 @@ struct RTC_EXPORT AudioOptions {
   std::optional<bool> init_recording_on_send;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::AudioOptions;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // API_AUDIO_OPTIONS_H_

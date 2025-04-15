@@ -84,14 +84,6 @@ struct ConnectionInfo {
 // Information about all the candidate pairs of a channel.
 typedef std::vector<ConnectionInfo> ConnectionInfos;
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::ConnectionInfo;
-using ::webrtc::ConnectionInfos;
-using ::webrtc::IceCandidatePairState;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_CONNECTION_INFO_H_

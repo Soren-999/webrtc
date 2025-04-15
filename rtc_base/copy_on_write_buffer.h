@@ -316,12 +316,6 @@ class RTC_EXPORT CopyOnWriteBuffer {
                    // Should be 0 if the buffer_ is empty.
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::CopyOnWriteBuffer;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_COPY_ON_WRITE_BUFFER_H_

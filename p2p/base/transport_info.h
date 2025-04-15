@@ -34,13 +34,6 @@ struct TransportInfo {
 
 typedef std::vector<TransportInfo> TransportInfos;
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::TransportInfo;
-using ::webrtc::TransportInfos;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_TRANSPORT_INFO_H_

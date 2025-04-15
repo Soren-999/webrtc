@@ -100,12 +100,6 @@ StringToNumber(absl::string_view str, int /* base */ = 10) {
   return string_to_number_internal::ParseFloatingPoint<T>(str);
 }
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::StringToNumber;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_STRING_TO_NUMBER_H_

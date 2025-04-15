@@ -875,17 +875,6 @@ class WebRtcVideoChannel : public WebRtcVideoSendChannel {
   using WebRtcVideoSendChannel::AdaptReason;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::MergeInfoAboutOutboundRtpSubstreamsForTesting;
-using ::webrtc::VideoCodecSettings;
-using ::webrtc::WebRtcVideoChannel;
-using ::webrtc::WebRtcVideoEngine;
-using ::webrtc::WebRtcVideoReceiveChannel;
-using ::webrtc::WebRtcVideoSendChannel;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_ENGINE_WEBRTC_VIDEO_ENGINE_H_

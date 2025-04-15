@@ -42,13 +42,6 @@ class IfAddrsConverter {
 
 IfAddrsConverter* CreateIfAddrsConverter();
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::CreateIfAddrsConverter;
-using ::webrtc::IfAddrsConverter;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_IFADDRS_CONVERTER_H_

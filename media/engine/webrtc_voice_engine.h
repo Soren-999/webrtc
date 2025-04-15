@@ -501,14 +501,6 @@ class WebRtcVoiceReceiveChannel final
   void FillReceiveCodecStats(VoiceMediaReceiveInfo* voice_media_info);
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::WebRtcVoiceEngine;
-using ::webrtc::WebRtcVoiceReceiveChannel;
-using ::webrtc::WebRtcVoiceSendChannel;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_ENGINE_WEBRTC_VOICE_ENGINE_H_

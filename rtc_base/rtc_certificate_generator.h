@@ -79,13 +79,6 @@ class RTC_EXPORT RTCCertificateGenerator
   Thread* const worker_thread_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::RTCCertificateGenerator;
-using ::webrtc::RTCCertificateGeneratorInterface;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_RTC_CERTIFICATE_GENERATOR_H_
