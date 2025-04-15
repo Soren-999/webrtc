@@ -367,10 +367,4 @@ class TurnPort : public Port {
 
 }  // namespace webrtc
 
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::TurnPort;
-}  // namespace cricket
-
 #endif  // P2P_BASE_TURN_PORT_H_

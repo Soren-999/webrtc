@@ -265,14 +265,6 @@ class FakePortAllocator : public PortAllocator {
   bool mdns_obfuscation_enabled_ = false;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::FakePortAllocator;
-using ::webrtc::FakePortAllocatorSession;
-using ::webrtc::TestUDPPort;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_TEST_FAKE_PORT_ALLOCATOR_H_

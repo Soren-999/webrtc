@@ -165,15 +165,6 @@ class StunRequest {
   bool authentication_required_ = true;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::kAllRequestsForTest;
-using ::webrtc::STUN_TOTAL_TIMEOUT;
-using ::webrtc::StunRequest;
-using ::webrtc::StunRequestManager;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_STUN_REQUEST_H_

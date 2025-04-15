@@ -153,15 +153,6 @@ class DtlsTransportInternal : public PacketTransportInternal {
       dtls_transport_state_callback_list_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::DtlsTransportInternal;
-using ::webrtc::PacketFlags;
-using ::webrtc::PF_NORMAL;
-using ::webrtc::PF_SRTP_BYPASS;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_DTLS_DTLS_TRANSPORT_INTERNAL_H_

@@ -102,12 +102,6 @@ class RTC_EXPORT AdaptedVideoTrackSource
   VideoBroadcaster broadcaster_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::AdaptedVideoTrackSource;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // MEDIA_BASE_ADAPTED_VIDEO_TRACK_SOURCE_H_

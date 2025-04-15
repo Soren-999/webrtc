@@ -519,14 +519,6 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
   DtlsStunPiggybackCallbacks dtls_stun_piggyback_callbacks_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::IceCredentialsChanged;
-using ::webrtc::P2PTransportChannel;
-using ::webrtc::RemoteCandidate;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_P2P_TRANSPORT_CHANNEL_H_

@@ -499,14 +499,6 @@ class VideoChannel : public BaseChannel {
   VideoReceiverParameters last_recv_params_ RTC_GUARDED_BY(worker_thread());
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::BaseChannel;
-using ::webrtc::VideoChannel;
-using ::webrtc::VoiceChannel;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_CHANNEL_H_

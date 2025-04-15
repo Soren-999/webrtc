@@ -68,16 +68,6 @@ struct RTC_EXPORT SentPacketInfo {
   PacketInfo info;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::PacketInfo;
-using SentPacket = ::webrtc::SentPacketInfo;
-using ::webrtc::PacketInfoProtocolType;
-using ::webrtc::PacketType;
-}  // namespace rtc
-
+}  // namespace webrtc
 
 #endif  // RTC_BASE_NETWORK_SENT_PACKET_H_

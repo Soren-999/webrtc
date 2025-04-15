@@ -91,12 +91,6 @@ class WrappingActiveIceController : public ActiveIceControllerInterface {
   IceAgentInterface& agent_ RTC_GUARDED_BY(network_thread_);
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::WrappingActiveIceController;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_WRAPPING_ACTIVE_ICE_CONTROLLER_H_

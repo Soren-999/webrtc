@@ -167,15 +167,6 @@ class CallSessionFileRotatingStreamReader : public FileRotatingStreamReader {
   CallSessionFileRotatingStreamReader(absl::string_view dir_path);
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::CallSessionFileRotatingStream;
-using ::webrtc::CallSessionFileRotatingStreamReader;
-using ::webrtc::FileRotatingStream;
-using ::webrtc::FileRotatingStreamReader;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_FILE_ROTATING_STREAM_H_

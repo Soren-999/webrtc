@@ -197,12 +197,6 @@ class OperationsChain final
       RTC_GUARDED_BY(sequence_checker_);
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::OperationsChain;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_OPERATIONS_CHAIN_H_

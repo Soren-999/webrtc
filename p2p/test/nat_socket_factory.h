@@ -177,18 +177,6 @@ size_t PackAddressForNAT(char* buf,
                          const SocketAddress& remote_addr);
 size_t UnpackAddressFromNAT(rtc::ArrayView<const uint8_t> buf,
                             SocketAddress* remote_addr);
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::kNATEncodedIPv4AddressSize;
-using ::webrtc::kNATEncodedIPv6AddressSize;
-using ::webrtc::NATInternalSocketFactory;
-using ::webrtc::NATSocketFactory;
-using ::webrtc::NATSocketServer;
-using ::webrtc::PackAddressForNAT;
-using ::webrtc::UnpackAddressFromNAT;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // P2P_TEST_NAT_SOCKET_FACTORY_H_

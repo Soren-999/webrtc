@@ -75,13 +75,6 @@ class CallSessionFileRotatingLogSink : public FileRotatingLogSink {
       const CallSessionFileRotatingLogSink&) = delete;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::CallSessionFileRotatingLogSink;
-using ::webrtc::FileRotatingLogSink;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_LOG_SINKS_H_

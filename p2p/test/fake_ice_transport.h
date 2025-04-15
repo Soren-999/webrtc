@@ -673,15 +673,6 @@ class FakeIceTransportWrapper : public IceTransportInterface {
   std::unique_ptr<FakeIceTransport> internal_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::FakeIceTransport;
-using ::webrtc::FakeIceTransportWrapper;
-using ::webrtc::SafeTask;
-using ::webrtc::TimeDelta;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_TEST_FAKE_ICE_TRANSPORT_H_

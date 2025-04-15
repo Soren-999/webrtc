@@ -367,20 +367,6 @@ class TurnServer : public sigslot::has_slots<> {
   friend class TurnServerAllocation;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::kMaxTurnChannelNumber;
-using ::webrtc::kMinTurnChannelNumber;
-using ::webrtc::StunMessageObserver;
-using ::webrtc::TURN_SERVER_PORT;
-using ::webrtc::TurnAuthInterface;
-using ::webrtc::TurnRedirectInterface;
-using ::webrtc::TurnServer;
-using ::webrtc::TurnServerAllocation;
-using ::webrtc::TurnServerConnection;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_TEST_TURN_SERVER_H_

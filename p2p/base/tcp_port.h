@@ -201,13 +201,6 @@ class TCPConnection : public Connection, public sigslot::has_slots<> {
   ScopedTaskSafety network_safety_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::TCPConnection;
-using ::webrtc::TCPPort;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_TCP_PORT_H_

@@ -307,21 +307,6 @@ class SocketDispatcher : public Dispatcher, public PhysicalSocket {
 #endif
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::DE_ACCEPT;
-using ::webrtc::DE_CLOSE;
-using ::webrtc::DE_CONNECT;
-using ::webrtc::DE_READ;
-using ::webrtc::DE_WRITE;
-using ::webrtc::Dispatcher;
-using ::webrtc::DispatcherEvent;
-using ::webrtc::PhysicalSocket;
-using ::webrtc::PhysicalSocketServer;
-using ::webrtc::SocketDispatcher;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_PHYSICAL_SOCKET_SERVER_H_

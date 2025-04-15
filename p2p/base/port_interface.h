@@ -203,18 +203,6 @@ class PortInterface {
   friend class Connection;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::PortInterface;
-using ::webrtc::PROTO_LAST;
-using ::webrtc::PROTO_SSLTCP;
-using ::webrtc::PROTO_TCP;
-using ::webrtc::PROTO_TLS;
-using ::webrtc::PROTO_UDP;
-using ::webrtc::ProtocolType;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_PORT_INTERFACE_H_

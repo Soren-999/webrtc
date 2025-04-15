@@ -30,12 +30,6 @@ void ExplicitZeroMemory(rtc::ArrayView<T> a) {
   ExplicitZeroMemory(a.data(), a.size());
 }
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::ExplicitZeroMemory;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_ZERO_MEMORY_H_

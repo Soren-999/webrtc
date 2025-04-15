@@ -113,12 +113,6 @@ class RTC_EXPORT PacketTransportInternal : public sigslot::has_slots<> {
   absl::AnyInvocable<void() &&> on_close_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::PacketTransportInternal;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // P2P_BASE_PACKET_TRANSPORT_INTERNAL_H_

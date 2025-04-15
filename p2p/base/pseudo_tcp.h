@@ -291,13 +291,6 @@ class RTC_EXPORT PseudoTcp {
   bool m_support_wnd_scale;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::IPseudoTcpNotify;
-using ::webrtc::PseudoTcp;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_PSEUDO_TCP_H_

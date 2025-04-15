@@ -108,12 +108,6 @@ class DtlsStunPiggybackController {
   RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::DtlsStunPiggybackController;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_DTLS_DTLS_STUN_PIGGYBACK_CONTROLLER_H_

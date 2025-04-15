@@ -270,15 +270,6 @@ class StunPort : public UDPPort {
            const cricket::ServerAddresses& servers);
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::HIGH_COST_PORT_KEEPALIVE_LIFETIME;
-using ::webrtc::INFINITE_LIFETIME;
-using ::webrtc::StunPort;
-using ::webrtc::UDPPort;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_BASE_STUN_PORT_H_

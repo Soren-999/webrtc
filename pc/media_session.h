@@ -223,24 +223,6 @@ VideoContentDescription* GetFirstVideoContentDescription(
 SctpDataContentDescription* GetFirstSctpDataContentDescription(
     SessionDescription* sdesc);
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::GetFirstAudioContent;
-using ::webrtc::GetFirstAudioContentDescription;
-using ::webrtc::GetFirstDataContent;
-using ::webrtc::GetFirstMediaContent;
-using ::webrtc::GetFirstSctpDataContentDescription;
-using ::webrtc::GetFirstVideoContent;
-using ::webrtc::GetFirstVideoContentDescription;
-using ::webrtc::IsAudioContent;
-using ::webrtc::IsDataContent;
-using ::webrtc::IsMediaContent;
-using ::webrtc::IsUnsupportedContent;
-using ::webrtc::IsVideoContent;
-using ::webrtc::MediaSessionDescriptionFactory;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // PC_MEDIA_SESSION_H_

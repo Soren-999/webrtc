@@ -564,15 +564,6 @@ class AutoSocketServerThread : public Thread {
  private:
   Thread* old_thread_;
 };
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc {
-using ::webrtc::AutoSocketServerThread;
-using ::webrtc::AutoThread;
-using ::webrtc::Thread;
-using ::webrtc::ThreadManager;
-}  // namespace rtc
+}  // namespace webrtc
 
 #endif  // RTC_BASE_THREAD_H_

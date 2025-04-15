@@ -47,12 +47,6 @@ class FakeFrameSource {
   int64_t next_timestamp_us_;
 };
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::FakeFrameSource;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // MEDIA_BASE_FAKE_FRAME_SOURCE_H_

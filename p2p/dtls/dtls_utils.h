@@ -32,17 +32,6 @@ std::optional<std::vector<uint16_t>> GetDtlsHandshakeAcks(
 
 uint32_t ComputeDtlsPacketHash(rtc::ArrayView<const uint8_t> dtls_packet);
 
-}  //  namespace webrtc
-
-// Re-export symbols from the webrtc namespace for backwards compatibility.
-// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace cricket {
-using ::webrtc::GetDtlsHandshakeAcks;
-using ::webrtc::IsDtlsClientHelloPacket;
-using ::webrtc::IsDtlsHandshakePacket;
-using ::webrtc::IsDtlsPacket;
-using ::webrtc::kDtlsRecordHeaderLen;
-using ::webrtc::kMaxDtlsPacketLen;
-}  // namespace cricket
+}  // namespace webrtc
 
 #endif  // P2P_DTLS_DTLS_UTILS_H_
