@@ -87,12 +87,12 @@ RTC_EXPORT void ShutdownInternalTracer();
 
 // Re-export symbols from the webrtc namespace for backwards compatibility.
 // TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
-namespace rtc::tracing {
+namespace webrtc::tracing {
 using ::webrtc::tracing::SetupInternalTracer;
 using ::webrtc::tracing::ShutdownInternalTracer;
 using ::webrtc::tracing::StartInternalCapture;
 using ::webrtc::tracing::StartInternalCaptureToFile;
 using ::webrtc::tracing::StopInternalCapture;
-}  // namespace rtc::tracing
+}  // namespace webrtc::tracing
 
 #endif  // RTC_BASE_EVENT_TRACER_H_
