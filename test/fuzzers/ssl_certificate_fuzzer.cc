@@ -23,8 +23,8 @@ namespace webrtc {
 void FuzzOneInput(const uint8_t* data, size_t size) {
   std::string pem_certificate(reinterpret_cast<const char*>(data), size);
 
-  std::unique_ptr<rtc::SSLCertificate> cert =
-      rtc::SSLCertificate::FromPEMString(pem_certificate);
+  std::unique_ptr<webrtc::SSLCertificate> cert =
+      webrtc::SSLCertificate::FromPEMString(pem_certificate);
 
   if (cert == nullptr) {
     return;
@@ -38,12 +38,12 @@ void FuzzOneInput(const uint8_t* data, size_t size) {
   std::string algorithm;
   cert->GetSignatureDigestAlgorithm(&algorithm);
 
-  unsigned char digest[rtc::MessageDigest::kMaxSize];
+  unsigned char digest[webrtc::MessageDigest::kMaxSize];
   size_t digest_len;
-  cert->ComputeDigest(algorithm, digest, rtc::MessageDigest::kMaxSize,
+  cert->ComputeDigest(algorithm, digest, webrtc::MessageDigest::kMaxSize,
                       &digest_len);
 
-  rtc::Buffer der_buffer;
+  webrtc::Buffer der_buffer;
   cert->ToDER(&der_buffer);
 }
 
