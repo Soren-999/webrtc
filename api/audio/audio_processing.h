@@ -210,6 +210,7 @@ class RTC_EXPORT AudioProcessing : public RefCountInterface {
       // Enforce the highpass filter to be on (has no effect for the mobile
       // mode).
       bool enforce_high_pass_filtering = true;
+      float fixed_capture_delay_ms = 0.f;
     } echo_canceller;
 
     // Enables background noise suppression.

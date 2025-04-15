@@ -686,7 +686,9 @@ void AudioProcessingImpl::ApplyConfig(const AudioProcessing::Config& config) {
 
   const bool aec_config_changed =
       config_.echo_canceller.enabled != config.echo_canceller.enabled ||
-      config_.echo_canceller.mobile_mode != config.echo_canceller.mobile_mode;
+      config_.echo_canceller.mobile_mode != config.echo_canceller.mobile_mode ||
+      config_.echo_canceller.fixed_capture_delay_ms !=
+          config.echo_canceller.fixed_capture_delay_ms;
 
   const bool agc1_config_changed =
       config_.gain_controller1 != config.gain_controller1;
@@ -1883,6 +1885,7 @@ void AudioProcessingImpl::InitializeEchoController() {
   bool use_echo_controller =
       echo_control_factory_ ||
       (config_.echo_canceller.enabled && !config_.echo_canceller.mobile_mode);
+  constexpr int kLinearOutputRateHz = 16000;
 
   if (use_echo_controller) {
     // Create and activate the echo controller.
@@ -1893,10 +1896,17 @@ void AudioProcessingImpl::InitializeEchoController() {
       RTC_DCHECK(submodules_.echo_controller);
     } else {
       EchoCanceller3Config config;
+      config.delay.fixed_capture_delay_samples =
+          static_cast<int>(kLinearOutputRateHz / 1000 *
+                           config_.echo_canceller.fixed_capture_delay_ms);
+
       std::optional<EchoCanceller3Config> multichannel_config;
       if (use_setup_specific_default_aec3_config_) {
         multichannel_config = EchoCanceller3::CreateDefaultMultichannelConfig();
+        multichannel_config->delay.fixed_capture_delay_samples =
+            config.delay.fixed_capture_delay_samples;
       }
+
       submodules_.echo_controller = std::make_unique<EchoCanceller3>(
           env_, config, multichannel_config, proc_sample_rate_hz(),
           num_reverse_channels(), num_proc_channels());
@@ -1904,7 +1914,6 @@ void AudioProcessingImpl::InitializeEchoController() {
 
     // Setup the storage for returning the linear AEC output.
     if (config_.echo_canceller.export_linear_aec_output) {
-      constexpr int kLinearOutputRateHz = 16000;
       capture_.linear_aec_output = std::make_unique<AudioBuffer>(
           kLinearOutputRateHz, num_proc_channels(), kLinearOutputRateHz,
           num_proc_channels(), kLinearOutputRateHz, num_proc_channels());
