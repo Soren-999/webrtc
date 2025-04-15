@@ -230,7 +230,8 @@ std::unique_ptr<PortAllocatorSession> PortAllocator::TakePooledSession(
     return nullptr;
   }
 
-  IceParameters credentials(ice_ufrag, ice_pwd, false);
+  IceParameters credentials(ice_ufrag, ice_pwd, /*renomination=*/false,
+                            /*dtls_handshake_in_stun=*/false);
   // If restrict_ice_credentials_change_ is TRUE, then call FindPooledSession
   // with ice credentials. Otherwise call it with nullptr which means
   // "find any" pooled session.
@@ -302,8 +303,9 @@ std::vector<IceParameters> PortAllocator::GetPooledIceCredentials() {
   CheckRunOnValidThreadAndInitialized();
   std::vector<IceParameters> list;
   for (const auto& session : pooled_sessions_) {
-    list.push_back(
-        IceParameters(session->ice_ufrag(), session->ice_pwd(), false));
+    list.push_back(IceParameters(session->ice_ufrag(), session->ice_pwd(),
+                                 /*renomination=*/false,
+                                 /*dtls_handshake_in_stun=*/false));
   }
   return list;
 }
