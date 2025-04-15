@@ -38,7 +38,7 @@ class MockAudioReceiveStream : public AudioReceiveStreamInterface,
   MOCK_METHOD(bool, IsRunning, (), (const override));
   MOCK_METHOD(void,
               SetDepacketizerToDecoderFrameTransformer,
-              (rtc::scoped_refptr<webrtc::FrameTransformerInterface>),
+              (webrtc::scoped_refptr<webrtc::FrameTransformerInterface>),
               (override));
   MOCK_METHOD(void,
               SetDecoderMap,
@@ -49,7 +49,7 @@ class MockAudioReceiveStream : public AudioReceiveStreamInterface,
   MOCK_METHOD(void, SetNonSenderRttMeasurement, (bool), (override));
   MOCK_METHOD(void,
               SetFrameDecryptor,
-              (rtc::scoped_refptr<webrtc::FrameDecryptorInterface>),
+              (webrtc::scoped_refptr<webrtc::FrameDecryptorInterface>),
               (override));
 
   MOCK_METHOD(webrtc::AudioReceiveStreamInterface::Stats,
