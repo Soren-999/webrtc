@@ -14,7 +14,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
-#include <vector>
 
 #include "api/array_view.h"
 
@@ -27,9 +26,8 @@ bool IsDtlsPacket(rtc::ArrayView<const uint8_t> payload);
 bool IsDtlsClientHelloPacket(rtc::ArrayView<const uint8_t> payload);
 bool IsDtlsHandshakePacket(rtc::ArrayView<const uint8_t> payload);
 
-std::optional<std::vector<uint16_t>> GetDtlsHandshakeAcks(
+std::optional<uint32_t> GetDtlsEpochAndSequenceNumber(
     rtc::ArrayView<const uint8_t> dtls_packet);
-
 uint32_t ComputeDtlsPacketHash(rtc::ArrayView<const uint8_t> dtls_packet);
 
 }  //  namespace webrtc
@@ -37,7 +35,6 @@ uint32_t ComputeDtlsPacketHash(rtc::ArrayView<const uint8_t> dtls_packet);
 // Re-export symbols from the webrtc namespace for backwards compatibility.
 // TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
 namespace cricket {
-using ::webrtc::GetDtlsHandshakeAcks;
 using ::webrtc::IsDtlsClientHelloPacket;
 using ::webrtc::IsDtlsHandshakePacket;
 using ::webrtc::IsDtlsPacket;
