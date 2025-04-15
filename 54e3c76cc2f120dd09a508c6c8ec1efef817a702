@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7157655c_5e777e43",
+        "filename": "net/dcsctp/public/dcsctp_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-15T17:58:39Z",
+      "side": 1,
+      "message": "can this be static and take either a random callback or the two randoms? That makes it easier to call it (statically) from SctpTransport which would then expose a static wrapper that can be called from PeerConnection.\n\nLots of plumbing but...",
+      "revId": "54e3c76cc2f120dd09a508c6c8ec1efef817a702",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
