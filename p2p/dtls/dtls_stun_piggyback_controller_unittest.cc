@@ -286,27 +286,24 @@ TEST_F(DtlsStunPiggybackControllerTest, BasicHandshakeAckData) {
 
   // Flight 1+2
   SendClientToServer(dtls_flight1, STUN_BINDING_REQUEST);
-  SendServerToClient(dtls_flight2, STUN_BINDING_RESPONSE);
   EXPECT_EQ(server_.GetAckToPiggyback(STUN_BINDING_REQUEST),
             AsAckAttribute({ComputeDtlsPacketHash(dtls_flight1)}));
-  EXPECT_EQ(client_.GetAckToPiggyback(STUN_BINDING_RESPONSE),
+  SendServerToClient(dtls_flight2, STUN_BINDING_RESPONSE);
+  EXPECT_EQ(server_.GetAckToPiggyback(STUN_BINDING_REQUEST), "");
+  EXPECT_EQ(client_.GetAckToPiggyback(STUN_BINDING_REQUEST),
             AsAckAttribute({ComputeDtlsPacketHash(dtls_flight2)}));
 
   // Flight 3+4
   SendClientToServer(dtls_flight3, STUN_BINDING_REQUEST);
+  EXPECT_EQ(server_.GetAckToPiggyback(STUN_BINDING_REQUEST),
+            AsAckAttribute({ComputeDtlsPacketHash(dtls_flight3)}));
+  EXPECT_EQ(client_.GetAckToPiggyback(STUN_BINDING_RESPONSE), "");
   SendServerToClient(dtls_flight4, STUN_BINDING_RESPONSE);
-  EXPECT_EQ(server_.GetAckToPiggyback(STUN_BINDING_RESPONSE),
-            AsAckAttribute({
-                ComputeDtlsPacketHash(dtls_flight1),
-                ComputeDtlsPacketHash(dtls_flight3),
-            }));
-  EXPECT_EQ(client_.GetAckToPiggyback(STUN_BINDING_REQUEST),
-            AsAckAttribute({
-                ComputeDtlsPacketHash(dtls_flight2),
-                ComputeDtlsPacketHash(dtls_flight4),
-            }));
+  EXPECT_EQ(server_.GetAckToPiggyback(STUN_BINDING_RESPONSE), "");
 
   // Post-handshake ACK
+  EXPECT_EQ(client_.GetAckToPiggyback(STUN_BINDING_REQUEST),
+            AsAckAttribute({ComputeDtlsPacketHash(dtls_flight4)}));
   SendServerToClient(empty, STUN_BINDING_REQUEST);
   SendClientToServer(empty, STUN_BINDING_RESPONSE);
   EXPECT_EQ(server_.state(), State::COMPLETE);
