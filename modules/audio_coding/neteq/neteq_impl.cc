@@ -1156,7 +1156,7 @@ int NetEqImpl::GetDecision(Operation* operation,
       // TODO(hlundin): Write test for this.
       // Update timestamp.
       timestamp_ = end_timestamp;
-      const uint64_t generated_noise_samples =
+      generated_noise_samples =
           generated_noise_stopwatch_
               ? generated_noise_stopwatch_->ElapsedTicks() *
                         output_size_samples_ +
