@@ -289,7 +289,7 @@ class DtlsTransportInternalImpl : public webrtc::DtlsTransportInternal {
   // Cached DTLS ClientHello packet that was received before we started the
   // DTLS handshake. This could happen if the hello was received before the
   // ice transport became writable, or before a remote fingerprint was received.
-  Buffer cached_client_hello_;
+  PacketStash cached_client_hello_;
 
   bool receiving_ = false;
   bool writable_ = false;
