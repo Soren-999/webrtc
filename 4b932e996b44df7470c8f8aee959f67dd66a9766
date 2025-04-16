@@ -16,6 +16,23 @@
       "message": "subtle breakage... we still need to fix https://github.com/w3c/webrtc-stats/issues/707\n\nsee https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/audio/channel_receive.cc;l\u003d876;drc\u003d3b2367f544f1fbf07f2790c81b02546f73f47467 for audio which I hope means the timestamps are correct.",
       "revId": "4b932e996b44df7470c8f8aee959f67dd66a9766",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f91f0f_eb3bf09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-16T16:36:06Z",
+      "side": 1,
+      "message": "Guido: for extra context on https://github.com/w3c/webrtc-stats/issues/806",
+      "revId": "4b932e996b44df7470c8f8aee959f67dd66a9766",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
