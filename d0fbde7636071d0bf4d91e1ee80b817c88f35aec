@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c806d7b8_66d855f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-16T15:58:01Z",
+      "side": 1,
+      "message": "Thanks for this CL!\nlgtm % one comment.",
+      "revId": "d0fbde7636071d0bf4d91e1ee80b817c88f35aec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4cea245_37015f91",
+        "filename": "api/audio/echo_canceller3_factory.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-16T15:58:01Z",
+      "side": 1,
+      "message": "Somewhat nit but I don\u0027t think the const declaration serves a purpose here (as the parameter is passed by copy). While it will work I\u0027d suggest removing the const",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "d0fbde7636071d0bf4d91e1ee80b817c88f35aec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

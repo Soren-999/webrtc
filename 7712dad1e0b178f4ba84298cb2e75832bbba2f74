@@ -93,6 +93,30 @@
       },
       "revId": "7712dad1e0b178f4ba84298cb2e75832bbba2f74",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c0c36e_f72d6358",
+        "filename": "api/audio/echo_canceller3_factory.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-16T15:58:01Z",
+      "side": 1,
+      "message": "Yup, I too think it is better not to use a reference in the optional.\nBut I also see that this is a pattern used in the EchoCanceller3 code (that I introduced) so lets change it there in future refactorings (not this CL)",
+      "parentUuid": "e1a16eca_53e26a8e",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "7712dad1e0b178f4ba84298cb2e75832bbba2f74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
