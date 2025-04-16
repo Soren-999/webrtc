@@ -97,6 +97,8 @@ constexpr int kMaxDtlsHandshakeTimeoutMs = 3000;
 // This effectively disables the handshake timeout.
 constexpr int kDisabledHandshakeTimeoutMs = 3600 * 1000 * 24;
 
+constexpr uint32_t kMaxCachedClientHello = 4;
+
 static bool IsRtpPacket(rtc::ArrayView<const uint8_t> payload) {
   const uint8_t* u = payload.data();
   return (payload.size() >= kMinRtpPacketLen && (u[0] & 0xC0) == 0x80);
@@ -774,7 +776,8 @@ void DtlsTransportInternalImpl::OnReadPacket(
         RTC_LOG(LS_INFO) << ToString()
                          << ": Caching DTLS ClientHello packet until DTLS is "
                             "started.";
-        cached_client_hello_.SetData(packet.payload());
+        cached_client_hello_.AddIfUnique(packet.payload());
+        cached_client_hello_.Prune(kMaxCachedClientHello);
         // If we haven't started setting up DTLS yet (because we don't have a
         // remote fingerprint/role), we can use the client hello as a clue that
         // the peer has chosen the client role, and proceed with the handshake.
@@ -947,19 +950,24 @@ void DtlsTransportInternalImpl::MaybeStartDtls() {
     set_dtls_state(webrtc::DtlsTransportState::kConnecting);
     // Now that the handshake has started, we can process a cached ClientHello
     // (if one exists).
-    if (cached_client_hello_.size()) {
+    if (!cached_client_hello_.empty()) {
       if (*dtls_role_ == webrtc::SSL_SERVER) {
-        RTC_LOG(LS_INFO) << ToString()
-                         << ": Handling cached DTLS ClientHello packet.";
-        if (!HandleDtlsPacket(cached_client_hello_)) {
-          RTC_LOG(LS_ERROR) << ToString() << ": Failed to handle DTLS packet.";
+        int size = cached_client_hello_.size();
+        RTC_LOG(LS_INFO) << ToString() << ": Handling #" << size
+                         << " cached DTLS ClientHello packet(s).";
+        for (int i = 0; i < size; i++) {
+          if (!HandleDtlsPacket(cached_client_hello_.GetNext())) {
+            RTC_LOG(LS_ERROR)
+                << ToString() << ": Failed to handle DTLS packet.";
+            break;
+          }
         }
       } else {
         RTC_LOG(LS_WARNING) << ToString()
                             << ": Discarding cached DTLS ClientHello packet "
                                "because we don't have the server role.";
       }
-      cached_client_hello_.Clear();
+      cached_client_hello_.clear();
     }
   }
 }

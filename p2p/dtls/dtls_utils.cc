@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <utility>
 #include <vector>
 
 #include "api/array_view.h"
@@ -144,6 +145,61 @@ std::optional<std::vector<uint16_t>> GetDtlsHandshakeAcks(
 
 uint32_t ComputeDtlsPacketHash(rtc::ArrayView<const uint8_t> dtls_packet) {
   return webrtc::ComputeCrc32(dtls_packet.data(), dtls_packet.size());
+}
+
+bool PacketStash::AddIfUnique(rtc::ArrayView<const uint8_t> packet) {
+  uint32_t h = ComputeDtlsPacketHash(packet);
+  for (const auto& [hash, p] : packets_) {
+    if (h == hash) {
+      return false;
+    }
+  }
+  packets_.push_back(std::make_pair(
+      h, std::make_unique<webrtc::Buffer>(packet.data(), packet.size())));
+  return true;
+}
+
+void PacketStash::Add(rtc::ArrayView<const uint8_t> packet) {
+  packets_.push_back(std::make_pair(
+      ComputeDtlsPacketHash(packet),
+      std::make_unique<webrtc::Buffer>(packet.data(), packet.size())));
+}
+
+void PacketStash::Prune(const absl::flat_hash_set<uint32_t>& hashes) {
+  if (hashes.empty()) {
+    return;
+  }
+  uint32_t before = packets_.size();
+  packets_.erase(std::remove_if(packets_.begin(), packets_.end(),
+                                [&](const auto& val) {
+                                  return hashes.contains(val.first);
+                                }),
+                 packets_.end());
+  uint32_t after = packets_.size();
+  uint32_t removed = before - after;
+  if (pos_ >= removed) {
+    pos_ -= removed;
+  }
+}
+
+void PacketStash::Prune(uint32_t max_size) {
+  auto size = packets_.size();
+  if (size <= max_size) {
+    return;
+  }
+  auto removed = size - max_size;
+  packets_.erase(packets_.begin(), packets_.begin() + removed);
+  if (pos_ >= removed) {
+    pos_ -= removed;
+  }
+}
+
+rtc::ArrayView<const uint8_t> PacketStash::GetNext() {
+  RTC_DCHECK(!packets_.empty());
+  auto pos = pos_;
+  pos_ = (pos + 1) % packets_.size();
+  const auto& buffer = packets_[pos].second;
+  return rtc::ArrayView<const uint8_t>(buffer->data(), buffer->size());
 }
 
 }  // namespace webrtc
