@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc99f5ed_640f5272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-16T17:10:25Z",
+      "side": 1,
+      "message": "Almost there! (but we regressed elsewhere...)\nPS1: actual changes\nPS2: IWYU and build target cleanup",
+      "revId": "932bfe621a6d4db834ab49095740ff3aa9a490d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
