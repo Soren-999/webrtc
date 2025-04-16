@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "044c03a5_332b4f2e",
+        "filename": "api/audio/echo_canceller3_factory.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19614
+      },
+      "writtenOn": "2025-04-16T15:03:03Z",
+      "side": 1,
+      "message": "Changed it to not explicit",
+      "parentUuid": "4a3a92a0_eb6d23df",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "7712dad1e0b178f4ba84298cb2e75832bbba2f74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce290d22_b70c01f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-16T14:55:15Z",
       "side": 1,
       "message": "nit:\n\n`std::optional\u003cX\u003e\u0026` is an odd construct here: https://abseil.io/tips/163\n\nWe should probably be taking these arguments as non-references (both `config` and `multichannel_config`), since we intend to (and do) copy them immediately.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "7712dad1e0b178f4ba84298cb2e75832bbba2f74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a16eca_53e26a8e",
+        "filename": "api/audio/echo_canceller3_factory.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19614
+      },
+      "writtenOn": "2025-04-16T15:03:03Z",
+      "side": 1,
+      "message": "Changed it to non-references. If peah@ has a different opinion I can change it back.",
+      "parentUuid": "ce290d22_b70c01f7",
       "range": {
         "startLine": 37,
         "startChar": 0,
