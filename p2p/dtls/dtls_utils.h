@@ -13,10 +13,14 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <optional>
+#include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"
 #include "api/array_view.h"
+#include "rtc_base/buffer.h"
 
 namespace webrtc {
 
@@ -31,6 +35,32 @@ std::optional<std::vector<uint16_t>> GetDtlsHandshakeAcks(
     ArrayView<const uint8_t> dtls_packet);
 
 uint32_t ComputeDtlsPacketHash(ArrayView<const uint8_t> dtls_packet);
+
+class PacketStash {
+ public:
+  PacketStash() {}
+
+  void Add(rtc::ArrayView<const uint8_t> packet);
+  bool AddIfUnique(rtc::ArrayView<const uint8_t> packet);
+  void Prune(const absl::flat_hash_set<uint32_t>& packet_hashes);
+  void Prune(uint32_t max_size);
+  rtc::ArrayView<const uint8_t> GetNext();
+
+  void clear() {
+    packets_.clear();
+    pos_ = 0;
+  }
+  bool empty() const { return packets_.empty(); }
+  int size() const { return packets_.size(); }
+
+  static uint32_t Hash(rtc::ArrayView<const uint8_t> packet) {
+    return ComputeDtlsPacketHash(packet);
+  }
+
+ private:
+  uint32_t pos_ = 0;
+  std::vector<std::pair<uint32_t, std::unique_ptr<rtc::Buffer>>> packets_;
+};
 
 }  //  namespace webrtc
 
