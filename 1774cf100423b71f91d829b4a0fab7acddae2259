@@ -41,6 +41,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77b9828_e5b7c5d0",
+        "filename": "modules/rtp_rtcp/mocks/mock_network_link_rtcp_observer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "643c29e6_7f8709ac",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62a57b47_499a4956",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/mocks/mock_network_link_rtcp_observer.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 71
+              },
+              "replacement": "               ArrayView\u003cconst ReportBlockData\u003e report_blocks),"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d24c3c_910f986a",
+        "filename": "modules/rtp_rtcp/mocks/mock_network_link_rtcp_observer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "643c29e6_7f8709ac",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba8350c1_7945f6ac",
@@ -54,6 +120,72 @@
       "writtenOn": "2025-04-15T15:45:45Z",
       "side": 1,
       "message": "```suggestion\n              (ArrayView\u003cconst uint8_t\u003e packet),\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfae285_65b5bab9",
+        "filename": "modules/rtp_rtcp/mocks/mock_rtp_rtcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ba8350c1_7945f6ac",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5fb779e_a7c07e0d",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/mocks/mock_rtp_rtcp.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 56
+              },
+              "replacement": "              (ArrayView\u003cconst uint8_t\u003e packet),"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e2beaf_946e42e1",
+        "filename": "modules/rtp_rtcp/mocks/mock_rtp_rtcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ba8350c1_7945f6ac",
       "range": {
         "startLine": 41,
         "startChar": 15,
@@ -87,6 +219,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd552c7_3051a0b1",
+        "filename": "modules/rtp_rtcp/mocks/mock_rtp_rtcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8d597d4d_0c1da4a5",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 33
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6094452_4f2561b9",
+        "filename": "modules/rtp_rtcp/mocks/mock_rtp_rtcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8d597d4d_0c1da4a5",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af9bcc76_38e8ec5c",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/mocks/mock_rtp_rtcp.h",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 33
+              },
+              "replacement": "  MOCK_METHOD(void,\n              OnAbortedRetransmissions,\n              (ArrayView\u003cconst uint16_t\u003e),\n              (override));\n  MOCK_METHOD(void,\n              OnPacketsAcknowledged,\n              (ArrayView\u003cconst uint16_t\u003e),\n              (override));\n  MOCK_METHOD(std::vector\u003cstd::unique_ptr\u003cRtpPacketToSend\u003e\u003e,\n              GeneratePadding,\n              (size_t target_size_bytes),\n              (override));\n  MOCK_METHOD(std::vector\u003cRtpSequenceNumberMap::Info\u003e,\n              GetSentRtpPacketInfos,\n              (ArrayView\u003cconst uint16_t\u003e sequence_numbers),\n              (const, override));"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ea8676_829f85b2",
@@ -106,6 +304,72 @@
         "endLine": 48,
         "endChar": 45
       },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc5604e_40c66e6a",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "31ea8676_829f85b2",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "534f1feb_24687ab9",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "31ea8676_829f85b2",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a3ac85a_9b415ec2",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 45
+              },
+              "replacement": "//  Buffer packet \u003d fir.Build();  // Returns a RawPacket holding\n//                                // the built rtcp packet.\n//\n//  CompoundPacket compound;      // Builds a compound RTCP packet with\n//  compound.Append(\u0026rr);         // a receiver report, report block\n//  compound.Append(\u0026fir);        // and fir message.\n//  Buffer packet \u003d compound.Build();"
+            }
+          ]
+        }
+      ],
       "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -133,6 +397,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "984874ef_1799e676",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e3a1aa80_17034ffd",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bfe89c_c69ec2ec",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e3a1aa80_17034ffd",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "54983634_46071e23",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 66
+              },
+              "replacement": "      FunctionView\u003cvoid(ArrayView\u003cconst uint8_t\u003e packet)\u003e;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae7f012_ad80eac4",
@@ -146,6 +476,72 @@
       "writtenOn": "2025-04-15T15:45:45Z",
       "side": 1,
       "message": "```suggestion\n  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e callback;\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 20,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b741e8_23282ada",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/compound_packet_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "eae7f012_ad80eac4",
+      "range": {
+        "startLine": 112,
+        "startChar": 20,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50eb9a2b_703d7d1f",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet/compound_packet_unittest.cc",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 64
+              },
+              "replacement": "  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e callback;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf50df68_c2d72700",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/compound_packet_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "eae7f012_ad80eac4",
       "range": {
         "startLine": 112,
         "startChar": 20,
@@ -179,6 +575,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458caa2e_563f155d",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/compound_packet_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "507d6adc_40dc33ab",
+      "range": {
+        "startLine": 140,
+        "startChar": 20,
+        "endLine": 140,
+        "endChar": 28
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd1749d_8033918b",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/compound_packet_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "507d6adc_40dc33ab",
+      "range": {
+        "startLine": 140,
+        "startChar": 20,
+        "endLine": 140,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94a36779_1ea55df7",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet/compound_packet_unittest.cc",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 64
+              },
+              "replacement": "  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e callback;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "930312a2_963ea8be",
@@ -192,6 +654,72 @@
       "writtenOn": "2025-04-15T15:45:45Z",
       "side": 1,
       "message": "```suggestion\n  FunctionView\u003cvoid(ArrayView\u003cconst uint8_t\u003e packet)\u003e callback;\n```",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02098e4d_322e4094",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/congestion_control_feedback_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "930312a2_963ea8be",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "318e2531_1b699b37",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet/congestion_control_feedback_unittest.cc",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 71
+              },
+              "replacement": "  FunctionView\u003cvoid(ArrayView\u003cconst uint8_t\u003e packet)\u003e callback;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54db5490_ceee5f69",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/congestion_control_feedback_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "930312a2_963ea8be",
       "range": {
         "startLine": 134,
         "startChar": 20,
@@ -225,6 +753,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98dc5c04_e76b758a",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/nack_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "43ca9dc7_d3bb7f0e",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9e6849_e8d572c3",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/nack_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "43ca9dc7_d3bb7f0e",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef50698e_e6903152",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet/nack_unittest.cc",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 64
+              },
+              "replacement": "  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e callback;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d48c74ac_6b572c9d",
@@ -248,6 +842,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "109cffde_49ed22e6",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/nack_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d48c74ac_6b572c9d",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f4521c_5b403d1d",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/nack_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d48c74ac_6b572c9d",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7c83d2e_fd59431a",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet/nack_unittest.cc",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 64
+              },
+              "replacement": "  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e callback;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc0115aa_e5ffc6b1",
@@ -261,6 +921,72 @@
       "writtenOn": "2025-04-15T15:45:45Z",
       "side": 1,
       "message": "```suggestion\n              (ArrayView\u003cconst ReportBlockData\u003e),\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 15,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a918f6a4_c4316fb1",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "dc0115aa_e5ffc6b1",
+      "range": {
+        "startLine": 130,
+        "startChar": 15,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cd26a9d_54fdbbe5",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_receiver_unittest.cc",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 57
+              },
+              "replacement": "              (ArrayView\u003cconst ReportBlockData\u003e),"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "258cc8f8_6e5abc2d",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "dc0115aa_e5ffc6b1",
       "range": {
         "startLine": 130,
         "startChar": 15,
@@ -294,6 +1020,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2104e56c_55bafd8a",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "747ec4d4_d55e6306",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 120,
+        "endChar": 29
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0df4cd_cfac55bb",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "747ec4d4_d55e6306",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 120,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f1151c6_c168287c",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_config.h",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 71
+              },
+              "replacement": "  std::function\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e rtcp_transport;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9506be8_7332130a",
@@ -313,6 +1105,72 @@
         "endLine": 73,
         "endChar": 27
       },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab511a09_8cb931eb",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a9506be8_7332130a",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f62291_caf94245",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a9506be8_7332130a",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3dff3a4_8b2e32bf",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl.cc",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 71
+              },
+              "replacement": "std::function\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e GetRtcpTransport("
+            }
+          ]
+        }
+      ],
       "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -340,6 +1198,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3747a662_1ca10e94",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c1667163_d3fc1048",
+      "range": {
+        "startLine": 159,
+        "startChar": 21,
+        "endLine": 159,
+        "endChar": 29
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213c382f_337d9db8",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c1667163_d3fc1048",
+      "range": {
+        "startLine": 159,
+        "startChar": 21,
+        "endLine": 159,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f96a416d_dbe598bf",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl.h",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 72
+              },
+              "replacement": "  std::function\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e rtcp_transport_;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29bbc43_b62b60b6",
@@ -353,6 +1277,72 @@
       "writtenOn": "2025-04-15T15:45:45Z",
       "side": 1,
       "message": "```suggestion\n              (uint32_t, ArrayView\u003cconst uint16_t\u003e),\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 25,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c11973a_cc15dc7c",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c29bbc43_b62b60b6",
+      "range": {
+        "startLine": 111,
+        "startChar": 25,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d0bc06e6_e6639a57",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 60
+              },
+              "replacement": "              (uint32_t, ArrayView\u003cconst uint16_t\u003e),"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab77d99_73da48b6",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c29bbc43_b62b60b6",
       "range": {
         "startLine": 111,
         "startChar": 25,
@@ -386,6 +1376,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "459bf4b8_131c8fb6",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "de4e9667_d10c72a3",
+      "range": {
+        "startLine": 134,
+        "startChar": 21,
+        "endLine": 134,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50f320fa_7f38170b",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 73
+              },
+              "replacement": "  std::function\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e AsStdFunction() {"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9396bf_6eb4a4d9",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "de4e9667_d10c72a3",
+      "range": {
+        "startLine": 134,
+        "startChar": 21,
+        "endLine": 134,
+        "endChar": 29
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef76205d_43b945a4",
@@ -399,6 +1455,72 @@
       "writtenOn": "2025-04-15T15:45:45Z",
       "side": 1,
       "message": "```suggestion\nstd::function\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e RtcpParserTransport(\n```",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 27
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e421f9ae_d4dede3b",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ef76205d_43b945a4",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "526dd3a3_dcfbe9c8",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 74
+              },
+              "replacement": "std::function\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e RtcpParserTransport("
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fcea2df_58a165ad",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ef76205d_43b945a4",
       "range": {
         "startLine": 151,
         "startChar": 19,
@@ -455,6 +1577,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3e7592_d332481f",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "cc03739b_d4ccae5b",
+      "range": {
+        "startLine": 363,
+        "startChar": 20,
+        "endLine": 363,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d492726_cb62d68f",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+              "range": {
+                "startLine": 363,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 70
+              },
+              "replacement": "  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e mock_transport;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55fdac3_7d31d50c",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "cc03739b_d4ccae5b",
+      "range": {
+        "startLine": 363,
+        "startChar": 20,
+        "endLine": 363,
+        "endChar": 28
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867471f5_89b50afa",
@@ -468,6 +1656,72 @@
       "writtenOn": "2025-04-15T15:45:45Z",
       "side": 1,
       "message": "```suggestion\n  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e transport;\n```",
+      "range": {
+        "startLine": 429,
+        "startChar": 19,
+        "endLine": 429,
+        "endChar": 28
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c0c77b_122d5685",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "867471f5_89b50afa",
+      "range": {
+        "startLine": 429,
+        "startChar": 19,
+        "endLine": 429,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14fa9241_bcebbc0a",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 429,
+                "endChar": 65
+              },
+              "replacement": "  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e transport;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47076cd0_7de42de1",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "867471f5_89b50afa",
       "range": {
         "startLine": 429,
         "startChar": 19,
@@ -501,6 +1755,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a05cec_23299b88",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "760567fe_e0f3822a",
+      "range": {
+        "startLine": 1635,
+        "startChar": 20,
+        "endLine": 1635,
+        "endChar": 28
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad57f19f_ee169616",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "760567fe_e0f3822a",
+      "range": {
+        "startLine": 1635,
+        "startChar": 20,
+        "endLine": 1635,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bde60f47_c8a8cdd1",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+              "range": {
+                "startLine": 1635,
+                "startChar": 0,
+                "endLine": 1635,
+                "endChar": 65
+              },
+              "replacement": "  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e transport;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef8e675a_5d7636c3",
@@ -524,6 +1844,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08eeadda_29da0f7b",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_frame_transformer_delegate_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ef8e675a_5d7636c3",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee466f26_8f53cc7d",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_frame_transformer_delegate_unittest.cc",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 56
+              },
+              "replacement": "               ArrayView\u003cconst uint8_t\u003e payload,"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f1e017_430ac9e0",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_frame_transformer_delegate_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ef8e675a_5d7636c3",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb680a58_8b455187",
@@ -537,6 +1923,72 @@
       "writtenOn": "2025-04-15T15:45:45Z",
       "side": 1,
       "message": "```suggestion\n      make_ref_counted\u003cNiceMock\u003cMockFrameTransformer\u003e\u003e();\n```",
+      "range": {
+        "startLine": 1621,
+        "startChar": 6,
+        "endLine": 1621,
+        "endChar": 14
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e306b7_64bd3c16",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "fb680a58_8b455187",
+      "range": {
+        "startLine": 1621,
+        "startChar": 6,
+        "endLine": 1621,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85e80c77_9f95bac2",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1621,
+                "startChar": 0,
+                "endLine": 1621,
+                "endChar": 65
+              },
+              "replacement": "      make_ref_counted\u003cNiceMock\u003cMockFrameTransformer\u003e\u003e();"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5926e4_17d83928",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "fb680a58_8b455187",
       "range": {
         "startLine": 1621,
         "startChar": 6,
@@ -583,6 +2035,72 @@
         "endLine": 106,
         "endChar": 74
       },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef123bb_30122a89",
+        "filename": "modules/utility/source/helpers_android.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bec760e5_faedb3c6",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 74
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617b6b31_dcc904f3",
+        "filename": "modules/utility/source/helpers_android.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:33:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bec760e5_faedb3c6",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2910b23_9e78587f",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/utility/source/helpers_android.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 74
+              },
+              "replacement": "    ALOGD(\"Attaching thread to JVM[tid\u003d%d]\", CurrentThreadId());\n    jint res \u003d jvm-\u003eAttachCurrentThread(\u0026env_, NULL);\n    attached_ \u003d (res \u003d\u003d JNI_OK);\n    RTC_CHECK(attached_) \u003c\u003c \"AttachCurrentThread failed: \" \u003c\u003c res;\n  }\n}\n\nAttachThreadScoped::~AttachThreadScoped() {\n  if (attached_) {\n    ALOGD(\"Detaching thread from JVM[tid\u003d%d]\", CurrentThreadId());"
+            }
+          ]
+        }
+      ],
       "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
