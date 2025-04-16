@@ -12,6 +12,7 @@
 #define API_AUDIO_ECHO_CANCELLER3_FACTORY_H_
 
 #include <memory>
+#include <optional>
 
 #include "absl/base/nullability.h"
 #include "api/audio/echo_canceller3_config.h"
@@ -30,6 +31,12 @@ class RTC_EXPORT EchoCanceller3Factory : public EchoControlFactory {
   // configuration.
   explicit EchoCanceller3Factory(const EchoCanceller3Config& config);
 
+  // Factory producing EchoCanceller3 instances with the specified
+  // configuration and multichannel configuration.
+  explicit EchoCanceller3Factory(
+      const EchoCanceller3Config& config,
+      const std::optional<EchoCanceller3Config>& multichannel_config);
+
   // Creates an EchoCanceller3 with a specified channel count and sampling rate.
   absl_nonnull std::unique_ptr<EchoControl> Create(
       const Environment& env,
@@ -39,6 +46,7 @@ class RTC_EXPORT EchoCanceller3Factory : public EchoControlFactory {
 
  private:
   const EchoCanceller3Config config_;
+  const std::optional<EchoCanceller3Config> multichannel_config_;
 };
 }  // namespace webrtc
 
