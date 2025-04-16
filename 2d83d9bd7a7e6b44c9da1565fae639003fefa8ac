@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833abec3_4fd6789d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2025-04-16T13:10:49Z",
+      "side": 1,
+      "message": "Some clarification needed and minor nits, otherwise looks good.",
+      "revId": "2d83d9bd7a7e6b44c9da1565fae639003fefa8ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2a3313_aded4d95",
+        "filename": "p2p/dtls/dtls_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2025-04-16T13:10:49Z",
+      "side": 1,
+      "message": "Looks like that max size is expected to be ~4 so probably not worth keeping a separate set of hashes for this search, or?",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "33fd0a55_d112797d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_utils.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/330836139): Consider using a separate set for hash lookup.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d83d9bd7a7e6b44c9da1565fae639003fefa8ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1192d64_38b41fe2",
+        "filename": "p2p/dtls/dtls_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2025-04-16T13:10:49Z",
+      "side": 1,
+      "message": "How strict is the need for GetNext() to return the packets in the correct order. Eg. if a PacketStash of length 6 is Pruned to 4 while pos_ \u003d 1. Indices 0 \u0026 1 are removed, so you could argue that pos_ should change to 0.\n\nIt would be tricker to achieve this strictness with Prune(set), unless there is some implicit assumption about which order packets were pruned in.",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c659740_1fd2de57",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_utils.cc",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "  if (pos_ \u003e 0) {\n    pos_ \u003d (pos_ - removed) % max_size;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d83d9bd7a7e6b44c9da1565fae639003fefa8ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7845e1d8_6131832a",
+        "filename": "p2p/dtls/dtls_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2025-04-16T13:10:49Z",
+      "side": 1,
+      "message": "nit: consider declaring an internal struct for this pair for improved readability.",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4837431c_66eb0fe7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_utils.h",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  struct StashedPacket {\n    uint32_t hash;\n    std::unique_ptr\u003crtc::Buffer\u003e buffer;\n  };\n\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_utils.h",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cStashedPacket\u003e packets_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d83d9bd7a7e6b44c9da1565fae639003fefa8ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
