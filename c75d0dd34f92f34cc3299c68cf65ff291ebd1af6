@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565817eb_5cdee294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-16T16:20:25Z",
+      "side": 1,
+      "message": "we shouldn\u0027t be allowing non-dtls data in attributes named \"dtls\"",
+      "revId": "c75d0dd34f92f34cc3299c68cf65ff291ebd1af6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
