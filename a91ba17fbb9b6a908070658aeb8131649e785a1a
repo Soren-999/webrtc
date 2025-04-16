@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77219054_3dab7971",
+        "filename": "modules/video_coding/codecs/vp9/test/vp9_impl_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-04-16T08:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef525dc5_9d7fe370",
+      "range": {
+        "startLine": 2364,
+        "startChar": 0,
+        "endLine": 2370,
+        "endChar": 27
+      },
+      "revId": "a91ba17fbb9b6a908070658aeb8131649e785a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0637e6ef_340495e6",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-16T08:31:13Z",
       "side": 1,
       "message": "nit: SL2?",
+      "range": {
+        "startLine": 2432,
+        "startChar": 16,
+        "endLine": 2432,
+        "endChar": 19
+      },
+      "revId": "a91ba17fbb9b6a908070658aeb8131649e785a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "588979bd_4036a14c",
+        "filename": "modules/video_coding/codecs/vp9/test/vp9_impl_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-04-16T08:42:38Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "0637e6ef_340495e6",
       "range": {
         "startLine": 2432,
         "startChar": 16,
