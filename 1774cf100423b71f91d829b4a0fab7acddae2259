@@ -1554,6 +1554,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b850529_e7e3561c",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:34:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9338cb16_f43c295e",
+      "range": {
+        "startLine": 346,
+        "startChar": 20,
+        "endLine": 346,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "935dffbd_59fa5278",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+              "range": {
+                "startLine": 346,
+                "startChar": 0,
+                "endLine": 346,
+                "endChar": 70
+              },
+              "replacement": "  MockFunction\u003cvoid(ArrayView\u003cconst uint8_t\u003e)\u003e mock_transport;"
+            }
+          ]
+        }
+      ],
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae992338_caf949c4",
+        "filename": "modules/rtp_rtcp/source/rtcp_transceiver_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:34:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9338cb16_f43c295e",
+      "range": {
+        "startLine": 346,
+        "startChar": 20,
+        "endLine": 346,
+        "endChar": 28
+      },
+      "revId": "1774cf100423b71f91d829b4a0fab7acddae2259",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc03739b_d4ccae5b",
