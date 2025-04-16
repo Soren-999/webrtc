@@ -43,6 +43,72 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d1bc7c65_e8cf03fb",
+        "filename": "call/adaptation/test/mock_resource_listener.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9230d769_fd1831ee",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a868b5_2c0103d8",
+        "filename": "call/adaptation/test/mock_resource_listener.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9230d769_fd1831ee",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a2edc0a_71f035f1",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "call/adaptation/test/mock_resource_listener.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 56
+              },
+              "replacement": "              (scoped_refptr\u003cResource\u003e resource,"
+            }
+          ]
+        }
+      ],
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3dea4b28_9543ff8d",
         "filename": "call/adaptation/video_source_restrictions.h",
         "patchSetId": 1
@@ -60,6 +126,72 @@
         "endLine": 66,
         "endChar": 26
       },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bc4217_bfd262d4",
+        "filename": "call/adaptation/video_source_restrictions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3dea4b28_9543ff8d",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e872f6b_03d43cf9",
+        "filename": "call/adaptation/video_source_restrictions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3dea4b28_9543ff8d",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b694b8d4_ae2a011b",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "call/adaptation/video_source_restrictions.h",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 64
+              },
+              "replacement": "  // These map to VideoSinkWants\u0027s `max_pixel_count` and"
+            }
+          ]
+        }
+      ],
       "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -87,6 +219,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f3a6fe_caa0b243",
+        "filename": "call/fake_network_pipe_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a43e7a94_44ecf3a1",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f85c68_38a750c3",
+        "filename": "call/fake_network_pipe_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a43e7a94_44ecf3a1",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "746ddb3f_4dda2f0f",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "call/fake_network_pipe_unittest.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 49
+              },
+              "replacement": "              (CopyOnWriteBuffer packet),"
+            }
+          ]
+        }
+      ],
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c91410b_d5babcbf",
@@ -106,6 +304,72 @@
         "endLine": 52,
         "endChar": 71
       },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "567e1b3e_64c2b303",
+        "filename": "call/test/mock_audio_receive_stream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4c91410b_d5babcbf",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 71
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd12288e_59395870",
+        "filename": "call/test/mock_audio_receive_stream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4c91410b_d5babcbf",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d47880f4_354267ee",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "call/test/mock_audio_receive_stream.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 71
+              },
+              "replacement": "              (scoped_refptr\u003cFrameTransformerInterface\u003e),\n              (override));\n  MOCK_METHOD(void,\n              SetDecoderMap,\n              ((std::map\u003cint, SdpAudioFormat\u003e)),\n              (override));\n  MOCK_METHOD(void, SetNackHistory, (int), (override));\n  MOCK_METHOD(void, SetRtcpMode, (RtcpMode), (override));\n  MOCK_METHOD(void, SetNonSenderRttMeasurement, (bool), (override));\n  MOCK_METHOD(void,\n              SetFrameDecryptor,\n              (scoped_refptr\u003cFrameDecryptorInterface\u003e),"
+            }
+          ]
+        }
+      ],
       "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -133,6 +397,72 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca113d57_e947b23a",
+        "filename": "call/test/mock_rtp_transport_controller_send.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7f709667_24a5276e",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66be1203_274e6f2a",
+        "filename": "call/test/mock_rtp_transport_controller_send.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7f709667_24a5276e",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "97937f24_f301733d",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "call/test/mock_rtp_transport_controller_send.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 65
+              },
+              "replacement": "               scoped_refptr\u003cFrameTransformerInterface\u003e),"
+            }
+          ]
+        }
+      ],
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e0de44_58b690cb",
@@ -146,6 +476,72 @@
       "writtenOn": "2025-04-15T15:10:36Z",
       "side": 1,
       "message": "```suggestion\n  MOCK_METHOD(void, OnSentPacket, (const SentPacketInfo\u0026), (override));\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 41,
+        "endLine": 100,
+        "endChar": 49
+      },
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39e0e06_29bf60ac",
+        "filename": "call/test/mock_rtp_transport_controller_send.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "97e0de44_58b690cb",
+      "range": {
+        "startLine": 100,
+        "startChar": 41,
+        "endLine": 100,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55f70376_0275d306",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "call/test/mock_rtp_transport_controller_send.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 79
+              },
+              "replacement": "  MOCK_METHOD(void, OnSentPacket, (const SentPacketInfo\u0026), (override));"
+            }
+          ]
+        }
+      ],
+      "revId": "4d45256ba80951ef0fe496f4a383f6e171b1ad93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "405e9351_241ed080",
+        "filename": "call/test/mock_rtp_transport_controller_send.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-16T08:35:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "97e0de44_58b690cb",
       "range": {
         "startLine": 100,
         "startChar": 41,
