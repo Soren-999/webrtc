@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336bfef5_2aeb2cfe",
+        "filename": "modules/audio_coding/audio_network_adaptor/controller_manager_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-16T18:33:32Z",
+      "side": 0,
+      "message": "Nice catch! So this was actually unused!",
+      "range": {
+        "startLine": 301,
+        "startChar": 2,
+        "endLine": 301,
+        "endChar": 43
+      },
+      "revId": "6bb9014db5e3d3408dd509075f991c5e900fd316",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

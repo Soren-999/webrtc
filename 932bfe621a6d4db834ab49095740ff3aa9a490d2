@@ -16,6 +16,46 @@
       "message": "Almost there! (but we regressed elsewhere...)\nPS1: actual changes\nPS2: IWYU and build target cleanup",
       "revId": "932bfe621a6d4db834ab49095740ff3aa9a490d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f916176c_582fc6b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-16T18:33:32Z",
+      "side": 1,
+      "message": "Thanks for this CL! It looks good but I have one comment.",
+      "revId": "932bfe621a6d4db834ab49095740ff3aa9a490d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d152bf15_ba5424ea",
+        "filename": "modules/audio_coding/neteq/expand.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-04-16T18:33:32Z",
+      "side": 1,
+      "message": "I would think it is better to keep this outside of the loop as it seems to not change during the duration of the loop.\nWhile ideally, this is something that a compiler should optimize out, I would not fully trust in its ability to do that since the loop is not trivial.\n\nI would instead suggest changing this to\nconst size_t expansion_temp_length \u003d current_lag + overlap_length_;\nfor (size_t channel_ix \u003d 0; channel_ix \u003c num_channels_; ++channel_ix) {\n    \nI.e., put it outside of the loop and also add an extra const specifier to, if possible, flag to the compiler that this is non-changing, and also signal this to readers of the code.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 65
+      },
+      "revId": "932bfe621a6d4db834ab49095740ff3aa9a490d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
