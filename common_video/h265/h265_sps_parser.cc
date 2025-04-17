@@ -460,12 +460,12 @@ std::optional<H265SpsParser::SpsState> H265SpsParser::ParseSpsInternal(
   uint32_t conf_win_right_offset = 0;
   uint32_t conf_win_top_offset = 0;
   uint32_t conf_win_bottom_offset = 0;
-  int sub_width_c =
+  const int sub_width_c =
       ((1 == sps.chroma_format_idc) || (2 == sps.chroma_format_idc)) &&
               (0 == sps.separate_colour_plane_flag)
           ? 2
           : 1;
-  int sub_height_c =
+  const int sub_height_c =
       (1 == sps.chroma_format_idc) && (0 == sps.separate_colour_plane_flag) ? 2
                                                                             : 1;
   if (conformance_window_flag) {
@@ -659,15 +659,6 @@ std::optional<H265SpsParser::SpsState> H265SpsParser::ParseSpsInternal(
   sps.height = pic_height_in_luma_samples;
 
   if (conformance_window_flag) {
-    int sub_width_c =
-        ((1 == sps.chroma_format_idc) || (2 == sps.chroma_format_idc)) &&
-                (0 == sps.separate_colour_plane_flag)
-            ? 2
-            : 1;
-    int sub_height_c =
-        (1 == sps.chroma_format_idc) && (0 == sps.separate_colour_plane_flag)
-            ? 2
-            : 1;
     // the offset includes the pixel within conformance window. so don't need to
     // +1 as per spec
     sps.width -= sub_width_c * (conf_win_right_offset + conf_win_left_offset);
