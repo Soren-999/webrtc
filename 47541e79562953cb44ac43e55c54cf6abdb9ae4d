@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f423ce7e_0dd34473",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-04-17T07:02:10Z",
+      "side": 1,
+      "message": "I have a hard time seeing why we need to assign this variable to seemingly the same value 3 times over, but no need to fix that in this cl :)",
+      "range": {
+        "startLine": 1160,
+        "startChar": 6,
+        "endLine": 1160,
+        "endChar": 29
+      },
+      "revId": "47541e79562953cb44ac43e55c54cf6abdb9ae4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
