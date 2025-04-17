@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64d74819_ddc6f996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-17T20:31:20Z",
+      "side": 1,
+      "message": "tools_webrtc/iwyu/apply-include-cleaner api/priority.h\nleads to\nerror: unable to find plugin \u0027find-bad-constructs\u0027\nerror: unable to find plugin \u0027raw-ptr-plugin\u0027\n2 errors generated.\n\nI have typically seen this with headers that include code but where the target does not include a .cc file.",
+      "parentUuid": "826fc643_5cd07851",
+      "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "093c7ad8_b00b707c",
         "filename": "api/BUILD.gn",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-17T19:42:58Z",
       "side": 1,
       "message": "when you add a .cc file, change the type from rtc_source_set to rtc_library\nrtc_source_set is a fop to Windows where .h-only libraries aren\u0027t a thing.",
+      "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd737e76_0db6b9b6",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-17T20:31:20Z",
+      "side": 1,
+      "message": "Done but there are plenty of examples violating this.\nI think adding this to rtc_source_set in webrtc.gni is gonna blow up \"nicely\":\n      assert(filter_exclude(sources, [\"*.cc\"]) \u003d\u003d sources)\n      \nf\u0027up?",
+      "parentUuid": "093c7ad8_b00b707c",
       "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
