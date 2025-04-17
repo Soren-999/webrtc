@@ -49,8 +49,8 @@
 #include "call/call.h"
 #include "call/call_config.h"
 #include "call/payload_type_picker.h"
+#include "media/base/audio_source.h"
 #include "media/base/codec.h"
-#include "media/base/fake_media_engine.h"
 #include "media/base/fake_network_interface.h"
 #include "media/base/fake_rtp.h"
 #include "media/base/media_channel.h"
@@ -3429,7 +3429,9 @@ TEST_P(WebRtcVoiceEngineTestFake, TestSetDscpOptions) {
 
   // Packets should also self-identify their dscp in PacketOptions.
   const uint8_t kData[10] = {0};
-  EXPECT_TRUE(SendImplFromPointer(channel.get())->transport()->SendRtcp(kData));
+  EXPECT_TRUE(SendImplFromPointer(channel.get())
+                  ->transport()
+                  ->SendRtcp(kData, /*packet_options=*/{}));
   EXPECT_EQ(webrtc::DSCP_CS1, network_interface.options().dscp);
   channel->SetInterface(nullptr);
 
