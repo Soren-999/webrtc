@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b889625_5e1ae616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-17T21:04:31Z",
+      "side": 1,
+      "message": "can you file a bug somewhere relevant? Would seem to be either a bug in include-cleaner or the way we\u0027re holding it.",
+      "parentUuid": "64d74819_ddc6f996",
+      "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "093c7ad8_b00b707c",
         "filename": "api/BUILD.gn",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done but there are plenty of examples violating this.\nI think adding this to rtc_source_set in webrtc.gni is gonna blow up \"nicely\":\n      assert(filter_exclude(sources, [\"*.cc\"]) \u003d\u003d sources)\n      \nf\u0027up?",
       "parentUuid": "093c7ad8_b00b707c",
+      "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a552e7_84e8fe5b",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-17T21:04:31Z",
+      "side": 1,
+      "message": "source_set works with h/cc combos too, but (according to mirko) leads to a linking that is not so optimal. I\u0027m more used to making the error the other way, and seeing the build break in some obscure Windows configuration.",
+      "parentUuid": "bd737e76_0db6b9b6",
       "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
