@@ -281,13 +281,14 @@ void RtpGenerator::GenerateRtpDump(const std::string& rtp_dump_path) {
 }
 
 bool RtpGenerator::SendRtp(ArrayView<const uint8_t> packet,
-                           const webrtc::PacketOptions& options) {
+                           const PacketOptions& /* options */) {
   test::RtpPacket rtp_packet = DataToRtpPacket(packet.data(), packet.size());
   rtp_dump_writer_->WritePacket(&rtp_packet);
   return true;
 }
 
-bool RtpGenerator::SendRtcp(ArrayView<const uint8_t> packet) {
+bool RtpGenerator::SendRtcp(ArrayView<const uint8_t> packet,
+                            const PacketOptions& /* options */) {
   test::RtpPacket rtcp_packet = DataToRtpPacket(packet.data(), packet.size());
   rtp_dump_writer_->WritePacket(&rtcp_packet);
   return true;

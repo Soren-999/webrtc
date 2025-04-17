@@ -166,7 +166,8 @@ TEST_F(RetransmissionEndToEndTest, ReceivesNackAndRetransmitsAudio) {
         nack.SetPacketIds(nack_list, 1);
         Buffer buffer = nack.Build();
 
-        EXPECT_TRUE(receive_transport_->SendRtcp(buffer));
+        EXPECT_TRUE(
+            receive_transport_->SendRtcp(buffer, /*packet_options=*/{}));
       }
 
       return SEND_PACKET;

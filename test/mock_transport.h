@@ -25,7 +25,10 @@ class MockTransport : public Transport {
               SendRtp,
               (webrtc::ArrayView<const uint8_t>, const PacketOptions&),
               (override));
-  MOCK_METHOD(bool, SendRtcp, (webrtc::ArrayView<const uint8_t>), (override));
+  MOCK_METHOD(bool,
+              SendRtcp,
+              (webrtc::ArrayView<const uint8_t>, const PacketOptions&),
+              (override));
 };
 
 }  // namespace webrtc
