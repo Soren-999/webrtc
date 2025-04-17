@@ -39,6 +39,30 @@
       },
       "revId": "d0fbde7636071d0bf4d91e1ee80b817c88f35aec",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bef278_b216802f",
+        "filename": "api/audio/echo_canceller3_factory.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19614
+      },
+      "writtenOn": "2025-04-17T07:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4cea245_37015f91",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "d0fbde7636071d0bf4d91e1ee80b817c88f35aec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
