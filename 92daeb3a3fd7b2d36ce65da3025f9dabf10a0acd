@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826fc643_5cd07851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-17T19:42:58Z",
+      "side": 1,
+      "message": "Given the plethora of header-only targets in this build file, it seems weird that iwyu would act up on this one and only this one. I\u0027d like to understand why.",
+      "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093c7ad8_b00b707c",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-17T19:42:58Z",
+      "side": 1,
+      "message": "when you add a .cc file, change the type from rtc_source_set to rtc_library\nrtc_source_set is a fop to Windows where .h-only libraries aren\u0027t a thing.",
+      "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
