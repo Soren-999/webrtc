@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80c99f37_7d357226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-17T23:54:04Z",
+      "side": 1,
+      "message": "can we ask https://source.chromium.org/chromium/chromium/src/+/main:tools/clang/OWNERS ?",
+      "parentUuid": "7b889625_5e1ae616",
+      "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "093c7ad8_b00b707c",
         "filename": "api/BUILD.gn",
         "patchSetId": 1
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "source_set works with h/cc combos too, but (according to mirko) leads to a linking that is not so optimal. I\u0027m more used to making the error the other way, and seeing the build break in some obscure Windows configuration.",
       "parentUuid": "bd737e76_0db6b9b6",
+      "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e8d682_152fc647",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-17T23:54:04Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/webrtc.gni;l\u003d779?q\u003dwebrtc.gni has a great explanation! And we have\n  https://webrtc-review.googlesource.com/c/src/+/260060\nwhich specifies the rule the other way.\n\nhttps://webrtc-review.googlesource.com/c/src/+/387121 has a check and tooling",
+      "parentUuid": "23a552e7_84e8fe5b",
       "revId": "92daeb3a3fd7b2d36ce65da3025f9dabf10a0acd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
