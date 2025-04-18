@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a522d70c_6c532e22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-18T17:09:42Z",
+      "side": 1,
+      "message": "it is possible and we need to measure numbers before removing the ability (which we can only do if the usage is low enough). Measuring helps, thank you!",
+      "parentUuid": "38ea2a98_317f5b43",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "a50d914463d2ab7fd830256de0b62758623a1d1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3090c70_da1cdbb3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8c3ccf_d45069df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-18T17:09:42Z",
+      "side": 1,
+      "message": "LGTM, I can take care of the Chromium UMA changes (which are only necessary every once in a while)",
+      "revId": "792b8cf39f4ad3ccfb9739bba112e4ef70751786",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
