@@ -10,6 +10,10 @@
 
 #include "video/transport_adapter.h"
 
+#include <cstdint>
+
+#include "api/array_view.h"
+#include "api/call/transport.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {

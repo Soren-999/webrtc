@@ -15,6 +15,7 @@
 
 #include <atomic>
 
+#include "api/array_view.h"
 #include "api/call/transport.h"
 
 namespace webrtc {
