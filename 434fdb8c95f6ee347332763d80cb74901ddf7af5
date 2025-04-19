@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefb851f_7945ac38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-19T06:04:06Z",
+      "side": 1,
+      "message": "Looking at the 2022 fix by orphis, it seems like we should use rtc_library all the time, and let the automation generate library or source_set as appropriate.\n\nIf the automation doesn\u0027t always work, we should debug that.\n\nPlease open a new bug for the issue - this one is old and different...",
+      "revId": "434fdb8c95f6ee347332763d80cb74901ddf7af5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
