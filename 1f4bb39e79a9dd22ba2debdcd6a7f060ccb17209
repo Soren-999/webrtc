@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbaab3f0_99cdbe6e",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-21T16:21:11Z",
+      "side": 0,
+      "message": "Does that mean we (you rather) will still get the numbers as if the change had made no impact?",
+      "revId": "1f4bb39e79a9dd22ba2debdcd6a7f060ccb17209",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
