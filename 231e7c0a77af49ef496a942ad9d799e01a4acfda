@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe36922_90059d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-21T17:49:23Z",
+      "side": 1,
+      "message": "But as presently coded, the servers not wanting this will do nothing, and only the servers signalling this will add the new option. This is the inverse of your description above.\nPlease file a new bug for the SPED attribute, and use it to describe what you want to do and why you want to do it - the \"experiment with piggybacking\" bug is not descriptive.",
+      "parentUuid": "0e941e64_d8c948ee",
+      "revId": "231e7c0a77af49ef496a942ad9d799e01a4acfda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac6b850_2c1e07fe",
