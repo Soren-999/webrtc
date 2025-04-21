@@ -16,6 +16,24 @@
       "message": "Looking at the 2022 fix by orphis, it seems like we should use rtc_library all the time, and let the automation generate library or source_set as appropriate.\n\nIf the automation doesn\u0027t always work, we should debug that.\n\nPlease open a new bug for the issue - this one is old and different...",
       "revId": "434fdb8c95f6ee347332763d80cb74901ddf7af5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8aa8918_598b8008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-21T15:53:44Z",
+      "side": 1,
+      "message": "I think it is mostly a philosophical question about build systems ;-)\n\nThe magic done by rtc_library is great but it is still magic but gets awkward when someone who is familiar enough with GN asks \"use a library because source set is just for header-only\".\n\nTwo options:\n1/ use just rtc_library\n2/ make rtc_library and rtc_source_set mirror the underlying semantics\nEasy to adapt gn_check_autofix.",
+      "parentUuid": "cefb851f_7945ac38",
+      "revId": "434fdb8c95f6ee347332763d80cb74901ddf7af5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
