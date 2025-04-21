@@ -2453,10 +2453,18 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
                                               ? last_created_offer_.get()
                                               : last_created_answer_.get());
 
-  if (!disable_sdp_munging_checks_ &&
-      pc_->trials().IsEnabled("WebRTC-NoSdpMangleUfrag")) {
-    if (sdp_munging_type == kIceUfrag || sdp_munging_type == kIcePwd) {
+  if (!disable_sdp_munging_checks_) {
+    bool reject_error = false;
+    if ((sdp_munging_type == kIceUfrag || sdp_munging_type == kIcePwd) &&
+        pc_->trials().IsEnabled("WebRTC-NoSdpMangleUfrag")) {
       RTC_LOG(LS_ERROR) << "Rejecting SDP because of ufrag modification";
+      reject_error = true;
+    } else if (sdp_munging_type == kNumberOfContents &&
+               !pc_->trials().IsDisabled(
+                   "WebRTC-NoSdpMangleNumberOfContents")) {
+      reject_error = true;
+    }
+    if (reject_error) {
       observer->OnSetLocalDescriptionComplete(
           RTCError(RTCErrorType::INVALID_PARAMETER,
                    "SDP is modified in a non-acceptable way"));
