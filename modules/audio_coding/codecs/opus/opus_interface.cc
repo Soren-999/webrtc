@@ -10,10 +10,13 @@
 
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 
+#include <cstdint>
 #include <cstdlib>
-#include <numeric>
 
-#include "api/array_view.h"
+#include "opus.h"
+#include "opus_defines.h"
+#include "opus_multistream.h"
+#include "opus_types.h"
 #include "rtc_base/checks.h"
 
 enum {
