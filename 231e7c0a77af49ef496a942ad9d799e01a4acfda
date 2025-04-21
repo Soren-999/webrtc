@@ -89,6 +89,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faae9bbb_59bc48e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-21T18:08:54Z",
+      "side": 1,
+      "message": "and true, I wrote it with inverted logic above. Servers can explicitly opt-in by responding with ice-option but will know whether the client does support when they get the offer.\n\nClients still need to wait for either the SDP answer or the first STUN packet in both cases but now know when they do not need to bother.",
+      "parentUuid": "3a9fb273_a531d9d0",
+      "revId": "231e7c0a77af49ef496a942ad9d799e01a4acfda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac6b850_2c1e07fe",
