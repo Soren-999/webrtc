@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9fb273_a531d9d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-21T18:04:13Z",
+      "side": 1,
+      "message": "We have been piling on that bug for too long already indeed. Lets discuss tomorrow?\n\nThe main advantage for servers is that they get an indication of whether the client supports this which enables them to make decisions earlier.",
+      "parentUuid": "1fe36922_90059d34",
+      "revId": "231e7c0a77af49ef496a942ad9d799e01a4acfda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac6b850_2c1e07fe",
