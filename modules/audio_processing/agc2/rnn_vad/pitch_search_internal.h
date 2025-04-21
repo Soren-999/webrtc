@@ -13,8 +13,6 @@
 
 #include <stddef.h>
 
-#include <array>
-#include <utility>
 
 #include "api/array_view.h"
 #include "modules/audio_processing/agc2/cpu_features.h"

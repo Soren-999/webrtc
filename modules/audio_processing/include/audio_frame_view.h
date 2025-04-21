@@ -12,6 +12,7 @@
 #define MODULES_AUDIO_PROCESSING_INCLUDE_AUDIO_FRAME_VIEW_H_
 
 #include "api/audio/audio_view.h"
+#include "rtc_base/checks.h"
 
 namespace webrtc {
 

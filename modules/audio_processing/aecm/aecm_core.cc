@@ -14,6 +14,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <cstdint>
+
+#include "common_audio/signal_processing/include/spl_inl.h"
+#include "modules/audio_processing/aecm/aecm_defines.h"
+
 extern "C" {
 #include "common_audio/ring_buffer.h"
 #include "common_audio/signal_processing/include/real_fft.h"

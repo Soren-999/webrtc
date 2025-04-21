@@ -12,6 +12,8 @@
 
 #include <math.h>
 
+#include <vector>
+
 #include "rtc_base/checks.h"
 
 namespace webrtc {

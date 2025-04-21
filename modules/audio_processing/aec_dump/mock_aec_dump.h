@@ -11,9 +11,11 @@
 #ifndef MODULES_AUDIO_PROCESSING_AEC_DUMP_MOCK_AEC_DUMP_H_
 #define MODULES_AUDIO_PROCESSING_AEC_DUMP_MOCK_AEC_DUMP_H_
 
-#include <memory>
+#include <cstdint>
 
+#include "api/audio/audio_processing.h"
 #include "modules/audio_processing/include/aec_dump.h"
+#include "modules/audio_processing/include/audio_frame_view.h"
 #include "test/gmock.h"
 
 namespace webrtc {

@@ -12,9 +12,13 @@
 
 #include <string.h>
 
+#include <array>
 #include <cstdint>
+#include <vector>
 
+#include "api/array_view.h"
 #include "api/audio/audio_processing.h"
+#include "common_audio/include/audio_util.h"
 #include "modules/audio_processing/aecm/echo_control_mobile.h"
 #include "modules/audio_processing/audio_buffer.h"
 #include "rtc_base/checks.h"

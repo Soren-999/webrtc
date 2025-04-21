@@ -13,6 +13,8 @@
 
 #include <stddef.h>
 
+#include <cstdint>
+
 #include "api/array_view.h"
 
 namespace webrtc {

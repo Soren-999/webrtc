@@ -10,6 +10,12 @@
 
 #include "modules/audio_processing/aec_dump/capture_stream_info.h"
 
+#include <cstddef>
+#include <cstdint>
+
+#include "modules/audio_processing/include/aec_dump.h"
+#include "modules/audio_processing/include/audio_frame_view.h"
+
 namespace webrtc {
 
 void CaptureStreamInfo::AddInput(const AudioFrameView<const float>& src) {

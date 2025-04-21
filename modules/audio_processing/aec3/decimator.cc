@@ -10,9 +10,12 @@
 #include "modules/audio_processing/aec3/decimator.h"
 
 #include <array>
+#include <cstddef>
 #include <vector>
 
+#include "api/array_view.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
+#include "modules/audio_processing/utility/cascaded_biquad_filter.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {

@@ -9,6 +9,10 @@
  */
 
 // MSVC++ requires this to be set before any other includes to get M_PI.
+#include <math.h>
+
+#include <cstddef>
+#include <cstring>
 #define _USE_MATH_DEFINES
 
 #include "modules/audio_processing/splitting_filter.h"

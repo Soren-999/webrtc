@@ -10,6 +10,8 @@
 
 #include "modules/audio_processing/aecm/echo_control_mobile.h"
 
+#include <cstdint>
+
 #ifdef AEC_DEBUG
 #include <stdio.h>
 #endif

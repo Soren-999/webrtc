@@ -10,8 +10,12 @@
 
 #include "modules/audio_processing/high_pass_filter.h"
 
+#include <cstddef>
+#include <vector>
+
 #include "api/array_view.h"
 #include "modules/audio_processing/audio_buffer.h"
+#include "modules/audio_processing/utility/cascaded_biquad_filter.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {

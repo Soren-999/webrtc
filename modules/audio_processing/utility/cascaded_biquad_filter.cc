@@ -10,7 +10,11 @@
 #include "modules/audio_processing/utility/cascaded_biquad_filter.h"
 
 #include <algorithm>
+#include <complex>
+#include <cstddef>
+#include <vector>
 
+#include "api/array_view.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {

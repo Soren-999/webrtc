@@ -10,8 +10,10 @@
 
 #include "modules/audio_processing/utility/cascaded_biquad_filter.h"
 
+#include <cstddef>
 #include <vector>
 
+#include "rtc_base/checks.h"
 #include "test/gtest.h"
 
 namespace webrtc {

@@ -13,8 +13,10 @@
 #include <math.h>
 #include <stdio.h>
 
+#include <cstring>
 #include <string>
 
+#include "modules/audio_processing/vad/common.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 

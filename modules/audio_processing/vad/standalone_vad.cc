@@ -12,7 +12,10 @@
 
 #include <string.h>
 
+#include <cstdint>
+
 #include "common_audio/vad/include/webrtc_vad.h"
+#include "modules/audio_processing/vad/common.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {

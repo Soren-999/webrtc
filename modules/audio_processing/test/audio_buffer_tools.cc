@@ -12,6 +12,13 @@
 
 #include <string.h>
 
+#include <vector>
+
+#include "api/array_view.h"
+#include "api/audio/audio_processing.h"
+#include "modules/audio_processing/audio_buffer.h"
+#include "rtc_base/checks.h"
+
 namespace webrtc {
 namespace test {
 

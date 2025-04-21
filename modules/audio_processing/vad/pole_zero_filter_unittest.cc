@@ -13,6 +13,7 @@
 #include <math.h>
 #include <stdio.h>
 
+#include <cstdint>
 #include <memory>
 
 #include "modules/audio_processing/vad/vad_audio_proc_internal.h"

@@ -10,7 +10,15 @@
 
 #include "modules/audio_processing/aec3/comfort_noise_generator.h"
 
+#include <cstddef>
+#include <memory>
+#include <vector>
+
 // Defines WEBRTC_ARCH_X86_FAMILY, used below.
+#include "api/array_view.h"
+#include "api/audio/echo_canceller3_config.h"
+#include "modules/audio_processing/aec3/aec3_common.h"
+#include "modules/audio_processing/aec3/fft_data.h"
 #include "rtc_base/system/arch.h"
 
 #if defined(WEBRTC_ARCH_X86_FAMILY)
@@ -20,12 +28,9 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <functional>
 #include <numeric>
 
-#include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "modules/audio_processing/aec3/vector_math.h"
-#include "rtc_base/checks.h"
 
 namespace webrtc {
 

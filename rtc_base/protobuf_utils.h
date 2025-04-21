@@ -17,6 +17,7 @@
 
 #include "third_party/protobuf/src/google/protobuf/message_lite.h"  // nogncheck
 #include "third_party/protobuf/src/google/protobuf/repeated_field.h"  // nogncheck
+#include "third_party/protobuf/src/google/protobuf/stubs/common.h"  // nogncheck
 
 namespace webrtc {
 

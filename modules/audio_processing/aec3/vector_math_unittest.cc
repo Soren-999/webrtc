@@ -12,6 +12,11 @@
 
 #include <math.h>
 
+#include <algorithm>
+#include <array>
+#include <cstddef>
+
+#include "modules/audio_processing/aec3/aec3_common.h"
 #include "rtc_base/system/arch.h"
 #include "system_wrappers/include/cpu_features_wrapper.h"
 #include "test/gtest.h"
