@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e941e64_d8c948ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-21T17:07:41Z",
+      "side": 1,
+      "message": "servers not wanting this can explicitly opt out. We still need the ACK attribute for races between STUN packets and answer.\n\nSo putting it into a ice-option just does one thing: turn it off. Ironically we could also enable it without offering it by default (like renomination) but I do not want to go there.",
+      "parentUuid": "0767fba0_c93b705e",
+      "revId": "231e7c0a77af49ef496a942ad9d799e01a4acfda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac6b850_2c1e07fe",
