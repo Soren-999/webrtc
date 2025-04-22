@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927b05d3_e45204b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-04-22T07:09:26Z",
+      "side": 1,
+      "message": "Since we can not adapt RTCP traffic I am not sure if we should send RTCP as ECT(1). But knowing that routers can implement L4S with dual queues, it make sense to me that feedback is sent via the same route as media and thus are ECT(1) marked as well.  \n\nSo I think this cl make sense.",
+      "revId": "c3637290c9fb19d3ef5c232d49cb95f26c513385",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
