@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ab64a6_346eabf1",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-22T09:15:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "602e2c25_e6651112",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "18fa58effa8051936c8e6fd0dacd9b7f0e14d29e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898b617e_802d6e94",
@@ -78,6 +102,24 @@
       "writtenOn": "2025-04-15T07:22:08Z",
       "side": 1,
       "message": "fyi there\u0027s a way to construct a SequenceChecker in an already detached state",
+      "revId": "18fa58effa8051936c8e6fd0dacd9b7f0e14d29e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af02add3_395c4e5a",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-04-22T09:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "898b617e_802d6e94",
       "revId": "18fa58effa8051936c8e6fd0dacd9b7f0e14d29e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
