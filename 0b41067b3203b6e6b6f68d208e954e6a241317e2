@@ -72,6 +72,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fd5863_74f48192",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-22T13:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096ee9f3_80431cdb",
+      "range": {
+        "startLine": 45,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "revId": "0b41067b3203b6e6b6f68d208e954e6a241317e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "724b50b5_7b065e14",
