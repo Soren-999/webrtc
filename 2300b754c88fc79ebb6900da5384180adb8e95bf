@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81656404_85449043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-22T14:27:17Z",
+      "side": 1,
+      "message": "simple PSA posted: https://groups.google.com/u/2/g/discuss-webrtc/c/NDoudirw_-E",
+      "revId": "2300b754c88fc79ebb6900da5384180adb8e95bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
