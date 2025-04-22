@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3584bbe_a2b8db25",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-22T15:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1de40cc_6671cc82",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "ac0ea263c8f2c45b4622d41976f4e814327a860c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c60bef07_a75ba5bf",
@@ -47,6 +71,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f361c41_e7dedc8a",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-22T15:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60bef07_a75ba5bf",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "ac0ea263c8f2c45b4622d41976f4e814327a860c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c991ecd_46f12390",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-04-22T13:30:15Z",
       "side": 1,
       "message": "Should this also pipe the value to the `app_handler_` if it exists?\nShould we add tests for calling this setter both before/after `app_handler_` is created?",
+      "revId": "ac0ea263c8f2c45b4622d41976f4e814327a860c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbbc795_1bfca596",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-22T15:58:31Z",
+      "side": 1,
+      "message": "Part 1 fixed. \nCan we do the tests in a follow-up CL as at the moment there are no existing tests and it might be a bigger change to add them as they will also need creating a corresponding FullScreenApplicationHandler test class",
+      "parentUuid": "7c991ecd_46f12390",
       "revId": "ac0ea263c8f2c45b4622d41976f4e814327a860c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
