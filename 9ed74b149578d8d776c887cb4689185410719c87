@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30785eaa_f9e48ad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-22T18:30:37Z",
+      "side": 1,
+      "message": "that was a tough nut. Basically we had a single test covering that we do not set \"is_media\" on rtcp and it was quite unrelated. PS4..6 fixes that and I *hope* the DCHECK proves that I did not miss a place where it was required.",
+      "revId": "9ed74b149578d8d776c887cb4689185410719c87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
