@@ -958,6 +958,7 @@ if (rtc_include_tests) {
 
       defines = []
       deps = [
+        ":audio_source",
         ":codec",
         ":codec_list",
         ":media_channel",
