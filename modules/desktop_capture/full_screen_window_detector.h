@@ -59,6 +59,11 @@ class FullScreenWindowDetector
 
   static scoped_refptr<FullScreenWindowDetector>
   CreateFullScreenWindowDetector();
+  void SetHeuristicFullScreenPowerPointWindows(
+      bool use_heuristic_fullscreen_powerpoint_windows) {
+    use_heuristic_fullscreen_powerpoint_windows_ =
+        use_heuristic_fullscreen_powerpoint_windows;
+  }
 
  protected:
   std::unique_ptr<FullScreenApplicationHandler> app_handler_;
@@ -67,6 +72,13 @@ class FullScreenWindowDetector
   void CreateApplicationHandlerIfNeeded(DesktopCapturer::SourceId source_id);
 
   ApplicationHandlerFactory application_handler_factory_;
+  // `use_heuristic_fullscreen_powerpoint_windows_` is used by the
+  // FullScreenPowerPointHandler class to control if the heuristic should be
+  // used for fullscreen PowerPoint on windows platform.
+  // TODO(crbug.com/409473386): Remove
+  // `use_heuristic_fullscreen_powerpoint_windows_` once the feature is
+  // available in stable for some milestones.
+  bool use_heuristic_fullscreen_powerpoint_windows_ = true;
 
   int64_t last_update_time_ms_;
   DesktopCapturer::SourceId previous_source_id_;
