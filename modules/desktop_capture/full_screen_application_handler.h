@@ -41,7 +41,21 @@ class FullScreenApplicationHandler {
   // FullScreenApplicationHandler
   DesktopCapturer::SourceId GetSourceId() const;
 
+  void SetHeuristicFullScreenPowerPointWindows(
+      bool use_heuristic_fullscreen_powerpoint_windows) {
+    use_heuristic_fullscreen_powerpoint_windows_ =
+        use_heuristic_fullscreen_powerpoint_windows;
+  }
+
+  bool UseHeuristicFullscreenPowerPointWindows() const {
+    return use_heuristic_fullscreen_powerpoint_windows_;
+  }
+
  private:
+  // `use_heuristic_fullscreen_powerpoint_windows_` implements a killswitch that
+  // is controlled by a corresponding Chromium feature
+  // "UseHeuristicFullScreenPowerPointWindows".
+  bool use_heuristic_fullscreen_powerpoint_windows_ = true;
   const DesktopCapturer::SourceId source_id_;
 };
 
