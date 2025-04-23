@@ -67,6 +67,18 @@
 #include "rtc_base/system/file_wrapper.h"
 
 namespace webrtc {
+namespace {
+
+void AssembleEnvironment(PeerConnectionFactoryDependencies& deps) {
+  EnvironmentFactory env_factory = deps.env.has_value()
+                                       ? EnvironmentFactory(*deps.env)
+                                       : EnvironmentFactory();
+  env_factory.Set(std::move(deps.trials));
+  env_factory.Set(std::move(deps.task_queue_factory));
+  deps.env = env_factory.Create();
+}
+
+}  // namespace
 
 scoped_refptr<PeerConnectionFactoryInterface>
 CreateModularPeerConnectionFactory(
@@ -93,10 +105,8 @@ CreateModularPeerConnectionFactory(
 // Static
 scoped_refptr<PeerConnectionFactory> PeerConnectionFactory::Create(
     PeerConnectionFactoryDependencies dependencies) {
-  auto context = ConnectionContext::Create(
-      CreateEnvironment(std::move(dependencies.trials),
-                        std::move(dependencies.task_queue_factory)),
-      &dependencies);
+  AssembleEnvironment(dependencies);
+  auto context = ConnectionContext::Create(dependencies);
   if (!context) {
     return nullptr;
   }
@@ -128,10 +138,10 @@ PeerConnectionFactory::PeerConnectionFactory(
 PeerConnectionFactory::PeerConnectionFactory(
     PeerConnectionFactoryDependencies dependencies)
     : PeerConnectionFactory(
-          ConnectionContext::Create(
-              CreateEnvironment(std::move(dependencies.trials),
-                                std::move(dependencies.task_queue_factory)),
-              &dependencies),
+          [&] {
+            AssembleEnvironment(dependencies);
+            return ConnectionContext::Create(dependencies);
+          }(),
           &dependencies) {}
 
 PeerConnectionFactory::~PeerConnectionFactory() {

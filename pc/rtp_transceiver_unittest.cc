@@ -69,8 +69,7 @@ class RtpTransceiverTest : public testing::Test {
  public:
   RtpTransceiverTest()
       : dependencies_(MakeDependencies()),
-        context_(
-            ConnectionContext::Create(CreateEnvironment(), &dependencies_)),
+        context_(ConnectionContext::Create(dependencies_)),
         codec_lookup_helper_(context_.get()) {}
 
  protected:
@@ -93,6 +92,7 @@ class RtpTransceiverTest : public testing::Test {
     d.network_thread = Thread::Current();
     d.worker_thread = Thread::Current();
     d.signaling_thread = Thread::Current();
+    d.env = CreateEnvironment();
     EnableFakeMedia(d, std::make_unique<FakeMediaEngine>());
     return d;
   }

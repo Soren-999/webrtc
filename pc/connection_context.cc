@@ -82,10 +82,15 @@ std::unique_ptr<SctpTransportFactoryInterface> MaybeCreateSctpFactory(
 
 // Static
 scoped_refptr<ConnectionContext> ConnectionContext::Create(
-    const Environment& env,
-    PeerConnectionFactoryDependencies* dependencies) {
+    PeerConnectionFactoryDependencies& dependencies) {
+  // Check user of the ConnectionContext assemble into Environment everything
+  // that can be passed through the Environment.
+  RTC_CHECK(dependencies.env.has_value());
+  RTC_CHECK(dependencies.trials == nullptr);
+  RTC_CHECK(dependencies.task_queue_factory == nullptr);
+
   return scoped_refptr<ConnectionContext>(
-      new ConnectionContext(env, dependencies));
+      new ConnectionContext(*dependencies.env, &dependencies));
 }
 
 ConnectionContext::ConnectionContext(
