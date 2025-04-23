@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61948e22_a67fe8ad",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-23T08:42:01Z",
+      "side": 1,
+      "message": "Make the name on the detector and handler match.",
+      "parentUuid": "f3584bbe_a2b8db25",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "ac0ea263c8f2c45b4622d41976f4e814327a860c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c60bef07_a75ba5bf",
         "filename": "modules/desktop_capture/full_screen_application_handler.h",
         "patchSetId": 14
@@ -126,6 +150,24 @@
       "side": 1,
       "message": "Part 1 fixed. \nCan we do the tests in a follow-up CL as at the moment there are no existing tests and it might be a bigger change to add them as they will also need creating a corresponding FullScreenApplicationHandler test class",
       "parentUuid": "7c991ecd_46f12390",
+      "revId": "ac0ea263c8f2c45b4622d41976f4e814327a860c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1630e0b9_be53d55e",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-04-23T08:42:01Z",
+      "side": 1,
+      "message": "Tests okay as a follow-up given rationale and nature of change.",
+      "parentUuid": "1cbbc795_1bfca596",
       "revId": "ac0ea263c8f2c45b4622d41976f4e814327a860c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
