@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19d2789_4f0f8191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-23T16:02:02Z",
+      "side": 1,
+      "message": "argh, please ignore PS5 which got added by accident and removed again in PS6",
+      "revId": "3684552f9c0f93b868c02fe06971017a5273200a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
