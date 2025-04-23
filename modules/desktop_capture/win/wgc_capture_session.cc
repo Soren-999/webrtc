@@ -29,6 +29,7 @@
 #include "rtc_base/time_utils.h"
 #include "rtc_base/win/create_direct3d_device.h"
 #include "rtc_base/win/get_activation_factory.h"
+#include "rtc_base/win/windows_version.h"
 #include "system_wrappers/include/metrics.h"
 #include "system_wrappers/include/sleep.h"
 
@@ -96,6 +97,14 @@ bool SizeHasChanged(ABI::Windows::Graphics::SizeInt32 size_new,
                     ABI::Windows::Graphics::SizeInt32 size_old) {
   return (size_new.Height != size_old.Height ||
           size_new.Width != size_old.Width);
+}
+
+bool IsWgcCaptureOnlyUpdatedRegion() {
+  static bool is_supported = false;
+  is_supported = (webrtc::rtc_win::GetVersion() >=
+                  webrtc::rtc_win::Version::VERSION_WIN11_24H2);
+
+  return is_supported;
 }
 
 }  // namespace
@@ -202,7 +211,7 @@ HRESULT WgcCaptureSession::StartCapture(const DesktopCaptureOptions& options) {
   if (SUCCEEDED(session_->QueryInterface(
           ABI::Windows::Graphics::Capture::IID_IGraphicsCaptureSession3,
           &session3))) {
-    session3->put_IsBorderRequired(options.wgc_require_border());
+    session3->put_IsBorderRequired(false);
   }
 
   allow_zero_hertz_ = options.allow_wgc_zero_hertz();
@@ -234,6 +243,11 @@ void WgcCaptureSession::EnsureFrame() {
     return;
   }
 
+  if (!is_startup_phase_) {
+    RTC_LOG(LS_ERROR) << "ProcessFrame failed, using existing frame: " << hr;
+    return;
+  }
+
   // ProcessFrame failed and we don't have a current frame. This could indicate
   // a startup path where we may need to try/wait a few times to ensure that we
   // have a frame. We try to get a new frame from the frame pool for a maximum
@@ -258,6 +272,8 @@ void WgcCaptureSession::EnsureFrame() {
       RTC_DLOG(LS_WARNING) << "ProcessFrame failed during startup: " << hr;
     }
   }
+  is_startup_phase_ = false;
+
   RTC_LOG_IF(LS_ERROR, !queue_.current_frame())
       << "Unable to process a valid frame even after trying 10 times.";
 }
@@ -473,6 +489,7 @@ HRESULT WgcCaptureSession::ProcessFrame() {
   } else {
     if (!GetHmonitorFromDeviceIndex(source_id_, &monitor)) {
       RTC_LOG(LS_ERROR) << "Failed to get HMONITOR from device index.";
+      d3d_context->Unmap(mapped_texture_.Get(), 0);
       return E_FAIL;
     }
   }
@@ -533,6 +550,15 @@ HRESULT WgcCaptureSession::ProcessFrame() {
   }
 
   d3d_context->Unmap(mapped_texture_.Get(), 0);
+
+  if (IsWgcCaptureOnlyUpdatedRegion()) {
+    // TryGetNextFrame returns a frame only when there is a updated region
+    // so we can skip the full memory comparison.
+    damage_region_.SetRect(DesktopRect::MakeSize(current_frame->size()));
+    size_ = new_size;
+    RecordGetFrameResult(GetFrameResult::kSuccess);
+    return S_OK;
+  }
 
   if (allow_zero_hertz()) {
     if (previous_frame) {
