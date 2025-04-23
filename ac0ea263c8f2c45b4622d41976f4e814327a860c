@@ -72,6 +72,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c89302_cde35d9a",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-23T11:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61948e22_a67fe8ad",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "ac0ea263c8f2c45b4622d41976f4e814327a860c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c60bef07_a75ba5bf",

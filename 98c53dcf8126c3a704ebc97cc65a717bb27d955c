@@ -16,6 +16,24 @@
       "message": "Run the formatter here.",
       "revId": "98c53dcf8126c3a704ebc97cc65a717bb27d955c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "332a0335_0d48d8b0",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-04-23T11:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cb5184_94521878",
+      "revId": "98c53dcf8126c3a704ebc97cc65a717bb27d955c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
