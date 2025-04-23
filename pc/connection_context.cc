@@ -13,6 +13,7 @@
 #include <memory>
 #include <utility>
 
+#include "absl/base/nullability.h"
 #include "api/environment/environment.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
@@ -81,42 +82,43 @@ std::unique_ptr<SctpTransportFactoryInterface> MaybeCreateSctpFactory(
 }  // namespace
 
 // Static
-scoped_refptr<ConnectionContext> ConnectionContext::Create(
-    const Environment& env,
-    PeerConnectionFactoryDependencies* dependencies) {
-  return scoped_refptr<ConnectionContext>(
-      new ConnectionContext(env, dependencies));
+absl_nonnull scoped_refptr<ConnectionContext> ConnectionContext::Create(
+    PeerConnectionFactoryDependencies& dependencies) {
+  // Check user of the ConnectionContext assemble into Environment everything
+  // that can be passed through the Environment.
+  RTC_CHECK(dependencies.env.has_value());
+  RTC_CHECK(dependencies.trials == nullptr);
+  RTC_CHECK(dependencies.task_queue_factory == nullptr);
+
+  return scoped_refptr<ConnectionContext>(new ConnectionContext(dependencies));
 }
 
 ConnectionContext::ConnectionContext(
-    const Environment& env,
-    PeerConnectionFactoryDependencies* dependencies)
-    : network_thread_(MaybeStartNetworkThread(dependencies->network_thread,
+    PeerConnectionFactoryDependencies& dependencies)
+    : network_thread_(MaybeStartNetworkThread(dependencies.network_thread,
                                               owned_socket_factory_,
                                               owned_network_thread_)),
-      worker_thread_(dependencies->worker_thread,
+      worker_thread_(dependencies.worker_thread,
                      []() {
                        auto thread_holder = Thread::Create();
                        thread_holder->SetName("pc_worker_thread", nullptr);
                        thread_holder->Start();
                        return thread_holder;
                      }),
-      signaling_thread_(MaybeWrapThread(dependencies->signaling_thread,
+      signaling_thread_(MaybeWrapThread(dependencies.signaling_thread,
                                         wraps_current_thread_)),
-      env_(env),
+      env_(*dependencies.env),
       media_engine_(
-          dependencies->media_factory != nullptr
-              ? dependencies->media_factory->CreateMediaEngine(env_,
-                                                               *dependencies)
+          dependencies.media_factory != nullptr
+              ? dependencies.media_factory->CreateMediaEngine(env_,
+                                                              dependencies)
               : nullptr),
-      network_monitor_factory_(
-          std::move(dependencies->network_monitor_factory)),
-      default_network_manager_(std::move(dependencies->network_manager)),
-      call_factory_(std::move(dependencies->media_factory)),
-      default_socket_factory_(std::move(dependencies->packet_socket_factory)),
-      sctp_factory_(
-          MaybeCreateSctpFactory(std::move(dependencies->sctp_factory),
-                                 network_thread())),
+      network_monitor_factory_(std::move(dependencies.network_monitor_factory)),
+      default_network_manager_(std::move(dependencies.network_manager)),
+      call_factory_(std::move(dependencies.media_factory)),
+      default_socket_factory_(std::move(dependencies.packet_socket_factory)),
+      sctp_factory_(MaybeCreateSctpFactory(std::move(dependencies.sctp_factory),
+                                           network_thread())),
       use_rtx_(true) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(!(default_network_manager_ && network_monitor_factory_))
@@ -142,7 +144,7 @@ ConnectionContext::ConnectionContext(
 
   InitRandom(Time32());
 
-  SocketFactory* socket_factory = dependencies->socket_factory;
+  SocketFactory* socket_factory = dependencies.socket_factory;
   if (socket_factory == nullptr) {
     if (owned_socket_factory_) {
       socket_factory = owned_socket_factory_.get();
@@ -159,7 +161,7 @@ ConnectionContext::ConnectionContext(
     // If network_monitor_factory_ is non-null, it will be used to create a
     // network monitor while on the network thread.
     default_network_manager_ = std::make_unique<BasicNetworkManager>(
-        env, socket_factory, network_monitor_factory_.get());
+        env_, socket_factory, network_monitor_factory_.get());
   }
   if (!default_socket_factory_) {
     default_socket_factory_ =

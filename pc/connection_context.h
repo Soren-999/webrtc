@@ -13,6 +13,7 @@
 
 #include <memory>
 
+#include "absl/base/nullability.h"
 #include "api/environment/environment.h"
 #include "api/packet_socket_factory.h"
 #include "api/peer_connection_interface.h"
@@ -42,9 +43,8 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   // Creates a ConnectionContext. May return null if initialization fails.
   // The Dependencies class allows simple management of all new dependencies
   // being added to the ConnectionContext.
-  static scoped_refptr<ConnectionContext> Create(
-      const Environment& env,
-      PeerConnectionFactoryDependencies* dependencies);
+  static absl_nonnull scoped_refptr<ConnectionContext> Create(
+      PeerConnectionFactoryDependencies& dependencies);
 
   // This class is not copyable or movable.
   ConnectionContext(const ConnectionContext&) = delete;
@@ -92,14 +92,11 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   // For use by tests.
   void set_use_rtx(bool use_rtx) { use_rtx_ = use_rtx; }
 
- protected:
-  ConnectionContext(const Environment& env,
-                    PeerConnectionFactoryDependencies* dependencies);
-
+ private:
   friend class RefCountedNonVirtual<ConnectionContext>;
+  explicit ConnectionContext(PeerConnectionFactoryDependencies& dependencies);
   ~ConnectionContext();
 
- private:
   // The following three variables are used to communicate between the
   // constructor and the destructor, and are never exposed externally.
   bool wraps_current_thread_;

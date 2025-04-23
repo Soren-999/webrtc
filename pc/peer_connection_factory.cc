@@ -17,6 +17,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/base/nullability.h"
 #include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
 #include "api/audio_options.h"
@@ -67,6 +68,23 @@
 #include "rtc_base/system/file_wrapper.h"
 
 namespace webrtc {
+namespace {
+
+absl_nonnull scoped_refptr<ConnectionContext> CreateConnectionContext(
+    PeerConnectionFactoryDependencies& deps) {
+  // Assemble Environment here rather than in ConnectionContext::Create
+  // to avoid dependency on EnvironmentFactory by ConnectionContext and thus its
+  // users.
+  EnvironmentFactory env_factory = deps.env.has_value()
+                                       ? EnvironmentFactory(*deps.env)
+                                       : EnvironmentFactory();
+  env_factory.Set(std::move(deps.trials));
+  env_factory.Set(std::move(deps.task_queue_factory));
+  deps.env = env_factory.Create();
+  return ConnectionContext::Create(deps);
+}
+
+}  // namespace
 
 scoped_refptr<PeerConnectionFactoryInterface>
 CreateModularPeerConnectionFactory(
@@ -93,14 +111,8 @@ CreateModularPeerConnectionFactory(
 // Static
 scoped_refptr<PeerConnectionFactory> PeerConnectionFactory::Create(
     PeerConnectionFactoryDependencies dependencies) {
-  auto context = ConnectionContext::Create(
-      CreateEnvironment(std::move(dependencies.trials),
-                        std::move(dependencies.task_queue_factory)),
-      &dependencies);
-  if (!context) {
-    return nullptr;
-  }
-  return make_ref_counted<PeerConnectionFactory>(context, &dependencies);
+  return make_ref_counted<PeerConnectionFactory>(
+      CreateConnectionContext(dependencies), &dependencies);
 }
 
 PeerConnectionFactory::PeerConnectionFactory(
@@ -127,12 +139,8 @@ PeerConnectionFactory::PeerConnectionFactory(
 
 PeerConnectionFactory::PeerConnectionFactory(
     PeerConnectionFactoryDependencies dependencies)
-    : PeerConnectionFactory(
-          ConnectionContext::Create(
-              CreateEnvironment(std::move(dependencies.trials),
-                                std::move(dependencies.task_queue_factory)),
-              &dependencies),
-          &dependencies) {}
+    : PeerConnectionFactory(CreateConnectionContext(dependencies),
+                            &dependencies) {}
 
 PeerConnectionFactory::~PeerConnectionFactory() {
   RTC_DCHECK_RUN_ON(signaling_thread());

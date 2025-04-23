@@ -245,8 +245,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
         signaling_thread_(Thread::Current()),
         // TODO(hta): remove separate thread variables and use context.
         dependencies_(MakeDependencies()),
-        context_(
-            ConnectionContext::Create(CreateEnvironment(), &dependencies_)),
+        context_(ConnectionContext::Create(dependencies_)),
         local_streams_(StreamCollection::Create()),
         remote_streams_(StreamCollection::Create()),
         data_channel_controller_(network_thread_),
@@ -260,6 +259,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
 
   static PeerConnectionFactoryDependencies MakeDependencies() {
     PeerConnectionFactoryDependencies dependencies;
+    dependencies.env = CreateEnvironment();
     dependencies.network_thread = Thread::Current();
     dependencies.worker_thread = Thread::Current();
     dependencies.signaling_thread = Thread::Current();
