@@ -13,7 +13,6 @@
 namespace webrtc {
 namespace {
 
-const WCHAR kWindowClass[] = L"DesktopCaptureTestWindowClass";
 const int kWindowHeight = 200;
 const int kWindowWidth = 300;
 
@@ -40,6 +39,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd,
 }  // namespace
 
 WindowInfo CreateTestWindow(const WCHAR* window_title,
+                            const WCHAR* window_class,
                             const int height,
                             const int width,
                             const LONG extended_styles) {
@@ -55,7 +55,18 @@ WindowInfo CreateTestWindow(const WCHAR* window_title,
   wcex.style = CS_HREDRAW | CS_VREDRAW;
   wcex.hInstance = info.window_instance;
   wcex.lpfnWndProc = &WindowProc;
-  wcex.lpszClassName = kWindowClass;
+  wcex.lpszClassName = window_class;
+
+  const WCHAR kSlideShowWindowTitle[] = L"PowerPoint Slide Show - [Test Window Title]";
+  if(window_class == kSlideShowWindowTitle){
+    RTC_LOG(LS_ERROR) << __func__;
+    wcex.style = CS_NOCLOSE;
+  }
+  if(window_class!= kWindowClass){
+    RTC_LOG(LS_ERROR) << __func__;
+    wcex.style = CS_NOCLOSE;
+
+  }
   info.window_class = ::RegisterClassExW(&wcex);
 
   // Use the default height and width if the caller did not supply the optional
@@ -63,7 +74,7 @@ WindowInfo CreateTestWindow(const WCHAR* window_title,
   int window_height = height <= 0 ? kWindowHeight : height;
   int window_width = width <= 0 ? kWindowWidth : width;
   info.hwnd =
-      ::CreateWindowExW(extended_styles, kWindowClass, window_title,
+      ::CreateWindowExW(extended_styles, window_class, window_title,
                         WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
                         window_width, window_height, /*parent_window=*/nullptr,
                         /*menu_bar=*/nullptr, info.window_instance,

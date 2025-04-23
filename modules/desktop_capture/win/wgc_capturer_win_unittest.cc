@@ -132,7 +132,7 @@ class WgcCapturerWinTest : public ::testing::TestWithParam<CaptureType>,
     SendTask(window_thread_.get(), [this, window_width, window_height]() {
       window_thread_id_ = GetCurrentThreadId();
       window_info_ =
-          CreateTestWindow(kWindowTitle, window_height, window_width);
+          CreateTestWindow(kWindowTitle, kWindowClass, window_height, window_width);
       window_open_ = true;
 
       while (!IsWindowResponding(window_info_.hwnd)) {
@@ -456,7 +456,7 @@ TEST_F(WgcCapturerWindowTest, SelectClosedWindow) {
 TEST_F(WgcCapturerWindowTest, UnsupportedWindowStyle) {
   // Create a window with the WS_EX_TOOLWINDOW style, which WGC does not
   // support.
-  window_info_ = CreateTestWindow(kWindowTitle, kMediumWindowWidth,
+  window_info_ = CreateTestWindow(kWindowTitle, kWindowClass, kMediumWindowWidth,
                                   kMediumWindowHeight, WS_EX_TOOLWINDOW);
   capturer_ = WgcCapturerWin::CreateRawWindowCapturer(
       DesktopCaptureOptions::CreateDefault());
