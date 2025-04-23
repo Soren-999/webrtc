@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4412d4bd_babfd7a2",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 6546
+      },
+      "writtenOn": "2025-04-23T08:22:12Z",
+      "side": 1,
+      "message": "Work is being done here in https://webrtc-review.googlesource.com/c/src/+/386000. The flag can not be hardcoded to false.",
+      "range": {
+        "startLine": 214,
+        "startChar": 35,
+        "endLine": 214,
+        "endChar": 40
+      },
+      "revId": "20e7ef6eba154b564b1a320c9737f37e247972c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
