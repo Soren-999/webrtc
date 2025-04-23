@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e940f3_502e1b2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-23T22:54:14Z",
+      "side": 1,
+      "message": "I\u0027ve addressed the comments here, but somehow I couldn\u0027t upload it on this CL, instead it created new one. https://webrtc-review.googlesource.com/c/src/+/388220. \n\nSorry about it, I will abandon this one.",
+      "revId": "dc173b63ddf8d7370bb76a980d57f9718b2e3430",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

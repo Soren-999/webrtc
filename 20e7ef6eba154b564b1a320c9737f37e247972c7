@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "450e55ad_1b76da31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-23T22:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4446f860_b5b819d6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "20e7ef6eba154b564b1a320c9737f37e247972c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d562177_796aa997",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-23T16:46:44Z",
       "side": 1,
       "message": "Do this as one statement, otherwise we don\u0027t get any benefit out of the static bool, as the second line will run every time it\u0027s called.\n\nAlternatively, could just return this comparison directly, since it\u0027s probably(?) cheap.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 64
+      },
+      "revId": "20e7ef6eba154b564b1a320c9737f37e247972c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfafdbfa_9c97c018",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-23T22:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d562177_796aa997",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ced7e94_7fa12c36",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-23T22:54:14Z",
+      "side": 1,
+      "message": "will sync the change. thanks.",
+      "parentUuid": "4412d4bd_babfd7a2",
+      "range": {
+        "startLine": 214,
+        "startChar": 35,
+        "endLine": 214,
+        "endChar": 40
+      },
+      "revId": "20e7ef6eba154b564b1a320c9737f37e247972c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffc50fd4_35beeb56",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-23T16:46:44Z",
       "side": 1,
       "message": "I *think* these two checks should be equivalent? e.g. is_startup_phase only starts being false (and therefore this branch being hit), once we *have* a current_frame ?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 3
+      },
+      "revId": "20e7ef6eba154b564b1a320c9737f37e247972c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b584c901_6bc4d199",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-23T22:54:14Z",
+      "side": 1,
+      "message": "yes, I missed it. thanks.",
+      "parentUuid": "ffc50fd4_35beeb56",
       "range": {
         "startLine": 240,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f3000e_47628883",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-23T22:54:14Z",
+      "side": 1,
+      "message": "looks neat to me.",
+      "parentUuid": "0082b7a8_696c6d95",
+      "revId": "20e7ef6eba154b564b1a320c9737f37e247972c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d01c57c_6cad429a",
@@ -133,6 +247,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbc38a6_f6c0e395",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-23T22:54:14Z",
+      "side": 1,
+      "message": "at least we can avoid memcmp, which is what Herink pointed initially. If there is easier way to improve it, then I think we have to utilize it?",
+      "parentUuid": "2d01c57c_6cad429a",
+      "range": {
+        "startLine": 557,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 73
+      },
+      "revId": "20e7ef6eba154b564b1a320c9737f37e247972c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b28a8aa_acc70dfb",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-04-23T16:46:44Z",
       "side": 1,
       "message": "I think it\u0027d probably be more accurate to name this something like `received_first_frame_`\n\nAnd actually, after reviewing further, we may be able to just check the status of the frames in the queue?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 32
+      },
+      "revId": "20e7ef6eba154b564b1a320c9737f37e247972c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560be367_11f85faa",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-23T22:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b28a8aa_acc70dfb",
       "range": {
         "startLine": 162,
         "startChar": 0,
