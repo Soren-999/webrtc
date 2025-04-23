@@ -66,8 +66,8 @@ static NSInteger const kARDAppEngineClientErrorBadResponse = -1;
             [ARDJoinResponse responseFromJSONData:data];
         if (!joinResponse) {
           if (completionHandler) {
-            NSError *error = [[self class] badResponseError];
-            completionHandler(nil, error);
+            NSError *err = [[self class] badResponseError];
+            completionHandler(nil, err);
           }
           return;
         }
@@ -108,8 +108,8 @@ static NSInteger const kARDAppEngineClientErrorBadResponse = -1;
             [ARDMessageResponse responseFromJSONData:data];
         if (!messageResponse) {
           if (completionHandler) {
-            NSError *error = [[self class] badResponseError];
-            completionHandler(nil, error);
+            NSError *err = [[self class] badResponseError];
+            completionHandler(nil, err);
           }
           return;
         }
