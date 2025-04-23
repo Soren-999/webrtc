@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449fcf03_60099043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-04-23T09:16:49Z",
+      "side": 1,
+      "message": "Based on our discussion, I\u0027ll use `last_timestamp` or `log_segment` to calculate the durations. But it will still be useful to have the start/stop events publicly visible.",
+      "revId": "7f1f976d0642d8939b6a724bc77deca29747378c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
