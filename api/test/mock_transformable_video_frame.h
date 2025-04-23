@@ -40,6 +40,7 @@ class MockTransformableVideoFrame
               (const webrtc::VideoFrameMetadata&),
               (override));
   MOCK_METHOD(uint8_t, GetPayloadType, (), (const, override));
+  MOCK_METHOD(bool, SetPayloadType, (uint8_t), (override));
   MOCK_METHOD(TransformableFrameInterface::Direction,
               GetDirection,
               (),
@@ -52,6 +53,7 @@ class MockTransformableVideoFrame
               (const, override));
   MOCK_METHOD(std::optional<Timestamp>, ReceiveTime, (), (const, override));
   MOCK_METHOD(std::optional<Timestamp>, CaptureTime, (), (const, override));
+  MOCK_METHOD(bool, SetCaptureTime, (std::optional<Timestamp>), (override));
   MOCK_METHOD(std::optional<TimeDelta>,
               SenderCaptureTimeOffset,
               (),
