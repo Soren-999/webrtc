@@ -16,6 +16,24 @@
       "message": "here (and in other places where this is used) I wonder if the right thing to do is to guard with WEBRTC_ENABLE_PROTOBUF?\n\nAll of these smell a bit like \"the include path for protobuf is not set correctly\"",
       "revId": "7b53946d2f0c20099c03962619607c28e45a5121",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f88614_c11fb136",
+        "filename": "api/test/metrics/chrome_perf_dashboard_metrics_exporter_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2025-04-23T13:27:58Z",
+      "side": 1,
+      "message": "@mbonadei@webrtc.org do you know something about it?",
+      "parentUuid": "1fea38a3_cc1459a0",
+      "revId": "7b53946d2f0c20099c03962619607c28e45a5121",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
