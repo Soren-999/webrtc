@@ -33,6 +33,23 @@
       "message": "The presubmit is failing at `gclient runhooks`.\nhttps://logs.chromium.org/logs/webrtc/buildbucket/cr-buildbucket/8716820063162472993/+/u/gclient_runhooks/stdout\n\nhttps://crrev.com/c/6482046 will fix it on Chromium side. Let\u0027s wait for it to be propagated here.",
       "revId": "294a245f57e363177a7473b49ead02c696a20d2c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeef5bba_ceb66bc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-04-23T06:40:17Z",
+      "side": 1,
+      "message": "It looks I need 2 votes. PTAL",
+      "revId": "294a245f57e363177a7473b49ead02c696a20d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
