@@ -159,6 +159,10 @@ class WgcCaptureSession final {
   // screen.
   bool is_window_source_;
 
+  // It tries recapture the frame if OS api to capture the frame fails in
+  // the startup phase.
+  bool is_startup_phase_ = true;
+
   SequenceChecker sequence_checker_;
 };
 
