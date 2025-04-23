@@ -16,6 +16,23 @@
       "message": "LGTM, I can take care of the Chromium UMA changes (which are only necessary every once in a while)",
       "revId": "792b8cf39f4ad3ccfb9739bba112e4ef70751786",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca3c150_dc7d46f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-23T16:47:17Z",
+      "side": 1,
+      "message": "we still need a second set of Googler eyes I think",
+      "revId": "792b8cf39f4ad3ccfb9739bba112e4ef70751786",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
