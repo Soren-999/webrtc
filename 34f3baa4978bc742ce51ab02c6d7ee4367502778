@@ -16,6 +16,57 @@
       "message": "This CL restricts certain ports that can be configured through a field trial when the ufrag or password fields of SDP are munged.\n\nMy WebRTC knowledge is very limited so I couldn\u0027t quite figure out how to properly test this in the unit test. Some help would be most appreciated.\n\nThanks!",
       "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcff89b_7c5eddb6",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2460,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-24T21:22:59Z",
+      "side": 1,
+      "message": "nit: ufrag isn\u0027t necessarily munged here since we can get here with only kIcePwd. However, I think that this is still what we should be doing, so perhaps we can document that the ufrag bool covers pwd as well.",
+      "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4838d99_c71ac1d8",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-24T21:22:59Z",
+      "side": 1,
+      "message": "I wonder if we should/could use `INVALID_MODIFICATION` here instead. That would make it easier to identify the specific error on the integration side, e.g. in browser code if special handling such as printing out an error in the developer console is desired.",
+      "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d196d64b_deed644d",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5266,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-24T21:22:59Z",
+      "side": 1,
+      "message": "Should we support addresses as well and allow `*` for either?\nE.g. a string like `\"*:1234|192.168.1.1:2345|127.0.0.1:*\"`?",
+      "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
