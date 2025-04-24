@@ -33,6 +33,24 @@
       "message": "Is it really? By what metric? (knowing this is used for RTP too)\n(number of tests that construct the options with defaults is perhaps the valid one?)",
       "revId": "e5c64660afb0b03adb7bd2b675a0f886fc3f831e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a973e0_5fe12887",
+        "filename": "api/call/transport.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-24T15:33:39Z",
+      "side": 1,
+      "message": "is_media should be true for audio and video. It should be false for rtx and fec and padding and rtcp (and datachannels?)",
+      "parentUuid": "fcb99b25_8d267ad9",
+      "revId": "e5c64660afb0b03adb7bd2b675a0f886fc3f831e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
