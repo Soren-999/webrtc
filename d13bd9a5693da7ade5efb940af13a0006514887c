@@ -16,6 +16,23 @@
       "message": "Ah, I need 2 votes. jansson@ Can you give your +1?",
       "revId": "d13bd9a5693da7ade5efb940af13a0006514887c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7386f9a6_7ccfd99e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-04-24T13:05:13Z",
+      "side": 1,
+      "message": "This shouldn\u0027t affect any existing builds. So submitting now.",
+      "revId": "d13bd9a5693da7ade5efb940af13a0006514887c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
