@@ -28,6 +28,7 @@
 #include "absl/memory/memory.h"
 #include "absl/strings/match.h"
 #include "absl/strings/str_cat.h"
+#include "absl/strings/str_split.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/candidate.h"
@@ -92,6 +93,7 @@
 #include "pc/webrtc_session_description_factory.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
+#include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/operations_chain.h"
 #include "rtc_base/rtc_certificate.h"
@@ -2453,16 +2455,18 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
                                               ? last_created_offer_.get()
                                               : last_created_answer_.get());
 
-  if (!disable_sdp_munging_checks_ &&
-      pc_->trials().IsEnabled("WebRTC-NoSdpMangleUfrag")) {
+  if (!disable_sdp_munging_checks_) {
     if (sdp_munging_type == kIceUfrag || sdp_munging_type == kIcePwd) {
-      RTC_LOG(LS_ERROR) << "Rejecting SDP because of ufrag modification";
-      observer->OnSetLocalDescriptionComplete(
-          RTCError(RTCErrorType::INVALID_PARAMETER,
-                   "SDP is modified in a non-acceptable way"));
-      last_sdp_munging_type_ = sdp_munging_type;
-      ReportInitialSdpMunging(had_local_description, desc->GetType());
-      return;
+      has_sdp_munged_ufrag_ = true;
+      if (pc_->trials().IsEnabled("WebRTC-NoSdpMangleUfrag")) {
+        RTC_LOG(LS_ERROR) << "Rejecting SDP because of ufrag modification";
+        observer->OnSetLocalDescriptionComplete(
+            RTCError(RTCErrorType::INVALID_PARAMETER,
+                     "SDP is modified in a non-acceptable way"));
+        last_sdp_munging_type_ = sdp_munging_type;
+        ReportInitialSdpMunging(had_local_description, desc->GetType());
+        return;
+      }
     }
   }
 
@@ -5256,6 +5260,24 @@ bool SdpOfferAnswerHandler::ReadyToUseRemoteCandidate(
 
     *valid = false;
     return false;
+  }
+
+  if (has_sdp_munged_ufrag_) {
+    FieldTrialParameter<std::string> restricted_ports("restricted_ports", "");
+    webrtc::ParseFieldTrial(
+        {&restricted_ports},
+        pc_->trials().Lookup("WebRTC-NoSdpMangleUfragRestrictedPorts"));
+    const std::string port = candidate->candidate().address().PortAsString();
+    const std::vector<std::string> port_list =
+        absl::StrSplit(restricted_ports.Get(), '|');
+    for (const std::string& restricted_port : port_list) {
+      if (restricted_port == port) {
+        RTC_LOG(LS_ERROR) << "ReadyToUseRemoteCandidate: Candidate not valid "
+                             "because of SDP munging.";
+        *valid = false;
+        return false;
+      }
+    }
   }
 
   return true;
