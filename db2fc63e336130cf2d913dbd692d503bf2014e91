@@ -16,6 +16,144 @@
       "message": "This is a very narrowly tailored fix for a specific munge that Meet needs to support. Debug statements are not removed; otherwise, I think it\u0027s ready.",
       "revId": "db2fc63e336130cf2d913dbd692d503bf2014e91",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef62ccf_76d62e0b",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "Can you add some documentation here? What is the pair supposed to represent?",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40ab2786_aaf3225e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.h",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  // Modify the video codecs.\n  // The input is a vector of pairs of codecs.\n  // For each pair, the first element is the codec to be replaced,\n  // and the second element is the codec to replace it with.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "db2fc63e336130cf2d913dbd692d503bf2014e91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd93111_8cfb0ddd",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "Did you mean to leave this in here?",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "db2fc63e336130cf2d913dbd692d503bf2014e91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c32916_6c0d4d2c",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4868,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "nit: I prefer using the HasSize matchers but thats personal preference.",
+      "range": {
+        "startLine": 4868,
+        "startChar": 2,
+        "endLine": 4868,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dfce22b3_d62c9c1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4868,
+                "startChar": 0,
+                "endLine": 4869,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(offer-\u003edescription()-\u003econtents(), ::testing::SizeIs(1));\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4900,
+                "startChar": 0,
+                "endLine": 4901,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(offer2-\u003edescription()-\u003econtents(), ::testing::SizeIs(2));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "db2fc63e336130cf2d913dbd692d503bf2014e91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fab0ccd_f7c677d5",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "Remove these logging debug statemets",
+      "range": {
+        "startLine": 2497,
+        "startChar": 0,
+        "endLine": 2497,
+        "endChar": 27
+      },
+      "revId": "db2fc63e336130cf2d913dbd692d503bf2014e91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

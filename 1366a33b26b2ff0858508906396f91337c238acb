@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ab3b57_70ee6f98",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "Can this function be simplified? Re-use of the changed variable feels a bit error prone. It feels like a function like std::replace or absl::linear_search could be used instead, where if the iterator is found the change condition is implicit.",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1049,
+        "endChar": 56
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6013c02_352cc16c",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "Remove these debug statements",
+      "range": {
+        "startLine": 1051,
+        "startChar": 0,
+        "endLine": 1051,
+        "endChar": 64
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31331d4b_fbcffb36",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 65
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c087b390_a42b6d24",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4872,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "If codec.packetiation is an optional, then use ASSERT_THAT(codec.packetiation, Eq(std::nullopt))",
+      "range": {
+        "startLine": 4872,
+        "startChar": 25,
+        "endLine": 4872,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e656dc87_7798f25f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4872,
+                "startChar": 0,
+                "endLine": 4873,
+                "endChar": 0
+              },
+              "replacement": "      ASSERT_THAT(codec.packetization, Eq(std::nullopt));\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4906,
+                "startChar": 0,
+                "endLine": 4907,
+                "endChar": 0
+              },
+              "replacement": "        EXPECT_THAT(codec.packetization, Eq(kPacketizationParamRaw));\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4908,
+                "startChar": 0,
+                "endLine": 4909,
+                "endChar": 0
+              },
+              "replacement": "        EXPECT_THAT(codec.packetization, Eq(std::nullopt));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4198978_0d5b9312",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "optional\u003d\u003d handles the case where the is no value so this line can be removed",
+      "range": {
+        "startLine": 2495,
+        "startChar": 12,
+        "endLine": 2495,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "189c4896_a7c4954c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 2495,
+                "startChar": 0,
+                "endLine": 2496,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be80579_eb05346e",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "Unclear to me why the \"\" is here?",
+      "range": {
+        "startLine": 2532,
+        "startChar": 24,
+        "endLine": 2532,
+        "endChar": 35
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589c2af7_03027321",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-24T12:10:40Z",
+      "side": 1,
+      "message": "Don\u0027t love that this starts as a nullptr and then set later so we can\u0027t infer null safety, is it possible to set this in the constructor?",
+      "range": {
+        "startLine": 692,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 52
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
