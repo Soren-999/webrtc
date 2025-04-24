@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "632beb47_702a3170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-24T16:31:44Z",
+      "side": 1,
+      "message": "This CL restricts certain ports that can be configured through a field trial when the ufrag or password fields of SDP are munged.\n\nMy WebRTC knowledge is very limited so I couldn\u0027t quite figure out how to properly test this in the unit test. Some help would be most appreciated.\n\nThanks!",
+      "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
