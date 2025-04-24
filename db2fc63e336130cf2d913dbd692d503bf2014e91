@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824623b0_5ca20aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-24T11:34:37Z",
+      "side": 1,
+      "message": "This is a very narrowly tailored fix for a specific munge that Meet needs to support. Debug statements are not removed; otherwise, I think it\u0027s ready.",
+      "revId": "db2fc63e336130cf2d913dbd692d503bf2014e91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
