@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b8f99f_016add8a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2460,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-24T23:33:52Z",
+      "side": 1,
+      "message": "I updated the comment on the bool.",
+      "parentUuid": "2fcff89b_7c5eddb6",
+      "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4838d99_c71ac1d8",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efcbfda7_d1c9e0ba",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-24T23:33:52Z",
+      "side": 1,
+      "message": "Yeah, I think that makes sense. Without the modification, there wouldn\u0027t be an error so indeed makes it easier to figure out the cause.",
+      "parentUuid": "a4838d99_c71ac1d8",
+      "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d196d64b_deed644d",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-04-24T21:22:59Z",
       "side": 1,
       "message": "Should we support addresses as well and allow `*` for either?\nE.g. a string like `\"*:1234|192.168.1.1:2345|127.0.0.1:*\"`?",
+      "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40a6f4f_7c56b039",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5266,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-24T23:33:52Z",
+      "side": 1,
+      "message": "Good idea, that will give some more control over when to block and when not. I\u0027ve updated the code to support wildcards for the host and port.",
+      "parentUuid": "d196d64b_deed644d",
       "revId": "34f3baa4978bc742ce51ab02c6d7ee4367502778",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
