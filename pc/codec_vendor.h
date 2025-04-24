@@ -12,6 +12,7 @@
 #define PC_CODEC_VENDOR_H_
 
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "api/field_trials_view.h"
@@ -62,6 +63,8 @@ class CodecVendor {
       std::vector<Codec> codecs_from_offer,
       PayloadTypeSuggester& pt_suggester);
 
+  // Function exposed for issues.webrtc.org/412904801
+  void ModifyVideoCodecs(std::vector<std::pair<Codec, Codec>> changes);
   // Functions exposed for testing
   void set_audio_codecs(const CodecList& send_codecs,
                         const CodecList& recv_codecs);
