@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb9ad18_c67b2818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-04-24T10:13:11Z",
+      "side": 1,
+      "message": "Ah, I need 2 votes. jansson@ Can you give your +1?",
+      "revId": "d13bd9a5693da7ade5efb940af13a0006514887c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
