@@ -15,9 +15,6 @@ import android.os.Process;
 import androidx.annotation.Nullable;
 import java.util.List;
 import org.webrtc.Logging.Severity;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.PeerConnection;
-import org.webrtc.RtpCapabilities;
 import org.webrtc.audio.AudioDeviceModule;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
@@ -68,7 +65,7 @@ public class PeerConnectionFactory {
     @Nullable Loggable loggable;
     @Nullable Severity loggableSeverity;
 
-    private InitializationOptions(Context applicationContext, String fieldTrials,
+    private InitializationOptions(Context applicationContext,String fieldTrials,
         boolean enableInternalTracer, NativeLibraryLoader nativeLibraryLoader,
         String nativeLibraryName, @Nullable Loggable loggable,
         @Nullable Severity loggableSeverity) {
@@ -166,6 +163,7 @@ public class PeerConnectionFactory {
 
   public static class Builder {
     @Nullable private Options options;
+    private Environment.Builder envBuilder = new Environment.Builder();
     @Nullable private AudioDeviceModule audioDeviceModule;
     private AudioEncoderFactoryFactory audioEncoderFactoryFactory =
         new BuiltinAudioEncoderFactoryFactory();
@@ -183,6 +181,11 @@ public class PeerConnectionFactory {
 
     public Builder setOptions(Options options) {
       this.options = options;
+      return this;
+    }
+
+    public Builder setFieldTrials(String fieldTrials) {
+      envBuilder.setFieldTrials(fieldTrials);
       return this;
     }
 
@@ -261,24 +264,33 @@ public class PeerConnectionFactory {
 
     public PeerConnectionFactory createPeerConnectionFactory() {
       checkInitializeHasBeenCalled();
-      if (audioDeviceModule == null) {
-        audioDeviceModule = JavaAudioDeviceModule.builder(ContextUtils.getApplicationContext())
-                                .createAudioDeviceModule();
+      try (Environment webrtcEnv = envBuilder.Build()) {
+        if (audioDeviceModule == null) {
+          audioDeviceModule =
+              JavaAudioDeviceModule.builder(ContextUtils.getApplicationContext())
+                  .createAudioDeviceModule();
+        }
+        return nativeCreatePeerConnectionFactory(
+            ContextUtils.getApplicationContext(),
+            options,
+            webrtcEnv.ref(),
+            audioDeviceModule.getNativeAudioDeviceModulePointer(),
+            audioEncoderFactoryFactory.createNativeAudioEncoderFactory(),
+            audioDecoderFactoryFactory.createNativeAudioDecoderFactory(),
+            videoEncoderFactory,
+            videoDecoderFactory,
+            audioProcessingFactory == null
+                ? 0
+                : audioProcessingFactory.createNative(webrtcEnv.ref()),
+            fecControllerFactoryFactory == null ? 0 : fecControllerFactoryFactory.createNative(),
+            networkControllerFactoryFactory == null
+                ? 0
+                : networkControllerFactoryFactory.createNativeNetworkControllerFactory(),
+            networkStatePredictorFactoryFactory == null
+                ? 0
+                : networkStatePredictorFactoryFactory.createNativeNetworkStatePredictorFactory(),
+            neteqFactoryFactory == null ? 0 : neteqFactoryFactory.createNativeNetEqFactory());
       }
-      return nativeCreatePeerConnectionFactory(ContextUtils.getApplicationContext(), options,
-          audioDeviceModule.getNativeAudioDeviceModulePointer(),
-          audioEncoderFactoryFactory.createNativeAudioEncoderFactory(),
-          audioDecoderFactoryFactory.createNativeAudioDecoderFactory(), videoEncoderFactory,
-          videoDecoderFactory,
-          audioProcessingFactory == null ? 0 : audioProcessingFactory.createNative(),
-          fecControllerFactoryFactory == null ? 0 : fecControllerFactoryFactory.createNative(),
-          networkControllerFactoryFactory == null
-              ? 0
-              : networkControllerFactoryFactory.createNativeNetworkControllerFactory(),
-          networkStatePredictorFactoryFactory == null
-              ? 0
-              : networkStatePredictorFactoryFactory.createNativeNetworkStatePredictorFactory(),
-          neteqFactoryFactory == null ? 0 : neteqFactoryFactory.createNativeNetEqFactory());
     }
   }
 
@@ -348,6 +360,7 @@ public class PeerConnectionFactory {
   public static String fieldTrialsFindFullName(String name) {
     return NativeLibrary.isLoaded() ? nativeFindFieldTrialsFullName(name) : "";
   }
+
   // Start/stop internal capturing of internal tracing.
   public static boolean startInternalTracingCapture(String tracingFilename) {
     return nativeStartInternalTracingCapture(tracingFilename);
@@ -378,8 +391,9 @@ public class PeerConnectionFactory {
     if (nativeObserver == 0) {
       return null;
     }
-    long nativePeerConnection = nativeCreatePeerConnection(
-        nativeFactory, rtcConfig, constraints, nativeObserver, sslCertificateVerifier);
+    long nativePeerConnection =
+        nativeCreatePeerConnection(
+            nativeFactory, rtcConfig, constraints, nativeObserver, sslCertificateVerifier);
     if (nativePeerConnection == 0) {
       return null;
     }
@@ -392,8 +406,10 @@ public class PeerConnectionFactory {
    */
   @Nullable
   @Deprecated
-  public PeerConnection createPeerConnection(PeerConnection.RTCConfiguration rtcConfig,
-      MediaConstraints constraints, PeerConnection.Observer observer) {
+  public PeerConnection createPeerConnection(
+      PeerConnection.RTCConfiguration rtcConfig,
+      MediaConstraints constraints,
+      PeerConnection.Observer observer) {
     return createPeerConnectionInternal(
         rtcConfig, constraints, observer, /* sslCertificateVerifier= */ null);
   }
@@ -404,8 +420,10 @@ public class PeerConnectionFactory {
    */
   @Nullable
   @Deprecated
-  public PeerConnection createPeerConnection(List<PeerConnection.IceServer> iceServers,
-      MediaConstraints constraints, PeerConnection.Observer observer) {
+  public PeerConnection createPeerConnection(
+      List<PeerConnection.IceServer> iceServers,
+      MediaConstraints constraints,
+      PeerConnection.Observer observer) {
     PeerConnection.RTCConfiguration rtcConfig = new PeerConnection.RTCConfiguration(iceServers);
     rtcConfig.sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN;
     return createPeerConnection(rtcConfig, constraints, observer);
@@ -428,8 +446,11 @@ public class PeerConnectionFactory {
   @Nullable
   public PeerConnection createPeerConnection(
       PeerConnection.RTCConfiguration rtcConfig, PeerConnectionDependencies dependencies) {
-    return createPeerConnectionInternal(rtcConfig, null /* constraints */,
-        dependencies.getObserver(), dependencies.getSSLCertificateVerifier());
+    return createPeerConnectionInternal(
+        rtcConfig,
+        null /* constraints */,
+        dependencies.getObserver(),
+        dependencies.getSSLCertificateVerifier());
   }
 
   public MediaStream createLocalMediaStream(String label) {
@@ -439,10 +460,10 @@ public class PeerConnectionFactory {
 
   /**
    * Create video source with given parameters. If alignTimestamps is false, the caller is
-   * responsible for aligning the frame timestamps to webrtc::TimeNanos(). This can be used to achieve
-   * higher accuracy if there is a big delay between frame creation and frames being delivered to
-   * the returned video source. If alignTimestamps is true, timestamps will be aligned to
-   * webrtc::TimeNanos() when they arrive to the returned video source.
+   * responsible for aligning the frame timestamps to webrtc::TimeNanos(). This can be used to
+   * achieve higher accuracy if there is a big delay between frame creation and frames being
+   * delivered to the returned video source. If alignTimestamps is true, timestamps will be aligned
+   * to webrtc::TimeNanos() when they arrive to the returned video source.
    */
   public VideoSource createVideoSource(boolean isScreencast, boolean alignTimestamps) {
     checkPeerConnectionFactoryExists();
@@ -544,8 +565,14 @@ public class PeerConnectionFactory {
       // Imitate output from debuggerd/tombstone so that stack trace can easily be symbolized with
       // ndk-stack.
       Logging.w(TAG, "*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***");
-      Logging.w(TAG,
-          "pid: " + Process.myPid() + ", tid: " + threadInfo.tid + ", name: " + threadName
+      Logging.w(
+          TAG,
+          "pid: "
+              + Process.myPid()
+              + ", tid: "
+              + threadInfo.tid
+              + ", name: "
+              + threadName
               + "  >>> WebRTC <<<");
       nativePrintStackTrace(threadInfo.tid);
     }
@@ -594,21 +621,35 @@ public class PeerConnectionFactory {
   // Must be called at least once before creating a PeerConnectionFactory
   // (for example, at application startup time).
   private static native void nativeInitializeAndroidGlobals();
+
   private static native void nativeInitializeFieldTrials(String fieldTrialsInitString);
+
   private static native String nativeFindFieldTrialsFullName(String name);
+
   private static native void nativeInitializeInternalTracer();
+
   // Internal tracing shutdown, called to prevent resource leaks. Must be called after
   // PeerConnectionFactory is gone to prevent races with code performing tracing.
   private static native void nativeShutdownInternalTracer();
+
   private static native boolean nativeStartInternalTracingCapture(String tracingFilename);
+
   private static native void nativeStopInternalTracingCapture();
 
-  private static native PeerConnectionFactory nativeCreatePeerConnectionFactory(Context context,
-      Options options, long nativeAudioDeviceModule, long audioEncoderFactory,
-      long audioDecoderFactory, VideoEncoderFactory encoderFactory,
-      VideoDecoderFactory decoderFactory, long nativeAudioProcessor,
-      long nativeFecControllerFactory, long nativeNetworkControllerFactory,
-      long nativeNetworkStatePredictorFactory, long neteqFactory);
+  private static native PeerConnectionFactory nativeCreatePeerConnectionFactory(
+      Context context,
+      Options options,
+      long webrtcEnvRef,
+      long nativeAudioDeviceModule,
+      long audioEncoderFactory,
+      long audioDecoderFactory,
+      VideoEncoderFactory encoderFactory,
+      VideoDecoderFactory decoderFactory,
+      long nativeAudioProcessor,
+      long nativeFecControllerFactory,
+      long nativeNetworkControllerFactory,
+      long nativeNetworkStatePredictorFactory,
+      long neteqFactory);
 
   private static native long nativeCreatePeerConnection(long factory,
       PeerConnection.RTCConfiguration rtcConfig, MediaConstraints constraints, long nativeObserver,
