@@ -66,6 +66,10 @@ class RTC_EXPORT RtpReceiverInterface : public webrtc::RefCountInterface,
   // stream objects.
   virtual std::vector<std::string> stream_ids() const;
   virtual std::vector<scoped_refptr<MediaStreamInterface>> streams() const;
+  // Set the associated remote media streams for this receiver. The remote track
+  // will be removed from any streams that are no longer present and added to
+  // any new streams.
+  virtual void set_stream_ids(std::vector<std::string> stream_ids) = 0;
 
   // Audio or video receiver?
   virtual webrtc::MediaType media_type() const = 0;

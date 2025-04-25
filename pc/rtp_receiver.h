@@ -64,10 +64,6 @@ class RtpReceiverInternal : public RtpReceiverInterface {
   // on the corresponding channel.
   virtual void NotifyFirstPacketReceived() = 0;
 
-  // Set the associated remote media streams for this receiver. The remote track
-  // will be removed from any streams that are no longer present and added to
-  // any new streams.
-  virtual void set_stream_ids(std::vector<std::string> stream_ids) = 0;
   // TODO(https://crbug.com/webrtc/9480): Remove SetStreams() in favor of
   // set_stream_ids() as soon as downstream projects are no longer dependent on
   // stream objects.
