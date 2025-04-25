@@ -1951,6 +1951,28 @@ TEST_F(SdpOfferAnswerMungingTest, IcePwd) {
       ElementsAre(Pair(SdpMungingType::kIcePwd, 1)));
 }
 
+TEST_F(SdpOfferAnswerMungingTest, IceUfragRestrictedPort) {
+  RTCConfiguration config;
+  config.certificates.push_back(
+      FakeRTCCertificateGenerator::GenerateCertificate());
+  auto pc = CreatePeerConnection(
+      config,
+      FieldTrials::CreateNoGlobal("WebRTC-NoSdpMangleUfragRestrictedAddresses/"
+                                  "127.0.0.1:12345|127.0.0.*:23456|*:34567/"));
+  pc->AddAudioTrack("audio_track", {});
+  auto offer = pc->CreateOffer();
+  auto& transport_infos = offer->description()->transport_infos();
+  ASSERT_EQ(transport_infos.size(), 1u);
+  transport_infos[0].description.ice_ufrag = "amungediceufrag";
+  RTCError error;
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
+  // TODO: add ICE candidates with the restricted ports and expect that these
+  // fail.
+}
+
 TEST_F(SdpOfferAnswerMungingTest, IceMode) {
   auto pc = CreatePeerConnection();
   pc->AddAudioTrack("audio_track", {});
