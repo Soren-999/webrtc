@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "158dff76_7a193329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-25T14:06:52Z",
+      "side": 1,
+      "message": "Would you advise to eventually deprecate \u0027trials\u0027 and \u0027task_queue_factory\u0027 in the peer connection dependencies, or prefer to keep them, and have two ways to set them?\nLatter would also allow to set field trials and task queue factory independently from each other while single Environment requires to set them in bulk.",
+      "revId": "45bf1b91ded0cd6aecebddc2fdf78247700627b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
