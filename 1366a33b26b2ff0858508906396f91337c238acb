@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3651e84c_ae5d5074",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T09:43:56Z",
+      "side": 1,
+      "message": "Since I\u0027m writing this code against a deadline, I wanted to use only constructs that I understood fully - this is expressing \"for every element in the list, if the first codec matches, replace it with the second\". Most of the time, nothing will happen. I looked briefly at std::replace, but it doesn\u0027t tell me if replacements are done or not as far as I understood.",
+      "parentUuid": "40ab3b57_70ee6f98",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1049,
+        "endChar": 56
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6013c02_352cc16c",
         "filename": "pc/codec_vendor.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-24T12:10:40Z",
       "side": 1,
       "message": "Remove these debug statements",
+      "range": {
+        "startLine": 1051,
+        "startChar": 0,
+        "endLine": 1051,
+        "endChar": 64
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906c98e8_99028213",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6013c02_352cc16c",
       "range": {
         "startLine": 1051,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-04-24T12:10:40Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 65
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6aa86d_6bae55ce",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T09:43:56Z",
+      "side": 1,
+      "message": "Variable used by the commented-out code above. Removing.",
+      "parentUuid": "31331d4b_fbcffb36",
       "range": {
         "startLine": 159,
         "startChar": 0,
@@ -131,6 +203,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7150c3ee_bf03b0b5",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4872,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c087b390_a42b6d24",
+      "range": {
+        "startLine": 4872,
+        "startChar": 25,
+        "endLine": 4872,
+        "endChar": 38
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4198978_0d5b9312",
@@ -172,6 +268,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e121f99_f58034e3",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T09:43:56Z",
+      "side": 1,
+      "message": "Requires removing the * in the next line too, I assume - this crashed before I added that line.",
+      "parentUuid": "c4198978_0d5b9312",
+      "range": {
+        "startLine": 2495,
+        "startChar": 12,
+        "endLine": 2495,
+        "endChar": 39
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be80579_eb05346e",
@@ -195,6 +315,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c80d9f_69c1674a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T09:43:56Z",
+      "side": 1,
+      "message": "because the function required the mid argument. Removing.",
+      "parentUuid": "6be80579_eb05346e",
+      "range": {
+        "startLine": 2532,
+        "startChar": 24,
+        "endLine": 2532,
+        "endChar": 35
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "589c2af7_03027321",
@@ -208,6 +352,30 @@
       "writtenOn": "2025-04-24T12:10:40Z",
       "side": 1,
       "message": "Don\u0027t love that this starts as a nullptr and then set later so we can\u0027t infer null safety, is it possible to set this in the constructor?",
+      "range": {
+        "startLine": 692,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 52
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a572c4b_69890550",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T09:43:56Z",
+      "side": 1,
+      "message": "Agreed, I stared briefly at making this part of constructor, but decided to go for the minimal change. The Init function, the Create function and the constructor need some shuffling of functionality between them, but I didn\u0027t want to touch this here.",
+      "parentUuid": "589c2af7_03027321",
       "range": {
         "startLine": 692,
         "startChar": 0,
