@@ -16,6 +16,23 @@
       "message": "(Waiting for another +1...)",
       "revId": "3cd5d3fe8c5663e94b503fe5c93a55aee5ad12db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c32c0df_5a35f2eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-04-25T07:00:32Z",
+      "side": 1,
+      "message": "Ah, it breaks builds with chroimum.",
+      "revId": "3cd5d3fe8c5663e94b503fe5c93a55aee5ad12db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
