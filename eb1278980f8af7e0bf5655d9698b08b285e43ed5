@@ -20,6 +20,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9416235a_e61d2dff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T13:57:10Z",
+      "side": 1,
+      "message": "Not that happy with inventing new host:port syntaxes. Are you sure you have to?",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40e198d_ca2795d2",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T13:57:10Z",
+      "side": 1,
+      "message": "this allows a number of syntaxes, such as 12* that will match both 12, 125 and 127, but not line up on a sensible bit boundary. I think that\u0027s OK here - normal wildcards on byte boundaries will work, strange syntaxes will make strange matches.",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc068534_054e8fa7",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 4
@@ -31,6 +65,23 @@
       "writtenOn": "2025-04-25T13:52:21Z",
       "side": 1,
       "message": "Good catch - https://w3c.github.io/webrtc-pc/#dom-peerconnection-setlocaldescription actually says InvalidModification here.",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a52c617_2ec5f54a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5299,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T13:57:10Z",
+      "side": 1,
+      "message": "here\u0027s where the strange separator is embedded in code.",
       "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
