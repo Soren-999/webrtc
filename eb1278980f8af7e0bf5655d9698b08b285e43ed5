@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a4be46_05536415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T13:52:21Z",
+      "side": 1,
+      "message": "At a glance, this looks like it will work and does the thing we\u0027ve been talking about - the ability to block certain addresses through configuration.",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc068534_054e8fa7",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T13:52:21Z",
+      "side": 1,
+      "message": "Good catch - https://w3c.github.io/webrtc-pc/#dom-peerconnection-setlocaldescription actually says InvalidModification here.",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe97613_28a962be",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T13:52:21Z",
+      "side": 1,
+      "message": "is there any other syntax where we use _ as separator between host and port?\nYou can drop the \"restricted_addresses:\" prefix, I think, and use the normal : separator.",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
