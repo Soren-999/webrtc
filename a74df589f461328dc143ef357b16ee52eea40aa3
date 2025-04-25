@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377a0489_9e560561",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T12:57:42Z",
+      "side": 1,
+      "message": "```suggestion\nwhich can be disabled if necessary.\n```",
+      "revId": "a74df589f461328dc143ef357b16ee52eea40aa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

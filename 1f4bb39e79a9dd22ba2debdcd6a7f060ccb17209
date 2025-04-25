@@ -16,6 +16,24 @@
       "message": "Does that mean we (you rather) will still get the numbers as if the change had made no impact?",
       "revId": "1f4bb39e79a9dd22ba2debdcd6a7f060ccb17209",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3621c367_c5fa3703",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-25T12:57:42Z",
+      "side": 0,
+      "message": "Ideally, I would like to get a separate count for \"rejected mangle attempts\". I debated whether I wanted a count of attempts to mangle or a count of successful mangles, and decided that I wanted a count of attempts to mangle (attack counts) so that I could know when the attackers had stopped doing it.\n\nI don\u0027t think it is worth adding one counter per rejected attempt type, but an overall reject count would be nice to have.",
+      "parentUuid": "fbaab3f0_99cdbe6e",
+      "revId": "1f4bb39e79a9dd22ba2debdcd6a7f060ccb17209",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
