@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b50b799_d369984e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-25T16:54:36Z",
+      "side": 1,
+      "message": "the bug id looks odd, I do not think the code.google.com ones went until 3xxx.\nEither way, we know this is no longer happening so that test is not going to be reenabled.",
+      "revId": "238f786f02545ad2e681c1c5b8cfc9e7bd023b1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
