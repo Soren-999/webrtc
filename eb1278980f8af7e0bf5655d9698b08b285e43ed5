@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "faef7f5e_193c1e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-25T16:57:18Z",
+      "side": 1,
+      "message": "We can indeed do without when not using `ParseFieldTrial()`. Updated.",
+      "parentUuid": "9416235a_e61d2dff",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b40e198d_ca2795d2",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-25T13:57:10Z",
       "side": 1,
       "message": "this allows a number of syntaxes, such as 12* that will match both 12, 125 and 127, but not line up on a sensible bit boundary. I think that\u0027s OK here - normal wildcards on byte boundaries will work, strange syntaxes will make strange matches.",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a1d21d_c0305d83",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-25T16:57:18Z",
+      "side": 1,
+      "message": "Note: `12*` would actually not match `12` in this case. The wildcard `*` basically means `.+` in regex form.\n\nI think that as long as we stick with sensible-looking addresses to block, this should be fine.",
+      "parentUuid": "b40e198d_ca2795d2",
       "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +122,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21287917_58e51b4c",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5299,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-25T16:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a52c617_2ec5f54a",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe97613_28a962be",
@@ -117,6 +171,24 @@
       "side": 1,
       "message": "agree 👍",
       "parentUuid": "7fe97613_28a962be",
+      "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197e5e1a_a1b68002",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-25T16:57:18Z",
+      "side": 1,
+      "message": "Sounds good. I was using `_` before because `:` is a special character for `ParseFieldTrial()`. I\u0027ve removed that parsing (which makes sense as there\u0027s only a single parameter), and used `host:port` separated by `|` instead.",
+      "parentUuid": "2390cae9_28ddb264",
       "revId": "eb1278980f8af7e0bf5655d9698b08b285e43ed5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
