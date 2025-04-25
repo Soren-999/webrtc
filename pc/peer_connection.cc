@@ -132,25 +132,20 @@ static const int REPORT_USAGE_PATTERN_DELAY_MS = 60000;
 class CodecLookupHelperForPeerConnection : public CodecLookupHelper {
  public:
   explicit CodecLookupHelperForPeerConnection(PeerConnection* self)
-      : self_(self) {}
+      : self_(self),
+        codec_vendor_(self_->context()->media_engine(),
+                      self_->context()->use_rtx(),
+                      self_->context()->env().field_trials()) {}
 
   webrtc::PayloadTypeSuggester* PayloadTypeSuggester() override {
     return self_->transport_controller_s();
   }
 
-  ::webrtc::CodecVendor* CodecVendor(const std::string& mid) override {
-    if (codec_vendors_.count(mid) == 0) {
-      codec_vendors_.emplace(
-          mid, ::webrtc::CodecVendor{self_->context()->media_engine(),
-                                     self_->context()->use_rtx(),
-                                     self_->context()->env().field_trials()});
-    }
-    return &codec_vendors_.at(mid);
-  }
+  CodecVendor* GetCodecVendor() override { return &codec_vendor_; }
 
  private:
   PeerConnection* self_;
-  std::map<std::string, ::webrtc::CodecVendor> codec_vendors_;
+  CodecVendor codec_vendor_;
 };
 
 uint32_t ConvertIceTransportTypeToCandidateFilter(
