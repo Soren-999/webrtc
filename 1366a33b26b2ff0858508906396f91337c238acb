@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f47b65e_0607b67f",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-25T11:01:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3651e84c_ae5d5074",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1049,
+        "endChar": 56
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6013c02_352cc16c",
@@ -376,6 +400,30 @@
       "side": 1,
       "message": "Agreed, I stared briefly at making this part of constructor, but decided to go for the minimal change. The Init function, the Create function and the constructor need some shuffling of functionality between them, but I didn\u0027t want to touch this here.",
       "parentUuid": "589c2af7_03027321",
+      "range": {
+        "startLine": 692,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 52
+      },
+      "revId": "1366a33b26b2ff0858508906396f91337c238acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c66292_2338087b",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-25T11:01:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a572c4b_69890550",
       "range": {
         "startLine": 692,
         "startChar": 0,
