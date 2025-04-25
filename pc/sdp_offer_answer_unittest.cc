@@ -17,6 +17,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/memory/memory.h"
 #include "absl/strings/match.h"
 #include "absl/strings/str_cat.h"
 #include "absl/strings/str_replace.h"
@@ -1949,6 +1950,51 @@ TEST_F(SdpOfferAnswerMungingTest, IcePwd) {
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
       ElementsAre(Pair(SdpMungingType::kIcePwd, 1)));
+}
+
+TEST_F(SdpOfferAnswerMungingTest, IceUfragRestrictedAddresses) {
+  RTCConfiguration config;
+  config.certificates.push_back(
+      FakeRTCCertificateGenerator::GenerateCertificate());
+  auto caller = CreatePeerConnection(
+      config,
+      FieldTrials::CreateNoGlobal("WebRTC-NoSdpMangleUfragRestrictedAddresses/"
+                                  "127.0.0.1:12345|127.0.0.*:23456|*:34567/"));
+  auto callee = CreatePeerConnection();
+  caller->AddAudioTrack("audio_track", {});
+  auto offer = caller->CreateOffer();
+  auto& transport_infos = offer->description()->transport_infos();
+  ASSERT_EQ(transport_infos.size(), 1u);
+  transport_infos[0].description.ice_ufrag = "amungediceufrag";
+
+  EXPECT_TRUE(caller->SetLocalDescription(offer->Clone()));
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+
+  auto answer = callee->CreateAnswer();
+  EXPECT_TRUE(callee->SetLocalDescription(answer->Clone()));
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+
+  static constexpr const char tmpl[] =
+      "candidate:a0+B/1 1 udp 2130706432 %s typ host";
+
+  const std::vector<std::pair<const char*, bool>> address_tests = {
+      {"127.0.0.1 12345", false}, {"127.0.0.2 23456", false},
+      {"8.8.8.8 34567", false},   {"127.0.0.2 12345", true},
+      {"127.0.1.1 23456", true},  {"8.8.8.8 3456", true},
+  };
+
+  for (const auto& address_test : address_tests) {
+    std::optional<RTCError> result;
+    const std::string candidate = StringFormat(tmpl, address_test.first);
+    caller->pc()->AddIceCandidate(
+        absl::WrapUnique(CreateIceCandidate("", 0, candidate, nullptr)),
+        [&result](RTCError r) { result = r; });
+
+    ASSERT_THAT(
+        WaitUntil([&] { return result.has_value(); }, ::testing::IsTrue()),
+        IsRtcOk());
+    EXPECT_EQ(result.value().ok(), address_test.second);
+  }
 }
 
 TEST_F(SdpOfferAnswerMungingTest, IceMode) {
