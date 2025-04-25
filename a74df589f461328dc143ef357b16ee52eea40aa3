@@ -16,6 +16,60 @@
       "message": "```suggestion\nwhich can be disabled if necessary.\n```",
       "revId": "a74df589f461328dc143ef357b16ee52eea40aa3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2e0dd8_9153d000",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-25T15:53:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "377a0489_9e560561",
+      "fixSuggestions": [
+        {
+          "fixId": "7e175cf1_18477008",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "/COMMIT_MSG",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 32
+              },
+              "replacement": "which can be disabled if necessary."
+            }
+          ]
+        }
+      ],
+      "revId": "a74df589f461328dc143ef357b16ee52eea40aa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b11e44_bd6a855d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-25T15:53:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "377a0489_9e560561",
+      "revId": "a74df589f461328dc143ef357b16ee52eea40aa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
