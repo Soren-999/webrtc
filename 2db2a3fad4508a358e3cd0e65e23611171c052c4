@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df102406_8db28915",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-04-25T05:22:10Z",
+      "side": 1,
+      "message": "Nit: Maybe add a comment about this being needed by Siso?\n\n(so we don\u0027t accidentally remove it)",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 34
+      },
+      "revId": "2db2a3fad4508a358e3cd0e65e23611171c052c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
