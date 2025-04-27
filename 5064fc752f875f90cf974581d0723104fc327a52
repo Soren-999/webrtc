@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "680eaeed_0208d91c",
+        "filename": "sdk/objc/api/peerconnection/RTCPeerConnectionFactory+Native.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-27T16:56:26Z",
+      "side": 1,
+      "message": "with std::optional member, objc can\u0027t pass the struct by value (Patchset#4)\n\"NSGetSizeAndAlignment(): unsupported type encoding spec \u0027p\u0027 at \u0027optional\u003cwebrtc::Environment\u003e\"\n\nSo I\u0027ve changed to pass it by reference.\n\nand iwyu complain about objc headers, so excluding all of them.\n\"fatal error: \u0027Foundation/Foundation.h\u0027 file not found\"",
+      "revId": "5064fc752f875f90cf974581d0723104fc327a52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
