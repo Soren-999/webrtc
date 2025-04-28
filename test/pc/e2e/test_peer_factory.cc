@@ -18,11 +18,12 @@
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
 #include "api/audio/audio_device.h"
+#include "api/enable_media_with_defaults.h"
+#include "api/environment/environment_factory.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_factory.h"
-#include "api/test/create_time_controller.h"
 #include "api/test/pclf/media_configuration.h"
 #include "api/test/pclf/media_quality_test_params.h"
 #include "api/test/pclf/peer_configurer.h"
@@ -207,7 +208,9 @@ PeerConnectionFactoryDependencies CreatePCFDependencies(
   pcf_deps.network_manager = std::move(pcf_dependencies->network_manager);
 
   pcf_deps.event_log_factory = std::move(pcf_dependencies->event_log_factory);
-  pcf_deps.task_queue_factory = time_controller.CreateTaskQueueFactory();
+  pcf_deps.env = CreateEnvironment(std::move(pcf_dependencies->trials),
+                                   time_controller.CreateTaskQueueFactory(),
+                                   time_controller.GetClock());
 
   if (pcf_dependencies->fec_controller_factory != nullptr) {
     pcf_deps.fec_controller_factory =
@@ -219,9 +222,6 @@ PeerConnectionFactoryDependencies CreatePCFDependencies(
   }
   if (pcf_dependencies->neteq_factory != nullptr) {
     pcf_deps.neteq_factory = std::move(pcf_dependencies->neteq_factory);
-  }
-  if (pcf_dependencies->trials != nullptr) {
-    pcf_deps.trials = std::move(pcf_dependencies->trials);
   }
 
   // Media dependencies
@@ -235,7 +235,7 @@ PeerConnectionFactoryDependencies CreatePCFDependencies(
       std::move(pcf_dependencies->video_decoder_factory);
   pcf_deps.audio_encoder_factory = pcf_dependencies->audio_encoder_factory;
   pcf_deps.audio_decoder_factory = pcf_dependencies->audio_decoder_factory;
-  EnableMediaWithDefaultsAndTimeController(time_controller, pcf_deps);
+  EnableMediaWithDefaults(pcf_deps);
 
   return pcf_deps;
 }
