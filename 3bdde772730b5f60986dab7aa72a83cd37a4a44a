@@ -69,6 +69,24 @@
       "parentUuid": "69b2c8aa_e4645d49",
       "revId": "3bdde772730b5f60986dab7aa72a83cd37a4a44a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296f1733_873ecb14",
+        "filename": "api/call/transport.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-28T16:47:07Z",
+      "side": 1,
+      "message": "will do, and will close this comment once verified.",
+      "parentUuid": "ba550423_8f28686d",
+      "revId": "3bdde772730b5f60986dab7aa72a83cd37a4a44a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
