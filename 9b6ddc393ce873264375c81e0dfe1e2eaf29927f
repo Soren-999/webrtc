@@ -480,6 +480,24 @@
       "parentUuid": "174bcd6c_02dc73d6",
       "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3505ffa7_ac30c5fa",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T23:13:07Z",
+      "side": 1,
+      "message": "I\u0027ve [reverted](https://webrtc-review.googlesource.com/c/src/+/388340/14..15) some changes such that an `RTCErrorType::UNSUPPORTED_OPERATION` error is returned (to fix some Web Platform tests that were expecting a specific error type). PLMK if you think that\u0027s fine, or whether the error needs to be `RTCErrorType::INVALID_MODIFICATION` in case we detected SDP munging.",
+      "parentUuid": "766e57a3_5c938920",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
