@@ -170,7 +170,7 @@ TEST(CodecVendorTest, PreferencesAffectCodecChoice) {
       CreateVideoCodec(97, "vp8"),
       CreateVideoRtxCodec(98, 97),
       CreateVideoCodec(99, "vp9"),
-      CreateVideoRtxCodec(99, 100),
+      CreateVideoRtxCodec(100, 99),
   });
   media_engine.SetVideoSendCodecs(video_codecs);
   CodecVendor codec_vendor(&media_engine, /* rtx_enabled= */ false,
@@ -191,6 +191,59 @@ TEST(CodecVendorTest, PreferencesAffectCodecChoice) {
   EXPECT_THAT(offered_codecs.value(),
               Not(Contains(Field("name", &Codec::name, "vp8"))));
   EXPECT_THAT(offered_codecs.value().size(), Eq(1));
+}
+
+TEST(CodecVendorTest, GetNegotiatedCodecsForAnswerSimple) {
+  Environment env = CreateEnvironment();
+  FakeMediaEngine media_engine;
+  std::vector<Codec> video_codecs({
+      CreateVideoCodec(97, "vp8"),
+      CreateVideoRtxCodec(98, 97),
+      CreateVideoCodec(99, "vp9"),
+      CreateVideoRtxCodec(100, 99),
+  });
+  media_engine.SetVideoSendCodecs(video_codecs);
+  CodecVendor codec_vendor(&media_engine, /* rtx_enabled= */ true,
+                           env.field_trials());
+  MediaDescriptionOptions options(MediaType::VIDEO, "mid",
+                                  RtpTransceiverDirection::kSendOnly, false);
+  FakePayloadTypeSuggester pt_suggester;
+  ContentInfo* current_content = nullptr;
+  RTCErrorOr<std::vector<Codec>> answered_codecs =
+      codec_vendor.GetNegotiatedCodecsForAnswer(
+          options, MediaSessionOptions(), RtpTransceiverDirection::kSendOnly,
+          RtpTransceiverDirection::kSendOnly, current_content, video_codecs,
+          pt_suggester);
+  ASSERT_TRUE(answered_codecs.ok());
+  EXPECT_THAT(answered_codecs.value(), Eq(video_codecs));
+}
+
+TEST(CodecVendorTest, GetNegotiatedCodecsForAnswerWithCollision) {
+  Environment env = CreateEnvironment();
+  FakeMediaEngine media_engine;
+  std::vector<Codec> video_codecs({
+      CreateVideoCodec(97, "vp8"),
+      CreateVideoCodec(99, "vp9"),
+      CreateVideoCodec(101, "av1"),
+  });
+  std::vector<Codec> remote_codecs({
+      CreateVideoCodec(97, "av1"),
+      CreateVideoCodec(99, "vp9"),
+  });
+  media_engine.SetVideoSendCodecs(video_codecs);
+  CodecVendor codec_vendor(&media_engine, /* rtx_enabled= */ false,
+                           env.field_trials());
+  MediaDescriptionOptions options(MediaType::VIDEO, "mid",
+                                  RtpTransceiverDirection::kSendOnly, false);
+  FakePayloadTypeSuggester pt_suggester;
+  ContentInfo* current_content = nullptr;
+  RTCErrorOr<std::vector<Codec>> answered_codecs =
+      codec_vendor.GetNegotiatedCodecsForAnswer(
+          options, MediaSessionOptions(), RtpTransceiverDirection::kSendOnly,
+          RtpTransceiverDirection::kSendOnly, current_content, remote_codecs,
+          pt_suggester);
+  ASSERT_TRUE(answered_codecs.ok());
+  EXPECT_THAT(answered_codecs.value(), Eq(remote_codecs));
 }
 
 }  // namespace
