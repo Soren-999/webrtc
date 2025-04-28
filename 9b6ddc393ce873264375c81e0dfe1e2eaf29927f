@@ -253,6 +253,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62196cab_e240bb4f",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5335,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T13:24:12Z",
+      "side": 1,
+      "message": "Ahh yes, that makes more sense 😊 I\u0027ve updated it. Thanks!",
+      "parentUuid": "ced1fb7e_5ac8efa1",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a0a242_abae7334",
