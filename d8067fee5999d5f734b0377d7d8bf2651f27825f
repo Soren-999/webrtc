@@ -16,6 +16,47 @@
       "message": "As usual nervous about adding a fix without adding a test, but this seems like an obvious fix.",
       "revId": "d8067fee5999d5f734b0377d7d8bf2651f27825f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4398459_2c1ec2bc",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-28T11:05:25Z",
+      "side": 1,
+      "message": "nit: Can inline this \n\nIn c++26 this can be written as absl::c_move(found_codec, std::back_inserter(codecs.codecs())",
+      "range": {
+        "startLine": 799,
+        "startChar": 14,
+        "endLine": 799,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95acb49d_c8f58087",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 797,
+                "startChar": 0,
+                "endLine": 800,
+                "endChar": 0
+              },
+              "replacement": "          if (std::optional\u003cCodec\u003e found_codec \u003d webrtc::FindMatchingCodec(\n                  mcd-\u003ecodecs(), codecs.codecs(), codec)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d8067fee5999d5f734b0377d7d8bf2651f27825f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
