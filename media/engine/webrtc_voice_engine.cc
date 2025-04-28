@@ -37,6 +37,7 @@
 #include "api/audio/audio_mixer.h"
 #include "api/audio/audio_processing.h"
 #include "api/audio/audio_processing_statistics.h"
+#include "api/audio/create_audio_device_module.h"
 #include "api/audio_codecs/audio_codec_pair_id.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_encoder.h"
@@ -520,8 +521,8 @@ void WebRtcVoiceEngine::Init() {
 #if defined(WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE)
   // No ADM supplied? Create a default one.
   if (!adm_) {
-    adm_ = AudioDeviceModule::Create(AudioDeviceModule::kPlatformDefaultAudio,
-                                     &env_.task_queue_factory());
+    adm_ =
+        CreateAudioDeviceModule(env_, AudioDeviceModule::kPlatformDefaultAudio);
   }
 #endif  // WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE
   RTC_CHECK(adm());
