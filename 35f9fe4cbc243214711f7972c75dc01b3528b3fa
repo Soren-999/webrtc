@@ -16,6 +16,87 @@
       "message": "Laying out the framework for the simple cases. Covering real bugs comes later.",
       "revId": "35f9fe4cbc243214711f7972c75dc01b3528b3fa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1b31cf_538201eb",
+        "filename": "pc/codec_vendor_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-28T11:01:17Z",
+      "side": 1,
+      "message": "Nit: Can also use `EXPECT_THAT(answered_codecs, IsRtcOkAndHolds(video_codecs))`",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "255573da_f6b18986",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor_unittest.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/make_ref_counted.h\"\n"
+            },
+            {
+              "path": "pc/codec_vendor_unittest.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "#include \"test/rtc_error_matchers.h\"\n"
+            },
+            {
+              "path": "pc/codec_vendor_unittest.cc",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "using ::webrtc::testing::IsRtcOkAndHolds;\n"
+            },
+            {
+              "path": "pc/codec_vendor_unittest.cc",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(answered_codecs, IsRtcOkAndHolds(Eq(video_codecs)));\n"
+            },
+            {
+              "path": "pc/codec_vendor_unittest.cc",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(answered_codecs, IsRtcOkAndHolds(Eq(remote_codecs)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35f9fe4cbc243214711f7972c75dc01b3528b3fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
