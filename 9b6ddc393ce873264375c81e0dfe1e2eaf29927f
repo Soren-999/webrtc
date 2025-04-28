@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f577ea_5604b9e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T06:05:40Z",
+      "side": 1,
+      "message": "I think this is close.",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11098ba7_bdc977dd",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T06:05:40Z",
+      "side": 1,
+      "message": "Note that in the case of other SDP munging that is earlier in the list in sdp_munging_detector.cc (anything before DetermineTransportModification at line 484), this path won\u0027t trigger. You may want to copy the ufrag mangle detection code from lines 43-55 of sdp_munging_detector.cc rather than relying on the detector.",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a0a242_abae7334",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T06:05:40Z",
+      "side": 1,
+      "message": "This tests the \"ignore address in ReadyToUse only\" path.\nPlease add a test that checks the \"SDP rejected in SetLocalDescription\" path.",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07fc39e_a82f24e5",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T06:05:40Z",
+      "side": 1,
+      "message": "```suggestion\n  // Addresses to test. First field is the address in string format,\n  // second field is the expected outcome (success or failure).\n  const std::vector\u003cstd::pair\u003cconst char*, bool\u003e\u003e address_tests \u003d {\n```",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a0d797_b98ebd78",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T06:05:40Z",
+      "side": 1,
+      "message": "Please use the same syntax here as in the forbidden list (host:port).",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b0e5c2_d8c7e517",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T06:05:40Z",
+      "side": 1,
+      "message": "style: use \"error\" rather than \"r\" - single character abbreviations are frowned upon.",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fe2e7e_9c6e6e92",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T06:05:40Z",
+      "side": 1,
+      "message": "What\u0027s the error returned?\n```suggestion\n    if (address_test.second \u003d\u003d true) {\n      EXPECT_TRUE(result.value.ok());\n    } else {\n      EXPECT_FALSE(result.value().ok());\n      EXPECT_THAT(result.error.error(), Eq(expected_code));\n    }\n```",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
