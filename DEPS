@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '2e9bd4ca172ebbbcc5a2efa261d8c8c495cf4e5c',
+  'chromium_revision': 'cd408f5b967ff1797e2692c395bac0894559090d',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -53,7 +53,7 @@ vars = {
   # reclient CIPD package version
   'reclient_version': 're_client_version:0.177.1.e58c0145-gomaip',
   # siso CIPD package version.
-  'siso_version': 'git_revision:9c851ca205f34cd18a79d06619bc464d0adbd8ce',
+  'siso_version': 'git_revision:70e1167e0e6dad10c8388cace8fd9d9376c43316',
 
   # ninja CIPD package.
   'ninja_package': 'infra/3pp/tools/ninja/',
@@ -88,9 +88,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@2c4ed791a585a20532aa12af01ad1a4c35baaf68',
+    'https://chromium.googlesource.com/chromium/src/testing@209b6eab256a895fd4c1b9fed70dcfada99cea52',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@51db080e8e9e6280db3eead7f86dedea0250a2f0',
+    'https://chromium.googlesource.com/chromium/src/third_party@3aa06f65ccd071d1893a2308cc8144f40035214a',
 
   'src/buildtools/linux64': {
     'packages': [
