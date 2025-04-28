@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cdab1b1_958e2893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T09:52:38Z",
+      "side": 1,
+      "message": "I could have sworn I wrote comments on this one before....\n\nWhat happens when packet arrive but the client doesn\u0027t call the \"fetch\" API for a while? Do they accumulate, and if so, how long do they accumulate, and what happens when they don\u0027t - are they not-acked so that they will accumulate at sender instead?\n\nPull mode is great, but requires addressing what happens if the pull doesn\u0027t.",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
