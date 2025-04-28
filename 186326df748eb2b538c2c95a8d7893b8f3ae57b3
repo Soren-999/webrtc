@@ -87,6 +87,30 @@
       },
       "revId": "186326df748eb2b538c2c95a8d7893b8f3ae57b3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0790de76_56d8e046",
+        "filename": "api/call/transport.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-28T18:57:40Z",
+      "side": 1,
+      "message": "We would go into a loop if an implementation doesn\u0027t implement either of the SendRtcp versions. (brittle, but should be ok short term).\n\nTo support both scenarios (old implementation + new caller) and (new implementation + old caller) we do need to add this \u0027call each other\u0027\n\n(Yes, if we just return false, that does cause downstream tests to fail, I\u0027ve tried)",
+      "parentUuid": "04313800_136e469d",
+      "range": {
+        "startLine": 47,
+        "startChar": 53,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "186326df748eb2b538c2c95a8d7893b8f3ae57b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
