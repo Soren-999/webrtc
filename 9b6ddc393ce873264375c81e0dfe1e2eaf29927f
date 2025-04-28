@@ -237,6 +237,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ced1fb7e_5ac8efa1",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5335,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-28T12:55:29Z",
+      "side": 1,
+      "message": "actually - nevermind my first comment 😊 sorry about that. What I was thinking of was that there\u0027s away to split the string without allocating a vector of std:string objects - which generates more code bytes, heap allocations etc which, as I recalled, is simple to avoid. However, it\u0027s not `ByChar` as I misremembered. It\u0027s actually `StrSplit`. All that\u0027s needed is to accept the results like this:\n\n```\nstd::vector\u003cabsl::string_view\u003e restricted_address_list \u003d [...]\n```\nPresumably the same works for other definitions. I.e. just use `absl::string_view` instead of `std::string`, which we do where possible throughout the code.",
+      "parentUuid": "743b76d1_043e3af7",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83a0a242_abae7334",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 11
