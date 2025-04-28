@@ -9,11 +9,11 @@
  */
 
 #include "modules/desktop_capture/win/test_support/test_window.h"
+#include "rtc_base/logging.h"
 
 namespace webrtc {
 namespace {
 
-const WCHAR kWindowClass[] = L"DesktopCaptureTestWindowClass";
 const int kWindowHeight = 200;
 const int kWindowWidth = 300;
 
@@ -40,6 +40,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd,
 }  // namespace
 
 WindowInfo CreateTestWindow(const WCHAR* window_title,
+                            const WCHAR* window_class,
                             const int height,
                             const int width,
                             const LONG extended_styles) {
@@ -53,21 +54,28 @@ WindowInfo CreateTestWindow(const WCHAR* window_title,
   memset(&wcex, 0, sizeof(wcex));
   wcex.cbSize = sizeof(wcex);
   wcex.style = CS_HREDRAW | CS_VREDRAW;
+  RTC_LOG(LS_ERROR) << __func__ << "wcex.style  " << wcex.style;
+
   wcex.hInstance = info.window_instance;
   wcex.lpfnWndProc = &WindowProc;
-  wcex.lpszClassName = kWindowClass;
+  wcex.lpszClassName = window_class;
+  DWORD dwStyle = WS_OVERLAPPEDWINDOW;
+  if (window_class != kWindowClass) {
+    RTC_LOG(LS_ERROR) << __func__ << "CS_NOCLOSE  " << CS_NOCLOSE;
+    wcex.style = CS_NOCLOSE;
+    dwStyle = WS_OVERLAPPED;
+  }
   info.window_class = ::RegisterClassExW(&wcex);
 
   // Use the default height and width if the caller did not supply the optional
   // height and width parameters, or if they supplied invalid values.
   int window_height = height <= 0 ? kWindowHeight : height;
   int window_width = width <= 0 ? kWindowWidth : width;
-  info.hwnd =
-      ::CreateWindowExW(extended_styles, kWindowClass, window_title,
-                        WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
-                        window_width, window_height, /*parent_window=*/nullptr,
-                        /*menu_bar=*/nullptr, info.window_instance,
-                        /*additional_params=*/nullptr);
+  info.hwnd = ::CreateWindowExW(
+      extended_styles, window_class, window_title, dwStyle, CW_USEDEFAULT,
+      CW_USEDEFAULT, window_width, window_height, /*parent_window=*/nullptr,
+      /*menu_bar=*/nullptr, info.window_instance,
+      /*additional_params=*/nullptr);
 
   ::ShowWindow(info.hwnd, SW_SHOWNORMAL);
   ::UpdateWindow(info.hwnd);
