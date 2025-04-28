@@ -17,6 +17,7 @@
 #include <utility>
 
 #include "absl/flags/flag.h"
+#include "api/audio/create_audio_device_module.h"
 #include "api/call/transport.h"
 #include "api/environment/environment.h"
 #include "api/field_trials_view.h"
@@ -1373,7 +1374,8 @@ void VideoQualityTest::RunWithAnalyzer(const Params& params) {
   analyzer_ = nullptr;
 }
 
-scoped_refptr<AudioDeviceModule> VideoQualityTest::CreateAudioDevice() {
+scoped_refptr<AudioDeviceModule> VideoQualityTest::CreateAudioDevice(
+    const Environment& env) {
 #ifdef WEBRTC_WIN
   RTC_LOG(LS_INFO) << "Using latest version of ADM on Windows";
   // We must initialize the COM library on a thread before we calling any of
@@ -1389,8 +1391,7 @@ scoped_refptr<AudioDeviceModule> VideoQualityTest::CreateAudioDevice() {
   return CreateWindowsCoreAudioAudioDeviceModule(task_queue_factory_.get());
 #else
   // Use legacy factory method on all platforms except Windows.
-  return AudioDeviceModule::Create(AudioDeviceModule::kPlatformDefaultAudio,
-                                   task_queue_factory_.get());
+  return CreateAudioDeviceModule(env, AudioDeviceModule::kPlatformDefaultAudio);
 #endif
 }
 
@@ -1401,7 +1402,7 @@ void VideoQualityTest::InitializeAudioDevice(CallConfig* send_call_config,
   if (use_real_adm) {
     // Run test with real ADM (using default audio devices) if user has
     // explicitly set the --audio and --use_real_adm command-line flags.
-    audio_device = CreateAudioDevice();
+    audio_device = CreateAudioDevice(send_call_config->env);
   } else {
     // By default, create a test ADM which fakes audio.
     audio_device = TestAudioDeviceModule::Create(
