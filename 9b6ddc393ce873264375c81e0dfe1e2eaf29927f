@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57d32d3f_6c89d0fa",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-28T11:15:01Z",
+      "side": 1,
+      "message": "use `absl::string_view` instead of `const std::string\u0026`.\n\n```suggestion\nbool WildcardHostPrefixMatch(absl::string_view host host,\n                             absl::string_view wildcard_host) {\n```",
+      "range": {
+        "startLine": 911,
+        "startChar": 11,
+        "endLine": 912,
+        "endChar": 62
+      },
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df1c872_34e6f073",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-28T11:15:01Z",
+      "side": 1,
+      "message": "```suggestion\n    return wildcard_host[i] \u003d\u003d \u0027*\u0027;\n```",
+      "range": {
+        "startLine": 917,
+        "startChar": 0,
+        "endLine": 920,
+        "endChar": 17
+      },
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11098ba7_bdc977dd",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 11
@@ -31,6 +77,58 @@
       "writtenOn": "2025-04-28T06:05:40Z",
       "side": 1,
       "message": "Note that in the case of other SDP munging that is earlier in the list in sdp_munging_detector.cc (anything before DetermineTransportModification at line 484), this path won\u0027t trigger. You may want to copy the ufrag mangle detection code from lines 43-55 of sdp_munging_detector.cc rather than relying on the detector.",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b88fc0_245d92cb",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-28T11:15:01Z",
+      "side": 1,
+      "message": "Wonder if it might be better to expose a method that explicitly checks for credential munging from sdp_munging_detector.cc? Just to keep that code in one place.",
+      "parentUuid": "11098ba7_bdc977dd",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7b0629_45ea2ee8",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5331,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-28T11:15:01Z",
+      "side": 1,
+      "message": "type of `port` should be `std::string`. Same for `host`.",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2642b69b_e445058b",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5335,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-28T11:15:01Z",
+      "side": 1,
+      "message": "fyi there\u0027s also `absl::absl::ByChar` which returns string_view and is specifically for splitting a string by a single char.",
       "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
