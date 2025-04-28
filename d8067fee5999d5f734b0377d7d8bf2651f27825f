@@ -57,6 +57,30 @@
       ],
       "revId": "d8067fee5999d5f734b0377d7d8bf2651f27825f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e82245_30d049ab",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T11:14:18Z",
+      "side": 1,
+      "message": "Not sure how the 26 version is more readable than the 20 version, but declaring a variable inside the if is a little bit cool :-)",
+      "parentUuid": "f4398459_2c1ec2bc",
+      "range": {
+        "startLine": 799,
+        "startChar": 14,
+        "endLine": 799,
+        "endChar": 25
+      },
+      "revId": "d8067fee5999d5f734b0377d7d8bf2651f27825f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
