@@ -16,6 +16,24 @@
       "message": "The CanSet() / Set() pair of functions seems like an unusual style for WebRTC. More common is to have a bool Set() operation.\nWhat are the arguments in favor of the two-function approach?",
       "revId": "092994e1b46d0fa68064210d3f06fc45bacd222a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75903631_5cc84887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2025-04-28T10:03:19Z",
+      "side": 1,
+      "message": "I\u0027m aware of that. The argument is that on the intended call site (Chromium) they are planned to be used in an all-or-nothing fashion (if any of the setters to be called is not supported, return with an error. Then set the values).",
+      "parentUuid": "5faa0ffa_1a8744ff",
+      "revId": "092994e1b46d0fa68064210d3f06fc45bacd222a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
