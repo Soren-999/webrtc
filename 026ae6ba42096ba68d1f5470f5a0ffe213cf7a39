@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911104de_2527973a",
+        "filename": "sdk/android/src/jni/environment.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-28T14:57:02Z",
+      "side": 1,
+      "message": "when field trials are not set in the java layer,\nj_field_trials will be null, field_trials will be nullptr and CreateEnvironment would fallback to the global field trials. (for now, until bugs.webrtc.org/42220378 is fully resolved)",
+      "revId": "026ae6ba42096ba68d1f5470f5a0ffe213cf7a39",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
