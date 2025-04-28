@@ -3,6 +3,74 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "36f39b1b_7f192119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T05:49:58Z",
+      "side": 1,
+      "message": "LGTM, but consider if we really need the flexibility.",
+      "revId": "5064fc752f875f90cf974581d0723104fc327a52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a38aac_bbe8c6f0",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T05:49:58Z",
+      "side": 1,
+      "message": "Are there use cases where we want a PC to have different FTs or TQF from what\u0027s in the Environment passed to other components?\nIf none are known, we should [[deprecate]] the other two members.",
+      "revId": "5064fc752f875f90cf974581d0723104fc327a52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f270e7e_d450f283",
+        "filename": "pc/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T05:49:58Z",
+      "side": 1,
+      "message": "EXPECT_THAT(trial1, Eq(trial2))? The important thing about this one is that it\u0027s a pointer comparison (same object).",
+      "revId": "5064fc752f875f90cf974581d0723104fc327a52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44476b1_54b13290",
+        "filename": "pc/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T05:49:58Z",
+      "side": 1,
+      "message": "EXPECT_THAT(Eq()) here too?",
+      "revId": "5064fc752f875f90cf974581d0723104fc327a52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "680eaeed_0208d91c",
         "filename": "sdk/objc/api/peerconnection/RTCPeerConnectionFactory+Native.h",
         "patchSetId": 9
