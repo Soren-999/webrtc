@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb0b3b1_3a9c1944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Thanks for the reviews! I still have a question regarding which error should be returned.",
+      "revId": "bff449441668d287a6a7fbb6c471664fb4549d38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

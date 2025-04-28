@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "805f835c_06ff27fc",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d32d3f_6c89d0fa",
+      "range": {
+        "startLine": 911,
+        "startChar": 11,
+        "endLine": 912,
+        "endChar": 62
+      },
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0df1c872_34e6f073",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-28T11:15:01Z",
       "side": 1,
       "message": "```suggestion\n    return wildcard_host[i] \u003d\u003d \u0027*\u0027;\n```",
+      "range": {
+        "startLine": 917,
+        "startChar": 0,
+        "endLine": 920,
+        "endChar": 17
+      },
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18642ac1_256268ee",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df1c872_34e6f073",
       "range": {
         "startLine": 917,
         "startChar": 0,
@@ -99,6 +147,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5df9d13_26311c5c",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "I created `HasUfragSdpMunging` in sdp_munging_detector. I think this is indeed cleaner.",
+      "parentUuid": "f9b88fc0_245d92cb",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea7b0629_45ea2ee8",
@@ -112,6 +178,24 @@
       "writtenOn": "2025-04-28T11:15:01Z",
       "side": 1,
       "message": "type of `port` should be `std::string`. Same for `host`.",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78ed6ec_09d1c382",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5331,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7b0629_45ea2ee8",
       "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -135,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "743b76d1_043e3af7",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5335,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Based on the [documentation](https://abseil.io/docs/cpp/guides/strings), `absl::ByChar` is the default when a single `char` is provided. I\u0027ve updated it to make it more explicit, but did you maybe meant something else?",
+      "parentUuid": "2642b69b_e445058b",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83a0a242_abae7334",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 11
@@ -146,6 +248,24 @@
       "writtenOn": "2025-04-28T06:05:40Z",
       "side": 1,
       "message": "This tests the \"ignore address in ReadyToUse only\" path.\nPlease add a test that checks the \"SDP rejected in SetLocalDescription\" path.",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a0f7a8_5e2df963",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Did you mean to add a check where `WebRTC-NoSdpMangleUfragRestrictedAddresses` is set to disable a number of hosts and `WebRTC-NoSdpMangleUfrag` is set to `Enabled` - to make sure that the latter still prevents mangling of the username fragment?\n\nIf so, I added that test. If not, please re-open.",
+      "parentUuid": "83a0a242_abae7334",
       "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -167,6 +287,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1321cae0_615b71dc",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a07fc39e_a82f24e5",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52a0d797_b98ebd78",
@@ -180,6 +318,24 @@
       "writtenOn": "2025-04-28T06:05:40Z",
       "side": 1,
       "message": "Please use the same syntax here as in the forbidden list (host:port).",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65320365_af2a1225",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a0d797_b98ebd78",
       "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -201,6 +357,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb3a393_eb4a9580",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5b0e5c2_d8c7e517",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49fe2e7e_9c6e6e92",
@@ -214,6 +388,24 @@
       "writtenOn": "2025-04-28T06:05:40Z",
       "side": 1,
       "message": "What\u0027s the error returned?\n```suggestion\n    if (address_test.second \u003d\u003d true) {\n      EXPECT_TRUE(result.value.ok());\n    } else {\n      EXPECT_FALSE(result.value().ok());\n      EXPECT_THAT(result.error.error(), Eq(expected_code));\n    }\n```",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c891e8b_31cf89b9",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T12:15:18Z",
+      "side": 1,
+      "message": "Added a check for the resulting error type. This is current `RTCErrorType::UNSUPPORTED_OPERATION`, but should this be updated to `RTCErrorType::INVALID_MODIFICATION`? That would probably require a new field in `enum AddIceCandidateResult` to be checked in `SdpOfferAnswerHandler::AddIceCandidate`.",
+      "parentUuid": "49fe2e7e_9c6e6e92",
       "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
