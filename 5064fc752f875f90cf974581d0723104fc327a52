@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc34ff3_6aac44f8",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-28T12:12:13Z",
+      "side": 1,
+      "message": "No, I do think we have such use case,\nMy only worry is that a user may want to set task queue factory in one layer of code, while field trials in another layer of code. Currently that is possible,\nbut if they will be entangled together, that will be a bit more challenging.\n\nHowever I think I\u0027ll need to solve such challenge anyway to create PCF depdenencies like AudioDeviceModule.\n\nSo commenting task_queue_factory/trials deprecated here (promising to cleanup them in WebRTC and known dependencies later)",
+      "parentUuid": "c1a38aac_bbe8c6f0",
+      "revId": "5064fc752f875f90cf974581d0723104fc327a52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f270e7e_d450f283",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c205438_9276b258",
+        "filename": "pc/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-28T12:12:13Z",
+      "side": 1,
+      "message": "Done.\nEXPECT_EQ works too.\n\nI just wasn\u0027t sure printing out pointer value can be helpful, but it can actually help to see if a pointer is null or not if they mismatch.",
+      "parentUuid": "1f270e7e_d450f283",
+      "revId": "5064fc752f875f90cf974581d0723104fc327a52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b44476b1_54b13290",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-04-28T05:49:58Z",
       "side": 1,
       "message": "EXPECT_THAT(Eq()) here too?",
+      "revId": "5064fc752f875f90cf974581d0723104fc327a52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ace5b2c_f4d6dfe0",
+        "filename": "pc/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-28T12:12:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b44476b1_54b13290",
       "revId": "5064fc752f875f90cf974581d0723104fc327a52",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
