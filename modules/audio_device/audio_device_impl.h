@@ -18,6 +18,7 @@
 #include <memory>
 
 #include "api/audio/audio_device.h"
+#include "api/audio/audio_device_defines.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "modules/audio_device/audio_device_buffer.h"
 
@@ -25,7 +26,7 @@ namespace webrtc {
 
 class AudioDeviceGeneric;
 
-class AudioDeviceModuleImpl : public AudioDeviceModuleForTest {
+class AudioDeviceModuleImpl : public AudioDeviceModule {
  public:
   enum PlatformType {
     kPlatformNotSupported = 0,
@@ -42,10 +43,6 @@ class AudioDeviceModuleImpl : public AudioDeviceModuleForTest {
     kPlatformFuchsia = 7,
   };
 
-  int32_t CheckPlatform();
-  int32_t CreatePlatformSpecificObjects();
-  int32_t AttachAudioBuffer();
-
   AudioDeviceModuleImpl(AudioLayer audio_layer,
                         TaskQueueFactory* task_queue_factory);
   // If `create_detached` is true, created ADM can be used on another thread
@@ -55,6 +52,10 @@ class AudioDeviceModuleImpl : public AudioDeviceModuleForTest {
                         TaskQueueFactory* task_queue_factory,
                         bool create_detached);
   ~AudioDeviceModuleImpl() override;
+
+  int32_t CheckPlatform();
+  int32_t CreatePlatformSpecificObjects();
+  int32_t AttachAudioBuffer();
 
   // Retrieve the currently utilized audio layer
   int32_t ActiveAudioLayer(AudioLayer* audioLayer) const override;
@@ -156,11 +157,6 @@ class AudioDeviceModuleImpl : public AudioDeviceModuleForTest {
 #endif  // WEBRTC_IOS
 
   AudioDeviceBuffer* GetAudioDeviceBuffer() { return &audio_device_buffer_; }
-
-  int RestartPlayoutInternally() override { return -1; }
-  int RestartRecordingInternally() override { return -1; }
-  int SetPlayoutSampleRate(uint32_t /* sample_rate */) override { return -1; }
-  int SetRecordingSampleRate(uint32_t /* sample_rate */) override { return -1; }
 
  private:
   PlatformType Platform() const;

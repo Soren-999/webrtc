@@ -45,25 +45,6 @@ namespace {
 constexpr int kFrameLengthUs = 10000;
 constexpr int kFramesPerSecond = kNumMicrosecsPerSec / kFrameLengthUs;
 
-class TestAudioDeviceModuleImpl : public AudioDeviceModuleImpl {
- public:
-  TestAudioDeviceModuleImpl(
-      TaskQueueFactory* task_queue_factory,
-      std::unique_ptr<TestAudioDeviceModule::Capturer> capturer,
-      std::unique_ptr<TestAudioDeviceModule::Renderer> renderer,
-      float speed = 1)
-      : AudioDeviceModuleImpl(
-            AudioLayer::kDummyAudio,
-            std::make_unique<TestAudioDevice>(task_queue_factory,
-                                              std::move(capturer),
-                                              std::move(renderer),
-                                              speed),
-            task_queue_factory,
-            /*create_detached=*/true) {}
-
-  ~TestAudioDeviceModuleImpl() override = default;
-};
-
 // A fake capturer that generates pulses with random samples between
 // -max_amplitude and +max_amplitude.
 class PulsedNoiseCapturerImpl final
@@ -449,8 +430,12 @@ scoped_refptr<AudioDeviceModule> TestAudioDeviceModule::Create(
     std::unique_ptr<TestAudioDeviceModule::Capturer> capturer,
     std::unique_ptr<TestAudioDeviceModule::Renderer> renderer,
     float speed) {
-  auto audio_device = make_ref_counted<TestAudioDeviceModuleImpl>(
-      task_queue_factory, std::move(capturer), std::move(renderer), speed);
+  auto audio_device = make_ref_counted<AudioDeviceModuleImpl>(
+      AudioDeviceModule::AudioLayer::kDummyAudio,
+      std::make_unique<TestAudioDevice>(task_queue_factory, std::move(capturer),
+                                        std::move(renderer), speed),
+      task_queue_factory,
+      /*create_detached=*/true);
 
   // Ensure that the current platform is supported.
   if (audio_device->CheckPlatform() == -1) {

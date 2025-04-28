@@ -20,8 +20,6 @@
 
 namespace webrtc {
 
-class AudioDeviceModuleForTest;
-
 class AudioDeviceModule : public webrtc::RefCountInterface {
  public:
   enum AudioLayer {
@@ -62,10 +60,6 @@ class AudioDeviceModule : public webrtc::RefCountInterface {
  public:
   // Creates a default ADM for usage in production code.
   static scoped_refptr<AudioDeviceModule> Create(
-      AudioLayer audio_layer, TaskQueueFactory* task_queue_factory);
-  // Creates an ADM with support for extra test methods. Don't use this factory
-  // in production code.
-  static scoped_refptr<AudioDeviceModuleForTest> CreateForTest(
       AudioLayer audio_layer, TaskQueueFactory* task_queue_factory);
 
   // Retrieve the currently utilized audio layer
@@ -178,20 +172,6 @@ class AudioDeviceModule : public webrtc::RefCountInterface {
 
  protected:
   ~AudioDeviceModule() override {}
-};
-
-// Extends the default ADM interface with some extra test methods.
-// Intended for usage in tests only and requires a unique factory method.
-class AudioDeviceModuleForTest : public AudioDeviceModule {
- public:
-  // Triggers internal restart sequences of audio streaming. Can be used by
-  // tests to emulate events corresponding to e.g. removal of an active audio
-  // device or other actions which causes the stream to be disconnected.
-  virtual int RestartPlayoutInternally() = 0;
-  virtual int RestartRecordingInternally() = 0;
-
-  virtual int SetPlayoutSampleRate(uint32_t sample_rate) = 0;
-  virtual int SetRecordingSampleRate(uint32_t sample_rate) = 0;
 };
 
 }  // namespace webrtc

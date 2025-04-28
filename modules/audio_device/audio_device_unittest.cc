@@ -11,21 +11,26 @@
 #include "api/audio/audio_device.h"
 
 #include <algorithm>
+#include <cstdint>
+#include <cstdio>
 #include <cstring>
+#include <limits>
 #include <list>
 #include <memory>
 #include <numeric>
 #include <optional>
+#include <vector>
 
 #include "api/array_view.h"
+#include "api/audio/audio_device_defines.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/default_task_queue_factory.h"
 #include "api/task_queue/task_queue_factory.h"
-#include "modules/audio_device/audio_device_impl.h"
+#include "api/units/time_delta.h"
 #include "modules/audio_device/include/mock_audio_transport.h"
-#include "rtc_base/arraysize.h"
 #include "rtc_base/buffer.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/event.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_conversions.h"
@@ -576,21 +581,17 @@ class MAYBE_AudioDeviceTest
   Event* event() { return &event_; }
   AudioDeviceModule::AudioLayer audio_layer() const { return audio_layer_; }
 
-  // AudioDeviceModuleForTest extends the default ADM interface with some extra
-  // test methods. Intended for usage in tests only and requires a unique
-  // factory method. See CreateAudioDevice() for details.
-  const scoped_refptr<AudioDeviceModuleForTest>& audio_device() const {
+  const scoped_refptr<AudioDeviceModule>& audio_device() const {
     return audio_device_;
   }
 
-  scoped_refptr<AudioDeviceModuleForTest> CreateAudioDevice() {
+  scoped_refptr<AudioDeviceModule> CreateAudioDevice() {
     // Use the default factory for kPlatformDefaultAudio and a special factory
     // CreateWindowsCoreAudioAudioDeviceModuleForTest() for kWindowsCoreAudio2.
     // The value of `audio_layer_` is set at construction by GetParam() and two
     // different layers are tested on Windows only.
     if (audio_layer_ == AudioDeviceModule::kPlatformDefaultAudio) {
-      return AudioDeviceModule::CreateForTest(audio_layer_,
-                                              task_queue_factory_.get());
+      return AudioDeviceModule::Create(audio_layer_, task_queue_factory_.get());
     } else if (audio_layer_ == AudioDeviceModule::kWindowsCoreAudio2) {
 #ifdef WEBRTC_WIN
       // We must initialize the COM library on a thread before we calling any of
@@ -662,7 +663,7 @@ class MAYBE_AudioDeviceTest
   std::unique_ptr<TaskQueueFactory> task_queue_factory_;
   bool requirements_satisfied_ = true;
   Event event_;
-  scoped_refptr<AudioDeviceModuleForTest> audio_device_;
+  scoped_refptr<AudioDeviceModule> audio_device_;
   bool stereo_playout_ = false;
 };
 
@@ -827,8 +828,8 @@ TEST_P(MAYBE_AudioDeviceTest, StartStopPlayoutWithRealDevice) {
   AudioDeviceModule::WindowsDeviceType device_role[] = {
       AudioDeviceModule::kDefaultDevice,
       AudioDeviceModule::kDefaultCommunicationDevice};
-  for (size_t i = 0; i < arraysize(device_role); ++i) {
-    EXPECT_EQ(0, audio_device()->SetPlayoutDevice(device_role[i]));
+  for (AudioDeviceModule::WindowsDeviceTyp device_type : device_role) {
+    EXPECT_EQ(0, audio_device()->SetPlayoutDevice(device_type));
     StartPlayout();
     StopPlayout();
   }
@@ -854,8 +855,8 @@ TEST_P(MAYBE_AudioDeviceTest, StartStopRecordingWithRealDevice) {
   AudioDeviceModule::WindowsDeviceType device_role[] = {
       AudioDeviceModule::kDefaultDevice,
       AudioDeviceModule::kDefaultCommunicationDevice};
-  for (size_t i = 0; i < arraysize(device_role); ++i) {
-    EXPECT_EQ(0, audio_device()->SetRecordingDevice(device_role[i]));
+  for (AudioDeviceModule::WindowsDeviceType deivce_type : device_role) {
+    EXPECT_EQ(0, audio_device()->SetRecordingDevice(device_type));
     StartRecording();
     StopRecording();
   }
@@ -1172,11 +1173,6 @@ TEST_P(MAYBE_AudioDeviceTest,
   EXPECT_EQ(0, audio_device()->RegisterAudioCallback(&mock));
   EXPECT_EQ(0, audio_device()->SetStereoPlayout(true));
   EXPECT_EQ(0, audio_device()->SetStereoRecording(true));
-  // Ensure that the sample rate for both directions are identical so that we
-  // always can listen to our own voice. Will lead to rate conversion (and
-  // higher latency) if the native sample rate is not 48kHz.
-  EXPECT_EQ(0, audio_device()->SetPlayoutSampleRate(48000));
-  EXPECT_EQ(0, audio_device()->SetRecordingSampleRate(48000));
   StartPlayout();
   StartRecording();
   do {
