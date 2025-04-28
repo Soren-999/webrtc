@@ -63,6 +63,30 @@
       },
       "revId": "186326df748eb2b538c2c95a8d7893b8f3ae57b3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04313800_136e469d",
+        "filename": "api/call/transport.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-28T18:53:56Z",
+      "side": 1,
+      "message": "hrm but we go into a loop then? This needs to return false by default (unless that causes downstream tests to fail)",
+      "parentUuid": "ca93f71d_a43ffcaa",
+      "range": {
+        "startLine": 47,
+        "startChar": 53,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "186326df748eb2b538c2c95a8d7893b8f3ae57b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
