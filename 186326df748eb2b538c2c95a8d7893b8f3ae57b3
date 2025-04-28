@@ -39,6 +39,30 @@
       },
       "revId": "186326df748eb2b538c2c95a8d7893b8f3ae57b3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e51093_259f769b",
+        "filename": "api/call/transport.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-28T17:27:08Z",
+      "side": 1,
+      "message": "returning false is not enough:\n\nWhen downstream implement SentRtcp(packet),\nand WebRTC calls this interface through SendRtcp(packet, options), then transport implementation won\u0027t receive the RTCP packet.",
+      "parentUuid": "ca93f71d_a43ffcaa",
+      "range": {
+        "startLine": 47,
+        "startChar": 53,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "186326df748eb2b538c2c95a8d7893b8f3ae57b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
