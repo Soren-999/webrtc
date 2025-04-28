@@ -16,6 +16,23 @@
       "message": "This feature will impact the functionality of our web application and can be further discussed in this issue:\n- https://issues.chromium.org/issues/410721817",
       "revId": "e2b58490925ceef9a7725e40c5e16ae65a34db3b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6f97f0_00bd7e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T09:39:40Z",
+      "side": 1,
+      "message": "This CL is not going to be submitted soon; we\u0027ll roll out the flag using the usual Chromium release cycle.",
+      "revId": "e2b58490925ceef9a7725e40c5e16ae65a34db3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
