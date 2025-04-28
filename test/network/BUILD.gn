@@ -112,16 +112,15 @@ if (rtc_include_tests && !build_with_chromium) {
       "../../api:rtc_error_matchers",
       "../../api:scoped_refptr",
       "../../api:simulated_network_api",
+      "../../api/environment:environment_factory",
       "../../api/rtc_event_log:rtc_event_log_factory",
-      "../../api/task_queue:default_task_queue_factory",
       "../../api/test/network_emulation",
-      "../../api/transport:field_trial_based_config",
       "../../modules/audio_device:test_audio_device_module",
       "../../p2p:port_allocator",
       "../../pc:pc_test_utils",
       "../../pc:peerconnection_wrapper",
-      "../../rtc_base:network",
       "../../rtc_base:task_queue_for_test",
+      "../../rtc_base:threading",
     ]
   }
 }

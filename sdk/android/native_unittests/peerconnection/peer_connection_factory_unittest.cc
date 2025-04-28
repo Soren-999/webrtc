@@ -13,7 +13,6 @@
 
 #include "api/enable_media_with_defaults.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
-#include "api/task_queue/default_task_queue_factory.h"
 #include "media/base/media_engine.h"
 #include "media/engine/internal_decoder_factory.h"
 #include "media/engine/internal_encoder_factory.h"
@@ -49,7 +48,6 @@ webrtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface> CreateTestPCF(
   pcf_deps.network_thread = network_thread;
   pcf_deps.worker_thread = worker_thread;
   pcf_deps.signaling_thread = signaling_thread;
-  pcf_deps.task_queue_factory = CreateDefaultTaskQueueFactory();
   pcf_deps.event_log_factory = std::make_unique<RtcEventLogFactory>();
 
   pcf_deps.adm = CreateJavaAudioDeviceModule(jni, GetAppContext(jni).obj());
