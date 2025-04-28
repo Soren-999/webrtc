@@ -462,6 +462,24 @@
       "parentUuid": "2c891e8b_31cf89b9",
       "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766e57a3_5c938920",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-04-28T18:17:31Z",
+      "side": 1,
+      "message": "Updated to return `INVALID_PARAMETER` instead.",
+      "parentUuid": "174bcd6c_02dc73d6",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
