@@ -23,7 +23,9 @@
 #include "api/audio_options.h"
 #include "api/candidate.h"
 #include "api/data_channel_interface.h"
+#include "api/enable_media_with_defaults.h"
 #include "api/environment/environment.h"
+#include "api/environment/environment_factory.h"
 #include "api/jsep.h"
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
@@ -36,10 +38,8 @@
 #include "api/sequence_checker.h"
 #include "api/set_local_description_observer_interface.h"
 #include "api/set_remote_description_observer_interface.h"
-#include "api/test/create_time_controller.h"
 #include "api/test/network_emulation/network_emulation_interfaces.h"
 #include "api/test/network_emulation_manager.h"
-#include "api/transport/field_trial_based_config.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_source_interface.h"
@@ -282,10 +282,10 @@ PeerScenarioClient::PeerScenarioClient(
   pcf_deps.worker_thread = worker_thread_.get();
   pcf_deps.socket_factory = manager->socket_factory();
   pcf_deps.network_manager = manager->ReleaseNetworkManager();
-  pcf_deps.task_queue_factory =
-      net->time_controller()->CreateTaskQueueFactory();
+  pcf_deps.env =
+      CreateEnvironment(net->time_controller()->CreateTaskQueueFactory(),
+                        net->time_controller()->GetClock());
   pcf_deps.event_log_factory = std::make_unique<RtcEventLogFactory>();
-  pcf_deps.trials = std::make_unique<FieldTrialBasedConfig>();
 
   pcf_deps.adm = TestAudioDeviceModule::Create(
       task_queue_factory_,
@@ -311,7 +311,7 @@ PeerScenarioClient::PeerScenarioClient(
             OpenH264DecoderTemplateAdapter, Dav1dDecoderTemplateAdapter>>();
   }
 
-  EnableMediaWithDefaultsAndTimeController(*net->time_controller(), pcf_deps);
+  EnableMediaWithDefaults(pcf_deps);
 
   pcf_deps.fec_controller_factory = nullptr;
   pcf_deps.network_controller_factory = nullptr;

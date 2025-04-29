@@ -20,9 +20,9 @@
 #include "api/audio_codecs/opus/audio_encoder_opus.h"
 #include "api/create_peerconnection_factory.h"
 #include "api/enable_media.h"
+#include "api/environment/environment_factory.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
-#include "api/task_queue/default_task_queue_factory.h"
 #include "api/video_codecs/video_decoder_factory_template.h"
 #include "api/video_codecs/video_decoder_factory_template_dav1d_adapter.h"
 #include "api/video_codecs/video_decoder_factory_template_libvpx_vp8_adapter.h"
@@ -39,7 +39,7 @@ namespace webrtc {
 
 void CreateSomeMediaDeps(PeerConnectionFactoryDependencies& media_deps) {
   media_deps.adm = AudioDeviceModule::Create(
-      AudioDeviceModule::kDummyAudio, media_deps.task_queue_factory.get());
+      AudioDeviceModule::kDummyAudio, &media_deps.env->task_queue_factory());
   media_deps.audio_encoder_factory =
       webrtc::CreateAudioEncoderFactory<webrtc::AudioEncoderOpus>();
   media_deps.audio_decoder_factory =
@@ -58,7 +58,7 @@ void CreateSomeMediaDeps(PeerConnectionFactoryDependencies& media_deps) {
 
 webrtc::PeerConnectionFactoryDependencies CreateSomePcfDeps() {
   webrtc::PeerConnectionFactoryDependencies pcf_deps;
-  pcf_deps.task_queue_factory = CreateDefaultTaskQueueFactory();
+  pcf_deps.env = CreateEnvironment();
   pcf_deps.signaling_thread = webrtc::Thread::Current();
   pcf_deps.network_thread = webrtc::Thread::Current();
   pcf_deps.worker_thread = webrtc::Thread::Current();
@@ -85,7 +85,7 @@ void TestCase1ModularFactory() {
 
 void TestCase2RegularFactory() {
   PeerConnectionFactoryDependencies media_deps;
-  media_deps.task_queue_factory = CreateDefaultTaskQueueFactory();
+  media_deps.env = CreateEnvironment();
   CreateSomeMediaDeps(media_deps);
 
   auto peer_connection_factory = webrtc::CreatePeerConnectionFactory(
