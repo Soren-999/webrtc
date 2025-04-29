@@ -2476,7 +2476,7 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
   if (!disable_sdp_munging_checks_ &&
       HasUfragSdpMunging(desc.get(), last_created_desc)) {
     has_sdp_munged_ufrag_ = true;
-    if (pc_->trials().IsEnabled("WebRTC-NoSdpMangleUfrag")) {
+    if (!pc_->trials().IsDisabled("WebRTC-NoSdpMangleUfrag")) {
       RTC_LOG(LS_ERROR) << "Rejecting SDP because of ufrag modification";
       observer->OnSetLocalDescriptionComplete(
           RTCError(RTCErrorType::INVALID_MODIFICATION,
