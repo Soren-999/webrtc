@@ -80,12 +80,12 @@ static NSString const *kARDWSSMessagePayloadKey = @"msg";
   if (_state == kARDSignalingChannelStateRegistered) {
     NSString *payload = [[NSString alloc] initWithData:data
                                               encoding:NSUTF8StringEncoding];
-    NSDictionary *message = @{
+    NSDictionary *messageDict = @{
       @"cmd" : @"send",
       @"msg" : payload,
     };
     NSData *messageJSONObject =
-        [NSJSONSerialization dataWithJSONObject:message
+        [NSJSONSerialization dataWithJSONObject:messageDict
                                         options:NSJSONWritingPrettyPrinted
                                           error:nil];
     NSString *messageString =
