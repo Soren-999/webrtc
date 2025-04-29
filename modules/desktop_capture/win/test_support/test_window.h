@@ -36,6 +36,9 @@ WindowInfo CreateTestWindow(const WCHAR* window_title,
                             int width = 0,
                             LONG extended_styles = 0);
 
+WindowInfo CreateTestPowerPointWindow(const WCHAR* window_title,
+                                      const WCHAR* window_class);
+
 void ResizeTestWindow(HWND hwnd, int width, int height);
 
 void MoveTestWindow(HWND hwnd, int x, int y);

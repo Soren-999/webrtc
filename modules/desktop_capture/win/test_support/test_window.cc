@@ -74,6 +74,36 @@ WindowInfo CreateTestWindow(const WCHAR* window_title,
   return info;
 }
 
+WindowInfo CreateTestPowerPointWindow(const WCHAR* window_title,
+                                      const WCHAR* window_class) {
+  WindowInfo info;
+  ::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+                           GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                       reinterpret_cast<LPCWSTR>(&WindowProc),
+                       &info.window_instance);
+
+  WNDCLASSEXW wcex;
+  memset(&wcex, 0, sizeof(wcex));
+  wcex.cbSize = sizeof(wcex);
+  wcex.style = CS_NOCLOSE;
+  wcex.hInstance = info.window_instance;
+  wcex.lpfnWndProc = &WindowProc;
+  wcex.lpszClassName = window_class;
+  info.window_class = ::RegisterClassExW(&wcex);
+
+  info.hwnd = ::CreateWindowExW(
+      /*dwExStyle=*/0, window_class, window_title, /*dwStyle=*/WS_OVERLAPPED,
+      /*X=*/CW_USEDEFAULT,
+      /*Y=*/CW_USEDEFAULT, /*nWidth=*/200, /*nHeight=*/300,
+      /*parent_window=*/nullptr,
+      /*menu_bar=*/nullptr, info.window_instance,
+      /*additional_params=*/nullptr);
+
+  ::ShowWindow(info.hwnd, SW_SHOWNORMAL);
+  ::UpdateWindow(info.hwnd);
+  return info;
+}
+
 void ResizeTestWindow(const HWND hwnd, const int width, const int height) {
   // SWP_NOMOVE results in the x and y params being ignored.
   ::SetWindowPos(hwnd, HWND_TOP, /*x-coord=*/0, /*y-coord=*/0, width, height,
