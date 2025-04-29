@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db0ce4d_697e2c2e",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-04-29T08:32:44Z",
+      "side": 1,
+      "message": "When active resolution changes, we may need to restore the scaling factors.\n\nE.g. we switched to QVGA and everything is relative to QVGA input resolution, so the scaling factors we set to libaom are {1/1, 1/1, 1/1}. But then VGA and HD got enabled, so we need to set factors {1/4, 1/2, 1/1}, because the input resolution is now HD. Can\u0027t just assume 1/2 scaling as there are \"Half\" modes with 3:2 scaling factors.\n\nDone.",
+      "parentUuid": "1af086c4_7f5c1b18",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 62
+      },
+      "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae91212e_f17c541d",
@@ -64,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8802fa8_119bf262",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-04-29T08:32:44Z",
+      "side": 1,
+      "message": "I couldn\u0027t find anything about chaining operators in the style guide. Is it your preference?\nDone.",
+      "parentUuid": "ae91212e_f17c541d",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 43
+      },
+      "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c299b789_863bbaf2",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-04-29T07:38:26Z",
       "side": 1,
       "message": "I don\u0027t think it safe to move the `aom_codec_enc_config_set` call after `SetEncoderControlParameters`.",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 79
+      },
+      "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9918378b_dcb4da00",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-04-29T08:32:44Z",
+      "side": 1,
+      "message": "I think it is safe.\n\nFirst of all, it works in all the tests. I believe this scenario is covered quite well: with this CL a couple of libaom bugs were uncovered and fixed. So we are protected if some internal libaom change makes this order incorrect.\n\nThen, the `SetEncoderControlParameters(AV1E_SET_SVC_PARAMS)` itself just sets some SVC parameters in a separate struct [1]. It doesn\u0027t read `ctx-\u003ecfg`. On the other hand, the `aom_codec_enc_config_set` does check `ctx-\u003esvc` fields [2]. So if anything, it was incorrect before this change.\n\nLastly, the libaom tests do it in the current order: `AV1E_SET_SVC_PARAMS` and then `aom_codec_enc_config_set` [3]\n\nIf you still want, I can move the `SetEncoderControlParameters` below, but I don\u0027t believe it\u0027s needed.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/libaom/source/libaom/av1/av1_cx_iface.c;l\u003d3876;drc\u003de4cf34956df42224b48c77c9b4fbfafd9e7fa9dd \n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/libaom/source/libaom/av1/av1_cx_iface.c;l\u003d1582;drc\u003d73bcf25e4b0c06b1a86422a2fc30023c7b850f33\n\n[3] https://source.chromium.org/chromium/chromium/src/+/main:third_party/libaom/source/libaom/test/resize_test.cc;l\u003d1270-1284;drc\u003d8d368aa8764456b46df0b9ca751cf89b90c44a04",
+      "parentUuid": "c299b789_863bbaf2",
       "range": {
         "startLine": 880,
         "startChar": 0,
