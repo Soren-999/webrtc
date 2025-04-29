@@ -8,8 +8,6 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "modules/desktop_capture/win/full_screen_win_application_handler.h"
-
 #include <algorithm>
 #include <cwctype>
 #include <memory>
@@ -18,6 +16,8 @@
 
 #include "absl/strings/ascii.h"
 #include "absl/strings/match.h"
+#include "absl/strings/str_format.h"
+#include "modules/desktop_capture/win/full_screen_win_application_handler.h"
 #include "modules/desktop_capture/win/screen_capture_utils.h"
 #include "modules/desktop_capture/win/window_capture_utils.h"
 #include "rtc_base/arraysize.h"
@@ -38,23 +38,27 @@ bool CheckWindowClassName(HWND window, const wchar_t* class_name) {
   WCHAR buffer[kMaxClassNameLength];
 
   const int length = ::GetClassNameW(window, buffer, kMaxClassNameLength);
-  if (length <= 0)
+  if (length <= 0) {
     return false;
+  }
 
-  if (static_cast<size_t>(length) != classNameLength)
+  if (static_cast<size_t>(length) != classNameLength) {
     return false;
+  }
   return wcsncmp(buffer, class_name, classNameLength) == 0;
 }
 
 std::string WindowText(HWND window) {
   size_t len = ::GetWindowTextLength(window);
-  if (len == 0)
+  if (len == 0) {
     return std::string();
+  }
 
   std::vector<wchar_t> buffer(len + 1, 0);
   size_t copied = ::GetWindowTextW(window, buffer.data(), buffer.size());
-  if (copied == 0)
+  if (copied == 0) {
     return std::string();
+  }
   return webrtc::ToUtf8(buffer.data(), copied);
 }
 
@@ -64,10 +68,31 @@ DWORD WindowProcessId(HWND window) {
   return dwProcessId;
 }
 
+std::wstring GetPathByWindowId(HWND window_id) {
+  DWORD process_id = WindowProcessId(window_id);
+  HANDLE process =
+      ::OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, process_id);
+  if (process == NULL) {
+    return L"";
+  }
+  DWORD path_len = MAX_PATH;
+  WCHAR path[MAX_PATH];
+  std::wstring result;
+  if (::QueryFullProcessImageNameW(process, 0, path, &path_len)) {
+    result = std::wstring(path, path_len);
+  } else {
+    RTC_LOG_GLE(LS_ERROR) << "QueryFullProcessImageName failed.";
+  }
+
+  ::CloseHandle(process);
+  return result;
+}
+
 std::wstring FileNameFromPath(const std::wstring& path) {
   auto found = path.rfind(L"\\");
-  if (found == std::string::npos)
+  if (found == std::string::npos) {
     return path;
+  }
   return path.substr(found + 1);
 }
 
@@ -88,111 +113,143 @@ DesktopCapturer::SourceList GetProcessWindows(
                });
   return result;
 }
+}  // namespace
 
-class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
- public:
-  explicit FullScreenPowerPointHandler(DesktopCapturer::SourceId sourceId)
-      : FullScreenApplicationHandler(sourceId) {}
+FullScreenPowerPointHandler::FullScreenPowerPointHandler(
+    DesktopCapturer::SourceId sourceId)
+    : FullScreenApplicationHandler(sourceId) {
+  RTC_LOG(LS_ERROR) << "sourceID " << sourceId;
+}
 
-  ~FullScreenPowerPointHandler() override {}
-
-  DesktopCapturer::SourceId FindFullScreenWindow(
-      const DesktopCapturer::SourceList& window_list,
-      int64_t timestamp) const override {
-    if (!UseHeuristicFullscreenPowerPointWindows()) {
-      return 0;
-    }
-
-    if (window_list.empty())
-      return 0;
-
-    HWND original_window = reinterpret_cast<HWND>(GetSourceId());
-    if (GetWindowType(original_window) != WindowType::kEditor)
-      return 0;
-
-    DesktopCapturer::SourceList powerpoint_windows = GetProcessWindows(
-        window_list, WindowProcessId(original_window), original_window);
-
-    // No relevant window with the same process id as the `original_window` was
-    // found.
-    if (powerpoint_windows.empty())
-      return 0;
-
-    const std::string original_document_title =
-        GetDocumentTitleFromEditor(original_window);
-    for (const auto& source : powerpoint_windows) {
-      HWND window = reinterpret_cast<HWND>(source.id);
-
-      // Looking for fullscreen slide show window for the corresponding editor
-      // document
-      if (GetWindowType(window) == WindowType::kSlideShow &&
-          GetDocumentTitleFromSlideShow(window) == original_document_title) {
-        return source.id;
-      }
-    }
+DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
+    const DesktopCapturer::SourceList& window_list,
+    int64_t timestamp) const {
+  if (!UseHeuristicFullscreenPowerPointWindows()) {
     return 0;
   }
 
- private:
-  enum class WindowType { kEditor, kSlideShow, kOther };
-
-  WindowType GetWindowType(HWND window) const {
-    if (IsEditorWindow(window))
-      return WindowType::kEditor;
-    else if (IsSlideShowWindow(window))
-      return WindowType::kSlideShow;
-    else
-      return WindowType::kOther;
+  RTC_LOG(LS_ERROR) << __func__;
+  if (window_list.empty()) {
+    return 0;
   }
+  RTC_LOG(LS_ERROR) << __func__ << "GetSourceId() " << GetSourceId();
 
-  constexpr static char kDocumentTitleSeparator = '-';
-
-  // This function extracts the title from the editor. It needs to be
-  // updated everytime PowerPoint changes its editor title format. Currently, it
-  // supports editor title in the format "Window - Title - PowerPoint".
-  std::string GetDocumentTitleFromEditor(HWND window) const {
-    std::string title = WindowText(window);
-    return std::string(
-        absl::StripAsciiWhitespace(absl::string_view(title).substr(
-            0, title.rfind(kDocumentTitleSeparator))));
+  HWND original_window = reinterpret_cast<HWND>(GetSourceId());
+  if (GetWindowType(original_window) != WindowType::kEditor) {
+    return 0;
   }
+  RTC_LOG(LS_ERROR) << __func__ << "WindowProcessId(original_window) "
+                    << WindowProcessId(original_window);
 
-  // This function extracts the title from the slideshow when PowerPoint goes
-  // fullscreen. This function needs to be updated whenever PowerPoint changes
-  // its title format. Currently, it supports Fullscreen titles of the format
-  // "PowerPoint Slide Show - [Window - Title]" or "PowerPoint Slide Show -
-  // Window - Title".
-  std::string GetDocumentTitleFromSlideShow(HWND window) const {
-    std::string title = WindowText(window);
-    auto position = title.find(kDocumentTitleSeparator);
-    if (position != std::string::npos) {
-      title = std::string(absl::StripAsciiWhitespace(
-          absl::string_view(title).substr(position + 1, std::wstring::npos)));
+  DesktopCapturer::SourceList powerpoint_windows = GetProcessWindows(
+      window_list, WindowProcessId(original_window), original_window);
+
+  RTC_LOG(LS_ERROR) << __func__ << "powerpoint_windows.size() "
+                    << powerpoint_windows.size();
+  // No relevant window with the same process id as the `original_window` was
+  // found.
+  if (powerpoint_windows.empty()) {
+    return 0;
+  }
+  RTC_LOG(LS_ERROR) << __func__
+                    << "GetDocumentTitleFromEditor(original_window) "
+                    << GetDocumentTitleFromEditor(original_window);
+
+  const std::string original_document_title =
+      GetDocumentTitleFromEditor(original_window);
+  for (const auto& source : powerpoint_windows) {
+    HWND window = reinterpret_cast<HWND>(source.id);
+
+    RTC_LOG(LS_ERROR) << "source.id " << source.id;
+
+    /*
+    Code for getting path */
+
+    std::unique_ptr<FullScreenApplicationHandler> result;
+    std::wstring exe_path = GetPathByWindowId(window);
+    RTC_LOG(LS_ERROR) << "exe_path " << absl::StrFormat("%s", exe_path);
+    std::wstring file_name = FileNameFromPath(exe_path);
+    RTC_LOG(LS_ERROR) << "file_name " << absl::StrFormat("%s", file_name);
+    // std::transform(file_name.begin(), file_name.end(), file_name.begin(),
+    //                std::towupper);
+
+    /**/
+    // Looking for fullscreen slide show window for the corresponding editor
+    // document
+    RTC_LOG(LS_ERROR) << __func__ << "GetDocumentTitleFromSlideShow(window) "
+                      << GetDocumentTitleFromSlideShow(window);
+    if (GetWindowType(window) == WindowType::kSlideShow &&
+        GetDocumentTitleFromSlideShow(window) == original_document_title) {
+      return source.id;
     }
+  }
+  return 0;
+}
 
-    auto left_bracket_pos = title.find("[");
-    auto right_bracket_pos = title.rfind("]");
-    if (left_bracket_pos == std::string::npos ||
-        right_bracket_pos == std::string::npos ||
-        right_bracket_pos <= left_bracket_pos) {
-      return title;
-    }
-
-    return std::string(absl::StripAsciiWhitespace(title.substr(
-        left_bracket_pos + 1, right_bracket_pos - left_bracket_pos - 1)));
+WindowType FullScreenPowerPointHandler::GetWindowType(HWND window) const {
+  if (IsEditorWindow(window)) {
+    RTC_LOG(LS_ERROR) << "kEditor ";
+    return WindowType::kEditor;
+  } else if (IsSlideShowWindow(window)) {
+    RTC_LOG(LS_ERROR) << "kSlideShow ";
+    return WindowType::kSlideShow;
   }
 
-  bool IsEditorWindow(HWND window) const {
-    return CheckWindowClassName(window, L"PPTFrameClass");
+  RTC_LOG(LS_ERROR) << "kOther ";
+  return WindowType::kOther;
+}
+
+constexpr static char kDocumentTitleSeparator = '-';
+
+// This function extracts the title from the editor. It needs to be
+// updated everytime PowerPoint changes its editor title format. Currently, it
+// supports editor title in the format "Window - Title - PowerPoint".
+std::string FullScreenPowerPointHandler::GetDocumentTitleFromEditor(
+    HWND window) const {
+  std::string title = WindowText(window);
+  return std::string(absl::StripAsciiWhitespace(absl::string_view(title).substr(
+      0, title.rfind(kDocumentTitleSeparator))));
+}
+
+// This function extracts the title from the slideshow when PowerPoint goes
+// fullscreen. This function needs to be updated whenever PowerPoint changes
+// its title format. Currently, it supports Fullscreen titles of the format
+// "PowerPoint Slide Show - [Window - Title]" or "PowerPoint Slide Show -
+// Window - Title".
+std::string FullScreenPowerPointHandler::GetDocumentTitleFromSlideShow(
+    HWND window) const {
+  std::string title = WindowText(window);
+  auto position = title.find(kDocumentTitleSeparator);
+  if (position != std::string::npos) {
+    title = std::string(absl::StripAsciiWhitespace(
+        absl::string_view(title).substr(position + 1, std::wstring::npos)));
   }
 
-  bool IsSlideShowWindow(HWND window) const {
-    const LONG style = ::GetWindowLong(window, GWL_STYLE);
-    const bool min_box = WS_MINIMIZEBOX & style;
-    const bool max_box = WS_MAXIMIZEBOX & style;
-    return !min_box && !max_box;
+  auto left_bracket_pos = title.find("[");
+  auto right_bracket_pos = title.rfind("]");
+  if (left_bracket_pos == std::string::npos ||
+      right_bracket_pos == std::string::npos ||
+      right_bracket_pos <= left_bracket_pos) {
+    return title;
   }
-};
+
+  return std::string(absl::StripAsciiWhitespace(title.substr(
+      left_bracket_pos + 1, right_bracket_pos - left_bracket_pos - 1)));
+}
+
+bool FullScreenPowerPointHandler::IsEditorWindow(HWND window) const {
+  return CheckWindowClassName(window, L"PPTFrameClass");
+}
+
+bool FullScreenPowerPointHandler::IsSlideShowWindow(HWND window) const {
+  const LONG_PTR style = ::GetWindowLongPtr(window, GWL_STYLE);
+  RTC_LOG(LS_ERROR) << "style " << style;
+  const bool min_box = WS_MINIMIZEBOX & style;
+  RTC_LOG(LS_ERROR) << "min_box " << min_box;
+  const bool max_box = WS_MAXIMIZEBOX & style;
+  RTC_LOG(LS_ERROR) << "max_box " << max_box;
+  return !min_box && !max_box;
+}
 
 class OpenOfficeApplicationHandler : public FullScreenApplicationHandler {
  public:
@@ -202,8 +259,9 @@ class OpenOfficeApplicationHandler : public FullScreenApplicationHandler {
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
       int64_t timestamp) const override {
-    if (window_list.empty())
+    if (window_list.empty()) {
       return 0;
+    }
 
     DWORD process_id = WindowProcessId(reinterpret_cast<HWND>(GetSourceId()));
 
@@ -235,8 +293,9 @@ class OpenOfficeApplicationHandler : public FullScreenApplicationHandler {
                        return IsSlideShowWindow(x);
                      });
 
-    if (slide_show_window == app_windows.end())
+    if (slide_show_window == app_windows.end()) {
       return 0;
+    }
 
     return slide_show_window->id;
   }
@@ -261,26 +320,6 @@ class OpenOfficeApplicationHandler : public FullScreenApplicationHandler {
                                 L"SALTMPSUBFRAME");
   }
 };
-
-std::wstring GetPathByWindowId(HWND window_id) {
-  DWORD process_id = WindowProcessId(window_id);
-  HANDLE process =
-      ::OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, process_id);
-  if (process == NULL)
-    return L"";
-  DWORD path_len = MAX_PATH;
-  WCHAR path[MAX_PATH];
-  std::wstring result;
-  if (::QueryFullProcessImageNameW(process, 0, path, &path_len))
-    result = std::wstring(path, path_len);
-  else
-    RTC_LOG_GLE(LS_ERROR) << "QueryFullProcessImageName failed.";
-
-  ::CloseHandle(process);
-  return result;
-}
-
-}  // namespace
 
 std::unique_ptr<FullScreenApplicationHandler>
 CreateFullScreenWinApplicationHandler(DesktopCapturer::SourceId source_id) {

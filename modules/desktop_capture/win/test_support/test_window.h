@@ -18,6 +18,7 @@
 namespace webrtc {
 
 typedef unsigned char uint8_t;
+const WCHAR kWindowClass[] = L"DesktopCaptureTestWindowClass";
 
 // Define an arbitrary color for the test window with unique R, G, and B values
 // so consumers can verify captured content in tests.
@@ -32,6 +33,7 @@ struct WindowInfo {
 };
 
 WindowInfo CreateTestWindow(const WCHAR* window_title,
+                            const WCHAR* window_class = kWindowClass,
                             int height = 0,
                             int width = 0,
                             LONG extended_styles = 0);

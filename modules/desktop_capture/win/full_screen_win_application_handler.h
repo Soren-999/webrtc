@@ -11,11 +11,54 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_FULL_SCREEN_WIN_APPLICATION_HANDLER_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_FULL_SCREEN_WIN_APPLICATION_HANDLER_H_
 
+#include <algorithm>
+#include <cwctype>
 #include <memory>
+#include <string>
+#include <vector>
 
+#include "absl/strings/ascii.h"
+#include "absl/strings/match.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
+#include "modules/desktop_capture/win/screen_capture_utils.h"
+#include "modules/desktop_capture/win/window_capture_utils.h"
+#include "rtc_base/arraysize.h"
+#include "rtc_base/logging.h"  // For RTC_LOG_GLE
+#include "rtc_base/string_utils.h"
 
 namespace webrtc {
+
+enum class WindowType { kEditor, kSlideShow, kOther };
+
+class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
+ public:
+  explicit FullScreenPowerPointHandler(DesktopCapturer::SourceId sourceId);
+
+  ~FullScreenPowerPointHandler() override {}
+
+  DesktopCapturer::SourceId FindFullScreenWindow(
+      const DesktopCapturer::SourceList& window_list,
+      int64_t timestamp) const override;
+
+ private:
+  WindowType GetWindowType(HWND window) const;
+
+  // This function extracts the title from the editor. It needs to be
+  // updated everytime PowerPoint changes its editor title format. Currently, it
+  // supports editor title in the format "Window - Title - PowerPoint".
+  std::string GetDocumentTitleFromEditor(HWND window) const;
+
+  // This function extracts the title from the slideshow when PowerPoint goes
+  // fullscreen. This function needs to be updated whenever PowerPoint changes
+  // its title format. Currently, it supports Fullscreen titles of the format
+  // "PowerPoint Slide Show - [Window - Title]" or "PowerPoint Slide Show -
+  // Window - Title".
+  std::string GetDocumentTitleFromSlideShow(HWND window) const;
+
+  bool IsEditorWindow(HWND window) const;
+
+  bool IsSlideShowWindow(HWND window) const;
+};
 
 std::unique_ptr<FullScreenApplicationHandler>
 CreateFullScreenWinApplicationHandler(DesktopCapturer::SourceId sourceId);
