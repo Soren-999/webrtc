@@ -34,6 +34,92 @@
       "parentUuid": "4cdab1b1_958e2893",
       "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3bcb9c7_b77d0b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-29T11:53:52Z",
+      "side": 1,
+      "message": "Ack, so the receiver\u0027s max buffer is limited to the receive window. That\u0027s good.",
+      "parentUuid": "8ab499a5_a1e6c384",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8992354a_85eb1c9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-29T11:53:52Z",
+      "side": 1,
+      "message": "I think this is ready to go, with some tweaks to documentation.",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75cff792_f479369a",
+        "filename": "net/dcsctp/public/dcsctp_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-29T11:53:52Z",
+      "side": 1,
+      "message": "What is the value when enable_receive_pull_mode is false? always zero?\nSince FlushMessages predates this CL, will there be cases where GetNextMessage has to be called even though enable_receive_pull_mode is false? Will MessagesReady() be nonzero for this case?",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98e7c8d_e5179993",
+        "filename": "net/dcsctp/rx/reassembly_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-29T11:53:52Z",
+      "side": 1,
+      "message": "Remove reference to FlushMessages?",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7df8f9_280e2b2f",
+        "filename": "net/dcsctp/socket/dcsctp_socket_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-29T11:53:52Z",
+      "side": 1,
+      "message": "```suggestion\n  // Calling the pull-mode API with it not enabled just returns false.\n```",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
