@@ -36,16 +36,21 @@ namespace webrtc {
 // (unless using CreateNoGlobal):
 class FieldTrials : public FieldTrialsRegistry {
  public:
-  explicit FieldTrials(absl::string_view s);
+  struct SetGlobalTag {};
+  struct NoGlobalTag {};
+
+  explicit FieldTrials(absl::string_view s) : FieldTrials(s, SetGlobalTag()) {}
+  FieldTrials(absl::string_view s, SetGlobalTag);
+  FieldTrials(absl::string_view s, NoGlobalTag);
   ~FieldTrials();
 
   // Create a FieldTrials object that is not reading/writing from
   // global variable (i.e can not be used for all parts of webrtc).
-  static std::unique_ptr<FieldTrials> CreateNoGlobal(absl::string_view s);
+  static std::unique_ptr<FieldTrials> CreateNoGlobal(absl::string_view s) {
+    return std::make_unique<FieldTrials>(s, NoGlobalTag());
+  }
 
  private:
-  explicit FieldTrials(absl::string_view s, bool);
-
   std::string GetValue(absl::string_view key) const override;
 
   const bool uses_global_;

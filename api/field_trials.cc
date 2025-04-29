@@ -59,7 +59,7 @@ std::atomic<bool> instance_created_{false};
 
 namespace webrtc {
 
-FieldTrials::FieldTrials(absl::string_view s)
+FieldTrials::FieldTrials(absl::string_view s, SetGlobalTag)
     : uses_global_(true),
       field_trial_string_(s),
       previous_field_trial_string_(webrtc::field_trial::GetFieldTrialString()),
@@ -70,11 +70,7 @@ FieldTrials::FieldTrials(absl::string_view s)
       << "Only one instance may be instanciated at any given time!";
 }
 
-std::unique_ptr<FieldTrials> FieldTrials::CreateNoGlobal(absl::string_view s) {
-  return std::unique_ptr<FieldTrials>(new FieldTrials(s, true));
-}
-
-FieldTrials::FieldTrials(absl::string_view s, bool)
+FieldTrials::FieldTrials(absl::string_view s, NoGlobalTag)
     : uses_global_(false),
       previous_field_trial_string_(nullptr),
       key_value_map_(InsertIntoMap(s)) {}
