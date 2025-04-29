@@ -60,6 +60,7 @@ class AudioDeviceModule : public webrtc::RefCountInterface {
   };
 
  public:
+  [[deprecated("Use CreateAudioDeviceModule instead")]]
   // Creates a default ADM for usage in production code.
   static scoped_refptr<AudioDeviceModule> Create(
       AudioLayer audio_layer, TaskQueueFactory* task_queue_factory);

@@ -665,6 +665,10 @@ rtc_library("rtc_audio_video") {
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 
+  if (rtc_include_internal_audio_device) {
+    deps += [ "../api/audio:create_audio_device_module" ]
+  }
+
   sources = [
     "engine/adm_helpers.cc",
     "engine/adm_helpers.h",
