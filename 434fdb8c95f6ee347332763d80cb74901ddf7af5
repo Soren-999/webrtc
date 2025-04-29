@@ -34,6 +34,24 @@
       "parentUuid": "cefb851f_7945ac38",
       "revId": "434fdb8c95f6ee347332763d80cb74901ddf7af5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe52d7c_cf15cf73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-29T09:31:15Z",
+      "side": 1,
+      "message": "Seems that prevailing opinion is that we should leave the advice in https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#webrtc-gn-templates as-is, and keep using rtc_source_set and rtc_shared_library, in which case this one is the right thing to do. Asking Mirko to do the close review.",
+      "parentUuid": "e8aa8918_598b8008",
+      "revId": "434fdb8c95f6ee347332763d80cb74901ddf7af5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
