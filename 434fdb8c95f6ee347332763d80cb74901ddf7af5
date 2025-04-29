@@ -52,6 +52,24 @@
       "parentUuid": "e8aa8918_598b8008",
       "revId": "434fdb8c95f6ee347332763d80cb74901ddf7af5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a1781c_0be84f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-29T18:11:06Z",
+      "side": 1,
+      "message": "missing \")\" in that table, fixed too!",
+      "parentUuid": "7fe52d7c_cf15cf73",
+      "revId": "434fdb8c95f6ee347332763d80cb74901ddf7af5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
