@@ -157,6 +157,30 @@
       },
       "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a792e4_04b17e6c",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-04-29T09:07:37Z",
+      "side": 1,
+      "message": "Ok, just to be on the safe side, let\u0027s not change the order of calls. Updated.",
+      "parentUuid": "9918378b_dcb4da00",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 79
+      },
+      "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
