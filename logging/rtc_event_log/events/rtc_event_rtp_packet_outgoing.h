@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -24,6 +25,7 @@
 #include "api/rtc_event_log/rtc_event.h"
 #include "logging/rtc_event_log/events/logged_rtp_rtcp.h"
 #include "logging/rtc_event_log/events/rtc_event_log_parse_status.h"
+#include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet.h"
 
 namespace webrtc {
@@ -70,6 +72,9 @@ class RtcEventRtpPacketOutgoing final : public RtcEvent {
   size_t header_length() const { return packet_.headers_size(); }
   size_t padding_length() const { return packet_.padding_size(); }
   int probe_cluster_id() const { return probe_cluster_id_; }
+  std::optional<RtpPacketMediaType> packet_type() const {
+    return packet_type_;
+  }
 
   static std::string Encode(ArrayView<const RtcEvent*> /* batch */) {
     // TODO(terelius): Implement
@@ -90,6 +95,7 @@ class RtcEventRtpPacketOutgoing final : public RtcEvent {
   const RtpPacket packet_;
   // TODO(eladalon): Delete `probe_cluster_id_` along with legacy encoding.
   const int probe_cluster_id_;
+  const std::optional<RtpPacketMediaType> packet_type_;
 };
 
 }  // namespace webrtc
