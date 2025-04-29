@@ -498,6 +498,24 @@
       "parentUuid": "766e57a3_5c938920",
       "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e684c4_69ea4ddf",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-29T05:10:01Z",
+      "side": 1,
+      "message": "Let\u0027s think about the error code to be returned in a later CL. We\u0027ll have to expand the enum with a new code if we want a different result.\nGood fix.",
+      "parentUuid": "3505ffa7_ac30c5fa",
+      "revId": "9b6ddc393ce873264375c81e0dfe1e2eaf29927f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
