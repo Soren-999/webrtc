@@ -8,8 +8,6 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "modules/desktop_capture/win/wgc_capturer_win.h"
-
 #include <string>
 #include <utility>
 #include <vector>
@@ -19,6 +17,7 @@
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/win/test_support/test_window.h"
 #include "modules/desktop_capture/win/wgc_capture_session.h"
+#include "modules/desktop_capture/win/wgc_capturer_win.h"
 #include "modules/desktop_capture/win/window_capture_utils.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -131,8 +130,8 @@ class WgcCapturerWinTest : public ::testing::TestWithParam<CaptureType>,
     window_thread_->Start();
     SendTask(window_thread_.get(), [this, window_width, window_height]() {
       window_thread_id_ = GetCurrentThreadId();
-      window_info_ =
-          CreateTestWindow(kWindowTitle, window_height, window_width);
+      window_info_ = CreateTestWindow(kWindowTitle, kWindowClass, window_height,
+                                      window_width);
       window_open_ = true;
 
       while (!IsWindowResponding(window_info_.hwnd)) {
@@ -187,8 +186,9 @@ class WgcCapturerWinTest : public ::testing::TestWithParam<CaptureType>,
             return src.id == reinterpret_cast<intptr_t>(window_info_.hwnd);
           });
 
-      if (it != sources.end())
+      if (it != sources.end()) {
         src_id = it->id;
+      }
     } while (src_id != reinterpret_cast<intptr_t>(window_info_.hwnd));
 
     return src_id;
@@ -209,10 +209,12 @@ class WgcCapturerWinTest : public ::testing::TestWithParam<CaptureType>,
     int success_count = 0;
     for (int i = 0; success_count < num_captures && i < max_tries; i++) {
       capturer_->CaptureFrame();
-      if (result_ == DesktopCapturer::Result::ERROR_PERMANENT)
+      if (result_ == DesktopCapturer::Result::ERROR_PERMANENT) {
         break;
-      if (result_ == DesktopCapturer::Result::SUCCESS)
+      }
+      if (result_ == DesktopCapturer::Result::SUCCESS) {
         success_count++;
+      }
     }
 
     total_successful_captures_ += success_count;
@@ -366,10 +368,11 @@ TEST(WgcCapturerNoMonitorTest, NoMonitors) {
 
   // A bug in the DWM (Desktop Window Manager) prevents it from providing image
   // data if there are no displays attached. This was fixed in Windows 11.
-  if (webrtc::rtc_win::GetVersion() < webrtc::rtc_win::Version::VERSION_WIN11)
+  if (webrtc::rtc_win::GetVersion() < webrtc::rtc_win::Version::VERSION_WIN11) {
     EXPECT_FALSE(IsWgcSupported(CaptureType::kWindow));
-  else
+  } else {
     EXPECT_TRUE(IsWgcSupported(CaptureType::kWindow));
+  }
 }
 
 class WgcCapturerMonitorTest : public WgcCapturerWinTest {
@@ -456,8 +459,9 @@ TEST_F(WgcCapturerWindowTest, SelectClosedWindow) {
 TEST_F(WgcCapturerWindowTest, UnsupportedWindowStyle) {
   // Create a window with the WS_EX_TOOLWINDOW style, which WGC does not
   // support.
-  window_info_ = CreateTestWindow(kWindowTitle, kMediumWindowWidth,
-                                  kMediumWindowHeight, WS_EX_TOOLWINDOW);
+  window_info_ =
+      CreateTestWindow(kWindowTitle, kWindowClass, kMediumWindowWidth,
+                       kMediumWindowHeight, WS_EX_TOOLWINDOW);
   capturer_ = WgcCapturerWin::CreateRawWindowCapturer(
       DesktopCaptureOptions::CreateDefault());
   DesktopCapturer::SourceList sources;
