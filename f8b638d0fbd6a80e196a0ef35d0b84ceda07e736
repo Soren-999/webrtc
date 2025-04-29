@@ -16,6 +16,24 @@
       "message": "I could have sworn I wrote comments on this one before....\n\nWhat happens when packet arrive but the client doesn\u0027t call the \"fetch\" API for a while? Do they accumulate, and if so, how long do they accumulate, and what happens when they don\u0027t - are they not-acked so that they will accumulate at sender instead?\n\nPull mode is great, but requires addressing what happens if the pull doesn\u0027t.",
       "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab499a5_a1e6c384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-04-29T11:38:32Z",
+      "side": 1,
+      "message": "If the receiver doesn\u0027t pull, then nothing will be dropped - first the receive window will be filled, and when it\u0027s full, the sender isn\u0027t allowed to send more (well, it\u0027s allowed to have one segment in-flight at any time), so sent data will be queuing on the send side - in the send queue. If it becomes full, then sends will be denied. The sender will get a error when calling Send(). \n\nThis behaviour is not specific to dcSCTP - this is how all implementations should behave according to the RFC, so I would say that the RFC becomes the documentation.",
+      "parentUuid": "4cdab1b1_958e2893",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
