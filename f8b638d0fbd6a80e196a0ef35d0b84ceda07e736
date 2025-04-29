@@ -71,6 +71,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "733afdec_823659db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-04-29T20:48:28Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75cff792_f479369a",
@@ -84,6 +101,24 @@
       "writtenOn": "2025-04-29T11:53:52Z",
       "side": 1,
       "message": "What is the value when enable_receive_pull_mode is false? always zero?\nSince FlushMessages predates this CL, will there be cases where GetNextMessage has to be called even though enable_receive_pull_mode is false? Will MessagesReady() be nonzero for this case?",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d802042f_49f66d2a",
+        "filename": "net/dcsctp/public/dcsctp_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-04-29T20:48:28Z",
+      "side": 1,
+      "message": "I\u0027m clarifying - yes, it will always return zero and it\u0027s not dangerous to call.",
+      "parentUuid": "75cff792_f479369a",
       "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -105,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58380e92_a892c6f3",
+        "filename": "net/dcsctp/rx/reassembly_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-04-29T20:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98e7c8d_e5179993",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7df8f9_280e2b2f",
@@ -118,6 +171,24 @@
       "writtenOn": "2025-04-29T11:53:52Z",
       "side": 1,
       "message": "```suggestion\n  // Calling the pull-mode API with it not enabled just returns false.\n```",
+      "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c74cd1_bff61783",
+        "filename": "net/dcsctp/socket/dcsctp_socket_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-04-29T20:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7df8f9_280e2b2f",
       "revId": "f8b638d0fbd6a80e196a0ef35d0b84ceda07e736",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
