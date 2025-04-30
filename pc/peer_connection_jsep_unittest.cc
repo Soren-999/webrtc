@@ -2400,4 +2400,17 @@ TEST_F(PeerConnectionJsepTest, BundleOnlySectionDoesNotNeedRtcpMux) {
   EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
 }
 
+// This test is a regression test for crbug.com/410960672
+TEST_F(PeerConnectionJsepTest, OfferRollbackRemoveReoffer) {
+  auto caller = CreatePeerConnection();
+  // Add first video track.
+  auto sender = caller->AddVideoTrack("foo");
+  caller->SetLocalDescription(caller->CreateOffer());
+  caller->SetRemoteDescription(caller->CreateRollback());
+  RTCError error = caller->pc()->RemoveTrackOrError(sender);
+  EXPECT_THAT(error, IsRtcOk());
+  auto offer = caller->CreateOffer();
+  caller->SetLocalDescription(std::move(offer));
+}
+
 }  // namespace webrtc
