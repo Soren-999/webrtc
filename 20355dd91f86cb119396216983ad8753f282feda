@@ -33,6 +33,69 @@
       "message": "Calling on Kari for iOS....",
       "revId": "20355dd91f86cb119396216983ad8753f282feda",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32b1ad7_bc20ebaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-04-30T07:13:55Z",
+      "side": 1,
+      "message": "Thanks! LGTM % nits.",
+      "revId": "20355dd91f86cb119396216983ad8753f282feda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6837c31f_2dde9f9f",
+        "filename": "examples/objc/AppRTCMobile/ARDWebSocketChannel.m",
+        "patchSetId": 35
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-04-30T07:13:55Z",
+      "side": 1,
+      "message": "nit: I don\u0027t really like this name, maybe just move the declaration inline and delete the variable?",
+      "range": {
+        "startLine": 88,
+        "startChar": 48,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "20355dd91f86cb119396216983ad8753f282feda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131a5b2e_e153d094",
+        "filename": "sdk/objc/components/network/RTCNetworkMonitor.mm",
+        "patchSetId": 35
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-04-30T07:13:55Z",
+      "side": 1,
+      "message": "nit: prefer assigning `self` to a strong reference and calling the observer",
+      "range": {
+        "startLine": 98,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 63
+      },
+      "revId": "20355dd91f86cb119396216983ad8753f282feda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
