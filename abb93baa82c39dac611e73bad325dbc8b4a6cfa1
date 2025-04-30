@@ -16,6 +16,24 @@
       "message": "One thing I don\u0027t understand (and don\u0027t see a test for):\nWill running tests with --force-field-trials\u003d\"foo/Enabled/\" still have the right effect on any tests that don\u0027t explicitly set field trials?",
       "revId": "abb93baa82c39dac611e73bad325dbc8b4a6cfa1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ea0aaf_dfb98ed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-30T20:07:26Z",
+      "side": 1,
+      "message": "depends on the test.\nOur main test entry points does set global field trials:\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/test/test_main_lib.cc#147\nThere is an issue that suggests not to: http://bugs.webrtc.org/42225026\n\nSome tests do query field trials from the global field string, usually indirectly through the default environment that still fallback to the global field trial string.\nSome tests were updated to propagate explicitly set field trials, those would ignore the test flag.\n\nHowever changing FieldTrials not to set the global field string doesn\u0027t change anything of what is written above.\n\nTools that use FieldTrial (RtpVideoReplay and AudioProcessing testing tool) configure WebRTC::FieldTrials from the command line flag, but code under test query field trials through that object because it is propagated.",
+      "parentUuid": "5e35ba53_43db4243",
+      "revId": "abb93baa82c39dac611e73bad325dbc8b4a6cfa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
