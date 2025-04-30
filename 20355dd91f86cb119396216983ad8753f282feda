@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b76f5d8_cf84ef7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-30T00:37:00Z",
+      "side": 1,
+      "message": "I prevailed! Actually enabling -Wshadow will be done as a one-liner follow-up.\n\nhttps://webrtc-review.googlesource.com/c/src/+/387924?checksPatchset\u003d34\u0026tab\u003dchecks\nPS34 passed the dry-run with -Wshadow showing that everything is green now..\n\nWill need some iOS eyes.",
+      "revId": "20355dd91f86cb119396216983ad8753f282feda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

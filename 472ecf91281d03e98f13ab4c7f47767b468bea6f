@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397d4890_b857bd79",
+        "filename": "examples/objc/AppRTCMobile/third_party/SocketRocket/SRWebSocket.m",
+        "patchSetId": 8
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-30T00:37:00Z",
+      "side": 1,
+      "message": "upstream version is here:\nhttps://github.com/facebookincubator/SocketRocket/blob/main/SocketRocket/SRWebSocket.m\nI assume apprtdemo relies on a 2015-ish version?",
+      "revId": "472ecf91281d03e98f13ab4c7f47767b468bea6f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb02b27_8a1beb68",
+        "filename": "sdk/objc/native/src/audio/audio_device_ios.mm",
+        "patchSetId": 8
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-30T00:37:00Z",
+      "side": 1,
+      "message": "would it be better to reuse session instead of redeclaring it?",
+      "revId": "472ecf91281d03e98f13ab4c7f47767b468bea6f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

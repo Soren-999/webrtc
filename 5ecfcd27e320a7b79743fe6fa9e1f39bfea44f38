@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85debc75_0b15370c",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-30T00:37:00Z",
+      "side": 1,
+      "message": "this looks like an ancient mutex? Paged Tommi for a modern variant but separate issue.",
+      "revId": "5ecfcd27e320a7b79743fe6fa9e1f39bfea44f38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

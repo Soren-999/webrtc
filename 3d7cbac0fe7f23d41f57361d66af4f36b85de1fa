@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdbed17_9ffb4614",
+        "filename": "sdk/objc/unittests/RTCPeerConnectionFactory_xctest.m",
+        "patchSetId": 34
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-30T00:37:00Z",
+      "side": 0,
+      "message": "not missing the days when our JS code looked like this ;-)",
+      "revId": "3d7cbac0fe7f23d41f57361d66af4f36b85de1fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
