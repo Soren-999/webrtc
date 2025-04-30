@@ -2400,4 +2400,21 @@ TEST_F(PeerConnectionJsepTest, BundleOnlySectionDoesNotNeedRtcpMux) {
   EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
 }
 
+// This test is a regression test for crbug.com/410960672
+TEST_F(PeerConnectionJsepTest, OfferRollbackRemoveReoffer) {
+  auto caller = CreatePeerConnection();
+  // Add first video track.
+  auto sender = caller->AddVideoTrack("foo");
+  caller->SetLocalDescription(caller->CreateOffer());
+  RTC_LOG(LS_ERROR) << "DEBUG: SRD(rollback)";
+  caller->SetRemoteDescription(caller->CreateRollback());
+  RTC_LOG(LS_ERROR) << "DEBUG: RemoveTrack";
+  RTCError error = caller->pc()->RemoveTrackOrError(sender);
+  EXPECT_TRUE(error.ok());
+  auto offer = caller->CreateOffer();
+  RTC_LOG(LS_ERROR) << "DEBUG: Offer(2) is " << *offer;
+  RTC_LOG(LS_ERROR) << "DEBUG: SLD(2)";
+  caller->SetLocalDescription(std::move(offer));
+}
+
 }  // namespace webrtc
