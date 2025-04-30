@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'c5d386d663279bd27fde52ab88d54a3cb577fd95',
+  'chromium_revision': '7e202445cd53202866a94d9a9effdc6c955e653d',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -73,9 +73,9 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@21c29fc96cd4f11cef7215683362cf812e464917',
+    'https://chromium.googlesource.com/chromium/src/base@d8bf42ac73f0b26ff4ea73f299bba45766afc157',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@54a242f2d53a68c2002e5b9e9f8ded597804c3bb',
+    'https://chromium.googlesource.com/chromium/src/build@24f5a14e162b61fbaaa85ff2d2f7afeddeb58434',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@2bf618c359b513ad97a286e09c5089944e698ed1',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -90,13 +90,13 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@3291a34ffb7203c906217cce3c04a5737e61e903',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@fdb5d002fe914834a1f3a21daf91bf5f8e5a4d74',
+    'https://chromium.googlesource.com/chromium/src/third_party@85b8170089646946f9e025f6d4c1538edd79ce85',
 
   'src/buildtools/linux64': {
     'packages': [
       {
         'package': 'gn/gn/linux-${{arch}}',
-        'version': 'git_revision:85cc21e94af590a267c1c7a47020d9b420f8a033',
+        'version': 'git_revision:487f8353f15456474437df32bb186187b0940b45',
       }
     ],
     'dep_type': 'cipd',
@@ -106,7 +106,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/mac-${{arch}}',
-        'version': 'git_revision:85cc21e94af590a267c1c7a47020d9b420f8a033',
+        'version': 'git_revision:487f8353f15456474437df32bb186187b0940b45',
       }
     ],
     'dep_type': 'cipd',
@@ -116,7 +116,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/windows-amd64',
-        'version': 'git_revision:85cc21e94af590a267c1c7a47020d9b420f8a033',
+        'version': 'git_revision:487f8353f15456474437df32bb186187b0940b45',
       }
     ],
     'dep_type': 'cipd',
@@ -503,7 +503,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@5106a2a7c6d26b94288b8230b53c8e92008dd259',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@e68f172a18d586c351d58eb20afd909b39118575',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@4eb583ccf263251865f5b7bf1c6ce3f86c52a384',
+    'https://chromium.googlesource.com/chromium/src/tools@dc5816eead6d3bb82f7c7ae023668ce08d6e0959',
 
   'src/third_party/espresso': {
       'packages': [
@@ -695,7 +695,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'JBCFmzXl0Hn5K4GTl49NmYclGryCKT35FQAYn8HHbGIC',
+          'version': 'wh-10Yajr-0gc0InFN6PZcIy3eqS7Ve0P7oZQgn7wawC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -793,15 +793,15 @@ deps = {
       'packages': [
         {
           'package': 'infra/tools/luci/cas/${{platform}}',
-          'version': 'git_revision:94e82b5e2ea91e24ae4f237a5b9e1f365ae80d68',
+          'version': 'git_revision:74734688ffc9d2807cda0d1dc7752197480de29e',
         },
         {
           'package': 'infra/tools/luci/isolate/${{platform}}',
-          'version': 'git_revision:94e82b5e2ea91e24ae4f237a5b9e1f365ae80d68',
+          'version': 'git_revision:74734688ffc9d2807cda0d1dc7752197480de29e',
         },
         {
           'package': 'infra/tools/luci/swarming/${{platform}}',
-          'version': 'git_revision:94e82b5e2ea91e24ae4f237a5b9e1f365ae80d68',
+          'version': 'git_revision:74734688ffc9d2807cda0d1dc7752197480de29e',
         }
       ],
       'dep_type': 'cipd',
