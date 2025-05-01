@@ -224,6 +224,11 @@ if (is_ios || is_mac) {
       rtc_library("native_api_audio_device_module") {
         visibility = [ "*" ]
 
+        # TODO: bugs.webrtc.org/413413572 - Propagate Environment through this
+        # api too when one of the users would use field trial that
+        # AudioDeviceModuleIOS queries
+        allow_poison = [ "environment_construction" ]
+
         sources = [
           "objc/native/api/audio_device_module.h",
           "objc/native/api/audio_device_module.mm",
