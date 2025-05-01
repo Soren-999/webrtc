@@ -224,6 +224,11 @@ if (is_ios || is_mac) {
       rtc_library("native_api_audio_device_module") {
         visibility = [ "*" ]
 
+        # TODO: bugs.webrtc.org/413413572 - Propagate Environment through this
+        # api too when one of the users would use field trial that
+        # AudioDeviceModuleIOS queries
+        allow_poison = [ "environment_construction" ]
+
         sources = [
           "objc/native/api/audio_device_module.h",
           "objc/native/api/audio_device_module.mm",
@@ -234,6 +239,7 @@ if (is_ios || is_mac) {
           ":audio_device_module_error_handler",
           "../api:make_ref_counted",
           "../api/audio:audio_device",
+          "../api/environment:environment_factory",
           "../modules/audio_device:audio_device_generic",
           "../rtc_base:checks",
           "../rtc_base:logging",
@@ -300,7 +306,6 @@ if (is_ios || is_mac) {
           "../api:sequence_checker",
           "../api/audio:audio_device",
           "../api/task_queue",
-          "../api/task_queue:default_task_queue_factory",
           "../api/task_queue:pending_task_safety_flag",
           "../modules/audio_device:audio_device_buffer",
           "../modules/audio_device:audio_device_config",

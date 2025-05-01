@@ -10,9 +10,9 @@
 
 #include "audio_device_module.h"
 
+#include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
 #include "rtc_base/logging.h"
-
 #include "sdk/objc/native/src/audio/audio_device_module_ios.h"
 
 namespace webrtc {
@@ -22,6 +22,7 @@ webrtc::scoped_refptr<AudioDeviceModule> CreateAudioDeviceModule(
   RTC_DLOG(LS_INFO) << __FUNCTION__;
 #if defined(WEBRTC_IOS)
   return webrtc::make_ref_counted<ios_adm::AudioDeviceModuleIOS>(
+      CreateEnvironment(),
       bypass_voice_processing,
       /*muted_speech_event_handler=*/nullptr,
       /*error_handler=*/nullptr);
@@ -48,7 +49,10 @@ webrtc::scoped_refptr<AudioDeviceModule> CreateMutedDetectAudioDeviceModule(
   RTC_DLOG(LS_INFO) << __FUNCTION__;
 #if defined(WEBRTC_IOS)
   return webrtc::make_ref_counted<ios_adm::AudioDeviceModuleIOS>(
-      bypass_voice_processing, muted_speech_event_handler, error_handler);
+      CreateEnvironment(),
+      bypass_voice_processing,
+      muted_speech_event_handler,
+      error_handler);
 #else
   RTC_LOG(LS_ERROR)
       << "current platform is not supported => this module will self destruct!";
