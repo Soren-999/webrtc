@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68bcd03_64f07af1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-05-01T00:38:01Z",
+      "side": 1,
+      "message": "(`internal_compile_lite` seems working.)",
+      "revId": "b89acad4ddc5a561bd0a27e613cf4b278fa53038",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
