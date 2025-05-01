@@ -16,6 +16,23 @@
       "message": "crc32 makes more sense",
       "revId": "6b2d4dcacd5d3995d49bce13cc57aa3149dd25fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e5c692_72a0a10e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-01T13:29:38Z",
+      "side": 1,
+      "message": "less is more",
+      "revId": "6b2d4dcacd5d3995d49bce13cc57aa3149dd25fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
