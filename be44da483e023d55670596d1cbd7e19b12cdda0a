@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4224c1a9_6731907e",
+        "filename": "modules/video_coding/video_codec_initializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-02T13:36:43Z",
+      "side": 1,
+      "message": "Can you elaborate on the values that may cause issues? Can you test these?",
+      "parentUuid": "f827729c_3230200d",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 34
+      },
+      "revId": "be44da483e023d55670596d1cbd7e19b12cdda0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a0c68c6_52a5659d",
         "filename": "video/config/video_encoder_config.h",
         "patchSetId": 2

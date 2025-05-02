@@ -1,0 +1,304 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d73f91_b55c566e",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-02T13:36:43Z",
+      "side": 1,
+      "message": "Can you add a CHECK that this stream_idx is inbounds?",
+      "range": {
+        "startLine": 766,
+        "startChar": 36,
+        "endLine": 766,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b4092bd_3e8cd053",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/simulcast_encoder_adapter.cc",
+              "range": {
+                "startLine": 764,
+                "startChar": 0,
+                "endLine": 764,
+                "endChar": 0
+              },
+              "replacement": "  if (stream_idx) {\n    RTC_CHECK_LT(*stream_idx, codec_.numberOfSimulcastStreams);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5916e874c55a22406dcc07ad83cb6318cd0d1133",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a75c26b_b6ae5e4a",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-02T13:36:43Z",
+      "side": 1,
+      "message": "Even though the struct is not in the correct style, make this variable in the correct style.",
+      "range": {
+        "startLine": 842,
+        "startChar": 25,
+        "endLine": 842,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd8ee73e_d432803a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/simulcast_encoder_adapter.cc",
+              "range": {
+                "startLine": 842,
+                "startChar": 0,
+                "endLine": 843,
+                "endChar": 0
+              },
+              "replacement": "  webrtc::VideoCodecType codec_type \u003d\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter.cc",
+              "range": {
+                "startLine": 847,
+                "startChar": 0,
+                "endLine": 848,
+                "endChar": 0
+              },
+              "replacement": "  codec_params.codecType \u003d codec_type;\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter.cc",
+              "range": {
+                "startLine": 885,
+                "startChar": 0,
+                "endLine": 886,
+                "endChar": 0
+              },
+              "replacement": "  if (codec_type \u003d\u003d webrtc::kVideoCodecVP8) {\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter.cc",
+              "range": {
+                "startLine": 899,
+                "startChar": 0,
+                "endLine": 900,
+                "endChar": 0
+              },
+              "replacement": "  } else if (codec_type \u003d\u003d webrtc::kVideoCodecH264) {\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter.cc",
+              "range": {
+                "startLine": 902,
+                "startChar": 0,
+                "endLine": 903,
+                "endChar": 0
+              },
+              "replacement": "  } else if (codec_type \u003d\u003d webrtc::kVideoCodecVP9 \u0026\u0026\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5916e874c55a22406dcc07ad83cb6318cd0d1133",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b061336d_df401aeb",
+        "filename": "media/engine/simulcast_encoder_adapter_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-02T13:36:43Z",
+      "side": 1,
+      "message": "Perhaps use a struct with the format and active with a single vector argument? Setting the struct value inline will also clarify the meaning of \"true\" and \"false\"",
+      "range": {
+        "startLine": 550,
+        "startChar": 35,
+        "endLine": 550,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0a3a322_c5ebca68",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/simulcast_encoder_adapter_unittest.cc",
+              "range": {
+                "startLine": 550,
+                "startChar": 0,
+                "endLine": 552,
+                "endChar": 0
+              },
+              "replacement": "  struct StreamDescription {\n    bool active;\n    SdpVideoFormat format;\n  };\n\n  void SetupMixedCodec(std::vector\u003cStreamDescription\u003e stream_descriptions) {\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter_unittest.cc",
+              "range": {
+                "startLine": 555,
+                "startChar": 0,
+                "endLine": 557,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_LE(stream_descriptions.size(), codec_.numberOfSimulcastStreams);\n    codec_.numberOfSimulcastStreams \u003d stream_descriptions.size();\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter_unittest.cc",
+              "range": {
+                "startLine": 563,
+                "startChar": 0,
+                "endLine": 565,
+                "endChar": 0
+              },
+              "replacement": "        codec_.simulcastStream[stream_idx].active \u003d\n            stream_descriptions[stream_idx].active;\n        codec_.simulcastStream[stream_idx].format \u003d\n            stream_descriptions[stream_idx].format;\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter_unittest.cc",
+              "range": {
+                "startLine": 2157,
+                "startChar": 0,
+                "endLine": 2158,
+                "endChar": 0
+              },
+              "replacement": "  SetupMixedCodec({{true, SdpVideoFormat::VP8()},\n                   {true, SdpVideoFormat::VP9Profile0()},\n                   {true, SdpVideoFormat::VP9Profile1()}});\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter_unittest.cc",
+              "range": {
+                "startLine": 2167,
+                "startChar": 0,
+                "endLine": 2168,
+                "endChar": 0
+              },
+              "replacement": "  SetupMixedCodec({{false, SdpVideoFormat::VP8()},\n                   {true, SdpVideoFormat::VP9Profile0()},\n                   {true, SdpVideoFormat::VP9Profile1()}});\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter_unittest.cc",
+              "range": {
+                "startLine": 2184,
+                "startChar": 0,
+                "endLine": 2185,
+                "endChar": 0
+              },
+              "replacement": "  SetupMixedCodec({{true, SdpVideoFormat::VP8()},\n                   {true, SdpVideoFormat::VP9Profile0()},\n                   {true, SdpVideoFormat::VP9Profile1()}});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5916e874c55a22406dcc07ad83cb6318cd0d1133",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b6f68d_a2226994",
+        "filename": "modules/video_coding/utility/simulcast_rate_allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-02T13:36:43Z",
+      "side": 1,
+      "message": "Is there a test for this",
+      "range": {
+        "startLine": 337,
+        "startChar": 28,
+        "endLine": 337,
+        "endChar": 46
+      },
+      "revId": "5916e874c55a22406dcc07ad83cb6318cd0d1133",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fe8a3f_7db56c68",
+        "filename": "video/config/video_encoder_config.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-02T13:36:43Z",
+      "side": 1,
+      "message": "could this be replaced by simulcast_layers[stream_index].video_format.value_or(video_format)",
+      "range": {
+        "startLine": 113,
+        "startChar": 38,
+        "endLine": 113,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e33fbdc_b95bcf06",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/config/video_encoder_config.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "  return simulcast_layers[stream_index].video_format.value_or(video_format);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5916e874c55a22406dcc07ad83cb6318cd0d1133",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519394c3_2360d2f6",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-02T13:36:43Z",
+      "side": 1,
+      "message": "Can you add some tests for non-happy path?",
+      "range": {
+        "startLine": 8682,
+        "startChar": 0,
+        "endLine": 8682,
+        "endChar": 6
+      },
+      "revId": "5916e874c55a22406dcc07ad83cb6318cd0d1133",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
