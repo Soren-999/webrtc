@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68de9c2_405b98ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-02T18:20:33Z",
+      "side": 1,
+      "message": "CL looks good ! Bots don\u0027t look too happy though :/",
+      "revId": "6f2c4ce29919e0251bce6c87b64cd8adbcb87180",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
