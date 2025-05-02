@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968c9a8f_7b105447",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-02T08:42:47Z",
+      "side": 1,
+      "message": "let\u0027s use the same names as in the tuple (new_version and current_version)",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 65
+      },
+      "revId": "a00c4f715705d643c6fedaeebddd93c67362e70c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e8fe8c_02dcd24e",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-02T08:42:47Z",
+      "side": 1,
+      "message": "objects \u003d [\u0027,\u0027.join([\n                o[\u0027object_name\u0027], o[\u0027sha256sum\u0027],\n                str(o[\u0027size_bytes\u0027]),\n                str(o[\u0027generation\u0027])]) for o in rhs.objects]",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 42
+      },
+      "revId": "a00c4f715705d643c6fedaeebddd93c67362e70c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3ccf05_e9095a9c",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-02T08:42:47Z",
+      "side": 1,
+      "message": "setdeps_arg",
+      "range": {
+        "startLine": 453,
+        "startChar": 8,
+        "endLine": 453,
+        "endChar": 18
+      },
+      "revId": "a00c4f715705d643c6fedaeebddd93c67362e70c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
