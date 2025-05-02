@@ -97,6 +97,30 @@
       },
       "revId": "ce1168651a450791ace2a80d5aba9513a6981e48",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3adf78e_323aab5f",
+        "filename": "modules/video_coding/codecs/h264/h264.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-05-02T15:57:45Z",
+      "side": 1,
+      "message": "Ack, that\u0027s what I suspected. Maybe clarify that in the cl description.",
+      "parentUuid": "cd4ab77e_3d8fcf02",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "ce1168651a450791ace2a80d5aba9513a6981e48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
