@@ -40,6 +40,72 @@
       ],
       "revId": "633c16730fd7754a7b688ae1db52cb9dcc357cc0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6346d474_a5afd8f4",
+        "filename": "pc/peer_connection_jsep_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-02T09:03:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "30c7af75_63d06e77",
+      "range": {
+        "startLine": 2411,
+        "startChar": 2,
+        "endLine": 2411,
+        "endChar": 13
+      },
+      "revId": "633c16730fd7754a7b688ae1db52cb9dcc357cc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1d7ecc_3b879557",
+        "filename": "pc/peer_connection_jsep_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-02T09:03:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "30c7af75_63d06e77",
+      "range": {
+        "startLine": 2411,
+        "startChar": 2,
+        "endLine": 2411,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7fd82adb_e79f67ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_jsep_unittest.cc",
+              "range": {
+                "startLine": 2411,
+                "startChar": 0,
+                "endLine": 2412,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(error, IsRtcOk());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "633c16730fd7754a7b688ae1db52cb9dcc357cc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
