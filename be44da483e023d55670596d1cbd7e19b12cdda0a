@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5742f136_560e93d4",
+        "filename": "media/engine/simulcast_encoder_adapter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-05-02T08:29:42Z",
+      "side": 1,
+      "message": "the misprint is still there. should be video_forMAt.",
+      "parentUuid": "03914eba_5d06da69",
+      "range": {
+        "startLine": 85,
+        "startChar": 40,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "be44da483e023d55670596d1cbd7e19b12cdda0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d84d3724_2cda9c13",
         "filename": "modules/video_coding/video_codec_initializer.cc",
         "patchSetId": 2
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Removed.",
       "parentUuid": "1a0c68c6_52a5659d",
+      "range": {
+        "startLine": 174,
+        "startChar": 17,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "be44da483e023d55670596d1cbd7e19b12cdda0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47edcc8e_0653c753",
+        "filename": "video/config/video_encoder_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-05-02T08:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6e3584_a3f08432",
       "range": {
         "startLine": 174,
         "startChar": 17,
