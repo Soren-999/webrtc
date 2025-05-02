@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c7af75_63d06e77",
+        "filename": "pc/peer_connection_jsep_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-02T07:08:57Z",
+      "side": 1,
+      "message": "EXPECT_THAT(error, IsRtcOk());",
+      "range": {
+        "startLine": 2411,
+        "startChar": 2,
+        "endLine": 2411,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4fa8c60_dacb3481",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_jsep_unittest.cc",
+              "range": {
+                "startLine": 2411,
+                "startChar": 0,
+                "endLine": 2412,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(error, IsRtcOk());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "633c16730fd7754a7b688ae1db52cb9dcc357cc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
