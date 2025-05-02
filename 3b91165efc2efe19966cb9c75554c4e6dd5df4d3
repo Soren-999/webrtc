@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd3c2f1_a8207818",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-02T12:20:50Z",
+      "side": 1,
+      "message": "Uh, done.",
+      "parentUuid": "bcfd472f_b1ac9197",
+      "range": {
+        "startLine": 115,
+        "startChar": 31,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "3b91165efc2efe19966cb9c75554c4e6dd5df4d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b661ba6_b465b836",
@@ -60,6 +84,54 @@
       "writtenOn": "2025-05-02T09:27:20Z",
       "side": 1,
       "message": "would move this function next to _FindChangedVars and _FindChangedCipdPackages",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 26
+      },
+      "revId": "3b91165efc2efe19966cb9c75554c4e6dd5df4d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a7ec72_3ef00986",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-02T12:20:50Z",
+      "side": 1,
+      "message": "Good point, I picked the same names as _FindChangedCipdPackages.",
+      "parentUuid": "2b661ba6_b465b836",
+      "range": {
+        "startLine": 440,
+        "startChar": 33,
+        "endLine": 440,
+        "endChar": 48
+      },
+      "revId": "3b91165efc2efe19966cb9c75554c4e6dd5df4d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebe321e_22a53542",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-02T12:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d559a88_88413244",
       "range": {
         "startLine": 440,
         "startChar": 4,
