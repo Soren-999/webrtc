@@ -73,6 +73,30 @@
       },
       "revId": "ce1168651a450791ace2a80d5aba9513a6981e48",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4ab77e_3d8fcf02",
+        "filename": "modules/video_coding/codecs/h264/h264.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-02T15:31:35Z",
+      "side": 1,
+      "message": "these files themselves are fully guarded with WEBRTC_USE_H264.\nOf course we are not consistent so safe to include unconditionally. Of course that does not apply to all H264 files because that would be too easy ;-)",
+      "parentUuid": "abeb4028_e47e2a6d",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "ce1168651a450791ace2a80d5aba9513a6981e48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
