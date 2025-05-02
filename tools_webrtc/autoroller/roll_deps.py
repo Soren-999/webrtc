@@ -88,6 +88,10 @@ ANDROID_DEPS_PATH = 'src/third_party/android_deps/'
 
 NOTIFY_EMAIL = 'webrtc-trooper@grotations.appspotmail.com'
 
+GCS_OBJECTS_ERROR = (
+    'The number of objects in %s is different between '
+    'Chromium\'s DEPS and WebRTC\'s DEPS. They must be the same.')
+
 sys.path.append(os.path.join(CHECKOUT_ROOT_DIR, 'build'))
 import find_depot_tools
 
@@ -107,6 +111,8 @@ ChangedCipdPackage = collections.namedtuple(
     'ChangedCipdPackage', 'path package current_version new_version')
 ChangedVersionEntry = collections.namedtuple(
     'ChangedVersionEntry', 'path current_version new_version')
+ChangedGcsPackage = collections.namedtuple(
+    'ChangedGcsPackage', 'path setdeps_arg current_version new_version')
 
 ChromiumRevisionUpdate = collections.namedtuple('ChromiumRevisionUpdate',
                                                 ('current_chromium_rev '
@@ -431,6 +437,23 @@ def FindRemovedDeps(webrtc_deps, new_cr_deps):
     return generated_android_deps, other_deps
 
 
+def _FindChangedGcsPackage(path, lhs, rhs):
+    assert len(lhs.objects) == len(rhs.objects), (GCS_OBJECTS_ERROR % path)
+    lhs_version = ','.join(x['object_name'] for x in lhs.objects)
+    rhs_version = ','.join(x['object_name'] for x in rhs.objects)
+    if lhs_version != rhs_version:
+        objects = []
+        for new_object in rhs.objects:
+            new_object_str = ','.join([
+                new_object['object_name'], new_object['sha256sum'],
+                str(new_object['size_bytes']),
+                str(new_object['generation'])
+            ])
+            objects.append(new_object_str)
+        setdep_arg = '%s@%s' % (path, '?'.join(objects))
+        yield ChangedGcsPackage(path, setdep_arg, lhs_version, rhs_version)
+
+
 def CalculateChangedDeps(webrtc_deps, new_cr_deps):
     """
     Calculate changed deps entries based on entries defined in the WebRTC DEPS
@@ -464,11 +487,8 @@ def CalculateChangedDeps(webrtc_deps, new_cr_deps):
 
             if isinstance(cr_deps_entry, GcsDepsEntry):
                 result.extend(
-                    _FindChangedVars(
-                        path, ','.join(x['object_name']
-                                       for x in webrtc_deps_entry.objects),
-                        ','.join(x['object_name']
-                                 for x in cr_deps_entry.objects)))
+                    _FindChangedGcsPackage(path, webrtc_deps_entry,
+                                           cr_deps_entry))
                 continue
 
             if isinstance(cr_deps_entry, VersionEntry):
@@ -499,6 +519,7 @@ def CalculateChangedDeps(webrtc_deps, new_cr_deps):
             result.append(
                 ChangedDep(path, webrtc_deps_entry.url,
                            webrtc_deps_entry.revision, new_rev))
+    print(repr(result))
     return sorted(result)
 
 
@@ -552,6 +573,9 @@ def GenerateCommitMessage(
 
         for c in changed_deps_list:
             if isinstance(c, ChangedCipdPackage):
+                commit_msg.append('* %s: %s..%s' %
+                                  (c.path, c.current_version, c.new_version))
+            elif isinstance(c, ChangedGcsPackage):
                 commit_msg.append('* %s: %s..%s' %
                                   (c.path, c.current_version, c.new_version))
             elif isinstance(c, ChangedVersionEntry):
@@ -638,6 +662,8 @@ def UpdateDepsFile(deps_filename, rev_update, changed_deps, new_cr_content):
         if isinstance(dep, ChangedCipdPackage):
             package = dep.package.format()  # Eliminate double curly brackets
             update = '%s:%s@%s' % (dep.path, package, dep.new_version)
+        elif isinstance(dep, ChangedGcsPackage):
+            update = dep.setdeps_arg
         else:
             update = '%s@%s' % (dep.path, dep.new_rev)
         _RunCommand(['gclient', 'setdep', '--revision', update],
