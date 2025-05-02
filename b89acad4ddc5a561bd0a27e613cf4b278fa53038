@@ -51,6 +51,23 @@
       "parentUuid": "1e646d32_02533c74",
       "revId": "b89acad4ddc5a561bd0a27e613cf4b278fa53038",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f563140d_be3ce7fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-05-02T01:47:10Z",
+      "side": 1,
+      "message": "Christoffer, \nCan you give your +1, too? I need 2 votes...",
+      "revId": "b89acad4ddc5a561bd0a27e613cf4b278fa53038",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
