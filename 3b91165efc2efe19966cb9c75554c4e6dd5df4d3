@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfd472f_b1ac9197",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-02T09:27:20Z",
+      "side": 1,
+      "message": "let\u0027s change this one to setdep_arg then ?",
+      "range": {
+        "startLine": 115,
+        "startChar": 31,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "3b91165efc2efe19966cb9c75554c4e6dd5df4d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b661ba6_b465b836",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-02T09:27:20Z",
+      "side": 1,
+      "message": "think it is confusing to name this \"version\", _FindChangedVars actually takes a \"version\" as argument which is not the same. Maybe call this \"package\" like for _FindChangedCipdPackages,n or maybe \"entry\" ?",
+      "range": {
+        "startLine": 440,
+        "startChar": 33,
+        "endLine": 440,
+        "endChar": 48
+      },
+      "revId": "3b91165efc2efe19966cb9c75554c4e6dd5df4d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d559a88_88413244",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-02T09:27:20Z",
+      "side": 1,
+      "message": "would move this function next to _FindChangedVars and _FindChangedCipdPackages",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 26
+      },
+      "revId": "3b91165efc2efe19966cb9c75554c4e6dd5df4d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

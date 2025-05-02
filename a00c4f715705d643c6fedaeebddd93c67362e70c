@@ -140,6 +140,30 @@
       },
       "revId": "a00c4f715705d643c6fedaeebddd93c67362e70c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bae99e_7165b597",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-02T09:27:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "52c30552_51b9e196",
+      "range": {
+        "startLine": 453,
+        "startChar": 8,
+        "endLine": 453,
+        "endChar": 18
+      },
+      "revId": "a00c4f715705d643c6fedaeebddd93c67362e70c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
