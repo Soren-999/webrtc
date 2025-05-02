@@ -15,15 +15,12 @@ import android.os.Process;
 import androidx.annotation.Nullable;
 import java.util.List;
 import org.webrtc.Logging.Severity;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.PeerConnection;
-import org.webrtc.RtpCapabilities;
 import org.webrtc.audio.AudioDeviceModule;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
 /**
- * Java wrapper for a C++ PeerConnectionFactoryInterface.  Main entry point to
- * the PeerConnection API for clients.
+ * Java wrapper for a C++ PeerConnectionFactoryInterface. Main entry point to the PeerConnection API
+ * for clients.
  */
 public class PeerConnectionFactory {
   public static final String TRIAL_ENABLED = "Enabled";
@@ -68,9 +65,13 @@ public class PeerConnectionFactory {
     @Nullable Loggable loggable;
     @Nullable Severity loggableSeverity;
 
-    private InitializationOptions(Context applicationContext, String fieldTrials,
-        boolean enableInternalTracer, NativeLibraryLoader nativeLibraryLoader,
-        String nativeLibraryName, @Nullable Loggable loggable,
+    private InitializationOptions(
+        Context applicationContext,
+        String fieldTrials,
+        boolean enableInternalTracer,
+        NativeLibraryLoader nativeLibraryLoader,
+        String nativeLibraryName,
+        @Nullable Loggable loggable,
         @Nullable Severity loggableSeverity) {
       this.applicationContext = applicationContext;
       this.fieldTrials = fieldTrials;
@@ -125,8 +126,13 @@ public class PeerConnectionFactory {
       }
 
       public PeerConnectionFactory.InitializationOptions createInitializationOptions() {
-        return new PeerConnectionFactory.InitializationOptions(applicationContext, fieldTrials,
-            enableInternalTracer, nativeLibraryLoader, nativeLibraryName, loggable,
+        return new PeerConnectionFactory.InitializationOptions(
+            applicationContext,
+            fieldTrials,
+            enableInternalTracer,
+            nativeLibraryLoader,
+            nativeLibraryName,
+            loggable,
             loggableSeverity);
       }
     }
@@ -249,10 +255,9 @@ public class PeerConnectionFactory {
     }
 
     /**
-     * Sets a NetEqFactoryFactory for the PeerConnectionFactory. When using a
-     * custom NetEqFactoryFactory, the AudioDecoderFactoryFactory will be set
-     * to null. The AudioDecoderFactoryFactory should be wrapped in the
-     * NetEqFactoryFactory.
+     * Sets a NetEqFactoryFactory for the PeerConnectionFactory. When using a custom
+     * NetEqFactoryFactory, the AudioDecoderFactoryFactory will be set to null. The
+     * AudioDecoderFactoryFactory should be wrapped in the NetEqFactoryFactory.
      */
     public Builder setNetEqFactoryFactory(NetEqFactoryFactory neteqFactoryFactory) {
       this.neteqFactoryFactory = neteqFactoryFactory;
@@ -262,9 +267,11 @@ public class PeerConnectionFactory {
     public PeerConnectionFactory createPeerConnectionFactory() {
       checkInitializeHasBeenCalled();
       if (audioDeviceModule == null) {
-        audioDeviceModule = JavaAudioDeviceModule.builder(ContextUtils.getApplicationContext())
-                                .createAudioDeviceModule();
+        audioDeviceModule =
+            JavaAudioDeviceModule.builder(ContextUtils.getApplicationContext())
+                .createAudioDeviceModule();
       }
+      // TODO(danilchap): call audioDeviceModule.getNative()
       return nativeCreatePeerConnectionFactory(ContextUtils.getApplicationContext(), options,
           audioDeviceModule.getNativeAudioDeviceModulePointer(),
           audioEncoderFactoryFactory.createNativeAudioEncoderFactory(),
