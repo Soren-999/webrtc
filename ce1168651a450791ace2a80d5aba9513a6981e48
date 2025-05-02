@@ -33,6 +33,46 @@
       "message": "ping ;-)",
       "revId": "ce1168651a450791ace2a80d5aba9513a6981e48",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ca7ed9_d1bdf979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-05-02T09:46:00Z",
+      "side": 1,
+      "message": "overall looks fine, I\u0027m just not entire sure about the ifdef. Was it actually not needed before either, or did something change that made it ok to be removed?",
+      "revId": "ce1168651a450791ace2a80d5aba9513a6981e48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abeb4028_e47e2a6d",
+        "filename": "modules/video_coding/codecs/h264/h264.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-05-02T09:46:00Z",
+      "side": 1,
+      "message": "Can you explain why including these directly is fine now, but was gated by the WEBRTC_USE_H264 ifdef before?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "ce1168651a450791ace2a80d5aba9513a6981e48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
