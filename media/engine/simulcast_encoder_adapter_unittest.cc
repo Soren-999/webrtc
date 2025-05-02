@@ -547,6 +547,28 @@ class TestSimulcastEncoderAdapterFake : public ::testing::Test,
     adapter_->RegisterEncodeCompleteCallback(this);
   }
 
+  void SetupMixedCodec(std::vector<bool> active_streams,
+                       std::vector<SdpVideoFormat> formats) {
+    SimulcastTestFixtureImpl::DefaultSettings(
+        &codec_, static_cast<const int*>(kTestTemporalLayerProfile),
+        kVideoCodecVP8);
+    ASSERT_LE(active_streams.size(), codec_.numberOfSimulcastStreams);
+    codec_.numberOfSimulcastStreams = active_streams.size();
+    for (size_t stream_idx = 0; stream_idx < kMaxSimulcastStreams;
+         ++stream_idx) {
+      if (stream_idx >= codec_.numberOfSimulcastStreams) {
+        // Reset parameters of unspecified stream.
+        codec_.simulcastStream[stream_idx] = {0};
+      } else {
+        codec_.simulcastStream[stream_idx].active = active_streams[stream_idx];
+        codec_.simulcastStream[stream_idx].format = formats[stream_idx];
+      }
+    }
+    rate_allocator_ = std::make_unique<SimulcastRateAllocator>(env_, codec_);
+    EXPECT_EQ(0, adapter_->InitEncode(&codec_, kSettings));
+    adapter_->RegisterEncodeCompleteCallback(this);
+  }
+
   void SetupCodecWithEarlyEncodeCompleteCallback(
       std::vector<bool> active_streams) {
     SimulcastTestFixtureImpl::DefaultSettings(
@@ -2124,6 +2146,50 @@ TEST_F(TestSimulcastEncoderAdapterFake, PopulatesScalabilityModeOfSubcodecs) {
             ScalabilityMode::kL1T2);
   EXPECT_EQ(helper_->factory()->encoders()[2]->codec().GetScalabilityMode(),
             ScalabilityMode::kL1T3);
+}
+
+// In the case of mixed-codec simulcast, verify whether each encoder is created
+// with the specified video format.
+TEST_F(TestSimulcastEncoderAdapterFake, InitEncodeForMixedCodec) {
+  std::vector<SdpVideoFormat> codecs = {SdpVideoFormat::VP8(),
+                                        SdpVideoFormat::VP9Profile0(),
+                                        SdpVideoFormat::VP9Profile1()};
+  SetupMixedCodec({true, true, true}, codecs);
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, helper_->factory()->encoders().size());
+  EXPECT_EQ(encoders[0]->video_format(), SdpVideoFormat::VP8());
+  EXPECT_EQ(encoders[1]->video_format(), SdpVideoFormat::VP9Profile0());
+  EXPECT_EQ(encoders[2]->video_format(), SdpVideoFormat::VP9Profile1());
+  EXPECT_EQ(encoders[0]->codec().codecType, webrtc::kVideoCodecVP8);
+  EXPECT_EQ(encoders[1]->codec().codecType, webrtc::kVideoCodecVP9);
+  EXPECT_EQ(encoders[2]->codec().codecType, webrtc::kVideoCodecVP9);
+
+  SetupMixedCodec({false, true, true}, codecs);
+  encoders = helper_->factory()->encoders();
+  ASSERT_EQ(2u, helper_->factory()->encoders().size());
+  EXPECT_EQ(encoders[0]->video_format(), SdpVideoFormat::VP9Profile0());
+  EXPECT_EQ(encoders[1]->video_format(), SdpVideoFormat::VP9Profile1());
+  EXPECT_EQ(encoders[0]->codec().codecType, webrtc::kVideoCodecVP9);
+  EXPECT_EQ(encoders[1]->codec().codecType, webrtc::kVideoCodecVP9);
+}
+
+// In the case of mixed-codec simulcast, multiple encoders are used even if
+// supports_simulcast() == true.
+TEST_F(TestSimulcastEncoderAdapterFake,
+       CreateMultipleEncodersEvenIfSimulcastIsSupportedForMixedCodec) {
+  std::vector<SdpVideoFormat> codecs = {SdpVideoFormat::VP8(),
+                                        SdpVideoFormat::VP9Profile0(),
+                                        SdpVideoFormat::VP9Profile1()};
+  helper_->factory()->set_supports_simulcast(true);
+  SetupMixedCodec({true, true, true}, codecs);
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, helper_->factory()->encoders().size());
+  EXPECT_EQ(encoders[0]->video_format(), SdpVideoFormat::VP8());
+  EXPECT_EQ(encoders[1]->video_format(), SdpVideoFormat::VP9Profile0());
+  EXPECT_EQ(encoders[2]->video_format(), SdpVideoFormat::VP9Profile1());
+  EXPECT_EQ(encoders[0]->codec().codecType, webrtc::kVideoCodecVP8);
+  EXPECT_EQ(encoders[1]->codec().codecType, webrtc::kVideoCodecVP9);
+  EXPECT_EQ(encoders[2]->codec().codecType, webrtc::kVideoCodecVP9);
 }
 
 }  // namespace test

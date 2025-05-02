@@ -105,6 +105,17 @@ bool VideoEncoderConfig::HasScaleResolutionDownTo() const {
 
 VideoEncoderConfig::VideoEncoderConfig(const VideoEncoderConfig&) = default;
 
+SdpVideoFormat VideoEncoderConfig::GetSimulcastVideoFormat(
+    size_t stream_index) const {
+  if (stream_index >= simulcast_layers.size()) {
+    return video_format;
+  }
+  if (!simulcast_layers[stream_index].video_format) {
+    return video_format;
+  }
+  return *simulcast_layers[stream_index].video_format;
+}
+
 void VideoEncoderConfig::EncoderSpecificSettings::FillEncoderSpecificSettings(
     VideoCodec* codec) const {
   if (codec->codecType == kVideoCodecVP8) {
