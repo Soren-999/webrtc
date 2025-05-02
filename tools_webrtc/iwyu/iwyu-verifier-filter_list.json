@@ -8,6 +8,7 @@
     "modules/desktop_capture/",
     "modules/desktop_capture/win/",
     "rtc_base/win",
+    "sdk/android/native_api/",
     "sdk/android/src/jni/",
     "sdk/objc/",
     "test/ios/",
