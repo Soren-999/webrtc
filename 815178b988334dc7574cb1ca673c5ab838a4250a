@@ -16,6 +16,23 @@
       "message": "duplication was less than I feared",
       "revId": "815178b988334dc7574cb1ca673c5ab838a4250a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0f60a8_e1defeb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-02T09:05:51Z",
+      "side": 1,
+      "message": "Assuming that there are no changes to the tests themselves, this looks OK.",
+      "revId": "815178b988334dc7574cb1ca673c5ab838a4250a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
