@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92cfc20c_ded4e8ea",
+        "filename": "modules/video_coding/video_codec_initializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-05-03T05:25:08Z",
+      "side": 1,
+      "message": "In the VP8 processing within `SimulcastEncoderAdapter::MakeStreamCodec()`, values are set for `numberOfTemporalLayers` and `denoisingOn`, but not for `automaticResizeOn` and `keyFrameInterval`. Therefore, for example, if `video_codec.codecType` is `kVideoCodecH264` and `MakeStreamCodec()` tries to initialize it as VP8, `automaticResizeOn` and `keyFrameInterval` would contain unspecified values.\n\nAs an ad hoc solution to this issue, how about initializing the codec-specific settings with values from something like `VideoEncoder::GetDefaultVp8Settings()` when a different codec is specified in `MakeStreamCodec()`?",
+      "parentUuid": "4224c1a9_6731907e",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 34
+      },
+      "revId": "be44da483e023d55670596d1cbd7e19b12cdda0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a0c68c6_52a5659d",
         "filename": "video/config/video_encoder_config.h",
         "patchSetId": 2
