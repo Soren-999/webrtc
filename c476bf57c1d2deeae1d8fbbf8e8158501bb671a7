@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e47889_af220019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-03T16:07:49Z",
+      "side": 1,
+      "message": "of course RTC_EXPORT was missing which was not a problem when the implementation was in the .h...",
+      "revId": "c476bf57c1d2deeae1d8fbbf8e8158501bb671a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
