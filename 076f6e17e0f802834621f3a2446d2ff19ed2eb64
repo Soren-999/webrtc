@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b922d0_8297e424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-03T04:27:16Z",
+      "side": 1,
+      "message": "On a collision, log both.\n(LOG_AND_RETURN_ERROR doesn\u0027t have the possibility of feeding \u003c\u003c into it, unfortunately)",
+      "revId": "076f6e17e0f802834621f3a2446d2ff19ed2eb64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24cf05ea_e01a68e8",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-03T04:27:16Z",
+      "side": 1,
+      "message": "If you want to log this, log both:\nRTC_LOG(LS_ERROR) \u003c\u003c \"Duplicate payload type in codec list, \" \u003c\u003c codec \u003c\u003c \" and \" \u003c\u003c codecs[pt_to_index[codec.id]] \u003c\u003c \" have the same ID\";",
+      "revId": "076f6e17e0f802834621f3a2446d2ff19ed2eb64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
