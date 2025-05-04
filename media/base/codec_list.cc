@@ -38,6 +38,9 @@ RTCError CheckInputConsistency(const std::vector<Codec>& codecs) {
     if (codec.id != Codec::kIdNotSet) {
       bool inserted = pt_to_index.insert({codec.id, i}).second;
       if (!inserted) {
+        RTC_LOG(LS_ERROR) << "Duplicate payload type in codec list, " << codec
+                          << " and " << codecs[pt_to_index[codec.id]]
+                          << " have the same ID";
         LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
                              "Duplicate payload type in codec list");
       }
