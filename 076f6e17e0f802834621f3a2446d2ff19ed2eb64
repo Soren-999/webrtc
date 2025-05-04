@@ -33,6 +33,24 @@
       "message": "If you want to log this, log both:\nRTC_LOG(LS_ERROR) \u003c\u003c \"Duplicate payload type in codec list, \" \u003c\u003c codec \u003c\u003c \" and \" \u003c\u003c codecs[pt_to_index[codec.id]] \u003c\u003c \" have the same ID\";",
       "revId": "076f6e17e0f802834621f3a2446d2ff19ed2eb64",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88140343_784de2bb",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-04T16:04:49Z",
+      "side": 1,
+      "message": "Much better!",
+      "parentUuid": "24cf05ea_e01a68e8",
+      "revId": "076f6e17e0f802834621f3a2446d2ff19ed2eb64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
