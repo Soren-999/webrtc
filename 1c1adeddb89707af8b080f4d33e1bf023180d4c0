@@ -34,6 +34,24 @@
       "parentUuid": "b0689556_c8a2e480",
       "revId": "1c1adeddb89707af8b080f4d33e1bf023180d4c0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a4f365_7863f8cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-05-05T08:50:41Z",
+      "side": 1,
+      "message": "Turns out that the Python script already gives reasonable clues in these cases.",
+      "parentUuid": "e32f01b2_9b4c7ee8",
+      "revId": "1c1adeddb89707af8b080f4d33e1bf023180d4c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
