@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3007b8c2_cb22e214",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-05T07:33:43Z",
+      "side": 1,
+      "message": "I think the bug format is wrong here, should be Bug:",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "a0c800d31ed76bcb7d4d8ec741e7fae79fb4d0e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a384c7e1_0775a828",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-05T07:33:43Z",
+      "side": 1,
+      "message": "Why can\u0027t this be combined with the line below? Or perhaps we should invest in some better RTCError utilities?",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b78cfeb_a44b6afa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/codec_list.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "        LOG_AND_RETURN_ERROR(\n            RTCErrorType::INVALID_PARAMETER,\n            \"Duplicate payload type in codec list, \" + codec.ToString() +\n                \" and \" + codecs[pt_to_index[codec.id]].ToString() +\n                \" have the same ID\");\n"
+            },
+            {
+              "path": "media/base/codec_list.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "              \u003c\u003c \"Surprising condition: RTX codec APT not found: \"\n              \u003c\u003c codec.ToString() \u003c\u003c \" points to a PT that occurs \"\n"
+            },
+            {
+              "path": "media/base/codec_list.cc",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a0c800d31ed76bcb7d4d8ec741e7fae79fb4d0e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
