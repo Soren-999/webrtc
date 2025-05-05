@@ -34,6 +34,24 @@
       "parentUuid": "e68de9c2_405b98ed",
       "revId": "6f2c4ce29919e0251bce6c87b64cd8adbcb87180",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49737f5_ef887614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-05T08:09:51Z",
+      "side": 1,
+      "message": "Weird indeed, maybe update the clang version of the deps file to match the expectation ?",
+      "parentUuid": "dfec78fe_630d6914",
+      "revId": "6f2c4ce29919e0251bce6c87b64cd8adbcb87180",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
