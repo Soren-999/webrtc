@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f85849c_2002a9b0",
+        "filename": "media/engine/simulcast_encoder_adapter_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2025-05-05T08:45:00Z",
+      "side": 1,
+      "message": "maybe AndDroppingDisabled or similar",
+      "range": {
+        "startLine": 2156,
+        "startChar": 49,
+        "endLine": 2156,
+        "endChar": 50
+      },
+      "revId": "e818f866051ffa3b16c25b37cc3af77701e82bcc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
