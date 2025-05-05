@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e556e5_830ad7f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-05T22:34:47Z",
+      "side": 1,
+      "message": "rebased, no tests were lost (but i wonder if we should count that)",
+      "revId": "08e38d2e6d5ce343d304c247bcb32d7307926126",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
