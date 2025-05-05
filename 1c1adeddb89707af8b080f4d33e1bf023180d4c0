@@ -16,6 +16,24 @@
       "message": "Should we do these changes in the Python version?\nIf we really want to change to the Python version, we should make this shell script just call the Python version, so that people with an established workflow get with the changes automagically.",
       "revId": "1c1adeddb89707af8b080f4d33e1bf023180d4c0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32f01b2_9b4c7ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-05-05T08:34:36Z",
+      "side": 1,
+      "message": "I\u0027ll see if I can add the corresponding change to the python script.",
+      "parentUuid": "b0689556_c8a2e480",
+      "revId": "1c1adeddb89707af8b080f4d33e1bf023180d4c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
