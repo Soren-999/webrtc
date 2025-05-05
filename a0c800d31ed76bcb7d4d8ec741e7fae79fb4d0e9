@@ -107,6 +107,30 @@
       },
       "revId": "a0c800d31ed76bcb7d4d8ec741e7fae79fb4d0e9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e0e685_b65aa754",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-05T14:46:01Z",
+      "side": 1,
+      "message": "Ok, I don\u0027t like this macro. Perhaps lets make a new one \"RETURN_ERROR_AND_LOG(type, sev)\" that returns a stream.",
+      "parentUuid": "1107e708_1800d96b",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "a0c800d31ed76bcb7d4d8ec741e7fae79fb4d0e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
