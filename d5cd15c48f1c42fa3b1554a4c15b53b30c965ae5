@@ -181,6 +181,30 @@
       },
       "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e381f57a_3e48cff8",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-05T10:56:51Z",
+      "side": 1,
+      "message": "Philip, the change of the order has broken the bot. libaom actually doesn\u0027t work with this order of calls. Shall I contact WebM team to debug this, or is reverting the order back acceptable for you?",
+      "parentUuid": "f3a792e4_04b17e6c",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 79
+      },
+      "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
