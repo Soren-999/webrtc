@@ -10,6 +10,7 @@
 
 #include "audio/channel_send_frame_transformer_delegate.h"
 
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -53,24 +54,23 @@ AudioFrameType InterfaceFrameTypeToInternalFrameType(
 class TransformableOutgoingAudioFrame
     : public TransformableAudioFrameInterface {
  public:
-  TransformableOutgoingAudioFrame(
-      AudioFrameType frame_type,
-      uint8_t payload_type,
-      uint32_t rtp_timestamp_with_offset,
-      const uint8_t* payload_data,
-      size_t payload_size,
-      std::optional<uint64_t> absolute_capture_timestamp_ms,
-      uint32_t ssrc,
-      std::vector<uint32_t> csrcs,
-      const std::string& codec_mime_type,
-      std::optional<uint16_t> sequence_number,
-      std::optional<uint8_t> audio_level_dbov)
+  TransformableOutgoingAudioFrame(AudioFrameType frame_type,
+                                  uint8_t payload_type,
+                                  uint32_t rtp_timestamp_with_offset,
+                                  const uint8_t* payload_data,
+                                  size_t payload_size,
+                                  std::optional<Timestamp> capture_time,
+                                  uint32_t ssrc,
+                                  std::vector<uint32_t> csrcs,
+                                  const std::string& codec_mime_type,
+                                  std::optional<uint16_t> sequence_number,
+                                  std::optional<uint8_t> audio_level_dbov)
       : TransformableAudioFrameInterface(Passkey()),
         frame_type_(frame_type),
         payload_type_(payload_type),
         rtp_timestamp_with_offset_(rtp_timestamp_with_offset),
         payload_(payload_data, payload_size),
-        absolute_capture_timestamp_ms_(absolute_capture_timestamp_ms),
+        capture_time_(capture_time),
         ssrc_(ssrc),
         csrcs_(std::move(csrcs)),
         codec_mime_type_(codec_mime_type),
@@ -105,7 +105,8 @@ class TransformableOutgoingAudioFrame
   }
 
   std::optional<uint64_t> AbsoluteCaptureTimestamp() const override {
-    return absolute_capture_timestamp_ms_;
+    return capture_time_ ? std::make_optional(capture_time_->ms())
+                         : std::nullopt;
   }
 
   std::optional<uint8_t> AudioLevel() const override {
@@ -113,7 +114,9 @@ class TransformableOutgoingAudioFrame
   }
 
   std::optional<Timestamp> ReceiveTime() const override { return std::nullopt; }
-  std::optional<Timestamp> CaptureTime() const override { return std::nullopt; }
+  std::optional<Timestamp> CaptureTime() const override {
+    return capture_time_;
+  }
   std::optional<TimeDelta> SenderCaptureTimeOffset() const override {
     return std::nullopt;
   }
@@ -123,7 +126,7 @@ class TransformableOutgoingAudioFrame
   uint8_t payload_type_;
   uint32_t rtp_timestamp_with_offset_;
   Buffer payload_;
-  std::optional<uint64_t> absolute_capture_timestamp_ms_;
+  std::optional<Timestamp> capture_time_;
   uint32_t ssrc_;
   std::vector<uint32_t> csrcs_;
   std::string codec_mime_type_;
@@ -175,7 +178,7 @@ void ChannelSendFrameTransformerDelegate::Transform(
   frame_transformer_->Transform(
       std::make_unique<TransformableOutgoingAudioFrame>(
           frame_type, payload_type, rtp_timestamp, payload_data, payload_size,
-          absolute_capture_timestamp_ms, ssrc,
+          Timestamp::Millis(absolute_capture_timestamp_ms), ssrc,
           /*csrcs=*/std::vector<uint32_t>(), codec_mimetype,
           /*sequence_number=*/std::nullopt, audio_level_dbov));
 }
@@ -209,9 +212,8 @@ void ChannelSendFrameTransformerDelegate::SendFrame(
       InterfaceFrameTypeToInternalFrameType(transformed_frame->Type()),
       transformed_frame->GetPayloadType(), transformed_frame->GetTimestamp(),
       transformed_frame->GetData(),
-      transformed_frame->AbsoluteCaptureTimestamp()
-          ? *transformed_frame->AbsoluteCaptureTimestamp()
-          : 0,
+      transformed_frame->CaptureTime() ? transformed_frame->CaptureTime()->ms()
+                                       : 0,
       transformed_frame->GetContributingSources(),
       transformed_frame->AudioLevel());
 }
@@ -225,8 +227,8 @@ std::unique_ptr<TransformableAudioFrameInterface> CloneSenderAudioFrame(
       InterfaceFrameTypeToInternalFrameType(original->Type()),
       original->GetPayloadType(), original->GetTimestamp(),
       original->GetData().data(), original->GetData().size(),
-      original->AbsoluteCaptureTimestamp(), original->GetSsrc(),
-      std::move(csrcs), original->GetMimeType(), original->SequenceNumber(),
+      original->CaptureTime(), original->GetSsrc(), std::move(csrcs),
+      original->GetMimeType(), original->SequenceNumber(),
       original->AudioLevel());
 }
 

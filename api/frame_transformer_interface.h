@@ -85,9 +85,11 @@ class TransformableFrameInterface {
   virtual std::optional<Timestamp> ReceiveTime() const = 0;
 
   // Timestamp at which the frame was captured in the capturer system.
-  // The timestamp is expressed in the capturer system's clock relative to the
-  // NTP epoch (January 1st 1970 00:00 UTC)
-  // Accessible only if the absolute capture timestamp header extension is
+  // For sender frames, the timestamp is expressed in the the sender system's
+  // clock, relative to the frame source's epoch.
+  // For receiver frames, the timestamp is expressed in the capturer system's
+  // clock relative to the NTP epoch (January 1st 1970 00:00 UTC) and is
+  // accessible only if the absolute capture timestamp header extension is
   // enabled.
   virtual std::optional<Timestamp> CaptureTime() const = 0;
 

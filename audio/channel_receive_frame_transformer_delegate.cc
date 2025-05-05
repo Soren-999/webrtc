@@ -195,10 +195,10 @@ void ChannelReceiveFrameTransformerDelegate::ReceiveFrame(
     header.payloadType = transformed_frame->GetPayloadType();
     header.timestamp = transformed_frame->GetTimestamp();
     header.ssrc = transformed_frame->GetSsrc();
-    if (transformed_frame->AbsoluteCaptureTimestamp().has_value()) {
+    if (transformed_frame->CaptureTime().has_value()) {
       header.extension.absolute_capture_time = AbsoluteCaptureTime();
       header.extension.absolute_capture_time->absolute_capture_timestamp =
-          transformed_frame->AbsoluteCaptureTimestamp().value();
+          transformed_frame->CaptureTime()->ms();
     }
   } else {
     auto* transformed_incoming_frame =
