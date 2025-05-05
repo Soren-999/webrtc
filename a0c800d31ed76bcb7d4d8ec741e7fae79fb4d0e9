@@ -83,6 +83,30 @@
       ],
       "revId": "a0c800d31ed76bcb7d4d8ec741e7fae79fb4d0e9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1107e708_1800d96b",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-05T14:40:26Z",
+      "side": 1,
+      "message": "Because the syntax of LOG_AND_RETURN_ERROR does not allow returning an ostream (it ends with a \"return\" statement.\nWe could use a StringBuilder above and reuse the string, however.",
+      "parentUuid": "a384c7e1_0775a828",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "a0c800d31ed76bcb7d4d8ec741e7fae79fb4d0e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
