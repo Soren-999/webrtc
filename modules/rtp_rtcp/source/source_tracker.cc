@@ -83,6 +83,19 @@ std::vector<RtpSource> SourceTracker::GetSources() const {
   return sources;
 }
 
+std::optional<uint8_t> SourceTracker::GetAudioLevel(uint32_t ssrc) const {
+  Timestamp now = clock_->CurrentTime();
+  PruneEntries(now);
+
+  SourceKey key(RtpSourceType::SSRC, ssrc);
+  auto map_it = map_.find(key);
+  if (map_it == map_.end())
+    return std::nullopt;
+  SourceList::iterator pair = map_it->second;
+  const SourceEntry& entry = pair->second;
+  return entry.audio_level;
+}
+
 SourceTracker::SourceEntry& SourceTracker::UpdateEntry(const SourceKey& key) {
   // We intentionally do |find() + emplace()|, instead of checking the return
   // value of `emplace()`, for performance reasons. It's much more likely for
