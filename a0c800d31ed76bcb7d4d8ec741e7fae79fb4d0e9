@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a305cbb9_b83adf0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-05T15:45:54Z",
+      "side": 1,
+      "message": "BUG\u003d is still ok but it looks like it is just me and the bots using it these days. Will change my habit ;-)",
+      "parentUuid": "3007b8c2_cb22e214",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "a0c800d31ed76bcb7d4d8ec741e7fae79fb4d0e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a384c7e1_0775a828",
@@ -123,6 +147,30 @@
       "side": 1,
       "message": "Ok, I don\u0027t like this macro. Perhaps lets make a new one \"RETURN_ERROR_AND_LOG(type, sev)\" that returns a stream.",
       "parentUuid": "1107e708_1800d96b",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "a0c800d31ed76bcb7d4d8ec741e7fae79fb4d0e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0390a32c_4c1a58ef",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-05T15:45:54Z",
+      "side": 1,
+      "message": "We shouldn\u0027t return variable things like the payload type since that gets included in the JS error message and some people like me do SQL group-by on that.",
+      "parentUuid": "06e0e685_b65aa754",
       "range": {
         "startLine": 41,
         "startChar": 8,
