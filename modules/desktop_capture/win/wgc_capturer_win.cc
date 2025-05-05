@@ -187,7 +187,8 @@ WgcCapturerWin::WgcCapturerWin(
     : options_(options),
       source_factory_(std::move(source_factory)),
       source_enumerator_(std::move(source_enumerator)),
-      allow_delayed_capturable_check_(allow_delayed_capturable_check) {
+      allow_delayed_capturable_check_(allow_delayed_capturable_check),
+      full_screen_window_detector_(options.full_screen_window_detector()) {
   if (!core_messaging_library_)
     core_messaging_library_ = LoadLibraryW(kCoreMessagingDll);
 
@@ -228,10 +229,26 @@ bool WgcCapturerWin::GetSourceList(SourceList* sources) {
 }
 
 bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
-  capture_source_ = source_factory_->CreateCaptureSource(id);
+  RTC_LOG(LS_ERROR) << "id " << id; 
+  selected_source_id_ = id;
+  if(!full_screen_window_detector_){
+    RTC_LOG(LS_ERROR) << "no full_screen_window_detector_ sc " << id; 
+  }
+  const DesktopCapturer::SourceId full_screen_source =
+      full_screen_window_detector_
+          ? full_screen_window_detector_->FindFullScreenWindow(id)
+          : 0;
+  
+  RTC_LOG(LS_ERROR) << "full_screen_source " << full_screen_source; 
+  // if (full_screen_source && full_screen_source != id) {
+  //   RTC_LOG(LS_ERROR) << __func__;
+  //   // fullscreen_usage_logged_ = true;
+  //   // LogDesktopCapturerFullscreenDetectorUsage();
+  // }
+  capture_source_ = source_factory_->CreateCaptureSource(
+      full_screen_source ? full_screen_source : id);
   if (allow_delayed_capturable_check_)
     return true;
-
   return capture_source_->IsCapturable();
 }
 
@@ -297,6 +314,15 @@ void WgcCapturerWin::CaptureFrame() {
     callback_->OnCaptureResult(DesktopCapturer::Result::ERROR_PERMANENT,
                                /*frame=*/nullptr);
     return;
+  }
+
+  // Feed the actual list of windows into full screen window detector.
+  if (full_screen_window_detector_) {
+    full_screen_window_detector_->UpdateWindowListIfNeeded(
+        selected_source_id_, [this](DesktopCapturer::SourceList* sources){
+          return GetSourceList(sources);
+        });
+    SelectSource(selected_source_id_);
   }
 
   HRESULT hr;

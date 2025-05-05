@@ -98,23 +98,29 @@ DesktopCapturer::SourceList GetProcessWindows(
 
 FullScreenPowerPointHandler::FullScreenPowerPointHandler(
     DesktopCapturer::SourceId sourceId)
-    : FullScreenApplicationHandler(sourceId) {}
+    : FullScreenApplicationHandler(sourceId) { 
+  RTC_LOG(LS_ERROR) << __func__; }
 
 DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
     int64_t timestamp) const {
+
+  RTC_LOG(LS_ERROR) << __func__;
   if (!UseHeuristicFullscreenPowerPointWindows() || window_list.empty()) {
     return 0;
   }
 
+  RTC_LOG(LS_ERROR) << __func__;
   HWND original_window = reinterpret_cast<HWND>(GetSourceId());
   if (GetWindowType(original_window) != WindowType::kEditor) {
     return 0;
   }
 
+
   DesktopCapturer::SourceList powerpoint_windows = GetProcessWindows(
       window_list, WindowProcessId(original_window), original_window);
 
+  RTC_LOG(LS_ERROR) << __func__;
   // No relevant window with the same process id as the `original_window` was
   // found.
   if (powerpoint_windows.empty()) {

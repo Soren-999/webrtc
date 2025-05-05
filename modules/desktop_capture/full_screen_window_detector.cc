@@ -12,6 +12,7 @@
 
 #include "modules/desktop_capture/full_screen_application_handler.h"
 #include "rtc_base/time_utils.h"
+#include "rtc_base/logging.h"
 
 namespace webrtc {
 
@@ -44,7 +45,7 @@ void FullScreenWindowDetector::UpdateWindowListIfNeeded(
   if (skip_update) {
     return;
   }
-
+RTC_LOG(LS_ERROR) << __func__ << "original_source_id " << original_source_id;
   CreateApplicationHandlerIfNeeded(original_source_id);
   if (app_handler_ == nullptr) {
     // There is no FullScreenApplicationHandler specific for
