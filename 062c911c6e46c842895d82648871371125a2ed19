@@ -16,6 +16,67 @@
       "message": "footgun alert!",
       "revId": "062c911c6e46c842895d82648871371125a2ed19",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d777288_9effd25a",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4863,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-06T08:53:09Z",
+      "side": 1,
+      "message": "nit: yoda style assertion, use either ASSERT_NE(offer, nullptr) or ASSERT_TRUE(offer).",
+      "range": {
+        "startLine": 4863,
+        "startChar": 2,
+        "endLine": 4863,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fcdccee9_42fb8fbf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4863,
+                "startChar": 0,
+                "endLine": 4864,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_NE(offer, nullptr);\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4933,
+                "startChar": 0,
+                "endLine": 4934,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_NE(answer, nullptr);\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4992,
+                "startChar": 0,
+                "endLine": 4993,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_NE(offer2, nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "062c911c6e46c842895d82648871371125a2ed19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
