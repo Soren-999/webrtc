@@ -16,6 +16,23 @@
       "message": "This is a clean CP to be backmerged to M137. Could you please review? I think this needs two +1\u0027s as I\u0027m not a committer.\n\nThanks!",
       "revId": "45725c3119305b8cf35181d727b24d3ce78fb2b3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4174dc53_3aa40657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-06T09:36:32Z",
+      "side": 1,
+      "message": "Given merge approval on https://issues.chromium.org/415267017 - approving.",
+      "revId": "45725c3119305b8cf35181d727b24d3ce78fb2b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
