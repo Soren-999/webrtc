@@ -57,6 +57,10 @@ class SourceTracker {
   // order (i.e. with the most recently updated entries appearing first).
   std::vector<RtpSource> GetSources() const;
 
+  // Returns the current audio level for a remote source or std::nullopt if no
+  // data exists (e.g has expired or hasn't been received).
+  std::optional<uint8_t> GetAudioLevel(uint32_t ssrc) const;
+
  private:
   struct SourceKey {
     SourceKey(RtpSourceType source_type, uint32_t source)
