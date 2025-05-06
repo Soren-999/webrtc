@@ -61,11 +61,11 @@ class RTC_EXPORT VideoFrameMetadata {
   std::optional<int64_t> GetFrameId() const;
   void SetFrameId(std::optional<int64_t> frame_id);
 
-  int GetSpatialIndex() const;
-  void SetSpatialIndex(int spatial_index);
+  uint32_t GetSpatialIndex() const;
+  void SetSpatialIndex(uint32_t spatial_index);
 
-  int GetTemporalIndex() const;
-  void SetTemporalIndex(int temporal_index);
+  uint32_t GetTemporalIndex() const;
+  void SetTemporalIndex(uint32_t temporal_index);
 
   ArrayView<const int64_t> GetFrameDependencies() const;
   void SetFrameDependencies(ArrayView<const int64_t> frame_dependencies);
@@ -107,8 +107,8 @@ class RTC_EXPORT VideoFrameMetadata {
 
   // Corresponding to GenericDescriptorInfo.
   std::optional<int64_t> frame_id_;
-  int spatial_index_ = 0;
-  int temporal_index_ = 0;
+  uint32_t spatial_index_ = 0;
+  uint32_t temporal_index_ = 0;
   absl::InlinedVector<int64_t, 5> frame_dependencies_;
   absl::InlinedVector<DecodeTargetIndication, 10> decode_target_indications_;
 
