@@ -16,6 +16,23 @@
       "message": "+saza (needs 2 votes...)",
       "revId": "92c8f533c78ff9118323dacee5c6f6192373a8ea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54faf40a_af0db5bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-05-06T14:25:28Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "92c8f533c78ff9118323dacee5c6f6192373a8ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
