@@ -16,6 +16,24 @@
       "message": "this path is obscenely ugly...",
       "revId": "3c6a4d2a1f17a5ee6c99022ef3032f21043ba7c2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b820a94c_98c291ce",
+        "filename": "api/test/metrics/chrome_perf_dashboard_metrics_exporter_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-06T21:00:47Z",
+      "side": 1,
+      "message": "tell Android (see other comment thread for link) 😊\n-- I still wonder if the path is just not properly configured there.",
+      "parentUuid": "551a64b7_17e349e6",
+      "revId": "3c6a4d2a1f17a5ee6c99022ef3032f21043ba7c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
