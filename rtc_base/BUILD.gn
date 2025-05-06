@@ -2116,6 +2116,7 @@ if (rtc_include_tests) {
         "message_digest_unittest.cc",
         "network_route_unittest.cc",
         "network_unittest.cc",
+        "openssl_stream_adapter_unittest.cc",
         "rolling_accumulator_unittest.cc",
         "rtc_certificate_generator_unittest.cc",
         "rtc_certificate_unittest.cc",

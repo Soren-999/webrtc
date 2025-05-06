@@ -140,6 +140,11 @@ class OpenSSLStreamAdapter final : public SSLStreamAdapter {
   // completed handshake, or 0 if not applicable (e.g. before the handshake).
   uint16_t GetSslGroupIdForTesting() const override;
 
+  static std::set<int> GetSupportedEphemeralKeyExchangeCipherGroups();
+  static std::optional<std::string> GetEphemeralKeyExchangeCipherGroupName(int);
+  static std::vector<int> GetDefaultEphemeralKeyExchangeCipherGroups(
+      const FieldTrialsView* field_trials);
+
  private:
   enum SSLState {
     // Before calling one of the StartSSL methods, data flows

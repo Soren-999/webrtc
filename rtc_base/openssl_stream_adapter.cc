@@ -1356,4 +1356,53 @@ SSLProtocolVersion OpenSSLStreamAdapter::GetMaxSupportedDTLSProtocolVersion() {
 #endif
 }
 
+std::optional<std::string>
+OpenSSLStreamAdapter::GetEphemeralKeyExchangeCipherGroupName(int group_id) {
+#if defined(OPENSSL_IS_BORINGSSL)
+  auto val = SSL_get_group_name(group_id);
+  if (val != nullptr) {
+    return std::string(val);
+  }
+#endif
+  return std::nullopt;
+}
+
+std::set<int>
+OpenSSLStreamAdapter::GetSupportedEphemeralKeyExchangeCipherGroups() {
+  return {
+  // It would be nice if BoringSSL had a function like this!
+#ifdef SSL_GROUP_SECP224R1
+      SSL_GROUP_SECP224R1,
+#endif
+#ifdef SSL_GROUP_SECP256R1
+      SSL_GROUP_SECP256R1,
+#endif
+#ifdef SSL_GROUP_SECP384R1
+      SSL_GROUP_SECP384R1,
+#endif
+#ifdef SSL_GROUP_SECP521R1
+      SSL_GROUP_SECP521R1,
+#endif
+#ifdef SSL_GROUP_X25519
+      SSL_GROUP_X25519,
+#endif
+#ifdef SSL_GROUP_X25519_KYBER768_DRAFT00
+      SSL_GROUP_X25519_KYBER768_DRAFT00,
+#endif
+#ifdef SSL_GROUP_X25519_MLKEM768
+      SSL_GROUP_X25519_MLKEM768,
+#endif
+  };
+}
+
+std::vector<int>
+OpenSSLStreamAdapter::GetDefaultEphemeralKeyExchangeCipherGroups(
+    const FieldTrialsView* field_trials) {
+  if (field_trials && field_trials->IsEnabled("WebRTC-EnableDtlsPqc")) {
+    return {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519, SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1};
+  }
+  return {SSL_GROUP_X25519, SSL_GROUP_SECP256R1, SSL_GROUP_SECP384R1};
+}
+
 }  // namespace webrtc

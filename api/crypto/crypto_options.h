@@ -11,8 +11,12 @@
 #ifndef API_CRYPTO_CRYPTO_OPTIONS_H_
 #define API_CRYPTO_CRYPTO_OPTIONS_H_
 
+#include <optional>
+#include <set>
+#include <string>
 #include <vector>
 
+#include "api/field_trials_view.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -66,6 +70,32 @@ struct RTC_EXPORT CryptoOptions {
     // FrameDecryptor attached to them before they are able to receive packets.
     bool require_frame_encryption = false;
   } sframe;
+
+  class EphemeralKeyExchangeCipherGroups {
+   public:
+    // Which cipher groups are supported by this binary,
+    // - ssl.h: SSL_GROUP_{}
+    // - https://www.rfc-editor.org/rfc/rfc8422#section-5.1.1
+    // - https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem
+    static std::set<int> GetSupported();
+    static std::optional<std::string> GetName(int);
+
+    EphemeralKeyExchangeCipherGroups();
+
+    // Which cipher groups are enabled in this crypto options.
+    std::vector<int> GetEnabled() const { return enabled_; }
+    void SetEnabled(const std::vector<int>& groups);
+
+    // Update list of enabled groups based on field_trials,
+    // optionally providing list of groups that should NOT be added.
+    void Update(const FieldTrialsView* field_trials,
+                const std::vector<int>* disabled_groups = nullptr);
+
+    bool operator==(const EphemeralKeyExchangeCipherGroups& other) const;
+
+   private:
+    std::vector<int> enabled_;
+  } ephemeral_key_exchange_cipher_groups;
 };
 
 }  // namespace webrtc
