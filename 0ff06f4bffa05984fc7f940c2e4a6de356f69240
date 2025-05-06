@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f7d06d_01772bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-06T12:31:27Z",
+      "side": 1,
+      "message": "Code looks good to me, but it seems like there\u0027s no effects being tested for.",
+      "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de84d15e_f8de5179",
+        "filename": "rtc_base/openssl_stream_adapter_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-06T12:31:27Z",
+      "side": 1,
+      "message": "Seems a bit strange that enabling PQC turns off the non-PQC groups, which would prevent interoperability with non-PQC-enabled peers. (Or would it? And would we want to prevent that because of the chance of a bid-down attack? Curious minds...)",
+      "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
