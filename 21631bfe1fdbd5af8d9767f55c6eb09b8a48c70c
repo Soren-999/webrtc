@@ -50,6 +50,54 @@
       ],
       "revId": "21631bfe1fdbd5af8d9767f55c6eb09b8a48c70c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d258b7_9aa12c61",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-06T14:18:37Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8f1f556c_3ae75819",
+      "range": {
+        "startLine": 42,
+        "startChar": 39,
+        "endLine": 42,
+        "endChar": 69
+      },
+      "revId": "21631bfe1fdbd5af8d9767f55c6eb09b8a48c70c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184bb76c_691182cf",
+        "filename": "media/base/codec_list.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-06T14:18:37Z",
+      "side": 1,
+      "message": "Better indeed!",
+      "parentUuid": "8f1f556c_3ae75819",
+      "range": {
+        "startLine": 42,
+        "startChar": 39,
+        "endLine": 42,
+        "endChar": 69
+      },
+      "revId": "21631bfe1fdbd5af8d9767f55c6eb09b8a48c70c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
