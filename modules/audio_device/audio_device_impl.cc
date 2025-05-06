@@ -73,20 +73,6 @@ namespace webrtc {
 
 absl_nullable scoped_refptr<AudioDeviceModuleImpl>
 AudioDeviceModuleImpl::Create(const Environment& env, AudioLayer audio_layer) {
-  return Create(audio_layer, &env.task_queue_factory());
-}
-
-scoped_refptr<AudioDeviceModule> AudioDeviceModule::Create(
-    AudioLayer audio_layer,
-    TaskQueueFactory* task_queue_factory) {
-  RTC_DLOG(LS_INFO) << __FUNCTION__;
-  return AudioDeviceModuleImpl::Create(audio_layer, task_queue_factory);
-}
-
-// static
-absl_nullable scoped_refptr<AudioDeviceModuleImpl>
-AudioDeviceModuleImpl::Create(AudioLayer audio_layer,
-                              TaskQueueFactory* task_queue_factory) {
   RTC_DLOG(LS_INFO) << __FUNCTION__;
 
   // The "AudioDeviceModule::kWindowsCoreAudio2" audio layer has its own
@@ -107,8 +93,8 @@ AudioDeviceModuleImpl::Create(AudioLayer audio_layer,
   }
 
   // Create the generic reference counted (platform independent) implementation.
-  auto audio_device =
-      make_ref_counted<AudioDeviceModuleImpl>(audio_layer, task_queue_factory);
+  auto audio_device = make_ref_counted<AudioDeviceModuleImpl>(
+      audio_layer, &env.task_queue_factory());
 
   // Ensure that the current platform is supported.
   if (audio_device->CheckPlatform() == -1) {
@@ -116,7 +102,7 @@ AudioDeviceModuleImpl::Create(AudioLayer audio_layer,
   }
 
   // Create the platform-dependent implementation.
-  if (audio_device->CreatePlatformSpecificObjects() == -1) {
+  if (audio_device->CreatePlatformSpecificObjects(env) == -1) {
     return nullptr;
   }
 
@@ -180,7 +166,8 @@ int32_t AudioDeviceModuleImpl::CheckPlatform() {
   return 0;
 }
 
-int32_t AudioDeviceModuleImpl::CreatePlatformSpecificObjects() {
+int32_t AudioDeviceModuleImpl::CreatePlatformSpecificObjects(
+    const Environment& env) {
   RTC_LOG(LS_INFO) << __FUNCTION__;
   if (audio_device_ != nullptr) {
     RTC_LOG(LS_INFO) << "Reusing provided audio device";
@@ -255,10 +242,11 @@ int32_t AudioDeviceModuleImpl::CreatePlatformSpecificObjects() {
 // iOS ADM implementation.
 #if defined(WEBRTC_IOS)
   if (audio_layer == kPlatformDefaultAudio) {
-    audio_device_.reset(new ios_adm::AudioDeviceIOS(
+    audio_device_ = std::make_unique<ios_adm::AudioDeviceIOS>(
+        env,
         /*bypass_voice_processing=*/false,
         /*muted_speech_event_handler=*/nullptr,
-        /*render_error_handler=*/nullptr));
+        /*render_error_handler=*/nullptr);
     RTC_LOG(LS_INFO) << "iPhone Audio APIs will be utilized.";
   }
 // END #if defined(WEBRTC_IOS)
