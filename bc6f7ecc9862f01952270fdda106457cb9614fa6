@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4765180_b6bd1ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-06T07:03:54Z",
+      "side": 1,
+      "message": "Thank you for this CL!\n\nSorry for the slow review, LGTM. 😊",
+      "revId": "bc6f7ecc9862f01952270fdda106457cb9614fa6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
