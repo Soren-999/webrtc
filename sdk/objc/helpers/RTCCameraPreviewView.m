@@ -80,29 +80,12 @@
 }
 
 - (void)setCorrectVideoOrientation {
-  // Get current device orientation.
-  UIDeviceOrientation deviceOrientation = [UIDevice currentDevice].orientation;
-  AVCaptureVideoPreviewLayer *previewLayer = [self previewLayer];
-
-  // First check if we are allowed to set the video orientation.
-  if (previewLayer.connection.isVideoOrientationSupported) {
-    // Set the video orientation based on device orientation.
-    if (deviceOrientation == UIDeviceOrientationPortraitUpsideDown) {
-      previewLayer.connection.videoOrientation =
-          AVCaptureVideoOrientationPortraitUpsideDown;
-    } else if (deviceOrientation == UIDeviceOrientationLandscapeRight) {
-      previewLayer.connection.videoOrientation =
-          AVCaptureVideoOrientationLandscapeRight;
-    } else if (deviceOrientation == UIDeviceOrientationLandscapeLeft) {
-      previewLayer.connection.videoOrientation =
-          AVCaptureVideoOrientationLandscapeLeft;
-    } else if (deviceOrientation == UIDeviceOrientationPortrait) {
-      previewLayer.connection.videoOrientation =
-          AVCaptureVideoOrientationPortrait;
-    }
-    // If device orientation switches to FaceUp or FaceDown, don't change video
-    // orientation.
+  if (@available(iOS 17, *)) {
+    [self modifyVideoAngle];
+    return;
   }
+  
+  [self modifyVideoOrientation];
 }
 
 #pragma mark - Private
@@ -125,5 +108,46 @@
 - (AVCaptureVideoPreviewLayer *)previewLayer {
   return (AVCaptureVideoPreviewLayer *)self.layer;
 }
+
+- (void)modifyVideoAngle {
+  AVCaptureDevice* camera = [self camera];
+  AVCaptureDeviceRotationCoordinator* rotationCoordiantor =
+      [[AVCaptureDeviceRotationCoordinator alloc]
+          initWithDevice:camera
+            previewLayer:previewLayer];
+  CGFloat angle =
+      rotationCoordiantor.videoRotationAngleForHorizonLevelCapture;
+  if ([videoConnection isVideoRotationAngleSupported:angle]) {
+    [videoConnection setVideoRotationAngle:angle];
+  }
+}
+
+#if !defined(__IPHONE_17_0) || __IPHONE_OS_VERSION_MIN_REQUIRED < __IPHONE_17_0
+- (void)modifyVideoOrientation {
+  // Get current device orientation.
+  UIDeviceOrientation deviceOrientation = [UIDevice currentDevice].orientation;
+  AVCaptureVideoPreviewLayer *previewLayer = [self previewLayer];
+  
+  // First check if we are allowed to set the video orientation.
+  if (previewLayer.connection.isVideoOrientationSupported) {
+    // Set the video orientation based on device orientation.
+    if (deviceOrientation == UIDeviceOrientationPortraitUpsideDown) {
+      previewLayer.connection.videoOrientation =
+      AVCaptureVideoOrientationPortraitUpsideDown;
+    } else if (deviceOrientation == UIDeviceOrientationLandscapeRight) {
+      previewLayer.connection.videoOrientation =
+      AVCaptureVideoOrientationLandscapeRight;
+    } else if (deviceOrientation == UIDeviceOrientationLandscapeLeft) {
+      previewLayer.connection.videoOrientation =
+      AVCaptureVideoOrientationLandscapeLeft;
+    } else if (deviceOrientation == UIDeviceOrientationPortrait) {
+      previewLayer.connection.videoOrientation =
+      AVCaptureVideoOrientationPortrait;
+    }
+    // If device orientation switches to FaceUp or FaceDown, don't change video
+    // orientation.
+  }
+}
+#endif
 
 @end
