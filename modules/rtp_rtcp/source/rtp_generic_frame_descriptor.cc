@@ -22,20 +22,20 @@ RtpGenericFrameDescriptor::RtpGenericFrameDescriptor(
     const RtpGenericFrameDescriptor&) = default;
 RtpGenericFrameDescriptor::~RtpGenericFrameDescriptor() = default;
 
-int RtpGenericFrameDescriptor::TemporalLayer() const {
+uint32_t RtpGenericFrameDescriptor::TemporalLayer() const {
   RTC_DCHECK(FirstPacketInSubFrame());
   return temporal_layer_;
 }
 
-void RtpGenericFrameDescriptor::SetTemporalLayer(int temporal_layer) {
+void RtpGenericFrameDescriptor::SetTemporalLayer(uint32_t temporal_layer) {
   RTC_DCHECK_GE(temporal_layer, 0);
   RTC_DCHECK_LT(temporal_layer, kMaxTemporalLayers);
   temporal_layer_ = temporal_layer;
 }
 
-int RtpGenericFrameDescriptor::SpatialLayer() const {
+uint32_t RtpGenericFrameDescriptor::SpatialLayer() const {
   RTC_DCHECK(FirstPacketInSubFrame());
-  int layer = 0;
+  uint32_t layer = 0;
   uint8_t spatial_layers = spatial_layers_;
   while (spatial_layers_ != 0 && !(spatial_layers & 1)) {
     spatial_layers >>= 1;
