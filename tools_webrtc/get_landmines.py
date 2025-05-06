@@ -35,6 +35,7 @@ def print_landmines():  # pylint: disable=invalid-name
     # landmine.
     # See the Chromium version in src/build/get_landmines.py for usage examples.
     print('Clobber to remove out/{Debug,Release}/args.gn (webrtc:5070)')
+    print('Clobber because of the switch of infra to download toolchains')
     if host_os() == 'win':
         print(
             'Clobber to resolve some issues with corrupt .pdb files on bots.')
@@ -69,6 +70,7 @@ def print_landmines():  # pylint: disable=invalid-name
         print('Switching rtc_executable to rtc_test')
         print('Lets clobber iOS due to signing issue b/396118151')
         print('Lets clobber iOS due to signing issue b/396118151 (2nd try)')
+        print('Clobber (switch of infra to download toolchains) - Take 2')
     if host_os() == 'android':
         print('Clobber due to Android "compile confirm no-op" errors.')
 
