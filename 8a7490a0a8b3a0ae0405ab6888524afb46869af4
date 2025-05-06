@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc91473_3a9a1f67",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "This parameterization is a bit messy and it\u0027s not immediately clear what is being tested. I think it would be cleaner to have distinct TEST_F instances where each one has a name that clarifies (i) what the scenario is, and (ii) what the expected result is. Some example of tests expected:\n- Nested brackets\n- Broken bracket nesting\n- Expected title found but no \"PowerPoint\"\n- Expected title not found and no \"PowerPoint\"\n- Expected title found and has expected \"PowerPoint\"\n- Expected title not found and has expected \"PowerPoint\"\n\n(Non-exhaustive list.)\n\nThe tests should be explicit about whether they expect detection or non-detection in each case.",
+      "revId": "8a7490a0a8b3a0ae0405ab6888524afb46869af4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

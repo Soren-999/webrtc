@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4778a3f3_b20b5a1f",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "Please drive-by fix these nits:\n- s/window/windows\n- s/was/were",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 23
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fe9dc2_fb29198e",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "nit: Add a full stop.",
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce1566d_d864a328",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "Avoid `auto`; see the style guide [here](https://google.github.io/styleguide/cppguide.html#Type_deduction). IIANM, the type for `std::string::find` is `size_t`. Same for `std::string:rfind`.",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 6
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8fc9b5_46bc5837",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "Do we need to explicitly invoke the ctor? Is absl::string_view not implicitly convertible to a std::string?",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e02ad02_4ce95255",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "    title \u003d absl::StripAsciiWhitespace(\n        absl::string_view(title).substr(position + 1, std::wstring::npos));\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "  return absl::StripAsciiWhitespace(title.substr(\n      left_bracket_pos + 1, right_bracket_pos - left_bracket_pos - 1));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b08c56_14edb86c",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "Could you add a link here? (Also, is it \"MS Windows\"?)",
+      "range": {
+        "startLine": 184,
+        "startChar": 13,
+        "endLine": 184,
+        "endChar": 46
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34e036c_815eb555",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "[I know you\u0027re only moving this code, which has been here since at least 2019.]\n\nThe following is equivalent, uses less operations in runtime, and is clear about what it does:\n```\n  const bool has_minimize_or_maximize_buttons \u003d\n      ::GetWindowLong(window, GWL_STYLE) \u0026 (WS_MINIMIZEBOX | WS_MAXIMIZEBOX);\n  return !has_minimize_or_maximize_buttons;\n```\nThis hints to the reader that `WS_MINIMIZEBOX` refers to the buttons on the window, and not (say) to whether the window is minimized or not.\n\n(Whether this is the correct heuristic to run is an out-of-scope discussion.)",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550515e7_6efa9e2b",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "Move this into `FullScreenPowerPointHandler`; the name is too general to appear in the `webrtc` namespace.",
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8aaf42_e33d7afd",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-06T13:55:09Z",
+      "side": 1,
+      "message": "nit: Could you use non-zero values? (Say 320×240.) I know that the helper [translates](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/test_support/test_window.cc;l\u003d61-64;drc\u003d66241e4fa4fa88ae6314e9e51aac9edc3013ecb6) zeroes into what it considers realistic, but for a reader less familiar with the helper, it\u0027s quicker to just see \"realistic\" values and not bother with it. [POLA](https://en.wikipedia.org/wiki/Principle_of_least_astonishment).",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 66
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
