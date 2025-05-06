@@ -70,6 +70,24 @@
       "parentUuid": "557bf4da_cc303336",
       "revId": "7b53946d2f0c20099c03962619607c28e45a5121",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d64a71_8422b5f6",
+        "filename": "api/test/metrics/chrome_perf_dashboard_metrics_exporter_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-06T16:11:45Z",
+      "side": 1,
+      "message": "Done, will do in the other places as a follow-up. I like how IWYU forces things ;-)",
+      "parentUuid": "0f2b16ad_4d32cc2f",
+      "revId": "7b53946d2f0c20099c03962619607c28e45a5121",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
