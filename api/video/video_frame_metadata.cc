@@ -74,19 +74,19 @@ void VideoFrameMetadata::SetFrameId(std::optional<int64_t> frame_id) {
   frame_id_ = frame_id;
 }
 
-int VideoFrameMetadata::GetSpatialIndex() const {
+uint32_t VideoFrameMetadata::GetSpatialIndex() const {
   return spatial_index_;
 }
 
-void VideoFrameMetadata::SetSpatialIndex(int spatial_index) {
+void VideoFrameMetadata::SetSpatialIndex(uint32_t spatial_index) {
   spatial_index_ = spatial_index;
 }
 
-int VideoFrameMetadata::GetTemporalIndex() const {
+uint32_t VideoFrameMetadata::GetTemporalIndex() const {
   return temporal_index_;
 }
 
-void VideoFrameMetadata::SetTemporalIndex(int temporal_index) {
+void VideoFrameMetadata::SetTemporalIndex(uint32_t temporal_index) {
   temporal_index_ = temporal_index;
 }
 
