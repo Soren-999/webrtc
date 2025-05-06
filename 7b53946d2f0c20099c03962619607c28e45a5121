@@ -52,6 +52,24 @@
       "parentUuid": "04f88614_c11fb136",
       "revId": "7b53946d2f0c20099c03962619607c28e45a5121",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2b16ad_4d32cc2f",
+        "filename": "api/test/metrics/chrome_perf_dashboard_metrics_exporter_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-06T07:00:56Z",
+      "side": 1,
+      "message": "Yes, I think we should also wrap in the WEBRTC_ENABLE_PROTOBUF macro since that is controlled by https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/BUILD.gn;l\u003d312-316;drc\u003d8786355b066096170e54de815d0c8072820a78df.\n\nI think it is good to acknowledge that build config.",
+      "parentUuid": "557bf4da_cc303336",
+      "revId": "7b53946d2f0c20099c03962619607c28e45a5121",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
