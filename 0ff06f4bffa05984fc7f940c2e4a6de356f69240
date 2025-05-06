@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3b9cad5_02b8238e",
+        "filename": "api/crypto/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-06T22:52:12Z",
+      "side": 1,
+      "message": "would break once https://webrtc-review.googlesource.com/c/src/+/387121 lands\n\n```suggestion\n  rtc_library(\"crypto_options_unittest\") {\n```",
+      "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de84d15e_f8de5179",
         "filename": "rtc_base/openssl_stream_adapter_unittest.cc",
         "patchSetId": 1
