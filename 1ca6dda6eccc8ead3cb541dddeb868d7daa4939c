@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e78531_9bdde301",
+        "filename": "sdk/android/api/org/webrtc/Environment.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2025-05-06T10:29:07Z",
+      "side": 1,
+      "message": "This should be `build`, in lowercase\n\n```suggestion\n    Environment build() {\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "1ca6dda6eccc8ead3cb541dddeb868d7daa4939c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
