@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6857e1_a3645539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-06T16:56:36Z",
+      "side": 1,
+      "message": "TIL: the suggestion is not necessarily compatible with git cl format. It should but ... ;-)",
+      "revId": "cae84b7965241996f4897bbb94c33f9caef2f2e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
