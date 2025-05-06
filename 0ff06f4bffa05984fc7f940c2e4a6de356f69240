@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfb83fa_07c51b4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-06T22:50:04Z",
+      "side": 1,
+      "message": "ah... see question from last Wednesday. Can you please update the comment in api/peer_connection_interface.h about CryptoOptions please to say this \"crypto\" also means DTLS?",
+      "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de84d15e_f8de5179",
