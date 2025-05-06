@@ -38,12 +38,12 @@ class RtpGenericFrameDescriptor {
 
   // Properties below undefined if !FirstPacketInSubFrame()
   // Valid range for temporal layer: [0, 7]
-  int TemporalLayer() const;
-  void SetTemporalLayer(int temporal_layer);
+  uint32_t TemporalLayer() const;
+  void SetTemporalLayer(uint32_t temporal_layer);
 
   // Frame might by used, possible indirectly, for spatial layer sid iff
   // (bitmask & (1 << sid)) != 0
-  int SpatialLayer() const;
+  uint32_t SpatialLayer() const;
   uint8_t SpatialLayersBitmask() const;
   void SetSpatialLayersBitmask(uint8_t spatial_layers);
 
@@ -65,7 +65,7 @@ class RtpGenericFrameDescriptor {
 
   uint16_t frame_id_ = 0;
   uint8_t spatial_layers_ = 1;
-  uint8_t temporal_layer_ = 0;
+  uint32_t temporal_layer_ = 0;
   size_t num_frame_deps_ = 0;
   uint16_t frame_deps_id_diffs_[kMaxNumFrameDependencies];
   int width_ = 0;

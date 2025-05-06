@@ -334,7 +334,7 @@ class RtpVideoStreamReceiver2 : public LossNotificationSender,
   void SetLastCorruptionDetectionIndex(
       const std::variant<FrameInstrumentationSyncData,
                          FrameInstrumentationData>& frame_instrumentation_data,
-      int spatial_idx);
+      uint32_t spatial_idx);
 
   std::optional<VideoCodecType> GetCodecFromPayloadType(
       uint8_t payload_type) const RTC_RUN_ON(packet_sequence_checker_);

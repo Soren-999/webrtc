@@ -139,14 +139,14 @@ TEST(RTPVideoHeaderTest, SpatialIndex_GetAsMetadata) {
       video_header.generic.emplace();
   generic.spatial_index = 2;
   VideoFrameMetadata metadata = video_header.GetAsMetadata();
-  EXPECT_EQ(metadata.GetSpatialIndex(), 2);
+  EXPECT_EQ(metadata.GetSpatialIndex(), 2u);
 }
 
 TEST(RTPVideoHeaderTest, SpatialIndex_GetAsMetadataWhenGenericIsMissing) {
   RTPVideoHeader video_header;
   VideoFrameMetadata metadata = video_header.GetAsMetadata();
   ASSERT_FALSE(video_header.generic);
-  EXPECT_EQ(metadata.GetSpatialIndex(), 0);
+  EXPECT_EQ(metadata.GetSpatialIndex(), 0u);
 }
 
 TEST(RTPVideoHeaderTest, SpatialIndex_FromMetadata) {
@@ -164,14 +164,14 @@ TEST(RTPVideoHeaderTest, TemporalIndex_GetAsMetadata) {
       video_header.generic.emplace();
   generic.temporal_index = 3;
   VideoFrameMetadata metadata = video_header.GetAsMetadata();
-  EXPECT_EQ(metadata.GetTemporalIndex(), 3);
+  EXPECT_EQ(metadata.GetTemporalIndex(), 3u);
 }
 
 TEST(RTPVideoHeaderTest, TemporalIndex_GetAsMetadataWhenGenericIsMissing) {
   RTPVideoHeader video_header;
   VideoFrameMetadata metadata = video_header.GetAsMetadata();
   ASSERT_FALSE(video_header.generic);
-  EXPECT_EQ(metadata.GetTemporalIndex(), 0);
+  EXPECT_EQ(metadata.GetTemporalIndex(), 0u);
 }
 
 TEST(RTPVideoHeaderTest, TemporalIndex_FromMetadata) {
