@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a99012d3_73d101e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-06T15:29:37Z",
+      "side": 1,
+      "message": "ah, the presubmit failure showed why I prefer BUG\u003d -- it can be in a different paragraph from the change id ;-)",
+      "parentUuid": "15f681d9_e1c04050",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "08e38d2e6d5ce343d304c247bcb32d7307926126",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "42e556e5_830ad7f6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
