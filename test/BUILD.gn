@@ -587,6 +587,7 @@ if (rtc_include_tests) {
 
       deps = [
         ":field_trial",
+        ":fileutils",
         ":perf_test",
         ":resources_dir_flag",
         ":test_flags",

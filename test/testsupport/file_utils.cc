@@ -82,6 +82,13 @@ std::string DirName(absl::string_view path) {
   return std::string(path.substr(0, path.find_last_of(kPathDelimiter)));
 }
 
+absl::string_view FileName(absl::string_view path) {
+  if (path.find_last_of(kPathDelimiter) == absl::string_view::npos) {
+    return path;
+  }
+  return path.substr(path.find_last_of(kPathDelimiter) + 1);
+}
+
 bool FileExists(absl::string_view file_name) {
   struct stat file_info = {0};
   return stat(std::string(file_name).c_str(), &file_info) == 0;

@@ -38,6 +38,7 @@
 #include "system_wrappers/include/metrics.h"
 #include "test/gtest.h"
 #include "test/test_flags.h"
+#include "test/testsupport/file_utils.h"
 #include "test/testsupport/perf_test.h"
 #include "test/testsupport/resources_dir_flag.h"
 
@@ -218,6 +219,30 @@ class TestMainImpl : public TestMain {
       exporters.push_back(
           std::make_unique<test::PrintResultProxyMetricsExporter>());
     }
+    // Log number of tests that should be run, are disabled or skipped and total
+    // number.
+    int total_test_count =
+        ::testing::UnitTest::GetInstance()->total_test_count();
+    int test_to_run_count =
+        ::testing::UnitTest::GetInstance()->test_to_run_count();
+    int disabled_test_count =
+        ::testing::UnitTest::GetInstance()->disabled_test_count();
+    int skipped_test_count =
+        ::testing::UnitTest::GetInstance()->skipped_test_count();
+    absl::string_view test_suite_name = test::FileName(argv[0]);
+    test::GetGlobalMetricsLogger()->LogSingleValueMetric(
+        "TotalTestCount", test_suite_name, total_test_count, test::Unit::kCount,
+        test::ImprovementDirection::kBiggerIsBetter);
+    test::GetGlobalMetricsLogger()->LogSingleValueMetric(
+        "RunTestCount", test_suite_name, test_to_run_count, test::Unit::kCount,
+        test::ImprovementDirection::kBiggerIsBetter);
+    test::GetGlobalMetricsLogger()->LogSingleValueMetric(
+        "DisabledTestCount", test_suite_name, disabled_test_count,
+        test::Unit::kCount, test::ImprovementDirection::kSmallerIsBetter);
+    test::GetGlobalMetricsLogger()->LogSingleValueMetric(
+        "SkippedTestCount", test_suite_name, skipped_test_count,
+        test::Unit::kCount, test::ImprovementDirection::kSmallerIsBetter);
+
     test::ExportPerfMetric(*test::GetGlobalMetricsLogger(),
                            std::move(exporters));
     if (!absl::GetFlag(FLAGS_export_perf_results_new_api)) {

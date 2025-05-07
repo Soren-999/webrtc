@@ -107,6 +107,9 @@ bool DirExists(absl::string_view directory_name);
 // Strips the rightmost path segment from a path.
 std::string DirName(absl::string_view path);
 
+// Returns the rightmost path segment from a path.
+absl::string_view FileName(absl::string_view path);
+
 // File size of the supplied file in bytes. Will return 0 if the file is
 // empty or if the file does not exist/is readable.
 size_t GetFileSize(absl::string_view filename);
