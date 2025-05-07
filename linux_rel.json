@@ -1,0 +1,332 @@
+{
+  "buildbucket": {
+    "bbagent_args": {
+      "build": {
+        "builder": {
+          "project": "webrtc",
+          "bucket": "try",
+          "builder": "linux_rel"
+        },
+        "input": {
+          "properties": {
+              "$build/reclient": {
+                    "instance": "rbe-webrtc-untrusted",
+                    "metrics_project": "chromium-reclient-metrics"
+                  },
+              "$build/siso": {
+                    "configs": [
+                      "builder"
+                    ],
+                    "enable_cloud_profiler": true,
+                    "enable_cloud_trace": true,
+                    "enable_monitoring": true,
+                    "project": "rbe-webrtc-untrusted"
+                  },
+              "$recipe_engine/resultdb/test_presentation": {
+                    "column_keys": [
+                        ],
+                    "grouping_keys": [
+                          "status",
+                          "v.test_suite"
+                        ]
+                  },
+              "builder_group": "tryserver.webrtc",
+              "recipe": "webrtc/standalone"
+            },
+          "experimental": true,
+          "experiments": [
+            "luci.buildbucket.agent.cipd_installation",
+            "luci.buildbucket.agent.start_build",
+            "luci.buildbucket.backend_alt",
+            "luci.buildbucket.backend_go",
+            "luci.buildbucket.bbagent_getbuild",
+            "luci.buildbucket.bq_exporter_go",
+            "luci.buildbucket.parent_tracking",
+            "luci.buildbucket.use_bbagent",
+            "luci.non_production",
+            "luci.recipes.use_python3"
+          ]
+        },
+        "infra": {
+          "buildbucket": {
+            "hostname": "cr-buildbucket.appspot.com",
+            "experiment_reasons": {
+              "luci.best_effort_platform": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.agent.cipd_installation": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.agent.start_build": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.backend_alt": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.backend_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.bbagent_getbuild": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.bq_exporter_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.canary_software": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.parent_tracking": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.use_bbagent": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.buildbucket.use_bbagent_race": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.non_production": "EXPERIMENT_REASON_REQUESTED",
+              "luci.recipes.use_python3": "EXPERIMENT_REASON_BUILDER_CONFIG"
+            },
+            "agent": {
+              "input": {
+                "data": {
+                  "bbagent_utility_packages": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/tools/luci/cas/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "bbagent_utility_packages",
+                      "bbagent_utility_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/git/${platform}",
+                          "version": "version:3@2.49.0.chromium.11"
+                        },
+                        {
+                          "package": "infra/tools/git/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/git-credential-luci/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/docker-credential-luci/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/vpython3/${platform}",
+                          "version": "git_revision:ad0c4b622c7d4cee870f57eed8170c059ca42ed3"
+                        },
+                        {
+                          "package": "infra/tools/luci/lucicfg/${platform}",
+                          "version": "git_revision:213ef147e1b45f6eac6df03fef3022f6fd22b922"
+                        },
+                        {
+                          "package": "infra/tools/luci-auth/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/bb/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/cloudtail/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/prpc/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/rdb/${platform}",
+                          "version": "git_revision:962d2d09531737b7b6323bae032ba948e3601e4f"
+                        },
+                        {
+                          "package": "infra/tools/luci/led/${platform}",
+                          "version": "git_revision:a095a06b3c202445e01b75d5690a8587cbc3ab7d"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages",
+                      "cipd_bin_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages/cpython3": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/cpython3/${platform}",
+                          "version": "version:3@3.11.9.chromium.36"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages/cpython3",
+                      "cipd_bin_packages/cpython3/bin"
+                    ]
+                  },
+                  "kitchen-checkout": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/recipe_bundles/chromium.googlesource.com/chromium/tools/build",
+                          "version": "refs/heads/main"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "cipd_source": {
+                  "cipd": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/tools/cipd/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd",
+                      "cipd/bin"
+                    ]
+                  }
+                }
+              },
+              "source": {
+                "cipd": {
+                  "package": "infra/tools/luci/bbagent/${platform}",
+                  "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c",
+                  "server": "chrome-infra-packages.appspot.com"
+                }
+              },
+              "purposes": {
+                "bbagent_utility_packages": "PURPOSE_BBAGENT_UTILITY",
+                "kitchen-checkout": "PURPOSE_EXE_PAYLOAD"
+              },
+              "cipd_client_cache": {
+                "name": "cipd_client_ae1b8ee0e9ffa113d2a2a3b083abdc0f7515307d4bce335cc1e8008d23ed4f89",
+                "path": "cipd_client"
+              },
+              "cipd_packages_cache": {
+                "name": "cipd_cache_03d4cfef2e0c8b60727436d1b6936be69fd03c09288eda74e2644662e13dc70f",
+                "path": "cipd_cache"
+              }
+            },
+            "known_public_gerrit_hosts": [
+              "android.googlesource.com",
+              "aomedia.googlesource.com",
+              "boringssl.googlesource.com",
+              "chromium.googlesource.com",
+              "dart.googlesource.com",
+              "dawn.googlesource.com",
+              "fuchsia.googlesource.com",
+              "gn.googlesource.com",
+              "go.googlesource.com",
+              "llvm.googlesource.com",
+              "pdfium.googlesource.com",
+              "quiche.googlesource.com",
+              "skia.googlesource.com",
+              "swiftshader.googlesource.com",
+              "webrtc.googlesource.com"
+            ],
+            "build_number": true
+          },
+          "logdog": {
+            "hostname": "logs.chromium.org",
+            "project": "webrtc"
+          },
+          "resultdb": {
+            "hostname": "results.api.cr.dev",
+            "enable": true,
+            "bq_exports": [
+              {
+                "project": "webrtc-ci",
+                "dataset": "resultdb",
+                "table": "try_test_results",
+                "test_results": {
+
+                }
+              }
+            ]
+          },
+          "bbagent": {
+            "payload_path": "kitchen-checkout",
+            "cache_dir": "cache"
+          },
+          "backend": {
+            "config": {
+                "agent_binary_cipd_filename": "bbagent${EXECUTABLE_SUFFIX}",
+                "agent_binary_cipd_pkg": "infra/tools/luci/bbagent/${platform}",
+                "agent_binary_cipd_server": "https://chrome-infra-packages.appspot.com",
+                "agent_binary_cipd_vers": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c",
+                "priority": 40,
+                "service_account": "webrtc-try-builder@chops-service-accounts.iam.gserviceaccount.com"
+              },
+            "task": {
+              "id": {
+                "target": "swarming://chromium-swarm"
+              }
+            },
+            "caches": [
+              {
+                "name": "builder_cee9b0c29d9d6c1b284bab2d37f9ea674188fedce51697aec01ed26679cd5c95_v2",
+                "path": "cache/builder",
+                "wait_for_warm_cache": "240s"
+              },
+              {
+                "name": "git",
+                "path": "cache/git"
+              },
+              {
+                "name": "vpython",
+                "path": "cache/vpython",
+                "env_var": "VPYTHON_VIRTUALENV_ROOT"
+              }
+            ],
+            "task_dimensions": [
+              {
+                "key": "builderless",
+                "value": "1"
+              },
+              {
+                "key": "cpu",
+                "value": "x86-64"
+              },
+              {
+                "key": "os",
+                "value": "Linux"
+              },
+              {
+                "key": "pool",
+                "value": "luci.webrtc.try"
+              }
+            ],
+            "hostname": "chromium-swarm.appspot.com"
+          }
+        },
+        "tags": [
+          {
+            "key": "builder",
+            "value": "linux_rel"
+          },
+          {
+            "key": "led-job-name",
+            "value": "get-builder webrtc:try:linux_rel"
+          },
+          {
+            "key": "user_agent",
+            "value": "led"
+          }
+        ],
+        "exe": {
+          "cipd_package": "infra/recipe_bundles/chromium.googlesource.com/chromium/tools/build",
+          "cipd_version": "refs/heads/main",
+          "cmd": [
+            "luciexe"
+          ]
+        },
+        "scheduling_timeout": "21600s",
+        "execution_timeout": "7200s",
+        "grace_period": "30s"
+      }
+    },
+    "name": "get-builder webrtc:try:linux_rel",
+    "final_build_proto_path": "build.proto.json",
+    "real_build": true
+  }
+}
