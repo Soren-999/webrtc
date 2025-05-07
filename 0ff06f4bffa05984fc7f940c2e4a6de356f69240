@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68a01b7_ff5e4321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-05-07T06:46:54Z",
+      "side": 1,
+      "message": "1) don\u0027t understand which question you refer to.\n2) Update documentation comment.",
+      "parentUuid": "0dfb83fa_07c51b4b",
+      "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3b9cad5_02b8238e",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb02896_f6756532",
+        "filename": "api/crypto/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-05-07T06:46:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3b9cad5_02b8238e",
+      "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de84d15e_f8de5179",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-05-06T12:31:27Z",
       "side": 1,
       "message": "Seems a bit strange that enabling PQC turns off the non-PQC groups, which would prevent interoperability with non-PQC-enabled peers. (Or would it? And would we want to prevent that because of the chance of a bid-down attack? Curious minds...)",
+      "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "610cf175_1a601e77",
+        "filename": "rtc_base/openssl_stream_adapter_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 8527
+      },
+      "writtenOn": "2025-05-07T06:46:54Z",
+      "side": 1,
+      "message": "This is not true. Enabling PQC adds 1 group to the default list.\nSee update patch.",
+      "parentUuid": "de84d15e_f8de5179",
       "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
