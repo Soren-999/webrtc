@@ -121,6 +121,24 @@
       "parentUuid": "de84d15e_f8de5179",
       "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e3a7c1_821c4760",
+        "filename": "rtc_base/openssl_stream_adapter_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-07T07:13:23Z",
+      "side": 1,
+      "message": "Ah, read it again and it fits. I was confusing the \"expected\" with the \"expected\" for the earlier tests in the file.",
+      "parentUuid": "610cf175_1a601e77",
+      "revId": "0ff06f4bffa05984fc7f940c2e4a6de356f69240",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
