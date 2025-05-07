@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "81620e27_d344aaeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-05-07T23:37:36Z",
+      "side": 1,
+      "message": "Sorry, I meant in modules/desktop_capture/win/screen_capture_utils.h, but this additional detail here is great as well.",
+      "parentUuid": "94d9a47e_ce0c05f8",
+      "revId": "6fc2d9815b6cb11dbdd7c30b83b6a8d5ca3896bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "caf4b0ff_506a344c",
