@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808988a5_bdf89aa5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-05-07T22:33:56Z",
+      "side": 1,
+      "message": "Looks like commit description needs formatting to 72 chars.",
+      "revId": "6fc2d9815b6cb11dbdd7c30b83b6a8d5ca3896bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14dad6c9_928fe525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-05-07T22:33:56Z",
+      "side": 1,
+      "message": "Can you add a comment to `IsScreenValid` that it\u0027s secretly a kind of expensive call?",
+      "revId": "6fc2d9815b6cb11dbdd7c30b83b6a8d5ca3896bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf4b0ff_506a344c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-05-07T22:33:56Z",
+      "side": 1,
+      "message": "LGTM with one comment update\n\n+Ilya as well for a second reviewer.",
+      "revId": "6fc2d9815b6cb11dbdd7c30b83b6a8d5ca3896bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
