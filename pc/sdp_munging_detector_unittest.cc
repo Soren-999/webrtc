@@ -349,7 +349,8 @@ TEST_F(SdpMungingTest, IceUfragRestrictedAddresses) {
   auto caller = CreatePeerConnection(
       config,
       FieldTrials::CreateNoGlobal("WebRTC-NoSdpMangleUfragRestrictedAddresses/"
-                                  "127.0.0.1:12345|127.0.0.*:23456|*:34567/"));
+                                  "127.0.0.1:12345|127.0.0.*:23456|*:34567/"
+                                  "WebRTC-NoSdpMangleUfrag/Disabled/"));
   auto callee = CreatePeerConnection();
   caller->AddAudioTrack("audio_track", {});
   auto offer = caller->CreateOffer();
