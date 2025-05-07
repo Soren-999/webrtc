@@ -1,3 +1,9 @@
 include_rules = [
   "+third_party/jni_zero",
 ]
+
+specific_include_rules = {
+  "environment_helper\.cc": [
+    "+system_wrappers/include/field_trial.h"
+  ]
+}
