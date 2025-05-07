@@ -77,6 +77,54 @@
       ],
       "revId": "062c911c6e46c842895d82648871371125a2ed19",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51ca07c_12c7e8e3",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4863,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-07T04:32:36Z",
+      "side": 1,
+      "message": "ah, the const-expectation first? I wonder if there is a linter rule for that, I remember fighting it recently but that was in Java.",
+      "parentUuid": "2d777288_9effd25a",
+      "range": {
+        "startLine": 4863,
+        "startChar": 2,
+        "endLine": 4863,
+        "endChar": 11
+      },
+      "revId": "062c911c6e46c842895d82648871371125a2ed19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a8697c_2f221253",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4863,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-07T04:32:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "2d777288_9effd25a",
+      "range": {
+        "startLine": 4863,
+        "startChar": 2,
+        "endLine": 4863,
+        "endChar": 11
+      },
+      "revId": "062c911c6e46c842895d82648871371125a2ed19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
