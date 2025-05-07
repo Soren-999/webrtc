@@ -22,6 +22,30 @@
       },
       "revId": "ceb7a9a2e1bba9cff1998abed344fba257455587",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dde0469_a80fb675",
+        "filename": "modules/rtp_rtcp/source/rtp_generic_frame_descriptor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-07T18:10:01Z",
+      "side": 1,
+      "message": "a lot of the other members of this class (width, height) use unsigned though and this gets used as index to an array here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/video/rtp_video_stream_receiver2.cc;l\u003d555?q\u003d%20last_corruption_detection_state_by_layer_\nIn practive the value can not be negative due to the way it is parsed in GFD/DD (and VP8/VP9?)\n\nsize_t might be the right thing? uint32_t was picked mainly for consistency with other w3c things defined as unsigned long but that seems like a restriction to make in Chromium.",
+      "parentUuid": "bd77e767_aa207097",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "ceb7a9a2e1bba9cff1998abed344fba257455587",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
