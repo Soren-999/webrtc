@@ -26,7 +26,7 @@ constexpr uint8_t kDeprecatedFlags = 0x30;
 
 TEST(RtpGenericFrameDescriptorExtensionTest,
      ParseFirstPacketOfIndependenSubFrame) {
-  const int kTemporalLayer = 5;
+  const uint32_t kTemporalLayer = 5;
   constexpr uint8_t kRaw[] = {0x80 | kTemporalLayer, 0x49, 0x12, 0x34};
   RtpGenericFrameDescriptor descriptor;
 
@@ -43,7 +43,7 @@ TEST(RtpGenericFrameDescriptorExtensionTest,
 
 TEST(RtpGenericFrameDescriptorExtensionTest,
      WriteFirstPacketOfIndependenSubFrame) {
-  const int kTemporalLayer = 5;
+  const uint32_t kTemporalLayer = 5;
   uint8_t kRaw[] = {0x80 | kTemporalLayer | kDeprecatedFlags, 0x49, 0x12, 0x34};
   RtpGenericFrameDescriptor descriptor;
 

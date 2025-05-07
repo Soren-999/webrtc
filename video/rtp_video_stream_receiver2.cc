@@ -549,7 +549,7 @@ RtpVideoStreamReceiver2::ParseGenericDependenciesExtension(
 void RtpVideoStreamReceiver2::SetLastCorruptionDetectionIndex(
     const std::variant<FrameInstrumentationSyncData, FrameInstrumentationData>&
         frame_instrumentation_data,
-    int spatial_idx) {
+    uint32_t spatial_idx) {
   if (const auto* sync_data = std::get_if<FrameInstrumentationSyncData>(
           &frame_instrumentation_data)) {
     last_corruption_detection_state_by_layer_[spatial_idx].sequence_index =
@@ -662,7 +662,7 @@ bool RtpVideoStreamReceiver2::OnReceivedPayloadData(
       video_header.color_space = last_color_space_;
     }
 
-    std::optional<int> spatial_id;
+    std::optional<uint32_t> spatial_id;
     if (video_header.generic.has_value()) {
       spatial_id = video_header.generic->spatial_index;
       if (spatial_id >= kMaxSpatialLayers) {
