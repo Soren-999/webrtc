@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e36c47_b8fc8b9f",
+        "filename": "modules/audio_coding/codecs/isac/main/source/os_specific_inline.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-07T01:35:20Z",
+      "side": 1,
+      "message": "When removing a whole block of includes this leads to an extra blank line.\ngit cl format should be able to catch double blank lines?",
+      "revId": "077648998535cd6fcd898066fe751a5d48483c72",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
