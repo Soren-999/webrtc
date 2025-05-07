@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a266fe4_9880b747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22134
+      },
+      "writtenOn": "2025-05-07T17:13:52Z",
+      "side": 1,
+      "message": "Failures are coming from chromium\u0027s blink repository which tests spatial index, and expects an int.\nPlan is to:\n1. Disable this temporarily with https://chromium-review.googlesource.com/c/chromium/src/+/6519184\n2. Land the current CL\n3. Rebase and land https://chromium-review.googlesource.com/c/chromium/src/+/6470848 after chromium roll, with enabling back of the test.\n\nThanks @phancke@meta.com for the help with the plan here!",
+      "revId": "74317160f8278ef70ea2c8493fdd9d113e081dad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
