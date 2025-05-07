@@ -61,3 +61,4 @@ class RTC_EXPORT AsyncDnsResolver : public AsyncDnsResolverInterface {
 
 }  // namespace webrtc
 #endif  // RTC_BASE_ASYNC_DNS_RESOLVER_H_
+        // foo
