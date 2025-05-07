@@ -229,6 +229,30 @@
       },
       "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73728e03_04e200e9",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-07T08:31:14Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "55328103_8c866099",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 79
+      },
+      "revId": "d5cd15c48f1c42fa3b1554a4c15b53b30c965ae5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
