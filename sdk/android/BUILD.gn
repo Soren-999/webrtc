@@ -117,6 +117,7 @@ if (is_android) {
       ":base_jni",
       ":builtin_audio_codecs_jni",
       ":default_video_codec_factory_jni",
+      ":environment_jni",
       ":java_audio_device_module_jni",
       ":peerconnection_jni",
       ":video_jni",
@@ -178,6 +179,25 @@ if (is_android) {
       ":generated_native_api_jni_java",
       ":generated_rtcerror_jni_java",
       "../../rtc_base:base_java",
+      "//third_party/androidx:androidx_annotation_annotation_java",
+    ]
+  }
+
+  rtc_android_library("environment_java") {
+    visibility = [ "*" ]
+    sources = [ "api/org/webrtc/Environment.java" ]
+    deps = [
+      ":generated_environment_jni_java",
+      "//third_party/androidx:androidx_annotation_annotation_java",
+    ]
+  }
+
+  rtc_android_library("environment_helper_java") {
+    testonly = true
+    sources = [ "tests/src/org/webrtc/EnvironmentHelper.java" ]
+    deps = [
+      ":environment_java",
+      ":generated_environment_helper_jni_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
     ]
   }
@@ -330,6 +350,7 @@ if (is_android) {
       ":base_java",
       ":builtin_audio_codecs_java",
       ":default_video_codec_factory_java",
+      ":environment_java",
       ":generated_base_jni_java",
       ":generated_peerconnection_jni_java",
 
@@ -612,6 +633,31 @@ if (current_os == "linux" || is_android) {
       "../../system_wrappers:field_trial",
       "../../system_wrappers:metrics",
       "//third_party/abseil-cpp/absl/strings:string_view",
+      "//third_party/jni_zero",
+    ]
+  }
+
+  rtc_library("environment_jni") {
+    sources = [ "src/jni/environment.cc" ]
+    deps = [
+      ":generated_environment_jni",
+      ":native_api_jni",
+      "../../api:field_trials",
+      "../../api:field_trials_view",
+      "../../api/environment",
+      "../../api/environment:environment_factory",
+      "//third_party/jni_zero",
+    ]
+  }
+
+  rtc_library("environment_helper_jni") {
+    sources = [ "instrumentationtests/environment_helper.cc" ]
+    deps = [
+      ":generated_environment_helper_jni",
+      ":native_api_jni",
+      "../../api:field_trials_registry",
+      "../../api/environment",
+      "../../system_wrappers:field_trial",
       "//third_party/jni_zero",
     ]
   }
@@ -1319,6 +1365,18 @@ if (current_os == "linux" || is_android) {
     jni_generator_include = "//sdk/android/src/jni/jni_generator_helper.h"
   }
 
+  generate_jni("generated_environment_jni") {
+    sources = [ "api/org/webrtc/Environment.java" ]
+    namespace = "webrtc::jni"
+    jni_generator_include = "//sdk/android/src/jni/jni_generator_helper.h"
+  }
+
+  generate_jni("generated_environment_helper_jni") {
+    sources = [ "tests/src/org/webrtc/EnvironmentHelper.java" ]
+    namespace = "webrtc::jni"
+    jni_generator_include = "//sdk/android/src/jni/jni_generator_helper.h"
+  }
+
   generate_jni("generated_metrics_jni") {
     sources = [ "api/org/webrtc/Metrics.java" ]
     namespace = "webrtc::jni"
@@ -1533,6 +1591,7 @@ if (is_android) {
         "instrumentationtests/src/org/webrtc/CameraVideoCapturerTestFixtures.java",
         "instrumentationtests/src/org/webrtc/DefaultVideoEncoderFactoryTest.java",
         "instrumentationtests/src/org/webrtc/EglRendererTest.java",
+        "instrumentationtests/src/org/webrtc/EnvironmentTest.java",
         "instrumentationtests/src/org/webrtc/FileVideoCapturerTest.java",
         "instrumentationtests/src/org/webrtc/GlRectDrawerTest.java",
         "instrumentationtests/src/org/webrtc/HardwareVideoEncoderTest.java",
@@ -1567,6 +1626,8 @@ if (is_android) {
         ":builtin_audio_codecs_java",
         ":camera_java",
         ":default_video_codec_factory_java",
+        ":environment_helper_java",
+        ":environment_java",
         ":filevideo_java",
         ":hwcodecs_java",
         ":libjingle_peerconnection_java",
@@ -1603,6 +1664,7 @@ if (is_android) {
     configs += [ "//build/config/android:hide_all_but_jni" ]
 
     deps = [
+      ":environment_helper_jni",
       ":instrumentationtests_jni",
       ":libjingle_peerconnection_jni",
       ":libjingle_peerconnection_metrics_default_jni",
@@ -1777,6 +1839,7 @@ if (is_android) {
     deps = [
       ":base_java",
       ":camera_java",
+      ":environment_java",
       ":hwcodecs_java",
       ":java_audio_device_module_java",
       ":libjingle_peerconnection_java",
