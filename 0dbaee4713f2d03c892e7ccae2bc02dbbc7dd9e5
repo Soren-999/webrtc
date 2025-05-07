@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f57de7_5417aca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-07T16:41:54Z",
+      "side": 1,
+      "message": "hta: could you run the internal bot please to check whether we can already enforce in webrtc.gni? Not sure if that code uses rtc_library and rtc_source_set.",
+      "revId": "0dbaee4713f2d03c892e7ccae2bc02dbbc7dd9e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
