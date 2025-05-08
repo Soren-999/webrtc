@@ -34,6 +34,24 @@
       "parentUuid": "efc91473_3a9a1f67",
       "revId": "8a7490a0a8b3a0ae0405ab6888524afb46869af4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc1010f_e35e3a0e",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T11:36:09Z",
+      "side": 1,
+      "message": "To clarify the request here - I am not at all opposed to using helpers to avoid code duplication, or to parameterizing tests. Rather, I am saying that in this particular case, the cases being tested are distinct enough that lumping them all under one parameterized test reduces readability. It would be better to have distinct tests with clarifying names, **but** it\u0027s still desirable to have those tests lean on helpers that eliminate duplication.",
+      "parentUuid": "d4536a41_6c94273b",
+      "revId": "8a7490a0a8b3a0ae0405ab6888524afb46869af4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
