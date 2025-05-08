@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6114fa0_f4a73b02",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-08T07:23:13Z",
+      "side": 1,
+      "message": "nit: webrtc:: is redundant",
+      "range": {
+        "startLine": 185,
+        "startChar": 14,
+        "endLine": 185,
+        "endChar": 20
+      },
+      "revId": "46a25ed3ff03febf0145f7dc1992501c89bf1e05",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
