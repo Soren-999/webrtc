@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7fb8af_834be0a9",
+        "filename": "infra/config/config.star",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5522
+      },
+      "writtenOn": "2025-05-08T07:14:18Z",
+      "side": 1,
+      "message": "Should this be `build`?",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af51a1d8_cb4a4369",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/config/config.star",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "        \"$build/siso\": siso_props,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a2bdc9f510830147eaa9d4ae86c027a5d1c9745b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
