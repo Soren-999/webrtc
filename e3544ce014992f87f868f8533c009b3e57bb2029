@@ -171,6 +171,46 @@
       },
       "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc382e0_47519db8",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:16:47Z",
+      "side": 1,
+      "message": "The comment is nearly identical to the function\u0027s name. The comment provides no added value, so just remove it.",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 41
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5325d966_759868b4",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:16:47Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
