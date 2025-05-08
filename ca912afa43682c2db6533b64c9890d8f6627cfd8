@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2e8242_e78fc835",
+        "filename": "modules/desktop_capture/win/screen_capturer_win_gdi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-08T08:30:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t `current_device_key_` be set to std::nullopt if `!valid`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bf4c9e_3c153126",
+        "filename": "modules/desktop_capture/win/screen_capturer_win_magnifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-08T08:30:25Z",
+      "side": 1,
+      "message": "Here too. On failure `current_device_key_` should be reset.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9595d8e_e6b9b3bc",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-08T08:30:25Z",
+      "side": 1,
+      "message": "`monitor_` and `monitor` are currently assigned back and forth and it\u0027s a little confusing. Focus in this block only on computing mointor_, if it\u0027s not yet computed.\n\n```suggestion\n      if (!GetHmonitorFromDeviceIndex(source_id_, \u0026monitor_.value())) {\n```",
+      "range": {
+        "startLine": 479,
+        "startChar": 51,
+        "endLine": 479,
+        "endChar": 58
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad1d4c7_65e83674",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-08T08:30:25Z",
+      "side": 1,
+      "message": "Should `monitor_` be reset if the monitors configuration has changed? Isn\u0027t it bad if the incorrect value from cache is taken?\n\nAlso, I suspect that repeated `GetHmonitorFromDeviceIndex` call is what currently detects the error if the monitor was disconnected.\n\nOn the other hand, maybe HMONITOR id of the captured monitor never changes unless it\u0027s disconnected, but in that case the whole WGCSession should be scrapped so the newly added cache is not dangerous.\n\nCould you please test it manually? Start the capture then disconnect a monitor. Repeat 2 times when the captured monitor is the removed one and then the captured monitor stays.",
+      "range": {
+        "startLine": 486,
+        "startChar": 3,
+        "endLine": 486,
+        "endChar": 31
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
