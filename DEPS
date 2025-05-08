@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'a543dd4ebed1c7abc66739418691b8392fc9cca7',
+  'chromium_revision': '5af1fad4fa011b3238e8f21b54b9baf5e816ddbd',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -73,7 +73,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@d20957e106d7e5274e7d635c42844ed07651822f',
+    'https://chromium.googlesource.com/chromium/src/base@cb47eca645e45e8a686f7d4d5d9fa10d6b5342b6',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@d9c3040247e3b793c2a053d50fe2376e7596cd95',
   'src/buildtools':
@@ -84,13 +84,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@0ec92f3b3d6944e8c440720453be2d0ec4c79a3d',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@e5cedff06d4e10d29ee39e7f5c11d0e1bec84da9',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@3d17983c5bfeafd053c8310e709b3ec9c0b3a332',
+    'https://chromium.googlesource.com/chromium/src/testing@b127784b0ab273c0088ecc61e5d461efa63bb98a',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@cb05a5b3b1f60b4d4e2d60a9f4f8c1503122df94',
+    'https://chromium.googlesource.com/chromium/src/third_party@ffc6f58a41106c9f874f0e4176b414891d6cef7b',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -323,7 +323,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@37f6e68a107df43b7d7e044fd36a13cbae3413f2',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@16c0e42913a45357f0e557dcc0b7055129c78af6',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@2fdf452fd1b09f2e0bb9fdfe8a162c86cc70dbc2',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@a01c02c9d4acbdae3b7e8a2f3ee58579a9c29f96',
   'src/third_party/libc++abi/src':
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@779ed26f147aae6da64703617484084a7db117db',
+    'https://chromium.googlesource.com/chromium/src/tools@3286a553feb0fb42dc7019d85eda9fe48e7957a9',
 
   'src/third_party/espresso': {
       'packages': [
