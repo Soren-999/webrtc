@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74d650ed_6578cc97",
+        "filename": "modules/desktop_capture/win/screen_capturer_win_gdi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-05-08T22:07:45Z",
+      "side": 1,
+      "message": "The current code appears to continue using current_screen_id_ even when IsScreenValid fails, and it doesn\u0027t update current_device_key_ either.\n\nWhat are your thoughts on this: should we mark both current_screen_id_ and current_device_key_ as invalid when validation fails, or should we leave them unchanged?\n\nThe goal would be to keep both values in sync",
+      "parentUuid": "3f2e8242_e78fc835",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3bf4c9e_3c153126",
         "filename": "modules/desktop_capture/win/screen_capturer_win_magnifier.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-08T08:30:25Z",
       "side": 1,
       "message": "Here too. On failure `current_device_key_` should be reset.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44d1816_c9b8a7ad",
+        "filename": "modules/desktop_capture/win/screen_capturer_win_magnifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-05-08T22:07:45Z",
+      "side": 1,
+      "message": "same with comment in \"modules/desktop_capture/win/screen_capturer_win_gdi.cc\".",
+      "parentUuid": "e3bf4c9e_3c153126",
       "range": {
         "startLine": 140,
         "startChar": 4,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5598af8_cb850dbb",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-05-08T22:07:45Z",
+      "side": 1,
+      "message": "unfortunately calling value() for unassigned std::optional will assert.",
+      "parentUuid": "c9595d8e_e6b9b3bc",
+      "range": {
+        "startLine": 479,
+        "startChar": 51,
+        "endLine": 479,
+        "endChar": 58
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bad1d4c7_65e83674",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2025-05-08T08:30:25Z",
       "side": 1,
       "message": "Should `monitor_` be reset if the monitors configuration has changed? Isn\u0027t it bad if the incorrect value from cache is taken?\n\nAlso, I suspect that repeated `GetHmonitorFromDeviceIndex` call is what currently detects the error if the monitor was disconnected.\n\nOn the other hand, maybe HMONITOR id of the captured monitor never changes unless it\u0027s disconnected, but in that case the whole WGCSession should be scrapped so the newly added cache is not dangerous.\n\nCould you please test it manually? Start the capture then disconnect a monitor. Repeat 2 times when the captured monitor is the removed one and then the captured monitor stays.",
+      "range": {
+        "startLine": 486,
+        "startChar": 3,
+        "endLine": 486,
+        "endChar": 31
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c72fa7_1e48f81f",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-05-08T22:07:45Z",
+      "side": 1,
+      "message": "Tested: monitor counts 4.\n\nWhen capturing monitor #4 and turning off monitor #2, the capture continues to show monitor #4.\n\nWhen capturing monitor #4 and turning off monitor #4, the capture stops as expected.\n\nIn WGC (Windows Graphics Capture), when the monitor configuration changes, it triggers a close event. This is handled in WgcCaptureSession::OnItemClosed, which causes the next GetFrame() to return false. As a result, the caller destroys the WgcCaptureSession, and gDM stops the operation—so no more screen is shared.\n\nHowever, I’ve noticed that in the DirectX-based capture, it continues to show a different screen in #2 scenario instead of stopping, which is incorrect. (filed a bug: https://issues.chromium.org/issues/416543894).",
+      "parentUuid": "bad1d4c7_65e83674",
       "range": {
         "startLine": 486,
         "startChar": 3,
