@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f2bccb_17757675",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-08T11:37:29Z",
+      "side": 1,
+      "message": "This is defaulted true - this should be false going forward, and perhaps have some FYI build that enables it on a bot.",
+      "range": {
+        "startLine": 1799,
+        "startChar": 2,
+        "endLine": 1799,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d4dd63dc_9766901d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 1799,
+                "startChar": 0,
+                "endLine": 1800,
+                "endChar": 0
+              },
+              "replacement": "  rtc_rusty_base64 \u003d false\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea1acc075b184d441deafe59bc00c7c2ecddd212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
