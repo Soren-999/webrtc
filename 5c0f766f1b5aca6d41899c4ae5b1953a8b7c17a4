@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e943070f_bc0b6c30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-08T15:00:03Z",
+      "side": 1,
+      "message": "patchset#1 is the original patch.\n\nMain difference: added build dependency peerconnection_jni -\u003e environment_jni because some downstream projects do not use libjingle_peerconnection_jni to build .so and thus miss c++ symbols provided by environment_jni build target.\n\n\nMeanwhile did some other cleanups:\nMade Environment.Builder interface public as intended.\nrun iwyu on changed android files,\nreplace deprecated is_null accessor with webrtc::IsNull helper\nand few other minor style nits.",
+      "revId": "5c0f766f1b5aca6d41899c4ae5b1953a8b7c17a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
