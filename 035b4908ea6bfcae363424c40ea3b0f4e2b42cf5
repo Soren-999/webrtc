@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a04361b_c07a394c",
+        "filename": "common_video/libyuv/webrtc_libyuv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-08T18:24:57Z",
+      "side": 0,
+      "message": "I think the *right* thing would be to have webrtc_libyuv include libyuv.h (surprisingly it does not) and then IWYU pragma export and then rewire all the direct includes shown by `git grep third_party/libyuv | grep include` to that and forbid direct inclusion via DEPS. Happy to do as a follow-up.\n\nBonus: apart from a libyuv internal dependency one can remove the 2017 TODO in\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/libyuv/include/libyuv/convert.h;l\u003d18?q\u003dwebrtc\u0026ss\u003dchromium%2Fchromium%2Fsrc:third_party%2Flibyuv%2Finclude%2Flibyuv%2F",
+      "revId": "035b4908ea6bfcae363424c40ea3b0f4e2b42cf5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
