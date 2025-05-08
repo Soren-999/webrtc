@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4712bdb_9f3b9ebb",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T09:13:51Z",
+      "side": 1,
+      "message": "Set it to `const WCHAR* window_class \u003d L\"PPTFrameClass` and only explicitly mention it in tests where it\u0027s different.",
+      "range": {
+        "startLine": 28,
+        "startChar": 38,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "f89e0454c8580a69f848f80fbec2b4225dba79c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66adc1e_0e7aadbd",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T09:13:51Z",
+      "side": 1,
+      "message": "You have used `/*param_name\u003d*/` for the second argument, but not for the first. Please use it for both.",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "f89e0454c8580a69f848f80fbec2b4225dba79c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25dff47_2f46ec67",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T09:13:51Z",
+      "side": 1,
+      "message": "nit: Does `0U` work?",
+      "range": {
+        "startLine": 43,
+        "startChar": 32,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "f89e0454c8580a69f848f80fbec2b4225dba79c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
