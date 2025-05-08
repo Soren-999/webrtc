@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5fff50_862b47a6",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T12:54:21Z",
+      "side": 1,
+      "message": "Reverted this change.",
+      "parentUuid": "21b3429e_55922998",
+      "revId": "3db24529fda22eab19ce927a895a270ed673e887",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc194086_c226ab8d",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I think there are two separate things to measure: 1) how effective the mitigation of restricting certain addresses is, and 2) how effective blocking SDP munging is.\n\nThis CL aims to measure 1). I think what you\u0027re looking for is 2). I would suggest to add metrics for 2) in a follow-up CL. WDYT?\n\nFor 1), it would be helpful to know which whether it\u0027s ufrag of passwd that was munged (that eventually lead to candidates being rejected). Perhaps the following metric names are better suited: `WebRTC.PeerConnection.RestrictedCandidates.SdpMungingType` and `WebRTC.PeerConnection.RestrictedCandidates.Port`",
       "parentUuid": "dc194086_c226ab8d",
+      "revId": "3db24529fda22eab19ce927a895a270ed673e887",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b085f5_2cb134ca",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T12:54:21Z",
+      "side": 1,
+      "message": "I\u0027ve updated to WebRTC.PeerConnection.RestrictedCandidates.SdpMungingType and WebRTC.PeerConnection.RestrictedCandidates.Port. Please re-open if you still think this looks wrong.",
+      "parentUuid": "3a19a54d_c582597a",
       "revId": "3db24529fda22eab19ce927a895a270ed673e887",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
