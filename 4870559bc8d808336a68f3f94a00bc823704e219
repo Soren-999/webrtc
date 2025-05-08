@@ -39,6 +39,30 @@
       },
       "revId": "4870559bc8d808336a68f3f94a00bc823704e219",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674607b6_4efa0fb8",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5355,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T14:21:46Z",
+      "side": 1,
+      "message": "Done. FYI, there are a couple of other metrics that log `SdpMungingType` with a `RTC_HISTOGRAM_ENUMERATION` - in case you\u0027d want to update these as well.",
+      "parentUuid": "d3e0a6a6_0913c811",
+      "range": {
+        "startLine": 5353,
+        "startChar": 0,
+        "endLine": 5355,
+        "endChar": 57
+      },
+      "revId": "4870559bc8d808336a68f3f94a00bc823704e219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
