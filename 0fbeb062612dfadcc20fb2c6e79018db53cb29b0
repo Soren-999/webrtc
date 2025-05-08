@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57c0924_9931da8e",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T08:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4778a3f3_b20b5a1f",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 23
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fe9dc2_fb29198e",
@@ -41,6 +65,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a84d4df_a4216bcb",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T08:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89fe9dc2_fb29198e",
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ce1566d_d864a328",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-05-06T13:55:09Z",
       "side": 1,
       "message": "Avoid `auto`; see the style guide [here](https://google.github.io/styleguide/cppguide.html#Type_deduction). IIANM, the type for `std::string::find` is `size_t`. Same for `std::string:rfind`.",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 6
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697f9780_ebefbb35",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T08:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce1566d_d864a328",
       "range": {
         "startLine": 160,
         "startChar": 2,
@@ -115,6 +181,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4df829_2b99dbcb",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T08:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b8fc9b5_46bc5837",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91b08c56_14edb86c",
@@ -128,6 +218,30 @@
       "writtenOn": "2025-05-06T13:55:09Z",
       "side": 1,
       "message": "Could you add a link here? (Also, is it \"MS Windows\"?)",
+      "range": {
+        "startLine": 184,
+        "startChar": 13,
+        "endLine": 184,
+        "endChar": 46
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb31aee9_01e00062",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T08:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91b08c56_14edb86c",
       "range": {
         "startLine": 184,
         "startChar": 13,
@@ -161,6 +275,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f441e0_b9dc61c9",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T08:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e34e036c_815eb555",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "550515e7_6efa9e2b",
@@ -178,6 +316,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2478b6f7_a5deae3f",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T08:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "550515e7_6efa9e2b",
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8aaf42_e33d7afd",
@@ -191,6 +347,30 @@
       "writtenOn": "2025-05-06T13:55:09Z",
       "side": 1,
       "message": "nit: Could you use non-zero values? (Say 320×240.) I know that the helper [translates](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/test_support/test_window.cc;l\u003d61-64;drc\u003d66241e4fa4fa88ae6314e9e51aac9edc3013ecb6) zeroes into what it considers realistic, but for a reader less familiar with the helper, it\u0027s quicker to just see \"realistic\" values and not bother with it. [POLA](https://en.wikipedia.org/wiki/Principle_of_least_astonishment).",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 66
+      },
+      "revId": "0fbeb062612dfadcc20fb2c6e79018db53cb29b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7191af7_d0db9067",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T08:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8aaf42_e33d7afd",
       "range": {
         "startLine": 29,
         "startChar": 40,
