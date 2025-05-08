@@ -2492,8 +2492,16 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
                    "SDP is modified in a non-acceptable way"));
       last_sdp_munging_type_ = sdp_munging_type;
       ReportInitialSdpMunging(had_local_description, desc->GetType());
+      RTC_HISTOGRAM_ENUMERATION(
+          "WebRTC.PeerConnection.SdpMunging.SdpOutcome.Rejected",
+          sdp_munging_type, SdpMungingType::kMaxValue);
       return;
     }
+    std::string outcome =
+        sdp_munging_type == kNoModification ? "NoMunge" : "Accepted";
+    RTC_HISTOGRAM_ENUMERATION(
+        "WebRTC.PeerConnection.SdpMunging.SdpOutcome." + outcome,
+        sdp_munging_type, SdpMungingType::kMaxValue);
   }
 
   // Workaround for isses.webrtc.org/412904801 - detect if packetization:raw

@@ -273,6 +273,9 @@ TEST_F(SdpMungingTest, IceUfrag) {
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
       ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.SdpOutcome.Rejected"),
+      ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
 }
 
 TEST_F(SdpMungingTest, IceUfragCheckDisabledByFieldTrial) {
@@ -290,6 +293,9 @@ TEST_F(SdpMungingTest, IceUfragCheckDisabledByFieldTrial) {
   EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.SdpOutcome.Accepted"),
       ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
 }
 
@@ -324,6 +330,9 @@ TEST_F(SdpMungingTest, IcePwdCheckDisabledByFieldTrial) {
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
       ElementsAre(Pair(SdpMungingType::kIcePwd, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.SdpOutcome.Accepted"),
+      ElementsAre(Pair(SdpMungingType::kIcePwd, 1)));
 }
 
 TEST_F(SdpMungingTest, IcePwd) {
@@ -339,6 +348,9 @@ TEST_F(SdpMungingTest, IcePwd) {
   EXPECT_FALSE(pc->SetLocalDescription(std::move(offer), &error));
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kIcePwd, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.SdpOutcome.Rejected"),
       ElementsAre(Pair(SdpMungingType::kIcePwd, 1)));
 }
 
@@ -415,6 +427,9 @@ TEST_F(SdpMungingTest, IceUfragSdpRejectedAndRestrictedAddresses) {
   EXPECT_FALSE(caller->SetLocalDescription(offer->Clone()));
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.SdpOutcome.Rejected"),
       ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
 }
 
@@ -500,6 +515,9 @@ TEST_F(SdpMungingTest, RemoveContentDefault) {
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
       ElementsAre(Pair(SdpMungingType::kNumberOfContents, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.SdpOutcome.Rejected"),
+      ElementsAre(Pair(SdpMungingType::kNumberOfContents, 1)));
 }
 
 TEST_F(SdpMungingTest, RemoveContentKillswitch) {
@@ -522,6 +540,9 @@ TEST_F(SdpMungingTest, RemoveContentKillswitch) {
   EXPECT_TRUE(pc->SetLocalDescription(std::move(modified_offer), &error));
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kNumberOfContents, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.SdpOutcome.Accepted"),
       ElementsAre(Pair(SdpMungingType::kNumberOfContents, 1)));
 }
 
