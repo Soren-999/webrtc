@@ -40,6 +40,30 @@
       ],
       "revId": "ea1acc075b184d441deafe59bc00c7c2ecddd212",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c39cdd5_8d7f590f",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-08T12:29:50Z",
+      "side": 1,
+      "message": "Let\u0027s move this one together with other declare_args (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/webrtc.gni;l\u003d55;drc\u003d1ccfd191c9b0a0997f5ce56c7667b5f020225755).\n\nI know this is local, but we don\u0027t have declare_args in BUILD.gn files, I think it is good to keep them together.",
+      "parentUuid": "f9f2bccb_17757675",
+      "range": {
+        "startLine": 1799,
+        "startChar": 2,
+        "endLine": 1799,
+        "endChar": 18
+      },
+      "revId": "ea1acc075b184d441deafe59bc00c7c2ecddd212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
