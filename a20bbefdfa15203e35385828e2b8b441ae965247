@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42999222_05362265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T12:21:06Z",
+      "side": 1,
+      "message": "These are the general metrics that capture the outcome of SDP munging. Note that these do not capture restricting certain candidates.",
+      "revId": "a20bbefdfa15203e35385828e2b8b441ae965247",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
