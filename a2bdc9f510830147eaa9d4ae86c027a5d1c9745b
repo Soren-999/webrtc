@@ -40,6 +40,30 @@
       ],
       "revId": "a2bdc9f510830147eaa9d4ae86c027a5d1c9745b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0976944d_9dc74767",
+        "filename": "infra/config/config.star",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-05-08T07:24:17Z",
+      "side": 1,
+      "message": "Ah, good catch. Let me follow up.",
+      "parentUuid": "8c7fb8af_834be0a9",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "a2bdc9f510830147eaa9d4ae86c027a5d1c9745b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
