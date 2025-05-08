@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603e9066_9682c317",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-05-08T07:28:14Z",
+      "side": 1,
+      "message": "Setting `No-Try: true` since this can\u0027t be tested at CQ.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "45033cffae7ccc41bd72ad85a5bb6915c432a8b8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
