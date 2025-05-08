@@ -1699,7 +1699,7 @@ TEST_F(SdpOfferAnswerTest, PayloadTypeMatchingWithSubsequentOfferAnswer) {
   auto answer1 = callee->CreateAnswerAndSetAsLocal();
   EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer1)));
 
-  // 3. sCP to reenable that codec. Payload type is not matched at this point.
+  // 3. sCP to reenable that codec.
   codec_caps =
       pc_factory_->GetRtpReceiverCapabilities(webrtc::MediaType::VIDEO).codecs;
   codec_caps.erase(

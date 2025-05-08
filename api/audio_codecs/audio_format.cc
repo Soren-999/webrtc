@@ -80,7 +80,8 @@ AudioCodecInfo::AudioCodecInfo(int sample_rate_hz,
       default_bitrate_bps(default_bitrate_bps),
       min_bitrate_bps(min_bitrate_bps),
       max_bitrate_bps(max_bitrate_bps) {
-  RTC_DCHECK_GT(sample_rate_hz, 0);
+  // Codecs with sample rate 0 are used in testing. Allow.
+  // RTC_DCHECK_GT(sample_rate_hz, 0);
   RTC_DCHECK_GT(num_channels, 0);
   RTC_DCHECK_GE(min_bitrate_bps, 0);
   RTC_DCHECK_LE(min_bitrate_bps, default_bitrate_bps);

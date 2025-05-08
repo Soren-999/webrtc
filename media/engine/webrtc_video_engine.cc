@@ -106,6 +106,7 @@ namespace webrtc {
 
 namespace {
 
+using ::webrtc::Codec;
 using ::webrtc::ParseRtpPayloadType;
 using ::webrtc::ParseRtpSsrc;
 
@@ -577,7 +578,7 @@ RTCErrorOr<std::vector<VideoCodecSettings>> MapCodecs(
   UlpfecConfig ulpfec_config;
   std::optional<int> flexfec_payload_type;
 
-  for (const webrtc::Codec& in_codec : codecs) {
+  for (const Codec& in_codec : codecs) {
     const int payload_type = in_codec.id;
 
     if (payload_codec_type.find(payload_type) != payload_codec_type.end()) {

@@ -51,7 +51,6 @@
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_type.h"
-#include "api/video/video_rotation.h"
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_timing.h"
 #include "api/video_codecs/sdp_video_format.h"
@@ -79,6 +78,7 @@
 #include "rtc_base/event.h"
 #include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/string_encode.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/system/file_wrapper.h"
@@ -279,12 +279,14 @@ VideoReceiveStream2::VideoReceiveStream2(
   RTC_DCHECK(!config_.decoders.empty());
   RTC_CHECK(config_.decoder_factory);
   std::set<int> decoder_payload_types;
-  for (const Decoder& decoder : config_.decoders) {
-    RTC_CHECK(decoder_payload_types.find(decoder.payload_type) ==
-              decoder_payload_types.end())
-        << "Duplicate payload type (" << decoder.payload_type
-        << ") for different decoders.";
-    decoder_payload_types.insert(decoder.payload_type);
+  if (!env_.field_trials().IsEnabled("WebRTC-PayloadTypesInTransport")) {
+    for (const Decoder& decoder : config_.decoders) {
+      RTC_CHECK(decoder_payload_types.find(decoder.payload_type) ==
+                decoder_payload_types.end())
+          << "Duplicate payload type (" << decoder.payload_type
+          << ") for different decoders.";
+      decoder_payload_types.insert(decoder.payload_type);
+    }
   }
 
   timing_->set_render_delay(TimeDelta::Millis(config_.render_delay_ms));

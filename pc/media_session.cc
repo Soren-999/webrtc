@@ -52,12 +52,8 @@
 #ifdef RTC_ENABLE_H265
 #endif
 
+namespace webrtc {
 namespace {
-
-using webrtc::RTCError;
-using webrtc::RTCErrorType;
-using webrtc::RtpTransceiverDirection;
-using webrtc::UniqueRandomIdGenerator;
 
 webrtc::RtpExtension RtpExtensionFromCapability(
     const webrtc::RtpHeaderExtensionCapability& capability) {
@@ -108,12 +104,6 @@ webrtc::RtpHeaderExtensions UnstoppedOrPresentRtpHeaderExtensions(
   }
   return extensions;
 }
-
-}  // namespace
-
-namespace webrtc {
-
-namespace {
 
 bool ContainsRtxCodec(const std::vector<Codec>& codecs) {
   return absl::c_find_if(codecs, [](const Codec& c) {

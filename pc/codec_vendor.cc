@@ -121,8 +121,10 @@ const Codec* GetAssociatedCodecForRed(const CodecList& codec_list,
                                       const Codec& red_codec) {
   std::string fmtp;
   if (!red_codec.GetParam(kCodecParamNotInNameValueFormat, &fmtp)) {
-    // Don't log for video/RED where this is normal.
-    if (red_codec.type == Codec::Type::kAudio) {
+    // Don't log for video/RED where this is normal, or for ID kIdNotSet where
+    // it isn't allocated yet
+    if (red_codec.type == Codec::Type::kAudio &&
+        red_codec.id != Codec::kIdNotSet) {
       RTC_LOG(LS_WARNING) << "RED codec " << red_codec.id
                           << " is missing an associated payload type.";
     }
@@ -623,6 +625,8 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
         }
       }
       // Add other supported codecs.
+      RTC_LOG(LS_ERROR) << "DEBUG: Supported codecs for offer "
+                        << supported_codecs;
       for (const Codec& codec : supported_codecs) {
         std::optional<Codec> found_codec =
             FindMatchingCodec(supported_codecs, codecs, codec);
