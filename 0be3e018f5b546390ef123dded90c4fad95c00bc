@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6b625f_bc419211",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-05-08T14:32:36Z",
+      "side": 1,
+      "message": "Since the enum is sparse and we for most of the time only expect a few of the entries to occur, it\u0027s better to use SPARSE histogram here and for `.Accepted`. This avoids allocating memory to histogram buckets that are not used.",
+      "range": {
+        "startLine": 2495,
+        "startChar": 6,
+        "endLine": 2495,
+        "endChar": 31
+      },
+      "revId": "0be3e018f5b546390ef123dded90c4fad95c00bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ee708f_8ce758af",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-05-08T14:32:36Z",
+      "side": 1,
+      "message": "The same histogram should only be recorded at one place. So you would need to create a helper function to record this histogram.\n\nhttps://chromium.googlesource.com/chromium/src.git/+/HEAD/tools/metrics/histograms/README.md#don_t-use-the-same-histogram-logging-call-in-multiple-places",
+      "range": {
+        "startLine": 2498,
+        "startChar": 6,
+        "endLine": 2500,
+        "endChar": 80
+      },
+      "revId": "0be3e018f5b546390ef123dded90c4fad95c00bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694adfd9_c3bd82eb",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-05-08T14:32:36Z",
+      "side": 1,
+      "message": "This histogram seems to be adding no new information given that `sdp_munging_type \u003d\u003d kNoModification` and the count can be determined from `kNoMunge`.",
+      "range": {
+        "startLine": 2504,
+        "startChar": 0,
+        "endLine": 2506,
+        "endChar": 55
+      },
+      "revId": "0be3e018f5b546390ef123dded90c4fad95c00bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
