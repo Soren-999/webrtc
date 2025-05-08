@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24114330_162e9217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-08T09:34:11Z",
+      "side": 1,
+      "message": "Trying to fit this better with the overall process of banning SDP munges.",
+      "revId": "3db24529fda22eab19ce927a895a270ed673e887",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b3429e_55922998",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-08T09:34:11Z",
+      "side": 1,
+      "message": "This is the wrong level for deciding whether to restrict; this code loses the case just added about forbidding changing the number of media sections, and makes it more complex to extend the list of munges that are barred.\nThe original reason for this one was because we wanted to detect ufrag munging even when other munges were present, so that we could apply the port restrict. We should keep it to that purpose.",
+      "revId": "3db24529fda22eab19ce927a895a270ed673e887",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc194086_c226ab8d",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-08T09:34:11Z",
+      "side": 1,
+      "message": "This looks wrong to me. We want to count all kinds of rejected munges, not just this particular set of munges. If reject_error is true, you want to log it, even if you don\u0027t have any blocked ports.",
+      "revId": "3db24529fda22eab19ce927a895a270ed673e887",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1b7615_2837078b",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5353,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-08T09:34:11Z",
+      "side": 1,
+      "message": "This histogram is OK to specialize.",
+      "revId": "3db24529fda22eab19ce927a895a270ed673e887",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
