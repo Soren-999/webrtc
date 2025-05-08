@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '34c4b0e9ebd7a0681413aef552217ca88701afc5',
+  'chromium_revision': '66b902a0474971641979b5d7a127e6fba6288fc1',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -73,9 +73,9 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@1fad05b2cd652ec7d039b3fd3e7abd19fb89982a',
+    'https://chromium.googlesource.com/chromium/src/base@d978a5cb7a04d54ae8ccfc2e15f77035cfe09e84',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@56e78d9e6e7ca1f7320ad2c6467d364061c789d7',
+    'https://chromium.googlesource.com/chromium/src/build@0f007e912b7889274206070491af0768428a288a',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@077a66f30fcf281b066fafb6dfc60818c238efb6',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -84,13 +84,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@8e6ebc5db04cc19908e9a5ea5ca64da2103212e8',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@5b30840e4d4d74bb70ca92130b35b2512ada8c1d',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@5a4686c3d8285395cb649995f98488a587c136f6',
+    'https://chromium.googlesource.com/chromium/src/testing@0d0035366b664a08fe220b4c82e82e7752189e3f',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@a3660c81d479913c74e510255744ca0d12cd1355',
+    'https://chromium.googlesource.com/chromium/src/third_party@f96a58b57985cba5af0ec9029146bdc7b142649a',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -480,11 +480,11 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@0f1d0df6183d6ddf0b4d7a10bf80122c7ec260e6',
+    'https://boringssl.googlesource.com/boringssl.git@864a235afcf4d2575b1eab8de96fbf0d84f6cda9',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@b319c12317824bfd0e92828db20bbfe0ec6e31f8',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@52ad7cf544050f01f47c070716b9dae8eb9fab2b',
+    'https://chromium.googlesource.com/catapult.git@e1e4e9d96d2e294ade93aaa7e2359c45d7773733',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -503,7 +503,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@6b4da08cefe089b9283931c6ca9acf08df12859d',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@116820911e0a0775f3e1be92a6e0896d0c0d61d4',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@025e0e69feeef14e5eda7ba71f7b4c380eed4b05',
+    'https://chromium.googlesource.com/chromium/src/tools@fd7e147d2c23f2458c415130f86f17153821c409',
 
   'src/third_party/espresso': {
       'packages': [
@@ -695,7 +695,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'maUv18JmcvP3nwKYXghGhozFkEce3pFDH6JtbSR0SqQC',
+          'version': 'De44qza6waWho2Q03SoKYArT4LBJ8e9fjFtDTh77aPAC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
