@@ -13,8 +13,6 @@
 #include <DispatcherQueue.h>
 #include <windows.graphics.capture.interop.h>
 #include <windows.graphics.directX.direct3d11.interop.h>
-#include <windows.graphics.h>
-#include <wrl/client.h>
 #include <wrl/event.h>
 
 #include <algorithm>
@@ -477,11 +475,15 @@ HRESULT WgcCaptureSession::ProcessFrame() {
     monitor = MonitorFromWindow(reinterpret_cast<HWND>(source_id_),
                                 /*dwFlags=*/MONITOR_DEFAULTTONEAREST);
   } else {
-    if (!GetHmonitorFromDeviceIndex(source_id_, &monitor)) {
-      RTC_LOG(LS_ERROR) << "Failed to get HMONITOR from device index.";
-      d3d_context->Unmap(mapped_texture_.Get(), 0);
-      return E_FAIL;
+    if (!monitor_.has_value()) {
+      if (!GetHmonitorFromDeviceIndex(source_id_, &monitor)) {
+        RTC_LOG(LS_ERROR) << "Failed to get HMONITOR from device index.";
+        d3d_context->Unmap(mapped_texture_.Get(), 0);
+        return E_FAIL;
+      }
+      monitor_ = monitor;
     }
+    monitor = monitor_.value();
   }
 
   // Captures the device scale factor of the monitor where the frame is captured
