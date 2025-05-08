@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3871b68_25592b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-05-08T18:30:46Z",
+      "side": 1,
+      "message": "Hi Harald, mind taking an early look at this CL? This is the Blink-side change is here: https://crrev.com/c/6501482\n\nThis CL introduces LocalNetworkAccessFactoryInterface and LocalNetworkAccessInterface which we use to check/request the LNA permission after we resolve the ICE candidate\u0027s address.\n\nIs this roughly the right direction?",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
