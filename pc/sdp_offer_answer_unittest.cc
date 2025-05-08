@@ -1984,6 +1984,7 @@ TEST_F(SdpOfferAnswerMungingTest, IceUfragRestrictedAddresses) {
       {"127.0.1.1:23456", true},  {"8.8.8.8:3456", true},
   };
 
+  int num_blocked = 0;
   for (const auto& address_test : address_tests) {
     std::optional<RTCError> result;
     const std::string candidate = StringFormat(
@@ -1999,8 +2000,20 @@ TEST_F(SdpOfferAnswerMungingTest, IceUfragRestrictedAddresses) {
     if (address_test.second == true) {
       EXPECT_TRUE(result.value().ok());
     } else {
+      std::pair<absl::string_view, absl::string_view> host =
+          absl::StrSplit(address_test.first, ":");
+      int port;
+      ASSERT_TRUE(absl::SimpleAtoi(host.second, &port));
       EXPECT_FALSE(result.value().ok());
       EXPECT_EQ(result.value().type(), RTCErrorType::UNSUPPORTED_OPERATION);
+      num_blocked++;
+      EXPECT_THAT(
+          metrics::Samples(
+              "WebRTC.PeerConnection.RestrictedCandidates.SdpMungingType"),
+          ElementsAre(Pair(SdpMungingType::kIceUfrag, num_blocked)));
+      EXPECT_THAT(
+          metrics::Samples("WebRTC.PeerConnection.RestrictedCandidates.Port"),
+          Contains(Pair(port, 1)));
     }
   }
 }
