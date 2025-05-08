@@ -52,6 +52,24 @@
       "parentUuid": "d4536a41_6c94273b",
       "revId": "8a7490a0a8b3a0ae0405ab6888524afb46869af4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "690b5622_769c9a8e",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T15:10:53Z",
+      "side": 1,
+      "message": "Added helpers which reduce code duplication.",
+      "parentUuid": "1dc1010f_e35e3a0e",
+      "revId": "8a7490a0a8b3a0ae0405ab6888524afb46869af4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

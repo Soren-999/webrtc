@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3660bf00_7f7cecd8",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T15:10:53Z",
+      "side": 1,
+      "message": "Using another format now so this is not needed.",
+      "parentUuid": "e4712bdb_9f3b9ebb",
+      "range": {
+        "startLine": 28,
+        "startChar": 38,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "f89e0454c8580a69f848f80fbec2b4225dba79c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66adc1e_0e7aadbd",
@@ -47,6 +71,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda2efea_3566be50",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T15:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66adc1e_0e7aadbd",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "f89e0454c8580a69f848f80fbec2b4225dba79c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e25dff47_2f46ec67",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-05-08T09:13:51Z",
       "side": 1,
       "message": "nit: Does `0U` work?",
+      "range": {
+        "startLine": 43,
+        "startChar": 32,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "f89e0454c8580a69f848f80fbec2b4225dba79c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0faed47e_3462c84f",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-08T15:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e25dff47_2f46ec67",
       "range": {
         "startLine": 43,
         "startChar": 32,
