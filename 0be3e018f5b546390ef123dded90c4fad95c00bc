@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267f06f9_82b53ff0",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T16:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f6b625f_bc419211",
+      "range": {
+        "startLine": 2495,
+        "startChar": 6,
+        "endLine": 2495,
+        "endChar": 31
+      },
+      "revId": "0be3e018f5b546390ef123dded90c4fad95c00bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7ee708f_8ce758af",
@@ -64,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "078d70d9_33a8beae",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T16:02:48Z",
+      "side": 1,
+      "message": "Updated to only record it once, which could be done without a helper function.",
+      "parentUuid": "d7ee708f_8ce758af",
+      "range": {
+        "startLine": 2498,
+        "startChar": 6,
+        "endLine": 2500,
+        "endChar": 80
+      },
+      "revId": "0be3e018f5b546390ef123dded90c4fad95c00bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694adfd9_c3bd82eb",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-05-08T14:32:36Z",
       "side": 1,
       "message": "This histogram seems to be adding no new information given that `sdp_munging_type \u003d\u003d kNoModification` and the count can be determined from `kNoMunge`.",
+      "range": {
+        "startLine": 2504,
+        "startChar": 0,
+        "endLine": 2506,
+        "endChar": 55
+      },
+      "revId": "0be3e018f5b546390ef123dded90c4fad95c00bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f75224_65ad7bce",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T16:02:48Z",
+      "side": 1,
+      "message": "I\u0027ve removed the `WebRTC.PeerConnection.SdpMunging.SdpOutcome.NoMunge` histogram.",
+      "parentUuid": "694adfd9_c3bd82eb",
       "range": {
         "startLine": 2504,
         "startChar": 0,
