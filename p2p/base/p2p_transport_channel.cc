@@ -35,6 +35,7 @@
 #include "api/candidate.h"
 #include "api/field_trials_view.h"
 #include "api/ice_transport_interface.h"
+#include "api/local_network_access_permission.h"
 #include "api/rtc_error.h"
 #include "api/sequence_checker.h"
 #include "api/transport/enums.h"
@@ -138,7 +139,8 @@ std::unique_ptr<P2PTransportChannel> P2PTransportChannel::Create(
     IceTransportInit init) {
   return absl::WrapUnique(new P2PTransportChannel(
       transport_name, component, init.port_allocator(),
-      init.async_dns_resolver_factory(), nullptr, init.event_log(),
+      init.async_dns_resolver_factory(), /*owned_dns_resolver_factory=*/nullptr,
+      init.lna_permission_factory(), init.event_log(),
       init.ice_controller_factory(), init.active_ice_controller_factory(),
       init.field_trials()));
 }
@@ -152,6 +154,7 @@ P2PTransportChannel::P2PTransportChannel(absl::string_view transport_name,
                           allocator,
                           /* async_dns_resolver_factory= */ nullptr,
                           /* owned_dns_resolver_factory= */ nullptr,
+                          /* lna_permission_factory= */ nullptr,
                           /* event_log= */ nullptr,
                           /* ice_controller_factory= */ nullptr,
                           /* active_ice_controller_factory= */ nullptr,
@@ -165,6 +168,7 @@ P2PTransportChannel::P2PTransportChannel(
     AsyncDnsResolverFactoryInterface* async_dns_resolver_factory,
     std::unique_ptr<AsyncDnsResolverFactoryInterface>
         owned_dns_resolver_factory,
+    LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory,
     RtcEventLog* event_log,
     IceControllerFactoryInterface* ice_controller_factory,
     ActiveIceControllerFactoryInterface* active_ice_controller_factory,
@@ -178,6 +182,7 @@ P2PTransportChannel::P2PTransportChannel(
                                       ? owned_dns_resolver_factory.get()
                                       : async_dns_resolver_factory),
       owned_dns_resolver_factory_(std::move(owned_dns_resolver_factory)),
+      lna_permission_factory_(lna_permission_factory),
       network_thread_(Thread::Current()),
       incoming_only_(false),
       error_(0),
@@ -1238,7 +1243,7 @@ void P2PTransportChannel::AddRemoteCandidate(const Candidate& candidate) {
     return;
   }
 
-  FinishAddingRemoteCandidate(new_remote_candidate);
+  CheckLocalNetworkAccessPermission(new_remote_candidate);
 }
 
 P2PTransportChannel::CandidateAndResolver::CandidateAndResolver(
@@ -1296,10 +1301,64 @@ void P2PTransportChannel::AddRemoteCandidateWithResult(
     return;
   }
 
-  RTC_LOG(LS_INFO) << "Resolved ICE candidate hostname "
-                   << candidate.address().HostAsSensitiveURIString() << " to "
-                   << resolved_address.ipaddr().ToSensitiveString();
+  RTC_LOG(LS_ERROR) << "Resolved ICE candidate hostname "
+                    << candidate.address().HostAsSensitiveURIString() << " to "
+                    << resolved_address.ipaddr().ToSensitiveString();
   candidate.set_address(resolved_address);
+  CheckLocalNetworkAccessPermission(candidate);
+}
+
+P2PTransportChannel::CandidateAndPermission::CandidateAndPermission(
+    const Candidate& candidate,
+    std::unique_ptr<LocalNetworkAccessPermissionInterface>&& permission)
+    : candidate_(candidate), permission_(std::move(permission)) {}
+
+P2PTransportChannel::CandidateAndPermission::~CandidateAndPermission() =
+    default;
+
+void P2PTransportChannel::CheckLocalNetworkAccessPermission(
+    const Candidate& candidate) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  if (!lna_permission_factory_) {
+    RTC_LOG(LS_INFO) << "No LocalNetworkAccessPermissionFactory";
+    FinishAddingRemoteCandidate(candidate);
+    return;
+  }
+
+  std::unique_ptr<LocalNetworkAccessPermissionInterface> permission =
+      lna_permission_factory_->Create();
+  auto permission_ptr = permission.get();
+  permissions_.emplace_back(candidate, std::move(permission));
+  permission_ptr->RequestPermission(
+      candidate.address(),
+      [this, permission_ptr]() { OnLocalNetworkAccessResult(permission_ptr); });
+  RTC_LOG(LS_ERROR) << "Asynchronously requesting LNA permission."
+                    << candidate.address().HostAsSensitiveURIString();
+}
+
+void P2PTransportChannel::OnLocalNetworkAccessResult(
+    LocalNetworkAccessPermissionInterface* lna_permission) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  auto p = absl::c_find_if(permissions_,
+                           [lna_permission](const CandidateAndPermission& cr) {
+                             return cr.permission_.get() == lna_permission;
+                           });
+
+  if (p == permissions_.end()) {
+    RTC_LOG(LS_ERROR) << "Unexpected LocalNetworkAccessPermission return";
+    RTC_DCHECK_NOTREACHED();
+    return;
+  }
+
+  Candidate candidate = p->candidate_;
+  if (p->permission_->result() !=
+      LocalNetworkAccessPermissionStatus::kGranted) {
+    RTC_LOG(LS_ERROR) << "LNA Permission denied for "
+                      << candidate.address().HostAsSensitiveURIString() << ".";
+    return;
+  }
+
+  permissions_.erase(p);
   FinishAddingRemoteCandidate(candidate);
 }
 
