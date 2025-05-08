@@ -16,6 +16,29 @@
       "message": "Go for it!",
       "revId": "4870559bc8d808336a68f3f94a00bc823704e219",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e0a6a6_0913c811",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5355,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-05-08T14:16:33Z",
+      "side": 1,
+      "message": "After giving this some thought, it would be better to use RTC_HISTOGRAM_ENUMERATION_SPARSE here as well.",
+      "range": {
+        "startLine": 5353,
+        "startChar": 0,
+        "endLine": 5355,
+        "endChar": 57
+      },
+      "revId": "4870559bc8d808336a68f3f94a00bc823704e219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
