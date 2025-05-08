@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53b88f3_cf9cb74d",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:15:05Z",
+      "side": 1,
+      "message": "Don\u0027t ignore `GetWindowList()` return value. See [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/window_capture_utils.h;l\u003d91;drc\u003d467a8e68f685f9cfa47ee3fbfca20c22f7f6e893):\n\u003e // Returns false if native APIs failed.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3aba3a_5958eff0",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:15:05Z",
+      "side": 1,
+      "message": "What if there really were 0 windows? I\u0027d still argue the list was populated. (Theoretical comment for future reference, since I am suggesting to remove this method.)",
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3191ca91_56591fed",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:15:05Z",
+      "side": 1,
+      "message": "With the current implementation, `IsSlideShowFoundForTheEditor()` must only be called after `IsWindowListPopulated()`, or else it would return an incorrect answer. That\u0027s suboptimal.\n\n\nIt\u0027s also unclear what `IsWindowListPopulated()` is for, because no test ever runs it independently, and it is never expected that it would not succeed.\n\nJust fold it into the other method:\n```\n  bool IsSlideShowFoundForTheEditor() {\n    DesktopCapturer::SourceList window_list;\n    EXPECT_TRUE(GetWindowList(GetWindowListFlags::kNone, \u0026window_list));\n    return fullscreen_ppt_handler_-\u003eFindFullScreenWindow(window_list,\n                                                         /*timestamp\u003d*/0) !\u003d 0;\n  }\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd5001e_2247ec93",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:15:05Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7bb973_aa2c5aea",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:15:05Z",
+      "side": 1,
+      "message": "Are they nested here, though?",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8c91e2_99c452df",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:15:05Z",
+      "side": 1,
+      "message": "Due diligence - is the missing space after this dash intentional?",
+      "range": {
+        "startLine": 92,
+        "startChar": 59,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11429e9_958f19f4",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:15:05Z",
+      "side": 1,
+      "message": "nit: Brackets, plural.",
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e9c7e4_8515fa84",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-08T21:15:05Z",
+      "side": 1,
+      "message": "nit: \"Wrong\" is shorter and easier to read in CamelCase. :-)",
+      "range": {
+        "startLine": 138,
+        "startChar": 25,
+        "endLine": 138,
+        "endChar": 36
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
