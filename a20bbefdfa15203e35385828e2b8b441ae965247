@@ -16,6 +16,40 @@
       "message": "These are the general metrics that capture the outcome of SDP munging. Note that these do not capture restricting certain candidates.",
       "revId": "a20bbefdfa15203e35385828e2b8b441ae965247",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66336f02_b97158af",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2496,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-08T12:33:08Z",
+      "side": 1,
+      "message": "Presumably, for all other munges than the UFRAG one, we\u0027ll see them all accepted or all rejected. It may be more interesting to compare the overall number of rejected munges to see if our campaigning is having an effect.\n\nif so,\n\nenum class SdpMungeOutcome { kNoMunge, kAccepted, kRejected }\n\nRTC_HISTOGRAM_ENUMERATION(\"WebRTC.PeerConnection.SdpMunging.Outcome\", SdpMungeOUtcome::kRejected)",
+      "revId": "a20bbefdfa15203e35385828e2b8b441ae965247",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11134ae4_61ac1b61",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2503,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-08T12:33:08Z",
+      "side": 1,
+      "message": "I think you\u0027re not supposed to construct arguments to RTC_HISTOGRAM_ENUMERATION from substrings - something to do with caching.",
+      "revId": "a20bbefdfa15203e35385828e2b8b441ae965247",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
