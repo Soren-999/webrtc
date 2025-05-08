@@ -67,9 +67,7 @@ class VideoRtpReceiver : public RtpReceiverInternal {
   scoped_refptr<DtlsTransportInterface> dtls_transport() const override;
   std::vector<std::string> stream_ids() const override;
   std::vector<scoped_refptr<MediaStreamInterface>> streams() const override;
-  webrtc::MediaType media_type() const override {
-    return webrtc::MediaType::VIDEO;
-  }
+  MediaType media_type() const override { return MediaType::VIDEO; }
 
   std::string id() const override { return id_; }
 

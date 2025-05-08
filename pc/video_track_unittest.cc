@@ -23,29 +23,24 @@
 #include "rtc_base/time_utils.h"
 #include "test/gtest.h"
 
-using webrtc::FakeVideoTrackRenderer;
-using webrtc::FakeVideoTrackSource;
-using webrtc::MediaSourceInterface;
-using webrtc::MediaStreamTrackInterface;
-using webrtc::VideoTrack;
-using webrtc::VideoTrackInterface;
-using webrtc::VideoTrackSource;
+namespace webrtc {
+namespace {
 
 class VideoTrackTest : public ::testing::Test {
  public:
-  VideoTrackTest() : frame_source_(640, 480, webrtc::kNumMicrosecsPerSec / 30) {
+  VideoTrackTest() : frame_source_(640, 480, kNumMicrosecsPerSec / 30) {
     static const char kVideoTrackId[] = "track_id";
-    video_track_source_ = webrtc::make_ref_counted<FakeVideoTrackSource>(
+    video_track_source_ = make_ref_counted<FakeVideoTrackSource>(
         /*is_screencast=*/false);
     video_track_ = VideoTrack::Create(kVideoTrackId, video_track_source_,
-                                      webrtc::Thread::Current());
+                                      Thread::Current());
   }
 
  protected:
-  webrtc::AutoThread main_thread_;
-  webrtc::scoped_refptr<FakeVideoTrackSource> video_track_source_;
-  webrtc::scoped_refptr<VideoTrack> video_track_;
-  webrtc::FakeFrameSource frame_source_;
+  AutoThread main_thread_;
+  scoped_refptr<FakeVideoTrackSource> video_track_source_;
+  scoped_refptr<VideoTrack> video_track_;
+  FakeFrameSource frame_source_;
 };
 
 // VideoTrack::Create will create an API proxy around the source object.
@@ -105,3 +100,6 @@ TEST_F(VideoTrackTest, DisableTrackBlackout) {
   EXPECT_EQ(3, renderer->num_rendered_frames());
   EXPECT_FALSE(renderer->black_frame());
 }
+
+}  // namespace
+}  // namespace webrtc
