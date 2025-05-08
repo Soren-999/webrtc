@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "888e07a5_8e285567",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2496,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T13:56:21Z",
+      "side": 1,
+      "message": "I\u0027ve added both metrics. I think it would still be helpful to know per munging type how many of these would be rejected/accepted.",
+      "parentUuid": "66336f02_b97158af",
+      "revId": "a20bbefdfa15203e35385828e2b8b441ae965247",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11134ae4_61ac1b61",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-05-08T12:33:08Z",
       "side": 1,
       "message": "I think you\u0027re not supposed to construct arguments to RTC_HISTOGRAM_ENUMERATION from substrings - something to do with caching.",
+      "revId": "a20bbefdfa15203e35385828e2b8b441ae965247",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e71d3ff_b844a939",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2503,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-08T13:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11134ae4_61ac1b61",
       "revId": "a20bbefdfa15203e35385828e2b8b441ae965247",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
