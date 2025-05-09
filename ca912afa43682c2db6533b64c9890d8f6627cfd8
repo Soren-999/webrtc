@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30efca58_bbce5899",
+        "filename": "modules/desktop_capture/win/screen_capturer_win_gdi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-09T08:05:45Z",
+      "side": 1,
+      "message": "I think resetting them both is a good idea.",
+      "parentUuid": "74d650ed_6578cc97",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3bf4c9e_3c153126",
         "filename": "modules/desktop_capture/win/screen_capturer_win_magnifier.cc",
         "patchSetId": 3
@@ -144,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f36ff589_bbe1636d",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-09T08:05:45Z",
+      "side": 1,
+      "message": "what about setting it to 0 first?",
+      "parentUuid": "e5598af8_cb850dbb",
+      "range": {
+        "startLine": 479,
+        "startChar": 51,
+        "endLine": 479,
+        "endChar": 58
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bad1d4c7_65e83674",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 3
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "Tested: monitor counts 4.\n\nWhen capturing monitor #4 and turning off monitor #2, the capture continues to show monitor #4.\n\nWhen capturing monitor #4 and turning off monitor #4, the capture stops as expected.\n\nIn WGC (Windows Graphics Capture), when the monitor configuration changes, it triggers a close event. This is handled in WgcCaptureSession::OnItemClosed, which causes the next GetFrame() to return false. As a result, the caller destroys the WgcCaptureSession, and gDM stops the operation—so no more screen is shared.\n\nHowever, I’ve noticed that in the DirectX-based capture, it continues to show a different screen in #2 scenario instead of stopping, which is incorrect. (filed a bug: https://issues.chromium.org/issues/416543894).",
       "parentUuid": "bad1d4c7_65e83674",
+      "range": {
+        "startLine": 486,
+        "startChar": 3,
+        "endLine": 486,
+        "endChar": 31
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9878d6b_7b4de985",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-09T08:05:45Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "51c72fa7_1e48f81f",
       "range": {
         "startLine": 486,
         "startChar": 3,
