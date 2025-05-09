@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edeb93dc_fe170b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-09T12:21:27Z",
+      "side": 1,
+      "message": "Can\u0027t both edit and +1 a CL...",
+      "revId": "ee7d943548421a1c29e53380b4d6fcedf00550b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
