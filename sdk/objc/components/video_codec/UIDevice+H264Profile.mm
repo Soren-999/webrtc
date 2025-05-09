@@ -15,7 +15,6 @@
 
 namespace {
 
-using namespace webrtc;
 
 struct SupportedH264Profile {
   const char* machineName;
