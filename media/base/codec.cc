@@ -110,7 +110,9 @@ Codec::Codec(Type type,
       name(name),
       clockrate(clockrate),
       bitrate(0),
-      channels(channels) {}
+      channels(channels) {
+  // RTC_DCHECK(clockrate > 0);
+}
 
 Codec::Codec(Type type) : Codec(type, kIdNotSet, "", 0) {}
 
