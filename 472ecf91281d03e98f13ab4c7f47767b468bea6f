@@ -33,6 +33,24 @@
       "message": "would it be better to reuse session instead of redeclaring it?",
       "revId": "472ecf91281d03e98f13ab4c7f47767b468bea6f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad30946_05eecc65",
+        "filename": "sdk/objc/native/src/audio/audio_device_ios.mm",
+        "patchSetId": 8
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-09T05:27:02Z",
+      "side": 1,
+      "message": "resolving my own question ... which is somehow blocking.",
+      "parentUuid": "bfb02b27_8a1beb68",
+      "revId": "472ecf91281d03e98f13ab4c7f47767b468bea6f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
