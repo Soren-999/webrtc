@@ -15,6 +15,7 @@
 #include <stddef.h>
 
 #include <array>
+#include <memory>
 #include <vector>
 
 #include "api/array_view.h"

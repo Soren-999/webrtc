@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 // MSVC++ requires this to be set before any other includes to get M_PI.
+#include <math.h>
+
+#include <cstddef>
+#include <cstdint>
 #define _USE_MATH_DEFINES
 #include "modules/audio_processing/rms_level.h"
 

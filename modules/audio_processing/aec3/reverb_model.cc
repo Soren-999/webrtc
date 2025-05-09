@@ -12,8 +12,6 @@
 
 #include <stddef.h>
 
-#include <algorithm>
-#include <functional>
 
 #include "api/array_view.h"
 

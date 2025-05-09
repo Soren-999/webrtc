@@ -16,7 +16,6 @@
 #include <type_traits>
 
 #include "api/audio/audio_processing.h"
-#include "modules/audio_processing/agc2/agc2_common.h"
 
 namespace webrtc {
 class ApmDataDumper;
