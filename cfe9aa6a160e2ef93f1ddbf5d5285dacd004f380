@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d919fecd_a302645b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-09T11:02:38Z",
+      "side": 1,
+      "message": "Seems like touching .mm files is a Bad Idea.\nAnd iwyu is going to be a PITA unless we can no-iwyu them all.",
+      "revId": "cfe9aa6a160e2ef93f1ddbf5d5285dacd004f380",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
