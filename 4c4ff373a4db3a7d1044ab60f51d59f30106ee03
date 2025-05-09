@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bab6ec9_af5ae0d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-09T17:03:10Z",
+      "side": 1,
+      "message": "Taking out another special condition. The zeroes were giving me trouble elsewhere.",
+      "revId": "4c4ff373a4db3a7d1044ab60f51d59f30106ee03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
