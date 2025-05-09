@@ -96,6 +96,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89d1f9f_3ccfe70e",
+        "filename": "modules/desktop_capture/win/screen_capturer_win_gdi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-05-09T23:08:45Z",
+      "side": 1,
+      "message": "I agree, I will do as Alex suggested on the next CL.",
+      "parentUuid": "81d98f40_081d9cd6",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3bf4c9e_3c153126",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "same with comment in \"modules/desktop_capture/win/screen_capturer_win_gdi.cc\".",
       "parentUuid": "e3bf4c9e_3c153126",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dc908d_8eb05d4a",
+        "filename": "modules/desktop_capture/win/screen_capturer_win_magnifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-05-09T23:08:45Z",
+      "side": 1,
+      "message": "same with the previous, will have another CL once this one is merged.",
+      "parentUuid": "c44d1816_c9b8a7ad",
       "range": {
         "startLine": 140,
         "startChar": 4,
@@ -228,6 +276,30 @@
       "side": 1,
       "message": "FWIW, setting it to 0 would essentially remove the need to have it as a std::optional\n\nI\u0027d be okay if we used `monitor` as a temp when trying to set the value, and essentially abort if we don\u0027t have a value in `monitor_` after this block, such that all code after this could just use `monitor_` assuming it to have a value.",
       "parentUuid": "f36ff589_bbe1636d",
+      "range": {
+        "startLine": 479,
+        "startChar": 51,
+        "endLine": 479,
+        "endChar": 58
+      },
+      "revId": "ca912afa43682c2db6533b64c9890d8f6627cfd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be588bd4_2212f4d7",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-05-09T23:08:45Z",
+      "side": 1,
+      "message": "ok, put monitor as temp and keep using monitor_.",
+      "parentUuid": "2c8d857c_c001e9ac",
       "range": {
         "startLine": 479,
         "startChar": 51,
