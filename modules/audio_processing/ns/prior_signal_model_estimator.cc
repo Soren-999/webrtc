@@ -14,7 +14,9 @@
 
 #include <algorithm>
 
-#include "modules/audio_processing/ns/fast_math.h"
+#include "api/array_view.h"
+#include "modules/audio_processing/ns/histograms.h"
+#include "modules/audio_processing/ns/ns_common.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {

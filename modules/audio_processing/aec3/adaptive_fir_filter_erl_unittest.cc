@@ -11,8 +11,10 @@
 #include "modules/audio_processing/aec3/adaptive_fir_filter_erl.h"
 
 #include <array>
+#include <cstddef>
 #include <vector>
 
+#include "modules/audio_processing/aec3/aec3_common.h"
 #include "rtc_base/system/arch.h"
 #if defined(WEBRTC_ARCH_X86_FAMILY)
 #include <emmintrin.h>
