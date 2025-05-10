@@ -85,6 +85,9 @@ struct VideoStream {
   // e.g. if source only provides lower resolution or
   // if resource adaptation is active.
   std::optional<Resolution> scale_resolution_down_to;
+
+  // Video format for the stream
+  std::optional<SdpVideoFormat> video_format;
 };
 
 class VideoEncoderConfig {
@@ -169,6 +172,8 @@ class VideoEncoderConfig {
   std::string ToString() const;
 
   bool HasScaleResolutionDownTo() const;
+
+  SdpVideoFormat GetSimulcastVideoFormat(size_t stream_index) const;
 
   // TODO(bugs.webrtc.org/6883): Consolidate on one of these.
   VideoCodecType codec_type;
