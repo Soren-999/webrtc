@@ -21,6 +21,7 @@
 #include "api/audio/audio_view.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
+#include "rtc_base/gtest_prod_util.h"
 
 namespace webrtc {
 

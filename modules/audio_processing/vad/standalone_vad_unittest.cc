@@ -12,8 +12,11 @@
 
 #include <string.h>
 
+#include <cstdint>
+#include <cstdio>
 #include <memory>
 
+#include "modules/audio_processing/vad/common.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 

@@ -8,8 +8,6 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include <string>
-
 #ifndef RTC_BASE_PROTOBUF_UTILS_H_
 #define RTC_BASE_PROTOBUF_UTILS_H_
 
@@ -17,6 +15,7 @@
 
 #include "third_party/protobuf/src/google/protobuf/message_lite.h"  // nogncheck
 #include "third_party/protobuf/src/google/protobuf/repeated_field.h"  // nogncheck
+#include "third_party/protobuf/src/google/protobuf/stubs/common.h"  // nogncheck
 
 namespace webrtc {
 

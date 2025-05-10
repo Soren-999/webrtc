@@ -13,10 +13,11 @@
 
 #include <math.h>
 
-#include <iterator>
-#include <limits>
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
 #include <memory>
-#include <string>
 #include <vector>
 
 #include "absl/strings/string_view.h"

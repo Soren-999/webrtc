@@ -17,6 +17,7 @@
 #include <math.h>
 #include <stdio.h>
 
+#include <cstdint>
 #include <string>
 
 #include "modules/audio_processing/vad/common.h"

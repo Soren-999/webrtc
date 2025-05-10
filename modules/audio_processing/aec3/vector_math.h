@@ -23,7 +23,6 @@
 #include <math.h>
 
 #include <algorithm>
-#include <array>
 #include <functional>
 
 #include "api/array_view.h"

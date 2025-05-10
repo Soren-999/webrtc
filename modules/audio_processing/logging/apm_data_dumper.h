@@ -20,7 +20,6 @@
 #include <unordered_map>
 #endif
 
-#include <optional>
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
