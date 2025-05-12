@@ -70,6 +70,30 @@
       },
       "revId": "ceb7a9a2e1bba9cff1998abed344fba257455587",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a64bd81_a9cbb18b",
+        "filename": "modules/rtp_rtcp/source/rtp_generic_frame_descriptor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-12T15:29:02Z",
+      "side": 1,
+      "message": "Yeah but for indices one would not expect them to be negative so no checks are done and if checks were done every downstream loop would have to add them\n\n(\"name of user not set\"? that is a new one ;-)",
+      "parentUuid": "b2e628a7_35287e3c",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "ceb7a9a2e1bba9cff1998abed344fba257455587",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
