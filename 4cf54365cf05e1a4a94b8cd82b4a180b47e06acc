@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8702608e_d4f44e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-05-12T07:43:39Z",
+      "side": 1,
+      "message": "Thanks Daniel!",
+      "revId": "4cf54365cf05e1a4a94b8cd82b4a180b47e06acc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f5e703_d2d392e7",
+        "filename": "sdk/objc/helpers/RTCCameraPreviewView.m",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-05-12T07:43:39Z",
+      "side": 1,
+      "message": "nit: here and elsewhere, dot-notation for properties.",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 30
+      },
+      "revId": "4cf54365cf05e1a4a94b8cd82b4a180b47e06acc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
