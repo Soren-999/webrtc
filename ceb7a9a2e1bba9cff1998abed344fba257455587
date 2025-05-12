@@ -94,6 +94,30 @@
       },
       "revId": "ceb7a9a2e1bba9cff1998abed344fba257455587",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7035c16_9a6f147a",
+        "filename": "modules/rtp_rtcp/source/rtp_generic_frame_descriptor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-12T15:44:35Z",
+      "side": 1,
+      "message": "Yes, with unsigned numbers only upper boundary need to be checked.\nStyle guide explicitly state not to use unsigned number for such purpose,\nbut you can suggest to change the style guide.\n\nOne of the issues with using unsigned numbers as indices is caveat with underflow:\n\n```\nfor (size_t sid \u003d max_id; sid \u003e\u003d 0; --sid) {\n  DoSomethingWith(my_array[sid]);\n}\n```\n\n\n\n(side note: \u0027name of user not set\u0027 - that me confused between google.com and webrtc.org accounts and trying to sort them out)",
+      "parentUuid": "3a64bd81_a9cbb18b",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "ceb7a9a2e1bba9cff1998abed344fba257455587",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
