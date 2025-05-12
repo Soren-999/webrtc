@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87a5293e_c6647ea6",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-12T11:38:00Z",
+      "side": 1,
+      "message": "There are two different classes (L\"PPTFrameClass\" and L\"screenClass\" (earlier this was L\"PPTSlideShowClass\"))  for every test depending on if it\u0027s an editor window or slideshow window. \nHaving a default value can help but I think it\u0027s more clear in test cases with not having the default but instead specifying a window_class depending on the window type.",
+      "parentUuid": "844b7055_e2861022",
+      "range": {
+        "startLine": 28,
+        "startChar": 38,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "f89e0454c8580a69f848f80fbec2b4225dba79c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d66adc1e_0e7aadbd",
         "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
         "patchSetId": 33
