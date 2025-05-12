@@ -16,6 +16,111 @@
       "message": "Taking out another special condition. The zeroes were giving me trouble elsewhere.",
       "revId": "4c4ff373a4db3a7d1044ab60f51d59f30106ee03",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9bd1cb_04adc0fb",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-12T07:38:26Z",
+      "side": 1,
+      "message": "optional nit: The numbers are a bit unclear, it would be nice to add the field names for the structs here for clarity. I don\u0027t know looking at this what 1 or 0 means.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 43
+      },
+      "revId": "4c4ff373a4db3a7d1044ab60f51d59f30106ee03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6601adf3_94dce700",
+        "filename": "media/base/codec.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-12T07:38:26Z",
+      "side": 1,
+      "message": "nit: RTC_DCHECK_GT",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6183be79_6e8f88b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/codec.cc",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK_GT(clockrate, 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c4ff373a4db3a7d1044ab60f51d59f30106ee03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb29c8f_a0edd3ad",
+        "filename": "media/base/codec.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-12T07:38:26Z",
+      "side": 1,
+      "message": "What about negative numbers?",
+      "range": {
+        "startLine": 405,
+        "startChar": 15,
+        "endLine": 405,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61ea1f83_56723733",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/codec.cc",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "               clockrate \u003c\u003d 0 ? kDefaultAudioClockRateHz : clockrate, channels);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c4ff373a4db3a7d1044ab60f51d59f30106ee03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
