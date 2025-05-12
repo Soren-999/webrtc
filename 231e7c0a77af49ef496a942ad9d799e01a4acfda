@@ -139,6 +139,24 @@
       "message": "All of this is a bit odd. Should the SDP O/A semantics live deep down in p2p/ in the first place?\nAnd then it is not O/A semantics, trickle is added unconditionally (fine, MUST indicate support) as is renomination. And we know renomination is declarative and interpreted when the other side announces it.\n\nWhich brings me to the actual question: do we want SPED to be negotiated or declarative?",
       "revId": "231e7c0a77af49ef496a942ad9d799e01a4acfda",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2614c8_f72a28d7",
+        "filename": "p2p/base/transport_description_factory.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-12T19:59:12Z",
+      "side": 1,
+      "message": "I don\u0027t want SPED in SDP at all; the rules for unknown parameters in ICE are clear enough that the chances of someone messing them up are probably lower than someone messing up SDP parsers for unknown ICE options.\n\nIf putting it in at all, I\u0027d make it declarative (remove the check for offer-\u003eHasOption), and NOT make it a protocol error to send it without asking first.",
+      "parentUuid": "3ac6b850_2c1e07fe",
+      "revId": "231e7c0a77af49ef496a942ad9d799e01a4acfda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
