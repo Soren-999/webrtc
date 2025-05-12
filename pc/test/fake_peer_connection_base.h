@@ -412,6 +412,8 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
 
   CandidateStatsList GetPooledCandidateStats() const override { return {}; }
 
+  bool CanAttemptDtlsStunPiggybacking() const override { return false; }
+
  protected:
   test::ScopedKeyValueConfig field_trials_;
   PayloadTypePicker payload_type_picker_;
