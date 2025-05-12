@@ -164,8 +164,13 @@ void XServerPixelBuffer::Release() {
 void XServerPixelBuffer::ReleaseSharedMemorySegment() {
   if (!shm_segment_info_)
     return;
-  if (shm_segment_info_->shmaddr != nullptr)
+  if (xshm_attached_) {
+    XShmDetach(display_, shm_segment_info_);
+    xshm_attached_ = false;
+  }
+  if (shm_segment_info_->shmaddr != nullptr) {
     shmdt(shm_segment_info_->shmaddr);
+  }
   if (shm_segment_info_->shmid != -1)
     shmctl(shm_segment_info_->shmid, IPC_RMID, 0);
   delete shm_segment_info_;
@@ -230,7 +235,7 @@ void XServerPixelBuffer::InitShm(const XWindowAttributes& attributes) {
         x_shm_image_->data = shm_segment_info_->shmaddr;
 
         XErrorTrap error_trap(display_);
-        using_shm = XShmAttach(display_, shm_segment_info_);
+        using_shm = xshm_attached_ = XShmAttach(display_, shm_segment_info_);
         XSync(display_, False);
         if (error_trap.GetLastErrorAndDisable() != 0)
           using_shm = false;
