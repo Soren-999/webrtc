@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'fed22da4c6801e618c8e0948bb276c87f643cdce',
+  'chromium_revision': 'abf09a01b4ceaf11d2d4d27d078e0ede589eb627',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -84,13 +84,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@c41670cc43e5f3b0736263453f95fdd485ed85a3',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@0aabdf3483578e0d8e51731d7697861bd7f7ffaf',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@ab12b4b4c9bf4ea505ef5d0f4ed63dbf10cead00',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@f00a25ff945b6995bfb53d62ca7fd1787798ed7d',
+    'https://chromium.googlesource.com/chromium/src/third_party@5b8492283c660e0f8cf7ae222b9c5d82819f5e59',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -503,7 +503,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@2f8af1b7f2ac17793e01bec1b2654ca12ed21966',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@112b3fa7ce0395b09cd4699c06ae72ebb168c1f4',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@718569c3464aef1f18235ef679510fa0d12df4ac',
+    'https://chromium.googlesource.com/chromium/src/tools@fbb0141f729507be6bdda8fd027a17163befbdec',
 
   'src/third_party/espresso': {
       'packages': [
@@ -777,7 +777,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/turbine',
-              'version': 'scfGptWnO9bwzbg-jr0mcnVO3NG5KQJvlAQd_JSD5QUC',
+              'version': 'PbV7UFdzFIl6b_4lNwsj4VnlvnoULNAZRDwsndTGXTsC',
           },
       ],
       'condition': 'checkout_android',
