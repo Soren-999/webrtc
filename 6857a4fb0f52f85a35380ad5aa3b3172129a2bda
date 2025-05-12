@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62201517_bbb96be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-12T15:48:29Z",
+      "side": 1,
+      "message": "This puts the metric again in sync with the SdpMungingOutcome enum:\nhttps://source.chromium.org/chromium/chromium/src/+/main:tools/metrics/histograms/metadata/web_rtc/enums.xml;l\u003d211-214",
+      "revId": "6857a4fb0f52f85a35380ad5aa3b3172129a2bda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
