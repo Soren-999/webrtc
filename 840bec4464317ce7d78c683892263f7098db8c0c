@@ -16,6 +16,24 @@
       "message": "This is possible, but is there a specific reason for not using the ssrc or payload to identify audio/video?",
       "revId": "840bec4464317ce7d78c683892263f7098db8c0c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db252e2f_50f89acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22134
+      },
+      "writtenOn": "2025-05-12T19:34:32Z",
+      "side": 1,
+      "message": "IIUC, not everywhere it is possible to build the ssrc or payload type \u003d\u003e media type mapping, but I will explore this option if the media type addition is counterintuitive or adds unacceptable overhead to this class.",
+      "parentUuid": "2bf26adf_1714bcc4",
+      "revId": "840bec4464317ce7d78c683892263f7098db8c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
