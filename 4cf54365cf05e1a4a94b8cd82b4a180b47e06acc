@@ -39,6 +39,30 @@
       },
       "revId": "4cf54365cf05e1a4a94b8cd82b4a180b47e06acc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e46393_5eccb7b0",
+        "filename": "sdk/objc/helpers/RTCCameraPreviewView.m",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 4059596
+      },
+      "writtenOn": "2025-05-12T14:08:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f5e703_d2d392e7",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 30
+      },
+      "revId": "4cf54365cf05e1a4a94b8cd82b4a180b47e06acc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
