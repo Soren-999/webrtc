@@ -34,6 +34,7 @@
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/p2p_transport_channel.h"
 #include "p2p/base/transport_description.h"
+#include "p2p/dtls/dtls_transport_internal.h"
 #include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
 #include "pc/rtp_transport.h"
@@ -272,6 +273,14 @@ RTCError JsepTransport::SetRemoteJsepTransportDescription(
 
   remote_description_.reset(new JsepTransportDescription(jsep_description));
   RTC_DCHECK(rtp_dtls_transport());
+  bool has_dtls_in_stun =
+      jsep_description.transport_desc.HasOption(ICE_OPTION_SPED);
+  if (!has_dtls_in_stun) {
+    rtp_dtls_transport()->DisableDtlsInStun();
+    if (rtcp_dtls_transport() != nullptr) {
+      rtcp_dtls_transport()->DisableDtlsInStun();
+    }
+  }
   SetRemoteIceParameters(ice_parameters, rtp_dtls_transport()->ice_transport());
 
   if (rtcp_dtls_transport()) {
