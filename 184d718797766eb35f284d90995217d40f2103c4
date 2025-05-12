@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9447bbb0_ece3299d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-05-12T10:39:45Z",
+      "side": 1,
+      "message": "Merge was approved in b/417142969#comment3\n\nRelatively clean CP from https://webrtc-review.googlesource.com/c/src/+/388340. Just moved the changes for the test back to sdp_offer_answer_unittest.cc.\n\nFor some reason I don\u0027t have permission to do dry run or submit (possibly due to a mixup with my @google.com and @chromium.org addresses), so could someone do that for me? Thanks!",
+      "revId": "184d718797766eb35f284d90995217d40f2103c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
