@@ -16,6 +16,23 @@
       "message": "I don\u0027t have voting permissions, but lgtm. I see now that you suggested not to change this in my previous cl [1], I must have missed that.\n\n[1] https://webrtc-review.googlesource.com/c/src/+/386900/comment/ce290d22_b70c01f7/",
       "revId": "f5f97384849aa6a8239cacfb56407d375532495b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50272695_95162704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-05-12T12:05:40Z",
+      "side": 1,
+      "message": "Sorry for the late review, LGTM",
+      "revId": "f5f97384849aa6a8239cacfb56407d375532495b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
