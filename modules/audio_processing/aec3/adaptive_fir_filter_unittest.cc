@@ -498,9 +498,9 @@ TEST_P(AdaptiveFirFilterMultiChannel, FilterAndAdapt) {
       num_capture_channels);
   std::array<float, kFftLengthBy2Plus1> E2_coarse;
   // [B,A] = butter(2,100/8000,'high')
-  constexpr CascadedBiQuadFilter::BiQuadCoefficients
-      kHighPassFilterCoefficients = {{0.97261f, -1.94523f, 0.97261f},
-                                     {-1.94448f, 0.94598f}};
+  constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 1>
+      kHighPassFilterCoefficients = {CascadedBiQuadFilter::BiQuadCoefficients{
+          {0.97261f, -1.94523f, 0.97261f}, {-1.94448f, 0.94598f}}};
   for (auto& Y2_ch : Y2) {
     Y2_ch.fill(0.f);
   }
@@ -521,9 +521,12 @@ TEST_P(AdaptiveFirFilterMultiChannel, FilterAndAdapt) {
         num_render_channels);
     for (size_t ch = 0; ch < num_render_channels; ++ch) {
       x_hp_filter[ch] = std::make_unique<CascadedBiQuadFilter>(
-          kHighPassFilterCoefficients, 1);
+          ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+              kHighPassFilterCoefficients));
     }
-    CascadedBiQuadFilter y_hp_filter(kHighPassFilterCoefficients, 1);
+    CascadedBiQuadFilter y_hp_filter(
+        (ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+            kHighPassFilterCoefficients)));
 
     SCOPED_TRACE(ProduceDebugText(num_render_channels, delay_samples));
     const size_t num_blocks_to_process =
