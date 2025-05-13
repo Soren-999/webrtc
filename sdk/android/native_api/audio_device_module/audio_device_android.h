@@ -14,32 +14,69 @@
 #include <jni.h>
 
 #include "api/audio/audio_device.h"
+#include "api/environment/environment.h"
+#include "api/scoped_refptr.h"
 
 namespace webrtc {
 
 #if defined(WEBRTC_AUDIO_DEVICE_INCLUDE_ANDROID_AAUDIO)
-webrtc::scoped_refptr<AudioDeviceModule> CreateAAudioAudioDeviceModule(
-    JNIEnv* env,
+[[deprecated("bugs.webrtc.org/413413572")]]
+scoped_refptr<AudioDeviceModule> CreateAAudioAudioDeviceModule(
+    JNIEnv* jni_env,
+    jobject application_context);
+
+scoped_refptr<AudioDeviceModule> CreateAAudioAudioDeviceModule(
+    JNIEnv* jni_env,
+    const Environment& webrtc_env,
     jobject application_context);
 #endif
 
-webrtc::scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
-    JNIEnv* env,
+[[deprecated("bugs.webrtc.org/413413572")]]
+scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
+    JNIEnv* jni_env,
     jobject application_context);
 
-webrtc::scoped_refptr<AudioDeviceModule> CreateOpenSLESAudioDeviceModule(
-    JNIEnv* env,
+scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
+    JNIEnv* jni_env,
+    const Environment& webrtc_env,
     jobject application_context);
 
-webrtc::scoped_refptr<AudioDeviceModule>
-CreateJavaInputAndOpenSLESOutputAudioDeviceModule(JNIEnv* env,
+[[deprecated("bugs.webrtc.org/413413572")]]
+scoped_refptr<AudioDeviceModule> CreateOpenSLESAudioDeviceModule(
+    JNIEnv* jni_env,
+    jobject application_context);
+
+scoped_refptr<AudioDeviceModule> CreateOpenSLESAudioDeviceModule(
+    JNIEnv* jni_env,
+    const Environment& webrtc_env,
+    jobject application_context);
+
+[[deprecated("bugs.webrtc.org/413413572")]]
+scoped_refptr<AudioDeviceModule>
+CreateJavaInputAndOpenSLESOutputAudioDeviceModule(JNIEnv* jni_env,
                                                   jobject application_context);
 
-webrtc::scoped_refptr<AudioDeviceModule>
-CreateJavaInputAndAAudioOutputAudioDeviceModule(JNIEnv* env,
+scoped_refptr<AudioDeviceModule>
+CreateJavaInputAndOpenSLESOutputAudioDeviceModule(JNIEnv* jni_env,
+                                                  const Environment& webrtc_env,
+                                                  jobject application_context);
+
+[[deprecated("bugs.webrtc.org/413413572")]]
+scoped_refptr<AudioDeviceModule>
+CreateJavaInputAndAAudioOutputAudioDeviceModule(JNIEnv* jni_env,
                                                 jobject application_context);
 
-webrtc::scoped_refptr<AudioDeviceModule> CreateAndroidAudioDeviceModule(
+scoped_refptr<AudioDeviceModule>
+CreateJavaInputAndAAudioOutputAudioDeviceModule(JNIEnv* jni_env,
+                                                const Environment& webrtc_env,
+                                                jobject application_context);
+
+[[deprecated("bugs.webrtc.org/413413572")]]
+scoped_refptr<AudioDeviceModule> CreateAndroidAudioDeviceModule(
+    AudioDeviceModule::AudioLayer audio_layer);
+
+scoped_refptr<AudioDeviceModule> CreateAndroidAudioDeviceModule(
+    const Environment& webrtc_env,
     AudioDeviceModule::AudioLayer audio_layer);
 
 }  // namespace webrtc
