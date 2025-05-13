@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd61c92_2b2effd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-13T19:49:22Z",
+      "side": 1,
+      "message": "Optional but it helps in the case where a response from a \"server\" is lost and the \"servers\" own request arrives before the \"client\" triggers a resend.\n\nHow often that happens... \u003c1% probably.",
+      "revId": "19a4d4b19be2f975a5736cedbbe487622d54c4e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
