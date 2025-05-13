@@ -16,6 +16,96 @@
       "message": "Henrik, can you please check changes for the audio device module.\nKári, can you please check objc code and style is reasonable.",
       "revId": "b65e25f146a534d73df52584ac554a13e2ac8185",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ca9021_d1d3555c",
+        "filename": "sdk/objc/native/api/audio_device_module.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-05-13T13:19:31Z",
+      "side": 1,
+      "message": "explicitly",
+      "fixSuggestions": [
+        {
+          "fixId": "6e57e28c_701c9715",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/objc/native/api/audio_device_module.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "[[deprecated(\"Pass `env` explicitly instead of relying on default\")]]\n"
+            },
+            {
+              "path": "sdk/objc/native/api/audio_device_module.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "[[deprecated(\"Pass `env` explicitly instead of relying on default\")]]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b65e25f146a534d73df52584ac554a13e2ac8185",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525af34d_cd47d4b3",
+        "filename": "sdk/objc/native/api/audio_device_module.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-05-13T13:19:31Z",
+      "side": 1,
+      "message": "dito",
+      "fixSuggestions": [
+        {
+          "fixId": "5c2779aa_468635b8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/objc/native/api/audio_device_module.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "[[deprecated(\"Pass `env` explicitly instead of relying on default\")]]\n"
+            },
+            {
+              "path": "sdk/objc/native/api/audio_device_module.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "[[deprecated(\"Pass `env` explicitly instead of relying on default\")]]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b65e25f146a534d73df52584ac554a13e2ac8185",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
