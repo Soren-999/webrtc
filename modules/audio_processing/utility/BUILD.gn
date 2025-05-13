@@ -51,7 +51,9 @@ if (rtc_include_tests) {
     deps = [
       ":cascaded_biquad_filter",
       "../../../test:test_support",
+      "//api:array_view",
       "//testing/gtest",
+      "//rtc_base:checks",
     ]
   }
 
