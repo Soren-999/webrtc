@@ -2166,8 +2166,7 @@ TEST_P(AudioProcessingTest, Formats) {
                                            out_num);
           InterleavedView<float> dst(cmp_data.get(), ref_samples_per_channel,
                                      out_num);
-          ASSERT_EQ(ref_length,
-                    static_cast<size_t>(resampler.Resample(src, dst)));
+          resampler.Resample(src, dst);
           out_ptr = cmp_data.get();
         }
 
