@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16697ea4_fb486d5f",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-13T13:03:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ce8708e5_76d77067",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "ba562725201bcd21218afc35c6232cd5ae482b3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bfbb70e_5d6a0d9d",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Yes it can certainly be detangled. I did want to make the flow simpler to understand but I guess I didn\u0027t do that 😊\n\nThe logic flow is the same though. I factored out some more of the logic so that, although the steps are the same, some of them have now been factored out into their own functions. Once we reduce the number of potential failure cases, this will become simpler.",
       "parentUuid": "1bfbb70e_5d6a0d9d",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 527,
+        "endChar": 3
+      },
+      "revId": "ba562725201bcd21218afc35c6232cd5ae482b3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b877b2_7e369ef0",
+        "filename": "modules/audio_coding/acm2/audio_coding_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-13T13:03:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40b3cca5_fd6bcfb6",
       "range": {
         "startLine": 477,
         "startChar": 2,
