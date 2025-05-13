@@ -50,6 +50,24 @@
       "message": "Is this for local/running the project in a different CI? https://ci.chromium.org/ui/p/webrtc/builders/try/mac_rel/80997/test-results?sortby\u003d\u0026groupby\u003d provides some of these metrics. I guess the definition of skipped/disabled is not shown here (can be included in the expected/unexpected)\n\nThere is also https://ci.chromium.org/ui/tests/p/webrtc/clusters?selectedMetrics\u003dhuman-cls-failed-presubmit%2Ccritical-failures-exonerated%2Cfailures\u0026orderBy\u003dcritical-failures-exonerated\u0026orderDir\u003ddesc\u0026interval\u003d24h\n\nI\u0027m fine submitting this if it\u0027s useful outside of our CI and/or provides additional data.",
       "revId": "694cdb612421528aa12863efedb2804bef0dbb47",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88a3341_cf596d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-13T22:19:53Z",
+      "side": 1,
+      "message": "it is different in the sense that it will allow dashboarding per testsuite on https://webrtc-perf.luci.app/e/ -- at least that is what I am hoping for!\n\nIt does help for local runs too or would have for https://chromiumdash.appspot.com/commit/884c3115a012ab2f1989aefcbed122c9d21e4063",
+      "parentUuid": "a7b64d9a_eef53133",
+      "revId": "694cdb612421528aa12863efedb2804bef0dbb47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
