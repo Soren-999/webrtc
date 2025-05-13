@@ -33,6 +33,24 @@
       "message": "Where\u0027s the test that exercises this new method?",
       "revId": "e329099120de66e608ddc05b213c23b3fcd288a9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3db5213_a7b88d6d",
+        "filename": "pc/peer_connection_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-13T05:05:55Z",
+      "side": 1,
+      "message": "PeerConnectionSdpMethods are currently not really testable since virtually everything uses PeerConnectionInterface, not PeerConnectionInternal (interface +  sdpmethods)",
+      "parentUuid": "aaf9c8e8_1fc85c01",
+      "revId": "e329099120de66e608ddc05b213c23b3fcd288a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

@@ -157,6 +157,24 @@
       "parentUuid": "3ac6b850_2c1e07fe",
       "revId": "231e7c0a77af49ef496a942ad9d799e01a4acfda",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6a6a51_5b9b6694",
+        "filename": "p2p/base/transport_description_factory.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-13T05:05:55Z",
+      "side": 1,
+      "message": "But what about the security angle? We are increasing the size of the packets sent without consent... arguably any attacker that controls the JS will just opt-in there...\n\nDeclarative change done.",
+      "parentUuid": "2e2614c8_f72a28d7",
+      "revId": "231e7c0a77af49ef496a942ad9d799e01a4acfda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
