@@ -22,6 +22,30 @@
       },
       "revId": "887a6b9f7fb88291413ccc454651cb5e571740b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66abc0cb_a25848d5",
+        "filename": "sdk/objc/helpers/RTCCameraPreviewView.m",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 4059596
+      },
+      "writtenOn": "2025-05-13T14:23:25Z",
+      "side": 1,
+      "message": "This is a good point. I\u0027ve submitted a revert, and will reland the CL with this change.",
+      "parentUuid": "9cebd9e3_ad380a22",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 78
+      },
+      "revId": "887a6b9f7fb88291413ccc454651cb5e571740b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
