@@ -1028,6 +1028,11 @@ void DtlsTransportInternalImpl::set_dtls_state(DtlsTransportState state) {
                       << static_cast<int>(dtls_state_) << " to "
                       << static_cast<int>(state);
   dtls_state_ = state;
+  if (dtls_state_ == DtlsTransportState::kFailed) {
+    // This causes the piggyback controller to move to a `complete` or `off`
+    // state. It will stop embedding and acking in both states.
+    dtls_stun_piggyback_controller_.ReportDataPiggybacked(nullptr, nullptr);
+  }
   SendDtlsState(this, state);
 }
 
