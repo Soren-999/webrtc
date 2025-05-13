@@ -63,6 +63,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2edd470c_0d29220f",
+        "filename": "sdk/objc/native/api/audio_device_module.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-13T13:40:58Z",
+      "side": 1,
+      "message": "Done, thank you!",
+      "parentUuid": "a8ca9021_d1d3555c",
+      "revId": "b65e25f146a534d73df52584ac554a13e2ac8185",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525af34d_cd47d4b3",
@@ -104,6 +122,24 @@
           ]
         }
       ],
+      "revId": "b65e25f146a534d73df52584ac554a13e2ac8185",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d8ac8c_7864ed3e",
+        "filename": "sdk/objc/native/api/audio_device_module.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-13T13:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525af34d_cd47d4b3",
       "revId": "b65e25f146a534d73df52584ac554a13e2ac8185",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
