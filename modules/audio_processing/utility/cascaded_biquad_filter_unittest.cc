@@ -10,8 +10,12 @@
 
 #include "modules/audio_processing/utility/cascaded_biquad_filter.h"
 
+#include <array>
+#include <cstddef>
 #include <vector>
 
+#include "api/array_view.h"
+#include "rtc_base/checks.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -20,17 +24,18 @@ namespace {
 
 // Coefficients for a second order Butterworth high-pass filter with cutoff
 // frequency 100 Hz.
-const CascadedBiQuadFilter::BiQuadCoefficients kHighPassFilterCoefficients = {
-    {0.97261f, -1.94523f, 0.97261f},
-    {-1.94448f, 0.94598f}};
+constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 1>
+    kHighPassFilterCoefficients = {CascadedBiQuadFilter::BiQuadCoefficients{
+        {0.97261f, -1.94523f, 0.97261f},
+        {-1.94448f, 0.94598f}}};
 
-const CascadedBiQuadFilter::BiQuadCoefficients kTransparentCoefficients = {
-    {1.f, 0.f, 0.f},
-    {0.f, 0.f}};
+constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 1>
+    kTransparentCoefficients = {
+        CascadedBiQuadFilter::BiQuadCoefficients{{1.f, 0.f, 0.f}, {0.f, 0.f}}};
 
-const CascadedBiQuadFilter::BiQuadCoefficients kBlockingCoefficients = {
-    {0.f, 0.f, 0.f},
-    {0.f, 0.f}};
+constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 1>
+    kBlockingCoefficients = {
+        CascadedBiQuadFilter::BiQuadCoefficients{{0.f, 0.f, 0.f}, {0.f, 0.f}}};
 
 std::vector<float> CreateInputWithIncreasingValues(size_t vector_length) {
   std::vector<float> v(vector_length);
@@ -47,7 +52,9 @@ std::vector<float> CreateInputWithIncreasingValues(size_t vector_length) {
 TEST(CascadedBiquadFilter, BlockingConfiguration) {
   std::vector<float> values = CreateInputWithIncreasingValues(1000);
 
-  CascadedBiQuadFilter filter(kBlockingCoefficients, 1);
+  CascadedBiQuadFilter filter(
+      (ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+          kBlockingCoefficients)));
   filter.Process(values);
 
   EXPECT_EQ(std::vector<float>(1000, 0.f), values);
@@ -62,7 +69,9 @@ TEST(CascadedBiquadFilter, HighPassConfiguration) {
     values[k] = 1.f;
   }
 
-  CascadedBiQuadFilter filter(kHighPassFilterCoefficients, 2);
+  CascadedBiQuadFilter filter(
+      (ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+          kHighPassFilterCoefficients)));
   filter.Process(values);
 
   for (size_t k = values.size() / 2; k < values.size(); ++k) {
@@ -72,7 +81,9 @@ TEST(CascadedBiquadFilter, HighPassConfiguration) {
 
 // Verifies that the reset functionality works as intended.
 TEST(CascadedBiquadFilter, HighPassConfigurationResetFunctionality) {
-  CascadedBiQuadFilter filter(kHighPassFilterCoefficients, 2);
+  CascadedBiQuadFilter filter(
+      (ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+          kHighPassFilterCoefficients)));
 
   std::vector<float> values1(100, 1.f);
   filter.Process(values1);
@@ -94,7 +105,9 @@ TEST(CascadedBiquadFilter, TransparentConfiguration) {
   const std::vector<float> input = CreateInputWithIncreasingValues(1000);
   std::vector<float> output(input.size());
 
-  CascadedBiQuadFilter filter(kTransparentCoefficients, 1);
+  CascadedBiQuadFilter filter(
+      (ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+          kTransparentCoefficients)));
   filter.Process(input, output);
 
   EXPECT_EQ(input, output);
@@ -107,7 +120,9 @@ TEST(CascadedBiquadFilterDeathTest, InputSizeCheckVerification) {
   const std::vector<float> input = CreateInputWithIncreasingValues(10);
   std::vector<float> output(input.size() - 1);
 
-  CascadedBiQuadFilter filter(kTransparentCoefficients, 1);
+  CascadedBiQuadFilter filter(
+      (ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+          kTransparentCoefficients)));
   EXPECT_DEATH(filter.Process(input, output), "");
 }
 #endif
