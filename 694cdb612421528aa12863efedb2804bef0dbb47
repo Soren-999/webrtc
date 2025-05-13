@@ -16,6 +16,23 @@
       "message": "Just became more relevant because of the \"should we skip\" discussion in another CL.\nWould be great to have this visualized over time - maybe it already is but I don\u0027t see it?\n\nBut not clear if this works with the infra - the logs do not show up in the CLs runs but might on a different bot (?) and how sharding/gtest_parallel affects this.\n\nLUCI actualls does a bit of that already, e.g. in the \"collect tasks|common_audio_unittests stats\" which has a JSON saying \"totalTestResults\": \"14\" but only for totals, not skipped.",
       "revId": "694cdb612421528aa12863efedb2804bef0dbb47",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf4cb0d_8de4a2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-13T13:33:48Z",
+      "side": 1,
+      "message": "Would like @jansson@webrtc.org to take first look at this.\nOne comment I got from Jeremy/Mirko is that non-performance tests tend to not use test_main_lib.",
+      "revId": "694cdb612421528aa12863efedb2804bef0dbb47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
