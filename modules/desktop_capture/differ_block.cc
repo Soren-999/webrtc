@@ -10,7 +10,8 @@
 
 #include "modules/desktop_capture/differ_block.h"
 
-#include <string.h>
+#include <cstdint>
+#include <cstring>
 
 #include "rtc_base/system/arch.h"
 #include "system_wrappers/include/cpu_features_wrapper.h"
