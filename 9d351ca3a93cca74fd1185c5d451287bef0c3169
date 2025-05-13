@@ -16,6 +16,23 @@
       "message": "Lionel, PTAL.",
       "revId": "9d351ca3a93cca74fd1185c5d451287bef0c3169",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3458e572_bccb6b7e",
+        "filename": "modules/audio_processing/utility/cascaded_biquad_filter_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-13T16:00:43Z",
+      "side": 1,
+      "message": "Could you add a test with an array with more that one biquad.",
+      "revId": "9d351ca3a93cca74fd1185c5d451287bef0c3169",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
