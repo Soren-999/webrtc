@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cebd9e3_ad380a22",
+        "filename": "sdk/objc/helpers/RTCCameraPreviewView.m",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5249
+      },
+      "writtenOn": "2025-05-13T08:01:35Z",
+      "side": 1,
+      "message": "This `#if` block looks misplaced to me, isn\u0027t this the code that should be included in versions \u003c17? Should this conditional be around `modifyVideoAngle` instead?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 78
+      },
+      "revId": "887a6b9f7fb88291413ccc454651cb5e571740b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
