@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce8708e5_76d77067",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-13T09:08:59Z",
+      "side": 1,
+      "message": "Since no functional change here I\u0027d rather not introduce one as part of this CL. If it\u0027s needed (which I don\u0027t think it is), we could file a bug for it and fix it separately but this situation should never happen now. I\u0027d rather replace this with the currently commented-out RTC_CHECK_EQ once we can do that.",
+      "parentUuid": "69e9870d_2503368f",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "ba562725201bcd21218afc35c6232cd5ae482b3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bfbb70e_5d6a0d9d",
         "filename": "modules/audio_coding/acm2/audio_coding_module.cc",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-08T11:12:40Z",
       "side": 1,
       "message": "This is subjective, but I think this version of the code is trickier to read than the previous version. \n\nThe previous code simplified logic flow of the code by innovative using buffer pointers (e.g., dest_ptr_audio) assigned using ternary operations. That made it fairly easy to read but had the drawback of making some key aspects implicit.\n\nThe new code, uses the view approach to make the key aspects much more explicit which is great. However, it instead has the drawback of making the logic flow of the code fairly difficult to follow.\n\nI have a feeling that changing the logic to an \nif (down_mix \u0026\u0026 resample)\nelse if(!down_mix \u0026\u0026 resample)\nelse if(down_mix \u0026\u0026 !resample)\nelse\napproach would make it easier to read as the downmixing and resampling operations are so dependent.\n\nI made an attempt to see how it would be, and attach it below. I think it is a bit easier to read, but I\u0027m also biased since I dug into the details as I wrote it. WDYT? (it can potentially be simplified even further)\n\n\n  // Specify format of `preprocess_frame_`.\n  preprocess_frame_.timestamp_ \u003d expected_codec_ts_;\n  preprocess_frame_.samples_per_channel_ \u003d in_frame.samples_per_channel_;\n  preprocess_frame_.num_channels_ \u003d down_mix ? 1 : in_frame.num_channels_;\n  preprocess_frame_.SetSampleRateAndChannelSize(resample ? encoder_stack_-\u003eSampleRateHz() : in_frame.sample_rate_hz_);\n\n  // Variable for error-checking of the resampling, negative value counts as error.\n  int resampled_samples_per_channel \u003d 0\n\n  if (down_mix \u0026\u0026 resample) {\n    // Temporary buffer.\n    std::array\u003cint16_t, AudioFrame::kMaxDataSizeSamples\u003e audio;\n    RTC_DCHECK_GE(audio.size(), in_frame.samples_per_channel());\n\n    // Downmix.\n    InterleavedView\u003cint16_t\u003e downmixed_audio(audio.data(), in_frame.samples_per_channel(), 1);\n    DownMixFrame(in_frame, downmixed_audio.AsMono());\n\n    // Resample into `preprocess_frame_`, which `*ptr_out` points to.\n    resampled_samples_per_channel \u003d resampler_.Resample10Msec(\n        downmixed_audio, in_frame.sample_rate_hz(),\n        preprocess_frame_.mutable_data(preprocess_frame_.samples_per_channel(),\n                                       preprocess_frame_.num_channels()),\n        preprocess_frame_.sample_rate_hz());\n  }\n  else if (!down_mix \u0026\u0026 resample) {\n    // Resample into `preprocess_frame_`, which `*ptr_out` points to.\n    resampled_samples_per_channel \u003d resampler_.Resample10Msec(\n        in_frame.data_view(), in_frame.sample_rate_hz(),\n        preprocess_frame_.mutable_data(preprocess_frame_.samples_per_channel(),\n                                       preprocess_frame_.num_channels()),\n        preprocess_frame_.sample_rate_hz());\n  }\n  else if (down_mix \u0026\u0026 !resample) {\n    // Downmix\n    DownMixFrame(in_frame,\n        preprocess_frame_.mutable_data(in_frame.samples_per_channel(), 1)\n        .AsMono());\n  }\n\n  // Verify successful resampling and report any errors.\n  if (resampled_samples_per_channel \u003c 0) {\n    RTC_LOG(LS_ERROR) \u003c\u003c \"Cannot add 10 ms audio, resampling failed\";\n    return -1;\n  }",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 527,
+        "endChar": 3
+      },
+      "revId": "ba562725201bcd21218afc35c6232cd5ae482b3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b3cca5_fd6bcfb6",
+        "filename": "modules/audio_coding/acm2/audio_coding_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-13T09:08:59Z",
+      "side": 1,
+      "message": "Yes it can certainly be detangled. I did want to make the flow simpler to understand but I guess I didn\u0027t do that 😊\n\nThe logic flow is the same though. I factored out some more of the logic so that, although the steps are the same, some of them have now been factored out into their own functions. Once we reduce the number of potential failure cases, this will become simpler.",
+      "parentUuid": "1bfbb70e_5d6a0d9d",
       "range": {
         "startLine": 477,
         "startChar": 2,
