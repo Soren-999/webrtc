@@ -16,6 +16,91 @@
       "message": "Hi Harald, mind taking an early look at this CL? This is the Blink-side change is here: https://crrev.com/c/6501482\n\nThis CL introduces LocalNetworkAccessFactoryInterface and LocalNetworkAccessInterface which we use to check/request the LNA permission after we resolve the ICE candidate\u0027s address.\n\nIs this roughly the right direction?",
       "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238aecee_90163038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-13T13:47:07Z",
+      "side": 1,
+      "message": "Some nits.\nI take it the idea is that LocalNetworkCandidatePermission (the implementation) will be instantiated outside WebRTC in the normal case, + a Mock version for tests?",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a0eeea_ef80b4a3",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-13T13:47:07Z",
+      "side": 1,
+      "message": "You can check this by instantiating a SequenceChecker.",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32c70d5_1cc0c3b5",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-13T13:47:07Z",
+      "side": 1,
+      "message": "1) Log of \"requesting\" should go before the request, not after it.\n2) Don\u0027t log normal events as LS_ERROR. If this is just part of debugging, prefix the text with \"DEBUG:\" so that we know you intend to take it out before submitting.",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954b1467_766ca1c8",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-13T13:47:07Z",
+      "side": 1,
+      "message": "This is also a normal event.",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380a9b9b_8ba78bac",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-13T13:47:07Z",
+      "side": 1,
+      "message": "Normal pattern is to put all the member variables at the end, after all the private functions.",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
