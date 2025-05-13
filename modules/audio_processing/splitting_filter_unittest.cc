@@ -7,13 +7,16 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
-
 // MSVC++ requires this to be set before any other includes to get M_PI.
 #define _USE_MATH_DEFINES
+#include <cmath>
 
+// Included second.
 #include "modules/audio_processing/splitting_filter.h"
 
-#include <cmath>
+// Followed by actual includes.
+#include <cstddef>
+#include <cstring>
 
 #include "common_audio/channel_buffer.h"
 #include "test/gtest.h"

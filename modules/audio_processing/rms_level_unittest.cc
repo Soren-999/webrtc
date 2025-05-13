@@ -9,9 +9,14 @@
  */
 // MSVC++ requires this to be set before any other includes to get M_PI.
 #define _USE_MATH_DEFINES
+#include <cmath>
+
+// Included second.
 #include "modules/audio_processing/rms_level.h"
 
-#include <cmath>
+// Followed by actual includes.
+#include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <vector>
 
