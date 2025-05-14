@@ -34,6 +34,24 @@
       "parentUuid": "2bf26adf_1714bcc4",
       "revId": "840bec4464317ce7d78c683892263f7098db8c0c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac46cdb_3ed1cb96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-05-14T11:56:40Z",
+      "side": 1,
+      "message": "Sounds good.\n\nI would guess that you can get the mapping from the logged StreamConfig events (which is how the normal RTC event log parser infers media type of RTP packets). If this doesn\u0027t work in your case, then it seems that the default log implementation also wouldn\u0027t work and then maybe there\u0027s something missing in how we log configs.\n\nMy concern with adding the packet_type is that this will appear to be dead code from webrtc\u0027s point of view, so it might get removed in some future clean up. It\u0027s a risk we could accept, but I\u0027d like to know that this is really needed.",
+      "parentUuid": "db252e2f_50f89acb",
+      "revId": "840bec4464317ce7d78c683892263f7098db8c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
