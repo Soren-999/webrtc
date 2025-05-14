@@ -10,11 +10,12 @@
 
 #include "modules/audio_processing/aecm/echo_control_mobile.h"
 
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #ifdef AEC_DEBUG
-#include <stdio.h>
+#include <cstdio>
 #endif
-#include <stdlib.h>
-#include <string.h>
 
 extern "C" {
 #include "common_audio/ring_buffer.h"
