@@ -11,6 +11,8 @@
 #ifndef SDK_ANDROID_SRC_JNI_AUDIO_DEVICE_AUDIO_COMMON_H_
 #define SDK_ANDROID_SRC_JNI_AUDIO_DEVICE_AUDIO_COMMON_H_
 
+#include "api/units/time_delta.h"
+
 namespace webrtc {
 
 namespace jni {
@@ -22,6 +24,8 @@ const int kDefaultSampleRate = 44100;
 // delays in the range [50, ~170] ms and [150, ~270] ms. Note that, in most
 // cases, the lowest delay estimate will not be utilized since devices that
 // support low-latency output audio often supports HW AEC as well.
+constexpr TimeDelta kLowLatencyModeDelayEstimate = TimeDelta::Millis(50);
+constexpr TimeDelta kHighLatencyModeDelayEstimate = TimeDelta::Millis(150);
 const int kLowLatencyModeDelayEstimateInMilliseconds = 50;
 const int kHighLatencyModeDelayEstimateInMilliseconds = 150;
 
