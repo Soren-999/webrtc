@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb25e44_e3d7cf84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-14T09:04:41Z",
+      "side": 1,
+      "message": "It looks great to me. Very nice and useful change.",
+      "revId": "879d3d5d20965a65959abccb52a5dfa5271181b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
