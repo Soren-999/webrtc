@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a709939e_00003cf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-14T20:59:28Z",
+      "side": 1,
+      "message": "Seems to fit better there, given that it\u0027s driven by spec compliance not platform compliance. But is there some larger principle being followed?",
+      "revId": "29c9d7b73969fa63e38e35fcc80085e20585837b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
