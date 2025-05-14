@@ -175,9 +175,14 @@ def Build(build_dir, arch, use_remoteexec, extra_gn_args, extra_gn_switches,
         'is_component_build': False,
         'rtc_include_tests': False,
         'target_cpu': _GetTargetCpu(arch),
-        'use_remoteexec': use_remoteexec,
         'android_static_analysis': "off",
+        'use_siso': True,
     }
+    if use_remoteexec:
+        gn_args.update({
+            'use_remoteexec': True,
+            'use_reclient': False,
+        })
     arm_version = _GetArmVersion(arch)
     if arm_version:
         gn_args['arm_version'] = arm_version
