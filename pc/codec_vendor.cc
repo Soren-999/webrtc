@@ -622,6 +622,16 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
           }
         }
       }
+      // Note payload types in use. This should be a no-op.
+      for (auto& codec : filtered_codecs) {
+        auto pt_or_error = pt_suggester.SuggestPayloadType(mid, codec);
+        // Quickfix
+        RTC_CHECK(pt_or_error.ok());
+        if (pt_or_error.value() != codec.id) {
+          RTC_LOG(LS_ERROR) << "Suspicious: " << codec
+                            << " wants to change id to " << pt_or_error.value();
+        }
+      }
       // Add other supported codecs.
       for (const Codec& codec : supported_codecs) {
         std::optional<Codec> found_codec =
