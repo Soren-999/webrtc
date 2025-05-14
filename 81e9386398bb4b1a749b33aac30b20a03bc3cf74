@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22414bb8_bd1a319f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-14T00:31:15Z",
+      "side": 1,
+      "message": "You have been missing out on the IWYU \"party\" so far! These are the \"easy bits\" of desktop_capture, skipping platform-specific code (for now)\n\nTooling changes in the first change followed by a manual review which led to PS3.\nThen some cross-platform woes (PS5+6).\n\nPS6 is a bit annoying since the cropping window capturer is effectively Windows-only but has an unused cross-platform aspect. I assume \"historical reasons\".",
+      "revId": "81e9386398bb4b1a749b33aac30b20a03bc3cf74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
