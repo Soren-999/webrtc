@@ -77,6 +77,7 @@ rtc_library("high_pass_filter") {
   deps = [
     ":audio_buffer",
     "../../api:array_view",
+    "../../api:field_trials_view",
     "../../rtc_base:checks",
     "utility:cascaded_biquad_filter",
   ]
@@ -335,6 +336,7 @@ if (rtc_include_tests) {
         ":high_pass_filter",
         ":mocks",
         "../../api:array_view",
+        "../../api:field_trials",
         "../../api:make_ref_counted",
         "../../api:scoped_refptr",
         "../../api/audio:aec3_config",

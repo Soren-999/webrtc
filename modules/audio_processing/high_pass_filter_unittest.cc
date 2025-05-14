@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/field_trials.h"
 #include "modules/audio_processing/audio_buffer.h"
 #include "modules/audio_processing/test/audio_buffer_tools.h"
 #include "modules/audio_processing/test/bitexactness_tools.h"
@@ -74,9 +75,10 @@ std::vector<float> ProcessOneFrameAsVector(
 void RunBitexactnessTest(int num_channels,
                          bool use_audio_buffer_interface,
                          const std::vector<float>& input,
-                         const std::vector<float>& reference) {
+                         const std::vector<float>& reference,
+                         const FieldTrialsView& field_trials) {
   const StreamConfig stream_config(16000, num_channels);
-  HighPassFilter high_pass_filter(16000, num_channels);
+  HighPassFilter high_pass_filter(16000, num_channels, field_trials);
 
   std::vector<float> output;
   const size_t num_frames_to_process =
@@ -131,7 +133,8 @@ std::vector<float> CreateVector(const ArrayView<const float>& array_view) {
 
 float DcSignalAtenuation(float sampleRate) {
   constexpr int kNumChannels = 1;
-  HighPassFilter high_pass_filter(sampleRate, kNumChannels);
+  FieldTrials field_trials("");
+  HighPassFilter high_pass_filter(sampleRate, kNumChannels, field_trials);
   std::vector<std::vector<float>> audio_data(
       1, std::vector<float>(sampleRate / 100));
 
@@ -163,7 +166,8 @@ TEST(HighPassFilterAccuracyTest, ResetWithAudioBufferInterface) {
   const StreamConfig stream_config_mono(16000, 1);
   std::vector<float> x_mono(160, 1.f);
   std::vector<float> x_stereo(320, 1.f);
-  HighPassFilter hpf(16000, 1);
+  FieldTrials field_trials("");
+  HighPassFilter hpf(16000, 1, field_trials);
   std::vector<float> y =
       ProcessOneFrameAsAudioBuffer(x_mono, stream_config_mono, &hpf);
   hpf.Reset(2);
@@ -179,7 +183,8 @@ TEST(HighPassFilterAccuracyTest, ResetWithVectorInterface) {
   const StreamConfig stream_config_mono(16000, 1);
   std::vector<float> x_mono(160, 1.f);
   std::vector<float> x_stereo(320, 1.f);
-  HighPassFilter hpf(16000, 1);
+  FieldTrials field_trials("");
+  HighPassFilter hpf(16000, 1, field_trials);
   std::vector<float> y =
       ProcessOneFrameAsVector(x_mono, stream_config_mono, &hpf);
   hpf.Reset(2);
@@ -191,6 +196,7 @@ TEST(HighPassFilterAccuracyTest, ResetWithVectorInterface) {
 }
 
 TEST(HighPassFilterAccuracyTest, MonoInitial) {
+  FieldTrials field_trials("");
   const float kReferenceInput[] = {
       0.150254f,  0.512488f,  -0.631245f, 0.240938f,  0.089080f,  -0.365440f,
       -0.121169f, 0.095748f,  1.000000f,  0.773932f,  -0.377232f, 0.848124f,
@@ -226,11 +232,13 @@ TEST(HighPassFilterAccuracyTest, MonoInitial) {
   for (bool use_audio_buffer_interface : {true, false}) {
     RunBitexactnessTest(1, use_audio_buffer_interface,
                         CreateVector(ArrayView<const float>(kReferenceInput)),
-                        CreateVector(ArrayView<const float>(kReference)));
+                        CreateVector(ArrayView<const float>(kReference)),
+                        field_trials);
   }
 }
 
 TEST(HighPassFilterAccuracyTest, MonoConverged) {
+  FieldTrials field_trials("");
   const float kReferenceInput[] = {
       0.150254f,  0.512488f,  -0.631245f, 0.240938f,  0.089080f,  -0.365440f,
       -0.121169f, 0.095748f,  1.000000f,  0.773932f,  -0.377232f, 0.848124f,
@@ -320,7 +328,8 @@ TEST(HighPassFilterAccuracyTest, MonoConverged) {
   for (bool use_audio_buffer_interface : {true, false}) {
     RunBitexactnessTest(1, use_audio_buffer_interface,
                         CreateVector(ArrayView<const float>(kReferenceInput)),
-                        CreateVector(ArrayView<const float>(kReference)));
+                        CreateVector(ArrayView<const float>(kReference)),
+                        field_trials);
   }
 }
 

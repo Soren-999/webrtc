@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/field_trials_view.h"
 #include "modules/audio_processing/audio_buffer.h"
 #include "modules/audio_processing/utility/cascaded_biquad_filter.h"
 #include "rtc_base/checks.h"
@@ -43,8 +44,23 @@ constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 1>
             {0.990786698f, -1.981573396f, 0.990786698f},
             {-1.981488509f, 0.981658283f}}};
 
+// [B,A] = butter(2,100/24000,'high') for the first
+// sos = scipy.signal.iirdesign(
+//    17000 * 2 / fs, 19500 * 2 / fs,
+//    .5, 20, ftype='cheby2', output="sos")
+constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 3>
+    kHighAndLowPassFilterCoefficients48kHz = {{
+        {{9.907867e-01f, -1.981573e+00f, 9.907867e-01f},
+         {-1.981489e+00f, 9.816583e-01f}},
+        {{5.213252e-01f, 1.012404e+00f, 5.213252e-01f},
+         {1.174464e+00f, 3.851636e-01f}},
+        {{1.000000e+00f, 1.683974e+00f, 1.000000e+00f},
+         {1.252046e+00f, 7.057138e-01f}},
+    }};
+
 ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients> ChooseCoefficients(
-    int sample_rate_hz) {
+    int sample_rate_hz,
+    const FieldTrialsView& field_trials) {
   switch (sample_rate_hz) {
     case 16000:
       return ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
@@ -53,8 +69,13 @@ ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients> ChooseCoefficients(
       return ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
           kHighPassFilterCoefficients32kHz);
     case 48000:
-      return ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
-          kHighPassFilterCoefficients48kHz);
+      if (field_trials.IsEnabled("WebRTC-HighAndLowPassFilerKillSwitch")) {
+        return ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+            kHighPassFilterCoefficients48kHz);
+      } else {
+        return ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients>(
+            kHighAndLowPassFilterCoefficients48kHz);
+      }
     default:
       RTC_DCHECK_NOTREACHED();
   }
@@ -65,10 +86,12 @@ ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients> ChooseCoefficients(
 
 }  // namespace
 
-HighPassFilter::HighPassFilter(int sample_rate_hz, size_t num_channels)
-    : sample_rate_hz_(sample_rate_hz) {
+HighPassFilter::HighPassFilter(int sample_rate_hz,
+                               size_t num_channels,
+                               const FieldTrialsView& field_trials)
+    : field_trials_(field_trials), sample_rate_hz_(sample_rate_hz) {
   filters_.resize(num_channels);
-  auto coefficients = ChooseCoefficients(sample_rate_hz_);
+  auto coefficients = ChooseCoefficients(sample_rate_hz_, field_trials_);
   for (size_t k = 0; k < filters_.size(); ++k) {
     filters_[k].reset(new CascadedBiQuadFilter(coefficients));
   }
@@ -116,7 +139,8 @@ void HighPassFilter::Reset(size_t num_channels) {
     for (size_t k = 0; k < old_num_channels; ++k) {
       filters_[k]->Reset();
     }
-    const auto& coefficients = ChooseCoefficients(sample_rate_hz_);
+    const auto& coefficients =
+        ChooseCoefficients(sample_rate_hz_, field_trials_);
     for (size_t k = old_num_channels; k < filters_.size(); ++k) {
       filters_[k].reset(new CascadedBiQuadFilter(coefficients));
     }

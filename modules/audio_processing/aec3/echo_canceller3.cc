@@ -678,7 +678,8 @@ class EchoCanceller3::RenderWriter {
                SwapQueue<std::vector<std::vector<std::vector<float>>>,
                          Aec3RenderQueueItemVerifier>* render_transfer_queue,
                size_t num_bands,
-               size_t num_channels);
+               size_t num_channels,
+               const FieldTrialsView& field_trials);
 
   RenderWriter() = delete;
   RenderWriter(const RenderWriter&) = delete;
@@ -703,7 +704,8 @@ EchoCanceller3::RenderWriter::RenderWriter(
     SwapQueue<std::vector<std::vector<std::vector<float>>>,
               Aec3RenderQueueItemVerifier>* render_transfer_queue,
     size_t num_bands,
-    size_t num_channels)
+    size_t num_channels,
+    const FieldTrialsView& field_trials)
     : data_dumper_(data_dumper),
       num_bands_(num_bands),
       num_channels_(num_channels),
@@ -715,7 +717,8 @@ EchoCanceller3::RenderWriter::RenderWriter(
       render_transfer_queue_(render_transfer_queue) {
   RTC_DCHECK(data_dumper);
   if (config.filter.high_pass_filter_echo_reference) {
-    high_pass_filter_ = std::make_unique<HighPassFilter>(16000, num_channels);
+    high_pass_filter_ =
+        std::make_unique<HighPassFilter>(16000, num_channels, field_trials);
   }
 }
 
@@ -800,9 +803,10 @@ EchoCanceller3::EchoCanceller3(
         config_.delay.fixed_capture_delay_samples));
   }
 
-  render_writer_.reset(new RenderWriter(
-      data_dumper_.get(), config_selector_.active_config(),
-      &render_transfer_queue_, num_bands_, num_render_input_channels_));
+  render_writer_.reset(
+      new RenderWriter(data_dumper_.get(), config_selector_.active_config(),
+                       &render_transfer_queue_, num_bands_,
+                       num_render_input_channels_, env_.field_trials()));
 
   RTC_DCHECK_EQ(num_bands_, std::max(sample_rate_hz_, 16000) / 16000);
   RTC_DCHECK_GE(kMaxNumBands, num_bands_);

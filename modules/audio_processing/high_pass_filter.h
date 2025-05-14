@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/field_trials_view.h"
 #include "modules/audio_processing/utility/cascaded_biquad_filter.h"
 
 namespace webrtc {
@@ -23,7 +24,9 @@ class AudioBuffer;
 
 class HighPassFilter {
  public:
-  HighPassFilter(int sample_rate_hz, size_t num_channels);
+  HighPassFilter(int sample_rate_hz,
+                 size_t num_channels,
+                 const FieldTrialsView& field_trials);
   ~HighPassFilter();
   HighPassFilter(const HighPassFilter&) = delete;
   HighPassFilter& operator=(const HighPassFilter&) = delete;
@@ -37,6 +40,7 @@ class HighPassFilter {
   size_t num_channels() const { return filters_.size(); }
 
  private:
+  const FieldTrialsView& field_trials_;
   const int sample_rate_hz_;
   std::vector<std::unique_ptr<CascadedBiQuadFilter>> filters_;
 };

@@ -1871,7 +1871,7 @@ void AudioProcessingImpl::InitializeHighPassFilter(bool forced_reset) {
         forced_reset ||
         num_channels != submodules_.high_pass_filter->num_channels()) {
       submodules_.high_pass_filter.reset(
-          new HighPassFilter(rate, num_channels));
+          new HighPassFilter(rate, num_channels, env_.field_trials()));
     }
   } else {
     submodules_.high_pass_filter.reset();
