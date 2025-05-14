@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c7eb63e_910edd34",
+        "filename": "modules/audio_processing/rms_level_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5116
+      },
+      "writtenOn": "2025-05-14T09:10:09Z",
+      "side": 1,
+      "message": "Can\u0027t we add _USE_MATH_DEFINES as a build flag?",
+      "parentUuid": "f8e346ff_c4aa5d75",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "3abe987be6d5db74c03968a2ee9d2518ff2fa4c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09302588_7589a785",
         "filename": "modules/audio_processing/splitting_filter_unittest.cc",
         "patchSetId": 14
