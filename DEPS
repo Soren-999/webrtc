@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '1754f51ab7ace5eb256cdc915b5a962c840ba5af',
+  'chromium_revision': 'b98e0892fe3757b0c4815faffe14bf955aa8e10f',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,7 +75,7 @@ deps = {
   'src/base':
     'https://chromium.googlesource.com/chromium/src/base@7ac8b768f3161dfff6a9c66587f7fef5ffa28443',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@526c6cbd6a32e5952e0cc09ab35d33ea4d883907',
+    'https://chromium.googlesource.com/chromium/src/build@e42f899ae75d20881f14e06fd324041312fe6a83',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@077a66f30fcf281b066fafb6dfc60818c238efb6',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -88,9 +88,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@3fc05696bfb2f482f61765391c64fab56a86b085',
+    'https://chromium.googlesource.com/chromium/src/testing@69edc0de01e9ff2a75e094e9cfb6a957b09c19d2',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@feff0f7aa3506bcd11a1db1320701a1b57b5cd86',
+    'https://chromium.googlesource.com/chromium/src/third_party@201261a208b3513bd7297c92d6df9129b7547c38',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -323,13 +323,13 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@37f6e68a107df43b7d7e044fd36a13cbae3413f2',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@b5f72d2ab6190b6cea33512880e6cbfe3648d513',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@d33b54c621474e2f2642af28d42a15227b1602cb',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@a01c02c9d4acbdae3b7e8a2f3ee58579a9c29f96',
   'src/third_party/libc++abi/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@5a49db9990ee2ecee2bc7340be9756c0455bde6f',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@069652e9cbca8e3b5e2371057a206f91f2f710f6',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@a0ab545a0eaa7a8cd7154025d1902904e1800cfc',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@27ee0730164e6f101985f057c6ad23a9ba7710f6',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@8575f4ae4fcf8892938bd9766cf1a5c90a0ed04e',
 
@@ -583,7 +583,7 @@ deps = {
   'src/third_party/libFuzzer/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer.git@e31b99917861f891308269c36a32363b120126bb',
   'src/third_party/fuzztest/src':
-    'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@1f21600f675e2bb8972acf57bfae6ff3416d37bb',
+    'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@f03aafb7516050ea73f617bf969f03eac641aefc',
   'src/third_party/libjpeg_turbo':
     'https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git@e14cbfaa85529d47f9f55b0f104a579c1061f9ad',
   'src/third_party/libsrtp':
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@6ef9fa6f6a128a79f97f1c8ea0fdbb260a852817',
+    'https://chromium.googlesource.com/chromium/src/tools@2109f98c546ac65e6d9a866ece7ab8150e36efc4',
 
   'src/third_party/espresso': {
       'packages': [
