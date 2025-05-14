@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42303975_a80b97ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-14T21:03:53Z",
+      "side": 1,
+      "message": "Given that this is much more closely related to system architectures, I wonder if it fits better in system_wrappers. Or should we empty out system_wrappers?",
+      "revId": "d3f832ea3ae83f6ef7c8a0b2d9b466e3eeee0611",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
