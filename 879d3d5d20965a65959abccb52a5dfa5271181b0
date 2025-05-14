@@ -16,6 +16,23 @@
       "message": "It looks great to me. Very nice and useful change.",
       "revId": "879d3d5d20965a65959abccb52a5dfa5271181b0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858d5891_ba6dc409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-05-14T09:12:37Z",
+      "side": 1,
+      "message": "LGTM on behalf of Lionel",
+      "revId": "879d3d5d20965a65959abccb52a5dfa5271181b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
