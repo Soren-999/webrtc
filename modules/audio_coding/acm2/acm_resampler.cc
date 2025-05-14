@@ -12,12 +12,12 @@
 
 #include <string.h>
 
+#include <array>
 #include <cstdint>
 
 #include "api/audio/audio_frame.h"
 #include "api/audio/audio_view.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
 namespace webrtc {
@@ -71,36 +71,31 @@ bool ResamplerHelper::MaybeResample(int desired_sample_rate_hz,
 
   if (need_resampling && !resampled_last_output_frame_) {
     // Prime the resampler with the last frame.
-    int16_t temp_output[AudioFrame::kMaxDataSizeSamples];
-    int samples_per_channel_int = resampler_.Resample10Msec(
-        last_audio_buffer_.data(), current_sample_rate_hz,
-        desired_sample_rate_hz, audio_frame->num_channels_,
-        AudioFrame::kMaxDataSizeSamples, temp_output);
-    if (samples_per_channel_int < 0) {
-      RTC_LOG(LS_ERROR) << "AcmReceiver::GetAudio - "
-                           "Resampling last_audio_buffer_ failed.";
-      return false;
-    }
+    InterleavedView<const int16_t> src(last_audio_buffer_.data(),
+                                       audio_frame->samples_per_channel(),
+                                       audio_frame->num_channels());
+    std::array<int16_t, AudioFrame::kMaxDataSizeSamples> temp_output;
+    InterleavedView<int16_t> dst(
+        temp_output.data(),
+        SampleRateToDefaultChannelSize(desired_sample_rate_hz),
+        audio_frame->num_channels_);
+    resampler_.Resample10Msec(src, current_sample_rate_hz, dst,
+                              desired_sample_rate_hz);
   }
 
   // TODO(bugs.webrtc.org/3923) Glitches in the output may appear if the output
   // rate from NetEq changes.
   if (need_resampling) {
-    // TODO(yujo): handle this more efficiently for muted frames.
-    int samples_per_channel_int = resampler_.Resample10Msec(
-        audio_frame->data(), current_sample_rate_hz, desired_sample_rate_hz,
-        audio_frame->num_channels_, AudioFrame::kMaxDataSizeSamples,
-        audio_frame->mutable_data());
-    if (samples_per_channel_int < 0) {
-      RTC_LOG(LS_ERROR)
-          << "AcmReceiver::GetAudio - Resampling audio_buffer_ failed.";
-      return false;
+    // Grab the source view of the current layout before changing properties.
+    auto src = audio_frame->data_view();
+    audio_frame->SetSampleRateAndChannelSize(desired_sample_rate_hz);
+    auto dst = audio_frame->mutable_data(audio_frame->samples_per_channel(),
+                                         audio_frame->num_channels());
+    // Muted frames will already have the audio buffer zeroed out.
+    if (!audio_frame->muted()) {
+      resampler_.Resample10Msec(src, current_sample_rate_hz, dst,
+                                desired_sample_rate_hz);
     }
-    audio_frame->samples_per_channel_ =
-        static_cast<size_t>(samples_per_channel_int);
-    audio_frame->sample_rate_hz_ = desired_sample_rate_hz;
-    RTC_DCHECK_EQ(audio_frame->sample_rate_hz_,
-                  dchecked_cast<int>(audio_frame->samples_per_channel_ * 100));
     resampled_last_output_frame_ = true;
   } else {
     resampled_last_output_frame_ = false;
@@ -108,10 +103,10 @@ bool ResamplerHelper::MaybeResample(int desired_sample_rate_hz,
   }
 
   // Store current audio in `last_audio_buffer_` for next time.
-  // TODO: b/335805780 - Use CopySamples().
-  memcpy(last_audio_buffer_.data(), audio_frame->data(),
-         sizeof(int16_t) * audio_frame->samples_per_channel_ *
-             audio_frame->num_channels_);
+  InterleavedView<int16_t> dst(last_audio_buffer_.data(),
+                               audio_frame->samples_per_channel(),
+                               audio_frame->num_channels());
+  CopySamples(dst, audio_frame->data_view());
 
   return true;
 }
