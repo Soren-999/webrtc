@@ -16,6 +16,23 @@
       "message": "Hello Mirko,\n\ncould you please review this CL slightly improving CI experience. I\u0027ve encountered obscure license generation issues due to my CI script was passing non-existing gn configuration key (it was removed at some point). I believe logging errors during load will help anyone else to resolve similar issues faster.\n\nThanks a lot in advance,\nYury.",
       "revId": "23ce42b75e97a3570856e64549c2af0b8a67e61b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc1e13e_f5ad06c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-05-15T20:10:15Z",
+      "side": 1,
+      "message": "Hello Mirko,\n\ncould you please review this CL slightly improving CI experience. I\u0027ve encountered obscure license generation issues due to my CI script was passing non-existing gn configuration key (it was removed at some point). I believe logging errors during load will help anyone else to resolve similar issues faster.\n\nThanks a lot in advance,\nYury.",
+      "revId": "23ce42b75e97a3570856e64549c2af0b8a67e61b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
