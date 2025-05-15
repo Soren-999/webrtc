@@ -1,0 +1,109 @@
+/*
+ * Copyright 2025 The WebRTC project authors. All rights reserved.
+ *
+ * Use of this source code is governed by a BSD-style license
+ * that can be found in the LICENSE file in the root of the source
+ * tree. An additional intellectual property rights grant can be found
+ * in the file PATENTS.  All contributing project authors may
+ * be found in the AUTHORS file in the root of the source tree.
+ */
+
+#ifndef VIDEO_CORRUPTION_DETECTION_EVALUATION_WEBRTC_PICTURE_PAIR_PROVIDER_H_
+#define VIDEO_CORRUPTION_DETECTION_EVALUATION_WEBRTC_PICTURE_PAIR_PROVIDER_H_
+
+#include <cstdint>
+#include <memory>
+#include <optional>
+
+#include "api/environment/environment.h"
+#include "api/sequence_checker.h"
+#include "api/units/data_rate.h"
+#include "api/video/encoded_image.h"
+#include "api/video/video_codec_type.h"
+#include "api/video/video_frame.h"
+#include "api/video_codecs/video_codec.h"
+#include "api/video_codecs/video_decoder.h"
+#include "api/video_codecs/video_decoder_factory.h"
+#include "api/video_codecs/video_encoder.h"
+#include "api/video_codecs/video_encoder_factory.h"
+#include "rtc_base/system/no_unique_address.h"
+#include "rtc_base/thread_annotations.h"
+#include "test/testsupport/frame_reader.h"
+#include "video/corruption_detection/evaluation/picture_pair_provider.h"
+#include "video/corruption_detection/evaluation/test_clip.h"
+
+namespace webrtc {
+
+// Provides a picture pair where one of the pairs is the original raw frame and
+// the other pair is the corresponding compressed frame that has gone through an
+// encoding/decoding pipeline as implemented in this class. The compressed frame
+// is obtained through the standard webrtc::VideoEncoder and
+// webrtc::VideoDecoder instances.
+//
+// This particular class is meant to only be used with the built-in software
+// encoders/decoders which are all synchronous implementations. Hence, only
+// works for synchronous encoders/decoders. If the class is to be expanded to
+// include asynchronous encoders/decoders, see the guidance in the .cc file.
+class WebRtcEncoderDecoderPicturePairProvider
+    : public PicturePairProvider,
+      public webrtc::EncodedImageCallback,
+      public webrtc::DecodedImageCallback {
+ public:
+  WebRtcEncoderDecoderPicturePairProvider(
+      webrtc::VideoCodecType type,
+      std::unique_ptr<webrtc::VideoEncoderFactory> encoder_factory,
+      std::unique_ptr<webrtc::VideoDecoderFactory> decoder_factory);
+
+  ~WebRtcEncoderDecoderPicturePairProvider() override;
+
+  bool Configure(const webrtc::TestClip& clip,
+                 webrtc::DataRate bitrate) override;
+
+  std::optional<OriginalCompressedPicturePair> GetNextPicturePair() override;
+
+ private:
+  bool ConfigureEncoderSettings(const webrtc::TestClip& clip,
+                                webrtc::DataRate bitrate);
+  bool InitializeEncoder();
+  void SetEncoderRate(const webrtc::TestClip& clip, webrtc::DataRate bitrate);
+  bool InitializeDecoder();
+  bool InitializeFrameGenerator(const webrtc::TestClip& clip);
+
+  // Callback methods
+  // Overridden from webrtc::EncodedImageCallback.
+  Result OnEncodedImage(const webrtc::EncodedImage& encoded_image,
+                        const webrtc::CodecSpecificInfo*) override;
+  void OnDroppedFrame(DropReason reason) override;
+
+  // Overridden from webrtc::DecodedImageCallback.
+  int32_t Decoded(webrtc::VideoFrame& decoded_image) override;
+
+  // Variables
+  const webrtc::Environment env_;
+  const webrtc::VideoCodecType type_;
+
+  // Because of how `BuiltinVideoEncoderFactory` is constructed, this class
+  // needs to take ownership of the encoder factory.
+  const std::unique_ptr<webrtc::VideoEncoderFactory> encoder_factory_;
+  const std::unique_ptr<webrtc::VideoEncoder> encoder_;
+  const std::unique_ptr<webrtc::VideoDecoder> decoder_;
+
+  RTC_NO_UNIQUE_ADDRESS webrtc::SequenceChecker sequence_checker_;
+  std::optional<webrtc::EncodedImage> encoded_image_
+      RTC_GUARDED_BY(sequence_checker_);
+  std::optional<webrtc::VideoFrame> decoded_image_
+      RTC_GUARDED_BY(sequence_checker_);
+  std::optional<uint8_t> qp_ RTC_GUARDED_BY(sequence_checker_);
+
+  bool is_initialized_;
+  webrtc::VideoCodec codec_config_;
+  bool is_keyframe_ RTC_GUARDED_BY(sequence_checker_) = true;
+  uint32_t rtp_timestamp_ RTC_GUARDED_BY(sequence_checker_) = 0;
+  uint32_t rtp_timestamp_interval_ RTC_GUARDED_BY(sequence_checker_) = 0;
+
+  std::unique_ptr<webrtc::test::FrameReader> frame_generator_;
+};
+
+}  // namespace webrtc
+
+#endif  // VIDEO_CORRUPTION_DETECTION_EVALUATION_WEBRTC_PICTURE_PAIR_PROVIDER_H_
