@@ -55,8 +55,17 @@ _IWYU_MAPPING = {
     '"gmock/gmock.h"': '"test/gmock.h"',
     '"gtest/gtest.h"': '"test/gtest.h"',
     "<sys/socket.h>": '"rtc_base/net_helpers.h"',
+    '"json/json.h"': '"rtc_base/strings/json.h"',
+    '"json/reader.h"': '"rtc_base/strings/json.h"',
+    '"json/value.h"': '"rtc_base/strings/json.h"',
 }
 
+# Make sure to include trailing slashes.
+_THIRD_PARTY_MAPPING = {
+    "libyuv": "third_party/libyuv/include/",
+    "aom": "third_party/libaom/source/libaom/",
+    "vpx": "third_party/libvpx/source/libvpx/",
+}
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -196,6 +205,33 @@ def _apply_include_cleaner_to_file(file_path: pathlib.Path,
                                       f"#include {value}",
                                       modified_content,
                                       flags=re.MULTILINE)
+    if should_modify and content != modified_content:
+        file_path.write_text(modified_content)
+
+    # Do a git diff and note additions and deletions, in particular for third
+    # party includes.
+    content = modified_content
+    git_cmd = ("git", "diff", "--unified=0", "--no-color", file_path)
+    diff_result = subprocess.run(git_cmd,
+                                 capture_output=True,
+                                 text=True,
+                                 check=False)
+    if diff_result.returncode != 0:
+        print(
+            f"Failed to run include cleaner git diff on {file_path}, stderr:",
+            f"{result.stderr.strip()}")
+    diff_output = diff_result.stdout.strip()
+    for line in diff_output.split('\n'):
+        if not should_modify or not line.startswith("+#include "):
+            continue
+        include_file_path = line[11:].split(" ")[0].strip("\">")
+        include_file_prefix = include_file_path.split("/")[0]
+        if include_file_prefix in _THIRD_PARTY_MAPPING:
+            modified_line = line[1:].replace(
+                include_file_path,
+                _THIRD_PARTY_MAPPING[include_file_prefix] + include_file_path)
+            modified_content = modified_content.replace(
+                line[1:], modified_line)
     if should_modify and content != modified_content:
         file_path.write_text(modified_content)
 
