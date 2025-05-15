@@ -2168,6 +2168,9 @@ bool ParseSessionDescription(absl::string_view message,
   // a=* (zero or more session attribute lines)
   while (std::optional<absl::string_view> aline =
              GetLineWithType(message, pos, kLineTypeAttributes)) {
+    if (aline->find_first_of('\0') != absl::string_view::npos) {
+      return ParseFailed(*aline, "Null byte encountered", error);
+    }
     if (HasAttribute(*aline, kAttributeGroup)) {
       if (!ParseGroupAttribute(*aline, desc, error)) {
         return false;
