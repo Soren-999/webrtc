@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6d7764_31dde175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-05-15T23:47:10Z",
+      "side": 1,
+      "message": "Hi Christoffer,\n\nI need another +1. PTAL",
+      "revId": "f43a5e754bac6bd625c4d95a28ea9c78d5c4d248",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
