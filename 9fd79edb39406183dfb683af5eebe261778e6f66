@@ -16,6 +16,23 @@
       "message": "Danil, please review. PS#1 is the relanded patch, PS#2 is the fix.",
       "revId": "9fd79edb39406183dfb683af5eebe261778e6f66",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d415d8_3f9e40eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-15T09:43:04Z",
+      "side": 1,
+      "message": "(assuming internal bots would pass)",
+      "revId": "9fd79edb39406183dfb683af5eebe261778e6f66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
