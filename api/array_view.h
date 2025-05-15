@@ -345,3 +345,4 @@ using ::webrtc::reinterpret_array_view;
 #endif  // WEBRTC_ALLOW_DEPRECATED_NAMESPACES
 
 #endif  // API_ARRAY_VIEW_H_
+        // foo
