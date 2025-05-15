@@ -868,16 +868,17 @@ if (current_os == "linux" || is_android) {
     visibility = [ "*" ]
     sources = [ "src/jni/audio_device/java_audio_device_module.cc" ]
 
-    # TODO: bugs.webrtc.org/413413572 - Remove poison when Environment is
-    # propagated
+    # TODO: bugs.webrtc.org/413413572 - Remove poison when
+    # 'audio_device_module_base' is no longer poisonous.
     allow_poison = [ "environment_construction" ]
 
     deps = [
-      ":base_jni",
+      ":audio_device_module_base",
       ":generated_java_audio_jni",
       ":java_audio_device_module",
+      ":native_api_jni",
+      "../../api/audio:audio_device",
       "../../api/environment",
-      "../../api/environment:environment_factory",
       "//third_party/jni_zero",
     ]
   }
