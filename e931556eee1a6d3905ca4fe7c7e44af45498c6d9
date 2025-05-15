@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "e931556eee1a6d3905ca4fe7c7e44af45498c6d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da368b74_0f7530b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-15T14:04:24Z",
+      "side": 1,
+      "message": "Thanks for doing this!\nlgtm",
+      "revId": "e931556eee1a6d3905ca4fe7c7e44af45498c6d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
