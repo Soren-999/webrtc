@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00427ea0_dde67499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-05-15T23:31:29Z",
+      "side": 1,
+      "message": "Hi Christoffer,\nI need another +1. Can you take a look?",
+      "revId": "0d71177a5257d0699ff5ab4a83d2ed5cf4ef4d8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
