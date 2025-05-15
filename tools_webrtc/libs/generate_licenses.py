@@ -196,7 +196,9 @@ class LicenseBuilder:
         return output_json
 
     def _get_third_party_libraries(self, buildfile_dir, target):
-        output = json.loads(LicenseBuilder._run_gn(buildfile_dir, target))
+        libraries_json = LicenseBuilder._run_gn(buildfile_dir, target)
+        logging.debug("libraries_json = '%s'", libraries_json)
+        output = json.loads(libraries_json)
         libraries = set()
         for described_target in list(output.values()):
             third_party_libs = (self._parse_library(dep)
