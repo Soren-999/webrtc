@@ -1451,6 +1451,10 @@ int AudioProcessingImpl::ProcessCaptureStreamLocked() {
           capture_.applied_input_volume_changed, capture_buffer);
     }
 
+    if (submodules_.post_filter) {
+      submodules_.post_filter->Process(capture_buffer);
+    }
+
     if (submodules_.capture_post_processor) {
       submodules_.capture_post_processor->Process(capture_buffer);
     }
@@ -1913,6 +1917,12 @@ void AudioProcessingImpl::InitializeEchoController() {
     }
 
     capture_nonlocked_.echo_controller_enabled = true;
+
+    // Setup the post filter
+    if (!env_.field_trials().IsEnabled("WebRTC-PostFilterKillSwitch")) {
+      submodules_.post_filter.reset(
+          new PostFilter(proc_sample_rate_hz(), num_proc_channels()));
+    }
 
     submodules_.echo_control_mobile.reset();
     aecm_render_signal_queue_.reset();
