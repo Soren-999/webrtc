@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b401d8d_a1bb1fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-15T04:36:52Z",
+      "side": 1,
+      "message": "We now know that https://webrtc-review.googlesource.com/c/src/+/391640 fixes this problem (but causes others), so roll back this one.",
+      "revId": "1935ac65250f56e62cb8e8ec3a84b583d1ece235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
