@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d538f8_c3d7e8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-15T11:43:05Z",
+      "side": 1,
+      "message": "Let\u0027s move it, and take the discussion about namespacing it afterwards.",
+      "revId": "d0e0c49ac592003a67033386f6055eb15dba4780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
