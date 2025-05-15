@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f630fb42_f7bde5fc",
+        "filename": "modules/desktop_capture/screen_capturer_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-15T11:40:52Z",
+      "side": 1,
+      "message": "Normally I\u0027d prefer to make the variable more local (the distance from declaration to use here is 190 lines), but this function reuses \"status\" about 20 times already, so let\u0027s just keep on doing it.",
+      "revId": "22fbb54f8ac9dcaebefdad4f21306f94d0b2eb10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
