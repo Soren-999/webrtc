@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88655010_5b5da760",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-15T09:31:20Z",
+      "side": 1,
+      "message": "s/everytime/every time/",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "8f4a4a1bad25f548764f42a20f93b88cef710312",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad86d15_37486448",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-15T09:31:20Z",
+      "side": 1,
+      "message": "How hard would it be to add (just a few) tests that create multiple windows and ensure the right one is chosen? If easy, let\u0027s do it; otherwise, never mind.",
+      "revId": "8f4a4a1bad25f548764f42a20f93b88cef710312",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f434e511_2427a0ae",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-15T09:31:20Z",
+      "side": 1,
+      "message": "To make tests more readable, use this instead:\n```\nWindowInfo CreateEditor(const WCHAR* title);\nWindowInfo CreatePresentation(const WCHAR* title);\n```\nTo see how this affects an example test - you switch from:\n```\n  CreatePowerPointEditorAndSlideShow(\n      /*editor_title\u003d*/L\"Test Window Title - PowerPoint\",\n      /*slide_show_title\u003d*/L\"PowerPoint Slide Show - [Test Window Title]\");\n```\nTo:\n```\n  CreateEditor(L\"Test Window Title - PowerPoint\");\n  CreatePresentation(L\"PowerPoint Slide Show - [Test Window Title]\");\n```",
+      "revId": "8f4a4a1bad25f548764f42a20f93b88cef710312",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

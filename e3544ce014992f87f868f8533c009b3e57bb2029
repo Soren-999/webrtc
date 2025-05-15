@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1d5e052_a1b6a885",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-15T09:31:20Z",
+      "side": 1,
+      "message": "I think we should still test nested, though. And more specifically, we should test:\n- Matching bracket (you have this)\n- Mismatching brackets (`\"]ook[\"`, `\"[[ook[\"`, `\"]ook]]\"`)\n- Missing brackets (`\"[ook\"`, `\"ook]\"`, `\"]ook\"`, `\"ook[\"`)\n- Nested bracket (`\"[[ook]]\"`, `\"[[] ook]\"`, `\"[ook []]\"`)",
+      "parentUuid": "3fec67cf_1cade249",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f8c91e2_99c452df",
         "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
         "patchSetId": 36
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "Yes, it is intentional.",
       "parentUuid": "9f8c91e2_99c452df",
+      "range": {
+        "startLine": 92,
+        "startChar": 59,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "e3544ce014992f87f868f8533c009b3e57bb2029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7dc315_a80a2808",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-05-15T09:31:20Z",
+      "side": 1,
+      "message": "Could the test name reflect that?",
+      "parentUuid": "61bc520d_ab3d1a74",
       "range": {
         "startLine": 92,
         "startChar": 59,
