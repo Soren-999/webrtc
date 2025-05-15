@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '66a9943b59a237f7184cce1a9b3e45218c19da49',
+  'chromium_revision': '7cfc93dadf50a007da35e048802aee06fb6d5c41',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -36,7 +36,7 @@ vars = {
 
   # By default, download the fuchsia sdk from the public sdk directory.
   'fuchsia_sdk_cipd_prefix': 'fuchsia/sdk/core/',
-  'fuchsia_version': 'version:28.20250508.3.1',
+  'fuchsia_version': 'version:28.20250515.3.1',
   # By default, download the fuchsia images from the fuchsia GCS bucket.
   'fuchsia_images_bucket': 'fuchsia',
   'checkout_fuchsia': False,
@@ -73,7 +73,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@a4805d687b1782f8ca734c851fd7b7c4f2f9822f',
+    'https://chromium.googlesource.com/chromium/src/base@08a6a21241ed1f6ed1e44015178abd2fa6367ef6',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@a4e74b4312dafbbb000f24000ab3b57120a5e18d',
   'src/buildtools':
@@ -84,19 +84,19 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@e24185bdfb0339d724f676aa7c8fe50efd49f2d4',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@78f1571d78ed14f96f2b6e83cdfc90d71609792f',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@11317b92ec4abfe891ff12e5583256aab2a68758',
+    'https://chromium.googlesource.com/chromium/src/testing@ad0bfb8b61f74ba34dc30329dc17ef4a3c273372',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@faf790f4c169c146a68006e1c2d69262faa2d52e',
+    'https://chromium.googlesource.com/chromium/src/third_party@73ad5ec5925f3f083492bbcd978c6e692b3ebf93',
 
   'src/buildtools/linux64': {
     'packages': [
       {
         'package': 'gn/gn/linux-${{arch}}',
-        'version': 'git_revision:487f8353f15456474437df32bb186187b0940b45',
+        'version': 'git_revision:0c25d1bbde6ef17e1e6d3938011f56a00c02e457',
       }
     ],
     'dep_type': 'cipd',
@@ -106,7 +106,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/mac-${{arch}}',
-        'version': 'git_revision:487f8353f15456474437df32bb186187b0940b45',
+        'version': 'git_revision:0c25d1bbde6ef17e1e6d3938011f56a00c02e457',
       }
     ],
     'dep_type': 'cipd',
@@ -116,7 +116,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/windows-amd64',
-        'version': 'git_revision:487f8353f15456474437df32bb186187b0940b45',
+        'version': 'git_revision:0c25d1bbde6ef17e1e6d3938011f56a00c02e457',
       }
     ],
     'dep_type': 'cipd',
@@ -511,7 +511,7 @@ deps = {
       'condition': 'checkout_linux',
   },
   'src/third_party/freetype/src':
-    'https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@8a152c824ae08fc3459df5c87e10770fc47f80b1',
+    'https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@7172bd11badd468f6a86dba0b1769d624ead885c',
   'src/third_party/harfbuzz-ng/src':
     'https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git@9f83bbbe64654b45ba5bb06927ff36c2e7588495',
   'src/third_party/google_benchmark/src': {
@@ -597,7 +597,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '77388f6009c785fd1c2cfe8e3a3969e52967dcf3',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '964a1a39589933fd299bfde714b9cf5d0b5fb293',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'eb785a9363664a402b6336dfe96aad27fb33ffa8',
   'src/third_party/libvpx/source/libvpx':
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@e9e3e0175e8962443592097100fd74f52e244c74',
+    'https://chromium.googlesource.com/chromium/src/tools@7372e0fd8693b26310b6e2682cbb062c25d71971',
 
   'src/third_party/espresso': {
       'packages': [
