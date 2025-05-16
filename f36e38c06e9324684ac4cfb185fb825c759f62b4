@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0295009a_45b86733",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-16T21:33:09Z",
+      "side": 1,
+      "message": "changed for similarity with \"Failed to parse dependency descriptor\" above",
+      "revId": "f36e38c06e9324684ac4cfb185fb825c759f62b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
