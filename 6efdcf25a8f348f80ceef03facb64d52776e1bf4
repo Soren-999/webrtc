@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747f4138_344d3744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-16T11:27:47Z",
+      "side": 1,
+      "message": "internal_compile_lite failure is unrelated to this CL.",
+      "revId": "6efdcf25a8f348f80ceef03facb64d52776e1bf4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
