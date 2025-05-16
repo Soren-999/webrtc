@@ -16,6 +16,151 @@
       "message": "fun to see how some numbers reveal themselves :-)",
       "revId": "94b044b02d2e468d444762b35f89d17148a0f093",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0a5300_6330026e",
+        "filename": "modules/audio_processing/ns/noise_estimator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-16T12:42:27Z",
+      "side": 1,
+      "message": "These should be computed at compile time with constexpr. Unfortunately std::log is not constexpr so its a bit moot.",
+      "range": {
+        "startLine": 33,
+        "startChar": 33,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "94b044b02d2e468d444762b35f89d17148a0f093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3485b3c5_443b378d",
+        "filename": "modules/audio_processing/three_band_filter_bank.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-16T12:42:27Z",
+      "side": 1,
+      "message": "Perhaps move these to a constant for clarity?",
+      "range": {
+        "startLine": 94,
+        "startChar": 20,
+        "endLine": 94,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aafd9bc6_46c6a287",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/three_band_filter_bank.cc",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "constexpr float kSqrt3 \u003d std::numbers::sqrt3_v\u003cfloat\u003e;\n\n"
+            },
+            {
+              "path": "modules/audio_processing/three_band_filter_bank.cc",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "     {kSqrt3, 0.f, -kSqrt3},\n"
+            },
+            {
+              "path": "modules/audio_processing/three_band_filter_bank.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "     {-kSqrt3, 0.f, kSqrt3},\n"
+            },
+            {
+              "path": "modules/audio_processing/three_band_filter_bank.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "     {-kSqrt3, 0.f, kSqrt3},\n"
+            },
+            {
+              "path": "modules/audio_processing/three_band_filter_bank.cc",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "     {kSqrt3, 0.f, -kSqrt3}};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "94b044b02d2e468d444762b35f89d17148a0f093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c39cb304_a2cc927d",
+        "filename": "rtc_base/numerics/percentile_filter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-05-16T12:42:27Z",
+      "side": 1,
+      "message": "use EXPECT_FLOAT_EQ instead",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d67181f_1511c067",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/numerics/percentile_filter_unittest.cc",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_FLOAT_EQ(std::numbers::e, filter.GetPercentileValue());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "94b044b02d2e468d444762b35f89d17148a0f093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
