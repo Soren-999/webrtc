@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'a208c76a1b6362ac1b194c8253ee8b2b845cc6b1',
+  'chromium_revision': 'c504b69c54a489e65d463ec4fb63704828aff347',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -73,7 +73,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@75762d452eaa1d43c34921f88dc6698ec08c2f32',
+    'https://chromium.googlesource.com/chromium/src/base@d459c6d889fdb9cb50c555b0989d569c8f9a8d9b',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@524367bd1ea6a622c7d304907af0c07476f7774f',
   'src/buildtools':
@@ -88,9 +88,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@19995fa38d7748c46ccc3f90b793bd0926a2089b',
+    'https://chromium.googlesource.com/chromium/src/testing@337d528869a51e82883b8e766491bef0fd636ab9',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@5c9c7bff045e1f0bfb26d5471406fc4875584a56',
+    'https://chromium.googlesource.com/chromium/src/third_party@aa5f5b75c77192811dc97ce9933a3ccb7dd31ba4',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -525,7 +525,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/googletest/src':
-    'https://chromium.googlesource.com/external/github.com/google/googletest.git@9f79a9597ad9b5394e5c620ebf76824f77ffbde4',
+    'https://chromium.googlesource.com/external/github.com/google/googletest.git@571930618fa96eabcd05b573285edbee9fc13bae',
   'src/third_party/icu': {
     'url': 'https://chromium.googlesource.com/chromium/deps/icu.git@b929596baebf0ab4ac7ec07f38365db4c50a559d',
   },
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@ecedd4647b4622ea134d8d3fd08f19f9710433d9',
+    'https://chromium.googlesource.com/chromium/src/tools@cf0c840f2a018c055e67cfb0a2a4f46c651a12ec',
 
   'src/third_party/espresso': {
       'packages': [
