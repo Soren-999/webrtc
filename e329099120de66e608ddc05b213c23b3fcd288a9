@@ -51,6 +51,24 @@
       "parentUuid": "aaf9c8e8_1fc85c01",
       "revId": "e329099120de66e608ddc05b213c23b3fcd288a9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce9bf1e_6cf1d313",
+        "filename": "pc/peer_connection_internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-16T06:43:06Z",
+      "side": 1,
+      "message": "auto* pc_proxy \u003d\n        static_cast\u003cPeerConnectionProxyWithInternal\u003cPeerConnectionInterface\u003e*\u003e(\n            pc_wrapper_ptr-\u003epc());\n    PeerConnection* pc \u003d static_cast\u003cPeerConnection*\u003e(pc_proxy-\u003einternal());\n    \n    ugly as hell. GetInternalPeerConnection() in pc/peer_connection_wrapper.cc",
+      "parentUuid": "b3db5213_a7b88d6d",
+      "revId": "e329099120de66e608ddc05b213c23b3fcd288a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
