@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5df89ad_fa1c2f1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-16T02:45:39Z",
+      "side": 1,
+      "message": "might need an internal bot run to make sure there are no problems with transitive includes. Tooling FTW ;-)",
+      "revId": "027303adcc9a36547ca8fad9567fe2055d7aada6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
