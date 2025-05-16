@@ -648,7 +648,8 @@ TEST_F(LossBasedBweV2Test,
       "CandidateFactors:1.2|1|0.5,"
       "InstantUpperBoundBwBalance:10000kbps,"
       "MaxIncreaseFactor:1.5,NotIncreaseIfInherentLossLessThanAverageLoss:"
-      "false"));
+      "false,LowerBoundByAckedRateFactor:0.0,BoundBestCandidate:false,"
+      "HoldDurationFactor:0.0"));
 
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   DataRate delay_based_estimate = DataRate::KilobitsPerSec(5000);
@@ -779,7 +780,7 @@ TEST_F(LossBasedBweV2Test,
       "LossThresholdOfHighBandwidthPreference:0.99,"
       "BwRampupUpperBoundFactor:1.2,"
       // Set InstantUpperBoundBwBalance high to disable InstantUpperBound cap.
-      "InstantUpperBoundBwBalance:10000kbps,"));
+      "InstantUpperBoundBwBalance:10000kbps,PaddingDuration:0ms"));
   std::vector<PacketResult> enough_feedback_1 =
       CreatePacketResultsWith100pLossRate(
           /*first_packet_timestamp=*/Timestamp::Zero());
@@ -838,7 +839,7 @@ TEST_F(LossBasedBweV2Test, EnsureIncreaseEvenIfAckedBitrateBound) {
       "LossThresholdOfHighBandwidthPreference:0.99,"
       "BwRampupUpperBoundFactor:1.2,"
       // Set InstantUpperBoundBwBalance high to disable InstantUpperBound cap.
-      "InstantUpperBoundBwBalance:10000kbps,"));
+      "InstantUpperBoundBwBalance:10000kbps,PaddingDuration:0ms"));
   std::vector<PacketResult> enough_feedback_1 =
       CreatePacketResultsWith100pLossRate(
           /*first_packet_timestamp=*/Timestamp::Zero());
@@ -1229,8 +1230,9 @@ TEST_F(LossBasedBweV2Test, NotBoundEstimateByAckedRate) {
 }
 
 TEST_F(LossBasedBweV2Test, HasDecreaseStateBecauseOfUpperBound) {
-  ExplicitKeyValueConfig key_value_config(ShortObservationConfig(
-      "CandidateFactors:1.0,InstantUpperBoundBwBalance:10kbps"));
+  ExplicitKeyValueConfig key_value_config(
+      ShortObservationConfig("CandidateFactors:1.0,InstantUpperBoundBwBalance:"
+                             "10kbps,LowerBoundByAckedRateFactor:0.0"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetMinMaxBitrate(
       /*min_bitrate=*/DataRate::KilobitsPerSec(10),
@@ -1259,7 +1261,8 @@ TEST_F(LossBasedBweV2Test, HasDecreaseStateBecauseOfUpperBound) {
 
 TEST_F(LossBasedBweV2Test, HasIncreaseStateBecauseOfLowerBound) {
   ExplicitKeyValueConfig key_value_config(ShortObservationConfig(
-      "CandidateFactors:1.0,LowerBoundByAckedRateFactor:10.0"));
+      "CandidateFactors:1.0,LowerBoundByAckedRateFactor:10.0,"
+      "HoldDurationFactor:0.0,PaddingDuration:0ms"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetMinMaxBitrate(
       /*min_bitrate=*/DataRate::KilobitsPerSec(10),
@@ -1335,7 +1338,7 @@ TEST_F(LossBasedBweV2Test,
 }
 
 TEST_F(LossBasedBweV2Test, HasDelayBasedStateIfLossBasedBweIsMax) {
-  ExplicitKeyValueConfig key_value_config(ShortObservationConfig(""));
+  ExplicitKeyValueConfig key_value_config(ShortObservationConfig("BoundBestCandidate:false"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetMinMaxBitrate(
       /*min_bitrate=*/DataRate::KilobitsPerSec(10),
@@ -1383,7 +1386,8 @@ TEST_F(LossBasedBweV2Test, HasDelayBasedStateIfLossBasedBweIsMax) {
 
 TEST_F(LossBasedBweV2Test, IncreaseUsingPaddingStateIfFieldTrial) {
   ExplicitKeyValueConfig key_value_config(
-      ShortObservationConfig("PaddingDuration:1000ms"));
+      ShortObservationConfig("PaddingDuration:1000ms,BoundBestCandidate:false,"
+                             "HoldDurationFactor:0.0"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetBandwidthEstimate(
       DataRate::KilobitsPerSec(2500));
@@ -1445,7 +1449,8 @@ TEST_F(LossBasedBweV2Test, DecreaseToAckedCandidateIfPaddingInAlr) {
   ExplicitKeyValueConfig key_value_config(ShortObservationConfig(
       "PaddingDuration:1000ms,"
       // Set InstantUpperBoundBwBalance high to disable InstantUpperBound cap.
-      "InstantUpperBoundBwBalance:10000kbps"));
+      "InstantUpperBoundBwBalance:10000kbps,HoldDurationFactor:0.0,"
+      "UseByteLossRate:false"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetBandwidthEstimate(
       DataRate::KilobitsPerSec(1000));
@@ -1547,8 +1552,8 @@ TEST_F(LossBasedBweV2Test, DecreaseAfterPadding) {
 }
 
 TEST_F(LossBasedBweV2Test, IncreaseEstimateIfNotHold) {
-  ExplicitKeyValueConfig key_value_config(
-      ShortObservationConfig("HoldDurationFactor:0"));
+  ExplicitKeyValueConfig key_value_config(ShortObservationConfig(
+      "HoldDurationFactor:0,BoundBestCandidate:false,PaddingDuration:0ms"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetBandwidthEstimate(
       DataRate::KilobitsPerSec(2500));
@@ -1577,7 +1582,9 @@ TEST_F(LossBasedBweV2Test, IncreaseEstimateIfNotHold) {
 
 TEST_F(LossBasedBweV2Test, IncreaseEstimateAfterHoldDuration) {
   ExplicitKeyValueConfig key_value_config(
-      ShortObservationConfig("HoldDurationFactor:10"));
+      ShortObservationConfig("HoldDurationFactor:10,BoundBestCandidate:false,"
+                             "LowerBoundByAckedRateFactor:0.0,UseByteLossRate:"
+                             "false,PaddingDuration:0ms"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetBandwidthEstimate(
       DataRate::KilobitsPerSec(2500));
@@ -1749,8 +1756,9 @@ TEST_F(LossBasedBweV2Test, EstimateNotLowerThanAckedRate) {
 }
 
 TEST_F(LossBasedBweV2Test, EndHoldDurationIfDelayBasedEstimateWorks) {
-  ExplicitKeyValueConfig key_value_config(
-      ShortObservationConfig("HoldDurationFactor:3"));
+  ExplicitKeyValueConfig key_value_config(ShortObservationConfig(
+      "HoldDurationFactor:3,PaddingDuration:0s,BoundBestCandidate:false,"
+      "InstantUpperBoundBwBalance:75kbps"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetBandwidthEstimate(
       DataRate::KilobitsPerSec(2500));
@@ -1778,8 +1786,8 @@ TEST_F(LossBasedBweV2Test, EndHoldDurationIfDelayBasedEstimateWorks) {
 }
 
 TEST_F(LossBasedBweV2Test, UseByteLossRate) {
-  ExplicitKeyValueConfig key_value_config(
-      ShortObservationConfig("UseByteLossRate:true"));
+  ExplicitKeyValueConfig key_value_config(ShortObservationConfig(
+      "UseByteLossRate:true,InstantUpperBoundBwBalance:75kbps"));
   LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
   loss_based_bandwidth_estimator.SetBandwidthEstimate(
       DataRate::KilobitsPerSec(500));
