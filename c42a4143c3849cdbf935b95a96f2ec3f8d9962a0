@@ -16,6 +16,24 @@
       "message": "need to add \u0027Bug: None\u0027 under the \u0027Change-Id:\u0027",
       "revId": "c42a4143c3849cdbf935b95a96f2ec3f8d9962a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62ddbad_011c7586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9785
+      },
+      "writtenOn": "2025-05-16T13:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38301f51_f2352973",
+      "revId": "c42a4143c3849cdbf935b95a96f2ec3f8d9962a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
