@@ -4849,6 +4849,22 @@ TEST_F(WebRtcSdpTest, DuplicateVideoRtpmapWithConflict) {
   ExpectParseFailure(sdp, "a=rtpmap:108 VP9/90000");
 }
 
+TEST_F(WebRtcSdpTest, NullBytesNotAllowed) {
+  std::string sdp =
+      "v=0\r\n"
+      "o=- 0 3 IN IP4 127.0.0.1\r\n"
+      "s=-\r\n"
+      "t=0 0\r\n";
+  std::string trailing_null = std::string("\0\r\n", 3);
+  ExpectParseFailure(sdp + trailing_null, trailing_null);
+
+  std::string null_attribute_name = std::string("a\0=b\r\n", 6);
+  ExpectParseFailure(sdp + null_attribute_name, null_attribute_name);
+
+  std::string null_attribute_value = std::string("a=b\0\r\n", 6);
+  ExpectParseFailure(sdp + null_attribute_value, null_attribute_value);
+}
+
 TEST_F(WebRtcSdpTest, FmtpBeforeRtpMap) {
   std::string sdp =
       "v=0\r\n"
