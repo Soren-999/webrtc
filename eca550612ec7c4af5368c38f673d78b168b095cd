@@ -34,6 +34,24 @@
       "parentUuid": "5513a808_d78d5080",
       "revId": "eca550612ec7c4af5368c38f673d78b168b095cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33fd737_c03c6485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-05-16T08:09:46Z",
+      "side": 1,
+      "message": "This was wrong. At least in Gecko we create and use a capturer for enumeration on a different thread than where a capturer is used for frame capture. I think Chrome does the same -- I saw some path doing enumeration on the UI thread and capture on a task queue.\n\nI\u0027ll put back the Mutex in the process-wide singleton proxy, but try to keep a thread checker in the handle directly. Another patch is coming.",
+      "parentUuid": "7269edb4_fbb573ce",
+      "revId": "eca550612ec7c4af5368c38f673d78b168b095cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
