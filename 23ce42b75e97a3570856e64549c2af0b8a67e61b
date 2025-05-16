@@ -33,6 +33,24 @@
       "message": "Hello Mirko,\n\ncould you please review this CL slightly improving CI experience. I\u0027ve encountered obscure license generation issues due to my CI script was passing non-existing gn configuration key (it was removed at some point). I believe logging errors during load will help anyone else to resolve similar issues faster.\n\nThanks a lot in advance,\nYury.",
       "revId": "23ce42b75e97a3570856e64549c2af0b8a67e61b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ede3aa_c720056c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-16T07:21:40Z",
+      "side": 1,
+      "message": "Hi Yury, sure this looks good to me. LGTM.",
+      "parentUuid": "dcc1e13e_f5ad06c1",
+      "revId": "23ce42b75e97a3570856e64549c2af0b8a67e61b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
