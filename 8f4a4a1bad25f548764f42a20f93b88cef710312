@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "514e1cc4_c7296ae7",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-16T13:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88655010_5b5da760",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "8f4a4a1bad25f548764f42a20f93b88cef710312",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad86d15_37486448",
@@ -41,6 +65,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b81a8a4_0baa1040",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-16T13:11:12Z",
+      "side": 1,
+      "message": "I added some in the end of the file. PTAL",
+      "parentUuid": "cad86d15_37486448",
+      "revId": "8f4a4a1bad25f548764f42a20f93b88cef710312",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f434e511_2427a0ae",
@@ -54,6 +96,47 @@
       "writtenOn": "2025-05-15T09:31:20Z",
       "side": 1,
       "message": "To make tests more readable, use this instead:\n```\nWindowInfo CreateEditor(const WCHAR* title);\nWindowInfo CreatePresentation(const WCHAR* title);\n```\nTo see how this affects an example test - you switch from:\n```\n  CreatePowerPointEditorAndSlideShow(\n      /*editor_title\u003d*/L\"Test Window Title - PowerPoint\",\n      /*slide_show_title\u003d*/L\"PowerPoint Slide Show - [Test Window Title]\");\n```\nTo:\n```\n  CreateEditor(L\"Test Window Title - PowerPoint\");\n  CreatePresentation(L\"PowerPoint Slide Show - [Test Window Title]\");\n```",
+      "revId": "8f4a4a1bad25f548764f42a20f93b88cef710312",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473f2093_517fe13a",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-16T13:11:12Z",
+      "side": 1,
+      "message": "What do you think if we have a function like this which just takes in the document title and creates the corresponding editor and slideshow titles from it? It might make the tests more readable.\n\nThis would be on top of the two new functions we added \"CreateEditorWindow\" and \"CreateSlideShowWindow\".\n```\n  WindowInfo CreateEditorAndSlideShowWindows(const WCHAR* document_title) {\n    wchar_t editor_title[100];\n    CreateEditorWindow(\n        wcscat(wcscpy(editor_title, document_title), L\" - PowerPoint\"));\n    wchar_t slide_show_title[100] \u003d L\"PowerPoint Slide Show - [\";\n    return CreateSlideShowWindow(\n        wcscat(wcscat(slide_show_title, document_title), L\"]\"));\n  }\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 68
+      },
+      "revId": "8f4a4a1bad25f548764f42a20f93b88cef710312",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b0de11_310e2337",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler_unittest.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-16T13:11:12Z",
+      "side": 1,
+      "message": "I\u0027m using SlideShow instead of Presentation because they use \u0027SlideShow\u0027 in the other files. And CreateEditor returns void because we don\u0027t need to use its WindowInfo in the tests",
+      "parentUuid": "f434e511_2427a0ae",
       "revId": "8f4a4a1bad25f548764f42a20f93b88cef710312",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
