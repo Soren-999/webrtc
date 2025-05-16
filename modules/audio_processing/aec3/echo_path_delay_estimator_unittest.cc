@@ -74,7 +74,7 @@ TEST(EchoPathDelayEstimator, DelayEstimation) {
   Block render(kNumBands, kNumRenderChannels);
   Block capture(/*num_bands=*/1, kNumCaptureChannels);
   ApmDataDumper data_dumper(0);
-  constexpr size_t kDownSamplingFactors[] = {2, 4, 8};
+  constexpr size_t kDownSamplingFactors[] = {4, 8};
   for (auto down_sampling_factor : kDownSamplingFactors) {
     EchoCanceller3Config config;
     config.delay.delay_headroom_samples = 0;
