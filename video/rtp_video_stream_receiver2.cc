@@ -1231,7 +1231,9 @@ void RtpVideoStreamReceiver2::ReceivePacket(const RtpPacketReceived& packet) {
     std::optional<VideoRtpDepacketizer::ParsedRtpPayload> parsed_payload =
         type_it->second->Parse(packet.PayloadBuffer());
     if (parsed_payload == std::nullopt) {
-      RTC_LOG(LS_WARNING) << "Failed parsing payload.";
+      RTC_LOG(LS_WARNING) << "ssrc: " << packet.Ssrc()
+                          << ", timestamp: " << packet.Timestamp()
+                          << " Failed to parse payload.";
       return false;
     }
 
