@@ -16,6 +16,24 @@
       "message": "This is mainly arraysize() -\u003e std::size or std::ssize + some more fixups, right?\nLooks good to me.",
       "revId": "f505d90502275ff039a5a435e6d1e6cdfae528b0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df9991c_f5b49fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-16T15:34:06Z",
+      "side": 1,
+      "message": "Yes this is all about removing usage of arraysize\nStd::size is the simplest alternative, but sometimes there are even nicer one",
+      "parentUuid": "ef5fbfb8_b5097018",
+      "revId": "f505d90502275ff039a5a435e6d1e6cdfae528b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
