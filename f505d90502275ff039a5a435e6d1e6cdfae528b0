@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5fbfb8_b5097018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-16T15:10:03Z",
+      "side": 1,
+      "message": "This is mainly arraysize() -\u003e std::size or std::ssize + some more fixups, right?\nLooks good to me.",
+      "revId": "f505d90502275ff039a5a435e6d1e6cdfae528b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
