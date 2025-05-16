@@ -33,6 +33,7 @@
 #include "modules/audio_processing/three_band_filter_bank.h"
 
 #include <array>
+#include <numbers>
 
 #include "rtc_base/checks.h"
 
@@ -90,15 +91,15 @@ constexpr int kZeroFilterIndex2 = 9;
 
 const float kDctModulation[ThreeBandFilterBank::kNumNonZeroFilters][kDctSize] =
     {{2.f, 2.f, 2.f},
-     {1.73205077f, 0.f, -1.73205077f},
+     {std::numbers::sqrt3_v<float>, 0.f, -std::numbers::sqrt3_v<float>},
      {1.f, -2.f, 1.f},
      {-1.f, 2.f, -1.f},
-     {-1.73205077f, 0.f, 1.73205077f},
+     {-std::numbers::sqrt3_v<float>, 0.f, std::numbers::sqrt3_v<float>},
      {-2.f, -2.f, -2.f},
-     {-1.73205077f, 0.f, 1.73205077f},
+     {-std::numbers::sqrt3_v<float>, 0.f, std::numbers::sqrt3_v<float>},
      {-1.f, 2.f, -1.f},
      {1.f, -2.f, 1.f},
-     {1.73205077f, 0.f, -1.73205077f}};
+     {std::numbers::sqrt3_v<float>, 0.f, -std::numbers::sqrt3_v<float>}};
 
 // Filters the input signal `in` with the filter `filter` using a shift by
 // `in_shift`, taking into account the previous state.
