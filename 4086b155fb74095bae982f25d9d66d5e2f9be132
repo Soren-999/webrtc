@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98fd8e2_1952b62a",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-17T08:05:01Z",
+      "side": 1,
+      "message": "From what I can tell, -1 is never used for the desired sample rate so I\u0027m adding this check.",
+      "revId": "4086b155fb74095bae982f25d9d66d5e2f9be132",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7264b22f_ced46fb1",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-17T08:05:01Z",
+      "side": 1,
+      "message": "moving forward I\u0027d then like to remove this check.",
+      "revId": "4086b155fb74095bae982f25d9d66d5e2f9be132",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
