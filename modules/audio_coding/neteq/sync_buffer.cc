@@ -86,11 +86,21 @@ void SyncBuffer::ReplaceAtIndex(const AudioMultiVector& insert_this,
   ReplaceAtIndex(insert_this, insert_this.Size(), position);
 }
 
-void SyncBuffer::GetNextAudioInterleaved(size_t requested_len,
+// TODO(tommi): Change to return `bool`. True if fully read
+// otherwise false. `ReadInterleavedFromIndex` should fail
+// if not enough bytes.
+bool SyncBuffer::GetNextAudioInterleaved(size_t requested_len,
                                          AudioFrame* output) {
   RTC_DCHECK(output);
+  // TODO(tommi): If FutureLength() is less than requested_len, should we
+  // return immediately?
   const size_t samples_to_read = std::min(FutureLength(), requested_len);
   output->ResetWithoutMuting();
+
+  if (!IsAudioFrameCompatible(samples_to_read)) {
+    return false;
+  }
+
   // Prepare the buffer with a single channel, samples_to_read.
   InterleavedView<int16_t> data =
       output->mutable_data(samples_to_read, Channels());
@@ -99,6 +109,9 @@ void SyncBuffer::GetNextAudioInterleaved(size_t requested_len,
   RTC_DCHECK_EQ(data.num_channels(), Channels());
   RTC_DCHECK_EQ(data.samples_per_channel(), tot_samples_read / Channels());
   next_index_ += output->samples_per_channel();
+
+  // TODO(tommi): Only return true when requested length could be read.
+  return true;
 }
 
 void SyncBuffer::IncreaseEndTimestamp(uint32_t increment) {
@@ -120,6 +133,14 @@ void SyncBuffer::set_next_index(size_t value) {
 void SyncBuffer::set_dtmf_index(size_t value) {
   // Cannot set `dtmf_index_` larger than the size of the buffer.
   dtmf_index_ = std::min(value, Size());
+}
+
+bool SyncBuffer::IsAudioFrameCompatible(int samples_per_channel) const {
+  if (samples_per_channel < 0 || Channels() > kMaxConcurrentChannels) {
+    return false;
+  }
+
+  return (samples_per_channel * Channels()) <= AudioFrame::kMaxDataSizeSamples;
 }
 
 }  // namespace webrtc

@@ -80,7 +80,8 @@ class SyncBuffer final : public AudioMultiVector {
   // into `output`. The `next_index_` is updated to point to the sample to read
   // next time. The AudioFrame `output` is first reset, and the `data_`,
   // `num_channels_`, and `samples_per_channel_` fields are updated.
-  void GetNextAudioInterleaved(size_t requested_len, AudioFrame* output);
+  // If `requested_len` could not be read, the return value is false.
+  bool GetNextAudioInterleaved(size_t requested_len, AudioFrame* output);
 
   // Adds `increment` to `end_timestamp_`.
   void IncreaseEndTimestamp(uint32_t increment);
@@ -102,6 +103,8 @@ class SyncBuffer final : public AudioMultiVector {
   void set_dtmf_index(size_t value);
 
  private:
+  bool IsAudioFrameCompatible(int samples_per_channel) const;
+
   size_t next_index_;
   uint32_t end_timestamp_;  // The timestamp of the last sample in the buffer.
   size_t dtmf_index_;       // Index to the first non-DTMF sample in the buffer.
