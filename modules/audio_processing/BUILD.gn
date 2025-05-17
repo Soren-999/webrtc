@@ -35,6 +35,8 @@ rtc_library("audio_frame_proxies") {
     ":audio_frame_view",
     "../../api/audio:audio_frame_api",
     "../../api/audio:audio_processing",
+    "../../api/audio:audio_processing_statistics",
+    "../../rtc_base:checks",
   ]
 }
 
@@ -61,6 +63,7 @@ rtc_library("audio_buffer") {
     "../../common_audio",
     "../../common_audio:common_audio_c",
     "../../rtc_base:checks",
+    "../../rtc_base:gtest_prod",
   ]
 }
 
@@ -156,6 +159,7 @@ rtc_library("audio_processing") {
     "../../api:field_trials_view",
     "../../api:function_view",
     "../../api:make_ref_counted",
+    "../../api:scoped_refptr",
     "../../api/audio:aec3_config",
     "../../api/audio:audio_frame_api",
     "../../api/audio:audio_processing",
@@ -189,6 +193,7 @@ rtc_library("audio_processing") {
     "agc",
     "agc:gain_control_interface",
     "agc:legacy_agc",
+    "agc2:input_volume_controller",
     "agc2:input_volume_stats_reporter",
     "capture_levels_adjuster",
     "ns",
@@ -249,7 +254,10 @@ rtc_library("audio_processing_statistics") {
 
 rtc_source_set("audio_frame_view") {
   sources = [ "include/audio_frame_view.h" ]
-  deps = [ "../../api/audio:audio_frame_api" ]
+  deps = [
+    "../../api/audio:audio_frame_api",
+    "../../rtc_base:checks",
+  ]
 }
 
 if (rtc_enable_protobuf) {
@@ -284,9 +292,11 @@ if (rtc_include_tests) {
       ":aec_dump_interface",
       ":audio_buffer",
       ":audio_processing",
+      "../../api:array_view",
       "../../api:scoped_refptr",
       "../../api/audio:audio_processing",
       "../../api/audio:audio_processing_statistics",
+      "../../api/audio:echo_control",
       "../../api/environment",
       "../../api/task_queue",
       "../../test:test_support",
@@ -336,6 +346,7 @@ if (rtc_include_tests) {
         ":mocks",
         "../../api:array_view",
         "../../api:make_ref_counted",
+        "../../api:ref_count",
         "../../api:scoped_refptr",
         "../../api/audio:aec3_config",
         "../../api/audio:aec3_factory",
@@ -346,6 +357,7 @@ if (rtc_include_tests) {
         "../../api/audio:echo_detector_creator",
         "../../api/environment",
         "../../api/environment:environment_factory",
+        "../../api/units:time_delta",
         "../../common_audio",
         "../../common_audio:common_audio_c",
         "../../rtc_base:checks",
@@ -374,16 +386,20 @@ if (rtc_include_tests) {
         "../audio_coding:neteq_input_audio_tools",
         "aec_dump:mock_aec_dump_unittests",
         "agc:agc_unittests",
+        "agc:gain_control_interface",
         "agc2:adaptive_digital_gain_controller_unittest",
         "agc2:biquad_filter_unittests",
+        "agc2:cpu_features",
         "agc2:fixed_digital_unittests",
         "agc2:gain_applier_unittest",
+        "agc2:input_volume_controller",
         "agc2:input_volume_controller_unittests",
         "agc2:input_volume_stats_reporter_unittests",
         "agc2:noise_estimator_unittests",
         "agc2:saturation_protector_unittest",
         "agc2:speech_level_estimator_unittest",
         "agc2:test_utils",
+        "agc2:vad_wrapper",
         "agc2:vad_wrapper_unittests",
         "agc2/rnn_vad:unittests",
         "capture_levels_adjuster",
@@ -456,11 +472,15 @@ if (rtc_include_tests) {
       ":audio_processing",
       ":audioproc_test_utils",
       "../../api:array_view",
+      "../../api:scoped_refptr",
+      "../../api/audio:audio_processing",
       "../../api/audio:builtin_audio_processing_builder",
       "../../api/environment:environment_factory",
       "../../api/numerics",
       "../../api/test/metrics:global_metrics_logger_and_exporter",
       "../../api/test/metrics:metric",
+      "../../api/units:time_delta",
+      "../../rtc_base:checks",
       "../../rtc_base:platform_thread",
       "../../rtc_base:protobuf_utils",
       "../../rtc_base:random",
