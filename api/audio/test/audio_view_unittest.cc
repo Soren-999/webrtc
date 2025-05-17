@@ -136,6 +136,41 @@ TEST(AudioViewTest, DeinterleavedView) {
   EXPECT_EQ(&mono_ch[0], &arr[di.samples_per_channel()]);
 }
 
+TEST(AudioViewTest, DeinterleavedViewPadding) {
+  const size_t num_channels = 4;
+  const size_t samples_per_ch = 441;
+  const size_t bytes_per_ch = samples_per_ch * sizeof(float);
+  const size_t alignment_bytes = sizeof(float) * 4;  // 16 bytes
+  const size_t off_alignment = bytes_per_ch % alignment_bytes;
+  static_assert(off_alignment != 0u, "");
+  static_assert(off_alignment % sizeof(float) == 0u, "");
+  const uint16_t channel_padding =
+      static_cast<uint16_t>(alignment_bytes - off_alignment);
+  const size_t padded = bytes_per_ch + (alignment_bytes - off_alignment);
+  const size_t padded_samples_per_ch = padded / sizeof(float);
+
+  // Raw array of 4 channels, each representing 441 samples but are
+  // 444 samples apart.
+  std::array<float, padded_samples_per_ch * num_channels> aligned_buffer;
+  const float* channels[num_channels] = {
+      &aligned_buffer[padded_samples_per_ch * 0],
+      &aligned_buffer[padded_samples_per_ch * 1],
+      &aligned_buffer[padded_samples_per_ch * 2],
+      &aligned_buffer[padded_samples_per_ch * 3]};
+
+  // Map it into a DeinterleavedView<>, providing padding information.
+  DeinterleavedView<float> deinterleaved(aligned_buffer.data(), samples_per_ch,
+                                         num_channels,
+                                         channel_padding / sizeof(float));
+
+  EXPECT_NE(deinterleaved.padding_samples(), 0u);
+  for (size_t ch = 0u; ch < num_channels; ++ch) {
+    auto channel = deinterleaved[ch];
+    EXPECT_EQ(channel.size(), samples_per_ch);
+    EXPECT_EQ(channel.data(), channels[ch]);
+  }
+}
+
 TEST(AudioViewTest, CopySamples) {
   const size_t kArraySize = 100u;
   int16_t source_arr[kArraySize] = {};

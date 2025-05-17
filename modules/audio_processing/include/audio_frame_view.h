@@ -32,7 +32,8 @@ class AudioFrameView {
   AudioFrameView(T* const* audio_samples, int num_channels, int channel_size)
       : view_(num_channels && channel_size ? audio_samples[0] : nullptr,
               channel_size,
-              num_channels) {
+              num_channels,
+              CalcPaddingSamples(audio_samples, num_channels, channel_size)) {
     RTC_DCHECK_GE(view_.num_channels(), 0);
     RTC_DCHECK_GE(view_.samples_per_channel(), 0);
   }
@@ -59,6 +60,16 @@ class AudioFrameView {
   DeinterleavedView<const T> view() const { return view_; }
 
  private:
+  static size_t CalcPaddingSamples(T* const* audio_samples,
+                                   int num_channels,
+                                   int channel_size) {
+    if (num_channels <= 1)
+      return 0u;
+    auto* ch1 = audio_samples[0];
+    auto* ch2 = audio_samples[1];
+    return ch2 - &ch1[channel_size];
+  }
+
   DeinterleavedView<T> view_;
 };
 }  // namespace webrtc
