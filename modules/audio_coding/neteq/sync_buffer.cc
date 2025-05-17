@@ -91,12 +91,21 @@ void SyncBuffer::GetNextAudioInterleaved(size_t requested_len,
   RTC_DCHECK(output);
   const size_t samples_to_read = std::min(FutureLength(), requested_len);
   output->ResetWithoutMuting();
-  const size_t tot_samples_read = ReadInterleavedFromIndex(
-      next_index_, samples_to_read, output->mutable_data());
-  const size_t samples_read_per_channel = tot_samples_read / Channels();
-  next_index_ += samples_read_per_channel;
-  output->num_channels_ = Channels();
-  output->samples_per_channel_ = samples_read_per_channel;
+  if (!IsAudioFrameCompatible(samples_to_read)) {
+    // NetEQ ends up muting the frame and return kSampleUnderrun in cases where
+    // the output audio frame doesn't have exactly the right number of samples
+    // per channel. GetNextAudioInterleaved() could be changed to simply return
+    // a bool value based on whether `requested_len` was read.
+    return;
+  }
+  // Prepare the buffer with a single channel, samples_to_read.
+  InterleavedView<int16_t> data =
+      output->mutable_data(samples_to_read, Channels());
+  const size_t tot_samples_read =
+      ReadInterleavedFromIndex(next_index_, samples_to_read, &data[0]);
+  RTC_DCHECK_EQ(data.num_channels(), Channels());
+  RTC_DCHECK_EQ(data.samples_per_channel(), tot_samples_read / Channels());
+  next_index_ += output->samples_per_channel();
 }
 
 void SyncBuffer::IncreaseEndTimestamp(uint32_t increment) {
@@ -118,6 +127,14 @@ void SyncBuffer::set_next_index(size_t value) {
 void SyncBuffer::set_dtmf_index(size_t value) {
   // Cannot set `dtmf_index_` larger than the size of the buffer.
   dtmf_index_ = std::min(value, Size());
+}
+
+bool SyncBuffer::IsAudioFrameCompatible(int samples_per_channel) const {
+  if (samples_per_channel < 0 || Channels() > kMaxConcurrentChannels) {
+    return false;
+  }
+
+  return (samples_per_channel * Channels()) <= AudioFrame::kMaxDataSizeSamples;
 }
 
 }  // namespace webrtc
