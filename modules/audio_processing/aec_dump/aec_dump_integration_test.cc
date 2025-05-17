@@ -21,6 +21,7 @@
 using ::testing::_;
 using ::testing::AtLeast;
 using ::testing::Exactly;
+using ::testing::Matcher;
 using ::testing::StrictMock;
 
 namespace {
@@ -59,7 +60,8 @@ TEST(AecDumpIntegration,
   frame.fill(0.f);
   webrtc::StreamConfig stream_config(kNumSampleRateHz, kNumChannels);
 
-  EXPECT_CALL(*mock_aec_dump.get(), WriteRenderStreamMessage(_, _, _))
+  EXPECT_CALL(*mock_aec_dump.get(),
+              WriteRenderStreamMessage(Matcher<const int16_t*>(_), _, _))
       .Times(Exactly(1));
 
   apm->AttachAecDump(std::move(mock_aec_dump));

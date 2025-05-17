@@ -33,7 +33,9 @@ class CaptureStreamInfo {
   ~CaptureStreamInfo() = default;
 
   void AddInput(const AudioFrameView<const float>& src);
+  void AddInputChannel(MonoView<const float> channel);
   void AddOutput(const AudioFrameView<const float>& src);
+  void AddOutputChannel(MonoView<const float> channel);
 
   void AddInput(const int16_t* const data,
                 int num_channels,

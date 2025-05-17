@@ -35,8 +35,16 @@ class MockAecDump : public AecDump {
               (const AudioFrameView<const float>& src),
               (override));
   MOCK_METHOD(void,
+              AddCaptureStreamInput,
+              (MonoView<const float> channel),
+              (override));
+  MOCK_METHOD(void,
               AddCaptureStreamOutput,
               (const AudioFrameView<const float>& src),
+              (override));
+  MOCK_METHOD(void,
+              AddCaptureStreamOutput,
+              (MonoView<const float> channel),
               (override));
   MOCK_METHOD(void,
               AddCaptureStreamInput,
@@ -65,6 +73,12 @@ class MockAecDump : public AecDump {
   MOCK_METHOD(void,
               WriteRenderStreamMessage,
               (const AudioFrameView<const float>& src),
+              (override));
+  MOCK_METHOD(void,
+              WriteRenderStreamMessage,
+              (const float* const* data,
+               int num_channels,
+               int samples_per_channel),
               (override));
 
   MOCK_METHOD(void, WriteConfig, (const InternalAPMConfig& config), (override));

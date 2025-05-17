@@ -47,7 +47,9 @@ class AecDumpImpl : public AecDump {
   void WriteInitMessage(const ProcessingConfig& api_format,
                         int64_t time_now_ms) override;
   void AddCaptureStreamInput(const AudioFrameView<const float>& src) override;
+  void AddCaptureStreamInput(MonoView<const float> channel) override;
   void AddCaptureStreamOutput(const AudioFrameView<const float>& src) override;
+  void AddCaptureStreamOutput(MonoView<const float> channel) override;
   void AddCaptureStreamInput(const int16_t* const data,
                              int num_channels,
                              int samples_per_channel) override;
@@ -62,6 +64,9 @@ class AecDumpImpl : public AecDump {
                                 int samples_per_channel) override;
   void WriteRenderStreamMessage(
       const AudioFrameView<const float>& src) override;
+  void WriteRenderStreamMessage(const float* const* data,
+                                int num_channels,
+                                int samples_per_channel) override;
 
   void WriteConfig(const InternalAPMConfig& config) override;
 
