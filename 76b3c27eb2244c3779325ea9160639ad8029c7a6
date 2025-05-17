@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e053f4_e9df6d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-17T12:55:05Z",
+      "side": 1,
+      "message": "Hej Per - here\u0027s a proposal for how we can quickly address the issue in AudioProcessingImpl with AEC dumps. We\u0027ll still need to update the interface somehow to avoid using raw pointers, but this should address the immediate problem.",
+      "revId": "76b3c27eb2244c3779325ea9160639ad8029c7a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
