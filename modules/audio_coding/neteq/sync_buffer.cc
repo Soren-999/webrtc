@@ -91,12 +91,14 @@ void SyncBuffer::GetNextAudioInterleaved(size_t requested_len,
   RTC_DCHECK(output);
   const size_t samples_to_read = std::min(FutureLength(), requested_len);
   output->ResetWithoutMuting();
-  const size_t tot_samples_read = ReadInterleavedFromIndex(
-      next_index_, samples_to_read, output->mutable_data());
-  const size_t samples_read_per_channel = tot_samples_read / Channels();
-  next_index_ += samples_read_per_channel;
-  output->num_channels_ = Channels();
-  output->samples_per_channel_ = samples_read_per_channel;
+  // Prepare the buffer with a single channel, samples_to_read.
+  InterleavedView<int16_t> data =
+      output->mutable_data(samples_to_read, Channels());
+  const size_t tot_samples_read =
+      ReadInterleavedFromIndex(next_index_, samples_to_read, &data[0]);
+  RTC_DCHECK_EQ(data.num_channels(), Channels());
+  RTC_DCHECK_EQ(data.samples_per_channel(), tot_samples_read / Channels());
+  next_index_ += output->samples_per_channel();
 }
 
 void SyncBuffer::IncreaseEndTimestamp(uint32_t increment) {
