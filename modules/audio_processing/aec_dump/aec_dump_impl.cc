@@ -105,9 +105,17 @@ void AecDumpImpl::AddCaptureStreamInput(
   capture_stream_info_.AddInput(src);
 }
 
+void AecDumpImpl::AddCaptureStreamInput(MonoView<const float> channel) {
+  capture_stream_info_.AddInputChannel(channel);
+}
+
 void AecDumpImpl::AddCaptureStreamOutput(
     const AudioFrameView<const float>& src) {
   capture_stream_info_.AddOutput(src);
+}
+
+void AecDumpImpl::AddCaptureStreamOutput(MonoView<const float> channel) {
+  capture_stream_info_.AddOutputChannel(channel);
 }
 
 void AecDumpImpl::AddCaptureStreamInput(const int16_t* const data,
@@ -151,6 +159,22 @@ void AecDumpImpl::WriteRenderStreamMessage(
 
   for (int i = 0; i < src.num_channels(); ++i) {
     const auto& channel_view = src.channel(i);
+    msg->add_channel(channel_view.begin(), sizeof(float) * channel_view.size());
+  }
+
+  PostWriteToFileTask(std::move(event));
+}
+
+void AecDumpImpl::WriteRenderStreamMessage(const float* const* data,
+                                           int num_channels,
+                                           int samples_per_channel) {
+  auto event = std::make_unique<audioproc::Event>();
+  event->set_type(audioproc::Event::REVERSE_STREAM);
+
+  audioproc::ReverseStream* msg = event->mutable_reverse_stream();
+
+  for (int i = 0; i < num_channels; ++i) {
+    MonoView<const float> channel_view(data[i], samples_per_channel);
     msg->add_channel(channel_view.begin(), sizeof(float) * channel_view.size());
   }
 
