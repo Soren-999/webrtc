@@ -67,7 +67,10 @@ class MockAudioDecoder final : public AudioDecoder {
 
   class MockFrame : public AudioDecoder::EncodedAudioFrame {
    public:
-    MockFrame(size_t num_channels) : num_channels_(num_channels) {}
+    MockFrame(size_t num_channels) : num_channels_(num_channels) {
+      RTC_DCHECK_GE(num_channels_, 1);
+      RTC_DCHECK_LE(num_channels_, AudioDecoder::kMaxNumberOfChannels);
+    }
 
     size_t Duration() const override { return kPacketDuration; }
 
