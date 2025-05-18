@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/audio/audio_view.h"
 #include "modules/audio_coding/neteq/audio_vector.h"
 
 namespace webrtc {
@@ -85,6 +86,9 @@ class AudioMultiVector {
   size_t ReadInterleavedFromIndex(size_t start_index,
                                   size_t length,
                                   int16_t* destination) const;
+
+  bool ReadInterleavedFromIndex(const size_t start_index,
+                                InterleavedView<int16_t> dst) const;
 
   // Like ReadInterleaved() above, but reads from the end instead of from
   // the beginning.
