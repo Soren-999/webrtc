@@ -102,6 +102,8 @@ class SyncBuffer final : public AudioMultiVector {
   void set_dtmf_index(size_t value);
 
  private:
+  bool IsAudioFrameCompatible(int samples_per_channel) const;
+
   size_t next_index_;
   uint32_t end_timestamp_;  // The timestamp of the last sample in the buffer.
   size_t dtmf_index_;       // Index to the first non-DTMF sample in the buffer.
