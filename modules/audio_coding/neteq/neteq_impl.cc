@@ -22,6 +22,8 @@
 
 #include "absl/strings/str_cat.h"
 #include "api/array_view.h"
+#include "api/audio/audio_frame.h"
+#include "api/audio/audio_view.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_format.h"
@@ -693,13 +695,17 @@ int NetEqImpl::InsertPacketInternal(const RTPHeader& rtp_header,
       AudioDecoder* decoder = decoder_database_->GetDecoder(payload_type);
       RTC_DCHECK(decoder);  // Payloads are already checked to be valid.
       channels = decoder->Channels();
+      RTC_DCHECK_LE(channels, kMaxNumberOfAudioChannels);
     }
     const DecoderDatabase::DecoderInfo* decoder_info =
         decoder_database_->GetDecoderInfo(payload_type);
     RTC_DCHECK(decoder_info);
     if (decoder_info->SampleRateHz() != fs_hz_ ||
         channels != algorithm_buffer_->Channels()) {
-      SetSampleRateAndChannels(decoder_info->SampleRateHz(), channels);
+      RTC_DCHECK_LE(channels, kMaxNumberOfAudioChannels);
+      if (!SetSampleRateAndChannels(decoder_info->SampleRateHz(), channels)) {
+        return kOtherError;
+      }
     }
     if (nack_enabled_) {
       RTC_DCHECK(nack_);
@@ -755,6 +761,9 @@ int NetEqImpl::GetAudioInternal(AudioFrame* audio_frame,
     // Make sure the total number of samples fits in the AudioFrame.
     if (output_size_samples_ * sync_buffer_->Channels() >
         AudioFrame::kMaxDataSizeSamples) {
+      // TODO(tommi): Remove this check. This should no longer happen
+      // after stricter checks were added to SetSampleRateAndChannels().
+      RTC_DCHECK_NOTREACHED();
       return kSampleUnderrun;
     }
     audio_frame->samples_per_channel_ = output_size_samples_;
@@ -881,6 +890,9 @@ int NetEqImpl::GetAudioInternal(AudioFrame* audio_frame,
   size_t num_output_samples_per_channel = output_size_samples_;
   size_t num_output_samples = output_size_samples_ * sync_buffer_->Channels();
   if (num_output_samples > AudioFrame::kMaxDataSizeSamples) {
+    // TODO(tommi): Remove this check. This should no longer happen
+    // after stricter checks were added to SetSampleRateAndChannels().
+    RTC_DCHECK_NOTREACHED();
     RTC_LOG(LS_WARNING) << "Output array is too short. "
                         << AudioFrame::kMaxDataSizeSamples << " < "
                         << output_size_samples_ << " * "
@@ -1303,8 +1315,10 @@ int NetEqImpl::Decode(PacketList* packet_list,
         if (decoder_info->SampleRateHz() != fs_hz_ ||
             decoder->Channels() != algorithm_buffer_->Channels()) {
           // TODO(tlegrand): Add unittest to cover this event.
-          SetSampleRateAndChannels(decoder_info->SampleRateHz(),
-                                   decoder->Channels());
+          if (!SetSampleRateAndChannels(decoder_info->SampleRateHz(),
+                                        decoder->Channels())) {
+            return kOtherError;
+          }
         }
         sync_buffer_->set_end_timestamp(timestamp_);
         playout_timestamp_ = timestamp_;
@@ -1997,13 +2011,31 @@ void NetEqImpl::UpdatePlcComponents(int fs_hz, size_t channels) {
   merge_.reset(new Merge(fs_hz, channels, expand_.get(), sync_buffer_.get()));
 }
 
-void NetEqImpl::SetSampleRateAndChannels(int fs_hz, size_t channels) {
+bool NetEqImpl::SetSampleRateAndChannels(int fs_hz, size_t channels) {
   RTC_LOG(LS_VERBOSE) << "SetSampleRateAndChannels " << fs_hz << " "
                       << channels;
   // TODO(hlundin): Change to an enumerator and skip assert.
   RTC_DCHECK(fs_hz == 8000 || fs_hz == 16000 || fs_hz == 32000 ||
              fs_hz == 48000);
   RTC_DCHECK_GT(channels, 0);
+  RTC_DCHECK_LE(channels, kMaxNumberOfAudioChannels);
+
+  if (channels == 0u || channels > kMaxNumberOfAudioChannels) {
+    return false;
+  }
+
+  if (fs_hz != 8000 && fs_hz != 16000 && fs_hz != 32000 && fs_hz != 48000) {
+    return false;
+  }
+
+  // One final sanity check, make sure this format fits in an AudioFrame.
+  // Situations where this might happen but we've met the previous checks is
+  // e.g. if receiving 24 channels of 10ms 48 kHz buffers.
+  if (channels * SampleRateToDefaultChannelSize(fs_hz) >
+      AudioFrame::kMaxDataSizeSamples) {
+    RTC_DCHECK_NOTREACHED() << "Format is unexpectedly large";
+    return false;
+  }
 
   // Before changing the sample rate, end and report any ongoing expand event.
   stats_->EndExpandEvent(fs_hz_);
@@ -2055,6 +2087,8 @@ void NetEqImpl::SetSampleRateAndChannels(int fs_hz, size_t channels) {
   }
   RTC_CHECK(controller_) << "Unexpectedly found no NetEqController";
   controller_->SetSampleRate(fs_hz_, output_size_samples_);
+
+  return true;
 }
 
 NetEqImpl::OutputType NetEqImpl::LastOutputType() {
