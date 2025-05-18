@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e96ac3_5d97d135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-18T13:38:54Z",
+      "side": 1,
+      "message": "Hej Per - can you take a look at this? There\u0027s additional context in the associated bugs. Probably easiest to chat",
+      "revId": "20595d9941cc093fdda2f2487425722ec994bf98",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
