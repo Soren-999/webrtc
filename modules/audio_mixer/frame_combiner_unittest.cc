@@ -144,11 +144,7 @@ TEST(FrameCombiner, ContainsAllRtpPacketInfos) {
 TEST(FrameCombinerDeathTest, BuildCrashesWithManyChannels) {
   FrameCombiner combiner(true);
   for (const int rate : {8000, 18000, 34000, 48000}) {
-    for (const int number_of_channels : {10, 20, 21}) {
-      if (static_cast<size_t>(rate / 100 * number_of_channels) >
-          AudioFrame::kMaxDataSizeSamples) {
-        continue;
-      }
+    for (const int number_of_channels : {25, 32}) {
       const std::vector<AudioFrame*> all_frames = {&frame1, &frame2};
       // With an unsupported channel count, this will crash in
       // `AudioFrame::UpdateFrame`.
