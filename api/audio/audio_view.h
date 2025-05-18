@@ -130,27 +130,35 @@ class DeinterleavedView {
   DeinterleavedView() = default;
 
   template <typename U>
-  DeinterleavedView(U* data, size_t samples_per_channel, size_t num_channels)
+  DeinterleavedView(U* data,
+                    size_t samples_per_channel,
+                    size_t num_channels,
+                    size_t padding_samples = 0u)
       : num_channels_(num_channels),
         samples_per_channel_(samples_per_channel),
+        padding_samples_(padding_samples),
         data_(data, num_channels * samples_per_channel_) {}
 
   template <typename U>
   DeinterleavedView(const DeinterleavedView<U>& other)
       : num_channels_(other.num_channels()),
         samples_per_channel_(other.samples_per_channel()),
+        padding_samples_(other.padding_samples()),
         data_(other.data()) {}
 
   // Returns a deinterleaved channel where `idx` is the zero based index,
   // in the range [0 .. num_channels()-1].
   MonoView<T> operator[](size_t idx) const {
     RTC_DCHECK_LT(idx, num_channels_);
-    return MonoView<T>(&data_[idx * samples_per_channel_],
-                       samples_per_channel_);
+    return MonoView<T>(
+        &data_[idx * samples_per_channel_ + idx * padding_samples_],
+        samples_per_channel_);
   }
 
   size_t num_channels() const { return num_channels_; }
   size_t samples_per_channel() const { return samples_per_channel_; }
+  size_t padding_samples() const { return padding_samples_; }
+
   ArrayView<T> data() const { return data_; }
   bool empty() const { return data_.empty(); }
   size_t size() const { return data_.size(); }
@@ -166,6 +174,7 @@ class DeinterleavedView {
   // bytes per view. Use `dchecked_cast` to support size_t during construction.
   size_t num_channels_ = 0u;
   size_t samples_per_channel_ = 0u;
+  size_t padding_samples_ = 0u;
   ArrayView<T> data_;
 };
 

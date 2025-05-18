@@ -11,10 +11,12 @@
 #include "modules/audio_processing/include/audio_frame_view.h"
 
 #include <array>
+#include <cstddef>
 
+#include "api/audio/audio_processing.h"
+#include "api/audio/audio_view.h"
 #include "common_audio/channel_buffer.h"
 #include "modules/audio_processing/audio_buffer.h"
-#include "rtc_base/arraysize.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -59,6 +61,24 @@ TEST(AudioFrameTest, ConstructFromChannelBuffer) {
                              buffer.num_frames());
   EXPECT_EQ(view.num_channels(), 2);
   EXPECT_EQ(view.samples_per_channel(), 480);
+}
+
+TEST(AudioFrameTest, ConstructFromPaddedBuffer) {
+  const size_t num_channels = 4;
+  const size_t samples_per_ch = 441;
+  const size_t channel_width = 444;
+  std::array<float, channel_width * num_channels> aligned_buffer;
+  float* channels[num_channels] = {
+      &aligned_buffer[channel_width * 0], &aligned_buffer[channel_width * 1],
+      &aligned_buffer[channel_width * 2], &aligned_buffer[channel_width * 3]};
+  AudioFrameView<float> frame_view(channels, num_channels, samples_per_ch);
+  auto view = frame_view.view();
+  EXPECT_NE(view.padding_samples(), 0u);
+  for (size_t ch = 0u; ch < num_channels; ++ch) {
+    auto channel = view[ch];
+    EXPECT_EQ(channel.size(), samples_per_ch);
+    EXPECT_EQ(channel.data(), channels[ch]);
+  }
 }
 
 TEST(AudioFrameTest, ToDeinterleavedView) {
