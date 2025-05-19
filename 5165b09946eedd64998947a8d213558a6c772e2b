@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57f529d3_124f977c",
+        "filename": "modules/audio_processing/aec_dump/capture_stream_info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T12:07:20Z",
+      "side": 1,
+      "message": "If we decide to land these changes, we can remove the unused functions.",
+      "parentUuid": "d732abc4_d96041c1",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "5165b09946eedd64998947a8d213558a6c772e2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0b96819_09468e42",
         "filename": "modules/audio_processing/audio_processing_impl.cc",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-19T07:24:08Z",
       "side": 1,
       "message": "I definitely think this works as a stop-gap solution but it feels like this is a bit of a step in the wrong direction longer-term.\n\nThe task of the AecDump is to provide a simple way of dumping API inputs for AudioProcessingImpl into stream (based on a proto format), and each API message is dumped using a dedicated Method.\n\nWhat is done now is that part of that logic is moved outside of the AecDump object in that the dumping of the individual channels is now performed here (in audio_processing_impl.cc).\nI see the reason we have to do that now in order to avoid using AudioFrameView, but it would be good not do have to do that. (that is what the task of AudioFrameView, as well as its earlier counterparts, was there to avoid)",
+      "range": {
+        "startLine": 2252,
+        "startChar": 2,
+        "endLine": 2255,
+        "endChar": 3
+      },
+      "revId": "5165b09946eedd64998947a8d213558a6c772e2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0863b701_253910c4",
+        "filename": "modules/audio_processing/audio_processing_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T12:07:20Z",
+      "side": 1,
+      "message": "Yes this isn\u0027t a long term solution. This change does though move dealing with the raw channel pointers, closer to the API (which we will eventually change).\n\nAn alternative approach is in another CL (as we talked about this morning)",
+      "parentUuid": "a0b96819_09468e42",
       "range": {
         "startLine": 2252,
         "startChar": 2,
