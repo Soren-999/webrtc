@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06403c82_b01cc4fd",
+        "filename": "infra/config/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-19T12:38:33Z",
+      "side": 0,
+      "message": "nit: can this be commented here too?",
+      "range": {
+        "startLine": 2193,
+        "startChar": 19,
+        "endLine": 2193,
+        "endChar": 68
+      },
+      "revId": "ad180cf625fdc7161b426ded63a4e0af17d9c666",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
