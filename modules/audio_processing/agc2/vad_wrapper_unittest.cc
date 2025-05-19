@@ -84,7 +84,7 @@ struct FrameWithView {
   // Ctor. Initializes the frame samples with `value`.
   explicit FrameWithView(int sample_rate_hz)
       : samples(CheckedDivExact(sample_rate_hz, kNumFramesPerSecond), 0.0f),
-        view(samples.data(), samples.size(), /*num_channels=*/1) {}
+        view(samples.data(), samples.size(), /* num_channels=*/1) {}
   std::vector<float> samples;
   const DeinterleavedView<const float> view;
 };
