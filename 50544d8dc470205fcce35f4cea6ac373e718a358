@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3572593d_44ac4936",
+        "filename": "rtc_base/openssl_stream_adapter_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5602
+      },
+      "writtenOn": "2025-05-19T17:25:40Z",
+      "side": 1,
+      "message": "Hehe, I\u0027m glad this was wrapped in ifdefs since this doesn\u0027t meet our security requirements and I was just about to remove it, but I\u0027m curious... why do you all need to query a list of all of them? The supported list contains everything that anyone has ever needed us to add, which includes deprecated insecure stuff and experimental not-yet-ready stuff.\n\n(Tried to find the non-test call to GetSupported() in this CL but I wasn\u0027t able to. I may have just missed it though.)",
+      "revId": "50544d8dc470205fcce35f4cea6ac373e718a358",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
