@@ -697,6 +697,7 @@ NetEqImpl::Error NetEqImpl::InsertPacketInternal(
       RTC_DCHECK(decoder);  // Payloads are already checked to be valid.
       channels = decoder->Channels();
       RTC_DCHECK_LE(channels, kMaxNumberOfAudioChannels);
+      RTC_DCHECK_LE(channels, kMaxNumberOfAudioChannels);
     }
     const DecoderDatabase::DecoderInfo* decoder_info =
         decoder_database_->GetDecoderInfo(payload_type);

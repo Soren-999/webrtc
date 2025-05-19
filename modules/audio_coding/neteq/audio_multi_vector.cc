@@ -148,6 +148,27 @@ size_t AudioMultiVector::ReadInterleavedFromIndex(size_t start_index,
   return index;
 }
 
+bool AudioMultiVector::ReadInterleavedFromIndex(
+    const size_t start_index,
+    InterleavedView<int16_t> dst) const {
+  RTC_DCHECK_EQ(dst.num_channels(), Channels());
+  if (start_index + dst.samples_per_channel() > Size()) {
+    return false;
+  }
+  if (Channels() == 1) {
+    // Special case to avoid the nested for loop below.
+    return channels_[0]->CopyTo(start_index, dst.AsMono());
+  }
+  size_t index = 0;
+  for (size_t i = 0; i < dst.samples_per_channel(); ++i) {
+    for (const auto& ch : channels_) {
+      dst[index] = (*ch)[i + start_index];
+      ++index;
+    }
+  }
+  return true;
+}
+
 size_t AudioMultiVector::ReadInterleavedFromEnd(size_t length,
                                                 int16_t* destination) const {
   length = std::min(length, Size());  // Cannot read more than Size() elements.
