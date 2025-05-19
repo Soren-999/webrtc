@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f4bdfe_dc20fd1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "Thanks for this CL!",
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00b86ab_c7cd1e94",
+        "filename": "modules/audio_processing/audio_processing_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "Somewhat nit, but it would be good to specify ball-parkwise what very high is?",
+      "range": {
+        "startLine": 1921,
+        "startChar": 46,
+        "endLine": 1921,
+        "endChar": 68
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf68d69_219f9143",
+        "filename": "modules/audio_processing/post_filter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "Please update",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7577f7e_2ffde1e7",
+        "filename": "modules/audio_processing/post_filter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "What is the resulting cutoff frequency for this? Is it 17 kHz, or closer to 19.5 kHz?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e2219d_e5d021d0",
+        "filename": "modules/audio_processing/post_filter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "With Audiobuffer\u0026 audio as an input, this is not needed.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4faef2d7_0872afaa",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "Please update",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b41f6f_b7e97317",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "Even though this works, I think it would be good to explicitly use the include\nhttps://google.github.io/styleguide/cppguide.html#Include_What_You_Use",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546fedd3_6a813916",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "This class needs some documentation (https://google.github.io/styleguide/cppguide.html#Class_Comments_Details)\n\nE.g.,\nWhat is the class for?\n\n\nAnother aspect is that I think the name of the class could be made more descriptive as its current purpose is very clear.\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules \n(e.g., \"Give things names that make their purpose or intent understandable to a new reader, even someone on a different team than the owners.\")\n\nWhat about something along UltraSoundPostFilter?",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec16e63_ae218358",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "I think this method needs further comments.\n(https://google.github.io/styleguide/cppguide.html#Function_Comments)\n\nE.g., under what conditions will it create a post-filter, and under what conditions will it not do that?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58cc0f97_b74d7a63",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T12:31:02Z",
+      "side": 1,
+      "message": "It would be good to avoid using pointers here (as this will never be called with non-null objects.\nI.e., we should be able to use\nvoid Process(AudioBuffer\u0026 audio);",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
