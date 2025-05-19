@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8963267e_36d8f67e",
+        "filename": "api/audio_codecs/opus/audio_decoder_multi_channel_opus_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T06:55:39Z",
+      "side": 1,
+      "message": "This change is removing the hard-coded limit of 255.\nWhile that works as it is anyway enforced by the check  \nnum_channels \u003e AudioDecoder::kMaxNumberOfChannel\nit is somewhat coupled to the remaining hard-coded limit  \nmax_coded_channel \u003e\u003d 255.\n\nAnd therefore there is in practice the additional requirement that \nAudioDecoder::kMaxNumberOfChannels \u003c\u003d 255 for this code to work.\nShould that be enforced for AudioDecoder::kMaxNumberOfChannels via a static assert?\n\nWhat I\u0027m after here is that if someone at some point in the future sets AudioDecoder::kMaxNumberOfChannels to be larger than 255, the removal of this code will no longer signal that that is not supported.\n\nMaybe this is a bit overengineering as there are other hardcoded limitations in the codebase (e.g., the check max_coded_channel \u003e\u003d 255 indicates that) but there might still be value in not further extending the implicit hardcoded behaviors if not needed.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38b16c0_5827894c",
+        "filename": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T06:55:39Z",
+      "side": 1,
+      "message": "Kind of same comment as before, but also a bit more general.\nDo we know what the previous limitation to 255 is? Is it the same as what is now enforced by AudioEncoder::kMaxNumberOfChannels?\n\nI.e., what I\u0027m after is that after this CL, it is as easy as increasing kMaxNumberOfChannels to achieve more channels, but the limit of 255 might be there fore another reason? \n\nThis also applies to some other places.\n\nThis might be a moo point though as the limitation of 255 for the number of channels is larger than any imaginable number of channels to be encoded simultaneously.",
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d190b062_8fdd80dc",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T06:55:39Z",
+      "side": 1,
+      "message": "If the NetEQ API is to have an actionable error scheme it is probably good to extend the error types to more clearly signal what went wrong here. \nMaybe \nkInvalidAudioFormat, or something similar?",
+      "range": {
+        "startLine": 1320,
+        "startChar": 19,
+        "endLine": 1320,
+        "endChar": 30
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1674f3c_d2b6951f",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T06:55:39Z",
+      "side": 1,
+      "message": "Since this code supports an error-code scheme it would be good to make it as actionable as possible.\n\nA suggestion here would be to instead of a bool return an error code that signals what the format error was, and the calling code can then forward that error\n\nIn particular this would be good as one of the added checks replaces the runtime checks that returns the error code kSampleUnderrun.\n\n\n\nE.g., something alogn\nkInvalidSampleRate, kInvalidChannelCount, kFormatNotSupportedByBuffers",
+      "range": {
+        "startLine": 2014,
+        "startChar": 0,
+        "endLine": 2014,
+        "endChar": 4
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f43670_121342f6",
+        "filename": "modules/audio_mixer/frame_combiner_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T06:55:39Z",
+      "side": 1,
+      "message": "Do you know the reason why this test passed before?\nE.g., does the code crash (this is a crash test) also for the channel counts 10, 20, 21?",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 51
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
