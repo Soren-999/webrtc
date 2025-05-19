@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737191b2_f9334beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T08:48:08Z",
+      "side": 1,
+      "message": "lgtm!\nThanks for this CL!",
+      "revId": "2f52ef95483ff99249fd77e95111955709d1b6b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f27817_87a7834e",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T08:48:08Z",
+      "side": 1,
+      "message": "Nit: What about\nDCHECK_EQ(channels_, Channels());\nfor (auto\u0026 c : channels_) {\n  c-\u003eClear();\n}\n\nThe nice aspect of that approach is that it enforces a scheme where channels_ to contain Channels() number of channels.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "2f52ef95483ff99249fd77e95111955709d1b6b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09ac542_1939ff78",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T08:48:08Z",
+      "side": 1,
+      "message": "Nit: same as above that a for-each scheme can be used.\n\nAlso the case for some other methods below",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "2f52ef95483ff99249fd77e95111955709d1b6b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
