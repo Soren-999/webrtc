@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396efb20_85df1782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T18:12:10Z",
+      "side": 1,
+      "message": "Hej Per and Jakob - here\u0027s a 3rd approach address the AEC dump issue. I think I\u0027ll abandon the other two CLs.",
+      "revId": "2dd7f706b741f949410754b2721b92514dd1ae27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
