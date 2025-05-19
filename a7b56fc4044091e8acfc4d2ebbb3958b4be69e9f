@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66b7658_7f7584e9",
+        "filename": "modules/audio_processing/audio_processing_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-19T13:15:20Z",
+      "side": 1,
+      "message": "If I add repharse: `to remove leaked frequencies above 18kHz` would that be better ?",
+      "parentUuid": "f00b86ab_c7cd1e94",
+      "range": {
+        "startLine": 1921,
+        "startChar": 46,
+        "endLine": 1921,
+        "endChar": 68
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caf68d69_219f9143",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-19T12:31:02Z",
       "side": 1,
       "message": "Please update",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce53ca1_9a3adbb9",
+        "filename": "modules/audio_processing/post_filter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-19T13:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caf68d69_219f9143",
       "range": {
         "startLine": 2,
         "startChar": 18,
@@ -87,6 +135,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac193e4_99748f4e",
+        "filename": "modules/audio_processing/post_filter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-19T13:15:20Z",
+      "side": 1,
+      "message": "This it to limit complexity to 2 biquads. We can get the first cut-off higher at the expense of either attenuation in the rejection or complexity (more biquads).",
+      "parentUuid": "f7577f7e_2ffde1e7",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e2219d_e5d021d0",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-05-19T12:31:02Z",
       "side": 1,
       "message": "With Audiobuffer\u0026 audio as an input, this is not needed.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "074b1980_68e6ee2f",
+        "filename": "modules/audio_processing/post_filter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-19T13:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e2219d_e5d021d0",
       "range": {
         "startLine": 58,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddda84d5_e7e8e381",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-19T13:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4faef2d7_0872afaa",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0b41f6f_b7e97317",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-05-19T12:31:02Z",
       "side": 1,
       "message": "Even though this works, I think it would be good to explicitly use the include\nhttps://google.github.io/styleguide/cppguide.html#Include_What_You_Use",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc223d16_7cab2641",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-19T13:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0b41f6f_b7e97317",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -202,6 +346,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4087301a_764d6d1d",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-19T13:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec16e63_ae218358",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58cc0f97_b74d7a63",
@@ -215,6 +383,30 @@
       "writtenOn": "2025-05-19T12:31:02Z",
       "side": 1,
       "message": "It would be good to avoid using pointers here (as this will never be called with non-null objects.\nI.e., we should be able to use\nvoid Process(AudioBuffer\u0026 audio);",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe1cd8b_316eaf8e",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 19084
+      },
+      "writtenOn": "2025-05-19T13:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58cc0f97_b74d7a63",
       "range": {
         "startLine": 35,
         "startChar": 15,
