@@ -62,7 +62,7 @@ class AudioBuffer {
   // Returns a DeinterleavedView<> over the channel data.
   DeinterleavedView<float> view() {
     return DeinterleavedView<float>(
-        num_channels_ && buffer_num_frames_ ? channels()[0] : nullptr,
+        num_channels_ && buffer_num_frames_ ? channels() : nullptr,
         buffer_num_frames_, num_channels_);
   }
 

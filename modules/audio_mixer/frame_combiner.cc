@@ -90,8 +90,7 @@ void MixToFloatFrame(ArrayView<const AudioFrame* const> mix_list,
                      DeinterleavedView<float>& mixing_buffer) {
   const size_t number_of_channels = NumChannels(mixing_buffer);
   // Clear the mixing buffer.
-  ArrayView<float> raw_data = mixing_buffer.data();
-  ClearSamples(raw_data);
+  mixing_buffer.Clear();
 
   // Convert to FloatS16 and mix.
   for (size_t i = 0; i < mix_list.size(); ++i) {
