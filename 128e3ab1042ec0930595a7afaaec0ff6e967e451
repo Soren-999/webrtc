@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a51bd9e_95afaa3d",
+        "filename": "api/audio_codecs/opus/audio_decoder_multi_channel_opus_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T08:49:07Z",
+      "side": 1,
+      "message": "Done - static_assert for encoder and decoder constants sounds good.\n\nSince the constants are for all implementations, can you help with the rationale?",
+      "parentUuid": "8963267e_36d8f67e",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d38b16c0_5827894c",
@@ -41,6 +65,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5fba3b_69db2587",
+        "filename": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T08:49:07Z",
+      "side": 1,
+      "message": "static assert added",
+      "parentUuid": "d38b16c0_5827894c",
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d190b062_8fdd80dc",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-05-19T06:55:39Z",
       "side": 1,
       "message": "If the NetEQ API is to have an actionable error scheme it is probably good to extend the error types to more clearly signal what went wrong here. \nMaybe \nkInvalidAudioFormat, or something similar?",
+      "range": {
+        "startLine": 1320,
+        "startChar": 19,
+        "endLine": 1320,
+        "endChar": 30
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee5959b_55d9e35e",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T08:49:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d190b062_8fdd80dc",
       "range": {
         "startLine": 1320,
         "startChar": 19,
@@ -87,6 +153,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e687c4ef_bc5bfaa1",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T08:49:07Z",
+      "side": 1,
+      "message": "Done\n\nThere\u0027s a thing to be aware of though. The enum type `NetEqImpl::ErrorCodes`, which I\u0027ve now renamed to `NetEqImpl::Error` (singular), is 0 for kNoError and otherwise a positive value. It\u0027s always just used as an `int`. In this CL I\u0027m now introducing the first place that actually uses the type itself as a return type.\n\nThroughout the code, including at the interface level (`NetEq`), `int` is the return type and there\u0027s an enum named `ReturnCodes` that has these values:\n\n```\n  enum ReturnCodes { kOK \u003d 0, kFail \u003d -1 };\n```\n\nThere, failure is a negative number, not positive such as above.\n\nThat\u0027s why `kSampleUnderrun`, which `GetAudioInternal()` can return, gets handled this way:\n\n```\n  if (GetAudioInternal(audio_frame, action_override) !\u003d kNoError) {\n    return kFail;\n  }\n```\n\nThe same is true for `InsertPacketInternal`. So in the end, while internally for NetEqImpl it\u0027s an improvement over just 0 vs -1, it doesn\u0027t really become actionable beyond that.\n\nThis could be improved of course, e.g. by making `NetEq::Error` values negative. But then they\u0027d risk conflict with `ReturnCodes`, i.e. `kOtherError` could be the same as `kFail`, and code that checks for ` \u003d\u003d -1` or ` might fail to catch an error.",
+      "parentUuid": "a1674f3c_d2b6951f",
+      "range": {
+        "startLine": 2014,
+        "startChar": 0,
+        "endLine": 2014,
+        "endChar": 4
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f43670_121342f6",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-05-19T06:55:39Z",
       "side": 1,
       "message": "Do you know the reason why this test passed before?\nE.g., does the code crash (this is a crash test) also for the channel counts 10, 20, 21?",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 51
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcfc018c_010da032",
+        "filename": "modules/audio_mixer/frame_combiner_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T08:49:07Z",
+      "side": 1,
+      "message": "It crashed because the channel limit in `AudioFrame::UpdateFrame()` had this:\n```\n  RTC_CHECK_LE(num_channels, kMaxConcurrentChannels);\n```\n(and kMaxConcurrentChannels is 8)\n\nHowever, this test didn\u0027t always die there. I\u0027ll take a closer look and report back.",
+      "parentUuid": "44f43670_121342f6",
       "range": {
         "startLine": 148,
         "startChar": 3,
