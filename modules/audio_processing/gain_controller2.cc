@@ -66,7 +66,7 @@ struct SpeechLevel {
 };
 
 // Computes the audio levels for the first channel in `frame`.
-AudioLevels ComputeAudioLevels(DeinterleavedView<float> frame,
+AudioLevels ComputeAudioLevels(const DeinterleavedView<float>& frame,
                                ApmDataDumper& data_dumper) {
   float peak = 0.0f;
   float rms = 0.0f;

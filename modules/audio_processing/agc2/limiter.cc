@@ -72,7 +72,7 @@ void ComputePerSampleSubframeFactors(
 }
 
 void ScaleSamples(MonoView<const float> per_sample_scaling_factors,
-                  DeinterleavedView<float> signal) {
+                  const DeinterleavedView<float>& signal) {
   const int samples_per_channel = signal.samples_per_channel();
   RTC_DCHECK_EQ(samples_per_channel,
                 SamplesPerChannel(per_sample_scaling_factors));
@@ -97,7 +97,7 @@ Limiter::Limiter(ApmDataDumper* apm_data_dumper,
 
 Limiter::~Limiter() = default;
 
-void Limiter::Process(DeinterleavedView<float> signal) {
+void Limiter::Process(const DeinterleavedView<float>& signal) {
   RTC_DCHECK_LE(signal.samples_per_channel(),
                 kMaximalNumberOfSamplesPerChannel);
 

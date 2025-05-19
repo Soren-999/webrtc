@@ -34,7 +34,7 @@ class Limiter {
   ~Limiter();
 
   // Applies limiter and hard-clipping to `signal`.
-  void Process(DeinterleavedView<float> signal);
+  void Process(const DeinterleavedView<float>& signal);
 
   InterpolatedGainCurve::Stats GetGainCurveStats() const;
 
