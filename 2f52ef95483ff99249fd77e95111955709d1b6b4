@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0b77db_b93d5d1e",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T09:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f27817_87a7834e",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "2f52ef95483ff99249fd77e95111955709d1b6b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c09ac542_1939ff78",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-19T08:48:08Z",
       "side": 1,
       "message": "Nit: same as above that a for-each scheme can be used.\n\nAlso the case for some other methods below",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "2f52ef95483ff99249fd77e95111955709d1b6b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356e9cc5_b63ebd8a",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T09:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c09ac542_1939ff78",
       "range": {
         "startLine": 48,
         "startChar": 2,
