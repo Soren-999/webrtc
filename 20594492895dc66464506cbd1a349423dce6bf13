@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9b6173_2e5193ec",
+        "filename": "modules/audio_coding/acm2/acm_resampler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-19T09:04:54Z",
+      "side": 0,
+      "message": "Is ResamplerHelper used/needed anywhere? \nIf not, can we remove it?\n\nIf it is used/needed, I think we need to change the name of this file as there is no longer anything called ACMResampler in WebRTC.",
+      "revId": "20594492895dc66464506cbd1a349423dce6bf13",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
