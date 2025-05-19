@@ -16,6 +16,24 @@
       "message": "Is ResamplerHelper used/needed anywhere? \nIf not, can we remove it?\n\nIf it is used/needed, I think we need to change the name of this file as there is no longer anything called ACMResampler in WebRTC.",
       "revId": "20594492895dc66464506cbd1a349423dce6bf13",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f012ede_9ff13d3a",
+        "filename": "modules/audio_coding/acm2/acm_resampler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-19T12:03:37Z",
+      "side": 0,
+      "message": "It\u0027s still in use in a few places but could perhaps be removed down the line.\n\nI\u0027d rather not change the name of the file just now - at least not as part of this CL:\n\n* File history, cherry picks, reverts etc could become a headache if we do so.\n* \"ResamplerHelper\" is not a great name, so if we\u0027re going to rename the file, I\u0027d want to consider a better name for the class.",
+      "parentUuid": "0a9b6173_2e5193ec",
+      "revId": "20594492895dc66464506cbd1a349423dce6bf13",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
