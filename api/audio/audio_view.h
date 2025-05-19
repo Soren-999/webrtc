@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <iterator>
+#include <vector>
 
 #include "api/array_view.h"
 #include "api/audio/channel_layout.h"
@@ -129,31 +130,41 @@ class DeinterleavedView {
 
   DeinterleavedView() = default;
 
+  // Map a flat buffer into distinct channels (byte aligned).
   template <typename U>
   DeinterleavedView(U* data, size_t samples_per_channel, size_t num_channels)
-      : num_channels_(num_channels),
-        samples_per_channel_(samples_per_channel),
-        data_(data, num_channels * samples_per_channel_) {}
+      : samples_per_channel_(samples_per_channel),
+        channels_(FillVector(data, samples_per_channel, num_channels)) {}
+
+  // Map an array of separate channel pointers.
+  template <typename U>
+  DeinterleavedView(U* const* channels,
+                    size_t samples_per_channel,
+                    size_t num_channels)
+      : samples_per_channel_(samples_per_channel),
+        channels_(FillVector(channels, samples_per_channel, num_channels)) {}
+
+  // Construct from a std::vector of channel pointers.
+  template <typename U>
+  DeinterleavedView(const std::vector<U*>& channels, size_t samples_per_channel)
+      : samples_per_channel_(samples_per_channel), channels_(channels) {}
 
   template <typename U>
   DeinterleavedView(const DeinterleavedView<U>& other)
-      : num_channels_(other.num_channels()),
-        samples_per_channel_(other.samples_per_channel()),
-        data_(other.data()) {}
+      : samples_per_channel_(other.samples_per_channel()),
+        channels_(other.channels_.begin(), other.channels_.end()) {}
 
   // Returns a deinterleaved channel where `idx` is the zero based index,
   // in the range [0 .. num_channels()-1].
   MonoView<T> operator[](size_t idx) const {
-    RTC_DCHECK_LT(idx, num_channels_);
-    return MonoView<T>(&data_[idx * samples_per_channel_],
-                       samples_per_channel_);
+    RTC_DCHECK_LT(idx, num_channels());
+    return MonoView<T>(channels_[idx], samples_per_channel_);
   }
 
-  size_t num_channels() const { return num_channels_; }
+  size_t num_channels() const { return channels_.size(); }
   size_t samples_per_channel() const { return samples_per_channel_; }
-  ArrayView<T> data() const { return data_; }
-  bool empty() const { return data_.empty(); }
-  size_t size() const { return data_.size(); }
+  bool empty() const { return channels_.empty(); }
+  size_t size() const { return channels_.size() * samples_per_channel_; }
 
   // Returns the first (and possibly only) channel.
   MonoView<T> AsMono() const {
@@ -161,12 +172,40 @@ class DeinterleavedView {
     return (*this)[0];
   }
 
+  void Clear() {
+    for (auto& c : channels_) {
+      MonoView<T> view(c, samples_per_channel_);
+      ClearSamples(view);
+    }
+  }
+
  private:
-  // TODO(tommi): Consider having these be stored as uint16_t to save a few
-  // bytes per view. Use `dchecked_cast` to support size_t during construction.
-  size_t num_channels_ = 0u;
+  // Helper functions for initializing `channels_` from either a flat
+  // buffer or an array of channel pointers.
+  template <typename U>
+  static std::vector<T*> FillVector(U* const* channels,
+                                    size_t samples_per_channel,
+                                    size_t num_channels) {
+    if (!num_channels)
+      return std::vector<T*>();
+    return std::vector<T*>(&channels[0], &channels[num_channels]);
+  }
+  template <typename U>
+  static std::vector<T*> FillVector(U* buffer,
+                                    size_t samples_per_channel,
+                                    size_t num_channels) {
+    std::vector<T*> channel_pointers(num_channels);
+    for (size_t i = 0; i < num_channels; ++i) {
+      channel_pointers[i] = &buffer[i * samples_per_channel];
+    }
+    return channel_pointers;
+  }
+
+  template <typename U>
+  friend class DeinterleavedView;
+
   size_t samples_per_channel_ = 0u;
-  ArrayView<T> data_;
+  std::vector<T*> channels_;
 };
 
 template <typename T>
