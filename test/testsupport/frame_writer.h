@@ -13,6 +13,7 @@
 
 #include <stdio.h>
 
+#include <cstdint>
 #include <string>
 
 #include "api/video/video_frame.h"
