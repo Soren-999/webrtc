@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d086fa9_0406bd27",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-05-20T22:00:46Z",
+      "side": 0,
+      "message": "This one is a bit of a drive-by. I don\u0027t think it\u0027s a problem, but no members accessed here require the checker, so I removed that check.",
+      "revId": "58f9e566f93b0d42b8ff6821f2471163745e5ea3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
