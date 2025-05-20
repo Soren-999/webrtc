@@ -9,9 +9,11 @@
  */
 #include "sdk/android/src/jni/jni_helpers.h"
 
-#include <vector>
+#include <jni.h>
 
+#include "rtc_base/checks.h"
 #include "sdk/android/native_api/jni/java_types.h"
+#include "sdk/android/native_api/jni/scoped_java_ref.h"
 
 namespace webrtc {
 namespace jni {
@@ -23,18 +25,6 @@ ScopedJavaLocalRef<jobject> NewDirectByteBuffer(JNIEnv* env,
       env, env->NewDirectByteBuffer(address, capacity));
   CHECK_EXCEPTION(env) << "error NewDirectByteBuffer";
   return buffer;
-}
-
-jobject NewGlobalRef(JNIEnv* jni, jobject o) {
-  jobject ret = jni->NewGlobalRef(o);
-  CHECK_EXCEPTION(jni) << "error during NewGlobalRef";
-  RTC_CHECK(ret);
-  return ret;
-}
-
-void DeleteGlobalRef(JNIEnv* jni, jobject o) {
-  jni->DeleteGlobalRef(o);
-  CHECK_EXCEPTION(jni) << "error during DeleteGlobalRef";
 }
 
 // Scope Java local references to the lifetime of this object.  Use in all C++

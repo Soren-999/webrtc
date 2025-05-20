@@ -10,10 +10,21 @@
 
 #include "sdk/android/native_api/jni/java_types.h"
 
-#include <memory>
-#include <string>
-#include <utility>
+#include <jni.h>
 
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <map>
+#include <optional>
+#include <string>
+#include <type_traits>
+#include <utility>
+#include <vector>
+
+#include "api/array_view.h"
+#include "api/sequence_checker.h"
+#include "rtc_base/checks.h"
 #include "sdk/android/generated_external_classes_jni/ArrayList_jni.h"
 #include "sdk/android/generated_external_classes_jni/Boolean_jni.h"
 #include "sdk/android/generated_external_classes_jni/Double_jni.h"
@@ -25,6 +36,7 @@
 #include "sdk/android/generated_external_classes_jni/Long_jni.h"
 #include "sdk/android/generated_external_classes_jni/Map_jni.h"
 #include "sdk/android/generated_native_api_jni/JniHelper_jni.h"
+#include "sdk/android/native_api/jni/scoped_java_ref.h"
 #include "third_party/jni_zero/jni_zero.h"
 
 namespace webrtc {
@@ -107,7 +119,7 @@ bool IsNull(JNIEnv* jni, const jni_zero::JavaRef<jobject>& obj) {
 
 std::string GetJavaEnumName(JNIEnv* jni,
                             const jni_zero::JavaRef<jobject>& j_enum) {
-  return JavaToStdString(jni, JNI_Enum::Java_Enum_name(jni, j_enum));
+  return JavaToNativeString(jni, JNI_Enum::Java_Enum_name(jni, j_enum));
 }
 
 Iterable GetJavaMapEntrySet(JNIEnv* jni,
@@ -363,21 +375,6 @@ jlong NativeToJavaPointer(const void* ptr) {
   jlong ret = reinterpret_cast<intptr_t>(ptr);
   RTC_DCHECK(reinterpret_cast<void*>(ret) == ptr);
   return ret;
-}
-
-// Given a list of jstrings, reinterprets it to a new vector of native strings.
-std::vector<std::string> JavaToStdVectorStrings(
-    JNIEnv* jni,
-    const jni_zero::JavaRef<jobject>& list) {
-  std::vector<std::string> converted_list;
-  if (!list.is_null()) {
-    for (const jni_zero::JavaRef<jobject>& str : Iterable(jni, list)) {
-      converted_list.push_back(
-          JavaToStdString(jni, jni_zero::JavaParamRef<jstring>(
-                                   jni, static_cast<jstring>(str.obj()))));
-    }
-  }
-  return converted_list;
 }
 
 }  // namespace webrtc
