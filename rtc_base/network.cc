@@ -73,8 +73,8 @@ constexpr uint8_t kVpns[3][6] = {
     {0x2, 0x50, 0x41, 0x0, 0x0, 0x1},
 };
 
-// Fetch list of networks every two seconds.
-const int kNetworksUpdateIntervalMs = 2000;
+// Fetch list of networks every twenty seconds.
+const int kNetworksUpdateIntervalMs = 20000;
 
 const int kHighestNetworkPreference = 127;
 
