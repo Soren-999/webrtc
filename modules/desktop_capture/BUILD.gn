@@ -66,7 +66,7 @@ if (rtc_include_tests) {
         ":screen_drawer",
         "../../api:array_view",
         "../../rtc_base:base64",
-        "../../system_wrappers",
+        "../../rtc_base:threading",
         "../../test:test_support",
       ]
       sources += [
@@ -215,6 +215,15 @@ if (rtc_include_tests) {
       "screen_drawer.cc",
       "screen_drawer.h",
     ]
+    deps = [
+      ":desktop_capture",
+      ":primitives",
+      "../../api:scoped_refptr",
+      "../../rtc_base:checks",
+      "../../rtc_base:logging",
+      "../../rtc_base:threading",
+      "//third_party/abseil-cpp/absl/strings:string_view",
+    ]
 
     if (is_linux || is_chromeos) {
       sources += [ "screen_drawer_linux.cc" ]
@@ -228,16 +237,6 @@ if (rtc_include_tests) {
     if (is_win) {
       sources += [ "screen_drawer_win.cc" ]
     }
-
-    deps = [
-      ":desktop_capture",
-      ":primitives",
-      "../../api:scoped_refptr",
-      "../../rtc_base:checks",
-      "../../rtc_base:logging",
-      "../../system_wrappers",
-      "//third_party/abseil-cpp/absl/strings:string_view",
-    ]
 
     if (is_posix || is_fuchsia) {
       sources += [
@@ -527,6 +526,7 @@ rtc_library("desktop_capture") {
       "shcore.lib",
     ]
     deps += [
+      "../../rtc_base:threading",
       "../../rtc_base:win32",
       "../../rtc_base/containers:flat_map",
       "../../rtc_base/win:create_direct3d_device",
@@ -595,6 +595,7 @@ rtc_library("desktop_capture") {
     libs += [ "dwmapi.lib" ]
     deps += [
       "../../rtc_base:rtc_event",
+      "../../rtc_base:threading",
       "../../rtc_base/win:hstring",
     ]
   }
