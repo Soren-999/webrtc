@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967a8b0c_587417e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T11:35:44Z",
+      "side": 1,
+      "message": "lgtm - some minor things that I\u0027ll leave to you if you want to incorporate",
+      "revId": "8cfaa80acb0e5d5b3f7fa4ace5cf2ce4c46555c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db39652a_1b265d20",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T11:35:44Z",
+      "side": 1,
+      "message": "should there be an `RTC_DCHECK_NOTREACHED()`?",
+      "revId": "8cfaa80acb0e5d5b3f7fa4ace5cf2ce4c46555c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2e54c2_9797fc00",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T11:35:44Z",
+      "side": 1,
+      "message": "here as well (perhaps unless nullopt is being used)",
+      "revId": "8cfaa80acb0e5d5b3f7fa4ace5cf2ce4c46555c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b498e5fa_fb5cd563",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T11:35:44Z",
+      "side": 1,
+      "message": "should we take this opportunity to check for valid values?",
+      "revId": "8cfaa80acb0e5d5b3f7fa4ace5cf2ce4c46555c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
