@@ -16,6 +16,24 @@
       "message": "Hi, we have seen these log messages in Chromebox-for-Meetings running M132 (b/418664331#comment8).  Would it be possible for you to CP this to refs/branch-heads/6834_160 ?",
       "revId": "8d78b8417654f6219c084bc8ada7ba1c8cdda741",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "687e3d73_6c9ad5a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21076
+      },
+      "writtenOn": "2025-05-20T20:21:13Z",
+      "side": 1,
+      "message": "Hi Richard, as M132 is pretty old, so it\u0027s difficult to cherry-pick this CL to the branch. Sorry about it.\nTo be clear, this is not the fatal error. This CL just adjusts the log level in order not to flood log.",
+      "parentUuid": "66d895eb_47b7b7c3",
+      "revId": "8d78b8417654f6219c084bc8ada7ba1c8cdda741",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
