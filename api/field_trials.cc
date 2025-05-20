@@ -10,36 +10,89 @@
 
 #include "api/field_trials.h"
 
+#include <memory>
 #include <string>
 #include <utility>
 
+#include "absl/base/nullability.h"
+#include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/containers/flat_map.h"
 
 namespace webrtc {
+namespace {
 
-FieldTrials::FieldTrials(absl::string_view s) {
+bool Parse(absl::string_view s,
+           flat_map<std::string, std::string>& key_value_map) {
   while (!s.empty()) {
     absl::string_view::size_type separator_pos = s.find('/');
-    RTC_CHECK_NE(separator_pos, absl::string_view::npos)
-        << "Missing separator '/' after field trial key.";
-    RTC_CHECK_GT(separator_pos, 0) << "Field trial key cannot be empty.";
+    if (separator_pos == absl::string_view::npos) {
+      // Missing separator '/' after field trial key.
+      return false;
+    }
+    if (separator_pos == 0) {
+      // Field trial key cannot be empty.
+      return false;
+    }
     absl::string_view key = s.substr(0, separator_pos);
     s.remove_prefix(separator_pos + 1);
 
-    RTC_CHECK(!s.empty())
-        << "Missing value after field trial key. String ended.";
+    if (s.empty()) {
+      // Missing value after field trial key. String ended.
+      return false;
+    }
     separator_pos = s.find('/');
-    RTC_CHECK_NE(separator_pos, absl::string_view::npos)
-        << "Missing terminating '/' in field trial string.";
-    RTC_CHECK_GT(separator_pos, 0) << "Field trial value cannot be empty.";
+    if (separator_pos == absl::string_view::npos) {
+      // Missing terminating '/' in field trial string.
+      return false;
+    }
+    if (separator_pos == 0) {
+      // Field trial value cannot be empty.
+      return false;
+    }
     absl::string_view value = s.substr(0, separator_pos);
     s.remove_prefix(separator_pos + 1);
 
-    // If a key is specified multiple times, only the value linked to the first
-    // key is stored.
-    key_value_map_.emplace(key, value);
+    auto it = key_value_map.emplace(key, value).first;
+    if (it->second != value) {
+      // Duplicate trials with different values is not fine.
+      return false;
+    }
+  }
+  return true;
+}
+
+}  // namespace
+
+absl_nullable std::unique_ptr<FieldTrials> FieldTrials::Create(
+    absl::string_view s) {
+  flat_map<std::string, std::string> key_value_map;
+  if (!Parse(s, key_value_map)) {
+    return nullptr;
+  }
+  // Using `new` to access a private constructor.
+  return absl::WrapUnique(new FieldTrials(std::move(key_value_map)));
+}
+
+FieldTrials::FieldTrials(absl::string_view s) {
+  RTC_CHECK(Parse(s, key_value_map_));
+}
+
+void FieldTrials::Merge(const FieldTrials& other) {
+  for (const auto& [trial, group] : other.key_value_map_) {
+    key_value_map_.insert_or_assign(trial, group);
+  }
+}
+
+void FieldTrials::Set(absl::string_view trial, absl::string_view group) {
+  RTC_CHECK(!trial.empty());
+  RTC_CHECK_EQ(trial.find('/'), absl::string_view::npos);
+  RTC_CHECK_EQ(group.find('/'), absl::string_view::npos);
+  if (group.empty()) {
+    key_value_map_.erase(trial);
+  } else {
+    key_value_map_.insert_or_assign(trial, group);
   }
 }
 
