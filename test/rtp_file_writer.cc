@@ -17,6 +17,7 @@
 #include <string>
 
 #include "rtc_base/checks.h"
+#include "test/rtp_file_reader.h"
 
 namespace webrtc {
 namespace test {

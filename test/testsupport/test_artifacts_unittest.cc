@@ -12,6 +12,7 @@
 
 #include <string.h>
 
+#include <cstdint>
 #include <string>
 
 #include "absl/flags/declare.h"

@@ -11,6 +11,9 @@
 
 #include <string.h>
 
+#include <cstdint>
+
+#include "api/media_types.h"
 #include "test/gtest.h"
 
 namespace webrtc {

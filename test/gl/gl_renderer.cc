@@ -10,8 +10,12 @@
 
 #include "test/gl/gl_renderer.h"
 
+#include <GL/gl.h>
 #include <string.h>
 
+#include <cstdint>
+
+#include "api/video/video_frame.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "rtc_base/checks.h"
 

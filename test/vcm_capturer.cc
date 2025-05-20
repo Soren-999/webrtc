@@ -12,11 +12,16 @@
 
 #include <stdint.h>
 
+#include <cstddef>
 #include <memory>
 
+#include "api/video/video_frame.h"
+#include "common_video/libyuv/include/webrtc_libyuv.h"
+#include "modules/video_capture/video_capture.h"
 #include "modules/video_capture/video_capture_factory.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+#include "test/test_video_capturer.h"
 
 namespace webrtc {
 namespace test {

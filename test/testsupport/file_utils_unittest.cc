@@ -11,11 +11,13 @@
 #include "test/testsupport/file_utils.h"
 
 #include <stdio.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <fstream>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"

@@ -14,6 +14,7 @@
 #include <string.h>
 
 #include <memory>
+#include <string>
 
 #include "test/gtest.h"
 #include "test/rtp_file_reader.h"
