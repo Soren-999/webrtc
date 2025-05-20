@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db36c575_414a3882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T12:48:21Z",
+      "side": 1,
+      "message": "FYI - added one more thing. See comments below.",
+      "revId": "62fce087f362da561ed76a6718ac3f79dd79f72a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b7075f_043ef3a4",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T12:48:21Z",
+      "side": 1,
+      "message": "hardened this check so that if something were to cause an attempt to construct an AudioMultiVector, including SyncBuffer, with too many channels, we\u0027ll crash.\n\nThis should not be possible today since this is checked at a few places, including during SDP negotiation, so this is a belt-and-suspenders check that helps reinforce guarantees inside NetEq\u0027s GetAudioInternal().",
+      "revId": "62fce087f362da561ed76a6718ac3f79dd79f72a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881e1ad2_9c3934fe",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T12:48:21Z",
+      "side": 1,
+      "message": "made this const",
+      "revId": "62fce087f362da561ed76a6718ac3f79dd79f72a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
