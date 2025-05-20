@@ -13,7 +13,9 @@
 
 #include <memory>
 #include <string>
+#include <utility>
 
+#include "absl/base/nullability.h"
 #include "absl/strings/string_view.h"
 #include "api/field_trials_registry.h"
 #include "rtc_base/containers/flat_map.h"
@@ -32,10 +34,33 @@ namespace webrtc {
 // The field trials are injected into objects that use them at creation time.
 class FieldTrials : public FieldTrialsRegistry {
  public:
+  // Creates field trials from a string.
+  // Valid string is concatenation of the string of the form "Key/Value/"
+  // Returns nullptr if the string is invalid.
+  static absl_nullable std::unique_ptr<FieldTrials> Create(absl::string_view s);
+
+  // Creates field trials from a string.
+  // It is an error to call the constructor with an invalid field string.
   explicit FieldTrials(absl::string_view s);
+
+  FieldTrials(const FieldTrials&) = default;
   FieldTrials(FieldTrials&&) = default;
+  FieldTrials& operator=(const FieldTrials&) = default;
   FieldTrials& operator=(FieldTrials&&) = default;
-  ~FieldTrials() = default;
+
+  ~FieldTrials() override = default;
+
+  template <typename Sink>
+  friend void AbslStringify(Sink& sink, const FieldTrials& self);
+
+  // Merges key/value pairs from the `other` into this.
+  //
+  // If a key (trial) exists twice with conflicting values, the value in `other`
+  // takes precedence.
+  void Merge(const FieldTrials& other);
+
+  // Sets an individual field trial value.
+  void Set(absl::string_view key, absl::string_view value);
 
   // TODO: bugs.webrtc.org/42220378 - Deprecate and inline once no longer used
   // within webrtc.
@@ -44,10 +69,26 @@ class FieldTrials : public FieldTrialsRegistry {
   }
 
  private:
+  explicit FieldTrials(flat_map<std::string, std::string> key_value_map)
+      : key_value_map_(std::move(key_value_map)) {}
+
   std::string GetValue(absl::string_view key) const override;
 
   flat_map<std::string, std::string> key_value_map_;
 };
+
+template <typename Sink>
+void AbslStringify(Sink& sink, const FieldTrials& self) {
+  for (const auto& [key, value] : self.key_value_map_) {
+    sink.Append(key);
+    sink.Append("/");
+    sink.Append(value);
+    // Intentionally output a string that is not a valid field trial string.
+    // Stringification is intended only for human readable logs, and is not
+    // intended for reusing as `FieldTrials` construction parameter.
+    sink.Append("//");
+  }
+}
 
 }  // namespace webrtc
 
