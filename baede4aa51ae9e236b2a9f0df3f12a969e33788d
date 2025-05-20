@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ec308d_f9fff17b",
+        "filename": "api/audio/audio_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-20T22:35:07Z",
+      "side": 1,
+      "message": "InlinedVector is nice in that it does provide the flexibility of mostly doing stack-based allocations while retaining the ability to use a dynamic sizing via heap allocation when needed.\n\nAPM goes at lengths to eliminate heap-allocations during non-setup time, as the impact of memory allocations is unpredictable.\nMy concern with the use of InlinedVector is that it will introduce heap-allocations in a subtle wav that can be very unexpected, and may introduce a very erratic and unpredictable realtime-behavior when the channel counts exceed DefaultChannelCount. E.g,, Windows devices with 4 mic soundcards might start experiencing audio glitches.\n\nWhile being handy to use a DeinterleavedView instead of channel pointers, I fear that this implementation could severely affect the real-time performance and would therefore prefer the existing channel-pointer scheme.",
+      "range": {
+        "startLine": 131,
+        "startChar": 22,
+        "endLine": 131,
+        "endChar": 67
+      },
+      "revId": "baede4aa51ae9e236b2a9f0df3f12a969e33788d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
