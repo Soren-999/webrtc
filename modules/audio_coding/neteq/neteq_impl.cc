@@ -2035,8 +2035,8 @@ NetEqImpl::Error NetEqImpl::SetSampleRateAndChannels(int fs_hz,
   // One final sanity check, make sure this format fits in an AudioFrame.
   // Situations where this might happen but we've met the previous checks is
   // e.g. if receiving 24 channels of 10ms 48 kHz buffers.
-  if (channels * SampleRateToDefaultChannelSize(fs_hz) >
-      AudioFrame::kMaxDataSizeSamples) {
+  size_t samples_per_channel = SampleRateToDefaultChannelSize(fs_hz);
+  if (channels * samples_per_channel > AudioFrame::kMaxDataSizeSamples) {
     RTC_DCHECK_NOTREACHED() << "Format is unexpectedly large";
     return kFormatTooLarge;
   }
@@ -2046,6 +2046,7 @@ NetEqImpl::Error NetEqImpl::SetSampleRateAndChannels(int fs_hz,
   fs_hz_ = fs_hz;
   fs_mult_ = fs_hz / 8000;
   output_size_samples_ = static_cast<size_t>(kOutputSizeMs * 8 * fs_mult_);
+  RTC_DCHECK_EQ(output_size_samples_, samples_per_channel);
   decoder_frame_length_ = 3 * output_size_samples_;  // Initialize to 30ms.
 
   last_mode_ = Mode::kNormal;
