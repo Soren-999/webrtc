@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34dd8b9_02beb806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296147
+      },
+      "writtenOn": "2025-05-20T16:35:45Z",
+      "side": 1,
+      "message": "This landed in CfM Chrome version 132.0.6834.175.  The first we released after that was 132.0.6834.176.\n\nhttps://chromium.googlesource.com/chromium/src/+log/132.0.6834.174..132.0.6834.176?n\u003d10000",
+      "revId": "9a4d9cdb8cb10124639cd94b3ea108d7e420d3b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
