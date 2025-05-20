@@ -10,8 +10,13 @@
 
 #include "test/testsupport/file_utils_override.h"
 
-#include <limits.h>
-#include <stdio.h>
+#include <climits>
+#include <cstdio>
+#include <string>
+
+#ifdef WEBRTC_POSIX
+#include <linux/limits.h>
+#endif
 
 #if defined(WEBRTC_WIN)
 #include <direct.h>
@@ -45,7 +50,6 @@
 #include "absl/strings/string_view.h"
 #include "rtc_base/arraysize.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/string_utils.h"
 #include "rtc_base/strings/string_builder.h"
 
 namespace webrtc {

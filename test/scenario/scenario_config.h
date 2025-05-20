@@ -12,8 +12,10 @@
 
 #include <stddef.h>
 
+#include <functional>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "api/fec_controller.h"
 #include "api/rtp_parameters.h"
