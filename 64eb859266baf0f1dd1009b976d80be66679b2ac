@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9bd394_050377da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-20T14:37:15Z",
+      "side": 1,
+      "message": "Sorry for the delay. This cl should probably be split up since the description make it sound like a refactoring change while this actually changes neteq behavior.",
+      "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dd8daf_a38ee0ad",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-20T14:37:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure that checking the number of channels here make sense. Shouldn\u0027t we do that when creating the decoder instead? I worry that we won\u0027t end up in the right state if we return without updating the state here (hence the checks).",
+      "range": {
+        "startLine": 2017,
+        "startChar": 0,
+        "endLine": 2017,
+        "endChar": 63
+      },
+      "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
