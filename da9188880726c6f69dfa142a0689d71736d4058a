@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d7477b_061a16b7",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-20T23:15:20Z",
+      "side": 1,
+      "message": "This is quite an expensive copy as each operator lookup will check for a wraparound, basically constituting an if-statement in a nested loop (same goes as well in the above counterparts though).\n\nIf this is used in often-used code, it would be good to rewrite this to instead do a controlled wraparound by looping over the content in ch in two segments. That requires extra logic in AudioVector though, and will require the loops herein to be switched to be in the other order.",
+      "range": {
+        "startLine": 168,
+        "startChar": 25,
+        "endLine": 168,
+        "endChar": 40
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb906d9_f46c49dd",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-20T23:15:20Z",
+      "side": 1,
+      "message": "I think a docstring is needed to explain the meaning of the return value.\n Also good to mention what the role of dst is. Is the read with a length of dst.size()? Or can the read stop if the end is reached before dst.size()?\n \n \n \nI wonder a bit as well about the need for a bool as a return value. I guess it will be clear in follow-up CLs but it is a bit tricky to see how the return value should be used. E.g., is the intention that when ReadInterleavedFromIndex returns falls, the caller should resize dst? \n\nAn alternative could be to instead enforce correct size-usage by CHECKS/DCHECKS, and require all callers to set create a dst of the correct size by beforehand checking the Size() method.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 57
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9bcd4d_3a088504",
+        "filename": "modules/audio_coding/neteq/audio_vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-20T23:15:20Z",
+      "side": 1,
+      "message": "Somewhat nit but it would be somewhat faster with\nsize_t copy_index \u003d begin_index_ + position;\nif (copy_index \u003e capacity_) {\n  copy_index -\u003d capacity_;\n}\nas it avoids the division in the modulus",
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca25439_e071b627",
+        "filename": "modules/audio_coding/neteq/audio_vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-20T23:15:20Z",
+      "side": 1,
+      "message": "Kind of same comment as earlier in the CL. Can we remove this bool, and instead enforce a correct calling using a CHECK/DCHECK?\nI find it a bit tricky to see a good approach that relies on acting on these return codes, instead of having an approach that before the call to CopyTo ensures that dst is the right size (e.g., if CopyTo returns null due to an incorrect size, it anyway can only act on that by correcting dst to be of the right size (in which case it might just as well do that from the start))",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
