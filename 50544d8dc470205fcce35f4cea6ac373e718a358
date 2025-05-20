@@ -34,6 +34,24 @@
       "parentUuid": "3572593d_44ac4936",
       "revId": "50544d8dc470205fcce35f4cea6ac373e718a358",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe227b5_eda2ae52",
+        "filename": "rtc_base/openssl_stream_adapter_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5602
+      },
+      "writtenOn": "2025-05-20T15:55:05Z",
+      "side": 1,
+      "message": "I guess my question is why do you need (1)? I generally don\u0027t like APIs like \"get all supported\" because it means the application suddenly observes everything in the library, including experimental or deprecated stuff that is only there for one or two callers. The thing to keep in mind is that libraries exist to serve more than just your application, so \"supported\" is very broad.\n\nCase in point: P-224 in TLS is long deprecated and was only added to BoringSSL for one niche consumer. But because WebRTC tried to enumerate all supported groups (whether in a supported way or not), I now have to worry about whether removing this will subtly break WebRTC in some way, even though P-224 was not meant for WebRTC to use, and you all, I hope, did not mean to use P-224.\n\nWe added `SSL_get_all_group_names` only because Envoy wanted to pre-initialize some string table on startup for optimization purposes. Indeed there\u0027s a big note for what you should and shouldn\u0027t use this for:\nhttps://commondatastorage.googleapis.com/chromium-boringssl-docs/ssl.h.html#SSL_get_all_group_names",
+      "parentUuid": "e9aace08_ab37ecbf",
+      "revId": "50544d8dc470205fcce35f4cea6ac373e718a358",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
