@@ -59,9 +59,9 @@ bool ResamplerHelper::MaybeResample(int desired_sample_rate_hz,
     InterleavedView<int16_t> dst = audio_frame->mutable_data(
         audio_frame->samples_per_channel(), audio_frame->num_channels());
     // Muted frames will already have the audio buffer zeroed out.
-    // TODO(tommi): Check for `audio_frame->muted()` and if so,
-    // don't don't resample.
-    resampler_.Resample(src, dst);
+    if (!audio_frame->muted()) {
+      resampler_.Resample(src, dst);
+    }
     resampled_last_output_frame_ = true;
   } else {
     resampled_last_output_frame_ = false;
