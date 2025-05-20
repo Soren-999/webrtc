@@ -21,6 +21,7 @@
 
 #include "absl/memory/memory.h"
 #include "absl/strings/match.h"
+#include "absl/strings/str_split.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/candidate.h"
@@ -571,6 +572,16 @@ bool Port::IsCompatibleAddress(const SocketAddress& addr) {
   if (ip.family() == AF_INET6 &&
       (IPIsLinkLocal(ip) != IPIsLinkLocal(addr.ipaddr()))) {
     return false;
+  }
+  if (IPIsLoopback(addr.ipaddr())) {
+    const std::string restricted_ports =
+        field_trials().Lookup("WebRTC-RestrictedLocalPorts");
+    for (const absl::string_view restricted_port :
+         absl::StrSplit(restricted_ports, ',')) {
+      if (addr.PortAsString() == restricted_port) {
+        return false;
+      }
+    }
   }
   return true;
 }

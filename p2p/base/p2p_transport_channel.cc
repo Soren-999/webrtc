@@ -29,6 +29,7 @@
 #include "absl/functional/any_invocable.h"
 #include "absl/memory/memory.h"
 #include "absl/strings/match.h"
+#include "absl/strings/str_split.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/async_dns_resolver.h"
@@ -1234,8 +1235,7 @@ void P2PTransportChannel::AddRemoteCandidate(const Candidate& candidate) {
     }
     return;
   }
-
-  FinishAddingRemoteCandidate(new_remote_candidate);
+  CheckIfRemoteCandidateIsAllowed(new_remote_candidate);
 }
 
 P2PTransportChannel::CandidateAndResolver::CandidateAndResolver(
@@ -1297,6 +1297,23 @@ void P2PTransportChannel::AddRemoteCandidateWithResult(
                    << candidate.address().HostAsSensitiveURIString() << " to "
                    << resolved_address.ipaddr().ToSensitiveString();
   candidate.set_address(resolved_address);
+  CheckIfRemoteCandidateIsAllowed(candidate);
+}
+
+void P2PTransportChannel::CheckIfRemoteCandidateIsAllowed(
+    const Candidate& candidate) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+
+  if (IPIsLoopback(candidate.address().ipaddr())) {
+    const std::string restricted_ports =
+        field_trials()->Lookup("WebRTC-RestrictedLocalPorts");
+    for (const absl::string_view restricted_port :
+         absl::StrSplit(restricted_ports, ',')) {
+      if (candidate.address().PortAsString() == restricted_port) {
+        return;
+      }
+    }
+  }
   FinishAddingRemoteCandidate(candidate);
 }
 
