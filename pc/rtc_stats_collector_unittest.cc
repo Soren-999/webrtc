@@ -723,6 +723,9 @@ class RTCStatsCollectorTest : public ::testing::Test {
     // inbound-rtp's receiver
     graph.receiver = stats_->SetupRemoteTrackAndReceiver(
         MediaType::VIDEO, "RemoteVideoTrackID", "RemoteStreamId", 4);
+    // Ensure negotiation.
+    pc_->GetTransceiversInternal()[0]->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
     // peer-connection
     graph.peer_connection_id = "P";
     // media-source (kind: video)
@@ -824,6 +827,9 @@ class RTCStatsCollectorTest : public ::testing::Test {
     // inbound-rtp's receiver
     graph.receiver = stats_->SetupRemoteTrackAndReceiver(
         MediaType::AUDIO, "RemoteAudioTrackID", "RemoteStreamId", kRemoteSsrc);
+    // Ensure negotiation.
+    pc_->GetTransceiversInternal()[0]->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
     // peer-connection
     graph.peer_connection_id = "P";
     // media-source (kind: video)
@@ -1019,6 +1025,11 @@ TEST_F(RTCStatsCollectorTest, ValidSsrcCollisionDoesNotCrash) {
   mid4_info.senders[0].add_ssrc(4);
   pc_->AddVideoChannel("Mid4", "Transport2", mid4_info);
 
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
   // This should not crash (https://crbug.com/1361612).
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
   auto inbound_rtps = report->GetStatsOfType<RTCInboundRtpStreamStats>();
@@ -1134,6 +1145,11 @@ TEST_F(RTCStatsCollectorTest, CollectRTCCodecStatsOnlyIfReferenced) {
   auto video_channels =
       pc_->AddVideoChannel("VideoMid", "TransportName", video_media_info);
 
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
 
   RTCCodecStats expected_inbound_audio_codec(
@@ -1259,6 +1275,11 @@ TEST_F(RTCStatsCollectorTest, CodecStatsAreCollectedPerTransport) {
   pc_->AddVideoChannel("Mid1", "FirstTransport", info_pt10);
   pc_->AddVideoChannel("Mid2", "FirstTransport", info_pt11);
   pc_->AddVideoChannel("Mid3", "FirstTransport", info_pt10_pt11);
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
 
   // There should be no duplicate codecs because all codec references are on the
   // same transport.
@@ -1269,6 +1290,11 @@ TEST_F(RTCStatsCollectorTest, CodecStatsAreCollectedPerTransport) {
   // If a second transport is added with the same PT information, this does
   // count as different codec objects.
   pc_->AddVideoChannel("Mid4", "SecondTransport", info_pt10_pt11);
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
   stats_->stats_collector()->ClearCachedStatsReport();
   report = stats_->GetStatsReport();
   codec_stats = report->GetStatsOfType<RTCCodecStats>();
@@ -1313,6 +1339,12 @@ TEST_F(RTCStatsCollectorTest, SamePayloadTypeButDifferentFmtpLines) {
   pc_->AddVideoChannel("Mid1", "BundledTransport", info_nofec);
   pc_->AddVideoChannel("Mid2", "BundledTransport", info_fec);
 
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
+
   // Despite having the same PT we should see two codec stats because their FMTP
   // lines are different.
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
@@ -1328,6 +1360,11 @@ TEST_F(RTCStatsCollectorTest, SamePayloadTypeButDifferentFmtpLines) {
   pc_->AddVideoChannel("Mid3", "BundledTransport", info_nofec);
   pc_->AddVideoChannel("Mid4", "BundledTransport", info_fec);
   stats_->stats_collector()->ClearCachedStatsReport();
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
   report = stats_->GetStatsReport();
   codec_stats = report->GetStatsOfType<RTCCodecStats>();
   EXPECT_EQ(codec_stats.size(), 2u);
@@ -1349,6 +1386,11 @@ TEST_F(RTCStatsCollectorTest, SamePayloadTypeButDifferentFmtpLines) {
   info_fec_pt112.receivers[0].codec_payload_type =
       inbound_codec_pt112_fec.payload_type;
   pc_->AddVideoChannel("Mid5", "BundledTransport", info_fec_pt112);
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
   stats_->stats_collector()->ClearCachedStatsReport();
   report = stats_->GetStatsReport();
   codec_stats = report->GetStatsOfType<RTCCodecStats>();
@@ -2191,6 +2233,8 @@ TEST_F(RTCStatsCollectorTest, CollectRTCInboundRtpStreamStats_Audio) {
 
   // Needed for playoutId to be populated.
   pc_->SetAudioDeviceStats(AudioDeviceModule::Stats());
+
+  // Ensure negotiation.
   pc_->GetTransceiversInternal()[0]->internal()->set_current_direction(
       RtpTransceiverDirection::kSendRecv);
 
@@ -2364,6 +2408,10 @@ TEST_F(RTCStatsCollectorTest, CollectRTCInboundRtpStreamStats_Video) {
   stats_->SetupRemoteTrackAndReceiver(MediaType::VIDEO, "RemoteVideoTrackID",
                                       "RemoteStreamId", 1);
 
+  // Ensure negotiation.
+  pc_->GetTransceiversInternal()[0]->internal()->set_current_direction(
+      RtpTransceiverDirection::kSendRecv);
+
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
 
   RTCInboundRtpStreamStats expected_video("ITTransportName1V1",
@@ -2508,6 +2556,9 @@ TEST_F(RTCStatsCollectorTest, CollectGoogTimingFrameInfo) {
   pc_->AddVideoChannel("Mid0", "Transport0", video_media_info);
   stats_->SetupRemoteTrackAndReceiver(MediaType::VIDEO, "RemoteVideoTrackID",
                                       "RemoteStreamId", 1);
+  // Ensure negotiation.
+  pc_->GetTransceiversInternal()[0]->internal()->set_current_direction(
+      RtpTransceiverDirection::kSendRecv);
 
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
   auto inbound_rtps = report->GetStatsOfType<RTCInboundRtpStreamStats>();
@@ -2546,6 +2597,9 @@ TEST_F(RTCStatsCollectorTest, CollectRTCOutboundRtpStreamStats_Audio) {
   stats_->SetupLocalTrackAndSender(MediaType::AUDIO, "LocalAudioTrackID", 1,
                                    true,
                                    /*attachment_id=*/50);
+  // Ensure negotiation.
+  pc_->GetTransceiversInternal()[0]->internal()->set_current_direction(
+      RtpTransceiverDirection::kSendRecv);
 
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
 
@@ -2642,6 +2696,9 @@ TEST_F(RTCStatsCollectorTest, CollectRTCOutboundRtpStreamStats_Video) {
   stats_->SetupLocalTrackAndSender(MediaType::VIDEO, "LocalVideoTrackID", 1,
                                    true,
                                    /*attachment_id=*/50);
+  // Ensure negotiation.
+  pc_->GetTransceiversInternal()[0]->internal()->set_current_direction(
+      RtpTransceiverDirection::kSendRecv);
 
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
 
@@ -2994,6 +3051,9 @@ TEST_F(RTCStatsCollectorTest, CollectNoStreamRTCOutboundRtpStreamStats_Audio) {
   stats_->SetupLocalTrackAndSender(MediaType::AUDIO, "LocalAudioTrackID", 1,
                                    false,
                                    /*attachment_id=*/50);
+  // Ensure negotiation.
+  pc_->GetTransceiversInternal()[0]->internal()->set_current_direction(
+      RtpTransceiverDirection::kSendRecv);
 
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
 
@@ -3309,6 +3369,11 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
   }
   AddSenderInfoAndMediaChannel("TransportName", report_block_datas,
                                std::nullopt);
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
 
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
   for (auto ssrc : ssrcs) {
@@ -3430,6 +3495,11 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
   codec.clock_rate = 1000;
 
   AddSenderInfoAndMediaChannel("TransportName", {report_block_data}, codec);
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
 
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
 
@@ -3471,6 +3541,11 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
                                            rtcp_transport_channel_stats});
   AddSenderInfoAndMediaChannel("TransportName", {report_block_data},
                                std::nullopt);
+  // Ensure negotiation.
+  for (auto& transceiver : pc_->GetTransceiversInternal()) {
+    transceiver->internal()->set_current_direction(
+        RtpTransceiverDirection::kSendRecv);
+  }
 
   scoped_refptr<const RTCStatsReport> report = stats_->GetStatsReport();
 
