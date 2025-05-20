@@ -59,8 +59,6 @@ AudioIngress::~AudioIngress() = default;
 AudioMixer::Source::AudioFrameInfo AudioIngress::GetAudioFrameWithInfo(
     int sampling_rate,
     AudioFrame* audio_frame) {
-  audio_frame->sample_rate_hz_ = sampling_rate;
-
   // Get 10ms raw PCM data from the ACM.
   bool muted = false;
   {
