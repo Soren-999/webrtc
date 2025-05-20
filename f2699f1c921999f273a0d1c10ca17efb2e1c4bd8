@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a40c9f6_6587e1c5",
+        "filename": "modules/audio_coding/neteq/neteq_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T08:13:55Z",
+      "side": 1,
+      "message": "not using `class` here just yet since it would require even more code updates",
+      "revId": "f2699f1c921999f273a0d1c10ca17efb2e1c4bd8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

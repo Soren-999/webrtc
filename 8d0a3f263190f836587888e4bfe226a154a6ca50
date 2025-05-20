@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a41b1a8_ef7cc4e1",
+        "filename": "modules/audio_coding/neteq/neteq_impl_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T08:13:55Z",
+      "side": 1,
+      "message": "We can remove this test. I included it here more to contrast what the previous test `NoCrashWith1000Channels` was doing. Some checks related to the 1000 channels test were actually passing checks in neteq but were not OK for SyncBuffer. The main problem is that AudioFrame allows public access to member variables such as num_channels and samples_per_channel which makes it very easy to bypass sanity checks.",
+      "revId": "8d0a3f263190f836587888e4bfe226a154a6ca50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e13c6dc_8e2772d0",
+        "filename": "modules/audio_coding/neteq/neteq_impl_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T08:13:55Z",
+      "side": 1,
+      "message": "This test passes now but it\u0027s not testing the same thing anymore. Wonder if the test still serves a purpose.",
+      "revId": "8d0a3f263190f836587888e4bfe226a154a6ca50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

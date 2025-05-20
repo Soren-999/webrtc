@@ -222,6 +222,30 @@
       },
       "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a142557_2a8e697a",
+        "filename": "modules/audio_mixer/frame_combiner_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T08:13:55Z",
+      "side": 1,
+      "message": "I\u0027ve restored this test now to the state it was in before the max number of channels in AudioFrame was 8. That was why there was an EXPECT_DEATH() for SetupFrames(). With this CL we no longer die there (all channel counts in the loop are legal) and the test now only dies in combiner.Combine().",
+      "parentUuid": "dcfc018c_010da032",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 51
+      },
+      "revId": "128e3ab1042ec0930595a7afaaec0ff6e967e451",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
