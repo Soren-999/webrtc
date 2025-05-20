@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8cc4864_6e8e5bd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T15:05:20Z",
+      "side": 1,
+      "message": "I\u0027ll update the description to emphasize the changes in neteq behavior. This CL is already a part of a change that\u0027s been split up into several CLs.\n(I can still do it though if you think it\u0027ll speed things up)",
+      "parentUuid": "1d9bd394_050377da",
+      "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64dd8daf_a38ee0ad",
         "filename": "modules/audio_coding/neteq/neteq_impl.cc",
         "patchSetId": 18
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-20T14:37:15Z",
       "side": 1,
       "message": "I\u0027m not sure that checking the number of channels here make sense. Shouldn\u0027t we do that when creating the decoder instead? I worry that we won\u0027t end up in the right state if we return without updating the state here (hence the checks).",
+      "range": {
+        "startLine": 2017,
+        "startChar": 0,
+        "endLine": 2017,
+        "endChar": 63
+      },
+      "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90acef0_7ffcd59c",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-20T15:05:20Z",
+      "side": 1,
+      "message": "I had the same question. It is done at that level actually and this CL hardens those checks further. But neteq still has these checks in a few places and this is actually step in the direction of removing them.\n\nThere\u0027s more background in b/40057791 and list of changes that landed, some adding checks here some adding checks for decoder but they\u0027re not all consistent. The step I\u0027m adding in this CL is towards being able to not have to do these sort of checks later such as inside GetAudioInternal(). Here\u0027s an example of a follow-up change that removes two such checks based on guarantees provided here:\nhttps://webrtc-review.googlesource.com/c/src/+/391620/14/modules/audio_coding/neteq/neteq_impl.cc",
+      "parentUuid": "64dd8daf_a38ee0ad",
       "range": {
         "startLine": 2017,
         "startChar": 0,
