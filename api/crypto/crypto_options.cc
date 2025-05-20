@@ -114,11 +114,16 @@ void CryptoOptions::EphemeralKeyExchangeCipherGroups::Update(
     const std::vector<uint16_t>* disabled_groups) {
   // Note: assumption is that these lists contains few elements...so converting
   // to set<> is not worth it.
-  std::vector<uint16_t> current;
-  enabled_ = SSLStreamAdapter::GetDefaultEphemeralKeyExchangeCipherGroups(
-      field_trials);
+  std::vector<uint16_t> default_groups =
+      SSLStreamAdapter::GetDefaultEphemeralKeyExchangeCipherGroups(
+          field_trials);
   // Remove all disabled.
   if (disabled_groups) {
+    default_groups.erase(std::remove_if(
+        default_groups.begin(), default_groups.end(), [&](uint16_t val) {
+          return std::find(disabled_groups->begin(), disabled_groups->end(),
+                           val) != disabled_groups->end();
+        }));
     enabled_.erase(
         std::remove_if(enabled_.begin(), enabled_.end(), [&](uint16_t val) {
           return std::find(disabled_groups->begin(), disabled_groups->end(),
@@ -126,7 +131,16 @@ void CryptoOptions::EphemeralKeyExchangeCipherGroups::Update(
         }));
   }
 
-  // Add all current not already present to end of list.
+  // Add those enabled by field-trials first.
+  std::vector<uint16_t> current = enabled_;
+  enabled_.clear();
+  for (auto val : default_groups) {
+    if (std::find(current.begin(), current.end(), val) == current.end()) {
+      enabled_.push_back(val);
+    }
+  }
+
+  // Then readd those present (unless already there).
   auto end = enabled_.end();
   for (auto val : current) {
     if (std::find(enabled_.begin(), end, val) == end) {
