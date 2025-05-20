@@ -88,6 +88,7 @@ void InitFieldTrialsFromString(const char* trials_string);
 const char* GetFieldTrialString();
 
 // Validates the given field trial string.
+[[deprecated("Validate the string by calling FieldTrials::Create")]]
 bool FieldTrialsStringIsValid(absl::string_view trials_string);
 
 // Merges two field trial strings.
@@ -95,6 +96,7 @@ bool FieldTrialsStringIsValid(absl::string_view trials_string);
 // If a key (trial) exists twice with conflicting values (groups), the value
 // in 'second' takes precedence.
 // Shall only be called with valid FieldTrial strings.
+[[deprecated("Migrate to FieldTrials::Merge and FieldTrials::Set")]]
 std::string MergeFieldTrialsStrings(absl::string_view first,
                                     absl::string_view second);
 
