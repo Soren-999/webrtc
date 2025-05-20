@@ -33,6 +33,24 @@
       "message": "super-nit: these two steps are identical for key and value - could be a helper function.",
       "revId": "ef478aaf3895b8d07dd6e2b92ec5d64b24bee508",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e87876b_b35f908a",
+        "filename": "api/field_trials.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-20T15:19:04Z",
+      "side": 1,
+      "message": "Done. That removed a bit of duplication and made some checks simpler now that there is no need to have dedicate error log for each failure.",
+      "parentUuid": "79e26f67_5331048b",
+      "revId": "ef478aaf3895b8d07dd6e2b92ec5d64b24bee508",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
