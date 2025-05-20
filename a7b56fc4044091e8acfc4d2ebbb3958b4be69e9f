@@ -325,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b267f66_63894bf6",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-20T14:44:49Z",
+      "side": 1,
+      "message": "The added description is quite vague. Can we instead name and describe it similar to the comment in audio_processing_impl.cc?\n\nE.g.,\n// Post filter to remove echo leakage in the very high frequencies above 18kHz.\nclass EchoRemovalPostFilter\nclass EchoPostFilter\nclass ResidualEchoPostFilter",
+      "parentUuid": "546fedd3_6a813916",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ec16e63_ae218358",
         "filename": "modules/audio_processing/post_filter.h",
         "patchSetId": 5
