@@ -50,6 +50,52 @@
       "message": "moving forward I\u0027d then like to remove this check.",
       "revId": "4086b155fb74095bae982f25d9d66d5e2f9be132",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42ab38d_8396064a",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-20T14:49:18Z",
+      "side": 1,
+      "message": "nit: avoid auto",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "4086b155fb74095bae982f25d9d66d5e2f9be132",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73830b7d_43db545e",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-20T14:49:18Z",
+      "side": 1,
+      "message": "I\u0027d add this change in behavior to a separate cl.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "4086b155fb74095bae982f25d9d66d5e2f9be132",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
