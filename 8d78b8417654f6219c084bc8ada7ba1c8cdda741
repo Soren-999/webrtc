@@ -34,6 +34,24 @@
       "parentUuid": "66d895eb_47b7b7c3",
       "revId": "8d78b8417654f6219c084bc8ada7ba1c8cdda741",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96451cb_fc1c1403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296147
+      },
+      "writtenOn": "2025-05-20T22:23:07Z",
+      "side": 1,
+      "message": "Thank you. What version do we need to use to avoid the fatal error? Will the fix for the fatal error be CP to M132 LTS?\n\nOn Tue, May 20, 2025, 16:21 Hiro Honda (Gerrit) \u003cnoreply-gerritcodereview+JL0RBV8u0otXjbmDOvXwHQ\u003d\u003d@\u003e wrote: webrtc.org",
+      "tag": "mailMessageId\u003d\u003cCANJCoRs7S\u003d5g4dDS9OjLKutMPytYeGz3H4AgTi83Fcsfn\u003dD6ww@mail.gmail.com\u003e",
+      "revId": "8d78b8417654f6219c084bc8ada7ba1c8cdda741",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
