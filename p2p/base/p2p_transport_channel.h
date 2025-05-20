@@ -487,6 +487,7 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
     std::unique_ptr<AsyncDnsResolverInterface> resolver_;
   };
   std::vector<CandidateAndResolver> resolvers_ RTC_GUARDED_BY(network_thread_);
+  void CheckIfRemoteCandidateIsAllowed(const Candidate& remote_candidate);
   void FinishAddingRemoteCandidate(const Candidate& new_remote_candidate);
   void OnCandidateResolved(AsyncDnsResolverInterface* resolver);
   void AddRemoteCandidateWithResult(Candidate candidate,
