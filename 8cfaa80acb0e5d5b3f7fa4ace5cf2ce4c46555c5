@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea132952_9b771d07",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-05-20T13:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db39652a_1b265d20",
+      "revId": "8cfaa80acb0e5d5b3f7fa4ace5cf2ce4c46555c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2e54c2_9797fc00",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c6f196_7d0dc681",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-05-20T13:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd2e54c2_9797fc00",
+      "revId": "8cfaa80acb0e5d5b3f7fa4ace5cf2ce4c46555c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b498e5fa_fb5cd563",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-05-20T11:35:44Z",
       "side": 1,
       "message": "should we take this opportunity to check for valid values?",
+      "revId": "8cfaa80acb0e5d5b3f7fa4ace5cf2ce4c46555c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dac021f_a598f4b3",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-05-20T13:26:10Z",
+      "side": 1,
+      "message": "Done by clamping the argument to a valid value.\nCan update the approach in a follow-up CL if necessary.",
+      "parentUuid": "b498e5fa_fb5cd563",
       "revId": "8cfaa80acb0e5d5b3f7fa4ace5cf2ce4c46555c5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
