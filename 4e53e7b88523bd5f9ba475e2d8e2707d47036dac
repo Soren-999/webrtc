@@ -16,6 +16,24 @@
       "message": "Please add a test for this, after VideoStreamEncoderTest.NoPreferenceDefaultFallbackToVP8Disabled.",
       "revId": "4e53e7b88523bd5f9ba475e2d8e2707d47036dac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0425077_cde2142c",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 3270879
+      },
+      "writtenOn": "2025-05-20T17:10:04Z",
+      "side": 1,
+      "message": "NoPreferenceDefaultFallbackToVP8DisabledReconfigureEncoder test has been added. It counts the number of calls to Encode() method after the encoder is reconfigured.",
+      "parentUuid": "6787f839_af51b9fc",
+      "revId": "4e53e7b88523bd5f9ba475e2d8e2707d47036dac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
