@@ -22,6 +22,8 @@
 
 #include "absl/strings/str_cat.h"
 #include "api/array_view.h"
+#include "api/audio/audio_frame.h"
+#include "api/audio/audio_view.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_format.h"
@@ -188,7 +190,7 @@ int NetEqImpl::InsertPacket(const RTPHeader& rtp_header,
   MsanCheckInitialized(payload);
   TRACE_EVENT0("webrtc", "NetEqImpl::InsertPacket");
   MutexLock lock(&mutex_);
-  if (InsertPacketInternal(rtp_header, payload, packet_info) != 0) {
+  if (InsertPacketInternal(rtp_header, payload, packet_info) != kNoError) {
     return kFail;
   }
   return kOK;
@@ -209,7 +211,7 @@ int NetEqImpl::GetAudio(AudioFrame* audio_frame,
                         std::optional<Operation> action_override) {
   TRACE_EVENT0("webrtc", "NetEqImpl::GetAudio");
   MutexLock lock(&mutex_);
-  if (GetAudioInternal(audio_frame, action_override) != 0) {
+  if (GetAudioInternal(audio_frame, action_override) != kNoError) {
     return kFail;
   }
   stats_->IncreaseCounter(output_size_samples_, fs_hz_);
@@ -452,9 +454,10 @@ NetEq::Operation NetEqImpl::last_operation_for_test() const {
 
 // Methods below this line are private.
 
-int NetEqImpl::InsertPacketInternal(const RTPHeader& rtp_header,
-                                    ArrayView<const uint8_t> payload,
-                                    const RtpPacketInfo& packet_info) {
+NetEqImpl::Error NetEqImpl::InsertPacketInternal(
+    const RTPHeader& rtp_header,
+    ArrayView<const uint8_t> payload,
+    const RtpPacketInfo& packet_info) {
   if (payload.empty()) {
     RTC_LOG_F(LS_ERROR) << "payload is empty";
     return kInvalidPointer;
@@ -693,13 +696,19 @@ int NetEqImpl::InsertPacketInternal(const RTPHeader& rtp_header,
       AudioDecoder* decoder = decoder_database_->GetDecoder(payload_type);
       RTC_DCHECK(decoder);  // Payloads are already checked to be valid.
       channels = decoder->Channels();
+      RTC_DCHECK_LE(channels, kMaxNumberOfAudioChannels);
     }
     const DecoderDatabase::DecoderInfo* decoder_info =
         decoder_database_->GetDecoderInfo(payload_type);
     RTC_DCHECK(decoder_info);
     if (decoder_info->SampleRateHz() != fs_hz_ ||
         channels != algorithm_buffer_->Channels()) {
-      SetSampleRateAndChannels(decoder_info->SampleRateHz(), channels);
+      RTC_DCHECK_LE(channels, kMaxNumberOfAudioChannels);
+      Error err =
+          SetSampleRateAndChannels(decoder_info->SampleRateHz(), channels);
+      if (err != kNoError) {
+        return err;
+      }
     }
     if (nack_enabled_) {
       RTC_DCHECK(nack_);
@@ -708,7 +717,7 @@ int NetEqImpl::InsertPacketInternal(const RTPHeader& rtp_header,
     }
   }
 
-  return 0;
+  return kNoError;
 }
 
 bool NetEqImpl::MaybeChangePayloadType(uint8_t payload_type) {
@@ -755,6 +764,9 @@ int NetEqImpl::GetAudioInternal(AudioFrame* audio_frame,
     // Make sure the total number of samples fits in the AudioFrame.
     if (output_size_samples_ * sync_buffer_->Channels() >
         AudioFrame::kMaxDataSizeSamples) {
+      // TODO(tommi): Remove this check. This should no longer happen
+      // after stricter checks were added to SetSampleRateAndChannels().
+      RTC_DCHECK_NOTREACHED();
       return kSampleUnderrun;
     }
     audio_frame->samples_per_channel_ = output_size_samples_;
@@ -881,6 +893,9 @@ int NetEqImpl::GetAudioInternal(AudioFrame* audio_frame,
   size_t num_output_samples_per_channel = output_size_samples_;
   size_t num_output_samples = output_size_samples_ * sync_buffer_->Channels();
   if (num_output_samples > AudioFrame::kMaxDataSizeSamples) {
+    // TODO(tommi): Remove this check. This should no longer happen
+    // after stricter checks were added to SetSampleRateAndChannels().
+    RTC_DCHECK_NOTREACHED();
     RTC_LOG(LS_WARNING) << "Output array is too short. "
                         << AudioFrame::kMaxDataSizeSamples << " < "
                         << output_size_samples_ << " * "
@@ -1302,9 +1317,11 @@ int NetEqImpl::Decode(PacketList* packet_list,
         // a reset.
         if (decoder_info->SampleRateHz() != fs_hz_ ||
             decoder->Channels() != algorithm_buffer_->Channels()) {
-          // TODO(tlegrand): Add unittest to cover this event.
-          SetSampleRateAndChannels(decoder_info->SampleRateHz(),
-                                   decoder->Channels());
+          Error err = SetSampleRateAndChannels(decoder_info->SampleRateHz(),
+                                               decoder->Channels());
+          if (err != kNoError) {
+            return err;
+          }
         }
         sync_buffer_->set_end_timestamp(timestamp_);
         playout_timestamp_ = timestamp_;
@@ -1997,13 +2014,32 @@ void NetEqImpl::UpdatePlcComponents(int fs_hz, size_t channels) {
   merge_.reset(new Merge(fs_hz, channels, expand_.get(), sync_buffer_.get()));
 }
 
-void NetEqImpl::SetSampleRateAndChannels(int fs_hz, size_t channels) {
+NetEqImpl::Error NetEqImpl::SetSampleRateAndChannels(int fs_hz,
+                                                     size_t channels) {
   RTC_LOG(LS_VERBOSE) << "SetSampleRateAndChannels " << fs_hz << " "
                       << channels;
   // TODO(hlundin): Change to an enumerator and skip assert.
   RTC_DCHECK(fs_hz == 8000 || fs_hz == 16000 || fs_hz == 32000 ||
              fs_hz == 48000);
   RTC_DCHECK_GT(channels, 0);
+  RTC_DCHECK_LE(channels, kMaxNumberOfAudioChannels);
+
+  if (channels == 0u || channels > kMaxNumberOfAudioChannels) {
+    return kInvalidChannelCount;
+  }
+
+  if (fs_hz != 8000 && fs_hz != 16000 && fs_hz != 32000 && fs_hz != 48000) {
+    return kInvalidSampleRate;
+  }
+
+  // One final sanity check, make sure this format fits in an AudioFrame.
+  // Situations where this might happen but we've met the previous checks is
+  // e.g. if receiving 24 channels of 10ms 48 kHz buffers.
+  if (channels * SampleRateToDefaultChannelSize(fs_hz) >
+      AudioFrame::kMaxDataSizeSamples) {
+    RTC_DCHECK_NOTREACHED() << "Format is unexpectedly large";
+    return kFormatTooLarge;
+  }
 
   // Before changing the sample rate, end and report any ongoing expand event.
   stats_->EndExpandEvent(fs_hz_);
@@ -2055,6 +2091,8 @@ void NetEqImpl::SetSampleRateAndChannels(int fs_hz, size_t channels) {
   }
   RTC_CHECK(controller_) << "Unexpectedly found no NetEqController";
   controller_->SetSampleRate(fs_hz_, output_size_samples_);
+
+  return kNoError;
 }
 
 NetEqImpl::OutputType NetEqImpl::LastOutputType() {
