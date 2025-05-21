@@ -10,6 +10,7 @@
 
 #include "api/stats/attribute.h"
 
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <map>
@@ -19,7 +20,6 @@
 #include <variant>
 #include <vector>
 
-#include "rtc_base/arraysize.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/string_encode.h"
 #include "rtc_base/strings/string_builder.h"
@@ -63,11 +63,11 @@ struct VisitToString {
                                           std::is_same_v<T, double>,
                                       bool> = true>
   std::string ValueToString(const T& value) {
-    char buf[32];
-    const int len = std::snprintf(&buf[0], arraysize(buf), "%.16g",
+    std::array<char, 32> buf;
+    const int len = std::snprintf(buf.data(), buf.size(), "%.16g",
                                   static_cast<double>(value));
-    RTC_DCHECK_LE(len, arraysize(buf));
-    return std::string(&buf[0], len);
+    RTC_DCHECK_LE(len, std::ssize(buf));
+    return std::string(buf.data(), len);
   }
 
   // Vector attributes.
