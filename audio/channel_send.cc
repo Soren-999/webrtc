@@ -163,6 +163,9 @@ class ChannelSend : public ChannelSendInterface,
   // Muting, Volume and Level.
   void SetInputMute(bool enable) override;
 
+  // CSRCs.
+  void SetCsrcs(ArrayView<const uint32_t> csrcs) override;
+
   // Stats.
   ANAStats GetANAStatistics() const override;
 
@@ -320,6 +323,9 @@ class ChannelSend : public ChannelSendInterface,
   mutable Mutex bitrate_accountant_mutex_;
   AudioBitrateAccountant bitrate_accountant_
       RTC_GUARDED_BY(bitrate_accountant_mutex_);
+
+  mutable Mutex csrcs_mutex_;
+  std::vector<uint32_t> csrcs_;
 };
 
 const int kTelephoneEventAttenuationdB = 10;
@@ -397,8 +403,7 @@ int32_t ChannelSend::SendData(AudioFrameType frameType,
     return 0;
   }
   return SendRtpAudio(frameType, payloadType, rtp_timestamp, payload,
-                      absolute_capture_timestamp_ms, /*csrcs=*/{},
-                      audio_level_dbov);
+                      absolute_capture_timestamp_ms, csrcs_, audio_level_dbov);
 }
 
 int32_t ChannelSend::SendRtpAudio(AudioFrameType frameType,
@@ -692,6 +697,13 @@ void ChannelSend::SetInputMute(bool enable) {
 bool ChannelSend::InputMute() const {
   MutexLock lock(&volume_settings_mutex_);
   return input_mute_;
+}
+
+void ChannelSend::SetCsrcs(ArrayView<const uint32_t> csrcs) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  MutexLock lock(&csrcs_mutex_);
+  csrcs_.assign(csrcs.begin(),
+                csrcs.begin() + std::min<size_t>(csrcs.size(), kRtpCsrcSize));
 }
 
 bool ChannelSend::SendTelephoneEventOutband(int event, int duration_ms) {
