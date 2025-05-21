@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080fda7d_6cff8faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-05-21T11:08:12Z",
+      "side": 1,
+      "message": "lgtm, though I haven\u0027t look _too_ deeply - I\u0027m assuming most things are unchanged from before the move.",
+      "revId": "b88e1b4b2f2f88583048ea815f5d1279547de82d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d432db26_a1beedf8",
+        "filename": "video/corruption_detection/evaluation/webrtc_picture_pair_provider.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-05-21T11:08:12Z",
+      "side": 1,
+      "message": "nit: Suggest initializing this to `false` here rather than he ctor, so the static default values are here and the parameterized values are in the ctor.",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 22
+      },
+      "revId": "b88e1b4b2f2f88583048ea815f5d1279547de82d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
