@@ -349,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4133cd6_2be95a45",
+        "filename": "modules/audio_processing/post_filter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5116
+      },
+      "writtenOn": "2025-05-21T07:13:41Z",
+      "side": 1,
+      "message": "The idea is to filter all ultrasound signals from the environment (not only echo). I think it is ok with a somewhat generic name considering that the scope could be extended later on (as long as the filter coefficients are documented)",
+      "parentUuid": "6b267f66_63894bf6",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "a7b56fc4044091e8acfc4d2ebbb3958b4be69e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ec16e63_ae218358",
         "filename": "modules/audio_processing/post_filter.h",
         "patchSetId": 5

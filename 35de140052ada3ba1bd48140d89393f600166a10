@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ff2aa1_3e1d9d9c",
+        "filename": "modules/audio_processing/post_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5116
+      },
+      "writtenOn": "2025-05-21T07:13:41Z",
+      "side": 1,
+      "message": "Maybe we could add a plain text comment here \"Removes frequencies above 19.5 kHz.\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "35de140052ada3ba1bd48140d89393f600166a10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
