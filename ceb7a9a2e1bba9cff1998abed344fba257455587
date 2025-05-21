@@ -118,6 +118,30 @@
       },
       "revId": "ceb7a9a2e1bba9cff1998abed344fba257455587",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c312774_1e351cbe",
+        "filename": "modules/rtp_rtcp/source/rtp_generic_frame_descriptor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-21T18:50:54Z",
+      "side": 1,
+      "message": "and it looks like we do signed in other places too, e.g.\n  https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/video_coding/utility/simulcast_rate_allocator.cc;l\u003d58;drc\u003dc76e4f83a8c5786b463c3e55c070a21ac751b96b;bpv\u003d1;bpt\u003d1\n  \nSo move to DCHECKs?",
+      "parentUuid": "f7035c16_9a6f147a",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "ceb7a9a2e1bba9cff1998abed344fba257455587",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
