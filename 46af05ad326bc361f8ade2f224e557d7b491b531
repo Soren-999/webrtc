@@ -16,6 +16,29 @@
       "message": "PTAL. I did wonder if there is a better way to format the test names but that turned out to be too much effort",
       "revId": "46af05ad326bc361f8ade2f224e557d7b491b531",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1cabab_6b0d3a4e",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-21T05:00:35Z",
+      "side": 1,
+      "message": "good catch!\n\nbut please add a new method to the controller\n  dtls_stun_piggyback_controller_.SetStateFailed();\nor\n  dtls_stun_piggyback_controller_.SetDtlsState(dtls_state_);\n\nwhich ever you prefer.",
+      "range": {
+        "startLine": 1031,
+        "startChar": 50,
+        "endLine": 1031,
+        "endChar": 51
+      },
+      "revId": "46af05ad326bc361f8ade2f224e557d7b491b531",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
