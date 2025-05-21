@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0b7c47_d12f5eb1",
+        "filename": "modules/audio_coding/neteq/sync_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-21T05:24:12Z",
+      "side": 1,
+      "message": "It seems like that with this change, there can be no partial reads made and thereby there will be shifts in the buffers.\n\nAre there any side-effects of that? I.e., the buffer content will now be different for cases where before partial reads were made",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "35245c80145c90fe419794089caf5d07a480dd84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5570d2a8_b2587d73",
+        "filename": "modules/audio_coding/neteq/sync_buffer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-21T05:24:12Z",
+      "side": 1,
+      "message": "Good to mention how this is enforced. E.g., if enforced via a DCHECK, or whether false is returned from the function if this is not fulfilled.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 74
+      },
+      "revId": "35245c80145c90fe419794089caf5d07a480dd84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
