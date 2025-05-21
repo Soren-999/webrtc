@@ -56,6 +56,30 @@
       },
       "revId": "e3e1874da95595cbe724511590d128e16c82ec85",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1678a9c8_6bc4996c",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-21T04:31:57Z",
+      "side": 1,
+      "message": "Better indeed, also done in the other place.",
+      "parentUuid": "19d88ea5_3ad5064f",
+      "range": {
+        "startLine": 1234,
+        "startChar": 0,
+        "endLine": 1236,
+        "endChar": 57
+      },
+      "revId": "e3e1874da95595cbe724511590d128e16c82ec85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
