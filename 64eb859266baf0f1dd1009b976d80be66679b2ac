@@ -81,6 +81,30 @@
       },
       "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af2eae8_83971f15",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-21T09:16:54Z",
+      "side": 1,
+      "message": "I agree that those checks (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/audio_coding/neteq/neteq_impl.cc;l\u003d883;drc\u003d0c0e991273c90fc000527a53fac9ba96ee22078b) were probably not put in the right place (they were done in a hurry to mitigate the security issue) and would be nice to get rid of.\n\nI see the checks for the decoders now, which seems like the right place. So is it actually possible to get `channels \u003e kMaxNumberOfAudioChannels`? If that\u0027s not the case then I don\u0027t think we should add the new errors here?",
+      "parentUuid": "a90acef0_7ffcd59c",
+      "range": {
+        "startLine": 2017,
+        "startChar": 0,
+        "endLine": 2017,
+        "endChar": 63
+      },
+      "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
