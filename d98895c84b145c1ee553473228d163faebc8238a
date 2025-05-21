@@ -16,6 +16,23 @@
       "message": "Resolving comment threads.",
       "revId": "d98895c84b145c1ee553473228d163faebc8238a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81396712_0c959b73",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T14:40:00Z",
+      "side": 1,
+      "message": "Leaving this change in to make it clearer that `int` here is not the same thing as `int` elsewhere such as where `InsertPacketInternal` is called from. There we return `kFail` for example if `InsertPacketInternal` fails, which is -1. -1 is not a legal enumeration value for `NetEqImpl::Error`.",
+      "revId": "d98895c84b145c1ee553473228d163faebc8238a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
