@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9972cf3e_4345e1e2",
+        "filename": "modules/audio_processing/aec_dump/capture_stream_info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T11:43:40Z",
+      "side": 1,
+      "message": "Not removing the existing functions just yet since we\u0027ll likely use them again when the AudioFrameView compatibility has been solved",
+      "parentUuid": "57f529d3_124f977c",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "5165b09946eedd64998947a8d213558a6c772e2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b96819_09468e42",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Yes this isn\u0027t a long term solution. This change does though move dealing with the raw channel pointers, closer to the API (which we will eventually change).\n\nAn alternative approach is in another CL (as we talked about this morning)",
       "parentUuid": "a0b96819_09468e42",
+      "range": {
+        "startLine": 2252,
+        "startChar": 2,
+        "endLine": 2255,
+        "endChar": 3
+      },
+      "revId": "5165b09946eedd64998947a8d213558a6c772e2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d023e343_a86f1410",
+        "filename": "modules/audio_processing/audio_processing_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T11:43:40Z",
+      "side": 1,
+      "message": "(conversation will continue in a follow-up CL)",
+      "parentUuid": "0863b701_253910c4",
       "range": {
         "startLine": 2252,
         "startChar": 2,
