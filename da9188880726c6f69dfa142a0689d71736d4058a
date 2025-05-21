@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98c40540_2ea9e604",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T20:55:45Z",
+      "side": 1,
+      "message": "Yes agree. 😊 I decided against implementing a new version in this CL however (this is just what the implementation above does). There are other implementations around that we might be able to incorporate but due to the wraparound it\u0027s not straight forward.",
+      "parentUuid": "47d7477b_061a16b7",
+      "range": {
+        "startLine": 168,
+        "startChar": 25,
+        "endLine": 168,
+        "endChar": 40
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cb906d9_f46c49dd",
         "filename": "modules/audio_coding/neteq/audio_multi_vector.h",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-20T23:15:20Z",
       "side": 1,
       "message": "I think a docstring is needed to explain the meaning of the return value.\n Also good to mention what the role of dst is. Is the read with a length of dst.size()? Or can the read stop if the end is reached before dst.size()?\n \n \n \nI wonder a bit as well about the need for a bool as a return value. I guess it will be clear in follow-up CLs but it is a bit tricky to see how the return value should be used. E.g., is the intention that when ReadInterleavedFromIndex returns falls, the caller should resize dst? \n\nAn alternative could be to instead enforce correct size-usage by CHECKS/DCHECKS, and require all callers to set create a dst of the correct size by beforehand checking the Size() method.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 57
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8952a0_26c82126",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T20:55:45Z",
+      "side": 1,
+      "message": "absolutely - I thought I had done it but clearly had not 😊 I\u0027ll follow up tomorrow morning. In the meantime I tried to explain what\u0027s going on in the other comment thread. Hope that\u0027s helpful.",
+      "parentUuid": "0cb906d9_f46c49dd",
       "range": {
         "startLine": 90,
         "startChar": 1,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "def0c737_c3fcf841",
+        "filename": "modules/audio_coding/neteq/audio_vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T20:55:45Z",
+      "side": 1,
+      "message": "Yup - I\u0027d like to address it in a separate CL if that\u0027s alright?\n\nThis CopyTo() method takes the same steps as the above CopyTo method but just incorporates the views and return value",
+      "parentUuid": "6d9bcd4d_3a088504",
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cca25439_e071b627",
         "filename": "modules/audio_coding/neteq/audio_vector.h",
         "patchSetId": 10
@@ -77,6 +143,30 @@
       "writtenOn": "2025-05-20T23:15:20Z",
       "side": 1,
       "message": "Kind of same comment as earlier in the CL. Can we remove this bool, and instead enforce a correct calling using a CHECK/DCHECK?\nI find it a bit tricky to see a good approach that relies on acting on these return codes, instead of having an approach that before the call to CopyTo ensures that dst is the right size (e.g., if CopyTo returns null due to an incorrect size, it anyway can only act on that by correcting dst to be of the right size (in which case it might just as well do that from the start))",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586042e9_cd7cc9d2",
+        "filename": "modules/audio_coding/neteq/audio_vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T20:55:45Z",
+      "side": 1,
+      "message": "The return value isn\u0027t to address incorrect input parameters actually. It\u0027s to provide information to the caller about whether or not data is being returned back.\n\nThe logic currently goes like this:\n```\nNetEqImpl\n  -\u003e Ask SyncBuffer to read X samples \nSyncBuffer\n  -\u003e Check if X samples are available, if not, modify X --\u003e X\u0027 (max available)\nAudioMultiVector\n  -\u003e Gets request for X\u0027. Actually reads X\u0027\u0027 (which might be the same - or not)\nAudioVector\n  -\u003e Gets requested to copy X\u0027\u0027 samples. May do something, may do nothing.\n     (no checking, no return value)\n  \nThen things roll back up to SyncBuffer\n  -\u003e Based on what AudioMultiVector indicated was read (return value from\n     AudioMultiVector::ReadInterleavedFromIndex), SyncBuffer modifies its\n     internal read position. (remember that what was read might not be\n     what was requested - so this might be a problem based on what happens next)\n\nThen things roll up to NetEqImpl\n  -\u003e Check if the SyncBuffer is missing overlap_length samples. If so,\n     tell SyncBuffer to _rewind_ (change the read position back some samples)\n  -\u003e Check if the data returned from SyncBuffer was actually what was asked for.\n  -\u003e If not what was asked for... drop the data :-|\n```\n\nThat\u0027s why I\u0027m adding a return value. The point is to inform the caller if what was asked for could be returned. Not do partial reads that end up being discarded.\nThen also, reduce the likelihood of losing samples from the buffer that requires rewinding the read position.",
+      "parentUuid": "cca25439_e071b627",
       "range": {
         "startLine": 51,
         "startChar": 2,
