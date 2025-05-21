@@ -10,12 +10,16 @@
 
 #include "test/testsupport/file_utils.h"
 
-#include <stdio.h>
+#if defined(WEBRTC_POSIX)
+#include <unistd.h>
+#endif
 
 #include <algorithm>
+#include <cstdio>
 #include <fstream>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
