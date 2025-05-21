@@ -105,6 +105,30 @@
       },
       "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f3ac43_cacddef4",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-21T09:18:46Z",
+      "side": 1,
+      "message": "(I\u0027m fine with adding the CHECKs)",
+      "parentUuid": "2af2eae8_83971f15",
+      "range": {
+        "startLine": 2017,
+        "startChar": 0,
+        "endLine": 2017,
+        "endChar": 63
+      },
+      "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
