@@ -13,6 +13,7 @@
 #include <stddef.h>
 
 #include <algorithm>
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <string>
@@ -1222,6 +1223,21 @@ RTCError MediaSessionDescriptionFactory::AddDataContentForOffer(
                                       : kMediaProtocolSctp);
   data->set_use_sctpmap(session_options.use_obsolete_sctp_sdp);
   data->set_max_message_size(kSctpSendBufferSize);
+  if (current_content && current_content->media_description()) {
+    auto current_data_description =
+        current_content->media_description()->as_sctp();
+    RTC_DCHECK(current_data_description);
+    data->set_sctp_init(current_data_description->sctp_init());
+  }
+  if (!data->sctp_init().has_value()) {
+    // Create a sctp-init on subsequent offers even if the remote side
+    // has not negotiated one previously.
+    std::vector<uint8_t> example_offer_init = {
+        0x01, 0x00, 0x00, 0x1e, 0x89, 0x6c, 0xdd, 0x1d, 0x00, 0x50,
+        0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x79, 0x65, 0x1d,
+        0xc0, 0x00, 0x00, 0x04, 0x80, 0x08, 0x00, 0x06, 0x82, 0xc0};
+    data->set_sctp_init(example_offer_init);
+  }
 
   auto error = CreateContentOffer(media_description_options, session_options,
                                   RtpHeaderExtensions(), ssrc_generator(),
@@ -1442,6 +1458,24 @@ RTCError MediaSessionDescriptionFactory::AddDataContentForAnswer(
     // Respond with sctpmap if the offer uses sctpmap.
     bool offer_uses_sctpmap = offer_data_description->use_sctpmap();
     data_answer->as_sctp()->set_use_sctpmap(offer_uses_sctpmap);
+
+    // Respond with sctp-init if the offer had sctp-init.
+    if (offer_data_description->sctp_init().has_value()) {
+      if (current_content && current_content->media_description()) {
+        auto current_data_description =
+            current_content->media_description()->as_sctp();
+        RTC_DCHECK(current_data_description);
+        data_answer->as_sctp()->set_sctp_init(
+            current_data_description->sctp_init());
+      }
+      if (!data_answer->as_sctp()->sctp_init().has_value()) {
+        std::vector<uint8_t> example_answer_init = {
+            0x01, 0x00, 0x00, 0x1e, 0x5f, 0xb3, 0x74, 0x74, 0x00, 0x50,
+            0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xa1, 0xaa, 0xdc, 0x74,
+            0xc0, 0x00, 0x00, 0x04, 0x80, 0x08, 0x00, 0x06, 0x82, 0xc0};
+        data_answer->as_sctp()->set_sctp_init(example_answer_init);
+      }
+    }
   } else {
     RTC_DCHECK_NOTREACHED() << "Non-SCTP data content found";
   }
