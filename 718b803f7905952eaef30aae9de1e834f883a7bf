@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0de7e0a1_1727dead",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-05-21T18:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "069d4cb8_1d105f32",
+      "revId": "718b803f7905952eaef30aae9de1e834f883a7bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4633a30f_7459de1e",
         "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
         "patchSetId": 1
