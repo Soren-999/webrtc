@@ -337,6 +337,8 @@ if (rtc_include_tests && !build_with_chromium) {
     testonly = true
 
     sources = [
+      "allocator_override.cc",
+      "allocator_override.h",
       "audio_converter_unittest.cc",
       "audio_util_unittest.cc",
       "channel_buffer_unittest.cc",
