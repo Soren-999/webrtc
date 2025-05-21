@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63193170_3b17e15e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-21T06:39:42Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "391eaa98796c2723232103f4a04cb9e07a5854db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0f338ed_b7dc8671",
@@ -18,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf186e51_aeac285b",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-21T06:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0f338ed_b7dc8671",
+      "revId": "391eaa98796c2723232103f4a04cb9e07a5854db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea89e3f7_58f28fe0",
@@ -31,6 +66,24 @@
       "writtenOn": "2025-05-21T06:30:59Z",
       "side": 1,
       "message": "read",
+      "revId": "391eaa98796c2723232103f4a04cb9e07a5854db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccbb0f25_3a3470b8",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-21T06:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea89e3f7_58f28fe0",
       "revId": "391eaa98796c2723232103f4a04cb9e07a5854db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
