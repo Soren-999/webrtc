@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b26c28_fff3d097",
+        "filename": "rtc_base/async_dns_resolver_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-21T21:07:25Z",
+      "side": 1,
+      "message": "Nit: we need to remove this line to make the IWYU bot happy. :)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "de92eb53815b1a55ee88a00fdb807260855fa37f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
