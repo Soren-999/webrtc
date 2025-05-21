@@ -244,6 +244,10 @@ void AudioSendStream::ConfigureStream(
     rtp_rtcp_module_->SetExtmapAllowMixed(new_config.rtp.extmap_allow_mixed);
   }
 
+  if (first_time || new_config.rtp.csrcs != old_config.rtp.csrcs) {
+    channel_send_->SetCsrcs(new_config.rtp.csrcs);
+  }
+
   const ExtensionIds old_ids = FindExtensionIds(old_config.rtp.extensions);
   const ExtensionIds new_ids = FindExtensionIds(new_config.rtp.extensions);
 

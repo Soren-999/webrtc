@@ -59,6 +59,14 @@ std::string AudioSendStream::Config::Rtp::ToString() const {
   if (!mid.empty()) {
     ss << ", mid: " << mid;
   }
+  ss << ", csrcs: [";
+  for (size_t i = 0; i < csrcs.size(); ++i) {
+    ss << csrcs[i];
+    if (i != csrcs.size() - 1) {
+      ss << ", ";
+    }
+  }
+  ss << ']';
   ss << ", extmap-allow-mixed: " << (extmap_allow_mixed ? "true" : "false");
   ss << ", extensions: [";
   for (size_t i = 0; i < extensions.size(); ++i) {
