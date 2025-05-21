@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fcb4fd6_03d9e60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T13:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8cc4864_6e8e5bd4",
+      "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64dd8daf_a38ee0ad",
@@ -145,6 +163,30 @@
       "side": 1,
       "message": "Changed to checks",
       "parentUuid": "61f3ac43_cacddef4",
+      "range": {
+        "startLine": 2017,
+        "startChar": 0,
+        "endLine": 2017,
+        "endChar": 63
+      },
+      "revId": "64eb859266baf0f1dd1009b976d80be66679b2ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e9cc0e_3f50dca9",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T13:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3f0d30_96d4e71c",
       "range": {
         "startLine": 2017,
         "startChar": 0,
