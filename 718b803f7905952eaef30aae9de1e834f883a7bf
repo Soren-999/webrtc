@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae440e6_637e7132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T13:43:47Z",
+      "side": 1,
+      "message": "lgtm % prefer if we can use thread annotations instead of asserting at runtime.",
+      "revId": "718b803f7905952eaef30aae9de1e834f883a7bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069d4cb8_1d105f32",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T13:43:47Z",
+      "side": 1,
+      "message": "can thread annotations be used instead?\n(RTC_EXCLUSIVE_LOCKS_REQUIRED)",
+      "revId": "718b803f7905952eaef30aae9de1e834f883a7bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4633a30f_7459de1e",
+        "filename": "modules/desktop_capture/mac/sck_picker_handle.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T13:43:47Z",
+      "side": 1,
+      "message": "great that we can still keep this",
+      "revId": "718b803f7905952eaef30aae9de1e834f883a7bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

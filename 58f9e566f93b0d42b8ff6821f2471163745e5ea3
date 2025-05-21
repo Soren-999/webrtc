@@ -16,6 +16,24 @@
       "message": "This one is a bit of a drive-by. I don\u0027t think it\u0027s a problem, but no members accessed here require the checker, so I removed that check.",
       "revId": "58f9e566f93b0d42b8ff6821f2471163745e5ea3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55373eb6_036da3d9",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T13:43:47Z",
+      "side": 0,
+      "message": "ack",
+      "parentUuid": "2d086fa9_0406bd27",
+      "revId": "58f9e566f93b0d42b8ff6821f2471163745e5ea3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
