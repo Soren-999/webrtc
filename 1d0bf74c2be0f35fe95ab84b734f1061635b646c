@@ -16,6 +16,23 @@
       "message": "Question for the reviewer: I got a presubmit warning about changing the interface rtp_sender_video.h. Please let me know if I should add a separate overload instead of modifying the existing SendEncodedImage.\n\n(Also a bit unsure if I\u0027ve filled out the bug field correctly. Might need to file a webrtc bug?)",
       "revId": "1d0bf74c2be0f35fe95ab84b734f1061635b646c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0297d1d8_9d1e4526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-21T09:23:26Z",
+      "side": 1,
+      "message": "1) LGTM minus below\n\n\n2) Please add to description that this is part of a series\nthat will pipe this all the way up to webrtc/api (maybe link that cl?)\n\n3) if you add a mutex for writing,\nyou need a mutex for reading...",
+      "revId": "1d0bf74c2be0f35fe95ab84b734f1061635b646c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
