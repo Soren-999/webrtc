@@ -22,6 +22,30 @@
       },
       "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0edc405_0498eaac",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T21:06:56Z",
+      "side": 0,
+      "message": "`SetSampleRateAndChannels` below will have crashed if these conditions were not met. That\u0027s a change that only recently landed though (but not in this CL), but it gives confidence to remove these checks now. The DCHECK above, in this CL, is a sanity check + documentation about that condition already being met.",
+      "parentUuid": "fed92c99_93b59dae",
+      "range": {
+        "startLine": 764,
+        "startChar": 4,
+        "endLine": 771,
+        "endChar": 5
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

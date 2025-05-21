@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c5e215f_37b74d16",
+        "filename": "modules/audio_coding/neteq/sync_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T21:06:56Z",
+      "side": 1,
+      "message": "Yes, the partial reads were adding complexity and actually caused the partial audio data to be discarded.\n\nI tried to summarize this here:\nhttps://webrtc-review.googlesource.com/c/src/+/392143/10/modules/audio_coding/neteq/audio_vector.h#51",
+      "parentUuid": "8e0b7c47_d12f5eb1",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "35245c80145c90fe419794089caf5d07a480dd84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5570d2a8_b2587d73",
         "filename": "modules/audio_coding/neteq/sync_buffer.h",
         "patchSetId": 16
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-21T05:24:12Z",
       "side": 1,
       "message": "Good to mention how this is enforced. E.g., if enforced via a DCHECK, or whether false is returned from the function if this is not fulfilled.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 74
+      },
+      "revId": "35245c80145c90fe419794089caf5d07a480dd84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac80eb96_52a274d1",
+        "filename": "modules/audio_coding/neteq/sync_buffer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-21T21:06:56Z",
+      "side": 1,
+      "message": "In terms of checks in practice, it basically relies on checks in AudioFrame, InterleavedView and NetEqImpl. SyncBuffer just has a dcheck for the channels, but this comment is just to help the next person looking at the code understand it.",
+      "parentUuid": "5570d2a8_b2587d73",
       "range": {
         "startLine": 87,
         "startChar": 4,
