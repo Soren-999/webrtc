@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58211df_021afa76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-05-22T13:32:57Z",
+      "side": 1,
+      "message": "A suggestion for the audio part that already have an encoder queue.",
+      "revId": "02763d13bd991aceb9df50f617907c9e61cd87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec7dd22_db4c35ba",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-05-22T13:32:57Z",
+      "side": 1,
+      "message": "encoder_queue_checker_",
+      "range": {
+        "startLine": 328,
+        "startChar": 46,
+        "endLine": 328,
+        "endChar": 58
+      },
+      "revId": "02763d13bd991aceb9df50f617907c9e61cd87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece85823_715dcdd3",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-05-22T13:32:57Z",
+      "side": 1,
+      "message": "avoid mutex. Ensure csrcs_ is only modified and used on the encoder_queue_. When set, post to the encoder queue.",
+      "range": {
+        "startLine": 406,
+        "startChar": 20,
+        "endLine": 406,
+        "endChar": 32
+      },
+      "revId": "02763d13bd991aceb9df50f617907c9e61cd87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18593e5_eb959aed",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-05-22T13:32:57Z",
+      "side": 1,
+      "message": "Avoid mutex. RTC_DCHECK_RUN_ON(\u0026worker_thread_checker_);\n  std::vector\u003c\u003e csrcs \u003d ..., \n  encoder_queue_-\u003ePostTask([this, csrcs\u003d std::move(....) ]() mutable {\n    RTC_DCHECK_RUN_ON(\u0026encoder_queue_checker_);\n    csrcs_ \u003d ... \n  });",
+      "range": {
+        "startLine": 708,
+        "startChar": 2,
+        "endLine": 708,
+        "endChar": 11
+      },
+      "revId": "02763d13bd991aceb9df50f617907c9e61cd87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
