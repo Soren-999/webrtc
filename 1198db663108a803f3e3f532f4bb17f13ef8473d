@@ -22,6 +22,30 @@
       },
       "revId": "1198db663108a803f3e3f532f4bb17f13ef8473d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c9af175_08da9f72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-22T12:51:46Z",
+      "side": 1,
+      "message": "Here\u0027s the comment thread I mentioned earlier that goes through the current steps in neteq. The general neteq behavior is unchanged. The change affects an error case where NetEq would currently return an underrun and leave SyncBuffer in a state where we\u0027d drop audio samples:\n\nhttps://webrtc-review.googlesource.com/c/src/+/392143/10/modules/audio_coding/neteq/audio_vector.h#51\n\nThere\u0027s additional info about the general need around buffer management in the linked issue.",
+      "parentUuid": "0ad882c3_5cd3f1e3",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "1198db663108a803f3e3f532f4bb17f13ef8473d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
