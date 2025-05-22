@@ -61,8 +61,10 @@ bool ResamplerHelper::MaybeResample(int desired_sample_rate_hz,
     // Muted frames will already have the audio buffer zeroed out.
     if (!audio_frame->muted()) {
       resampler_.Resample(src, dst);
+      resampled_last_output_frame_ = true;
+    } else {
+      resampled_last_output_frame_ = false;
     }
-    resampled_last_output_frame_ = true;
   } else {
     resampled_last_output_frame_ = false;
     // We might end up here ONLY if codec is changed.
