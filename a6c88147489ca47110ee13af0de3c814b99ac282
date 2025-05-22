@@ -16,6 +16,24 @@
       "message": "Admittedly, since this is just a log, it\u0027s less important. But in order to not set suboptimal prcedents...\n\nRelying on the order of values in an enum comes with some risks.\n\nAt the very least, I\u0027d suggest commenting over the enum definition that the order of values is considered meaningful, and that reordering of values, or introducing new values, should only be done after all code referring to the values has been examined and was determined to still be correct.\n\nOr you could just spell out the values you expect here. I\u0027d go with that.",
       "revId": "a6c88147489ca47110ee13af0de3c814b99ac282",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2562fa37_61d1f40f",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-22T11:37:35Z",
+      "side": 1,
+      "message": "in fact I agree,\nlet\u0027s not be sloppy!\nThanks Elad!",
+      "parentUuid": "1e2d6ec7_207db5a2",
+      "revId": "a6c88147489ca47110ee13af0de3c814b99ac282",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
