@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <iterator>
+#include <vector>
 
 #include "api/array_view.h"
 #include "rtc_base/checks.h"
@@ -128,38 +129,62 @@ class InterleavedView {
   ArrayView<T> data_;
 };
 
-template <typename T>
+template <typename T, size_t DefaultChannelCount = 2>
 class DeinterleavedView {
  public:
   using value_type = T;
+  using variant_type = std::variant<T* const*, T*>;
 
   DeinterleavedView() = default;
 
+  // Map a flat buffer into distinct channels (byte aligned).
   template <typename U>
   DeinterleavedView(U* data, size_t samples_per_channel, size_t num_channels)
       : num_channels_(num_channels),
         samples_per_channel_(samples_per_channel),
-        data_(data, num_channels * samples_per_channel_) {}
+        data_(data) {}
+
+  // Map an array of separate channel pointers.
+  template <typename U>
+  DeinterleavedView(U* const* channels,
+                    size_t samples_per_channel,
+                    size_t num_channels)
+      : num_channels_(num_channels),
+        samples_per_channel_(samples_per_channel),
+        data_(channels) {}
+
+  // Construct from a absl::InlinedVector of channel pointers.
+  template <typename U>
+  DeinterleavedView(const std::vector<U*>& channels, size_t samples_per_channel)
+      : num_channels_(channels.size()),
+        samples_per_channel_(samples_per_channel),
+        data_(channels.data()) {}
 
   template <typename U>
   DeinterleavedView(const DeinterleavedView<U>& other)
-      : num_channels_(other.num_channels()),
-        samples_per_channel_(other.samples_per_channel()),
-        data_(other.data()) {}
+      : num_channels_(other.num_channels_),
+        samples_per_channel_(other.samples_per_channel()) {
+    if (other.is_ptr_array()) {
+      data_ = std::get<U* const*>(other.data_);
+    } else {
+      data_ = std::get<U*>(other.data_);
+    }
+  }
 
   // Returns a deinterleaved channel where `idx` is the zero based index,
   // in the range [0 .. num_channels()-1].
   MonoView<T> operator[](size_t idx) const {
-    RTC_DCHECK_LT(idx, num_channels_);
-    return MonoView<T>(&data_[idx * samples_per_channel_],
+    RTC_DCHECK_LT(idx, num_channels());
+    if (is_ptr_array())
+      return MonoView<T>(std::get<T* const*>(data_)[idx], samples_per_channel_);
+    return MonoView<T>(&std::get<T*>(data_)[idx * samples_per_channel_],
                        samples_per_channel_);
   }
 
   size_t num_channels() const { return num_channels_; }
   size_t samples_per_channel() const { return samples_per_channel_; }
-  ArrayView<T> data() const { return data_; }
-  bool empty() const { return data_.empty(); }
-  size_t size() const { return data_.size(); }
+  bool empty() const { return num_channels_ == 0u; }
+  size_t size() const { return num_channels_ * samples_per_channel_; }
 
   // Returns the first (and possibly only) channel.
   MonoView<T> AsMono() const {
@@ -167,12 +192,22 @@ class DeinterleavedView {
     return (*this)[0];
   }
 
+  void Clear() {
+    for (size_t i = 0u; i < num_channels_; ++i) {
+      MonoView<T> view = (*this)[i];
+      ClearSamples(view);
+    }
+  }
+
  private:
-  // TODO(tommi): Consider having these be stored as uint16_t to save a few
-  // bytes per view. Use `dchecked_cast` to support size_t during construction.
+  bool is_ptr_array() const { return std::holds_alternative<T* const*>(data_); }
+
+  template <typename U, size_t DefaultChannelCountU>
+  friend class DeinterleavedView;
+
   size_t num_channels_ = 0u;
   size_t samples_per_channel_ = 0u;
-  ArrayView<T> data_;
+  variant_type data_;
 };
 
 template <typename T>
