@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c525bd_9d736b59",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8502,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-05-22T12:35:55Z",
+      "side": 1,
+      "message": "Maybe you can check number of (successful) encodes here? After all, the fix is to make sure we resume encode after reconfigure.",
+      "revId": "0127f6d1aa1503038c264f289108559caab526c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
