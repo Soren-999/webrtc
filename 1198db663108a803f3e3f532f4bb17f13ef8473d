@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad882c3_5cd3f1e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-22T08:00:17Z",
+      "side": 1,
+      "message": "Could you explain more? Why is this *needed*? It seems like this will change the behavior of what we currently do.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "1198db663108a803f3e3f532f4bb17f13ef8473d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
