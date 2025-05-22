@@ -20,7 +20,6 @@
 #include "api/audio/create_audio_device_module.h"
 #include "api/call/transport.h"
 #include "api/environment/environment.h"
-#include "api/environment/environment_factory.h"
 #include "api/field_trials_view.h"
 #include "api/make_ref_counted.h"
 #include "api/rtc_event_log/rtc_event_log.h"
@@ -409,8 +408,7 @@ std::unique_ptr<VideoEncoder> VideoQualityTest::CreateVideoEncoder(
 
 VideoQualityTest::VideoQualityTest(
     std::unique_ptr<InjectionComponents> injection_components)
-    : env_(CreateEnvironment()),
-      video_decoder_factory_(
+    : video_decoder_factory_(
           [this](const Environment& env, const SdpVideoFormat& format) {
             return this->CreateVideoDecoder(env, format);
           }),
@@ -431,6 +429,7 @@ VideoQualityTest::VideoQualityTest(
   if (injection_components_ == nullptr) {
     injection_components_ = std::make_unique<InjectionComponents>();
   }
+  field_trials_.Merge(injection_components_->field_trials);
   if (injection_components_->video_decoder_factory != nullptr) {
     decoder_factory_ = std::move(injection_components_->video_decoder_factory);
   } else {
