@@ -921,6 +921,7 @@ int NetEqImpl::GetAudioInternal(AudioFrame* audio_frame,
                                  missing_lookahead_samples);
   }
   if (audio_frame->samples_per_channel_ != output_size_samples_) {
+    RTC_CHECK(false);
     RTC_LOG(LS_ERROR) << "audio_frame->samples_per_channel_ ("
                       << audio_frame->samples_per_channel_
                       << ") != output_size_samples_ (" << output_size_samples_

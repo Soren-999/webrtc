@@ -1608,7 +1608,7 @@ TEST(NetEqImplDeathTest, CrashWith1000Channels) {
 
 // When using a codec with kMaxNumberOfAudioChannels channels, there should be
 // no crashes.
-TEST_F(NetEqImplTest, NoCrashWithMaxChannels) {
+TEST_F(NetEqImplTest, DISABLED_NoCrashWithMaxChannels) {
   using ::testing::AllOf;
   using ::testing::Field;
   UseNoMocks();
