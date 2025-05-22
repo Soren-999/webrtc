@@ -186,11 +186,9 @@ RtpPayloadParams::RtpPayloadParams(const uint32_t ssrc,
                                    const FieldTrialsView& trials)
     : ssrc_(ssrc),
       generic_picture_id_experiment_(
-          absl::StartsWith(trials.Lookup("WebRTC-GenericPictureId"),
-                           "Enabled")),
-      simulate_generic_structure_(absl::StartsWith(
-          trials.Lookup("WebRTC-GenericCodecDependencyDescriptor"),
-          "Enabled")) {
+          trials.IsEnabled("WebRTC-GenericPictureId")),
+      simulate_generic_structure_(
+          trials.IsEnabled("WebRTC-GenericCodecDependencyDescriptor")) {
   for (auto& spatial_layer : last_frame_id_)
     spatial_layer.fill(-1);
 

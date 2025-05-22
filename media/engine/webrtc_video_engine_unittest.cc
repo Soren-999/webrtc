@@ -115,12 +115,12 @@
 #include "rtc_base/numerics/safe_conversions.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/time_utils.h"
+#include "test/create_test_field_trials.h"
 #include "test/fake_decoder.h"
 #include "test/frame_forwarder.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/rtcp_packet_parser.h"
-#include "test/scoped_key_value_config.h"
 #include "test/time_controller/simulated_time_controller.h"
 #include "video/config/encoder_stream_factory.h"
 #include "video/config/simulcast.h"
@@ -149,7 +149,6 @@ using ::testing::WithArg;
 using ::webrtc::test::FrameForwarder;
 using ::webrtc::test::FunctionVideoDecoderFactory;
 using ::webrtc::test::RtcpPacketParser;
-using ::webrtc::test::ScopedKeyValueConfig;
 
 
 static const uint8_t kRedRtxPayloadType = 125;
@@ -424,7 +423,7 @@ class WebRtcVideoEngineTest : public ::testing::Test {
 
   void ExpectRtpCapabilitySupport(const char* uri, bool supported) const;
 
-  ScopedKeyValueConfig field_trials_;
+  FieldTrials field_trials_ = CreateTestFieldTrials();
   GlobalSimulatedTimeController time_controller_;
   Environment env_;
   // Used in WebRtcVideoEngineVoiceTest, but defined here so it's properly
@@ -1000,8 +999,7 @@ void WebRtcVideoEngineTest::ExpectRtpCapabilitySupport(const char* uri,
 }
 
 TEST_F(WebRtcVideoEngineTest, ReceiveBufferSizeViaFieldTrial) {
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-ReceiveBufferSize/size_bytes:10000/");
+  field_trials_.Set("WebRTC-ReceiveBufferSize", "size_bytes:10000");
   std::unique_ptr<VideoMediaReceiveChannelInterface> receive_channel =
       engine_.CreateReceiveChannel(call_.get(), GetMediaConfig(),
                                    VideoOptions(), CryptoOptions());
@@ -1014,8 +1012,7 @@ TEST_F(WebRtcVideoEngineTest, ReceiveBufferSizeViaFieldTrial) {
 TEST_F(WebRtcVideoEngineTest, TooLowReceiveBufferSizeViaFieldTrial) {
   // 10000001 is too high, it will revert to the default
   // kVideoRtpRecvBufferSize.
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-ReceiveBufferSize/size_bytes:10000001/");
+  field_trials_.Set("WebRTC-ReceiveBufferSize", "size_bytes:10000001");
   std::unique_ptr<VideoMediaReceiveChannelInterface> receive_channel =
       engine_.CreateReceiveChannel(call_.get(), GetMediaConfig(),
                                    VideoOptions(), CryptoOptions());
@@ -1027,8 +1024,7 @@ TEST_F(WebRtcVideoEngineTest, TooLowReceiveBufferSizeViaFieldTrial) {
 
 TEST_F(WebRtcVideoEngineTest, TooHighReceiveBufferSizeViaFieldTrial) {
   // 9999 is too low, it will revert to the default kVideoRtpRecvBufferSize.
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-ReceiveBufferSize/size_bytes:9999/");
+  field_trials_.Set("WebRTC-ReceiveBufferSize", "size_bytes:9999");
   std::unique_ptr<VideoMediaReceiveChannelInterface> receive_channel =
       engine_.CreateReceiveChannel(call_.get(), GetMediaConfig(),
                                    VideoOptions(), CryptoOptions());
@@ -1266,8 +1262,7 @@ TEST_F(WebRtcVideoEngineTest, Flexfec03SendCodecEnablesWithFieldTrial) {
 
   EXPECT_THAT(engine_.LegacySendCodecs(), Not(Contains(flexfec)));
 
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-FlexFEC-03-Advertised/Enabled/");
+  field_trials_.Set("WebRTC-FlexFEC-03-Advertised", "Enabled");
   EXPECT_THAT(engine_.LegacySendCodecs(), Contains(flexfec));
 }
 
@@ -1278,8 +1273,7 @@ TEST_F(WebRtcVideoEngineTest, Flexfec03LowerPayloadTypeRange) {
   auto flexfec = Field("name", &Codec::name, "flexfec-03");
 
   // FlexFEC is active with field trial.
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-FlexFEC-03-Advertised/Enabled/");
+  field_trials_.Set("WebRTC-FlexFEC-03-Advertised", "Enabled");
   auto send_codecs = engine_.LegacySendCodecs();
   auto it = std::find_if(
       send_codecs.begin(), send_codecs.end(),
@@ -1394,7 +1388,7 @@ TEST_F(WebRtcVideoEngineTest, GetSourcesWithNonExistingSsrc) {
 TEST(WebRtcVideoEngineNewVideoCodecFactoryTest, NullFactories) {
   std::unique_ptr<VideoEncoderFactory> encoder_factory;
   std::unique_ptr<VideoDecoderFactory> decoder_factory;
-  FieldTrialBasedConfig trials;
+  FieldTrials trials = CreateTestFieldTrials();
   WebRtcVideoEngine engine(std::move(encoder_factory),
                            std::move(decoder_factory), trials);
   EXPECT_EQ(0u, engine.LegacySendCodecs().size());
@@ -1405,7 +1399,7 @@ TEST(WebRtcVideoEngineNewVideoCodecFactoryTest, EmptyFactories) {
   // `engine` take ownership of the factories.
   MockVideoEncoderFactory* encoder_factory = new MockVideoEncoderFactory();
   MockVideoDecoderFactory* decoder_factory = new MockVideoDecoderFactory();
-  FieldTrialBasedConfig trials;
+  FieldTrials trials = CreateTestFieldTrials();
   WebRtcVideoEngine engine(
       (std::unique_ptr<VideoEncoderFactory>(encoder_factory)),
       (std::unique_ptr<VideoDecoderFactory>(decoder_factory)), trials);
@@ -1431,7 +1425,7 @@ TEST(WebRtcVideoEngineNewVideoCodecFactoryTest, Vp8) {
   EXPECT_CALL(*rate_allocator_factory,
               Create(_, Field(&VideoCodec::codecType, kVideoCodecVP8)))
       .WillOnce([] { return std::make_unique<MockVideoBitrateAllocator>(); });
-  FieldTrialBasedConfig trials;
+  FieldTrials trials = CreateTestFieldTrials();
   WebRtcVideoEngine engine(
       (std::unique_ptr<VideoEncoderFactory>(encoder_factory)),
       (std::unique_ptr<VideoDecoderFactory>(decoder_factory)), trials);
@@ -1595,8 +1589,6 @@ TEST_F(WebRtcVideoEngineTest, SetVideoRtxEnabled) {
   std::vector<Codec> send_codecs;
   std::vector<Codec> recv_codecs;
 
-  ScopedKeyValueConfig field_trials;
-
   // Don't want RTX
   send_codecs = engine_.LegacySendCodecs(false);
   EXPECT_FALSE(HasAnyRtxCodec(send_codecs));
@@ -1663,7 +1655,7 @@ class WebRtcVideoChannelEncodedFrameCallbackTest : public ::testing::Test {
 
   static const std::vector<SdpVideoFormat> kSdpVideoFormats;
   GlobalSimulatedTimeController time_controller_{Timestamp::Seconds(1000)};
-  ScopedKeyValueConfig field_trials_;
+  FieldTrials field_trials_ = CreateTestFieldTrials();
   Environment env_;
   std::unique_ptr<Call> call_;
   std::unique_ptr<VideoBitrateAllocatorFactory>
@@ -2001,8 +1993,7 @@ class WebRtcVideoChannelBaseTest : public ::testing::Test {
 
   GlobalSimulatedTimeController time_controller_{Timestamp::Seconds(1000)};
 
-  ScopedKeyValueConfig field_trials_;
-  std::unique_ptr<ScopedKeyValueConfig> override_field_trials_;
+  FieldTrials field_trials_ = CreateTestFieldTrials();
   Environment env_;
   std::unique_ptr<Call> call_;
   std::unique_ptr<VideoBitrateAllocatorFactory>
@@ -3176,8 +3167,7 @@ TEST_F(WebRtcVideoChannelTest, RecvAbsoluteSendTimeHeaderExtensions) {
 }
 
 TEST_F(WebRtcVideoChannelTest, FiltersExtensionsPicksTransportSeqNum) {
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-FilterAbsSendTimeExtension/Enabled/");
+  field_trials_.Set("WebRTC-FilterAbsSendTimeExtension", "Enabled");
   // Enable three redundant extensions.
   std::vector<std::string> extensions;
   extensions.push_back(RtpExtension::kAbsSendTimeUri);
@@ -3410,15 +3400,13 @@ TEST_F(WebRtcVideoChannelTest, LossNotificationIsDisabledByDefault) {
 }
 
 TEST_F(WebRtcVideoChannelTest, LossNotificationIsEnabledByFieldTrial) {
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-RtcpLossNotification/Enabled/");
+  field_trials_.Set("WebRTC-RtcpLossNotification", "Enabled");
   ResetTest();
   TestLossNotificationState(true);
 }
 
 TEST_F(WebRtcVideoChannelTest, LossNotificationCanBeEnabledAndDisabled) {
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-RtcpLossNotification/Enabled/");
+  field_trials_.Set("WebRTC-RtcpLossNotification", "Enabled");
   ResetTest();
 
   AssignDefaultCodec();
@@ -4225,9 +4213,8 @@ TEST_F(WebRtcVideoChannelTest, VerifyMinBitrate) {
 }
 
 TEST_F(WebRtcVideoChannelTest, VerifyMinBitrateWithForcedFallbackFieldTrial) {
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_,
-      "WebRTC-VP8-Forced-Fallback-Encoder-v2/Enabled-1,2,34567/");
+  field_trials_.Set("WebRTC-VP8-Forced-Fallback-Encoder-v2",
+                    "Enabled-1,2,34567");
   std::vector<VideoStream> streams = AddSendStream()->GetVideoStreams();
   ASSERT_EQ(1u, streams.size());
   EXPECT_EQ(34567, streams[0].min_bitrate_bps);
@@ -4235,8 +4222,7 @@ TEST_F(WebRtcVideoChannelTest, VerifyMinBitrateWithForcedFallbackFieldTrial) {
 
 TEST_F(WebRtcVideoChannelTest,
        BalancedDegradationPreferenceNotSupportedWithoutFieldtrial) {
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-Video-BalancedDegradation/Disabled/");
+  field_trials_.Set("WebRTC-Video-BalancedDegradation", "Disabled");
   const bool kResolutionScalingEnabled = true;
   const bool kFpsScalingEnabled = false;
   TestDegradationPreference(kResolutionScalingEnabled, kFpsScalingEnabled);
@@ -4244,8 +4230,7 @@ TEST_F(WebRtcVideoChannelTest,
 
 TEST_F(WebRtcVideoChannelTest,
        BalancedDegradationPreferenceSupportedBehindFieldtrial) {
-  ScopedKeyValueConfig override_field_trials(
-      field_trials_, "WebRTC-Video-BalancedDegradation/Enabled/");
+  field_trials_.Set("WebRTC-Video-BalancedDegradation", "Enabled");
   const bool kResolutionScalingEnabled = true;
   const bool kFpsScalingEnabled = true;
   TestDegradationPreference(kResolutionScalingEnabled, kFpsScalingEnabled);
@@ -8081,7 +8066,7 @@ class WebRtcVideoChannelScaleResolutionDownByTest
 TEST_P(WebRtcVideoChannelScaleResolutionDownByTest, ScaleResolutionDownBy) {
   ScaleResolutionDownByTestParameters test_params = std::get<0>(GetParam());
   std::string codec_name = std::get<1>(GetParam());
-  ScopedKeyValueConfig field_trial(field_trials_, test_params.field_trials);
+  field_trials_.Merge(FieldTrials(test_params.field_trials));
   // Set up WebRtcVideoChannel for 3-layer simulcast.
   encoder_factory_->AddSupportedVideoCodecType(codec_name);
   VideoSenderParameters parameters;
@@ -9106,8 +9091,7 @@ TEST_F(WebRtcVideoChannelTest,
 }
 
 TEST_F(WebRtcVideoChannelTest, SetMixedCodecSimulcastStreamConfig) {
-  ScopedKeyValueConfig field_trials(field_trials_,
-                                    "WebRTC-MixedCodecSimulcast/Enabled/");
+  field_trials_.Set("WebRTC-MixedCodecSimulcast", "Enabled");
 
   StreamParams sp = CreateSimStreamParams("cname", {123, 456, 789});
 
@@ -9156,8 +9140,7 @@ TEST_F(WebRtcVideoChannelTest, SetMixedCodecSimulcastStreamConfig) {
 #if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
 TEST_F(WebRtcVideoChannelTest,
        SetMixedCodecSimulcastWithDifferentConfigSettingsSizes) {
-  test::ScopedKeyValueConfig field_trials(
-      field_trials_, "WebRTC-MixedCodecSimulcast/Enabled/");
+  field_trials_.Set("WebRTC-MixedCodecSimulcast", "Enabled");
   AddSendStream();
 
   VideoSenderParameters parameters;
@@ -9861,7 +9844,7 @@ class WebRtcVideoChannelSimulcastTest : public ::testing::Test {
     return streams[streams.size() - 1];
   }
 
-  ScopedKeyValueConfig field_trials_;
+  FieldTrials field_trials_ = CreateTestFieldTrials();
   FakeCall fake_call_;
   FakeWebRtcVideoEncoderFactory* encoder_factory_;
   FakeWebRtcVideoDecoderFactory* decoder_factory_;

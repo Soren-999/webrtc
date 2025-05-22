@@ -146,6 +146,20 @@ rtc_library("create_frame_generator_capturer") {
   ]
 }
 
+rtc_library("create_test_field_trials") {
+  testonly = true
+  sources = [
+    "create_test_field_trials.cc",
+    "create_test_field_trials.h",
+  ]
+  deps = [
+    ":test_flags",
+    "../api:field_trials",
+    "//third_party/abseil-cpp/absl/flags:flag",
+    "//third_party/abseil-cpp/absl/strings:string_view",
+  ]
+}
+
 rtc_library("frame_generator_capturer") {
   visibility = [ "*" ]
   testonly = true
@@ -313,19 +327,13 @@ rtc_library("rtp_test_utils") {
   ]
 }
 
+# TODO(danilchap): Delete
 rtc_library("field_trial") {
   testonly = true
   visibility = [ "*" ]
-  sources = [
-    "field_trial.cc",
-    "field_trial.h",
-  ]
+  sources = [ "field_trial.h" ]
 
-  deps = [
-    "../rtc_base:checks",
-    "../system_wrappers:field_trial",
-    "//third_party/abseil-cpp/absl/strings:string_view",
-  ]
+  deps = []
 }
 
 rtc_library("explicit_key_value_config") {
@@ -1244,6 +1252,7 @@ if (!build_with_chromium) {
     ]
 
     deps = [
+      ":create_test_field_trials",
       ":direct_transport",
       ":encoder_settings",
       ":fake_video_codecs",
@@ -1260,13 +1269,17 @@ if (!build_with_chromium) {
       "..//test/network:simulated_network",
       "../api:array_view",
       "../api:create_frame_generator",
+      "../api:fec_controller_api",
+      "../api:field_trials",
       "../api:frame_generator_api",
+      "../api:network_state_predictor_api",
       "../api:rtp_headers",
       "../api:rtp_parameters",
       "../api:scoped_refptr",
       "../api:simulated_network_api",
       "../api:transport_api",
       "../api/audio:audio_device",
+      "../api/audio:audio_processing",
       "../api/audio:builtin_audio_processing_builder",
       "../api/audio_codecs:audio_codecs_api",
       "../api/audio_codecs:builtin_audio_decoder_factory",
@@ -1278,6 +1291,7 @@ if (!build_with_chromium) {
       "../api/test/video:function_video_factory",
       "../api/transport:bitrate_settings",
       "../api/transport:field_trial_based_config",
+      "../api/transport:network_control",
       "../api/units:time_delta",
       "../api/video:builtin_video_bitrate_allocator_factory",
       "../api/video:video_bitrate_allocator_factory",
@@ -1287,6 +1301,7 @@ if (!build_with_chromium) {
       "../call",
       "../call:call_interfaces",
       "../call:fake_network",
+      "../call:rtp_interfaces",
       "../call:simulated_packet_receiver",
       "../call:video_receive_stream_api",
       "../call:video_send_stream_api",

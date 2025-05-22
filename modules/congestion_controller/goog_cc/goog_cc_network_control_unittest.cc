@@ -21,6 +21,7 @@
 #include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/test/network_emulation/create_cross_traffic.h"
 #include "api/test/network_emulation/cross_traffic.h"
 #include "api/transport/goog_cc_factory.h"
@@ -31,8 +32,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "call/video_receive_stream.h"
-#include "logging/rtc_event_log/mock/mock_rtc_event_log.h"
-#include "test/field_trial.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/network/network_emulation.h"
@@ -180,10 +180,15 @@ TransportPacketsFeedback CreateTransportPacketsFeedback(
 
 // Scenarios:
 
-void UpdatesTargetRateBasedOnLinkCapacity(absl::string_view test_name = "") {
+void UpdatesTargetRateBasedOnLinkCapacity(
+    absl::string_view test_name = "",
+    const FieldTrials* extra_field_trials = nullptr) {
   auto factory = CreateFeedbackOnlyFactory();
   Scenario s("googcc_unit/target_capacity" + std::string(test_name), false);
   CallClientConfig config;
+  if (extra_field_trials != nullptr) {
+    config.field_trials.Merge(*extra_field_trials);
+  }
   config.transport.cc_factory = &factory;
   config.transport.rates.min_rate = DataRate::KilobitsPerSec(10);
   config.transport.rates.max_rate = DataRate::KilobitsPerSec(1500);
@@ -262,7 +267,10 @@ DataRate RunRembDipScenario(absl::string_view test_name) {
 
 class NetworkControllerTestFixture {
  public:
-  NetworkControllerTestFixture() : factory_() {}
+  explicit NetworkControllerTestFixture(absl::string_view field_trials = "")
+      : env_(CreateEnvironment(std::make_unique<FieldTrials>(
+            CreateTestFieldTrials(field_trials)))),
+        factory_() {}
   explicit NetworkControllerTestFixture(GoogCcFactoryConfig googcc_config)
       : factory_(std::move(googcc_config)) {}
 
@@ -289,8 +297,7 @@ class NetworkControllerTestFixture {
     return config;
   }
 
-  NiceMock<MockRtcEventLog> event_log_;
-  const Environment env_ = CreateEnvironment(&event_log_);
+  const Environment env_ = CreateEnvironment();
   GoogCcNetworkControllerFactory factory_;
 };
 
@@ -439,9 +446,9 @@ TEST(GoogCcNetworkControllerTest, UpdatesDelayBasedEstimate) {
 }
 
 TEST(GoogCcNetworkControllerTest, LimitPacingFactorToUpperLinkCapacity) {
-  ScopedFieldTrials trial(
+  NetworkControllerTestFixture fixture(
+      /*field_trials=*/
       "WebRTC-Bwe-LimitPacingFactorByUpperLinkCapacityEstimate/Enabled/");
-  NetworkControllerTestFixture fixture;
   std::unique_ptr<NetworkControllerInterface> controller =
       fixture.CreateController();
   Timestamp current_time = Timestamp::Millis(123);
@@ -472,8 +479,6 @@ TEST(GoogCcNetworkControllerTest, LimitPacingFactorToUpperLinkCapacity) {
 // Test congestion window pushback on network delay happens.
 TEST(GoogCcScenario, CongestionWindowPushbackOnNetworkDelay) {
   auto factory = CreateFeedbackOnlyFactory();
-  ScopedFieldTrials trial(
-      "WebRTC-CongestionWindow/QueueSize:800,MinBitrate:30000/");
   Scenario s("googcc_unit/cwnd_on_delay", false);
   auto send_net =
       s.CreateMutableSimulationNode([=](NetworkSimulationConfig* c) {
@@ -483,6 +488,8 @@ TEST(GoogCcScenario, CongestionWindowPushbackOnNetworkDelay) {
   auto ret_net = s.CreateSimulationNode(
       [](NetworkSimulationConfig* c) { c->delay = TimeDelta::Millis(100); });
   CallClientConfig config;
+  config.field_trials.Set("WebRTC-CongestionWindow",
+                          "QueueSize:800,MinBitrate:30000");
   config.transport.cc_factory = &factory;
   // Start high so bandwidth drop has max effect.
   config.transport.rates.start_rate = DataRate::KilobitsPerSec(300);
@@ -506,8 +513,6 @@ TEST(GoogCcScenario, CongestionWindowPushbackOnNetworkDelay) {
 // Test congestion window pushback on network delay happens.
 TEST(GoogCcScenario, CongestionWindowPushbackDropFrameOnNetworkDelay) {
   auto factory = CreateFeedbackOnlyFactory();
-  ScopedFieldTrials trial(
-      "WebRTC-CongestionWindow/QueueSize:800,MinBitrate:30000,DropFrame:true/");
   Scenario s("googcc_unit/cwnd_on_delay", false);
   auto send_net =
       s.CreateMutableSimulationNode([=](NetworkSimulationConfig* c) {
@@ -517,6 +522,8 @@ TEST(GoogCcScenario, CongestionWindowPushbackDropFrameOnNetworkDelay) {
   auto ret_net = s.CreateSimulationNode(
       [](NetworkSimulationConfig* c) { c->delay = TimeDelta::Millis(100); });
   CallClientConfig config;
+  config.field_trials.Set("WebRTC-CongestionWindow",
+                          "QueueSize:800,MinBitrate:30000,DropFrame:true");
   config.transport.cc_factory = &factory;
   // Start high so bandwidth drop has max effect.
   config.transport.rates.start_rate = DataRate::KilobitsPerSec(300);
@@ -537,8 +544,7 @@ TEST(GoogCcScenario, CongestionWindowPushbackDropFrameOnNetworkDelay) {
 }
 
 TEST(GoogCcScenario, PaddingRateLimitedByCongestionWindowInTrial) {
-  ScopedFieldTrials trial(
-      "WebRTC-CongestionWindow/QueueSize:200,MinBitrate:30000/");
+  FieldTrials trial("WebRTC-CongestionWindow/QueueSize:200,MinBitrate:30000/");
 
   Scenario s("googcc_unit/padding_limited", false);
   auto send_net =
@@ -549,13 +555,16 @@ TEST(GoogCcScenario, PaddingRateLimitedByCongestionWindowInTrial) {
   auto ret_net = s.CreateSimulationNode(
       [](NetworkSimulationConfig* c) { c->delay = TimeDelta::Millis(100); });
   CallClientConfig config;
+  config.field_trials.Merge(trial);
   // Start high so bandwidth drop has max effect.
   config.transport.rates.start_rate = DataRate::KilobitsPerSec(1000);
   config.transport.rates.max_rate = DataRate::KilobitsPerSec(2000);
   auto* client = s.CreateClient("send", config);
-  auto* route =
-      s.CreateRoutes(client, {send_net->node()},
-                     s.CreateClient("return", CallClientConfig()), {ret_net});
+  CallClientConfig return_config;
+  return_config.field_trials.Merge(trial);
+  auto* route = s.CreateRoutes(
+      client, {send_net->node()},
+      s.CreateClient("return", std::move(return_config)), {ret_net});
   VideoStreamConfig video;
   video.stream.pad_to_rate = config.transport.rates.max_rate;
   s.CreateVideoStream(route->forward(), video);
@@ -577,8 +586,8 @@ TEST(GoogCcScenario, LimitsToFloorIfRttIsHighInTrial) {
   // allows the RTT to recover faster than the regular control mechanism would
   // achieve.
   const DataRate kBandwidthFloor = DataRate::KilobitsPerSec(50);
-  ScopedFieldTrials trial("WebRTC-Bwe-MaxRttLimit/limit:2s,floor:" +
-                          std::to_string(kBandwidthFloor.kbps()) + "kbps/");
+  FieldTrials trial("WebRTC-Bwe-MaxRttLimit/limit:2s,floor:" +
+                    std::to_string(kBandwidthFloor.kbps()) + "kbps/");
   // In the test case, we limit the capacity and add a cross traffic packet
   // burst that blocks media from being sent. This causes the RTT to quickly
   // increase above the threshold in the trial.
@@ -592,6 +601,7 @@ TEST(GoogCcScenario, LimitsToFloorIfRttIsHighInTrial) {
   auto ret_net = s.CreateSimulationNode(
       [](NetworkSimulationConfig* c) { c->delay = TimeDelta::Millis(100); });
   CallClientConfig config;
+  config.field_trials.Merge(trial);
   config.transport.rates.start_rate = kLinkCapacity;
 
   auto* client = CreateVideoSendingClient(&s, config, {send_net}, {ret_net});
@@ -650,18 +660,19 @@ TEST(GoogCcScenario, StableEstimateDoesNotVaryInSteadyState) {
 }
 
 TEST(GoogCcScenario, LossBasedControlUpdatesTargetRateBasedOnLinkCapacity) {
-  ScopedFieldTrials trial("WebRTC-Bwe-LossBasedControl/Enabled/");
+  FieldTrials trial("WebRTC-Bwe-LossBasedControl/Enabled/");
   // TODO(srte): Should the behavior be unaffected at low loss rates?
-  UpdatesTargetRateBasedOnLinkCapacity("_loss_based");
+  UpdatesTargetRateBasedOnLinkCapacity("_loss_based", &trial);
 }
 
 TEST(GoogCcScenario, LossBasedControlDoesModestBackoffToHighLoss) {
-  ScopedFieldTrials trial("WebRTC-Bwe-LossBasedControl/Enabled/");
+  FieldTrials trial("WebRTC-Bwe-LossBasedControl/Enabled/");
   Scenario s("googcc_unit/high_loss_channel", false);
   CallClientConfig config;
   config.transport.rates.min_rate = DataRate::KilobitsPerSec(10);
   config.transport.rates.max_rate = DataRate::KilobitsPerSec(1500);
   config.transport.rates.start_rate = DataRate::KilobitsPerSec(300);
+  config.field_trials.Merge(trial);
   auto send_net = s.CreateSimulationNode([](NetworkSimulationConfig* c) {
     c->bandwidth = DataRate::KilobitsPerSec(2000);
     c->delay = TimeDelta::Millis(200);
@@ -726,17 +737,20 @@ TEST(GoogCcScenario, MaintainsLowRateInSafeResetTrial) {
   const DataRate kLinkCapacity = DataRate::KilobitsPerSec(200);
   const DataRate kStartRate = DataRate::KilobitsPerSec(300);
 
-  ScopedFieldTrials trial("WebRTC-Bwe-SafeResetOnRouteChange/Enabled/");
+  FieldTrials trial("WebRTC-Bwe-SafeResetOnRouteChange/Enabled/");
   Scenario s("googcc_unit/safe_reset_low");
   auto* send_net = s.CreateSimulationNode([&](NetworkSimulationConfig* c) {
     c->bandwidth = kLinkCapacity;
     c->delay = TimeDelta::Millis(10);
   });
   auto* client = s.CreateClient("send", [&](CallClientConfig* c) {
+    c->field_trials.Merge(trial);
     c->transport.rates.start_rate = kStartRate;
   });
   auto* route = s.CreateRoutes(
-      client, {send_net}, s.CreateClient("return", CallClientConfig()),
+      client, {send_net},
+      s.CreateClient(
+          "return", [&](CallClientConfig* c) { c->field_trials.Merge(trial); }),
       {s.CreateSimulationNode(NetworkSimulationConfig())});
   s.CreateVideoStream(route->forward(), VideoStreamConfig());
   // Allow the controller to stabilize.
@@ -750,7 +764,7 @@ TEST(GoogCcScenario, MaintainsLowRateInSafeResetTrial) {
 }
 
 TEST(GoogCcScenario, DoNotResetBweUnlessNetworkAdapterChangeOnRoutChange) {
-  ScopedFieldTrials trial("WebRTC-Bwe-ResetOnAdapterIdChange/Enabled/");
+  FieldTrials trial("WebRTC-Bwe-ResetOnAdapterIdChange/Enabled/");
   Scenario s("googcc_unit/do_not_reset_bwe_unless_adapter_change");
 
   const DataRate kLinkCapacity = DataRate::KilobitsPerSec(1000);
@@ -760,12 +774,15 @@ TEST(GoogCcScenario, DoNotResetBweUnlessNetworkAdapterChangeOnRoutChange) {
     c->bandwidth = kLinkCapacity;
     c->delay = TimeDelta::Millis(50);
   });
-  auto* client = s.CreateClient("send", [&](CallClientConfig* c) {
-    c->transport.rates.start_rate = kStartRate;
-  });
+  CallClientConfig send_config;
+  send_config.transport.rates.start_rate = kStartRate;
+  send_config.field_trials.Merge(trial);
+  auto* client = s.CreateClient("send", std::move(send_config));
   client->UpdateNetworkAdapterId(0);
+  CallClientConfig return_config;
+  return_config.field_trials.Merge(trial);
   auto* route = s.CreateRoutes(
-      client, {send_net}, s.CreateClient("return", CallClientConfig()),
+      client, {send_net}, s.CreateClient("return", std::move(return_config)),
       {s.CreateSimulationNode(NetworkSimulationConfig())});
   s.CreateVideoStream(route->forward(), VideoStreamConfig());
   // Allow the controller to stabilize.
@@ -791,17 +808,20 @@ TEST(GoogCcScenario, CutsHighRateInSafeResetTrial) {
   const DataRate kLinkCapacity = DataRate::KilobitsPerSec(1000);
   const DataRate kStartRate = DataRate::KilobitsPerSec(300);
 
-  ScopedFieldTrials trial("WebRTC-Bwe-SafeResetOnRouteChange/Enabled/");
+  FieldTrials trial("WebRTC-Bwe-SafeResetOnRouteChange/Enabled/");
   Scenario s("googcc_unit/safe_reset_high_cut");
   auto send_net = s.CreateSimulationNode([&](NetworkSimulationConfig* c) {
     c->bandwidth = kLinkCapacity;
     c->delay = TimeDelta::Millis(50);
   });
-  auto* client = s.CreateClient("send", [&](CallClientConfig* c) {
-    c->transport.rates.start_rate = kStartRate;
-  });
+  CallClientConfig config1;
+  config1.transport.rates.start_rate = kStartRate;
+  config1.field_trials.Merge(trial);
+  auto* client = s.CreateClient("send", std::move(config1));
+  CallClientConfig config2;
+  config2.field_trials.Merge(trial);
   auto* route = s.CreateRoutes(
-      client, {send_net}, s.CreateClient("return", CallClientConfig()),
+      client, {send_net}, s.CreateClient("return", std::move(config2)),
       {s.CreateSimulationNode(NetworkSimulationConfig())});
   s.CreateVideoStream(route->forward(), VideoStreamConfig());
   // Allow the controller to stabilize.
@@ -816,7 +836,7 @@ TEST(GoogCcScenario, CutsHighRateInSafeResetTrial) {
 }
 
 TEST(GoogCcScenario, DetectsHighRateInSafeResetTrial) {
-  ScopedFieldTrials trial("WebRTC-Bwe-SafeResetOnRouteChange/Enabled,ack/");
+  FieldTrials trial("WebRTC-Bwe-SafeResetOnRouteChange/Enabled,ack/");
   const DataRate kInitialLinkCapacity = DataRate::KilobitsPerSec(200);
   const DataRate kNewLinkCapacity = DataRate::KilobitsPerSec(800);
   const DataRate kStartRate = DataRate::KilobitsPerSec(300);
@@ -830,12 +850,15 @@ TEST(GoogCcScenario, DetectsHighRateInSafeResetTrial) {
     c->bandwidth = kNewLinkCapacity;
     c->delay = TimeDelta::Millis(50);
   });
-  auto* client = s.CreateClient("send", [&](CallClientConfig* c) {
-    c->transport.rates.start_rate = kStartRate;
-  });
-  auto* route = s.CreateRoutes(
-      client, {initial_net}, s.CreateClient("return", CallClientConfig()),
-      {s.CreateSimulationNode(NetworkSimulationConfig())});
+  CallClientConfig config1;
+  config1.transport.rates.start_rate = kStartRate;
+  config1.field_trials.Merge(trial);
+  auto* client = s.CreateClient("send", config1);
+  CallClientConfig config2;
+  config2.field_trials.Merge(trial);
+  auto* route =
+      s.CreateRoutes(client, {initial_net}, s.CreateClient("return", config2),
+                     {s.CreateSimulationNode(NetworkSimulationConfig())});
   s.CreateVideoStream(route->forward(), VideoStreamConfig());
   // Allow the controller to stabilize.
   s.RunFor(TimeDelta::Millis(2000));
@@ -856,7 +879,7 @@ TEST(GoogCcScenario, DetectsHighRateInSafeResetTrial) {
 
 TEST(GoogCcScenario, TargetRateReducedOnPacingBufferBuildupInTrial) {
   // Configure strict pacing to ensure build-up.
-  ScopedFieldTrials trial(
+  FieldTrials trials(
       "WebRTC-CongestionWindow/QueueSize:100,MinBitrate:30000/"
       "WebRTC-Video-Pacing/factor:1.0/"
       "WebRTC-AddPacingToCongestionWindowPushback/Enabled/");
@@ -869,12 +892,15 @@ TEST(GoogCcScenario, TargetRateReducedOnPacingBufferBuildupInTrial) {
     c->bandwidth = kLinkCapacity;
     c->delay = TimeDelta::Millis(50);
   });
-  auto* client = s.CreateClient("send", [&](CallClientConfig* c) {
-    c->transport.rates.start_rate = kStartRate;
-  });
-  auto* route = s.CreateRoutes(
-      client, {net}, s.CreateClient("return", CallClientConfig()),
-      {s.CreateSimulationNode(NetworkSimulationConfig())});
+  CallClientConfig config1;
+  config1.transport.rates.start_rate = kStartRate;
+  config1.field_trials.Merge(trials);
+  auto* client = s.CreateClient("send", std::move(config1));
+  CallClientConfig config2;
+  config2.field_trials.Merge(trials);
+  auto* route =
+      s.CreateRoutes(client, {net}, s.CreateClient("return", config2),
+                     {s.CreateSimulationNode(NetworkSimulationConfig())});
   s.CreateVideoStream(route->forward(), VideoStreamConfig());
   // Allow some time for the buffer to build up.
   s.RunFor(TimeDelta::Seconds(5));
@@ -884,7 +910,6 @@ TEST(GoogCcScenario, TargetRateReducedOnPacingBufferBuildupInTrial) {
 }
 
 TEST(GoogCcScenario, NoBandwidthTogglingInLossControlTrial) {
-  ScopedFieldTrials trial("WebRTC-Bwe-LossBasedControl/Enabled/");
   Scenario s("googcc_unit/no_toggling");
   auto* send_net = s.CreateSimulationNode([&](NetworkSimulationConfig* c) {
     c->bandwidth = DataRate::KilobitsPerSec(2000);
@@ -893,10 +918,13 @@ TEST(GoogCcScenario, NoBandwidthTogglingInLossControlTrial) {
   });
 
   auto* client = s.CreateClient("send", [&](CallClientConfig* c) {
+    c->field_trials.Set("WebRTC-Bwe-LossBasedControl", "Enabled");
     c->transport.rates.start_rate = DataRate::KilobitsPerSec(300);
   });
+  CallClientConfig config2;
+  config2.field_trials.Set("WebRTC-Bwe-LossBasedControl", "Enabled");
   auto* route = s.CreateRoutes(
-      client, {send_net}, s.CreateClient("return", CallClientConfig()),
+      client, {send_net}, s.CreateClient("return", std::move(config2)),
       {s.CreateSimulationNode(NetworkSimulationConfig())});
   s.CreateVideoStream(route->forward(), VideoStreamConfig());
   // Allow the controller to initialize.
@@ -918,7 +946,6 @@ TEST(GoogCcScenario, NoBandwidthTogglingInLossControlTrial) {
 }
 
 TEST(GoogCcScenario, NoRttBackoffCollapseWhenVideoStops) {
-  ScopedFieldTrials trial("WebRTC-Bwe-MaxRttLimit/limit:2s/");
   Scenario s("googcc_unit/rttbackoff_video_stop");
   auto* send_net = s.CreateSimulationNode([&](NetworkSimulationConfig* c) {
     c->bandwidth = DataRate::KilobitsPerSec(2000);
@@ -926,10 +953,13 @@ TEST(GoogCcScenario, NoRttBackoffCollapseWhenVideoStops) {
   });
 
   auto* client = s.CreateClient("send", [&](CallClientConfig* c) {
+    c->field_trials.Set("WebRTC-Bwe-MaxRttLimit", "limit:2s");
     c->transport.rates.start_rate = DataRate::KilobitsPerSec(1000);
   });
+  CallClientConfig config2;
+  config2.field_trials.Set("WebRTC-Bwe-MaxRttLimit", "limit:2s");
   auto* route = s.CreateRoutes(
-      client, {send_net}, s.CreateClient("return", CallClientConfig()),
+      client, {send_net}, s.CreateClient("return", std::move(config2)),
       {s.CreateSimulationNode(NetworkSimulationConfig())});
   auto* video = s.CreateVideoStream(route->forward(), VideoStreamConfig());
   // Allow the controller to initialize, then stop video.

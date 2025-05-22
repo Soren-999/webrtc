@@ -1040,6 +1040,7 @@ if (rtc_include_tests) {
         "../rtc_base/system:file_wrapper",
         "../system_wrappers",
         "../test:audio_codec_mocks",
+        "../test:create_test_field_trials",
         "../test:fake_video_codecs",
         "../test:field_trial",
         "../test:rtp_test_utils",

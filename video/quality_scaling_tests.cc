@@ -19,6 +19,7 @@
 
 #include "api/array_view.h"
 #include "api/environment/environment.h"
+#include "api/field_trials.h"
 #include "api/make_ref_counted.h"
 #include "api/rtp_parameters.h"
 #include "api/test/video/function_video_encoder_factory.h"
@@ -43,7 +44,6 @@
 #include "test/frame_generator_capturer.h"
 #include "test/gtest.h"
 #include "test/rtp_rtcp_observer.h"
-#include "test/scoped_key_value_config.h"
 #include "test/video_test_constants.h"
 #include "video/config/video_encoder_config.h"
 
@@ -264,8 +264,7 @@ class UpscalingObserver
 
 TEST_F(QualityScalingTest, AdaptsDownForHighQp_Vp8) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,1,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,1,0,0,0,0" + kEnd));
 
   DownscalingObserver test("VP8", {{.active = true}}, kHighStartBps,
                            /*automatic_resize=*/true,
@@ -275,8 +274,7 @@ TEST_F(QualityScalingTest, AdaptsDownForHighQp_Vp8) {
 
 TEST_F(QualityScalingTest, NoAdaptDownForHighQpIfScalingOff_Vp8) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,1,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,1,0,0,0,0" + kEnd));
 
   DownscalingObserver test("VP8", {{.active = true}}, kHighStartBps,
                            /*automatic_resize=*/false,
@@ -286,8 +284,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForHighQpIfScalingOff_Vp8) {
 
 TEST_F(QualityScalingTest, NoAdaptDownForNormalQp_Vp8) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd));
 
   DownscalingObserver test("VP8", {{.active = true}}, kHighStartBps,
                            /*automatic_resize=*/true,
@@ -297,8 +294,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForNormalQp_Vp8) {
 
 TEST_F(QualityScalingTest, AdaptsDownForLowStartBitrate_Vp8) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd));
 
   DownscalingObserver test("VP8", {{.active = true}}, kLowStartBps,
                            /*automatic_resize=*/true,
@@ -308,11 +304,10 @@ TEST_F(QualityScalingTest, AdaptsDownForLowStartBitrate_Vp8) {
 
 TEST_F(QualityScalingTest, AdaptsDownForLowStartBitrateAndThenUp) {
   // qp_low:127, qp_high:127 -> kLowQp
-  test::ScopedKeyValueConfig field_trials(
-      field_trials_,
+  field_trials_.Merge(FieldTrials(
       kPrefix + "127,127,0,0,0,0" + kEnd +
-          "WebRTC-Video-BalancedDegradationSettings/"
-          "pixels:230400|921600,fps:20|30,kbps:300|500/");  // should not affect
+      "WebRTC-Video-BalancedDegradationSettings/"
+      "pixels:230400|921600,fps:20|30,kbps:300|500/"));  // should not affect
 
   UpscalingObserver test("VP8", {{.active = true}}, kDefaultVgaMinStartBps - 1,
                          /*automatic_resize=*/true, /*expect_upscale=*/true);
@@ -321,10 +316,10 @@ TEST_F(QualityScalingTest, AdaptsDownForLowStartBitrateAndThenUp) {
 
 TEST_F(QualityScalingTest, AdaptsDownAndThenUpWithBalanced) {
   // qp_low:127, qp_high:127 -> kLowQp
-  test::ScopedKeyValueConfig field_trials(
-      field_trials_, kPrefix + "127,127,0,0,0,0" + kEnd +
-                         "WebRTC-Video-BalancedDegradationSettings/"
-                         "pixels:230400|921600,fps:20|30,kbps:300|499/");
+  field_trials_.Merge(
+      FieldTrials(kPrefix + "127,127,0,0,0,0" + kEnd +
+                  "WebRTC-Video-BalancedDegradationSettings/"
+                  "pixels:230400|921600,fps:20|30,kbps:300|499/"));
 
   UpscalingObserver test("VP8", {{.active = true}}, kDefaultVgaMinStartBps - 1,
                          /*automatic_resize=*/true, /*expect_upscale=*/true);
@@ -334,10 +329,10 @@ TEST_F(QualityScalingTest, AdaptsDownAndThenUpWithBalanced) {
 
 TEST_F(QualityScalingTest, AdaptsDownButNotUpWithBalancedIfBitrateNotEnough) {
   // qp_low:127, qp_high:127 -> kLowQp
-  test::ScopedKeyValueConfig field_trials(
-      field_trials_, kPrefix + "127,127,0,0,0,0" + kEnd +
-                         "WebRTC-Video-BalancedDegradationSettings/"
-                         "pixels:230400|921600,fps:20|30,kbps:300|500/");
+  field_trials_.Merge(
+      FieldTrials(kPrefix + "127,127,0,0,0,0" + kEnd +
+                  "WebRTC-Video-BalancedDegradationSettings/"
+                  "pixels:230400|921600,fps:20|30,kbps:300|500/"));
 
   UpscalingObserver test("VP8", {{.active = true}}, kDefaultVgaMinStartBps - 1,
                          /*automatic_resize=*/true, /*expect_upscale=*/false);
@@ -347,8 +342,7 @@ TEST_F(QualityScalingTest, AdaptsDownButNotUpWithBalancedIfBitrateNotEnough) {
 
 TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrate_Simulcast) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd));
 
   DownscalingObserver test("VP8", {{.active = true}, {.active = true}},
                            kLowStartBps,
@@ -359,8 +353,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrate_Simulcast) {
 
 TEST_F(QualityScalingTest, AdaptsDownForHighQp_HighestStreamActive_Vp8) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,1,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,1,0,0,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP8", {{.active = false}, {.active = false}, {.active = true}},
@@ -373,8 +366,7 @@ TEST_F(QualityScalingTest, AdaptsDownForHighQp_HighestStreamActive_Vp8) {
 TEST_F(QualityScalingTest,
        AdaptsDownForLowStartBitrate_HighestStreamActive_Vp8) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP8", {{.active = false}, {.active = false}, {.active = true}},
@@ -386,8 +378,7 @@ TEST_F(QualityScalingTest,
 
 TEST_F(QualityScalingTest, AdaptsDownButNotUpWithMinStartBitrateLimit) {
   // qp_low:127, qp_high:127 -> kLowQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "127,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "127,127,0,0,0,0" + kEnd));
 
   UpscalingObserver test("VP8", {{.active = false}, {.active = true}},
                          kSinglecastLimits720pVp8->min_start_bitrate_bps - 1,
@@ -397,8 +388,7 @@ TEST_F(QualityScalingTest, AdaptsDownButNotUpWithMinStartBitrateLimit) {
 
 TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrateIfBitrateEnough_Vp8) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP8", {{.active = false}, {.active = false}, {.active = true}},
@@ -411,9 +401,9 @@ TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrateIfBitrateEnough_Vp8) {
 TEST_F(QualityScalingTest,
        NoAdaptDownForLowStartBitrateIfDefaultLimitsDisabled_Vp8) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(
-      field_trials_, kPrefix + "1,127,0,0,0,0" + kEnd +
-                         "WebRTC-DefaultBitrateLimitsKillSwitch/Enabled/");
+  field_trials_.Merge(
+      FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd +
+                  "WebRTC-DefaultBitrateLimitsKillSwitch/Enabled/"));
 
   DownscalingObserver test(
       "VP8", {{.active = false}, {.active = false}, {.active = true}},
@@ -426,8 +416,7 @@ TEST_F(QualityScalingTest,
 TEST_F(QualityScalingTest,
        NoAdaptDownForLowStartBitrate_OneStreamSinglecastLimitsNotUsed_Vp8) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd));
 
   DownscalingObserver test("VP8", {{.active = true}},
                            kSinglecastLimits720pVp8->min_start_bitrate_bps - 1,
@@ -438,8 +427,7 @@ TEST_F(QualityScalingTest,
 
 TEST_F(QualityScalingTest, NoAdaptDownForHighQp_LowestStreamActive_Vp8) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,1,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,1,0,0,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP8", {{.active = true}, {.active = false}, {.active = false}},
@@ -452,8 +440,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForHighQp_LowestStreamActive_Vp8) {
 TEST_F(QualityScalingTest,
        NoAdaptDownForLowStartBitrate_LowestStreamActive_Vp8) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP8", {{.active = true}, {.active = false}, {.active = false}},
@@ -465,8 +452,7 @@ TEST_F(QualityScalingTest,
 
 TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrateIfScalingOff_Vp8) {
   // qp_low:1, qp_high:127 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "1,127,0,0,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "1,127,0,0,0,0" + kEnd));
 
   DownscalingObserver test("VP8", {{.active = true}}, kLowStartBps,
                            /*automatic_resize=*/false,
@@ -476,8 +462,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrateIfScalingOff_Vp8) {
 
 TEST_F(QualityScalingTest, AdaptsDownForHighQp_Vp9) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,1,1,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,1,0,0" + kEnd));
 
   DownscalingObserver test("VP9", {{.active = true}}, kHighStartBps,
                            /*automatic_resize=*/true,
@@ -487,9 +472,8 @@ TEST_F(QualityScalingTest, AdaptsDownForHighQp_Vp9) {
 
 TEST_F(QualityScalingTest, NoAdaptDownForHighQpIfScalingOff_Vp9) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(
-      field_trials_,
-      kPrefix + "0,0,1,1,0,0" + kEnd + "WebRTC-VP9QualityScaler/Disabled/");
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,1,0,0" + kEnd +
+                                  "WebRTC-VP9QualityScaler/Disabled/"));
 
   DownscalingObserver test("VP9", {{.active = true}}, kHighStartBps,
                            /*automatic_resize=*/true,
@@ -499,8 +483,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForHighQpIfScalingOff_Vp9) {
 
 TEST_F(QualityScalingTest, AdaptsDownForLowStartBitrate_Vp9) {
   // qp_low:1, qp_high:255 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,1,255,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,255,0,0" + kEnd));
 
   DownscalingObserver test("VP9", {{.active = true}}, kLowStartBps,
                            /*automatic_resize=*/true,
@@ -519,8 +502,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForHighStartBitrate_Vp9) {
 
 TEST_F(QualityScalingTest, NoAdaptDownForHighQp_LowestStreamActive_Vp9) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,1,1,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,1,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP9", {{.active = true}, {.active = false}, {.active = false}},
@@ -533,8 +515,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForHighQp_LowestStreamActive_Vp9) {
 TEST_F(QualityScalingTest,
        NoAdaptDownForLowStartBitrate_LowestStreamActive_Vp9) {
   // qp_low:1, qp_high:255 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,1,255,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,255,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP9", {{.active = true}, {.active = false}, {.active = false}},
@@ -546,8 +527,7 @@ TEST_F(QualityScalingTest,
 
 TEST_F(QualityScalingTest, AdaptsDownForHighQp_MiddleStreamActive_Vp9) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,1,1,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,1,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP9", {{.active = false}, {.active = true}, {.active = false}},
@@ -560,8 +540,7 @@ TEST_F(QualityScalingTest, AdaptsDownForHighQp_MiddleStreamActive_Vp9) {
 TEST_F(QualityScalingTest,
        AdaptsDownForLowStartBitrate_MiddleStreamActive_Vp9) {
   // qp_low:1, qp_high:255 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,1,255,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,255,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP9", {{.active = false}, {.active = true}, {.active = false}},
@@ -573,8 +552,7 @@ TEST_F(QualityScalingTest,
 
 TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrateIfBitrateEnough_Vp9) {
   // qp_low:1, qp_high:255 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,1,255,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,255,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP9", {{.active = false}, {.active = true}, {.active = false}},
@@ -587,8 +565,7 @@ TEST_F(QualityScalingTest, NoAdaptDownForLowStartBitrateIfBitrateEnough_Vp9) {
 TEST_F(QualityScalingTest,
        AdaptsDownButNotUpWithMinStartBitrateLimitWithScalabilityMode_VP9) {
   // qp_low:255, qp_high:255 -> kLowQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,255,255,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,255,255,0,0" + kEnd));
 
   UpscalingObserver test(
       "VP9",
@@ -602,8 +579,7 @@ TEST_F(QualityScalingTest,
 TEST_F(QualityScalingTest,
        NoAdaptDownForLowStartBitrateIfBitrateEnoughWithScalabilityMode_Vp9) {
   // qp_low:1, qp_high:255 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,1,255,0,0" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,1,255,0,0" + kEnd));
 
   DownscalingObserver test(
       "VP9",
@@ -619,8 +595,7 @@ TEST_F(QualityScalingTest,
 #if defined(WEBRTC_USE_H264)
 TEST_F(QualityScalingTest, AdaptsDownForHighQp_H264) {
   // qp_low:1, qp_high:1 -> kHighQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,0,0,1,1" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,0,0,1,1" + kEnd));
 
   DownscalingObserver test("H264", {{.active = true}}, kHighStartBps,
                            /*automatic_resize=*/true,
@@ -630,8 +605,7 @@ TEST_F(QualityScalingTest, AdaptsDownForHighQp_H264) {
 
 TEST_F(QualityScalingTest, AdaptsDownForLowStartBitrate_H264) {
   // qp_low:1, qp_high:51 -> kNormalQp
-  test::ScopedKeyValueConfig field_trials(field_trials_,
-                                          kPrefix + "0,0,0,0,1,51" + kEnd);
+  field_trials_.Merge(FieldTrials(kPrefix + "0,0,0,0,1,51" + kEnd));
 
   DownscalingObserver test("H264", {{.active = true}}, kLowStartBps,
                            /*automatic_resize=*/true,

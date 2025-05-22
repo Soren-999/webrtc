@@ -37,10 +37,12 @@ TEST(GoogCcPeerScenarioTest, MAYBE_NoBweChangeFromVideoUnmute) {
   std::string separate_audio_video(
       "WebRTC-Bwe-SeparateAudioPackets/"
       "enabled:true,packet_threshold:15,time_threshold:1000ms/");
-  ScopedFieldTrials field_trial(audio_twcc_trials + separate_audio_video);
+  FieldTrials field_trials(audio_twcc_trials + separate_audio_video);
+  PeerScenarioClient::Config peer_config;
+  peer_config.field_trials.Merge(field_trials);
   PeerScenario s(*test_info_);
-  auto* caller = s.CreateClient(PeerScenarioClient::Config());
-  auto* callee = s.CreateClient(PeerScenarioClient::Config());
+  auto* caller = s.CreateClient(peer_config);
+  auto* callee = s.CreateClient(peer_config);
 
   BuiltInNetworkBehaviorConfig net_conf;
   net_conf.link_capacity = DataRate::KilobitsPerSec(350);

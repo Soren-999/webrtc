@@ -53,13 +53,12 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/cpu_info.h"
 #include "rtc_base/logging.h"
-#include "rtc_base/strings/string_builder.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/task_utils/repeating_task.h"
 #include "rtc_base/thread.h"
 #include "system_wrappers/include/field_trial.h"
-#include "test/field_trial.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/pc/e2e/analyzer/audio/default_audio_quality_analyzer.h"
 #include "test/pc/e2e/analyzer/video/default_video_quality_analyzer.h"
@@ -79,7 +78,6 @@
 #include "test/pc/e2e/test_peer.h"
 #include "test/pc/e2e/test_peer_factory.h"
 #include "test/test_flags.h"
-#include "test/testsupport/file_utils.h"
 
 namespace webrtc {
 namespace webrtc_pc_e2e {
@@ -102,10 +100,6 @@ constexpr TimeDelta kStatsUpdateInterval = TimeDelta::Seconds(1);
 constexpr TimeDelta kAliveMessageLogInterval = TimeDelta::Seconds(30);
 
 constexpr TimeDelta kQuickTestModeRunDuration = TimeDelta::Millis(100);
-
-// Field trials to enable Flex FEC advertising and receiving.
-constexpr char kFlexFecEnabledFieldTrials[] =
-    "WebRTC-FlexFEC-03-Advertised/Enabled/WebRTC-FlexFEC-03/Enabled/";
 
 class FixturePeerConnectionObserver : public MockPeerConnectionObserver {
  public:
@@ -189,7 +183,8 @@ PeerConnectionE2EQualityTest::PeerConnectionE2EQualityTest(
     video_quality_analyzer = std::make_unique<DefaultVideoQualityAnalyzer>(
         time_controller_.GetClock(), metrics_logger_);
   }
-  if (field_trial::IsEnabled("WebRTC-VideoFrameTrackingIdAdvertised")) {
+  if (CreateTestFieldTrials().IsEnabled(
+          "WebRTC-VideoFrameTrackingIdAdvertised")) {
     encoded_image_data_propagator_ =
         std::make_unique<VideoFrameTrackingIdInjector>();
   } else {
@@ -258,8 +253,6 @@ void PeerConnectionE2EQualityTest::Run(RunParams run_params) {
                    .simulcast_config)
         << "Only simulcast stream from first peer is supported";
   }
-
-  test::ScopedFieldTrials field_trials(GetFieldTrials(run_params));
 
   // Print test summary
   RTC_LOG(LS_INFO)
@@ -464,20 +457,6 @@ void PeerConnectionE2EQualityTest::Run(RunParams run_params) {
   // thread.
   RTC_CHECK(alice_video_sources_.empty());
   RTC_CHECK(bob_video_sources_.empty());
-}
-
-std::string PeerConnectionE2EQualityTest::GetFieldTrials(
-    const RunParams& run_params) {
-  std::vector<absl::string_view> default_field_trials = {};
-  if (run_params.enable_flex_fec_support) {
-    default_field_trials.push_back(kFlexFecEnabledFieldTrials);
-  }
-  StringBuilder sb;
-  sb << field_trial::GetFieldTrialString();
-  for (const absl::string_view& field_trial : default_field_trials) {
-    sb << field_trial;
-  }
-  return sb.Release();
 }
 
 void PeerConnectionE2EQualityTest::OnTrackCallback(
