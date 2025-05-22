@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf96807_2a900e54",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 20314
+      },
+      "writtenOn": "2025-05-22T08:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd76a62b_3cac7808",
+      "revId": "00b2a07df1aa0e429c6aad2b2034e6d48937337b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb59ef8_393775e3",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-22T07:18:41Z",
       "side": 1,
       "message": "not knowing the code that well,\nis there a scenario where stream_ is null,\nand the csrcs should be set onto it when it is assigned ?\n\nhere and below.",
+      "revId": "00b2a07df1aa0e429c6aad2b2034e6d48937337b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e017c6_c2140244",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 20314
+      },
+      "writtenOn": "2025-05-22T08:40:10Z",
+      "side": 1,
+      "message": "Also not knowing the code very well, as far as I can tell the only time the stream_ in WebRtcVideoSendStream is assigned to is in the block that I have modified below, line 2677 in RecreateWebRtcStream(). So I think we are covering that case, but I could add unit tests for it if you\u0027d prefer.",
+      "parentUuid": "4cb59ef8_393775e3",
       "revId": "00b2a07df1aa0e429c6aad2b2034e6d48937337b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
