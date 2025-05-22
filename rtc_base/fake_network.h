@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "absl/strings/string_view.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/mdns_responder_interface.h"
 #include "rtc_base/net_helpers.h"
@@ -36,6 +37,14 @@ const int kFakeIPv6NetworkPrefixLength = 64;
 class FakeNetworkManager : public NetworkManagerBase {
  public:
   FakeNetworkManager() {}
+  ~FakeNetworkManager() override {
+    if (network_thread_) {
+      network_thread_->BlockingCall([this]() {
+        safety_flag_->SetNotAlive();
+        safety_flag_ = nullptr;
+      });
+    }
+  }
 
   struct Iface {
     SocketAddress socket_address;
@@ -75,12 +84,25 @@ class FakeNetworkManager : public NetworkManagerBase {
   }
 
   void StartUpdating() override {
+    // Ideally the `network_thread_` should be provided to FakeNetworkManager
+    // via the constructor. Setting the variable on one thread and checking it
+    // on another in the dtor is "not great" but currently is a band-aid
+    // workaround for flake in tests that was caused by pending tasks on the
+    // network thread when the FakeNetworkManager instance had gone out of
+    // scope.
+    if (!network_thread_) {
+      network_thread_ = Thread::Current();
+      safety_flag_ = PendingTaskSafetyFlag::Create();
+    }
+    RTC_DCHECK_RUN_ON(network_thread_);
     ++start_count_;
     if (start_count_ == 1) {
       sent_first_update_ = false;
-      Thread::Current()->PostTask([this] { DoUpdateNetworks(); });
+      network_thread_->PostTask(
+          SafeTask(safety_flag_, [this] { DoUpdateNetworks(); }));
     } else if (sent_first_update_) {
-      Thread::Current()->PostTask([this] { SignalNetworksChanged(); });
+      network_thread_->PostTask(
+          SafeTask(safety_flag_, [this] { SignalNetworksChanged(); }));
     }
   }
 
@@ -101,6 +123,9 @@ class FakeNetworkManager : public NetworkManagerBase {
 
  private:
   void DoUpdateNetworks() {
+    // RTC_DCHECK(thread_ == Thread::Current());
+    // This dcheck doubles as a thread correctness check.
+    // RTC_DCHECK(current_thread_safety_.flag()->alive());
     if (start_count_ == 0)
       return;
     std::vector<std::unique_ptr<Network>> networks;
@@ -130,6 +155,10 @@ class FakeNetworkManager : public NetworkManagerBase {
       sent_first_update_ = true;
     }
   }
+
+  // See comments in `StartUpdating()`.
+  Thread* network_thread_ = nullptr;
+  scoped_refptr<PendingTaskSafetyFlag> safety_flag_;
 
   IfaceList ifaces_;
   int next_index_ = 0;
