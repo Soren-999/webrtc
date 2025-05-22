@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "api/fec_controller.h"
+#include "api/field_trials.h"
 #include "api/media_types.h"
 #include "api/network_state_predictor.h"
 #include "api/rtp_parameters.h"
@@ -133,6 +134,10 @@ class VideoQualityTestFixtureInterface {
         network_state_predictor_factory;
     std::unique_ptr<NetworkControllerFactoryInterface>
         network_controller_factory;
+    // This field trials are appended to pre-created field trials and thus
+    // shouldn't be initialized from the command line flag like other test field
+    // trials.
+    FieldTrials field_trials{""};
   };
 
   virtual ~VideoQualityTestFixtureInterface() = default;
