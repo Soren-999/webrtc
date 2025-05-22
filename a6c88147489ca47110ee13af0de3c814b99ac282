@@ -34,6 +34,24 @@
       "parentUuid": "1e2d6ec7_207db5a2",
       "revId": "a6c88147489ca47110ee13af0de3c814b99ac282",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdcd9297_7ee5abfd",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-22T16:08:52Z",
+      "side": 1,
+      "message": "It did feel a bit sloppy indeed, thanks for calling it out!\nNow whether this can happen in pending state...",
+      "parentUuid": "2562fa37_61d1f40f",
+      "revId": "a6c88147489ca47110ee13af0de3c814b99ac282",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
