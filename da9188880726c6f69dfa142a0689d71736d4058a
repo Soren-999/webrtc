@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8231fdf2_79370b7a",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-22T07:00:07Z",
+      "side": 1,
+      "message": "Documentation added now.\n\nHere\u0027s the follow-up change that relies on this behavior:\nhttps://webrtc-review.googlesource.com/c/src/+/391620/16/modules/audio_coding/neteq/sync_buffer.cc#95",
+      "parentUuid": "4c8952a0_26c82126",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 57
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d9bcd4d_3a088504",
         "filename": "modules/audio_coding/neteq/audio_vector.cc",
         "patchSetId": 10
