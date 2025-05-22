@@ -16,6 +16,47 @@
       "message": "ok trying again - had to chase down a \"few\" more things 😊",
       "revId": "47515730543719ae7e1efb3a151a850d67b9dfd1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df5269b_030e5ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-22T09:03:57Z",
+      "side": 1,
+      "message": "Nice fix!\n\nLGTM (just a small comment on removing a potentially obsolete comment).",
+      "parentUuid": "80981124_9b96c08a",
+      "revId": "47515730543719ae7e1efb3a151a850d67b9dfd1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee5c206_24b99165",
+        "filename": "rtc_base/fake_network.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-22T09:03:57Z",
+      "side": 1,
+      "message": "I think we can drop this comment now. IIUC the comment in StartUpdating (https://webrtc-review.googlesource.com/c/src/+/393060/5..6) is now obsolete (hence removed) because we can only set network_thread_ in the ctor.",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 39
+      },
+      "revId": "47515730543719ae7e1efb3a151a850d67b9dfd1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
