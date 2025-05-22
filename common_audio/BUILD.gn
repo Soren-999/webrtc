@@ -376,6 +376,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":fir_filter",
       ":fir_filter_factory",
       ":sinc_resampler",
+      "../api/audio:audio_frame_api",
       "../rtc_base:checks",
       "../rtc_base:logging",
       "../rtc_base:macromagic",
