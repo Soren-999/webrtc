@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd76a62b_3cac7808",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-22T07:18:41Z",
+      "side": 1,
+      "message": "improve documentation wrt to the handling of optional\ne.g. difference between empty vector and std::nullopt",
+      "revId": "00b2a07df1aa0e429c6aad2b2034e6d48937337b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb59ef8_393775e3",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-05-22T07:18:41Z",
+      "side": 1,
+      "message": "not knowing the code that well,\nis there a scenario where stream_ is null,\nand the csrcs should be set onto it when it is assigned ?\n\nhere and below.",
+      "revId": "00b2a07df1aa0e429c6aad2b2034e6d48937337b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
