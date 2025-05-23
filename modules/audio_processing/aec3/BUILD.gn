@@ -143,6 +143,7 @@ rtc_library("aec3") {
     "../../../api:array_view",
     "../../../api:field_trials_view",
     "../../../api/audio:aec3_config",
+    "../../../api/audio:audio_frame_api",
     "../../../api/audio:echo_control",
     "../../../api/environment",
     "../../../common_audio:common_audio_c",
@@ -193,6 +194,7 @@ rtc_source_set("render_buffer") {
     ":aec3_common",
     ":fft_data",
     "../../../api:array_view",
+    "../../../api/audio:audio_frame_api",
     "../../../rtc_base:checks",
     "../../../rtc_base/system:arch",
   ]
