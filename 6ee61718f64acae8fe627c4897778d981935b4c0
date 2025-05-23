@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f2d1ed_a56fa288",
+        "filename": "audio/channel_receive_frame_transformer_delegate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-23T12:48:41Z",
+      "side": 1,
+      "message": "Hm...shouldn\u0027t we get it from transformed_frame?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "6ee61718f64acae8fe627c4897778d981935b4c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
