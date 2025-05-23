@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f569e06a_a7379d31",
+        "filename": "modules/congestion_controller/goog_cc/loss_based_bwe_v2.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-05-23T12:33:04Z",
+      "side": 0,
+      "message": "Tested and verified that it happens when the algorithm bounds the estimate to be the delay based estimate, which is WAI.\n\nResetting loss based BWE to 1411 due to loss. Avg loss rate: 0, max_bitrate: 1000000, average_reported_loss_ratio_: 0, GetInstantLowerBound(): 1236, GetInstantUpperBound(): 1000000, best_candidate.loss_limited_bandwidth: 1420, delay_based_estimate_: 1411",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 53
+      },
+      "revId": "aeac045cca685c72cf0522df14379a478c474ea6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
