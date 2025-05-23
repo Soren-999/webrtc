@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a13d981_bd9d180a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-05-23T10:35:48Z",
+      "side": 1,
+      "message": "The old behavior kinda sounds wrong as well. Will someone be working on fixing the specific issue in the bug you linked?\nRegardless, ok with landing this for now to unblock those regressions.",
+      "revId": "64317138695c115448f9f21e00f5329bc0d6e29a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
