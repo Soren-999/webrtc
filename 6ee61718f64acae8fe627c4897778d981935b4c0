@@ -22,6 +22,30 @@
       },
       "revId": "6ee61718f64acae8fe627c4897778d981935b4c0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1010c27e_d9f6269a",
+        "filename": "audio/channel_receive_frame_transformer_delegate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2025-05-23T13:03:22Z",
+      "side": 1,
+      "message": "the transformed frame doesn\u0027t support the voice activity. Maybe we need to find a way to forward it without exposing it?\nWe can explore that and add it in a follow-up CL.",
+      "parentUuid": "92f2d1ed_a56fa288",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "6ee61718f64acae8fe627c4897778d981935b4c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
