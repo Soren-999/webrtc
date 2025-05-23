@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf33f1a_fdb7cbaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-23T23:21:29Z",
+      "side": 1,
+      "message": "you might want to clean up OWNERS of this directory ;-)",
+      "revId": "f3f4a00f06abf8bb77b6ec9fb5b484eba2b3cab5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
