@@ -146,6 +146,20 @@ rtc_library("create_frame_generator_capturer") {
   ]
 }
 
+rtc_library("create_test_field_trials") {
+  testonly = true
+  sources = [
+    "create_test_field_trials.cc",
+    "create_test_field_trials.h",
+  ]
+  deps = [
+    ":test_flags",
+    "../api:field_trials",
+    "//third_party/abseil-cpp/absl/flags:flag",
+    "//third_party/abseil-cpp/absl/strings:string_view",
+  ]
+}
+
 rtc_library("frame_generator_capturer") {
   visibility = [ "*" ]
   testonly = true
@@ -688,6 +702,7 @@ if (rtc_include_tests) {
         ":call_config_utils",
         ":copy_to_file_audio_capturer_unittest",
         ":create_frame_generator_capturer",
+        ":create_test_field_trials",
         ":direct_transport",
         ":fake_video_codecs",
         ":fileutils",
@@ -713,6 +728,7 @@ if (rtc_include_tests) {
         "../api:create_frame_generator",
         "../api:create_simulcast_test_fixture_api",
         "../api:create_time_controller",
+        "../api:field_trials",
         "../api:frame_generator_api",
         "../api:mock_video_codec_factory",
         "../api:mock_video_decoder",
@@ -773,6 +789,7 @@ if (rtc_include_tests) {
       ]
       sources = [
         "call_config_utils_unittest.cc",
+        "create_test_field_trials_unittest.cc",
         "direct_transport_unittest.cc",
         "fake_vp8_encoder_unittest.cc",
         "frame_generator_capturer_unittest.cc",
