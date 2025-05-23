@@ -86,9 +86,13 @@ class DtlsStunPiggybackController {
   void ReportDataPiggybacked(const StunByteStringAttribute* data,
                              const StunByteStringAttribute* ack);
 
+  // Called by Connection when receiving a DTLS packet.
+  void ReportDtlsPacket(ArrayView<const uint8_t> data);
+
   int GetCountOfReceivedData() const { return data_recv_count_; }
 
  private:
+  void ProcessDtlsPacket(ArrayView<const uint8_t> data);
   State state_ RTC_GUARDED_BY(sequence_checker_) = State::TENTATIVE;
   bool writing_packets_ RTC_GUARDED_BY(sequence_checker_) = false;
   PacketStash pending_packets_ RTC_GUARDED_BY(sequence_checker_);
@@ -99,7 +103,7 @@ class DtlsStunPiggybackController {
       RTC_GUARDED_BY(sequence_checker_);
   ByteBufferWriter handshake_ack_writer_ RTC_GUARDED_BY(sequence_checker_);
 
-  // Count of data attributes received.
+  // Count of embedded data attributes received.
   int data_recv_count_ = 0;
 
   // In practice this will be the network thread.
