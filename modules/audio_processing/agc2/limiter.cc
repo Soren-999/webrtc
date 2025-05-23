@@ -13,10 +13,13 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "api/audio/audio_view.h"
 #include "modules/audio_processing/agc2/agc2_common.h"
+#include "modules/audio_processing/agc2/interpolated_gain_curve.h"
 #include "modules/audio_processing/logging/apm_data_dumper.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
@@ -72,7 +75,7 @@ void ComputePerSampleSubframeFactors(
 }
 
 void ScaleSamples(MonoView<const float> per_sample_scaling_factors,
-                  DeinterleavedView<float> signal) {
+                  const DeinterleavedView<float>& signal) {
   const int samples_per_channel = signal.samples_per_channel();
   RTC_DCHECK_EQ(samples_per_channel,
                 SamplesPerChannel(per_sample_scaling_factors));
@@ -97,7 +100,7 @@ Limiter::Limiter(ApmDataDumper* apm_data_dumper,
 
 Limiter::~Limiter() = default;
 
-void Limiter::Process(DeinterleavedView<float> signal) {
+void Limiter::Process(const DeinterleavedView<float>& signal) {
   RTC_DCHECK_LE(signal.samples_per_channel(),
                 kMaximalNumberOfSamplesPerChannel);
 

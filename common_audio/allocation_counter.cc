@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "absl/base/attributes.h"
+#include "api/audio/audio_view.h"
 #include "test/gtest.h"
 
 namespace {
@@ -78,6 +79,38 @@ TEST(AllocationCounterTest, CountsHeapAllocations) {
   EXPECT_EQ(counter.delete_count(), 1u);
 }
 
+// A copy of AudioViewTest.DeinterleavedViewPointerArray from
+// rtc_unittests to also check that no heap allocations are made
+// in order to construct a DeinterleavedView<> instance.
+TEST(AudioViewAllocationTest, DeinterleavedViewPointerArray) {
+  // Create vectors of varying sizes to guarantee that they don't end up
+  // aligned in memory.
+  std::vector<float> v1(100), v2(200), v3(300), v4(400);
+  std::vector<float*> channels = {&v1[0], &v2[0], &v3[0], &v4[0]};
+
+  AllocationCounter counter;
+  DeinterleavedView<float> di(channels, v1.size());
+  EXPECT_EQ(counter.new_count(), 0u);
+  EXPECT_EQ(NumChannels(di), channels.size());
+  EXPECT_EQ(SamplesPerChannel(di), v1.size());
+  EXPECT_EQ(di[0].data(), v1.data());
+  EXPECT_EQ(di[1].data(), v2.data());
+  EXPECT_EQ(di[2].data(), v3.data());
+  EXPECT_EQ(di[3].data(), v4.data());
+  EXPECT_EQ(counter.new_count(), 0u);
+
+  // Test that the same thing works with T* const *.
+  float* channel_array[] = {&v1[0], &v2[0], &v3[0], &v4[0]};
+  di = DeinterleavedView<float>(channel_array, v1.size(), 4u);
+  EXPECT_EQ(counter.new_count(), 0u);
+  EXPECT_EQ(NumChannels(di), channels.size());
+  EXPECT_EQ(SamplesPerChannel(di), v1.size());
+  EXPECT_EQ(di[0].data(), v1.data());
+  EXPECT_EQ(di[1].data(), v2.data());
+  EXPECT_EQ(di[2].data(), v3.data());
+  EXPECT_EQ(di[3].data(), v4.data());
+  EXPECT_EQ(counter.new_count(), 0u);
+}
 }  // namespace webrtc
 
 #endif  // defined(WEBRTC_ALLOCATION_COUNTER_AVAILABLE)
