@@ -61,7 +61,7 @@ struct Int16Frame {
   void CopyFrom(const ChannelBuffer<float>& src) {
     RTC_CHECK_EQ(src.num_channels(), num_channels_);
     RTC_CHECK_EQ(src.num_frames(), samples_per_channel_);
-    data.resize(num_channels_ * samples_per_channel_);
+    data.resize(num_channels * samples_per_channel_);
     int16_t* dest_data = data.data();
     for (int ch = 0; ch < num_channels_; ++ch) {
       for (int sample = 0; sample < samples_per_channel_; ++sample) {
