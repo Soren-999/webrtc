@@ -16,6 +16,24 @@
       "message": "Can you please write a comment explaining when this happens? When delay based \u003c previous loss based ? Other conditions?",
       "revId": "fe646fa8588e1f784a1d47fb0753874eac085463",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0284f66c_6b2e99a1",
+        "filename": "modules/congestion_controller/goog_cc/loss_based_bwe_v2.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-05-23T12:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cd89983_59c623fd",
+      "revId": "fe646fa8588e1f784a1d47fb0753874eac085463",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
