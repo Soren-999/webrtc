@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'b6610e2a2071e974f01757d30f4b761b2bda48ef',
+  'chromium_revision': '43d9b1690e711e670e50baa33d600a76fe44a8f6',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -73,7 +73,7 @@ vars = {
 deps = {
   # TODO(kjellander): Move this to be Android-only.
   'src/base':
-    'https://chromium.googlesource.com/chromium/src/base@9b193b2b3460d87025ac76f2d2e39b275a749342',
+    'https://chromium.googlesource.com/chromium/src/base@50dc228e3885dea149d3cee5e31f326c91c8649d',
   'src/build':
     'https://chromium.googlesource.com/chromium/src/build@b228bdd41836c0fac86a729ef5ebbe3047999f7b',
   'src/buildtools':
@@ -84,13 +84,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@75a6898270bef70bbf4291a9d33ae2bed20ece87',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@52917926070db42e462e335b67a7b64e1a1886a9',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@9276bb98bfd4252d56436616e1a0c9afe7cd1a55',
+    'https://chromium.googlesource.com/chromium/src/testing@f2a75379e49b542991492a449addf0209a7314e4',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@cb9dd5e73451cb0115ed24f0cc62e58c46fb088b',
+    'https://chromium.googlesource.com/chromium/src/third_party@2b3c2973d68306add44e64febb6ae62b15d1ce51',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -497,13 +497,13 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@2ce4c87bda23e5188f218c57571e347b35df8f26',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@2b2ac20ac019b77842612a9a1fc63c47bf079b5e',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@dcdd0fa51b65a0b1688ff6b8f0cc81908f09ded2',
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@36b3a363a7e8ff99798d12efff4dce55f7f8ed85',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@105da4bebc7ebbce50ba2606e667e91d6b8823cc',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -591,7 +591,7 @@ deps = {
   'src/third_party/dav1d/libdav1d':
     'https://chromium.googlesource.com/external/github.com/videolan/dav1d.git@8d956180934f16244bdb58b39175824775125e55',
   'src/third_party/libaom/source/libaom':
-    'https://aomedia.googlesource.com/aom.git@378f15d1cbd5102f89a52881bcdcf2c010f3c5c8',
+    'https://aomedia.googlesource.com/aom.git@2cca4aba034f99842c2e6cdc173f83801d289764',
   'src/third_party/libunwindstack': {
       'url': 'https://chromium.googlesource.com/chromium/src/third_party/libunwindstack.git@0d758dd57f42564acecdd7a1e7ac5c8521c1b01a',
       'condition': 'checkout_android',
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@85b444a3f5e8f8817164490b52b050ebb90d2018',
+    'https://chromium.googlesource.com/chromium/src/tools@b5d5b3bf8ecb69272d5f8e3ff02aa4491a5998bd',
 
   'src/third_party/espresso': {
       'packages': [
@@ -793,15 +793,15 @@ deps = {
       'packages': [
         {
           'package': 'infra/tools/luci/cas/${{platform}}',
-          'version': 'git_revision:45d1c0a0168f06a2bbde9eca9a03087ed1da523e',
+          'version': 'git_revision:14c1dfd95e07b23eeaff304bd29a2eb80b06fe0b',
         },
         {
           'package': 'infra/tools/luci/isolate/${{platform}}',
-          'version': 'git_revision:45d1c0a0168f06a2bbde9eca9a03087ed1da523e',
+          'version': 'git_revision:14c1dfd95e07b23eeaff304bd29a2eb80b06fe0b',
         },
         {
           'package': 'infra/tools/luci/swarming/${{platform}}',
-          'version': 'git_revision:45d1c0a0168f06a2bbde9eca9a03087ed1da523e',
+          'version': 'git_revision:14c1dfd95e07b23eeaff304bd29a2eb80b06fe0b',
         }
       ],
       'dep_type': 'cipd',
