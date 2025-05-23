@@ -25,6 +25,7 @@
 #include "api/array_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/sequence_checker.h"
 #include "api/test/rtc_error_matchers.h"
 #include "rtc_base/checks.h"
@@ -38,6 +39,7 @@
 #include "rtc_base/socket_address.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/wait_until.h"
 
@@ -54,8 +56,6 @@
 #include "rtc_base/logging.h"  // For RTC_LOG_GLE
 #endif
 // IWYU pragma: end_keep
-#include "test/field_trial.h"
-#include "test/scoped_key_value_config.h"
 
 using ::testing::Contains;
 using ::testing::IsTrue;
@@ -64,8 +64,6 @@ using ::testing::UnorderedElementsAre;
 using ::testing::UnorderedElementsAreArray;
 using ::webrtc::CreateEnvironment;
 using ::webrtc::Environment;
-using ::webrtc::test::ScopedFieldTrials;
-using ::webrtc::test::ScopedKeyValueConfig;
 
 #define MAYBE_SKIP_IPV4                        \
   if (!::webrtc::HasIPv4Enabled()) {           \
@@ -339,7 +337,6 @@ class NetworkTest : public ::testing::Test, public sigslot::has_slots<> {
 #endif  // defined(WEBRTC_POSIX)
 
  protected:
-  ScopedKeyValueConfig field_trials_;
   AutoThread main_thread_;
   bool callback_called_;
 };
@@ -1435,11 +1432,12 @@ TEST_F(NetworkTest, IgnoresMACBasedIPv6Address) {
 }
 
 TEST_F(NetworkTest, WebRTC_AllowMACBasedIPv6Address) {
-  ScopedFieldTrials field_trials("WebRTC-AllowMACBasedIPv6/Enabled/");
+  FieldTrials field_trials =
+      CreateTestFieldTrials("WebRTC-AllowMACBasedIPv6/Enabled/");
   std::string ipv6_address = "2607:fc20:f340:1dc8:214:22ff:fe01:2345";
   std::string ipv6_mask = "FFFF:FFFF:FFFF:FFFF:FFFF:FFFF:FFFF:FFFF";
   PhysicalSocketServer socket_server;
-  BasicNetworkManager manager(CreateEnvironment(), &socket_server);
+  BasicNetworkManager manager(CreateEnvironment(&field_trials), &socket_server);
   manager.StartUpdating();
 
   // IPSec interface; name is in form "ipsec<index>".
@@ -1498,7 +1496,7 @@ TEST_F(NetworkTest, WebRTC_BindUsingInterfaceName) {
 TEST_F(NetworkTest, NetworkCostVpn_Default) {
   IPAddress ip1;
   EXPECT_TRUE(IPFromString("2400:4030:1:2c00:be30:0:0:1", &ip1));
-  ScopedKeyValueConfig field_trials;
+  FieldTrials field_trials = CreateTestFieldTrials();
 
   Network* net1 = new Network("em1", "em1", TruncateIP(ip1, 64), 64);
   net1->set_type(ADAPTER_TYPE_VPN);
@@ -1513,7 +1511,8 @@ TEST_F(NetworkTest, NetworkCostVpn_Default) {
 }
 
 TEST_F(NetworkTest, NetworkCostVpn_VpnMoreExpensive) {
-  ScopedKeyValueConfig field_trials("WebRTC-AddNetworkCostToVpn/Enabled/");
+  FieldTrials field_trials =
+      CreateTestFieldTrials("WebRTC-AddNetworkCostToVpn/Enabled/");
 
   IPAddress ip1;
   EXPECT_TRUE(IPFromString("2400:4030:1:2c00:be30:0:0:1", &ip1));
@@ -1531,7 +1530,7 @@ TEST_F(NetworkTest, NetworkCostVpn_VpnMoreExpensive) {
 }
 
 TEST_F(NetworkTest, GuessAdapterFromNetworkCost) {
-  ScopedKeyValueConfig field_trials(
+  FieldTrials field_trials = CreateTestFieldTrials(
       "WebRTC-AddNetworkCostToVpn/Enabled/"
       "WebRTC-UseDifferentiatedCellularCosts/Enabled/");
 

@@ -23,6 +23,7 @@
 #include "absl/flags/flag.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/test/metrics/global_metrics_logger_and_exporter.h"
 #include "api/units/data_rate.h"
 #include "api/units/frequency.h"
@@ -40,8 +41,7 @@
 #include "modules/video_coding/svc/scalability_mode_util.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/strings/string_builder.h"
-#include "test/explicit_key_value_config.h"
-#include "test/field_trial.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/test_flags.h"
 #include "test/testsupport/file_utils.h"
@@ -576,10 +576,8 @@ INSTANTIATE_TEST_SUITE_P(All,
                          FramerateAdaptationTest::TestParamsToString);
 
 TEST(VideoCodecTest, DISABLED_EncodeDecode) {
-  ScopedFieldTrials field_trials(absl::GetFlag(FLAGS_field_trials));
-  const Environment env =
-      CreateEnvironment(std::make_unique<ExplicitKeyValueConfig>(
-          absl::GetFlag(FLAGS_field_trials)));
+  FieldTrials field_trials = CreateTestFieldTrials();
+  const Environment env = CreateEnvironment(&field_trials);
 
   VideoSourceSettings source_settings{
       .file_path = absl::GetFlag(FLAGS_input_path),

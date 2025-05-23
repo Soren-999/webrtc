@@ -24,7 +24,7 @@
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_encoder_factory.h"
 #include "api/fec_controller.h"
-#include "api/field_trials_view.h"
+#include "api/field_trials.h"
 #include "api/ice_transport_interface.h"
 #include "api/neteq/neteq_factory.h"
 #include "api/peer_connection_interface.h"
@@ -169,6 +169,10 @@ PeerConfigurer* PeerConfigurer::SetUseUlpFEC(bool value) {
 }
 PeerConfigurer* PeerConfigurer::SetUseFlexFEC(bool value) {
   params_->use_flex_fec = value;
+  absl::string_view group = value ? "Enabled" : "Disabled";
+  FieldTrials& field_trials = components_->pcf_dependencies->extra_trials;
+  field_trials.Set("WebRTC-FlexFEC-03-Advertised", group);
+  field_trials.Set("WebRTC-FlexFEC-03", group);
   return this;
 }
 PeerConfigurer* PeerConfigurer::SetVideoEncoderBitrateMultiplier(
@@ -233,8 +237,8 @@ PeerConfigurer* PeerConfigurer::SetIceTransportFactory(
 }
 
 PeerConfigurer* PeerConfigurer::SetFieldTrials(
-    std::unique_ptr<FieldTrialsView> field_trials) {
-  components_->pcf_dependencies->trials = std::move(field_trials);
+    const FieldTrials& field_trials) {
+  components_->pcf_dependencies->extra_trials.Merge(field_trials);
   return this;
 }
 
