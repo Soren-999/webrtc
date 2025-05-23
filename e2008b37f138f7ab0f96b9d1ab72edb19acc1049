@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab8eaa5_67240347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-23T06:54:59Z",
+      "side": 1,
+      "message": "Here\u0027s a version of DeinterleavedView that doesn\u0027t do any heap allocations but adds support for channel pointers.",
+      "revId": "e2008b37f138f7ab0f96b9d1ab72edb19acc1049",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
