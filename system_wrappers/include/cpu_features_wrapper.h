@@ -29,9 +29,6 @@ enum {
 // Returns true if the CPU supports the feature.
 int GetCPUInfo(CPUFeature feature);
 
-// No CPU feature is available => straight C path.
-int GetCPUInfoNoASM(CPUFeature feature);
-
 // Return the features in an ARM device.
 // It detects the features in the hardware platform, and returns supported
 // values in the above enum definition as a bitmask.
