@@ -46,6 +46,30 @@
       },
       "revId": "a3ff9e0263b478e0b2a06d2ca127bca78e9d33d7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6934cd_c8b4fe45",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-05-26T13:40:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab6c80b9_a742b59b",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "a3ff9e0263b478e0b2a06d2ca127bca78e9d33d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
