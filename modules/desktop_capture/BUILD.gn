@@ -432,6 +432,7 @@ rtc_library("desktop_capture") {
     "../../api:scoped_refptr",
     "../../api:sequence_checker",
     "../../rtc_base:checks",
+    "../../rtc_base:cpu_info",
     "../../rtc_base:event_tracer",
     "../../rtc_base:logging",
     "../../rtc_base:macromagic",
@@ -442,7 +443,6 @@ rtc_library("desktop_capture") {
     "../../rtc_base/system:arch",
     "../../rtc_base/system:no_unique_address",
     "../../rtc_base/system:rtc_export",
-    "../../system_wrappers",
     "../../system_wrappers:metrics",
   ]
 
