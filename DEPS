@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '1f52f5a706529fe517aa750a516faa90be92f56e',
+  'chromium_revision': 'bea590cfd57f299738c2be910c2b7e4c0e37165d',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,7 +75,7 @@ deps = {
   'src/base':
     'https://chromium.googlesource.com/chromium/src/base@6e9d1a97fc906921130453717244d39a773ec684',
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@26dfa1e660573ea7db832c2c3b9eaa1fce398ff7',
+    'https://chromium.googlesource.com/chromium/src/build@791aaf9a146d5cab528fd9d3b514c7d0e52c34ee',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@1fc7350e65e9d7848c083b83aaf67611e74a5654',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -84,13 +84,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@08d976ff4f97ccfae36c7a07e361f6a51aea95bd',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@e0ee9107a002cfb42a43b02443fa394e0721c287',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@739fbc1a64b4a6413515887b85e73ac22fb9ef44',
+    'https://chromium.googlesource.com/chromium/src/testing@4320992ef3f7c7c5cf21d37261afc31c0e318a38',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@fe88e9476e499896a972e9ad2cf227698199e4a8',
+    'https://chromium.googlesource.com/chromium/src/third_party@ac6b66ba1c9637aedd6d1bfbd2f2bdc2189cf5f6',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -484,7 +484,7 @@ deps = {
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@2625edb085169e92cf036c236ac79ab594a7b1cc',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@938fc9953b4159851a52022b4f2a90cddedba2fc',
+    'https://chromium.googlesource.com/catapult.git@5477c6dfde1132b685c73edc16e1bc71449a691d',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@147300be822ca0a93c69afc958d1b169bdcf6bdd',
+    'https://chromium.googlesource.com/chromium/src/tools@f22beebf590e1e1ccf5615d3b787d4b8f64634d6',
 
   'src/third_party/espresso': {
       'packages': [
