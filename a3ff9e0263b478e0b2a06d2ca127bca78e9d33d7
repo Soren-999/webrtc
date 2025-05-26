@@ -22,6 +22,30 @@
       },
       "revId": "a3ff9e0263b478e0b2a06d2ca127bca78e9d33d7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6c80b9_a742b59b",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-05-26T13:27:11Z",
+      "side": 1,
+      "message": "I wanted to use this function for my tests to create the FullScreenPowerPointHandler but the executable that the tests run is webrtc_tests.exe and I can\u0027t modify it to POWERPNT.exe. \n\nBy moving them to .h, I can create the class for the tests now.",
+      "parentUuid": "b917a127_0121ac39",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "a3ff9e0263b478e0b2a06d2ca127bca78e9d33d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
