@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '2e7181a2946283d061f74a8b31e828a852f704e5',
+  'chromium_revision': '45948ebd114566ec45402d34c635daf1833726d9',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -84,13 +84,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@2c371d52c671d1a1dd211b05e66b9b66bcb1ff94',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@4535c309db1f0f4b5b47b85faf160877bb715167',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@e76c23b4cbe951ed8d686b05f40865f21c7faf0c',
+    'https://chromium.googlesource.com/chromium/src/testing@bd39a6f7a9b948fc2662043a64c503a2b69bb64e',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@08b0a5a13ec33692fb74fb5b83a1bc2bb01d6312',
+    'https://chromium.googlesource.com/chromium/src/third_party@10363339959884b7eb1327a00c474655b93040f1',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -323,7 +323,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@37f6e68a107df43b7d7e044fd36a13cbae3413f2',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@9c6d38aa28100761bc2d6dcd2a590a37f8519adf',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@57196dd146582915c955f6d388e31aea93220c51',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@a01c02c9d4acbdae3b7e8a2f3ee58579a9c29f96',
   'src/third_party/libc++abi/src':
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@84348bdf72caa5f9d669afe2c9a38cd8c3f9a6b8',
+    'https://chromium.googlesource.com/chromium/src/tools@46cdb0a19331d8718a361b5caf4de88c5a0846e4',
 
   'src/third_party/espresso': {
       'packages': [
