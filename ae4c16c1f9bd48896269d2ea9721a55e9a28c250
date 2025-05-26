@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2464a790_9514483a",
+        "filename": "logging/rtc_event_log/encoder/delta_encoding_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-26T15:04:52Z",
+      "side": 0,
+      "message": "`kIntendedWrapAroundBaseIndex` \u003d\u003d `std::size(bases)` \u003d\u003d `std::size(last_element)`\n`j \u003c std::size(last_elemeht)`  and thus `j \u003c kIntendedWrapAroundBaseIndex`.\n\nso this condition would never hit, and I\u0027ve removed it as confusing.",
+      "revId": "ae4c16c1f9bd48896269d2ea9721a55e9a28c250",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
