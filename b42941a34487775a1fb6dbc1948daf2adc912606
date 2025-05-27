@@ -33,6 +33,24 @@
       "message": "this comment, or rather include after it looks misplaced.\n\nprevious location looked good.",
       "revId": "b42941a34487775a1fb6dbc1948daf2adc912606",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c610a5f3_1ca2cca7",
+        "filename": "modules/desktop_capture/differ_block.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-27T19:57:19Z",
+      "side": 1,
+      "message": "we are not very consistent about this from\n  git grep -B 1 rtc_base/system/arch.h\n\nWent for\n// Defines WEBRTC_ARCH_X86_FAMILY, used below.\nwhich is used that way in audio_processing. Having the comment above arch.h keep git cl from sorting it and separating it from the define.",
+      "parentUuid": "932780ef_068b8948",
+      "revId": "b42941a34487775a1fb6dbc1948daf2adc912606",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
