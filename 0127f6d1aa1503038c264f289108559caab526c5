@@ -16,6 +16,24 @@
       "message": "Maybe you can check number of (successful) encodes here? After all, the fix is to make sure we resume encode after reconfigure.",
       "revId": "0127f6d1aa1503038c264f289108559caab526c5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd1a15f_09b92782",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8502,
+      "author": {
+        "id": 3270879
+      },
+      "writtenOn": "2025-05-27T07:04:12Z",
+      "side": 1,
+      "message": "We count the number of calls to Encode() method in the following lines:\n```\n  EXPECT_CALL(video_encoder, Encode)\n      .Times(kNumFrames + 1)\n```\nThere is a total number of 9 calls counted, which is expected in this case (one Encode() with failure code returned for the first chunk of data, all succeeding frames are ignored -\u003e encoder is reconfigured -\u003e 8 successful calls to Encode() after that). I tried to use\n```\n ASSERT_THAT(WaitUntil([\u0026] { return fake_encoder_.GetNumEncodes() \u003d\u003d (kNumFrames + 1); },\n                        ::testing::IsTrue()),\n              IsRtcOk());\n```\nand GetNumEncodes() method always returns zero. The number of encoded frames isn\u0027t increased in that case.",
+      "parentUuid": "61c525bd_9d736b59",
+      "revId": "0127f6d1aa1503038c264f289108559caab526c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
