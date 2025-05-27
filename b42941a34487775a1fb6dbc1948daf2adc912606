@@ -51,6 +51,24 @@
       "parentUuid": "932780ef_068b8948",
       "revId": "b42941a34487775a1fb6dbc1948daf2adc912606",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778f90cf_ae4975be",
+        "filename": "modules/desktop_capture/differ_block.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-27T20:30:04Z",
+      "side": 1,
+      "message": "I think the preferred way is to have an empty line above `#if defined( WEBRTC_ARCH_X86_FAMILY)`\n\nhttps://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md\n“Place platform-specific #includes in their own section below the “normal” #includes”\n\n(As for comment new one is fine, but I do not mind if the comment would be removed completely given the published recommendation above)",
+      "parentUuid": "c610a5f3_1ca2cca7",
+      "revId": "b42941a34487775a1fb6dbc1948daf2adc912606",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
