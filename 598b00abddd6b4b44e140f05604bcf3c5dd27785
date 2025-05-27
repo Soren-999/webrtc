@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2115407e_ac11a0b2",
+        "filename": "audio/channel_send_frame_transformer_delegate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-27T10:43:33Z",
+      "side": 1,
+      "message": "I would add a test that checks that the csrcs are propagated.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "598b00abddd6b4b44e140f05604bcf3c5dd27785",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
