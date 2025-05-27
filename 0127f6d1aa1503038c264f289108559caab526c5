@@ -34,6 +34,24 @@
       "parentUuid": "61c525bd_9d736b59",
       "revId": "0127f6d1aa1503038c264f289108559caab526c5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1d7092_d33eb534",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8502,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-05-27T07:24:11Z",
+      "side": 1,
+      "message": "I see. In that case current test LGTM.\n\nMake sure you add below code at beginning of your test case, since the fieldtrial is by default disabled now:\n\n```\n  webrtc::test::ScopedKeyValueConfig field_trials(\n    field_trials_, \"WebRTC-SwitchEncoderFollowCodecPreferenceOrder/Enabled/\");\n```",
+      "parentUuid": "bfd1a15f_09b92782",
+      "revId": "0127f6d1aa1503038c264f289108559caab526c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
