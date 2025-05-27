@@ -110,6 +110,7 @@ if (rtc_include_tests) {
       "../../rtc_base:rtc_base_tests_utils",
       "../../rtc_base/experiments:alr_experiment",
       "../../system_wrappers",
+      "../../test:create_test_field_trials",
       "../../test:explicit_key_value_config",
       "../../test:scoped_key_value_config",
       "../../test:test_support",

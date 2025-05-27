@@ -18,13 +18,14 @@
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "test/create_test_field_trials.h"
 #include "test/explicit_key_value_config.h"
 #include "test/gtest.h"
 
 namespace webrtc {
 
 TEST(BitrateProberTest, VerifyStatesAndTimeBetweenProbes) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   EXPECT_FALSE(prober.is_probing());
 
@@ -94,7 +95,7 @@ TEST(BitrateProberTest, VerifyStatesAndTimeBetweenProbes) {
 }
 
 TEST(BitrateProberTest, DoesntProbeWithoutRecentPackets) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   const DataSize kProbeSize = DataSize::Bytes(1000);
 
@@ -153,7 +154,7 @@ TEST(BitrateProberTest, DiscardsDelayedProbes) {
 }
 
 TEST(BitrateProberTest, LimitsNumberOfPendingProbeClusters) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   const DataSize kProbeSize = DataSize::Bytes(1000);
   Timestamp now = Timestamp::Zero();
@@ -190,7 +191,7 @@ TEST(BitrateProberTest, LimitsNumberOfPendingProbeClusters) {
 }
 
 TEST(BitrateProberTest, DoesntInitializeProbingForSmallPackets) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   prober.SetEnabled(true);
   ASSERT_FALSE(prober.is_probing());
@@ -226,7 +227,7 @@ TEST(BitrateProberTest, DoesInitializeProbingForSmallPacketsIfConfigured) {
 }
 
 TEST(BitrateProberTest, VerifyProbeSizeOnHighBitrate) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
 
   const DataRate kHighBitrate = DataRate::KilobitsPerSec(10000);  // 10 Mbps
@@ -243,7 +244,7 @@ TEST(BitrateProberTest, VerifyProbeSizeOnHighBitrate) {
 }
 
 TEST(BitrateProberTest, ProbeSizeCanBeSetInProbeClusterConfig) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   prober.SetEnabled(true);
 
@@ -267,7 +268,7 @@ TEST(BitrateProberTest, ProbeSizeCanBeSetInProbeClusterConfig) {
 }
 
 TEST(BitrateProberTest, MinumumNumberOfProbingPackets) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   // Even when probing at a low bitrate we expect a minimum number
   // of packets to be sent.
@@ -292,7 +293,7 @@ TEST(BitrateProberTest, MinumumNumberOfProbingPackets) {
 }
 
 TEST(BitrateProberTest, ScaleBytesUsedForProbing) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   const DataRate kBitrate = DataRate::KilobitsPerSec(10000);  // 10 Mbps.
   const DataSize kPacketSize = DataSize::Bytes(1000);
@@ -317,7 +318,7 @@ TEST(BitrateProberTest, ScaleBytesUsedForProbing) {
 }
 
 TEST(BitrateProberTest, HighBitrateProbing) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   const DataRate kBitrate = DataRate::KilobitsPerSec(1000000);  // 1 Gbps.
   const DataSize kPacketSize = DataSize::Bytes(1000);
@@ -342,7 +343,7 @@ TEST(BitrateProberTest, HighBitrateProbing) {
 }
 
 TEST(BitrateProberTest, ProbeClusterTimeout) {
-  const FieldTrialBasedConfig config;
+  const FieldTrials config = CreateTestFieldTrials();
   BitrateProber prober(config);
   const DataRate kBitrate = DataRate::KilobitsPerSec(300);
   const DataSize kSmallPacketSize = DataSize::Bytes(20);

@@ -24,7 +24,6 @@
 #include "media/base/fake_frame_source.h"
 #include "media/base/video_common.h"
 #include "rtc_base/time_utils.h"
-#include "test/field_trial.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -34,7 +33,6 @@ constexpr int kWidth = 1280;
 constexpr int kHeight = 720;
 constexpr int kDefaultFps = 30;
 
-using test::ScopedFieldTrials;
 using ::testing::_;
 using ::testing::Eq;
 using ::testing::Pair;
@@ -76,11 +74,9 @@ VideoSinkWants BuildSinkWants(
 class VideoAdapterTest : public ::testing::Test,
                          public ::testing::WithParamInterface<bool> {
  public:
-  VideoAdapterTest() : VideoAdapterTest("", 1) {}
-  explicit VideoAdapterTest(const std::string& field_trials,
-                            int source_resolution_alignment)
-      : override_field_trials_(field_trials),
-        frame_source_(std::make_unique<FakeFrameSource>(
+  VideoAdapterTest() : VideoAdapterTest(1) {}
+  explicit VideoAdapterTest(int source_resolution_alignment)
+      : frame_source_(std::make_unique<FakeFrameSource>(
             kWidth,
             kHeight,
             VideoFormat::FpsToInterval(kDefaultFps) / kNumNanosecsPerMicrosec)),
@@ -176,7 +172,6 @@ class VideoAdapterTest : public ::testing::Test,
     return std::make_pair(out, cropped);
   }
 
-  ScopedFieldTrials override_field_trials_;
   const std::unique_ptr<FakeFrameSource> frame_source_;
   VideoAdapter adapter_;
   int64_t timestamp_ns_ = 0;
@@ -1325,7 +1320,7 @@ class VideoAdapterWithSourceAlignmentTest : public VideoAdapterTest {
   static constexpr int kSourceResolutionAlignment = 7;
 
   VideoAdapterWithSourceAlignmentTest()
-      : VideoAdapterTest(/*field_trials=*/"", kSourceResolutionAlignment) {}
+      : VideoAdapterTest(kSourceResolutionAlignment) {}
 };
 
 TEST_P(VideoAdapterWithSourceAlignmentTest, AdaptResolution) {

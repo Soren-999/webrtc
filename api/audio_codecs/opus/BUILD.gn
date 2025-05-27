@@ -110,8 +110,10 @@ rtc_library("unittests") {
   deps = [
     ":audio_decoder_opus",
     "..:audio_codecs_api",
+    "../..:field_trials",
     "../../../api/environment",
     "../../../api/environment:environment_factory",
+    "../../../test:create_test_field_trials",
     "../../../test:explicit_key_value_config",
     "../../../test:test_support",
   ]

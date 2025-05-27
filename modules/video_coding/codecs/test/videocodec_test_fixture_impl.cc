@@ -74,6 +74,7 @@
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 #include "test/testsupport/frame_reader.h"
@@ -93,7 +94,7 @@ const int kDefaultMaxFramerateFps = 30;
 const int kMaxQp = 56;
 
 void ConfigureSimulcast(VideoCodec* codec_settings) {
-  FieldTrialBasedConfig trials;
+  FieldTrials trials = CreateTestFieldTrials();
   VideoEncoderConfig encoder_config;
   encoder_config.codec_type = codec_settings->codecType;
   encoder_config.number_of_streams = codec_settings->numberOfSimulcastStreams;

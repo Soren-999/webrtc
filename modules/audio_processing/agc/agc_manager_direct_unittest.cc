@@ -10,19 +10,31 @@
 
 #include "modules/audio_processing/agc/agc_manager_direct.h"
 
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
+#include <ios>
 #include <limits>
+#include <memory>
+#include <optional>
+#include <string>
 #include <tuple>
 #include <vector>
 
+#include "api/audio/audio_processing.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
+#include "modules/audio_processing/agc/agc.h"
 #include "modules/audio_processing/agc/gain_control.h"
 #include "modules/audio_processing/agc/mock_agc.h"
-#include "modules/audio_processing/include/mock_audio_processing.h"
+#include "modules/audio_processing/audio_buffer.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_minmax.h"
 #include "rtc_base/strings/string_builder.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
@@ -94,7 +106,8 @@ struct AgcManagerDirectTestParams {
 std::unique_ptr<AgcManagerDirect> CreateAgcManagerDirect(
     AgcManagerDirectTestParams p = {}) {
   auto manager = std::make_unique<AgcManagerDirect>(
-      CreateEnvironment(FieldTrials::CreateNoGlobal(p.field_trials)),
+      CreateEnvironment(
+          std::make_unique<FieldTrials>(CreateTestFieldTrials(p.field_trials))),
       kNumChannels,
       AnalogAgcConfig{.startup_min_volume = kInitialInputVolume,
                       .clipped_level_min = p.clipped_level_min,
@@ -448,8 +461,9 @@ class AgcManagerDirectParametrizedTest
     : public ::testing::TestWithParam<std::tuple<std::optional<int>, bool>> {
  protected:
   AgcManagerDirectParametrizedTest()
-      : env_(CreateEnvironment(FieldTrials::CreateNoGlobal(
-            GetAgcMinMicLevelExperimentFieldTrial(std::get<0>(GetParam()))))) {}
+      : env_(CreateEnvironment(std::make_unique<FieldTrials>(
+            CreateTestFieldTrials(GetAgcMinMicLevelExperimentFieldTrial(
+                std::get<0>(GetParam())))))) {}
 
   bool IsMinMicLevelOverridden() const {
     return std::get<0>(GetParam()).has_value();
