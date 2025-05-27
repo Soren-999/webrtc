@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a024c47_5ae887c4",
+        "filename": "docs/native-code/development/fuzzers/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-27T20:03:51Z",
+      "side": 1,
+      "message": "these should be removed, they are only there because //base needed them",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 66
+      },
+      "revId": "7af9fdb7045c23327a65f5c7f1b55355bec54282",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178239cf_e7357490",
+        "filename": "docs/native-code/development/fuzzers/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-27T20:03:51Z",
+      "side": 1,
+      "message": "Isn\u0027t this the default ?\nPersonally would prefer if we\u0027d remove all references to use_fuzztest_wrapper in WebRTC.",
+      "range": {
+        "startLine": 21,
+        "startChar": 93,
+        "endLine": 21,
+        "endChar": 119
+      },
+      "revId": "7af9fdb7045c23327a65f5c7f1b55355bec54282",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
