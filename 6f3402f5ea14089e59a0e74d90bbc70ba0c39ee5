@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeeb3319_12bbf0bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-05-27T16:52:10Z",
+      "side": 1,
+      "message": "That\u0027s right, the implementation will be done in Blink and we\u0027ll have a mock in tests.",
+      "parentUuid": "238aecee_90163038",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87a0eeea_ef80b4a3",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-05-13T13:47:07Z",
       "side": 1,
       "message": "You can check this by instantiating a SequenceChecker.",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a95b908_9daa2dad",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-05-27T16:52:10Z",
+      "side": 1,
+      "message": "Yup! Both the caller and the implementation will use a SequenceChecker.",
+      "parentUuid": "87a0eeea_ef80b4a3",
       "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e42bfd_4bf81e0d",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-05-27T16:52:10Z",
+      "side": 1,
+      "message": "Oh, yes, it was only for debugging, will use DEBUG: in the future! Changed to INFO.",
+      "parentUuid": "e32c70d5_1cc0c3b5",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954b1467_766ca1c8",
@@ -86,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1608cde5_b84551f5",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-05-27T16:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "954b1467_766ca1c8",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380a9b9b_8ba78bac",
@@ -99,6 +171,24 @@
       "writtenOn": "2025-05-13T13:47:07Z",
       "side": 1,
       "message": "Normal pattern is to put all the member variables at the end, after all the private functions.",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce79e42_c4abf945",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-05-27T16:52:10Z",
+      "side": 1,
+      "message": "That\u0027s what I initially thought but `CandidateAndResolver` above has both the methods and member variables all together here, so I was trying to be consistent with that. Which one should I do?",
+      "parentUuid": "380a9b9b_8ba78bac",
       "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
