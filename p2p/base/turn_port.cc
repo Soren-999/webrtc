@@ -1409,8 +1409,7 @@ void TurnAllocateRequest::OnErrorResponse(StunMessage* response) {
                           << ": Received TURN allocate error response, id="
                           << hex_encode(id()) << ", code=" << error_code
                           << ", rtt=" << Elapsed();
-      const StunErrorCodeAttribute* attr = response->GetErrorCode();
-      port_->OnAllocateError(error_code, attr ? attr->reason() : "");
+      port_->OnAllocateError(error_code, "Turn allocate error");
   }
 }
 
@@ -1426,8 +1425,7 @@ void TurnAllocateRequest::OnAuthChallenge(StunMessage* response, int code) {
     RTC_LOG(LS_WARNING) << port_->ToString()
                         << ": Failed to authenticate with the server "
                            "after challenge.";
-    const StunErrorCodeAttribute* attr = response->GetErrorCode();
-    port_->OnAllocateError(STUN_ERROR_UNAUTHORIZED, attr ? attr->reason() : "");
+    port_->OnAllocateError(STUN_ERROR_UNAUTHORIZED, "Unauthorized");
     return;
   }
 
