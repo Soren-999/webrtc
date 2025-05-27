@@ -1895,6 +1895,29 @@ rtc_library("cpu_info") {
     "system:arch",
     "system:unused",
   ]
+
+  # if (is_android) {
+  #   if (build_with_mozilla) {
+  #     include_dirs = [
+  #       "/config/external/nspr",
+  #       "/nsprpub/lib/ds",
+  #       "/nsprpub/pr/include",
+  #     ]
+  #   } else {
+  #     sources += [ "source/cpu_features_android.cc" ]
+  #     deps += [ "//third_party/cpu_features:ndk_compat" ]
+  #   }
+
+  #   libs += [ "log" ]
+  # }
+
+  # if (is_linux || is_chromeos) {
+  #   if (!build_with_chromium) {
+  #     sources += [ "source/cpu_features_linux.cc" ]
+  #   }
+
+  #   libs += [ "rt" ]
+  # }
 }
 
 if (rtc_include_tests) {
