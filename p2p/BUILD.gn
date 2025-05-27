@@ -480,6 +480,7 @@ rtc_library("p2p_transport_channel") {
     "../api:candidate",
     "../api:field_trials_view",
     "../api:ice_transport_interface",
+    "../api:local_network_access_permission",
     "../api:rtc_error",
     "../api:sequence_checker",
     "../api/task_queue:pending_task_safety_flag",
