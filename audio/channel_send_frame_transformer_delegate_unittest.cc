@@ -100,9 +100,10 @@ std::unique_ptr<TransformableAudioFrameInterface> CreateFrame() {
               std::unique_ptr<TransformableFrameInterface> transform_frame) {
             frame = std::move(transform_frame);
           });
-  delegate->Transform(
-      AudioFrameType::kEmptyFrame, 0, 0, mock_data, sizeof(mock_data), 0,
-      /*ssrc=*/0, /*mimeType=*/"audio/opus", /*audio_level_dbov=*/123);
+  delegate->Transform(AudioFrameType::kEmptyFrame, 0, 0, mock_data,
+                      sizeof(mock_data), 0,
+                      /*ssrc=*/0, /*csrcs=*/{}, /*mimeType=*/"audio/opus",
+                      /*audio_level_dbov=*/123);
   return absl::WrapUnique(
       static_cast<TransformableAudioFrameInterface*>(frame.release()));
 }
@@ -159,7 +160,7 @@ TEST(ChannelSendFrameTransformerDelegateTest,
             callback->OnTransformedFrame(std::move(frame));
           });
   delegate->Transform(AudioFrameType::kEmptyFrame, 0, 0, data, sizeof(data), 0,
-                      /*ssrc=*/0, /*mimeType=*/"audio/opus",
+                      /*ssrc=*/0, /*csrcs=*/{}, /*mimeType=*/"audio/opus",
                       /*audio_level_dbov=*/31);
   channel_queue.WaitForPreviouslyPostedTasks();
 }
@@ -195,7 +196,7 @@ TEST(ChannelSendFrameTransformerDelegateTest,
           });
   delegate->Transform(AudioFrameType::kEmptyFrame, 0, 0, mock_data,
                       sizeof(mock_data), 0,
-                      /*ssrc=*/0, /*mimeType=*/"audio/opus",
+                      /*ssrc=*/0, /*csrcs=*/{}, /*mimeType=*/"audio/opus",
                       /*audio_level_dbov=*/std::nullopt);
   channel_queue.WaitForPreviouslyPostedTasks();
 }
@@ -236,7 +237,7 @@ TEST(ChannelSendFrameTransformerDelegateTest, ShortCircuitingSkipsTransform) {
   EXPECT_CALL(mock_channel, SendFrame);
   const uint8_t data[] = {1, 2, 3, 4};
   delegate->Transform(AudioFrameType::kEmptyFrame, 0, 0, data, sizeof(data), 0,
-                      /*ssrc=*/0, /*mimeType=*/"audio/opus",
+                      /*ssrc=*/0, /*csrcs=*/{}, /*mimeType=*/"audio/opus",
                       /*audio_level_dbov=*/std::nullopt);
 }
 
