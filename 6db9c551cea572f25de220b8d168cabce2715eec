@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e0ce25_e269b463",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-05-27T07:47:25Z",
+      "side": 1,
+      "message": "We should probably pass it through the frame transformer as well. CSRCs will currently not be set when it is used. You could do that in a follow up cl as well.",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 43
+      },
+      "revId": "6db9c551cea572f25de220b8d168cabce2715eec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
