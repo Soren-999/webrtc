@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e8bd35_817918d0",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-27T09:42:14Z",
+      "side": 1,
+      "message": "Yes, definitely something that should be done in another CL. :-)",
+      "parentUuid": "98c40540_2ea9e604",
+      "range": {
+        "startLine": 168,
+        "startChar": 25,
+        "endLine": 168,
+        "endChar": 40
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cb906d9_f46c49dd",
@@ -178,6 +202,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62de338_1cd991ee",
+        "filename": "modules/audio_coding/neteq/audio_vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-27T09:42:14Z",
+      "side": 1,
+      "message": "Yup, sounds good!",
+      "parentUuid": "def0c737_c3fcf841",
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca25439_e071b627",
@@ -215,6 +257,30 @@
       "side": 1,
       "message": "The return value isn\u0027t to address incorrect input parameters actually. It\u0027s to provide information to the caller about whether or not data is being returned back.\n\nThe logic currently goes like this:\n```\nNetEqImpl\n  -\u003e Ask SyncBuffer to read X samples \nSyncBuffer\n  -\u003e Check if X samples are available, if not, modify X --\u003e X\u0027 (max available)\nAudioMultiVector\n  -\u003e Gets request for X\u0027. Actually reads X\u0027\u0027 (which might be the same - or not)\nAudioVector\n  -\u003e Gets requested to copy X\u0027\u0027 samples. May do something, may do nothing.\n     (no checking, no return value)\n  \nThen things roll back up to SyncBuffer\n  -\u003e Based on what AudioMultiVector indicated was read (return value from\n     AudioMultiVector::ReadInterleavedFromIndex), SyncBuffer modifies its\n     internal read position. (remember that what was read might not be\n     what was requested - so this might be a problem based on what happens next)\n\nThen things roll up to NetEqImpl\n  -\u003e Check if the SyncBuffer is missing overlap_length samples. If so,\n     tell SyncBuffer to _rewind_ (change the read position back some samples)\n  -\u003e Check if the data returned from SyncBuffer was actually what was asked for.\n  -\u003e If not what was asked for... drop the data :-|\n```\n\nThat\u0027s why I\u0027m adding a return value. The point is to inform the caller if what was asked for could be returned. Not do partial reads that end up being discarded.\nThen also, reduce the likelihood of losing samples from the buffer that requires rewinding the read position.",
       "parentUuid": "cca25439_e071b627",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "da9188880726c6f69dfa142a0689d71736d4058a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837ab9bc_573d9036",
+        "filename": "modules/audio_coding/neteq/audio_vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-05-27T09:42:14Z",
+      "side": 1,
+      "message": "Ah, I see. Then I understand. Thanks for the explanation!",
+      "parentUuid": "586042e9_cd7cc9d2",
       "range": {
         "startLine": 51,
         "startChar": 2,
