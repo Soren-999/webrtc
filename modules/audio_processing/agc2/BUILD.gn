@@ -91,7 +91,7 @@ rtc_library("biquad_filter") {
   ]
   deps = [
     "../../../api:array_view",
-    "../../../rtc_base:macromagic",
+    "../../../rtc_base:checks",
   ]
 }
 
