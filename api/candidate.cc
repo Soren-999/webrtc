@@ -21,6 +21,7 @@
 #include "rtc_base/crc32.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/ip_address.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/network_constants.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/strings/string_builder.h"
@@ -103,6 +104,20 @@ bool Candidate::is_relay() const {
 
 absl::string_view Candidate::type_name() const {
   return IceCandidateTypeToString(type_);
+}
+
+const std::string& Candidate::transport_name() const {
+  if (transport_name_.empty()) {
+    RTC_LOG(LS_ERROR) << "*** " << this << " transport_name() No transport.";
+    RTC_CHECK(false);
+  }
+  return transport_name_;
+}
+
+void Candidate::set_transport_name(absl::string_view transport_name) {
+  RTC_LOG(LS_ERROR) << "*** " << this << " set_transport_name() to "
+                    << transport_name;
+  Assign(transport_name_, transport_name);
 }
 
 bool Candidate::IsEquivalent(const Candidate& c) const {

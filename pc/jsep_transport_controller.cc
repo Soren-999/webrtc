@@ -406,10 +406,11 @@ RTCError JsepTransportController::AddRemoteCandidates(
 }
 
 RTCError JsepTransportController::RemoveRemoteCandidates(
+    absl::string_view mid,
     const Candidates& candidates) {
   if (!network_thread_->IsCurrent()) {
     return network_thread_->BlockingCall(
-        [&] { return RemoveRemoteCandidates(candidates); });
+        [&] { return RemoveRemoteCandidates(mid, candidates); });
   }
 
   RTC_DCHECK_RUN_ON(network_thread_);
@@ -420,10 +421,12 @@ RTCError JsepTransportController::RemoveRemoteCandidates(
     return error;
   }
 
+  // TODO(tommi): If the mid is always the same, can we remove
+  // this loop?
   std::map<std::string, Candidates> candidates_by_transport_name;
   for (const Candidate& cand : candidates) {
-    if (!cand.transport_name().empty()) {
-      candidates_by_transport_name[cand.transport_name()].push_back(cand);
+    if (!mid.empty()) {
+      candidates_by_transport_name[std::string(mid)].push_back(cand);
     } else {
       RTC_LOG(LS_ERROR) << "Not removing candidate because it does not have a "
                            "transport name set: "
@@ -432,6 +435,8 @@ RTCError JsepTransportController::RemoveRemoteCandidates(
   }
 
   for (const auto& kv : candidates_by_transport_name) {
+    // TODO(tommi): This should always be `mid`. Remove
+    // candidates_by_transport_name?
     const std::string& transport_name = kv.first;
     const Candidates& transport_candidates = kv.second;
     JsepTransport* jsep_transport = GetJsepTransportByName(transport_name);
@@ -1317,7 +1322,7 @@ void JsepTransportController::OnTransportCandidateError_n(
 void JsepTransportController::OnTransportCandidatesRemoved_n(
     IceTransportInternal* transport,
     const Candidates& candidates) {
-  signal_ice_candidates_removed_.Send(candidates);
+  signal_ice_candidates_removed_.Send(transport, candidates);
 }
 void JsepTransportController::OnTransportCandidatePairChanged_n(
     const CandidatePairChangeEvent& event) {

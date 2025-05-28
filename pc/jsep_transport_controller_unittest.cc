@@ -586,7 +586,9 @@ TEST_F(JsepTransportControllerTest, AddRemoveRemoteCandidates) {
   EXPECT_EQ(1U,
             fake_audio_dtls->fake_ice_transport()->remote_candidates().size());
 
-  EXPECT_TRUE(transport_controller_->RemoveRemoteCandidates(candidates).ok());
+  EXPECT_TRUE(
+      transport_controller_->RemoveRemoteCandidates(kAudioMid1, candidates)
+          .ok());
   EXPECT_EQ(0U,
             fake_audio_dtls->fake_ice_transport()->remote_candidates().size());
 }
