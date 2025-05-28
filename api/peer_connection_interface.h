@@ -1130,7 +1130,12 @@ class RTC_EXPORT PeerConnectionInterface : public webrtc::RefCountInterface {
   // to the MID of the m= section that generated the candidate.
   // TODO(bugs.webrtc.org/8395): Use IceCandidateInterface instead of
   // webrtc::Candidate, which would avoid the transport_name oddity.
+  [[deprecated("Use RemoveIceCandidates with mid")]] bool RemoveIceCandidates(
+      const std::vector<Candidate>& candidates) {
+    return RemoveIceCandidates("", candidates);
+  }
   virtual bool RemoveIceCandidates(
+      absl::string_view mid,
       const std::vector<Candidate>& candidates) = 0;
 
   // SetBitrate limits the bandwidth allocated for all RTP streams sent by
