@@ -20,6 +20,8 @@
 #include <string>
 #include <vector>
 
+#include "absl/base/nullability.h"
+#include "absl/strings/string_view.h"
 #include "api/candidate.h"
 #include "api/jsep.h"
 #include "rtc_base/system/rtc_export.h"
@@ -29,15 +31,28 @@ namespace webrtc {
 // Implementation of IceCandidateInterface.
 class RTC_EXPORT JsepIceCandidate : public IceCandidateInterface {
  public:
+  // TODO(tommi): Remove.
+ private:
   JsepIceCandidate(const std::string& sdp_mid, int sdp_mline_index);
-  JsepIceCandidate(const std::string& sdp_mid,
+
+ public:
+  JsepIceCandidate(absl::string_view sdp_mid,
                    int sdp_mline_index,
                    const Candidate& candidate);
   JsepIceCandidate(const JsepIceCandidate&) = delete;
   JsepIceCandidate& operator=(const JsepIceCandidate&) = delete;
   ~JsepIceCandidate() override;
+
+  static std::unique_ptr<JsepIceCandidate> Create(
+      absl::string_view mid,
+      int sdp_mline_index,
+      absl::string_view sdp,
+      SdpParseError* absl_nullable error = nullptr);
+
   // `err` may be null.
+  // TODO(tommi): Remove.
   bool Initialize(const std::string& sdp, SdpParseError* err);
+  // TODO(tommi): Remove.
   void SetCandidate(const Candidate& candidate) { candidate_ = candidate; }
 
   std::string sdp_mid() const override;
@@ -49,8 +64,9 @@ class RTC_EXPORT JsepIceCandidate : public IceCandidateInterface {
   bool ToString(std::string* out) const override;
 
  private:
-  std::string sdp_mid_;
-  int sdp_mline_index_;
+  const std::string sdp_mid_;
+  const int sdp_mline_index_;
+  // TODO(tommi): Make const.
   Candidate candidate_;
 };
 
