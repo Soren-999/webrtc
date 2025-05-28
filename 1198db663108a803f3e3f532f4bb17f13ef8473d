@@ -48,6 +48,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5dd7be_9c3618db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-28T11:47:38Z",
+      "side": 1,
+      "message": "any further thoughts?",
+      "revId": "1198db663108a803f3e3f532f4bb17f13ef8473d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7abfa750_be252f7c",
@@ -71,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23be5969_e30fab77",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-28T11:47:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7abfa750_be252f7c",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "1198db663108a803f3e3f532f4bb17f13ef8473d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4464eb74_f0949eb9",
@@ -84,6 +125,30 @@
       "writtenOn": "2025-05-28T11:24:00Z",
       "side": 1,
       "message": "Can we remove this other implementation? If not right now, are you planning on migrating all other uses to the new one eventually? Seems unnecessary to have multiple versions that basically does the same thing (one just checks the size first)",
+      "range": {
+        "startLine": 130,
+        "startChar": 25,
+        "endLine": 130,
+        "endChar": 49
+      },
+      "revId": "1198db663108a803f3e3f532f4bb17f13ef8473d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da1ddff_bab3a2da",
+        "filename": "modules/audio_coding/neteq/audio_multi_vector.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-05-28T11:47:38Z",
+      "side": 1,
+      "message": "It\u0027s currently in use but the plan is to remove it once it\u0027s not used anywhere.",
+      "parentUuid": "4464eb74_f0949eb9",
       "range": {
         "startLine": 130,
         "startChar": 25,
