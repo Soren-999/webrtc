@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/jsep.h"
 #include "api/jsep_ice_candidate.h"
@@ -278,6 +279,22 @@ size_t JsepSessionDescription::RemoveCandidates(
   return num_removed;
 }
 
+size_t JsepSessionDescription::RemoveCandidates(
+    ArrayView<const IceCandidateInterface*> candidates) {
+  size_t num_removed = 0;
+  for (const IceCandidateInterface* candidate : candidates) {
+    size_t mediasection_index = 0u;
+    if (!GetMediasectionIndex(candidate, &mediasection_index)) {
+      continue;
+    }
+    num_removed += candidate_collection_[mediasection_index].remove(candidate);
+    UpdateConnectionAddress(
+        candidate_collection_[mediasection_index],
+        description_->contents()[mediasection_index].media_description());
+  }
+  return num_removed;
+}
+
 size_t JsepSessionDescription::number_of_mediasections() const {
   if (!description_)
     return 0;
@@ -302,7 +319,7 @@ bool JsepSessionDescription::ToString(std::string* out) const {
 bool JsepSessionDescription::GetMediasectionIndex(
     const IceCandidateInterface* candidate,
     size_t* index) {
-  if (!candidate || !index) {
+  if (!candidate || !index || !description_) {
     return false;
   }
 
@@ -315,9 +332,7 @@ bool JsepSessionDescription::GetMediasectionIndex(
     return false;
   }
 
-  if (candidate->sdp_mline_index() >= 0)
-    *index = static_cast<size_t>(candidate->sdp_mline_index());
-  if (description_ && !candidate->sdp_mid().empty()) {
+  if (!candidate->sdp_mid().empty()) {
     bool found = false;
     // Try to match the sdp_mid with content name.
     for (size_t i = 0; i < description_->contents().size(); ++i) {
@@ -332,6 +347,10 @@ bool JsepSessionDescription::GetMediasectionIndex(
       // this as an error.
       return false;
     }
+  } else {
+    // sdp_mline_index() will be used when the mid is empty.
+    RTC_DCHECK_GE(candidate->sdp_mline_index(), 0);
+    *index = static_cast<size_t>(candidate->sdp_mline_index());
   }
   return true;
 }

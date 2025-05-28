@@ -19,6 +19,7 @@
 #include "absl/memory/memory.h"
 #include "api/candidate.h"
 #include "api/jsep.h"
+#include "rtc_base/checks.h"
 
 namespace webrtc {
 
@@ -75,6 +76,19 @@ size_t JsepCandidateCollection::remove(const Candidate& candidate) {
     return 1;
   }
   return 0;
+}
+
+size_t JsepCandidateCollection::remove(const IceCandidateInterface* candidate) {
+  RTC_DCHECK(candidate);
+  auto iter = absl::c_find_if(candidates_,
+                              [&](const std::unique_ptr<JsepIceCandidate>& c) {
+                                return c->MatchesForRemoval(candidate);
+                              });
+  if (iter != candidates_.end()) {
+    candidates_.erase(iter);
+    return 1u;
+  }
+  return 0u;
 }
 
 }  // namespace webrtc
