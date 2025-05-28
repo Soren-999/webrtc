@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d700c0_2714b61c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-28T15:28:22Z",
+      "side": 1,
+      "message": "cross-platform IWYU is a nightmare, thanks for helping!",
+      "revId": "66bffa5284d2a1f9f61989d00bdb7c092419309f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
