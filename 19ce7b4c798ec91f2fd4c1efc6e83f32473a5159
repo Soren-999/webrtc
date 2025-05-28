@@ -16,6 +16,23 @@
       "message": "This is meant to fix https://groups.google.com/g/discuss-webrtc/c/rwPYqu-TQQo. I think it\u0027s ready to be reviewed, but I would like the reporter to give it a try before it gets merged. My response to the discussion is still waiting moderation approval.",
       "revId": "19ce7b4c798ec91f2fd4c1efc6e83f32473a5159",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d51760a_70717042",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-05-28T17:23:49Z",
+      "side": 1,
+      "message": "Can we perhaps leave the separate signal_ids for readability?\n\nFurther, can we reset them to 0 after unsubscribing still? (and perhaps DCHECK that they are 0 before subscribing)",
+      "revId": "19ce7b4c798ec91f2fd4c1efc6e83f32473a5159",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
