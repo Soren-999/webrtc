@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1315f553_883e9592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-05-28T13:02:36Z",
+      "side": 1,
+      "message": "I came across this while on the libwebrtc rotation. I don\u0027t think this is a change we want to make, as it may have significant implications.\n\nI defer to the owners of this code, such as @hta@webrtc.org.",
+      "revId": "85dfdcdfa93aea51a58f096f3d301d8b6db701b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
