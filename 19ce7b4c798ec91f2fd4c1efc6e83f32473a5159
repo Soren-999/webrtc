@@ -33,6 +33,24 @@
       "message": "Can we perhaps leave the separate signal_ids for readability?\n\nFurther, can we reset them to 0 after unsubscribing still? (and perhaps DCHECK that they are 0 before subscribing)",
       "revId": "19ce7b4c798ec91f2fd4c1efc6e83f32473a5159",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c1772e_0c21f4b5",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-05-28T19:11:15Z",
+      "side": 1,
+      "message": "The more I look into this the more I get lost in all the layers of abstractions. I think I will revert back to unsubscribing during the destruction to not miss unsubscribing in case of a failure somewhere in the middle.",
+      "parentUuid": "5d51760a_70717042",
+      "revId": "19ce7b4c798ec91f2fd4c1efc6e83f32473a5159",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
