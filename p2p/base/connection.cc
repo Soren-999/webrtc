@@ -41,6 +41,7 @@
 #include "p2p/base/stun_request.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/dtls/dtls_stun_piggyback_callbacks.h"
+#include "p2p/dtls/dtls_utils.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/byte_buffer.h"
 #include "rtc_base/checks.h"
@@ -1581,6 +1582,15 @@ void Connection::OnConnectionRequestResponse(StunRequest* request,
       std::optional<std::vector<uint32_t>> piggyback_acks;
       if (dtls_piggyback_ack != nullptr) {
         piggyback_acks = ParseCrc32Acks(dtls_piggyback_ack->array_view());
+      }
+      // A response implicitly acknowledges the original embedded packet
+      // when the ack attribute is included.
+      if (sent_dtls_piggyback && piggyback_acks) {
+        auto request_dtls_piggyback =
+            request->msg()->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
+        uint32_t sent_hash =
+            ComputeDtlsPacketHash(request_dtls_piggyback->array_view());
+        piggyback_acks->push_back(sent_hash);
       }
       dtls_stun_piggyback_callbacks_.recv_data(piggyback_data, piggyback_acks);
     }
