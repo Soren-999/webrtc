@@ -204,8 +204,9 @@ TEST_F(JsepSessionDescriptionTest, AddAndRemoveCandidatesWithMid) {
   EXPECT_EQ(1, ice_candidate->sdp_mline_index());
 
   std::vector<webrtc::Candidate> candidates(1, candidate_);
+  // TODO(tommi): Is this call necessary now?
   candidates[0].set_transport_name(mid);
-  EXPECT_EQ(1u, jsep_desc_->RemoveCandidates(candidates));
+  EXPECT_EQ(1u, jsep_desc_->RemoveCandidates(mid, candidates));
   EXPECT_EQ(0u, jsep_desc_->candidates(0)->count());
   EXPECT_EQ(0u, jsep_desc_->candidates(1)->count());
 }
@@ -465,27 +466,31 @@ TEST_F(JsepSessionDescriptionTest, SerializeSessionDescriptionWithTCPOnly) {
 // Tests that the connection address will be correctly set when the Candidate is
 // removed.
 TEST_F(JsepSessionDescriptionTest, RemoveCandidateAndSetConnectionAddress) {
+  const std::string mid = "audio";
   webrtc::Candidate candidate1(
       webrtc::ICE_CANDIDATE_COMPONENT_RTP, "udp",
       webrtc::SocketAddress("::1", 1234), kCandidatePriority, "", "",
       IceCandidateType::kHost, kCandidateGeneration, kCandidateFoundation);
-  candidate1.set_transport_name("audio");
+  // TODO(tommi): Can we remove this call?
+  candidate1.set_transport_name(mid);
 
   webrtc::Candidate candidate2(
       webrtc::ICE_CANDIDATE_COMPONENT_RTP, "tcp",
       webrtc::SocketAddress("::2", 1235), kCandidatePriority, "", "",
       IceCandidateType::kHost, kCandidateGeneration, kCandidateFoundation);
-  candidate2.set_transport_name("audio");
+  // TODO(tommi): Can we remove this call?
+  candidate2.set_transport_name(mid);
 
   webrtc::Candidate candidate3(
       webrtc::ICE_CANDIDATE_COMPONENT_RTP, "udp",
       webrtc::SocketAddress("192.168.1.1", 1236), kCandidatePriority, "", "",
       IceCandidateType::kHost, kCandidateGeneration, kCandidateFoundation);
-  candidate3.set_transport_name("audio");
+  // TODO(tommi): Can we remove this call?
+  candidate3.set_transport_name(mid);
 
-  JsepIceCandidate jice1("audio", 0, candidate1);
-  JsepIceCandidate jice2("audio", 0, candidate2);
-  JsepIceCandidate jice3("audio", 0, candidate3);
+  JsepIceCandidate jice1(mid, 0, candidate1);
+  JsepIceCandidate jice2(mid, 0, candidate2);
+  JsepIceCandidate jice3(mid, 0, candidate3);
 
   size_t audio_index = 0;
   auto media_desc =
@@ -499,17 +504,17 @@ TEST_F(JsepSessionDescriptionTest, RemoveCandidateAndSetConnectionAddress) {
   EXPECT_EQ("192.168.1.1:1236", media_desc->connection_address().ToString());
 
   candidates.push_back(candidate3);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates(mid, candidates));
   EXPECT_EQ("[::1]:1234", media_desc->connection_address().ToString());
 
   candidates.clear();
   candidates.push_back(candidate2);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates(mid, candidates));
   EXPECT_EQ("[::1]:1234", media_desc->connection_address().ToString());
 
   candidates.clear();
   candidates.push_back(candidate1);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates(mid, candidates));
   EXPECT_EQ("0.0.0.0:9", media_desc->connection_address().ToString());
 }
 

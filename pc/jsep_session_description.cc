@@ -262,15 +262,18 @@ bool JsepSessionDescription::AddCandidate(
 }
 
 size_t JsepSessionDescription::RemoveCandidates(
+    absl::string_view mid,
     const std::vector<Candidate>& candidates) {
+  RTC_DCHECK(!mid.empty());
+  const int mediasection_index = GetMediasectionIndex(mid);
+  RTC_DCHECK_GE(mediasection_index, 0) << "mid=" << mid;
+  if (mediasection_index < 0)
+    return 0u;
   size_t num_removed = 0;
   for (auto& candidate : candidates) {
-    int mediasection_index = GetMediasectionIndex(candidate);
-    if (mediasection_index < 0) {
-      // Not found.
-      continue;
-    }
-    num_removed += candidate_collection_[mediasection_index].remove(candidate);
+    auto removed = candidate_collection_[mediasection_index].remove(candidate);
+    RTC_DCHECK(removed);
+    num_removed += removed;
     UpdateConnectionAddress(
         candidate_collection_[mediasection_index],
         description_->contents()[mediasection_index].media_description());
@@ -338,9 +341,13 @@ bool JsepSessionDescription::GetMediasectionIndex(
 
 int JsepSessionDescription::GetMediasectionIndex(const Candidate& candidate) {
   // Find the description with a matching transport name of the candidate.
-  const std::string& transport_name = candidate.transport_name();
+  return GetMediasectionIndex(candidate.transport_name());
+}
+
+int JsepSessionDescription::GetMediasectionIndex(absl::string_view sdp_mid) {
+  // Find the description with a matching sdp_mid (aka transport name).
   for (size_t i = 0; i < description_->contents().size(); ++i) {
-    if (transport_name == description_->contents().at(i).mid()) {
+    if (sdp_mid == description_->contents().at(i).mid()) {
       return static_cast<int>(i);
     }
   }

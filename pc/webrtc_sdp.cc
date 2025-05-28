@@ -977,6 +977,9 @@ bool SdpDeserializeCandidate(absl::string_view message,
   return true;
 }
 
+// TODO(tommi): This method is only used by the JNI layer.
+// See if we can extract the mid/transport_name instead
+// of calling `candidate->set_transport_name`.
 bool SdpDeserializeCandidate(absl::string_view transport_name,
                              absl::string_view message,
                              Candidate* candidate,

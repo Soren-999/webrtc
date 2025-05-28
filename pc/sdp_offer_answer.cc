@@ -2984,9 +2984,11 @@ void SdpOfferAnswerHandler::AddIceCandidate(
 }
 
 bool SdpOfferAnswerHandler::RemoveIceCandidates(
+    absl::string_view mid,
     const std::vector<Candidate>& candidates) {
   TRACE_EVENT0("webrtc", "SdpOfferAnswerHandler::RemoveIceCandidates");
   RTC_DCHECK_RUN_ON(signaling_thread());
+
   if (pc_->IsClosed()) {
     RTC_LOG(LS_ERROR) << "RemoveIceCandidates: PeerConnection is closed.";
     return false;
@@ -3003,8 +3005,21 @@ bool SdpOfferAnswerHandler::RemoveIceCandidates(
     return false;
   }
 
+  // TODO(tommi): If we can't remove
+  // PeerConnectionInterface::RemoveIceCandidates without the mid parameter
+  // right away, we need to handle the case here where mid is empty and use
+  // Candidate::transport_name() instead. We can remove that when the old
+  // RemoveIceCandidates() method eventually gets removed.
+  // Alternatively, we should just offer RemoveIceCandidates() with IceCandidate
+  // array support.
+  if (mid.empty()) {
+    RTC_LOG(LS_WARNING) << "No mid provided to RemoveIceCandidates(). Falling "
+                           "back on transport_name()";
+    // TODO(tommi): Implement.
+  }
+
   size_t number_removed =
-      mutable_remote_description()->RemoveCandidates(candidates);
+      mutable_remote_description()->RemoveCandidates(mid, candidates);
   if (number_removed != candidates.size()) {
     RTC_LOG(LS_ERROR)
         << "RemoveIceCandidates: Failed to remove candidates. Requested "
@@ -3013,7 +3028,8 @@ bool SdpOfferAnswerHandler::RemoveIceCandidates(
   }
 
   // Remove the candidates from the transport controller.
-  RTCError error = transport_controller_s()->RemoveRemoteCandidates(candidates);
+  RTCError error =
+      transport_controller_s()->RemoveRemoteCandidates(mid, candidates);
   if (!error.ok()) {
     RTC_LOG(LS_ERROR)
         << "RemoveIceCandidates: Error when removing remote candidates: "
@@ -3031,10 +3047,11 @@ void SdpOfferAnswerHandler::AddLocalIceCandidate(
 }
 
 void SdpOfferAnswerHandler::RemoveLocalIceCandidates(
+    absl::string_view transport_name,
     const std::vector<Candidate>& candidates) {
   RTC_DCHECK_RUN_ON(signaling_thread());
   if (local_description()) {
-    mutable_local_description()->RemoveCandidates(candidates);
+    mutable_local_description()->RemoveCandidates(transport_name, candidates);
   }
 }
 

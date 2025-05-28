@@ -779,12 +779,16 @@ JsepTransportController* PeerConnection::InitializeTransportController_n(
             }));
       });
   transport_controller_->SubscribeIceCandidatesRemoved(
-      [this](const std::vector<Candidate>& c) {
+      [this](IceTransportInternal* transport, const std::vector<Candidate>& c) {
         RTC_DCHECK_RUN_ON(network_thread());
-        signaling_thread()->PostTask(
-            SafeTask(signaling_thread_safety_.flag(), [this, c = c]() {
+        std::string transport_name = transport->transport_name();
+        // TODO(tommi): Here 'c' copy could technically be constructed with
+        // an injected, overridden transport name.
+        signaling_thread()->PostTask(SafeTask(
+            signaling_thread_safety_.flag(),
+            [this, transport_name = transport_name, c = c]() {
               RTC_DCHECK_RUN_ON(signaling_thread());
-              OnTransportControllerCandidatesRemoved(c);
+              OnTransportControllerCandidatesRemoved(transport_name, c);
             }));
       });
   transport_controller_->SubscribeIceCandidatePairChanged(
@@ -1582,10 +1586,11 @@ void PeerConnection::AddIceCandidate(
 }
 
 bool PeerConnection::RemoveIceCandidates(
+    absl::string_view mid,
     const std::vector<Candidate>& candidates) {
   TRACE_EVENT0("webrtc", "PeerConnection::RemoveIceCandidates");
   RTC_DCHECK_RUN_ON(signaling_thread());
-  return sdp_handler_->RemoveIceCandidates(candidates);
+  return sdp_handler_->RemoveIceCandidates(mid, candidates);
 }
 
 RTCError PeerConnection::SetBitrate(const BitrateSettings& bitrate) {
@@ -2058,10 +2063,20 @@ void PeerConnection::OnIceCandidateError(const std::string& address,
 }
 
 void PeerConnection::OnIceCandidatesRemoved(
+    absl::string_view transport_name,
     const std::vector<Candidate>& candidates) {
   if (IsClosed()) {
     return;
   }
+  // TODO(tommi): The observer interface needs to be updated.
+  // Ideally we should not be using `Candidate` here but rather
+  // `IceCandidateInterface`. IceCandidateInterface does have an
+  // accessor to access a Candidate instance however. Such
+  // a Candidate object could be constructed for this notification
+  // and temporarily populate the transport name property.
+  // Then moving forward, (if needed) add a transport_name() property
+  // to IceCandidateInterface. IceCandidateInterface::sdp_mid() should
+  // be the same as `transport_name`.
   Observer()->OnIceCandidatesRemoved(candidates);
 }
 
@@ -2434,8 +2449,11 @@ void PeerConnection::OnTransportControllerCandidateError(
 }
 
 void PeerConnection::OnTransportControllerCandidatesRemoved(
+    absl::string_view transport_name,
     const std::vector<Candidate>& candidates) {
   // Sanity check.
+  // TODO(tommi): Remove this sanity check.
+  /*
   for (const Candidate& candidate : candidates) {
     if (candidate.transport_name().empty()) {
       RTC_LOG(LS_ERROR) << "OnTransportControllerCandidatesRemoved: "
@@ -2443,9 +2461,9 @@ void PeerConnection::OnTransportControllerCandidatesRemoved(
                         << candidate.ToString();
       return;
     }
-  }
-  sdp_handler_->RemoveLocalIceCandidates(candidates);
-  OnIceCandidatesRemoved(candidates);
+  }*/
+  sdp_handler_->RemoveLocalIceCandidates(transport_name, candidates);
+  OnIceCandidatesRemoved(transport_name, candidates);
 }
 
 void PeerConnection::OnTransportControllerCandidateChanged(

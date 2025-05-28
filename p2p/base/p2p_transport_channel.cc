@@ -136,6 +136,7 @@ std::unique_ptr<P2PTransportChannel> P2PTransportChannel::Create(
     absl::string_view transport_name,
     int component,
     IceTransportInit init) {
+  RTC_DCHECK(!transport_name.empty());
   return absl::WrapUnique(new P2PTransportChannel(
       transport_name, component, init.port_allocator(),
       init.async_dns_resolver_factory(), nullptr, init.event_log(),
@@ -196,6 +197,7 @@ P2PTransportChannel::P2PTransportChannel(
       field_trials_(field_trials) {
   TRACE_EVENT0("webrtc", "P2PTransportChannel::P2PTransportChannel");
   RTC_DCHECK(allocator_ != nullptr);
+  RTC_DCHECK(!transport_name.empty());
   // Validate IceConfig even for mostly built-in constant default values in case
   // we change them.
   RTC_DCHECK(config_.IsValid().ok());
@@ -2148,13 +2150,20 @@ void P2PTransportChannel::OnCandidatesRemoved(
     return;
   }
 
-  std::vector<Candidate> candidates_to_remove;
-  for (Candidate candidate : candidates) {
-    candidate.set_transport_name(transport_name());
-    candidates_to_remove.push_back(candidate);
-  }
   if (candidates_removed_callback_) {
+    // TODO(tommi): Remove this vector and loop. Use `candidates` instead.
+    // TODO(tommi): Downstream code needs guarantees that transport_name is
+    // non-empty. Make sure it's always set.
+#if 1
+    candidates_removed_callback_(this, candidates);
+#else
+    std::vector<Candidate> candidates_to_remove;
+    for (Candidate candidate : candidates) {
+      candidate.set_transport_name(transport_name());
+      candidates_to_remove.push_back(candidate);
+    }
     candidates_removed_callback_(this, candidates_to_remove);
+#endif
   }
 }
 
