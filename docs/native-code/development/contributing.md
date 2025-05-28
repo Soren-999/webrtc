@@ -81,6 +81,26 @@ for gclient to find the `.gitcookies` file.
 
 [example CL link]: https://webrtc-review.googlesource.com/c/src/+/53121
 
+### Stacked Diffs
+Stacked diffs are an advanced feature to "stack" multiple gerrit changes on top
+of each other. They show up as separate changes in gerrit codereview but the relationship
+is retained.
+
+* To create a stacked diff:
+    * Assuming you are on the main branch:
+        * `git checkout -b my-first-work-branch`
+    * Make changes, build locally, run tests locally
+            * `git commit -am "Changed x, and it is working"`
+            * `git cl upload`
+    * Checkout the second branch from the current branch:
+        * `git checkout -b my-second-work-branch`
+    * Set the `upstream` branch to the first branch:
+        * `git cl upstream my-first-work-branch`
+    * Make changes, build locally, run tests locally
+            * `git commit -am "Changed y, and it is working too"`
+            * `git cl upload`
+    * You can go back to the first branch and update it.
+
 ### Trybots
 
 If you're working a lot in WebRTC, you can apply for *try rights*. This means you
