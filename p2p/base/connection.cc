@@ -673,12 +673,25 @@ void Connection::HandleStunBindingOrGoogPingRequest(IceMessage* msg) {
   // This is a validated stun request from remote peer.
   if (msg->type() == STUN_BINDING_REQUEST) {
     if (!dtls_stun_piggyback_callbacks_.empty()) {
-      const StunByteStringAttribute* dtls_piggyback_attribute =
+      const StunByteStringAttribute* dtls_piggyback_attr =
           msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
+      std::optional<ArrayView<uint8_t>> piggyback_data;
+      if (dtls_piggyback_attr != nullptr) {
+        piggyback_data = dtls_piggyback_attr->array_view();
+      }
       const StunByteStringAttribute* dtls_piggyback_ack =
           msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK);
-      dtls_stun_piggyback_callbacks_.recv_data(dtls_piggyback_attribute,
-                                               dtls_piggyback_ack);
+      std::optional<std::vector<uint32_t>> piggyback_acks;
+      if (dtls_piggyback_ack != nullptr) {
+        ByteBufferReader ack_reader(dtls_piggyback_ack->array_view());
+        piggyback_acks = std::vector<uint32_t>();
+        uint32_t ack;
+        while (ack_reader.ReadUInt32(&ack)) {
+          piggyback_acks->push_back(ack);
+        }
+        RTC_DCHECK_EQ(ack_reader.Length(), 0);
+      }
+      dtls_stun_piggyback_callbacks_.recv_data(piggyback_data, piggyback_acks);
     }
     SendStunBindingResponse(msg);
   } else {
@@ -1553,8 +1566,21 @@ void Connection::OnConnectionRequestResponse(StunRequest* request,
     const StunByteStringAttribute* dtls_piggyback_ack =
         response->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK);
     if (sent_dtls_piggyback || sent_dtls_piggyback_ack) {
-      dtls_stun_piggyback_callbacks_.recv_data(dtls_piggyback_attr,
-                                               dtls_piggyback_ack);
+      std::optional<ArrayView<uint8_t>> piggyback_attr;
+      if (dtls_piggyback_attr != nullptr) {
+        piggyback_attr = dtls_piggyback_attr->array_view();
+      }
+      std::optional<std::vector<uint32_t>> piggyback_acks;
+      if (dtls_piggyback_ack != nullptr) {
+        ByteBufferReader ack_reader(dtls_piggyback_ack->array_view());
+        piggyback_acks = std::vector<uint32_t>();
+        uint32_t ack;
+        while (ack_reader.ReadUInt32(&ack)) {
+          piggyback_acks->push_back(ack);
+        }
+        RTC_DCHECK_EQ(ack_reader.Length(), 0);
+      }
+      dtls_stun_piggyback_callbacks_.recv_data(piggyback_attr, piggyback_acks);
     }
   }
 }
