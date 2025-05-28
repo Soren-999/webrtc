@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'ba73e474532a43ed8472aaa7dad07e279d5cf138',
+  'chromium_revision': 'da95ed75910544f2b821380c6a285212968f8ff9',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -81,13 +81,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@3aa1c5d76008501c2b35aaa434575b5d1149603b',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@9d5c78aef0095d8f7a2c2162865def6ceadd70f6',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@8c277a0707f214a68df1ae0e77528ccbb89a8a25',
+    'https://chromium.googlesource.com/chromium/src/testing@43aed56d0308dd2cf8536c5f8c1ce94b15f60e14',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@cd0c5ea0ee6ed9c17786571b6fd2ef59d63b28f5',
+    'https://chromium.googlesource.com/chromium/src/third_party@ba31e1ec707e37b5d52e237a39ab1247bf63169b',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -500,7 +500,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@972938174f7714b1a5f426ac6d22a01c1a0b1049',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@1f1c1174c18b2e2236121c403ccdd517ea751e16',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -653,7 +653,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@3f564babcb8ab9e572a8d5fa0b27f271456aa555',
+    'https://chromium.googlesource.com/chromium/src/tools@a445db2364c3da10f89d58940020a6143403e699',
 
   'src/third_party/espresso': {
       'packages': [
@@ -692,7 +692,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': '4iWSQnDJqcLNK274cq1Z7mu50FgwKfBxZhbjbtnga2sC',
+          'version': 'AQvTAWrUxLVXKpxjgvrqGnHRWxBYz4zFwZjvDHEdQSQC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -824,7 +824,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
-              'version': 'p_9xkMekw1ax7bzdkzI9gjCXkONcxJb-xhJDLgyxxlUC',
+              'version': 'Tnd7aCKH9teskxCrm7pidQ2oKh9i8ghv6BU5_3GNGSwC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
