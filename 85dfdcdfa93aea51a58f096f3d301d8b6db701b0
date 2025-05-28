@@ -16,6 +16,40 @@
       "message": "I came across this while on the libwebrtc rotation. I don\u0027t think this is a change we want to make, as it may have significant implications.\n\nI defer to the owners of this code, such as @hta@webrtc.org.",
       "revId": "85dfdcdfa93aea51a58f096f3d301d8b6db701b0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9898419e_a4933fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-28T15:17:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right solution. Adding Jonas, who knows more. I\u0027m on vacation at this time.",
+      "revId": "85dfdcdfa93aea51a58f096f3d301d8b6db701b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe84fa2_19408a2d",
+        "filename": "rtc_base/network.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-05-28T15:17:50Z",
+      "side": 1,
+      "message": "This seems like an extremely long time to handle the \"walk out the door\" scenario.",
+      "revId": "85dfdcdfa93aea51a58f096f3d301d8b6db701b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
