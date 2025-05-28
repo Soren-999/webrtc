@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4351f7ed_66bbf88e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-28T05:47:16Z",
+      "side": 1,
+      "message": "Sadly tests prevented DCHECK-ing PacketStash size. I wonder if we will see an impact in the PQC connect time...",
+      "revId": "5eeb0be193ef6d720a9215920aea4e34931ff1c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
