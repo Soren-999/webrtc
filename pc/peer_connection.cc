@@ -779,12 +779,15 @@ JsepTransportController* PeerConnection::InitializeTransportController_n(
             }));
       });
   transport_controller_->SubscribeIceCandidatesRemoved(
-      [this](const std::vector<Candidate>& c) {
+      [this](IceTransportInternal* transport, const std::vector<Candidate>& c) {
         RTC_DCHECK_RUN_ON(network_thread());
-        signaling_thread()->PostTask(
-            SafeTask(signaling_thread_safety_.flag(), [this, c = c]() {
+        std::string transport_name = transport->transport_name();
+        // TODO(tommi): Here 'c' copy could technically be constructed with
+        // an injected, overridden transport name.
+        signaling_thread()->PostTask(SafeTask(
+            signaling_thread_safety_.flag(), [this, transport_name, c = c]() {
               RTC_DCHECK_RUN_ON(signaling_thread());
-              OnTransportControllerCandidatesRemoved(c);
+              OnTransportControllerCandidatesRemoved(transport_name, c);
             }));
       });
   transport_controller_->SubscribeIceCandidatePairChanged(
@@ -2434,8 +2437,11 @@ void PeerConnection::OnTransportControllerCandidateError(
 }
 
 void PeerConnection::OnTransportControllerCandidatesRemoved(
+    absl::string_view transport_name,
     const std::vector<Candidate>& candidates) {
   // Sanity check.
+  // TODO(tommi): Remove this sanity check.
+  /*
   for (const Candidate& candidate : candidates) {
     if (candidate.transport_name().empty()) {
       RTC_LOG(LS_ERROR) << "OnTransportControllerCandidatesRemoved: "
@@ -2443,7 +2449,7 @@ void PeerConnection::OnTransportControllerCandidatesRemoved(
                         << candidate.ToString();
       return;
     }
-  }
+  }*/
   sdp_handler_->RemoveLocalIceCandidates(candidates);
   OnIceCandidatesRemoved(candidates);
 }
