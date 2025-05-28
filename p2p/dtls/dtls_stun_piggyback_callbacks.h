@@ -11,11 +11,14 @@
 #ifndef P2P_DTLS_DTLS_STUN_PIGGYBACK_CALLBACKS_H_
 #define P2P_DTLS_DTLS_STUN_PIGGYBACK_CALLBACKS_H_
 
+#include <cstdint>
 #include <optional>
 #include <utility>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/transport/stun.h"
 #include "rtc_base/checks.h"
 
@@ -35,11 +38,11 @@ class DtlsStunPiggybackCallbacks {
           /* request-type */ webrtc::StunMessageType)>&& send_data,
 
       // Function invoked when receiving a STUN_BINDING { REQUEST / RESPONSE }
-      // contains the (nullable) DTLS_IN_STUN and DTLS_IN_STUN_ACK attributes.
-      absl::AnyInvocable<
-          void(const webrtc::StunByteStringAttribute* /* DTLS_IN_STUN */,
-               const webrtc::StunByteStringAttribute* /* DTLS_IN_STUN_ACK */)>&&
-          recv_data)
+      // contains the optional ArrayViews of the DTLS_IN_STUN and
+      // DTLS_IN_STUN_ACK attributes.
+      absl::AnyInvocable<void(
+          std::optional<ArrayView<uint8_t>> /* recv_data */,
+          std::optional<std::vector<uint32_t>> /* recv_acks */)>&& recv_data)
       : send_data_(std::move(send_data)), recv_data_(std::move(recv_data)) {
     RTC_DCHECK(
         // either all set
@@ -54,10 +57,10 @@ class DtlsStunPiggybackCallbacks {
     return send_data_(request_type);
   }
 
-  void recv_data(const StunByteStringAttribute* data,
-                 const StunByteStringAttribute* ack) {
+  void recv_data(std::optional<ArrayView<uint8_t>> data,
+                 std::optional<std::vector<uint32_t>> acks) {
     RTC_DCHECK(recv_data_);
-    return recv_data_(data, ack);
+    return recv_data_(data, acks);
   }
 
   bool empty() const { return send_data_ == nullptr; }
@@ -71,9 +74,8 @@ class DtlsStunPiggybackCallbacks {
                                std::optional<absl::string_view>>(
       /* request-type */ webrtc::StunMessageType)>
       send_data_;
-  absl::AnyInvocable<void(
-      const webrtc::StunByteStringAttribute* /* DTLS_IN_STUN */,
-      const webrtc::StunByteStringAttribute* /* DTLS_IN_STUN_ACK */)>
+  absl::AnyInvocable<void(std::optional<ArrayView<uint8_t>> /* recv_data */,
+                          std::optional<std::vector<uint32_t>> /* recv_acks */)>
       recv_data_;
 };
 

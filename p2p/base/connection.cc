@@ -175,6 +175,20 @@ constexpr int kSupportGoogPingVersionRequestIndex = static_cast<int>(
 constexpr int kSupportGoogPingVersionResponseIndex = static_cast<int>(
     IceGoogMiscInfoBindingResponseAttributeIndex::SUPPORT_GOOG_PING_VERSION);
 
+std::optional<std::vector<uint32_t>> ParseCrc32Acks(
+    const webrtc::ArrayView<uint8_t> ack_data) {
+  if (ack_data.empty() || ack_data.size() % 4 != 0) {
+    return std::nullopt;
+  }
+  std::vector<uint32_t> acks;
+  ByteBufferReader ack_reader(ack_data);
+  uint32_t ack;
+  while (ack_reader.ReadUInt32(&ack)) {
+    acks.push_back(ack);
+  }
+  return acks;
+}
+
 }  // namespace
 
 // A ConnectionRequest is a STUN binding used to determine writability.
@@ -673,12 +687,19 @@ void Connection::HandleStunBindingOrGoogPingRequest(IceMessage* msg) {
   // This is a validated stun request from remote peer.
   if (msg->type() == STUN_BINDING_REQUEST) {
     if (!dtls_stun_piggyback_callbacks_.empty()) {
-      const StunByteStringAttribute* dtls_piggyback_attribute =
+      const StunByteStringAttribute* dtls_piggyback_attr =
           msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
+      std::optional<ArrayView<uint8_t>> piggyback_data;
+      if (dtls_piggyback_attr != nullptr) {
+        piggyback_data = dtls_piggyback_attr->array_view();
+      }
       const StunByteStringAttribute* dtls_piggyback_ack =
           msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK);
-      dtls_stun_piggyback_callbacks_.recv_data(dtls_piggyback_attribute,
-                                               dtls_piggyback_ack);
+      std::optional<std::vector<uint32_t>> piggyback_acks;
+      if (dtls_piggyback_ack != nullptr) {
+        piggyback_acks = ParseCrc32Acks(dtls_piggyback_ack->array_view());
+      }
+      dtls_stun_piggyback_callbacks_.recv_data(piggyback_data, piggyback_acks);
     }
     SendStunBindingResponse(msg);
   } else {
@@ -1553,8 +1574,15 @@ void Connection::OnConnectionRequestResponse(StunRequest* request,
     const StunByteStringAttribute* dtls_piggyback_ack =
         response->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK);
     if (sent_dtls_piggyback || sent_dtls_piggyback_ack) {
-      dtls_stun_piggyback_callbacks_.recv_data(dtls_piggyback_attr,
-                                               dtls_piggyback_ack);
+      std::optional<ArrayView<uint8_t>> piggyback_data;
+      if (dtls_piggyback_attr != nullptr) {
+        piggyback_data = dtls_piggyback_attr->array_view();
+      }
+      std::optional<std::vector<uint32_t>> piggyback_acks;
+      if (dtls_piggyback_ack != nullptr) {
+        piggyback_acks = ParseCrc32Acks(dtls_piggyback_ack->array_view());
+      }
+      dtls_stun_piggyback_callbacks_.recv_data(piggyback_data, piggyback_acks);
     }
   }
 }
