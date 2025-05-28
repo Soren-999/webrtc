@@ -103,10 +103,11 @@ void ProcessMessages(StreamReader* stream, SessionData* session) {
     switch (message.Content_case()) {
       case SignalingMessage::ContentCase::kCandidate: {
         SdpParseError error;
-        auto jsep_candidate = std::make_unique<JsepIceCandidate>(
-            message.candidate().mid(), message.candidate().mline_index());
-        if (!jsep_candidate->Initialize(message.candidate().description(),
-                                        &error)) {
+        std::unique_ptr<JsepIceCandidate> jsep_candidate =
+            JsepIceCandidate::Create(message.candidate().mid(),
+                                     message.candidate().mline_index(),
+                                     message.candidate().description(), &error);
+        if (!jsep_candidate) {
           RTC_LOG(LS_ERROR) << "Failed to deserialize ICE candidate '"
                             << message.candidate().description() << "'";
           RTC_LOG(LS_ERROR)
