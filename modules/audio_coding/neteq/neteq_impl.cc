@@ -1614,8 +1614,9 @@ int NetEqImpl::DoAccelerate(int16_t* decoded_buffer,
         static_cast<int>(required_samples - decoded_length_per_channel);
     memmove(&decoded_buffer[borrowed_samples_per_channel * num_channels],
             decoded_buffer, sizeof(int16_t) * decoded_length);
-    sync_buffer_->ReadInterleavedFromEnd(borrowed_samples_per_channel,
-                                         decoded_buffer);
+    size_t read = sync_buffer_->ReadInterleavedFromEnd(
+        borrowed_samples_per_channel, decoded_buffer);
+    RTC_CHECK_EQ(read, borrowed_samples_per_channel);
     decoded_length = required_samples * num_channels;
   }
 
