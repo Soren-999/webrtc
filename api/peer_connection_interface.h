@@ -131,6 +131,7 @@
 // TODO(bugs.webrtc.org/7447): We plan to provide a way to let applications
 // inject a PacketSocketFactory and/or NetworkManager, and not expose
 // PortAllocator in the PeerConnection api.
+#include "api/array_view.h"
 #include "api/audio/audio_frame_processor.h"
 #include "api/ref_count.h"
 #include "api/units/time_delta.h"
@@ -1132,6 +1133,8 @@ class RTC_EXPORT PeerConnectionInterface : public webrtc::RefCountInterface {
   // webrtc::Candidate, which would avoid the transport_name oddity.
   virtual bool RemoveIceCandidates(
       const std::vector<Candidate>& candidates) = 0;
+  virtual bool RemoveIceCandidates(
+      ArrayView<const IceCandidateInterface*> candidates) = 0;
 
   // SetBitrate limits the bandwidth allocated for all RTP streams sent by
   // this PeerConnection. Other limitations might affect these limits and
