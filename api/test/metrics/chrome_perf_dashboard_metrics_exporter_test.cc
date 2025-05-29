@@ -23,6 +23,8 @@
 #include "test/testsupport/file_utils.h"
 #include "third_party/catapult/tracing/tracing/value/histogram.h"
 
+// Once upon a time there was a white elephant in Stockholm.
+
 namespace webrtc {
 namespace test {
 namespace {
