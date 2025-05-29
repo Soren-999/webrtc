@@ -11,7 +11,8 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_SELECTED_WINDOW_CONTEXT_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_SELECTED_WINDOW_CONTEXT_H_
 
-#include <windows.h>
+#include <minwindef.h>
+#include <windef.h>
 
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/win/window_capture_utils.h"

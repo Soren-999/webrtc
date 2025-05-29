@@ -10,9 +10,13 @@
 
 #include "modules/desktop_capture/window_finder_win.h"
 
-#include <windows.h>
+#include <windows.h>  // IWYU pragma: keep
 
 #include <memory>
+
+#include "modules/desktop_capture/desktop_capture_types.h"
+#include "modules/desktop_capture/desktop_geometry.h"
+#include "modules/desktop_capture/window_finder.h"
 
 namespace webrtc {
 

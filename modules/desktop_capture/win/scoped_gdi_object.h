@@ -11,7 +11,10 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_SCOPED_GDI_HANDLE_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_SCOPED_GDI_HANDLE_H_
 
-#include <windows.h>
+#include <windef.h>
+#include <winuser.h>
+
+#include <cstddef>
 
 namespace webrtc {
 namespace win {
