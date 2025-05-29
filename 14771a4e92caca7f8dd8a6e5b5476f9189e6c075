@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d493fa_3f5d9733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-05-29T16:41:20Z",
+      "side": 1,
+      "message": "LGTM with one comment adjustment/clarification",
+      "revId": "14771a4e92caca7f8dd8a6e5b5476f9189e6c075",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0857a3d9_cc329e15",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-05-29T16:41:20Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem accurate?",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 30
+      },
+      "revId": "14771a4e92caca7f8dd8a6e5b5476f9189e6c075",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
