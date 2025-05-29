@@ -10,6 +10,9 @@
 
 #include "modules/desktop_capture/win/scoped_thread_desktop.h"
 
+#include <cstddef>
+#include <memory>
+
 #include "modules/desktop_capture/win/desktop.h"
 
 namespace webrtc {

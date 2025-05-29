@@ -10,7 +10,14 @@
 
 #include "modules/desktop_capture/win/cursor.h"
 
-#include <algorithm>
+#include <errhandlingapi.h>
+#include <windef.h>
+#include <wingdi.h>
+#include <winuser.h>
+
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
 #include <memory>
 
 #include "modules/desktop_capture/desktop_frame.h"

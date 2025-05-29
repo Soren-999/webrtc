@@ -11,8 +11,9 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_WGC_CAPTURE_SOURCE_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_WGC_CAPTURE_SOURCE_H_
 
+#include <windef.h>
 #include <windows.graphics.capture.h>
-#include <windows.graphics.h>
+#include <winnt.h>
 #include <wrl/client.h>
 
 #include <memory>

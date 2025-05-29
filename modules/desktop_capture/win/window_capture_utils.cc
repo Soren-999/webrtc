@@ -11,10 +11,27 @@
 #include "modules/desktop_capture/win/window_capture_utils.h"
 
 // Just for the DWMWINDOWATTRIBUTE enums (DWMWA_CLOAKED).
+#include <combaseapi.h>
+#include <corecrt_wstring.h>
 #include <dwmapi.h>
+#include <libloaderapi.h>
+#include <minwindef.h>
+#include <processthreadsapi.h>
+#include <shobjidl.h>
+#include <windef.h>
+#include <winerror.h>
+#include <wingdi.h>
+#include <winnt.h>
+#include <winuser.h>
 
 #include <algorithm>
+#include <cstddef>
+#include <cstring>
+#include <cwchar>
 
+#include "modules/desktop_capture/desktop_capture_types.h"
+#include "modules/desktop_capture/desktop_capturer.h"
+#include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/win/scoped_gdi_object.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
