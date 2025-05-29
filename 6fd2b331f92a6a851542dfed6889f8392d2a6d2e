@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e58bee7_216bd509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-29T16:09:44Z",
+      "side": 1,
+      "message": "Dor says I should use more regexp but... ;-)",
+      "revId": "6fd2b331f92a6a851542dfed6889f8392d2a6d2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
