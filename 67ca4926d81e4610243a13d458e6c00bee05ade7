@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2058604_c0dcc127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-29T05:04:51Z",
+      "side": 1,
+      "message": "There was *a lot* more compiler grief involved in this than evident! Wondered if we can get rid of the STUN type but there is a pending TODO.\n\nBeware, it seems I figured out how to do stacked diffs so could properly split the actual change this enables to the next diff in the chain ;-)",
+      "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
