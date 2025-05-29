@@ -288,7 +288,9 @@ class FakeIceTransport : public IceTransportInternal {
   }
   void RemoveRemoteCandidate(const Candidate& candidate) override {
     RTC_DCHECK_RUN_ON(network_thread_);
-    auto it = absl::c_find(remote_candidates_, candidate);
+    auto it = std::remove_if(
+        remote_candidates_.begin(), remote_candidates_.end(),
+        [&](const Candidate& c) { return candidate.MatchesForRemoval(c); });
     if (it == remote_candidates_.end()) {
       RTC_LOG(LS_INFO) << "Trying to remove a candidate which doesn't exist.";
       return;

@@ -1588,6 +1588,13 @@ bool PeerConnection::RemoveIceCandidates(
   return sdp_handler_->RemoveIceCandidates(candidates);
 }
 
+bool PeerConnection::RemoveIceCandidates(
+    const std::vector<const IceCandidateInterface*>& candidates) {
+  TRACE_EVENT0("webrtc", "PeerConnection::RemoveIceCandidates");
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  return sdp_handler_->RemoveIceCandidates(candidates);
+}
+
 RTCError PeerConnection::SetBitrate(const BitrateSettings& bitrate) {
   if (!worker_thread()->IsCurrent()) {
     return worker_thread()->BlockingCall([&]() { return SetBitrate(bitrate); });
