@@ -10,20 +10,18 @@
 
 #include "modules/desktop_capture/desktop_and_cursor_composer.h"
 
-#include <cstdint>
-#include <cstring>
-#include <iterator>
+#include <stdint.h>
+#include <string.h>
+
 #include <memory>
-#include <ostream>
 #include <utility>
+#include <vector>
 
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/desktop_frame.h"
-#include "modules/desktop_capture/desktop_geometry.h"
-#include "modules/desktop_capture/desktop_region.h"
 #include "modules/desktop_capture/mouse_cursor.h"
-#include "modules/desktop_capture/mouse_cursor_monitor.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
+#include "rtc_base/arraysize.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -249,7 +247,7 @@ TEST_F(DesktopAndCursorComposerTest, CursorShouldBeIgnoredIfNoFrameCaptured) {
       {0, 0, 0, 0, false},
   };
 
-  for (size_t i = 0; i < std::size(tests); i++) {
+  for (size_t i = 0; i < arraysize(tests); i++) {
     SCOPED_TRACE(i);
 
     DesktopVector hotspot(tests[i].hotspot_x, tests[i].hotspot_y);
@@ -287,7 +285,8 @@ TEST_F(DesktopAndCursorComposerTest, CursorShouldBeIgnoredIfFrameMayContainIt) {
       {150, 250, true},
       {150, 250, false},
   };
-  for (size_t i = 0; i < std::size(tests); i++) {
+
+  for (size_t i = 0; i < arraysize(tests); i++) {
     SCOPED_TRACE(i);
 
     std::unique_ptr<DesktopFrame> frame(CreateTestFrame());
@@ -327,17 +326,21 @@ TEST_F(DesktopAndCursorComposerTest,
   frame->set_top_left(DesktopVector(kFrameXCoord, kFrameYCoord));
   // The frame covers (100, 200) - (200, 300).
 
-  DesktopVector tests[] = {
+  struct {
+    int x;
+    int y;
+  } tests[] = {
       {0, 0},    {50, 50},         {50, 150},      {100, 150}, {50, 200},
       {99, 200}, {100, 199},       {200, 300},     {200, 299}, {199, 300},
       {-1, -1},  {-10000, -10000}, {10000, 10000},
   };
-  for (const DesktopVector& abs_pos : tests) {
-    SCOPED_TRACE(abs_pos);
+  for (size_t i = 0; i < arraysize(tests); i++) {
+    SCOPED_TRACE(i);
 
     fake_screen_->SetNextFrame(frame->Share());
     // The CursorState is ignored when using absolute cursor position.
-    fake_cursor_->SetState(MouseCursorMonitor::OUTSIDE, abs_pos);
+    fake_cursor_->SetState(MouseCursorMonitor::OUTSIDE,
+                           DesktopVector(tests[i].x, tests[i].y));
     blender_.CaptureFrame();
     VerifyFrame(*frame_, MouseCursorMonitor::OUTSIDE, DesktopVector(0, 0));
   }
@@ -349,16 +352,20 @@ TEST_F(DesktopAndCursorComposerTest, IsOccludedShouldBeConsidered) {
   frame->set_top_left(DesktopVector(kFrameXCoord, kFrameYCoord));
   // The frame covers (100, 200) - (200, 300).
 
-  DesktopVector tests[] = {
+  struct {
+    int x;
+    int y;
+  } tests[] = {
       {100, 200}, {101, 200}, {100, 201}, {101, 201}, {150, 250}, {199, 299},
   };
   fake_screen_->set_is_occluded(true);
-  for (const DesktopVector& abs_pos : tests) {
-    SCOPED_TRACE(abs_pos);
+  for (size_t i = 0; i < arraysize(tests); i++) {
+    SCOPED_TRACE(i);
 
     fake_screen_->SetNextFrame(frame->Share());
     // The CursorState is ignored when using absolute cursor position.
-    fake_cursor_->SetState(MouseCursorMonitor::OUTSIDE, abs_pos);
+    fake_cursor_->SetState(MouseCursorMonitor::OUTSIDE,
+                           DesktopVector(tests[i].x, tests[i].y));
     blender_.CaptureFrame();
     VerifyFrame(*frame_, MouseCursorMonitor::OUTSIDE, DesktopVector());
   }
@@ -370,12 +377,16 @@ TEST_F(DesktopAndCursorComposerTest, CursorIncluded) {
   frame->set_top_left(DesktopVector(kFrameXCoord, kFrameYCoord));
   // The frame covers (100, 200) - (200, 300).
 
-  DesktopVector tests[] = {
+  struct {
+    int x;
+    int y;
+  } tests[] = {
       {100, 200}, {101, 200}, {100, 201}, {101, 201}, {150, 250}, {199, 299},
   };
-  for (const DesktopVector& abs_pos : tests) {
-    SCOPED_TRACE(abs_pos);
+  for (size_t i = 0; i < arraysize(tests); i++) {
+    SCOPED_TRACE(i);
 
+    const DesktopVector abs_pos(tests[i].x, tests[i].y);
     const DesktopVector rel_pos(abs_pos.subtract(frame->top_left()));
 
     fake_screen_->SetNextFrame(frame->Share());

@@ -12,17 +12,8 @@
 #include <gtk/gtk.h>
 #include <stdio.h>
 
-#include <memory>
-#include <string>
-
-#include "absl/flags/flag.h"
 #include "absl/flags/parse.h"
-#include "api/environment/environment.h"
-#include "api/environment/environment_factory.h"
-#include "api/field_trials.h"
-#include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
-#include "api/units/time_delta.h"
 #include "examples/peerconnection/client/conductor.h"
 #include "examples/peerconnection/client/flag_defs.h"
 #include "examples/peerconnection/client/linux/main_wnd.h"
@@ -30,6 +21,8 @@
 #include "rtc_base/physical_socket_server.h"
 #include "rtc_base/ssl_adapter.h"
 #include "rtc_base/thread.h"
+#include "system_wrappers/include/field_trial.h"
+#include "test/field_trial.h"
 
 class CustomSocketServer : public webrtc::PhysicalSocketServer {
  public:
@@ -85,9 +78,11 @@ int main(int argc, char* argv[]) {
 
   absl::ParseCommandLine(argc, argv);
 
-  webrtc::Environment env =
-      webrtc::CreateEnvironment(std::make_unique<webrtc::FieldTrials>(
-          absl::GetFlag(FLAGS_force_fieldtrials)));
+  // InitFieldTrialsFromString stores the char*, so the char array must outlive
+  // the application.
+  const std::string forced_field_trials =
+      absl::GetFlag(FLAGS_force_fieldtrials);
+  webrtc::field_trial::InitFieldTrialsFromString(forced_field_trials.c_str());
 
   // Abort if the user specifies a port that is outside the allowed
   // range [1, 65535].
@@ -108,7 +103,7 @@ int main(int argc, char* argv[]) {
   webrtc::InitializeSSL();
   // Must be constructed after we set the socketserver.
   PeerConnectionClient client;
-  auto conductor = webrtc::make_ref_counted<Conductor>(env, &client, &wnd);
+  auto conductor = webrtc::make_ref_counted<Conductor>(&client, &wnd);
   socket_server.set_client(&client);
   socket_server.set_conductor(conductor.get());
 

@@ -12,22 +12,11 @@
 
 #include <math.h>
 
-#include <cstddef>
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <iterator>
-#include <string>
-
-#include "api/media_stream_interface.h"
-#include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
-#include "api/video/video_frame.h"
-#include "api/video/video_frame_buffer.h"
-#include "api/video/video_rotation.h"
-#include "api/video/video_source_interface.h"
-#include "examples/peerconnection/client/peer_connection_client.h"
+#include "examples/peerconnection/client/defaults.h"
+#include "rtc_base/arraysize.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "third_party/libyuv/include/libyuv/convert_argb.h"
 
 ATOM MainWnd::wnd_class_ = 0;
@@ -64,7 +53,7 @@ HFONT GetDefaultFont() {
 
 std::string GetWindowText(HWND wnd) {
   char text[MAX_PATH] = {0};
-  ::GetWindowTextA(wnd, &text[0], std::size(text));
+  ::GetWindowTextA(wnd, &text[0], ARRAYSIZE(text));
   return text;
 }
 
@@ -265,10 +254,11 @@ void MainWnd::OnPaint() {
       ::SetStretchBltMode(dc_mem, HALFTONE);
 
       // Set the map mode so that the ratio will be maintained for us.
-      for (HDC dc : {ps.hdc, dc_mem}) {
-        SetMapMode(dc, MM_ISOTROPIC);
-        SetWindowExtEx(dc, width, height, nullptr);
-        SetViewportExtEx(dc, rc.right, rc.bottom, nullptr);
+      HDC all_dc[] = {ps.hdc, dc_mem};
+      for (size_t i = 0; i < arraysize(all_dc); ++i) {
+        SetMapMode(all_dc[i], MM_ISOTROPIC);
+        SetWindowExtEx(all_dc[i], width, height, NULL);
+        SetViewportExtEx(all_dc[i], rc.right, rc.bottom, NULL);
       }
 
       HBITMAP bmp_mem = ::CreateCompatibleBitmap(ps.hdc, rc.right, rc.bottom);
@@ -513,31 +503,31 @@ void MainWnd::LayoutConnectUI(bool show) {
 
   if (show) {
     const size_t kSeparator = 5;
-    size_t total_width = (std::size(windows) - 1) * kSeparator;
+    size_t total_width = (ARRAYSIZE(windows) - 1) * kSeparator;
 
-    for (Windows& window : windows) {
-      CalculateWindowSizeForText(window.wnd, window.text, &window.width,
-                                 &window.height);
-      total_width += window.width;
+    for (size_t i = 0; i < ARRAYSIZE(windows); ++i) {
+      CalculateWindowSizeForText(windows[i].wnd, windows[i].text,
+                                 &windows[i].width, &windows[i].height);
+      total_width += windows[i].width;
     }
 
     RECT rc;
     ::GetClientRect(wnd_, &rc);
     size_t x = (rc.right / 2) - (total_width / 2);
     size_t y = rc.bottom / 2;
-    for (Windows& window : windows) {
-      size_t top = y - (window.height / 2);
-      ::MoveWindow(window.wnd, static_cast<int>(x), static_cast<int>(top),
-                   static_cast<int>(window.width),
-                   static_cast<int>(window.height), TRUE);
-      x += kSeparator + window.width;
-      if (window.text[0] != 'X')
-        ::SetWindowTextW(window.wnd, window.text);
-      ::ShowWindow(window.wnd, SW_SHOWNA);
+    for (size_t i = 0; i < ARRAYSIZE(windows); ++i) {
+      size_t top = y - (windows[i].height / 2);
+      ::MoveWindow(windows[i].wnd, static_cast<int>(x), static_cast<int>(top),
+                   static_cast<int>(windows[i].width),
+                   static_cast<int>(windows[i].height), TRUE);
+      x += kSeparator + windows[i].width;
+      if (windows[i].text[0] != 'X')
+        ::SetWindowTextW(windows[i].wnd, windows[i].text);
+      ::ShowWindow(windows[i].wnd, SW_SHOWNA);
     }
   } else {
-    for (Windows& window : windows) {
-      ::ShowWindow(window.wnd, SW_HIDE);
+    for (size_t i = 0; i < ARRAYSIZE(windows); ++i) {
+      ::ShowWindow(windows[i].wnd, SW_HIDE);
     }
   }
 }

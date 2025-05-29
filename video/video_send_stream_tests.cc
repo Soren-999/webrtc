@@ -1088,7 +1088,8 @@ void VideoSendStreamTest::TestNackRetransmission(
 
         RTCPSender::FeedbackState feedback_state;
         EXPECT_EQ(0, rtcp_sender.SendRTCP(feedback_state, kRtcpNack,
-                                          sequence_numbers));
+                                          sequence_numbers.size(),
+                                          sequence_numbers.data()));
       }
 
       // Drop media packet, otherwise transport feeback may indirectly ack the

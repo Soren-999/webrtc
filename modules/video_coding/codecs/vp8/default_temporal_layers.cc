@@ -31,6 +31,7 @@
 #include "modules/video_coding/codecs/interface/common_constants.h"
 #include "modules/video_coding/codecs/vp8/include/temporal_layers_checker.h"
 #include "modules/video_coding/include/video_codec_interface.h"
+#include "rtc_base/arraysize.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -545,7 +546,7 @@ void DefaultTemporalLayers::OnEncodeDone(size_t stream_index,
     if (!is_keyframe &&
         frame_config.References(static_cast<Vp8FrameConfig::Buffer>(i))) {
       RTC_DCHECK_LT(vp8_info.referencedBuffersCount,
-                    std::size(vp8_info.referencedBuffers));
+                    arraysize(CodecSpecificInfoVP8::referencedBuffers));
       references = true;
       vp8_info.referencedBuffers[vp8_info.referencedBuffersCount++] = i;
     }
@@ -553,7 +554,7 @@ void DefaultTemporalLayers::OnEncodeDone(size_t stream_index,
     if (is_keyframe ||
         frame_config.Updates(static_cast<Vp8FrameConfig::Buffer>(i))) {
       RTC_DCHECK_LT(vp8_info.updatedBuffersCount,
-                    std::size(vp8_info.updatedBuffers));
+                    arraysize(CodecSpecificInfoVP8::updatedBuffers));
       updates = true;
       vp8_info.updatedBuffers[vp8_info.updatedBuffersCount++] = i;
     }

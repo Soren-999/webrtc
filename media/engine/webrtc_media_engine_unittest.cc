@@ -15,13 +15,14 @@
 #include <vector>
 
 #include "absl/strings/string_view.h"
-#include "api/field_trials.h"
 #include "api/rtp_parameters.h"
-#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
+#include "test/scoped_key_value_config.h"
 
 namespace webrtc {
 namespace {
+
+using test::ScopedKeyValueConfig;
 
 std::vector<RtpExtension> MakeUniqueExtensions() {
   std::vector<RtpExtension> result;
@@ -129,7 +130,7 @@ TEST(WebRtcMediaEngineTest, ValidateRtpExtensionsChangeIdForUrl) {
 
 TEST(WebRtcMediaEngineTest, FilterRtpExtensionsEmptyList) {
   std::vector<RtpExtension> extensions;
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions1, true, trials);
   EXPECT_EQ(0u, filtered.size());
@@ -137,7 +138,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsEmptyList) {
 
 TEST(WebRtcMediaEngineTest, FilterRtpExtensionsIncludeOnlySupported) {
   std::vector<RtpExtension> extensions = MakeUniqueExtensions();
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions1, false, trials);
   EXPECT_EQ(2u, filtered.size());
@@ -147,7 +148,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsIncludeOnlySupported) {
 
 TEST(WebRtcMediaEngineTest, FilterRtpExtensionsSortedByName1) {
   std::vector<RtpExtension> extensions = MakeUniqueExtensions();
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, false, trials);
   EXPECT_EQ(12u, filtered.size());
@@ -156,7 +157,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsSortedByName1) {
 
 TEST(WebRtcMediaEngineTest, FilterRtpExtensionsSortedByName2) {
   std::vector<RtpExtension> extensions = MakeUniqueExtensions();
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, true, trials);
   EXPECT_EQ(12u, filtered.size());
@@ -165,7 +166,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsSortedByName2) {
 
 TEST(WebRtcMediaEngineTest, FilterRtpExtensionsDontRemoveRedundant) {
   std::vector<RtpExtension> extensions = MakeRedundantExtensions();
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, false, trials);
   EXPECT_EQ(12u, filtered.size());
@@ -175,7 +176,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsDontRemoveRedundant) {
 
 TEST(WebRtcMediaEngineTest, FilterRtpExtensionsRemoveRedundant) {
   std::vector<RtpExtension> extensions = MakeRedundantExtensions();
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, true, trials);
   EXPECT_EQ(6u, filtered.size());
@@ -189,7 +190,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsRemoveRedundantEncrypted1) {
   extensions.push_back(RtpExtension("b", 2, true));
   extensions.push_back(RtpExtension("c", 3));
   extensions.push_back(RtpExtension("b", 4));
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, true, trials);
   EXPECT_EQ(3u, filtered.size());
@@ -206,7 +207,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsRemoveRedundantEncrypted2) {
   extensions.push_back(RtpExtension("b", 2));
   extensions.push_back(RtpExtension("c", 3));
   extensions.push_back(RtpExtension("b", 4));
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, true, trials);
   EXPECT_EQ(3u, filtered.size());
@@ -218,8 +219,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsRemoveRedundantEncrypted2) {
 }
 
 TEST(WebRtcMediaEngineTest, FilterRtpExtensionsRemoveRedundantBwe1) {
-  FieldTrials trials =
-      CreateTestFieldTrials("WebRTC-FilterAbsSendTimeExtension/Enabled/");
+  ScopedKeyValueConfig trials("WebRTC-FilterAbsSendTimeExtension/Enabled/");
   std::vector<RtpExtension> extensions;
   extensions.push_back(
       RtpExtension(RtpExtension::kTransportSequenceNumberUri, 3));
@@ -244,7 +244,7 @@ TEST(WebRtcMediaEngineTest,
   extensions.push_back(
       RtpExtension(RtpExtension::kTransportSequenceNumberUri, 1));
   extensions.push_back(RtpExtension(RtpExtension::kTimestampOffsetUri, 14));
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, true, trials);
   EXPECT_EQ(2u, filtered.size());
@@ -253,8 +253,7 @@ TEST(WebRtcMediaEngineTest,
 }
 
 TEST(WebRtcMediaEngineTest, FilterRtpExtensionsRemoveRedundantBweEncrypted1) {
-  FieldTrials trials =
-      CreateTestFieldTrials("WebRTC-FilterAbsSendTimeExtension/Enabled/");
+  ScopedKeyValueConfig trials("WebRTC-FilterAbsSendTimeExtension/Enabled/");
   std::vector<RtpExtension> extensions;
   extensions.push_back(
       RtpExtension(RtpExtension::kTransportSequenceNumberUri, 3));
@@ -289,7 +288,7 @@ TEST(WebRtcMediaEngineTest,
   extensions.push_back(
       RtpExtension(RtpExtension::kTransportSequenceNumberUri, 2, true));
   extensions.push_back(RtpExtension(RtpExtension::kTimestampOffsetUri, 14));
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, true, trials);
   EXPECT_EQ(3u, filtered.size());
@@ -304,7 +303,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsRemoveRedundantBwe2) {
   extensions.push_back(RtpExtension(RtpExtension::kTimestampOffsetUri, 1));
   extensions.push_back(RtpExtension(RtpExtension::kAbsSendTimeUri, 14));
   extensions.push_back(RtpExtension(RtpExtension::kTimestampOffsetUri, 7));
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, true, trials);
   EXPECT_EQ(1u, filtered.size());
@@ -315,7 +314,7 @@ TEST(WebRtcMediaEngineTest, FilterRtpExtensionsRemoveRedundantBwe3) {
   std::vector<RtpExtension> extensions;
   extensions.push_back(RtpExtension(RtpExtension::kTimestampOffsetUri, 2));
   extensions.push_back(RtpExtension(RtpExtension::kTimestampOffsetUri, 14));
-  FieldTrials trials = CreateTestFieldTrials();
+  ScopedKeyValueConfig trials;
   std::vector<RtpExtension> filtered =
       FilterRtpExtensions(extensions, SupportedExtensions2, true, trials);
   EXPECT_EQ(1u, filtered.size());

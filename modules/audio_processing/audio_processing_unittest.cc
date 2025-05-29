@@ -51,7 +51,6 @@
 #include "modules/audio_processing/test/test_utils.h"
 #include "rtc_base/arraysize.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/cpu_info.h"
 #include "rtc_base/fake_clock.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "rtc_base/numerics/safe_minmax.h"
@@ -60,6 +59,7 @@
 #include "rtc_base/swap_queue.h"
 #include "rtc_base/system/file_wrapper.h"
 #include "rtc_base/task_queue_for_test.h"
+#include "system_wrappers/include/cpu_features_wrapper.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
@@ -295,7 +295,7 @@ std::string GetReferenceFilename() {
 #if defined(WEBRTC_AUDIOPROC_FIXED_PROFILE)
   return test::ResourcePath("audio_processing/output_data_fixed", "pb");
 #elif defined(WEBRTC_AUDIOPROC_FLOAT_PROFILE)
-  if (cpu_info::Supports(cpu_info::ISA::kAVX2)) {
+  if (GetCPUInfo(kAVX2) != 0) {
     return test::ResourcePath("audio_processing/output_data_float_avx2", "pb");
   }
   return test::ResourcePath("audio_processing/output_data_float", "pb");
@@ -2031,7 +2031,7 @@ class AudioProcessingTest
       // Dump forward output to file.
       RTC_DCHECK_EQ(out_cb.num_bands(), 1u);  // Assumes full frequency band.
       DeinterleavedView<const float> deinterleaved_src(
-          out_cb.channels(), out_cb.num_frames(), out_cb.num_channels());
+          out_cb.channels()[0], out_cb.num_frames(), out_cb.num_channels());
       InterleavedView<float> interleaved_dst(
           float_data.get(), out_cb.num_frames(), out_cb.num_channels());
       Interleave(deinterleaved_src, interleaved_dst);
@@ -2043,7 +2043,7 @@ class AudioProcessingTest
       // Dump reverse output to file.
       RTC_DCHECK_EQ(rev_out_cb.num_bands(), 1u);
       deinterleaved_src = DeinterleavedView<const float>(
-          rev_out_cb.channels(), rev_out_cb.num_frames(),
+          rev_out_cb.channels()[0], rev_out_cb.num_frames(),
           rev_out_cb.num_channels());
       interleaved_dst = InterleavedView<float>(
           float_data.get(), rev_out_cb.num_frames(), rev_out_cb.num_channels());

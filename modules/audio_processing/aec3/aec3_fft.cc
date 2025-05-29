@@ -15,7 +15,7 @@
 #include <iterator>
 
 #include "rtc_base/checks.h"
-#include "rtc_base/cpu_info.h"
+#include "system_wrappers/include/cpu_features_wrapper.h"
 
 namespace webrtc {
 
@@ -73,7 +73,7 @@ const float kSqrtHanning128[kFftLength] = {
 
 bool IsSse2Available() {
 #if defined(WEBRTC_ARCH_X86_FAMILY)
-  return cpu_info::Supports(cpu_info::ISA::kSSE2);
+  return GetCPUInfo(kSSE2) != 0;
 #else
   return false;
 #endif
