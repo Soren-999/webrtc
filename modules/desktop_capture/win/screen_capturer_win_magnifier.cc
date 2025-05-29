@@ -10,16 +10,31 @@
 
 #include "modules/desktop_capture/win/screen_capturer_win_magnifier.h"
 
+#include <errhandlingapi.h>
+#include <intsafe.h>
+#include <libloaderapi.h>
+#include <magnification.h>
+#include <minwindef.h>
+#include <processthreadsapi.h>
+#include <wincodec.h>
+#include <windef.h>
+#include <wingdi.h>
+#include <winuser.h>
+
+#include <cstddef>
+#include <cstdint>
+#include <memory>
+#include <optional>
+#include <string>
 #include <utility>
 
 #include "modules/desktop_capture/desktop_capture_metrics_helper.h"
-#include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_frame.h"
-#include "modules/desktop_capture/desktop_frame_win.h"
+#include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/desktop_region.h"
-#include "modules/desktop_capture/mouse_cursor.h"
-#include "modules/desktop_capture/win/cursor.h"
+#include "modules/desktop_capture/shared_desktop_frame.h"
+#include "modules/desktop_capture/shared_memory.h"
 #include "modules/desktop_capture/win/desktop.h"
 #include "modules/desktop_capture/win/screen_capture_utils.h"
 #include "rtc_base/checks.h"

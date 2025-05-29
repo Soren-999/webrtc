@@ -10,6 +10,17 @@
 
 #include "modules/desktop_capture/win/desktop.h"
 
+#include <corecrt_terminate.h>
+#include <errhandlingapi.h>
+#include <minwindef.h>
+#include <processthreadsapi.h>
+#include <windef.h>
+#include <winerror.h>
+#include <winnt.h>
+#include <winuser.h>
+
+#include <cstddef>
+#include <string>
 #include <vector>
 
 #include "rtc_base/logging.h"

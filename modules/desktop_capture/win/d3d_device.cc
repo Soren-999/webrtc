@@ -10,7 +10,14 @@
 
 #include "modules/desktop_capture/win/d3d_device.h"
 
+#include <d3d11.h>
+#include <d3dcommon.h>
+#include <dxgi.h>
+#include <winerror.h>
+#include <wrl/client.h>
+
 #include <utility>
+#include <vector>
 
 #include "modules/desktop_capture/win/desktop_capture_utils.h"
 #include "rtc_base/logging.h"

@@ -10,6 +10,16 @@
 
 #include "modules/desktop_capture/win/test_support/test_window.h"
 
+#include <libloaderapi.h>
+#include <minwindef.h>
+#include <winbase.h>
+#include <windef.h>
+#include <wingdi.h>
+#include <winnt.h>
+#include <winuser.h>
+
+#include <cstring>
+
 namespace webrtc {
 namespace {
 

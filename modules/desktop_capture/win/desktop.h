@@ -11,7 +11,7 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_DESKTOP_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_DESKTOP_H_
 
-#include <windows.h>
+#include <windef.h>
 
 #include <string>
 
