@@ -291,6 +291,11 @@ std::vector<float> JavaToNativeFloatArray(
   return container;
 }
 
+int JavaToNativeInteger(JNIEnv* env,
+                        const jni_zero::JavaRef<jobject>& integer) {
+  return JNI_Integer::Java_Integer_intValue(jni, integer);
+}
+
 ScopedJavaLocalRef<jobjectArray> NativeToJavaBooleanArray(
     JNIEnv* env,
     const std::vector<bool>& container) {
