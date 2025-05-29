@@ -637,14 +637,15 @@ void PeerConnectionDelegateAdapter::OnRemoveTrack(
 }
 - (void)removeIceCandidates:
     (NSArray<RTC_OBJC_TYPE(RTCIceCandidate) *> *)iceCandidates {
-  std::vector<webrtc::Candidate> candidates;
+  std::vector<std::unique_ptr<const webrtc::IceCandidateInterface>>
+      candidates_owned;
+  std::vector<const webrtc::IceCandidateInterface *> candidates;
   for (RTC_OBJC_TYPE(RTCIceCandidate) * iceCandidate in iceCandidates) {
     std::unique_ptr<const webrtc::IceCandidateInterface> candidate(
         iceCandidate.nativeCandidate);
     if (candidate) {
-      candidates.push_back(candidate->candidate());
-      // Need to fill the transport name from the sdp_mid.
-      candidates.back().set_transport_name(candidate->sdp_mid());
+      candidates.push_back(candidate.get());
+      candidates_owned.push_back(std::move(candidate));
     }
   }
   if (!candidates.empty()) {
