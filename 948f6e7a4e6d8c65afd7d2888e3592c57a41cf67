@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e18127_6b02f4a1",
+        "filename": "test/testsupport/file_utils_override.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-29T18:24:25Z",
+      "side": 0,
+      "message": "surprisingly IWYU insists on stdio.h even if one includes \u003ccstdio\u003e.\n\nThis is caused by the FILENAME_MAX preprocessor constant, removing it below and using cstdio no longer causes stdio.h to be readded. I\u0027ll try to suppress that in the IWYU python script.",
+      "revId": "948f6e7a4e6d8c65afd7d2888e3592c57a41cf67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
