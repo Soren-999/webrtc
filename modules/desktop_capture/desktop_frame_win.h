@@ -11,11 +11,14 @@
 #ifndef MODULES_DESKTOP_CAPTURE_DESKTOP_FRAME_WIN_H_
 #define MODULES_DESKTOP_CAPTURE_DESKTOP_FRAME_WIN_H_
 
-#include <windows.h>
+#include <windef.h>
 
+#include <cstdint>
 #include <memory>
 
 #include "modules/desktop_capture/desktop_frame.h"
+#include "modules/desktop_capture/desktop_geometry.h"
+#include "modules/desktop_capture/shared_memory.h"
 
 namespace webrtc {
 

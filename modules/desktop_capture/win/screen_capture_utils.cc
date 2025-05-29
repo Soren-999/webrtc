@@ -10,12 +10,20 @@
 
 #include "modules/desktop_capture/win/screen_capture_utils.h"
 
+#include <minwindef.h>
 #include <shellscalingapi.h>
-#include <windows.h>
+#include <windef.h>
+#include <winerror.h>
+#include <wingdi.h>
+#include <winnt.h>
+#include <winuser.h>
 
+#include <cstddef>
+#include <optional>
 #include <string>
 #include <vector>
 
+#include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "rtc_base/checks.h"
