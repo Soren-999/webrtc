@@ -52,6 +52,8 @@ class RTC_EXPORT JsepIceCandidate : public IceCandidateInterface {
 
   bool ToString(std::string* out) const override;
 
+  bool MatchesForRemoval(const IceCandidateInterface* candidate) const;
+
  private:
   const std::string sdp_mid_;
   const int sdp_mline_index_;
@@ -82,6 +84,11 @@ class JsepCandidateCollection : public IceCandidateCollection {
   //
   // Returns the number of candidates that were removed.
   size_t remove(const Candidate& candidate);
+
+  // Removes the candidate that has a matching address and protocol.
+  //
+  // Returns the number of candidates that were removed.
+  size_t remove(const IceCandidateInterface* candidate);
 
  private:
   std::vector<std::unique_ptr<JsepIceCandidate>> candidates_;
