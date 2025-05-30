@@ -16,6 +16,24 @@
       "message": "Gerrit is complaining for a merge conflict. :/\n\nPing me once resolved so I can approve.",
       "revId": "7493a1f9c50d4ae25c3f6b132d9721f369f54e3f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb59c8cf_fd81cff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-30T17:35:53Z",
+      "side": 1,
+      "message": "Resolved!",
+      "parentUuid": "f2d1555a_615e3644",
+      "revId": "7493a1f9c50d4ae25c3f6b132d9721f369f54e3f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
