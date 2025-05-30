@@ -111,6 +111,30 @@
       },
       "revId": "14771a4e92caca7f8dd8a6e5b5476f9189e6c075",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0dccc9_9c87196b",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-05-30T17:49:09Z",
+      "side": 1,
+      "message": "I mean here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/portal/xdg_desktop_portal_utils.cc;drc\u003d0dc30698370bcde67dda4f48b7ca19bf4c1dbc17;l\u003d175. Typing it on a phone removed last number.",
+      "parentUuid": "888eb8b9_b7e30419",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 30
+      },
+      "revId": "14771a4e92caca7f8dd8a6e5b5476f9189e6c075",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
