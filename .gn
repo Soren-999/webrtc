@@ -91,4 +91,7 @@ default_args = {
 
   # See context on https://issues.chromium.org/issues/415076048.
   enable_js_protobuf = false
+
+  # has its own unsafe-buffers enforcement directories.
+  clang_unsafe_buffers_paths = "//unsafe_buffers_paths.txt"
 }
