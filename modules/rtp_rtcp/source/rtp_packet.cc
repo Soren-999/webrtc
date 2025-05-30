@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/rtp_rtcp/source/rtp_packet.h"
 
 #include <cstdint>
@@ -482,6 +486,10 @@ bool RtpPacket::ParseBuffer(const uint8_t* buffer, size_t size) {
     |                        header extension                       |
     |                             ....                              |
     */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
     size_t extension_offset = payload_offset_ + 4;
     if (extension_offset > size) {
       return false;

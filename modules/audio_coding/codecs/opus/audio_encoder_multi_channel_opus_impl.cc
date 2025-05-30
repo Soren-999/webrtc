@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 /*
  * LEFT TO DO:
  * - WRITE TESTS for the stuff in this  file.
@@ -16,6 +20,10 @@
  *   on a valid config. Can run it in the fuzzer for some time. Should prbl also
  *   fuzz the config.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 
 #include "modules/audio_coding/codecs/opus/audio_encoder_multi_channel_opus_impl.h"
 

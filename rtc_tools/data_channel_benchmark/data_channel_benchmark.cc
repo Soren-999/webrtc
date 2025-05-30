@@ -19,6 +19,10 @@
  *  using STUN only.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include <algorithm>
 #include <charconv>
 #include <cstddef>

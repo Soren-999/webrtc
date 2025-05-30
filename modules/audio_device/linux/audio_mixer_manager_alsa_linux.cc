@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/audio_device/linux/audio_mixer_manager_alsa_linux.h"
 
 #include "modules/audio_device/linux/audio_device_alsa_linux.h"
@@ -481,6 +485,10 @@ int32_t AudioMixerManagerLinuxALSA::MinSpeakerVolume(
  }
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 int32_t AudioMixerManagerLinuxALSA::SpeakerVolumeIsAvailable(bool& available) {
   if (_outputMixerElement == nullptr) {
     RTC_LOG(LS_WARNING) << "no avaliable output mixer element exists";
@@ -759,6 +767,10 @@ int32_t AudioMixerManagerLinuxALSA::SetMicrophoneVolume(uint32_t volume) {
  return 0;
  }
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 
 int32_t AudioMixerManagerLinuxALSA::MicrophoneVolume(uint32_t& volume) const {
   if (_inputMixerElement == nullptr) {
