@@ -706,6 +706,12 @@ static jboolean JNI_PeerConnection_RemoveIceCandidates(
     JNIEnv* jni,
     const jni_zero::JavaParamRef<jobject>& j_pc,
     const jni_zero::JavaParamRef<jobjectArray>& j_candidates) {
+  // TODO(tommi): Here, the Java interface is actually correct in the sence that
+  // it uses an array of IceCandidate objects. However, because each
+  // IceCandidate instance has an sdp_mid property, they can technically all
+  // have different mid values. So we need to loop through the array and call
+  // RemoveIceCandidates() for each item in the array :-/
+  // Alternatively, use RemoveIceCandidates() that supports IceCandidate.
   std::vector<Candidate> candidates =
       JavaToNativeVector<Candidate>(jni, j_candidates, &JavaToNativeCandidate);
   return ExtractNativePC(jni, j_pc)->RemoveIceCandidates(candidates);
