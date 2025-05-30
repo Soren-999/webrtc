@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "p2p/base/port.h"
 
 #include <string.h>
@@ -1441,6 +1445,10 @@ TEST_F(PortTest, TestTcpToSslTcpRelay) {
 }
 */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 // Outbound SSLTCP -> XXXX
 /* TODO(?): Enable these once testrelayserver can accept external SSL.
 TEST_F(PortTest, TestSslTcpToTcpRelay) {
@@ -1451,6 +1459,10 @@ TEST_F(PortTest, TestSslTcpToSslTcpRelay) {
   TestSslTcpToRelay(PROTO_SSLTCP);
 }
 */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 
 // Test that a connection will be dead and deleted if
 // i) it has never received anything for MIN_CONNECTION_LIFETIME milliseconds

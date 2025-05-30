@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "pc/media_session.h"
 
 #include <stddef.h>
@@ -4009,6 +4013,10 @@ TEST_F(MediaSessionDescriptionFactoryTest, TestCryptoOfferDtlsButNotSdes) {
   tdf1_.set_secure(SEC_ENABLED);
   tdf2_.set_secure(SEC_ENABLED);
   */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   MediaSessionOptions options;
   AddAudioVideoSections(RtpTransceiverDirection::kRecvOnly, &options);
 
@@ -4868,6 +4876,10 @@ const Codec kOfferAnswerCodecs[] = {CreateAudioCodec(40, "codec0", 16000, 1),
  *     5   | x    -    - |  x    x    x |  x    -    -    -    -
  *     6   | x    x    x |  x    x    x |  x    x    x    x    x
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 // Codecs used by offerer in the AudioCodecsAnswerTest
 const int kOfferSendCodecs[] = {0, 1, 3, 5, 6};
 const int kOfferRecvCodecs[] = {1, 2, 3, 4, 6};

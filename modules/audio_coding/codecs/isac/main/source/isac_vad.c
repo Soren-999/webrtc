@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/audio_coding/codecs/isac/main/source/isac_vad.h"
 
 #include <math.h>
@@ -153,6 +157,10 @@ const float WebRtcIsac_kLowerApFactorsFloat[2] = {0.15440000000000f,
  * sections are used to filter the input in a cascade manner.
  * The input is overwritten!!
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 void WebRtcIsac_AllPassFilter2Float(float* InOut,
                                     const float* APSectionFactors,
                                     int lengthInOut,
@@ -207,6 +215,10 @@ void WebRtcIsac_AllPassFilter2Float(float* InOut,
  lookahead sample buffers are updated for the next
  encoding iteration.
 */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 void WebRtcIsac_SplitAndFilterFloat(float* pin,
                                     float* LP,
                                     float* HP,

@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 /*
  *
  * Using a feedback system, determines an appropriate analog volume level
@@ -16,6 +20,10 @@
  * additional gain.
  *
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 
 #include "modules/audio_processing/agc/legacy/analog_agc.h"
 
@@ -59,6 +67,10 @@ static const size_t kNumSubframes = 10;
  * scale you
  * have to add OFFSET_ENV_TO_RMS.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 #define ANALOG_TARGET_LEVEL 11
 #define ANALOG_TARGET_LEVEL_2 5  // ANALOG_TARGET_LEVEL / 2
 /* Offset between RMS scale (analog part) and ENV scale (digital part). This
@@ -67,6 +79,10 @@ static const size_t kNumSubframes = 10;
  * replace it with
  * a table.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 #define OFFSET_ENV_TO_RMS 9
 /* The reference input level at which the digital part gives an output of
  * targetLevelDbfs
@@ -74,9 +90,17 @@ static const size_t kNumSubframes = 10;
  * enough not
  * to compress the peaks due to the dynamics.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 #define DIGITAL_REF_AT_0_COMP_GAIN 4
 /* Speed of reference level decrease.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 #define DIFF_REF_TO_ANALOG 5
 
 /* Size of analog gain table */
@@ -84,6 +108,10 @@ static const size_t kNumSubframes = 10;
 /* Matlab code:
  * fprintf(1, '\t%i, %i, %i, %i,\n', round(10.^(linspace(0,10,32)/20) * 2^12));
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 /* Q12 */
 static const uint16_t kGainTableAnalog[GAIN_TBL_LEN] = {
     4096, 4251, 4412, 4579,  4752,  4932,  5118,  5312,  5513,  5722, 5938,
@@ -307,6 +335,10 @@ int WebRtcAgc_VirtualMic(void* agcInst,
    *  The idea is that digital AGC will not adapt to low-level
    *  signals.
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   if (stt->fs != 8000) {
     frameNrgLimit = frameNrgLimit << 1;
   }
@@ -421,6 +453,10 @@ void WebRtcAgc_UpdateAgcThresholds(LegacyAgc* stt) {
    * analog
    * target level.
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   stt->targetIdx = ANALOG_TARGET_LEVEL + OFFSET_ENV_TO_RMS;
   /* Analog adaptation limits */
   /* analogTargetLevel = round((32767*10^(-targetIdx/20))^2*16/2^7) */
@@ -477,6 +513,10 @@ void WebRtcAgc_ZeroCtrl(LegacyAgc* stt, int32_t* inMicLevel, int32_t* env) {
   /* Each block is allowed to have a few non-zero
    * samples.
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   if (tmp < 500) {
     stt->msZero += 10;
   } else {
@@ -518,6 +558,10 @@ void WebRtcAgc_SpeakerInactiveCtrl(LegacyAgc* stt) {
    * more sensitive to any sound after a long
    * silence.
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 
   int32_t tmp32;
   int16_t vadThresh;
@@ -645,6 +689,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
    * are larger than 12000 is done. If they are the counter for increasing
    * the volume level is set to -100ms
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   WebRtcAgc_SaturationCtrl(stt, &saturated, stt->env[0]);
 
   /* The AGC is always allowed to lower the level if the signal is saturated */
@@ -703,6 +751,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
    * more sensitive to any sound after a long
    * silence.
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   WebRtcAgc_SpeakerInactiveCtrl(stt);
 
   for (i = 0; i < 5; i++) {
@@ -732,6 +784,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
        * it is too high/low then we set it to the maximum of
        * Rxx16_LPw32 during the first 200ms of speech.
        */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
       if (stt->activeSpeech < 250) {
         stt->activeSpeech += 2;
 
@@ -763,6 +819,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
           /* Reduce the max gain to avoid excessive oscillation
            * (but never drop below the maximum analog level).
            */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
           stt->maxLevel = (15 * stt->maxLevel + stt->micVol) / 16;
           stt->maxLevel = WEBRTC_SPL_MAX(stt->maxLevel, stt->maxAnalog);
 
@@ -780,6 +840,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
           /* Enable the control mechanism to ensure that our measure,
            * Rxx160_LP, is in the correct range.
            */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
           stt->activeSpeech = 0;
           stt->Rxx16_LPw32Max = 0;
         }
@@ -797,6 +861,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
           /* Reduce the max gain to avoid excessive oscillation
            * (but never drop below the maximum analog level).
            */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
           stt->maxLevel = (15 * stt->maxLevel + stt->micVol) / 16;
           stt->maxLevel = WEBRTC_SPL_MAX(stt->maxLevel, stt->maxAnalog);
 
@@ -835,6 +903,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
 
           /* Compute weighting factor for the volume increase, 32^(-2*X)/2+1.05
            */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
           weightFIX =
               kOffset1[index] - (int16_t)((kSlope1[index] * volNormFIX) >> 13);
 
@@ -874,6 +946,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
 
           /* Compute weighting factor for the volume increase, (3.^(-2.*X))/8+1
            */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
           weightFIX =
               kOffset2[index] - (int16_t)((kSlope2[index] * volNormFIX) >> 13);
 
@@ -894,6 +970,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
         /* The signal is inside the desired range which is:
          * lowerLimit < Rxx160_LP/640 < upperLimit
          */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
         if (stt->changeToSlowMode > 4000) {
           stt->msecSpeechInnerChange = 1000;
           stt->msecSpeechOuterChange = 500;
@@ -913,6 +993,10 @@ int32_t WebRtcAgc_ProcessAnalog(void* state,
   /* Ensure gain is not increased in presence of echo or after a mute event
    * (but allow the zeroCtrl() increase on the frame of a mute detection).
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   if (echo == 1 ||
       (stt->muteGuardMs > 0 && stt->muteGuardMs < kMuteGuardTimeMs)) {
     if (stt->micVol > lastMicVol) {
@@ -1093,6 +1177,10 @@ void WebRtcAgc_Free(void* state) {
 /* minLevel     - Minimum volume level
  * maxLevel     - Maximum volume level
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 int WebRtcAgc_Init(void* agcInst,
                    int32_t minLevel,
                    int32_t maxLevel,
@@ -1121,6 +1209,10 @@ int WebRtcAgc_Init(void* agcInst,
    * dBOv)]
    *            3 - Fixed Digital Gain [compressionGaindB (default 8 dB)]
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   if (agcMode < kAgcModeUnchanged || agcMode > kAgcModeFixedDigital) {
     return -1;
   }
@@ -1174,6 +1266,10 @@ int WebRtcAgc_Init(void* agcInst,
 
   /* Minimum output volume is 4% higher than the available lowest volume level
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   tmp32 = ((stt->maxLevel - stt->minLevel) * 10) >> 8;
   stt->minOutput = (stt->minLevel + tmp32);
 

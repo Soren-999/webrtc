@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include <memory.h>
 #include <string.h>
 #ifdef WEBRTC_ANDROID
@@ -79,6 +83,10 @@ static void WebRtcIsac_ZeroPoleFilter(double* In,
                                       double* Out) {
   /* the state of the zero section is assumed to be in In[-1] to In[-orderCoef]
    */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
   /* the state of the pole section is assumed to be in Out[-1] to
    * Out[-orderCoef] */
 

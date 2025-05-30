@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "p2p/base/p2p_transport_channel.h"
 
 #include <cstddef>
@@ -5768,6 +5772,10 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
   EXPECT_EQ(conn3, FindNextPingableConnectionAndPingIt(&ch));
 
   */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 }
 
 // Test that Relay/Relay connections will be pinged first when everything has
