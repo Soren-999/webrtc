@@ -7,6 +7,11 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
+#include "modules/rtp_rtcp/source/rtp_packet.h"
 #include "common_video/h265/h265_bitstream_parser.h"
 
 #include <stdlib.h>

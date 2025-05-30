@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #ifndef NET_DCSCTP_PACKET_BOUNDED_BYTE_READER_H_
 #define NET_DCSCTP_PACKET_BOUNDED_BYTE_READER_H_
 
