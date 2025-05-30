@@ -11,8 +11,12 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_WINDOW_CAPTURE_UTILS_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_WINDOW_CAPTURE_UTILS_H_
 
-#include <shlobj.h>
-#include <windows.h>
+#include <minwindef.h>
+#include <shobjidl_core.h>
+#include <windef.h>
+#include <windows.h>  // IWYU pragma: keep
+#include <winerror.h>
+#include <winnt.h>
 #include <wrl/client.h>
 
 #include "modules/desktop_capture/desktop_capturer.h"

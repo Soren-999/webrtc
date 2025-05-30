@@ -11,7 +11,8 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_CURSOR_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_CURSOR_H_
 
-#include <windows.h>
+#include <windef.h>
+#include <windows.h>  // IWYU pragma: keep
 
 namespace webrtc {
 

@@ -10,22 +10,39 @@
 
 #include "modules/desktop_capture/win/wgc_capture_session.h"
 
-#include <DispatcherQueue.h>
-#include <windows.graphics.capture.interop.h>
+#include <EventToken.h>
+#include <Windows.Graphics.DirectX.Direct3D11.h>
+#include <Windows.UI.Composition.h>
+#include <combaseapi.h>
+#include <d3d11.h>
+#include <dxgi.h>
+#include <inspectable.h>
+#include <intsafe.h>
+#include <shellscalingapi.h>
+#include <shtypes.h>
+#include <windef.h>
+#include <windows.graphics.capture.h>
 #include <windows.graphics.directX.direct3d11.interop.h>
+#include <winerror.h>
+#include <winuser.h>
+#include <wrl/client.h>
 #include <wrl/event.h>
 
 #include <algorithm>
+#include <cstdint>
+#include <cstring>
 #include <memory>
 #include <utility>
-#include <vector>
 
+#include "api/sequence_checker.h"
+#include "modules/desktop_capture/desktop_capture_options.h"
+#include "modules/desktop_capture/desktop_frame.h"
+#include "modules/desktop_capture/desktop_geometry.h"
+#include "modules/desktop_capture/shared_desktop_frame.h"
 #include "modules/desktop_capture/win/screen_capture_utils.h"
-#include "modules/desktop_capture/win/wgc_desktop_frame.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/thread.h"
-#include "rtc_base/time_utils.h"
 #include "rtc_base/win/create_direct3d_device.h"
 #include "rtc_base/win/get_activation_factory.h"
 #include "rtc_base/win/windows_version.h"

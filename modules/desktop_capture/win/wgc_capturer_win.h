@@ -12,13 +12,19 @@
 #define MODULES_DESKTOP_CAPTURE_WIN_WGC_CAPTURER_WIN_H_
 
 #include <DispatcherQueue.h>
+#include <Windows.System.h>
 #include <d3d11.h>
+#include <minwindef.h>
+#include <winnt.h>
+#include <winuser.h>
 #include <wrl/client.h>
 
+#include <cstddef>
 #include <map>
 #include <memory>
 
 #include "modules/desktop_capture/desktop_capture_options.h"
+#include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/win/screen_capture_utils.h"
 #include "modules/desktop_capture/win/wgc_capture_session.h"

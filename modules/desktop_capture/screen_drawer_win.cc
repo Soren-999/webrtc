@@ -8,10 +8,23 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include <windows.h>
+#include <errhandlingapi.h>
+#include <handleapi.h>
+#include <minwindef.h>
+#include <synchapi.h>
+#include <windef.h>
+#include <windows.h>  // IWYU pragma: keep
+#include <winerror.h>
+#include <wingdi.h>
+#include <winnt.h>
+#include <winuser.h>
 
+#include <cstddef>
 #include <memory>
 
+#include "modules/desktop_capture/desktop_capture_types.h"
+#include "modules/desktop_capture/desktop_geometry.h"
+#include "modules/desktop_capture/rgba_color.h"
 #include "modules/desktop_capture/screen_drawer.h"
 #include "rtc_base/thread.h"
 

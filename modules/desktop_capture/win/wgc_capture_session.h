@@ -11,20 +11,26 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_WGC_CAPTURE_SESSION_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_WGC_CAPTURE_SESSION_H_
 
+#include <EventToken.h>
+#include <Windows.Graphics.DirectX.Direct3D11.h>
 #include <d3d11.h>
-#include <shellscalingapi.h>
+#include <inspectable.h>
+#include <minwindef.h>
+#include <windef.h>
 #include <windows.graphics.capture.h>
-#include <windows.graphics.h>
+#include <winnt.h>
 #include <wrl/client.h>
 
+#include <cstdint>
 #include <memory>
+#include <optional>
 
 #include "api/sequence_checker.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
+#include "modules/desktop_capture/desktop_frame.h"
+#include "modules/desktop_capture/desktop_region.h"
 #include "modules/desktop_capture/screen_capture_frame_queue.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
-#include "modules/desktop_capture/win/wgc_capture_source.h"
-#include "rtc_base/event.h"
 
 namespace webrtc {
 
