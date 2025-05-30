@@ -61,6 +61,7 @@
 #include "rtc_base/unique_id_generator.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/pc/sctp/fake_sctp_transport.h"
 #include "test/scoped_key_value_config.h"
 
 namespace webrtc {
@@ -531,8 +532,20 @@ class MediaSessionDescriptionFactoryTest : public testing::Test {
         tdf2_(field_trials),
         codec_lookup_helper_1_(field_trials),
         codec_lookup_helper_2_(field_trials),
-        f1_(nullptr, false, &ssrc_generator1, &tdf1_, &codec_lookup_helper_1_),
-        f2_(nullptr, false, &ssrc_generator2, &tdf2_, &codec_lookup_helper_2_) {
+        f1_(nullptr,
+            false,
+            &ssrc_generator1,
+            &tdf1_,
+            &sctpf1_,
+            &codec_lookup_helper_1_,
+            field_trials),
+        f2_(nullptr,
+            false,
+            &ssrc_generator2,
+            &tdf2_,
+            &sctpf2_,
+            &codec_lookup_helper_2_,
+            field_trials) {
     codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(
         MAKE_VECTOR(kAudioCodecs1), MAKE_VECTOR(kAudioCodecs1));
     codec_lookup_helper_1_.GetCodecVendor()->set_video_codecs(
@@ -783,6 +796,8 @@ class MediaSessionDescriptionFactoryTest : public testing::Test {
   TransportDescriptionFactory tdf2_;
   CodecLookupHelperForTesting codec_lookup_helper_1_;
   CodecLookupHelperForTesting codec_lookup_helper_2_;
+  FakeSctpTransportFactory sctpf1_;
+  FakeSctpTransportFactory sctpf2_;
   MediaSessionDescriptionFactory f1_;
   MediaSessionDescriptionFactory f2_;
 };
@@ -4714,8 +4729,20 @@ class MediaProtocolTest : public testing::TestWithParam<const char*> {
         tdf2_(field_trials_),
         codec_lookup_helper_1_(field_trials_),
         codec_lookup_helper_2_(field_trials_),
-        f1_(nullptr, false, &ssrc_generator1, &tdf1_, &codec_lookup_helper_1_),
-        f2_(nullptr, false, &ssrc_generator2, &tdf2_, &codec_lookup_helper_2_) {
+        f1_(nullptr,
+            false,
+            &ssrc_generator1,
+            &tdf1_,
+            &sctpf1_,
+            &codec_lookup_helper_1_,
+            field_trials_),
+        f2_(nullptr,
+            false,
+            &ssrc_generator2,
+            &tdf2_,
+            &sctpf2_,
+            &codec_lookup_helper_2_,
+            field_trials_) {
     codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(
         MAKE_VECTOR(kAudioCodecs1), MAKE_VECTOR(kAudioCodecs1));
     codec_lookup_helper_1_.GetCodecVendor()->set_video_codecs(
@@ -4736,6 +4763,8 @@ class MediaProtocolTest : public testing::TestWithParam<const char*> {
   TransportDescriptionFactory tdf2_;
   CodecLookupHelperForTesting codec_lookup_helper_1_;
   CodecLookupHelperForTesting codec_lookup_helper_2_;
+  FakeSctpTransportFactory sctpf1_;
+  FakeSctpTransportFactory sctpf2_;
   MediaSessionDescriptionFactory f1_;
   MediaSessionDescriptionFactory f2_;
   UniqueRandomIdGenerator ssrc_generator1;
@@ -4796,8 +4825,9 @@ void TestAudioCodecsOffer(RtpTransceiverDirection direction) {
 
   UniqueRandomIdGenerator ssrc_generator;
   CodecLookupHelperForTesting codec_lookup_helper(field_trials);
+  FakeSctpTransportFactory sctpf;
   MediaSessionDescriptionFactory sf(nullptr, false, &ssrc_generator, &tdf,
-                                    &codec_lookup_helper);
+                                    &sctpf, &codec_lookup_helper, field_trials);
   const std::vector<Codec> send_codecs = MAKE_VECTOR(kAudioCodecs1);
   const std::vector<Codec> recv_codecs = MAKE_VECTOR(kAudioCodecs2);
   const std::vector<Codec> sendrecv_codecs = MAKE_VECTOR(kAudioCodecsAnswer);
@@ -4898,6 +4928,8 @@ void TestAudioCodecsAnswer(RtpTransceiverDirection offer_direction,
   ScopedKeyValueConfig field_trials;
   TransportDescriptionFactory offer_tdf(field_trials);
   TransportDescriptionFactory answer_tdf(field_trials);
+  FakeSctpTransportFactory offer_sctpf;
+  FakeSctpTransportFactory answer_sctpf;
   offer_tdf.set_certificate(RTCCertificate::Create(
       std::unique_ptr<SSLIdentity>(new FakeSSLIdentity("offer_id"))));
   answer_tdf.set_certificate(RTCCertificate::Create(
@@ -4905,11 +4937,12 @@ void TestAudioCodecsAnswer(RtpTransceiverDirection offer_direction,
   UniqueRandomIdGenerator ssrc_generator1, ssrc_generator2;
   CodecLookupHelperForTesting offer_codec_lookup_helper(field_trials);
   MediaSessionDescriptionFactory offer_factory(
-      nullptr, false, &ssrc_generator1, &offer_tdf, &offer_codec_lookup_helper);
+      nullptr, false, &ssrc_generator1, &offer_tdf, &offer_sctpf,
+      &offer_codec_lookup_helper, field_trials);
   CodecLookupHelperForTesting answer_codec_lookup_helper(field_trials);
-  MediaSessionDescriptionFactory answer_factory(nullptr, false,
-                                                &ssrc_generator2, &answer_tdf,
-                                                &answer_codec_lookup_helper);
+  MediaSessionDescriptionFactory answer_factory(
+      nullptr, false, &ssrc_generator2, &answer_tdf, &answer_sctpf,
+      &answer_codec_lookup_helper, field_trials);
 
   offer_codec_lookup_helper.GetCodecVendor()->set_audio_codecs(
       VectorFromIndices(kOfferAnswerCodecs, kOfferSendCodecs),

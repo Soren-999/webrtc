@@ -11,9 +11,12 @@
 #ifndef MEDIA_SCTP_SCTP_TRANSPORT_FACTORY_H_
 #define MEDIA_SCTP_SCTP_TRANSPORT_FACTORY_H_
 
+#include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "api/environment/environment.h"
+#include "api/field_trials_view.h"
 #include "api/transport/sctp_transport_factory_interface.h"
 #include "media/sctp/sctp_transport_internal.h"
 #include "rtc_base/thread.h"
@@ -27,6 +30,10 @@ class SctpTransportFactory : public SctpTransportFactoryInterface {
   std::unique_ptr<SctpTransportInternal> CreateSctpTransport(
       const Environment& env,
       DtlsTransportInternal* transport) override;
+
+  std::vector<uint8_t> GenerateConnectionToken(
+      const FieldTrialsView& field_trials) override;
+  bool ValidateConnectionToken(const std::vector<uint8_t> token) override;
 
  private:
   Thread* network_thread_;

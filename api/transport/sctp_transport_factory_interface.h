@@ -11,9 +11,12 @@
 #ifndef API_TRANSPORT_SCTP_TRANSPORT_FACTORY_INTERFACE_H_
 #define API_TRANSPORT_SCTP_TRANSPORT_FACTORY_INTERFACE_H_
 
+#include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "api/environment/environment.h"
+#include "api/field_trials_view.h"
 
 // These classes are not part of the API, and are treated as opaque pointers.
 
@@ -34,6 +37,11 @@ class SctpTransportFactoryInterface {
   virtual std::unique_ptr<SctpTransportInternal> CreateSctpTransport(
       const Environment& env,
       DtlsTransportInternal* channel) = 0;
+
+  // Generate and validate sctp-init tokens.
+  virtual std::vector<uint8_t> GenerateConnectionToken(
+      const FieldTrialsView& field_trials) = 0;
+  virtual bool ValidateConnectionToken(const std::vector<uint8_t> token) = 0;
 };
 
 }  // namespace webrtc

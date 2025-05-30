@@ -12,11 +12,14 @@
 #define TEST_PC_SCTP_FAKE_SCTP_TRANSPORT_H_
 
 #include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <optional>
+#include <vector>
 
 #include "api/environment/environment.h"
+#include "api/field_trials_view.h"
 #include "api/priority.h"
 #include "api/rtc_error.h"
 #include "api/sctp_transport_interface.h"
@@ -89,6 +92,14 @@ class FakeSctpTransportFactory : public webrtc::SctpTransportFactoryInterface {
 
   FakeSctpTransport* last_fake_sctp_transport() {
     return last_fake_sctp_transport_;
+  }
+
+  std::vector<uint8_t> GenerateConnectionToken(
+      const webrtc::FieldTrialsView& field_trials) override {
+    return {};
+  }
+  bool ValidateConnectionToken(const std::vector<uint8_t> token) override {
+    return false;
   }
 
  private:
