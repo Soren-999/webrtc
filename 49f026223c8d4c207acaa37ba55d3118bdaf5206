@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d1e286_914164bd",
+        "filename": "p2p/test/fake_ice_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-30T09:26:09Z",
+      "side": 1,
+      "message": "alternative approach can be to use c++20 std::erase_if\n\nthough such migrating is out of scope",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "17099ed9_eac36b71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/test/fake_ice_transport.h",
+              "range": {
+                "startLine": 291,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "    size_t removed_count \u003d std::erase_if(\n        remote_candidates_,\n"
+            },
+            {
+              "path": "p2p/test/fake_ice_transport.h",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "    if (removed_count \u003d\u003d 0) {\n"
+            },
+            {
+              "path": "p2p/test/fake_ice_transport.h",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/test/fake_ice_transport.h",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "49f026223c8d4c207acaa37ba55d3118bdaf5206",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
