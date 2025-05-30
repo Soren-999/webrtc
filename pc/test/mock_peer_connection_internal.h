@@ -216,6 +216,10 @@ class MockPeerConnectionInternal : public PeerConnectionInternal {
               RemoveIceCandidates,
               (const std::vector<webrtc::Candidate>&),
               (override));
+  MOCK_METHOD(bool,
+              RemoveIceCandidates,
+              (const std::vector<const IceCandidateInterface*>& candidates),
+              (override));
   MOCK_METHOD(RTCError, SetBitrate, (const BitrateSettings&), (override));
   MOCK_METHOD(void,
               ReconfigureBandwidthEstimation,
