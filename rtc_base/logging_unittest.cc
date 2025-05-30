@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_libc_calls
+#endif
+
 #include "rtc_base/logging.h"
 
 #if RTC_LOG_ENABLED()
