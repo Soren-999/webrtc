@@ -63,6 +63,30 @@
       },
       "revId": "14771a4e92caca7f8dd8a6e5b5476f9189e6c075",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35376dc0_0a0cede4",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-05-30T16:48:37Z",
+      "side": 1,
+      "message": "Oh sorry, I meant I\u0027m not seeing where clearing this avoids calling close?",
+      "parentUuid": "b3bd1fba_31b5d1da",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 30
+      },
+      "revId": "14771a4e92caca7f8dd8a6e5b5476f9189e6c075",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
