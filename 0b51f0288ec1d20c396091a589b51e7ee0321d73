@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1ca83c_7aea2a90",
+        "filename": "modules/pacing/pacing_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-30T13:47:44Z",
+      "side": 0,
+      "message": "unrelated (noop) cleanup to the main subject,\nbut still related to cleaning up field trials usage.",
+      "revId": "0b51f0288ec1d20c396091a589b51e7ee0321d73",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9609104_a4f81ce4",
+        "filename": "modules/pacing/pacing_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-30T13:47:44Z",
+      "side": 0,
+      "message": "keeping this reference is brittle - tests may pass a temporary that will be destroyed after constructor runs.\nSame time, there is no code that needs to query field trials after construction, so I\u0027ve just removed this member.",
+      "revId": "0b51f0288ec1d20c396091a589b51e7ee0321d73",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
