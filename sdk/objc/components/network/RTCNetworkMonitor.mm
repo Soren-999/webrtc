@@ -15,16 +15,36 @@
 #import "base/RTCLogging.h"
 #import "helpers/RTCDispatcher+Private.h"
 
+#include "absl/algorithm/container.h"
+#include "absl/strings/match.h"
+#include "absl/strings/string_view.h"
 #include "rtc_base/string_utils.h"
 
 namespace {
 
+bool MatchTypeNameWithIndexPattern(absl::string_view interfaceName,
+                                   absl::string_view interfaceTypeName) {
+  if (!absl::StartsWith(interfaceName, interfaceTypeName)) {
+    return false;
+  }
+  return absl::c_none_of(interfaceName.substr(interfaceTypeName.size()),
+                         [](char c) { return !isdigit(c); });
+}
+
 webrtc::AdapterType AdapterTypeFromInterfaceType(
-    nw_interface_type_t interfaceType) {
+    nw_interface_type_t interfaceType, absl::string_view interfaceName) {
   webrtc::AdapterType adapterType = webrtc::ADAPTER_TYPE_UNKNOWN;
   switch (interfaceType) {
     case nw_interface_type_other:
-      adapterType = webrtc::ADAPTER_TYPE_UNKNOWN;
+      if (MatchTypeNameWithIndexPattern(interfaceName, "tap") ||
+          MatchTypeNameWithIndexPattern(interfaceName, "tun") ||
+          MatchTypeNameWithIndexPattern(interfaceName, "ppp") ||
+          MatchTypeNameWithIndexPattern(interfaceName, "ipsec") ||
+          MatchTypeNameWithIndexPattern(interfaceName, "utun")) {
+        adapterType = webrtc::ADAPTER_TYPE_VPN;
+      } else {
+        adapterType = webrtc::ADAPTER_TYPE_UNKNOWN;
+      }
       break;
     case nw_interface_type_wifi:
       adapterType = webrtc::ADAPTER_TYPE_WIFI;
@@ -90,7 +110,7 @@ webrtc::AdapterType AdapterTypeFromInterfaceType(
           nw_interface_type_t interfaceType = nw_interface_get_type(interface);
           RTCLog(@"NW path monitor available interface: %s", name);
           webrtc::AdapterType adapterType =
-              AdapterTypeFromInterfaceType(interfaceType);
+              AdapterTypeFromInterfaceType(interfaceType, name);
           map->emplace(name, adapterType);
           return true;
         });
