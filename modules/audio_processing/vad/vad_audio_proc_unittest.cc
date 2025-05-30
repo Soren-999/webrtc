@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 // We don't test the value of pitch gain and lags as they are created by iSAC
 // routines. However, interpolation of pitch-gain and lags is in a separate
 // class and has its own unit-test.

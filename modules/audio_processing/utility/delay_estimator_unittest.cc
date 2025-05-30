@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/audio_processing/utility/delay_estimator.h"
 
 #include "modules/audio_processing/utility/delay_estimator_internal.h"
