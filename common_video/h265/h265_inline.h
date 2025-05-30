@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 // This header file includes the inline functions in H265 parser.
 
 #ifndef COMMON_VIDEO_H265_H265_INLINE_H_

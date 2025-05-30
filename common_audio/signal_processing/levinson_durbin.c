@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 /*
  * This file contains the function WebRtcSpl_LevinsonDurbin().
  * The description header can be found in signal_processing_library.h

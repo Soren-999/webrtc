@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #ifndef MEDIA_BASE_FAKE_NETWORK_INTERFACE_H_
 #define MEDIA_BASE_FAKE_NETWORK_INTERFACE_H_
 

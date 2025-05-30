@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_libc_calls
+#endif
+
 #ifndef P2P_DTLS_FAKE_DTLS_TRANSPORT_H_
 #define P2P_DTLS_FAKE_DTLS_TRANSPORT_H_
 
