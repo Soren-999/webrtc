@@ -7,6 +7,9 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -90,6 +93,7 @@ std::string JoinFilename(std::string directory, std::string filename) {
  * frame_analyzer --label=<test_label> --reference_file=<name_of_file>
  * --test_file_ref=<name_of_file> --width=<frame_width> --height=<frame_height>
  */
+
 int main(int argc, char* argv[]) {
   absl::ParseCommandLine(argc, argv);
 
