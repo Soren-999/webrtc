@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/audio_coding/codecs/cng/webrtc_cng.h"
 
 #include <algorithm>
@@ -168,6 +172,10 @@ bool ComfortNoiseDecoder::Generate(ArrayView<int16_t> out_data,
        E *= 1.0 - (dec_used_reflCoefs_[i] / 32768.0) *
        (dec_used_reflCoefs_[i] / 32768.0);
      */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 
     /* Same in fixed point. */
     /* K(i).^2 in Q15. */

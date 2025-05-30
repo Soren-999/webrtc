@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/audio_coding/codecs/isac/main/source/pitch_estimator.h"
 
 #include <math.h>
@@ -655,6 +659,10 @@ void WebRtcIsac_PitchAnalysis(
 
     /* add gradient and Hessian (lower triangle) for dampening fast gain changes
      */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
     for (k = 0; k < 4; k++) {
       tmp = kWeight[k + 1][0] * old_gain;
       for (m = 0; m < 4; m++)

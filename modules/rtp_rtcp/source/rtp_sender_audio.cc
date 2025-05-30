@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/rtp_rtcp/source/rtp_sender_audio.h"
 
 #include <string.h>
@@ -324,6 +328,10 @@ bool RTPSenderAudio::SendTelephoneEventPacket(bool ended,
     |     event     |E|R| volume    |          duration             |
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
     // R bit always cleared
     uint8_t R = 0x00;
     uint8_t volume = dtmf_current_event_.level;
