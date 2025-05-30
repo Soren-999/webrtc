@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "1cea0f90_8511f2e9",
         "filename": "BUILD.gn",
@@ -20,10 +21,10 @@
         "endChar": 13
       },
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "8808a728_fecb877b",
         "filename": "BUILD.gn",
@@ -43,10 +44,10 @@
         "endChar": 8
       },
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "dcee829b_b1a3e03c",
         "filename": "BUILD.gn",
@@ -66,10 +67,10 @@
         "endChar": 3
       },
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2a7688ed_4e640606",
         "filename": "BUILD.gn",
@@ -89,10 +90,10 @@
         "endChar": 13
       },
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4e640509_8cf8a689",
         "filename": "api/BUILD.gn",
@@ -106,10 +107,10 @@
       "side": 1,
       "message": "For some reason no dependency is deemed necessary here!",
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "3ac49dd8_e68c078b",
         "filename": "api/BUILD.gn",
@@ -124,10 +125,10 @@
       "message": "It is correct because call/audio_sink.h doesn\u0027t include any WebRTC header, see https://cs.chromium.org/chromium/src/third_party/webrtc/api/call/audio_sink.h.\n\nIt is possible this build target went through a thorough refactoring in the last few months (see the broad name \"call_api\" and the narrow scope \"audio_sink\"), so the old dependencies were needed by other parts of it but they are now useless. :)",
       "parentUuid": "4e640509_8cf8a689",
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": false
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a1271625_161c9809",
         "filename": "api/BUILD.gn",
@@ -141,10 +142,10 @@
       "side": 1,
       "message": "That seems more consistent!",
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0fd821bc_beffc734",
         "filename": "api/BUILD.gn",
@@ -159,10 +160,10 @@
       "message": "IIRC this doesn\u0027t work when we build as part of Chromium because in that case we have:\n\n//third_party/webrtc/api/BUILD.gn\n//third_party/abseil-cpp/absl/types:optional\n\nAnd in order to go from //third_party/webrtc/api/ to optional is ../../ and not only ../.\n\nIt is possible that tools_webrtc/gn_check_autofix.py will try to add ../ but I think we can change it and add a special case for third_party code since we have to keep Chromium into account.",
       "parentUuid": "a1271625_161c9809",
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "38d33971_72f292ce",
         "filename": "api/BUILD.gn",
@@ -176,10 +177,10 @@
       "side": 1,
       "message": "Is it the right way of referencing sub-targets (since we are already in api/ dir)? \nIf not, that\u0027s another point to fix in gn_check_autofix.py",
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f44b9afc_246109d7",
         "filename": "api/BUILD.gn",
@@ -194,8 +195,114 @@
       "message": "Mmmh, good point. I don\u0027t know and I think we use both...\n\nThere is a style guide for GN (see [1]) and it says: \"Other deps should always use fully-qualified path names unless relative ones are required for some reason\", so I think the gn_check_autofix.py is doing the right thing, but we can talk about it.\n\n[1] - https://chromium.googlesource.com/chromium/src/tools/gn/+/48062805e19b4697c5fbd926dc649c78b6aaa138/docs/style_guide.md#deps",
       "parentUuid": "38d33971_72f292ce",
       "revId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
-      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767",
-      "unresolved": true
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "If the author is a webrtc committer, code review is required from one other committer. Otherwise, code review is required from two committers."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "-branch:refs/meta/config"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "((uploaderin:cria/project-webrtc-committers AND label:Code-Review\u003dMAX,user\u003dnon_uploader) OR label:Code-Review\u003dMAX,count\u003e\u003d2) AND -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1 AND -label:Code-Review\u003dMIN"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"-branch:refs/meta/config"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["branch:refs/meta/config"],"atomExplanations":{"value":{"branch:refs/meta/config":""}}}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"((uploaderin:cria/project-webrtc-committers AND label:Code-Review=MAX,user=non_uploader) OR label:Code-Review=MAX,count>=2) AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MIN","label:Code-Review=MAX,user=non_uploader","uploaderin:cria/project-webrtc-committers","label:Code-Review=MAX,count>=2"],"atomExplanations":{"value":{"label:Code-Review=MIN":"","label:Code-Review=MAX,user=non_uploader":"","uploaderin:cria/project-webrtc-committers":"","label:Code-Review=MAX,count>=2":""}}}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"],"atomExplanations":{"value":{"label:Bot-Commit=+1":"","label:Code-Review=MIN":""}}}
+      },
+      "patchSetCommitId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "No-Unresolved-Comments",
+        "description": {
+          "value": "Changes that have unresolved comments are not submittable. Unless overridden with Unresolved-Comment-Reason: \u003creason\u003e line in change message."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:unresolved"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "-has:unresolved"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "message:\"^.*Unresolved-Comment-Reason:.*\""
+          }
+        },
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:unresolved"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:unresolved"],"failingAtoms":[],"atomExplanations":{"value":{"has:unresolved":""}}}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"-has:unresolved"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":["has:unresolved"],"failingAtoms":[],"atomExplanations":{"value":{"has:unresolved":""}}}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"message:\"^.*Unresolved-Comment-Reason:.*\""},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["message:\"^.*Unresolved-Comment-Reason:.*\""],"atomExplanations":{"value":{"message:\"^.*Unresolved-Comment-Reason:.*\"":""}}}
+      },
+      "patchSetCommitId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval. Using a trusted device is required, see go/gerrit-onboarding#review-enforcement."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"],"atomExplanations":{"value":{"is:review-enforced_gerrit":""}}}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[],"atomExplanations":{"value":null}}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "faf7aa3f14fbb86fd4b852f79c6a056178671fed",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }
