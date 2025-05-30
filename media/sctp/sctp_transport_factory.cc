@@ -10,9 +10,12 @@
 
 #include "media/sctp/sctp_transport_factory.h"
 
+#include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "api/environment/environment.h"
+#include "api/field_trials_view.h"
 #include "media/sctp/sctp_transport_internal.h"
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "rtc_base/system/unused.h"
@@ -38,6 +41,20 @@ SctpTransportFactory::CreateSctpTransport(const Environment& env,
       new DcSctpTransport(env, network_thread_, transport));
 #endif
   return result;
+}
+
+std::vector<uint8_t> SctpTransportFactory::GenerateConnectionToken(
+    const FieldTrialsView& field_trials) {
+  std::vector<uint8_t> result;
+#ifdef WEBRTC_HAVE_DCSCTP
+  result = DcSctpTransport::GenerateConnectionToken(field_trials);
+#endif
+  return result;
+}
+
+bool SctpTransportFactory::ValidateConnectionToken(
+    const std::vector<uint8_t> token) {
+  return true;
 }
 
 }  // namespace webrtc

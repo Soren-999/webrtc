@@ -719,6 +719,7 @@ if (rtc_build_dcsctp) {
       ":rtc_data_sctp_transport_internal",
       "../api:array_view",
       "../api:dtls_transport_interface",
+      "../api:field_trials_view",
       "../api:libjingle_peerconnection_api",
       "../api:priority",
       "../api:rtc_error",
@@ -734,6 +735,7 @@ if (rtc_build_dcsctp) {
       "../net/dcsctp/timer:task_queue_timeout",
       "../p2p:dtls_transport_internal",
       "../p2p:packet_transport_internal",
+      "../rtc_base:async_packet_socket",
       "../rtc_base:checks",
       "../rtc_base:copy_on_write_buffer",
       "../rtc_base:event_tracer",
@@ -760,6 +762,7 @@ rtc_library("rtc_data_sctp_transport_factory") {
   ]
   deps = [
     ":rtc_data_sctp_transport_internal",
+    "../api:field_trials_view",
     "../api/environment",
     "../api/transport:sctp_transport_factory_interface",
     "../p2p:dtls_transport_internal",

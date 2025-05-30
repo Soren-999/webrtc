@@ -122,7 +122,9 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
                             context->use_rtx(),
                             context->ssrc_generator(),
                             &transport_desc_factory_,
-                            codec_lookup_helper),
+                            context->sctp_transport_factory(),
+                            codec_lookup_helper,
+                            field_trials),
       // RFC 4566 suggested a Network Time Protocol (NTP) format timestamp
       // as the session id and session version. To simplify, it should be fine
       // to just use a random number as session id and start version from
