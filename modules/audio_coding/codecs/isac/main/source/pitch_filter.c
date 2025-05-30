@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include <math.h>
 #include <memory.h>
 #include <stdlib.h>
@@ -29,6 +33,10 @@
  * obtain the correct `lag`.
  *
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 
 static const double kDampFilter[PITCH_DAMPORDER] = {-0.07, 0.25, 0.64, 0.25,
                                                     -0.07};
@@ -76,6 +84,10 @@ static const double kIntrpCoef[PITCH_FRACS][PITCH_FRACORDER] = {
  *                       differential changes in gain is considered. This is
  *                       used to find the optimal gain.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 typedef enum {
   kPitchFilterPre,
   kPitchFilterPost,
@@ -103,6 +115,10 @@ typedef enum {
  * damper_state_dg  : state of damping filter for different trial gains.
  * gain_mult        : differential changes to gain.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 typedef struct {
   double buffer[PITCH_INTBUFFSIZE + QLOOKAHEAD];
   double damper_state[PITCH_DAMPORDER];
@@ -134,6 +150,10 @@ typedef struct {
  *                  where the output of different gain values (differential
  *                  change to gain) is written.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 static void FilterSegment(const double* in_data,
                           PitchFilterParam* parameters,
                           double* out_data,
@@ -260,6 +280,10 @@ static void Update(PitchFilterParam* parameters) {
  *                 where the output of different gain values (differential
  *                 change to gain) is written.
  */
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
 static void FilterFrame(const double* in_data,
                         PitchFiltstr* filter_state,
                         double* lags,

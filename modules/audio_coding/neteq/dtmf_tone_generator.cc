@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 // This class provides a generator for DTMF tones. The tone generation is based
 // on a sinusoid recursion. Each sinusoid is generated using a recursion
 // formula; x[n] = a * x[n-1] - x[n-2], where the coefficient

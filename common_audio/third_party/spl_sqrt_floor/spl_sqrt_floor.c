@@ -26,6 +26,10 @@
  * Kevin
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 // Minor modifications in code style for WebRTC, 2012.
 
 #include "common_audio/third_party/spl_sqrt_floor/spl_sqrt_floor.h"

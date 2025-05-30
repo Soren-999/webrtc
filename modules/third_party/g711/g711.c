@@ -20,6 +20,10 @@
  * -Added option to run encoder bitexact with ITU-T reference implementation
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/third_party/g711/g711.h"
 
 /* Copied from the CCITT G.711 specification */

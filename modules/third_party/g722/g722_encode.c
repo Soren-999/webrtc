@@ -28,6 +28,10 @@
  * -Added option to run encoder bitexact with ITU-T reference implementation
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 /*! \file */
 
 #include <memory.h>

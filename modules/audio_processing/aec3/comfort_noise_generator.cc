@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "modules/audio_processing/aec3/comfort_noise_generator.h"
 
 // Defines WEBRTC_ARCH_X86_FAMILY, used below.
