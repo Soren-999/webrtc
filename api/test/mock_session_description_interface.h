@@ -39,7 +39,7 @@ class MockSessionDescriptionInterface : public SessionDescriptionInterface {
   MOCK_METHOD(bool, AddCandidate, (const IceCandidateInterface*), (override));
   MOCK_METHOD(size_t,
               RemoveCandidates,
-              (const std::vector<webrtc::Candidate>&),
+              (absl::string_view, const std::vector<webrtc::Candidate>&),
               (override));
   MOCK_METHOD(size_t,
               RemoveCandidates,

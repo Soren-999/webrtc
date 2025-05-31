@@ -63,7 +63,8 @@ class JsepSessionDescription : public SessionDescriptionInterface {
   virtual bool AddCandidate(const IceCandidateInterface* candidate);
   // TODO(bugs.webrtc.org/8395): Remove this method in favor of the
   // IceCandidateInterface version.
-  virtual size_t RemoveCandidates(const std::vector<Candidate>& candidates);
+  virtual size_t RemoveCandidates(absl::string_view mid,
+                                  const std::vector<Candidate>& candidates);
   virtual size_t RemoveCandidates(
       ArrayView<const IceCandidateInterface*> candidates);
   virtual size_t number_of_mediasections() const;
@@ -81,6 +82,7 @@ class JsepSessionDescription : public SessionDescriptionInterface {
   bool GetMediasectionIndex(const IceCandidateInterface* candidate,
                             size_t* index);
   int GetMediasectionIndex(const Candidate& candidate);
+  int GetMediasectionIndex(absl::string_view mid);
 };
 
 }  // namespace webrtc
