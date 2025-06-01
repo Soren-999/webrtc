@@ -22,22 +22,6 @@
 
 namespace webrtc {
 
-std::string JsepIceCandidate::sdp_mid() const {
-  return sdp_mid_;
-}
-
-int JsepIceCandidate::sdp_mline_index() const {
-  return sdp_mline_index_;
-}
-
-const Candidate& JsepIceCandidate::candidate() const {
-  return candidate_;
-}
-
-std::string JsepIceCandidate::server_url() const {
-  return candidate_.url();
-}
-
 JsepCandidateCollection::JsepCandidateCollection() = default;
 
 JsepCandidateCollection::JsepCandidateCollection(JsepCandidateCollection&& o)

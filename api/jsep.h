@@ -52,21 +52,48 @@ struct SdpParseError {
 // An instance can be created by CreateIceCandidate.
 class RTC_EXPORT IceCandidateInterface {
  public:
+  IceCandidateInterface(absl::string_view sdp_mid,
+                        int sdp_mline_index,
+                        const Candidate& candidate)
+      : sdp_mid_(sdp_mid),
+        sdp_mline_index_(sdp_mline_index),
+        candidate_(candidate) {}
+
+  IceCandidateInterface(const IceCandidateInterface&) = delete;
+  IceCandidateInterface& operator=(const IceCandidateInterface&) = delete;
+
   virtual ~IceCandidateInterface() {}
+
+  static std::unique_ptr<IceCandidateInterface> Create(
+      absl::string_view mid,
+      int sdp_mline_index,
+      absl::string_view sdp,
+      SdpParseError* absl_nullable error = nullptr);
+
   // If present, this is the value of the "a=mid" attribute of the candidate's
   // m= section in SDP, which identifies the m= section.
-  virtual std::string sdp_mid() const = 0;
+  // TODO(tommi): string_view.
+  std::string sdp_mid() const { return sdp_mid_; }
+
   // This indicates the index (starting at zero) of m= section this candidate
   // is associated with. Needed when an endpoint doesn't support MIDs.
-  virtual int sdp_mline_index() const = 0;
+  int sdp_mline_index() const { return sdp_mline_index_; }
+
   // Only for use internally.
-  virtual const Candidate& candidate() const = 0;
+  const Candidate& candidate() const { return candidate_; }
+
   // The URL of the ICE server which this candidate was gathered from.
   // TODO(zhihuang): Remove the default implementation once the subclasses
   // implement this method.
-  virtual std::string server_url() const;
+  std::string server_url() const { return candidate_.url(); }
+
   // Creates a SDP-ized form of this candidate.
-  virtual bool ToString(std::string* out) const = 0;
+  bool ToString(std::string* out) const;
+
+  // private:
+  const std::string sdp_mid_;
+  const int sdp_mline_index_;
+  const Candidate candidate_;
 };
 
 // Creates a IceCandidateInterface based on SDP string.
