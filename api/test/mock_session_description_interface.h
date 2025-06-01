@@ -17,6 +17,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/jsep.h"
 #include "test/gmock.h"
@@ -39,6 +40,10 @@ class MockSessionDescriptionInterface : public SessionDescriptionInterface {
   MOCK_METHOD(size_t,
               RemoveCandidates,
               (const std::vector<webrtc::Candidate>&),
+              (override));
+  MOCK_METHOD(size_t,
+              RemoveCandidates,
+              (ArrayView<const IceCandidateInterface*>),
               (override));
   MOCK_METHOD(size_t, number_of_mediasections, (), (const, override));
   MOCK_METHOD(const IceCandidateCollection*,

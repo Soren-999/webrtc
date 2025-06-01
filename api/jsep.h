@@ -29,6 +29,7 @@
 
 #include "absl/base/nullability.h"
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/ref_count.h"
 #include "api/rtc_error.h"
@@ -252,7 +253,11 @@ class RTC_EXPORT SessionDescriptionInterface {
   // Removes the candidates from the description, if found.
   //
   // Returns the number of candidates removed.
+  // TODO(bugs.webrtc.org/8395): Deprecate and eventually remove this method in
+  // favor of the IceCandidateInterface version.
   virtual size_t RemoveCandidates(const std::vector<Candidate>& candidates);
+  virtual size_t RemoveCandidates(
+      ArrayView<const IceCandidateInterface*> candidates) = 0;
 
   // Returns the number of m= sections in the session description.
   virtual size_t number_of_mediasections() const = 0;
