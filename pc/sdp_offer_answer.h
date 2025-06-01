@@ -151,7 +151,6 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   bool AddIceCandidate(const IceCandidateInterface* candidate);
   void AddIceCandidate(std::unique_ptr<IceCandidateInterface> candidate,
                        std::function<void(RTCError)> callback);
-  bool RemoveIceCandidates(const std::vector<Candidate>& candidates);
   bool RemoveIceCandidates(
       const std::vector<const IceCandidateInterface*>& candidates);
   // Adds a locally generated candidate to the local description.

@@ -158,10 +158,6 @@ PROXY_METHOD2(void,
               AddIceCandidate,
               std::unique_ptr<IceCandidateInterface>,
               std::function<void(RTCError)>)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-PROXY_METHOD1(bool, RemoveIceCandidates, const std::vector<Candidate>&)
-#pragma clang diagnostic pop
 PROXY_METHOD1(bool,
               RemoveIceCandidates,
               const std::vector<const IceCandidateInterface*>&)
