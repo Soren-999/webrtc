@@ -9,9 +9,16 @@
  */
 #include "test/peer_scenario/signaling_route.h"
 
+#include <cstddef>
+#include <functional>
 #include <memory>
+#include <string>
+#include <utility>
 
-#include "test/network/network_emulation_manager.h"
+#include "api/jsep.h"
+#include "api/test/network_emulation/cross_traffic.h"
+#include "rtc_base/checks.h"
+#include "test/peer_scenario/peer_scenario_client.h"
 
 namespace webrtc {
 namespace test {
@@ -23,9 +30,8 @@ struct IceMessage {
   IceMessage() = default;
   explicit IceMessage(const IceCandidateInterface* candidate)
       : sdp_mid(candidate->sdp_mid()),
-        sdp_mline_index(candidate->sdp_mline_index()) {
-    RTC_CHECK(candidate->ToString(&sdp_line));
-  }
+        sdp_mline_index(candidate->sdp_mline_index()),
+        sdp_line(candidate->ToString()) {}
   std::unique_ptr<IceCandidateInterface> AsCandidate() const {
     SdpParseError err;
     std::unique_ptr<IceCandidateInterface> candidate(
