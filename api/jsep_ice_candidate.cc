@@ -44,27 +44,20 @@ IceCandidate::IceCandidate(absl::string_view sdp_mid,
       sdp_mline_index_(EnsureValidMLineIndex(sdp_mline_index)),
       candidate_(candidate) {}
 
-JsepCandidateCollection::JsepCandidateCollection() = default;
-
-JsepCandidateCollection::JsepCandidateCollection(JsepCandidateCollection&& o)
+IceCandidateCollection::IceCandidateCollection(IceCandidateCollection&& o)
     : candidates_(std::move(o.candidates_)) {}
 
-size_t JsepCandidateCollection::count() const {
-  return candidates_.size();
-}
-
-void JsepCandidateCollection::add(JsepIceCandidate* candidate) {
+void IceCandidateCollection::add(IceCandidate* candidate) {
   candidates_.push_back(absl::WrapUnique(candidate));
 }
 
-const IceCandidate* JsepCandidateCollection::at(size_t index) const {
+const IceCandidate* IceCandidateCollection::at(size_t index) const {
   return candidates_[index].get();
 }
 
-bool JsepCandidateCollection::HasCandidate(
-    const IceCandidate* candidate) const {
+bool IceCandidateCollection::HasCandidate(const IceCandidate* candidate) const {
   return absl::c_any_of(
-      candidates_, [&](const std::unique_ptr<JsepIceCandidate>& entry) {
+      candidates_, [&](const std::unique_ptr<IceCandidate>& entry) {
         return entry->sdp_mid() == candidate->sdp_mid() &&
                entry->sdp_mline_index() == candidate->sdp_mline_index() &&
                entry->candidate().IsEquivalent(candidate->candidate());
@@ -72,8 +65,8 @@ bool JsepCandidateCollection::HasCandidate(
 }
 
 size_t JsepCandidateCollection::remove(const Candidate& candidate) {
-  auto iter = absl::c_find_if(
-      candidates_, [&](const std::unique_ptr<JsepIceCandidate>& c) {
+  auto iter =
+      absl::c_find_if(candidates_, [&](const std::unique_ptr<IceCandidate>& c) {
         return candidate.MatchesForRemoval(c->candidate());
       });
   if (iter != candidates_.end()) {

@@ -122,14 +122,42 @@ RTC_EXPORT std::unique_ptr<IceCandidate> CreateIceCandidate(
 
 // This class represents a collection of candidates for a specific m= section.
 // Used in SessionDescriptionInterface.
-class IceCandidateCollection {
+class IceCandidateCollection final {
  public:
-  virtual ~IceCandidateCollection() {}
-  virtual size_t count() const = 0;
+  IceCandidateCollection() = default;
+  ~IceCandidateCollection() = default;
+
+  // Move constructor is defined so that a vector of JsepCandidateCollections
+  // can be resized.
+  IceCandidateCollection(IceCandidateCollection&& o);
+
+  IceCandidateCollection(const IceCandidateCollection&) = delete;
+  IceCandidateCollection& operator=(const IceCandidateCollection&) = delete;
+
+  size_t count() const { return candidates_.size(); }
+  const IceCandidate* at(size_t index) const;
+
+  // Adds and takes ownership of the JsepIceCandidate.
+  // TODO(tommi): Use an std::unique_ptr<>, so ownership logic is
+  // more clear.
+  void add(JsepIceCandidate* candidate);
+
+  // Removes the candidate that has a matching address and protocol.
+  //
+  // Returns the number of candidates that were removed.
+  size_t remove(const Candidate& candidate);
+
   // Returns true if an equivalent `candidate` exist in the collection.
-  virtual bool HasCandidate(const IceCandidate* candidate) const = 0;
-  virtual const IceCandidate* at(size_t index) const = 0;
+  bool HasCandidate(const IceCandidate* candidate) const;
+
+  IceCandidateCollection Clone() const;
+
+ private:
+  std::vector<std::unique_ptr<IceCandidate>> candidates_;
 };
+
+// TODO(tommi): Deprecate.
+using JsepCandidateCollection = IceCandidateCollection;
 
 // Enum that describes the type of the SessionDescriptionInterface.
 // Corresponds to RTCSdpType in the WebRTC specification.
