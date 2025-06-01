@@ -152,7 +152,12 @@ class IceCandidateCollection final {
   // Returns the number of candidates that were removed.
   size_t remove(const Candidate& candidate);
 
-  const std::vector<std::unique_ptr<IceCandidate>>& candidates() const {
+  // Removes the candidate that has a matching address and protocol.
+  //
+  // Returns the number of candidates that were removed.
+  size_t remove(const IceCandidate* candidate);
+
+  const std::vector<std::unique_ptr<JsepIceCandidate>>& candidates() const {
     return candidates_;
   }
 
