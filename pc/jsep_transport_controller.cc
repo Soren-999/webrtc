@@ -23,6 +23,7 @@
 
 #include "absl/algorithm/container.h"
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/async_dns_resolver.h"
 #include "api/candidate.h"
 #include "api/dtls_transport_interface.h"
@@ -448,6 +449,42 @@ RTCError JsepTransportController::RemoveRemoteCandidates(
       if (dtls) {
         dtls->ice_transport()->RemoveRemoteCandidate(candidate);
       }
+    }
+  }
+  return RTCError::OK();
+}
+
+RTCError JsepTransportController::RemoveRemoteCandidates(
+    ArrayView<const IceCandidateInterface*> candidates) {
+  if (!network_thread_->IsCurrent()) {
+    return network_thread_->BlockingCall(
+        [&] { return RemoveRemoteCandidates(candidates); });
+  }
+
+  RTC_DCHECK_RUN_ON(network_thread_);
+
+  for (const IceCandidateInterface* c : candidates) {
+    RTCError error = VerifyCandidate(c->candidate());
+    std::string mid = c->sdp_mid();
+    if (!VerifyCandidate(c->candidate()).ok() || mid.empty()) {
+      RTC_LOG(LS_ERROR) << "Candidate invald or missing sdp_mid: "
+                        << c->candidate().ToSensitiveString();
+      continue;
+    }
+    JsepTransport* jsep_transport = GetJsepTransportForMid(mid);
+    if (!jsep_transport) {
+      // TODO(tommi): This DCHECK is perhaps too limiting.
+      RTC_DCHECK(!GetJsepTransportByName(mid))
+          << "Mixing up transport name and mid?";
+      RTC_LOG(LS_WARNING) << "No JsepTransport for mid=" << mid;
+      continue;
+    }
+    DtlsTransportInternal* dtls =
+        c->candidate().component() == ICE_CANDIDATE_COMPONENT_RTP
+            ? jsep_transport->rtp_dtls_transport()
+            : jsep_transport->rtcp_dtls_transport();
+    if (dtls) {
+      dtls->ice_transport()->RemoveRemoteCandidate(c->candidate());
     }
   }
   return RTCError::OK();
@@ -1317,7 +1354,7 @@ void JsepTransportController::OnTransportCandidateError_n(
 void JsepTransportController::OnTransportCandidatesRemoved_n(
     IceTransportInternal* transport,
     const Candidates& candidates) {
-  signal_ice_candidates_removed_.Send(candidates);
+  signal_ice_candidates_removed_.Send(transport, candidates);
 }
 void JsepTransportController::OnTransportCandidatePairChanged_n(
     const CandidatePairChangeEvent& event) {
