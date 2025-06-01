@@ -46,12 +46,7 @@ class SessionData : public SignalingInterface {
 
   void SendIceCandidate(const IceCandidateInterface* candidate) override {
     RTC_LOG(LS_INFO) << "SendIceCandidate";
-    std::string serialized_candidate;
-    if (!candidate->ToString(&serialized_candidate)) {
-      RTC_LOG(LS_ERROR) << "Failed to serialize ICE candidate";
-      return;
-    }
-
+    std::string serialized_candidate = candidate->ToString();
     SignalingMessage message;
     IceCandidate* proto_candidate = message.mutable_candidate();
     proto_candidate->set_description(serialized_candidate);
