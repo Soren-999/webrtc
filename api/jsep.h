@@ -127,7 +127,7 @@ class IceCandidateCollection final {
   IceCandidateCollection() = default;
   ~IceCandidateCollection() = default;
 
-  // Move constructor is defined so that a vector of JsepCandidateCollections
+  // Move constructor is defined so that a vector of IceCandidateCollections
   // can be resized.
   IceCandidateCollection(IceCandidateCollection&& o);
 
@@ -152,7 +152,7 @@ class IceCandidateCollection final {
   // Returns the number of candidates that were removed.
   size_t remove(const IceCandidate* candidate);
 
-  const std::vector<std::unique_ptr<JsepIceCandidate>>& candidates() const {
+  const std::vector<std::unique_ptr<IceCandidate>>& candidates() const {
     return candidates_;
   }
 
