@@ -706,8 +706,10 @@ static jboolean JNI_PeerConnection_RemoveIceCandidates(
     JNIEnv* jni,
     const jni_zero::JavaParamRef<jobject>& j_pc,
     const jni_zero::JavaParamRef<jobjectArray>& j_candidates) {
-  std::vector<Candidate> candidates =
-      JavaToNativeVector<Candidate>(jni, j_candidates, &JavaToNativeCandidate);
+  std::vector<std::unique_ptr<IceCandidate>> candidates_owned =
+      JavaToNativeVector<std::unique_ptr<IceCandidateInterface>>(
+          jni, j_candidates, &JavaToNativeCandidate);
+  IceCandidateCollection candidates(std::move(candidates_owned));
   return ExtractNativePC(jni, j_pc)->RemoveIceCandidates(candidates);
 }
 
