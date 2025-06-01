@@ -453,6 +453,41 @@ RTCError JsepTransportController::RemoveRemoteCandidates(
   return RTCError::OK();
 }
 
+RTCError JsepTransportController::RemoveRemoteCandidates(
+    ArrayView<const IceCandidateInterface*> candidates) {
+  if (!network_thread_->IsCurrent()) {
+    return network_thread_->BlockingCall(
+        [&] { return RemoveRemoteCandidates(candidates); });
+  }
+
+  RTC_DCHECK_RUN_ON(network_thread_);
+
+  for (const IceCandidateInterface* c : candidates) {
+    RTCError error = VerifyCandidate(c->candidate());
+    std::string mid = c->sdp_mid();
+    if (!VerifyCandidate(c->candidate()).ok() || mid.empty()) {
+      RTC_LOG(LS_ERROR) << "Candidate invald or missing sdp_mid: "
+                        << c->candidate().ToSensitiveString();
+      continue;
+    }
+    JsepTransport* jsep_transport = GetJsepTransportForMid(mid);
+    if (!jsep_transport) {
+      // TODO(tommi): Double check that the mid isn't actually a transport name.
+      RTC_CHECK(false);
+      RTC_LOG(LS_WARNING) << "No JsepTransport for mid=" << mid;
+      continue;
+    }
+    DtlsTransportInternal* dtls =
+        c->candidate().component() == ICE_CANDIDATE_COMPONENT_RTP
+            ? jsep_transport->rtp_dtls_transport()
+            : jsep_transport->rtcp_dtls_transport();
+    if (dtls) {
+      dtls->ice_transport()->RemoveRemoteCandidate(c->candidate());
+    }
+  }
+  return RTCError::OK();
+}
+
 bool JsepTransportController::GetStats(const std::string& transport_name,
                                        TransportStats* stats) const {
   RTC_DCHECK_RUN_ON(network_thread_);
@@ -1317,7 +1352,7 @@ void JsepTransportController::OnTransportCandidateError_n(
 void JsepTransportController::OnTransportCandidatesRemoved_n(
     IceTransportInternal* transport,
     const Candidates& candidates) {
-  signal_ice_candidates_removed_.Send(candidates);
+  signal_ice_candidates_removed_.Send(transport, candidates);
 }
 void JsepTransportController::OnTransportCandidatePairChanged_n(
     const CandidatePairChangeEvent& event) {

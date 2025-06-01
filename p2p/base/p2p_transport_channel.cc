@@ -2149,6 +2149,7 @@ void P2PTransportChannel::OnCandidatesRemoved(
     return;
   }
 
+  // TODO(tommi): Remove loop once RemoveRemoteCandidates has been updated.
   std::vector<Candidate> candidates_to_remove;
   for (Candidate candidate : candidates) {
     candidate.set_transport_name(transport_name());
