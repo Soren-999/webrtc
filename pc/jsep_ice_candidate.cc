@@ -98,4 +98,9 @@ bool JsepIceCandidate::ToString(std::string* out) const {
   return !out->empty();
 }
 
+bool JsepIceCandidate::MatchesForRemoval(
+    const IceCandidateInterface* candidate) const {
+  return candidate_.MatchesForRemoval(candidate->candidate());
+}
+
 }  // namespace webrtc

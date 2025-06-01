@@ -1403,6 +1403,7 @@ rtc_library("webrtc_sdp") {
     ":session_description",
     ":simulcast_description",
     ":simulcast_sdp_serializer",
+    "../api:array_view",
     "../api:candidate",
     "../api:libjingle_peerconnection_api",
     "../api:rtc_error",
