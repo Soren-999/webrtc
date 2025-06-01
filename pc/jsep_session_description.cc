@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/jsep.h"
 #include "api/jsep_ice_candidate.h"
@@ -288,6 +289,22 @@ size_t JsepSessionDescription::RemoveCandidates(
     }
     num_removed +=
         candidate_collection_[mediasection_index].remove(candidate.get());
+    UpdateConnectionAddress(
+        candidate_collection_[mediasection_index],
+        description_->contents()[mediasection_index].media_description());
+  }
+  return num_removed;
+}
+
+size_t JsepSessionDescription::RemoveCandidates(
+    ArrayView<const IceCandidateInterface*> candidates) {
+  size_t num_removed = 0;
+  for (const IceCandidateInterface* candidate : candidates) {
+    size_t mediasection_index = 0u;
+    if (!GetMediasectionIndex(candidate, &mediasection_index)) {
+      continue;
+    }
+    num_removed += candidate_collection_[mediasection_index].remove(candidate);
     UpdateConnectionAddress(
         candidate_collection_[mediasection_index],
         description_->contents()[mediasection_index].media_description());

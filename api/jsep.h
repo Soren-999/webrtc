@@ -30,6 +30,7 @@
 
 #include "absl/base/nullability.h"
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/ref_count.h"
 #include "api/rtc_error.h"
