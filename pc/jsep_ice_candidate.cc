@@ -43,12 +43,12 @@ IceCandidateInterface* CreateIceCandidate(const std::string& sdp_mid,
                                           int sdp_mline_index,
                                           const std::string& sdp,
                                           SdpParseError* error) {
-  std::unique_ptr<JsepIceCandidate> jsep_ice =
-      JsepIceCandidate::Create(sdp_mid, sdp_mline_index, sdp, error);
-  if (!jsep_ice) {
+  std::unique_ptr<IceCandidateInterface> candidate =
+      IceCandidateInterface::Create(sdp_mid, sdp_mline_index, sdp, error);
+  if (!candidate) {
     return nullptr;
   }
-  return jsep_ice.release();
+  return candidate.release();
 }
 
 std::unique_ptr<IceCandidateInterface> CreateIceCandidate(
@@ -60,7 +60,7 @@ std::unique_ptr<IceCandidateInterface> CreateIceCandidate(
 }
 
 // static
-std::unique_ptr<JsepIceCandidate> JsepIceCandidate::Create(
+std::unique_ptr<IceCandidateInterface> IceCandidateInterface::Create(
     absl::string_view mid,
     int sdp_mline_index,
     absl::string_view sdp,
@@ -69,15 +69,16 @@ std::unique_ptr<JsepIceCandidate> JsepIceCandidate::Create(
   if (!SdpDeserializeCandidate(mid, sdp, &candidate, error)) {
     return nullptr;
   }
-  return std::make_unique<JsepIceCandidate>(mid, sdp_mline_index, candidate);
+  return std::make_unique<IceCandidateInterface>(mid, sdp_mline_index,
+                                                 candidate);
 }
 
 JsepIceCandidate::JsepIceCandidate(absl::string_view sdp_mid,
                                    int sdp_mline_index,
                                    const Candidate& candidate)
-    : sdp_mid_(sdp_mid),
-      sdp_mline_index_(EnsureValidMLineIndex(sdp_mline_index)),
-      candidate_(candidate) {}
+    : IceCandidateInterface(sdp_mid,
+                            EnsureValidMLineIndex(sdp_mline_index),
+                            candidate) {}
 
 JsepIceCandidate::~JsepIceCandidate() {}
 
@@ -91,7 +92,7 @@ JsepCandidateCollection JsepCandidateCollection::Clone() const {
   return new_collection;
 }
 
-bool JsepIceCandidate::ToString(std::string* out) const {
+bool IceCandidateInterface::ToString(std::string* out) const {
   if (!out)
     return false;
   *out = SdpSerializeCandidate(*this);
