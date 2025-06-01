@@ -235,6 +235,7 @@ class PeerConnection : public PeerConnectionInternal,
   void AddIceCandidate(std::unique_ptr<IceCandidateInterface> candidate,
                        std::function<void(RTCError)> callback) override;
   bool RemoveIceCandidates(const std::vector<Candidate>& candidates) override;
+  bool RemoveIceCandidates(const IceCandidateCollection& candidates) override;
 
   RTCError SetBitrate(const BitrateSettings& bitrate) override;
   void ReconfigureBandwidthEstimation(
