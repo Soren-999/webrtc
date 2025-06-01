@@ -173,9 +173,6 @@ class RTC_EXPORT SessionDescriptionInterface {
   // Removes the candidates from the description, if found.
   //
   // Returns the number of candidates removed.
-  // TODO(bugs.webrtc.org/8395): Deprecate and eventually remove this method in
-  // favor of the IceCandidateInterface version.
-  virtual size_t RemoveCandidates(const std::vector<Candidate>& candidates);
   virtual size_t RemoveCandidates(
       ArrayView<const IceCandidateInterface*> candidates) = 0;
 

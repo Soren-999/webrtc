@@ -234,7 +234,6 @@ class PeerConnection : public PeerConnectionInternal,
   bool AddIceCandidate(const IceCandidateInterface* candidate) override;
   void AddIceCandidate(std::unique_ptr<IceCandidateInterface> candidate,
                        std::function<void(RTCError)> callback) override;
-  bool RemoveIceCandidates(const std::vector<Candidate>& candidates) override;
   bool RemoveIceCandidates(
       const std::vector<const IceCandidateInterface*>& candidates) override;
 
