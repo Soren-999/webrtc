@@ -25,6 +25,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "absl/base/nullability.h"
@@ -125,9 +126,12 @@ RTC_EXPORT std::unique_ptr<IceCandidate> CreateIceCandidate(
 class IceCandidateCollection final {
  public:
   IceCandidateCollection() = default;
+  explicit IceCandidateCollection(
+      std::vector<std::unique_ptr<IceCandidate>>&& candidates)
+      : candidates_(std::move(candidates)) {}
   ~IceCandidateCollection() = default;
 
-  // Move constructor is defined so that a vector of JsepCandidateCollections
+  // Move constructor is defined so that a vector of IceCandidateCollections
   // can be resized.
   IceCandidateCollection(IceCandidateCollection&& o);
 
@@ -152,7 +156,7 @@ class IceCandidateCollection final {
   // Returns the number of candidates that were removed.
   size_t remove(const IceCandidate* candidate);
 
-  const std::vector<std::unique_ptr<JsepIceCandidate>>& candidates() const {
+  const std::vector<std::unique_ptr<IceCandidate>>& candidates() const {
     return candidates_;
   }
 
