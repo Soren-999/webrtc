@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/jsep.h"
 #include "api/jsep_ice_candidate.h"
@@ -60,7 +61,10 @@ class JsepSessionDescription : public SessionDescriptionInterface {
   virtual std::string type() const { return SdpTypeToString(type_); }
   // Allows changing the type. Used for testing.
   virtual bool AddCandidate(const IceCandidateInterface* candidate);
+  // TODO(bugs.webrtc.org/8395): Remove this method in favor of the
+  // IceCandidateInterface version.
   virtual size_t RemoveCandidates(const std::vector<Candidate>& candidates);
+  virtual size_t RemoveCandidates(const IceCandidateCollection& candidates);
   virtual size_t number_of_mediasections() const;
   virtual const IceCandidateCollection* candidates(
       size_t mediasection_index) const;
