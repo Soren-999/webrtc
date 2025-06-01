@@ -229,8 +229,7 @@ TEST_F(JsepSessionDescriptionTest, AddAndRemoveCandidatesWithMid) {
   EXPECT_EQ(1, ice_candidate->sdp_mline_index());
 
   std::vector<webrtc::Candidate> candidates(1, candidate_);
-  candidates[0].set_transport_name(mid);
-  EXPECT_EQ(1u, jsep_desc_->RemoveCandidates(candidates));
+  EXPECT_EQ(1u, jsep_desc_->RemoveCandidates(mid, candidates));
   EXPECT_EQ(0u, jsep_desc_->candidates(0)->count());
   EXPECT_EQ(0u, jsep_desc_->candidates(1)->count());
 }
@@ -494,19 +493,16 @@ TEST_F(JsepSessionDescriptionTest, RemoveCandidateAndSetConnectionAddress) {
       webrtc::ICE_CANDIDATE_COMPONENT_RTP, "udp",
       webrtc::SocketAddress("::1", 1234), kCandidatePriority, "", "",
       IceCandidateType::kHost, kCandidateGeneration, kCandidateFoundation);
-  candidate1.set_transport_name("audio");
 
   webrtc::Candidate candidate2(
       webrtc::ICE_CANDIDATE_COMPONENT_RTP, "tcp",
       webrtc::SocketAddress("::2", 1235), kCandidatePriority, "", "",
       IceCandidateType::kHost, kCandidateGeneration, kCandidateFoundation);
-  candidate2.set_transport_name("audio");
 
   webrtc::Candidate candidate3(
       webrtc::ICE_CANDIDATE_COMPONENT_RTP, "udp",
       webrtc::SocketAddress("192.168.1.1", 1236), kCandidatePriority, "", "",
       IceCandidateType::kHost, kCandidateGeneration, kCandidateFoundation);
-  candidate3.set_transport_name("audio");
 
   JsepIceCandidate jice1("audio", 0, candidate1);
   JsepIceCandidate jice2("audio", 0, candidate2);
@@ -524,17 +520,17 @@ TEST_F(JsepSessionDescriptionTest, RemoveCandidateAndSetConnectionAddress) {
   EXPECT_EQ("192.168.1.1:1236", media_desc->connection_address().ToString());
 
   candidates.push_back(candidate3);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates("audio", candidates));
   EXPECT_EQ("[::1]:1234", media_desc->connection_address().ToString());
 
   candidates.clear();
   candidates.push_back(candidate2);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates("audio", candidates));
   EXPECT_EQ("[::1]:1234", media_desc->connection_address().ToString());
 
   candidates.clear();
   candidates.push_back(candidate1);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates("audio", candidates));
   EXPECT_EQ("0.0.0.0:9", media_desc->connection_address().ToString());
 }
 

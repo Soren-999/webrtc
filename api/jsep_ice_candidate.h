@@ -29,6 +29,7 @@
 namespace webrtc {
 
 // Implementation of IceCandidateInterface.
+// TODO: b/406795492 - Make non-virtual.
 class RTC_EXPORT JsepIceCandidate : public IceCandidateInterface {
  public:
   JsepIceCandidate(absl::string_view sdp_mid,
@@ -61,6 +62,7 @@ class RTC_EXPORT JsepIceCandidate : public IceCandidateInterface {
 };
 
 // Implementation of IceCandidateCollection which stores JsepIceCandidates.
+// TODO: b/406795492 - Merge with IceCandidateCollection and make non virtual.
 class JsepCandidateCollection : public IceCandidateCollection {
  public:
   JsepCandidateCollection();
@@ -89,6 +91,16 @@ class JsepCandidateCollection : public IceCandidateCollection {
   //
   // Returns the number of candidates that were removed.
   size_t remove(const IceCandidateInterface* candidate);
+
+  const std::vector<std::unique_ptr<JsepIceCandidate>>& candidates() const {
+    return candidates_;
+  }
+
+  // TODO(tommi): Implement.
+  /*
+  const ArrayView<const JsepIceCandidate*> candidates_view() const {
+    return candidates_;
+  }*/
 
  private:
   std::vector<std::unique_ptr<JsepIceCandidate>> candidates_;
