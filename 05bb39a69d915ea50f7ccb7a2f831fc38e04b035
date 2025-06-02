@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6dae106_5a2acb71",
+        "filename": "modules/desktop_capture/win/test_support/test_window.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-02T23:53:12Z",
+      "side": 0,
+      "message": "see here",
+      "parentUuid": "4644c3f6_76d33425",
+      "revId": "05bb39a69d915ea50f7ccb7a2f831fc38e04b035",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50b82f12_b5d83b34",
         "filename": "modules/desktop_capture/win/test_support/test_window.h",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2025-06-02T23:20:05Z",
       "side": 0,
       "message": "I think this probably shouldn\u0027t have gotten removed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "05bb39a69d915ea50f7ccb7a2f831fc38e04b035",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ad6795_0f3f01f2",
+        "filename": "modules/desktop_capture/win/test_support/test_window.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-02T23:53:12Z",
+      "side": 0,
+      "message": "see comments in https://webrtc-review.googlesource.com/c/src/+/394760/comment/4644c3f6_76d33425/ (unresolved for visibility)",
+      "parentUuid": "50b82f12_b5d83b34",
       "range": {
         "startLine": 13,
         "startChar": 0,
