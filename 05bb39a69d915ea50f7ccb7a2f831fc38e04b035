@@ -33,6 +33,29 @@
       "message": "it is surprising this only error\u0027d out here in the first dry run attempt, this is just a test. And it it the only time WIN32_LEAN_AND_MEAN is defined?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/third_party/volk/volk.h;l\u003d33?q\u003dHMONITOR has some good comments about how costly this is (or used to be, the comment is probably a decade old).\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/win32-headers.h;l\u003d15?q\u003dwin32_lean_and_mean%20v8 has an alternative that we might copy from.\n\nIf we still want it we should define it in gn probably. Or include rtc_base/win32.h and IWYU pragma export from there. Will give that a try as a follow-up.",
       "revId": "05bb39a69d915ea50f7ccb7a2f831fc38e04b035",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b82f12_b5d83b34",
+        "filename": "modules/desktop_capture/win/test_support/test_window.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-06-02T23:20:05Z",
+      "side": 0,
+      "message": "I think this probably shouldn\u0027t have gotten removed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "05bb39a69d915ea50f7ccb7a2f831fc38e04b035",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
