@@ -285,6 +285,7 @@ rtc_library("jsep_transport_controller") {
     ":session_description",
     ":srtp_transport",
     ":transport_stats",
+    "../api:array_view",
     "../api:async_dns_resolver",
     "../api:candidate",
     "../api:dtls_transport_interface",
