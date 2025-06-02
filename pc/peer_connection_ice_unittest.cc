@@ -97,14 +97,19 @@ class PeerConnectionWrapperForIceTest : public PeerConnectionWrapper {
  public:
   using PeerConnectionWrapper::PeerConnectionWrapper;
 
-  std::unique_ptr<IceCandidateInterface> CreateJsepCandidateForFirstTransport(
-      Candidate* candidate) {
+  std::string GetFirstTransportName() {
     RTC_DCHECK(pc()->remote_description());
     const auto* desc = pc()->remote_description()->description();
     RTC_DCHECK(!desc->contents().empty());
     const auto& first_content = desc->contents()[0];
-    candidate->set_transport_name(first_content.mid());
-    return CreateIceCandidate(first_content.mid(), -1, *candidate);
+    return first_content.mid();
+  }
+
+  std::unique_ptr<IceCandidateInterface> CreateJsepCandidateForFirstTransport(
+      Candidate* candidate) {
+    std::string mid = GetFirstTransportName();
+    candidate->set_transport_name(mid);
+    return CreateIceCandidate(mid, -1, *candidate);
   }
 
   // Adds a new ICE candidate to the first transport.
@@ -575,7 +580,8 @@ TEST_P(PeerConnectionIceTest,
 
   caller->pc()->Close();
 
-  EXPECT_FALSE(caller->pc()->RemoveIceCandidates({candidate}));
+  EXPECT_FALSE(
+      caller->pc()->RemoveIceCandidates(audio_content->mid(), {candidate}));
 }
 
 TEST_P(PeerConnectionIceTest,
@@ -596,7 +602,8 @@ TEST_P(PeerConnectionIceTest,
   std::unique_ptr<IceCandidateInterface> ice_candidate =
       CreateIceCandidate(audio_content->mid(), 0, candidate);
   EXPECT_TRUE(caller->pc()->AddIceCandidate(ice_candidate.get()));
-  EXPECT_TRUE(caller->pc()->RemoveIceCandidates({candidate}));
+  EXPECT_TRUE(
+      caller->pc()->RemoveIceCandidates(audio_content->mid(), {candidate}));
 }
 
 TEST_P(PeerConnectionIceTest, RemoveCandidateRemovesFromRemoteDescription) {
@@ -611,7 +618,8 @@ TEST_P(PeerConnectionIceTest, RemoveCandidateRemovesFromRemoteDescription) {
 
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
   ASSERT_TRUE(caller->AddIceCandidate(&candidate));
-  EXPECT_TRUE(caller->pc()->RemoveIceCandidates({candidate}));
+  EXPECT_TRUE(caller->pc()->RemoveIceCandidates(caller->GetFirstTransportName(),
+                                                {candidate}));
   EXPECT_EQ(0u, caller->GetIceCandidatesFromRemoteDescription().size());
 }
 
@@ -1599,12 +1607,13 @@ TEST_P(PeerConnectionIceTest, PrefersMidOverMLineIndex) {
 
   // `candidate.transport_name()` is empty.
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
-  auto* audio_content =
+  const ContentInfo* audio_content =
       GetFirstAudioContent(caller->pc()->local_description()->description());
   std::unique_ptr<IceCandidateInterface> ice_candidate =
       CreateIceCandidate(audio_content->mid(), 65535, candidate);
   EXPECT_TRUE(caller->pc()->AddIceCandidate(ice_candidate.get()));
-  EXPECT_TRUE(caller->pc()->RemoveIceCandidates({candidate}));
+  EXPECT_TRUE(
+      caller->pc()->RemoveIceCandidates(audio_content->mid(), {candidate}));
 }
 
 }  // namespace webrtc

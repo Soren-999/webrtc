@@ -192,11 +192,12 @@ class RTC_EXPORT Candidate {
   void set_tcptype(absl::string_view tcptype) { Assign(tcptype_, tcptype); }
 
   // The name of the transport channel of this candidate.
-  // TODO(phoglund): remove.
-  const std::string& transport_name() const { return transport_name_; }
-  void set_transport_name(absl::string_view transport_name) {
-    Assign(transport_name_, transport_name);
-  }
+  // TODO(tommi): remove.
+  // private:
+  const std::string& transport_name() const;
+
+  // public:
+  void set_transport_name(absl::string_view transport_name);
 
   // The URL of the ICE server which this candidate is gathered from.
   const std::string& url() const { return url_; }
