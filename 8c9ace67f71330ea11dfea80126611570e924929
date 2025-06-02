@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4adc2450_11422134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-02T21:18:36Z",
+      "side": 1,
+      "message": "`git cl upstream` is magic, thank you for showing it to me!",
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
