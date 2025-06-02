@@ -30,6 +30,10 @@ class MockDcSctpSocket : public DcSctpSocketInterface {
   MOCK_METHOD(void, HandleTimeout, (TimeoutID timeout_id), (override));
 
   MOCK_METHOD(void, Connect, (), (override));
+  MOCK_METHOD(bool,
+              ConnectWithConnectionToken,
+              (rtc::ArrayView<const uint8_t>, rtc::ArrayView<const uint8_t>),
+              (override));
 
   MOCK_METHOD(void,
               RestoreFromState,
