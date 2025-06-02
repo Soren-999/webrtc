@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "434c46c0_93af5608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-02T15:58:01Z",
+      "side": 1,
+      "message": "will try to fix the relationship chain after this one is submitted.",
+      "revId": "05bb39a69d915ea50f7ccb7a2f831fc38e04b035",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
