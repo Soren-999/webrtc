@@ -16,6 +16,23 @@
       "message": "will try to fix the relationship chain after this one is submitted.",
       "revId": "05bb39a69d915ea50f7ccb7a2f831fc38e04b035",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12768048_bb161b48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-02T18:39:32Z",
+      "side": 1,
+      "message": "Fingers crossed!",
+      "revId": "05bb39a69d915ea50f7ccb7a2f831fc38e04b035",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
