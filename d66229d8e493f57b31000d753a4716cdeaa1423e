@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b261de17_6fbe3b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19254
+      },
+      "writtenOn": "2025-06-02T15:25:31Z",
+      "side": 1,
+      "message": "LGTM\n\nSorry I wasn’t able to catch this, but it wasn’t caught by a trybot. Apple did a big “master” -\u003e “main” rename with zero switchover releases, and it looks like it got you :(",
+      "revId": "d66229d8e493f57b31000d753a4716cdeaa1423e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
