@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1f36f9_f4d80b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-02T14:26:04Z",
+      "side": 1,
+      "message": "Assuming that the chrome fix fixes the chrome problems....",
+      "revId": "5ae517caf428c6debd284317b86edbb88515ea24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3b5374_c8b5a630",
+        "filename": "api/jsep.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-02T14:26:04Z",
+      "side": 1,
+      "message": "Should we implement AbslStringify on the class while we\u0027re at it?",
+      "revId": "5ae517caf428c6debd284317b86edbb88515ea24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dd1f5a_5e49d797",
+        "filename": "api/jsep.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-02T14:26:04Z",
+      "side": 1,
+      "message": "Note - TODO: buglink - description is preferred.",
+      "revId": "5ae517caf428c6debd284317b86edbb88515ea24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
