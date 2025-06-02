@@ -16,6 +16,86 @@
       "message": "`git cl upstream` is magic, thank you for showing it to me!",
       "revId": "8c9ace67f71330ea11dfea80126611570e924929",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce5167f_b2e07cd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-06-02T21:31:19Z",
+      "side": 1,
+      "message": "I\u0027d have spoken more about how:\n- If no upstream is set, it\u0027s origin/main or origin/master. (Probably? Would be worth checking somewhere.)\n- The CL is produced from all commits between the branch and its upstream. (Often a single commit, but not necessarily.)\n\nBut up to you.",
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3327c8e3_9b722e26",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-06-02T21:31:19Z",
+      "side": 1,
+      "message": "Is it necessary to indent this? Removing this lone bullet would make all other indentation much lighter.",
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d2ea3e_c20789a4",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-06-02T21:31:19Z",
+      "side": 1,
+      "message": "Up to you, but I can distinguish 1/2 easier than first/second, especially when it\u0027s in the middle of much more text. That is, branch-1 / branch-2.",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c9c837_240e0a93",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5147
+      },
+      "writtenOn": "2025-06-02T21:31:19Z",
+      "side": 1,
+      "message": "There is inconsistent indentation here; sometimes it\u0027s this many spaces, sometimes that many. Please fix.",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 13
+      },
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
