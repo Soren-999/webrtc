@@ -25,6 +25,7 @@
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/candidate.h"
+#include "api/local_network_access_permission.h"
 #include "api/packet_socket_factory.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -371,37 +372,57 @@ void TurnPort::PrepareAddress() {
   }
   if (server_address_.address.IsUnresolvedIP()) {
     ResolveTurnAddress(server_address_.address);
-  } else {
-    // If protocol family of server address doesn't match with local, return.
-    if (!IsCompatibleAddress(server_address_.address)) {
-      RTC_LOG(LS_ERROR) << ToString()
-                        << ": IP address family does not match. Server: "
-                        << server_address_.address.family()
-                        << " local: " << Network()->GetBestIP().family();
-      OnAllocateError(STUN_ERROR_NOT_AN_ERROR,
-                      "TURN server address is incompatible.");
-      return;
-    }
+    return;
+  }
 
-    // Insert the current address to prevent redirection pingpong.
-    attempted_server_addresses_.insert(server_address_.address);
+  const bool should_request_permission =
+      !permission_query_ && lna_permission_factory() &&
+      (server_address_.address.IsPrivateIP() ||
+       server_address_.address.IsLoopbackIP());
+  if (should_request_permission) {
+    RequestLocalNetworkAccessPermission(server_address_.address);
+    return;
+  }
 
-    RTC_LOG(LS_INFO)
-        << ToString() << ": Trying to connect to TURN server via "
-        << ProtoToString(server_address_.proto) << " @ "
-        << server_address_.address.ToSensitiveNameAndAddressString();
-    if (!CreateTurnClientSocket()) {
-      RTC_LOG(LS_ERROR) << ToString()
-                        << ": Failed to create TURN client socket";
-      OnAllocateError(STUN_ERROR_SERVER_NOT_REACHABLE,
-                      "Failed to create TURN client socket.");
-      return;
-    }
-    if (server_address_.proto == PROTO_UDP) {
-      // If its UDP, send AllocateRequest now.
-      // For TCP and TLS AllcateRequest will be sent by OnSocketConnect.
-      SendRequest(new TurnAllocateRequest(this), 0);
-    }
+  if (permission_query_ && permission_query_->result() !=
+                               LocalNetworkAccessPermissionStatus::kGranted) {
+    RTC_LOG(LS_ERROR) << ToString()
+                      << ": Permission denied to connect to TURN server "
+                      << server_address_.address.HostAsSensitiveURIString();
+    OnAllocateError(
+        STUN_ERROR_NOT_AN_ERROR,
+        "Attempt to start allocation without Local Network Access Permission.");
+    return;
+  }
+
+  // If protocol family of server address doesn't match with local, return.
+  if (!IsCompatibleAddress(server_address_.address)) {
+    RTC_LOG(LS_ERROR) << ToString()
+                      << ": IP address family does not match. Server: "
+                      << server_address_.address.family()
+                      << " local: " << Network()->GetBestIP().family();
+    OnAllocateError(STUN_ERROR_NOT_AN_ERROR,
+                    "TURN server address is incompatible.");
+    return;
+  }
+
+  // Insert the current address to prevent redirection pingpong.
+  attempted_server_addresses_.insert(server_address_.address);
+
+  RTC_LOG(LS_INFO) << ToString() << ": Trying to connect to TURN server via "
+                   << ProtoToString(server_address_.proto) << " @ "
+                   << server_address_.address.ToSensitiveNameAndAddressString();
+  if (!CreateTurnClientSocket()) {
+    RTC_LOG(LS_ERROR) << ToString() << ": Failed to create TURN client socket";
+    OnAllocateError(STUN_ERROR_SERVER_NOT_REACHABLE,
+                    "Failed to create TURN client socket.");
+    return;
+  }
+
+  if (server_address_.proto == PROTO_UDP) {
+    // If its UDP, send AllocateRequest now.
+    // For TCP and TLS AllcateRequest will be sent by OnSocketConnect.
+    SendRequest(new TurnAllocateRequest(this), 0);
   }
 }
 
@@ -857,6 +878,20 @@ void TurnPort::ResolveTurnAddress(const SocketAddress& address) {
     PrepareAddress();
   };
   resolver_->Start(address, Network()->family(), std::move(callback));
+}
+
+void TurnPort::RequestLocalNetworkAccessPermission(
+    const SocketAddress& address) {
+  std::unique_ptr<LocalNetworkAccessPermissionInterface> permission_query =
+      lna_permission_factory()->Create();
+  if (permission_query_)
+    return;
+
+  RTC_LOG(LS_INFO) << "Asynchronously requesting LNA permission."
+                   << address.HostAsSensitiveURIString();
+
+  permission_query_ = lna_permission_factory()->Create();
+  permission_query_->RequestPermission(address, [this]() { PrepareAddress(); });
 }
 
 void TurnPort::OnSendStunPacket(const void* data,
