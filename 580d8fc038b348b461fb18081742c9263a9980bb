@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866f7b64_ddfdceed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-02T06:56:30Z",
+      "side": 1,
+      "message": "See comment on bug - seems like we should be sure we want to do this.",
+      "revId": "580d8fc038b348b461fb18081742c9263a9980bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
