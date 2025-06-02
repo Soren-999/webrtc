@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ff8cc9_0246d17d",
+        "filename": "api/jsep.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-02T18:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3b5374_c8b5a630",
+      "revId": "5ae517caf428c6debd284317b86edbb88515ea24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03dd1f5a_5e49d797",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-02T14:26:04Z",
       "side": 1,
       "message": "Note - TODO: buglink - description is preferred.",
+      "revId": "5ae517caf428c6debd284317b86edbb88515ea24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80dbde5_e29d165a",
+        "filename": "api/jsep.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-02T18:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dd1f5a_5e49d797",
       "revId": "5ae517caf428c6debd284317b86edbb88515ea24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
