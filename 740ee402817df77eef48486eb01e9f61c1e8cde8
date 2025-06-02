@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd7b37b_70194956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-02T12:43:56Z",
+      "side": 1,
+      "message": "Note that in parallel I\u0027m going to be fixing the downstream code that has mocks etc for the IceCandidateInterface type.",
+      "revId": "740ee402817df77eef48486eb01e9f61c1e8cde8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
