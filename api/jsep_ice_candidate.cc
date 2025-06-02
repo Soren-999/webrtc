@@ -22,6 +22,7 @@
 #include "absl/strings/string_view.h"
 #include "api/candidate.h"
 #include "api/jsep.h"
+#include "rtc_base/checks.h"
 
 namespace webrtc {
 namespace {
@@ -60,6 +61,16 @@ const IceCandidate* IceCandidateCollection::at(size_t index) const {
 }
 
 bool IceCandidateCollection::HasCandidate(const IceCandidate* candidate) const {
+  // TODO(tommi, hta): Consider if we should change this algorithm to:
+  // 1) Check if the candiate() properties are equal. If not, return false.
+  // 2) Return true if the `mid` properties are non-empty and equal.
+  // 3) If either or both mids are empty, return true if the `sdp_mline_index`
+  //    properties are equal.
+  // 4) Return false in all other cases.
+  //
+  // The algorithm as is, will return `false` if the collection does have a
+  // matching candidate but `candidate` has -1 for the sdp_mline_index
+  // property whereas a held candidate has not. Same for the opposite case.
   return absl::c_any_of(
       candidates_, [&](const std::unique_ptr<IceCandidate>& entry) {
         return entry->sdp_mid() == candidate->sdp_mid() &&
@@ -78,6 +89,19 @@ size_t JsepCandidateCollection::remove(const Candidate& candidate) {
     return 1;
   }
   return 0;
+}
+
+size_t JsepCandidateCollection::remove(const IceCandidate* candidate) {
+  RTC_DCHECK(candidate);
+  auto iter =
+      absl::c_find_if(candidates_, [&](const std::unique_ptr<IceCandidate>& c) {
+        return c->candidate().MatchesForRemoval(candidate->candidate());
+      });
+  if (iter != candidates_.end()) {
+    candidates_.erase(iter);
+    return 1u;
+  }
+  return 0u;
 }
 
 }  // namespace webrtc
