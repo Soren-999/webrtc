@@ -209,6 +209,7 @@ class JsepTransportController : public PayloadTypeSuggester,
   RTCError AddRemoteCandidates(const std::string& mid,
                                const std::vector<Candidate>& candidates);
   RTCError RemoveRemoteCandidates(const std::vector<Candidate>& candidates);
+  RTCError RemoveRemoteCandidates(const IceCandidateCollection& candidates);
 
   /**********************
    * DTLS-related methods
