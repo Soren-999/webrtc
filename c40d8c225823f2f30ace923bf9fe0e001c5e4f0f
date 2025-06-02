@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6530b8f3_2bbf070f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-06-02T08:00:23Z",
+      "side": 1,
+      "message": "RSLGTM for import-bot",
+      "revId": "c40d8c225823f2f30ace923bf9fe0e001c5e4f0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
