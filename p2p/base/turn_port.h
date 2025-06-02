@@ -24,6 +24,7 @@
 #include "absl/strings/string_view.h"
 #include "api/async_dns_resolver.h"
 #include "api/candidate.h"
+#include "api/local_network_access_permission.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/stun.h"
 #include "p2p/base/connection.h"
@@ -150,6 +151,7 @@ class TurnPort : public Port {
   void Release();
 
   void PrepareAddress() override;
+
   Connection* CreateConnection(const Candidate& c,
                                PortInterface::CandidateOrigin origin) override;
   int SendTo(const void* data,
@@ -260,6 +262,7 @@ class TurnPort : public Port {
   bool SetAlternateServer(const SocketAddress& address);
   void ResolveTurnAddress(const SocketAddress& address);
   void OnResolveResult(const AsyncDnsResolverResult& result);
+  void RequestLocalNetworkAccessPermission(const SocketAddress& address);
 
   void AddRequestAuthInfo(StunMessage* msg);
   void OnSendStunPacket(const void* data, size_t size, StunRequest* request);
@@ -355,6 +358,8 @@ class TurnPort : public Port {
   // but that is currently so terrible. Fix once constructor is changed
   // to be more easy to work with.
   std::string turn_logging_id_;
+
+  std::unique_ptr<LocalNetworkAccessPermissionInterface> permission_query_;
 
   ScopedTaskSafety task_safety_;
 
