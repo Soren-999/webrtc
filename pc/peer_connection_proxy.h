@@ -158,7 +158,10 @@ PROXY_METHOD2(void,
               AddIceCandidate,
               std::unique_ptr<IceCandidateInterface>,
               std::function<void(RTCError)>)
-PROXY_METHOD1(bool, RemoveIceCandidates, const std::vector<Candidate>&)
+PROXY_METHOD2(bool,
+              RemoveIceCandidates,
+              absl::string_view,
+              const std::vector<Candidate>&)
 PROXY_METHOD1(RTCError, SetBitrate, const BitrateSettings&)
 PROXY_METHOD1(void,
               ReconfigureBandwidthEstimation,
