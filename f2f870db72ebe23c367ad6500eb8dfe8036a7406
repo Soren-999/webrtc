@@ -16,6 +16,29 @@
       "message": "Sergey, PTAL",
       "revId": "f2f870db72ebe23c367ad6500eb8dfe8036a7406",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb46ef9e_edd6f2ed",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8493,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-06-03T07:51:52Z",
+      "side": 1,
+      "message": "reconfiguration",
+      "range": {
+        "startLine": 8493,
+        "startChar": 13,
+        "endLine": 8493,
+        "endChar": 28
+      },
+      "revId": "f2f870db72ebe23c367ad6500eb8dfe8036a7406",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
