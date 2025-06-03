@@ -16,6 +16,40 @@
       "message": "hta: Mind taking a high level look? It missing tests.",
       "revId": "7f1744567de8fd85383857f4bea6a980054b533e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f570e4_a159ef05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:37:48Z",
+      "side": 1,
+      "message": "Code looks reasonable to me, but I wonder about the duplication aspect.\nLooking forward to the version with tests and UMA.",
+      "revId": "7f1744567de8fd85383857f4bea6a980054b533e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4f5e7e_92ba47d1",
+        "filename": "p2p/base/stun_port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:37:48Z",
+      "side": 1,
+      "message": "Seeing the code duplication here, I wonder if we should hoist this code as an utility function within the Port class. Will we ever want this function for TCP ports? For the Google-internal Port subclasses?",
+      "revId": "7f1744567de8fd85383857f4bea6a980054b533e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
