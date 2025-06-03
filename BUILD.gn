@@ -226,7 +226,12 @@ config("common_inherited_config") {
     defines += [ "WEBRTC_FUCHSIA" ]
   }
   if (is_win) {
-    defines += [ "WEBRTC_WIN" ]
+    defines += [
+      "WEBRTC_WIN",
+
+      # Reduces size of included windows.h
+      "WIN32_LEAN_AND_MEAN",
+    ]
   }
   if (is_android) {
     defines += [
