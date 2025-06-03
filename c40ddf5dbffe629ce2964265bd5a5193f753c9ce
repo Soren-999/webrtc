@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37cf7932_d348ee78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:16:18Z",
+      "side": 1,
+      "message": "Someone took a style violation as an example to follow, so ensuring that it does not happen here again, at least.",
+      "revId": "c40ddf5dbffe629ce2964265bd5a5193f753c9ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
