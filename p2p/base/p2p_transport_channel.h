@@ -129,9 +129,6 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
   void SetIceParameters(const IceParameters& ice_params) override;
   void SetRemoteIceParameters(const IceParameters& ice_params) override;
   void SetRemoteIceMode(IceMode mode) override;
-  // TODO(deadbeef): Deprecated. Remove when Chromium's
-  // IceTransportChannel does not depend on this.
-  void Connect() {}
   void MaybeStartGathering() override;
   IceGatheringState gathering_state() const override;
   void ResolveHostnameCandidate(const Candidate& candidate);
@@ -171,13 +168,6 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
       ArrayView<const Connection* const> connections) override;
   bool PruneConnections(
       ArrayView<const Connection* const> connections) override;
-
-  // TODO(honghaiz): Remove this method once the reference of it in
-  // Chromoting is removed.
-  const Connection* best_connection() const {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return selected_connection_;
-  }
 
   void set_incoming_only(bool value) {
     RTC_DCHECK_RUN_ON(network_thread_);
