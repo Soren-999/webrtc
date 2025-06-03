@@ -7,6 +7,10 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #ifndef RTC_BASE_EXPERIMENTS_FIELD_TRIAL_LIST_H_
 #define RTC_BASE_EXPERIMENTS_FIELD_TRIAL_LIST_H_
 
