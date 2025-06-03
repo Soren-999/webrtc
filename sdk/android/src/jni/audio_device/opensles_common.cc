@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "sdk/android/src/jni/audio_device/opensles_common.h"
 
 #include <SLES/OpenSLES.h>
