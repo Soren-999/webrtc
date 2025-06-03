@@ -31,4 +31,11 @@ std::unique_ptr<DcSctpSocketInterface> DcSctpSocketFactory::Create(
   return std::make_unique<DcSctpSocket>(log_prefix, callbacks,
                                         std::move(packet_observer), options);
 }
+
+std::vector<uint8_t> DcSctpSocketFactory::GenerateConnectionToken(
+    const DcSctpOptions& options,
+    std::function<uint32_t(uint32_t low, uint32_t high)> get_random_uint32) {
+  return DcSctpSocket::GenerateConnectionToken(options, get_random_uint32);
+}
+
 }  // namespace dcsctp
