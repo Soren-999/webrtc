@@ -216,7 +216,13 @@ class RTC_EXPORT SessionDescriptionInterface {
   // Removes the candidates from the description, if found.
   //
   // Returns the number of candidates removed.
-  virtual size_t RemoveCandidates(const std::vector<Candidate>& candidates);
+  // TODO(tommi): Can this be removed straight away?
+  [[deprecated("Use RemoveCandidates with mid")]]
+  size_t RemoveCandidates(const std::vector<Candidate>& candidates) {
+    return RemoveCandidates("", candidates);
+  }
+  virtual size_t RemoveCandidates(absl::string_view mid,
+                                  const std::vector<Candidate>& candidates) = 0;
 
   // Returns the number of m= sections in the session description.
   virtual size_t number_of_mediasections() const = 0;

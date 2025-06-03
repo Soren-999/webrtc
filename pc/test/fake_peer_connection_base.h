@@ -228,7 +228,8 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
     return false;
   }
 
-  bool RemoveIceCandidates(const std::vector<Candidate>& candidates) override {
+  bool RemoveIceCandidates(absl::string_view mid,
+                           const std::vector<Candidate>& candidates) override {
     return false;
   }
 
