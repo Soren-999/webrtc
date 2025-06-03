@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad09a0c_567af3dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:19:59Z",
+      "side": 1,
+      "message": "Hmmm?",
+      "revId": "15b11a4cbdaf8a014c93c0535d55aa7f3c76fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5148d24_8e87c7ac",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:19:59Z",
+      "side": 1,
+      "message": "It seems strange to go from elif to if here. Maybe harmless, since the first substitution would take out the matching string, so that the second re.sub would never hit anything, but looks weird.",
+      "revId": "15b11a4cbdaf8a014c93c0535d55aa7f3c76fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
