@@ -119,7 +119,7 @@ if (is_android) {
     apk_name = "NetworkTesterMobile"
     android_manifest = "androidapp/AndroidManifest.xml"
     min_sdk_version = 21
-    target_sdk_version = 24
+    target_sdk_version = 36
 
     deps = [
       ":NetworkTesterMobile_javalib",
