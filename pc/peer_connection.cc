@@ -1583,13 +1583,6 @@ void PeerConnection::AddIceCandidate(
 }
 
 bool PeerConnection::RemoveIceCandidates(
-    const std::vector<Candidate>& candidates) {
-  TRACE_EVENT0("webrtc", "PeerConnection::RemoveIceCandidates");
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  return sdp_handler_->RemoveIceCandidates(candidates);
-}
-
-bool PeerConnection::RemoveIceCandidates(
     const IceCandidateCollection& candidates) {
   TRACE_EVENT0("webrtc", "PeerConnection::RemoveIceCandidates");
   RTC_DCHECK_RUN_ON(signaling_thread());
