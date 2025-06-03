@@ -33,6 +33,24 @@
       "message": "It seems strange to go from elif to if here. Maybe harmless, since the first substitution would take out the matching string, so that the second re.sub would never hit anything, but looks weird.",
       "revId": "15b11a4cbdaf8a014c93c0535d55aa7f3c76fa86",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42d4d6e_e10c26b8",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-06-03T11:15:56Z",
+      "side": 1,
+      "message": "The `modified_content` was updated in the if and in the elif, now it is updated only once.\n\nAlso, in the new code, the first substitution modifies `output` and the second substitution modifies `modified_content`.",
+      "parentUuid": "d5148d24_8e87c7ac",
+      "revId": "15b11a4cbdaf8a014c93c0535d55aa7f3c76fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
