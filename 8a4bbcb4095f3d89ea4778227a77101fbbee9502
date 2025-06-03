@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529aba22_f54b4c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T11:58:24Z",
+      "side": 1,
+      "message": "Turned out that best_connection was still in use, and not trivial to get rid of.",
+      "revId": "8a4bbcb4095f3d89ea4778227a77101fbbee9502",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
