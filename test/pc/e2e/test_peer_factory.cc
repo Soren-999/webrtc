@@ -21,6 +21,7 @@
 #include "api/enable_media_with_defaults.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtc_event_log/rtc_event_log_factory.h"
 #include "api/scoped_refptr.h"
@@ -37,6 +38,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/system/file_wrapper.h"
 #include "rtc_base/thread.h"
+#include "test/create_test_field_trials.h"
 #include "test/pc/e2e/analyzer/video/quality_analyzing_video_encoder.h"
 #include "test/pc/e2e/analyzer/video/video_quality_analyzer_injection_helper.h"
 #include "test/pc/e2e/echo/echo_emulation.h"
@@ -289,9 +291,11 @@ std::unique_ptr<TestPeer> TestPeerFactory::CreateTestPeer(
   SetMandatoryEntities(components.get());
   params->rtc_configuration.sdp_semantics = SdpSemantics::kUnifiedPlan;
 
-  const Environment env = CreateEnvironment(
-      std::move(components->pcf_dependencies->trials),
-      time_controller_.GetClock(), time_controller_.GetTaskQueueFactory());
+  auto field_trials = std::make_unique<FieldTrials>(CreateTestFieldTrials());
+  field_trials->Merge(components->pcf_dependencies->extra_trials);
+  const Environment env =
+      CreateEnvironment(std::move(field_trials), time_controller_.GetClock(),
+                        time_controller_.GetTaskQueueFactory());
 
   // Create peer connection factory.
   scoped_refptr<AudioDeviceModule> audio_device_module =

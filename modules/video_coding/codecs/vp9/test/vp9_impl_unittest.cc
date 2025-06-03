@@ -22,6 +22,7 @@
 #include "absl/memory/memory.h"
 #include "api/array_view.h"
 #include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/scoped_refptr.h"
 #include "api/test/create_frame_generator.h"
 #include "api/test/frame_generator_interface.h"
@@ -58,7 +59,6 @@
 #include "modules/video_coding/svc/scalability_mode_util.h"
 #include "modules/video_coding/utility/vp9_uncompressed_header_parser.h"
 #include "test/explicit_key_value_config.h"
-#include "test/field_trial.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/mappable_native_buffer.h"
@@ -1887,12 +1887,12 @@ TEST_F(TestVp9Impl, EncoderInfoWithoutResolutionBitrateLimits) {
 }
 
 TEST_F(TestVp9Impl, EncoderInfoWithBitrateLimitsFromFieldTrial) {
-  test::ScopedFieldTrials field_trials(
-      "WebRTC-VP9-GetEncoderInfoOverride/"
-      "frame_size_pixels:123|456|789,"
-      "min_start_bitrate_bps:11000|22000|33000,"
-      "min_bitrate_bps:44000|55000|66000,"
-      "max_bitrate_bps:77000|88000|99000/");
+  field_trials_.Merge(
+      FieldTrials("WebRTC-VP9-GetEncoderInfoOverride/"
+                  "frame_size_pixels:123|456|789,"
+                  "min_start_bitrate_bps:11000|22000|33000,"
+                  "min_bitrate_bps:44000|55000|66000,"
+                  "max_bitrate_bps:77000|88000|99000/"));
   SetUp();
 
   EXPECT_THAT(
@@ -2227,8 +2227,7 @@ TEST_F(TestVp9ImplProfile2, EncodeDecode) {
 
 TEST_F(TestVp9Impl, EncodeWithDynamicRate) {
   // Configured dynamic rate field trial and re-create the encoder.
-  test::ScopedFieldTrials field_trials(
-      "WebRTC-VideoRateControl/vp9_dynamic_rate:true/");
+  field_trials_.Set("WebRTC-VideoRateControl", "vp9_dynamic_rate:true");
   SetUp();
 
   // Set 300kbps target with 100% headroom.

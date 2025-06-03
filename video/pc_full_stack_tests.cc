@@ -12,6 +12,7 @@
 #include <utility>
 #include <vector>
 
+#include "api/field_trials.h"
 #include "api/function_view.h"
 #include "api/media_stream_interface.h"
 #include "api/test/create_network_emulation_manager.h"
@@ -31,8 +32,6 @@
 #include "api/units/time_delta.h"
 #include "api/video_codecs/vp9_profile.h"
 #include "media/base/media_constants.h"
-#include "system_wrappers/include/field_trial.h"
-#include "test/field_trial.h"
 #include "test/gtest.h"
 #include "test/pc/e2e/network_quality_metrics_reporter.h"
 #include "test/testsupport/file_utils.h"
@@ -75,11 +74,6 @@ CreateTestFixture(const std::string& test_case_name,
   return fixture;
 }
 
-// Takes the current active field trials set, and appends some new trials.
-std::string AppendFieldTrials(std::string new_trial_string) {
-  return std::string(field_trial::GetFieldTrialString()) + new_trial_string;
-}
-
 std::string ClipNameToClipPath(const char* clip_name) {
   return test::ResourcePath(clip_name, "yuv");
 }
@@ -105,11 +99,10 @@ std::vector<PCFullStackTestParams> ParameterizedTestParams() {
 
 class ParameterizedPCFullStackTest
     : public ::testing::TestWithParam<PCFullStackTestParams> {
- public:
+ protected:
   ParameterizedPCFullStackTest() : field_trials_(GetParam().field_trials) {}
 
- private:
-  test::ScopedFieldTrials field_trials_;
+  FieldTrials field_trials_;
 };
 
 INSTANTIATE_TEST_SUITE_P(
@@ -131,7 +124,7 @@ TEST(PCFullStackTest, Pc_Foreman_Cif_Net_Delay_0_0_Plr_0_VP9) {
       *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(
           BuiltInNetworkBehaviorConfig()),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(352, 288, 30);
         video.stream_label = "alice-video";
         auto frame_generator = CreateFromYuvFileFrameGenerator(
@@ -469,9 +462,7 @@ TEST(PCFullStackTest, Pc_Foreman_Cif_Delay_50_0_Plr_5_Flexfec) {
         alice->SetUseFlexFEC(true);
       },
       [](PeerConfigurer* bob) { bob->SetUseFlexFEC(true); });
-  RunParams run_params(TimeDelta::Seconds(kTestDurationSec));
-  run_params.enable_flex_fec_support = true;
-  fixture->Run(std::move(run_params));
+  fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
 
 TEST(PCFullStackTest, Pc_Foreman_Cif_500kbps_Delay_50_0_Plr_3_Flexfec) {
@@ -494,9 +485,7 @@ TEST(PCFullStackTest, Pc_Foreman_Cif_500kbps_Delay_50_0_Plr_3_Flexfec) {
         alice->SetUseFlexFEC(true);
       },
       [](PeerConfigurer* bob) { bob->SetUseFlexFEC(true); });
-  RunParams run_params(TimeDelta::Seconds(kTestDurationSec));
-  run_params.enable_flex_fec_support = true;
-  fixture->Run(std::move(run_params));
+  fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
 
 TEST(PCFullStackTest, Pc_Foreman_Cif_500kbps_Delay_50_0_Plr_3_Ulpfec) {
@@ -599,8 +588,7 @@ TEST(PCGenericDescriptorTest,
 }
 
 TEST(PCFullStackTest, Pc_Foreman_Cif_Delay_50_0_Plr_5_H264_Sps_Pps_Idr) {
-  test::ScopedFieldTrials override_field_trials(
-      AppendFieldTrials("WebRTC-SpsPpsIdrIsH264Keyframe/Enabled/"));
+  FieldTrials field_trials("WebRTC-SpsPpsIdrIsH264Keyframe/Enabled/");
 
   std::unique_ptr<NetworkEmulationManager> network_emulation_manager =
       CreateNetworkEmulationManager();
@@ -611,16 +599,18 @@ TEST(PCFullStackTest, Pc_Foreman_Cif_Delay_50_0_Plr_5_H264_Sps_Pps_Idr) {
       "pc_foreman_cif_delay_50_0_plr_5_H264_sps_pps_idr",
       *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(config),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(352, 288, 30);
         video.stream_label = "alice-video";
         auto frame_generator = CreateFromYuvFileFrameGenerator(
             video, ClipNameToClipPath("foreman_cif"));
         alice->AddVideoConfig(std::move(video), std::move(frame_generator));
         alice->SetVideoCodecs({VideoCodecConfig(webrtc::kH264CodecName)});
+        alice->SetFieldTrials(field_trials);
       },
-      [](PeerConfigurer* bob) {
+      [&](PeerConfigurer* bob) {
         bob->SetVideoCodecs({VideoCodecConfig(webrtc::kH264CodecName)});
+        bob->SetFieldTrials(field_trials);
       });
   fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
@@ -648,9 +638,7 @@ TEST(PCFullStackTest, Pc_Foreman_Cif_Delay_50_0_Plr_5_H264_Flexfec) {
         bob->SetVideoCodecs({VideoCodecConfig(webrtc::kH264CodecName)});
         bob->SetUseFlexFEC(true);
       });
-  RunParams run_params(TimeDelta::Seconds(kTestDurationSec));
-  run_params.enable_flex_fec_support = true;
-  fixture->Run(std::move(run_params));
+  fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
 
 // Ulpfec with H264 is an unsupported combination, so this test is only useful
@@ -714,7 +702,7 @@ TEST_P(ParameterizedPCFullStackTest, Pc_Foreman_Cif_500kbps_32pkts_Queue) {
       "pc_foreman_cif_500kbps_32pkts_queue" + GetParam().test_case_name_postfix,
       *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(config),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(352, 288, 30);
         video.stream_label = "alice-video";
         auto frame_generator = CreateFromYuvFileFrameGenerator(
@@ -723,11 +711,13 @@ TEST_P(ParameterizedPCFullStackTest, Pc_Foreman_Cif_500kbps_32pkts_Queue) {
         if (GetParam().use_network_thread_as_worker_thread) {
           alice->SetUseNetworkThreadAsWorkerThread();
         }
+        alice->SetFieldTrials(field_trials_);
       },
-      [](PeerConfigurer* bob) {
+      [&](PeerConfigurer* bob) {
         if (GetParam().use_network_thread_as_worker_thread) {
           bob->SetUseNetworkThreadAsWorkerThread();
         }
+        bob->SetFieldTrials(field_trials_);
       });
   fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
@@ -931,7 +921,7 @@ TEST_P(ParameterizedPCFullStackTest,
           GetParam().test_case_name_postfix,
       *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(config),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(1280, 720, 50);
         video.stream_label = "alice-video";
         auto frame_generator = CreateFromYuvFileFrameGenerator(
@@ -944,8 +934,9 @@ TEST_P(ParameterizedPCFullStackTest,
         if (GetParam().use_network_thread_as_worker_thread) {
           alice->SetUseNetworkThreadAsWorkerThread();
         }
+        alice->SetFieldTrials(field_trials_);
       },
-      [](PeerConfigurer* bob) {
+      [&](PeerConfigurer* bob) {
         bob->SetVideoCodecs({VideoCodecConfig(
             /*name=*/kVp9CodecName, /*required_params=*/{
                 {kVP9FmtpProfileId,
@@ -953,6 +944,7 @@ TEST_P(ParameterizedPCFullStackTest,
         if (GetParam().use_network_thread_as_worker_thread) {
           bob->SetUseNetworkThreadAsWorkerThread();
         }
+        bob->SetFieldTrials(field_trials_);
       });
   fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
@@ -1032,7 +1024,7 @@ TEST_P(ParameterizedPCFullStackTest, Pc_Screenshare_Slides_Simulcast) {
       *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(
           BuiltInNetworkBehaviorConfig()),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(1850, 1110, 30);
         video.simulcast_config = VideoSimulcastConfig(2);
         video.emulated_sfu_config = EmulatedSFUConfig(1);
@@ -1045,11 +1037,13 @@ TEST_P(ParameterizedPCFullStackTest, Pc_Screenshare_Slides_Simulcast) {
         if (GetParam().use_network_thread_as_worker_thread) {
           alice->SetUseNetworkThreadAsWorkerThread();
         }
+        alice->SetFieldTrials(field_trials_);
       },
-      [](PeerConfigurer* bob) {
+      [&](PeerConfigurer* bob) {
         if (GetParam().use_network_thread_as_worker_thread) {
           bob->SetUseNetworkThreadAsWorkerThread();
         }
+        bob->SetFieldTrials(field_trials_);
       });
   RunParams run_params(TimeDelta::Seconds(kTestDurationSec));
   run_params.use_conference_mode = true;
@@ -1235,9 +1229,8 @@ ParamsWithLogging::Video SimulcastVp8VideoLow() {
 #if defined(RTC_ENABLE_VP9)
 
 TEST(PCFullStackTest, Pc_Screenshare_Slides_Vp9_3sl_High_Fps) {
-  test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9InterLayerPred/"
-                        "Enabled,inter_layer_pred_mode:on/"));
+  FieldTrials field_trials(
+      "WebRTC-Vp9InterLayerPred/Enabled,inter_layer_pred_mode:on/");
   std::unique_ptr<NetworkEmulationManager> network_emulation_manager =
       CreateNetworkEmulationManager();
   auto fixture = CreateTestFixture(
@@ -1245,7 +1238,7 @@ TEST(PCFullStackTest, Pc_Screenshare_Slides_Vp9_3sl_High_Fps) {
       *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(
           BuiltInNetworkBehaviorConfig()),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(1850, 1110, 30);
         video.stream_label = "alice-video";
         video.simulcast_config = VideoSimulcastConfig(3);
@@ -1258,27 +1251,28 @@ TEST(PCFullStackTest, Pc_Screenshare_Slides_Vp9_3sl_High_Fps) {
             /*name=*/kVp9CodecName, /*required_params=*/{
                 {kVP9FmtpProfileId,
                  VP9ProfileToString(VP9Profile::kProfile0)}})});
+        alice->SetFieldTrials(field_trials);
       },
-      [](PeerConfigurer* bob) {
+      [&](PeerConfigurer* bob) {
         bob->SetVideoCodecs({VideoCodecConfig(
             /*name=*/kVp9CodecName, /*required_params=*/{
                 {kVP9FmtpProfileId,
                  VP9ProfileToString(VP9Profile::kProfile0)}})});
+        bob->SetFieldTrials(field_trials);
       });
   fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
 
 TEST(PCFullStackTest, Pc_Vp9svc_3sl_High) {
-  test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9InterLayerPred/"
-                        "Enabled,inter_layer_pred_mode:on/"));
+  FieldTrials field_trials(
+      "WebRTC-Vp9InterLayerPred/Enabled,inter_layer_pred_mode:on/");
   std::unique_ptr<NetworkEmulationManager> network_emulation_manager =
       CreateNetworkEmulationManager();
   auto fixture = CreateTestFixture(
       "pc_vp9svc_3sl_high", *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(
           BuiltInNetworkBehaviorConfig()),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(1280, 720, 30);
         video.stream_label = "alice-video";
         video.simulcast_config = VideoSimulcastConfig(3);
@@ -1291,27 +1285,29 @@ TEST(PCFullStackTest, Pc_Vp9svc_3sl_High) {
             /*name=*/kVp9CodecName, /*required_params=*/{
                 {kVP9FmtpProfileId,
                  VP9ProfileToString(VP9Profile::kProfile0)}})});
+        alice->SetFieldTrials(field_trials);
       },
-      [](PeerConfigurer* bob) {
+      [&](PeerConfigurer* bob) {
         bob->SetVideoCodecs({VideoCodecConfig(
             /*name=*/kVp9CodecName, /*required_params=*/{
                 {kVP9FmtpProfileId,
                  VP9ProfileToString(VP9Profile::kProfile0)}})});
+        bob->SetFieldTrials(field_trials);
       });
   fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
 
 TEST(PCFullStackTest, Pc_Vp9svc_3sl_Low) {
-  test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9InterLayerPred/"
-                        "Enabled,inter_layer_pred_mode:on/"));
+  FieldTrials field_trials(
+      "WebRTC-Vp9InterLayerPred/"
+      "Enabled,inter_layer_pred_mode:on/");
   std::unique_ptr<NetworkEmulationManager> network_emulation_manager =
       CreateNetworkEmulationManager();
   auto fixture = CreateTestFixture(
       "pc_vp9svc_3sl_low", *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(
           BuiltInNetworkBehaviorConfig()),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(1280, 720, 30);
         video.stream_label = "alice-video";
         video.simulcast_config = VideoSimulcastConfig(3);
@@ -1324,12 +1320,14 @@ TEST(PCFullStackTest, Pc_Vp9svc_3sl_Low) {
             /*name=*/kVp9CodecName, /*required_params=*/{
                 {kVP9FmtpProfileId,
                  VP9ProfileToString(VP9Profile::kProfile0)}})});
+        alice->SetFieldTrials(field_trials);
       },
-      [](PeerConfigurer* bob) {
+      [&](PeerConfigurer* bob) {
         bob->SetVideoCodecs({VideoCodecConfig(
             /*name=*/kVp9CodecName, /*required_params=*/{
                 {kVP9FmtpProfileId,
                  VP9ProfileToString(VP9Profile::kProfile0)}})});
+        bob->SetFieldTrials(field_trials);
       });
   fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
@@ -1342,10 +1340,9 @@ TEST(PCFullStackTest, Pc_Vp9svc_3sl_Low) {
 
 // TODO(bugs.webrtc.org/10639) requires simulcast/SVC support in PC framework
 TEST(PCFullStackTest, VP9KSVC_3SL_High) {
-  webrtc::test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
-  auto fixture = CreateVideoQualityTestFixture();
-  ParamsWithLogging simulcast;
+  FieldTrials
+field_trials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"); auto
+fixture = CreateVideoQualityTestFixture(); ParamsWithLogging simulcast;
   simulcast.call.send_side_bwe = true;
   simulcast.video[0] = SvcVp9Video();
   simulcast.analyzer = {"vp9ksvc_3sl_high", 0.0, 0.0, kTestDurationSec};
@@ -1357,7 +1354,7 @@ TEST(PCFullStackTest, VP9KSVC_3SL_High) {
 
 // TODO(bugs.webrtc.org/10639) requires simulcast/SVC support in PC framework
 TEST(PCFullStackTest, VP9KSVC_3SL_Medium) {
-  webrtc::test::ScopedFieldTrials override_trials(
+  FieldTrials override_trials(
       AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
   auto fixture = CreateVideoQualityTestFixture();
   ParamsWithLogging simulcast;
@@ -1372,7 +1369,7 @@ TEST(PCFullStackTest, VP9KSVC_3SL_Medium) {
 
 // TODO(bugs.webrtc.org/10639) requires simulcast/SVC support in PC framework
 TEST(PCFullStackTest, VP9KSVC_3SL_Low) {
-  webrtc::test::ScopedFieldTrials override_trials(
+  FieldTrials override_trials(
       AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
   auto fixture = CreateVideoQualityTestFixture();
   ParamsWithLogging simulcast;
@@ -1387,7 +1384,7 @@ TEST(PCFullStackTest, VP9KSVC_3SL_Low) {
 
 // TODO(bugs.webrtc.org/10639) requires simulcast/SVC support in PC framework
 TEST(PCFullStackTest, VP9KSVC_3SL_Medium_Network_Restricted) {
-  webrtc::test::ScopedFieldTrials override_trials(
+  FieldTrials override_trials(
       AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
   auto fixture = CreateVideoQualityTestFixture();
   ParamsWithLogging simulcast;
@@ -1406,7 +1403,7 @@ TEST(PCFullStackTest, VP9KSVC_3SL_Medium_Network_Restricted) {
 // TODO(bugs.webrtc.org/10639) requires simulcast/SVC support in PC framework
 // TODO(webrtc:9722): Remove when experiment is cleaned up.
 TEST(PCFullStackTest, VP9KSVC_3SL_Medium_Network_Restricted_Trusted_Rate) {
-  webrtc::test::ScopedFieldTrials override_trials(
+  FieldTrials override_trials(
       AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
   auto fixture = CreateVideoQualityTestFixture();
   ParamsWithLogging simulcast;
@@ -1434,8 +1431,8 @@ TEST(PCFullStackTest, VP9KSVC_3SL_Medium_Network_Restricted_Trusted_Rate) {
 #define MAYBE_Pc_Simulcast_HD_High Pc_Simulcast_HD_High
 #endif
 TEST(PCFullStackTest, MAYBE_Pc_Simulcast_HD_High) {
-  test::ScopedFieldTrials override_trials(AppendFieldTrials(
-      "WebRTC-ForceSimulatedOveruseIntervalMs/1000-50000-300/"));
+  FieldTrials field_trials(
+      "WebRTC-ForceSimulatedOveruseIntervalMs/1000-50000-300/");
   std::unique_ptr<NetworkEmulationManager> network_emulation_manager =
       CreateNetworkEmulationManager();
   BuiltInNetworkBehaviorConfig config;
@@ -1444,15 +1441,16 @@ TEST(PCFullStackTest, MAYBE_Pc_Simulcast_HD_High) {
   auto fixture = CreateTestFixture(
       "pc_simulcast_HD_high", *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(config),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(1920, 1080, 30);
         video.simulcast_config = VideoSimulcastConfig(3);
         video.emulated_sfu_config = EmulatedSFUConfig(2);
         video.temporal_layers_count = 3;
         video.stream_label = "alice-video";
         alice->AddVideoConfig(std::move(video));
+        alice->SetFieldTrials(field_trials);
       },
-      [](PeerConfigurer* bob) {});
+      [&](PeerConfigurer* bob) { bob->SetFieldTrials(field_trials); });
   fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
 
@@ -1466,7 +1464,7 @@ TEST_P(ParameterizedPCFullStackTest, Pc_Simulcast_Vp8_3sl_High) {
       "pc_simulcast_vp8_3sl_high" + GetParam().test_case_name_postfix,
       *network_emulation_manager->time_controller(),
       network_emulation_manager->CreateEndpointPairWithTwoWayRoutes(config),
-      [](PeerConfigurer* alice) {
+      [&](PeerConfigurer* alice) {
         VideoConfig video(1280, 720, 30);
         video.simulcast_config = VideoSimulcastConfig(3);
         video.emulated_sfu_config = EmulatedSFUConfig(2);
@@ -1477,11 +1475,13 @@ TEST_P(ParameterizedPCFullStackTest, Pc_Simulcast_Vp8_3sl_High) {
         if (GetParam().use_network_thread_as_worker_thread) {
           alice->SetUseNetworkThreadAsWorkerThread();
         }
+        alice->SetFieldTrials(field_trials_);
       },
-      [](PeerConfigurer* bob) {
+      [&](PeerConfigurer* bob) {
         if (GetParam().use_network_thread_as_worker_thread) {
           bob->SetUseNetworkThreadAsWorkerThread();
         }
+        bob->SetFieldTrials(field_trials_);
       });
   fixture->Run(RunParams(TimeDelta::Seconds(kTestDurationSec)));
 }
