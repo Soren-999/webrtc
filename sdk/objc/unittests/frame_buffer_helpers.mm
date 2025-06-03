@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "sdk/objc/unittests/frame_buffer_helpers.h"
 
 #include "third_party/libyuv/include/libyuv.h"
