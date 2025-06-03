@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c9d93e_24bdbcf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:15:31Z",
+      "side": 1,
+      "message": "CL fixing the style errors for CandidateAndResolver:\nhttps://webrtc-review.googlesource.com/c/src/+/394780",
+      "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abe3380d_246081f5",
