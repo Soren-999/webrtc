@@ -11,8 +11,10 @@
 #ifndef AUDIO_CHANNEL_SEND_FRAME_TRANSFORMER_DELEGATE_H_
 #define AUDIO_CHANNEL_SEND_FRAME_TRANSFORMER_DELEGATE_H_
 
+#include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "api/frame_transformer_interface.h"
 #include "api/sequence_checker.h"
@@ -61,6 +63,7 @@ class ChannelSendFrameTransformerDelegate : public TransformedFrameCallback {
                  size_t payload_size,
                  int64_t absolute_capture_timestamp_ms,
                  uint32_t ssrc,
+                 const std::vector<uint32_t>& csrcs,
                  const std::string& codec_mime_type,
                  std::optional<uint8_t> audio_level_dbov);
 
