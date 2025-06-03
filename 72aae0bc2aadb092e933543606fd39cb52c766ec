@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09b9ad8_1a8606c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-06-03T08:54:04Z",
+      "side": 1,
+      "message": "nice, thanks!\n\nA potential future improvement might be to introduce a method on NSData to get an \nArrayView directly in a helper, but that\u0027s not in scope here.",
+      "revId": "72aae0bc2aadb092e933543606fd39cb52c766ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
