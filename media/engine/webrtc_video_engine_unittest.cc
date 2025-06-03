@@ -1657,6 +1657,7 @@ class WebRtcVideoChannelEncodedFrameCallbackTest : public ::testing::Test {
 
   static const std::vector<SdpVideoFormat> kSdpVideoFormats;
   GlobalSimulatedTimeController time_controller_{Timestamp::Seconds(1000)};
+
   FieldTrials field_trials_;
   Environment env_;
   std::unique_ptr<Call> call_;

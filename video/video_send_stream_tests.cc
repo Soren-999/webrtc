@@ -26,6 +26,7 @@
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/fec_controller_override.h"
+#include "api/field_trials.h"
 #include "api/field_trials_view.h"
 #include "api/make_ref_counted.h"
 #include "api/rtp_headers.h"
@@ -105,7 +106,6 @@
 #include "test/configurable_frame_size_encoder.h"
 #include "test/encoder_settings.h"
 #include "test/fake_encoder.h"
-#include "test/field_trial.h"
 #include "test/frame_forwarder.h"
 #include "test/frame_generator_capturer.h"
 #include "test/frame_utils.h"
@@ -114,7 +114,6 @@
 #include "test/null_transport.h"
 #include "test/rtcp_packet_parser.h"
 #include "test/rtp_rtcp_observer.h"
-#include "test/scoped_key_value_config.h"
 #include "test/video_encoder_proxy_factory.h"
 #include "test/video_test_constants.h"
 #include "video/config/video_encoder_config.h"
@@ -732,11 +731,9 @@ TEST_F(VideoSendStreamTest, SupportsUlpfecWithoutExtensions) {
 
 class VideoSendStreamWithoutUlpfecTest : public test::CallTest {
  protected:
-  VideoSendStreamWithoutUlpfecTest()
-      : field_trial_(field_trials_, "WebRTC-DisableUlpFecExperiment/Enabled/") {
+  VideoSendStreamWithoutUlpfecTest() {
+    field_trials_.Set("WebRTC-DisableUlpFecExperiment", "Enabled");
   }
-
-  test::ScopedKeyValueConfig field_trial_;
 };
 
 TEST_F(VideoSendStreamWithoutUlpfecTest, NoUlpfecIfDisabledThroughFieldTrial) {
@@ -1770,9 +1767,9 @@ TEST_F(VideoSendStreamTest, DISABLED_RelayToDirectRoute) {
   static const int kStartBitrateBps = 300000;
   static const int kRelayBandwidthCapBps = 800000;
   static const int kMinPacketsToSend = 100;
-  test::ScopedKeyValueConfig field_trials(
-      field_trials_, "WebRTC-Bwe-NetworkRouteConstraints/relay_cap:" +
-                         std::to_string(kRelayBandwidthCapBps) + "bps/");
+  field_trials_.Set(
+      "WebRTC-Bwe-NetworkRouteConstraints",
+      "relay_cap:" + std::to_string(kRelayBandwidthCapBps) + "bps/");
 
   class RelayToDirectRouteTest : public test::EndToEndTest {
    public:
@@ -2728,8 +2725,7 @@ TEST_F(VideoSendStreamTest, ReconfigureBitratesSetsEncoderBitratesCorrectly) {
   // TODO(bugs.webrtc.org/12058): If these fields trial are on, we get lower
   // bitrates than expected by this test, due to encoder pushback and subtracted
   // overhead.
-  test::ScopedKeyValueConfig field_trials(
-      field_trials_, "WebRTC-VideoRateControl/bitrate_adjuster:false/");
+  field_trials_.Set("WebRTC-VideoRateControl", "bitrate_adjuster:false");
 
   class EncoderBitrateThresholdObserver : public test::SendTest,
                                           public VideoBitrateAllocatorFactory,
@@ -3897,7 +3893,7 @@ std::string GetAlrProbingExperimentString() {
 const float kAlrProbingExperimentPaceMultiplier = 1.0f;
 
 TEST_F(VideoSendStreamTest, AlrConfiguredWhenSendSideOn) {
-  test::ScopedFieldTrials alr_experiment(GetAlrProbingExperimentString());
+  field_trials_.Merge(FieldTrials(GetAlrProbingExperimentString()));
   // Send-side bwe on, use pacing factor from `kAlrProbingExperiment` above.
   PacingFactorObserver test_with_send_side(true,
                                            kAlrProbingExperimentPaceMultiplier);
@@ -3905,7 +3901,7 @@ TEST_F(VideoSendStreamTest, AlrConfiguredWhenSendSideOn) {
 }
 
 TEST_F(VideoSendStreamTest, AlrNotConfiguredWhenSendSideOff) {
-  test::ScopedFieldTrials alr_experiment(GetAlrProbingExperimentString());
+  field_trials_.Merge(FieldTrials(GetAlrProbingExperimentString()));
   // Send-side bwe off, use configuration should not be overridden.
   PacingFactorObserver test_without_send_side(false, std::nullopt);
   RunBaseTest(&test_without_send_side);
