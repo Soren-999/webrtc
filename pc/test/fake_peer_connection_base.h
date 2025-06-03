@@ -228,6 +228,13 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
     return false;
   }
 
+  void AddIceCandidate(std::unique_ptr<IceCandidate> candidate,
+                       std::function<void(RTCError)> callback) override {}
+
+  bool RemoveIceCandidate(const IceCandidate* candidate) override {
+    return false;
+  }
+
   bool RemoveIceCandidates(const std::vector<Candidate>& candidates) override {
     return false;
   }
