@@ -453,6 +453,41 @@ RTCError JsepTransportController::RemoveRemoteCandidates(
   return RTCError::OK();
 }
 
+RTCError JsepTransportController::RemoveRemoteCandidates(
+    const IceCandidateCollection& candidates) {
+  if (!network_thread_->IsCurrent()) {
+    return network_thread_->BlockingCall(
+        [&] { return RemoveRemoteCandidates(candidates); });
+  }
+
+  RTC_DCHECK_RUN_ON(network_thread_);
+  for (const auto& c : candidates.candidates()) {
+    RTCError error = VerifyCandidate(c->candidate());
+    std::string mid = c->sdp_mid();
+    if (!VerifyCandidate(c->candidate()).ok() || mid.empty()) {
+      RTC_LOG(LS_ERROR) << "Candidate invalid or missing sdp_mid: "
+                        << c->candidate().ToSensitiveString();
+      continue;
+    }
+    JsepTransport* jsep_transport = GetJsepTransportForMid(mid);
+    if (!jsep_transport) {
+      // TODO(tommi): This DCHECK is perhaps too limiting.
+      RTC_DCHECK(!GetJsepTransportByName(mid))
+          << "Mixing up transport name and mid?";
+      RTC_LOG(LS_WARNING) << "No JsepTransport for mid=" << mid;
+      continue;
+    }
+    DtlsTransportInternal* dtls =
+        c->candidate().component() == ICE_CANDIDATE_COMPONENT_RTP
+            ? jsep_transport->rtp_dtls_transport()
+            : jsep_transport->rtcp_dtls_transport();
+    if (dtls) {
+      dtls->ice_transport()->RemoveRemoteCandidate(c->candidate());
+    }
+  }
+  return RTCError::OK();
+}
+
 bool JsepTransportController::GetStats(const std::string& transport_name,
                                        TransportStats* stats) const {
   RTC_DCHECK_RUN_ON(network_thread_);
