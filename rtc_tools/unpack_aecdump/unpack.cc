@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 // Commandline tool to unpack audioproc debug files.
 //
 // The debug files are dumped as protobuf blobs. For analysis, it's necessary

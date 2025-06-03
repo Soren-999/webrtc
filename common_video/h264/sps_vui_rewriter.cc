@@ -9,6 +9,10 @@
  *
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "common_video/h264/sps_vui_rewriter.h"
 
 #include <string.h>

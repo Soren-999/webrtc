@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "api/array_view.h"
 #include "common_video/h264/h264_common.h"
 #include "components/video_codec/nalu_rewriter.h"

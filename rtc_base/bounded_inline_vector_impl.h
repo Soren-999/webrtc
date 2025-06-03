@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #ifndef RTC_BASE_BOUNDED_INLINE_VECTOR_IMPL_H_
 #define RTC_BASE_BOUNDED_INLINE_VECTOR_IMPL_H_
 
