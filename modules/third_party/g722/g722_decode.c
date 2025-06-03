@@ -27,6 +27,10 @@
  * -Added saturation check on output
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 /*! \file */
 
 
