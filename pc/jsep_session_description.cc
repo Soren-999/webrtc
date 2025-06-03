@@ -102,7 +102,6 @@ void UpdateConnectionAddress(
   }
   media_desc->set_connection_address(connection_addr);
 }
-
 }  // namespace
 
 // TODO(steveanton): Remove this default implementation once Chromium has been
@@ -275,15 +274,16 @@ bool JsepSessionDescription::RemoveCandidate(
 }
 
 size_t JsepSessionDescription::RemoveCandidates(
+    absl::string_view mid,
     const std::vector<Candidate>& candidates) {
-  size_t num_removed = 0;
-  for (auto& candidate : candidates) {
-    int mediasection_index = GetMediasectionIndex(candidate);
-    if (mediasection_index < 0) {
-      // Not found.
-      continue;
-    }
-    num_removed += candidate_collection_[mediasection_index].remove(candidate);
+  int mediasection_index = GetMediasectionIndex(mid);
+  if (mediasection_index < 0) {
+    // Not found.
+    return 0u;
+  }
+  size_t num_removed = 0u;
+  for (const auto& c : candidates) {
+    num_removed += candidate_collection_[mediasection_index].remove(c);
     UpdateConnectionAddress(
         candidate_collection_[mediasection_index],
         description_->contents()[mediasection_index].media_description());
@@ -312,6 +312,11 @@ bool JsepSessionDescription::ToString(std::string* out) const {
   return !out->empty();
 }
 
+bool JsepSessionDescription::IsValidMLineIndex(int index) const {
+  return index >= 0 &&
+         index < static_cast<int>(description_->contents().size());
+}
+
 bool JsepSessionDescription::GetMediasectionIndex(
     const IceCandidateInterface* candidate,
     size_t* index) {
@@ -319,43 +324,19 @@ bool JsepSessionDescription::GetMediasectionIndex(
     return false;
   }
 
-  // If the candidate has no valid mline index or sdp_mid, it is impossible
-  // to find a match.
-  if (candidate->sdp_mid().empty() &&
-      (candidate->sdp_mline_index() < 0 ||
-       static_cast<size_t>(candidate->sdp_mline_index()) >=
-           description_->contents().size())) {
-    return false;
-  }
-
-  if (!candidate->sdp_mid().empty()) {
-    bool found = false;
-    // Try to match the sdp_mid with content name.
-    for (size_t i = 0; i < description_->contents().size(); ++i) {
-      if (candidate->sdp_mid() == description_->contents().at(i).mid()) {
-        *index = i;
-        found = true;
-        break;
-      }
-    }
-    if (!found) {
-      // If the sdp_mid is presented but we can't find a match, we consider
-      // this as an error.
-      return false;
-    }
+  auto mid = candidate->sdp_mid();
+  if (!mid.empty()) {
+    *index = GetMediasectionIndex(mid);
   } else {
-    // sdp_mline_index() will be used when the mid is empty.
-    RTC_DCHECK_GE(candidate->sdp_mline_index(), 0);
     *index = static_cast<size_t>(candidate->sdp_mline_index());
   }
-  return true;
+  return IsValidMLineIndex(*index);
 }
 
-int JsepSessionDescription::GetMediasectionIndex(const Candidate& candidate) {
-  // Find the description with a matching transport name of the candidate.
-  const std::string& transport_name = candidate.transport_name();
+int JsepSessionDescription::GetMediasectionIndex(absl::string_view mid) {
+  // Find the description with a matching mid.
   for (size_t i = 0; i < description_->contents().size(); ++i) {
-    if (transport_name == description_->contents().at(i).mid()) {
+    if (mid == description_->contents().at(i).mid()) {
       return static_cast<int>(i);
     }
   }
