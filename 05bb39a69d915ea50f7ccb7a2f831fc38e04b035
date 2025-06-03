@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53576e0a_9f1a8904",
+        "filename": "modules/desktop_capture/win/test_support/test_window.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-03T19:08:23Z",
+      "side": 0,
+      "message": "True, reverted so this is \"just\" IWYU.",
+      "parentUuid": "ae63731f_4d1da92f",
+      "revId": "05bb39a69d915ea50f7ccb7a2f831fc38e04b035",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b82f12_b5d83b34",
