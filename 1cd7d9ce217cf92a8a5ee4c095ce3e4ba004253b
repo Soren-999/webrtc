@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3248c24f_b8a82e2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3270879
+      },
+      "writtenOn": "2025-06-03T09:04:25Z",
+      "side": 1,
+      "message": "Thank you for the review. All comments are fixed. It needs another round of approvals since the votes are reset due to latest changes.",
+      "revId": "1cd7d9ce217cf92a8a5ee4c095ce3e4ba004253b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
