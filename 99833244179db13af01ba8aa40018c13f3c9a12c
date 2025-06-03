@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa98ec5_56951fad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T09:55:32Z",
+      "side": 1,
+      "message": "Pro tip: if you check out 392980 and do \"git branch --set-upstream-to \u003cwhatever branch you have for this CL\u003e\", you can run tests and uploads almost as if they were one CL, but get review on one piece at a time. This also allows reviewers to see the chain easily.\n\nSee go/gerrit-cl-chain",
+      "revId": "99833244179db13af01ba8aa40018c13f3c9a12c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
