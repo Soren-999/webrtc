@@ -191,6 +191,24 @@
       "parentUuid": "380a9b9b_8ba78bac",
       "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3dce78_82bb468f",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:06:20Z",
+      "side": 1,
+      "message": "These things are actually structs, which may be a Bad Thing (we prefer classes with accessors for anything that can\u0027t be treated as a POD - https://google.github.io/styleguide/cppguide.html#Structs_vs._Classes), and in violation of the C++ style guide on struct data members: https://google.github.io/styleguide/cppguide.html#Variable_Names\n\nAnd the placement is in violation of https://google.github.io/styleguide/cppguide.html#Declaration_Order\n\nSo don\u0027t take existing code as a template in this case!",
+      "parentUuid": "4ce79e42_c4abf945",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

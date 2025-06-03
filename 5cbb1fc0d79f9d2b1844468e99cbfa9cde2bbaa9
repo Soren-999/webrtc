@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813a1366_ba8c0f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:06:20Z",
+      "side": 1,
+      "message": "Please run the tryjobs.",
+      "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe3380d_246081f5",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-03T10:06:20Z",
+      "side": 1,
+      "message": "For completeness, list the creation of `factory`and `permission_list` so that the types are obvious.",
+      "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
