@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "302e5e63_2ec5ea3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-03T00:02:02Z",
+      "side": 1,
+      "message": "Yeah but that is basic gerrit behavior?",
+      "parentUuid": "5ce5167f_b2e07cd6",
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3327c8e3_9b722e26",
         "filename": "docs/native-code/development/contributing.md",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-02T21:31:19Z",
       "side": 1,
       "message": "Is it necessary to indent this? Removing this lone bullet would make all other indentation much lighter.",
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6c432d_03023223",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-03T00:02:02Z",
+      "side": 1,
+      "message": "I was trying to stay in style with the \"Do this\" from the section above but ... makes no sense.",
+      "parentUuid": "3327c8e3_9b722e26",
       "revId": "8c9ace67f71330ea11dfea80126611570e924929",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -75,6 +111,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973fc153_8b28ec4f",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-03T00:02:02Z",
+      "side": 1,
+      "message": "see above for naming",
+      "parentUuid": "19d2ea3e_c20789a4",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2c9c837_240e0a93",
@@ -88,6 +148,30 @@
       "writtenOn": "2025-06-02T21:31:19Z",
       "side": 1,
       "message": "There is inconsistent indentation here; sometimes it\u0027s this many spaces, sometimes that many. Please fix.",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 13
+      },
+      "revId": "8c9ace67f71330ea11dfea80126611570e924929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee10fe9a_8b7043dd",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-03T00:02:02Z",
+      "side": 1,
+      "message": "Done, whitespace inconsistency is the worst!",
+      "parentUuid": "b2c9c837_240e0a93",
       "range": {
         "startLine": 93,
         "startChar": 12,
