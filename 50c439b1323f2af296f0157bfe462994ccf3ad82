@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6d27f0_b2780369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-03T09:50:59Z",
+      "side": 1,
+      "message": "The bots are green now - but the lgtm expired :|",
+      "revId": "50c439b1323f2af296f0157bfe462994ccf3ad82",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
