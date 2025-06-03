@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include <initguid.h>  // Must come before the help_functions_ds.h include so
                        // that DEFINE_GUID() entries will be defined in this
                        // object file.
