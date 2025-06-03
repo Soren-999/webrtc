@@ -26,6 +26,9 @@ class DcSctpSocketFactory {
       DcSctpSocketCallbacks& callbacks,
       std::unique_ptr<PacketObserver> packet_observer,
       const DcSctpOptions& options);
+  std::vector<uint8_t> GenerateConnectionToken(
+      const DcSctpOptions& options,
+      std::function<uint32_t(uint32_t low, uint32_t high)> get_random_uint32);
 };
 }  // namespace dcsctp
 
