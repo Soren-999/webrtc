@@ -223,6 +223,12 @@ bool DcSctpTransport::Start(const SctpOptions& options) {
     }
     socket_->SetMaxMessageSize(options.max_message_size);
   }
+  if (options.local_init.has_value()) {
+    local_init_ = *options.local_init;
+  }
+  if (options.remote_init.has_value()) {
+    remote_init_ = *options.remote_init;
+  }
 
   MaybeConnectSocket();
 
@@ -733,7 +739,10 @@ void DcSctpTransport::OnTransportReadPacket(
 void DcSctpTransport::MaybeConnectSocket() {
   if (transport_ && transport_->writable() && socket_ &&
       socket_->state() == dcsctp::SocketState::kClosed) {
-    socket_->Connect();
+    if (!(local_init_.has_value() && remote_init_.has_value())) {
+      return socket_->Connect();
+    }
+    socket_->ConnectWithConnectionToken(*local_init_, *remote_init_);
   }
 }
 
