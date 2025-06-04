@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "765ac6b6_e789b00c",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-04T09:25:43Z",
+      "side": 1,
+      "message": "actually the most useful feature (for me) of rebase-update in this context is that if the parent CL is submitted, it will reparent your CL to origin/main. That only works with not doing --no-fetch.",
+      "parentUuid": "88c4c0c2_3b31aee7",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3823474_29cdab52",
         "filename": "docs/native-code/development/contributing.md",
         "patchSetId": 4
