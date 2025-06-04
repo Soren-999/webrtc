@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f42908_bb8d15b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-04T03:50:36Z",
+      "side": 1,
+      "message": "I wonder who knows Windows well enough to tell whether this is still a thing or just cargo-culting...",
+      "revId": "2a4733b52ef9a6882338e6117f6efcdb907bdd33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
