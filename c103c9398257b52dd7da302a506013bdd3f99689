@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ff6aeb0_fcc48fa3",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-04T10:12:56Z",
+      "side": 1,
+      "message": "Turns out multi-submit (the second part of my first paragraph) doesn\u0027t work due to some interaction with \"internal\". So strike that.",
+      "parentUuid": "765ac6b6_e789b00c",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3823474_29cdab52",
         "filename": "docs/native-code/development/contributing.md",
         "patchSetId": 4
