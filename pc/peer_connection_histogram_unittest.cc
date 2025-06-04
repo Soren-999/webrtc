@@ -15,6 +15,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/strings/str_format.h"
 #include "api/jsep.h"
 #include "api/jsep_session_description.h"
 #include "api/peer_connection_interface.h"
@@ -35,6 +36,7 @@
 #include "rtc_base/fake_mdns_responder.h"
 #include "rtc_base/fake_network.h"
 #include "rtc_base/gunit.h"
+#include "rtc_base/ip_address.h"
 #include "rtc_base/network.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/thread.h"
@@ -45,6 +47,42 @@
 #include "test/wait_until.h"
 
 namespace webrtc {
+
+namespace {
+
+static constexpr const char kDataChannelRemoteDescription[] = R"(v=0
+o=- 3988109818200882900 2 IN IP4 127.0.0.1
+s=-
+t=0 0
+m=application 9 UDP/DTLS/SCTP webrtc-datachannel
+c=IN IP4 0.0.0.0
+a=mid:0
+a=ice-ufrag:someRemoteUfrag
+a=ice-pwd:someRemotePasswordGeneratedString
+a=sctpmap:5000 webrtc-datachannel 1024
+a=fingerprint:sha-256 11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00
+a=candidate:1 1 UDP 2130706431 %s 57892 typ host generation 0
+)";
+
+static struct CandidateIPAddressTypeTestConfig {
+  std::string_view address;
+  IPAddressType address_type;
+} const kAllCandidateIPAddressTypeTestConfigs[] = {
+    {"127.0.0.1", IPAddressType::kLoopback},
+    {"::1", IPAddressType::kLoopback},
+    {"localhost", IPAddressType::kLoopback},
+    {"10.0.0.3", IPAddressType::kPrivate},
+    {"FE80::3", IPAddressType::kPrivate},
+    {"1.1.1.1", IPAddressType::kPublic},
+    {"2001:4860:4860::8888", IPAddressType::kPublic},
+};
+
+// Used by the test framework to print the param value for parameterized tests.
+std::string PrintToString(const CandidateIPAddressTypeTestConfig& param) {
+  return std::string(param.address);
+}
+
+}  // namespace
 
 using RTCConfiguration = PeerConnectionInterface::RTCConfiguration;
 using RTCOfferAnswerOptions = PeerConnectionInterface::RTCOfferAnswerOptions;
@@ -582,6 +620,41 @@ TEST_F(PeerConnectionUsageHistogramTest, FingerprintWithPrivateIpv6Callee) {
   EXPECT_METRIC_EQ(
       1, metrics::NumEvents(kUsagePatternMetric, expected_fingerprint_callee));
 }
+
+class PeerConnectionCandidateIPAddressTypeHistogramTest
+    : public PeerConnectionUsageHistogramTest,
+      public ::testing::WithParamInterface<CandidateIPAddressTypeTestConfig> {};
+
+// Tests that the correct IPAddressType is logged when adding candidates.
+TEST_P(PeerConnectionCandidateIPAddressTypeHistogramTest,
+       CandidateAddressType) {
+  auto caller = CreatePeerConnection();
+
+  caller->CreateDataChannel("foo");
+  caller->SetLocalDescription(caller->CreateOffer());
+  auto offer = caller->CreateOffer();
+  EXPECT_TRUE(caller->SetLocalDescription(offer->Clone()));
+
+  // Set the remote description using the IP Address from the test's params.
+  EXPECT_TRUE(caller->SetRemoteDescription(CreateSessionDescription(
+      SdpType::kAnswer,
+      absl::StrFormat(kDataChannelRemoteDescription, GetParam().address))));
+
+  ASSERT_THAT(
+      WaitUntil([&] { return caller->ice_gathering_state(); },
+                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete)),
+      IsRtcOk());
+  ASSERT_TRUE(caller->observer()->candidate_gathered());
+
+  auto samples = metrics::Samples("WebRTC.PeerConnection.CandidateAddressType");
+  ASSERT_EQ(samples.size(), 1u);
+  EXPECT_EQ(samples[static_cast<int>(GetParam().address_type)], 1);
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    All,
+    PeerConnectionCandidateIPAddressTypeHistogramTest,
+    ::testing::ValuesIn(kAllCandidateIPAddressTypeTestConfigs));
 
 #ifndef WEBRTC_ANDROID
 #ifdef WEBRTC_HAVE_SCTP
