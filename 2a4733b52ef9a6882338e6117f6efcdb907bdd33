@@ -16,6 +16,24 @@
       "message": "I wonder who knows Windows well enough to tell whether this is still a thing or just cargo-culting...",
       "revId": "2a4733b52ef9a6882338e6117f6efcdb907bdd33",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "befc5466_15068678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-04T09:06:55Z",
+      "side": 1,
+      "message": "I think would be cleaner to remove WIN32_LEAN_AND_MEAN altogether.\n(unless someone can provide evidence it is helpful)\n\nfound this post:\nhttps://devblogs.microsoft.com/oldnewthing/20091130-00/?p\u003d15863\n\nTried to compile win platform locally with and without the WIN32_LEAN_AND_MEAN define, but the difference doesn\u0027t look significant to me. (I tried just once though, so not sure if the difference is a stat error or real, but still doesn\u0027t look large)\n\n$ cat out/win/args.gn \nffmpeg_branding \u003d \"Chrome\"\nis_clang \u003d true\nis_debug \u003d true\nrtc_strict_field_trials \u003d \"dcheck\"\nrtc_use_h264 \u003d true\nrtc_use_h265 \u003d true\ntarget_cpu \u003d \"x64\"\nuse_remoteexec \u003d false\nuse_siso \u003d false\ntarget_os \u003d \"win\"\n\n$ gn clean out/win \u0026\u0026 time autoninja -C out/win\nwithout:\nreal\t15m23.246s\nuser\t148m11.710s\nsys\t15m36.587s\n\nwith:\nreal\t15m35.399s\nuser\t147m5.814s\nsys\t15m31.608s",
+      "parentUuid": "39f42908_bb8d15b6",
+      "revId": "2a4733b52ef9a6882338e6117f6efcdb907bdd33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
