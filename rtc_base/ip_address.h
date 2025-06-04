@@ -48,6 +48,23 @@ enum IPv6AddressFlag {
   IPV6_ADDRESS_FLAG_DEPRECATED = 1 << 1,
 };
 
+// Used for metrics; Entries should not be renumbered and numeric values should
+// never be reused.
+enum class IPAddressType {
+  // IP Address not yet resolved.
+  kUnknown = 0,
+  // Missing or any IP Address i.e. 0.0.0.0 or ::.
+  kAny = 1,
+  // 127.0.0.1 or ::1.
+  kLoopback = 2,
+  // For v4: 127.0.0.0/8 10.0.0.0/8 192.168.0.0/16 172.16.0.0/12.
+  // For v6: FE80::/16 and ::1.
+  kPrivate = 3,
+  // Addresses not covered by the above.
+  kPublic = 4,
+  kMaxValue = kPublic,
+};
+
 // Version-agnostic IP address class, wraps a union of in_addr and in6_addr.
 class RTC_EXPORT IPAddress {
  public:
