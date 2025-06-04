@@ -10,7 +10,6 @@
 
 #include "modules/audio_coding/neteq/tools/rtp_file_source.h"
 
-#include <string.h>
 
 #include <cstdint>
 #include <memory>

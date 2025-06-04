@@ -54,7 +54,6 @@
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "rtc_base/checks.h"
 #include "test/function_audio_decoder_factory.h"
-#include "test/testsupport/file_utils.h"
 
 namespace webrtc {
 namespace test {
