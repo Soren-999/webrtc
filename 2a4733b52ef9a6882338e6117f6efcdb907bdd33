@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "abdc8b59_7e41b8c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-04T09:19:59Z",
+      "side": 1,
+      "message": "I think this is ON by default (see https://source.chromium.org/chromium/chromium/src/+/main:build/config/BUILDCONFIG.gn;l\u003d389;drc\u003da1ff53ca62c7ed5530458ad4936ed4bff35a0801).\n\nIn such case, we can let Chromium decide and just remove it entirely from WebRTC (we still should get it via default build configs).\n\nPhilipp, can you check with `gn desc` that even by removing this, we still see the macro?",
+      "parentUuid": "befc5466_15068678",
+      "revId": "2a4733b52ef9a6882338e6117f6efcdb907bdd33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f656b94d_7a1c2c2e",
