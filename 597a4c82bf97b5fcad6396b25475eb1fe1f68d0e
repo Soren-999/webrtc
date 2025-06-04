@@ -16,6 +16,24 @@
       "message": "My use of WIN32_LEAN_AND_MEAN these days is no longer for the same reasons as in the past.\nPreviously, I used it to improve build times.\nNow, I use it to reduce IntelliSense clutter and to avoid rare name clashes.\n\nBTW, how about dropping the direct include of the windows header in favor of using `rtc_base/win32.h` ?",
       "revId": "597a4c82bf97b5fcad6396b25475eb1fe1f68d0e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7323898_deafa6fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-04T17:04:35Z",
+      "side": 1,
+      "message": "That was indeed something I considered, should work nicely together with IWYU\u0027s export pragma.",
+      "parentUuid": "f0ab9d59_c2314bc6",
+      "revId": "597a4c82bf97b5fcad6396b25475eb1fe1f68d0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
