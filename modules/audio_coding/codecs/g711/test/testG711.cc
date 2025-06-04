@@ -12,17 +12,16 @@
  * testG711.cpp : Defines the entry point for the console application.
  */
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
 /* include API */
 #include "modules/audio_coding/codecs/g711/g711_interface.h"
 
 /* Runtime statistics */
-#include <time.h>
-
 #include <cstdint>
+#include <ctime>
 #define CLOCKS_PER_SEC_G711 1000
 
 /* function for reading audio data from PCM file */
