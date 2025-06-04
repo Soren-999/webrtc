@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "absl/memory/memory.h"
+#include "api/field_trials.h"
 #include "api/rtp_headers.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
@@ -30,15 +31,14 @@
 #include "modules/video_coding/deprecated/stream_generator.h"
 #include "modules/video_coding/encoded_frame.h"
 #include "system_wrappers/include/clock.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
-#include "test/scoped_key_value_config.h"
 
 namespace webrtc {
 
 class TestBasicJitterBuffer : public ::testing::Test {
  protected:
-  TestBasicJitterBuffer() {}
-  void SetUp() override {
+  TestBasicJitterBuffer() : field_trials_(CreateTestFieldTrials()) {
     clock_.reset(new SimulatedClock(0));
     jitter_buffer_.reset(new VCMJitterBuffer(
         clock_.get(), absl::WrapUnique(EventWrapper::Create()), field_trials_));
@@ -122,7 +122,7 @@ class TestBasicJitterBuffer : public ::testing::Test {
   uint32_t timestamp_;
   int size_;
   uint8_t data_[1500];
-  test::ScopedKeyValueConfig field_trials_;
+  FieldTrials field_trials_;
   std::unique_ptr<VCMPacket> packet_;
   std::unique_ptr<SimulatedClock> clock_;
   std::unique_ptr<VCMJitterBuffer> jitter_buffer_;
@@ -132,7 +132,7 @@ class TestRunningJitterBuffer : public ::testing::Test {
  protected:
   enum { kDataBufferSize = 10 };
 
-  virtual void SetUp() {
+  TestRunningJitterBuffer() : field_trials_(CreateTestFieldTrials()) {
     clock_.reset(new SimulatedClock(0));
     max_nack_list_size_ = 150;
     oldest_packet_to_nack_ = 250;
@@ -145,7 +145,7 @@ class TestRunningJitterBuffer : public ::testing::Test {
     memset(data_buffer_, 0, kDataBufferSize);
   }
 
-  virtual void TearDown() {
+  ~TestRunningJitterBuffer() {
     jitter_buffer_->Stop();
     delete stream_generator_;
     delete jitter_buffer_;
@@ -217,7 +217,7 @@ class TestRunningJitterBuffer : public ::testing::Test {
     return ret;
   }
 
-  test::ScopedKeyValueConfig field_trials_;
+  FieldTrials field_trials_;
   VCMJitterBuffer* jitter_buffer_;
   StreamGenerator* stream_generator_;
   std::unique_ptr<SimulatedClock> clock_;
@@ -226,13 +226,7 @@ class TestRunningJitterBuffer : public ::testing::Test {
   uint8_t data_buffer_[kDataBufferSize];
 };
 
-class TestJitterBufferNack : public TestRunningJitterBuffer {
- protected:
-  TestJitterBufferNack() {}
-  virtual void SetUp() { TestRunningJitterBuffer::SetUp(); }
-
-  virtual void TearDown() { TestRunningJitterBuffer::TearDown(); }
-};
+class TestJitterBufferNack : public TestRunningJitterBuffer {};
 
 TEST_F(TestBasicJitterBuffer, StopRunning) {
   jitter_buffer_->Stop();
