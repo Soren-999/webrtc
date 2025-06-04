@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88c4c0c2_3b31aee7",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-06-04T07:48:54Z",
+      "side": 1,
+      "message": "`git rebase-update` is very useful, but I would suggest doing `git rebase-update --no-fetch` to avoid accidentally pulling and rebasing on ToT.",
+      "parentUuid": "ae205c74_4c7d57a7",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3823474_29cdab52",
         "filename": "docs/native-code/development/contributing.md",
         "patchSetId": 4
