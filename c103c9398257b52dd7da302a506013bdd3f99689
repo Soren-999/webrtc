@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec9a0b9_1f5bfebe",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-04T18:35:51Z",
+      "side": 1,
+      "message": "Courtesy of Elad ;-)",
+      "parentUuid": "7af3b3a4_04eee9a4",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae205c74_4c7d57a7",
@@ -106,6 +124,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd2feb5_bcda4983",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-04T18:35:51Z",
+      "side": 1,
+      "message": "Fetching explicitly and then doing rebase-update --no-fetch seems like the \"safest\" approach.\n\nStacked landing... well, I won\u0027t use it but mostly because I break the internal bot too often already ;-)",
+      "parentUuid": "1ff6aeb0_fcc48fa3",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3823474_29cdab52",
@@ -119,6 +155,24 @@
       "writtenOn": "2025-06-04T06:39:15Z",
       "side": 1,
       "message": "Should there be a \"for further info, see\" link here?",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbb6afc_d7ef697a",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-04T18:35:51Z",
+      "side": 1,
+      "message": "https://newsletter.pragmaticengineer.com/p/stacked-diffs is a pretty good reference indeed, added.",
+      "parentUuid": "a3823474_29cdab52",
       "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
