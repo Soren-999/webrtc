@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '5c626b2033719753184199ba3691f267f354d1d8',
+  'chromium_revision': '3f628b068db13337639a48b02103b6d96ac7d6bc',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@57c5702d68275c2bfe1d7cc417add02e8c58afda',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@618aa541165fed5043562cb3ba15d10aa14e901c',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@b1c83e14290da77d09bdf623c0a20776f4a15ba0',
+    'https://chromium.googlesource.com/chromium/src/testing@e775f2a79552768055be4a7dfdcbed9ebe04680c',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@b30c5849b3d08aaf8d274ea2aad326429450ddf3',
+    'https://chromium.googlesource.com/chromium/src/third_party@17563e593185a03e6bd769c41cc8bf8118b4c90d',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -462,7 +462,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@035e720641f385e82c72b7b0a9e1d89e58cb5ed5',
+    'https://boringssl.googlesource.com/boringssl.git@9a895ea00a34ce7ce2d9f087c9d8bbfc639e233d',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@2625edb085169e92cf036c236ac79ab594a7b1cc',
   'src/third_party/catapult':
@@ -479,7 +479,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@3e4067c2014f407026b211181dc22aa2dec9dcd4',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@d2947264a99fb668d3bf1370c2c82ea817ab9e45',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@dcdd0fa51b65a0b1688ff6b8f0cc81908f09ded2',
   'src/third_party/flatbuffers/src':
@@ -571,7 +571,7 @@ deps = {
   'src/third_party/libsrtp':
     'https://chromium.googlesource.com/chromium/deps/libsrtp.git@a52756acb1c5e133089c798736dd171567df11f5',
   'src/third_party/dav1d/libdav1d':
-    'https://chromium.googlesource.com/external/github.com/videolan/dav1d.git@fe0ab51460246a9915795d7210f54555472da59b',
+    'https://chromium.googlesource.com/external/github.com/videolan/dav1d.git@63bf075aada99afa112f84c61ddc9cead8ce04d3',
   'src/third_party/libaom/source/libaom':
     'https://aomedia.googlesource.com/aom.git@46eb4e460154505f205f7d53c8054268b58aba7a',
   'src/third_party/libunwindstack': {
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@8f639c0f619f07cf1ab764787a2907b829910357',
+    'https://chromium.googlesource.com/chromium/src/tools@c91b444b98dceab2ad4d0e751545b01464e1ade8',
 
   'src/third_party/espresso': {
       'packages': [
@@ -775,15 +775,15 @@ deps = {
       'packages': [
         {
           'package': 'infra/tools/luci/cas/${{platform}}',
-          'version': 'git_revision:46d3a78a7aeedf47bf4175c92dce9d1b83217fc8',
+          'version': 'git_revision:2880e60d7b3b36816481c9d86893d750512514b6',
         },
         {
           'package': 'infra/tools/luci/isolate/${{platform}}',
-          'version': 'git_revision:46d3a78a7aeedf47bf4175c92dce9d1b83217fc8',
+          'version': 'git_revision:2880e60d7b3b36816481c9d86893d750512514b6',
         },
         {
           'package': 'infra/tools/luci/swarming/${{platform}}',
-          'version': 'git_revision:46d3a78a7aeedf47bf4175c92dce9d1b83217fc8',
+          'version': 'git_revision:2880e60d7b3b36816481c9d86893d750512514b6',
         }
       ],
       'dep_type': 'cipd',
