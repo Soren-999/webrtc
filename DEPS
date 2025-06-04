@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'd472202c855fe05e76f569208721febee3dbdd92',
+  'chromium_revision': 'ad8ccfb2e717ef578f0f5f1fdd55b23dc344ffbb',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@2386256d4bc5c7ae6e67eb9702b821d66f50838a',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@a69e9b55ddf5b62364d1ab1ae287bc317c4bebf5',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@6389c1610d5fe119f80a1cfccd036fe7289ee9d3',
+    'https://chromium.googlesource.com/chromium/src/testing@afc532048451214ad94b32160df9fbe39a2131df',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@aca7e636c5d85aba0fda67bf7d3c9035092199b8',
+    'https://chromium.googlesource.com/chromium/src/third_party@06b205b4423bd6a7029371dc044588d0b9b5c314',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -466,7 +466,7 @@ deps = {
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@2625edb085169e92cf036c236ac79ab594a7b1cc',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@d200280fa4f382606e1b2ce901348c6beb51cef7',
+    'https://chromium.googlesource.com/catapult.git@ea769d2a2a7bedc43ac1baec43fdf7423047184e',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -485,7 +485,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@167cb27ba477b6253230e310ea921248f10e72de',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@d4f7c7c104ca7507a2452e288680308071f08ff3',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@82baed3255aa0603eeb35f2ec2ccdb9636b871d5',
+    'https://chromium.googlesource.com/chromium/src/tools@095f1c2c8785e1663ba52fb65f1abd5f4874a059',
 
   'src/third_party/espresso': {
       'packages': [
@@ -677,7 +677,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': '353WXxLc-JBtokMjoKyoi5gkeYYhGngFJr18phLk900C',
+          'version': 'ECqx2Xlzwkz7V4PBPcmVlS_7wtjYzslyTTfhUV8YE9IC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -775,15 +775,15 @@ deps = {
       'packages': [
         {
           'package': 'infra/tools/luci/cas/${{platform}}',
-          'version': 'git_revision:963177240b1a36697c9762856f51ad36ab545ceb',
+          'version': 'git_revision:5b6e793e067cc08eb0e211855c06cd5b85571690',
         },
         {
           'package': 'infra/tools/luci/isolate/${{platform}}',
-          'version': 'git_revision:963177240b1a36697c9762856f51ad36ab545ceb',
+          'version': 'git_revision:5b6e793e067cc08eb0e211855c06cd5b85571690',
         },
         {
           'package': 'infra/tools/luci/swarming/${{platform}}',
-          'version': 'git_revision:963177240b1a36697c9762856f51ad36ab545ceb',
+          'version': 'git_revision:5b6e793e067cc08eb0e211855c06cd5b85571690',
         }
       ],
       'dep_type': 'cipd',
