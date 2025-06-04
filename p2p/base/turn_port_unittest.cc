@@ -31,7 +31,7 @@
 #include "rtc_base/network.h"
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
-#include "test/gmock.h"
+#include "system_wrappers/include/metrics.h"
 #include "test/wait_until.h"
 #if defined(WEBRTC_POSIX)
 #include <dirent.h>
@@ -115,6 +115,9 @@ static const SocketAddress kTurnUdpIPv6IntAddr(
     webrtc::TURN_SERVER_PORT);
 static const SocketAddress kTurnInvalidAddr("www.google.invalid.", 3478);
 static const SocketAddress kTurnValidAddr("www.google.valid.", 3478);
+static const SocketAddress kTurnLoopbackAddr("127.0.0.1", 5000);
+static const SocketAddress kTurnLoopbackHostname("localhost", 6000);
+static const SocketAddress kLoopbackIPv6Addr("::1", 5000);
 
 static const char kCandidateFoundation[] = "foundation";
 static const char kIceUfrag1[] = "TESTICEUFRAG0001";
@@ -156,6 +159,13 @@ static const webrtc::ProtocolAddress kTurnPortInvalidHostnameProtoAddr(
     webrtc::PROTO_UDP);
 static const webrtc::ProtocolAddress kTurnPortValidHostnameProtoAddr(
     kTurnValidAddr,
+    webrtc::PROTO_UDP);
+
+static const webrtc::ProtocolAddress kTurnUdpLoopbackProtoAddr(
+    kTurnLoopbackAddr,
+    webrtc::PROTO_UDP);
+static const webrtc::ProtocolAddress kTurnUdpLoopbackHostnameProtoAddr(
+    kTurnLoopbackHostname,
     webrtc::PROTO_UDP);
 
 #if defined(WEBRTC_LINUX) && !defined(WEBRTC_ANDROID)
@@ -2181,5 +2191,49 @@ TEST_F(TurnPortWithMockDnsResolverTest, TestHostnameResolvedIPv6Network) {
       });
   TestTurnAllocateSucceeds(kSimulatedRtt * 2);
 }
+
+static struct IPAddressTypeTestConfig {
+  std::string_view address;
+  IPAddressType address_type;
+} kAllIPAddressTypeTestConfigs[] = {
+    {"127.0.0.1", IPAddressType::kLoopback},
+    {"localhost", IPAddressType::kLoopback},
+    {"::1", IPAddressType::kLoopback},
+    {"10.0.0.3", IPAddressType::kPrivate},
+    {"fd00:4860:4860::8844", IPAddressType::kPrivate},
+    {"1.1.1.1", IPAddressType::kPublic},
+    {"2001:4860:4860::8888", IPAddressType::kPublic},
+};
+
+// Used by the test framework to print the param value for parameterized tests.
+std::string PrintToString(const IPAddressTypeTestConfig& param) {
+  return std::string(param.address);
+}
+
+class TurnPortIPAddressTypeMetricsTest
+    : public TurnPortTest,
+      public ::testing::WithParamInterface<IPAddressTypeTestConfig> {};
+
+TEST_P(TurnPortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
+  metrics::Reset();
+
+  ProtocolAddress server_address({GetParam().address, 5000}, PROTO_UDP);
+  SocketAddress local_address = server_address.address.family() == AF_INET6
+                                    ? kLocalIPv6Addr
+                                    : kLocalAddr1;
+  CreateTurnPort(local_address, kTurnUsername, kTurnPassword, server_address);
+  turn_port_->PrepareAddress();
+
+  ASSERT_THAT(WaitUntil([&] { return turn_port_->HasRequests(); }, IsTrue()),
+              IsRtcOk());
+
+  auto samples = metrics::Samples("WebRTC.TURN.ServerAddressType");
+  ASSERT_EQ(samples.size(), 1u);
+  EXPECT_EQ(samples[static_cast<int>(GetParam().address_type)], 1);
+}
+
+INSTANTIATE_TEST_SUITE_P(All,
+                         TurnPortIPAddressTypeMetricsTest,
+                         ::testing::ValuesIn(kAllIPAddressTypeTestConfigs));
 
 }  // namespace webrtc

@@ -54,6 +54,7 @@
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
+#include "system_wrappers/include/metrics.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/scoped_key_value_config.h"
@@ -82,6 +83,7 @@ static const SocketAddress kStunServerAddr1("34.38.54.120", 5000);
 static const SocketAddress kStunServerAddr2("34.38.54.120", 4000);
 
 static const SocketAddress kPrivateIPv6("2001:4860:4860::8844", 0);
+static const SocketAddress kOtherPrivateIPv6("fd00:4860:4860::8844", 6000);
 static const SocketAddress kPublicIPv6("2002:4860:4860::8844", 5000);
 static const SocketAddress kNatAddrIPv6(kPublicIPv6.ipaddr(),
                                         webrtc::NAT_SERVER_UDP_PORT);
@@ -92,6 +94,11 @@ static const SocketAddress kBadAddr("0.0.0.1", 5000);
 static const SocketAddress kIPv6BadAddr("::ffff:0:1", 5000);
 static const SocketAddress kValidHostnameAddr("valid-hostname", 5000);
 static const SocketAddress kBadHostnameAddr("not-a-real-hostname", 5000);
+
+static const SocketAddress kLoopbackAddr("127.0.0.1", 6000);
+static const SocketAddress kLookbackIPv6("::1", 6000);
+static const SocketAddress kLoopbackHostname("localhost", 6000);
+
 // STUN timeout (with all retries) is webrtc::STUN_TOTAL_TIMEOUT.
 // Add some margin of error for slow bots.
 static const int kTimeoutMs = webrtc::STUN_TOTAL_TIMEOUT;
@@ -105,6 +112,29 @@ static const int kInfiniteLifetime = -1;
 static const int kHighCostPortKeepaliveLifetimeMs = 2 * 60 * 1000;
 
 constexpr uint64_t kTiebreakerDefault = 44444;
+
+struct IPAddressTypeTestConfig {
+  SocketAddress address;
+  webrtc::IPAddressType address_type;
+};
+
+// Used by the test framework to print the param value for parameterized tests.
+std::string PrintToString(const IPAddressTypeTestConfig& param) {
+  return std::string(param.address.ToString());
+}
+
+static const IPAddressTypeTestConfig kAllIPAddressTypeTestConfigs[] = {
+    {kLoopbackAddr, webrtc::IPAddressType::kLoopback},
+    {kLoopbackHostname, webrtc::IPAddressType::kLoopback},
+    {kPrivateIP, webrtc::IPAddressType::kPrivate},
+    {kPublicIP, webrtc::IPAddressType::kPublic},
+};
+
+static const IPAddressTypeTestConfig kAllIPv6AddressTypeTestConfigs[] = {
+    {kLookbackIPv6, webrtc::IPAddressType::kLoopback},
+    {kOtherPrivateIPv6, webrtc::IPAddressType::kPrivate},
+    {kPublicIPv6, webrtc::IPAddressType::kPublic},
+};
 
 class FakeMdnsResponder : public webrtc::MdnsResponderInterface {
  public:
@@ -717,6 +747,44 @@ TEST_F(StunPortTest, TestStunBindingRequestLongLifetime) {
       webrtc::IsRtcOk());
 }
 
+class StunPortIPAddressTypeMetricsTest
+    : public StunPortWithMockDnsResolverTest,
+      public ::testing::WithParamInterface<IPAddressTypeTestConfig> {};
+
+TEST_P(StunPortIPAddressTypeMetricsTest, IPAddressTypeMetrics) {
+  SetDnsResolverExpectations(
+      [](webrtc::MockAsyncDnsResolver* resolver,
+         webrtc::MockAsyncDnsResolverResult* resolver_result) {
+        EXPECT_CALL(*resolver, Start(kLoopbackHostname, /*family=*/AF_INET, _))
+            .WillOnce([](const webrtc::SocketAddress& /* addr */,
+                         int /* family */,
+                         absl::AnyInvocable<void()> callback) { callback(); });
+
+        EXPECT_CALL(*resolver, result)
+            .WillRepeatedly(ReturnPointee(resolver_result));
+        EXPECT_CALL(*resolver_result, GetError).WillOnce(Return(0));
+        EXPECT_CALL(*resolver_result, GetResolvedAddress(AF_INET, _))
+            .WillOnce(DoAll(SetArgPointee<1>(kLoopbackAddr), Return(true)));
+      });
+
+  webrtc::metrics::Reset();
+
+  CreateStunPort(GetParam().address);
+  PrepareAddress();
+  EXPECT_THAT(
+      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
+                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
+                         .clock = &fake_clock}),
+      webrtc::IsRtcOk());
+  auto samples = webrtc::metrics::Samples("WebRTC.STUN.ServerAddressType");
+  ASSERT_EQ(samples.size(), 1u);
+  EXPECT_EQ(samples[static_cast<int>(GetParam().address_type)], 1);
+}
+
+INSTANTIATE_TEST_SUITE_P(All,
+                         StunPortIPAddressTypeMetricsTest,
+                         ::testing::ValuesIn(kAllIPAddressTypeTestConfigs));
+
 class MockAsyncPacketSocket : public webrtc::AsyncPacketSocket {
  public:
   ~MockAsyncPacketSocket() = default;
@@ -943,5 +1011,28 @@ TEST_F(StunIPv6PortTestWithMockDnsResolver,
   EXPECT_EQ(kIPv6StunCandidatePriority + (webrtc::kMaxTurnServers << 8),
             port()->Candidates()[0].priority());
 }
+
+class StunIPv6PortIPAddressTypeMetricsTest
+    : public StunIPv6PortTestWithMockDnsResolver,
+      public ::testing::WithParamInterface<IPAddressTypeTestConfig> {};
+
+TEST_P(StunIPv6PortIPAddressTypeMetricsTest, IPAddressTypeMetrics) {
+  webrtc::metrics::Reset();
+
+  CreateStunPort(GetParam().address);
+  PrepareAddress();
+  EXPECT_THAT(
+      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
+                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
+                         .clock = &fake_clock}),
+      webrtc::IsRtcOk());
+  auto samples = webrtc::metrics::Samples("WebRTC.STUN.ServerAddressType");
+  ASSERT_EQ(samples.size(), 1u);
+  EXPECT_EQ(samples[static_cast<int>(GetParam().address_type)], 1);
+}
+
+INSTANTIATE_TEST_SUITE_P(All,
+                         StunIPv6PortIPAddressTypeMetricsTest,
+                         ::testing::ValuesIn(kAllIPv6AddressTypeTestConfigs));
 
 }  // namespace

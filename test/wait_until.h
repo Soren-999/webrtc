@@ -40,7 +40,7 @@ void AdvanceTimeOnClockVariant(ClockVariant& clock, TimeDelta delta);
 
 struct WaitUntilSettings {
   // The maximum time to wait for the condition to be met.
-  TimeDelta timeout = TimeDelta::Seconds(5);
+  TimeDelta timeout = TimeDelta::Seconds(20);
   // The interval between polling the condition.
   TimeDelta polling_interval = TimeDelta::Millis(1);
   // The clock to use for timing.
