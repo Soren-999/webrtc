@@ -27,6 +27,10 @@
  *   Trivial type modifications by the WebRTC authors.
  */
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 
 /*
  * File:
