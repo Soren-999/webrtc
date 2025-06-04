@@ -13,8 +13,11 @@
 #include <math.h>
 #include <stddef.h>
 
+#include <cstdint>
 #include <numbers>
 
+#include "api/audio/audio_frame.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
 namespace webrtc {
