@@ -16,6 +16,57 @@
       "message": "Moar docs!",
       "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af3b3a4_04eee9a4",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-04T06:39:15Z",
+      "side": 1,
+      "message": "I have used \"git branch --set-upstream-to my-first-work-branch\" - I assume that\u0027s the same thing under the hood. Nice find.",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae205c74_4c7d57a7",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-04T06:39:15Z",
+      "side": 1,
+      "message": "```suggestion\n    * `git cl upload`\nYou can now run tests or ask for review of my-second-work-branch independently of my-first-work-branch. If both are approved, submitting my-second-work-branch will submit my-first-work-branch too.\n\nIf you change my-first-work-branch, `git rebase-update` will update my-second-work-branch with those changes too.\n```",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3823474_29cdab52",
+        "filename": "docs/native-code/development/contributing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-04T06:39:15Z",
+      "side": 1,
+      "message": "Should there be a \"for further info, see\" link here?",
+      "revId": "c103c9398257b52dd7da302a506013bdd3f99689",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
