@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5004f77_c5f3cfc3",
+        "filename": "p2p/base/stun_port.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-04T21:26:13Z",
+      "side": 1,
+      "message": "I used return to unnest some of the code to improve readability. Happy to undo the change here.",
+      "revId": "7fb736da7f2265d627e80d742ebc4c551a3eb630",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e903db_ec541cb1",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-04T21:26:13Z",
+      "side": 1,
+      "message": "Similarly here. I used return to unnest some of the code here to improve readability. Happy to undo the change here.",
+      "revId": "7fb736da7f2265d627e80d742ebc4c551a3eb630",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1341bf6f_c3878e72",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-04T21:26:13Z",
+      "side": 1,
+      "message": "In this test I put the test configs right above the test class and test. I think it\u0027s more readable this way, but happy to move it to the anonymous namespace as well. If this is OK with you, I can move the configs in the other files to be closer to the test.",
+      "revId": "7fb736da7f2265d627e80d742ebc4c551a3eb630",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

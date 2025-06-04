@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9648f4b6_443761fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-04T21:26:13Z",
+      "side": 1,
+      "message": "Hi Harald! I decided to split the metrics changes into their own CL to keep the other CLs\u0027 sizes manageable. PTAL!",
+      "revId": "1643e8f14664d86adeef30367686adc9c2b7a1cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
