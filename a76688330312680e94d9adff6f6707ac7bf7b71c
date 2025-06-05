@@ -34,6 +34,24 @@
       "parentUuid": "91f9cdbe_e3394130",
       "revId": "a76688330312680e94d9adff6f6707ac7bf7b71c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a987a5_48b81030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-06-05T06:55:31Z",
+      "side": 1,
+      "message": "also the extra gtest.h seems to be added only when using certain features of gtest like TEST_P",
+      "parentUuid": "f736b770_0fc891f8",
+      "revId": "a76688330312680e94d9adff6f6707ac7bf7b71c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
