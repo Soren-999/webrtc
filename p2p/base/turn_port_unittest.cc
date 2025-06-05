@@ -33,6 +33,7 @@
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "system_wrappers/include/metrics.h"
+#include "test/gmock.h"
 #include "test/wait_until.h"
 #if defined(WEBRTC_POSIX)
 #include <dirent.h>  // IWYU pragma: keep
