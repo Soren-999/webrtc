@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa70005_3057ca83",
+        "filename": "test/video_codec_tester.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-06-05T08:40:58Z",
+      "side": 1,
+      "message": "nit: I believe fixing the `last` iterator would be more readable, than adding it separately. Also, what if `tlx_settings` were not found?\n\n```suggestion\n        auto after_tlx_settings \u003d tlx_settings;\n        if (after_tlx_settings !\u003d es.layers_settings.end()) {\n          ++after_tlx_settings;\n        }\n        DataRate total_layer_bitrate \u003d std::accumulate(\n            tl0_settings, after_tlx_settings, DataRate::Zero(),\n```",
+      "range": {
+        "startLine": 1195,
+        "startChar": 8,
+        "endLine": 1196,
+        "endChar": 69
+      },
+      "revId": "18f920c5b980b8fb3f42bdc35809425853c60369",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e53196_bbbe707d",
+        "filename": "test/video_codec_tester.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-06-05T08:40:58Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 1219,
+        "startChar": 8,
+        "endLine": 1220,
+        "endChar": 69
+      },
+      "revId": "18f920c5b980b8fb3f42bdc35809425853c60369",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
