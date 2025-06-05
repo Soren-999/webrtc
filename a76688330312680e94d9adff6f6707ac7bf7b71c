@@ -16,6 +16,24 @@
       "message": "interesting... after this (I believe) running on e.g.\n  modules/audio_processing\nwill do a include of test/gtest.h even if that is already being included.\n\nDoing git cl format removes the duplicate but this might lead to problems on the bots?",
       "revId": "a76688330312680e94d9adff6f6707ac7bf7b71c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f736b770_0fc891f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-06-05T06:21:37Z",
+      "side": 1,
+      "message": "Correct, it is [this](https://source.chromium.org/chromium/_/webrtc/src/+/fd4a59c2a43b208d965899a6cef10404d5cdc43d:tools_webrtc/iwyu/apply_include_cleaner.py;l\u003d186-190;drc\u003d912b3884b3edb151b985b977ae1a8a877a779655;bpv\u003d1;bpt\u003d0) code that was removing the extra gtest.h. The bot is fine because I kept [this](https://source.chromium.org/chromium/_/webrtc/src/+/fd4a59c2a43b208d965899a6cef10404d5cdc43d:tools_webrtc/iwyu/apply_include_cleaner.py;l\u003d185;drc\u003d912b3884b3edb151b985b977ae1a8a877a779655;bpv\u003d1;bpt\u003d0) part.\n\nSo I think we could actually run [this](https://source.chromium.org/chromium/_/webrtc/src/+/fd4a59c2a43b208d965899a6cef10404d5cdc43d:tools_webrtc/iwyu/apply_include_cleaner.py;l\u003d182-190;drc\u003d912b3884b3edb151b985b977ae1a8a877a779655;bpv\u003d1;bpt\u003d0) code only for \"test/gtest.h\" cause the other includes are not added back by include cleaner.",
+      "parentUuid": "91f9cdbe_e3394130",
+      "revId": "a76688330312680e94d9adff6f6707ac7bf7b71c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
