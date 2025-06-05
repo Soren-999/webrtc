@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0b219c_1ba3417e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-05T19:38:50Z",
+      "side": 1,
+      "message": "The python IWYU is error-ing because of cross-platform compilation woes but *not* bailing out, e.g. for modules/utility/source/helpers_android.cc\n\nI\u0027d say this is tolerable until we get closer to being done as currently this is not an actionable problem.",
+      "revId": "982f12d5af07540729e5ec686a80f8f16c5cffff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
