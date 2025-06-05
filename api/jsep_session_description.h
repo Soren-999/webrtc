@@ -59,7 +59,10 @@ class JsepSessionDescription : public SessionDescriptionInterface {
   virtual SdpType GetType() const { return type_; }
   virtual std::string type() const { return SdpTypeToString(type_); }
   // Allows changing the type. Used for testing.
-  virtual bool AddCandidate(const IceCandidateInterface* candidate);
+  virtual bool AddCandidate(const IceCandidate* candidate);
+  virtual bool RemoveCandidate(const IceCandidate* candidate);
+  // TODO(bugs.webrtc.org/8395): Remove this method in favor of the
+  // IceCandidate version.
   virtual size_t RemoveCandidates(const std::vector<Candidate>& candidates);
   virtual size_t number_of_mediasections() const;
   virtual const IceCandidateCollection* candidates(
@@ -73,8 +76,7 @@ class JsepSessionDescription : public SessionDescriptionInterface {
   SdpType type_;
   std::vector<JsepCandidateCollection> candidate_collection_;
 
-  bool GetMediasectionIndex(const IceCandidateInterface* candidate,
-                            size_t* index);
+  bool GetMediasectionIndex(const IceCandidate* candidate, size_t* index);
   int GetMediasectionIndex(const Candidate& candidate);
 };
 
