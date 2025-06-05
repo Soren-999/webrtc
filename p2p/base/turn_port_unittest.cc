@@ -20,7 +20,6 @@
 #include "api/test/mock_async_dns_resolver.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/transport/stun.h"
-#include "test/gmock.h"
 #include "p2p/base/connection_info.h"
 #include "p2p/base/port.h"
 #include "p2p/base/port_interface.h"

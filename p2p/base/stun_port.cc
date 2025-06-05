@@ -23,6 +23,7 @@
 #include "api/async_dns_resolver.h"
 #include "api/candidate.h"
 #include "api/field_trials_view.h"
+#include "api/local_network_access_permission.h"
 #include "api/packet_socket_factory.h"
 #include "api/transport/stun.h"
 #include "p2p/base/connection.h"
@@ -469,7 +470,38 @@ void UDPPort::OnResolveResult(const SocketAddress& input, int error) {
   }
 }
 
-void UDPPort::SendStunBindingRequest(const SocketAddress& stun_addr) {
+void UDPPort::RequestLocalNetworkAccessPermission(
+    const SocketAddress& stun_addr) {
+  std::unique_ptr<LocalNetworkAccessPermissionInterface> permission_query =
+      lna_permission_factory()->Create();
+  auto* permission_query_ptr = permission_query.get();
+  permission_queries_.push_back(std::move(permission_query));
+
+  RTC_LOG(LS_INFO) << "Asynchronously requesting LNA permission."
+                   << stun_addr.HostAsSensitiveURIString();
+
+  permission_query_ptr->RequestPermission(stun_addr, [this, stun_addr,
+                                                      permission_query_ptr]() {
+    auto p = absl::c_find_if(permission_queries_,
+                             [permission_query_ptr](const auto& p) {
+                               return p.get() == permission_query_ptr;
+                             });
+
+    if (p == permission_queries_.end()) {
+      RTC_LOG(LS_ERROR) << "Unexpected LocalNetworkAccessPermission return";
+      RTC_DCHECK_NOTREACHED();
+      return;
+    }
+
+    LocalNetworkAccessPermissionStatus result = permission_query_ptr->result();
+    permission_queries_.erase(p);
+    SendStunBindingRequest(stun_addr, result);
+  });
+}
+
+void UDPPort::SendStunBindingRequest(
+    const SocketAddress& stun_addr,
+    std::optional<LocalNetworkAccessPermissionStatus> lna_permission_status) {
   if (stun_addr.IsUnresolvedIP()) {
     ResolveStunAddress(stun_addr);
     return;
@@ -479,7 +511,7 @@ void UDPPort::SendStunBindingRequest(const SocketAddress& stun_addr) {
     return;
   }
 
-    // Check if `server_addr_` is compatible with the port's ip.
+  // Check if `server_addr_` is compatible with the port's ip.
   if (!IsCompatibleAddress(stun_addr)) {
     // Since we can't send stun messages to the server, we should mark this
     // port ready. This is not an error but similar to ignoring
@@ -494,6 +526,25 @@ void UDPPort::SendStunBindingRequest(const SocketAddress& stun_addr) {
   RTC_HISTOGRAM_ENUMERATION("WebRTC.STUN.ServerAddressType",
                             static_cast<int>(stun_addr.GetIPAddressType()),
                             static_cast<int>(IPAddressType::kMaxValue));
+
+  const bool should_request_permission =
+      !lna_permission_status.has_value() && lna_permission_factory() &&
+      (stun_addr.IsPrivateIP() || stun_addr.IsLoopbackIP());
+  if (should_request_permission) {
+    RequestLocalNetworkAccessPermission(stun_addr);
+    return;
+  }
+
+  if (lna_permission_status.has_value() &&
+      lna_permission_status != LocalNetworkAccessPermissionStatus::kGranted) {
+    RTC_LOG(LS_WARNING) << ToString()
+                        << ": Permission denied to connect to STUN server "
+                        << stun_addr.HostAsSensitiveURIString();
+    OnStunBindingOrResolveRequestFailed(
+        stun_addr, STUN_ERROR_NOT_AN_ERROR,
+        "Not allowed to connecto to STUN server.");
+    return;
+  }
 
   request_manager_.Send(new StunBindingRequest(this, stun_addr, TimeMillis()));
 }
