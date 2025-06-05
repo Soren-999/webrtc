@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f92f3658_95a398e4",
+        "filename": "api/jsep_ice_candidate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-05T14:08:27Z",
+      "side": 1,
+      "message": "One more question related to this.\nHere:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/jsep_session_description.cc;l\u003d248?q\u003dJsepSessionDescription::AddCandidate\u0026ss\u003dchromium\n\nWe construct a new candidate object that we then add to the collection.\nThere, it\u0027s possible that the `candidate` input argument has an empty mid().\n- See AddCandidateWithoutMid\n\nHowever, we can have a `mid` when we construct the new object.\nIn such cases, should we rather construct the new candidate using `description_-\u003econtents()[mediasection_index].mid()` than construct it with an empty mid?",
+      "parentUuid": "16d3a66c_f951df29",
+      "revId": "4f7b75cf230cb177edf30e0c19f1ce4eba19d6a8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ee93bb8_c94a7a9b",
         "filename": "api/jsep_ice_candidate.cc",
         "patchSetId": 13
