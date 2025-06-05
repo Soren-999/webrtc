@@ -68,6 +68,24 @@
       "parentUuid": "4044b139_40c8e328",
       "revId": "98f618bf17c4db61e71ca853bd5cdb5a0f1deed2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647dbb40_525ec44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-05T13:30:31Z",
+      "side": 1,
+      "message": "thanks - there was supposed to be a smiley there :-|",
+      "parentUuid": "beefca44_e1bc80fd",
+      "revId": "98f618bf17c4db61e71ca853bd5cdb5a0f1deed2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
