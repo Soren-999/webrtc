@@ -50,6 +50,29 @@
       "message": "For completeness, list the creation of `factory`and `permission_list` so that the types are obvious.",
       "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9467a24e_2f83be9c",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-06-05T11:30:38Z",
+      "side": 1,
+      "message": "Do I understand correctly that in this case, the `CheckLocalNetworkAccessPermission` would get called with an unresolved domain name? It seems that that was required for a privacy leak with Signal, see https://issues.webrtc.org/issues/42221704",
+      "range": {
+        "startLine": 1234,
+        "startChar": 4,
+        "endLine": 1234,
+        "endChar": 75
+      },
+      "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
