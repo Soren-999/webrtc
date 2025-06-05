@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f46e00a_6bc4e16a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-05T22:56:46Z",
+      "side": 1,
+      "message": "banning everything outright isn\u0027t even good for tests, this should allow expressing \"please break unless this technical debt I herewith accept\"",
+      "revId": "eeb65410d8d0f24687d679d47ed766092078fb7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
