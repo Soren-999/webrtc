@@ -181,9 +181,7 @@ TEST_F(PeerConnectionE2EQualityTestSmokeTest, MAYBE_Smoke) {
               {{"alice", network_links.first->endpoints()},
                {"charlie", network_links.second->endpoints()}}),
           network_emulation(), test::GetGlobalMetricsLogger()));
-  RunParams run_params(TimeDelta::Seconds(2));
-  run_params.enable_flex_fec_support = true;
-  RunAndCheckEachVideoStreamReceivedFrames(run_params);
+  RunAndCheckEachVideoStreamReceivedFrames(RunParams(TimeDelta::Seconds(2)));
 }
 
 #if defined(WEBRTC_MAC) || defined(WEBRTC_IOS)
@@ -305,9 +303,7 @@ TEST_F(PeerConnectionE2EQualityTestSmokeTest, MAYBE_ChangeNetworkConditions) {
     alice_node.simulation->SetConfig(config);
   });
 
-  RunParams run_params(TimeDelta::Seconds(2));
-  run_params.enable_flex_fec_support = true;
-  RunAndCheckEachVideoStreamReceivedFrames(run_params);
+  RunAndCheckEachVideoStreamReceivedFrames(RunParams(TimeDelta::Seconds(2)));
 }
 
 // IOS debug builds can be quite slow, disabling to avoid issues with timeouts.

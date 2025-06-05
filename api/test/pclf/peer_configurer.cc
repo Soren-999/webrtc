@@ -24,7 +24,7 @@
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_encoder_factory.h"
 #include "api/fec_controller.h"
-#include "api/field_trials_view.h"
+#include "api/field_trials.h"
 #include "api/ice_transport_interface.h"
 #include "api/neteq/neteq_factory.h"
 #include "api/peer_connection_interface.h"
@@ -43,6 +43,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/rtc_certificate_generator.h"
 #include "rtc_base/ssl_certificate.h"
+#include "test/create_test_field_trials.h"
 
 namespace webrtc {
 namespace webrtc_pc_e2e {
@@ -169,6 +170,10 @@ PeerConfigurer* PeerConfigurer::SetUseUlpFEC(bool value) {
 }
 PeerConfigurer* PeerConfigurer::SetUseFlexFEC(bool value) {
   params_->use_flex_fec = value;
+  absl::string_view group = value ? "Enabled" : "Disabled";
+  FieldTrials& field_trials = GetFieldTrials();
+  field_trials.Set("WebRTC-FlexFEC-03-Advertised", group);
+  field_trials.Set("WebRTC-FlexFEC-03", group);
   return this;
 }
 PeerConfigurer* PeerConfigurer::SetVideoEncoderBitrateMultiplier(
@@ -232,9 +237,18 @@ PeerConfigurer* PeerConfigurer::SetIceTransportFactory(
   return this;
 }
 
-PeerConfigurer* PeerConfigurer::SetFieldTrials(
-    std::unique_ptr<FieldTrialsView> field_trials) {
-  components_->pcf_dependencies->trials = std::move(field_trials);
+FieldTrials& PeerConfigurer::GetFieldTrials() {
+  std::unique_ptr<FieldTrials>& ptr =
+      components_->pcf_dependencies->field_trials;
+  if (ptr == nullptr) {
+    ptr = std::make_unique<FieldTrials>(CreateTestFieldTrials());
+  }
+  return *ptr;
+}
+
+PeerConfigurer* PeerConfigurer::AddFieldTrials(
+    const FieldTrials& field_trials) {
+  GetFieldTrials().Merge(field_trials);
   return this;
 }
 

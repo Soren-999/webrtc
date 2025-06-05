@@ -33,6 +33,7 @@
 #include "rtc_base/socket_server.h"
 #include "rtc_base/thread.h"
 #include "system_wrappers/include/clock.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 
 #ifdef WEBRTC_ANDROID
@@ -99,8 +100,8 @@ class PeerConnectionFieldTrialTest : public ::testing::Test {
 // Tests for the dependency descriptor field trial. The dependency descriptor
 // field trial is implemented in media/engine/webrtc_video_engine.cc.
 TEST_F(PeerConnectionFieldTrialTest, EnableDependencyDescriptorAdvertised) {
-  CreatePCFactory(FieldTrials::CreateNoGlobal(
-      "WebRTC-DependencyDescriptorAdvertised/Enabled/"));
+  CreatePCFactory(std::make_unique<FieldTrials>(
+      CreateTestFieldTrials("WebRTC-DependencyDescriptorAdvertised/Enabled/")));
 
   WrapperPtr caller = CreatePeerConnection();
   caller->AddTransceiver(MediaType::VIDEO);
@@ -132,8 +133,8 @@ TEST_F(PeerConnectionFieldTrialTest, EnableDependencyDescriptorAdvertised) {
 #define MAYBE_InjectDependencyDescriptor InjectDependencyDescriptor
 #endif
 TEST_F(PeerConnectionFieldTrialTest, MAYBE_InjectDependencyDescriptor) {
-  CreatePCFactory(FieldTrials::CreateNoGlobal(
-      "WebRTC-DependencyDescriptorAdvertised/Disabled/"));
+  CreatePCFactory(std::make_unique<FieldTrials>(CreateTestFieldTrials(
+      "WebRTC-DependencyDescriptorAdvertised/Disabled/")));
 
   WrapperPtr caller = CreatePeerConnection();
   WrapperPtr callee = CreatePeerConnection();
