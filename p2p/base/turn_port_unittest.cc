@@ -20,7 +20,6 @@
 #include "api/test/mock_async_dns_resolver.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/transport/stun.h"
-#include "test/gmock.h"
 #include "p2p/base/connection_info.h"
 #include "p2p/base/port.h"
 #include "p2p/base/port_interface.h"
@@ -33,6 +32,7 @@
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "system_wrappers/include/metrics.h"
+#include "test/gmock.h"
 #include "test/wait_until.h"
 #if defined(WEBRTC_POSIX)
 #include <dirent.h>  // IWYU pragma: keep
