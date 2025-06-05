@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'd0051c9105d286b12ca0e06027eee86eef8d23e3',
+  'chromium_revision': '8daf44889b0e714efb08549873eae2f2aca9d22a',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -33,7 +33,7 @@ vars = {
 
   # By default, download the fuchsia sdk from the public sdk directory.
   'fuchsia_sdk_cipd_prefix': 'fuchsia/sdk/core/',
-  'fuchsia_version': 'version:28.20250528.4.1',
+  'fuchsia_version': 'version:28.20250605.5.1',
   # By default, download the fuchsia images from the fuchsia GCS bucket.
   'fuchsia_images_bucket': 'fuchsia',
   'checkout_fuchsia': False,
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@04c31d25247ad4cacef8eb85edaa7cf7aa347946',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@384d5dcafc1afba03c2000c60029343c2b86f1e0',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@8bb73c885f8a1db256bb6d5ff6f9e3062e65b967',
+    'https://chromium.googlesource.com/chromium/src/testing@03f108f4df5ce534345f5812ebf70de5257f2002',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@7da247591f3fd883bacaee6cf4b00a25c6bf941a',
+    'https://chromium.googlesource.com/chromium/src/third_party@28d640f183c7abf4010d75d951710541b76ef92b',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -462,7 +462,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@60d933e9d62d33a8d58bb350dea7c27b6b18b619',
+    'https://boringssl.googlesource.com/boringssl.git@47eae51458e3d1bc1fe7459389b23c829379b518',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@2625edb085169e92cf036c236ac79ab594a7b1cc',
   'src/third_party/catapult':
@@ -479,7 +479,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@4e7e235dc89c740ddb1cca39ef2ad1fca7745be1',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@46ad34abcadcf57ec43258d90573f013887be16e',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@dcdd0fa51b65a0b1688ff6b8f0cc81908f09ded2',
   'src/third_party/flatbuffers/src':
@@ -579,7 +579,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '576110306936083fafbdab5594b96d25d4b4106d',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '5a1177aedb0839a3a3361ab7aca2db21a253bebe',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + '28bf5df73ef2f345a936d9cc95d64ba8ed426a53',
   'src/third_party/libvpx/source/libvpx':
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@86b5af4ea0d9a43be79f1ba936fea5fcb938c86f',
+    'https://chromium.googlesource.com/chromium/src/tools@289a482e13914d239746316675e2451c43441650',
 
   'src/third_party/espresso': {
       'packages': [
