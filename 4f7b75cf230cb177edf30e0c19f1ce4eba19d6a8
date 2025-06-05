@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cbc9c9d_8b0c0a50",
+        "filename": "api/jsep_ice_candidate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-05T10:16:51Z",
+      "side": 1,
+      "message": "I\u0027m unhappy about this ... there are really 3 states to consider:\n- mid but no index\n- index but no mid\n- index and mid\n\nyou can\u0027t figure out which of those are equivalent without access to the mid \u003c-\u003e index mapping table, which is not findable from the candidate.\n\nIn the cases where one of the fields is set and matches the other, we\u0027re OK. But I\u0027d like to make it a programming error (CHECK or DCHECK) to match two candidates where one has the mid and the other one has the index.\n\nI\u0027d also like to CHECK the case where index matches but mid doesn\u0027t, or vice versa.\n\nAny collection of candidates should be consistent in which field it requires to have filled, and trying to find a candidate in that collection without knowing the field that is required to have filled is a programming error.",
+      "parentUuid": "6020d7f6_60ee2981",
+      "revId": "4f7b75cf230cb177edf30e0c19f1ce4eba19d6a8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ee93bb8_c94a7a9b",
         "filename": "api/jsep_ice_candidate.cc",
         "patchSetId": 13
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "The intent is to match the behavior of the other remove() method, and that method removes the first match.\n\n`c_find_if` only finds the first match and the call to erase() only erases one candidate.\n\nHaving said that, the lines between how HasCandidate() and the remove() method(s) identify a candidate, are a bit blurry.",
       "parentUuid": "9ee93bb8_c94a7a9b",
+      "revId": "4f7b75cf230cb177edf30e0c19f1ce4eba19d6a8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21919187_f997a689",
+        "filename": "api/jsep_ice_candidate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-05T10:16:51Z",
+      "side": 1,
+      "message": "ah ... I did not check the semantics of c_find_if. Too many languages.\n\nBut yes, getting HasCandidate(candidate); remove(candidate) and then HasCandidate(candidate) return true seems like it would confuse the average programmer, so it would be better to avoid that semantic.",
+      "parentUuid": "d5bc540f_c44eb618",
       "revId": "4f7b75cf230cb177edf30e0c19f1ce4eba19d6a8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
