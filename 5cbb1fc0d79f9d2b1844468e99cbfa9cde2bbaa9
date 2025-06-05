@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "302499d6_78a9f3ce",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-06-05T12:18:17Z",
+      "side": 1,
+      "message": "Re-opening, as I think that this is something that we should address. For LNA to make sense for privacy purposes, we should make sure that there are no ways through which connections to the local network can be made without a permission prompt. Without resolving the IP address, we wouldn\u0027t know whether or not the connection will be to the local network.",
+      "parentUuid": "86decb18_4ad1afa2",
+      "range": {
+        "startLine": 1234,
+        "startChar": 4,
+        "endLine": 1234,
+        "endChar": 75
+      },
+      "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cc26da8_f7275504",
         "filename": "p2p/base/p2p_transport_channel.cc",
         "patchSetId": 9
