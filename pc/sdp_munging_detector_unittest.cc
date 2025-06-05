@@ -7,6 +7,7 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
+#include "pc/sdp_munging_detector.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -62,6 +63,7 @@
 #include "system_wrappers/include/metrics.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/scoped_key_value_config.h"
 #include "test/wait_until.h"
 
 // This file contains unit tests that relate to the behavior of the
@@ -201,6 +203,67 @@ TEST_F(SdpMungingTest, DISABLED_ReportUMAMetricsWithNoMunging) {
   EXPECT_THAT(metrics::Samples(
                   "WebRTC.PeerConnection.SdpMunging.Answer.ConnectionClosed"),
               ElementsAre(Pair(SdpMungingType::kNoModification, 1)));
+}
+
+TEST_F(SdpMungingTest, DenyList) {
+  // Don't munge and you are good.
+  EXPECT_FALSE(IsSdpMungingForbiddenForTesting(
+      SdpMungingType::kNoModification, FieldTrials::CreateNoGlobal("")));
+  // Empty string (default) means everything is allowed from the perspective of
+  // the trial.
+  EXPECT_FALSE(IsSdpMungingForbiddenForTesting(
+      SdpMungingType::kUnknownModification, empty_field_trials));
+
+  EXPECT_TRUE(IsSdpMungingForbiddenForTesting(
+      SdpMungingType::kUnknownModification,
+      FieldTrials::CreateNoGlobal("WebRTC-NoSdpMangleForTesting/1/")));
+
+  EXPECT_TRUE(IsSdpMungingForbiddenForTesting(
+      SdpMungingType::kWithoutCreateAnswer,
+      FieldTrials::CreateNoGlobal("WebRTC-NoSdpMangleForTesting/1,2/"));
+}
+
+TEST_F(SdpMungingTest, DenyListThrows) {
+  // Legacy simulcast is going to stay with us for quite a while.
+  auto pc = CreatePeerConnection(
+      FieldTrials::CreateNoGlobal("WebRTC-NoSdpMangleForTesting/83/"));
+  pc->AddAudioTrack("audio_track", {});
+
+  auto offer = pc->CreateOffer();
+  auto& transport_infos = offer->description()->transport_infos();
+  ASSERT_EQ(transport_infos.size(), 1u);
+  transport_infos[0].description.ice_ufrag =
+      "amungediceufragthisshouldberejected";
+  RTCError error;
+  // Ufrag is rejected.
+  EXPECT_FALSE(pc->SetLocalDescription(std::move(offer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.SdpOutcome.Rejected"),
+      ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.Outcome"),
+      ElementsAre(Pair(static_cast<int>(SdpMungingOutcome::kRejected), 1)));
+  // Don't munge and you are good.
+  EXPECT_FALSE(IsSdpMungingForbiddenForTesting(SdpMungingType::kNoModification,
+                                               empty_field_trials));
+  // Empty string (default) means everything is allowed from the perspective of
+  // the trial.
+  EXPECT_FALSE(IsSdpMungingForbiddenForTesting(
+      SdpMungingType::kUnknownModification, empty_field_trials));
+
+  test::ScopedKeyValueConfig unknown_forbidden_field_trial(
+      "WebRTC-NoSdpMangleForTesting/1/");
+  EXPECT_TRUE(IsSdpMungingForbiddenForTesting(
+      SdpMungingType::kUnknownModification, unknown_forbidden_field_trial));
+
+  test::ScopedKeyValueConfig legacy_simulcast_field_trial(
+      "WebRTC-NoSdpMangleForTesting/1,83/");
+  EXPECT_TRUE(IsSdpMungingForbiddenForTesting(
+      SdpMungingType::kVideoCodecsLegacySimulcast,
+      legacy_simulcast_field_trial));
 }
 
 TEST_F(SdpMungingTest, InitialSetLocalDescriptionWithoutCreateOffer) {

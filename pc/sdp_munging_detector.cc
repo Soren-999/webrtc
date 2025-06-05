@@ -13,8 +13,12 @@
 #include <algorithm>
 #include <cstddef>
 #include <string>
+#include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/strings/str_split.h"
+#include "absl/strings/string_view.h"
+#include "api/field_trials_view.h"
 #include "api/jsep.h"
 #include "api/media_types.h"
 #include "api/uma_metrics.h"
@@ -561,6 +565,22 @@ bool HasUfragSdpMunging(const SessionDescriptionInterface* sdesc,
     }
   }
   return false;
+}
+
+bool IsSdpMungingForbiddenForTesting(SdpMungingType sdp_munging_type,
+                                     const FieldTrialsView& trials) {
+  if (sdp_munging_type == SdpMungingType::kNoModification) {
+    return false;
+  }
+  std::string trial = trials.Lookup("WebRTC-NoSdpMangleForTesting");
+  if (trial.empty()) {
+    return false;
+  }
+  const std::vector<absl::string_view> allowed_types =
+      absl::StrSplit(trial, ',');
+  return absl::c_find(allowed_types,
+                      std::to_string(static_cast<int>(sdp_munging_type))) !=
+         allowed_types.end();
 }
 
 }  // namespace webrtc
