@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '5321f5034e6293511d43b3d68c4a604dce927f0d',
+  'chromium_revision': '39d0bad60ed2607eebe96ef234d4695751fbc6c6',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -82,9 +82,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@e775f2a79552768055be4a7dfdcbed9ebe04680c',
+    'https://chromium.googlesource.com/chromium/src/testing@3f5fa3dcae68a08a191932754b778cf6cf0d6df6',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@76e387c130143d1d1f8da0d7c0d87aaeca1fabf5',
+    'https://chromium.googlesource.com/chromium/src/third_party@227fb2ec84457dd6e60ac39b6587898d22dcea39',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -421,7 +421,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/error_prone',
-               'version': 'd635j0CoYfvepgbzkY8HflRSqwy4iELc08Rp569cJgkC',
+               'version': 'OFmDaNXqS5PTb5YKd4fCb0Y4cK4ImQXeZISzw9p1ILcC',
           },
       ],
       'condition': 'checkout_android',
@@ -443,7 +443,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/lint',
-               'version': 'xY4TOq8o-UL3ddPKL_Md8HxqA-8zygxI2qe4TOy99UwC',
+               'version': 'B12WztL3EZsuJ7B1dMlfrnCHVd4n5qgxf_HYDQyzOkAC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
@@ -479,7 +479,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@929a231882e75db7c07ba70221eb3acec6bdd93f',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@e3b495f7e36d7685d95432ed23a87ac7ec8a3a60',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@dcdd0fa51b65a0b1688ff6b8f0cc81908f09ded2',
   'src/third_party/flatbuffers/src':
@@ -545,7 +545,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/kotlin_stdlib',
-              'version': 'rpUUmx1WubcWDLsaVwMk5UypaiqZ7MKMjRFLvJPCRHIC',
+              'version': 'Mc9HaD_2yySsh6UsClUG1vyaXh_UKNCiwjHdrCuTp1kC',
           },
       ],
       'condition': 'checkout_android',
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@6baa3c196f8bcb3db6228c4a7dcf967717cc94a5',
+    'https://chromium.googlesource.com/chromium/src/tools@66a155a39746f4b06d3f37e365318804d12ba2cd',
 
   'src/third_party/espresso': {
       'packages': [
@@ -688,7 +688,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/manifest_merger',
-               'version': '08J0vF1HTJjf04BVy5fG5CWz9mJamI6-WLN9zSX7ZwEC',
+               'version': '1QtZ_gZ5icFNOEvVrY34lJgcC2XoXxBfgPmz-eBrk7UC',
           },
       ],
       'condition': 'checkout_android',
@@ -775,15 +775,15 @@ deps = {
       'packages': [
         {
           'package': 'infra/tools/luci/cas/${{platform}}',
-          'version': 'git_revision:2880e60d7b3b36816481c9d86893d750512514b6',
+          'version': 'git_revision:4ee25ef52cdb1d0ce5bba817578a4b40381bc39e',
         },
         {
           'package': 'infra/tools/luci/isolate/${{platform}}',
-          'version': 'git_revision:2880e60d7b3b36816481c9d86893d750512514b6',
+          'version': 'git_revision:4ee25ef52cdb1d0ce5bba817578a4b40381bc39e',
         },
         {
           'package': 'infra/tools/luci/swarming/${{platform}}',
-          'version': 'git_revision:2880e60d7b3b36816481c9d86893d750512514b6',
+          'version': 'git_revision:4ee25ef52cdb1d0ce5bba817578a4b40381bc39e',
         }
       ],
       'dep_type': 'cipd',
