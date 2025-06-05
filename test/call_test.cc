@@ -57,6 +57,7 @@
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/task_queue_for_test.h"
+#include "test/create_test_field_trials.h"
 #include "test/encoder_settings.h"
 #include "test/fake_decoder.h"
 #include "test/fake_encoder.h"
@@ -65,7 +66,6 @@
 #include "test/gtest.h"
 #include "test/network/simulated_network.h"
 #include "test/rtp_rtcp_observer.h"
-#include "test/testsupport/file_utils.h"
 #include "test/video_test_constants.h"
 #include "video/config/video_encoder_config.h"
 
@@ -73,7 +73,8 @@ namespace webrtc {
 namespace test {
 
 CallTest::CallTest()
-    : env_(CreateEnvironment(&field_trials_)),
+    : field_trials_(CreateTestFieldTrials()),
+      env_(CreateEnvironment(&field_trials_)),
       send_env_(env_),
       recv_env_(env_),
       audio_send_config_(/*send_transport=*/nullptr),
