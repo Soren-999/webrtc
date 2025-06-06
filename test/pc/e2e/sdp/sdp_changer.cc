@@ -564,6 +564,7 @@ SignalingInterceptor::PatchAnswererIceCandidates(
     ArrayView<const IceCandidateInterface* const> candidates) {
   std::vector<std::unique_ptr<IceCandidateInterface>> out;
   for (auto* candidate : candidates) {
+    RTC_DCHECK(!candidate->sdp_mid().empty());
     auto simulcast_info_it =
         context_.simulcast_infos_by_rid.find(candidate->sdp_mid());
     if (simulcast_info_it != context_.simulcast_infos_by_rid.end()) {
@@ -574,7 +575,8 @@ SignalingInterceptor::PatchAnswererIceCandidates(
                                        candidate->candidate()));
     } else if (!context_.simulcast_infos_by_rid.empty()) {
       // When using simulcast and bundle, put everything on the first m-line.
-      out.push_back(CreateIceCandidate("", 0, candidate->candidate()));
+      const std::string sdp_mid = context_.simulcast_infos[0].mid;
+      out.push_back(CreateIceCandidate(sdp_mid, 0, candidate->candidate()));
     } else {
       out.push_back(CreateIceCandidate(candidate->sdp_mid(),
                                        candidate->sdp_mline_index(),

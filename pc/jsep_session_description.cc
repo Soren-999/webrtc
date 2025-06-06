@@ -227,8 +227,6 @@ bool JsepSessionDescription::AddCandidate(
   if (!GetMediasectionIndex(candidate, &mediasection_index)) {
     return false;
   }
-  if (mediasection_index >= number_of_mediasections())
-    return false;
   const std::string& content_name =
       description_->contents()[mediasection_index].mid();
   const TransportInfo* transport_info =
@@ -245,9 +243,15 @@ bool JsepSessionDescription::AddCandidate(
     updated_candidate.set_password(transport_info->description.ice_pwd);
   }
 
+  // Use `content_name` as the mid for the updated candidate.
+  // The `candidate->sdp_mid()` property *should* be the same value but
+  // in case of a programmer error, we have this DCHECK. In release
+  // builds we prefer the looked-up mid however and don't fail for backwards
+  // compatibility reasons.
+  // See also the `AddCandidateWithoutMid` test.
+  RTC_DCHECK_EQ(candidate->sdp_mid(), content_name) << *candidate;
   std::unique_ptr<JsepIceCandidate> updated_candidate_wrapper(
-      new JsepIceCandidate(candidate->sdp_mid(),
-                           static_cast<int>(mediasection_index),
+      new JsepIceCandidate(content_name, static_cast<int>(mediasection_index),
                            updated_candidate));
   if (!candidate_collection_[mediasection_index].HasCandidate(
           updated_candidate_wrapper.get())) {

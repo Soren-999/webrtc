@@ -169,19 +169,40 @@ TEST_F(JsepSessionDescriptionTest, CheckSessionDescription) {
 }
 
 // Test that we can add a candidate to a session description without MID.
-TEST_F(JsepSessionDescriptionTest, AddCandidateWithoutMid) {
-  JsepIceCandidate jsep_candidate("", 0, candidate_);
-  EXPECT_TRUE(jsep_desc_->AddCandidate(&jsep_candidate));
-  const IceCandidateCollection* ice_candidates = jsep_desc_->candidates(0);
+// This will crash in DCHECK enabled builds, but pass with DCHECKs off.
+TEST(JsepSessionDescriptionDeathTest, AddCandidateWithoutMid) {
+  webrtc::Candidate candidate(webrtc::ICE_CANDIDATE_COMPONENT_RTP, "udp",
+                              webrtc::SocketAddress("127.0.0.1", 1234), 1, "",
+                              "", IceCandidateType::kHost, 0, "1");
+  auto jsep_desc = std::make_unique<JsepSessionDescription>(SdpType::kOffer);
+  ASSERT_TRUE(jsep_desc->Initialize(
+      CreateCricketSessionDescription(),
+      /*session_id=*/absl::StrCat(webrtc::CreateRandomId64()),
+      /*session_version=*/absl::StrCat(webrtc::CreateRandomId())));
+  // Specify an empty `sdp_mid` but a valid index.
+  JsepIceCandidate jsep_candidate("", 0, candidate);
+#if RTC_DCHECK_IS_ON
+#if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
+  EXPECT_DEATH(jsep_desc->AddCandidate(&jsep_candidate), "");
+#else
+  // DCHECK is on but death tests aren't supported. We can't continue since we'd
+  // hit the DCHECK inside AddCandidate.
+#endif
+#else
+  // DCHECK is off but supplying an empty mid should still not fail
+  // for backwards compatibility reasons.
+  EXPECT_TRUE(jsep_desc->AddCandidate(&jsep_candidate));
+  const IceCandidateCollection* ice_candidates = jsep_desc->candidates(0);
   ASSERT_TRUE(ice_candidates != nullptr);
   EXPECT_EQ(1u, ice_candidates->count());
   const IceCandidateInterface* ice_candidate = ice_candidates->at(0);
   ASSERT_TRUE(ice_candidate != nullptr);
-  candidate_.set_username(kCandidateUfragVoice);
-  candidate_.set_password(kCandidatePwdVoice);
-  EXPECT_TRUE(ice_candidate->candidate().IsEquivalent(candidate_));
+  candidate.set_username(kCandidateUfragVoice);
+  candidate.set_password(kCandidatePwdVoice);
+  EXPECT_TRUE(ice_candidate->candidate().IsEquivalent(candidate));
   EXPECT_EQ(0, ice_candidate->sdp_mline_index());
-  EXPECT_EQ(0u, jsep_desc_->candidates(1)->count());
+  EXPECT_EQ(0u, jsep_desc->candidates(1)->count());
+#endif
 }
 
 // Test that we can add and remove candidates to a session description with
@@ -240,7 +261,8 @@ TEST_F(JsepSessionDescriptionTest, AddBadCandidate) {
 // Tests that repeatedly adding the same candidate, with or without credentials,
 // does not increase the number of candidates in the description.
 TEST_F(JsepSessionDescriptionTest, AddCandidateDuplicates) {
-  JsepIceCandidate jsep_candidate("", 0, candidate_);
+  // This test assumes 'audio' is the first mid.
+  JsepIceCandidate jsep_candidate("audio", 0, candidate_);
   EXPECT_TRUE(jsep_desc_->AddCandidate(&jsep_candidate));
   EXPECT_EQ(1u, jsep_desc_->candidates(0)->count());
 
@@ -252,7 +274,7 @@ TEST_F(JsepSessionDescriptionTest, AddCandidateDuplicates) {
   // populated.
   candidate_.set_username(kCandidateUfragVoice);
   candidate_.set_password(kCandidatePwdVoice);
-  JsepIceCandidate jsep_candidate_with_credentials("", 0, candidate_);
+  JsepIceCandidate jsep_candidate_with_credentials("audio", 0, candidate_);
 
   // This should also be identified as redundant and ignored.
   EXPECT_TRUE(jsep_desc_->AddCandidate(&jsep_candidate_with_credentials));
