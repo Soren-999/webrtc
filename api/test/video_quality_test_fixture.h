@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "api/fec_controller.h"
+#include "api/field_trials.h"
 #include "api/media_types.h"
 #include "api/network_state_predictor.h"
 #include "api/rtp_parameters.h"
@@ -126,6 +127,11 @@ class VideoQualityTestFixtureInterface {
     std::unique_ptr<NetworkBehaviorInterface> sender_network;
     std::unique_ptr<NetworkBehaviorInterface> receiver_network;
 
+    // Additional field trials to configure clients with.
+    // Note that these field trials are appended to field trials pre-created
+    // by the fixture and thus, unlike other field trials for testing, shouldn't
+    // be initialized with 'CreateTestFieldTrials'.
+    FieldTrials field_trials{""};
     std::unique_ptr<FecControllerFactoryInterface> fec_controller_factory;
     std::unique_ptr<VideoEncoderFactory> video_encoder_factory;
     std::unique_ptr<VideoDecoderFactory> video_decoder_factory;
