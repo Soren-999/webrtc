@@ -568,14 +568,13 @@ TEST_P(PeerConnectionIceTest,
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
   auto* audio_content =
       GetFirstAudioContent(caller->pc()->local_description()->description());
-  std::unique_ptr<IceCandidateInterface> ice_candidate =
+  std::unique_ptr<IceCandidate> ice_candidate =
       CreateIceCandidate(audio_content->mid(), 0, candidate);
 
   ASSERT_TRUE(caller->pc()->AddIceCandidate(ice_candidate.get()));
 
   caller->pc()->Close();
-
-  EXPECT_FALSE(caller->pc()->RemoveIceCandidates({candidate}));
+  EXPECT_FALSE(caller->pc()->RemoveIceCandidate(ice_candidate.get()));
 }
 
 TEST_P(PeerConnectionIceTest,
@@ -596,7 +595,7 @@ TEST_P(PeerConnectionIceTest,
   std::unique_ptr<IceCandidateInterface> ice_candidate =
       CreateIceCandidate(audio_content->mid(), 0, candidate);
   EXPECT_TRUE(caller->pc()->AddIceCandidate(ice_candidate.get()));
-  EXPECT_TRUE(caller->pc()->RemoveIceCandidates({candidate}));
+  EXPECT_TRUE(caller->pc()->RemoveIceCandidate(ice_candidate.get()));
 }
 
 TEST_P(PeerConnectionIceTest, RemoveCandidateRemovesFromRemoteDescription) {
@@ -610,8 +609,11 @@ TEST_P(PeerConnectionIceTest, RemoveCandidateRemovesFromRemoteDescription) {
       caller->SetRemoteDescription(callee->CreateAnswerAndSetAsLocal()));
 
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
-  ASSERT_TRUE(caller->AddIceCandidate(&candidate));
-  EXPECT_TRUE(caller->pc()->RemoveIceCandidates({candidate}));
+  std::unique_ptr<IceCandidateInterface> ice_candidate =
+      caller->CreateJsepCandidateForFirstTransport(&candidate);
+
+  ASSERT_TRUE(caller->pc()->AddIceCandidate(ice_candidate.get()));
+  EXPECT_TRUE(caller->pc()->RemoveIceCandidate(ice_candidate.get()));
   EXPECT_EQ(0u, caller->GetIceCandidatesFromRemoteDescription().size());
 }
 
@@ -1604,7 +1606,7 @@ TEST_P(PeerConnectionIceTest, PrefersMidOverMLineIndex) {
   std::unique_ptr<IceCandidateInterface> ice_candidate =
       CreateIceCandidate(audio_content->mid(), 65535, candidate);
   EXPECT_TRUE(caller->pc()->AddIceCandidate(ice_candidate.get()));
-  EXPECT_TRUE(caller->pc()->RemoveIceCandidates({candidate}));
+  EXPECT_TRUE(caller->pc()->RemoveIceCandidate(ice_candidate.get()));
 }
 
 }  // namespace webrtc
