@@ -290,6 +290,7 @@ rtc_library("webrtc_opus") {
     "../../api/environment",
     "../../api/units:time_delta",
     "../../common_audio",
+    "../../media:media_constants",
     "../../rtc_base:buffer",
     "../../rtc_base:checks",
     "../../rtc_base:logging",
