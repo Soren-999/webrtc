@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28e1ee6_c8b17255",
+        "filename": "modules/audio_coding/neteq/sync_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-06T09:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c5e215f_37b74d16",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "35245c80145c90fe419794089caf5d07a480dd84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5570d2a8_b2587d73",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "In terms of checks in practice, it basically relies on checks in AudioFrame, InterleavedView and NetEqImpl. SyncBuffer just has a dcheck for the channels, but this comment is just to help the next person looking at the code understand it.",
       "parentUuid": "5570d2a8_b2587d73",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 74
+      },
+      "revId": "35245c80145c90fe419794089caf5d07a480dd84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc61b968_594c18f6",
+        "filename": "modules/audio_coding/neteq/sync_buffer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-06T09:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac80eb96_52a274d1",
       "range": {
         "startLine": 87,
         "startChar": 4,
