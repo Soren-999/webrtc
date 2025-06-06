@@ -20,6 +20,7 @@
 #include "absl/algorithm/container.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "rtc_base/boringssl_certificate.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/openssl.h"
 // IWYU pragma: begin_keep
