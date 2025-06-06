@@ -67,6 +67,24 @@
       "message": "In this test I put the test configs right above the test class and test. I think it\u0027s more readable this way, but happy to move it to the anonymous namespace as well. If this is OK with you, I can move the configs in the other files to be closer to the test.",
       "revId": "064d0078e5ba9670675e98d2ec59b1a75c209c1a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e7b707_9c90024b",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2186,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-06T11:41:11Z",
+      "side": 1,
+      "message": "actually I\u0027d move it even closer, just above the TEST_P, since that\u0027s the only place it\u0027s used.\n\nFor local variables, the style guide says \"We encourage you to declare them in a scope as local as possible, and as close to the first use as possible.\" (https://google.github.io/styleguide/cppguide.html#Local_Variables) - even though it doesn\u0027t say the same thing for globals, I think use-once statics should use the same logic.",
+      "parentUuid": "9dee9985_5d7953df",
+      "revId": "064d0078e5ba9670675e98d2ec59b1a75c209c1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd5fa45_01d79942",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-06T11:41:11Z",
+      "side": 1,
+      "message": "Please capitalize the leading L - I read it as \"I\" because it was at the start of the sentence, and got confused.",
+      "revId": "6cacc4d205596b19e6d03f4d05d839c390065d09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357dfa01_72723b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-06T11:41:11Z",
+      "side": 1,
+      "message": "Some minor commentary.",
+      "revId": "6cacc4d205596b19e6d03f4d05d839c390065d09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613000b1_2ab27735",
+        "filename": "p2p/base/stun_port.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-06T11:41:11Z",
+      "side": 1,
+      "message": "See comment below about naming.",
+      "revId": "6cacc4d205596b19e6d03f4d05d839c390065d09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bddcee_2b56956a",
+        "filename": "p2p/base/stun_port_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-06T11:41:11Z",
+      "side": 1,
+      "message": "WebRTC is keeping to absl::string_view due to supporting some platforms where there is a difference. Please don\u0027t be special.",
+      "revId": "6cacc4d205596b19e6d03f4d05d839c390065d09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798e6df4_5f478480",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-06T11:41:11Z",
+      "side": 1,
+      "message": "There\u0027s a lot of stuff under WebRTC, so it\u0027s nice to make it hierarchical - I suggest WebRTC.PeerConnection.Turn.ServerAddressType instead (we don\u0027t do all-caps words either).",
+      "revId": "6cacc4d205596b19e6d03f4d05d839c390065d09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1720ef94_da5b4bb3",
+        "filename": "pc/peer_connection_histogram_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-06T11:41:11Z",
+      "side": 1,
+      "message": "Wrapping tests in an anon namespace is good, but you can move the end-of-namespace to the bottom of the file. It\u0027s just inattention that has led to it not being there already.",
+      "revId": "6cacc4d205596b19e6d03f4d05d839c390065d09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
