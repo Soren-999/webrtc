@@ -16,6 +16,24 @@
       "message": "Suggest to make it NoSdpMangleFilter - this may be a way to roll out disabling of categories with a Finch experiment instead of a code change; I had not been looking forward to define one field trial per combination of features I want to disable.",
       "revId": "d36f26b09d982c8bdbd2d36ff05f988dd5b03b1d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a67513_29ebf01d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-06T17:21:15Z",
+      "side": 1,
+      "message": "Good point, I wasn\u0027t looking forward to a killswitch per type either.\n\nThe requirements are slightly different though...\nFor rollout we want to have a denylist.\nFor E2E testing we want an allowlist and throw by default so when something gets added by libWebRTC there is early feedback.",
+      "parentUuid": "b74764e0_f260d4a9",
+      "revId": "d36f26b09d982c8bdbd2d36ff05f988dd5b03b1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
