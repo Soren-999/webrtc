@@ -10,6 +10,8 @@
 
 #include "rtc_base/ssl_stream_adapter.h"
 
+#include "test/gtest.h"
+
 #ifdef OPENSSL_IS_BORINGSSL
 #include <openssl/digest.h>
 #else

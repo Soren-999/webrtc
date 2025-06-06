@@ -15,6 +15,7 @@
 
 #include "absl/strings/string_view.h"
 #include "rtc_base/buffer.h"
+#include "rtc_base/openssl_key_pair.h"
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_identity.h"
 
@@ -35,7 +36,6 @@
 #include "rtc_base/logging.h"
 #include "rtc_base/message_digest.h"
 #include "rtc_base/openssl_digest.h"
-#include "rtc_base/openssl_identity.h"
 #include "rtc_base/openssl_utility.h"
 
 namespace webrtc {
