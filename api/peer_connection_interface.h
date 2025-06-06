@@ -1133,6 +1133,8 @@ class RTC_EXPORT PeerConnectionInterface : public webrtc::RefCountInterface {
   [[deprecated("Use IceCandidate version")]]
   virtual bool RemoveIceCandidates(
       const std::vector<Candidate>& candidates) = 0;
+  virtual bool RemoveIceCandidates(
+      const IceCandidateCollection& candidates) = 0;
 
   // SetBitrate limits the bandwidth allocated for all RTP streams sent by
   // this PeerConnection. Other limitations might affect these limits and
