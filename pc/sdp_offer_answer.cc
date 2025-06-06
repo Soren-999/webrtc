@@ -5325,7 +5325,6 @@ bool SdpOfferAnswerHandler::ReadyToUseRemoteCandidate(
   if (!result.ok()) {
     RTC_LOG(LS_ERROR) << "ReadyToUseRemoteCandidate: Invalid candidate. "
                       << result.error().message();
-
     *valid = false;
     return false;
   }

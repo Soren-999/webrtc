@@ -402,6 +402,9 @@ TEST_F(SdpMungingTest, IceUfragRestrictedAddresses) {
       {"127.0.1.1:23456", true},  {"8.8.8.8:3456", true},
   };
 
+  const std::string sdp_mid =
+      caller->pc()->remote_description()->description()->contents()[0].mid();
+
   int num_blocked = 0;
   for (const auto& address_test : address_tests) {
     std::optional<RTCError> result;
@@ -409,7 +412,7 @@ TEST_F(SdpMungingTest, IceUfragRestrictedAddresses) {
         tmpl, absl::StrReplaceAll(address_test.first, {{":", " "}}).c_str());
     caller->pc()->AddIceCandidate(
         std::unique_ptr<IceCandidateInterface>(
-            CreateIceCandidate("", 0, candidate, nullptr)),
+            CreateIceCandidate(sdp_mid, 0, candidate, nullptr)),
         [&result](RTCError error) { result = error; });
 
     ASSERT_THAT(

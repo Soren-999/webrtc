@@ -2619,11 +2619,14 @@ TEST_P(PeerConnectionIntegrationTestWithFakeClock,
       first_report->GetStatsOfType<RTCRemoteIceCandidateStats>();
   ASSERT_EQ(first_candidate_stats.size(), 0u);
 
+  const std::string sdp_mid =
+      caller()->pc()->remote_description()->description()->contents()[0].mid();
+
   // Add a "fake" candidate.
   std::optional<RTCError> result;
   caller()->pc()->AddIceCandidate(
       absl::WrapUnique(CreateIceCandidate(
-          "", 0,
+          sdp_mid, 0,
           "candidate:2214029314 1 udp 2122260223 127.0.0.1 49152 typ host",
           nullptr)),
       [&result](RTCError r) { result = r; });
