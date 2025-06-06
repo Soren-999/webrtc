@@ -245,9 +245,15 @@ bool JsepSessionDescription::AddCandidate(
     updated_candidate.set_password(transport_info->description.ice_pwd);
   }
 
+  // Use `content_name` as the mid for the updated candidate.
+  // The `candidate->sdp_mid()` property *should* be the same value but
+  // in case of a programmer error, we have this DCHECK but in release
+  // builds we prefer the looked-up mid and don't fail for backwards
+  // compatibility reasons (i.e. this situation has historically not failed).
+  // See also the `AddCandidateWithoutMid` test.
+  RTC_DCHECK_EQ(candidate->sdp_mid(), content_name) << *candidate;
   std::unique_ptr<JsepIceCandidate> updated_candidate_wrapper(
-      new JsepIceCandidate(candidate->sdp_mid(),
-                           static_cast<int>(mediasection_index),
+      new JsepIceCandidate(content_name, static_cast<int>(mediasection_index),
                            updated_candidate));
   if (!candidate_collection_[mediasection_index].HasCandidate(
           updated_candidate_wrapper.get())) {
