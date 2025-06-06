@@ -255,9 +255,17 @@ class RTC_EXPORT SessionDescriptionInterface {
   // `candidate.sdp_mline_index()`.
   virtual bool AddCandidate(const IceCandidate* candidate) = 0;
 
+  // Removes the specified candidate from the description.
+  //
+  // Returns false if the session description does not have a media section
+  // that corresponds to `candidate.sdp_mid()` or `candidate.sdp_mline_index()`.
+  virtual bool RemoveCandidate(const IceCandidate* candidate) = 0;
+
   // Removes the candidates from the description, if found.
   //
   // Returns the number of candidates removed.
+  // TODO: webrtc:42233526 - Deprecate and eventually remove this method in
+  // favor of the IceCandidate version.
   virtual size_t RemoveCandidates(const std::vector<Candidate>& candidates);
 
   // Returns the number of m= sections in the session description.
