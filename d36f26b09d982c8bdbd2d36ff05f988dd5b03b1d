@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74764e0_f260d4a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-06T09:47:07Z",
+      "side": 1,
+      "message": "Suggest to make it NoSdpMangleFilter - this may be a way to roll out disabling of categories with a Finch experiment instead of a code change; I had not been looking forward to define one field trial per combination of features I want to disable.",
+      "revId": "d36f26b09d982c8bdbd2d36ff05f988dd5b03b1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
