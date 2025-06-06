@@ -311,7 +311,7 @@ bool JsepSessionDescription::ToString(std::string* out) const {
 
 bool JsepSessionDescription::GetMediasectionIndex(const IceCandidate* candidate,
                                                   size_t* index) {
-  if (!candidate || !index || !description_) {
+  if (!candidate || !index || !description_ || !description_) {
     return false;
   }
 
