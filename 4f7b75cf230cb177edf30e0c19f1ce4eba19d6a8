@@ -160,6 +160,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "600eb075_440c75a5",
+        "filename": "api/jsep_ice_candidate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-06T12:31:55Z",
+      "side": 1,
+      "message": "sg. FYI - I\u0027m trying that out here:\nhttps://webrtc-review.googlesource.com/c/src/+/395600",
+      "parentUuid": "b0c94e27_93c55d71",
+      "revId": "4f7b75cf230cb177edf30e0c19f1ce4eba19d6a8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee93bb8_c94a7a9b",
