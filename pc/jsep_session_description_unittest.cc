@@ -181,6 +181,7 @@ TEST_F(JsepSessionDescriptionTest, AddCandidateWithoutMid) {
   candidate_.set_password(kCandidatePwdVoice);
   EXPECT_TRUE(ice_candidate->candidate().IsEquivalent(candidate_));
   EXPECT_EQ(0, ice_candidate->sdp_mline_index());
+  EXPECT_EQ("audio", ice_candidate->sdp_mid());
   EXPECT_EQ(0u, jsep_desc_->candidates(1)->count());
 }
 
