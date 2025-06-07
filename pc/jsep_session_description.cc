@@ -226,8 +226,6 @@ bool JsepSessionDescription::AddCandidate(
   if (!GetMediasectionIndex(candidate, &mediasection_index)) {
     return false;
   }
-  if (mediasection_index >= number_of_mediasections())
-    return false;
   const std::string& content_name =
       description_->contents()[mediasection_index].mid();
   const TransportInfo* transport_info =
@@ -244,10 +242,16 @@ bool JsepSessionDescription::AddCandidate(
     updated_candidate.set_password(transport_info->description.ice_pwd);
   }
 
-  std::unique_ptr<JsepIceCandidate> updated_candidate_wrapper(
-      new JsepIceCandidate(candidate->sdp_mid(),
-                           static_cast<int>(mediasection_index),
-                           updated_candidate));
+  // Use `content_name` as the mid for the updated candidate. The
+  // `candidate->sdp_mid()` property *should* be the same. However, in some
+  // cases specifying an empty mid but a valid index is a way to add a candidate
+  // without knowing (or caring about) the mid. This is done in several tests.
+  RTC_DCHECK(candidate->sdp_mid().empty() ||
+             candidate->sdp_mid() == content_name)
+      << "sdp_mid='" << candidate->sdp_mid() << "' content_name='"
+      << content_name << "'";
+  auto updated_candidate_wrapper = std::make_unique<IceCandidate>(
+      content_name, static_cast<int>(mediasection_index), updated_candidate);
   if (!candidate_collection_[mediasection_index].HasCandidate(
           updated_candidate_wrapper.get())) {
     candidate_collection_[mediasection_index].add(
