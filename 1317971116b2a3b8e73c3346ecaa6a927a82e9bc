@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf48ebc2_a6d399d8",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-07T15:19:48Z",
+      "side": 0,
+      "message": "removing this redundant check since GetMediasectionIndex() must return a legal index if it returns true (and this is the only method that checks both the return value and index).",
+      "revId": "1317971116b2a3b8e73c3346ecaa6a927a82e9bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

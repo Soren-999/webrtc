@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071c1c4c_e271e4cf",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-07T15:19:48Z",
+      "side": 1,
+      "message": "it is a bit strange that the contract that this method implements is the following:\n\n* Candidate.transport_name() must be set to a value that matches the mid().\n* In practice the transport_name() property is set to a transport name\n  but that\u0027s how it\u0027s been forever.\n* The variable name `content_name` is arguably misleading since it\u0027s set to contain\n  the mid. However, it is used to lookup the transport based on content_name :-|\n* So, the transport name and mid need to be the same for this to work.\n\nAn alternative implementation (simpler and perhaps less confusing) of this function could just be to look up the transport based on the `transport_name()` property and go from there.",
+      "revId": "c2b0f7ef5fddf6f64854580bdfe95fb12bcd82ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
