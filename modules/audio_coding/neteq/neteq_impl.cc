@@ -902,6 +902,10 @@ int NetEqImpl::GetAudioInternal(AudioFrame* audio_frame,
     // lookahead by moving the index.
     const size_t missing_lookahead_samples =
         expand_->overlap_length() - sync_buffer_->FutureLength();
+    RTC_LOG(LS_ERROR) << "******* FutureLength: "
+                      << sync_buffer_->FutureLength()
+                      << " overlap_length: " << expand_->overlap_length()
+                      << " missing lookahead: " << missing_lookahead_samples;
     RTC_DCHECK_GE(sync_buffer_->next_index(), missing_lookahead_samples);
     sync_buffer_->set_next_index(sync_buffer_->next_index() -
                                  missing_lookahead_samples);
