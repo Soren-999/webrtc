@@ -343,6 +343,8 @@ int JsepSessionDescription::GetMediasectionIndex(const Candidate& candidate) {
       return static_cast<int>(i);
     }
   }
+  RTC_LOG(LS_ERROR) << "Transport not found: \"" << transport_name << "\"";
+  RTC_CHECK(false);
   return -1;
 }
 
