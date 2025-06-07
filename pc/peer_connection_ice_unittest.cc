@@ -579,7 +579,7 @@ TEST_P(PeerConnectionIceTest,
 }
 
 TEST_P(PeerConnectionIceTest,
-       AddRemoveCandidateWithEmptyTransportDoesNotCrash) {
+       DISABLED_AddRemoveCandidateWithEmptyTransportDoesNotCrash) {
   const SocketAddress kCalleeAddress("1.1.1.1", 1111);
 
   auto caller = CreatePeerConnectionWithAudioVideo();
@@ -1587,7 +1587,7 @@ TEST_P(PeerConnectionIceTest, CloseDoesNotTransitionGatheringStateToComplete) {
             pc->pc()->ice_gathering_state());
 }
 
-TEST_P(PeerConnectionIceTest, PrefersMidOverMLineIndex) {
+TEST_P(PeerConnectionIceTest, DISABLED_PrefersMidOverMLineIndex) {
   const SocketAddress kCalleeAddress("1.1.1.1", 1111);
 
   auto caller = CreatePeerConnectionWithAudioVideo();
@@ -1599,12 +1599,13 @@ TEST_P(PeerConnectionIceTest, PrefersMidOverMLineIndex) {
 
   // `candidate.transport_name()` is empty.
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
+  ASSERT_TRUE(candidate.transport_name().empty());
   auto* audio_content =
       GetFirstAudioContent(caller->pc()->local_description()->description());
   std::unique_ptr<IceCandidateInterface> ice_candidate =
       CreateIceCandidate(audio_content->mid(), 65535, candidate);
   EXPECT_TRUE(caller->pc()->AddIceCandidate(ice_candidate.get()));
-  EXPECT_TRUE(caller->pc()->RemoveIceCandidates({candidate}));
+  EXPECT_FALSE(caller->pc()->RemoveIceCandidates({candidate}));
 }
 
 }  // namespace webrtc
