@@ -3003,7 +3003,7 @@ bool SdpOfferAnswerHandler::RemoveIceCandidates(
     return false;
   }
 
-  size_t number_removed =
+  const size_t number_removed =
       mutable_remote_description()->RemoveCandidates(candidates);
   if (number_removed != candidates.size()) {
     RTC_LOG(LS_ERROR)
@@ -3019,7 +3019,7 @@ bool SdpOfferAnswerHandler::RemoveIceCandidates(
         << "RemoveIceCandidates: Error when removing remote candidates: "
         << error.message();
   }
-  return true;
+  return number_removed != 0u;
 }
 
 void SdpOfferAnswerHandler::AddLocalIceCandidate(
