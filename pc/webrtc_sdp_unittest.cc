@@ -1083,6 +1083,7 @@ class WebRtcSdpTest : public ::testing::Test {
     std::vector<Candidate> video_candidates;
     for (size_t i = 0; i < video_candidates_collection->count(); ++i) {
       Candidate c = video_candidates_collection->at(i)->candidate();
+      RTC_CHECK(c.transport_name().empty());
       c.set_transport_name("video_content_name");
       video_candidates.push_back(c);
     }

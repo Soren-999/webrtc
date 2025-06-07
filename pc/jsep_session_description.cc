@@ -338,11 +338,29 @@ bool JsepSessionDescription::GetMediasectionIndex(
 int JsepSessionDescription::GetMediasectionIndex(const Candidate& candidate) {
   // Find the description with a matching transport name of the candidate.
   const std::string& transport_name = candidate.transport_name();
+  RTC_LOG(LS_ERROR) << "*** transport_name: '" << transport_name << "'";
   for (size_t i = 0; i < description_->contents().size(); ++i) {
     if (transport_name == description_->contents().at(i).mid()) {
+      const auto& tis = description_->transport_infos();
+      bool found_transport = false;
+      size_t t_index = 0u;
+      for (; t_index < tis.size(); ++t_index) {
+        const auto& ti = tis[t_index];
+        if (ti.content_name == transport_name) {
+          found_transport = true;
+          break;
+        }
+      }
+      // Check if there's always an identical match if we do the lookup via
+      // transport_infos instead.
+      RTC_CHECK(found_transport)
+          << "Did not find: '" << transport_name << "' in the transports\n";
+      RTC_CHECK_EQ(t_index, i) << "The index is unexpectedly not the same\n";
       return static_cast<int>(i);
     }
   }
+  RTC_LOG(LS_ERROR) << "Transport not found: \"" << transport_name << "\"";
+  RTC_CHECK(false);
   return -1;
 }
 
