@@ -16,6 +16,23 @@
       "message": "might need an internal bot run to be on the safe side.",
       "revId": "087e0cd304d512c3c07ec499c60cdbf2594cd33e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ec8626_e90897d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-09T15:37:17Z",
+      "side": 1,
+      "message": "Unfortunately this seems incompatible with the way vp8/9 is linked internally:\n\n....webrtc/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.h:40:10: fatal error: \u0027third_party/libvpx/source/libvpx/vpx/vpx_encoder.h\u0027 file not found\n   40 | #include \"third_party/libvpx/source/libvpx/vpx/vpx_encoder.h\"\n   \nSo this needs attention from @mbonadei@chromium.org or @jleconte@google.com before landing.",
+      "revId": "087e0cd304d512c3c07ec499c60cdbf2594cd33e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
