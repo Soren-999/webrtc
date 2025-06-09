@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d79bb8b_558b5a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4138717
+      },
+      "writtenOn": "2025-06-09T17:47:47Z",
+      "side": 1,
+      "message": "Remove all owners",
+      "revId": "9f4421ab6d48b379ebac7975421b0aa32bb2cd58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
