@@ -243,10 +243,9 @@ bool JsepSessionDescription::AddCandidate(const IceCandidate* candidate) {
     updated_candidate.set_password(transport_info->description.ice_pwd);
   }
 
-  std::unique_ptr<JsepIceCandidate> updated_candidate_wrapper(
-      new JsepIceCandidate(candidate->sdp_mid(),
-                           static_cast<int>(mediasection_index),
-                           updated_candidate));
+  std::unique_ptr<IceCandidate> updated_candidate_wrapper(new IceCandidate(
+      candidate->sdp_mid(), static_cast<int>(mediasection_index),
+      updated_candidate));
   if (!candidate_collection_[mediasection_index].HasCandidate(
           updated_candidate_wrapper.get())) {
     candidate_collection_[mediasection_index].add(
