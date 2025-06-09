@@ -1128,11 +1128,6 @@ class RTC_EXPORT PeerConnectionInterface : public webrtc::RefCountInterface {
   // continual gathering, to avoid an ever-growing list of candidates as
   // networks come and go. Note that the candidates' transport_name must be set
   // to the MID of the m= section that generated the candidate.
-  // TODO(bugs.webrtc.org/8395): Use IceCandidate instead of
-  // webrtc::Candidate, which would avoid the transport_name oddity.
-  [[deprecated("Use IceCandidate version")]]
-  virtual bool RemoveIceCandidates(
-      const std::vector<Candidate>& candidates) = 0;
   virtual bool RemoveIceCandidates(
       const IceCandidateCollection& candidates) = 0;
 
