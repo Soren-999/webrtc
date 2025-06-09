@@ -225,8 +225,6 @@ bool JsepSessionDescription::AddCandidate(const IceCandidate* candidate) {
   if (!GetMediasectionIndex(candidate, &mediasection_index)) {
     return false;
   }
-  if (mediasection_index >= number_of_mediasections())
-    return false;
   const std::string& content_name =
       description_->contents()[mediasection_index].mid();
   const TransportInfo* transport_info =
@@ -256,6 +254,20 @@ bool JsepSessionDescription::AddCandidate(const IceCandidate* candidate) {
         description_->contents()[mediasection_index].media_description());
   }
 
+  return true;
+}
+
+bool JsepSessionDescription::RemoveCandidate(const IceCandidate* candidate) {
+  size_t mediasection_index = 0u;
+  if (!GetMediasectionIndex(candidate, &mediasection_index)) {
+    return false;
+  }
+  if (!candidate_collection_[mediasection_index].remove(candidate)) {
+    return false;
+  }
+  UpdateConnectionAddress(
+      candidate_collection_[mediasection_index],
+      description_->contents()[mediasection_index].media_description());
   return true;
 }
 
@@ -299,7 +311,7 @@ bool JsepSessionDescription::ToString(std::string* out) const {
 
 bool JsepSessionDescription::GetMediasectionIndex(const IceCandidate* candidate,
                                                   size_t* index) {
-  if (!candidate || !index) {
+  if (!candidate || !index || !description_) {
     return false;
   }
 
@@ -312,9 +324,7 @@ bool JsepSessionDescription::GetMediasectionIndex(const IceCandidate* candidate,
     return false;
   }
 
-  if (candidate->sdp_mline_index() >= 0)
-    *index = static_cast<size_t>(candidate->sdp_mline_index());
-  if (description_ && !candidate->sdp_mid().empty()) {
+  if (!candidate->sdp_mid().empty()) {
     bool found = false;
     // Try to match the sdp_mid with content name.
     for (size_t i = 0; i < description_->contents().size(); ++i) {
@@ -329,6 +339,10 @@ bool JsepSessionDescription::GetMediasectionIndex(const IceCandidate* candidate,
       // this as an error.
       return false;
     }
+  } else {
+    // sdp_mline_index() will be used when the mid is empty.
+    RTC_DCHECK_GE(candidate->sdp_mline_index(), 0);
+    *index = static_cast<size_t>(candidate->sdp_mline_index());
   }
   return true;
 }
