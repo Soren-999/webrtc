@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd05eef4_5496deea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-09T15:22:53Z",
+      "side": 1,
+      "message": "Looks reasonable.",
+      "revId": "56f1a23c435c6bcb5206195ed7df63138be545b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd337c8_8f71558d",
+        "filename": "api/jsep.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-09T15:22:53Z",
+      "side": 1,
+      "message": "Is this CL enough to add [[deprecated]] on IceCandidateInterface?",
+      "revId": "56f1a23c435c6bcb5206195ed7df63138be545b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
