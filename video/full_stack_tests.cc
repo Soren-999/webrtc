@@ -14,6 +14,8 @@
 #include <vector>
 
 #include "absl/flags/flag.h"
+#include "absl/strings/string_view.h"
+#include "api/field_trials.h"
 #include "api/rtp_parameters.h"
 #include "api/test/simulated_network.h"
 #include "api/test/test_dependency_factory.h"
@@ -24,8 +26,6 @@
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/vp9_profile.h"
 #include "modules/video_coding/codecs/vp9/include/vp9.h"
-#include "system_wrappers/include/field_trial.h"
-#include "test/field_trial.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 #include "video/config/video_encoder_config.h"
@@ -62,17 +62,13 @@ struct ParamsWithLogging : public VideoQualityTest::Params {
   }
 };
 
-std::unique_ptr<VideoQualityTestFixtureInterface>
-CreateVideoQualityTestFixture() {
+std::unique_ptr<VideoQualityTestFixtureInterface> CreateVideoQualityTestFixture(
+    absl::string_view field_trials = "") {
   // The components will normally be nullptr (= use defaults), but it's possible
   // for external test runners to override the list of injected components.
   auto components = TestDependencyFactory::GetInstance().CreateComponents();
+  components->field_trials.Merge(FieldTrials(field_trials));
   return std::make_unique<VideoQualityTest>(std::move(components));
-}
-
-// Takes the current active field trials set, and appends some new trials.
-std::string AppendFieldTrials(std::string new_trial_string) {
-  return std::string(field_trial::GetFieldTrialString()) + new_trial_string;
 }
 
 std::string ClipNameToClipPath(const char* clip_name) {
@@ -401,9 +397,8 @@ TEST(GenericDescriptorTest,
 }
 
 TEST(FullStackTest, Foreman_Cif_Delay_50_0_Plr_5_H264_Sps_Pps_Idr) {
-  test::ScopedFieldTrials override_field_trials(
-      AppendFieldTrials("WebRTC-SpsPpsIdrIsH264Keyframe/Enabled/"));
-  auto fixture = CreateVideoQualityTestFixture();
+  auto fixture =
+      CreateVideoQualityTestFixture("WebRTC-SpsPpsIdrIsH264Keyframe/Enabled/");
 
   ParamsWithLogging foreman_cif;
   foreman_cif.call.send_side_bwe = true;
@@ -978,9 +973,8 @@ TEST(FullStackTest, Screenshare_Slides_Vp9_3sl_High_Fps) {
 #if !defined(WEBRTC_MAC)
 
 TEST(FullStackTest, Vp9ksvc_3sl_High) {
-  test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
-  auto fixture = CreateVideoQualityTestFixture();
+  auto fixture = CreateVideoQualityTestFixture(
+      "WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/");
   ParamsWithLogging simulcast;
   simulcast.call.send_side_bwe = true;
   simulcast.video[0] = SvcVp9Video();
@@ -993,9 +987,8 @@ TEST(FullStackTest, Vp9ksvc_3sl_High) {
 }
 
 TEST(FullStackTest, Vp9ksvc_3sl_Low) {
-  test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
-  auto fixture = CreateVideoQualityTestFixture();
+  auto fixture = CreateVideoQualityTestFixture(
+      "WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/");
   ParamsWithLogging simulcast;
   simulcast.call.send_side_bwe = true;
   simulcast.video[0] = SvcVp9Video();
@@ -1008,9 +1001,8 @@ TEST(FullStackTest, Vp9ksvc_3sl_Low) {
 }
 
 TEST(FullStackTest, Vp9ksvc_3sl_Low_Bw_Limited) {
-  test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
-  auto fixture = CreateVideoQualityTestFixture();
+  auto fixture = CreateVideoQualityTestFixture(
+      "WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/");
   ParamsWithLogging simulcast;
   simulcast.config->link_capacity = DataRate::KilobitsPerSec(500);
   simulcast.call.send_side_bwe = true;
@@ -1024,9 +1016,8 @@ TEST(FullStackTest, Vp9ksvc_3sl_Low_Bw_Limited) {
 }
 
 TEST(FullStackTest, Vp9ksvc_3sl_Medium_Network_Restricted) {
-  test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
-  auto fixture = CreateVideoQualityTestFixture();
+  auto fixture = CreateVideoQualityTestFixture(
+      "WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/");
   ParamsWithLogging simulcast;
   simulcast.call.send_side_bwe = true;
   simulcast.video[0] = SvcVp9Video();
@@ -1042,9 +1033,8 @@ TEST(FullStackTest, Vp9ksvc_3sl_Medium_Network_Restricted) {
 
 // TODO(webrtc:9722): Remove when experiment is cleaned up.
 TEST(FullStackTest, Vp9ksvc_3sl_Medium_Network_Restricted_Trusted_Rate) {
-  test::ScopedFieldTrials override_trials(
-      AppendFieldTrials("WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/"));
-  auto fixture = CreateVideoQualityTestFixture();
+  auto fixture = CreateVideoQualityTestFixture(
+      "WebRTC-Vp9IssueKeyFrameOnLayerDeactivation/Enabled/");
   ParamsWithLogging simulcast;
   simulcast.call.send_side_bwe = true;
   simulcast.video[0] = SvcVp9Video();
@@ -1070,7 +1060,8 @@ TEST(FullStackTest, Vp9ksvc_3sl_Medium_Network_Restricted_Trusted_Rate) {
 #endif
 
 TEST(FullStackTest, MAYBE_Simulcast_HD_High) {
-  auto fixture = CreateVideoQualityTestFixture();
+  auto fixture = CreateVideoQualityTestFixture(
+      "WebRTC-ForceSimulatedOveruseIntervalMs/1000-50000-300/");
   ParamsWithLogging simulcast;
   simulcast.call.send_side_bwe = true;
   simulcast.video[0] = {true,    1920,  1080,  30,         800000, 2500000,
@@ -1087,8 +1078,6 @@ TEST(FullStackTest, MAYBE_Simulcast_HD_High) {
   simulcast.ss[0] = {
       streams, 2, 1, 0, InterLayerPredMode::kOn, std::vector<SpatialLayer>(),
       true};
-  test::ScopedFieldTrials override_trials(AppendFieldTrials(
-      "WebRTC-ForceSimulatedOveruseIntervalMs/1000-50000-300/"));
   fixture->RunWithAnalyzer(simulcast);
 }
 

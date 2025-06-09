@@ -19,14 +19,11 @@
 #include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 
+namespace webrtc {
 namespace {
 
 constexpr int kEstimatedBitrateBps = 300000;
 
-}  // namespace
-
-namespace webrtc {
-namespace {
 class SimulateOutgoingTrafficIn {
  public:
   explicit SimulateOutgoingTrafficIn(AlrDetector* alr_detector,
