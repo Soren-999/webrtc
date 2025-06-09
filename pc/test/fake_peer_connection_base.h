@@ -233,10 +233,6 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
     return false;
   }
 
-  bool RemoveIceCandidates(const std::vector<Candidate>& candidates) override {
-    return false;
-  }
-
   bool RemoveIceCandidates(const IceCandidateCollection& candidates) override {
     return false;
   }
