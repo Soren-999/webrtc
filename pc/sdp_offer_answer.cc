@@ -3021,8 +3021,11 @@ bool SdpOfferAnswerHandler::RemoveIceCandidates(
     return false;
   }
 
-  size_t number_removed =
-      mutable_remote_description()->RemoveCandidates(candidates);
+  size_t number_removed = 0u;
+  for (const auto& c : candidates) {
+    number_removed +=
+        mutable_remote_description()->RemoveCandidates(c.transport_name(), {c});
+  }
   if (number_removed != candidates.size()) {
     RTC_LOG(LS_ERROR)
         << "RemoveIceCandidates: Failed to remove candidates. Requested "
@@ -3030,6 +3033,44 @@ bool SdpOfferAnswerHandler::RemoveIceCandidates(
         << " were removed.";
   }
 
+  // Remove the candidates from the transport controller.
+  RTCError error = transport_controller_s()->RemoveRemoteCandidates(candidates);
+  if (!error.ok()) {
+    RTC_LOG(LS_ERROR)
+        << "RemoveIceCandidates: Error when removing remote candidates: "
+        << error.message();
+  }
+  return true;
+}
+
+bool SdpOfferAnswerHandler::RemoveIceCandidates(
+    const IceCandidateCollection& candidates) {
+  TRACE_EVENT0("webrtc", "SdpOfferAnswerHandler::RemoveIceCandidates");
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  if (pc_->IsClosed()) {
+    RTC_LOG(LS_ERROR) << "RemoveIceCandidates: PeerConnection is closed.";
+    return false;
+  }
+
+  if (!remote_description()) {
+    RTC_LOG(LS_ERROR) << "RemoveIceCandidates: ICE candidates can't be removed "
+                         "without any remote session description.";
+    return false;
+  }
+
+  if (candidates.empty()) {
+    RTC_LOG(LS_ERROR) << "RemoveIceCandidates: candidates are empty.";
+    return false;
+  }
+
+  size_t number_removed =
+      mutable_remote_description()->RemoveCandidates(candidates);
+  if (number_removed != candidates.count()) {
+    RTC_LOG(LS_ERROR)
+        << "RemoveIceCandidates: Failed to remove candidates. Requested "
+        << candidates.count() << " but only " << number_removed
+        << " are removed.";
+  }
   // Remove the candidates from the transport controller.
   RTCError error = transport_controller_s()->RemoveRemoteCandidates(candidates);
   if (!error.ok()) {
@@ -3049,10 +3090,11 @@ void SdpOfferAnswerHandler::AddLocalIceCandidate(
 }
 
 void SdpOfferAnswerHandler::RemoveLocalIceCandidates(
+    absl::string_view mid,
     const std::vector<Candidate>& candidates) {
   RTC_DCHECK_RUN_ON(signaling_thread());
   if (local_description()) {
-    mutable_local_description()->RemoveCandidates(candidates);
+    mutable_local_description()->RemoveCandidates(mid, candidates);
   }
 }
 
