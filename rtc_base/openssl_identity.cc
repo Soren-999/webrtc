@@ -10,9 +10,18 @@
 
 #include "rtc_base/openssl_identity.h"
 
+#include <cstddef>
+#include <ctime>
 #include <memory>
+#include <string>
 #include <utility>
 #include <vector>
+
+#include "absl/strings/string_view.h"
+#include "rtc_base/openssl_certificate.h"
+#include "rtc_base/openssl_key_pair.h"
+#include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_identity.h"
 
 #if defined(WEBRTC_WIN)
 // Must be included first before openssl headers.
