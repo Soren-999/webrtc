@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038b5763_40a965cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3772546
+      },
+      "writtenOn": "2025-06-09T05:47:17Z",
+      "side": 1,
+      "message": "Hi，I would like to inquire whether there is a way to verify if the Field Trial (NoSdpMangle) is currently running an A/B test.\n\nFor context, we are the RTC WebSDK team, and our solution involves SDP munging. As part of our ongoing upgrade process, we are gradually rolling out updates to users, but this migration is expected to take at least six months (affecting 2000+ clients).\n\nIf this Field Trial begins disabling certain SDP types as part of an A/B test, we may not be immediately aware of it. This could lead to unexpected service disruptions for our customers, as they might randomly encounter compatibility issues with our SDK.",
+      "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
