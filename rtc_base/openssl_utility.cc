@@ -17,11 +17,6 @@
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
-#if defined(WEBRTC_WIN)
-// Must be included first before openssl headers.
-#include "rtc_base/win32.h"  // NOLINT
-#endif                       // WEBRTC_WIN
-
 #ifdef OPENSSL_IS_BORINGSSL
 #include <openssl/pool.h>
 #endif

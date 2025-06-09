@@ -16,11 +16,6 @@
 #include <string>
 #include <utility>
 
-#if defined(WEBRTC_WIN)
-// Must be included first before openssl headers.
-#include "rtc_base/win32.h"  // NOLINT
-#endif                       // WEBRTC_WIN
-
 #include <openssl/asn1.h>
 #include <openssl/base.h>
 #include <openssl/bytestring.h>
