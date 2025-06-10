@@ -16,6 +16,24 @@
       "message": "Hm. This usage of the experiments/ folder was a pattern I was not aware of.\n\nIs it a good idea to document this (and that this is NOT a place to actually put code that uses field trials) as an \"optional\" step in \"Creating a field trial\" in /g3doc/field-trials.md ?",
       "revId": "1c530e72eff56e1bb9fc3c703a579d37bdc1e023",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2612e7e2_89f4780b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-10T08:21:22Z",
+      "side": 1,
+      "message": "May be. I\u0027m unsure, and that is a bit out of scope of my current goal (no global field trials), so I do not plan to extend the field trials documentation.\n\nAdding dedicated parser for the field trial helps when such field trial has non-trivial parameters and is used in multiple files.\nAlternative benefit of adding dedicate parser is to create a file to attach documentation about given field trial.\nBut generally, for most field trials this parser looks unnecessary.",
+      "parentUuid": "eb1d681d_b57f8072",
+      "revId": "1c530e72eff56e1bb9fc3c703a579d37bdc1e023",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
