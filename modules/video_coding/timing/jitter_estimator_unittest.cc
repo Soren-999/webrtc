@@ -198,7 +198,9 @@ class FieldTrialsOverriddenJitterEstimatorTest : public JitterEstimatorTest {
             "num_stddev_delay_outlier:2,"
             "num_stddev_size_outlier:3.1,"
             "congestion_rejection_factor:-1.55,"
-            "estimate_noise_when_congested:false/") {}
+            "estimate_noise_when_congested:false,"
+            "nack_limit:5,"
+            "nack_count_timeout:10s/") {}
   ~FieldTrialsOverriddenJitterEstimatorTest() {}
 };
 
@@ -212,6 +214,8 @@ TEST_F(FieldTrialsOverriddenJitterEstimatorTest, FieldTrialsParsesCorrectly) {
   EXPECT_EQ(*config.num_stddev_size_outlier, 3.1);
   EXPECT_EQ(*config.congestion_rejection_factor, -1.55);
   EXPECT_FALSE(config.estimate_noise_when_congested);
+  EXPECT_EQ(*config.nack_limit, 5);
+  EXPECT_EQ(*config.nack_count_timeout, TimeDelta::Seconds(10));
 }
 
 TEST_F(FieldTrialsOverriddenJitterEstimatorTest,
@@ -280,7 +284,9 @@ class MisconfiguredFieldTrialsJitterEstimatorTest : public JitterEstimatorTest {
             "frame_size_window:-1,"
             "num_stddev_delay_clamp:-1.9,"
             "num_stddev_delay_outlier:-2,"
-            "num_stddev_size_outlier:-23.1/") {}
+            "num_stddev_size_outlier:-23.1,"
+            "nack_limit:-1,"
+            "nack_count_timeout:0s/") {}
   ~MisconfiguredFieldTrialsJitterEstimatorTest() {}
 };
 
@@ -291,6 +297,8 @@ TEST_F(MisconfiguredFieldTrialsJitterEstimatorTest, FieldTrialsAreValidated) {
   EXPECT_EQ(*config.num_stddev_delay_clamp, 0.0);
   EXPECT_EQ(*config.num_stddev_delay_outlier, 0.0);
   EXPECT_EQ(*config.num_stddev_size_outlier, 0.0);
+  EXPECT_FALSE(config.nack_limit.has_value());
+  EXPECT_FALSE(config.nack_count_timeout.has_value());
 }
 
 }  // namespace
