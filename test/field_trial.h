@@ -11,28 +11,4 @@
 #ifndef TEST_FIELD_TRIAL_H_
 #define TEST_FIELD_TRIAL_H_
 
-#include <string>
-
-#include "absl/strings/string_view.h"
-
-namespace webrtc {
-namespace test {
-
-// This class is used to override field-trial configs within specific tests.
-// After this class goes out of scope previous field trials will be restored.
-class ScopedFieldTrials {
- public:
-  explicit ScopedFieldTrials(absl::string_view config);
-  ScopedFieldTrials(const ScopedFieldTrials&) = delete;
-  ScopedFieldTrials& operator=(const ScopedFieldTrials&) = delete;
-  ~ScopedFieldTrials();
-
- private:
-  std::string current_field_trials_;
-  const char* previous_field_trials_;
-};
-
-}  // namespace test
-}  // namespace webrtc
-
 #endif  // TEST_FIELD_TRIAL_H_

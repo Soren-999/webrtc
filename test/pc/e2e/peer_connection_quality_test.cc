@@ -57,7 +57,7 @@
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/task_utils/repeating_task.h"
 #include "rtc_base/thread.h"
-#include "system_wrappers/include/field_trial.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/pc/e2e/analyzer/audio/default_audio_quality_analyzer.h"
 #include "test/pc/e2e/analyzer/video/default_video_quality_analyzer.h"
@@ -182,7 +182,8 @@ PeerConnectionE2EQualityTest::PeerConnectionE2EQualityTest(
     video_quality_analyzer = std::make_unique<DefaultVideoQualityAnalyzer>(
         time_controller_.GetClock(), metrics_logger_);
   }
-  if (field_trial::IsEnabled("WebRTC-VideoFrameTrackingIdAdvertised")) {
+  if (CreateTestFieldTrials().IsEnabled(
+          "WebRTC-VideoFrameTrackingIdAdvertised")) {
     encoded_image_data_propagator_ =
         std::make_unique<VideoFrameTrackingIdInjector>();
   } else {
