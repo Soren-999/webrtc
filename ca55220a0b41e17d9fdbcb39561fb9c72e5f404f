@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa3cef8_cefd522e",
+        "filename": "sdk/android/api/org/webrtc/audio/AudioDeviceModule.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2025-06-10T13:13:47Z",
+      "side": 1,
+      "message": "```suggestion\n   * Maybe allocates and returns a C++ pointer to a {@code webrtc::AudioDeviceModule} instance.\n```\n\nCould you also clarify why implements could choose to return null?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "ca55220a0b41e17d9fdbcb39561fb9c72e5f404f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
