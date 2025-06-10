@@ -871,11 +871,23 @@ WebRtcVideoEngine::GetRtpHeaderExtensions() const {
   // id is *not* incremented for non-default extensions, UsedIds needs to
   // resolve conflicts.
   int id = 1;
+  for (const auto& uri : {
+           RtpExtension::kTimestampOffsetUri,
+           RtpExtension::kAbsSendTimeUri,
+           RtpExtension::kVideoRotationUri,
+       }) {
+    result.emplace_back(uri, id++, RtpTransceiverDirection::kSendRecv);
+  }
+  // If RFC8888 ccfb is in use, TSN should not be offered.
+  if (trials_.IsEnabled("WebRTC-RFC8888CongestionControlFeedback")) {
+    result.emplace_back(RtpExtension::kTransportSequenceNumberUri, id++,
+                        RtpTransceiverDirection::kStopped);
+  } else {
+    result.emplace_back(RtpExtension::kTransportSequenceNumberUri, id++,
+                        RtpTransceiverDirection::kSendRecv);
+  }
   for (const auto& uri :
-       {RtpExtension::kTimestampOffsetUri, RtpExtension::kAbsSendTimeUri,
-        RtpExtension::kVideoRotationUri,
-        RtpExtension::kTransportSequenceNumberUri,
-        RtpExtension::kPlayoutDelayUri, RtpExtension::kVideoContentTypeUri,
+       {RtpExtension::kPlayoutDelayUri, RtpExtension::kVideoContentTypeUri,
         RtpExtension::kVideoTimingUri, RtpExtension::kColorSpaceUri,
         RtpExtension::kMidUri, RtpExtension::kRidUri,
         RtpExtension::kRepairedRidUri}) {
@@ -2795,6 +2807,7 @@ RtpParameters WebRtcVideoReceiveChannel::GetRtpReceiverParameters(
     return RtpParameters();
   }
   rtp_params = it->second->GetRtpParameters();
+  RTC_LOG(LS_ERROR) << "DEBUG: Returning size " << recv_rtp_extensions_.size();
   rtp_params.header_extensions = recv_rtp_extensions_;
 
   // Add codecs, which any stream is prepared to receive.
