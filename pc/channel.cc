@@ -1213,6 +1213,8 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
     }
   }
 
+  RTC_LOG(LS_ERROR) << "DEBUG: Calling SetSenderParameters with "
+                    << send_params.extensions.size() << " header extensions";
   if (!media_send_channel()->SetSenderParameters(send_params)) {
     error_desc = StringFormat(
         "Failed to set remote video description send parameters for m-section "

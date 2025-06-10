@@ -329,15 +329,26 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
   }
 
   RtpParameters GetRtpSendParameters(uint32_t ssrc) const override {
+    RTC_LOG(LS_ERROR) << "DEBUG: GetRtpSendParameters(" << ssrc << ") called";
     auto parameters_iterator = rtp_send_parameters_.find(ssrc);
     if (parameters_iterator != rtp_send_parameters_.end()) {
-      return parameters_iterator->second;
+      // Take header extensions from channel global, not iterated.
+      auto parameters = parameters_iterator->second;
+      RTC_LOG(LS_ERROR) << "DEBUG: GetRtpSendParameters by ssrcs has "
+                        << parameters.header_extensions.size()
+                        << " parameters, while "
+                        << "send_extensions_ has " << send_extensions_.size();
+      parameters.header_extensions = send_extensions_;
+      return parameters;
     }
     return RtpParameters();
   }
   RTCError SetRtpSendParameters(uint32_t ssrc,
                                 const RtpParameters& parameters,
                                 SetParametersCallback callback) override {
+    RTC_LOG(LS_ERROR) << "DEBUG: SetRtpSendParameters called with "
+                      << parameters.header_extensions.size()
+                      << " header extensions";
     auto parameters_iterator = rtp_send_parameters_.find(ssrc);
     if (parameters_iterator != rtp_send_parameters_.end()) {
       auto result = CheckRtpParametersInvalidModificationAndValues(
@@ -434,6 +445,8 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
     return true;
   }
   bool SetSendRtpHeaderExtensions(const std::vector<RtpExtension>& extensions) {
+    RTC_LOG(LS_ERROR) << "DEBUG: SetSendRtpHeaderExtensions with "
+                      << extensions.size() << " extensions";
     send_extensions_ = extensions;
     return true;
   }
