@@ -200,10 +200,6 @@ class MockPeerConnectionInterface : public webrtc::PeerConnectionInterface {
               (std::unique_ptr<IceCandidate>, std::function<void(RTCError)>),
               (override));
   MOCK_METHOD(bool,
-              RemoveIceCandidates,
-              (const std::vector<webrtc::Candidate>&),
-              (override));
-  MOCK_METHOD(bool,
               RemoveIceCandidate,
               (const IceCandidate* candidate),
               (override));
