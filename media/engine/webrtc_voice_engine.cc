@@ -772,8 +772,19 @@ WebRtcVoiceEngine::GetRtpHeaderExtensions() const {
   // resolve conflicts.
   int id = 1;
   for (const auto& uri : {webrtc::RtpExtension::kAudioLevelUri,
-                          webrtc::RtpExtension::kAbsSendTimeUri,
-                          webrtc::RtpExtension::kTransportSequenceNumberUri,
+                          webrtc::RtpExtension::kAbsSendTimeUri}) {
+    result.emplace_back(uri, id++, RtpTransceiverDirection::kSendRecv);
+  }
+  // If RFC8888 ccfb is in use, TSN should not be offered.
+  if (env_.field_trials().IsEnabled(
+          "WebRTC-RFC8888CongestionControlFeedback")) {
+    result.emplace_back(RtpExtension::kTransportSequenceNumberUri, id++,
+                        RtpTransceiverDirection::kStopped);
+  } else {
+    result.emplace_back(RtpExtension::kTransportSequenceNumberUri, id++,
+                        RtpTransceiverDirection::kSendRecv);
+  }
+  for (const auto& uri : {webrtc::RtpExtension::kTransportSequenceNumberUri,
                           webrtc::RtpExtension::kMidUri}) {
     result.emplace_back(uri, id++, RtpTransceiverDirection::kSendRecv);
   }
