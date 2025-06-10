@@ -22,6 +22,30 @@
       },
       "revId": "238d98f287e6268f30ddb28448a67a1484cf7c6b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06517b03_121a702b",
+        "filename": "sdk/android/api/org/webrtc/AudioProcessingFactory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-10T13:38:14Z",
+      "side": 1,
+      "message": "Same thing here - checked all implementations I\u0027m aware about, and none of them return null.\nThat also aligns with existent documentation that tells this functions unconditionally creates/allocates the audio processing.",
+      "parentUuid": "5b6246d4_099d0c2b",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "238d98f287e6268f30ddb28448a67a1484cf7c6b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
