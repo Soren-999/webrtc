@@ -22,6 +22,30 @@
       },
       "revId": "ca55220a0b41e17d9fdbcb39561fb9c72e5f404f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6236aa9_a8c26bef",
+        "filename": "sdk/android/api/org/webrtc/audio/AudioDeviceModule.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-10T13:31:49Z",
+      "side": 1,
+      "message": "In search for a reason I\u0027ve checked all the implementations I\u0027m aware about, and looks like none of them ever return null.\n(One implementation seems like returns 0, but when I dig deeper, it actually doesn\u0027t, it returns 0 only when there is some bug or missing implementation)\n\nSo updating documentation to claim it is never null.",
+      "parentUuid": "9fa3cef8_cefd522e",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "ca55220a0b41e17d9fdbcb39561fb9c72e5f404f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
