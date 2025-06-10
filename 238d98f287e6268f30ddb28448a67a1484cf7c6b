@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6246d4_099d0c2b",
+        "filename": "sdk/android/api/org/webrtc/AudioProcessingFactory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2025-06-10T13:15:52Z",
+      "side": 1,
+      "message": "Same thing as in the other change, could you clarify what it would mean to return a null pointer here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "238d98f287e6268f30ddb28448a67a1484cf7c6b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
