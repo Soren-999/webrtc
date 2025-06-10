@@ -666,8 +666,7 @@ TEST_F(PeerConnectionFactoryTest, LocalRendering) {
 TEST(PeerConnectionFactoryDependenciesTest,
      CanInjectFieldTrialsWithEnvironment) {
   std::unique_ptr<FieldTrialsView> field_trials =
-      FieldTrials::CreateNoGlobal("");
-  ASSERT_THAT(field_trials, NotNull());
+      std::make_unique<FieldTrials>("");
   FieldTrialsView* raw_field_trials = field_trials.get();
 
   PeerConnectionFactoryDependencies pcf_dependencies;
@@ -683,10 +682,9 @@ TEST(PeerConnectionFactoryDependenciesTest,
 TEST(PeerConnectionFactoryDependenciesTest,
      PreferFieldTrialsInjectedExplicetly) {
   std::unique_ptr<FieldTrialsView> env_field_trials =
-      FieldTrials::CreateNoGlobal("");
+      std::make_unique<FieldTrials>("");
   std::unique_ptr<FieldTrialsView> explicit_field_trials =
-      FieldTrials::CreateNoGlobal("");
-  ASSERT_FALSE(env_field_trials.get() == explicit_field_trials.get());
+      std::make_unique<FieldTrials>("");
   FieldTrialsView* raw_explicit_field_trials = explicit_field_trials.get();
 
   PeerConnectionFactoryDependencies pcf_dependencies;
