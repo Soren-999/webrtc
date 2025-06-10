@@ -238,6 +238,10 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
     return false;
   }
 
+  bool RemoveIceCandidates(const IceCandidateCollection& candidates) override {
+    return false;
+  }
+
   RTCError SetBitrate(const BitrateSettings& bitrate) override {
     return RTCError(RTCErrorType::UNSUPPORTED_OPERATION, "Not implemented");
   }
