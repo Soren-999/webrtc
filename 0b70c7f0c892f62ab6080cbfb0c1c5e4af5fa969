@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c5c76a_cd9e29cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-10T16:12:01Z",
+      "side": 1,
+      "message": "Unclear if the Windows-specific defines are required for *OpenSSL* on Windows. Getting OpenSSL on Windows is still ... challenging even in 2025 so we might consider this unsupported.",
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
