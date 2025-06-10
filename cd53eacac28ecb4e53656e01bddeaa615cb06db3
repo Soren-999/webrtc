@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247d5bfe_dc89dab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20314
+      },
+      "writtenOn": "2025-06-10T11:55:49Z",
+      "side": 1,
+      "message": "Patchset 1 is a reupload of 392940, and I have then modified the Transform, TransformFrame, and SendEncodedImage declarations to be backwards-compatible.\n\nThe other CLs in the chain are reuploaded without modifications, as they did not introduce any breakages in downstream dependencies from what I could tell.",
+      "revId": "cd53eacac28ecb4e53656e01bddeaa615cb06db3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
