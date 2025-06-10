@@ -29,7 +29,7 @@
 namespace webrtc {
 
 VCMEncodedFrame::VCMEncodedFrame()
-    : webrtc::EncodedImage(),
+    : EncodedImage(),
       _renderTimeMs(-1),
       _payloadType(0),
       _missingFrame(false),

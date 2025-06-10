@@ -112,7 +112,7 @@ class DtlsTestClient : public sigslot::has_slots<> {
     dtls_transport_ = nullptr;
     fake_ice_transport_ = nullptr;
 
-    webrtc::CryptoOptions crypto_options;
+    CryptoOptions crypto_options;
     if (pqc_) {
       FieldTrials field_trials("WebRTC-EnableDtlsPqc/Enabled/");
       crypto_options.ephemeral_key_exchange_cipher_groups.Update(&field_trials);
@@ -431,7 +431,7 @@ class DtlsTransportInternalImplTestBase {
     EXPECT_TRUE(client1_.Connect(&client2_, false));
 
     EXPECT_THAT(
-        webrtc::WaitUntil(
+        WaitUntil(
             [&] {
               return client1_.dtls_transport()->writable() &&
                      client2_.dtls_transport()->writable();
@@ -489,7 +489,7 @@ class DtlsTransportInternalImplTestBase {
     client2_.ExpectPackets(size);
     client1_.SendPackets(size, count, srtp);
     EXPECT_THAT(
-        webrtc::WaitUntil(
+        WaitUntil(
             [&] { return client2_.NumPacketsReceived(); }, Eq(count),
             {.timeout = TimeDelta::Millis(kTimeout), .clock = &fake_clock_}),
         IsRtcOk());

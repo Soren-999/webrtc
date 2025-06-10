@@ -75,17 +75,17 @@ using ::webrtc::RaceChecker;
 #define RTC_CHECK_RUNS_SERIALIZED_NEXT(x, suffix) \
   RTC_CHECK_RUNS_SERIALIZED_IMPL(x, suffix)
 
-#define RTC_CHECK_RUNS_SERIALIZED_IMPL(x, suffix)             \
-  webrtc::internal::RaceCheckerScope race_checker##suffix(x); \
+#define RTC_CHECK_RUNS_SERIALIZED_IMPL(x, suffix)     \
+  internal::RaceCheckerScope race_checker##suffix(x); \
   RTC_CHECK(!race_checker##suffix.RaceDetected())
 
 #if RTC_DCHECK_IS_ON
-#define RTC_DCHECK_RUNS_SERIALIZED(x)                 \
-  webrtc::internal::RaceCheckerScope race_checker(x); \
+#define RTC_DCHECK_RUNS_SERIALIZED(x)         \
+  internal::RaceCheckerScope race_checker(x); \
   RTC_DCHECK(!race_checker.RaceDetected())
 #else
 #define RTC_DCHECK_RUNS_SERIALIZED(x) \
-  webrtc::internal::RaceCheckerScopeDoNothing race_checker(x)
+  internal::RaceCheckerScopeDoNothing race_checker(x)
 #endif
 
 #endif  // RTC_BASE_RACE_CHECKER_H_

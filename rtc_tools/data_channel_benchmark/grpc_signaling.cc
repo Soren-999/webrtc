@@ -87,9 +87,8 @@ class SessionData : public SignalingInterface {
 
   T* stream_;
 
-  std::function<void(std::unique_ptr<webrtc::IceCandidate>)>
-      ice_candidate_callback_;
-  std::function<void(std::unique_ptr<webrtc::SessionDescriptionInterface>)>
+  std::function<void(std::unique_ptr<IceCandidate>)> ice_candidate_callback_;
+  std::function<void(std::unique_ptr<SessionDescriptionInterface>)>
       remote_description_callback_;
 };
 
