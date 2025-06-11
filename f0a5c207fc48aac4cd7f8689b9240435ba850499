@@ -33,6 +33,57 @@
       "message": "Apologies for being slow here, but I want to think about our strategy for SDP munging reduction, and how we can ensure that the names reflect what we want them to do .... still thinking.",
       "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b545c0e_cf48d5f0",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T13:46:42Z",
+      "side": 1,
+      "message": "Suggested name: WebRTC-NoSdpMangleReject\nWebRTC-NoSdpMangleReject/1,2,83/ sounds more natural to me than current.",
+      "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966626fa_93d10cdb",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T13:46:42Z",
+      "side": 1,
+      "message": "Suggested name: WebRTC-NoSdpManglePermitForTesting\n\n(assuming that NoSdpMangle is treated like a project name)",
+      "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a62686_d6e7c678",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T13:46:42Z",
+      "side": 1,
+      "message": "There\u0027s apparently a tradition of putting code for parsing field trials into rtc_base/experiments. Consider if this parser belongs there.",
+      "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
