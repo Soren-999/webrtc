@@ -84,6 +84,30 @@
       },
       "revId": "79ff7592edeab85d1f1faf00c97634bccddb41f8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0ff871_ee633a1a",
+        "filename": "modules/rtp_rtcp/source/rtp_packet_received.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-11T09:50:03Z",
+      "side": 1,
+      "message": "Adding leading :: is against go/totw/151 recommendation.\nRecommendation is to fully qualify is either in using block, or when leading :: are necessary to make code compile (due to collision with a child namespace)\n\n\"The odds of a collision are low, so the extra :: is just visual clutter most of the time.\"",
+      "parentUuid": "f744c934_2bfd96fd",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "79ff7592edeab85d1f1faf00c97634bccddb41f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
