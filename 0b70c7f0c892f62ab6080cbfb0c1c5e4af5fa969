@@ -103,6 +103,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f85e51_8937c807",
+        "filename": "rtc_base/openssl_utility.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-11T17:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3189e2c6_91d3862e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d70071f_c491ab7d",
@@ -152,6 +176,24 @@
       "side": 1,
       "message": "headers of the form \u003csomething.h\u003e considered to be system c headers and are ordered before \u003csomething\u003e that are considered to be system c++ headers.\n\nI guess it would be possible to include them as \"something.h\", then they will be considered to be other library header and will be mixed with the large block of other library headers.\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\nI\u0027m not familiar with openssl engough to have too strong opinion, but to me it feels these includes should be treated as library rather than system includes.",
       "parentUuid": "9959fbc9_fc5d66f9",
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a9d3e1_d5378e37",
+        "filename": "rtc_base/openssl_utility.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-11T17:24:35Z",
+      "side": 1,
+      "message": "the intent behind that is to give `git cl format` free reign over the include order? Makes sense, found a bit more in https://webrtc-review.googlesource.com/c/src/+/395641/13..14\n\nNot sure I got everything but might make sense to ask folks to be on the lookout for this in general ;-)",
+      "parentUuid": "cc5eb1f9_c846824e",
       "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
