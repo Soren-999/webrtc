@@ -16,6 +16,23 @@
       "message": "hta: PTAL! I added tests :)",
       "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f4d1a1_d40e2ccb",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 7293,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-11T18:07:56Z",
+      "side": 1,
+      "message": "I couldn\u0027t find of another way to test this. Let me know if there\u0027s any way to test that the candidate is dropped without having to run the thread a few cycles.",
+      "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
