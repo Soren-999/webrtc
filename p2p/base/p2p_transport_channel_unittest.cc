@@ -31,10 +31,12 @@
 #include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
 #include "api/ice_transport_interface.h"
+#include "api/local_network_access_permission.h"
 #include "api/packet_socket_factory.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/test/mock_async_dns_resolver.h"
+#include "api/test/mock_local_network_access_permission.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/transport/enums.h"
 #include "api/transport/stun.h"
@@ -280,6 +282,30 @@ class ResolverFactoryFixture : public webrtc::MockAsyncDnsResolverFactory {
   std::unique_ptr<webrtc::MockAsyncDnsResolver> mock_async_dns_resolver_;
   webrtc::MockAsyncDnsResolverResult mock_async_dns_resolver_result_;
   absl::AnyInvocable<void()> saved_callback_;
+};
+
+class PermissionFactoryFixture
+    : public webrtc::MockLocalNetworkAccessPermissionFactory {
+ public:
+  explicit PermissionFactoryFixture(
+      webrtc::LocalNetworkAccessPermissionStatus result) {
+    EXPECT_CALL(*this, Create()).WillRepeatedly([result]() {
+      auto mock_lna_permission =
+          std::make_unique<webrtc::MockLocalNetworkAccessPermission>();
+
+      EXPECT_CALL(*mock_lna_permission, RequestPermission(_, _))
+          .WillRepeatedly([](const SocketAddress& /* addr */,
+                             absl::AnyInvocable<void()> callback) {
+            webrtc::Thread::Current()->PostTask(std::move(callback));
+          });
+
+      EXPECT_CALL(*mock_lna_permission, result()).WillRepeatedly([result]() {
+        return result;
+      });
+
+      return mock_lna_permission;
+    });
+  }
 };
 
 bool HasLocalAddress(const webrtc::CandidatePairInterface* pair,
@@ -7180,6 +7206,148 @@ TEST_F(P2PTransportChannelTest, EnableDnsLookupsWithTransportPolicyNoHost) {
 
   DestroyChannels();
 }
+
+static struct LocalAreaNetworkPermissionTestConfig {
+  webrtc::LocalNetworkAccessPermissionStatus lna_permission_status;
+  absl::string_view address;
+  bool candidate_added;
+} kAllLocalAreNetworkPermissionTestConfigs[] = {
+    {LocalNetworkAccessPermissionStatus::kDenied, "127.0.0.1",
+     /*candidate_added=*/false},
+    {LocalNetworkAccessPermissionStatus::kDenied, "10.0.0.3",
+     /*candidate_added=*/false},
+    {LocalNetworkAccessPermissionStatus::kDenied, "1.1.1.1",
+     /*candidate_added=*/true},
+    {LocalNetworkAccessPermissionStatus::kDenied, "::1",
+     /*candidate_added=*/false},
+    {LocalNetworkAccessPermissionStatus::kDenied, "fd00:4860:4860::8844",
+     /*candidate_added=*/false},
+    {LocalNetworkAccessPermissionStatus::kDenied, "2001:4860:4860::8888",
+     /*candidate_added=*/true},
+    {LocalNetworkAccessPermissionStatus::kGranted, "127.0.0.1",
+     /*candidate_added=*/true},
+    {LocalNetworkAccessPermissionStatus::kGranted, "10.0.0.3",
+     /*candidate_added=*/true},
+    {LocalNetworkAccessPermissionStatus::kGranted, "1.1.1.1",
+     /*candidate_added=*/true},
+    {LocalNetworkAccessPermissionStatus::kGranted, "::1",
+     /*candidate_added=*/true},
+    {LocalNetworkAccessPermissionStatus::kGranted, "fd00:4860:4860::8844",
+     /*candidate_added=*/true},
+    {LocalNetworkAccessPermissionStatus::kGranted, "2001:4860:4860::8888",
+     /*candidate_added=*/true},
+};
+
+std::string PrintToString(const LocalAreaNetworkPermissionTestConfig& param) {
+  std::string str(param.address);
+  str += "_";
+  switch (param.lna_permission_status) {
+    case webrtc::LocalNetworkAccessPermissionStatus::kDenied:
+      return str + "Denied";
+    case webrtc::LocalNetworkAccessPermissionStatus::kGranted:
+      return str + "Granted";
+  }
+}
+
+class LocalAreaNetworkPermissionTest
+    : public P2PTransportChannelPingTest,
+      public ::testing::WithParamInterface<
+          LocalAreaNetworkPermissionTestConfig> {};
+
+TEST_P(LocalAreaNetworkPermissionTest, LiteralAddresses) {
+  const Environment env = CreateEnvironment();
+  // Use FakeNetworkManager and CreateBasicPortAllocator() instead of
+  // FakePortAllocator to allow connections to IPv6 candidates when running
+  // in fuchsia.
+  FakeNetworkManager network_manager(Thread::Current());
+  auto pa = CreateBasicPortAllocator(env, &network_manager,
+                                     packet_socket_factory(), ServerAddresses(),
+                                     kTurnUdpIntAddr, SocketAddress());
+
+  SocketAddress addr(GetParam().address, 5000);
+  network_manager.AddInterface(addr);
+  if (addr.family() == AF_INET6) {
+    pa->set_flags(PORTALLOCATOR_ENABLE_IPV6 |
+                  webrtc::PORTALLOCATOR_ENABLE_IPV6_ON_WIFI);
+  }
+
+  PermissionFactoryFixture lna_permission_factory(
+      GetParam().lna_permission_status);
+
+  IceTransportInit init;
+  init.set_port_allocator(pa.get());
+  init.set_field_trials(&env.field_trials());
+  init.set_lna_permission_factory(&lna_permission_factory);
+
+  auto ch = P2PTransportChannel::Create("foo", 1, std::move(init));
+  PrepareChannel(ch.get());
+  ch->MaybeStartGathering();
+
+  ch->AddRemoteCandidate(
+      CreateUdpCandidate(IceCandidateType::kHost, GetParam().address, 5000, 1));
+
+  if (!GetParam().candidate_added) {
+    // If the candidate is supposed to be dropped, then we shouldn't be able to
+    // connect to it. Spin the the thread to allow any async functions to finish
+    // and check that we didn't connect.
+    Thread::Current()->ProcessMessages(500);
+    EXPECT_FALSE(GetConnectionTo(ch.get(), GetParam().address, 5000));
+  } else {
+    EXPECT_TRUE(WaitForConnectionTo(ch.get(), GetParam().address, 5000));
+  }
+}
+
+TEST_P(LocalAreaNetworkPermissionTest, UnresolvedAddresses) {
+  const Environment env = CreateEnvironment();
+  // Use FakeNetworkManager and CreateBasicPortAllocator() instead of
+  // FakePortAllocator to allow connections to IPv6 candidates when running
+  // in fuchsia.
+  FakeNetworkManager network_manager(Thread::Current());
+  auto pa = CreateBasicPortAllocator(env, &network_manager,
+                                     packet_socket_factory(), ServerAddresses(),
+                                     kTurnUdpIntAddr, SocketAddress());
+
+  SocketAddress addr(GetParam().address, 5000);
+  network_manager.AddInterface(addr);
+  if (addr.family() == AF_INET6) {
+    pa->set_flags(PORTALLOCATOR_ENABLE_IPV6 |
+                  webrtc::PORTALLOCATOR_ENABLE_IPV6_ON_WIFI);
+  }
+
+  PermissionFactoryFixture lna_permission_factory(
+      GetParam().lna_permission_status);
+
+  ResolverFactoryFixture resolver_fixture;
+  resolver_fixture.SetAddressToReturn({GetParam().address, 5000});
+
+  IceTransportInit init;
+  init.set_port_allocator(pa.get());
+  init.set_field_trials(&env.field_trials());
+  init.set_lna_permission_factory(&lna_permission_factory);
+  init.set_async_dns_resolver_factory(&resolver_fixture);
+
+  auto ch = P2PTransportChannel::Create("foo", 1, std::move(init));
+  PrepareChannel(ch.get());
+  ch->MaybeStartGathering();
+
+  ch->AddRemoteCandidate(
+      CreateUdpCandidate(IceCandidateType::kHost, "fake.test", 5000, 1));
+
+  if (!GetParam().candidate_added) {
+    // If the candidate is supposed to be dropped, then we shouldn't be able to
+    // connect to it. Spin the the thread to allow any async functions to finish
+    // and check that we didn't connect.
+    Thread::Current()->ProcessMessages(500);
+    EXPECT_FALSE(GetConnectionTo(ch.get(), GetParam().address, 5000));
+  } else {
+    EXPECT_TRUE(WaitForConnectionTo(ch.get(), GetParam().address, 5000));
+  }
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    All,
+    LocalAreaNetworkPermissionTest,
+    ::testing::ValuesIn(kAllLocalAreNetworkPermissionTestConfigs));
 
 class GatherAfterConnectedTest : public P2PTransportChannelTest,
                                  public WithParamInterface<bool> {};
