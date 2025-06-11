@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57ef67d_7228f4bf",
+        "filename": "modules/rtp_rtcp/source/rtp_packet_received.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-06-11T09:25:07Z",
+      "side": 1,
+      "message": "prefer global specifier ::webrtc::",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a147e8a7_c82ed472",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_packet_received.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "      ::webrtc::Timestamp arrival_time \u003d Timestamp::MinusInfinity());\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_packet_received.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  ::webrtc::Timestamp arrival_time() const { return arrival_time_; }\n  void set_arrival_time(::webrtc::Timestamp time) { arrival_time_ \u003d time; }\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_packet_received.h",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  ::webrtc::Timestamp arrival_time_ \u003d Timestamp::MinusInfinity();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79ff7592edeab85d1f1faf00c97634bccddb41f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
