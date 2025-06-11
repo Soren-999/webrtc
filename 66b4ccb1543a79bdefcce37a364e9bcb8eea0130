@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce51bcf_8a76525d",
+        "filename": "modules/video_coding/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-06-11T09:35:12Z",
+      "side": 1,
+      "message": "same here, use ::webrtc:: specifier",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e59826bf_e36c6919",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/encoded_frame.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    return static_cast\u003cconst ::webrtc::EncodedImage\u0026\u003e(*this);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66b4ccb1543a79bdefcce37a364e9bcb8eea0130",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
