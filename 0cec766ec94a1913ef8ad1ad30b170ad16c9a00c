@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df29e5b_55642d78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-06-11T09:01:52Z",
+      "side": 1,
+      "message": "Macros should use full namespace specification.",
+      "revId": "0cec766ec94a1913ef8ad1ad30b170ad16c9a00c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
