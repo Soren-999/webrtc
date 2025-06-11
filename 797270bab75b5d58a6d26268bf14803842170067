@@ -33,6 +33,24 @@
       "message": "i don\u0027t think this will work...i.e. that this will lead to dropped messages\n\nwe only do the DTLS restart *as part of* set-remote-description\nis it possible to make sure that what ever new parameters are available, so\nwe can call start with those instead ?\n\nbefore: stop+start(old parameters) \u003d\u003e can\u0027t change anything\n\nyour patch: stop + don\u0027t do start \u003d\u003e I think this leads to reintroducing the problem I was solving when adding the patch\n\nproposal: stop + start(new parameters)",
       "revId": "797270bab75b5d58a6d26268bf14803842170067",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0756abb7_2105045f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-11T16:04:51Z",
+      "side": 1,
+      "message": "the *new* sctp port isn\u0027t available at that point or at all which is why it was queried from the socket - at the same time it can not be updated while the socket exist so never in the current code!\n\nStart with the new information gets called from\n PeerConnection::StartSctpTransport()\nas part of\n  SdpOfferAnswerHandler::PushdownMediaDescription()\nwhich as part of\n  SdpOfferAnswerHandler::ApplyLocalDescription()\n(line 1881 as part of UpdateSessionState)\n\nThe DTLS transport restart is triggered earlier by (DCHECK near that point FTW!) SetRemoteJsepTransportDescription.\nThe remove Start call from there will then run into MayConnectSocket\u0027s \"maybe\" part which encounters a non-writable socket in \"new\" state and bails out.\n\nAnd SetRemoteJsepTransportDescription does not concern itself much with details of what the individual transports do.\nWhen what bits of a local and remote description get applied is a bit of a mess...",
+      "parentUuid": "5590b6da_de106218",
+      "revId": "797270bab75b5d58a6d26268bf14803842170067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
