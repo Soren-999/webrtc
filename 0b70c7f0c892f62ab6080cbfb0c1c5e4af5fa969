@@ -16,6 +16,57 @@
       "message": "Unclear if the Windows-specific defines are required for *OpenSSL* on Windows. Getting OpenSSL on Windows is still ... challenging even in 2025 so we might consider this unsupported.",
       "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ca4b70_11b48e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T05:46:19Z",
+      "side": 1,
+      "message": "Looks much tidier now!",
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d70071f_c491ab7d",
+        "filename": "rtc_base/openssl_utility.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T05:46:19Z",
+      "side": 1,
+      "message": "Seems odd to put these after the openssl headers. Accident of clang-format?",
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ac1f0b_ac4c4ff4",
+        "filename": "rtc_base/openssl_utility_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T05:46:19Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
