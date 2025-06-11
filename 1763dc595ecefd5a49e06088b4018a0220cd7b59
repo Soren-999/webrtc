@@ -16,6 +16,23 @@
       "message": "Most of it looks good, but looks like something sneaked in.",
       "revId": "1763dc595ecefd5a49e06088b4018a0220cd7b59",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b92184_768bd77b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T14:33:02Z",
+      "side": 1,
+      "message": "Yes, please make a separate CL. CL descriptions should reflect the content of the CL.",
+      "revId": "1763dc595ecefd5a49e06088b4018a0220cd7b59",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

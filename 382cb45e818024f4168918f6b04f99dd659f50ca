@@ -34,6 +34,24 @@
       "parentUuid": "16960acc_65f4c02c",
       "revId": "382cb45e818024f4168918f6b04f99dd659f50ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d59bfc_04854f83",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T14:33:02Z",
+      "side": 0,
+      "message": "Actually the reading of this variable was removed in a CL of May this year, so when you make the separate CL to take it out, please add tommi@webrtc.org to reviewers.\n\nSeems like a case of \"nobody noticed, so maybe nobody cared\".\nBut a separate CL taking this leftover code out is good anyway.",
+      "parentUuid": "6c9e470b_a86161f1",
+      "revId": "382cb45e818024f4168918f6b04f99dd659f50ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
