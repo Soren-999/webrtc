@@ -69,6 +69,23 @@
       "parentUuid": "c7944a62_e4f326a3",
       "revId": "087e0cd304d512c3c07ec499c60cdbf2594cd33e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf0b81f_88456c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T13:09:10Z",
+      "side": 1,
+      "message": "internal-compile-lite bot passed.\ninternal test bot failed, but failure seems unrelated (likely flake).",
+      "revId": "087e0cd304d512c3c07ec499c60cdbf2594cd33e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
