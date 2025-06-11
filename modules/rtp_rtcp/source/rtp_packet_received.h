@@ -30,7 +30,7 @@ class RtpPacketReceived : public RtpPacket {
   RtpPacketReceived();
   explicit RtpPacketReceived(
       const ExtensionManager* extensions,
-      webrtc::Timestamp arrival_time = webrtc::Timestamp::MinusInfinity());
+      ::webrtc::Timestamp arrival_time = Timestamp::MinusInfinity());
   RtpPacketReceived(const RtpPacketReceived& packet);
   RtpPacketReceived(RtpPacketReceived&& packet);
 
@@ -45,8 +45,8 @@ class RtpPacketReceived : public RtpPacket {
 
   // Time in local time base as close as it can to packet arrived on the
   // network.
-  webrtc::Timestamp arrival_time() const { return arrival_time_; }
-  void set_arrival_time(webrtc::Timestamp time) { arrival_time_ = time; }
+  ::webrtc::Timestamp arrival_time() const { return arrival_time_; }
+  void set_arrival_time(::webrtc::Timestamp time) { arrival_time_ = time; }
 
   // Explicit Congestion Notification (ECN), RFC-3168, Section 5.
   // Used by L4S: https://www.rfc-editor.org/rfc/rfc9331.html
@@ -72,7 +72,7 @@ class RtpPacketReceived : public RtpPacket {
   }
 
  private:
-  webrtc::Timestamp arrival_time_ = Timestamp::MinusInfinity();
+  ::webrtc::Timestamp arrival_time_ = Timestamp::MinusInfinity();
   EcnMarking ecn_ = EcnMarking::kNotEct;
   int payload_type_frequency_ = 0;
   bool recovered_ = false;
