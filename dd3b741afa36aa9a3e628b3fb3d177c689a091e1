@@ -33,6 +33,24 @@
       "message": "I would put the default values in the config instead of optionals. But this is fine too (and follows the previous pattern).",
       "revId": "dd3b741afa36aa9a3e628b3fb3d177c689a091e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2d6471_7e33f650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-06-11T07:15:54Z",
+      "side": 1,
+      "message": "Yeah, I agree that would have been a bit clearer. I don\u0027t remember why I chose to use optionals in the first place -- maybe the structured parser supports them better than default values?\n\nAnyways, I\u0027ll follow the existing pattern for now. If we start making more changes here, it might make sense to change this later.",
+      "parentUuid": "8caa7c80_09048b29",
+      "revId": "dd3b741afa36aa9a3e628b3fb3d177c689a091e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
