@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f06045_aaaba32a",
+        "filename": "test/pc/e2e/peer_connection_quality_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-11T16:08:01Z",
+      "side": 0,
+      "message": "I see 3 ways to remove this global field trial string:\n\noption 1) Remove it, hardcode propagator_ to SingleProcessEncodedImageDataInjector as no known test currently uses the other option with this fixture.\nI think Artöm doesn\u0027t like that option\n\noption 2) Introduce new api (e.g. option struct with a boolean or enum) that allow caller to pick which propagator_ to use. In particular when set to \u0027FrameTrackingId\u0027, then also add correct field trials to peers.\nSmells YAGNI to me.\n\nSo picking option 3) keep existent behavior, just bypass global field trial string, minimize the change.",
+      "revId": "e900888f86fd154b461d71ac342921aa1506cb5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
