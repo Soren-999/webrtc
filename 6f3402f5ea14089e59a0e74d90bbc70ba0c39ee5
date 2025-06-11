@@ -209,6 +209,24 @@
       "parentUuid": "4ce79e42_c4abf945",
       "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f91a6c7_609058ca",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-11T18:07:09Z",
+      "side": 1,
+      "message": "Makes sense! I moved the new and existing methods above the variable declarations to make them conform to the style guide, renamed the members, and removed the methods. The class is already not copyable because of the std::unique_ptr. Happy to add the explicit deletions back and make it a class if you think that\u0027s better!",
+      "parentUuid": "2a3dce78_82bb468f",
+      "revId": "6f3402f5ea14089e59a0e74d90bbc70ba0c39ee5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

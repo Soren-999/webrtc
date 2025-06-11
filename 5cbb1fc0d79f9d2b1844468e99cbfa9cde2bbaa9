@@ -69,6 +69,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b470f061_b7c69ead",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-11T18:07:09Z",
+      "side": 1,
+      "message": "Done. Let me know if this is what you were thinking.",
+      "parentUuid": "abe3380d_246081f5",
+      "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9467a24e_2f83be9c",
@@ -140,6 +158,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb471bc_7af043c2",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-11T18:07:09Z",
+      "side": 1,
+      "message": "This will be looked into as part of: https://crbug.com/424168059",
+      "parentUuid": "302499d6_78a9f3ce",
+      "range": {
+        "startLine": 1234,
+        "startChar": 4,
+        "endLine": 1234,
+        "endChar": 75
+      },
+      "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cc26da8_f7275504",
@@ -153,6 +195,24 @@
       "writtenOn": "2025-06-05T12:09:05Z",
       "side": 1,
       "message": "LS_VERBOSE since this is the normal case (or don\u0027t log at all)\nNote: It is good practice if you put logging statements in that you intend to delete before submitting to include \"DEBUG:\" in the printout - that makes them easy to identify and remove.",
+      "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d96e818_0ad9be4c",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-11T18:07:09Z",
+      "side": 1,
+      "message": "Made it LS_VERBOSE.",
+      "parentUuid": "5cc26da8_f7275504",
       "revId": "5cbb1fc0d79f9d2b1844468e99cbfa9cde2bbaa9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
