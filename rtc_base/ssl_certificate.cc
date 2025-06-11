@@ -24,8 +24,10 @@
 #include "rtc_base/openssl.h"
 // IWYU pragma: begin_keep
 #ifdef OPENSSL_IS_BORINGSSL
+#include "rtc_base/boringssl_certificate.h"
 #include "rtc_base/boringssl_identity.h"
 #else
+#include "rtc_base/openssl_certificate.h"
 #include "rtc_base/openssl_identity.h"
 #endif
 // IWYU pragma: end_keep
