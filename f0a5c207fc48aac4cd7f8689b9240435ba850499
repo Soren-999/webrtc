@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c688a42_9d1184ba",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-11T23:12:08Z",
+      "side": 1,
+      "message": "Better!",
+      "parentUuid": "6b545c0e_cf48d5f0",
+      "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "966626fa_93d10cdb",
@@ -69,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "961a749d_483bec8a",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-11T23:12:08Z",
+      "side": 1,
+      "message": "went for ...AllowForTesting.",
+      "parentUuid": "966626fa_93d10cdb",
+      "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a62686_d6e7c678",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-06-11T13:46:42Z",
       "side": 1,
       "message": "There\u0027s apparently a tradition of putting code for parsing field trials into rtc_base/experiments. Consider if this parser belongs there.",
+      "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40eccf7_3a6e01b7",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-11T23:12:08Z",
+      "side": 1,
+      "message": "nah, those parse into structs, this is trivial enough.",
+      "parentUuid": "72a62686_d6e7c678",
       "revId": "f0a5c207fc48aac4cd7f8689b9240435ba850499",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
