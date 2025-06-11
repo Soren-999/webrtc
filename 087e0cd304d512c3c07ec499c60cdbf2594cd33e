@@ -86,6 +86,24 @@
       "message": "internal-compile-lite bot passed.\ninternal test bot failed, but failure seems unrelated (likely flake).",
       "revId": "087e0cd304d512c3c07ec499c60cdbf2594cd33e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bbd0bc_2a81ee4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-06-11T13:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3016e9b4_3bd5aa7b",
+      "revId": "087e0cd304d512c3c07ec499c60cdbf2594cd33e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
