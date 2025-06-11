@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1bd0c9_54e0a138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-11T20:29:58Z",
+      "side": 1,
+      "message": "Based on offline discussion it seems better to remove unused feature.\nIt can be readded later if desired.\n\nThis is an alternative to the https://webrtc-review.googlesource.com/c/src/+/396260",
+      "revId": "7a7cfacc4a234cb02038c3e1b0ebeb71fb30d08f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
