@@ -34,7 +34,6 @@
 #include "api/candidate.h"
 #include "api/crypto/crypto_options.h"
 #include "api/jsep.h"
-#include "api/jsep_ice_candidate.h"
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
 #include "api/media_types.h"
@@ -2484,6 +2483,8 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
                !pc_->trials().IsDisabled(
                    "WebRTC-NoSdpMangleNumberOfContents")) {
       reject_error = true;
+    } else {
+      reject_error = !IsSdpMungingAllowed(sdp_munging_type, pc_->trials());
     }
     SdpMungingOutcome outcome = reject_error ? SdpMungingOutcome::kRejected
                                              : SdpMungingOutcome::kAccepted;
