@@ -35,6 +35,74 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d870a5_eaf9e3fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-11T08:36:23Z",
+      "side": 1,
+      "message": "Generally looks good,\nbut I would like to test this change with internal bots before giving +1, for that it should be free from the merge conflicts.",
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3189e2c6_91d3862e",
+        "filename": "rtc_base/openssl_utility.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-11T08:36:23Z",
+      "side": 1,
+      "message": "is it possible in this case to put the conditional include at the bottom of the include list (and separate by an empty line) as recommended by the style guide.\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\n“Sometimes, system-specific code needs conditional includes. Such code can put conditional includes after other includes.”",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "261081f7_9ddb7d93",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/openssl_utility.cc",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/openssl_utility.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "#ifdef OPENSSL_IS_BORINGSSL\n#include \u003copenssl/pool.h\u003e\n#endif\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d70071f_c491ab7d",
@@ -66,6 +134,24 @@
       "side": 1,
       "message": "I would say \"system includes before stdlib includes before our includes but... calling for an exegesis!",
       "parentUuid": "1d70071f_c491ab7d",
+      "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5eb1f9_c846824e",
+        "filename": "rtc_base/openssl_utility.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-11T08:36:23Z",
+      "side": 1,
+      "message": "headers of the form \u003csomething.h\u003e considered to be system c headers and are ordered before \u003csomething\u003e that are considered to be system c++ headers.\n\nI guess it would be possible to include them as \"something.h\", then they will be considered to be other library header and will be mixed with the large block of other library headers.\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\nI\u0027m not familiar with openssl engough to have too strong opinion, but to me it feels these includes should be treated as library rather than system includes.",
+      "parentUuid": "9959fbc9_fc5d66f9",
       "revId": "0b70c7f0c892f62ab6080cbfb0c1c5e4af5fa969",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
