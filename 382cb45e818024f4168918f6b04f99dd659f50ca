@@ -52,6 +52,24 @@
       "parentUuid": "6c9e470b_a86161f1",
       "revId": "382cb45e818024f4168918f6b04f99dd659f50ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6fa5d2_f50053df",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2025-06-12T19:10:30Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "b9d59bfc_04854f83",
+      "revId": "382cb45e818024f4168918f6b04f99dd659f50ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
