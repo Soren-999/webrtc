@@ -16,10 +16,7 @@
 
 #include <jni.h>
 
-#include <utility>
-
-#include "sdk/android/native_api/jni/jvm.h"
-#include "third_party/jni_zero/jni_zero.h"
+#include "third_party/jni_zero/java_refs.h"
 
 namespace webrtc {
 using jni_zero::JavaParamRef;

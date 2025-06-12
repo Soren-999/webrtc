@@ -27,7 +27,7 @@
 #include "sdk/android/src/jni/jni_helpers.h"
 #include "sdk/android/src/jni/jvm.h"
 #include "system_wrappers/include/metrics.h"
-#include "third_party/jni_zero/jni_zero.h"
+#include "third_party/jni_zero/java_refs.h"
 
 namespace webrtc {
 

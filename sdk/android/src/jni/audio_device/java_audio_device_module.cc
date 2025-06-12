@@ -22,7 +22,7 @@
 #include "sdk/android/src/jni/audio_device/audio_device_module.h"
 #include "sdk/android/src/jni/audio_device/audio_record_jni.h"
 #include "sdk/android/src/jni/audio_device/audio_track_jni.h"
-#include "third_party/jni_zero/jni_zero.h"
+#include "third_party/jni_zero/java_refs.h"
 
 namespace webrtc {
 namespace jni {

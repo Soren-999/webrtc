@@ -19,7 +19,7 @@
 #include "api/field_trials_view.h"
 #include "sdk/android/generated_environment_jni/Environment_jni.h"
 #include "sdk/android/native_api/jni/java_types.h"
-#include "third_party/jni_zero/jni_zero.h"
+#include "third_party/jni_zero/java_refs.h"
 
 namespace webrtc::jni {
 

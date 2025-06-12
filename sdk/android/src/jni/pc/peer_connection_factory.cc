@@ -66,7 +66,7 @@
 #include "sdk/android/src/jni/pc/video.h"
 #include "sdk/media_constraints.h"
 #include "system_wrappers/include/field_trial.h"
-#include "third_party/jni_zero/jni_zero.h"
+#include "third_party/jni_zero/java_refs.h"
 
 namespace webrtc {
 namespace jni {
