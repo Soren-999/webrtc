@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfa59e4_ae4e94ee",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-12T15:55:26Z",
+      "side": 1,
+      "message": "Doing declaration and assignment on one line turned out to lead to a rather interesting\n  error: temporary whose address is used as value of local variable \u0027allowed_types\u0027 will be destroyed at the end of the full-expression\n  \nTwo lines is it!",
+      "parentUuid": "37886e72_a9d25f82",
+      "revId": "31bff02ea04bd355411ef89ad8409ad397c1c4bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711eeb4a_a1d4284c",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-12T11:24:56Z",
       "side": 1,
       "message": "kWithoutCreateAnswer is 2 not 1; 1 is kUnknownModification.",
+      "revId": "31bff02ea04bd355411ef89ad8409ad397c1c4bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21406100_273acd1d",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-12T15:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711eeb4a_a1d4284c",
       "revId": "31bff02ea04bd355411ef89ad8409ad397c1c4bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
