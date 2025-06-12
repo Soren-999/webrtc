@@ -9,7 +9,6 @@
  */
 
 #include "test/video_codec_tester.h"
-
 #include <stdio.h>
 
 #include <algorithm>

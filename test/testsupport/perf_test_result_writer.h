@@ -16,6 +16,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "test/testsupport/perf_test.h"
 
 namespace webrtc {

@@ -12,6 +12,8 @@
 
 #include <stdint.h>
 
+#include <cstdio>
+
 #include "api/scoped_refptr.h"
 #include "api/video/nv12_buffer.h"
 
