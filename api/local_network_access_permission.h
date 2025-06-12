@@ -65,6 +65,7 @@ class LocalNetworkAccessPermissionInterface {
   virtual void RequestPermission(const SocketAddress& addr,
                                  absl::AnyInvocable<void()> callback) = 0;
 
+  // CHECKs if called before the RequestPermission callback is called.
   virtual LocalNetworkAccessPermissionStatus result() const = 0;
 };
 

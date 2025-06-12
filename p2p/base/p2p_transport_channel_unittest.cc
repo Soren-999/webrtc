@@ -7208,6 +7208,22 @@ TEST_F(P2PTransportChannelTest, EnableDnsLookupsWithTransportPolicyNoHost) {
 }
 
 static struct LocalAreaNetworkPermissionTestConfig {
+  template <typename Sink>
+  friend void AbslStringify(
+      Sink& sink,
+      const LocalAreaNetworkPermissionTestConfig& config) {
+    sink.Append(config.address);
+    sink.Append("_");
+    switch (config.lna_permission_status) {
+      case webrtc::LocalNetworkAccessPermissionStatus::kDenied:
+        sink.Append("Denied");
+        break;
+      case webrtc::LocalNetworkAccessPermissionStatus::kGranted:
+        sink.Append("Granted");
+        break;
+    }
+  }
+
   webrtc::LocalNetworkAccessPermissionStatus lna_permission_status;
   absl::string_view address;
   bool candidate_added;
@@ -7238,17 +7254,6 @@ static struct LocalAreaNetworkPermissionTestConfig {
      /*candidate_added=*/true},
 };
 
-std::string PrintToString(const LocalAreaNetworkPermissionTestConfig& param) {
-  std::string str(param.address);
-  str += "_";
-  switch (param.lna_permission_status) {
-    case webrtc::LocalNetworkAccessPermissionStatus::kDenied:
-      return str + "Denied";
-    case webrtc::LocalNetworkAccessPermissionStatus::kGranted:
-      return str + "Granted";
-  }
-}
-
 class LocalAreaNetworkPermissionTest
     : public P2PTransportChannelPingTest,
       public ::testing::WithParamInterface<
@@ -7256,26 +7261,12 @@ class LocalAreaNetworkPermissionTest
 
 TEST_P(LocalAreaNetworkPermissionTest, LiteralAddresses) {
   const Environment env = CreateEnvironment();
-  // Use FakeNetworkManager and CreateBasicPortAllocator() instead of
-  // FakePortAllocator to allow connections to IPv6 candidates when running
-  // in fuchsia.
-  FakeNetworkManager network_manager(Thread::Current());
-  auto pa = CreateBasicPortAllocator(env, &network_manager,
-                                     packet_socket_factory(), ServerAddresses(),
-                                     kTurnUdpIntAddr, SocketAddress());
-
-  SocketAddress addr(GetParam().address, 5000);
-  network_manager.AddInterface(addr);
-  if (addr.family() == AF_INET6) {
-    pa->set_flags(PORTALLOCATOR_ENABLE_IPV6 |
-                  webrtc::PORTALLOCATOR_ENABLE_IPV6_ON_WIFI);
-  }
-
+  FakePortAllocator pa(env, ss());
   PermissionFactoryFixture lna_permission_factory(
       GetParam().lna_permission_status);
 
   IceTransportInit init;
-  init.set_port_allocator(pa.get());
+  init.set_port_allocator(&pa);
   init.set_field_trials(&env.field_trials());
   init.set_lna_permission_factory(&lna_permission_factory);
 
@@ -7287,33 +7278,20 @@ TEST_P(LocalAreaNetworkPermissionTest, LiteralAddresses) {
       CreateUdpCandidate(IceCandidateType::kHost, GetParam().address, 5000, 1));
 
   if (!GetParam().candidate_added) {
-    // If the candidate is supposed to be dropped, then we shouldn't be able to
-    // connect to it. Spin the the thread to allow any async functions to finish
-    // and check that we didn't connect.
+    // Spin the the thread to allow any async functions to finish and check that
+    // the candidate wasn't added.
     Thread::Current()->ProcessMessages(500);
-    EXPECT_FALSE(GetConnectionTo(ch.get(), GetParam().address, 5000));
+    EXPECT_EQ(0u, ch->remote_candidates().size());
   } else {
-    EXPECT_TRUE(WaitForConnectionTo(ch.get(), GetParam().address, 5000));
+    ASSERT_THAT(WaitUntil([&] { return ch->remote_candidates().size() == 1u; },
+                          IsTrue()),
+                IsRtcOk());
   }
 }
 
 TEST_P(LocalAreaNetworkPermissionTest, UnresolvedAddresses) {
   const Environment env = CreateEnvironment();
-  // Use FakeNetworkManager and CreateBasicPortAllocator() instead of
-  // FakePortAllocator to allow connections to IPv6 candidates when running
-  // in fuchsia.
-  FakeNetworkManager network_manager(Thread::Current());
-  auto pa = CreateBasicPortAllocator(env, &network_manager,
-                                     packet_socket_factory(), ServerAddresses(),
-                                     kTurnUdpIntAddr, SocketAddress());
-
-  SocketAddress addr(GetParam().address, 5000);
-  network_manager.AddInterface(addr);
-  if (addr.family() == AF_INET6) {
-    pa->set_flags(PORTALLOCATOR_ENABLE_IPV6 |
-                  webrtc::PORTALLOCATOR_ENABLE_IPV6_ON_WIFI);
-  }
-
+  FakePortAllocator pa(env, ss());
   PermissionFactoryFixture lna_permission_factory(
       GetParam().lna_permission_status);
 
@@ -7321,7 +7299,7 @@ TEST_P(LocalAreaNetworkPermissionTest, UnresolvedAddresses) {
   resolver_fixture.SetAddressToReturn({GetParam().address, 5000});
 
   IceTransportInit init;
-  init.set_port_allocator(pa.get());
+  init.set_port_allocator(&pa);
   init.set_field_trials(&env.field_trials());
   init.set_lna_permission_factory(&lna_permission_factory);
   init.set_async_dns_resolver_factory(&resolver_fixture);
@@ -7334,13 +7312,14 @@ TEST_P(LocalAreaNetworkPermissionTest, UnresolvedAddresses) {
       CreateUdpCandidate(IceCandidateType::kHost, "fake.test", 5000, 1));
 
   if (!GetParam().candidate_added) {
-    // If the candidate is supposed to be dropped, then we shouldn't be able to
-    // connect to it. Spin the the thread to allow any async functions to finish
-    // and check that we didn't connect.
+    // Spin the the thread to allow any async functions to finish and check that
+    // the candidate wasn't added.
     Thread::Current()->ProcessMessages(500);
-    EXPECT_FALSE(GetConnectionTo(ch.get(), GetParam().address, 5000));
+    EXPECT_EQ(0u, ch->remote_candidates().size());
   } else {
-    EXPECT_TRUE(WaitForConnectionTo(ch.get(), GetParam().address, 5000));
+    ASSERT_THAT(WaitUntil([&] { return ch->remote_candidates().size() == 1u; },
+                          IsTrue()),
+                IsRtcOk());
   }
 }
 

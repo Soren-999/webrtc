@@ -25,6 +25,7 @@
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/candidate.h"
+#include "api/local_network_access_permission.h"
 #include "api/packet_socket_factory.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -391,6 +392,26 @@ void TurnPort::PrepareAddress() {
       "WebRTC.PeerConnection.Turn.ServerAddressType",
       static_cast<int>(server_address_.address.GetIPAddressType()),
       static_cast<int>(IPAddressType::kMaxValue));
+
+  const bool should_request_permission =
+      !permission_query_ && lna_permission_factory() &&
+      (server_address_.address.IsPrivateIP() ||
+       server_address_.address.IsLoopbackIP());
+  if (should_request_permission) {
+    RequestLocalNetworkAccessPermission(server_address_.address);
+    return;
+  }
+
+  if (permission_query_ && permission_query_->result() !=
+                               LocalNetworkAccessPermissionStatus::kGranted) {
+    RTC_LOG(LS_ERROR) << ToString()
+                      << ": Permission denied to connect to TURN server "
+                      << server_address_.address.HostAsSensitiveURIString();
+    OnAllocateError(
+        STUN_ERROR_NOT_AN_ERROR,
+        "Attempt to start allocation without Local Network Access Permission.");
+    return;
+  }
 
   // Insert the current address to prevent redirection pingpong.
   attempted_server_addresses_.insert(server_address_.address);
@@ -864,6 +885,20 @@ void TurnPort::ResolveTurnAddress(const SocketAddress& address) {
     PrepareAddress();
   };
   resolver_->Start(address, Network()->family(), std::move(callback));
+}
+
+void TurnPort::RequestLocalNetworkAccessPermission(
+    const SocketAddress& address) {
+  std::unique_ptr<LocalNetworkAccessPermissionInterface> permission_query =
+      lna_permission_factory()->Create();
+  if (permission_query_)
+    return;
+
+  RTC_LOG(LS_INFO) << "Asynchronously requesting LNA permission."
+                   << address.HostAsSensitiveURIString();
+
+  permission_query_ = lna_permission_factory()->Create();
+  permission_query_->RequestPermission(address, [this]() { PrepareAddress(); });
 }
 
 void TurnPort::OnSendStunPacket(const void* data,

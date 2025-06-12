@@ -1311,7 +1311,7 @@ void P2PTransportChannel::CheckLocalNetworkAccessPermission(
     const Candidate& candidate) {
   RTC_DCHECK_RUN_ON(network_thread_);
   if (!lna_permission_factory_) {
-    RTC_LOG(LS_INFO) << "No LocalNetworkAccessPermissionFactory";
+    RTC_LOG(LS_VERBOSE) << "No LocalNetworkAccessPermissionFactory";
     FinishAddingRemoteCandidate(candidate);
     return;
   }
@@ -1330,8 +1330,8 @@ void P2PTransportChannel::CheckLocalNetworkAccessPermission(
   auto permission_query_ptr = permission_query.get();
   permission_queries_.emplace_back(candidate, std::move(permission_query));
 
-  RTC_LOG(LS_INFO) << "Asynchronously requesting LNA permission."
-                   << candidate.address().HostAsSensitiveURIString();
+  RTC_LOG(LS_VERBOSE) << "Asynchronously requesting LNA permission."
+                      << candidate.address().HostAsSensitiveURIString();
   permission_query_ptr->RequestPermission(
       candidate.address(), [this, permission_query_ptr]() {
         OnLocalNetworkAccessResult(permission_query_ptr);

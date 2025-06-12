@@ -27,6 +27,7 @@
 #include "api/candidate.h"
 #include "api/environment/environment.h"
 #include "api/field_trials_view.h"
+#include "api/local_network_access_permission.h"
 #include "api/packet_socket_factory.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
@@ -168,6 +169,7 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
     const ::webrtc::Network* network;
     absl::string_view ice_username_fragment;
     absl::string_view ice_password;
+    LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory;
   };
 
  protected:
@@ -208,6 +210,12 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
 
   // Call to stop any currently pending operations from running.
   void CancelPendingTasks();
+
+  // The factory used to create Local Network Access permission requests.
+  // May be nullptr if not provided on construction.
+  LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory() const {
+    return lna_permission_factory_;
+  }
 
   // The thread on which this port performs its I/O.
   TaskQueueBase* thread() override { return thread_; }
@@ -457,6 +465,7 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
   const Environment env_;
   TaskQueueBase* const thread_;
   PacketSocketFactory* const factory_;
+  LocalNetworkAccessPermissionFactoryInterface* const lna_permission_factory_;
   const IceCandidateType type_;
   bool send_retransmit_count_attribute_;
   const ::webrtc::Network* network_;
