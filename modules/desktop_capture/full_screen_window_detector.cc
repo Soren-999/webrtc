@@ -16,6 +16,7 @@
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
 #include "rtc_base/time_utils.h"
+#include "rtc_base/logging.h"
 
 namespace webrtc {
 
@@ -38,7 +39,7 @@ DesktopCapturer::SourceId FullScreenWindowDetector::FindFullScreenWindow(
 void FullScreenWindowDetector::UpdateWindowListIfNeeded(
     DesktopCapturer::SourceId original_source_id,
     FunctionView<bool(DesktopCapturer::SourceList*)> get_sources) {
-  const bool skip_update = previous_source_id_ != original_source_id;
+  const bool skip_update = (previous_source_id_ != 0) && (previous_source_id_ != original_source_id);
   previous_source_id_ = original_source_id;
 
   // Here is an attempt to avoid redundant creating application handler in case
@@ -46,9 +47,10 @@ void FullScreenWindowDetector::UpdateWindowListIfNeeded(
   // in picker by calling SelectSource and CaptureFrame for every available
   // source.
   if (skip_update) {
+    RTC_LOG(LS_ERROR) << __func__ << " dont update window for original_source_id " << original_source_id;
     return;
   }
-
+RTC_LOG(LS_ERROR) << __func__ << "original_source_id " << original_source_id;
   CreateApplicationHandlerIfNeeded(original_source_id);
   if (app_handler_ == nullptr) {
     // There is no FullScreenApplicationHandler specific for

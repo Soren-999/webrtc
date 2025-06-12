@@ -59,8 +59,9 @@ class WindowEnumerator final : public SourceEnumerator {
         sources, enumerate_current_process_windows_, WS_EX_TOOLWINDOW);
   }
 
- private:
   WindowCaptureHelperWin window_capture_helper_;
+  
+ private:
   bool enumerate_current_process_windows_;
 };
 
@@ -143,7 +144,7 @@ class WgcCapturerWin : public DesktopCapturer {
   // The WgcCaptureSource represents the source we are capturing. It tells us
   // if the source is capturable and it creates the GraphicsCaptureItem for us.
   std::unique_ptr<WgcCaptureSource> capture_source_;
-
+DesktopCapturer::SourceId selected_source_id_;
   // A map of all the sources we are capturing and the associated
   // WgcCaptureSession. Frames for the current source (indicated via
   // SelectSource) will be retrieved from the appropriate session when
@@ -164,6 +165,8 @@ class WgcCapturerWin : public DesktopCapturer {
   // A Direct3D11 device that is shared amongst the WgcCaptureSessions, who
   // require one to perform the capture.
   Microsoft::WRL::ComPtr<::ID3D11Device> d3d11_device_;
+
+  rtc::scoped_refptr<FullScreenWindowDetector> full_screen_window_detector_;
 };
 
 }  // namespace webrtc

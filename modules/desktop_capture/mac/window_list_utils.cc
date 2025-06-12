@@ -89,7 +89,6 @@ bool GetWindowList(FunctionView<bool(CFDictionaryRef)> on_window,
                    bool ignore_minimized,
                    bool only_zero_layer) {
   RTC_DCHECK(on_window);
-
   // Only get on screen, non-desktop windows.
   // According to
   // https://developer.apple.com/documentation/coregraphics/cgwindowlistoption/1454105-optiononscreenonly

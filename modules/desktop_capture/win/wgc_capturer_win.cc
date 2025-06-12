@@ -197,7 +197,8 @@ WgcCapturerWin::WgcCapturerWin(
     : options_(options),
       source_factory_(std::move(source_factory)),
       source_enumerator_(std::move(source_enumerator)),
-      allow_delayed_capturable_check_(allow_delayed_capturable_check) {
+      allow_delayed_capturable_check_(allow_delayed_capturable_check),
+      full_screen_window_detector_(options.full_screen_window_detector()) {
   if (!core_messaging_library_)
     core_messaging_library_ = LoadLibraryW(kCoreMessagingDll);
 
@@ -238,10 +239,26 @@ bool WgcCapturerWin::GetSourceList(SourceList* sources) {
 }
 
 bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
-  capture_source_ = source_factory_->CreateCaptureSource(id);
+  RTC_LOG(LS_ERROR) << "id " << id; 
+  selected_source_id_ = id;
+  if(!full_screen_window_detector_){
+    RTC_LOG(LS_ERROR) << "no full_screen_window_detector_ sc " << id; 
+  }
+  const DesktopCapturer::SourceId full_screen_source =
+      full_screen_window_detector_
+          ? full_screen_window_detector_->FindFullScreenWindow(id)
+          : 0;
+  
+  RTC_LOG(LS_ERROR) << "full_screen_source " << full_screen_source; 
+  // if (full_screen_source && full_screen_source != id) {
+  //   RTC_LOG(LS_ERROR) << __func__;
+  //   // fullscreen_usage_logged_ = true;
+  //   // LogDesktopCapturerFullscreenDetectorUsage();
+  // }
+  capture_source_ = source_factory_->CreateCaptureSource(
+      full_screen_source ? full_screen_source : id);
   if (allow_delayed_capturable_check_)
     return true;
-
   return capture_source_->IsCapturable();
 }
 
@@ -309,6 +326,15 @@ void WgcCapturerWin::CaptureFrame() {
     return;
   }
 
+  // Feed the actual list of windows into full screen window detector.
+  if (full_screen_window_detector_) {
+    full_screen_window_detector_->UpdateWindowListIfNeeded(
+        selected_source_id_, [this](DesktopCapturer::SourceList* sources){
+          return GetSourceList(sources);
+        });
+    SelectSource(selected_source_id_);
+  }
+
   HRESULT hr;
   if (!dispatcher_queue_created_) {
     // Set the apartment type to NONE because this thread should already be COM
@@ -338,6 +364,8 @@ void WgcCapturerWin::CaptureFrame() {
   WgcCaptureSession* capture_session = nullptr;
   std::map<SourceId, WgcCaptureSession>::iterator session_iter =
       ongoing_captures_.find(capture_source_->GetSourceId());
+  RTC_LOG(LS_ERROR) << "capture_source_->GetSourceId() " << capture_source_->GetSourceId();
+
   if (session_iter == ongoing_captures_.end()) {
     ComPtr<WGC::IGraphicsCaptureItem> item;
     hr = capture_source_->GetCaptureItem(&item);
@@ -357,7 +385,9 @@ void WgcCapturerWin::CaptureFrame() {
                                   item, capture_source_->GetSize()));
     RTC_DCHECK(iter_success_pair.second);
     capture_session = &iter_success_pair.first->second;
+  RTC_LOG(LS_ERROR) << "session created for capture_source_->GetSourceId() " << capture_source_->GetSourceId();
   } else {
+  RTC_LOG(LS_ERROR) << " session found already capture_source_->GetSourceId() " << capture_source_->GetSourceId();
     capture_session = &session_iter->second;
   }
 
@@ -395,10 +425,15 @@ void WgcCapturerWin::CaptureFrame() {
       (TimeNanos() - capture_start_time_nanos) / kNumNanosecsPerMillisec;
   RTC_HISTOGRAM_COUNTS_1000("WebRTC.DesktopCapture.Win.WgcCapturerFrameTime",
                             capture_time_ms);
+  RTC_LOG(LS_ERROR) << "capture_time_ms " << capture_time_ms;
+  RTC_LOG(LS_ERROR) << "frame->size().width() " << frame->size().width();
+  RTC_LOG(LS_ERROR) << "frame->size().height() " << frame->size().height();
   frame->set_capture_time_ms(capture_time_ms);
   frame->set_capturer_id(DesktopCapturerId::kWgcCapturerWin);
   frame->set_may_contain_cursor(options_.prefer_cursor_embedded());
   frame->set_top_left(capture_source_->GetTopLeft());
+  frame->mutable_updated_region()->SetRect(
+      DesktopRect::MakeSize(frame->size()));
   RecordWgcCapturerResult(WgcCapturerResult::kSuccess);
   callback_->OnCaptureResult(DesktopCapturer::Result::SUCCESS,
                              std::move(frame));

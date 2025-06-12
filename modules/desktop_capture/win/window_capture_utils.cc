@@ -308,6 +308,7 @@ bool GetWindowList(int flags,
                    DesktopCapturer::SourceList* windows,
                    LONG ex_style_filters) {
   GetWindowListParams params(flags, ex_style_filters, windows);
+  RTC_LOG(LS_ERROR) << __func__ << " enumerates windows";
   return ::EnumWindows(&GetWindowListHandler,
                        reinterpret_cast<LPARAM>(&params)) != 0;
 }

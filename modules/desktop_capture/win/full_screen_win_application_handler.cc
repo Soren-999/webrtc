@@ -18,6 +18,7 @@
 #include <iterator>
 #include <memory>
 #include <string>
+#include <system_error>
 #include <vector>
 
 #include "absl/strings/ascii.h"
@@ -27,6 +28,7 @@
 #include "modules/desktop_capture/full_screen_application_handler.h"
 #include "rtc_base/logging.h"  // For RTC_LOG_GLE
 #include "rtc_base/string_utils.h"
+#include "absl/strings/str_format.h"
 
 namespace webrtc {
 namespace {
@@ -34,6 +36,8 @@ namespace {
 // Utility function to verify that `window` has class name equal to `class_name`
 bool CheckWindowClassName(HWND window, const wchar_t* class_name) {
   const size_t classNameLength = wcslen(class_name);
+  RTC_LOG(LS_ERROR) << __func__ << " checking for  classNameLength = " << classNameLength
+                    << "class_name = " << absl::StrFormat("%s", class_name);
 
   // https://docs.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-wndclassa
   // says lpszClassName field in WNDCLASS is limited by 256 symbols, so we don't
@@ -65,6 +69,32 @@ std::string WindowText(HWND window) {
   }
   return ToUtf8(buffer.data(), copied);
 }
+
+// this don't work and returns the error code 126 which translates to module not
+// found.
+//  std::string WindowModuleW(HWND window) {
+//    std::vector<wchar_t> buffer(1024, 0);
+//    size_t copied = ::GetWindowModuleFileNameW(window, buffer.data(), 1024);
+//    if (copied == 0) {
+//      RTC_LOG(LS_ERROR) << __func__;
+//      RTC_LOG(LS_ERROR) << "mapWindowsError(::GetLastError())"
+//                        << ::GetLastError();
+//      return std::string();
+//    }
+//    return webrtc::ToUtf8(buffer.data(), copied);
+//  }
+
+// returns path to chrome.exe
+// std::string ModuleW() {
+//   std::vector<wchar_t> buffer(1024, 0);
+//   size_t copied = ::GetModuleFileNameW(GetModuleHandle(NULL), buffer.data(),
+//   1024); if (copied == 0) {
+//     RTC_LOG(LS_ERROR) << __func__;
+//     RTC_LOG(LS_ERROR) << "mapWindowsError(::GetLastError())" <<
+//     ::GetLastError(); return std::string();
+//   }
+//   return webrtc::ToUtf8(buffer.data(), copied);
+// }
 
 DWORD WindowProcessId(HWND window) {
   DWORD dwProcessId = 0;
@@ -101,15 +131,19 @@ DesktopCapturer::SourceList GetProcessWindows(
 
 FullScreenPowerPointHandler::FullScreenPowerPointHandler(
     DesktopCapturer::SourceId sourceId)
-    : FullScreenApplicationHandler(sourceId) {}
+    : FullScreenApplicationHandler(sourceId) { 
+  RTC_LOG(LS_ERROR) << __func__; }
 
 DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
     int64_t timestamp) const {
+
+  RTC_LOG(LS_ERROR) << __func__;
   if (!UseHeuristicFullscreenPowerPointWindows() || window_list.empty()) {
     return 0;
   }
 
+  RTC_LOG(LS_ERROR) << __func__;
   HWND original_window = reinterpret_cast<HWND>(GetSourceId());
   if (GetWindowType(original_window) != WindowType::kEditor) {
     return 0;
@@ -119,16 +153,23 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
       window_list, WindowProcessId(original_window), original_window);
 
   // No relevant windows with the same process id as the `original_window` were
+  RTC_LOG(LS_ERROR) << __func__;
   // found.
   if (powerpoint_windows.empty()) {
     return 0;
   }
 
+  RTC_LOG(LS_ERROR) << __func__
+                    << "GetDocumentTitleFromEditor(original_window) "
+                    << GetDocumentTitleFromEditor(original_window);
+
   const std::string original_document_title =
       GetDocumentTitleFromEditor(original_window);
   for (const auto& source : powerpoint_windows) {
     HWND window = reinterpret_cast<HWND>(source.id);
-
+    RTC_LOG(LS_ERROR) << "source.id " << source.id;
+    RTC_LOG(LS_ERROR) << __func__ << "GetDocumentTitleFromSlideShow(window) "
+                      << GetDocumentTitleFromSlideShow(window);
     // Looking for fullscreen slide show window for the corresponding editor
     // document.
     if (GetWindowType(window) == WindowType::kSlideShow &&
@@ -288,10 +329,11 @@ CreateFullScreenWinApplicationHandler(DesktopCapturer::SourceId source_id) {
   std::unique_ptr<FullScreenApplicationHandler> result;
   HWND hwnd = reinterpret_cast<HWND>(source_id);
   std::wstring exe_path = GetPathByWindowId(hwnd);
+  RTC_LOG(LS_ERROR) << "exe_path " << absl::StrFormat("%s", exe_path);
   std::wstring file_name = FileNameFromPath(exe_path);
   std::transform(file_name.begin(), file_name.end(), file_name.begin(),
                  std::towupper);
-
+RTC_LOG(LS_ERROR) << "file_name " << absl::StrFormat("%s", file_name);
   if (file_name == L"POWERPNT.EXE") {
     result = std::make_unique<FullScreenPowerPointHandler>(source_id);
   } else if (file_name == L"SOFFICE.BIN" &&

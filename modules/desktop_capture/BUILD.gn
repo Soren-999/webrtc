@@ -530,6 +530,8 @@ rtc_library("desktop_capture") {
       "../../rtc_base/win:create_direct3d_device",
       "../../rtc_base/win:get_activation_factory",
       "../../rtc_base/win:windows_version",
+      "//third_party/abseil-cpp/absl/strings:str_format",
+      "//third_party/abseil-cpp/absl/strings:strings",
     ]
   }
 
