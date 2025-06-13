@@ -577,7 +577,6 @@ if (rtc_include_tests) {
         "../api/audio:builtin_audio_processing_builder",
         "../api/audio:create_audio_device_module",
         "../api/environment",
-        "../api/environment:environment_factory",
         "../api/numerics",
         "../api/rtc_event_log",
         "../api/rtc_event_log:rtc_event_log_factory",
