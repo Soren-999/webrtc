@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9f4041_8bbc2c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T13:43:59Z",
+      "side": 1,
+      "message": "second pass with a third pass. It is a bit surprising, one would have thought that the bot complains more? Either way, we are getting there.",
+      "revId": "ac7b25be478d97f827324a3f94614242d46905e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
