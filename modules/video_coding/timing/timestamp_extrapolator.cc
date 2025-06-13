@@ -28,16 +28,27 @@ constexpr int kMinimumSamplesToLogEstimatedClockDrift =
     3000;  // 100 seconds at 30 fps.
 constexpr double kLambda = 1;
 constexpr int kStartUpFilterDelayInPackets = 2;
-constexpr double kAlarmThreshold = 60e3;
-// in timestamp ticks, i.e. 15 ms
-constexpr double kAccDrift = 6600;
-constexpr double kAccMaxError = 7000;
+constexpr double kP00 = 1.0;
 constexpr double kP11 = 1e10;
 
 }  // namespace
 
-TimestampExtrapolator::TimestampExtrapolator(Timestamp start)
-    : start_(Timestamp::Zero()),
+constexpr char TimestampExtrapolator::Config::kFieldTrialsKey[];
+
+TimestampExtrapolator::Config TimestampExtrapolator::Config::ParseAndValidate(
+    absl::string_view field_trial) {
+  Config config;
+  config.Parser()->Parse(field_trial);
+
+  return config;
+}
+
+TimestampExtrapolator::TimestampExtrapolator(
+    Timestamp start,
+    const FieldTrialsView& field_trials)
+    : config_(Config::ParseAndValidate(
+          field_trials.Lookup(Config::kFieldTrialsKey))),
+      start_(Timestamp::Zero()),
       prev_(Timestamp::Zero()),
       packet_count_(0),
       detector_accumulator_pos_(0),
@@ -61,7 +72,7 @@ void TimestampExtrapolator::Reset(Timestamp start) {
   prev_unwrapped_timestamp_ = std::nullopt;
   w_[0] = 90.0;
   w_[1] = 0;
-  p_[0][0] = 1;
+  p_[0][0] = kP00;
   p_[1][1] = kP11;
   p_[0][1] = p_[1][0] = 0;
   unwrapper_ = RtpTimestampUnwrapper();
@@ -71,9 +82,8 @@ void TimestampExtrapolator::Reset(Timestamp start) {
 }
 
 void TimestampExtrapolator::Update(Timestamp now, uint32_t ts90khz) {
-  if (now - prev_ > TimeDelta::Seconds(10)) {
-    // Ten seconds without a complete frame.
-    // Reset the extrapolator
+  if (now - prev_ > config_.hard_reset_timeout) {
+    // No complete frame within the timeout.
     Reset(now);
   } else {
     prev_ = now;
@@ -98,9 +108,12 @@ void TimestampExtrapolator::Update(Timestamp now, uint32_t ts90khz) {
       t_ms * w_[0] - w_[1];
   if (DelayChangeDetection(residual) &&
       packet_count_ >= kStartUpFilterDelayInPackets) {
-    // A sudden change of average network delay has been detected.
     // Force the filter to adjust its offset parameter by changing
     // the offset uncertainty. Don't do this during startup.
+    if (config_.reset_full_cov_on_delay_change) {
+      p_[0][0] = kP00;
+      p_[0][1] = p_[1][0] = 0;
+    }
     p_[1][1] = kP11;
   }
 
@@ -176,14 +189,14 @@ std::optional<Timestamp> TimestampExtrapolator::ExtrapolateLocalTime(
 
 bool TimestampExtrapolator::DelayChangeDetection(double error) {
   // CUSUM detection of sudden delay changes
-  error = (error > 0) ? std::min(error, kAccMaxError)
-                      : std::max(error, -kAccMaxError);
-  detector_accumulator_pos_ =
-      std::max(detector_accumulator_pos_ + error - kAccDrift, double{0});
-  detector_accumulator_neg_ =
-      std::min(detector_accumulator_neg_ + error + kAccDrift, double{0});
-  if (detector_accumulator_pos_ > kAlarmThreshold ||
-      detector_accumulator_neg_ < -kAlarmThreshold) {
+  error = (error > 0) ? std::min(error, config_.acc_max_error)
+                      : std::max(error, -config_.acc_max_error);
+  detector_accumulator_pos_ = std::max(
+      detector_accumulator_pos_ + error - config_.acc_drift, double{0});
+  detector_accumulator_neg_ = std::min(
+      detector_accumulator_neg_ + error + config_.acc_drift, double{0});
+  if (detector_accumulator_pos_ > config_.alarm_threshold ||
+      detector_accumulator_neg_ < -config_.alarm_threshold) {
     // Alarm
     detector_accumulator_pos_ = detector_accumulator_neg_ = 0;
     return true;
