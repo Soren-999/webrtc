@@ -106,6 +106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f766a9_fa37421a",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-13T21:29:18Z",
+      "side": 1,
+      "message": "Sounds good to me. Narrower interfaces are usually better.",
+      "parentUuid": "89219644_2b3bbcf6",
+      "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7063988a_2ef45a9b",
