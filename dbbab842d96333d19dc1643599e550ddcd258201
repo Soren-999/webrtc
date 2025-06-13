@@ -16,6 +16,40 @@
       "message": "Sorry, I think the email with all the comment replies got lost in yesterday\u0027s Gerrit outage. I addressed and replied to all comments and this CL is ready for review :)",
       "revId": "dbbab842d96333d19dc1643599e550ddcd258201",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7720856a_fe77dcff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-13T15:22:34Z",
+      "side": 1,
+      "message": "I think you didn\u0027t hear what I said. AddRemoteCandidate() is a synchronous function when you don\u0027t do DNS lookups (which you don\u0027t need to do here). (In fact you should probably set async_dns_resolver_factory_ to nullptr, so that you never do DNS lookups in the test).",
+      "revId": "dbbab842d96333d19dc1643599e550ddcd258201",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd39d23_8a74835b",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 7286,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-13T15:22:34Z",
+      "side": 1,
+      "message": "Again, no need to WaitUntil, just EXPECT_THAT(ch-\u003eremote_candidates().size(), Equals(1)).",
+      "revId": "dbbab842d96333d19dc1643599e550ddcd258201",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

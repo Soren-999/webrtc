@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d488e9e1_4c70fdec",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-13T15:22:34Z",
+      "side": 1,
+      "message": "I would have kUnknown as a third value.We shouldn\u0027t expose methods in api/ that cause a CHECK if used in ways that are natural but unexpected.",
+      "parentUuid": "c7fb18e4_ce4c1c27",
+      "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7063988a_2ef45a9b",
         "filename": "p2p/base/p2p_transport_channel.cc",
         "patchSetId": 21
@@ -228,6 +246,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7c975b_d4a58d3c",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 7293,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-13T15:22:34Z",
+      "side": 1,
+      "message": "But there aren\u0027t any thread jumps in AddRemoteCandidate as far as I can see. No need to ProcessMessages().",
+      "parentUuid": "4f98b405_8ced142e",
+      "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e982722_f9b39873",
@@ -259,6 +295,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "0e982722_f9b39873",
+      "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df01af07_5a966968",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 7341,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-13T15:22:34Z",
+      "side": 1,
+      "message": "Don\u0027t wait. Just check.",
+      "parentUuid": "ea4a9649_d9f50430",
       "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
