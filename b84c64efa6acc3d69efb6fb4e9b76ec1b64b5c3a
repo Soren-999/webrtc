@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f433cd5_0a562a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T16:28:24Z",
+      "side": 1,
+      "message": "we just got a ping on the bug ;-)",
+      "revId": "b84c64efa6acc3d69efb6fb4e9b76ec1b64b5c3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
