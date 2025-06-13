@@ -13,9 +13,13 @@
 
 #include <stdint.h>
 
+#include <memory>
 #include <optional>
 
+#include "api/field_trials_view.h"
+#include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "rtc_base/experiments/struct_parameters_parser.h"
 #include "rtc_base/numerics/sequence_number_unwrapper.h"
 
 namespace webrtc {
@@ -23,15 +27,59 @@ namespace webrtc {
 // Not thread safe.
 class TimestampExtrapolator {
  public:
-  explicit TimestampExtrapolator(Timestamp start);
+  // Configuration struct for statically overriding some constants and
+  // behaviour, configurable through field trials.
+  struct Config {
+    inline static constexpr absl::string_view kFieldTrialsKey =
+        "WebRTC-TimestampExtrapolatorConfig";
+
+    // Parses the field trials and validates the values.
+    static Config ParseAndValidate(const FieldTrialsView& field_trials);
+
+    std::unique_ptr<StructParametersParser> Parser() {
+      // clang-format off
+      return StructParametersParser::Create(
+        "hard_reset_timeout", &hard_reset_timeout,
+        "alarm_threshold", &alarm_threshold,
+        "acc_drift", &acc_drift,
+        "acc_max_error", &acc_max_error,
+        "reset_full_cov_on_alarm", &reset_full_cov_on_alarm);
+      // clang-format on
+    }
+
+    // If a frame has not been received within this timeout, do a hard reset.
+    TimeDelta hard_reset_timeout = TimeDelta::Seconds(10);
+
+    // Alarm on delay change if the (filtered; see below) accumulated residuals
+    // are larger than this number of RTP ticks. After the startup period,
+    // an alarm will result in a full or partial reset of the
+    // uncertainty covariance.
+    double alarm_threshold = 60e3;
+
+    // Acceptable level of drift (in RTP ticks per frame).
+    double acc_drift = 6600.0;
+
+    // Max limit on residuals in the detector update (in RTP ticks per frame).
+    double acc_max_error = 7000.0;
+
+    // If true, reset the entire uncertainty covariance matrix on alarms.
+    // If false, only reset the offset variance term.
+    bool reset_full_cov_on_alarm = false;
+  };
+
+  TimestampExtrapolator(Timestamp start, const FieldTrialsView& field_trials);
   ~TimestampExtrapolator();
   void Update(Timestamp now, uint32_t ts90khz);
   std::optional<Timestamp> ExtrapolateLocalTime(uint32_t timestamp90khz) const;
   void Reset(Timestamp start);
 
+  Config GetConfigForTest() const { return config_; }
+
  private:
   void CheckForWrapArounds(uint32_t ts90khz);
   bool DelayChangeDetection(double error);
+
+  const Config config_;
 
   double w_[2];
   double p_[2][2];
