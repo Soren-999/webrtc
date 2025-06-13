@@ -12,6 +12,7 @@
 
 #include <stdio.h>
 
+#include <cstdio>
 #include <iterator>
 #include <optional>
 #include <string>
