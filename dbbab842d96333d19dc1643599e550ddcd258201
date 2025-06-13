@@ -50,6 +50,24 @@
       "message": "Again, no need to WaitUntil, just EXPECT_THAT(ch-\u003eremote_candidates().size(), Equals(1)).",
       "revId": "dbbab842d96333d19dc1643599e550ddcd258201",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbf45a6_565de875",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 7286,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-13T21:19:27Z",
+      "side": 1,
+      "message": "Discussed offline. We are introducing asynchronous calls so we need to wait. Added PermissionQueriesOutstandingForTesting to address this.",
+      "parentUuid": "efd39d23_8a74835b",
+      "revId": "dbbab842d96333d19dc1643599e550ddcd258201",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89219644_2b3bbcf6",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-13T21:19:27Z",
+      "side": 1,
+      "message": "What do you think about removing `result()` altogether and instead pass the result as part of the callback? Then we avoid having the weird case of callers calling result() before the callback runs. The latest patchset does this.",
+      "parentUuid": "d488e9e1_4c70fdec",
+      "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7063988a_2ef45a9b",
         "filename": "p2p/base/p2p_transport_channel.cc",
         "patchSetId": 21
@@ -264,6 +282,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0717171_d1617c4e",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 7293,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-13T21:19:27Z",
+      "side": 1,
+      "message": "Discussed offline. We are introducing asynchronous calls so we need to wait. Added PermissionQueriesOutstandingForTesting to address this.",
+      "parentUuid": "df7c975b_d4a58d3c",
+      "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e982722_f9b39873",
@@ -313,6 +349,24 @@
       "side": 1,
       "message": "Don\u0027t wait. Just check.",
       "parentUuid": "ea4a9649_d9f50430",
+      "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e8d5df_5d89484b",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 7341,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-13T21:19:27Z",
+      "side": 1,
+      "message": "Discussed offline. We are introducing asynchronous calls so we need to wait. Added PermissionQueriesOutstandingForTesting to address this.",
+      "parentUuid": "df01af07_5a966968",
       "revId": "59cfa5043feb5630052457efa34ec50644c09b25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
