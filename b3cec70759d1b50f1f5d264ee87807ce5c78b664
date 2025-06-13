@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7b3ff1_72933c46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T21:59:01Z",
+      "side": 1,
+      "message": "I\u0027d usually apply one rule per change but these two seemed to go nicely together.\n\nSurprisingly webrtc_sdp.cc as the biggest \"offender\" isn\u0027t affected since it declares its statics inside the webrtc namespace. For PS2 I moved the webrtc namespace declaration a bit and then ran clang-tidy again which worked nicely.\n\nWe still need the static for the functions there I think.",
+      "revId": "b3cec70759d1b50f1f5d264ee87807ce5c78b664",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
