@@ -23,6 +23,7 @@
 #include "api/array_view.h"
 #include "api/call/bitrate_allocation.h"
 #include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/rtc_event_log/rtc_event_log.h"
 #include "api/rtp_parameters.h"
 #include "api/task_queue/task_queue_base.h"
@@ -45,11 +46,10 @@
 #include "modules/rtp_rtcp/source/rtp_sequence_number_map.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "rtc_base/experiments/alr_experiment.h"
-#include "test/field_trial.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/mock_transport.h"
-#include "test/scoped_key_value_config.h"
 #include "test/time_controller/simulated_time_controller.h"
 #include "video/config/video_encoder_config.h"
 #include "video/send_delay_stats.h"
@@ -218,7 +218,7 @@ class VideoSendStreamImplTest : public ::testing::Test {
 
  protected:
   GlobalSimulatedTimeController time_controller_;
-  test::ScopedKeyValueConfig field_trials_;
+  FieldTrials field_trials_ = CreateTestFieldTrials();
   NiceMock<MockTransport> transport_;
   NiceMock<MockRtpTransportControllerSend> transport_controller_;
   NiceMock<MockBitrateAllocator> bitrate_allocator_;
@@ -510,8 +510,7 @@ TEST_F(VideoSendStreamImplTest, UpdatesObserverOnConfigurationChangeWithAlr) {
 
 TEST_F(VideoSendStreamImplTest,
        UpdatesObserverOnConfigurationChangeWithSimulcastVideoHysteresis) {
-  test::ScopedKeyValueConfig hysteresis_experiment(
-      field_trials_, "WebRTC-VideoRateControl/video_hysteresis:1.25/");
+  field_trials_.Set("WebRTC-VideoRateControl", "video_hysteresis:1.25");
   config_.rtp.ssrcs.emplace_back(1);
   config_.rtp.ssrcs.emplace_back(2);
 
@@ -567,7 +566,7 @@ TEST_F(VideoSendStreamImplTest,
 }
 
 TEST_F(VideoSendStreamImplTest, SetsScreensharePacingFactorWithFeedback) {
-  test::ScopedFieldTrials alr_experiment(GetAlrProbingExperimentString());
+  field_trials_.Merge(FieldTrials(GetAlrProbingExperimentString()));
 
   constexpr int kId = 1;
   config_.rtp.extensions.emplace_back(RtpExtension::kTransportSequenceNumberUri,
@@ -582,7 +581,7 @@ TEST_F(VideoSendStreamImplTest, SetsScreensharePacingFactorWithFeedback) {
 }
 
 TEST_F(VideoSendStreamImplTest, DoesNotSetPacingFactorWithoutFeedback) {
-  test::ScopedFieldTrials alr_experiment(GetAlrProbingExperimentString());
+  field_trials_.Merge(FieldTrials(GetAlrProbingExperimentString()));
   auto vss_impl = CreateVideoSendStreamImpl(
       TestVideoEncoderConfig(VideoEncoderConfig::ContentType::kScreen));
   EXPECT_CALL(transport_controller_, SetPacingFactor(_)).Times(0);
@@ -851,8 +850,7 @@ TEST_F(VideoSendStreamImplTest, PriorityBitrateConfigInactiveByDefault) {
 }
 
 TEST_F(VideoSendStreamImplTest, PriorityBitrateConfigAffectsAV1) {
-  test::ScopedFieldTrials override_priority_bitrate(
-      "WebRTC-AV1-OverridePriorityBitrate/bitrate:20000/");
+  field_trials_.Set("WebRTC-AV1-OverridePriorityBitrate", "bitrate:20000");
   config_.rtp.payload_name = "AV1";
   auto vss_impl = CreateVideoSendStreamImpl(TestVideoEncoderConfig());
   EXPECT_CALL(
@@ -879,8 +877,7 @@ TEST_F(VideoSendStreamImplTest,
 
   int min_transmit_bitrate_bps = 30000;
 
-  test::ScopedFieldTrials override_priority_bitrate(
-      "WebRTC-AV1-OverridePriorityBitrate/bitrate:20000/");
+  field_trials_.Set("WebRTC-AV1-OverridePriorityBitrate", "bitrate:20000");
   config_.rtp.payload_name = "AV1";
   auto vss_impl = CreateVideoSendStreamImpl(TestVideoEncoderConfig());
   EXPECT_CALL(
