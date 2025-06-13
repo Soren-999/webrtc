@@ -9,11 +9,12 @@
  */
 
 #include <jni.h>
+
+#include <cstdint>
 #undef JNIEXPORT
 #define JNIEXPORT __attribute__((visibility("default")))
 #include <string>
 
-#include "rtc_base/logging.h"
 #include "rtc_base/thread.h"
 #include "rtc_tools/network_tester/test_controller.h"
 
