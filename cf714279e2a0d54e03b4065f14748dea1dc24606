@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f7cba9_73344f12",
+        "filename": "audio/audio_state_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T20:45:17Z",
+      "side": 0,
+      "message": "this was originally changed to `const override /*override*/`\n-- I would say Nisse fixed the issue in 2020.",
+      "revId": "cf714279e2a0d54e03b4065f14748dea1dc24606",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
