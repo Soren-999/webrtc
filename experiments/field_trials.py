@@ -583,9 +583,6 @@ POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     FieldTrial('WebRTC-Bwe-ReceiveTimeFix',
                42234228,
                date(2024, 4, 1)),
-    FieldTrial('WebRTC-Bwe-ReceiverLimitCapsOnly',
-               42222445,
-               date(2024, 4, 1)),
     FieldTrial('WebRTC-Bwe-RobustThroughputEstimatorSettings',
                42220312,
                date(2024, 4, 1)),
@@ -908,7 +905,7 @@ POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
 ])  # yapf: disable
 
 POLICY_EXEMPT_FIELD_TRIALS_DIGEST: str = \
-    '6c73fd457a392cb370b8b8f5ec6f6215779fba01'
+    '72c49ce27216ae3b92910ec7375f234af8e60e26'
 
 REGISTERED_FIELD_TRIALS: FrozenSet[FieldTrial] = ACTIVE_FIELD_TRIALS.union(
     POLICY_EXEMPT_FIELD_TRIALS)
