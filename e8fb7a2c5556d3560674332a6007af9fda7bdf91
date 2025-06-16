@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d317eac_6264cffe",
+        "filename": "call/video_receive_stream.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-16T20:46:34Z",
+      "side": 1,
+      "message": "nit: are the char changes needed?\nthe char version is always 1 byte whereas char* requires strlen() etc for realloc and an extra \\0.",
+      "revId": "e8fb7a2c5556d3560674332a6007af9fda7bdf91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
