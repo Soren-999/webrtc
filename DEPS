@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'd7557e2c46aca5e507978f9bf24894fc624fe060',
+  'chromium_revision': 'ccb3a81544ed0999145a650d5315ffd0bb261c16',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@94a9ad28dbc99a24074d3ac8aecbe2d6d7919b6c',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@002bd6cd239387d7e5be8f978ffd32760292c0be',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@cdb084b12582d5ce815664ee84672f5c2cd4d52d',
+    'https://chromium.googlesource.com/chromium/src/testing@fb513187218409e04221abbbbeea30d3e5c0f35c',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@5591341ad539bd0b49f7c0184a1affb6bdfa9ed1',
+    'https://chromium.googlesource.com/chromium/src/third_party@6f8bf541148e753ab65d98acedb6f03449f47cb6',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -545,7 +545,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/kotlin_stdlib',
-              'version': '8XeqF76rn8_JTQhKeVQl7VP6j626lwcLXU8ASXeiyAkC',
+              'version': 'E405j4iATVcDLLGq9LbG61CRuyD0rs08XuMkg_GCJAwC',
           },
       ],
       'condition': 'checkout_android',
@@ -556,7 +556,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/kotlinc',
-              'version': 'HxFoeMO-z9z7CdPhYkAvJf2yyBAx7dCO0j7U8gkYUa4C',
+              'version': 'mGeAAvYPiWnWdB1IzKIoMQGoAMYI3GYfT7zWdPTypJEC',
           },
       ],
       'condition': 'checkout_android',
@@ -579,7 +579,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '15b79e4bc067016a592fac0b9875eb0322ea9a1a',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '167e1f0dab2691a4b2a911e001317353405d83d9',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + '28bf5df73ef2f345a936d9cc95d64ba8ed426a53',
   'src/third_party/libvpx/source/libvpx':
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@dbce65b07c4dfc9fbfd21725899163d2abf7ffbb',
+    'https://chromium.googlesource.com/chromium/src/tools@d01e50b58263f80fb8abf873eae6999793a07206',
 
   'src/third_party/espresso': {
       'packages': [
