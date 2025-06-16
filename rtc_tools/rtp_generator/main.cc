@@ -8,8 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include <stdlib.h>
-
+#include <cstdlib>
+#include <optional>
 #include <string>
 
 #include "absl/flags/flag.h"
