@@ -16,6 +16,24 @@
       "message": "What a mess! Pure moves:\nPS1: move functions from the header file out of the anonymous namespace, following the order in the header.\nPS2: apply clang-tidy readability-static-definition-in-anonymous-namespace (helped a bit but not much), then remove all the static and the forward declarations. A ton of moving and the new order is a bit random but the compiler is happy.\n\nI wonder if we can/should split into webrtc_sdp_parse.cc and webrtc_sdp_serialize.cc, without splitting the build target? That would make it clear where to put things and I think there is no intersection between the two.",
       "revId": "c965cb3ab35a0dcc1a5d1e1dcb715864140000e3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0379f812_ba6c6d8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-16T20:00:31Z",
+      "side": 1,
+      "message": "That would actually be a 3-way split: webrtc_sdp_strings for the actual strings like \"a\u003d\" and \"candidate\", webrtc_sdp_deserialize.cc for the parser and webrtc_sdp_serialize.cc for the generator. And that should be 3 build targets; if there are interdependencies, they should be resolved.",
+      "parentUuid": "af0c16e1_60d39e35",
+      "revId": "c965cb3ab35a0dcc1a5d1e1dcb715864140000e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
