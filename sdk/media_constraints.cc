@@ -13,6 +13,7 @@
 #include <optional>
 
 #include "api/peer_connection_interface.h"
+#include "rtc_base/string_encode.h"
 
 namespace webrtc {
 namespace {
