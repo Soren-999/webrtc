@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bff3e85_adc1feb3",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-16T20:20:04Z",
+      "side": 1,
+      "message": "comment removed. Splitting files seems better.",
+      "parentUuid": "1f409269_3f37e454",
+      "revId": "1b862ae4141e588d0e311ff5d6b98ed9bd942697",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb142ee9_959dd993",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-16T20:00:31Z",
       "side": 1,
       "message": "There are parse functions below this line....",
+      "revId": "1b862ae4141e588d0e311ff5d6b98ed9bd942697",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4b95a4_52ec5071",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-16T20:20:04Z",
+      "side": 1,
+      "message": "duh!",
+      "parentUuid": "eb142ee9_959dd993",
       "revId": "1b862ae4141e588d0e311ff5d6b98ed9bd942697",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
