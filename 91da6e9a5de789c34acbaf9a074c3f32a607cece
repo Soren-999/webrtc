@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8c94e6_ebcfd69e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-16T16:06:21Z",
+      "side": 1,
+      "message": "I failed to understand the value of the old fuzzer:\n\nInitFieldTrialsFromString crashes in debug mode on invalid input (by design), and does no parsing in release mode.\nI\u0027ve tried locally - fuzzer indeed crashes fast both when build in webrtc and chromium repos. It is unclear to me why there are no bugs reported regarding that crash. https://clusterfuzz.com/testcases?fuzzer\u003dlibFuzzer_field_trial_fuzzer\n\nSince I\u0027m not that far from declare InitFieldTrialsFromString deprecated, I suggest to repurpose the fuzzer to test the new primary class for handling FieldTrials.\nOn the other hand, chromium won\u0027t use it. chromium doesn\u0027t use InitFieldTrialsFromString either, and as for \u0027FindFullName\u0027 - chromium likely should itself test its implementation.",
+      "revId": "91da6e9a5de789c34acbaf9a074c3f32a607cece",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
