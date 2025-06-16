@@ -915,7 +915,6 @@ bool VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
       }
     }
   }
-
   last_recv_params_ = recv_params;
 
   if (!UpdateLocalStreams_w(content->streams(), type, error_desc)) {
@@ -926,7 +925,7 @@ bool VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
   set_local_content_direction(content->direction());
   UpdateMediaSendRecvState_w();
 
-  // Disabled because suggeting PTs takes thread jumps.
+  // Disabled because suggesting PTs takes thread jumps.
   // TODO: https://issues.webrtc.org/360058654 - reenable after cleanup
   // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
 
@@ -1036,6 +1035,8 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RTC_LOG_THREAD_BLOCK_COUNT();
 
+  RTC_LOG(LS_ERROR) << "DEBUG: Starting SetLocalContent_w";
+
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
   bool update_header_extensions = true;
@@ -1048,6 +1049,9 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
       RtpTransceiverDirectionHasRecv(content->direction()), &recv_params);
 
   VideoSenderParameters send_params = last_send_params_;
+  MediaChannelParametersFromMediaDescription(
+      content, header_extensions,
+      RtpTransceiverDirectionHasSend(content->direction()), &send_params);
 
   // Ensure that there is a matching packetization for each send codec. If the
   // other peer offered to exclusively send non-standard packetization but we
@@ -1117,6 +1121,12 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   last_recv_params_ = recv_params;
 
+  // TODO: Also update send parameters if header extensions are changed.
+  // TEST: Unconditional update if extensions are present.
+  // (if extensions are empty, the sender probably isn't active)
+  needs_send_params_update = !send_params.extensions.empty();
+  RTC_LOG(LS_ERROR) << "DEBUG: needs_send_params_update is "
+                    << needs_send_params_update;
   if (needs_send_params_update) {
     if (!media_send_channel()->SetSenderParameters(send_params)) {
       error_desc = StringFormat(
@@ -1228,6 +1238,16 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
       media_send_channel()->SendCodecRtxTime());
   last_send_params_ = send_params;
 
+  // TODO: Update receive parameters if extensions are changed.
+  // TEST: Unconditional update if codecs, copy extensions from send params.
+  RTC_LOG(LS_ERROR) << "extensions size " << send_params.extensions.size();
+  recv_params.extensions = send_params.extensions;
+  for (auto& param : recv_params.extensions) {
+    RTC_LOG(LS_ERROR) << "DEBUG: extension " << param;
+  }
+  needs_recv_params_update |= !recv_params.codecs.empty();
+  RTC_LOG(LS_ERROR) << "DEBUG: recv_params_update = "
+                    << needs_recv_params_update;
   if (needs_recv_params_update) {
     if (!media_receive_channel()->SetReceiverParameters(recv_params)) {
       error_desc = StringFormat(
