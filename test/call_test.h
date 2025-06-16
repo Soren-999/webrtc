@@ -68,7 +68,7 @@ class BaseTest;
 
 class CallTest : public ::testing::Test, public RtpPacketSinkInterface {
  public:
-  CallTest();
+  explicit CallTest(absl::string_view field_trials = "");
   virtual ~CallTest();
 
   static const std::map<uint8_t, MediaType> payload_type_map_;

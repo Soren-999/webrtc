@@ -421,7 +421,7 @@ void Loopback() {
   SL_descriptors.push_back(SL1());
   SL_descriptors.push_back(SL2());
 
-  VideoQualityTest fixture(nullptr);
+  VideoQualityTest fixture;
   fixture.FillScalabilitySettings(
       &params, 0, stream_descriptors, NumStreams(), SelectedStream(),
       NumSpatialLayers(), SelectedSL(), InterLayerPred(), SL_descriptors);

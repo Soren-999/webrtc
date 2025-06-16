@@ -667,7 +667,6 @@ if (rtc_include_tests) {
         ":video_quality_test",
         "../api:rtp_parameters",
         "../api:simulated_network_api",
-        "../api:test_dependency_factory",
         "../api:video_quality_test_fixture_api",
         "../api/units:data_rate",
         "../api/video_codecs:video_codecs_api",
