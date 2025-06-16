@@ -665,6 +665,7 @@ if (rtc_include_tests) {
       sources = [ "full_stack_tests.cc" ]
       deps = [
         ":video_quality_test",
+        "../api:field_trials",
         "../api:rtp_parameters",
         "../api:simulated_network_api",
         "../api:test_dependency_factory",
@@ -683,6 +684,7 @@ if (rtc_include_tests) {
         "//testing/gtest",
         "//third_party/abseil-cpp/absl/flags:flag",
         "//third_party/abseil-cpp/absl/flags:parse",
+        "//third_party/abseil-cpp/absl/strings:string_view",
       ]
     }
 
@@ -898,6 +900,7 @@ if (rtc_include_tests) {
       "../api:fake_frame_decryptor",
       "../api:fake_frame_encryptor",
       "../api:fec_controller_api",
+      "../api:field_trials",
       "../api:field_trials_view",
       "../api:frame_generator_api",
       "../api:frame_transformer_interface",
@@ -1039,6 +1042,7 @@ if (rtc_include_tests) {
       "../system_wrappers",
       "../system_wrappers:field_trial",
       "../system_wrappers:metrics",
+      "../test:create_test_field_trials",
       "../test:direct_transport",
       "../test:encoder_settings",
       "../test:explicit_key_value_config",

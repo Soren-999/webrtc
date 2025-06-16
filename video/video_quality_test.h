@@ -119,7 +119,6 @@ class VideoQualityTest : public test::CallTest,
   virtual std::unique_ptr<test::LayerFilteringTransport> CreateSendTransport();
   virtual std::unique_ptr<test::DirectTransport> CreateReceiveTransport();
 
-  const Environment env_;
   std::vector<std::unique_ptr<VideoSourceInterface<VideoFrame>>>
       thumbnail_capturers_;
   RtcEventLogFactory rtc_event_log_factory_;
