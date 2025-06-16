@@ -33,6 +33,23 @@
       "message": "Actually H.264/H.265 are the ones that are the outliers here. It\u0027s legal (but not recommended; it makes people\u0027s heads spin) to have completely independent codecs using the same PT in the forward and reverse direction; H.264 and H.265 make rules saying that you have to use the same PT in the answer, and with subset capabilities (which sometimes makes sense, sometimes doesn\u0027t).\n\nI think this is an improvement.",
       "revId": "b84c64efa6acc3d69efb6fb4e9b76ec1b64b5c3a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57e9d6c_9565a2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-16T12:54:34Z",
+      "side": 1,
+      "message": "will submit after the M139 branch cut next Monday so we have maximum baking time.",
+      "revId": "b84c64efa6acc3d69efb6fb4e9b76ec1b64b5c3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
