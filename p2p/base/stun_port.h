@@ -17,12 +17,14 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <vector>
 
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
 #include "api/async_dns_resolver.h"
 #include "api/candidate.h"
 #include "api/field_trials_view.h"
+#include "api/local_network_access_permission.h"
 #include "api/packet_socket_factory.h"
 #include "p2p/base/connection.h"
 #include "p2p/base/port.h"
@@ -195,6 +197,8 @@ class RTC_EXPORT UDPPort : public Port {
   void ResolveStunAddress(const SocketAddress& stun_addr);
   void OnResolveResult(const SocketAddress& input, int error);
 
+  void RequestLocalNetworkAccessPermission(const SocketAddress& stun_addr);
+
   // Send a STUN binding request to the given address. Calling this method may
   // cause the set of known server addresses to be modified, eg. by replacing an
   // unresolved server address with a resolved address.
@@ -234,6 +238,8 @@ class RTC_EXPORT UDPPort : public Port {
   AsyncPacketSocket* socket_;
   int error_;
   int send_error_count_ = 0;
+  std::vector<std::unique_ptr<LocalNetworkAccessPermissionInterface>>
+      permission_queries_;
   std::unique_ptr<AddressResolver> resolver_;
   bool ready_;
   int stun_keepalive_delay_;

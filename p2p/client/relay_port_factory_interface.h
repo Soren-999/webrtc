@@ -44,6 +44,8 @@ struct CreateRelayPortArgs {
   // to the candidates from other servers. Required because ICE priorities
   // need to be unique.
   int relative_priority = 0;
+  LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory =
+      nullptr;
 };
 
 // A factory for creating RelayPort's.
