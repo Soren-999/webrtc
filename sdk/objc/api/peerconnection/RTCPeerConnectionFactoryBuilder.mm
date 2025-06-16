@@ -15,11 +15,15 @@
 #include "api/audio/audio_processing.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_encoder_factory.h"
+#include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder_factory.h"
 
 @implementation RTCPeerConnectionFactoryBuilder {
+  webrtc::scoped_refptr<webrtc::AudioDeviceModule> (^_audioDeviceModuleBuilder)(
+      const webrtc::Environment &);
   webrtc::PeerConnectionFactoryDependencies _dependencies;
 }
 
@@ -28,12 +32,27 @@
 }
 
 - (RTC_OBJC_TYPE(RTCPeerConnectionFactory) *)createPeerConnectionFactory {
+  if (_audioDeviceModuleBuilder != nil) {
+    if (!_dependencies.env.has_value()) {
+      _dependencies.env = webrtc::CreateEnvironment();
+    }
+    _dependencies.adm = _audioDeviceModuleBuilder(*_dependencies.env);
+  }
   return [[RTC_OBJC_TYPE(RTCPeerConnectionFactory) alloc]
       initWithMediaAndDependencies:_dependencies];
 }
 
 - (void)setFieldTrials:(std::unique_ptr<webrtc::FieldTrialsView>)fieldTrials {
   _dependencies.env = webrtc::CreateEnvironment(std::move(fieldTrials));
+}
+
+- (void)setFieldTrialsFromDictionary:
+    (NSDictionary<NSString *, NSString *> *)fieldTrials {
+  auto webrtcFieldTrials = std::make_unique<webrtc::FieldTrials>("");
+  for (NSString *key in fieldTrials) {
+    webrtcFieldTrials->Set(key.UTF8String, fieldTrials[key].UTF8String);
+  }
+  [self setFieldTrials:std::move(webrtcFieldTrials)];
 }
 
 - (void)setVideoEncoderFactory:
@@ -56,9 +75,17 @@
   _dependencies.audio_decoder_factory = std::move(audioDecoderFactory);
 }
 
+- (void)setAudioDeviceModuleBuilder:
+    (webrtc::scoped_refptr<webrtc::AudioDeviceModule> (^)(
+        const webrtc::Environment &))auiodDeviceModuleBuilder {
+  _audioDeviceModuleBuilder = auiodDeviceModuleBuilder;
+}
+
 - (void)setAudioDeviceModule:
     (webrtc::scoped_refptr<webrtc::AudioDeviceModule>)audioDeviceModule {
-  _dependencies.adm = std::move(audioDeviceModule);
+  _audioDeviceModuleBuilder = ^(const webrtc::Environment &) {
+    return audioDeviceModule;
+  };
 }
 
 - (void)setAudioProcessingModule:

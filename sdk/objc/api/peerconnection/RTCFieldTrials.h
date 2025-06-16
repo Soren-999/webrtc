@@ -28,5 +28,6 @@ RTC_EXTERN NSString *const kRTCFieldTrialEnabledValue;
  * values. See above for valid keys and values. Must be called before any other
  * call into WebRTC. See: webrtc/system_wrappers/include/field_trial.h
  */
+RTC_OBJC_DEPRECATED("Pass fieldTrials when constructing PeerConnectionFactory")
 RTC_EXTERN void RTCInitFieldTrialDictionary(
     NSDictionary<NSString *, NSString *> *fieldTrials);

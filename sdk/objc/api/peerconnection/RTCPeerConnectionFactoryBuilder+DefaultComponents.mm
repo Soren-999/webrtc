@@ -19,7 +19,7 @@
 #include "sdk/objc/native/api/video_encoder_factory.h"
 
 #if defined(WEBRTC_IOS)
-#include "api/environment/environment_factory.h"
+#include "api/environment/environment.h"
 #import "sdk/objc/native/api/audio_device_module.h"
 #endif
 
@@ -27,7 +27,7 @@
 
 + (RTCPeerConnectionFactoryBuilder *)defaultBuilder {
   RTCPeerConnectionFactoryBuilder *builder =
-      [[RTCPeerConnectionFactoryBuilder alloc] init];
+      [RTCPeerConnectionFactoryBuilder builder];
   auto audioEncoderFactory = webrtc::CreateBuiltinAudioEncoderFactory();
   [builder setAudioEncoderFactory:audioEncoderFactory];
 
@@ -42,11 +42,16 @@
       [[RTC_OBJC_TYPE(RTCVideoDecoderFactoryH264) alloc] init]);
   [builder setVideoDecoderFactory:std::move(videoDecoderFactory)];
 
-#if defined(WEBRTC_IOS)
-  [builder setAudioDeviceModule:webrtc::CreateAudioDeviceModule(
-                                    webrtc::CreateEnvironment())];
-#endif
+  [builder setDefaultAudioDeviceModule];
   return builder;
+}
+
+- (void)setDefaultAudioDeviceModule {
+#if defined(WEBRTC_IOS)
+  [self setAudioDeviceModuleBuilder:^(const webrtc::Environment &env) {
+    return webrtc::CreateAudioDeviceModule(env);
+  }];
+#endif
 }
 
 @end
