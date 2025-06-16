@@ -67,6 +67,10 @@
 #include "rtc_base/string_encode.h"
 #include "rtc_base/strings/string_builder.h"
 
+// TODO(deadbeef): Switch to using anonymous namespace rather than declaring
+// everything "static".
+namespace webrtc {
+
 namespace {
 // Line type
 // RFC 4566
@@ -211,12 +215,6 @@ const char kDefaultSctpmapProtocol[] = "webrtc-datachannel";
 // RTP payload type is in the 0-127 range. Use -1 to indicate "all" payload
 // types.
 const int kWildcardPayloadType = -1;
-
-}  // namespace
-
-// TODO(deadbeef): Switch to using anonymous namespace rather than declaring
-// everything "static".
-namespace webrtc {
 
 // Check if passed character is a "token-char" from RFC 4566.
 // https://datatracker.ietf.org/doc/html/rfc4566#section-9
@@ -810,374 +808,6 @@ static bool IsValidPort(int port) {
   return port >= 0 && port <= 65535;
 }
 
-std::string SdpSerialize(const JsepSessionDescription& jdesc) {
-  const SessionDescription* desc = jdesc.description();
-  if (!desc) {
-    return "";
-  }
-
-  std::string message;
-
-  // Session Description.
-  AddLine(kSessionVersion, &message);
-  // Session Origin
-  // RFC 4566
-  // o=<username> <sess-id> <sess-version> <nettype> <addrtype>
-  // <unicast-address>
-  StringBuilder os;
-  InitLine(kLineTypeOrigin, kSessionOriginUsername, &os);
-  const std::string& session_id =
-      jdesc.session_id().empty() ? kSessionOriginSessionId : jdesc.session_id();
-  const std::string& session_version = jdesc.session_version().empty()
-                                           ? kSessionOriginSessionVersion
-                                           : jdesc.session_version();
-  os << " " << session_id << " " << session_version << " "
-     << kSessionOriginNettype << " " << kSessionOriginAddrtype << " "
-     << kSessionOriginAddress;
-  AddLine(os.str(), &message);
-  AddLine(kSessionName, &message);
-
-  // Time Description.
-  AddLine(kTimeDescription, &message);
-
-  // BUNDLE Groups
-  std::vector<const ContentGroup*> groups =
-      desc->GetGroupsByName(GROUP_TYPE_BUNDLE);
-  for (const ContentGroup* group : groups) {
-    std::string group_line = kAttrGroup;
-    RTC_DCHECK(group != nullptr);
-    for (const std::string& content_name : group->content_names()) {
-      group_line.append(" ");
-      group_line.append(content_name);
-    }
-    AddLine(group_line, &message);
-  }
-
-  // Mixed one- and two-byte header extension.
-  if (desc->extmap_allow_mixed()) {
-    InitAttrLine(kAttributeExtmapAllowMixed, &os);
-    AddLine(os.str(), &message);
-  }
-
-  // MediaStream semantics.
-  // TODO(bugs.webrtc.org/10421): Change to & kMsidSignalingSemantic
-  // when we think it's safe to do so, so that we gradually fade out this old
-  // line that was removed from the specification.
-  if (desc->msid_signaling() != kMsidSignalingNotUsed) {
-    InitAttrLine(kAttributeMsidSemantics, &os);
-    os << kSdpDelimiterColon << " " << kMediaStreamSemantic;
-
-    // TODO(bugs.webrtc.org/10421): this code only looks at the first
-    // audio/video content. Fixing that might result in much larger SDP and the
-    // msid-semantic line should eventually go away so this is not worth fixing.
-    std::set<std::string> media_stream_ids;
-    const ContentInfo* audio_content = GetFirstAudioContent(desc);
-    if (audio_content)
-      GetMediaStreamIds(audio_content, &media_stream_ids);
-
-    const ContentInfo* video_content = GetFirstVideoContent(desc);
-    if (video_content)
-      GetMediaStreamIds(video_content, &media_stream_ids);
-
-    for (const std::string& id : media_stream_ids) {
-      os << " " << id;
-    }
-    AddLine(os.str(), &message);
-  }
-
-  // a=ice-lite
-  //
-  // TODO(deadbeef): It's weird that we need to iterate TransportInfos for
-  // this, when it's a session-level attribute. It really should be moved to a
-  // session-level structure like SessionDescription.
-  for (const TransportInfo& transport : desc->transport_infos()) {
-    if (transport.description.ice_mode == ICEMODE_LITE) {
-      InitAttrLine(kAttributeIceLite, &os);
-      AddLine(os.str(), &message);
-      break;
-    }
-  }
-
-  // Preserve the order of the media contents.
-  int mline_index = -1;
-  for (const ContentInfo& content : desc->contents()) {
-    std::vector<Candidate> candidates;
-    GetCandidatesByMindex(jdesc, ++mline_index, &candidates);
-    BuildMediaDescription(&content, desc->GetTransportInfoByName(content.mid()),
-                          content.media_description()->type(), candidates,
-                          desc->msid_signaling(), &message);
-  }
-  return message;
-}
-
-// Serializes the passed in IceCandidate to a SDP string.
-// candidate - The candidate to be serialized.
-std::string SdpSerializeCandidate(const IceCandidate& candidate) {
-  return SdpSerializeCandidate(candidate.candidate());
-}
-
-// Serializes a cricket Candidate.
-std::string SdpSerializeCandidate(const Candidate& candidate) {
-  std::string message;
-  std::vector<Candidate> candidates(1, candidate);
-  BuildCandidate(candidates, true, &message);
-  // From WebRTC draft section 4.8.1.1 candidate-attribute will be
-  // just candidate:<candidate> not a=candidate:<blah>CRLF
-  RTC_DCHECK(message.find("a=") == 0);
-  message.erase(0, 2);
-  RTC_DCHECK(message.find(kLineBreak) == message.size() - 2);
-  message.resize(message.size() - 2);
-  return message;
-}
-
-bool SdpDeserialize(absl::string_view message,
-                    JsepSessionDescription* jdesc,
-                    SdpParseError* error) {
-  std::string session_id;
-  std::string session_version;
-  TransportDescription session_td("", "");
-  RtpHeaderExtensions session_extmaps;
-  SocketAddress session_connection_addr;
-  auto desc = std::make_unique<SessionDescription>();
-  size_t current_pos = 0;
-
-  // Session Description
-  if (!ParseSessionDescription(message, &current_pos, &session_id,
-                               &session_version, &session_td, &session_extmaps,
-                               &session_connection_addr, desc.get(), error)) {
-    return false;
-  }
-
-  // Media Description
-  std::vector<std::unique_ptr<IceCandidate>> candidates;
-  if (!ParseMediaDescription(message, session_td, session_extmaps, &current_pos,
-                             session_connection_addr, desc.get(), &candidates,
-                             error)) {
-    return false;
-  }
-
-  jdesc->Initialize(std::move(desc), session_id, session_version);
-
-  for (const auto& candidate : candidates) {
-    jdesc->AddCandidate(candidate.get());
-  }
-  return true;
-}
-
-bool SdpDeserializeCandidate(absl::string_view transport_name,
-                             absl::string_view message,
-                             Candidate* candidate,
-                             SdpParseError* error) {
-  RTC_DCHECK(candidate != nullptr);
-  if (!ParseCandidate(message, candidate, error, true)) {
-    return false;
-  }
-  candidate->set_transport_name(transport_name);
-  return true;
-}
-
-bool ParseCandidate(absl::string_view message,
-                    Candidate* candidate,
-                    SdpParseError* error,
-                    bool is_raw) {
-  RTC_DCHECK(candidate != nullptr);
-
-  // Makes sure `message` contains only one line.
-  absl::string_view first_line;
-
-  size_t line_end = message.find(kNewLineChar);
-  if (line_end == absl::string_view::npos) {
-    first_line = message;
-  } else if (line_end + 1 == message.size()) {
-    first_line = message.substr(0, line_end);
-  } else {
-    return ParseFailed(message, 0, "Expect one line only", error);
-  }
-
-  // Trim return char, if any.
-  first_line = TrimReturnChar(first_line);
-
-  // From WebRTC draft section 4.8.1.1 candidate-attribute should be
-  // candidate:<candidate> when trickled, but we still support
-  // a=candidate:<blah>CRLF for backward compatibility and for parsing a line
-  // from the SDP.
-  if (IsLineType(first_line, kLineTypeAttributes)) {
-    first_line = first_line.substr(kLinePrefixLength);
-  }
-
-  std::string attribute_candidate;
-  std::string candidate_value;
-
-  // `first_line` must be in the form of "candidate:<value>".
-  if (!tokenize_first(first_line, kSdpDelimiterColonChar, &attribute_candidate,
-                      &candidate_value) ||
-      attribute_candidate != kAttributeCandidate) {
-    if (is_raw) {
-      StringBuilder description;
-      description << "Expect line: " << kAttributeCandidate
-                  << ":"
-                     "<candidate-str>";
-      return ParseFailed(first_line, 0, description.Release(), error);
-    } else {
-      return ParseFailedExpectLine(first_line, 0, kLineTypeAttributes,
-                                   kAttributeCandidate, error);
-    }
-  }
-
-  std::vector<absl::string_view> fields =
-      split(candidate_value, kSdpDelimiterSpaceChar);
-
-  // RFC 5245
-  // a=candidate:<foundation> <component-id> <transport> <priority>
-  // <connection-address> <port> typ <candidate-types>
-  // [raddr <connection-address>] [rport <port>]
-  // *(SP extension-att-name SP extension-att-value)
-  const size_t expected_min_fields = 8;
-  if (fields.size() < expected_min_fields ||
-      (fields[6] != kAttributeCandidateTyp)) {
-    return ParseFailedExpectMinFieldNum(first_line, expected_min_fields, error);
-  }
-  const absl::string_view foundation = fields[0];
-
-  int component_id = 0;
-  if (!GetValueFromString(first_line, fields[1], &component_id, error)) {
-    return false;
-  }
-  const absl::string_view transport = fields[2];
-  uint32_t priority = 0;
-  if (!GetValueFromString(first_line, fields[3], &priority, error)) {
-    return false;
-  }
-  const absl::string_view connection_address = fields[4];
-  int port = 0;
-  if (!GetValueFromString(first_line, fields[5], &port, error)) {
-    return false;
-  }
-  if (!IsValidPort(port)) {
-    return ParseFailed(first_line, "Invalid port number.", error);
-  }
-  SocketAddress address(connection_address, port);
-
-  std::optional<ProtocolType> protocol = StringToProto(transport);
-  if (!protocol) {
-    return ParseFailed(first_line, "Unsupported transport type.", error);
-  }
-  bool tcp_protocol = false;
-  switch (*protocol) {
-    // Supported protocols.
-    case PROTO_UDP:
-      break;
-    case PROTO_TCP:
-    case PROTO_SSLTCP:
-      tcp_protocol = true;
-      break;
-    default:
-      return ParseFailed(first_line, "Unsupported transport type.", error);
-  }
-
-  IceCandidateType candidate_type;
-  const absl::string_view type = fields[7];
-  if (type == kCandidateHost) {
-    candidate_type = IceCandidateType::kHost;
-  } else if (type == kCandidateSrflx) {
-    candidate_type = IceCandidateType::kSrflx;
-  } else if (type == kCandidateRelay) {
-    candidate_type = IceCandidateType::kRelay;
-  } else if (type == kCandidatePrflx) {
-    candidate_type = IceCandidateType::kPrflx;
-  } else {
-    return ParseFailed(first_line, "Unsupported candidate type.", error);
-  }
-
-  size_t current_position = expected_min_fields;
-  SocketAddress related_address;
-  // The 2 optional fields for related address
-  // [raddr <connection-address>] [rport <port>]
-  if (fields.size() >= (current_position + 2) &&
-      fields[current_position] == kAttributeCandidateRaddr) {
-    related_address.SetIP(fields[++current_position]);
-    ++current_position;
-  }
-  if (fields.size() >= (current_position + 2) &&
-      fields[current_position] == kAttributeCandidateRport) {
-    int related_port = 0;
-    if (!GetValueFromString(first_line, fields[++current_position],
-                            &related_port, error)) {
-      return false;
-    }
-    if (!IsValidPort(related_port)) {
-      return ParseFailed(first_line, "Invalid port number.", error);
-    }
-    related_address.SetPort(related_port);
-    ++current_position;
-  }
-
-  // If this is a TCP candidate, it has additional extension as defined in
-  // RFC 6544.
-  absl::string_view tcptype;
-  if (fields.size() >= (current_position + 2) &&
-      fields[current_position] == kTcpCandidateType) {
-    tcptype = fields[++current_position];
-    ++current_position;
-
-    if (tcptype != TCPTYPE_ACTIVE_STR && tcptype != TCPTYPE_PASSIVE_STR &&
-        tcptype != TCPTYPE_SIMOPEN_STR) {
-      return ParseFailed(first_line, "Invalid TCP candidate type.", error);
-    }
-
-    if (!tcp_protocol) {
-      return ParseFailed(first_line, "Invalid non-TCP candidate", error);
-    }
-  } else if (tcp_protocol) {
-    // We allow the tcptype to be missing, for backwards compatibility,
-    // treating it as a passive candidate.
-    // TODO(bugs.webrtc.org/11466): Treat a missing tcptype as an error?
-    tcptype = TCPTYPE_PASSIVE_STR;
-  }
-
-  // Extension
-  // Though non-standard, we support the ICE ufrag and pwd being signaled on
-  // the candidate to avoid issues with confusing which generation a candidate
-  // belongs to when trickling multiple generations at the same time.
-  absl::string_view username;
-  absl::string_view password;
-  uint32_t generation = 0;
-  uint16_t network_id = 0;
-  uint16_t network_cost = 0;
-  for (size_t i = current_position; i + 1 < fields.size(); ++i) {
-    // RFC 5245
-    // *(SP extension-att-name SP extension-att-value)
-    if (fields[i] == kAttributeCandidateGeneration) {
-      if (!GetValueFromString(first_line, fields[++i], &generation, error)) {
-        return false;
-      }
-    } else if (fields[i] == kAttributeCandidateUfrag) {
-      username = fields[++i];
-    } else if (fields[i] == kAttributeCandidatePwd) {
-      password = fields[++i];
-    } else if (fields[i] == kAttributeCandidateNetworkId) {
-      if (!GetValueFromString(first_line, fields[++i], &network_id, error)) {
-        return false;
-      }
-    } else if (fields[i] == kAttributeCandidateNetworkCost) {
-      if (!GetValueFromString(first_line, fields[++i], &network_cost, error)) {
-        return false;
-      }
-      network_cost = std::min(network_cost, kNetworkCostMax);
-    } else {
-      // Skip the unknown extension.
-      ++i;
-    }
-  }
-
-  *candidate = Candidate(component_id, ProtoToString(*protocol), address,
-                         priority, username, password, candidate_type,
-                         generation, foundation, network_id, network_cost);
-  candidate->set_related_address(related_address);
-  candidate->set_tcptype(tcptype);
-  return true;
-}
-
 bool ParseIceOptions(absl::string_view line,
                      std::vector<std::string>* transport_options,
                      SdpParseError* error) {
@@ -1757,26 +1387,6 @@ bool IsFmtpParam(absl::string_view name) {
   // the fmtp line. In WebRTC, channels and rate are already handled separately
   // and thus not included in the CodecParameterMap.
   return name != kCodecParamPTime && name != kCodecParamMaxPTime;
-}
-
-bool WriteFmtpParameters(const CodecParameterMap& parameters,
-                         StringBuilder* os) {
-  bool empty = true;
-  const char* delimiter = "";  // No delimiter before first parameter.
-  for (const auto& entry : parameters) {
-    const std::string& key = entry.first;
-    const std::string& value = entry.second;
-
-    if (IsFmtpParam(key)) {
-      *os << delimiter;
-      // A semicolon before each subsequent parameter.
-      delimiter = kSdpDelimiterSemicolon;
-      WriteFmtpParameter(key, value, os);
-      empty = false;
-    }
-  }
-
-  return !empty;
 }
 
 void AddFmtpLine(const Codec& codec, std::string* message) {
@@ -3617,27 +3227,6 @@ bool ParseFmtpParam(absl::string_view line,
   return true;
 }
 
-bool ParseFmtpParameterSet(absl::string_view line_params,
-                           CodecParameterMap& codec_params,
-                           SdpParseError* error) {
-  // Parse out format specific parameters.
-  for (absl::string_view param :
-       split(line_params, kSdpDelimiterSemicolonChar)) {
-    std::string name;
-    std::string value;
-    if (!ParseFmtpParam(absl::StripAsciiWhitespace(param), &name, &value,
-                        error)) {
-      return false;
-    }
-    if (codec_params.find(name) != codec_params.end()) {
-      RTC_LOG(LS_INFO) << "Overwriting duplicate fmtp parameter with key \""
-                       << name << "\".";
-    }
-    codec_params[name] = value;
-  }
-  return true;
-}
-
 bool ParseFmtpAttributes(absl::string_view line,
                          const MediaType media_type,
                          MediaContentDescription* media_desc,
@@ -3744,6 +3333,417 @@ bool ParseRtcpFbAttribute(absl::string_view line,
 
   if (media_type == MediaType::AUDIO || media_type == MediaType::VIDEO) {
     UpdateCodec(media_desc, payload_type, feedback_param);
+  }
+  return true;
+}
+
+}  // namespace
+
+std::string SdpSerialize(const JsepSessionDescription& jdesc) {
+  const SessionDescription* desc = jdesc.description();
+  if (!desc) {
+    return "";
+  }
+
+  std::string message;
+
+  // Session Description.
+  AddLine(kSessionVersion, &message);
+  // Session Origin
+  // RFC 4566
+  // o=<username> <sess-id> <sess-version> <nettype> <addrtype>
+  // <unicast-address>
+  StringBuilder os;
+  InitLine(kLineTypeOrigin, kSessionOriginUsername, &os);
+  const std::string& session_id =
+      jdesc.session_id().empty() ? kSessionOriginSessionId : jdesc.session_id();
+  const std::string& session_version = jdesc.session_version().empty()
+                                           ? kSessionOriginSessionVersion
+                                           : jdesc.session_version();
+  os << " " << session_id << " " << session_version << " "
+     << kSessionOriginNettype << " " << kSessionOriginAddrtype << " "
+     << kSessionOriginAddress;
+  AddLine(os.str(), &message);
+  AddLine(kSessionName, &message);
+
+  // Time Description.
+  AddLine(kTimeDescription, &message);
+
+  // BUNDLE Groups
+  std::vector<const ContentGroup*> groups =
+      desc->GetGroupsByName(GROUP_TYPE_BUNDLE);
+  for (const ContentGroup* group : groups) {
+    std::string group_line = kAttrGroup;
+    RTC_DCHECK(group != nullptr);
+    for (const std::string& content_name : group->content_names()) {
+      group_line.append(" ");
+      group_line.append(content_name);
+    }
+    AddLine(group_line, &message);
+  }
+
+  // Mixed one- and two-byte header extension.
+  if (desc->extmap_allow_mixed()) {
+    InitAttrLine(kAttributeExtmapAllowMixed, &os);
+    AddLine(os.str(), &message);
+  }
+
+  // MediaStream semantics.
+  // TODO(bugs.webrtc.org/10421): Change to & kMsidSignalingSemantic
+  // when we think it's safe to do so, so that we gradually fade out this old
+  // line that was removed from the specification.
+  if (desc->msid_signaling() != kMsidSignalingNotUsed) {
+    InitAttrLine(kAttributeMsidSemantics, &os);
+    os << kSdpDelimiterColon << " " << kMediaStreamSemantic;
+
+    // TODO(bugs.webrtc.org/10421): this code only looks at the first
+    // audio/video content. Fixing that might result in much larger SDP and the
+    // msid-semantic line should eventually go away so this is not worth fixing.
+    std::set<std::string> media_stream_ids;
+    const ContentInfo* audio_content = GetFirstAudioContent(desc);
+    if (audio_content)
+      GetMediaStreamIds(audio_content, &media_stream_ids);
+
+    const ContentInfo* video_content = GetFirstVideoContent(desc);
+    if (video_content)
+      GetMediaStreamIds(video_content, &media_stream_ids);
+
+    for (const std::string& id : media_stream_ids) {
+      os << " " << id;
+    }
+    AddLine(os.str(), &message);
+  }
+
+  // a=ice-lite
+  //
+  // TODO(deadbeef): It's weird that we need to iterate TransportInfos for
+  // this, when it's a session-level attribute. It really should be moved to a
+  // session-level structure like SessionDescription.
+  for (const TransportInfo& transport : desc->transport_infos()) {
+    if (transport.description.ice_mode == ICEMODE_LITE) {
+      InitAttrLine(kAttributeIceLite, &os);
+      AddLine(os.str(), &message);
+      break;
+    }
+  }
+
+  // Preserve the order of the media contents.
+  int mline_index = -1;
+  for (const ContentInfo& content : desc->contents()) {
+    std::vector<Candidate> candidates;
+    GetCandidatesByMindex(jdesc, ++mline_index, &candidates);
+    BuildMediaDescription(&content, desc->GetTransportInfoByName(content.mid()),
+                          content.media_description()->type(), candidates,
+                          desc->msid_signaling(), &message);
+  }
+  return message;
+}
+
+// Serializes the passed in IceCandidate to a SDP string.
+// candidate - The candidate to be serialized.
+std::string SdpSerializeCandidate(const IceCandidate& candidate) {
+  return SdpSerializeCandidate(candidate.candidate());
+}
+
+// Serializes a cricket Candidate.
+std::string SdpSerializeCandidate(const Candidate& candidate) {
+  std::string message;
+  std::vector<Candidate> candidates(1, candidate);
+  BuildCandidate(candidates, true, &message);
+  // From WebRTC draft section 4.8.1.1 candidate-attribute will be
+  // just candidate:<candidate> not a=candidate:<blah>CRLF
+  RTC_DCHECK(message.find("a=") == 0);
+  message.erase(0, 2);
+  RTC_DCHECK(message.find(kLineBreak) == message.size() - 2);
+  message.resize(message.size() - 2);
+  return message;
+}
+
+bool SdpDeserialize(absl::string_view message,
+                    JsepSessionDescription* jdesc,
+                    SdpParseError* error) {
+  std::string session_id;
+  std::string session_version;
+  TransportDescription session_td("", "");
+  RtpHeaderExtensions session_extmaps;
+  SocketAddress session_connection_addr;
+  auto desc = std::make_unique<SessionDescription>();
+  size_t current_pos = 0;
+
+  // Session Description
+  if (!ParseSessionDescription(message, &current_pos, &session_id,
+                               &session_version, &session_td, &session_extmaps,
+                               &session_connection_addr, desc.get(), error)) {
+    return false;
+  }
+
+  // Media Description
+  std::vector<std::unique_ptr<IceCandidate>> candidates;
+  if (!ParseMediaDescription(message, session_td, session_extmaps, &current_pos,
+                             session_connection_addr, desc.get(), &candidates,
+                             error)) {
+    return false;
+  }
+
+  jdesc->Initialize(std::move(desc), session_id, session_version);
+
+  for (const auto& candidate : candidates) {
+    jdesc->AddCandidate(candidate.get());
+  }
+  return true;
+}
+
+bool SdpDeserializeCandidate(absl::string_view transport_name,
+                             absl::string_view message,
+                             Candidate* candidate,
+                             SdpParseError* error) {
+  RTC_DCHECK(candidate != nullptr);
+  if (!ParseCandidate(message, candidate, error, true)) {
+    return false;
+  }
+  candidate->set_transport_name(transport_name);
+  return true;
+}
+
+bool ParseCandidate(absl::string_view message,
+                    Candidate* candidate,
+                    SdpParseError* error,
+                    bool is_raw) {
+  RTC_DCHECK(candidate != nullptr);
+
+  // Makes sure `message` contains only one line.
+  absl::string_view first_line;
+
+  size_t line_end = message.find(kNewLineChar);
+  if (line_end == absl::string_view::npos) {
+    first_line = message;
+  } else if (line_end + 1 == message.size()) {
+    first_line = message.substr(0, line_end);
+  } else {
+    return ParseFailed(message, 0, "Expect one line only", error);
+  }
+
+  // Trim return char, if any.
+  first_line = TrimReturnChar(first_line);
+
+  // From WebRTC draft section 4.8.1.1 candidate-attribute should be
+  // candidate:<candidate> when trickled, but we still support
+  // a=candidate:<blah>CRLF for backward compatibility and for parsing a line
+  // from the SDP.
+  if (IsLineType(first_line, kLineTypeAttributes)) {
+    first_line = first_line.substr(kLinePrefixLength);
+  }
+
+  std::string attribute_candidate;
+  std::string candidate_value;
+
+  // `first_line` must be in the form of "candidate:<value>".
+  if (!tokenize_first(first_line, kSdpDelimiterColonChar, &attribute_candidate,
+                      &candidate_value) ||
+      attribute_candidate != kAttributeCandidate) {
+    if (is_raw) {
+      StringBuilder description;
+      description << "Expect line: " << kAttributeCandidate
+                  << ":"
+                     "<candidate-str>";
+      return ParseFailed(first_line, 0, description.Release(), error);
+    } else {
+      return ParseFailedExpectLine(first_line, 0, kLineTypeAttributes,
+                                   kAttributeCandidate, error);
+    }
+  }
+
+  std::vector<absl::string_view> fields =
+      split(candidate_value, kSdpDelimiterSpaceChar);
+
+  // RFC 5245
+  // a=candidate:<foundation> <component-id> <transport> <priority>
+  // <connection-address> <port> typ <candidate-types>
+  // [raddr <connection-address>] [rport <port>]
+  // *(SP extension-att-name SP extension-att-value)
+  const size_t expected_min_fields = 8;
+  if (fields.size() < expected_min_fields ||
+      (fields[6] != kAttributeCandidateTyp)) {
+    return ParseFailedExpectMinFieldNum(first_line, expected_min_fields, error);
+  }
+  const absl::string_view foundation = fields[0];
+
+  int component_id = 0;
+  if (!GetValueFromString(first_line, fields[1], &component_id, error)) {
+    return false;
+  }
+  const absl::string_view transport = fields[2];
+  uint32_t priority = 0;
+  if (!GetValueFromString(first_line, fields[3], &priority, error)) {
+    return false;
+  }
+  const absl::string_view connection_address = fields[4];
+  int port = 0;
+  if (!GetValueFromString(first_line, fields[5], &port, error)) {
+    return false;
+  }
+  if (!IsValidPort(port)) {
+    return ParseFailed(first_line, "Invalid port number.", error);
+  }
+  SocketAddress address(connection_address, port);
+
+  std::optional<ProtocolType> protocol = StringToProto(transport);
+  if (!protocol) {
+    return ParseFailed(first_line, "Unsupported transport type.", error);
+  }
+  bool tcp_protocol = false;
+  switch (*protocol) {
+    // Supported protocols.
+    case PROTO_UDP:
+      break;
+    case PROTO_TCP:
+    case PROTO_SSLTCP:
+      tcp_protocol = true;
+      break;
+    default:
+      return ParseFailed(first_line, "Unsupported transport type.", error);
+  }
+
+  IceCandidateType candidate_type;
+  const absl::string_view type = fields[7];
+  if (type == kCandidateHost) {
+    candidate_type = IceCandidateType::kHost;
+  } else if (type == kCandidateSrflx) {
+    candidate_type = IceCandidateType::kSrflx;
+  } else if (type == kCandidateRelay) {
+    candidate_type = IceCandidateType::kRelay;
+  } else if (type == kCandidatePrflx) {
+    candidate_type = IceCandidateType::kPrflx;
+  } else {
+    return ParseFailed(first_line, "Unsupported candidate type.", error);
+  }
+
+  size_t current_position = expected_min_fields;
+  SocketAddress related_address;
+  // The 2 optional fields for related address
+  // [raddr <connection-address>] [rport <port>]
+  if (fields.size() >= (current_position + 2) &&
+      fields[current_position] == kAttributeCandidateRaddr) {
+    related_address.SetIP(fields[++current_position]);
+    ++current_position;
+  }
+  if (fields.size() >= (current_position + 2) &&
+      fields[current_position] == kAttributeCandidateRport) {
+    int related_port = 0;
+    if (!GetValueFromString(first_line, fields[++current_position],
+                            &related_port, error)) {
+      return false;
+    }
+    if (!IsValidPort(related_port)) {
+      return ParseFailed(first_line, "Invalid port number.", error);
+    }
+    related_address.SetPort(related_port);
+    ++current_position;
+  }
+
+  // If this is a TCP candidate, it has additional extension as defined in
+  // RFC 6544.
+  absl::string_view tcptype;
+  if (fields.size() >= (current_position + 2) &&
+      fields[current_position] == kTcpCandidateType) {
+    tcptype = fields[++current_position];
+    ++current_position;
+
+    if (tcptype != TCPTYPE_ACTIVE_STR && tcptype != TCPTYPE_PASSIVE_STR &&
+        tcptype != TCPTYPE_SIMOPEN_STR) {
+      return ParseFailed(first_line, "Invalid TCP candidate type.", error);
+    }
+
+    if (!tcp_protocol) {
+      return ParseFailed(first_line, "Invalid non-TCP candidate", error);
+    }
+  } else if (tcp_protocol) {
+    // We allow the tcptype to be missing, for backwards compatibility,
+    // treating it as a passive candidate.
+    // TODO(bugs.webrtc.org/11466): Treat a missing tcptype as an error?
+    tcptype = TCPTYPE_PASSIVE_STR;
+  }
+
+  // Extension
+  // Though non-standard, we support the ICE ufrag and pwd being signaled on
+  // the candidate to avoid issues with confusing which generation a candidate
+  // belongs to when trickling multiple generations at the same time.
+  absl::string_view username;
+  absl::string_view password;
+  uint32_t generation = 0;
+  uint16_t network_id = 0;
+  uint16_t network_cost = 0;
+  for (size_t i = current_position; i + 1 < fields.size(); ++i) {
+    // RFC 5245
+    // *(SP extension-att-name SP extension-att-value)
+    if (fields[i] == kAttributeCandidateGeneration) {
+      if (!GetValueFromString(first_line, fields[++i], &generation, error)) {
+        return false;
+      }
+    } else if (fields[i] == kAttributeCandidateUfrag) {
+      username = fields[++i];
+    } else if (fields[i] == kAttributeCandidatePwd) {
+      password = fields[++i];
+    } else if (fields[i] == kAttributeCandidateNetworkId) {
+      if (!GetValueFromString(first_line, fields[++i], &network_id, error)) {
+        return false;
+      }
+    } else if (fields[i] == kAttributeCandidateNetworkCost) {
+      if (!GetValueFromString(first_line, fields[++i], &network_cost, error)) {
+        return false;
+      }
+      network_cost = std::min(network_cost, kNetworkCostMax);
+    } else {
+      // Skip the unknown extension.
+      ++i;
+    }
+  }
+
+  *candidate = Candidate(component_id, ProtoToString(*protocol), address,
+                         priority, username, password, candidate_type,
+                         generation, foundation, network_id, network_cost);
+  candidate->set_related_address(related_address);
+  candidate->set_tcptype(tcptype);
+  return true;
+}
+
+bool WriteFmtpParameters(const CodecParameterMap& parameters,
+                         StringBuilder* os) {
+  bool empty = true;
+  const char* delimiter = "";  // No delimiter before first parameter.
+  for (const auto& entry : parameters) {
+    const std::string& key = entry.first;
+    const std::string& value = entry.second;
+
+    if (IsFmtpParam(key)) {
+      *os << delimiter;
+      // A semicolon before each subsequent parameter.
+      delimiter = kSdpDelimiterSemicolon;
+      WriteFmtpParameter(key, value, os);
+      empty = false;
+    }
+  }
+
+  return !empty;
+}
+
+bool ParseFmtpParameterSet(absl::string_view line_params,
+                           CodecParameterMap& codec_params,
+                           SdpParseError* error) {
+  // Parse out format specific parameters.
+  for (absl::string_view param :
+       split(line_params, kSdpDelimiterSemicolonChar)) {
+    std::string name;
+    std::string value;
+    if (!ParseFmtpParam(absl::StripAsciiWhitespace(param), &name, &value,
+                        error)) {
+      return false;
+    }
+    if (codec_params.find(name) != codec_params.end()) {
+      RTC_LOG(LS_INFO) << "Overwriting duplicate fmtp parameter with key \""
+                       << name << "\".";
+    }
+    codec_params[name] = value;
   }
   return true;
 }
