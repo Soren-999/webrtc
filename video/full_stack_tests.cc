@@ -16,7 +16,6 @@
 #include "absl/flags/flag.h"
 #include "api/rtp_parameters.h"
 #include "api/test/simulated_network.h"
-#include "api/test/test_dependency_factory.h"
 #include "api/test/video_quality_test_fixture.h"
 #include "api/units/data_rate.h"
 #include "api/video_codecs/sdp_video_format.h"
@@ -64,10 +63,7 @@ struct ParamsWithLogging : public VideoQualityTest::Params {
 
 std::unique_ptr<VideoQualityTestFixtureInterface>
 CreateVideoQualityTestFixture() {
-  // The components will normally be nullptr (= use defaults), but it's possible
-  // for external test runners to override the list of injected components.
-  auto components = TestDependencyFactory::GetInstance().CreateComponents();
-  return std::make_unique<VideoQualityTest>(std::move(components));
+  return std::make_unique<VideoQualityTest>();
 }
 
 // Takes the current active field trials set, and appends some new trials.

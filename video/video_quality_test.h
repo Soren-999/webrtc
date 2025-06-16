@@ -55,8 +55,7 @@ namespace webrtc {
 class VideoQualityTest : public test::CallTest,
                          public VideoQualityTestFixtureInterface {
  public:
-  explicit VideoQualityTest(
-      std::unique_ptr<InjectionComponents> injection_components);
+  explicit VideoQualityTest(InjectionComponents injection_components = {});
 
   void RunWithAnalyzer(const Params& params) override;
   void RunWithRenderers(const Params& params) override;
@@ -141,7 +140,7 @@ class VideoQualityTest : public test::CallTest,
   int send_logs_;
 
   Params params_;
-  std::unique_ptr<InjectionComponents> injection_components_;
+  InjectionComponents injection_components_;
 
   // Set non-null when running with analyzer.
   std::unique_ptr<VideoAnalyzer> analyzer_;
