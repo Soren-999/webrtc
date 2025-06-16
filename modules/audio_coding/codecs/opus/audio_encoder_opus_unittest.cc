@@ -316,12 +316,10 @@ TEST_P(AudioEncoderOpusTest,
 
   BitrateAllocationUpdate update;
   update.target_bitrate = DataRate::BitsPerSec(30000);
-  update.stable_target_bitrate = DataRate::BitsPerSec(20000);
   update.bwe_period = TimeDelta::Millis(200);
   EXPECT_CALL(*states->mock_audio_network_adaptor,
               SetTargetAudioBitrate(update.target_bitrate.bps()));
-  EXPECT_CALL(*states->mock_audio_network_adaptor,
-              SetUplinkBandwidth(update.stable_target_bitrate.bps()));
+
   states->encoder->OnReceivedUplinkAllocation(update);
 
   CheckEncoderRuntimeConfig(states->encoder.get(), config);
