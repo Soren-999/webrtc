@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "373890f8_5e87e835",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-16T17:51:33Z",
+      "side": 1,
+      "message": "getting there but requires follow-up.",
+      "revId": "31a0a013ec1320f145be46e852824787299bb02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbfa0c36_38bb0e73",
@@ -59,6 +76,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12c2b33_8aaa9141",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-16T17:51:33Z",
+      "side": 1,
+      "message": "Almost there but lets resolve in a follow-up CL.",
+      "parentUuid": "cbfa0c36_38bb0e73",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 23
+      },
+      "revId": "31a0a013ec1320f145be46e852824787299bb02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a6fc66_1ce1a921",
@@ -72,6 +113,24 @@
       "writtenOn": "2025-06-16T09:07:17Z",
       "side": 1,
       "message": "I think the common pattern is to nest the anonymous namespace inside the webrtc namespace.\n\nI can\u0027t find an \"official\" recommendation to do so.\n\nHowever here is an example of name collision that compiler won\u0027t warn you about with current pattern and produce likely unexpected code, but would fail to compile if unnamed namespace is nested:\n\nhttps://godbolt.org/z/GdTTEK4fn",
+      "revId": "31a0a013ec1320f145be46e852824787299bb02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f69b178_58bb7234",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-16T17:51:33Z",
+      "side": 1,
+      "message": "That solves the problem (and is kinda obvious).\n\nMost of the functions that are static can be moved into the nested anonymous namespace without any changes. Those declared in the header will need to be moved out of it. Let me split that as a follow-up change for clarity....",
+      "parentUuid": "42a6fc66_1ce1a921",
       "revId": "31a0a013ec1320f145be46e852824787299bb02b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
