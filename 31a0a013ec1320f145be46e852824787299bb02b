@@ -16,6 +16,64 @@
       "message": "Amazing what these toolsets can do for you....",
       "revId": "31a0a013ec1320f145be46e852824787299bb02b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfa0c36_38bb0e73",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-16T09:07:17Z",
+      "side": 1,
+      "message": "This TODO is just resovled",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3edf99f5_994cfc41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp.cc",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "31a0a013ec1320f145be46e852824787299bb02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a6fc66_1ce1a921",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-16T09:07:17Z",
+      "side": 1,
+      "message": "I think the common pattern is to nest the anonymous namespace inside the webrtc namespace.\n\nI can\u0027t find an \"official\" recommendation to do so.\n\nHowever here is an example of name collision that compiler won\u0027t warn you about with current pattern and produce likely unexpected code, but would fail to compile if unnamed namespace is nested:\n\nhttps://godbolt.org/z/GdTTEK4fn",
+      "revId": "31a0a013ec1320f145be46e852824787299bb02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
