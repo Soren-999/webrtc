@@ -29,6 +29,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)setFieldTrials:(std::unique_ptr<webrtc::FieldTrialsView>)fieldTrials;
 
+- (void)setFieldTrialsFromDictionary:
+    (NSDictionary<NSString *, NSString *> *)fieldTrials;
+
 - (void)setVideoEncoderFactory:
     (std::unique_ptr<webrtc::VideoEncoderFactory>)videoEncoderFactory;
 
@@ -43,6 +46,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)setAudioDeviceModule:
     (webrtc::scoped_refptr<webrtc::AudioDeviceModule>)audioDeviceModule;
+
+- (void)setAudioDeviceModuleBuilder:
+    (webrtc::scoped_refptr<webrtc::AudioDeviceModule> (^)(
+        const webrtc::Environment &))audioDeviceModuleBuilder;
 
 - (void)setAudioProcessingModule:
     (webrtc::scoped_refptr<webrtc::AudioProcessing>)audioProcessingModule;
