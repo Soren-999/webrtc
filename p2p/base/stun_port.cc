@@ -528,6 +528,7 @@ void UDPPort::OnStunBindingRequestSucceeded(
       bind_request_succeeded_servers_.end()) {
     return;
   }
+
   bind_request_succeeded_servers_.insert(stun_server_addr);
   // If socket is shared and `stun_reflected_addr` is equal to local socket
   // address and mDNS obfuscation is not enabled, or if the same address has
