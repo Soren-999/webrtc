@@ -26,6 +26,7 @@
 #include "api/data_channel_interface.h"
 #include "api/dtls_transport_interface.h"
 #include "api/environment/environment.h"
+#include "api/field_trials_view.h"
 #include "api/priority.h"
 #include "api/rtc_error.h"
 #include "api/sctp_transport_interface.h"
@@ -43,6 +44,7 @@
 #include "net/dcsctp/public/types.h"
 #include "p2p/base/packet_transport_internal.h"
 #include "p2p/dtls/dtls_transport_internal.h"
+#include "rtc_base/async_packet_socket.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/logging.h"
@@ -753,6 +755,11 @@ dcsctp::DcSctpOptions DcSctpTransport::GetDcSctpOptions(
       field_trials.IsEnabled("WebRTC-DataChannelMessageInterleaving");
 
   return dcsctp_options;
+}
+
+std::vector<uint8_t> DcSctpTransport::GenerateConnectionToken(
+    const Environment& env) {
+  return {};
 }
 
 }  // namespace webrtc
