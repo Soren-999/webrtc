@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '2a70894eee4e1b0a67b27dca436f44da8557d308',
+  'chromium_revision': '6fa8ee07f81ecb74d939576e60f380fda0578a07',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@76879adce13b54dbee1febd398ae23fa65adfd8b',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@c9a8daf313d0a5bb9656efa2af99200fcd3fdcab',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@70e81b2fac55a6fde6c681a2ba3429d171c41863',
+    'https://chromium.googlesource.com/chromium/src/testing@2176f6e563caee4cb865e062f61f15ef81afd288',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@58d2dc5cf4127dbed77da2a8c6c383b00fd45408',
+    'https://chromium.googlesource.com/chromium/src/third_party@4d1abdb302041bd2002fcd69e6ea50423e34a77f',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -466,7 +466,7 @@ deps = {
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@9d1f417714a6883f8d4e345c07802eb79edd2e90',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@43e5bb872890d0b7038c81744e169c9e0edd8013',
+    'https://chromium.googlesource.com/catapult.git@4481cd5a9f8fbc415ab536bd92f4cb009f5e7b28',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -479,13 +479,13 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@d4c627ed62f3380adb08909d3600413e81afbcd8',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@dcbf502f02ffa11a74e8f33cb7512c2cfab4a65b',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@dcdd0fa51b65a0b1688ff6b8f0cc81908f09ded2',
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@8869d427616af5c5d495cf8259bd880c56613088',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@6a06e6f27f13df44d3eb66ee0a0563ecc8216259',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@40685bef79a43e7699bbd6fd057c6a2d0d012f94',
+    'https://chromium.googlesource.com/chromium/src/tools@fbba63b3464469577ac64d47f663f7a1eb61f2aa',
 
   'src/third_party/espresso': {
       'packages': [
@@ -677,7 +677,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'H6x4BaAUOpgCkrOkyQktag4FqE5GBL3v75XZFrFcsscC',
+          'version': 'PNhEgzpn3fLIoqcPAPoa_8pYF-b7mk1e1bmeV8r3ti0C',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -809,7 +809,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
-              'version': 'HRW7EWTjPKOLCHYIg0NrkistVSrKy_RQuCos5NMtg0QC',
+              'version': '9lMAXHsdfAaMHtiIyJJVG-4iX2vc8T0RVkzuh4K2N1YC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
