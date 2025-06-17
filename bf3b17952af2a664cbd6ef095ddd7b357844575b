@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112d07d7_649c6c61",
+        "filename": "rtc_base/containers/flat_map_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-17T16:39:52Z",
+      "side": 1,
+      "message": "need to update the BUILD to add dependency on the absl::string_view\n(discovered by internal bot)\n\ngn_check_autofix fails to detect missing dependencies on absl from test targets.\nMy understanding it is due to chromium public_deps chain: gtest -\u003e re2 -\u003e absl.\nI\u0027ve tried to convinced re2 owner in chromium that public_deps on absl is troublesome, but not sure I\u0027ve managed to do so: https://chromium-review.googlesource.com/c/chromium/src/+/5797394 )",
+      "revId": "bf3b17952af2a664cbd6ef095ddd7b357844575b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
