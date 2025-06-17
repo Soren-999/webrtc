@@ -16,6 +16,23 @@
       "message": "Enabling your test too..",
       "revId": "24786039d2939f322531f4be1afcc9b444fca2c8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997681a0_924a5f16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-06-17T10:13:40Z",
+      "side": 1,
+      "message": "Yay!",
+      "revId": "24786039d2939f322531f4be1afcc9b444fca2c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
