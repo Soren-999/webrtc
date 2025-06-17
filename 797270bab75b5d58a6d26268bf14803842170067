@@ -51,6 +51,24 @@
       "parentUuid": "5590b6da_de106218",
       "revId": "797270bab75b5d58a6d26268bf14803842170067",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc64690_c2976699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-06-17T17:14:30Z",
+      "side": 1,
+      "message": "So I suggest either of these two options\n\n1) make it work like before,\nthis involves modifying jsep/sdp layers so that the information is available\nwhen the dtls restart happens. This is potentially tricky, but \"only\" code.\n\n2) analyze the scenarios when the missing Start affects behavior.\n- I wrote a one-pages with diagrams before victor ok:ed my patch (it became more than 1 page).\n- i can see if I can find my original paper...",
+      "parentUuid": "0756abb7_2105045f",
+      "revId": "797270bab75b5d58a6d26268bf14803842170067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
