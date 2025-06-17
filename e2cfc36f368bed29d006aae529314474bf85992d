@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fe0af9_1a23be52",
+        "filename": "rtc_base/async_dns_resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-17T00:20:12Z",
+      "side": 0,
+      "message": "IWYU wants to include netdb.h here which should come via rtc_base/ip_address.h. Cross-platform follow-up, the rest of that file looked safe enough.",
+      "revId": "e2cfc36f368bed29d006aae529314474bf85992d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
