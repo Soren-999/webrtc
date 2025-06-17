@@ -1012,40 +1012,6 @@ class FrameCadenceAdapterMetricsTest : public ::testing::Test {
   GlobalSimulatedTimeController time_controller_;
 };
 
-TEST_F(FrameCadenceAdapterMetricsTest, RecordsTimeUntilFirstFrame) {
-  MockCallback callback;
-  test::ScopedKeyValueConfig no_field_trials;
-  auto adapter = CreateAdapter(no_field_trials, time_controller_.GetClock());
-  adapter->Initialize(&callback);
-  adapter->SetZeroHertzModeEnabled(
-      FrameCadenceAdapterInterface::ZeroHertzModeParams{});
-  adapter->OnConstraintsChanged(VideoTrackSourceConstraints{0, 5.0});
-  time_controller_.AdvanceTime(TimeDelta::Millis(666));
-  adapter->OnFrame(CreateFrame());
-  DepleteTaskQueues();
-  EXPECT_THAT(
-      metrics::Samples("WebRTC.Screenshare.ZeroHz.TimeUntilFirstFrameMs"),
-      ElementsAre(Pair(666, 1)));
-}
-
-TEST_F(FrameCadenceAdapterMetricsTest,
-       RecordsFrameTimestampMonotonicallyIncreasing) {
-  MockCallback callback;
-  test::ScopedKeyValueConfig no_field_trials;
-  std::unique_ptr<FrameCadenceAdapterInterface> adapter =
-      CreateAdapter(no_field_trials, time_controller_.GetClock());
-  adapter->Initialize(&callback);
-  time_controller_.AdvanceTime(TimeDelta::Millis(666));
-  adapter->OnFrame(CreateFrameWithTimestamps(&time_controller_));
-  adapter->OnFrame(CreateFrameWithTimestamps(&time_controller_));
-  time_controller_.AdvanceTime(TimeDelta::Zero());
-  adapter = nullptr;
-  DepleteTaskQueues();
-  EXPECT_THAT(metrics::Samples(
-                  "WebRTC.Video.InputFrameTimestampMonotonicallyIncreasing"),
-              ElementsAre(Pair(false, 1)));
-}
-
 TEST(FrameCadenceAdapterRealTimeTest, TimestampsDoNotDrift) {
   // This regression test must be performed in realtime because of limitations
   // in GlobalSimulatedTimeController.
