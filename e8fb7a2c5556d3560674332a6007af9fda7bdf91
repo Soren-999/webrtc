@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efff0891_23ffe4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-17T06:09:12Z",
+      "side": 1,
+      "message": "No, I don\u0027t know why StringBuilder deleted the char operator while SimpleStringBuilder has it. But it is so.",
+      "revId": "e8fb7a2c5556d3560674332a6007af9fda7bdf91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d317eac_6264cffe",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-06-16T20:46:34Z",
       "side": 1,
       "message": "nit: are the char changes needed?\nthe char version is always 1 byte whereas char* requires strlen() etc for realloc and an extra \\0.",
+      "revId": "e8fb7a2c5556d3560674332a6007af9fda7bdf91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5458743c_9b52df99",
+        "filename": "call/video_receive_stream.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-17T06:09:12Z",
+      "side": 1,
+      "message": "the char version of \u003c\u003c for StringBuilder has been explicitly deleted (string_builder.h line 99), and it\u0027s been that way since 2018. I did not want to challenge that decision for this CL.",
+      "parentUuid": "8d317eac_6264cffe",
       "revId": "e8fb7a2c5556d3560674332a6007af9fda7bdf91",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
