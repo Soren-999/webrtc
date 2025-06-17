@@ -2096,6 +2096,7 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::SetSenderParameters(
 RTCError WebRtcVideoSendChannel::WebRtcVideoSendStream::SetRtpParameters(
     const RtpParameters& new_parameters,
     SetParametersCallback callback) {
+  RTC_LOG(LS_ERROR) << "DEBUG: SetRtpParameters called";
   RTC_DCHECK_RUN_ON(&thread_checker_);
   // This is checked higher in the stack (RtpSender), so this is only checking
   // for users accessing the private APIs or tests, not specification
@@ -2793,6 +2794,7 @@ void WebRtcVideoReceiveChannel::SetReceiverFeedbackParameters(
 RtpParameters WebRtcVideoReceiveChannel::GetRtpReceiverParameters(
     uint32_t ssrc) const {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_LOG(LS_ERROR) << "DEBUG: GetRtpReceiverParameters for " << ssrc;
   RtpParameters rtp_params;
   auto it = receive_streams_.find(ssrc);
   if (it == receive_streams_.end()) {
@@ -2803,6 +2805,7 @@ RtpParameters WebRtcVideoReceiveChannel::GetRtpReceiverParameters(
     return RtpParameters();
   }
   rtp_params = it->second->GetRtpParameters();
+  RTC_LOG(LS_ERROR) << "DEBUG: Returning size " << recv_rtp_extensions_.size();
   rtp_params.header_extensions = recv_rtp_extensions_;
 
   // Add codecs, which any stream is prepared to receive.
@@ -2905,6 +2908,9 @@ bool WebRtcVideoReceiveChannel::SetReceiverParameters(
     recv_flexfec_payload_type_ = *changed_params.flexfec_payload_type;
   }
   if (changed_params.rtp_header_extensions) {
+    RTC_LOG(LS_ERROR)
+        << "DEBUG: Changing receiver rtp_header_extensions_, new size "
+        << changed_params.rtp_header_extensions->size();
     recv_rtp_extensions_ = *changed_params.rtp_header_extensions;
     recv_rtp_extension_map_ = RtpHeaderExtensionMap(recv_rtp_extensions_);
   }

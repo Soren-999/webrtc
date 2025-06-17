@@ -912,12 +912,16 @@ MediaSessionDescriptionFactory::CreateAnswerOrError(
     if (has_ack_ccfb) {
       for (auto& option : header_extensions_in) {
         if (option.uri == RtpExtension::kTransportSequenceNumberUri) {
+          RTC_LOG(LS_ERROR)
+              << "DEBUG: Stopping TSN header extension due to CCFB";
           option.direction = RtpTransceiverDirection::kStopped;
         }
       }
     }
     RtpHeaderExtensions header_extensions = RtpHeaderExtensionsFromCapabilities(
         UnstoppedRtpHeaderExtensionCapabilities(header_extensions_in));
+    RTC_LOG(LS_ERROR) << "DEBUG: # of header extensions is "
+                      << header_extensions.size();
     RTCError error;
     switch (media_description_options.type) {
       case MediaType::AUDIO:

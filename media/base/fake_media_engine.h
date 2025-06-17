@@ -437,6 +437,8 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
     return true;
   }
   bool SetSendRtpHeaderExtensions(const std::vector<RtpExtension>& extensions) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Fake SetSendRtpHeaderExtensions, this="
+                      << this;
     send_extensions_ = extensions;
     return true;
   }

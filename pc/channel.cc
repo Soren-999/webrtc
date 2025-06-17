@@ -471,10 +471,14 @@ bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
     bool update_demuxer,
     std::optional<RtpHeaderExtensions> extensions,
     std::string& error_desc) {
+  RTC_LOG(LS_ERROR) << "DEBUG: MaybeUpdate, header extensions "
+                    << extensions.has_value();
   if (extensions) {
     if (rtp_header_extensions_ == extensions) {
+      RTC_LOG(LS_ERROR) << "DEBUG: Skipping update";
       extensions.reset();  // No need to update header extensions.
     } else {
+      RTC_LOG(LS_ERROR) << "DEBUG: Updating extensions";
       rtp_header_extensions_ = *extensions;
     }
   }
@@ -1032,6 +1036,7 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
                                      std::string& error_desc) {
   TRACE_EVENT0("webrtc", "VideoChannel::SetLocalContent_w");
   RTC_DLOG(LS_INFO) << "Setting local video description for " << ToString();
+  RTC_LOG(LS_ERROR) << "DEBUG: SetLocalContent_w " << SdpTypeToString(type);
 
   RTC_LOG_THREAD_BLOCK_COUNT();
 

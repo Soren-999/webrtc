@@ -770,9 +770,10 @@ WebRtcVoiceEngine::GetRtpHeaderExtensions() const {
   // id is *not* incremented for non-default extensions, UsedIds needs to
   // resolve conflicts.
   int id = 1;
-  for (const auto& uri :
-       {RtpExtension::kAudioLevelUri, RtpExtension::kAbsSendTimeUri,
-        RtpExtension::kTransportSequenceNumberUri, RtpExtension::kMidUri}) {
+  for (const auto& uri : {webrtc::RtpExtension::kAudioLevelUri,
+                          webrtc::RtpExtension::kAbsSendTimeUri,
+                          webrtc::RtpExtension::kTransportSequenceNumberUri,
+                          webrtc::RtpExtension::kMidUri}) {
     result.emplace_back(uri, id++, RtpTransceiverDirection::kSendRecv);
   }
   for (const auto& uri : {RtpExtension::kAbsoluteCaptureTimeUri}) {

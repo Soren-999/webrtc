@@ -94,6 +94,9 @@ RtpParameters VideoRtpReceiver::GetParameters() const {
   if (!media_channel_)
     return RtpParameters();
   auto current_ssrc = ssrc();
+  RTC_LOG(LS_ERROR) << "DEBUG: Current ssrc is " << current_ssrc.has_value()
+      ? "set"
+      : "unset";
   return current_ssrc.has_value()
              ? media_channel_->GetRtpReceiverParameters(current_ssrc.value())
              : media_channel_->GetDefaultRtpReceiveParameters();

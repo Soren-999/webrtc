@@ -383,6 +383,8 @@ int FakeVideoMediaSendChannel::max_bps() const {
 }
 bool FakeVideoMediaSendChannel::SetSenderParameters(
     const VideoSenderParameters& params) {
+  RTC_LOG(LS_ERROR) << "DEBUG: Fake video SetSenderParameters called, this="
+                    << this;
   set_send_rtcp_parameters(params.rtcp);
   SetExtmapAllowMixed(params.extmap_allow_mixed);
   return (SetSendCodecs(params.codecs) &&
