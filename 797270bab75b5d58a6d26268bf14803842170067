@@ -69,6 +69,24 @@
       "parentUuid": "0756abb7_2105045f",
       "revId": "797270bab75b5d58a6d26268bf14803842170067",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc283ad_be50e501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-06-17T17:35:37Z",
+      "side": 1,
+      "message": "3) try removing the reset (and start)\nverify which tests fail, should be a lot!",
+      "parentUuid": "ebc64690_c2976699",
+      "revId": "797270bab75b5d58a6d26268bf14803842170067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
