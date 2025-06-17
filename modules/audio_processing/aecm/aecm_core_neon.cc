@@ -8,7 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include <arm_neon.h>
+#include <arm_neon.h>  // Not available on Linux.
 
 #include "common_audio/signal_processing/include/real_fft.h"
 #include "modules/audio_processing/aecm/aecm_core.h"
