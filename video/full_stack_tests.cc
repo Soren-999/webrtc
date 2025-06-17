@@ -12,6 +12,8 @@
 #include <vector>
 
 #include "absl/flags/flag.h"
+#include "absl/strings/string_view.h"
+#include "api/field_trials.h"
 #include "api/rtp_parameters.h"
 #include "api/test/simulated_network.h"
 #include "api/test/video_quality_test_fixture.h"

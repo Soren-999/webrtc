@@ -52,6 +52,7 @@ rtc_source_set("media_quality_test_params") {
     "../../../rtc_base:socket_factory",
     "../../../rtc_base:ssl",
     "../../../rtc_base:threading",
+    "../../../test:create_test_field_trials",
     "../../audio:audio_mixer_api",
     "../../audio:audio_processing",
     "../../audio_codecs:audio_codecs_api",

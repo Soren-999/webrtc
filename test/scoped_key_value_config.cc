@@ -17,8 +17,6 @@
 
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
-#include "system_wrappers/include/field_trial.h"
-#include "test/field_trial.h"
 
 namespace {
 
@@ -74,11 +72,6 @@ ScopedKeyValueConfig::ScopedKeyValueConfig(ScopedKeyValueConfig* parent,
     : parent_(parent), leaf_(nullptr) {
   InsertIntoMap(key_value_map_, s);
 
-  if (!s.empty()) {
-    // Also store field trials in global string (until we get rid of it).
-    scoped_field_trials_ = std::make_unique<ScopedFieldTrials>(s);
-  }
-
   if (parent == nullptr) {
     // We are root, set leaf_.
     leaf_ = this;
@@ -119,9 +112,7 @@ std::string ScopedKeyValueConfig::LookupRecurse(absl::string_view key) const {
     return parent_->LookupRecurse(key);
   }
 
-  // When at the root, check the global string so that test programs using
-  // a mix between ScopedKeyValueConfig and the global string continue to work
-  return field_trial::FindFullName(std::string(key));
+  return "";
 }
 
 }  // namespace test
