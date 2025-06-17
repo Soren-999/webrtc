@@ -46,6 +46,8 @@ rtc_executable("data_channel_benchmark") {
     ":grpc_signaling",
     ":signaling_interface",
     "../../api:create_peerconnection_factory",
+    "../../api:field_trials",
+    "../../api:field_trials_view",
     "../../api:libjingle_peerconnection_api",
     "../../api:rtc_error",
     "../../api:scoped_refptr",
@@ -75,11 +77,9 @@ rtc_executable("data_channel_benchmark") {
     "../../rtc_base:stringutils",
     "../../rtc_base:threading",
     "../../system_wrappers",
-    "../../system_wrappers:field_trial",
-    "//third_party/abseil-cpp/absl/cleanup:cleanup",
+    "//third_party/abseil-cpp/absl/cleanup",
     "//third_party/abseil-cpp/absl/flags:flag",
     "//third_party/abseil-cpp/absl/flags:parse",
     "//third_party/abseil-cpp/absl/strings:string_view",
-    "//third_party/abseil-cpp/absl/time",
   ]
 }
