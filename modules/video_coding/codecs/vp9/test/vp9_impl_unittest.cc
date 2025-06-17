@@ -21,7 +21,7 @@
 #include "absl/container/inlined_vector.h"
 #include "absl/memory/memory.h"
 #include "api/array_view.h"
-#include "api/environment/environment_factory.h"
+#include "api/environment/environment.h"
 #include "api/field_trials.h"
 #include "api/scoped_refptr.h"
 #include "api/test/create_frame_generator.h"
@@ -58,7 +58,7 @@
 #include "modules/video_coding/include/video_error_codes.h"
 #include "modules/video_coding/svc/scalability_mode_util.h"
 #include "modules/video_coding/utility/vp9_uncompressed_header_parser.h"
-#include "test/create_test_field_trials.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/mappable_native_buffer.h"
@@ -288,7 +288,8 @@ TEST_F(TestVp9Impl, SwitchInputPixelFormatsWithoutReconfigure) {
 }
 
 TEST(Vp9ImplTest, ParserQpEqualsEncodedQp) {
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   encoder->InitEncode(&codec_settings, kSettings);
 
@@ -305,7 +306,8 @@ TEST(Vp9ImplTest, ParserQpEqualsEncodedQp) {
 }
 
 TEST(Vp9ImplTest, EncodeAttachesTemplateStructureWithSvcController) {
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   EXPECT_EQ(encoder->InitEncode(&codec_settings, kSettings),
             WEBRTC_VIDEO_CODEC_OK);
@@ -325,7 +327,8 @@ TEST(Vp9ImplTest, EncodeAttachesTemplateStructureWithSvcController) {
 }
 
 TEST(Vp9ImplTest, EncoderWith2TemporalLayers) {
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   // Tl0PidIdx is only used in non-flexible mode.
   codec_settings.VP9()->flexibleMode = false;
@@ -348,7 +351,8 @@ TEST(Vp9ImplTest, EncoderWith2TemporalLayers) {
 }
 
 TEST(Vp9ImplTest, EncodeTemporalLayersWithSvcController) {
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   ConfigureSvc(codec_settings, /*num_spatial_layers=*/1,
                /*num_temporal_layers=*/2);
@@ -378,7 +382,8 @@ TEST(Vp9ImplTest, EncodeTemporalLayersWithSvcController) {
 }
 
 TEST(Vp9ImplTest, EncoderWith2SpatialLayers) {
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   ConfigureSvc(codec_settings, /*num_spatial_layers=*/2);
   EXPECT_EQ(encoder->InitEncode(&codec_settings, kSettings),
@@ -396,7 +401,8 @@ TEST(Vp9ImplTest, EncoderWith2SpatialLayers) {
 }
 
 TEST(Vp9ImplTest, EncodeSpatialLayersWithSvcController) {
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   ConfigureSvc(codec_settings, /*num_spatial_layers=*/2);
   EXPECT_EQ(encoder->InitEncode(&codec_settings, kSettings),
@@ -659,7 +665,8 @@ TEST(Vp9ImplTest, EnableDisableSpatialLayersWithSvcController) {
   // Note: bit rate allocation is high to avoid frame dropping due to rate
   // control, the encoder should always produce a frame. A dropped
   // frame indicates a problem and the test will fail.
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   ConfigureSvc(codec_settings, num_spatial_layers);
   codec_settings.SetFrameDropEnabled(true);
@@ -726,7 +733,8 @@ MATCHER_P2(GenericLayerIs, spatial_id, temporal_id, "") {
 }
 
 TEST(Vp9ImplTest, SpatialUpswitchNotAtGOFBoundary) {
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   ConfigureSvc(codec_settings, /*num_spatial_layers=*/3,
                /*num_temporal_layers=*/3);
@@ -929,7 +937,8 @@ TEST(Vp9ImplTest, DisableEnableBaseLayerWithSvcControllerTriggersKeyFrame) {
   // Must not be multiple of temporal period to exercise all code paths.
   const size_t num_frames_to_encode = 5;
 
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   ConfigureSvc(codec_settings, num_spatial_layers, num_temporal_layers);
   codec_settings.SetFrameDropEnabled(false);
@@ -2006,7 +2015,8 @@ TEST_P(Vp9ImplWithLayeringTest, FlexibleMode) {
   // encoder and writes it into RTP payload descriptor. Check that reference
   // list in payload descriptor matches the predefined one, which is used
   // in non-flexible mode.
-  std::unique_ptr<VideoEncoder> encoder = CreateVp9Encoder(CreateEnvironment());
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateVp9Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.VP9()->flexibleMode = true;
   codec_settings.SetFrameDropEnabled(false);
@@ -2361,7 +2371,7 @@ TEST_F(TestVp9Impl, ScalesInputToActiveResolution) {
   // Keep a raw pointer for EXPECT calls and the like. Ownership is otherwise
   // passed on to LibvpxVp9Encoder.
   auto* const vpx = new NiceMock<MockLibvpxInterface>();
-  LibvpxVp9Encoder encoder(CreateEnvironment(), {},
+  LibvpxVp9Encoder encoder(CreateTestEnvironment(), {},
                            absl::WrapUnique<LibvpxInterface>(vpx));
 
   VideoCodec settings = DefaultCodecSettings();
@@ -2457,19 +2467,18 @@ TEST_F(TestVp9Impl, ScalesInputToActiveResolution) {
 
 TEST(Vp9SpeedSettingsTrialsTest, NoSvcUsesGlobalSpeedFromTl0InLayerConfig) {
   // TL0 speed 8 at >= 480x270, 5 if below that.
-  FieldTrials trials = CreateTestFieldTrials(
-      "WebRTC-VP9-PerformanceFlags/"
-      "use_per_layer_speed,"
-      "min_pixel_count:0|129600,"
-      "base_layer_speed:4|8,"
-      "high_layer_speed:5|9,"
-      "deblock_mode:1|0/");
+  const Environment env =
+      CreateTestEnvironment({.field_trials = "WebRTC-VP9-PerformanceFlags/"
+                                             "use_per_layer_speed,"
+                                             "min_pixel_count:0|129600,"
+                                             "base_layer_speed:4|8,"
+                                             "high_layer_speed:5|9,"
+                                             "deblock_mode:1|0/"});
 
   // Keep a raw pointer for EXPECT calls and the like. Ownership is otherwise
   // passed on to LibvpxVp9Encoder.
   auto* const vpx = new NiceMock<MockLibvpxInterface>();
-  LibvpxVp9Encoder encoder(CreateEnvironment(&trials), {},
-                           absl::WrapUnique<LibvpxInterface>(vpx));
+  LibvpxVp9Encoder encoder(env, {}, absl::WrapUnique(vpx));
 
   VideoCodec settings = DefaultCodecSettings();
   settings.width = 480;
@@ -2502,18 +2511,17 @@ TEST(Vp9SpeedSettingsTrialsTest, NoSvcUsesGlobalSpeedFromTl0InLayerConfig) {
 TEST(Vp9SpeedSettingsTrialsTest,
      NoPerLayerFlagUsesGlobalSpeedFromTopLayerInConfig) {
   // TL0 speed 8 at >= 480x270, 5 if below that.
-  FieldTrials trials = CreateTestFieldTrials(
-      "WebRTC-VP9-PerformanceFlags/"
-      "min_pixel_count:0|129600,"
-      "base_layer_speed:4|8,"
-      "high_layer_speed:5|9,"
-      "deblock_mode:1|0/");
+  Environment env =
+      CreateTestEnvironment({.field_trials = "WebRTC-VP9-PerformanceFlags/"
+                                             "min_pixel_count:0|129600,"
+                                             "base_layer_speed:4|8,"
+                                             "high_layer_speed:5|9,"
+                                             "deblock_mode:1|0/"});
 
   // Keep a raw pointer for EXPECT calls and the like. Ownership is otherwise
   // passed on to LibvpxVp9Encoder.
   auto* const vpx = new NiceMock<MockLibvpxInterface>();
-  LibvpxVp9Encoder encoder(CreateEnvironment(&trials), {},
-                           absl::WrapUnique<LibvpxInterface>(vpx));
+  LibvpxVp9Encoder encoder(env, {}, absl::WrapUnique(vpx));
 
   VideoCodec settings = DefaultCodecSettings();
   settings.width = 480;
@@ -2559,19 +2567,18 @@ TEST(Vp9SpeedSettingsTrialsTest, DefaultPerLayerFlagsWithSvc) {
   // SL1/2: TL0 = speed 7, TL1/TL2 = speed 8.
   // Deblocking-mode per spatial layer:
   // SL0: mode 1, SL1/2: mode 0.
-  FieldTrials trials = CreateTestFieldTrials(
-      "WebRTC-VP9-PerformanceFlags/"
-      "use_per_layer_speed,"
-      "min_pixel_count:0|129600,"
-      "base_layer_speed:5|7,"
-      "high_layer_speed:8|8,"
-      "deblock_mode:1|0/");
+  Environment env =
+      CreateTestEnvironment({.field_trials = "WebRTC-VP9-PerformanceFlags/"
+                                             "use_per_layer_speed,"
+                                             "min_pixel_count:0|129600,"
+                                             "base_layer_speed:5|7,"
+                                             "high_layer_speed:8|8,"
+                                             "deblock_mode:1|0/"});
 
   // Keep a raw pointer for EXPECT calls and the like. Ownership is otherwise
   // passed on to LibvpxVp9Encoder.
   auto* const vpx = new NiceMock<MockLibvpxInterface>();
-  LibvpxVp9Encoder encoder(CreateEnvironment(&trials), {},
-                           absl::WrapUnique<LibvpxInterface>(vpx));
+  LibvpxVp9Encoder encoder(env, {}, absl::WrapUnique(vpx));
 
   VideoCodec settings = DefaultCodecSettings();
   constexpr int kNumSpatialLayers = 3;
@@ -2719,9 +2726,9 @@ class TestVp9ImplSvcFrameDropConfig
 TEST_P(TestVp9ImplSvcFrameDropConfig, SvcFrameDropConfig) {
   SvcFrameDropConfigTestParameters test_params = GetParam();
   auto* const vpx = new NiceMock<MockLibvpxInterface>();
-  LibvpxVp9Encoder encoder(CreateEnvironment(std::make_unique<FieldTrials>(
-                               CreateTestFieldTrials(test_params.field_trial))),
-                           {}, absl::WrapUnique<LibvpxInterface>(vpx));
+  LibvpxVp9Encoder encoder(
+      CreateTestEnvironment({.field_trials = test_params.field_trial}), {},
+      absl::WrapUnique<LibvpxInterface>(vpx));
 
   vpx_image_t img;
   ON_CALL(*vpx, img_wrap).WillByDefault(GetWrapImageFunction(&img));

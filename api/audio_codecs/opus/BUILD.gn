@@ -111,6 +111,7 @@ rtc_library("unittests") {
     ":audio_decoder_opus",
     "..:audio_codecs_api",
     "../..:field_trials",
+    "../../../test:create_test_environment",
     "../../../test:create_test_field_trials",
     "../../../test:test_support",
     "../../environment",

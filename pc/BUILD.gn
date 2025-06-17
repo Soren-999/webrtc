@@ -2590,6 +2590,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../system_wrappers",
       "../system_wrappers:metrics",
       "../test:audio_codec_mocks",
+      "../test:create_test_environment",
       "../test:create_test_field_trials",
       "../test:rtc_expect_death",
       "../test:run_loop",

@@ -17,12 +17,9 @@
 #include <limits>
 #include <memory>
 #include <optional>
-#include <utility>
 #include <vector>
 
 #include "api/environment/environment.h"
-#include "api/environment/environment_factory.h"
-#include "api/field_trials.h"
 #include "api/test/create_frame_generator.h"
 #include "api/test/frame_generator_interface.h"
 #include "api/units/data_size.h"
@@ -42,7 +39,7 @@
 #include "modules/video_coding/codecs/test/encoded_video_frame_producer.h"
 #include "modules/video_coding/include/video_error_codes.h"
 #include "rtc_base/checks.h"
-#include "test/create_test_field_trials.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
@@ -89,13 +86,13 @@ VideoEncoder::Settings DefaultEncoderSettings() {
 
 TEST(LibaomAv1EncoderTest, CanCreate) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   EXPECT_TRUE(encoder);
 }
 
 TEST(LibaomAv1EncoderTest, InitAndRelease) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   ASSERT_TRUE(encoder);
   VideoCodec codec_settings = DefaultCodecSettings();
   EXPECT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
@@ -106,7 +103,7 @@ TEST(LibaomAv1EncoderTest, InitAndRelease) {
 TEST(LibaomAv1EncoderTest, NoBitrateOnTopLayerRefecltedInActiveDecodeTargets) {
   // Configure encoder with 2 temporal layers.
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.SetScalabilityMode(ScalabilityMode::kL1T2);
   ASSERT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
@@ -133,7 +130,7 @@ TEST(LibaomAv1EncoderTest, NoBitrateOnTopLayerRefecltedInActiveDecodeTargets) {
 TEST(LibaomAv1EncoderTest,
      SpatialScalabilityInTemporalUnitReportedAsDeltaFrame) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.SetScalabilityMode(ScalabilityMode::kL2T1);
   ASSERT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
@@ -156,7 +153,7 @@ TEST(LibaomAv1EncoderTest,
 
 TEST(LibaomAv1EncoderTest, NoBitrateOnTopSpatialLayerProduceDeltaFrames) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.SetScalabilityMode(ScalabilityMode::kL2T1);
   ASSERT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
@@ -184,7 +181,7 @@ TEST(LibaomAv1EncoderTest, SetsEndOfPictureForLastFrameInTemporalUnit) {
   allocation.SetBitrate(2, 0, 30000);
 
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   // Configure encoder with 3 spatial layers.
   codec_settings.SetScalabilityMode(ScalabilityMode::kL3T1);
@@ -215,7 +212,7 @@ TEST(LibaomAv1EncoderTest,
   allocation.SetBitrate(2, 0, 500);
 
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   // Configure encoder with 3 spatial layers.
   codec_settings.SetScalabilityMode(ScalabilityMode::kL3T1);
@@ -241,7 +238,7 @@ TEST(LibaomAv1EncoderTest, CheckOddDimensionsWithSpatialLayers) {
   allocation.SetBitrate(1, 0, 40000);
   allocation.SetBitrate(2, 0, 30000);
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   // Configure encoder with 3 spatial layers.
   codec_settings.SetScalabilityMode(ScalabilityMode::kL3T1);
@@ -268,7 +265,7 @@ TEST_P(LibaomAv1EncoderMaxConsecDropTest, MaxConsecDrops) {
   allocation.SetBitrate(0, 0,
                         2000);  // A low bitrate to provoke frame drops.
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.SetFrameDropEnabled(true);
   codec_settings.SetScalabilityMode(ScalabilityMode::kL1T1);
@@ -310,18 +307,17 @@ INSTANTIATE_TEST_SUITE_P(LibaomAv1EncoderMaxConsecDropTests,
 
 TEST(LibaomAv1EncoderTest, EncoderInfoWithoutResolutionBitrateLimits) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   EXPECT_TRUE(encoder->GetEncoderInfo().resolution_bitrate_limits.empty());
 }
 
 TEST(LibaomAv1EncoderTest, EncoderInfoWithBitrateLimitsFromFieldTrial) {
-  auto field_trials = std::make_unique<FieldTrials>(
-      CreateTestFieldTrials("WebRTC-Av1-GetEncoderInfoOverride/"
-                            "frame_size_pixels:123|456|789,"
-                            "min_start_bitrate_bps:11000|22000|33000,"
-                            "min_bitrate_bps:44000|55000|66000,"
-                            "max_bitrate_bps:77000|88000|99000/"));
-  const Environment env = CreateEnvironment(std::move(field_trials));
+  const Environment env = CreateTestEnvironment(
+      {.field_trials = "WebRTC-Av1-GetEncoderInfoOverride/"
+                       "frame_size_pixels:123|456|789,"
+                       "min_start_bitrate_bps:11000|22000|33000,"
+                       "min_bitrate_bps:44000|55000|66000,"
+                       "max_bitrate_bps:77000|88000|99000/"});
   std::unique_ptr<VideoEncoder> encoder = CreateLibaomAv1Encoder(env);
 
   EXPECT_THAT(
@@ -334,7 +330,7 @@ TEST(LibaomAv1EncoderTest, EncoderInfoWithBitrateLimitsFromFieldTrial) {
 
 TEST(LibaomAv1EncoderTest, EncoderInfoProvidesFpsAllocation) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.SetScalabilityMode(ScalabilityMode::kL3T3);
   codec_settings.maxFramerate = 60;
@@ -357,7 +353,7 @@ TEST(LibaomAv1EncoderTest, PopulatesEncodedFrameSize) {
   allocation.SetBitrate(1, 0, 40000);
   allocation.SetBitrate(2, 0, 30000);
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.startBitrate = allocation.get_sum_kbps();
   ASSERT_GT(codec_settings.width, 4);
@@ -391,7 +387,7 @@ TEST(LibaomAv1EncoderTest, PopulatesEncodedFrameSize) {
 
 TEST(LibaomAv1EncoderTest, RtpTimestampWrap) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.SetScalabilityMode(ScalabilityMode::kL1T1);
   ASSERT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
@@ -416,7 +412,7 @@ TEST(LibaomAv1EncoderTest, RtpTimestampWrap) {
 
 TEST(LibaomAv1EncoderTest, TestPresentationTimestamp) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   const Timestamp presentation_timestamp = Timestamp::Micros(2000);
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.SetScalabilityMode(ScalabilityMode::kL2T1);
@@ -449,7 +445,7 @@ TEST(LibaomAv1EncoderTest, TestPresentationTimestamp) {
 
 TEST(LibaomAv1EncoderTest, AdheresToTargetBitrateDespiteUnevenFrameTiming) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.SetScalabilityMode(ScalabilityMode::kL1T1);
   codec_settings.startBitrate = 300;  // kbps
@@ -528,7 +524,7 @@ TEST(LibaomAv1EncoderTest, AdheresToTargetBitrateDespiteUnevenFrameTiming) {
 
 TEST(LibaomAv1EncoderTest, DisableAutomaticResize) {
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   ASSERT_TRUE(encoder);
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.AV1()->automatic_resize_on = false;
@@ -559,7 +555,7 @@ TEST(LibaomAv1EncoderTest, PostEncodeFrameDrop) {
   allocation.SetBitrate(/*spatial_index=*/0, /*temporal_index=*/0,
                         /*bitrate_bps=*/10000000);
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = DefaultCodecSettings();
   codec_settings.width = input_frame.width();
   codec_settings.height = input_frame.height();
@@ -618,7 +614,7 @@ TEST(LibaomAv1EncoderTest, EnableDisableSpatialLayersWithSvcController) {
   // control, the encoder should always produce a frame. A dropped
   // frame indicates a problem and the test will fail.
   std::unique_ptr<VideoEncoder> encoder =
-      CreateLibaomAv1Encoder(CreateEnvironment());
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
   VideoCodec codec_settings = HDCodecSettings();
   SetAv1SvcConfig(codec_settings, kNumTemporalLayers, kNumSpatialLayers);
   codec_settings.SetFrameDropEnabled(true);

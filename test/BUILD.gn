@@ -149,6 +149,21 @@ rtc_library("create_frame_generator_capturer") {
   ]
 }
 
+rtc_library("create_test_environment") {
+  testonly = true
+  sources = [
+    "create_test_environment.cc",
+    "create_test_environment.h",
+  ]
+  deps = [
+    ":create_test_field_trials",
+    "../api:field_trials",
+    "../api/environment",
+    "../api/environment:environment_factory",
+    "//third_party/abseil-cpp/absl/strings:string_view",
+  ]
+}
+
 rtc_library("create_test_field_trials") {
   testonly = true
   sources = [ "create_test_field_trials.h" ]
@@ -723,6 +738,7 @@ if (rtc_include_tests) {
         ":call_config_utils",
         ":copy_to_file_audio_capturer_unittest",
         ":create_frame_generator_capturer",
+        ":create_test_environment",
         ":create_test_field_trials",
         ":direct_transport",
         ":fake_video_codecs",
@@ -750,6 +766,7 @@ if (rtc_include_tests) {
         "../api:create_simulcast_test_fixture_api",
         "../api:create_time_controller",
         "../api:field_trials",
+        "../api:field_trials_registry",
         "../api:frame_generator_api",
         "../api:mock_video_codec_factory",
         "../api:mock_video_decoder",
@@ -817,6 +834,7 @@ if (rtc_include_tests) {
       ]
       sources = [
         "call_config_utils_unittest.cc",
+        "create_test_environment_unittest.cc",
         "create_test_field_trials_unittest.cc",
         "direct_transport_unittest.cc",
         "fake_vp8_encoder_unittest.cc",
