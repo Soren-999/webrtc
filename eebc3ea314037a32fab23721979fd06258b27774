@@ -16,6 +16,24 @@
       "message": "While splitting file might be better, I still see this change as an improvement (moving lots of code into anonymous namespace).\n\nso lgtm % merge conflict.",
       "revId": "eebc3ea314037a32fab23721979fd06258b27774",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bb58d3_f30050db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-17T15:53:10Z",
+      "side": 1,
+      "message": "Turns out there was no conflict but gerrit showed one because of the relationship. Unchained ;-)",
+      "parentUuid": "3b06b937_1bb9b703",
+      "revId": "eebc3ea314037a32fab23721979fd06258b27774",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
