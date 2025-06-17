@@ -33,6 +33,9 @@
 #include "absl/flags/parse.h"
 #include "absl/strings/string_view.h"
 #include "api/data_channel_interface.h"
+#include "api/environment/environment.h"
+#include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
@@ -48,7 +51,6 @@
 #include "rtc_tools/data_channel_benchmark/peer_connection_client.h"
 #include "rtc_tools/data_channel_benchmark/signaling_interface.h"
 #include "system_wrappers/include/clock.h"
-#include "system_wrappers/include/field_trial.h"
 
 ABSL_FLAG(int, verbose, 0, "verbosity level (0-5)");
 ABSL_FLAG(bool, server, false, "Server mode");
@@ -241,7 +243,7 @@ class DataChannelClientObserverImpl : public webrtc::DataChannelObserver {
   uint64_t bytes_received_ = 0u;
 };
 
-int RunServer() {
+int RunServer(const webrtc::Environment& env) {
   bool oneshot = absl::GetFlag(FLAGS_oneshot);
   uint16_t port = absl::GetFlag(FLAGS_port);
 
@@ -249,14 +251,11 @@ int RunServer() {
   signaling_thread->Start();
   {
     auto factory = webrtc::PeerConnectionClient::CreateDefaultFactory(
-        signaling_thread.get());
+        env, signaling_thread.get());
 
     auto grpc_server = webrtc::GrpcSignalingServerInterface::Create(
-        [factory =
-             webrtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface>(
-                 factory),
-         signaling_thread =
-             signaling_thread.get()](webrtc::SignalingInterface* signaling) {
+        [factory, signaling_thread = signaling_thread.get()](
+            webrtc::SignalingInterface* signaling) {
           webrtc::PeerConnectionClient client(factory.get(), signaling);
           client.StartPeerConnection();
           auto peer_connection = client.peerConnection();
@@ -281,7 +280,7 @@ int RunServer() {
 
           // Wait for the sender and receiver peers to stabilize (send all ACKs)
           // This makes it easier to isolate the sending part when profiling.
-          absl::SleepFor(absl::Seconds(1));
+          webrtc::Thread::SleepMs(/*millis=*/1'000);
 
           auto begin_time = webrtc::Clock::GetRealTimeClock()->CurrentTime();
 
@@ -310,7 +309,7 @@ int RunServer() {
   return 0;
 }
 
-int RunClient() {
+int RunClient(const webrtc::Environment& env) {
   uint16_t port = absl::GetFlag(FLAGS_port);
   std::string server_address = absl::GetFlag(FLAGS_address);
   size_t transfer_size = absl::GetFlag(FLAGS_transfer_size) * 1024 * 1024;
@@ -320,7 +319,7 @@ int RunClient() {
   signaling_thread->Start();
   {
     auto factory = webrtc::PeerConnectionClient::CreateDefaultFactory(
-        signaling_thread.get());
+        env, signaling_thread.get());
     auto grpc_client = webrtc::GrpcSignalingClientInterface::Create(
         server_address + ":" + std::to_string(port));
     webrtc::PeerConnectionClient client(factory.get(),
@@ -390,9 +389,9 @@ int main(int argc, char** argv) {
       static_cast<webrtc::LoggingSeverity>(logging_severity));
 
   bool is_server = absl::GetFlag(FLAGS_server);
-  std::string field_trials = absl::GetFlag(FLAGS_force_fieldtrials);
+  const webrtc::Environment env =
+      webrtc::CreateEnvironment(std::make_unique<webrtc::FieldTrials>(
+          absl::GetFlag(FLAGS_force_fieldtrials)));
 
-  webrtc::field_trial::InitFieldTrialsFromString(field_trials.c_str());
-
-  return is_server ? RunServer() : RunClient();
+  return is_server ? RunServer(env) : RunClient(env);
 }
