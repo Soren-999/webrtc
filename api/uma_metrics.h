@@ -196,6 +196,7 @@ enum SdpMungingType {
   kSsrcs = 27,
   kIceOptionsRenomination = 28,
   kDirection = 29,
+  kIceOptionsTrickle = 30,
   // RTP header extension munging.
   kRtpHeaderExtensionRemoved = 40,
   kRtpHeaderExtensionAdded = 41,
