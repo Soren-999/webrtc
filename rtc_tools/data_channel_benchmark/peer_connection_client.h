@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/data_channel_interface.h"
+#include "api/field_trials_view.h"
 #include "api/jsep.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtp_receiver_interface.h"
@@ -65,7 +66,8 @@ class PeerConnectionClient : public PeerConnectionObserver {
 
   // Creates a default PeerConnectionFactory object.
   static scoped_refptr<PeerConnectionFactoryInterface> CreateDefaultFactory(
-      Thread* signaling_thread);
+      Thread* signaling_thread,
+      std::unique_ptr<FieldTrialsView> field_trials);
 
  private:
   void AddIceCandidate(std::unique_ptr<IceCandidate> candidate);

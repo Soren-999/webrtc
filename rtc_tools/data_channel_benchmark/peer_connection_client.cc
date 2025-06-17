@@ -146,7 +146,9 @@ PeerConnectionClient::~PeerConnectionClient() {
 }
 
 scoped_refptr<PeerConnectionFactoryInterface>
-PeerConnectionClient::CreateDefaultFactory(Thread* signaling_thread) {
+PeerConnectionClient::CreateDefaultFactory(
+    Thread* signaling_thread,
+    std::unique_ptr<FieldTrialsView> field_trials) {
   auto factory = CreatePeerConnectionFactory(
       /*network_thread=*/nullptr, /*worker_thread=*/nullptr,
       /*signaling_thread*/ signaling_thread,
@@ -158,7 +160,8 @@ PeerConnectionClient::CreateDefaultFactory(Thread* signaling_thread) {
       std::make_unique<VideoDecoderFactoryTemplate<
           LibvpxVp8DecoderTemplateAdapter, LibvpxVp9DecoderTemplateAdapter,
           OpenH264DecoderTemplateAdapter, Dav1dDecoderTemplateAdapter>>(),
-      /*audio_mixer=*/nullptr, /*audio_processing=*/nullptr);
+      /*audio_mixer=*/nullptr, /*audio_processing=*/nullptr,
+      /*audio_frame_processor=*/nullptr, std::move(field_trials));
 
   if (!factory) {
     RTC_LOG(LS_ERROR) << "Failed to initialize PeerConnectionFactory";
