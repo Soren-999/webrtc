@@ -18,6 +18,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/field_trials_registry.h"
+#include "api/transport/field_trial_based_config.h"
 #include "test/field_trial.h"
 
 namespace webrtc {
@@ -46,6 +47,7 @@ class ScopedKeyValueConfig : public FieldTrialsRegistry {
   // heterogeneous lookup directly with absl::string_view.
   std::map<std::string, std::string, std::less<>> key_value_map_;
   std::unique_ptr<ScopedFieldTrials> scoped_field_trials_;
+  FieldTrialBasedConfig global_field_trials_;
 };
 
 }  // namespace test

@@ -114,51 +114,6 @@ std::string MergeFieldTrialsStrings(absl::string_view first,
   return merged;
 }
 
-#ifndef WEBRTC_EXCLUDE_FIELD_TRIAL_DEFAULT
-std::string FindFullName(absl::string_view name) {
-#if WEBRTC_STRICT_FIELD_TRIALS == 1
-  RTC_DCHECK(absl::c_linear_search(kRegisteredFieldTrials, name) ||
-             TestKeys().contains(name))
-      << name << " is not registered, see g3doc/field-trials.md.";
-#elif WEBRTC_STRICT_FIELD_TRIALS == 2
-  RTC_LOG_IF(LS_WARNING,
-             !(absl::c_linear_search(kRegisteredFieldTrials, name) ||
-               TestKeys().contains(name)))
-      << name << " is not registered, see g3doc/field-trials.md.";
-#endif
-
-  if (trials_init_string == nullptr)
-    return std::string();
-
-  absl::string_view trials_string(trials_init_string);
-  if (trials_string.empty())
-    return std::string();
-
-  size_t next_item = 0;
-  while (next_item < trials_string.length()) {
-    // Find next name/value pair in field trial configuration string.
-    size_t field_name_end =
-        trials_string.find(kPersistentStringSeparator, next_item);
-    if (field_name_end == trials_string.npos || field_name_end == next_item)
-      break;
-    size_t field_value_end =
-        trials_string.find(kPersistentStringSeparator, field_name_end + 1);
-    if (field_value_end == trials_string.npos ||
-        field_value_end == field_name_end + 1)
-      break;
-    absl::string_view field_name =
-        trials_string.substr(next_item, field_name_end - next_item);
-    absl::string_view field_value = trials_string.substr(
-        field_name_end + 1, field_value_end - field_name_end - 1);
-    next_item = field_value_end + 1;
-
-    if (name == field_name)
-      return std::string(field_value);
-  }
-  return std::string();
-}
-#endif  // WEBRTC_EXCLUDE_FIELD_TRIAL_DEFAULT
-
 // Optionally initialize field trial from a string.
 void InitFieldTrialsFromString(const char* trials_string) {
   RTC_LOG(LS_INFO) << "Setting field trial string:" << trials_string;
