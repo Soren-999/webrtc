@@ -191,7 +191,6 @@ def _modified_content(content: str) -> str:
     return modified_content
 
 
-
 # Transitioning the cmd type to tuple to prevent modification of
 # the original command from the callsite in main...
 def apply_include_cleaner_to_file(file_path: pathlib.Path, should_modify: bool,
@@ -265,6 +264,15 @@ def main() -> None:
     # do `cleaner foo.cc bar.cc`
     for file in args.files:
         if not file.suffix in _SUFFICES:
+            continue
+        # Check that the file is part of a build target on this platform.
+        gn_cmd = ("gn", "refs", "-C", args.work_dir, file)
+        gn_result = subprocess.run(gn_cmd,
+                                   capture_output=True,
+                                   text=True,
+                                   check=False)
+        if gn_result.returncode != 0:
+            print(f"Skipping include cleaner on {file} not referenced by GN.")
             continue
         changes_generated = bool(
             apply_include_cleaner_to_file(file, should_modify, tuple(cmd))
