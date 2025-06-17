@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fe3d53_66c75df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-17T16:18:16Z",
+      "side": 1,
+      "message": "Awaiting the landing of an internal CL, so removing the auto-submit.",
+      "revId": "7300522afcb71d4b23fbbf02575da3641324f867",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
