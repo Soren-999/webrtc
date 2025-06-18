@@ -69,6 +69,24 @@
       "parentUuid": "24ee6f2e_e57dda33",
       "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2793eb77_e9050112",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-18T06:01:58Z",
+      "side": 1,
+      "message": "ah, didn\u0027t remember that prod had issues with absl::flags!\nwe want the flags -\u003e field trials to be consistent, so it should be done once - but given that it\u0027s non-prod (but also non-test), it seems that we need a special target that contains the absl flag to field trials mapping, that we can avoid including in prod, but do include outside of tests.\nI\u0027ll OK this CL and trust you to remember the issue.",
+      "parentUuid": "7aef0144_62895430",
+      "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
