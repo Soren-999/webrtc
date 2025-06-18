@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa00eea_86da3e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-18T16:32:55Z",
+      "side": 1,
+      "message": "I know I am late but does https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/abseil-in-webrtc.md# need an update (at the bottom)?",
+      "revId": "cf796a2d2ca02594442e2c6eabdbe7b467895cf8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
