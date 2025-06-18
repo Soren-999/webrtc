@@ -22,6 +22,30 @@
       },
       "revId": "8b947b5c608801cf1c6f82d139f0bc0d62628ccb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb824a65_417488e9",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-18T16:03:05Z",
+      "side": 1,
+      "message": "Moar functions!\n\nShould be outside of the apply since I would like to be able to break the loop on actual errors -- which isn\u0027t done currently due to the unsupported targets but we can get there hopefully.",
+      "parentUuid": "7fd47d7c_def8c78f",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 20
+      },
+      "revId": "8b947b5c608801cf1c6f82d139f0bc0d62628ccb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
