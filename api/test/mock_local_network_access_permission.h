@@ -40,6 +40,16 @@ class MockLocalNetworkAccessPermissionFactory
               (override));
 };
 
+// Class that returns LocalNetworkAccessPermission's that run their callback
+// with the provided status.
+class MockResolvingLocalNetworkAccessPermissionFactory
+    : public MockLocalNetworkAccessPermissionFactory {
+ public:
+  explicit MockResolvingLocalNetworkAccessPermissionFactory(
+      LocalNetworkAccessPermissionStatus status);
+  ~MockResolvingLocalNetworkAccessPermissionFactory() override;
+};
+
 }  // namespace webrtc
 
 #endif  // API_TEST_MOCK_LOCAL_NETWORK_ACCESS_PERMISSION_H_
