@@ -17,6 +17,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "api/environment/environment.h"
 #include "api/function_view.h"
 #include "api/neteq/neteq.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
@@ -47,11 +48,11 @@ void CreateAudioEncoderNumChannelsGraph(const ParsedRtcEventLog& parsed_log,
 
 using NetEqStatsGetterMap =
     std::map<uint32_t, std::unique_ptr<test::NetEqStatsGetter>>;
-NetEqStatsGetterMap SimulateNetEq(const ParsedRtcEventLog& parsed_log,
+NetEqStatsGetterMap SimulateNetEq(const Environment& env,
+                                  const ParsedRtcEventLog& parsed_log,
                                   const AnalyzerConfig& config,
                                   absl::string_view replacement_file_name,
-                                  int file_sample_rate_hz,
-                                  absl::string_view field_trials);
+                                  int file_sample_rate_hz);
 
 void CreateAudioJitterBufferGraph(const ParsedRtcEventLog& parsed_log,
                                   const AnalyzerConfig& config,

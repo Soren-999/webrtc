@@ -23,6 +23,7 @@
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/audio_codecs/builtin_audio_decoder_factory.h"
+#include "api/environment/environment_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
 #include "modules/audio_coding/codecs/pcm16b/audio_encoder_pcm16b.h"
@@ -206,7 +207,8 @@ void FuzzOneInputTest(const uint8_t* data, size_t size) {
   RTC_CHECK(
       MapHas(codecs, rate_types[3].second, SdpAudioFormat("l16", 48000, 1)));
 
-  NetEqTest test(config, CreateBuiltinAudioDecoderFactory(), codecs,
+  NetEqTest test(CreateEnvironment(), config,
+                 CreateBuiltinAudioDecoderFactory(), codecs,
                  /*text_log=*/nullptr, /*neteq_factory=*/nullptr,
                  std::move(input), std::move(output), callbacks);
   test.Run();

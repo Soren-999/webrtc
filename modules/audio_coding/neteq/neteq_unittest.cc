@@ -27,6 +27,8 @@
 #include "api/array_view.h"
 #include "api/audio/audio_frame.h"
 #include "api/audio_codecs/builtin_audio_decoder_factory.h"
+#include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/rtp_headers.h"
 #include "api/units/time_delta.h"
 #include "modules/audio_coding/codecs/pcm16b/pcm16b.h"
@@ -41,6 +43,7 @@
 #include "rtc_base/numerics/safe_conversions.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/system/arch.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 
@@ -1007,10 +1010,11 @@ TEST(NetEqNoTimeStretchingMode, RunTest) {
       new TimeLimitedNetEqInput(std::move(input), 20000));
   std::unique_ptr<AudioSink> output(new VoidAudioSink);
   NetEqTest::Callbacks callbacks;
-  NetEqTest test(config, CreateBuiltinAudioDecoderFactory(), codecs,
-                 /*text_log=*/nullptr, /*neteq_factory=*/nullptr,
-                 /*input=*/std::move(input_time_limit), std::move(output),
-                 callbacks);
+  NetEqTest test(
+      CreateEnvironment(std::make_unique<FieldTrials>(CreateTestFieldTrials())),
+      config, CreateBuiltinAudioDecoderFactory(), codecs,
+      /*text_log=*/nullptr, /*neteq_factory=*/nullptr,
+      /*input=*/std::move(input_time_limit), std::move(output), callbacks);
   test.Run();
   const auto stats = test.SimulationStats();
   EXPECT_EQ(0, stats.accelerate_rate);

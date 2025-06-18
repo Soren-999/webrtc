@@ -30,11 +30,11 @@
 #include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
-#include "api/field_trials.h"
 #include "api/neteq/neteq.h"
 #include "api/units/time_delta.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/experiments/create_field_trials_from_command_line.h"
 #include "rtc_base/logging.h"
 #include "rtc_tools/rtc_event_log_visualizer/alerts.h"
 #include "rtc_tools/rtc_event_log_visualizer/analyze_audio.h"
@@ -50,14 +50,6 @@ ABSL_FLAG(std::string,
           "A comma separated list of plot names. See --list_plots for valid "
           "options.");
 
-ABSL_FLAG(
-    std::string,
-    force_fieldtrials,
-    "",
-    "Field trials control experimental feature code which can be forced. "
-    "E.g. running with --force_fieldtrials=WebRTC-FooFeature/Enabled/"
-    " will assign the group Enabled to field trial WebRTC-FooFeature. Multiple "
-    "trials are separated by \"/\"");
 ABSL_FLAG(std::string,
           wav_filename,
           "",
@@ -159,9 +151,8 @@ int main(int argc, char* argv[]) {
   }
   webrtc::LogMessage::SetLogToStderr(true);
 
-  const std::string field_trials = absl::GetFlag(FLAGS_force_fieldtrials);
-  webrtc::Environment env = webrtc::CreateEnvironment(
-      std::make_unique<webrtc::FieldTrials>(field_trials));
+  webrtc::Environment env =
+      webrtc::CreateEnvironment(webrtc::CreateFieldTrialsFromCommandLine());
 
   webrtc::ParsedRtcEventLog::UnconfiguredHeaderExtensions header_extensions =
       webrtc::ParsedRtcEventLog::UnconfiguredHeaderExtensions::kDontParse;
@@ -330,8 +321,8 @@ int main(int argc, char* argv[]) {
   if (absl::c_find(plot_names, "simulated_neteq_expand_rate") !=
       plot_names.end()) {
     if (!neteq_stats) {
-      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_path, 48000,
-                                          field_trials);
+      neteq_stats =
+          webrtc::SimulateNetEq(env, parsed_log, config, wav_path, 48000);
     }
     webrtc::CreateNetEqNetworkStatsGraph(
         parsed_log, config, *neteq_stats,
@@ -343,8 +334,8 @@ int main(int argc, char* argv[]) {
   if (absl::c_find(plot_names, "simulated_neteq_speech_expand_rate") !=
       plot_names.end()) {
     if (!neteq_stats) {
-      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_path, 48000,
-                                          field_trials);
+      neteq_stats =
+          webrtc::SimulateNetEq(env, parsed_log, config, wav_path, 48000);
     }
     webrtc::CreateNetEqNetworkStatsGraph(
         parsed_log, config, *neteq_stats,
@@ -357,8 +348,8 @@ int main(int argc, char* argv[]) {
   if (absl::c_find(plot_names, "simulated_neteq_accelerate_rate") !=
       plot_names.end()) {
     if (!neteq_stats) {
-      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_path, 48000,
-                                          field_trials);
+      neteq_stats =
+          webrtc::SimulateNetEq(env, parsed_log, config, wav_path, 48000);
     }
     webrtc::CreateNetEqNetworkStatsGraph(
         parsed_log, config, *neteq_stats,
@@ -371,8 +362,8 @@ int main(int argc, char* argv[]) {
   if (absl::c_find(plot_names, "simulated_neteq_preemptive_rate") !=
       plot_names.end()) {
     if (!neteq_stats) {
-      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_path, 48000,
-                                          field_trials);
+      neteq_stats =
+          webrtc::SimulateNetEq(env, parsed_log, config, wav_path, 48000);
     }
     webrtc::CreateNetEqNetworkStatsGraph(
         parsed_log, config, *neteq_stats,
@@ -385,8 +376,8 @@ int main(int argc, char* argv[]) {
   if (absl::c_find(plot_names, "simulated_neteq_concealment_events") !=
       plot_names.end()) {
     if (!neteq_stats) {
-      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_path, 48000,
-                                          field_trials);
+      neteq_stats =
+          webrtc::SimulateNetEq(env, parsed_log, config, wav_path, 48000);
     }
     webrtc::CreateNetEqLifetimeStatsGraph(
         parsed_log, config, *neteq_stats,
@@ -399,8 +390,8 @@ int main(int argc, char* argv[]) {
   if (absl::c_find(plot_names, "simulated_neteq_preferred_buffer_size") !=
       plot_names.end()) {
     if (!neteq_stats) {
-      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_path, 48000,
-                                          field_trials);
+      neteq_stats =
+          webrtc::SimulateNetEq(env, parsed_log, config, wav_path, 48000);
     }
     webrtc::CreateNetEqNetworkStatsGraph(
         parsed_log, config, *neteq_stats,
@@ -419,8 +410,8 @@ int main(int argc, char* argv[]) {
   if (absl::c_find(plot_names, "simulated_neteq_jitter_buffer_delay") !=
       plot_names.end()) {
     if (!neteq_stats) {
-      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_path, 48000,
-                                          field_trials);
+      neteq_stats =
+          webrtc::SimulateNetEq(env, parsed_log, config, wav_path, 48000);
     }
     for (auto it = neteq_stats->cbegin(); it != neteq_stats->cend(); ++it) {
       webrtc::CreateAudioJitterBufferGraph(

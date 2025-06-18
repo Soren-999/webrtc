@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <bits/types/struct_timeval.h>
 #include <stdio.h>
 #include <stdlib.h>
 #if defined(WEBRTC_POSIX)
@@ -25,19 +26,6 @@
 #include "examples/peerconnection/server/peer_channel.h"
 #include "rtc_base/checks.h"
 
-// As of now, no components in peerconnection_server rely on WebRTC components
-// that change its behavior based on a field trial, so this flag is currently
-// unused. See peerconnection_client for example how this command line flag
-// can be used and propagated.
-ABSL_FLAG(
-    std::string,
-    force_fieldtrials,
-    "",
-    "Field trials control experimental features. This flag specifies the field "
-    "trials in effect. E.g. running with "
-    "--force_fieldtrials=WebRTC-FooFeature/Enabled/ "
-    "will assign the group Enabled to field trial WebRTC-FooFeature. Multiple "
-    "trials are separated by \"/\"");
 ABSL_FLAG(int, port, 8888, "default: 8888");
 
 static const size_t kMaxConnections = (FD_SETSIZE - 2);
