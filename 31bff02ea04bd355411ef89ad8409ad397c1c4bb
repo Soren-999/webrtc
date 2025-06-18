@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccf1464_7bbb3370",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-18T16:30:58Z",
+      "side": 1,
+      "message": "wrong solution enve though the compiler was ok with it, ASAN was not. What gets released was the string view from Lookup...",
+      "parentUuid": "adfa59e4_ae4e94ee",
+      "revId": "31bff02ea04bd355411ef89ad8409ad397c1c4bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711eeb4a_a1d4284c",
