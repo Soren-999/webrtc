@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d8633033_495278a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-18T06:16:05Z",
+      "side": 1,
+      "message": "I was sure `git cl format` removes double blank lines automatically",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "119c9bd59ba78fe355fdbea9794a6e367b32e220",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7763abf_723624fd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
