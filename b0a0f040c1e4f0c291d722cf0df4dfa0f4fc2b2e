@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52863921_0c58e538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-18T03:21:43Z",
+      "side": 1,
+      "message": "see PS4 with https://ci.chromium.org/ui/p/webrtc/builders/try/iwyu_verifier/3276/overview for an example of how it ignores the neon code",
+      "revId": "b0a0f040c1e4f0c291d722cf0df4dfa0f4fc2b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
