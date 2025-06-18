@@ -14,8 +14,11 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/test/neteq_simulator.h"
 #include "modules/audio_coding/neteq/tools/neteq_test_factory.h"
+#include "test/create_test_field_trials.h"
 
 namespace webrtc {
 namespace test {
@@ -28,7 +31,6 @@ NetEqTestFactory::Config convertConfig(
   config.max_nr_packets_in_buffer = simulation_config.max_nr_packets_in_buffer;
   config.initial_dummy_packets = simulation_config.initial_dummy_packets;
   config.skip_get_audio_events = simulation_config.skip_get_audio_events;
-  config.field_trial_string = simulation_config.field_trial_string;
   config.output_audio_filename = simulation_config.output_audio_filename;
   config.pythonplot = simulation_config.python_plot_filename.has_value();
   config.plot_scripts_basename = simulation_config.python_plot_filename;
@@ -51,7 +53,9 @@ std::unique_ptr<NetEqSimulator> NetEqSimulatorFactory::CreateSimulatorFromFile(
   NetEqTestFactory::Config config =
       convertConfig(simulation_config, replacement_audio_filename);
   return factory_->InitializeTestFromFile(
-      std::string(event_log_filename), simulation_config.neteq_factory, config);
+      CreateEnvironment(std::make_unique<FieldTrials>(
+          CreateTestFieldTrials(simulation_config.field_trial_string))),
+      event_log_filename, simulation_config.neteq_factory, config);
 }
 
 std::unique_ptr<NetEqSimulator>
@@ -62,8 +66,9 @@ NetEqSimulatorFactory::CreateSimulatorFromString(
   NetEqTestFactory::Config config =
       convertConfig(simulation_config, replacement_audio_filename);
   return factory_->InitializeTestFromString(
-      std::string(event_log_file_contents), simulation_config.neteq_factory,
-      config);
+      CreateEnvironment(std::make_unique<FieldTrials>(
+          CreateTestFieldTrials(simulation_config.field_trial_string))),
+      event_log_file_contents, simulation_config.neteq_factory, config);
 }
 
 }  // namespace test

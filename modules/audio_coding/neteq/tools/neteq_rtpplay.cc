@@ -23,9 +23,11 @@
 #include "absl/flags/flag.h"
 #include "absl/flags/parse.h"
 #include "absl/strings/string_view.h"
+#include "api/environment/environment_factory.h"
 #include "modules/audio_coding/neteq/tools/neteq_test.h"
 #include "modules/audio_coding/neteq/tools/neteq_test_factory.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/experiments/create_field_trials_from_command_line.h"
 #include "rtc_base/strings/string_builder.h"
 
 using TestConfig = webrtc::test::NetEqTestFactory::Config;
@@ -35,12 +37,6 @@ ABSL_FLAG(bool,
           false,
           "Prints the mapping between RTP payload type and "
           "codec");
-ABSL_FLAG(std::string,
-          force_fieldtrials,
-          "",
-          "Field trials control experimental feature code which can be forced. "
-          "E.g. running with --force_fieldtrials=WebRTC-FooFeature/Enable/"
-          " will assign the group Enable to field trial WebRTC-FooFeature.");
 ABSL_FLAG(int, pcmu, TestConfig::default_pcmu(), "RTP payload type for PCM-u");
 ABSL_FLAG(int, pcma, TestConfig::default_pcma(), "RTP payload type for PCM-a");
 ABSL_FLAG(int, isac, TestConfig::default_isac(), "RTP payload type for iSAC");
@@ -352,7 +348,6 @@ int main(int argc, char* argv[]) {
   RTC_CHECK(ValidateExtensionId(absl::GetFlag(FLAGS_video_timing)));
 
   webrtc::test::NetEqTestFactory::Config config;
-  config.field_trial_string = absl::GetFlag(FLAGS_force_fieldtrials);
   config.pcmu = absl::GetFlag(FLAGS_pcmu);
   config.pcma = absl::GetFlag(FLAGS_pcma);
   config.isac = absl::GetFlag(FLAGS_isac);
@@ -405,8 +400,10 @@ int main(int argc, char* argv[]) {
   }
 
   std::unique_ptr<webrtc::test::NetEqTest> test =
-      factory.InitializeTestFromFile(/*input_filename=*/args[1],
-                                     /*factory=*/nullptr, config);
+      factory.InitializeTestFromFile(
+          webrtc::CreateEnvironment(webrtc::CreateFieldTrialsFromCommandLine()),
+          /*input_filename=*/args[1],
+          /*factory=*/nullptr, config);
   RTC_CHECK(test) << "ERROR: Unable to run test";
   test->Run();
   return 0;

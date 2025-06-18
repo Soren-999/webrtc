@@ -28,7 +28,6 @@
 #include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
-#include "api/field_trials.h"
 #include "api/field_trials_view.h"
 #include "api/media_types.h"
 #include "api/rtp_parameters.h"
@@ -55,6 +54,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/event.h"
+#include "rtc_base/experiments/create_field_trials_from_command_line.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/strings/json.h"
 #include "rtc_base/system/file_wrapper.h"
@@ -174,15 +174,6 @@ ABSL_FLAG(uint32_t,
 // Flags for render window width and height
 ABSL_FLAG(uint32_t, render_width, 640, "Width of render window");
 ABSL_FLAG(uint32_t, render_height, 480, "Height of render window");
-
-ABSL_FLAG(
-    std::string,
-    force_fieldtrials,
-    "",
-    "Field trials control experimental feature code which can be forced. "
-    "E.g. running with --force_fieldtrials=WebRTC-FooFeature/Enabled/"
-    " will assign the group Enable to field trial WebRTC-FooFeature. Multiple "
-    "trials are separated by \"/\"");
 
 ABSL_FLAG(bool, simulated_time, false, "Run in simulated time");
 
@@ -719,8 +710,7 @@ class RtpReplayer final {
 void RtpReplay() {
   RtpReplayer replayer(
       absl::GetFlag(FLAGS_config_file), absl::GetFlag(FLAGS_input_file),
-      std::make_unique<FieldTrials>(absl::GetFlag(FLAGS_force_fieldtrials)),
-      absl::GetFlag(FLAGS_simulated_time));
+      CreateFieldTrialsFromCommandLine(), absl::GetFlag(FLAGS_simulated_time));
   replayer.Run();
 }
 

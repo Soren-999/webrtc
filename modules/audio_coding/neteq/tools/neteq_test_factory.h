@@ -17,6 +17,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "api/environment/environment.h"
 #include "api/neteq/neteq_factory.h"
 #include "modules/audio_coding/neteq/tools/neteq_input.h"
 #include "modules/audio_coding/neteq/tools/neteq_test.h"
@@ -144,21 +145,22 @@ class NetEqTestFactory {
     std::optional<std::string> plot_scripts_basename;
     // Path to the output audio file.
     std::optional<std::string> output_audio_filename;
-    // Field trials to use during the simulation.
-    std::string field_trial_string;
   };
 
   std::unique_ptr<NetEqTest> InitializeTestFromFile(
+      const Environment& env,
       absl::string_view input_filename,
       NetEqFactory* neteq_factory,
       const Config& config);
   std::unique_ptr<NetEqTest> InitializeTestFromString(
+      const Environment& env,
       absl::string_view input_string,
       NetEqFactory* neteq_factory,
       const Config& config);
 
  private:
-  std::unique_ptr<NetEqTest> InitializeTest(std::unique_ptr<NetEqInput> input,
+  std::unique_ptr<NetEqTest> InitializeTest(const Environment& env,
+                                            std::unique_ptr<NetEqInput> input,
                                             NetEqFactory* neteq_factory,
                                             const Config& config);
   std::unique_ptr<SsrcSwitchDetector> ssrc_switch_detector_;

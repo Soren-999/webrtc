@@ -573,6 +573,7 @@ if (rtc_include_tests) {
         "../../rtc_base:task_queue_for_test",
         "../../rtc_base:timeutils",
         "../../rtc_base/system:file_wrapper",
+        "../../test:create_test_field_trials",
         "aec_dump",
         "//third_party/abseil-cpp/absl/base:nullability",
         "//third_party/abseil-cpp/absl/flags:flag",

@@ -21,6 +21,8 @@
 #include "api/array_view.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_format.h"
+#include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/make_ref_counted.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
@@ -34,6 +36,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "test/audio_decoder_proxy_factory.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 
@@ -224,6 +227,7 @@ TestStatistics RunTest(int loss_cadence,
   NetEqTest::Callbacks callbacks;
 
   NetEqTest neteq_test(
+      CreateEnvironment(std::make_unique<FieldTrials>(CreateTestFieldTrials())),
       config, /*decoder_factory=*/
       make_ref_counted<test::AudioDecoderProxyFactory>(&dec),
       /*codecs=*/decoders, /*text_log=*/nullptr, /*neteq_factory=*/nullptr,

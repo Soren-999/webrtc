@@ -1080,8 +1080,10 @@ if (rtc_include_tests) {
       deps = [
         ":neteq_test_factory",
         ":neteq_tools_minimal",
+        "../../api/environment:environment_factory",
         "../../rtc_base:checks",
         "../../rtc_base:stringutils",
+        "../../rtc_base/experiments:create_field_trials_from_command_line",
         "//third_party/abseil-cpp/absl/flags:flag",
         "//third_party/abseil-cpp/absl/flags:parse",
         "//third_party/abseil-cpp/absl/strings:string_view",

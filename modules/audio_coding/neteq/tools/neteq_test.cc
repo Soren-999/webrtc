@@ -26,7 +26,6 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
-#include "api/field_trials.h"
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/neteq/neteq_factory.h"
@@ -81,19 +80,22 @@ void DefaultNetEqTestErrorCallback::OnGetAudioError() {
   RTC_FATAL();
 }
 
-NetEqTest::NetEqTest(const NetEq::Config& config,
+NetEqTest::NetEqTest(const Environment& env,
+                     const NetEq::Config& config,
                      scoped_refptr<AudioDecoderFactory> decoder_factory,
                      const DecoderMap& codecs,
                      std::unique_ptr<std::ofstream> text_log,
                      NetEqFactory* neteq_factory,
                      std::unique_ptr<NetEqInput> input,
                      std::unique_ptr<AudioSink> output,
-                     Callbacks callbacks,
-                     absl::string_view field_trials)
+                     Callbacks callbacks)
     : input_(std::move(input)),
       clock_(Timestamp::Millis(input_->NextEventTime().value_or(0))),
-      env_(CreateEnvironment(&clock_,
-                             std::make_unique<FieldTrials>(field_trials))),
+      env_([&] {
+        EnvironmentFactory env_factory(env);
+        env_factory.Set(&clock_);
+        return env_factory.Create();
+      }()),
       neteq_(
           neteq_factory
               ? neteq_factory->Create(env_, config, std::move(decoder_factory))

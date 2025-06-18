@@ -54,7 +54,6 @@
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "rtc_base/checks.h"
 #include "test/function_audio_decoder_factory.h"
-#include "test/testsupport/file_utils.h"
 
 namespace webrtc {
 namespace test {
@@ -122,6 +121,7 @@ NetEqTestFactory::Config::Config(const Config& other) = default;
 NetEqTestFactory::Config::~Config() = default;
 
 std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTestFromString(
+    const Environment& env,
     absl::string_view input_string,
     NetEqFactory* factory,
     const Config& config) {
@@ -137,10 +137,11 @@ std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTestFromString(
     std::cerr << "Error: Cannot parse input string" << std::endl;
     return nullptr;
   }
-  return InitializeTest(std::move(input), factory, config);
+  return InitializeTest(env, std::move(input), factory, config);
 }
 
 std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTestFromFile(
+    const Environment& env,
     absl::string_view input_file_name,
     NetEqFactory* factory,
     const Config& config) {
@@ -173,10 +174,11 @@ std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTestFromFile(
     std::cerr << "Error: Cannot open input file" << std::endl;
     return nullptr;
   }
-  return InitializeTest(std::move(input), factory, config);
+  return InitializeTest(env, std::move(input), factory, config);
 }
 
 std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTest(
+    const Environment& env,
     std::unique_ptr<NetEqInput> input,
     NetEqFactory* factory,
     const Config& config) {
@@ -353,10 +355,9 @@ std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTest(
   neteq_config.sample_rate_hz = *sample_rate_hz;
   neteq_config.max_packets_in_buffer = config.max_nr_packets_in_buffer;
   neteq_config.enable_fast_accelerate = config.enable_fast_accelerate;
-  return std::make_unique<NetEqTest>(neteq_config, decoder_factory, codecs,
-                                     std::move(text_log), factory,
-                                     std::move(input), std::move(output),
-                                     callbacks, config.field_trial_string);
+  return std::make_unique<NetEqTest>(
+      env, neteq_config, decoder_factory, codecs, std::move(text_log), factory,
+      std::move(input), std::move(output), callbacks);
 }
 
 }  // namespace test

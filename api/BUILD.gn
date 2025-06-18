@@ -1055,9 +1055,12 @@ if (rtc_include_tests) {
         "test/neteq_simulator_factory.h",
       ]
       deps = [
+        ":field_trials",
         ":neteq_simulator_api",
         "../modules/audio_coding:neteq_test_factory",
         "../rtc_base:checks",
+        "../test:create_test_field_trials",
+        "environment:environment_factory",
         "neteq:neteq_api",
         "//third_party/abseil-cpp/absl/flags:flag",
         "//third_party/abseil-cpp/absl/flags:parse",
