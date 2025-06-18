@@ -40,6 +40,7 @@
 import argparse
 import re
 import pathlib
+import os
 import subprocess
 import sys
 from typing import Tuple
@@ -74,6 +75,13 @@ _IGNORED_HEADERS = [
     "spa/.*.h",  # pipewire.
     "openssl/.*.h",  # openssl/boringssl.
 ]
+
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_SRC_DIR = os.path.abspath(os.path.join(_SCRIPT_DIR, os.pardir, os.pardir))
+sys.path.append(os.path.join(_SRC_DIR, 'build'))
+import find_depot_tools
+
+_GN_BINARY_PATH = os.path.join(find_depot_tools.DEPOT_TOOLS_PATH, "gn.py")
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -191,7 +199,6 @@ def _modified_content(content: str) -> str:
     return modified_content
 
 
-
 # Transitioning the cmd type to tuple to prevent modification of
 # the original command from the callsite in main...
 def apply_include_cleaner_to_file(file_path: pathlib.Path, should_modify: bool,
@@ -265,6 +272,15 @@ def main() -> None:
     # do `cleaner foo.cc bar.cc`
     for file in args.files:
         if not file.suffix in _SUFFICES:
+            continue
+        # Check that the file is part of a build target on this platform.
+        gn_cmd = (_GN_BINARY_PATH, "refs", "-C", args.work_dir, file)
+        gn_result = subprocess.run(gn_cmd,
+                                   capture_output=True,
+                                   text=True,
+                                   check=False)
+        if gn_result.returncode != 0:
+            print(f"Skipping include cleaner on {file} not referenced by GN.")
             continue
         changes_generated = bool(
             apply_include_cleaner_to_file(file, should_modify, tuple(cmd))
