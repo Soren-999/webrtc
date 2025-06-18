@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e397f07a_ccb9bc39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-18T05:50:16Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/393440\nis where I used that pattern before, but that is indeed not a pattern that should be common.",
+      "parentUuid": "b7e80bb7_878c25ca",
+      "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24ee6f2e_e57dda33",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-18T05:15:29Z",
       "side": 1,
       "message": "this \"feels\" like further down the stack than where the flag name should be known - shouldln\u0027t the fieldtrials class have a constructor that knows about the absl::GetFlag and flag name rather than spreading this knowledge around the codebase?",
+      "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aef0144_62895430",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-18T05:50:16Z",
+      "side": 1,
+      "message": "No (but a bit of yes).\nFieldTrials is prod class, it is not allowed to depend on absl Flags, e.g., because they are not allowed in chromium.\n\nTo overcome that I\u0027ve created CreateTestFieldTrials which is a de-facto constructor, but it leaves in a separate test-only target, so it can use absl Flags.\n\nHere I\u0027m unsure if it is ok to use an utility specifically marked for testing only. This tool doesn\u0027t use any other test-only code, so I treat it as prod code, and force_filedtrials flags as a separate, non-test flag.\nI\u0027ve did the same in examples:\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/examples/peerconnection/client/main.cc#97\n\n(side note: in alternative approach I\u0027ve kept reading this flag in the main function: https://webrtc-review.googlesource.com/c/src/+/396900 and use approach more similar what example app is doing, however that become a larger change.\nI can adjust current code a bit to move flag reading back to the `main` function)",
+      "parentUuid": "24ee6f2e_e57dda33",
       "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
