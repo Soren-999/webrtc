@@ -93,7 +93,8 @@ class TurnPort : public Port {
                       .socket_factory = args.socket_factory,
                       .network = args.network,
                       .ice_username_fragment = args.username,
-                      .ice_password = args.password},
+                      .ice_password = args.password,
+                      .lna_permission_factory = args.lna_permission_factory},
                      socket, *args.server_address, args.config->credentials,
                      args.relative_priority, args.config->tls_alpn_protocols,
                      args.config->tls_elliptic_curves, args.turn_customizer,
@@ -115,7 +116,8 @@ class TurnPort : public Port {
          .socket_factory = args.socket_factory,
          .network = args.network,
          .ice_username_fragment = args.username,
-         .ice_password = args.password},
+         .ice_password = args.password,
+         .lna_permission_factory = args.lna_permission_factory},
         min_port, max_port, *args.server_address, args.config->credentials,
         args.relative_priority, args.config->tls_alpn_protocols,
         args.config->tls_elliptic_curves, args.turn_customizer,
@@ -259,6 +261,7 @@ class TurnPort : public Port {
   bool SetAlternateServer(const SocketAddress& address);
   void ResolveTurnAddress(const SocketAddress& address);
   void OnResolveResult(const AsyncDnsResolverResult& result);
+  void OnLocalNetworkAccessPermissionGranted();
 
   void AddRequestAuthInfo(StunMessage* msg);
   void OnSendStunPacket(const void* data, size_t size, StunRequest* request);
