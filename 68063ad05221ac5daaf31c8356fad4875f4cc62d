@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079fcba7_f29afefe",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-06-18T07:48:59Z",
+      "side": 1,
+      "message": "nit: Check that error is OK as well?",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 13
+      },
+      "revId": "68063ad05221ac5daaf31c8356fad4875f4cc62d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d5cf0d_c10715e2",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-06-18T07:48:59Z",
+      "side": 1,
+      "message": "Should also check the error has the expected value",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 311,
+        "endChar": 10
+      },
+      "revId": "68063ad05221ac5daaf31c8356fad4875f4cc62d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
