@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c34d1ed4_64db613a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-18T15:27:36Z",
+      "side": 1,
+      "message": "not in all cases, if you have a single C include that is removed and padded by a blank line above and below only the one below is removed. Rare but happens and there is nothing more annoying than weird whitespace!\n\nI assume git cl does not \"look back\".",
+      "parentUuid": "d8633033_495278a1",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "119c9bd59ba78fe355fdbea9794a6e367b32e220",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7763abf_723624fd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
