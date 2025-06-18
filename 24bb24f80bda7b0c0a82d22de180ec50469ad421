@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141a5cdd_3c3fbe26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-18T09:36:56Z",
+      "side": 1,
+      "message": "Sideswipe while debugging; AbslStringify All The Things.",
+      "revId": "24bb24f80bda7b0c0a82d22de180ec50469ad421",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
