@@ -34,6 +34,23 @@
       "parentUuid": "4d2d49e1_dbf2dc66",
       "revId": "0f8ed61aa15337bf777fcef9a9cf5a5e8743ced8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9742e6f2_354386af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-18T10:23:58Z",
+      "side": 1,
+      "message": "Passing to Johannes as UMA reviewer. Chrome CL will be coming next.",
+      "revId": "0f8ed61aa15337bf777fcef9a9cf5a5e8743ced8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
