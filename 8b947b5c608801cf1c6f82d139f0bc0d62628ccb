@@ -46,6 +46,30 @@
       },
       "revId": "8b947b5c608801cf1c6f82d139f0bc0d62628ccb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc648be_f2c768b6",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-06-18T16:10:21Z",
+      "side": 1,
+      "message": ":) don\u0027t get how moving this code inside apply would prevent breaking the loop but I\u0027ll understand when we\u0027ll get there. Code still LGTM.",
+      "parentUuid": "eb824a65_417488e9",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 20
+      },
+      "revId": "8b947b5c608801cf1c6f82d139f0bc0d62628ccb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
