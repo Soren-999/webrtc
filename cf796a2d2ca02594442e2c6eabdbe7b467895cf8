@@ -52,6 +52,24 @@
       "parentUuid": "5128164b_2c5d5463",
       "revId": "cf796a2d2ca02594442e2c6eabdbe7b467895cf8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c1888d_730bf188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-18T21:10:59Z",
+      "side": 1,
+      "message": "ah, this is indeed covered by the exception, thanks for already doing what I had in mind!",
+      "parentUuid": "5128164b_2c5d5463",
+      "revId": "cf796a2d2ca02594442e2c6eabdbe7b467895cf8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
