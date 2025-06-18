@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2d49e1_dbf2dc66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-18T05:47:21Z",
+      "side": 1,
+      "message": "I mentioned some time ago that I\u0027d like to see how many candidates we allow with munged ufrag vs how many we deny (trying to detect legitimate usage or usage that goes below our radar).\n\nForgot that I had made a CL for it. WDYT?",
+      "revId": "0f8ed61aa15337bf777fcef9a9cf5a5e8743ced8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
