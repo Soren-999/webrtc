@@ -34,6 +34,24 @@
       "parentUuid": "5fa00eea_86da3e0d",
       "revId": "cf796a2d2ca02594442e2c6eabdbe7b467895cf8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94977044_552027c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-18T20:33:12Z",
+      "side": 1,
+      "message": "This Cl (and the surrounding discussion) was the reason we added the exception saying that we allow single-argument StrCat.",
+      "parentUuid": "5128164b_2c5d5463",
+      "revId": "cf796a2d2ca02594442e2c6eabdbe7b467895cf8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
