@@ -105,6 +105,24 @@
       "parentUuid": "2793eb77_e9050112",
       "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9735b59e_d684b8f0",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-18T16:16:22Z",
+      "side": 1,
+      "message": "To remember this issue I\u0027ve sketched two solutions:\nhttps://webrtc-review.googlesource.com/c/src/+/397140\nhttps://webrtc-review.googlesource.com/c/src/+/397141\n\nI\u0027m not sure which one I like more, if any (over current state).\nSo I\u0027ll let them sit for a while until I\u0027ll make up my mind.",
+      "parentUuid": "1f810d55_a44251df",
+      "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
