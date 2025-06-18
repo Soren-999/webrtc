@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9cb2dd_79146a8c",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-18T15:35:28Z",
+      "side": 0,
+      "message": "should we keep this with a off-by-default killswitch for a while?",
+      "revId": "7c547e1430069c0492c5ef938e9890844d790e7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
