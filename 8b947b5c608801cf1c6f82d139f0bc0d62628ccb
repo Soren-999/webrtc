@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd47d7c_def8c78f",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-06-18T05:49:41Z",
+      "side": 1,
+      "message": "Maybe move this in a `skip_file()` function ?\n\nIt could also be called inside apply_include_cleaner_to_file so that the code is executed by the tests.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 20
+      },
+      "revId": "8b947b5c608801cf1c6f82d139f0bc0d62628ccb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
