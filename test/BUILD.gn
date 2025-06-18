@@ -161,7 +161,7 @@ rtc_library("create_test_field_trials") {
     sources += [ "create_test_field_trials_without_absl_flag.cc" ]
   } else {
     sources += [ "create_test_field_trials.cc" ]
-    deps += [ "//third_party/abseil-cpp/absl/flags:flag" ]
+    deps += [ "../rtc_base/experiments:create_field_trials_from_command_line" ]
   }
 }
 

@@ -17,7 +17,6 @@
 #include <memory>
 #include <optional>
 
-#include "absl/strings/string_view.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
@@ -84,15 +83,15 @@ class NetEqTest : public NetEqSimulator {
 
   // Sets up the test with given configuration, codec mappings, input, ouput,
   // and callback objects for error reporting.
-  NetEqTest(const NetEq::Config& config,
+  NetEqTest(const Environment& env,
+            const NetEq::Config& config,
             scoped_refptr<AudioDecoderFactory> decoder_factory,
             const DecoderMap& codecs,
             std::unique_ptr<std::ofstream> text_log,
             NetEqFactory* neteq_factory,
             std::unique_ptr<NetEqInput> input,
             std::unique_ptr<AudioSink> output,
-            Callbacks callbacks,
-            absl::string_view field_trials = "");
+            Callbacks callbacks);
 
   ~NetEqTest() override;
 
