@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e80bb7_878c25ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-18T05:15:29Z",
+      "side": 1,
+      "message": "This is the first CL where I\u0027ve actually seen the GetFlags function in conjunction with field trials, so now I can ask that question....",
+      "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ee6f2e_e57dda33",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-18T05:15:29Z",
+      "side": 1,
+      "message": "this \"feels\" like further down the stack than where the flag name should be known - shouldln\u0027t the fieldtrials class have a constructor that knows about the absl::GetFlag and flag name rather than spreading this knowledge around the codebase?",
+      "revId": "8efecd97f0a6d4fa597dccf491a251730a1f7dd0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
