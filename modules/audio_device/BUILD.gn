@@ -462,7 +462,6 @@ if (rtc_include_tests && !build_with_chromium) {
       "../../api:scoped_refptr",
       "../../api:sequence_checker",
       "../../api/audio:audio_device",
-      "../../api/audio:create_audio_device_module",
       "../../api/environment",
       "../../api/environment:environment_factory",
       "../../api/task_queue",
@@ -504,7 +503,9 @@ if (rtc_include_tests && !build_with_chromium) {
         "../utility",
       ]
     }
-    if (!rtc_include_internal_audio_device) {
+    if (rtc_include_internal_audio_device) {
+      deps += [ "../../api/audio:create_audio_device_module" ]
+    } else {
       defines = [ "WEBRTC_DUMMY_AUDIO_BUILD" ]
     }
   }

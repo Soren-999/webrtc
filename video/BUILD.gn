@@ -575,7 +575,6 @@ if (rtc_include_tests) {
         "../api:video_quality_test_fixture_api",
         "../api/audio:audio_device",
         "../api/audio:builtin_audio_processing_builder",
-        "../api/audio:create_audio_device_module",
         "../api/environment",
         "../api/numerics",
         "../api/rtc_event_log",
@@ -655,6 +654,10 @@ if (rtc_include_tests) {
           "../modules/audio_device:windows_core_audio_utility",
           "../rtc_base/win:scoped_com_initializer",
         ]
+      }
+
+      if (rtc_include_internal_audio_device) {
+        deps += [ "../api/audio:create_audio_device_module" ]
       }
     }
 
