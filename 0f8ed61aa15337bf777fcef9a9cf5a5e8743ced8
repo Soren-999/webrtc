@@ -16,6 +16,24 @@
       "message": "I mentioned some time ago that I\u0027d like to see how many candidates we allow with munged ufrag vs how many we deny (trying to detect legitimate usage or usage that goes below our radar).\n\nForgot that I had made a CL for it. WDYT?",
       "revId": "0f8ed61aa15337bf777fcef9a9cf5a5e8743ced8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960a3276_8dee87ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3986685
+      },
+      "writtenOn": "2025-06-18T10:19:06Z",
+      "side": 1,
+      "message": "Yeah, I think this would be useful. I would +1 if I were a committer, but you\u0027ll have to find someone else to do that :)",
+      "parentUuid": "4d2d49e1_dbf2dc66",
+      "revId": "0f8ed61aa15337bf777fcef9a9cf5a5e8743ced8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
