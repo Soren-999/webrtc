@@ -87,6 +87,24 @@
       "parentUuid": "ebc64690_c2976699",
       "revId": "797270bab75b5d58a6d26268bf14803842170067",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e5481d_ae4052b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-18T01:23:02Z",
+      "side": 1,
+      "message": "What failed without reset and start is e.g. this existing test.\n  peerconnection_unittests --gtest_filter\u003d\"DataChannelIntegrationTestUnifiedPlanFieldTrials/DataChannelIntegrationTestUnifiedPlanFieldTrials.DtlsRestartOneCalleAtATime/414\"\ndue to this:\nDcSctpTransport2-\u003eOnError(error\u003dPARSE_FAILED, message\u003dPacket has invalid verification tag: 7f652696, expected 437edbec)\n\nThat test still passes. Now what is happening here is not nice at all as the added logging shows:\n(dcsctp_transport.cc:719): DcSctpTransport0 DTLS restart\n(here we destroyed the socket and called start)\n(dcsctp_transport.cc:741): DcSctpTransport0-\u003eMaybeConnectSocket(), writable\u003d0 socket: UNSET\n(dcsctp_transport.cc:197): DcSctpTransport0-\u003eStart(local\u003d5000, remote\u003d5000, max_message_size\u003d262144)\n(dcsctp_transport.cc:741): DcSctpTransport0-\u003eMaybeConnectSocket(), writable\u003d0 socket: 0\n\n\nWhat happens in the new test is this (with added markers for SRD start/finish):\n(data_channel_integrationtest.cc:1471): BEFORE SRD \n(dcsctp_transport.cc:719): DcSctpTransport0 DTLS restart\n(dcsctp_transport.cc:741): DcSctpTransport0-\u003eMaybeConnectSocket(), writable\u003d0 socket: UNSET\n(dcsctp_transport.cc:197): DcSctpTransport0-\u003eStart(local\u003d5000, remote\u003d5001, max_message_size\u003d262144)\n(dcsctp_transport.cc:741): DcSctpTransport0-\u003eMaybeConnectSocket(), writable\u003d0 socket: 0\n(data_channel_integrationtest.cc:1473): AFTER SRD\n\nThis shows that the change in behavior is encapsulated by setRemoteDescription in a state where DTLS is disconnected and needs to renegotiate.",
+      "parentUuid": "9dc283ad_be50e501",
+      "revId": "797270bab75b5d58a6d26268bf14803842170067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
