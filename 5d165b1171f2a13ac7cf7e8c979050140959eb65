@@ -52,6 +52,24 @@
       "parentUuid": "a8d9661c_8bd40a1d",
       "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9149c476_c067f046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-06-19T11:16:44Z",
+      "side": 1,
+      "message": "The current limitation is that Siso requires the out dir to be under the execution root (`/path/to/webrtc/src` at this moment).\nOne think you could do is to change the execution root to `/path/to/webrtc`. \n\n```\n# Run at /path/to/webrtc\n/path/to/third_party/siso/cipd/siso ninja -C /path/to/webrtc/out/ios/debug/device_arm64_libs framework_objc\n```\n\nBtw, are you going to use remote execution? If so, the out path location also matters. The output dir must be under webrtc/src and must not be nested. e.g. --output-dir\u003dout_ios_lib\n\n(I should add assertions for the restrictions.)",
+      "parentUuid": "74baf3ec_3adfdab0",
+      "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
