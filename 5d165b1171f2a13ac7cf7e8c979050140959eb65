@@ -70,6 +70,24 @@
       "parentUuid": "74baf3ec_3adfdab0",
       "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c94b56_c06c9454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-19T16:27:53Z",
+      "side": 1,
+      "message": "\u003e Btw, are you going to use remote execution?\n\nNo, I use build_aar.py and build_ios_libs.py to build WebRTC.framework and libwebrtc.aar on a single machine.",
+      "parentUuid": "9149c476_c067f046",
+      "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
