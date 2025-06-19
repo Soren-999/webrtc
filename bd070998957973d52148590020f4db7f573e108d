@@ -16,6 +16,23 @@
       "message": "good ASAN catch.",
       "revId": "bd070998957973d52148590020f4db7f573e108d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a66a25a_18ab44fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-19T13:18:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "bd070998957973d52148590020f4db7f573e108d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
