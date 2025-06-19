@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1773ab_270281a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-19T15:01:20Z",
+      "side": 1,
+      "message": "I\u0027m bit unsure if this extra helper is helpful,\nor if just adds extra function and a bit of confusion.\n\nLine delta suggests it is helpful, would like a 2nd opinion.",
+      "revId": "8cb2eb99ac5e335b47f4edf0ad125cb3d92185d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
