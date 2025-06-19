@@ -10,8 +10,10 @@
 
 #include "test/create_test_field_trials.h"
 
+#include <memory>
 #include <string>
 
+#include "absl/base/nullability.h"
 #include "absl/flags/flag.h"
 #include "absl/strings/string_view.h"
 #include "api/field_trials.h"
@@ -29,6 +31,11 @@ FieldTrials CreateTestFieldTrials(absl::string_view s) {
   FieldTrials result(absl::GetFlag(FLAGS_force_fieldtrials));
   result.Merge(FieldTrials(s));
   return result;
+}
+
+absl_nonnull std::unique_ptr<FieldTrials> CreateTestFieldTrialsPtr(
+    absl::string_view s) {
+  return std::make_unique<FieldTrials>(CreateTestFieldTrials(s));
 }
 
 }  // namespace webrtc
