@@ -77,6 +77,7 @@
 #include "modules/video_coding/utility/ivf_file_writer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/event.h"
+#include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/synchronization/mutex.h"
@@ -87,6 +88,7 @@
 #include "rtc_base/time_utils.h"
 #include "test/testsupport/frame_reader.h"
 #include "test/testsupport/video_frame_writer.h"
+#include "test/video_quality_controller.h"
 #include "third_party/libyuv/include/libyuv/compare.h"
 #include "video/config/encoder_stream_factory.h"
 #include "video/config/video_encoder_config.h"
@@ -1739,17 +1741,44 @@ VideoCodecTester::RunEncodeDecodeTest(
     decoders.push_back(std::move(decoder));
   }
 
+  /*int num_input_frames = 0;
+  int num_encoded_frames = 0;
+  std::optional<uint32_t> last_timestamp_rtp;
+  std::unique_ptr<VideoQualityControllerInterface> qc =
+      CreateVideoQualityController(env.field_trials());*/
+  std::optional<Resolution> adapted_resolution;
+
   for (const auto& [timestamp_rtp, frame_settings] : encoding_settings) {
+    EncodingSettings adapted_frame_settings = frame_settings;
+    if (adapted_resolution) {
+      adapted_frame_settings.layers_settings.rbegin()->second.resolution =
+          *adapted_resolution;
+    }
     const EncodingSettings::LayerSettings& top_layer =
         frame_settings.layers_settings.rbegin()->second;
     VideoFrame source_frame = video_source.PullFrame(
         timestamp_rtp, top_layer.resolution, top_layer.framerate);
+    //++num_input_frames;
     encoder.Encode(
-        source_frame, frame_settings,
-        [&decoders, source_frame](const EncodedImage& encoded_frame) {
+        source_frame, frame_settings, [&](const EncodedImage& encoded_frame) {
           int sidx = encoded_frame.SpatialIndex().value_or(
               encoded_frame.SimulcastIndex().value_or(0));
           decoders.at(sidx)->Decode(encoded_frame, source_frame);
+
+          /*TimeDelta time_since_last_encoded_frame =
+              (encoded_frame.RtpTimestamp() -
+               last_timestamp_rtp.value_or(encoded_frame.RtpTimestamp())) /
+              k90kHz;
+          last_timestamp_rtp = encoded_frame.RtpTimestamp();
+
+          std::optional<Resolution> recommended_resolution = qc->Update(
+              Resolution{static_cast<int>(encoded_frame._encodedWidth),
+                         static_cast<int>(encoded_frame._encodedHeight)},
+              encoded_frame.qp_, num_input_frames, ++num_encoded_frames,
+              time_since_last_encoded_frame, top_layer.resolution);
+          if (recommended_resolution) {
+            adapted_resolution = recommended_resolution;
+          }*/
         });
   }
 
