@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '5cf5464c8c494b965044347b324c9461e06bc881',
+  'chromium_revision': '6254131b59f96314ad2aa9a3a43709b6471c78cc',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@0099f5e74472a91cde6374d7eb4845af782dc846',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@4713695e8b554f2efda8c1412e64a14592a1a7c9',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@0e999e317061ae23868b7f88878767abd7d7c701',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@f1487200a2168553173945271d87f5407a1aff86',
+    'https://chromium.googlesource.com/chromium/src/third_party@2b94116428e44f3e1d02e75e60b502305c879f74',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -489,7 +489,7 @@ deps = {
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
-      'url': 'https://chromium.googlesource.com/external/fontconfig.git@f71f39e7da6bccfb5a803a4adcdfe88d382a6eab',
+      'url': 'https://chromium.googlesource.com/external/fontconfig.git@c527fe1452d469e5fa1a211180dd40bcdb79fb2a',
       'condition': 'checkout_linux',
   },
   'src/third_party/freetype/src':
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@35d91186b00f2281c9aab14b0ef3cdc884ce45ae',
+    'https://chromium.googlesource.com/chromium/src/tools@e5e16f8a68dc3cc2f9016ba6a8280519e88b982e',
 
   'src/third_party/espresso': {
       'packages': [
