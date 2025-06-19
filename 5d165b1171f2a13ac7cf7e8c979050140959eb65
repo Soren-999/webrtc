@@ -34,6 +34,24 @@
       "parentUuid": "f8acc07e_f5d582a1",
       "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74baf3ec_3adfdab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-19T09:22:57Z",
+      "side": 1,
+      "message": "Thanks a lot! Just changing `--output-dir` from `../out/ios/release/` to `out/ios/release/` fixed the error for me. Is it the only possible workaround for now?",
+      "parentUuid": "a8d9661c_8bd40a1d",
+      "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
