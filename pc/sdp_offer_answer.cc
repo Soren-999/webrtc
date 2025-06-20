@@ -4343,8 +4343,9 @@ void SdpOfferAnswerHandler::GetOptionsForOffer(
   session_options->use_obsolete_sctp_sdp =
       offer_answer_options.use_obsolete_sctp_sdp;
   // draft-todo-snap.
+  // TODO: pc_->env() vs context_()->env().
   session_options->use_sctp_snap =
-      context_->env().field_trials().IsEnabled("WebRTC-Sctp-Snap");
+      pc_->env().field_trials().IsEnabled("WebRTC-Sctp-Snap");
 }
 
 void SdpOfferAnswerHandler::GetOptionsForPlanBOffer(
@@ -4619,8 +4620,9 @@ void SdpOfferAnswerHandler::GetOptionsForAnswer(
       context_->network_thread()->BlockingCall(
           [this] { return port_allocator()->GetPooledIceCredentials(); });
   // draft-todo-snap.
+  // TODO: pc_->env() vs context_()->env().
   session_options->use_sctp_snap =
-      context_->env().field_trials().IsEnabled("WebRTC-Sctp-Snap");
+      pc_->env().field_trials().IsEnabled("WebRTC-Sctp-Snap");
 }
 
 void SdpOfferAnswerHandler::GetOptionsForPlanBAnswer(
@@ -5135,9 +5137,15 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
             std::min(local_sctp_description->max_message_size(),
                      remote_sctp_description->max_message_size());
       }
-      pc_->StartSctpTransport({.local_port = local_sctp_description->port(),
-                               .remote_port = remote_sctp_description->port(),
-                               .max_message_size = max_message_size});
+      RTCError error = pc_->StartSctpTransport(
+          {.local_port = local_sctp_description->port(),
+           .remote_port = remote_sctp_description->port(),
+           .max_message_size = max_message_size,
+           .local_init = local_sctp_description->sctp_init(),
+           .remote_init = remote_sctp_description->sctp_init()});
+      if (!error.ok()) {
+        return error;
+      }
     }
   }
 
