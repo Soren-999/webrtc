@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b009cc1_d1e74d64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-20T14:51:58Z",
+      "side": 1,
+      "message": "for https://chromium-review.googlesource.com/c/chromium/src/+/6655609\n\nRTC-exporting those is required based on the assumption that we use the boringssl names to match but we might not need that. Cheap to remove RTC_EXPORT if we don\u0027t need it?\n\nThe missing implementation... has been there for a month. No linker complained ever :-)",
+      "revId": "e8af7ff79b322ed8a303bf66d4ba2eba9d764222",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
