@@ -649,6 +649,12 @@ TEST_F(SdpOfferAnswerTest, SimulcastAnswerWithNoRidsIsRejected) {
   EXPECT_TRUE(pc->SetRemoteDescription(std::move(rejected_answer)));
 }
 
+TEST_F(SdpOfferAnswerTest, Example) {
+  auto pc = CreatePeerConnection("WebRTC-MixedCodecSimulcast/Enabled/");
+  EXPECT_TRUE(pc->pc()->CreateDataChannelOrError("dc", nullptr).ok());
+  EXPECT_TRUE(pc->CreateOfferAndSetAsLocal());
+}
+
 TEST_F(SdpOfferAnswerTest, SimulcastOfferWithMixedCodec) {
   auto pc = CreatePeerConnection("WebRTC-MixedCodecSimulcast/Enabled/");
 

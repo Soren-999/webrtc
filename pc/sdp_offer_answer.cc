@@ -4342,6 +4342,9 @@ void SdpOfferAnswerHandler::GetOptionsForOffer(
   // the default in `options` is false.
   session_options->use_obsolete_sctp_sdp =
       offer_answer_options.use_obsolete_sctp_sdp;
+  RTC_LOG(LS_ERROR) << "Is enabled? "
+                    << context_->env().field_trials().IsEnabled(
+                           "WebRTC-MixedCodecSimulcast");
 }
 
 void SdpOfferAnswerHandler::GetOptionsForPlanBOffer(
