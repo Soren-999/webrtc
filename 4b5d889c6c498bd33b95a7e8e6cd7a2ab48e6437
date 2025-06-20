@@ -16,6 +16,51 @@
       "message": "I ran into this while updating\nhttps://webrtc-review.googlesource.com/c/src/+/380440\nto take the field trial into account.\n\nIt looks like there is a difference between the Context\u0027s trials and the peerconnections trials? Which one should the offer/answer look at?\n\nI want to expose the peerconnection env anyway and so maybe I should just do that now?",
       "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b4e5c1_4b2bf473",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-20T20:35:40Z",
+      "side": 1,
+      "message": "I think there is confusion between peer connection _factory_ field trials and peer connection field trials.\n\nThey can be different. The test sets peer connection field trials.\nContext is shared across multiple peer connections created by the same factory  and thus keeps peer connection factory field trials.",
+      "fixSuggestions": [
+        {
+          "fixId": "70f6d452_cda71dc9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 4345,
+                "startChar": 0,
+                "endLine": 4348,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 5107,
+                "startChar": 0,
+                "endLine": 5108,
+                "endChar": 0
+              },
+              "replacement": "    if (pc_-\u003etrials().IsEnabled(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
