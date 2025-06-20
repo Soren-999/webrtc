@@ -61,6 +61,24 @@
       ],
       "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1fe9b7_36ba83b2",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-20T20:39:29Z",
+      "side": 1,
+      "message": "(it is not common to set peer connection specific field trials, in such case peer connection inherits field trials from its factory)",
+      "parentUuid": "40b4e5c1_4b2bf473",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
