@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '1f809e953109f369385cd10bf37fa752930eb6d3',
+  'chromium_revision': '59476acb906f329910be7e8c7bbfa33187695067',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@11f7112b18cd176a5c599f0ebd3fd64dbdc4d755',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@8fa329f2daf0924fa749b559033e83d1963f799b',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@47dc02387c7df6e605b9cbe4d8244d5d10839c9b',
+    'https://chromium.googlesource.com/chromium/src/testing@fa9e64e61c8c71832e7bc94b81b987a1b80a405b',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@3de02550f6fa410061ac3f061eb22f0da6c97c2f',
+    'https://chromium.googlesource.com/chromium/src/third_party@08519c088f96354a626941cb8bfd64ece346082a',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -579,7 +579,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'c1b6e47957adafa4687b38d05c5426b151963ef9',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '2cec679e5a52f412004699707516cc7127419aa9',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + '28bf5df73ef2f345a936d9cc95d64ba8ed426a53',
   'src/third_party/libvpx/source/libvpx':
@@ -614,7 +614,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/r8',
-              'version': 'kgSCvDyebyXaL6suvPTOC8fS-Wsu-SmeFTrIkT51K14C',
+              'version': '9vZCRnASPSjh3_T-2AsumCO_8C5PuBJ5-e84K9b7-80C',
           },
       ],
       'condition': 'checkout_android',
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@1132f49abcea6c8f884799568e19539233b06fc9',
+    'https://chromium.googlesource.com/chromium/src/tools@6049a0e591b2331c9e0cc380d1749a1d125eb240',
 
   'src/third_party/espresso': {
       'packages': [
