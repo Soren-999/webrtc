@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9564b59c_78055895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-06-20T01:10:12Z",
+      "side": 1,
+      "message": "It\u0027s ready to set use_siso\u003dtrue by default, now.\nPTAL\n\nFWIW, here are the PSA sent to Chromium devs.\nExternal: https://groups.google.com/a/chromium.org/g/chromium-dev/c/v-WOvWUtOpg\nInternal: http://g/chromium-dev-internal/NvRCyIGhztI/dUFb6ZFCAgAJ",
+      "revId": "f26c17ca0ade8350fec67140d4db2469fae15fce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
