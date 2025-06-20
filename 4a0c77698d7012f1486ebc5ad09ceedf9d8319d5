@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c200c8e1_68d0a8f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-20T08:43:32Z",
+      "side": 1,
+      "message": "Hello Kári and Olov,\n\nCould you please review this CL where I\u0027ve added recording audio capture timestamp when WebRTC SDK for ObjC is used with custom RTCAudioDevice instances? Previously it was done by Olov only when no custom audio device capture injected into SDK.\n\nThanks a lot in advance,\nYury!",
+      "revId": "4a0c77698d7012f1486ebc5ad09ceedf9d8319d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
