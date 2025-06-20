@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17423101_30c7c2e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-20T20:22:03Z",
+      "side": 1,
+      "message": "I ran into this while updating\nhttps://webrtc-review.googlesource.com/c/src/+/380440\nto take the field trial into account.\n\nIt looks like there is a difference between the Context\u0027s trials and the peerconnections trials? Which one should the offer/answer look at?\n\nI want to expose the peerconnection env anyway and so maybe I should just do that now?",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
