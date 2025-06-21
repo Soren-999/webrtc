@@ -88,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78940b01_7c3bc5d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-21T09:15:05Z",
+      "side": 1,
+      "message": "Now field trials are provided via FieldTrialsView interface - in prod code you can\u0027t copy field trials.\nEach class should have either Environment, or, in some leaf classes - reference/pointer to the FieldTrialsView interface only. Either should be fine.\n\n\nenv_-\u003efield_trials() should be fine, should work for the pseudo code above, would query PC field trials.\nBut context-\u003eenv()-\u003efield_trials() can be wrong - would query PCF field trials.\n\nWe might need to document if classes use PC or PCF field trials. Generally PC should be preferred, but there are some cases where a class is created before or without PC and can be shared across multiple PCs , e.g. AudioDevice, MediaEngine - those use PCF environment/field trials.",
+      "parentUuid": "7973f942_e587580e",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b4e5c1_4b2bf473",
