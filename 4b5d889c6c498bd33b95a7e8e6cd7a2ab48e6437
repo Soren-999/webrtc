@@ -36,6 +36,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8c5eb7_d5b43e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-21T01:17:28Z",
+      "side": 1,
+      "message": "over to Harald to see if he got confused too ;-)",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8bd94b_17955e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-21T01:17:28Z",
+      "side": 1,
+      "message": "will do as part of the diff stack!",
+      "parentUuid": "2e7c6a3e_ded9bf20",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b4e5c1_4b2bf473",
@@ -95,6 +130,24 @@
       "side": 1,
       "message": "(it is not common to set peer connection specific field trials, in such case peer connection inherits field trials from its factory)",
       "parentUuid": "40b4e5c1_4b2bf473",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c9d656_1ad69548",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-21T01:17:28Z",
+      "side": 1,
+      "message": "Thank you! It looks like I picked the *one* wrong example (searching for field_trials, not for trials) copying from\n  https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/sdp_offer_answer.cc;l\u003d5102?q\u003dsdp_offer_answer.cc\u0026ss\u003dchromium\nand then got confused. I assume hta meant the pc_ trials as well ;-)",
+      "parentUuid": "3b1fe9b7_36ba83b2",
       "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
