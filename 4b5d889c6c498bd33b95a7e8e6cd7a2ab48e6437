@@ -71,6 +71,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7973f942_e587580e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-21T08:13:50Z",
+      "side": 1,
+      "message": "The whole point of the \"injectable field trials\" experiment is that you\u0027re supposed to be able to say:\n\nfactory \u003d CreateFactory(Trials(\"\"))\npc1 \u003d factory-\u003eCreate(Trials(\"Pqc/enabled/\");\npc2 \u003d factory-\u003eCreate(Trials(\"Pqc/disabled/\");\n\nHowever, I see that we sometimes pass trials by reference, sometimes pass it by copy, and we have a lot of references in PC to env-\u003etrials(), which means that the pseudocode above wouldn\u0027t work as intended.\n\nWe need to document somewhere that classes need to document where they take their trials from, and then provide consistent guidance on when to do copy vs reference.",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b4e5c1_4b2bf473",
