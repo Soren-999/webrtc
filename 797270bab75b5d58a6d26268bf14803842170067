@@ -159,6 +159,24 @@
       "parentUuid": "9651590e_ed928f78",
       "revId": "797270bab75b5d58a6d26268bf14803842170067",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b7288b_703c5e4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-21T03:02:27Z",
+      "side": 1,
+      "message": "Adding the triggering SDP munging to the existing test does not make sense, it would blow up the parameter space for something that is orthogonal.\n\nI did add an assert to the \"old\" test that the state is connected on the new pair and is disconnected on the old one. Well, not assert, expectation ;-)",
+      "parentUuid": "c58a9814_f1a85eb1",
+      "revId": "797270bab75b5d58a6d26268bf14803842170067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
