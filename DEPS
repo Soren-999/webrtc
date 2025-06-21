@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '8acd6f18e90902d31fbf7d3fbc32237104ee7116',
+  'chromium_revision': '9b0d13ce4696c0d9916d647fcd03a08bf521e865',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -84,7 +84,7 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@d243b5e5cf15d5a6a415ef22decca3311873b96e',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@d249b91d90a457b4335e4e079d570078dda08072',
+    'https://chromium.googlesource.com/chromium/src/third_party@7162050c7bd200bdcc35ef4a0fcb5b41e3715f90',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -479,7 +479,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@9a172103022289fcd1374c4d12d0192204343f59',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@ae917185501cda874f12f3e1d870de8505b0807c',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@dcdd0fa51b65a0b1688ff6b8f0cc81908f09ded2',
   'src/third_party/flatbuffers/src':
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@2d108a86f7edd1b6115c734c669635af46a5ff66',
+    'https://chromium.googlesource.com/chromium/src/tools@5a598403e384f0b36109255e03649dd7d5181d2e',
 
   'src/third_party/espresso': {
       'packages': [
