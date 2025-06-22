@@ -141,6 +141,42 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc15a8e_a0fbe298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-22T15:20:26Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused: pc-\u003etrials is already a wrapper for pc-\u003eenv()-\u003etrials()\nI guess you are suggesting removing pc- specific \u0027trials\u0027 from peerconnectiondependencies.\n\nYes, 1 factory with multiple PCs with different field trials looks rare enough that may be we should drop support for custom field trials per peer connection. Until recently it wasn\u0027t feasible while field trials were global. I\u0027m close to deprecating global field trials (all prod code queries propagated field trials, still need to update bunch of tests and \u0027officially\u0027 mark global field trials deprecated)",
+      "parentUuid": "90fc8d9d_42cf4fcb",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29f54e7_b2bad8ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-22T15:20:26Z",
+      "side": 1,
+      "message": "No, it doesn\u0027t.\nFactory is created in the constructor and has no field trials, CreatePeerConnection creates just the PC.",
+      "parentUuid": "a1203dc2_49ffa9d5",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b4e5c1_4b2bf473",
