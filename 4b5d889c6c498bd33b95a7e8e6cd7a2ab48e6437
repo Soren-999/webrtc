@@ -106,6 +106,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1203dc2_49ffa9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-22T14:14:45Z",
+      "side": 1,
+      "message": "Note: the CreatePeerConnection in sdp_offer_answer_unittest creates a factory",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90fc8d9d_42cf4fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-22T14:14:45Z",
+      "side": 1,
+      "message": "Are the use cases for 1 factory and multiple PCs with different field trials rare enough that we should make pc-\u003etrials() a wrapper for pc-\u003eenv()-\u003etrials()?\n\nIt\u0027s not THAT expensive to have multiple PC factories.",
+      "parentUuid": "78940b01_7c3bc5d3",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b4e5c1_4b2bf473",
