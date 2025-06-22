@@ -191,6 +191,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "577d2972_3b14a667",
+        "filename": "modules/video_coding/video_codec_initializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-06-22T09:17:11Z",
+      "side": 1,
+      "message": "In patch set 10, I fixed the issue so that codec specific settings no longer contain unspecified values. I also added a test to verify this. The test fails with the previous implementation and passes with the implementation in patch set 10.",
+      "parentUuid": "92cfc20c_ded4e8ea",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 34
+      },
+      "revId": "be44da483e023d55670596d1cbd7e19b12cdda0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a0c68c6_52a5659d",
