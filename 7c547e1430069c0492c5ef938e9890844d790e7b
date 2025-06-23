@@ -16,6 +16,24 @@
       "message": "should we keep this with a off-by-default killswitch for a while?",
       "revId": "7c547e1430069c0492c5ef938e9890844d790e7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c907914e_1a26ae83",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-06-23T14:12:17Z",
+      "side": 0,
+      "message": "just double checked myself...\"all\" of the testcases fails w/o the reset+start\nall of them pass with just reset \u003d\u003e I\u0027m good.\n\nlet\u0027s skip kill-switch.",
+      "parentUuid": "2a9cb2dd_79146a8c",
+      "revId": "7c547e1430069c0492c5ef938e9890844d790e7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
