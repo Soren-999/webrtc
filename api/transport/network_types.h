@@ -16,6 +16,7 @@
 #include <optional>
 #include <vector>
 
+#include "absl/base/attributes.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/data_rate.h"
 #include "api/units/data_size.h"
@@ -240,7 +241,8 @@ struct RTC_EXPORT TargetTransferRate {
   // The estimate on which the target rate is based on.
   NetworkEstimate network_estimate;
   DataRate target_rate = DataRate::Zero();
-  DataRate stable_target_rate = DataRate::Zero();
+  [[deprecated("Use target_rate instead.")]]
+  DataRate stable_target_rate;
   double cwnd_reduce_ratio = 0;
 };
 
