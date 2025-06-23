@@ -50,6 +50,24 @@
       "message": "Seeing the code duplication here, I wonder if we should hoist this code as an utility function within the Port class. Will we ever want this function for TCP ports? For the Google-internal Port subclasses?",
       "revId": "7f1744567de8fd85383857f4bea6a980054b533e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a280ae43_92687103",
+        "filename": "p2p/base/stun_port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-23T19:39:48Z",
+      "side": 1,
+      "message": "I moved most of the logic into the base Port class.\n\nAs for TCP or internal subclasses. I\u0027m not familiar enough with WebRTC here. Do you think it would make sense to add them? It didn\u0027t seem like we were using any developer provided addresses in TcpPort::PrepareAddress() so I wasn\u0027t sure if it made sense to add here.\n\nEither way, I figured we can follow up with adding them there if we think the permission would be relevant for those use cases. What do you think?",
+      "parentUuid": "be4f5e7e_92ba47d1",
+      "revId": "7f1744567de8fd85383857f4bea6a980054b533e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
