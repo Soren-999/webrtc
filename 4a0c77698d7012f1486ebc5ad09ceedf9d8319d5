@@ -73,6 +73,30 @@
       },
       "revId": "4a0c77698d7012f1486ebc5ad09ceedf9d8319d5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bef7bbd_7937fb47",
+        "filename": "sdk/objc/native/src/objc_audio_device.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-23T08:54:52Z",
+      "side": 1,
+      "message": "Not needed, thanks for noticing!",
+      "parentUuid": "d9446332_4ee075da",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "4a0c77698d7012f1486ebc5ad09ceedf9d8319d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
