@@ -73,10 +73,20 @@ std::vector<FilteredSample> GetSampleValuesForFrame(
     int scaled_height,
     double std_dev_gaussian_blur);
 
+// Indicates interleaving, used for semi-planar image types.
+// For I420 or the Y plane of NV12, leave at {1, 0}.
+// For UV planeds of NV12, use {2, 0} for the U plane and {2, 1} for the V
+// plane.
+struct Interleaving {
+  int num_components = 1;
+  int selected_component = 0;
+};
+
 // Returns the blurred value. The minimum half-kernel size is 3 pixels.
 double GetFilteredElement(int width,
                           int height,
                           int stride,
+                          Interleaving interleaving,
                           const uint8_t* data,
                           int row,
                           int column,

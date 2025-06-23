@@ -101,6 +101,7 @@ void HaltonFrameSampler::SetCurrentIndex(int index) {
 double GetFilteredElement(int width,
                           int height,
                           int stride,
+                          Interleaving interleaving,
                           const uint8_t* data,
                           int row,
                           int column,
@@ -133,7 +134,9 @@ double GetFilteredElement(int width,
       double weight =
           std::exp(-1.0 * (std::pow(row - r, 2) + std::pow(column - c, 2)) /
                    (2.0 * std::pow(std_dev, 2)));
-      element_sum += data[r * stride + c] * weight;
+      element_sum += data[r * stride + (c * interleaving.num_components) +
+                          interleaving.selected_component] *
+                     weight;
       total_weight += weight;
     }
   }
@@ -204,6 +207,7 @@ std::vector<FilteredSample> GetSampleValuesForFrame(
   // as if they were taken from the above layout. We then need to translate the
   // coordinates back to the corresponding plane's corresponding 2D coordinates.
   // Then we find the filtered value that corresponds to those coordinates.
+  // TODO(bugs.webrtc.org/358039777): Add native support for NV12 and I420A.
   int width_merged_planes =
       scaled_i420_buffer->width() + scaled_i420_buffer->ChromaWidth();
   int height_merged_planes = scaled_i420_buffer->height();
@@ -222,8 +226,8 @@ std::vector<FilteredSample> GetSampleValuesForFrame(
       // Y plane.
       value_for_coordinate = GetFilteredElement(
           scaled_i420_buffer->width(), scaled_i420_buffer->height(),
-          scaled_i420_buffer->StrideY(), scaled_i420_buffer->DataY(), row,
-          column, std_dev_gaussian_blur);
+          scaled_i420_buffer->StrideY(), Interleaving(),
+          scaled_i420_buffer->DataY(), row, column, std_dev_gaussian_blur);
       filtered_samples.push_back(
           {.value = value_for_coordinate, .plane = ImagePlane::kLuma});
     } else if (row < scaled_i420_buffer->ChromaHeight()) {
@@ -231,8 +235,8 @@ std::vector<FilteredSample> GetSampleValuesForFrame(
       column -= scaled_i420_buffer->width();
       value_for_coordinate = GetFilteredElement(
           scaled_i420_buffer->ChromaWidth(), scaled_i420_buffer->ChromaHeight(),
-          scaled_i420_buffer->StrideU(), scaled_i420_buffer->DataU(), row,
-          column, std_dev_gaussian_blur);
+          scaled_i420_buffer->StrideU(), Interleaving(),
+          scaled_i420_buffer->DataU(), row, column, std_dev_gaussian_blur);
       filtered_samples.push_back(
           {.value = value_for_coordinate, .plane = ImagePlane::kChroma});
     } else {
@@ -241,8 +245,8 @@ std::vector<FilteredSample> GetSampleValuesForFrame(
       row -= scaled_i420_buffer->ChromaHeight();
       value_for_coordinate = GetFilteredElement(
           scaled_i420_buffer->ChromaWidth(), scaled_i420_buffer->ChromaHeight(),
-          scaled_i420_buffer->StrideV(), scaled_i420_buffer->DataV(), row,
-          column, std_dev_gaussian_blur);
+          scaled_i420_buffer->StrideV(), Interleaving(),
+          scaled_i420_buffer->DataV(), row, column, std_dev_gaussian_blur);
       filtered_samples.push_back(
           {.value = value_for_coordinate, .plane = ImagePlane::kChroma});
     }
