@@ -177,6 +177,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4900130_9b12efa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-23T17:11:10Z",
+      "side": 1,
+      "message": "Abandoning, thanks for the discussion! Glad it wasn\u0027t just me doing something wrong.",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b4e5c1_4b2bf473",
@@ -254,6 +271,24 @@
       "side": 1,
       "message": "Thank you! It looks like I picked the *one* wrong example (searching for field_trials, not for trials) copying from\n  https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/sdp_offer_answer.cc;l\u003d5102?q\u003dsdp_offer_answer.cc\u0026ss\u003dchromium\nand then got confused. I assume hta meant the pc_ trials as well ;-)",
       "parentUuid": "3b1fe9b7_36ba83b2",
+      "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff67829_234635f8",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-23T17:11:10Z",
+      "side": 1,
+      "message": "Updating that in https://webrtc-review.googlesource.com/c/src/+/397680",
+      "parentUuid": "01c9d656_1ad69548",
       "revId": "4b5d889c6c498bd33b95a7e8e6cd7a2ab48e6437",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
