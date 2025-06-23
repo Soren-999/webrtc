@@ -17,8 +17,10 @@
 #include <string>
 #include <vector>
 
+#include "api/environment/environment.h"
 #include "api/media_types.h"
 #include "api/rtc_error.h"
+#include "api/transport/sctp_transport_factory_interface.h"
 #include "media/base/media_engine.h"
 #include "media/base/stream_params.h"
 #include "p2p/base/ice_credentials_iterator.h"
@@ -55,7 +57,9 @@ class MediaSessionDescriptionFactory {
                                  bool rtx_enabled,
                                  UniqueRandomIdGenerator* ssrc_generator,
                                  const TransportDescriptionFactory* factory,
-                                 CodecLookupHelper* codec_lookup_helper);
+                                 SctpTransportFactoryInterface* sctp_factory,
+                                 CodecLookupHelper* codec_lookup_helper,
+                                 const Environment& env);
 
   RtpHeaderExtensions filtered_rtp_header_extensions(
       RtpHeaderExtensions extensions) const;
@@ -178,8 +182,10 @@ class MediaSessionDescriptionFactory {
   AlwaysValidPointer<UniqueRandomIdGenerator> const ssrc_generator_;
   bool enable_encrypted_rtp_header_extensions_ = true;
   const TransportDescriptionFactory* transport_desc_factory_;
+  [[maybe_unused]] SctpTransportFactoryInterface* sctp_factory_;
   CodecLookupHelper* codec_lookup_helper_;
   bool payload_types_in_transport_trial_enabled_;
+  [[maybe_unused]] const Environment env_;
 };
 
 // Convenience functions.
