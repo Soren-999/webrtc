@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea162dd2_eacc6d65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-23T16:02:36Z",
+      "side": 1,
+      "message": "the RTC_EXPORT wasn\u0027t necessary as the struct is already RTC_EXPORT. Was not harmful with the exception of Win Chromium compile surprisingly?",
+      "revId": "65815e64b045dd527d022ab59d18e38d3d701ec2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
