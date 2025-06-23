@@ -16,6 +16,52 @@
       "message": "Is there anything I can do to help get this review merged?",
       "revId": "53c8e3069da08e6b799ae67569cdf38617339682",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7450270_bcc60f9c",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-06-23T07:56:44Z",
+      "side": 1,
+      "message": "++i\n\nhttps://google.github.io/styleguide/cppguide.html#Preincrement_and_Predecrement",
+      "range": {
+        "startLine": 161,
+        "startChar": 63,
+        "endLine": 161,
+        "endChar": 66
+      },
+      "revId": "53c8e3069da08e6b799ae67569cdf38617339682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853bb9b6_63523e0b",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-06-23T07:56:44Z",
+      "side": 1,
+      "message": "I would try to reduce this to a single loop. \n\nShould we consider it a mixed codec if some streams have format configured and others do not?",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "53c8e3069da08e6b799ae67569cdf38617339682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
