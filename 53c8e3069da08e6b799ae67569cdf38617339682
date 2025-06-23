@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53ba344_f9a79ce1",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-06-23T17:03:19Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d7450270_bcc60f9c",
+      "range": {
+        "startLine": 161,
+        "startChar": 63,
+        "endLine": 161,
+        "endChar": 66
+      },
+      "revId": "53c8e3069da08e6b799ae67569cdf38617339682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "853bb9b6_63523e0b",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-23T07:56:44Z",
       "side": 1,
       "message": "I would try to reduce this to a single loop. \n\nShould we consider it a mixed codec if some streams have format configured and others do not?",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "53c8e3069da08e6b799ae67569cdf38617339682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9f8698_1ae09641",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-06-23T17:03:19Z",
+      "side": 1,
+      "message": "When format is nullopt, it seems appropriate to use codecType. I made that correction in Patchset 11.",
+      "parentUuid": "853bb9b6_63523e0b",
       "range": {
         "startLine": 160,
         "startChar": 2,
