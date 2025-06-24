@@ -199,11 +199,22 @@ bool DcSctpTransport::Start(const SctpOptions& options) {
   RTC_DCHECK(options.max_message_size > 0);
   RTC_DLOG(LS_INFO) << debug_name_ << "->Start(local=" << options.local_port
                     << ", remote=" << options.remote_port
-                    << ", max_message_size=" << options.max_message_size << ")";
+                    << ", max_message_size=" << options.max_message_size
+                    << ", local_init="
+                    << (options.local_init.has_value() ? "(set)" : "(not set)")
+                    << ", remote_init="
+                    << (options.remote_init.has_value() ? "(set)" : "(not set)")
+                    << ")";
 
   if (!socket_) {
     dcsctp::DcSctpOptions dcsctp_options =
         CreateDcSctpOptions(options, env_.field_trials());
+    if (options.local_init.has_value()) {
+      local_init_ = *options.local_init;
+    }
+    if (options.remote_init.has_value()) {
+      remote_init_ = *options.remote_init;
+    }
     std::unique_ptr<dcsctp::PacketObserver> packet_observer;
     if (RTC_LOG_CHECK_LEVEL(LS_VERBOSE)) {
       packet_observer =
@@ -219,6 +230,17 @@ bool DcSctpTransport::Start(const SctpOptions& options) {
           << debug_name_ << "->Start(local=" << options.local_port
           << ", remote=" << options.remote_port
           << "): Can't change ports on already started transport.";
+      return false;
+    }
+    if (options.local_init != local_init_ ||
+        options.remote_init != remote_init_) {
+      RTC_LOG(LS_ERROR)
+          << debug_name_ << "->Start("
+          << "local_init="
+          << (options.local_init.has_value() ? "(set)" : "(not set)")
+          << ", remote_init="
+          << (options.remote_init.has_value() ? "(set)" : "(not set)")
+          << "): Can't change sctp-init on already started transport.";
       return false;
     }
     socket_->SetMaxMessageSize(options.max_message_size);
@@ -700,17 +722,12 @@ void DcSctpTransport::OnDtlsTransportState(DtlsTransportInternal* transport,
   if (state == DtlsTransportState::kNew && socket_) {
     // IF DTLS restart (DtlsTransportState::kNew)
     // THEN
-    //   restart socket so that we send an SCPT init
+    //   restart socket so that we send an SCTP init
     //   before any outgoing messages. This is needed
     //   after DTLS fingerprint changed since peer will discard
     //   messages with crypto derived from old fingerprint.
     RTC_DLOG(LS_INFO) << debug_name_ << " DTLS restart";
-    dcsctp::DcSctpOptions options = socket_->options();
     socket_.reset();
-    RTC_DCHECK_LE(options.max_message_size, kSctpSendBufferSize);
-    Start({.local_port = options.local_port,
-           .remote_port = options.remote_port,
-           .max_message_size = static_cast<int>(options.max_message_size)});
   }
 }
 
@@ -733,7 +750,10 @@ void DcSctpTransport::OnTransportReadPacket(
 void DcSctpTransport::MaybeConnectSocket() {
   if (transport_ && transport_->writable() && socket_ &&
       socket_->state() == dcsctp::SocketState::kClosed) {
-    socket_->Connect();
+    if (!(local_init_.has_value() && remote_init_.has_value())) {
+      return socket_->Connect();
+    }
+    socket_->ConnectWithConnectionToken(*local_init_, *remote_init_);
   }
 }
 
