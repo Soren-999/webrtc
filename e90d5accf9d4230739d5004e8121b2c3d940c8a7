@@ -16,6 +16,23 @@
       "message": "This is the wrong CL. This one is unrelated to the CCFB one.",
       "revId": "e90d5accf9d4230739d5004e8121b2c3d940c8a7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11eed72e_08fe0ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T11:22:18Z",
+      "side": 1,
+      "message": "removing my vote in case I\u0027m wrong.",
+      "revId": "e90d5accf9d4230739d5004e8121b2c3d940c8a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
