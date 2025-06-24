@@ -16,6 +16,23 @@
       "message": "Refactoring which will be needed later in the chain here:\nhttps://webrtc-review.googlesource.com/c/src/+/394515/17/net/dcsctp/socket/dcsctp_socket.cc",
       "revId": "dd4d0983ff8da93772729eb99eca79772299c28d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8003421_09bb34f5",
+        "filename": "media/sctp/dcsctp_transport.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T18:46:07Z",
+      "side": 1,
+      "message": "Quibble about the name - since its return type is already named, I\u0027d rather call it FromSctpOptions(). I suppose adding a constructor on DcSctpOptions would cause an unfortunate dependency cycle?",
+      "revId": "dd4d0983ff8da93772729eb99eca79772299c28d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
