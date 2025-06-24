@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af44b71_49cff70f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-24T18:28:26Z",
+      "side": 1,
+      "message": "Refactoring which will be needed later in the chain here:\nhttps://webrtc-review.googlesource.com/c/src/+/394515/17/net/dcsctp/socket/dcsctp_socket.cc",
+      "revId": "dd4d0983ff8da93772729eb99eca79772299c28d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
