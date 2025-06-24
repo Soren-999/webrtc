@@ -22,6 +22,30 @@
       },
       "revId": "fa780492c902b0b0079386178b21b9c61221f25e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eec5cbf_5f382708",
+        "filename": "sdk/objc/helpers/AudioTimeStamp+Nanoseconds.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-24T10:47:03Z",
+      "side": 1,
+      "message": "Ah sorry I did break things for you. I\u0027ll prepare a fix. Any chance to catch this earlier, like during presubmit checks?",
+      "parentUuid": "f60f946a_4f4eae92",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "fa780492c902b0b0079386178b21b9c61221f25e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
