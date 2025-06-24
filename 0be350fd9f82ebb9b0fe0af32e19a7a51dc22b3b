@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815a3c0e_65025a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-24T14:59:18Z",
+      "side": 1,
+      "message": "Hello Kári and Ilya,\n\nCould you please take a look at the fixed version of the CL (https://webrtc-review.googlesource.com/c/src/+/397160)?\n\nI\u0027ve replaced problematic `#import`s with `#include`s for those tho headers:\n```cpp\n#include \u003cmach/mach_time.h\u003e\n#include \"rtc_base/checks.h\"\n```\n\nThanks a lot,\nYury.",
+      "revId": "0be350fd9f82ebb9b0fe0af32e19a7a51dc22b3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
