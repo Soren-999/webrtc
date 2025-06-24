@@ -113,6 +113,10 @@ struct MediaSessionOptions {
   // Default is true for backwards compatibility with clients that use
   // this internal interface.
   bool use_obsolete_sctp_sdp = true;
+
+  // Parse and serialize the sctp-init described in
+  // https://fippo.github.io/warp-snap-sped/draft-todo-webrtc-snap.html
+  bool use_sctp_snap = false;
 };
 
 }  //  namespace webrtc
