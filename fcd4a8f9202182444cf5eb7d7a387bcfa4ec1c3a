@@ -33,6 +33,24 @@
       "message": "How far away are you from draft-fippo-snap-sctp-init-00?",
       "revId": "fcd4a8f9202182444cf5eb7d7a387bcfa4ec1c3a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb2f932_076a8dc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-24T20:14:27Z",
+      "side": 1,
+      "message": "5-6 pages currently living in a google doc.\n\nI just cloned the template repo so I have a link but that name turned out not to be useful. And then rebase-update seems to have pushed that prematurely. Keeping this open, needs to be addressed before land.",
+      "parentUuid": "6394b588_ec7a6b82",
+      "revId": "fcd4a8f9202182444cf5eb7d7a387bcfa4ec1c3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
