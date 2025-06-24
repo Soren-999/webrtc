@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7c854b_dae53851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-24T18:57:25Z",
+      "side": 1,
+      "message": "ok to land with grep-able draft-todo-snap?",
+      "revId": "fcd4a8f9202182444cf5eb7d7a387bcfa4ec1c3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
