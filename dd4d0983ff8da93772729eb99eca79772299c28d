@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "083abb96_bf08449b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-24T18:57:56Z",
+      "side": 1,
+      "message": "(not planning to land this until we agree on the whole chain)",
+      "revId": "dd4d0983ff8da93772729eb99eca79772299c28d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8003421_09bb34f5",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-06-24T18:46:07Z",
       "side": 1,
       "message": "Quibble about the name - since its return type is already named, I\u0027d rather call it FromSctpOptions(). I suppose adding a constructor on DcSctpOptions would cause an unfortunate dependency cycle?",
+      "revId": "dd4d0983ff8da93772729eb99eca79772299c28d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9159e4ae_448f3af5",
+        "filename": "media/sctp/dcsctp_transport.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-24T18:57:56Z",
+      "side": 1,
+      "message": "It is from sctp options and field trials so two sources of input.\n\nAdding a constructor to dcsctp::DcSctpOptions would create a dependency on media from net/dcsctp which is not good for anything that wants to use dcsctp standalone such as an SFU. webrtc::DcSctpTransport is the translating glue for this.",
+      "parentUuid": "f8003421_09bb34f5",
       "revId": "dd4d0983ff8da93772729eb99eca79772299c28d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
