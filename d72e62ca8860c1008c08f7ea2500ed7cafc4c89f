@@ -90,6 +90,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9643207_be41a404",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-24T18:18:07Z",
+      "side": 1,
+      "message": "thanks for resolving the spec issue!",
+      "parentUuid": "46760b6a_9d9eae69",
+      "revId": "d72e62ca8860c1008c08f7ea2500ed7cafc4c89f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4775b3b3_205b2835",
