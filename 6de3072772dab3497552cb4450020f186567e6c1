@@ -33,6 +33,24 @@
       "message": "Hello Mirko,\n\nCould as please take a look into the [failing job](https://ci.chromium.org/ui/p/webrtc/builders/try/mac_chromium_compile/72907/overview)? I did several retries which didn\u0027t help and I could not understand form logs why my changes could causing chromium compilation timeout. I see that the [mac_chromium_compile job](https://ci.chromium.org/ui/p/webrtc/builders/try/mac_chromium_compile) also failing sometimes on other CLs, could it be due to some known issue with try bots?\n\nThanks a lot in advance,\nYury.",
       "revId": "6de3072772dab3497552cb4450020f186567e6c1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8a35cb_40769aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-24T09:40:57Z",
+      "side": 1,
+      "message": "Hi Yuri, yes we are looking into why it hits the 3 hours timeout to compile Chromium. \n\nCan you add `No-Try: True` on the line before `Bug: ` in the CL description? Since all other bots are green, let\u0027s take the risk of landing without this one while it is not healthy.",
+      "parentUuid": "0f26b48c_38336d84",
+      "revId": "6de3072772dab3497552cb4450020f186567e6c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
