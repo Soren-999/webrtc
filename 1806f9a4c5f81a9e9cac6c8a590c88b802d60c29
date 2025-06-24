@@ -16,6 +16,74 @@
       "message": "hta: PTAL! I added unit tests.",
       "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4866354e_67869d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T08:21:53Z",
+      "side": 1,
+      "message": "Looks reasonable to me.\n\nI\u0027m a bit worried about behavior of the classes that are not stun or turn ports - I think their constructor wouldn\u0027t inject a factory, so nothing would change, right?",
+      "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1fd180_e69aee87",
+        "filename": "api/test/mock_local_network_access_permission.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T08:21:53Z",
+      "side": 1,
+      "message": "This isn\u0027t a mock any more, it\u0027s a fake, even though it\u0027s implemented using mock technology. Suggest calling it FakeLocalNetworkAccessPermissionFactory.",
+      "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537696b4_6f514584",
+        "filename": "p2p/base/stun_port_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T08:21:53Z",
+      "side": 1,
+      "message": "we\u0027re already in an anonymous namespace. \"static\" isn\u0027t needed.",
+      "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678386eb_11694e62",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2248,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T08:21:53Z",
+      "side": 1,
+      "message": "here too.",
+      "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
