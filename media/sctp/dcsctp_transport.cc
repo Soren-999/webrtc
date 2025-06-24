@@ -757,4 +757,9 @@ dcsctp::DcSctpOptions DcSctpTransport::CreateDcSctpOptions(
   return dcsctp_options;
 }
 
+std::vector<uint8_t> DcSctpTransport::GenerateConnectionToken(
+    const Environment& env) {
+  return {};
+}
+
 }  // namespace webrtc
