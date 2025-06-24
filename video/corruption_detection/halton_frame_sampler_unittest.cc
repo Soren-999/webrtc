@@ -11,10 +11,13 @@
 #include "video/corruption_detection/halton_frame_sampler.h"
 
 #include <cstdint>
+#include <cstring>
 #include <vector>
 
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
+#include "api/video/nv12_buffer.h"
+#include "api/video/video_frame_buffer.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -65,6 +68,44 @@ scoped_refptr<I420Buffer> MakeDefaultI420FrameBuffer() {
                           kDefaultChromaWidth);
 }
 
+scoped_refptr<I420Buffer> MakeSimpleI420FrameBuffer() {
+  // Create a simple I420 frame of size 4x4 with solid colors:
+  // Y channel elements have value 1, U channel 3, V 7.
+  // An additional stride is used with a "poisoned" value of 99.
+  scoped_refptr<I420Buffer> buffer = I420Buffer::Create(/*width=*/4,
+                                                        /*height=*/4,
+                                                        /*stride_y=*/5,
+                                                        /*stride_u=*/3,
+                                                        /*stride_v=*/3);
+  const uint8_t kYContent[] = {
+      // clang-format off
+    1, 1, 1, 1, 99,
+    1, 1, 1, 1, 99,
+    1, 1, 1, 1, 99,
+    1, 1, 1, 1, 99
+      // clang-format on
+  };
+  memcpy(buffer->MutableDataY(), kYContent, sizeof(kYContent));
+
+  const uint8_t kUContent[] = {
+      // clang-format off
+    3, 3, 99,
+    3, 3, 99
+      // clang-format on
+  };
+  memcpy(buffer->MutableDataU(), kUContent, sizeof(kUContent));
+
+  const uint8_t kVContent[] = {
+      // clang-format off
+    7, 7, 99,
+    7, 7, 99
+      // clang-format on
+  };
+  memcpy(buffer->MutableDataV(), kVContent, sizeof(kVContent));
+
+  return buffer;
+}
+
 std::vector<Coordinates> MakeDefaultSampleCoordinates() {
   // Coordinates in all planes.
   return {{.row = 0.2, .column = 0.7},
@@ -92,50 +133,52 @@ TEST(GaussianFilteringTest, ShouldReturnFilteredValueWhenInputIsValid) {
   // Resulting in a filter size of 3 pixels.
   const double kStdDev = 1;
 
-  EXPECT_THAT(GetFilteredElement(kWidth, kHeight, kStride, kData, kRow, kColumn,
-                                 kStdDev),
+  EXPECT_THAT(GetFilteredElement(kWidth, kHeight, kStride, Interleaving(),
+                                 kData, kRow, kColumn, kStdDev),
               DoubleEq(126.45897447350468));
 }
 
 #if GTEST_HAS_DEATH_TEST
 TEST(GaussianFilteringTest, ShouldCrashWhenRowIsNegative) {
-  EXPECT_DEATH(
-      GetFilteredElement(kDefaultWidth, kDefaultHeight, kDefaultStride,
-                         kDefaultData, -1, kDefaultColumn, kDefaultStdDev),
-      _);
+  EXPECT_DEATH(GetFilteredElement(kDefaultWidth, kDefaultHeight, kDefaultStride,
+                                  Interleaving(), kDefaultData, -1,
+                                  kDefaultColumn, kDefaultStdDev),
+               _);
 }
 
 TEST(GaussianFilteringTest, ShouldCrashWhenRowIsOutOfRange) {
   EXPECT_DEATH(
-      GetFilteredElement(kDefaultWidth, 4, kDefaultStride, kDefaultData, 4,
-                         kDefaultColumn, kDefaultStdDev),
+      GetFilteredElement(kDefaultWidth, 4, kDefaultStride, Interleaving(),
+                         kDefaultData, 4, kDefaultColumn, kDefaultStdDev),
       _);
 }
 
 TEST(GaussianFilteringTest, ShouldCrashWhenColumnIsNegative) {
-  EXPECT_DEATH(
-      GetFilteredElement(kDefaultWidth, kDefaultHeight, kDefaultStride,
-                         kDefaultData, kDefaultRow, -1, kDefaultStdDev),
-      _);
+  EXPECT_DEATH(GetFilteredElement(kDefaultWidth, kDefaultHeight, kDefaultStride,
+                                  Interleaving(), kDefaultData, kDefaultRow, -1,
+                                  kDefaultStdDev),
+               _);
 }
 
 TEST(GaussianFilteringTest, ShouldCrashWhenColumnIsOutOfRange) {
-  EXPECT_DEATH(GetFilteredElement(4, kDefaultHeight, kDefaultStride,
-                                  kDefaultData, kDefaultRow, 4, kDefaultStdDev),
-               _);
+  EXPECT_DEATH(
+      GetFilteredElement(4, kDefaultHeight, kDefaultStride, Interleaving(),
+                         kDefaultData, kDefaultRow, 4, kDefaultStdDev),
+      _);
 }
 
 TEST(GaussianFilteringTest, ShouldCrashWhenStrideIsSmallerThanWidth) {
-  EXPECT_DEATH(GetFilteredElement(4, kDefaultHeight, 3, kDefaultData,
-                                  kDefaultRow, kDefaultColumn, kDefaultStdDev),
-               _);
+  EXPECT_DEATH(
+      GetFilteredElement(4, kDefaultHeight, 3, Interleaving(), kDefaultData,
+                         kDefaultRow, kDefaultColumn, kDefaultStdDev),
+      _);
 }
 
 TEST(GaussianFilteringTest, ShouldCrashWhenStdDevIsNegative) {
-  EXPECT_DEATH(
-      GetFilteredElement(kDefaultWidth, kDefaultHeight, kDefaultStride,
-                         kDefaultData, kDefaultRow, kDefaultColumn, -1.0),
-      _);
+  EXPECT_DEATH(GetFilteredElement(kDefaultWidth, kDefaultHeight, kDefaultStride,
+                                  Interleaving(), kDefaultData, kDefaultRow,
+                                  kDefaultColumn, -1.0),
+               _);
 }
 
 TEST(GaussianFilteringTest, RoundingErrorsShouldNotHappen) {
@@ -145,9 +188,10 @@ TEST(GaussianFilteringTest, RoundingErrorsShouldNotHappen) {
   constexpr double kStdDev = 40;
   const std::vector<uint8_t> data(kWidth * kHeight, 255);
 
-  EXPECT_THAT(GetFilteredElement(kWidth, kHeight, kHeight, data.data(),
-                                 kWidth / 2, kHeight / 2, kStdDev),
-              255);
+  EXPECT_THAT(
+      GetFilteredElement(kWidth, kHeight, /*stride=*/kHeight, Interleaving(),
+                         data.data(), kWidth / 2, kHeight / 2, kStdDev),
+      255);
 }
 
 TEST(HaltonFrameSamplerTest, FrameIsNotSampledWhenTimestampsAreEqual) {
@@ -577,6 +621,94 @@ TEST(
       halton_frame_sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
           /*is_key_frame=*/false, /*rtp_timestamp=*/1, /*num_samples=*/1),
       IsEmpty());
+}
+
+TEST(HaltonFrameSamplerTest, ParseI420YChannel) {
+  scoped_refptr<I420BufferInterface> buffer = MakeSimpleI420FrameBuffer();
+  EXPECT_NEAR(GetFilteredElement(
+                  buffer->width(), buffer->height(), buffer->StrideY(),
+                  Interleaving{.num_components = 1, .selected_component = 0},
+                  buffer->DataY(),
+                  /*row=*/0,
+                  /*column=*/0,
+                  /*std_dev=*/2.0),
+              1.0,
+              /*error_margin=*/0.00001);
+}
+
+TEST(HaltonFrameSamplerTest, ParseI420UChannel) {
+  scoped_refptr<I420BufferInterface> buffer = MakeSimpleI420FrameBuffer();
+  EXPECT_NEAR(
+      GetFilteredElement(
+          buffer->ChromaWidth(), buffer->ChromaHeight(), buffer->StrideU(),
+          Interleaving{.num_components = 1, .selected_component = 0},
+          buffer->DataU(),
+          /*row=*/0,
+          /*column=*/0,
+          /*std_dev=*/2.0),
+      3.0,
+      /*error_margin=*/0.00001);
+}
+
+TEST(HaltonFrameSamplerTest, ParseI420VChannel) {
+  scoped_refptr<I420BufferInterface> buffer = MakeSimpleI420FrameBuffer();
+  EXPECT_NEAR(
+      GetFilteredElement(
+          buffer->ChromaWidth(), buffer->ChromaHeight(), buffer->StrideV(),
+          Interleaving{.num_components = 1, .selected_component = 0},
+          buffer->DataV(),
+          /*row=*/0,
+          /*column=*/0,
+          /*std_dev=*/2.0),
+      7.0,
+      /*error_margin=*/0.00001);
+}
+
+TEST(HaltonFrameSamplerTest, ParseNV12YChannel) {
+  scoped_refptr<NV12BufferInterface> buffer =
+      NV12Buffer::Copy(*MakeSimpleI420FrameBuffer());
+
+  EXPECT_NEAR(GetFilteredElement(
+                  buffer->width(), buffer->height(), buffer->StrideY(),
+                  Interleaving{.num_components = 1, .selected_component = 0},
+                  buffer->DataY(),
+                  /*row=*/0,
+                  /*column=*/0,
+                  /*std_dev=*/2.0),
+              1.0,
+              /*error_margin=*/0.00001);
+}
+
+TEST(HaltonFrameSamplerTest, ParseNV12UChannel) {
+  scoped_refptr<NV12BufferInterface> buffer =
+      NV12Buffer::Copy(*MakeSimpleI420FrameBuffer());
+
+  EXPECT_NEAR(
+      GetFilteredElement(
+          buffer->ChromaWidth(), buffer->ChromaHeight(), buffer->StrideUV(),
+          Interleaving{.num_components = 2, .selected_component = 0},
+          buffer->DataUV(),
+          /*row=*/0,
+          /*column=*/0,
+          /*std_dev=*/2.0),
+      3.0,
+      /*error_margin=*/0.00001);
+}
+
+TEST(HaltonFrameSamplerTest, ParseNV12VChannel) {
+  scoped_refptr<NV12BufferInterface> buffer =
+      NV12Buffer::Copy(*MakeSimpleI420FrameBuffer());
+
+  EXPECT_NEAR(
+      GetFilteredElement(
+          buffer->ChromaWidth(), buffer->ChromaHeight(), buffer->StrideUV(),
+          Interleaving{.num_components = 2, .selected_component = 1},
+          buffer->DataUV(),
+          /*row=*/0,
+          /*column=*/0,
+          /*std_dev=*/2.0),
+      7.0,
+      /*error_margin=*/0.00001);
 }
 
 }  // namespace
