@@ -39,6 +39,30 @@
       },
       "revId": "d6b8fe5058e46b33790d09f0e62daa9ea95124f0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc4c0af_e9866210",
+        "filename": "modules/audio_coding/neteq/neteq_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-06-24T12:49:20Z",
+      "side": 1,
+      "message": "I\u0027d rather test the public API than verifying with mocks. Having the same test with mocks seems redundant :)",
+      "parentUuid": "84169e5c_a085a498",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "d6b8fe5058e46b33790d09f0e62daa9ea95124f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
