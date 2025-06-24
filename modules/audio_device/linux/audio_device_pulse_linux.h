@@ -11,7 +11,8 @@
 #ifndef AUDIO_DEVICE_AUDIO_DEVICE_PULSE_LINUX_H_
 #define AUDIO_DEVICE_AUDIO_DEVICE_PULSE_LINUX_H_
 
-#include <memory>
+#include <cstddef>
+#include <cstdint>
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
@@ -30,8 +31,6 @@
 #endif
 
 #include <pulse/pulseaudio.h>
-#include <stddef.h>
-#include <stdint.h>
 
 // We define this flag if it's missing from our headers, because we want to be
 // able to compile against old headers but still use PA_STREAM_ADJUST_LATENCY
