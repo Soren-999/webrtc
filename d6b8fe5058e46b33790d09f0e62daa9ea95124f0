@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3aff04_1b5f2643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-06-24T12:43:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d6b8fe5058e46b33790d09f0e62daa9ea95124f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84169e5c_a085a498",
+        "filename": "modules/audio_coding/neteq/neteq_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-06-24T12:43:35Z",
+      "side": 1,
+      "message": "Consider making a test with a mock decoder database (like the one below) where you verify that the database is called to create the decoder. But I leave that up to you to decide.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "d6b8fe5058e46b33790d09f0e62daa9ea95124f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
