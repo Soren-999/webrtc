@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331c8d21_0fe59490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T11:19:52Z",
+      "side": 1,
+      "message": "This is the wrong CL. This one is unrelated to the CCFB one.",
+      "revId": "e90d5accf9d4230739d5004e8121b2c3d940c8a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
