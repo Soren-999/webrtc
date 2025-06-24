@@ -16,6 +16,23 @@
       "message": "ok to land with grep-able draft-todo-snap?",
       "revId": "fcd4a8f9202182444cf5eb7d7a387bcfa4ec1c3a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6394b588_ec7a6b82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T19:05:25Z",
+      "side": 1,
+      "message": "How far away are you from draft-fippo-snap-sctp-init-00?",
+      "revId": "fcd4a8f9202182444cf5eb7d7a387bcfa4ec1c3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
