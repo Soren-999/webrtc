@@ -68,6 +68,24 @@
       "parentUuid": "f8003421_09bb34f5",
       "revId": "dd4d0983ff8da93772729eb99eca79772299c28d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3007e34_26cfe65d",
+        "filename": "media/sctp/dcsctp_transport.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-24T19:03:33Z",
+      "side": 1,
+      "message": "Agreed on the dependency.\nFromSctpOptionsAndTrials is too clumsy. CreateDcSctpOptions?",
+      "parentUuid": "9159e4ae_448f3af5",
+      "revId": "dd4d0983ff8da93772729eb99eca79772299c28d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
