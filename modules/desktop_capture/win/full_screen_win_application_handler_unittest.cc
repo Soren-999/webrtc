@@ -290,4 +290,18 @@ TEST_F(FullScreenWinApplicationHandlerTest,
   }
 }
 
+TEST_F(FullScreenWinApplicationHandlerTest,
+       FullScreenWindowNotFoundWhenTwoEditorsWithSameTitleExist) {
+  const WCHAR* editor_title = L"My - Title - PowerPoint";
+  CreateEditorWindow(editor_title);
+  WindowInfo second_editor_window_info =
+      CreateTestWindow(editor_title, /*=window_class*/ L"PPTFrameClass");
+  EXPECT_NE(editor_window_info_.hwnd, second_editor_window_info.hwnd);
+  HWND slide_show =
+      CreateSlideShowWindow(L"PowerPoint Slide Show - [My - Title]");
+
+  EXPECT_NE(FindFullScreenWindow(), slide_show);
+  EXPECT_EQ(FindFullScreenWindow(), 0);
+}
+
 }  // namespace webrtc
