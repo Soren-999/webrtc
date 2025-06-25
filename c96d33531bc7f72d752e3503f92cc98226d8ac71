@@ -173,6 +173,24 @@
       "message": "Maybe change this to 4 for Y and 2 for UV so we don\u0027t miss the case where row or col equals their height or width",
       "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cc7861_ef9d2ea1",
+        "filename": "video/corruption_detection/video_frame_sampler_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-25T11:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a426ba_b4b77839",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
