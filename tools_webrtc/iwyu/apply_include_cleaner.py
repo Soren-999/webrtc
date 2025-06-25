@@ -73,6 +73,8 @@ _IGNORED_HEADERS = [
     "pipewire/.*.h",  # pipewire.
     "spa/.*.h",  # pipewire.
     "openssl/.*.h",  # openssl/boringssl.
+    "alsa/.*.h",  # ALSA.
+    "pulse/.*.h",  # PulseAudio.
 ]
 
 def _parse_args() -> argparse.Namespace:
