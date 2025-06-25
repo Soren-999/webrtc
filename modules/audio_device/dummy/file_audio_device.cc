@@ -12,6 +12,8 @@
 
 #include <string.h>
 
+#include <optional>
+
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -483,8 +485,8 @@ bool FileAudioDevice::RecThreadProcess() {
   if (_lastCallRecordMillis == 0 || currentTime - _lastCallRecordMillis >= 10) {
     if (_inputFile.is_open()) {
       if (_inputFile.Read(_recordingBuffer, kRecordingBufferSize) > 0) {
-        _ptrAudioBuffer->SetRecordedBuffer(_recordingBuffer,
-                                           _recordingFramesIn10MS);
+        _ptrAudioBuffer->SetRecordedBuffer(
+            _recordingBuffer, _recordingFramesIn10MS, std::nullopt, false);
       } else {
         _inputFile.Rewind();
       }

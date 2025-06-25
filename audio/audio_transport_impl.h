@@ -44,16 +44,22 @@ class AudioTransportImpl : public AudioTransport {
   ~AudioTransportImpl() override;
 
   // TODO(bugs.webrtc.org/13620) Deprecate this function
-  int32_t RecordedDataIsAvailable(const void* audioSamples,
-                                  size_t nSamples,
-                                  size_t nBytesPerSample,
-                                  size_t nChannels,
-                                  uint32_t samplesPerSec,
-                                  uint32_t totalDelayMS,
-                                  int32_t clockDrift,
-                                  uint32_t currentMicLevel,
-                                  bool keyPressed,
-                                  uint32_t& newMicLevel) override;
+  int32_t RecordedDataIsAvailable(const void* audio_data,
+                                  size_t number_of_frames,
+                                  size_t bytes_per_sample,
+                                  size_t number_of_channels,
+                                  uint32_t sample_rate,
+                                  uint32_t audio_delay_milliseconds,
+                                  int32_t clock_drift,
+                                  uint32_t volume,
+                                  bool key_pressed,
+                                  uint32_t& new_mic_volume) override {
+    return RecordedDataIsAvailable(
+        audio_data, number_of_frames, bytes_per_sample, number_of_channels,
+        sample_rate, audio_delay_milliseconds, clock_drift, volume, key_pressed,
+        new_mic_volume, /*estimated_capture_time_ns=*/std::nullopt,
+        /*is_discontinuous=*/false);
+  }
 
   int32_t RecordedDataIsAvailable(
       const void* audioSamples,
@@ -66,7 +72,8 @@ class AudioTransportImpl : public AudioTransport {
       uint32_t currentMicLevel,
       bool keyPressed,
       uint32_t& newMicLevel,
-      std::optional<int64_t> estimated_capture_time_ns) override;
+      std::optional<int64_t> estimated_capture_time_ns,
+      bool is_discontinuous) override;
 
   int32_t NeedMorePlayData(size_t nSamples,
                            size_t nBytesPerSample,

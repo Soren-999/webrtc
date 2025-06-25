@@ -52,7 +52,8 @@ class TestAudioTransport : public AudioTransport {
       uint32_t /* current_mic_level */,
       bool /* key_pressed */,
       uint32_t& new_mic_level,
-      std::optional<int64_t> /* estimated_capture_time_ns */) override {
+      std::optional<int64_t> /* estimated_capture_time_ns */,
+      bool /*is_discontinuity*/) override {
     new_mic_level = 1;
 
     if (mode_ != Mode::kRecording) {
@@ -107,6 +108,21 @@ class TestAudioTransport : public AudioTransport {
                                   uint32_t /* current_mic_level */,
                                   bool /* key_pressed */,
                                   uint32_t& /* new_mic_level */) override {
+    RTC_CHECK(false) << "This methods should be never executed";
+  }
+
+  int32_t RecordedDataIsAvailable(
+      const void* /* audioSamples */,
+      size_t samples_per_channel,
+      size_t bytes_per_sample,
+      size_t number_of_channels,
+      uint32_t samples_per_second,
+      uint32_t /* total_delay_ms */,
+      int32_t /* clock_drift */,
+      uint32_t /* current_mic_level */,
+      bool /* key_pressed */,
+      uint32_t& new_mic_level,
+      std::optional<int64_t> /* estimated_capture_time_ns */) override {
     RTC_CHECK(false) << "This methods should be never executed";
   }
 

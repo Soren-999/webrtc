@@ -46,25 +46,26 @@ class ADMWrapper : public AudioDeviceModule, public AudioTransport {
                                   uint32_t currentMicLevel,
                                   bool keyPressed,
                                   uint32_t& newMicLevel) override {
+    // Redirect to the most specific function overload.
     return RecordedDataIsAvailable(
         audioSamples, nSamples, nBytesPerSample, nChannels, samples_per_sec,
         total_delay_ms, clockDrift, currentMicLevel, keyPressed, newMicLevel,
-        /*capture_timestamp_ns=*/std::nullopt);
+        /*capture_timestamp_ns=*/std::nullopt, /*is_discontinuous=*/false);
   }
 
   // AudioTransport methods overrides.
-  int32_t RecordedDataIsAvailable(
-      const void* audioSamples,
-      size_t nSamples,
-      size_t nBytesPerSample,
-      size_t nChannels,
-      uint32_t samples_per_sec,
-      uint32_t total_delay_ms,
-      int32_t clockDrift,
-      uint32_t currentMicLevel,
-      bool keyPressed,
-      uint32_t& newMicLevel,
-      std::optional<int64_t> capture_timestamp_ns) override {
+  int32_t RecordedDataIsAvailable(const void* audioSamples,
+                                  size_t nSamples,
+                                  size_t nBytesPerSample,
+                                  size_t nChannels,
+                                  uint32_t samples_per_sec,
+                                  uint32_t total_delay_ms,
+                                  int32_t clockDrift,
+                                  uint32_t currentMicLevel,
+                                  bool keyPressed,
+                                  uint32_t& newMicLevel,
+                                  std::optional<int64_t> capture_timestamp_ns,
+                                  bool is_discontinuous) override {
     int32_t res = 0;
     // Capture PCM data of locally captured audio.
     if (observer_) {
@@ -77,7 +78,7 @@ class ADMWrapper : public AudioDeviceModule, public AudioTransport {
       res = audio_transport_->RecordedDataIsAvailable(
           audioSamples, nSamples, nBytesPerSample, nChannels, samples_per_sec,
           total_delay_ms, clockDrift, currentMicLevel, keyPressed, newMicLevel,
-          capture_timestamp_ns);
+          capture_timestamp_ns, is_discontinuous);
     }
 
     return res;

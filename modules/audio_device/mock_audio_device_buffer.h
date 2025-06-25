@@ -28,7 +28,8 @@ class MockAudioDeviceBuffer : public AudioDeviceBuffer {
               SetRecordedBuffer,
               (const void* audioBuffer,
                size_t nSamples,
-               std::optional<int64_t> capture_time_ns),
+               std::optional<int64_t> capture_time_ns,
+               bool is_discontinuous),
               (override));
   MOCK_METHOD(void, SetVQEData, (int playDelayMS, int recDelayMS), (override));
   MOCK_METHOD(int32_t, DeliverRecordedData, (), (override));
