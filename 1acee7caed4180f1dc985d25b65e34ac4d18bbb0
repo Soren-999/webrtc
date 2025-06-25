@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42669e24_23443ff0",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-06-25T06:41:44Z",
+      "side": 1,
+      "message": "It is better to avoid deep nesting.\n\n```suggestion\n  if (!codec.IsSimulcast()) {\n    return false;\n  }\n  \n  const SdpVideoFormat first_format \u003d codec.simulcastStream[0].format.value_or(SdpVideoFormat(CodecTypeToPayloadString(codec.codecType)));\n  for (size_t i \u003d 1; i \u003c codec.numberOfSimulcastStreams; ++i) {\n    SdpVideoFormat next_format \u003d codec.simulcastStream[i].format.value_or(SdpVideoFormat(CodecTypeToPayloadString(codec.codecType)));\n    if (!next_format.IsSameCodec(first_format)) {\n      return true;\n    }\n  }\n```",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 3
+      },
+      "revId": "1acee7caed4180f1dc985d25b65e34ac4d18bbb0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
