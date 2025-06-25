@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9712e758_07d69e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-25T11:56:32Z",
+      "side": 1,
+      "message": "I updated the internals to always use a `scoped_refptr` instead of raw pointer. It at least makes the tests easier... ptal!",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec1bda74_67166dd8",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-06-25T11:06:14Z",
       "side": 1,
       "message": "Do we want to use the new width(channel) and height(channel) instead?",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40dbd8a_f99c50d6",
+        "filename": "video/corruption_detection/video_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-25T11:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec1bda74_67166dd8",
       "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -35,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f05645_0a7333e8",
+        "filename": "video/corruption_detection/video_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-25T11:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffc7a6e_461a1338",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "936575fb_0a4baed7",
@@ -52,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43b7a57_cd97be53",
+        "filename": "video/corruption_detection/video_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-25T11:56:32Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "936575fb_0a4baed7",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d995b5d1_e7e18a21",
@@ -65,6 +136,24 @@
       "writtenOn": "2025-06-25T11:06:14Z",
       "side": 1,
       "message": "Why do we need this?",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb45e757_c51c5b2a",
+        "filename": "video/corruption_detection/video_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-25T11:56:32Z",
+      "side": 1,
+      "message": "`ToI420()` creates a copy instead of just adopting an existing buffer. Added comment.",
+      "parentUuid": "d995b5d1_e7e18a21",
       "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
