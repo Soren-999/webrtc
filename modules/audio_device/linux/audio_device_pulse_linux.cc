@@ -10,12 +10,31 @@
 
 #include "modules/audio_device/linux/audio_device_pulse_linux.h"
 
+#include <X11/Xlib.h>
+#include <pulse/context.h>
+#include <pulse/def.h>
+#include <pulse/introspect.h>
+#include <pulse/operation.h>
+#include <pulse/sample.h>
+#include <pulse/stream.h>
+#include <pulse/thread-mainloop.h>
+#include <pulse/volume.h>
 #include <string.h>
 
+#include <cstdint>
+#include <optional>
+
+#include "api/audio/audio_device.h"
+#include "api/audio/audio_device_defines.h"
+#include "api/units/time_delta.h"
+#include "modules/audio_device/audio_device_buffer.h"
+#include "modules/audio_device/audio_device_generic.h"
 #include "modules/audio_device/linux/latebindingsymboltable_linux.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/platform_thread.h"
+#include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/thread_annotations.h"
 
 WebRTCPulseSymbolTable* GetPulseSymbolTable() {
   static WebRTCPulseSymbolTable* pulse_symbol_table =
@@ -1949,7 +1968,8 @@ int32_t AudioDeviceLinuxPulse::ProcessRecordedData(int8_t* bufferData,
                                                    uint32_t bufferSizeInSamples,
                                                    uint32_t recDelay)
     RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_) {
-  _ptrAudioBuffer->SetRecordedBuffer(bufferData, bufferSizeInSamples);
+  _ptrAudioBuffer->SetRecordedBuffer(bufferData, bufferSizeInSamples,
+                                     std::nullopt, false);
 
   // TODO(andrew): this is a temporary hack, to avoid non-causal far- and
   // near-end signals at the AEC for PulseAudio. I think the system delay is

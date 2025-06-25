@@ -11,6 +11,10 @@
 #ifndef MODULES_AUDIO_DEVICE_INCLUDE_MOCK_AUDIO_TRANSPORT_H_
 #define MODULES_AUDIO_DEVICE_INCLUDE_MOCK_AUDIO_TRANSPORT_H_
 
+#include <cstddef>
+#include <cstdint>
+#include <optional>
+
 #include "api/audio/audio_device_defines.h"
 #include "test/gmock.h"
 
@@ -49,6 +53,22 @@ class MockAudioTransport : public AudioTransport {
                bool keyPressed,
                uint32_t& newMicLevel,
                std::optional<int64_t> estimated_capture_time_ns),
+              (override));
+
+  MOCK_METHOD(int32_t,
+              RecordedDataIsAvailable,
+              (const void* audioSamples,
+               size_t nSamples,
+               size_t nBytesPerSample,
+               size_t nChannels,
+               uint32_t samplesPerSec,
+               uint32_t totalDelayMS,
+               int32_t clockDrift,
+               uint32_t currentMicLevel,
+               bool keyPressed,
+               uint32_t& newMicLevel,
+               std::optional<int64_t> estimated_capture_time_ns,
+               bool is_discontinuous),
               (override));
 
   MOCK_METHOD(int32_t,

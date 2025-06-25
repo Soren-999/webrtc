@@ -12,10 +12,16 @@
 
 #include <string.h>
 
+#include <cstdint>
+#include <optional>
+
 #include "absl/strings/string_view.h"
+#include "modules/audio_device/audio_device_generic.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/platform_thread.h"
+#include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/system/file_wrapper.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
 
@@ -483,8 +489,8 @@ bool FileAudioDevice::RecThreadProcess() {
   if (_lastCallRecordMillis == 0 || currentTime - _lastCallRecordMillis >= 10) {
     if (_inputFile.is_open()) {
       if (_inputFile.Read(_recordingBuffer, kRecordingBufferSize) > 0) {
-        _ptrAudioBuffer->SetRecordedBuffer(_recordingBuffer,
-                                           _recordingFramesIn10MS);
+        _ptrAudioBuffer->SetRecordedBuffer(
+            _recordingBuffer, _recordingFramesIn10MS, std::nullopt, false);
       } else {
         _inputFile.Rewind();
       }

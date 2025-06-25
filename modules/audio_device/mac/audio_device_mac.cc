@@ -2469,7 +2469,7 @@ bool AudioDeviceMac::CaptureWorkerThread() {
     // store the recorded buffer (no action will be taken if the
     // #recorded samples is not a full buffer)
     _ptrAudioBuffer->SetRecordedBuffer((int8_t*)recordBuffer.data(),
-                                       (uint32_t)size);
+                                       (uint32_t)size, std::nullopt, false);
     _ptrAudioBuffer->SetVQEData(msecOnPlaySide, msecOnRecordSide);
     _ptrAudioBuffer->SetTypingStatus(KeyPressed());
 
