@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d1fe80_f677391d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-25T19:55:57Z",
+      "side": 1,
+      "message": "Can you please take a look? Mostly a mechanical change with no functional change, \"Expand all\" view makes reviewing significantly easier.",
+      "revId": "4ce3a8e40563a348aa93eeb3915af2925abbfc09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
