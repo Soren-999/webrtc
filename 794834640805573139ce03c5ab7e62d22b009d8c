@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2dbd4c0_d313a73d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-25T13:55:00Z",
+      "side": 1,
+      "message": "Maybe the same check should be added to build_aar.py?",
+      "revId": "794834640805573139ce03c5ab7e62d22b009d8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
