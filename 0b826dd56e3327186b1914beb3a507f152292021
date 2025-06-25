@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d38a806_17579a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-25T09:49:46Z",
+      "side": 1,
+      "message": "Ilya, could you please review fixed version of the CL previously reverted?",
+      "revId": "0b826dd56e3327186b1914beb3a507f152292021",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
