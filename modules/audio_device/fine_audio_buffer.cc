@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <optional>
 
 #include "api/array_view.h"
 #include "modules/audio_device/audio_device_buffer.h"
@@ -53,6 +54,7 @@ void FineAudioBuffer::ResetPlayout() {
 
 void FineAudioBuffer::ResetRecord() {
   record_buffer_.Clear();
+  deliver_recorded_data_count_ = 0;
 }
 
 bool FineAudioBuffer::IsReadyForPlayout() const {
@@ -119,11 +121,12 @@ void FineAudioBuffer::DeliverRecordedData(
   const size_t num_elements_10ms =
       record_channels_ * record_samples_per_channel_10ms_;
   while (record_buffer_.size() >= num_elements_10ms) {
-    audio_device_buffer_->SetRecordedBuffer(record_buffer_.data(),
-                                            record_samples_per_channel_10ms_,
-                                            capture_time_ns);
+    audio_device_buffer_->SetRecordedBuffer(
+        record_buffer_.data(), record_samples_per_channel_10ms_,
+        capture_time_ns, deliver_recorded_data_count_ == 0);
     audio_device_buffer_->SetVQEData(playout_delay_ms_, record_delay_ms);
     audio_device_buffer_->DeliverRecordedData();
+    deliver_recorded_data_count_ += 1;
     memmove(record_buffer_.data(), record_buffer_.data() + num_elements_10ms,
             (record_buffer_.size() - num_elements_10ms) * sizeof(int16_t));
     record_buffer_.SetSize(record_buffer_.size() - num_elements_10ms);
