@@ -88,6 +88,24 @@
       "parentUuid": "9149c476_c067f046",
       "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370fc73e_065be472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2025-06-25T13:03:54Z",
+      "side": 1,
+      "message": "Sorry for the slow response.\nI just made https://webrtc-review.googlesource.com/c/src/+/398000 to check the output dir is under src dir, so that it can show more friendly message.",
+      "parentUuid": "28c94b56_c06c9454",
+      "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
