@@ -11,6 +11,7 @@
 #import <XCTest/XCTest.h>
 
 #include <stdlib.h>
+#include <optional>
 
 #if defined(WEBRTC_IOS)
 #import "sdk/objc/native/api/audio_device_module.h"
@@ -28,16 +29,19 @@ typedef int32_t (^NeedMorePlayDataBlock)(const size_t nSamples,
                                          int64_t *elapsed_time_ms,
                                          int64_t *ntp_time_ms);
 
-typedef int32_t (^RecordedDataIsAvailableBlock)(const void *audioSamples,
-                                                const size_t nSamples,
-                                                const size_t nBytesPerSample,
-                                                const size_t nChannels,
-                                                const uint32_t samplesPerSec,
-                                                const uint32_t totalDelayMS,
-                                                const int32_t clockDrift,
-                                                const uint32_t currentMicLevel,
-                                                const bool keyPressed,
-                                                uint32_t &newMicLevel);
+typedef int32_t (^RecordedDataIsAvailableBlock)(
+    const void *audioSamples,
+    const size_t nSamples,
+    const size_t nBytesPerSample,
+    const size_t nChannels,
+    const uint32_t samplesPerSec,
+    const uint32_t totalDelayMS,
+    const int32_t clockDrift,
+    const uint32_t currentMicLevel,
+    const bool keyPressed,
+    uint32_t &newMicLevel,
+    std::optional<int64_t> estimatedCaptureTimeNs,
+    bool isDiscontinuous);
 
 // This class implements the AudioTransport API and forwards all methods to the
 // appropriate blocks.
@@ -70,29 +74,48 @@ class MockAudioTransport : public webrtc::AudioTransport {
                                  nSamplesOut,
                                  elapsed_time_ms,
                                  ntp_time_ms);
-  }
+    int32_t RecordedDataIsAvailable(
+        const void *audioSamples,
+        const size_t nSamples,
+        const size_t nBytesPerSample,
+        const size_t nChannels,
+        const uint32_t samplesPerSec,
+        const uint32_t totalDelayMS,
+        const int32_t clockDrift,
+        const uint32_t currentMicLevel,
+        const bool keyPressed,
+        uint32_t &newMicLevel,
+        std::optional<int64_t> estimatedCaptureTimeNs,
+        bool isDiscontinuous) override {
+      XCTFail("Must not be called");
+    }
 
-  int32_t RecordedDataIsAvailable(const void *audioSamples,
-                                  const size_t nSamples,
-                                  const size_t nBytesPerSample,
-                                  const size_t nChannels,
-                                  const uint32_t samplesPerSec,
-                                  const uint32_t totalDelayMS,
-                                  const int32_t clockDrift,
-                                  const uint32_t currentMicLevel,
-                                  const bool keyPressed,
-                                  uint32_t &newMicLevel) override {
-    return recordedDataIsAvailableBlock(audioSamples,
-                                        nSamples,
-                                        nBytesPerSample,
-                                        nChannels,
-                                        samplesPerSec,
-                                        totalDelayMS,
-                                        clockDrift,
-                                        currentMicLevel,
-                                        keyPressed,
-                                        newMicLevel);
-  }
+    int32_t RecordedDataIsAvailable(
+        const void *audioSamples,
+        const size_t nSamples,
+        const size_t nBytesPerSample,
+        const size_t nChannels,
+        const uint32_t samplesPerSec,
+        const uint32_t totalDelayMS,
+        const int32_t clockDrift,
+        const uint32_t currentMicLevel,
+        const bool keyPressed,
+        uint32_t &newMicLevel,
+        std::optional<int64_t> estimatedCaptureTimeNs,
+        bool isDiscontinuous) override {
+      return recordedDataIsAvailableBlock(audioSamples,
+                                          nSamples,
+                                          nBytesPerSample,
+                                          nChannels,
+                                          samplesPerSec,
+                                          totalDelayMS,
+                                          clockDrift,
+                                          currentMicLevel,
+                                          keyPressed,
+                                          newMicLevel,
+                                          estimatedCaptureTimeNs,
+                                          isDiscontinuous);
+    }
 
   void PullRenderData(int bits_per_sample,
                       int sample_rate,
@@ -386,16 +409,19 @@ static const NSUInteger kNumIgnoreFirstCallbacks = 50;
       [self expectationWithDescription:@"RecordedDataIsAvailable"];
   __block int num_callbacks = 0;
 
-  mock.expectRecordedDataIsAvailable(^(const void *audioSamples,
-                                       const size_t nSamples,
-                                       const size_t nBytesPerSample,
-                                       const size_t nChannels,
-                                       const uint32_t samplesPerSec,
-                                       const uint32_t totalDelayMS,
-                                       const int32_t clockDrift,
-                                       const uint32_t currentMicLevel,
-                                       const bool keyPressed,
-                                       uint32_t &newMicLevel) {
+  mock.expectRecordedDataIsAvailable(
+      ^(const void *audioSamples,
+        const size_t nSamples,
+        const size_t nBytesPerSample,
+        const size_t nChannels,
+        const uint32_t samplesPerSec,
+        const uint32_t totalDelayMS,
+        const int32_t clockDrift,
+        const uint32_t currentMicLevel,
+        const bool keyPressed,
+        uint32_t &newMicLevel,
+        std::optional<int64_t> estimatedCaptureTimeNs,
+        bool isDiscontinuous)) {
     XCTAssertNotEqual((void *)NULL, audioSamples);
     XCTAssertEqual(nSamples, self.recordParameters.frames_per_10ms_buffer());
     XCTAssertEqual(nBytesPerSample, kBytesPerSample);
@@ -404,6 +430,8 @@ static const NSUInteger kNumIgnoreFirstCallbacks = 50;
     XCTAssertEqual(0, clockDrift);
     XCTAssertEqual(0u, currentMicLevel);
     XCTAssertFalse(keyPressed);
+    XCTAssertTrue(estimatedCaptureTimeNs.has_value());
+    XCTAssertEqual(num_callbacks == 0, isDiscontinuous);
     if (++num_callbacks == kNumCallbacks) {
       [recordExpectation fulfill];
     }
@@ -450,16 +478,19 @@ static const NSUInteger kNumIgnoreFirstCallbacks = 50;
     return 0;
   });
 
-  mock.expectRecordedDataIsAvailable(^(const void *audioSamples,
-                                       const size_t nSamples,
-                                       const size_t nBytesPerSample,
-                                       const size_t nChannels,
-                                       const uint32_t samplesPerSec,
-                                       const uint32_t totalDelayMS,
-                                       const int32_t clockDrift,
-                                       const uint32_t currentMicLevel,
-                                       const bool keyPressed,
-                                       uint32_t &newMicLevel) {
+  mock.expectRecordedDataIsAvailable(^(
+      const void *audioSamples,
+      const size_t nSamples,
+      const size_t nBytesPerSample,
+      const size_t nChannels,
+      const uint32_t samplesPerSec,
+      const uint32_t totalDelayMS,
+      const int32_t clockDrift,
+      const uint32_t currentMicLevel,
+      const bool keyPressed,
+      uint32_t &newMicLevel,
+      std::optional<int64_t> estimatedCaptureTimeNs,
+      bool isDiscontinuous) {
     XCTAssertNotEqual((void *)NULL, audioSamples);
     XCTAssertEqual(nSamples, self.recordParameters.frames_per_10ms_buffer());
     XCTAssertEqual(nBytesPerSample, kBytesPerSample);
@@ -468,6 +499,7 @@ static const NSUInteger kNumIgnoreFirstCallbacks = 50;
     XCTAssertEqual(0, clockDrift);
     XCTAssertEqual(0u, currentMicLevel);
     XCTAssertFalse(keyPressed);
+    XCTAssertTrue(estimatedCaptureTimeNs.has_value());
     [recordExpectation fulfill];
 
     return 0;
@@ -560,16 +592,19 @@ static const NSUInteger kNumIgnoreFirstCallbacks = 50;
   __block NSUInteger fifoTotalWrittenElements = 0;
   __block NSUInteger fifoWriteCount = 0;
 
-  mock.expectRecordedDataIsAvailable(^(const void *audioSamples,
-                                       const size_t nSamples,
-                                       const size_t nBytesPerSample,
-                                       const size_t nChannels,
-                                       const uint32_t samplesPerSec,
-                                       const uint32_t totalDelayMS,
-                                       const int32_t clockDrift,
-                                       const uint32_t currentMicLevel,
-                                       const bool keyPressed,
-                                       uint32_t &newMicLevel) {
+  mock.expectRecordedDataIsAvailable(^(
+      const void *audioSamples,
+      const size_t nSamples,
+      const size_t nBytesPerSample,
+      const size_t nChannels,
+      const uint32_t samplesPerSec,
+      const uint32_t totalDelayMS,
+      const int32_t clockDrift,
+      const uint32_t currentMicLevel,
+      const bool keyPressed,
+      uint32_t &newMicLevel,
+      std::optional<int64_t> estimatedCaptureTimeNs,
+      bool isDiscontinuous) {
     if (fifoWriteCount++ < kNumIgnoreFirstCallbacks) {
       return 0;
     }

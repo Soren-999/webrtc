@@ -66,6 +66,7 @@ rtc_library("audio_device_buffer") {
     "../../api:sequence_checker",
     "../../api/audio:audio_device",
     "../../api/task_queue",
+    "../../api/units:time_delta",
     "../../common_audio:common_audio_c",
     "../../rtc_base:buffer",
     "../../rtc_base:checks",

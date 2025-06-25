@@ -10,9 +10,28 @@
 
 #include "modules/audio_device/linux/audio_device_alsa_linux.h"
 
-#include "modules/audio_device/audio_device_config.h"
+#include <X11/Xlib.h>
+#include <alsa/control.h>
+#include <alsa/error.h>
+#include <alsa/pcm.h>
+#include <asm-generic/errno.h>
+
+#include <cerrno>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <optional>
+#include <vector>
+
+#include "api/audio/audio_device.h"
+#include "api/audio/audio_device_defines.h"
+#include "modules/audio_device/audio_device_buffer.h"
+#include "modules/audio_device/audio_device_generic.h"
+#include "modules/audio_device/linux/latebindingsymboltable_linux.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
-#include "rtc_base/system/arch.h"
+#include "rtc_base/platform_thread.h"
+#include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 
 WebRTCAlsaSymbolTable* GetAlsaSymbolTable() {
@@ -1566,8 +1585,8 @@ bool AudioDeviceLinuxALSA::RecThreadProcess() {
 
       // store the recorded buffer (no action will be taken if the
       // #recorded samples is not a full buffer)
-      _ptrAudioBuffer->SetRecordedBuffer(_recordingBuffer,
-                                         _recordingFramesIn10MS);
+      _ptrAudioBuffer->SetRecordedBuffer(
+          _recordingBuffer, _recordingFramesIn10MS, std::nullopt, false);
 
       // calculate delay
       _playoutDelay = 0;
