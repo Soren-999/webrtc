@@ -22,6 +22,30 @@
       },
       "revId": "1acee7caed4180f1dc985d25b65e34ac4d18bbb0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce85012_84d4a42b",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-06-25T07:29:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "42669e24_23443ff0",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 3
+      },
+      "revId": "1acee7caed4180f1dc985d25b65e34ac4d18bbb0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

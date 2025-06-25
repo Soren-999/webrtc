@@ -134,6 +134,30 @@
       },
       "revId": "53c8e3069da08e6b799ae67569cdf38617339682",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03652926_bca8d98d",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-06-25T07:29:15Z",
+      "side": 1,
+      "message": "This function is under an anonymous namespace, but should it still be tested? It should already be going through IsMixedCodec() in `TestSimulcastEncoderAdapterFake.CreateMultipleEncodersEvenIfSimulcastIsSupportedForMixedCodec`.",
+      "parentUuid": "633e5d37_b047afde",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "53c8e3069da08e6b799ae67569cdf38617339682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
