@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1bda74_67166dd8",
+        "filename": "video/corruption_detection/video_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-25T11:06:14Z",
+      "side": 1,
+      "message": "Do we want to use the new width(channel) and height(channel) instead?",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffc7a6e_461a1338",
+        "filename": "video/corruption_detection/video_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-25T11:06:14Z",
+      "side": 1,
+      "message": "Same here, do we want to use the new width and height functions?",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936575fb_0a4baed7",
+        "filename": "video/corruption_detection/video_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-25T11:06:14Z",
+      "side": 1,
+      "message": "?",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d995b5d1_e7e18a21",
+        "filename": "video/corruption_detection/video_frame_sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-25T11:06:14Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a426ba_b4b77839",
+        "filename": "video/corruption_detection/video_frame_sampler_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-25T11:06:14Z",
+      "side": 1,
+      "message": "Maybe change this to 4 for Y and 2 for UV so we don\u0027t miss the case where row or col equals their height or width",
+      "revId": "c96d33531bc7f72d752e3503f92cc98226d8ac71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
