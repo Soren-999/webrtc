@@ -15,9 +15,9 @@
 #include <optional>
 #include <vector>
 
-#include "api/scoped_refptr.h"
-#include "api/video/video_frame_buffer.h"
+#include "api/video/video_frame.h"
 #include "video/corruption_detection/halton_sequence.h"
+#include "video/corruption_detection/video_frame_sampler.h"
 
 namespace webrtc {
 
@@ -67,17 +67,15 @@ class HaltonFrameSampler {
 // 3. Apply the Gaussian filtering given by `std_dev_gaussian_blur`.
 // 4. Fetch the values at the scaled coordinates in the filtered frame.
 std::vector<FilteredSample> GetSampleValuesForFrame(
-    scoped_refptr<I420BufferInterface> i420_frame_buffer,
+    const VideoFrame& frame,
     std::vector<HaltonFrameSampler::Coordinates> sample_coordinates,
     int scaled_width,
     int scaled_height,
     double std_dev_gaussian_blur);
 
 // Returns the blurred value. The minimum half-kernel size is 3 pixels.
-double GetFilteredElement(int width,
-                          int height,
-                          int stride,
-                          const uint8_t* data,
+double GetFilteredElement(const VideoFrameSampler& frame_sampler,
+                          VideoFrameSampler::ChannelType channel,
                           int row,
                           int column,
                           double std_dev);
