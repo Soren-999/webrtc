@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba489ca_22a13274",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-26T13:43:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f6a0f2a_e5ff9e58",
+      "revId": "f9eb3712b1b3d2801ee7a0cdeee8c7a392283552",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f32e40_18a0970a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-26T13:18:41Z",
       "side": 1,
       "message": "Check if `ToI420()` returns `nullptr` before using it",
+      "revId": "f9eb3712b1b3d2801ee7a0cdeee8c7a392283552",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363397cb_2f7bc4ff",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-26T13:43:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61f32e40_18a0970a",
       "revId": "f9eb3712b1b3d2801ee7a0cdeee8c7a392283552",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
