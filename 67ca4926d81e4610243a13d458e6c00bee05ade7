@@ -151,6 +151,30 @@
       },
       "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02880192_d604cda0",
+        "filename": "p2p/test/fake_ice_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-26T17:55:15Z",
+      "side": 1,
+      "message": "Will do as a stacked change!",
+      "parentUuid": "314226ff_5296b9e8",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 8
+      },
+      "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
