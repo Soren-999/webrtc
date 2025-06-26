@@ -233,7 +233,7 @@ class LibvpxVp9Encoder : public VideoEncoder {
     flat_map<int, ParameterSet> settings_by_resolution;
   };
   // Performance flags, ordered by `min_pixel_count`.
-  const PerformanceFlags performance_flags_;
+  PerformanceFlags performance_flags_;
   // Caching of of `speed_configs_`, where index i maps to the resolution as
   // specified in `codec_.spatialLayer[i]`.
   std::vector<PerformanceFlags::ParameterSet>
