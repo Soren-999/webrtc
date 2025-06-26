@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35167bc3_3f35b09f",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-26T14:39:16Z",
+      "side": 1,
+      "message": "Use `VideoFrameBufferToString`",
+      "revId": "463e7901326b348dacbcb59edfecb06530c6861b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
