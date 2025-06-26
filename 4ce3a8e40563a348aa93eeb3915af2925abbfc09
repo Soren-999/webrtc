@@ -16,6 +16,23 @@
       "message": "Can you please take a look? Mostly a mechanical change with no functional change, \"Expand all\" view makes reviewing significantly easier.",
       "revId": "4ce3a8e40563a348aa93eeb3915af2925abbfc09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c779eac6_c4edaa62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-06-26T07:59:34Z",
+      "side": 1,
+      "message": "Thanks for doing this. As you state, some of the code is very old and has not been updated/maintained in a long time. Most of the ADM implementations for desktop platforms (Mac, Windows and Linux) are in a similar state and are mainly used as drivers for tests these days. Still, glad to the some improvements here.",
+      "revId": "4ce3a8e40563a348aa93eeb3915af2925abbfc09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
