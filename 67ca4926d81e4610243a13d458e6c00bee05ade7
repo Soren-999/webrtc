@@ -16,6 +16,69 @@
       "message": "There was *a lot* more compiler grief involved in this than evident! Wondered if we can get rid of the STUN type but there is a pending TODO.\n\nBeware, it seems I figured out how to do stacked diffs so could properly split the actual change this enables to the next diff in the chain ;-)",
       "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d682db56_ee1cab02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-06-26T14:22:50Z",
+      "side": 1,
+      "message": "Almost LGTM",
+      "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724d2ce4_53ca25c4",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-06-26T14:22:50Z",
+      "side": 1,
+      "message": "put the entire blob into function ? (to not have to repeat it twice) ?",
+      "range": {
+        "startLine": 1578,
+        "startChar": 33,
+        "endLine": 1578,
+        "endChar": 40
+      },
+      "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d222283_2a5de622",
+        "filename": "p2p/test/fake_ice_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-06-26T14:22:50Z",
+      "side": 1,
+      "message": "1) reuse (static) function from Connection.cc\n2) for next patch (implicit ack): this also needs to be modified!",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 8
+      },
+      "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
