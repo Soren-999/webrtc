@@ -174,6 +174,20 @@ constexpr int kSupportGoogPingVersionRequestIndex = static_cast<int>(
 constexpr int kSupportGoogPingVersionResponseIndex = static_cast<int>(
     IceGoogMiscInfoBindingResponseAttributeIndex::SUPPORT_GOOG_PING_VERSION);
 
+std::optional<std::vector<uint32_t>> ParseCrc32Acks(
+    const webrtc::ArrayView<uint8_t> ack_data) {
+  if (ack_data.size() % 4 != 0) {
+    return std::nullopt;
+  }
+  std::vector<uint32_t> acks;
+  ByteBufferReader ack_reader(ack_data);
+  uint32_t ack;
+  while (ack_reader.ReadUInt32(&ack)) {
+    acks.push_back(ack);
+  }
+  return acks;
+}
+
 }  // namespace
 
 // A ConnectionRequest is a STUN binding used to determine writability.
@@ -629,6 +643,25 @@ void Connection::MaybeAddDtlsPiggybackingAttributes(StunMessage* msg) {
   }
 }
 
+void Connection::MaybeHandleDtlsPiggybackingAttributes(const StunMessage* msg) {
+  if (dtls_stun_piggyback_callbacks_.empty()) {
+    return;
+  }
+  const StunByteStringAttribute* dtls_piggyback_attr =
+      msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
+  const StunByteStringAttribute* dtls_piggyback_ack =
+      msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK);
+  std::optional<ArrayView<uint8_t>> piggyback_data;
+  if (dtls_piggyback_attr != nullptr) {
+    piggyback_data = dtls_piggyback_attr->array_view();
+  }
+  std::optional<std::vector<uint32_t>> piggyback_acks;
+  if (dtls_piggyback_ack != nullptr) {
+    piggyback_acks = ParseCrc32Acks(dtls_piggyback_ack->array_view());
+  }
+  dtls_stun_piggyback_callbacks_.recv_data(piggyback_data, piggyback_acks);
+}
+
 void Connection::HandleStunBindingOrGoogPingRequest(IceMessage* msg) {
   RTC_DCHECK_RUN_ON(network_thread_);
   // This connection should now be receiving.
@@ -671,14 +704,7 @@ void Connection::HandleStunBindingOrGoogPingRequest(IceMessage* msg) {
 
   // This is a validated stun request from remote peer.
   if (msg->type() == STUN_BINDING_REQUEST) {
-    if (!dtls_stun_piggyback_callbacks_.empty()) {
-      const StunByteStringAttribute* dtls_piggyback_attribute =
-          msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
-      const StunByteStringAttribute* dtls_piggyback_ack =
-          msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK);
-      dtls_stun_piggyback_callbacks_.recv_data(dtls_piggyback_attribute,
-                                               dtls_piggyback_ack);
-    }
+    MaybeHandleDtlsPiggybackingAttributes(msg);
     SendStunBindingResponse(msg);
   } else {
     RTC_DCHECK(msg->type() == GOOG_PING_REQUEST);
@@ -1541,20 +1567,12 @@ void Connection::OnConnectionRequestResponse(StunRequest* request,
     RTC_LOG(LS_ERROR) << "Discard GOOG_DELTA_ACK, no consumer";
   }
 
-  if (!dtls_stun_piggyback_callbacks_.empty()) {
-    const bool sent_dtls_piggyback =
-        request->msg()->GetByteString(STUN_ATTR_META_DTLS_IN_STUN) != nullptr;
-    const bool sent_dtls_piggyback_ack =
-        request->msg()->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK) !=
-        nullptr;
-    const StunByteStringAttribute* dtls_piggyback_attr =
-        response->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
-    const StunByteStringAttribute* dtls_piggyback_ack =
-        response->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK);
-    if (sent_dtls_piggyback || sent_dtls_piggyback_ack) {
-      dtls_stun_piggyback_callbacks_.recv_data(dtls_piggyback_attr,
-                                               dtls_piggyback_ack);
-    }
+  const bool sent_dtls_piggyback =
+      request->msg()->GetByteString(STUN_ATTR_META_DTLS_IN_STUN) != nullptr;
+  const bool sent_dtls_piggyback_ack =
+      request->msg()->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK) != nullptr;
+  if (sent_dtls_piggyback || sent_dtls_piggyback_ack) {
+    MaybeHandleDtlsPiggybackingAttributes(response);
   }
 }
 
