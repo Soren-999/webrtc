@@ -488,13 +488,17 @@ TEST_P(PeerConnectionIceTest, CannotAddCandidateWhenRemoteDescriptionNotSet) {
   const SocketAddress kCalleeAddress("1.1.1.1", 1111);
 
   auto caller = CreatePeerConnectionWithAudioVideo();
+  auto offer = caller->CreateOffer();
+  ASSERT_TRUE(offer);
+  ASSERT_EQ(offer->description()->contents().size(), 2u);
+  std::string mid = offer->description()->contents()[0].mid();
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
   std::unique_ptr<IceCandidate> jsep_candidate =
-      CreateIceCandidate(CN_AUDIO, 0, candidate);
+      CreateIceCandidate(mid, 0, candidate);
 
   EXPECT_FALSE(caller->pc()->AddIceCandidate(jsep_candidate.get()));
 
-  caller->CreateOfferAndSetAsLocal();
+  caller->SetLocalDescription(std::move(offer));
 
   EXPECT_FALSE(caller->pc()->AddIceCandidate(jsep_candidate.get()));
   EXPECT_METRIC_THAT(
@@ -848,8 +852,12 @@ TEST_P(PeerConnectionIceTest,
   auto candidate = CreateLocalUdpCandidate(SocketAddress("1.1.1.1", 1111));
 
   auto caller = CreatePeerConnectionWithAudioVideo();
+  auto offer = caller->CreateOffer();
+  ASSERT_TRUE(offer);
+  ASSERT_EQ(offer->description()->contents().size(), 2u);
+  std::string mid = offer->description()->contents()[0].mid();
   std::unique_ptr<IceCandidate> jsep_candidate =
-      CreateIceCandidate(CN_AUDIO, 0, candidate);
+      CreateIceCandidate(mid, 0, candidate);
 
   bool operation_completed = false;
   caller->pc()->AddIceCandidate(
