@@ -490,7 +490,7 @@ TEST_P(PeerConnectionIceTest, CannotAddCandidateWhenRemoteDescriptionNotSet) {
   auto caller = CreatePeerConnectionWithAudioVideo();
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
   std::unique_ptr<IceCandidate> jsep_candidate =
-      CreateIceCandidate(CN_AUDIO, 0, candidate);
+      CreateIceCandidate("audio", 0, candidate);
 
   EXPECT_FALSE(caller->pc()->AddIceCandidate(jsep_candidate.get()));
 
@@ -849,7 +849,7 @@ TEST_P(PeerConnectionIceTest,
 
   auto caller = CreatePeerConnectionWithAudioVideo();
   std::unique_ptr<IceCandidate> jsep_candidate =
-      CreateIceCandidate(CN_AUDIO, 0, candidate);
+      CreateIceCandidate("audio", 0, candidate);
 
   bool operation_completed = false;
   caller->pc()->AddIceCandidate(
