@@ -46,39 +46,46 @@ void TestProbing(bool use_delay_based) {
   FieldTrials key_value_config = CreateTestFieldTrials();
   SendSideBandwidthEstimation bwe(&key_value_config, &event_log);
   int64_t now_ms = 0;
-  bwe.SetMinMaxBitrate(DataRate::BitsPerSec(100000),
-                       DataRate::BitsPerSec(1500000));
-  bwe.SetSendBitrate(DataRate::BitsPerSec(200000), Timestamp::Millis(now_ms));
+  bwe.SetBitrates(DataRate::BitsPerSec(200000), DataRate::BitsPerSec(100000),
+                  DataRate::BitsPerSec(1500000), Timestamp::Millis(now_ms));
 
   const int kRembBps = 1000000;
   const int kSecondRembBps = kRembBps + 500000;
 
-  bwe.UpdatePacketsLost(/*packets_lost=*/0, /*number_of_packets=*/1,
+  bwe.UpdatePacketsLost(/*packets_lost=*/0, /*packets_received=*/1,
                         Timestamp::Millis(now_ms));
   bwe.UpdateRtt(TimeDelta::Millis(50), Timestamp::Millis(now_ms));
 
   // Initial REMB applies immediately.
   if (use_delay_based) {
-    bwe.UpdateDelayBasedEstimate(Timestamp::Millis(now_ms),
-                                 DataRate::BitsPerSec(kRembBps));
+    TransportPacketsFeedback feedback;
+    feedback.feedback_time = Timestamp::Millis(now_ms);
+    bwe.OnTransportPacketsFeedback(feedback, DataRate::BitsPerSec(kRembBps),
+                                   /*probe_bitrate=*/std::nullopt,
+                                   /*in_alr=*/false);
   } else {
     bwe.UpdateReceiverEstimate(Timestamp::Millis(now_ms),
                                DataRate::BitsPerSec(kRembBps));
   }
-  bwe.UpdateEstimate(Timestamp::Millis(now_ms));
-  EXPECT_EQ(kRembBps, bwe.target_rate().bps());
+  bwe.OnPeriodicUpdate(Timestamp::Millis(now_ms));
+  EXPECT_EQ(bwe.target_rate().bps(), kRembBps);
 
   // Second REMB doesn't apply immediately.
   now_ms += 2001;
   if (use_delay_based) {
-    bwe.UpdateDelayBasedEstimate(Timestamp::Millis(now_ms),
-                                 DataRate::BitsPerSec(kSecondRembBps));
+    TransportPacketsFeedback feedback;
+    feedback.feedback_time = Timestamp::Millis(now_ms);
+    bwe.OnTransportPacketsFeedback(feedback,
+                                   DataRate::BitsPerSec(kSecondRembBps),
+                                   /*probe_bitrate=*/std::nullopt,
+                                   /*in_alr=*/false);
   } else {
     bwe.UpdateReceiverEstimate(Timestamp::Millis(now_ms),
                                DataRate::BitsPerSec(kSecondRembBps));
   }
-  bwe.UpdateEstimate(Timestamp::Millis(now_ms));
-  EXPECT_EQ(kRembBps, bwe.target_rate().bps());
+  bwe.OnPeriodicUpdate(Timestamp::Millis(now_ms));
+  // Target rate is unchanged since no loss based BWE has been produced.
+  EXPECT_EQ(bwe.target_rate().bps(), kRembBps);
 }
 
 TEST(SendSideBweTest, InitialRembWithProbing) {
@@ -95,16 +102,15 @@ TEST(SendSideBweTest, DoesntReapplyBitrateDecreaseWithoutFollowingRemb) {
       .Times(1);
   EXPECT_CALL(event_log,
               LogProxy(LossBasedBweUpdateWithBitrateAndLossFraction()))
-      .Times(1);
+      .Times(2);
   FieldTrials key_value_config = CreateTestFieldTrials();
   SendSideBandwidthEstimation bwe(&key_value_config, &event_log);
   static const int kMinBitrateBps = 100000;
   static const int kInitialBitrateBps = 1000000;
   int64_t now_ms = 1000;
-  bwe.SetMinMaxBitrate(DataRate::BitsPerSec(kMinBitrateBps),
-                       DataRate::BitsPerSec(1500000));
-  bwe.SetSendBitrate(DataRate::BitsPerSec(kInitialBitrateBps),
-                     Timestamp::Millis(now_ms));
+  bwe.SetBitrates(DataRate::BitsPerSec(kInitialBitrateBps),
+                  DataRate::BitsPerSec(kMinBitrateBps),
+                  DataRate::BitsPerSec(1500000), Timestamp::Millis(now_ms));
 
   static const uint8_t kFractionLoss = 128;
   static const int64_t kRttMs = 50;
@@ -115,13 +121,14 @@ TEST(SendSideBweTest, DoesntReapplyBitrateDecreaseWithoutFollowingRemb) {
   EXPECT_EQ(0, bwe.round_trip_time().ms());
 
   // Signal heavy loss to go down in bitrate.
-  bwe.UpdatePacketsLost(/*packets_lost=*/50, /*number_of_packets=*/100,
+  bwe.UpdatePacketsLost(/*packets_lost=*/50, /*packets_received=*/50,
                         Timestamp::Millis(now_ms));
   bwe.UpdateRtt(TimeDelta::Millis(kRttMs), Timestamp::Millis(now_ms));
 
   // Trigger an update 2 seconds later to not be rate limited.
   now_ms += 1000;
-  bwe.UpdateEstimate(Timestamp::Millis(now_ms));
+  bwe.UpdatePacketsLost(/*packets_lost=*/50, /*packets_received=*/50,
+                        Timestamp::Millis(now_ms));
   EXPECT_LT(bwe.target_rate().bps(), kInitialBitrateBps);
   // Verify that the obtained bitrate isn't hitting the min bitrate, or this
   // test doesn't make sense. If this ever happens, update the thresholds or
@@ -137,40 +144,12 @@ TEST(SendSideBweTest, DoesntReapplyBitrateDecreaseWithoutFollowingRemb) {
   // Trigger an update 2 seconds later to not be rate limited (but it still
   // shouldn't update).
   now_ms += 1000;
-  bwe.UpdateEstimate(Timestamp::Millis(now_ms));
+  bwe.OnPeriodicUpdate(Timestamp::Millis(now_ms));
 
   EXPECT_EQ(last_bitrate_bps, bwe.target_rate().bps());
   // The old loss rate should still be applied though.
   EXPECT_EQ(kFractionLoss, bwe.fraction_loss());
   EXPECT_EQ(kRttMs, bwe.round_trip_time().ms());
-}
-
-TEST(SendSideBweTest, SettingSendBitrateOverridesDelayBasedEstimate) {
-  ::testing::NiceMock<MockRtcEventLog> event_log;
-  FieldTrials key_value_config = CreateTestFieldTrials();
-  SendSideBandwidthEstimation bwe(&key_value_config, &event_log);
-  static const int kMinBitrateBps = 10000;
-  static const int kMaxBitrateBps = 10000000;
-  static const int kInitialBitrateBps = 300000;
-  static const int kDelayBasedBitrateBps = 350000;
-  static const int kForcedHighBitrate = 2500000;
-
-  int64_t now_ms = 0;
-
-  bwe.SetMinMaxBitrate(DataRate::BitsPerSec(kMinBitrateBps),
-                       DataRate::BitsPerSec(kMaxBitrateBps));
-  bwe.SetSendBitrate(DataRate::BitsPerSec(kInitialBitrateBps),
-                     Timestamp::Millis(now_ms));
-
-  bwe.UpdateDelayBasedEstimate(Timestamp::Millis(now_ms),
-                               DataRate::BitsPerSec(kDelayBasedBitrateBps));
-  bwe.UpdateEstimate(Timestamp::Millis(now_ms));
-  EXPECT_GE(bwe.target_rate().bps(), kInitialBitrateBps);
-  EXPECT_LE(bwe.target_rate().bps(), kDelayBasedBitrateBps);
-
-  bwe.SetSendBitrate(DataRate::BitsPerSec(kForcedHighBitrate),
-                     Timestamp::Millis(now_ms));
-  EXPECT_EQ(bwe.target_rate().bps(), kForcedHighBitrate);
 }
 
 TEST(RttBasedBackoff, DefaultEnabled) {
@@ -192,10 +171,9 @@ TEST(SendSideBweTest, FractionLossIsNotOverflowed) {
   static const int kMinBitrateBps = 100000;
   static const int kInitialBitrateBps = 1000000;
   int64_t now_ms = 1000;
-  bwe.SetMinMaxBitrate(DataRate::BitsPerSec(kMinBitrateBps),
-                       DataRate::BitsPerSec(1500000));
-  bwe.SetSendBitrate(DataRate::BitsPerSec(kInitialBitrateBps),
-                     Timestamp::Millis(now_ms));
+  bwe.SetBitrates(DataRate::BitsPerSec(kInitialBitrateBps),
+                  DataRate::BitsPerSec(kMinBitrateBps),
+                  DataRate::BitsPerSec(1500000), Timestamp::Millis(now_ms));
 
   now_ms += 10000;
 
@@ -216,10 +194,10 @@ TEST(SendSideBweTest, RttIsAboveLimitIfRttGreaterThanLimit) {
   static const int kMaxBitrateBps = 10000000;
   static const int kInitialBitrateBps = 300000;
   int64_t now_ms = 0;
-  bwe.SetMinMaxBitrate(DataRate::BitsPerSec(kMinBitrateBps),
-                       DataRate::BitsPerSec(kMaxBitrateBps));
-  bwe.SetSendBitrate(DataRate::BitsPerSec(kInitialBitrateBps),
-                     Timestamp::Millis(now_ms));
+  bwe.SetBitrates(DataRate::BitsPerSec(kInitialBitrateBps),
+                  DataRate::BitsPerSec(kMinBitrateBps),
+                  DataRate::BitsPerSec(kMaxBitrateBps),
+                  Timestamp::Millis(now_ms));
   bwe.UpdatePropagationRtt(/*at_time=*/Timestamp::Millis(now_ms),
                            /*propagation_rtt=*/TimeDelta::Millis(5000));
   EXPECT_TRUE(bwe.IsRttAboveLimit());
@@ -233,10 +211,10 @@ TEST(SendSideBweTest, RttIsBelowLimitIfRttLessThanLimit) {
   static const int kMaxBitrateBps = 10000000;
   static const int kInitialBitrateBps = 300000;
   int64_t now_ms = 0;
-  bwe.SetMinMaxBitrate(DataRate::BitsPerSec(kMinBitrateBps),
-                       DataRate::BitsPerSec(kMaxBitrateBps));
-  bwe.SetSendBitrate(DataRate::BitsPerSec(kInitialBitrateBps),
-                     Timestamp::Millis(now_ms));
+  bwe.SetBitrates(DataRate::BitsPerSec(kInitialBitrateBps),
+                  DataRate::BitsPerSec(kMinBitrateBps),
+                  DataRate::BitsPerSec(kMaxBitrateBps),
+                  Timestamp::Millis(now_ms));
   bwe.UpdatePropagationRtt(/*at_time=*/Timestamp::Millis(now_ms),
                            /*propagation_rtt=*/TimeDelta::Millis(1000));
   EXPECT_FALSE(bwe.IsRttAboveLimit());
