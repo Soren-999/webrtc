@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af6cc8b_d87cad62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-06-26T08:09:13Z",
+      "side": 1,
+      "message": "Also the bug you opened for this specifically.",
+      "revId": "296e184a3661514b3c67ff2044563fd586cb2704",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
