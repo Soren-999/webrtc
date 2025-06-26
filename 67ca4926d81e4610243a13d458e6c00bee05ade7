@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae832f88_3e4c81b2",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-26T17:36:10Z",
+      "side": 1,
+      "message": "More readable too!\n\nI wonder if, in particular with the next change only handling things on the response if there was something on the request is the right thing. For DTLS-in-STUN makes no difference but with general off/on it might.\n\nThat is not a refactoring though.",
+      "parentUuid": "724d2ce4_53ca25c4",
+      "range": {
+        "startLine": 1578,
+        "startChar": 33,
+        "endLine": 1578,
+        "endChar": 40
+      },
+      "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d222283_2a5de622",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-06-26T14:22:50Z",
       "side": 1,
       "message": "1) reuse (static) function from Connection.cc\n2) for next patch (implicit ack): this also needs to be modified!",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 8
+      },
+      "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314226ff_5296b9e8",
+        "filename": "p2p/test/fake_ice_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-26T17:36:10Z",
+      "side": 1,
+      "message": "lets keep it copy-pasta for now? I think we need a StunPiggybackingAckAttribute which does the parsing and doing the plumbing to expose ParseCrc32Acks temporarily does not make much sense.",
+      "parentUuid": "5d222283_2a5de622",
       "range": {
         "startLine": 582,
         "startChar": 0,
