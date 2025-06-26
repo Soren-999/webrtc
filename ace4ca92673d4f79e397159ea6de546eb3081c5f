@@ -16,6 +16,24 @@
       "message": "this and the pulse table have not been updated in... well 15 years!",
       "revId": "ace4ca92673d4f79e397159ea6de546eb3081c5f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab01bf89_5d5c30ae",
+        "filename": "modules/audio_device/linux/alsasymboltable_linux.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-26T14:47:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5dfa8850_15a60406",
+      "revId": "ace4ca92673d4f79e397159ea6de546eb3081c5f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
