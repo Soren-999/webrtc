@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7195548d_f086bf9a",
+        "filename": "pc/peer_connection_data_channel_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-26T20:39:22Z",
+      "side": 0,
+      "message": "This was working by accident.\nThe new variant is not really helpful but at least correct.",
+      "revId": "c284d0a00b427a709b27ed7008904c1fa5e54229",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
