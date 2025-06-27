@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5125ae_e355b2d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-27T18:20:27Z",
+      "side": 1,
+      "message": "That\u0027s right. Also the implementation of other classes won\u0027t call MaybeRequestLocalNetworkAccessPermission() so they should stay unchanged.",
+      "parentUuid": "4866354e_67869d8a",
+      "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a1fd180_e69aee87",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-24T08:21:53Z",
       "side": 1,
       "message": "This isn\u0027t a mock any more, it\u0027s a fake, even though it\u0027s implemented using mock technology. Suggest calling it FakeLocalNetworkAccessPermissionFactory.",
+      "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0581e98b_4baf60bc",
+        "filename": "api/test/mock_local_network_access_permission.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-27T18:20:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1fd180_e69aee87",
       "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1fbff51_16027351",
+        "filename": "p2p/base/stun_port_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-27T18:20:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "537696b4_6f514584",
+      "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "678386eb_11694e62",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-06-24T08:21:53Z",
       "side": 1,
       "message": "here too.",
+      "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d85c32d_5b44de00",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2248,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-06-27T18:20:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "678386eb_11694e62",
       "revId": "1806f9a4c5f81a9e9cac6c8a590c88b802d60c29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
