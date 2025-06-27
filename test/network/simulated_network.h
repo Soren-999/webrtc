@@ -15,12 +15,13 @@
 #include <cstdint>
 #include <deque>
 #include <functional>
+#include <memory>
 #include <optional>
-#include <queue>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "api/sequence_checker.h"
+#include "api/test/network_emulation/network_queue.h"
 #include "api/test/simulated_network.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/race_checker.h"
@@ -44,6 +45,9 @@ class RTC_EXPORT SimulatedNetwork : public SimulatedNetworkInterface {
  public:
   using Config = BuiltInNetworkBehaviorConfig;
   explicit SimulatedNetwork(Config config, uint64_t random_seed = 1);
+  SimulatedNetwork(Config config,
+                   uint64_t random_seed,
+                   std::unique_ptr<NetworkQueue> queue);
   ~SimulatedNetwork() override;
 
   // Sets a new configuration. This will affect packets that will be sent with
@@ -116,6 +120,8 @@ class RTC_EXPORT SimulatedNetwork : public SimulatedNetworkInterface {
   // Guards the data structures involved in delay and loss processing, such as
   // the packet queues.
   RaceChecker process_checker_;
+
+  std::unique_ptr<webrtc::NetworkQueue> queue_;
   // Models the capacity of the network by rejecting packets if the queue is
   // full and keeping them in the queue until they are ready to exit (according
   // to the link capacity, which cannot be violated, e.g. a 1 kbps link will
@@ -127,7 +133,7 @@ class RTC_EXPORT SimulatedNetwork : public SimulatedNetworkInterface {
   // potential packet loss or potential extra delay and without accounting for a
   // new configuration of the network, which requires a re-computation of the
   // arrival_time).
-  std::queue<PacketInfo> capacity_link_ RTC_GUARDED_BY(process_checker_);
+  std::optional<PacketInfo> capacity_link_ RTC_GUARDED_BY(process_checker_);
   // Models the extra delay of the network (see `queue_delay_ms`
   // and `delay_standard_deviation_ms` in BuiltInNetworkBehaviorConfig), packets
   // in the `delay_link_` have technically already left the network and don't

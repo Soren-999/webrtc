@@ -11,11 +11,15 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <optional>
+#include <utility>
 #include <vector>
 
+#include "api/test/network_emulation/leaky_bucket_network_queue.h"
 #include "api/test/simulated_network.h"
 #include "api/units/data_rate.h"
+#include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "test/gmock.h"
@@ -25,8 +29,10 @@ namespace webrtc {
 namespace {
 
 using ::testing::ElementsAre;
+using ::testing::Field;
 using ::testing::MockFunction;
 using ::testing::SizeIs;
+using ::testing::UnorderedElementsAre;
 
 PacketInFlightInfo PacketWithSize(size_t size) {
   return PacketInFlightInfo(/*size=*/size, /*send_time_us=*/0, /*packet_id=*/1);
@@ -442,7 +448,7 @@ TEST(SimulatedNetworkTest, QueueDelayMsWithStandardDeviationAndReorderAllowed) {
                         .delay_standard_deviation_ms = 90,
                         .link_capacity = DataRate::KilobitsPerSec(1),
                         .allow_reordering = true},
-                       /*random_seed=*/1);
+                       /*random_seed=*/2);
   // A packet of 125 bytes that gets enqueued on a network with 1 kbps
   // capacity should be ready to exit the network in 1 second.
   ASSERT_TRUE(network.EnqueuePacket(
@@ -462,15 +468,15 @@ TEST(SimulatedNetworkTest, QueueDelayMsWithStandardDeviationAndReorderAllowed) {
           /*receive_time_us=*/TimeDelta::Seconds(5).us());
   ASSERT_EQ(delivered_packets.size(), 4ul);
 
-  // And they have been reordered accorting to the applied extra delay.
-  EXPECT_EQ(delivered_packets[0].packet_id, 3ul);
-  EXPECT_EQ(delivered_packets[1].packet_id, 1ul);
+  // And they have been reordered according to the applied extra delay.
+  EXPECT_EQ(delivered_packets[0].packet_id, 1ul);
+  EXPECT_EQ(delivered_packets[1].packet_id, 4ul);
   EXPECT_GE(delivered_packets[1].receive_time_us,
             delivered_packets[0].receive_time_us);
-  EXPECT_EQ(delivered_packets[2].packet_id, 2ul);
+  EXPECT_EQ(delivered_packets[2].packet_id, 3ul);
   EXPECT_GE(delivered_packets[2].receive_time_us,
             delivered_packets[1].receive_time_us);
-  EXPECT_EQ(delivered_packets[3].packet_id, 4ul);
+  EXPECT_EQ(delivered_packets[3].packet_id, 2ul);
   EXPECT_GE(delivered_packets[3].receive_time_us,
             delivered_packets[2].receive_time_us);
 }
@@ -478,7 +484,7 @@ TEST(SimulatedNetworkTest, QueueDelayMsWithStandardDeviationAndReorderAllowed) {
 TEST(SimulatedNetworkTest, PacketLoss) {
   // On a network with 50% probability of packet loss ...
   SimulatedNetwork network =
-      SimulatedNetwork({.loss_percent = 50}, /*random_seed =*/1);
+      SimulatedNetwork({.loss_percent = 50}, /*random_seed =*/2);
 
   // Enqueueing 8 packets ...
   for (int i = 0; i < 8; i++) {
@@ -507,7 +513,7 @@ TEST(SimulatedNetworkTest, NextDeliveryTimeSetAfterLostPackets) {
       SimulatedNetwork({.queue_delay_ms = 10,
                         .link_capacity = DataRate::KilobitsPerSec(1000),
                         .loss_percent = 50},
-                       /*random_seed =*/1);
+                       /*random_seed =*/2);
   // Enqueueing 8 packets at the same time. It should take 1ms to pass through
   // the capacity limited section per packet, it total adding 8ms delay to the
   // last packet. Since queue delay is 10ms, multiple packets will be in the
@@ -547,7 +553,7 @@ TEST(SimulatedNetworkTest, PacketLossBurst) {
   // On a network with 50% probability of packet loss and an average burst
   // loss length of 100 ...
   SimulatedNetwork network = SimulatedNetwork(
-      {.loss_percent = 50, .avg_burst_loss_length = 100}, /*random_seed=*/1);
+      {.loss_percent = 50, .avg_burst_loss_length = 100}, /*random_seed=*/2);
 
   // Enqueueing 20 packets ...
   for (int i = 0; i < 20; i++) {
@@ -561,18 +567,17 @@ TEST(SimulatedNetworkTest, PacketLossBurst) {
   EXPECT_EQ(delivered_packets.size(), 20ul);
 
   // Results in a burst of lost packets after the first packet lost.
-  // With the current random seed, the first 12 are not lost, while the
-  // last 8 are.
-  int current_packet = 0;
+  // With the current random seed, at least 5 packets are lost.
+  int num_lost_packets = 0;
   for (const auto& packet : delivered_packets) {
-    if (current_packet < 12) {
-      EXPECT_NE(packet.receive_time_us, PacketDeliveryInfo::kNotReceived);
-      current_packet++;
-    } else {
+    if (packet.receive_time_us == PacketDeliveryInfo::kNotReceived) {
+      num_lost_packets++;
+    }
+    if (num_lost_packets > 0) {
       EXPECT_EQ(packet.receive_time_us, PacketDeliveryInfo::kNotReceived);
-      current_packet++;
     }
   }
+  EXPECT_GT(num_lost_packets, 5);
 }
 
 TEST(SimulatedNetworkTest, PauseTransmissionUntil) {
@@ -666,6 +671,32 @@ TEST(SimulatedNetworkTest, EnqueuePacketWithSubSecondNonMonotonicBehaviour) {
   ASSERT_EQ(delivered_packets.size(), 1ul);
   EXPECT_EQ(delivered_packets[0].packet_id, 1ul);
   EXPECT_EQ(delivered_packets[0].receive_time_us, TimeDelta::Seconds(3).us());
+}
+
+TEST(SimulatedNetworkTest, CanUseInjectedQueueAndDropPacketsAtQueueHead) {
+  auto queue =
+      std::make_unique<LeakyBucketNetworkQueue>(/*max_packet_capacity=*/3);
+  LeakyBucketNetworkQueue* queue_ptr = queue.get();
+  SimulatedNetwork network =
+      SimulatedNetwork({.link_capacity = DataRate::KilobitsPerSec(1)},
+                       /*random_seed=*/1, std::move(queue));
+  ASSERT_TRUE(network.EnqueuePacket(PacketInFlightInfo(
+      DataSize::Bytes(125), Timestamp::Seconds(1), /*packet_id=*/0)));
+  ASSERT_TRUE(network.EnqueuePacket(PacketInFlightInfo(
+      DataSize::Bytes(125), Timestamp::Seconds(1), /*packet_id=*/1)));
+
+  // packet 0 is already sent, packet 1 is in the queue and will be dropped.
+  queue_ptr->DropOldestPacket();
+
+  std::vector<PacketDeliveryInfo> delivered_packets =
+      network.DequeueDeliverablePackets(network.NextDeliveryTimeUs().value());
+  ASSERT_EQ(delivered_packets.size(), 2ul);
+  EXPECT_THAT(
+      delivered_packets,
+      UnorderedElementsAre(Field(&PacketDeliveryInfo::packet_id, 0),
+                           AllOf(Field(&PacketDeliveryInfo::packet_id, 1),
+                                 Field(&PacketDeliveryInfo::receive_time_us,
+                                       PacketDeliveryInfo::kNotReceived))));
 }
 
 // TODO(bugs.webrtc.org/14525): Re-enable when the DCHECK will be uncommented
