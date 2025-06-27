@@ -33,6 +33,24 @@
       "message": "almost LGTM:\nneeds to be added to p2p/test/fake_ice_transport.h too ?",
       "revId": "b26a6aaab7087fbd418144cd7e1ea32d778de113",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d17395_5f88c774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-27T22:47:55Z",
+      "side": 1,
+      "message": "I forgot why but remembered. The fake ICE transport doesn\u0027t store or lookup the requests associated with the response so we can\u0027t easily do what we do in the real one.",
+      "parentUuid": "bd2f7bea_3495f8fb",
+      "revId": "b26a6aaab7087fbd418144cd7e1ea32d778de113",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
