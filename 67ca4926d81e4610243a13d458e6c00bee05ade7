@@ -175,6 +175,30 @@
       },
       "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785def78_37ca3a0a",
+        "filename": "p2p/test/fake_ice_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-27T14:46:47Z",
+      "side": 1,
+      "message": "ah... adding a uint32vector attribute triggered (another, we had that recently) rant about how that part of the codebase still uses `new` ;-)\n\nI added a way to interpret a byte string attribute as a vector of uint32_t. And modernized the tests a bit while I was in the area.",
+      "parentUuid": "02880192_d604cda0",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 8
+      },
+      "revId": "67ca4926d81e4610243a13d458e6c00bee05ade7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
