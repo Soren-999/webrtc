@@ -15,6 +15,7 @@
 #include "api/function_view.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/time_utils.h"
 
 #if defined(WEBRTC_WIN)
@@ -32,8 +33,16 @@ FullScreenWindowDetector::FullScreenWindowDetector(
 
 DesktopCapturer::SourceId FullScreenWindowDetector::FindFullScreenWindow(
     DesktopCapturer::SourceId original_source_id) {
-  if (app_handler_ == nullptr ||
-      app_handler_->GetSourceId() != original_source_id) {
+  if (app_handler_ == nullptr) {
+    RTC_LOG(LS_ERROR) << "returns 0 without finding window for sourceId "
+                      << original_source_id << " because no apphandler";
+    return 0;
+  }
+  if (app_handler_->GetSourceId() != original_source_id) {
+    RTC_LOG(LS_ERROR) << "returns 0 without finding window for sourceId "
+                      << original_source_id
+                      << " because apphandler was for another id "
+                      << app_handler_->GetSourceId();
     return 0;
   }
   return app_handler_->FindFullScreenWindow(window_list_, last_update_time_ms_);
@@ -42,8 +51,9 @@ DesktopCapturer::SourceId FullScreenWindowDetector::FindFullScreenWindow(
 void FullScreenWindowDetector::UpdateWindowListIfNeeded(
     DesktopCapturer::SourceId original_source_id,
     FunctionView<bool(DesktopCapturer::SourceList*)> get_sources) {
+  // Don't skip update if app_handler_ exists.
   const bool skip_update =
-      (previous_source_id_ != 0) && (previous_source_id_ != original_source_id);
+      !app_handler_ && (previous_source_id_ != original_source_id);
   previous_source_id_ = original_source_id;
 
   // Here is an attempt to avoid redundant creating application handler in case
@@ -51,6 +61,8 @@ void FullScreenWindowDetector::UpdateWindowListIfNeeded(
   // in picker by calling SelectSource and CaptureFrame for every available
   // source.
   if (skip_update) {
+    RTC_LOG(LS_ERROR) << "return because skip_update is true for sourceId "
+                      << original_source_id;
     return;
   }
 
@@ -70,12 +82,15 @@ void FullScreenWindowDetector::UpdateWindowListIfNeeded(
   DesktopCapturer::SourceList window_list;
   if (get_sources(&window_list)) {
     last_update_time_ms_ = TimeMillis();
+
+    RTC_LOG(LS_ERROR) << __func__ << " updates window_list";
     window_list_.swap(window_list);
   }
 }
 
 void FullScreenWindowDetector::CreateApplicationHandlerIfNeeded(
     DesktopCapturer::SourceId source_id) {
+  RTC_LOG(LS_ERROR) << __func__;
   if (no_handler_source_id_ == source_id) {
     return;
   }
@@ -89,6 +104,8 @@ void FullScreenWindowDetector::CreateApplicationHandlerIfNeeded(
   if (app_handler_ == nullptr) {
     no_handler_source_id_ = source_id;
   } else {
+    RTC_LOG(LS_ERROR) << __func__
+                      << " creates or updates fullscreenpowerpointhandler";
     app_handler_->SetUseHeuristicFullscreenPowerPointWindows(
         use_heuristic_fullscreen_powerpoint_windows_);
   }

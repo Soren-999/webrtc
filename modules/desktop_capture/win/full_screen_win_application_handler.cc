@@ -107,11 +107,13 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
     int64_t timestamp) const {
   if (!UseHeuristicFullscreenPowerPointWindows() || window_list.empty()) {
+    RTC_LOG(LS_ERROR) << __func__ << " window_list size " << window_list.size();
     return 0;
   }
 
   HWND original_window = reinterpret_cast<HWND>(GetSourceId());
   if (GetWindowType(original_window) != WindowType::kEditor) {
+    RTC_LOG(LS_ERROR) << __func__;
     return 0;
   }
 
@@ -121,6 +123,8 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
   // No relevant windows with the same process id as the `original_window` were
   // found.
   if (powerpoint_windows.empty()) {
+    RTC_LOG(LS_ERROR) << __func__;
+
     return 0;
   }
 
@@ -135,6 +139,8 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     // slide show.
     if (GetWindowType(window) == WindowType::kEditor &&
         GetDocumentTitleFromEditor(window) == original_document_title) {
+      RTC_LOG(LS_ERROR) << __func__;
+
       return 0;
     }
 
@@ -142,9 +148,13 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     // document.
     if (GetWindowType(window) == WindowType::kSlideShow &&
         GetDocumentTitleFromSlideShow(window) == original_document_title) {
+      RTC_LOG(LS_ERROR) << __func__;
+
       full_screen_slide_show_id = source.id;
     }
   }
+  RTC_LOG(LS_ERROR) << __func__;
+
   return full_screen_slide_show_id;
 }
 
@@ -297,15 +307,19 @@ CreateFullScreenWinApplicationHandler(DesktopCapturer::SourceId source_id) {
   std::unique_ptr<FullScreenApplicationHandler> result;
   HWND hwnd = reinterpret_cast<HWND>(source_id);
   std::wstring exe_path = GetPathByWindowId(hwnd);
+  // RTC_LOG(LS_ERROR) << "exe_path " << exe_path;
   std::wstring file_name = FileNameFromPath(exe_path);
   std::transform(file_name.begin(), file_name.end(), file_name.begin(),
                  std::towupper);
-
+  // RTC_LOG(LS_ERROR) << "file_name " << file_name;
   if (file_name == L"POWERPNT.EXE") {
+    RTC_LOG(LS_ERROR) << "file_name is not ppy";
     result = std::make_unique<FullScreenPowerPointHandler>(source_id);
   } else if (file_name == L"SOFFICE.BIN" &&
              absl::EndsWith(WindowText(hwnd), "OpenOffice Impress")) {
     result = std::make_unique<OpenOfficeApplicationHandler>(source_id);
+  } else {
+    RTC_LOG(LS_ERROR) << "not creating anything";
   }
 
   return result;

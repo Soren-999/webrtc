@@ -259,7 +259,9 @@ bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
               full_screen_window_detector_->UseHeuristicForWGC()
           ? full_screen_window_detector_->FindFullScreenWindow(id)
           : 0;
-
+  RTC_LOG(LS_ERROR) << "full_screen_window_detector_->UseHeuristicForWGC() "
+                    << full_screen_window_detector_->UseHeuristicForWGC();
+  RTC_LOG(LS_ERROR) << "full_screen_source_id  " << full_screen_source_id;
   // `capture_id` represents the SourceId used to create  the `capture_source_`,
   // which is the module responsible for capturing the frames.
   auto capture_id = full_screen_source_id ? full_screen_source_id : id;
@@ -348,6 +350,7 @@ void WgcCapturerWin::CaptureFrame() {
 
   // Feed the actual list of windows into full screen window detector.
   if (full_screen_window_detector_) {
+    RTC_LOG(LS_ERROR) << __func__;
     full_screen_window_detector_->UpdateWindowListIfNeeded(
         selected_source_id_, [this](DesktopCapturer::SourceList* sources) {
           return GetSourceList(sources);
