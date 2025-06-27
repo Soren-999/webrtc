@@ -10,8 +10,6 @@
 
 #include "api/transport/stun.h"
 
-#include <string.h>
-
 #include <algorithm>  // IWYU pragma: keep
 #include <cstdint>
 #include <cstring>
@@ -1120,6 +1118,20 @@ StunByteStringAttribute::~StunByteStringAttribute() {
 
 StunAttributeValueType StunByteStringAttribute::value_type() const {
   return STUN_VALUE_BYTE_STRING;
+}
+
+std::optional<std::vector<uint32_t>> StunByteStringAttribute::GetUInt32Vector()
+    const {
+  if (length() % 4 != 0) {
+    return std::nullopt;
+  }
+  std::vector<uint32_t> values;
+  ByteBufferReader reader(array_view());
+  uint32_t value;
+  while (reader.ReadUInt32(&value)) {
+    values.push_back(value);
+  }
+  return values;
 }
 
 void StunByteStringAttribute::CopyBytes(absl::string_view bytes) {
