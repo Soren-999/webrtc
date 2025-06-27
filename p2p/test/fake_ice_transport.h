@@ -588,6 +588,14 @@ class FakeIceTransport : public IceTransportInternal {
         if (dtls_piggyback_ack) {
           piggyback_ack = dtls_piggyback_ack->GetUInt32Vector();
         }
+
+        if (sent_dtls_piggyback && piggyback_acks) {
+          auto request_dtls_piggyback =
+              request->msg()->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
+          uint32_t sent_hash =
+              ComputeDtlsPacketHash(request_dtls_piggyback->array_view());
+          piggyback_acks->push_back(sent_hash);
+        }
         dtls_stun_piggyback_callbacks_.recv_data(piggyback_attr, piggyback_ack);
       }
 
