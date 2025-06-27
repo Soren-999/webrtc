@@ -16,6 +16,24 @@
       "message": "Use `VideoFrameBufferToString`",
       "revId": "463e7901326b348dacbcb59edfecb06530c6861b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db4dccd_9b301aa4",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-27T09:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35167bc3_3f35b09f",
+      "revId": "463e7901326b348dacbcb59edfecb06530c6861b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
