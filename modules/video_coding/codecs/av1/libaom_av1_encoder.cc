@@ -214,7 +214,7 @@ int LibaomAv1Encoder::InitEncode(const VideoCodec* codec_settings,
   }
   if (inited_) {
     RTC_LOG(LS_WARNING) << "Initing LibaomAv1Encoder without first releasing.";
-    Release();
+    // Release();
   }
   encoder_settings_ = *codec_settings;
 
@@ -242,12 +242,14 @@ int LibaomAv1Encoder::InitEncode(const VideoCodec* codec_settings,
   }
 
   // Initialize encoder configuration structure with default values
-  aom_codec_err_t ret =
-      aom_codec_enc_config_default(aom_codec_av1_cx(), &cfg_, kUsageProfile);
-  if (ret != AOM_CODEC_OK) {
-    RTC_LOG(LS_WARNING) << "LibaomAv1Encoder::EncodeInit returned " << ret
-                        << " on aom_codec_enc_config_default.";
-    return WEBRTC_VIDEO_CODEC_ERROR;
+  if (!inited_) {
+    aom_codec_err_t ret =
+        aom_codec_enc_config_default(aom_codec_av1_cx(), &cfg_, kUsageProfile);
+    if (ret != AOM_CODEC_OK) {
+      RTC_LOG(LS_WARNING) << "LibaomAv1Encoder::EncodeInit returned " << ret
+                          << " on aom_codec_enc_config_default.";
+      return WEBRTC_VIDEO_CODEC_ERROR;
+    }
   }
 
   // Overwrite default config with input encoder settings & RTC-relevant values.
@@ -284,7 +286,9 @@ int LibaomAv1Encoder::InitEncode(const VideoCodec* codec_settings,
   aom_codec_flags_t flags = 0;
 
   // Initialize an encoder instance.
-  ret = aom_codec_enc_init(&ctx_, aom_codec_av1_cx(), &cfg_, flags);
+  aom_codec_err_t ret =
+      inited_ ? aom_codec_enc_config_set(&ctx_, &cfg_)
+              : aom_codec_enc_init(&ctx_, aom_codec_av1_cx(), &cfg_, flags);
   if (ret != AOM_CODEC_OK) {
     RTC_LOG(LS_WARNING) << "LibaomAv1Encoder::EncodeInit returned " << ret
                         << " on aom_codec_enc_init.";

@@ -687,5 +687,40 @@ TEST(LibaomAv1EncoderTest, EnableDisableSpatialLayersWithSvcController) {
   }
 }
 
+TEST(LibaomAv1EncoderTest, ChangeResolutionWithoutKeyFrame) {
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateLibaomAv1Encoder(CreateEnvironment());
+  VideoCodec codec_settings = DefaultCodecSettings();
+  codec_settings.SetScalabilityMode(ScalabilityMode::kL1T1);
+  ASSERT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
+            WEBRTC_VIDEO_CODEC_OK);
+
+  VideoEncoder::RateControlParameters rate_parameters;
+  rate_parameters.framerate_fps = 30;
+  rate_parameters.bitrate.SetBitrate(/*spatial_index=*/0, 0, 300'000);
+  encoder->SetRates(rate_parameters);
+
+  EncodedVideoFrameProducer producer(*encoder);
+
+  std::vector<EncodedVideoFrameProducer::EncodedFrame> encoded_frames =
+      producer.SetNumInputFrames(1).Encode();
+  ASSERT_THAT(encoded_frames, SizeIs(1));
+  EXPECT_THAT(encoded_frames[0].encoded_image._frameType,
+              Eq(VideoFrameType::kVideoFrameKey));
+
+  // codec_settings.width /= 2;
+  // codec_settings.height /= 2;
+  ASSERT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
+            WEBRTC_VIDEO_CODEC_OK);
+
+  encoded_frames =
+      producer.SetResolution({codec_settings.width, codec_settings.height})
+          .SetNumInputFrames(1)
+          .Encode();
+  ASSERT_THAT(encoded_frames, SizeIs(1));
+  EXPECT_THAT(encoded_frames[0].encoded_image._frameType,
+              Eq(VideoFrameType::kVideoFrameDelta));
+}
+
 }  // namespace
 }  // namespace webrtc
