@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e2369f68_5f287314",
+        "filename": "p2p/base/p2p_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-28T17:37:36Z",
+      "side": 0,
+      "message": "lets keep them as is but reduce the webrtc usage to a place closely associated with plan-b so we do not forget removing them!",
+      "parentUuid": "a321e68f_71d2654a",
+      "revId": "c284d0a00b427a709b27ed7008904c1fa5e54229",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7195548d_f086bf9a",
         "filename": "pc/peer_connection_data_channel_unittest.cc",
         "patchSetId": 1
