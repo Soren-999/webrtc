@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a321e68f_71d2654a",
+        "filename": "p2p/base/p2p_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-28T05:34:51Z",
+      "side": 0,
+      "message": "Unfortuately other code depends on this, so do the [[deprecated]] thing rather than removing them, and add a comment that this is only used in (deprecated) Plan B.\nPerhaps modernize things a bit by making them constexpr rather than declared in 2 places?",
+      "revId": "c284d0a00b427a709b27ed7008904c1fa5e54229",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7195548d_f086bf9a",

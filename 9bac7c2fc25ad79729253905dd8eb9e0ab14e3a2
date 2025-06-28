@@ -16,6 +16,23 @@
       "message": "Taking the scattered pieces of wood labelled \"plan b\" and putting them into a single central ... pyre ;-)",
       "revId": "9bac7c2fc25ad79729253905dd8eb9e0ab14e3a2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e892fc4_7aba7e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-28T05:34:51Z",
+      "side": 1,
+      "message": "Looks like a no-change cleanup (except for values in test).\nUnfortunately non-WebRTC code relies on those constants.",
+      "revId": "9bac7c2fc25ad79729253905dd8eb9e0ab14e3a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
