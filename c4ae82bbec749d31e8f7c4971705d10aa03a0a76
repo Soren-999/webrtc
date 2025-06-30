@@ -39,6 +39,30 @@
       },
       "revId": "c4ae82bbec749d31e8f7c4971705d10aa03a0a76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e91f87_193658cc",
+        "filename": "api/transport/stun.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-30T13:56:40Z",
+      "side": 1,
+      "message": "That would be the constructor.\n\nNot sure whether that is going to be easier but worth a try as a separate CL (which I think will be just as big as this one)",
+      "parentUuid": "fd46c82f_82a403f8",
+      "range": {
+        "startLine": 533,
+        "startChar": 39,
+        "endLine": 533,
+        "endChar": 54
+      },
+      "revId": "c4ae82bbec749d31e8f7c4971705d10aa03a0a76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
