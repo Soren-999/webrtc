@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1c04eb_0eef0be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-06-30T04:52:33Z",
+      "side": 1,
+      "message": "1) LGTM\n2) I think you should add a SetUint32Vector (for symmetry with the GetUint32Vector)\nb) best would be if this would be a separate patch, but...",
+      "revId": "c4ae82bbec749d31e8f7c4971705d10aa03a0a76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd46c82f_82a403f8",
+        "filename": "api/transport/stun.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-06-30T04:52:33Z",
+      "side": 1,
+      "message": "Get requires a SetUint32Vector() too ?\nalso move this into separate patch ? (that can be easily stamped)",
+      "range": {
+        "startLine": 533,
+        "startChar": 39,
+        "endLine": 533,
+        "endChar": 54
+      },
+      "revId": "c4ae82bbec749d31e8f7c4971705d10aa03a0a76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
