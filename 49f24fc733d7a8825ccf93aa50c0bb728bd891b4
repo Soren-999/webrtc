@@ -33,6 +33,24 @@
       "message": "Is the purpose of these empty field trials to isolate the tests from field trials inherited from the environment?",
       "revId": "49f24fc733d7a8825ccf93aa50c0bb728bd891b4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6721d81_79d786f3",
+        "filename": "api/video/frame_buffer_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-30T10:59:57Z",
+      "side": 1,
+      "message": "no, this field_trials are passed to FrameBuffer 2 lines below.\n(both ScopedKeyValueConfig and FieldTrials are derived from FieldTrialsView that FrameBuffer uses)\n\nFieldTrials that are unused would bring no value as this class doesn\u0027t modify any global state.",
+      "parentUuid": "3321cc99_4ed7ebf3",
+      "revId": "49f24fc733d7a8825ccf93aa50c0bb728bd891b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
