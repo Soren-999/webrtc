@@ -16,6 +16,24 @@
       "message": "I\u0027d like to [[deprecate]] them so that it becomes clear they will disappear. We can use the #pragma trick to allow them where we have to have them for backwards compatibility.",
       "revId": "a63ae1eb9aa0e5686168edea5088b36dcb9cfe28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942de725_992b1f89",
+        "filename": "p2p/base/p2p_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-30T17:54:36Z",
+      "side": 1,
+      "message": "Indeed!\n\nWe also have rtc_base/ignore_wundef.h which might reduce this three-line exercise to two lines if we intend to use this more often...",
+      "parentUuid": "209c6086_11bc019c",
+      "revId": "a63ae1eb9aa0e5686168edea5088b36dcb9cfe28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
