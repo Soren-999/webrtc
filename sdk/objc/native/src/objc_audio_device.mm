@@ -551,6 +551,10 @@ void ObjCAudioDeviceModule::HandleAudioInputParametersChange() {
   RTC_DLOG_F(LS_VERBOSE) << "";
   RTC_DCHECK_RUN_ON(&thread_checker_);
 
+  if (record_fine_audio_buffer_) {
+    record_fine_audio_buffer_->ResetRecord();
+  }
+
   if (UpdateAudioParameters(record_parameters_,
                             RecordParameters(audio_device_))) {
     UpdateInputAudioDeviceBuffer();
@@ -562,6 +566,10 @@ void ObjCAudioDeviceModule::HandleAudioInputParametersChange() {
 void ObjCAudioDeviceModule::HandleAudioOutputParametersChange() {
   RTC_DLOG_F(LS_VERBOSE) << "";
   RTC_DCHECK_RUN_ON(&thread_checker_);
+
+  if (playout_fine_audio_buffer_) {
+    playout_fine_audio_buffer_->ResetPlayout();
+  }
 
   if (UpdateAudioParameters(playout_parameters_,
                             PlayoutParameters(audio_device_))) {

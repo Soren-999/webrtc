@@ -248,15 +248,11 @@ void AudioDeviceBuffer::SetVQEData(int play_delay_ms, int rec_delay_ms) {
   rec_delay_ms_ = rec_delay_ms;
 }
 
-int32_t AudioDeviceBuffer::SetRecordedBuffer(const void* audio_buffer,
-                                             size_t samples_per_channel) {
-  return SetRecordedBuffer(audio_buffer, samples_per_channel, std::nullopt);
-}
-
 int32_t AudioDeviceBuffer::SetRecordedBuffer(
     const void* audio_buffer,
     size_t samples_per_channel,
-    std::optional<int64_t> capture_timestamp_ns) {
+    std::optional<int64_t> capture_timestamp_ns,
+    bool is_discontinuous) {
   // Copy the complete input buffer to the local buffer.
   const size_t old_size = rec_buffer_.size();
   rec_buffer_.SetData(static_cast<const int16_t*>(audio_buffer),
@@ -266,6 +262,8 @@ int32_t AudioDeviceBuffer::SetRecordedBuffer(
   if (old_size != rec_buffer_.size()) {
     RTC_LOG(LS_INFO) << "Size of recording buffer: " << rec_buffer_.size();
   }
+
+  is_discontinuous_ = is_discontinuous;
 
   if (capture_timestamp_ns) {
     int64_t align_offsync_estimation_time = TimeMicros();
@@ -322,7 +320,7 @@ int32_t AudioDeviceBuffer::DeliverRecordedData() {
   int32_t res = audio_transport_cb_->RecordedDataIsAvailable(
       rec_buffer_.data(), frames, bytes_per_frame, rec_channels_,
       rec_sample_rate_, total_delay_ms, 0, 0, typing_status_,
-      new_mic_level_dummy, capture_timestamp_ns_);
+      new_mic_level_dummy, capture_timestamp_ns_, is_discontinuous_);
   if (res == -1) {
     RTC_LOG(LS_ERROR) << "RecordedDataIsAvailable() failed";
   }

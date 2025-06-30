@@ -95,6 +95,7 @@ class FineAudioBuffer {
   BufferT<int16_t> record_buffer_;
   // Contains latest delay estimate given to GetPlayoutData().
   int playout_delay_ms_ = 0;
+  uint32_t deliver_recorded_data_count_ = 0;
 };
 
 }  // namespace webrtc
