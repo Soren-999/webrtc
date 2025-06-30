@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '0a369bd35945bbabd84e8a6c61a898603699a4fa',
+  'chromium_revision': '90fcbd1781c5c25296accfd934004c2869fd80ad',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@de5b56f3da330d52b3df5d2955e3c67759542a93',
+    'https://chromium.googlesource.com/chromium/src/build@d2690366bcb4557e1f17939345c37dc9d1da953e',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@f7862e515c44313f6942517fef6d7718d92283d3',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@93f68eb52f7c6485ad68be748c43deebe9c0a598',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@4b564acbceaf91bb72faf037b87e8d866b8ef6e2',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@0c0e5c272bfc19d269c68697b1fe0e30e20b44f1',
+    'https://chromium.googlesource.com/chromium/src/testing@73b3e4328156b113c2a3f64bb8e3681ee367f48d',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@05e78517da5dc3adea210622a08acf2cab7db595',
+    'https://chromium.googlesource.com/chromium/src/third_party@a323b6af54d4bc49547de927349a7b64aa9a0d0d',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -323,7 +323,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@02570151a883c93800bd336774e26d2bad8fee0d',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@97c89c7a7b7a78a998e98790ec8989ea72d48123',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@00de13db4f2f71ffa23bfd8a41615fbcb68fc657',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@5bbf35ae6801f579c523893176789774c0726e22',
 
@@ -421,7 +421,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/error_prone',
-               'version': 'KOECi08Fw4fRTVXkKocxg94coB-e_dlcHRokC21yxyoC',
+               'version': 'SUR9K2aNds6dKwrLTemfqjH4V0MHxW-rYXbm7dFLwMEC',
           },
       ],
       'condition': 'checkout_android',
@@ -579,7 +579,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '5192b52b266bf5840929a30ac36037cf4f6eb2b7',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '019fd3a81e47adc6bf99b2fcc32ae8fbc8648772',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + '28bf5df73ef2f345a936d9cc95d64ba8ed426a53',
   'src/third_party/libvpx/source/libvpx':
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@740a7d87053009670a4d2158bb03351754e50740',
+    'https://chromium.googlesource.com/chromium/src/tools@29c705b570958e2b1315656e5bb935d0b7b6d918',
 
   'src/third_party/espresso': {
       'packages': [
@@ -677,7 +677,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'S2w6RUuVgvWR_5_Wroda8JA1Ye98v_unhD5qZEtEp1EC',
+          'version': 'w54q1FmsAnoW84wRiVdrixqadZb5MTS3xUN_Dm_DDbMC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
