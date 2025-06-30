@@ -83,6 +83,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73f6182d_f7fa4e18",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T09:29:18Z",
+      "side": 1,
+      "message": "Let\u0027s rephrase this part. Maybe something like \"Only next_packet_to_deliver_info_  (which has info about the first packet in queue_) has ...\".\n\nCan we also remove the concept of \"narrow section\"? With the proper queue types we can probably drop it. Right?",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 16
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91556618_2bcf7fa8",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T09:29:18Z",
+      "side": 1,
+      "message": "This comment also needs to be updated.",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4fbbfe1_4a53629e",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T09:29:18Z",
+      "side": 1,
+      "message": "Nit, also comments in this function needs to be updated.",
+      "range": {
+        "startLine": 241,
+        "startChar": 26,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d5c2157_78c8d88a",
         "filename": "test/network/simulated_network.h",
         "patchSetId": 2
@@ -122,6 +191,29 @@
         "startChar": 9,
         "endLine": 131,
         "endChar": 21
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2fbc20_74bee18a",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T09:29:18Z",
+      "side": 1,
+      "message": "Rename this to `next_packet_to_deliver_info_`?",
+      "range": {
+        "startLine": 136,
+        "startChar": 28,
+        "endLine": 136,
+        "endChar": 42
       },
       "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
