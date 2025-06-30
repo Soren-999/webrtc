@@ -15,8 +15,7 @@
 
 namespace webrtc {
 namespace field_trial {
-#if GTEST_HAS_DEATH_TEST && RTC_DCHECK_IS_ON && !defined(WEBRTC_ANDROID) && \
-    !defined(WEBRTC_EXCLUDE_FIELD_TRIAL_DEFAULT)
+#if GTEST_HAS_DEATH_TEST && RTC_DCHECK_IS_ON && !defined(WEBRTC_ANDROID)
 TEST(FieldTrialValidationTest, AcceptsValidInputs) {
   InitFieldTrialsFromString("");
   InitFieldTrialsFromString("Audio/Enabled/");
@@ -101,7 +100,6 @@ TEST(FieldTrialMergingTest, HandlesEmptyInput) {
   EXPECT_EQ(MergeFieldTrialsStrings("", ""), "");
 }
 #endif  // GTEST_HAS_DEATH_TEST && RTC_DCHECK_IS_ON && !defined(WEBRTC_ANDROID)
-        // && !defined(WEBRTC_EXCLUDE_FIELD_TRIAL_DEFAULT)
 
 }  // namespace field_trial
 }  // namespace webrtc
