@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39fdb61_00c541b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-06-30T10:40:50Z",
+      "side": 1,
+      "message": "Mostly LGTM.",
+      "revId": "2581ed97614ec9e92ca9822b1fffb09c4ada48f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3674584_3582547c",
+        "filename": "modules/congestion_controller/goog_cc/goog_cc_network_control.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-06-30T10:40:50Z",
+      "side": 1,
+      "message": "Move it closer to where acknowledged_bitrate is used.",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 73
+      },
+      "revId": "2581ed97614ec9e92ca9822b1fffb09c4ada48f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2108c196_41cab0b5",
+        "filename": "modules/congestion_controller/goog_cc/loss_based_bwe.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-06-30T10:40:50Z",
+      "side": 1,
+      "message": "maybe the acked bitrate should be a param of UpdateBandwidthEstimate, then remove the SetAcknowledgedBitrate method. Could be done in a follow-up cl.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 52
+      },
+      "revId": "2581ed97614ec9e92ca9822b1fffb09c4ada48f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56797a3d_a5083d76",
+        "filename": "modules/congestion_controller/goog_cc/loss_based_bwe.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-06-30T10:40:50Z",
+      "side": 1,
+      "message": "nit this name is a bit long, so maybe estimator_v2_, or loss_based_bwe_v2?",
+      "range": {
+        "startLine": 77,
+        "startChar": 34,
+        "endLine": 77,
+        "endChar": 68
+      },
+      "revId": "2581ed97614ec9e92ca9822b1fffb09c4ada48f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07ddfa9_9f315927",
+        "filename": "modules/congestion_controller/goog_cc/send_side_bandwidth_estimation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-06-30T10:40:50Z",
+      "side": 1,
+      "message": "This changes the current behavior, I think.\n\nThe current behavior: if delay_based_limit \u003e receiver limit, then delay_based_limit will be used.\nNew impl: receiver_limit_ will be used.",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 52
+      },
+      "revId": "2581ed97614ec9e92ca9822b1fffb09c4ada48f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
