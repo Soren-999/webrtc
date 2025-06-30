@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209c6086_11bc019c",
+        "filename": "p2p/base/p2p_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T09:44:47Z",
+      "side": 1,
+      "message": "I\u0027d like to [[deprecate]] them so that it becomes clear they will disappear. We can use the #pragma trick to allow them where we have to have them for backwards compatibility.",
+      "revId": "a63ae1eb9aa0e5686168edea5088b36dcb9cfe28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
