@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85e1fa3_88ef9aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-30T17:57:36Z",
+      "side": 1,
+      "message": "Needs internal bot run and *may* need an internal update.",
+      "revId": "688f7721faa50baaaeb1f2af4bd240f11ff20b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
