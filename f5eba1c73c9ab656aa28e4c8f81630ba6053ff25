@@ -16,6 +16,115 @@
       "message": "Please?",
       "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e568ae_f2f1ee8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T08:26:59Z",
+      "side": 1,
+      "message": "Done a quick pass.\n\nI need to take another look at `test/network/simulated_network.cc` in 30 minutes.",
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e2b267_7b2d9e18",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T08:26:59Z",
+      "side": 1,
+      "message": "std::move?",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94018dad_fc315d8c",
+        "filename": "api/test/network_emulation_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T08:26:59Z",
+      "side": 1,
+      "message": "Super nit :)\n\nLet\u0027s extract this into a tmp variable:\n\n```\nsize_t max_packet_capacity ...\nnetwork_queue \u003d std::make_unique\u003cLeakyBucketNetworkQueue\u003e(max_packet_capacity);\n```",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 20
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5c2157_78c8d88a",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T08:26:59Z",
+      "side": 1,
+      "message": "This comment needs to be updated (maybe move above queue_ and slightly update it?).",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30072756_efcb5508",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-06-30T08:26:59Z",
+      "side": 1,
+      "message": "Let\u0027s remove \"head of the\", this invariant still holds but there is no queue anymore.",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
