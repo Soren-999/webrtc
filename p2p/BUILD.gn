@@ -1288,6 +1288,7 @@ if (rtc_include_tests) {
       "../rtc_base/network:sent_packet",
       "../rtc_base/third_party/sigslot",
       "../system_wrappers:metrics",
+      "../test:create_test_field_trials",
       "../test:explicit_key_value_config",
       "../test:scoped_key_value_config",
       "../test:test_support",
