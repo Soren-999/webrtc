@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c0524f_ae2b0196",
+        "filename": "modules/video_coding/timing/timestamp_extrapolator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2025-07-01T15:40:46Z",
+      "side": 1,
+      "message": "maybe const",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 9
+      },
+      "revId": "8ad2025a843fb14a37dc55c829a13545827fab16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4eddfec_0cb4708f",
+        "filename": "modules/video_coding/timing/timestamp_extrapolator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2025-07-01T15:40:46Z",
+      "side": 1,
+      "message": "maybe have an early return false if not has_value / not enabled",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 50
+      },
+      "revId": "8ad2025a843fb14a37dc55c829a13545827fab16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feccedff_8ae9b050",
+        "filename": "modules/video_coding/timing/timestamp_extrapolator_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2025-07-01T15:40:46Z",
+      "side": 1,
+      "message": "AffectedBy",
+      "range": {
+        "startLine": 394,
+        "startChar": 48,
+        "endLine": 394,
+        "endChar": 56
+      },
+      "revId": "8ad2025a843fb14a37dc55c829a13545827fab16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
