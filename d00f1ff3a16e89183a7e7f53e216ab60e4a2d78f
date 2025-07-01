@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db82ee6_d572f868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-07-01T13:46:33Z",
+      "side": 1,
+      "message": "Hello Henrik and Jakob,\n\nCould you please review this CL? It is the first in a series addressing continuous audio RTP timestamps sent when recorded audio is discontinuous. In such cases, a lip-sync issue can occur. Audio recording discontinuity may happen due to audio device interruption or switching between different hardware on mobile phones.\n\nThanks a lot in advance,\nYury.",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
