@@ -43,8 +43,8 @@ const webrtc::SocketAddress kStunAddr("99.99.99.1", webrtc::STUN_SERVER_PORT);
 const webrtc::SocketAddress kTurnUdpIntAddr("99.99.99.3",
                                             webrtc::STUN_SERVER_PORT);
 const webrtc::RelayCredentials kRelayCredentials("test", "test");
-const char kIceUfrag[] = "UF00";
-const char kIcePwd[] = "TESTICEPWD00000000000000";
+constexpr char kIceUfrag[] = "UF00";
+constexpr char kIcePwd[] = "TESTICEPWD00000000000000";
 
 }  // namespace
 

@@ -490,7 +490,7 @@ TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
 namespace {
 const int kBitrateKbps = 200;
 const int kMinPixelsPerFrame = 1;
-const char kFieldTrial[] = "WebRTC-VP8-Forced-Fallback-Encoder-v2";
+constexpr char kFieldTrial[] = "WebRTC-VP8-Forced-Fallback-Encoder-v2";
 }  // namespace
 
 class ForcedFallbackTest : public VideoEncoderSoftwareFallbackWrapperTestBase {
