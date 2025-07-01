@@ -34,6 +34,7 @@
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/p2p_transport_channel.h"
 #include "p2p/base/transport_description.h"
+#include "p2p/dtls/dtls_transport_internal.h"
 #include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
 #include "pc/rtp_transport.h"
@@ -663,6 +664,10 @@ bool JsepTransport::GetTransportStats(DtlsTransportInternal* dtls_transport,
   dtls_transport->GetSrtpCryptoSuite(&substats.srtp_crypto_suite);
   dtls_transport->GetSslCipherSuite(&substats.ssl_cipher_suite);
   substats.tls_cipher_suite_name = dtls_transport->GetTlsCipherSuiteName();
+  int tls_group_id = dtls_transport->GetSslGroupId();
+  if (tls_group_id > 0) {
+    substats.tls_group_id = tls_group_id;
+  }
   substats.dtls_state = dtls_transport->dtls_state();
   SSLRole dtls_role;
   if (dtls_transport->GetDtlsRole(&dtls_role)) {
