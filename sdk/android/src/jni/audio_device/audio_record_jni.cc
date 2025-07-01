@@ -253,7 +253,8 @@ void AudioRecordJni::DataIsRecorded(
     return;
   }
   audio_device_buffer_->SetRecordedBuffer(
-      direct_buffer_address_, frames_per_buffer_, capture_timestamp_ns);
+      direct_buffer_address_, frames_per_buffer_, capture_timestamp_ns,
+      /*is_discontinuous=*/false);
   // We provide one (combined) fixed delay estimate for the APM and use the
   // `playDelayMs` parameter only. Components like the AEC only sees the sum
   // of `playDelayMs` and `recDelayMs`, hence the distributions does not matter.
