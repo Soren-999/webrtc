@@ -431,6 +431,7 @@ static const NSUInteger kNumIgnoreFirstCallbacks = 50;
     XCTAssertEqual(0u, currentMicLevel);
     XCTAssertFalse(keyPressed);
     XCTAssertTrue(estimatedCaptureTimeNs.has_value());
+    XCTAssertEqual(num_callbacks == 0, isDiscontinuous);
     if (++num_callbacks == kNumCallbacks) {
       [recordExpectation fulfill];
     }
