@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53376889_0d082bc9",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:02:51Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/396843/comment/f7c6d331_8423f637/ wanted it the other way ;-)",
+      "parentUuid": "2489cf56_9b49a54d",
+      "revId": "f9e87a47a54c802aa93ade60f8acc517493b7bba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3376bb4c_076c27df",
         "filename": "pc/sdp_munging_detector_unittest.cc",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-01T16:43:31Z",
       "side": 1,
       "message": "Check error matches what is expected.",
+      "range": {
+        "startLine": 525,
+        "startChar": 11,
+        "endLine": 525,
+        "endChar": 16
+      },
+      "revId": "f9e87a47a54c802aa93ade60f8acc517493b7bba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36807793_8b86a561",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:02:51Z",
+      "side": 1,
+      "message": "API weirdness, the wrapper only returns true if there was no error but it needs an error for this variant.",
+      "parentUuid": "3376bb4c_076c27df",
       "range": {
         "startLine": 525,
         "startChar": 11,
