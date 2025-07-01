@@ -46,6 +46,9 @@ class AudioTransport {
                                           bool keyPressed,
                                           uint32_t& newMicLevel) = 0;  // NOLINT
 
+  // TODO(bugs.webrtc.org/13620) Remove this function
+  [[deprecated(
+      "Use the most specific overload of RecordedDataIsAvailable() instead.")]]
   virtual int32_t RecordedDataIsAvailable(
       const void* audioSamples,
       size_t nSamples,
@@ -57,10 +60,31 @@ class AudioTransport {
       uint32_t currentMicLevel,
       bool keyPressed,
       uint32_t& newMicLevel,
-      std::optional<int64_t> /* estimatedCaptureTimeNS */) {  // NOLINT
-    // TODO(webrtc:13620) Make the default behaver of the new API to behave as
-    // the old API. This can be pure virtual if all uses of the old API is
-    // removed.
+      std::optional<int64_t> estimatedCaptureTimeNS) {
+    return RecordedDataIsAvailable(
+        audioSamples, nSamples, nBytesPerSample, nChannels, samplesPerSec,
+        totalDelayMS, clockDrift, currentMicLevel, keyPressed, newMicLevel,
+        estimatedCaptureTimeNS, /* is_discontinuous= */ false);
+  }
+
+  // TODO(webrtc:13620) Make the default behaver of the new API to behave as
+  // the old API. This can be pure virtual if all uses of the old API is
+  // removed.
+  virtual int32_t RecordedDataIsAvailable(
+      const void* audioSamples,
+      size_t nSamples,
+      size_t nBytesPerSample,
+      size_t nChannels,
+      uint32_t samplesPerSec,
+      uint32_t totalDelayMS,
+      int32_t clockDrift,
+      uint32_t currentMicLevel,
+      bool keyPressed,
+      uint32_t& newMicLevel,
+      std::optional<int64_t> /* estimatedCaptureTimeNS */,
+      bool /* isDiscontinuous */) {
+    // By default route to legacy mandatory implementation which supports
+    // neither capture timestamp nor discontinuity flag
     return RecordedDataIsAvailable(
         audioSamples, nSamples, nBytesPerSample, nChannels, samplesPerSec,
         totalDelayMS, clockDrift, currentMicLevel, keyPressed, newMicLevel);
