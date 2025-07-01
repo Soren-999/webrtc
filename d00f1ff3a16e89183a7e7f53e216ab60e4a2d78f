@@ -68,6 +68,24 @@
       "message": "Examples of how to inject external ADMs on different platforms can be found in\n\nhttps://issues.webrtc.org/u/2/issues/42230897#comment73 (iOS)\nhttps://issues.webrtc.org/u/2/issues/42230897#comment76 (iOS)\nhttps://g-issues.webrtc.org/issues/42232562 (Android)",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0dcfc27_ede339a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-07-01T14:39:47Z",
+      "side": 1,
+      "message": "\u003e I\u0027m open to a suggestions with alternative ways to fix the issue of discontinuity of audio source.\n\nYou can\u0027t just claim that this is an issue without any WebRTC client where it can be reproduced or real stats from an existing client. Also, iff it was a real problem, adding a new flag to the AudioTransport interface does not solve anything.\n\nI don\u0027t actively work in this particular code base any longer but I am still an owner and to start making API changes which affects all platforms requires rigorous planning and testing and possibly rolling out changes as an experiment etc. As is, the work is tied to a unrelated issue webrtc:426530108 which does not contain any background to why this particular work is needed.\n\nUnless you can show that a large amount of users would benefit from the change, or that it solves an existing issue in a safe manner that does not risk breaking anything else, injecting and external ADM is the way to go. We developed that option to allow users to modify the ADM as they like without risking to break other clients.\n\nIf you feels strongly about pursuing this path, you must create a new WebRTC issue and describe in much more detail what exactly you are trying to solve, how you plan to solve it, how many would benefit from your change, and how to avoid breaking existing client. Then, if many other users star your issue and claim that they have the same problem, then development might be initiated if WebRTC resources are available. But not under current circumstances.",
+      "parentUuid": "67c4f121_81846410",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
