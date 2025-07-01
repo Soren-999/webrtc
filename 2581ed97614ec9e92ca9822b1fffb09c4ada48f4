@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "23783ade_c702caa4",
+        "filename": "modules/congestion_controller/goog_cc/goog_cc_network_control.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T07:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3674584_3582547c",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 73
+      },
+      "revId": "2581ed97614ec9e92ca9822b1fffb09c4ada48f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2108c196_41cab0b5",
         "filename": "modules/congestion_controller/goog_cc/loss_based_bwe.cc",
         "patchSetId": 17
@@ -87,6 +111,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57da38b9_361571fc",
+        "filename": "modules/congestion_controller/goog_cc/loss_based_bwe.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T07:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56797a3d_a5083d76",
+      "range": {
+        "startLine": 77,
+        "startChar": 34,
+        "endLine": 77,
+        "endChar": 68
+      },
+      "revId": "2581ed97614ec9e92ca9822b1fffb09c4ada48f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07ddfa9_9f315927",
@@ -100,6 +148,30 @@
       "writtenOn": "2025-06-30T10:40:50Z",
       "side": 1,
       "message": "This changes the current behavior, I think.\n\nThe current behavior: if delay_based_limit \u003e receiver limit, then delay_based_limit will be used.\nNew impl: receiver_limit_ will be used.",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 52
+      },
+      "revId": "2581ed97614ec9e92ca9822b1fffb09c4ada48f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ade89c_f3fee99a",
+        "filename": "modules/congestion_controller/goog_cc/send_side_bandwidth_estimation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T07:40:43Z",
+      "side": 1,
+      "message": "Currently the following  is executed both when new REMB or when delay based estimate increased. New only change if receiver \u003e delay. But what has changed is that delay based is not always trusted during start phase even if there is no packet loss.\n\n\n   DataRate new_bitrate \u003d current_target_;\n    // TODO(srte): We should not allow the new_bitrate to be larger than the\n    // receiver limit here.\n    if (receiver_limit_.IsFinite())\n      new_bitrate \u003d std::max(receiver_limit_, new_bitrate);\n    if (delay_based_limit_.IsFinite()) {\n      new_bitrate \u003d std::max(delay_based_limit_, new_bitrate);\n    }\n    if (new_bitrate !\u003d current_target_) {\n      min_bitrate_history_.clear();\n      min_bitrate_history_.push_back(std::make_pair(at_time, current_target_));\n      UpdateTargetBitrate(new_bitrate, at_time);\n      return;\n    }",
+      "parentUuid": "e07ddfa9_9f315927",
       "range": {
         "startLine": 201,
         "startChar": 8,
