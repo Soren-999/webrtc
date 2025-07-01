@@ -50,6 +50,24 @@
       "message": "what caused this change to surface?",
       "revId": "688f7721faa50baaaeb1f2af4bd240f11ff20b48",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a30e37_4897e8d0",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:08:51Z",
+      "side": 1,
+      "message": "modules/video_coding/codecs/interface/mock_libvpx_interface.h now references the third_party/.. instead of \"vpx/\" and then gn_check_autofix.py did its magic.",
+      "parentUuid": "096d3338_497c4b08",
+      "revId": "688f7721faa50baaaeb1f2af4bd240f11ff20b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
