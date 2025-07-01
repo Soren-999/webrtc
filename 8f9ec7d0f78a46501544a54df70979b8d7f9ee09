@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9860c7_5db1b0ae",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-01T15:54:47Z",
+      "side": 1,
+      "message": "prefer to have using declaration in the unnamed namespace too.\n\nhttps://abseil.io/tips/119\n\n“Declare namespace aliases and using-declarations inside the innermost namespace, whether named or anonymous. (Do not add an anonymous namespace just for this purpose.)”",
+      "fixSuggestions": [
+        {
+          "fixId": "bacb00a6_27193fe9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_session_description_unittest.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "namespace {\n"
+            },
+            {
+              "path": "pc/jsep_session_description_unittest.cc",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c6d4c7_0bdd668b",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-01T15:54:47Z",
+      "side": 1,
+      "message": "I think it is good common  good practice to put everything in the anonymous namespace, including test fixture and test themself.",
+      "fixSuggestions": [
+        {
+          "fixId": "b3305ac3_6b245649",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_session_description_unittest.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/jsep_session_description_unittest.cc",
+              "range": {
+                "startLine": 561,
+                "startChar": 0,
+                "endLine": 561,
+                "endChar": 0
+              },
+              "replacement": "\n}  // namespace\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092b7015_fff351d3",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-01T15:54:47Z",
+      "side": 1,
+      "message": "Use constexpr for these 3 constants\n\nstyle actually mandate that for variables with static storage duration.\nIn other files you can use \u0027const\u0027 for local consistency, but such argument doesn\u0027t work here.\n\nhttps://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables\n\n“Constant initialization of static storage duration variables should be marked with constexpr or constinit.”",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab66602_86d04ef1",
+        "filename": "pc/peer_connection_data_channel_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-01T15:54:47Z",
+      "side": 1,
+      "message": "better yet use IsEmpty matcher:",
+      "fixSuggestions": [
+        {
+          "fixId": "76228a06_1be3ed9d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_data_channel_unittest.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::IsEmpty;\n"
+            },
+            {
+              "path": "pc/peer_connection_data_channel_unittest.cc",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(offer-\u003edescription()-\u003econtents(), IsEmpty());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd1ea07_6c829145",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-01T15:54:47Z",
+      "side": 1,
+      "message": "please use exact type here instead of auto as it is not obvious from the context.",
+      "range": {
+        "startLine": 491,
+        "startChar": 2,
+        "endLine": 491,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7a6d31c7_16776cfb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 491,
+                "startChar": 0,
+                "endLine": 492,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSessionDescriptionInterface\u003e offer \u003d caller-\u003eCreateOffer();\n"
+            },
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 855,
+                "startChar": 0,
+                "endLine": 856,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSessionDescriptionInterface\u003e offer \u003d caller-\u003eCreateOffer();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d7aa12_f561450c",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-01T15:54:47Z",
+      "side": 1,
+      "message": "better ASSERT_THAT(offer, NotNull());",
+      "fixSuggestions": [
+        {
+          "fixId": "4eab2161_598418fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::NotNull;\n"
+            },
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 492,
+                "startChar": 0,
+                "endLine": 493,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 856,
+                "startChar": 0,
+                "endLine": 857,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 1551,
+                "startChar": 0,
+                "endLine": 1552,
+                "endChar": 0
+              },
+              "replacement": "  auto offer \u003d pc-\u003eCreateOffer();  \n"
+            },
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 1571,
+                "startChar": 0,
+                "endLine": 1572,
+                "endChar": 0
+              },
+              "replacement": "  auto offer \u003d pc-\u003eCreateOffer();  \n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f639116_cf853403",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-01T15:54:47Z",
+      "side": 1,
+      "message": "use SizeIs matcher",
+      "fixSuggestions": [
+        {
+          "fixId": "c758501b_083f72e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::SizeIs;\n"
+            },
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 493,
+                "startChar": 0,
+                "endLine": 494,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer-\u003edescription()-\u003econtents(), SizeIs(2));\n"
+            },
+            {
+              "path": "pc/peer_connection_ice_unittest.cc",
+              "range": {
+                "startLine": 857,
+                "startChar": 0,
+                "endLine": 858,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer-\u003edescription()-\u003econtents(), SizeIs(2));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
