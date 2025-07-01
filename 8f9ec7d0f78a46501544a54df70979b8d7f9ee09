@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f4bfe5_71759c30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:28:19Z",
+      "side": 1,
+      "message": "follow-ups:\n1/ wrap jsep_session_description_unittest in a namespace and remove webrtc::\n2/ replace all the const char with constexpr\n3/ use explicit unique_ptr\u003cSessionDescriptionInterface\u003e for all the peerconnection unit tests and ASSERT_THAT(..., NotNull())",
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d9860c7_5db1b0ae",
@@ -42,6 +59,24 @@
           ]
         }
       ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9277cbd0_159ef7bb",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:28:19Z",
+      "side": 1,
+      "message": "Aye, this file is missing a webrtc namespace, let me do as a follow-up since that means we can remove the webrtc prefix too!",
+      "parentUuid": "5d9860c7_5db1b0ae",
       "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -114,6 +149,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be5d177_f60f5778",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:28:19Z",
+      "side": 1,
+      "message": "206 instances... lets do them all at once!",
+      "parentUuid": "092b7015_fff351d3",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab66602_86d04ef1",
@@ -155,6 +214,24 @@
           ]
         }
       ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a066df_9deba54d",
+        "filename": "pc/peer_connection_data_channel_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:28:19Z",
+      "side": 1,
+      "message": "Nicer!",
+      "parentUuid": "bab66602_86d04ef1",
       "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -206,6 +283,30 @@
           ]
         }
       ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7debeb_48b58131",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:28:19Z",
+      "side": 1,
+      "message": "there are a ton of these... f\u0027up.",
+      "parentUuid": "bdd1ea07_6c829145",
+      "range": {
+        "startLine": 491,
+        "startChar": 2,
+        "endLine": 491,
+        "endChar": 6
+      },
       "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -285,6 +386,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf0bf16_68647a79",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:28:19Z",
+      "side": 1,
+      "message": "same as above but I think those two can go together at least.",
+      "parentUuid": "a5d7aa12_f561450c",
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f639116_cf853403",
@@ -336,6 +455,24 @@
           ]
         }
       ],
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "345e862f_4ce00d83",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T17:28:19Z",
+      "side": 1,
+      "message": "Oh the advantage of SizeIs is that one does not have to write 2u? That convinced me!",
+      "parentUuid": "6f639116_cf853403",
       "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
