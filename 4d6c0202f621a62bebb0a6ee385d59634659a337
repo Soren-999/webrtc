@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579851f2_80ba68ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T18:03:35Z",
+      "side": 1,
+      "message": "Before the namespace unification this was a complete mess, now... it is an easy cleanup",
+      "revId": "4d6c0202f621a62bebb0a6ee385d59634659a337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
