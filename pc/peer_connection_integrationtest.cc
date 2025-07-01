@@ -4884,7 +4884,8 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
   caller()->SetGeneratedSdpMunger(nullptr);
-  auto offer = caller()->CreateOfferAndWait();
+  std::unique_ptr<SessionDescriptionInterface> offer =
+      caller()->CreateOfferAndWait();
   ASSERT_NE(nullptr, offer);
   // The offer should be acceptable.
   EXPECT_TRUE(caller()->SetLocalDescriptionAndSendSdpMessage(std::move(offer)));
@@ -4963,7 +4964,8 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   ASSERT_EQ(transceivers.size(), 1u);
   transceivers[0]->SetCodecPreferences(codecs);
 
-  auto offer = caller()->CreateOfferAndWait();
+  std::unique_ptr<SessionDescriptionInterface> offer =
+      caller()->CreateOfferAndWait();
   ASSERT_NE(offer, nullptr);
   // The offer should be acceptable.
   EXPECT_TRUE(caller()->SetLocalDescriptionAndSendSdpMessage(std::move(offer)));
@@ -5062,7 +5064,8 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   ASSERT_TRUE(CreatePeerConnectionWrappers());
   // Add first video track.
   caller()->AddVideoTrack();
-  auto offer = caller()->CreateOfferAndWait();
+  std::unique_ptr<SessionDescriptionInterface> offer =
+      caller()->CreateOfferAndWait();
   EXPECT_EQ(offer->description()->contents().size(), 1U);
   // Observe that packetization is NOT raw.
   for (const auto& content : offer->description()->contents()) {
