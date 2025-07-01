@@ -47,9 +47,6 @@ rtc_library("field_trial") {
   poisonous = [ "environment_construction" ]
   public = [ "include/field_trial.h" ]
   sources = [ "source/field_trial.cc" ]
-  if (rtc_exclude_field_trial_default) {
-    defines = [ "WEBRTC_EXCLUDE_FIELD_TRIAL_DEFAULT" ]
-  }
   deps = [
     "../experiments:registered_field_trials",
     "../rtc_base:checks",
