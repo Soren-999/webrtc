@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2489cf56_9b49a54d",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-07-01T16:43:31Z",
+      "side": 1,
+      "message": "EXPECT instead of ASSERT?",
+      "revId": "f9e87a47a54c802aa93ade60f8acc517493b7bba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3376bb4c_076c27df",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-07-01T16:43:31Z",
+      "side": 1,
+      "message": "Check error matches what is expected.",
+      "range": {
+        "startLine": 525,
+        "startChar": 11,
+        "endLine": 525,
+        "endChar": 16
+      },
+      "revId": "f9e87a47a54c802aa93ade60f8acc517493b7bba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
