@@ -16,6 +16,23 @@
       "message": "Hello Henrik and Jakob,\n\nCould you please review this CL? It is the first in a series addressing continuous audio RTP timestamps sent when recorded audio is discontinuous. In such cases, a lip-sync issue can occur. Audio recording discontinuity may happen due to audio device interruption or switching between different hardware on mobile phones.\n\nThanks a lot in advance,\nYury.",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c77ac8_fce371d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-07-01T14:02:04Z",
+      "side": 1,
+      "message": "I am unable to see how this change can solve the iOS-specific issue in webrtc:426530108.\n\nMaking API changes for the ADM to introduce a discontinue flag will affect a large amount of clients and I can\u0027t see why it is needed or what the purpose is.\n\nAlso, the new flag is not used by any real implementation so I can\u0027t determine how it is supposed to be used.\n\nGiven that the change does not solve a real or common problem I suggest that you create your own local version of the ADM and inject it into PeerConnectionFactory instead of the default ADM. That way you are free to adjust the ADM to your specific needs. I can\u0027t see that adding this new flag will benefit all users.",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
