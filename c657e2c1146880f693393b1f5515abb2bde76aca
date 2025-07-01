@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7466c6e0_6088303a",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 22134
+      },
+      "writtenOn": "2025-07-01T20:30:48Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "6b87b634_df88b0f3",
+      "revId": "c657e2c1146880f693393b1f5515abb2bde76aca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4ee7d004_6e2f4a4f",
         "filename": "video/rtp_video_stream_receiver2.cc",
         "patchSetId": 5
@@ -49,6 +67,24 @@
       "writtenOn": "2025-07-01T08:29:37Z",
       "side": 1,
       "message": "The check for upper bound looks redundant with the previous block, lines 667-677\n\n(On the other hand, it can protect against future refactoring where block above is moved or removed.)",
+      "revId": "c657e2c1146880f693393b1f5515abb2bde76aca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4f03bf_517c1150",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 22134
+      },
+      "writtenOn": "2025-07-01T20:30:48Z",
+      "side": 1,
+      "message": "I agree this is redundant, plus this sits in a critical path so I believe we better omit this. Removing, thanks.",
+      "parentUuid": "4ee7d004_6e2f4a4f",
       "revId": "c657e2c1146880f693393b1f5515abb2bde76aca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
