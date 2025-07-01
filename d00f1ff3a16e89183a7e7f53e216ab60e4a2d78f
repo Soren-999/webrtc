@@ -86,6 +86,41 @@
       "parentUuid": "67c4f121_81846410",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46059297_bb58b9a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-07-01T16:06:07Z",
+      "side": 1,
+      "message": "Hello Olov,\nSorry for bothering you, based on your past contributions to WebRTC realted to Google Meet I hope you might be helpful here to understanding that [issue](https://bugs.webrtc.org/426530108) might be important to fix not only for me personally, but also for Google Meet. I\u0027ve given more details in the last comment.\n\nThanks a lot in advance, Yury.",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a49785_01ae093f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-07-01T16:06:07Z",
+      "side": 1,
+      "message": "\u003e You can\u0027t just claim that this is an issue without any WebRTC client where it can be reproduced or real stats from an existing client. Also, iff it was a real problem, adding a new flag to the AudioTransport interface does not solve anything.\n\nTalking about popular products, I visually see the lip-sync in Google Meet for iOS when I switch from internal microphone to BT headset or back. I can\u0027t provide the numbers from Google Meet because I only have access to it as an end user. I don\u0027t think any stat I have from other closed source products will be sufficient argument  to introduce a change in ADM interface.\n\nI\u0027ve seen, that Olov Brändström [introduced capture timestamps into the interface of ADM/AT](https://webrtc-review.googlesource.com/c/src/+/249085) in the past for the purpose to use in [Google Meet](https://webrtc-review.googlesource.com/c/src/+/334720). There was probably sufficient motivation to introduce change back then, but I don\u0027t have permission to view the linked issue.\n\n\u003e injecting and external ADM is the way to go. We developed that option to allow users to modify the ADM as they like without risking to break other clients.\n\nEven though I\u0027m the author of ObjC ADM you\u0027ve referring to in a message with [comment](https://issues.webrtc.org/u/2/issues/42230897#comment76), I don\u0027t see how from the ADM level I can make audio RTP timestamps to be generated properly - with a gap when there is an interruption in recording (I don\u0027t think injecting empty samples of silence on resume to fill the gap is an appropriate way to solve RTP timestamps problem).\n\n\nThe alternative fix I see, is to introduce heuristic within `ChannelSend` and determine the gap based on absolute capture timestamps which are already exposed in the interface of ADM/AT (BTW, why RTP timestamp are not generated from absolute capture timestamps already?)\nI thought that it\u0027s much more dangerous to introduce heuristic based on capture tmestamps - it will affect in runtime every audio source providing capture timestamps. The currently solution might only produce deprecation warning during compilation and without extra change in ADM will not affect existing users in runtime at all.\n\n\u003e If you feels strongly about pursuing this path, you must create a new WebRTC issue and describe in much more detail what exactly you are trying to solve, how you plan to solve it, how many would benefit from your change, and how to avoid breaking existing client. \n\nI don\u0027t mind going that path even so it will likely be a lot more time consuming that I supposed to invest in the issue. At least I think it necessary to agree on the presence of lip-sync issue. \n\nI\u0027ve mentioned earlier I strongly believe from my observation that Google Meet is also suffering the problem of continuous audio RTP timestamps generated on audio device switch.\n\n@Olov would it be possible to ask you to ask the QAs within team responsible for Google Meet if they can observe/reproduce the issue I\u0027m referring. I checked that when audio device is switched, the audio unit within audio_device_ios.mm is stoppend, re-initialized and started again causing short, but observable gap (100-200ms) in supply chain of audio samples, which is visible on the receiver side. It also possible to enable more frequent logs from `video/rtp_streams_synchronizer2.cc` via (`constexpr int64_t kStatsLogIntervalMs \u003d 0;`) on the receiver side to see that switch of device causes hundreds of milliseconds reported in `relative_delay_ms`.\n\nThanks a lot for your time and attention!",
+      "parentUuid": "d0dcfc27_ede339a1",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
