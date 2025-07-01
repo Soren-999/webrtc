@@ -357,7 +357,8 @@ class MockAudioTransport : public test::MockAudioTransport {
               Invoke(this, &MockAudioTransport::RealNeedMorePlayData));
     }
     if (rec_mode()) {
-      ON_CALL(*this, RecordedDataIsAvailable(_, _, _, _, _, _, _, _, _, _))
+      ON_CALL(*this,
+              RecordedDataIsAvailable(_, _, _, _, _, _, _, _, _, _, _, _))
           .WillByDefault(
               Invoke(this, &MockAudioTransport::RealRecordedDataIsAvailable));
     }
@@ -371,16 +372,19 @@ class MockAudioTransport : public test::MockAudioTransport {
     HandleCallbacks(nullptr, audio_stream, 0);
   }
 
-  int32_t RealRecordedDataIsAvailable(const void* audio_buffer,
-                                      const size_t samples_per_channel,
-                                      const size_t bytes_per_frame,
-                                      const size_t channels,
-                                      const uint32_t sample_rate,
-                                      const uint32_t /* total_delay_ms */,
-                                      const int32_t /* clock_drift */,
-                                      const uint32_t /* current_mic_level */,
-                                      const bool /* typing_status */,
-                                      uint32_t& /* new_mic_level */) {
+  int32_t RealRecordedDataIsAvailable(
+      const void* audio_buffer,
+      const size_t samples_per_channel,
+      const size_t bytes_per_frame,
+      const size_t channels,
+      const uint32_t sample_rate,
+      const uint32_t /* total_delay_ms */,
+      const int32_t /* clock_drift */,
+      const uint32_t /* current_mic_level */,
+      const bool /* typing_status */,
+      uint32_t& /* new_mic_level */,
+      std::optional<int64_t> /*capture_time_ns*/,
+      bool /*is_discontinuous*/) {
     EXPECT_TRUE(rec_mode()) << "No test is expecting these callbacks.";
     // Store audio parameters once in the first callback. For all other
     // callbacks, verify that the provided audio parameters are maintained and
@@ -1098,7 +1102,7 @@ TEST_P(MAYBE_AudioDeviceTest, MAYBE_StartRecordingVerifyCallbacks) {
   MockAudioTransport mock(TransportType::kRecord);
   mock.HandleCallbacks(event(), nullptr, kNumCallbacks);
   EXPECT_CALL(mock, RecordedDataIsAvailable(NotNull(), _, _, _, _, Ge(0u), 0, _,
-                                            false, _, _))
+                                            false, _, _, _))
       .Times(AtLeast(kNumCallbacks));
   EXPECT_EQ(0, audio_device()->RegisterAudioCallback(&mock));
   StartRecording();
@@ -1116,7 +1120,7 @@ TEST_P(MAYBE_AudioDeviceTest, MAYBE_StartPlayoutAndRecordingVerifyCallbacks) {
   EXPECT_CALL(mock, NeedMorePlayData(_, _, _, _, NotNull(), _, _, _))
       .Times(AtLeast(kNumCallbacks));
   EXPECT_CALL(mock, RecordedDataIsAvailable(NotNull(), _, _, _, _, Ge(0u), 0, _,
-                                            false, _, _))
+                                            false, _, _, _))
       .Times(AtLeast(kNumCallbacks));
   EXPECT_EQ(0, audio_device()->RegisterAudioCallback(&mock));
   StartPlayout();
