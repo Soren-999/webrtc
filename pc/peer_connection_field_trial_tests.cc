@@ -104,7 +104,7 @@ TEST_F(PeerConnectionFieldTrialTest, EnableDependencyDescriptorAdvertised) {
   WrapperPtr caller = CreatePeerConnection();
   caller->AddTransceiver(MediaType::VIDEO);
 
-  auto offer = caller->CreateOffer();
+  std::unique_ptr<SessionDescriptionInterface> offer = caller->CreateOffer();
   auto contents1 = offer->description()->contents();
   ASSERT_EQ(1u, contents1.size());
 
@@ -137,7 +137,7 @@ TEST_F(PeerConnectionFieldTrialTest, MAYBE_InjectDependencyDescriptor) {
   WrapperPtr callee = CreatePeerConnection();
   caller->AddTransceiver(MediaType::VIDEO);
 
-  auto offer = caller->CreateOffer();
+  std::unique_ptr<SessionDescriptionInterface> offer = caller->CreateOffer();
   ContentInfos& contents1 = offer->description()->contents();
   ASSERT_EQ(1u, contents1.size());
 
@@ -180,7 +180,7 @@ TEST_F(PeerConnectionFieldTrialTest, MAYBE_InjectDependencyDescriptor) {
   caller->SetLocalDescription(offer->Clone());
 
   ASSERT_TRUE(callee->SetRemoteDescription(std::move(offer)));
-  auto answer = callee->CreateAnswer();
+  std::unique_ptr<SessionDescriptionInterface> answer = callee->CreateAnswer();
 
   ContentInfos& contents2 = answer->description()->contents();
   ASSERT_EQ(1u, contents2.size());
