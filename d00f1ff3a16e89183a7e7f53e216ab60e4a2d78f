@@ -51,6 +51,23 @@
       "parentUuid": "26c77ac8_fce371d1",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3274aea2_58b4d682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-07-01T14:23:36Z",
+      "side": 1,
+      "message": "Examples of how to inject external ADMs on different platforms can be found in\n\nhttps://issues.webrtc.org/u/2/issues/42230897#comment73 (iOS)\nhttps://issues.webrtc.org/u/2/issues/42230897#comment76 (iOS)\nhttps://g-issues.webrtc.org/issues/42232562 (Android)",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
