@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f37b6ea_c278b1eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5e568ae_f2f1ee8d",
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39e2b267_7b2d9e18",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-06-30T08:26:59Z",
       "side": 1,
       "message": "std::move?",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f873857e_4771a1ef",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "Hum, there is nothing to move in PacketInFligthInfo. I guess the interface should be const PacketInFlightINfo\u0026",
+      "parentUuid": "39e2b267_7b2d9e18",
       "range": {
         "startLine": 34,
         "startChar": 14,
@@ -81,6 +123,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d425273b_16e325db",
+        "filename": "api/test/network_emulation_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94018dad_fc315d8c",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 20
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f6182d_f7fa4e18",
@@ -104,6 +170,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2408264c_6897109d",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "ptal",
+      "parentUuid": "73f6182d_f7fa4e18",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 16
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91556618_2bcf7fa8",
@@ -117,6 +207,30 @@
       "writtenOn": "2025-06-30T09:29:18Z",
       "side": 1,
       "message": "This comment also needs to be updated.",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41af958_ea0a8f76",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "looks correct to me but somewhat unncecessary.",
+      "parentUuid": "91556618_2bcf7fa8",
       "range": {
         "startLine": 219,
         "startChar": 9,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9326851c_a381808d",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "Looks correct to me?",
+      "parentUuid": "c4fbbfe1_4a53629e",
+      "range": {
+        "startLine": 241,
+        "startChar": 26,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d5c2157_78c8d88a",
         "filename": "test/network/simulated_network.h",
         "patchSetId": 2
@@ -163,6 +301,30 @@
       "writtenOn": "2025-06-30T08:26:59Z",
       "side": 1,
       "message": "This comment needs to be updated (maybe move above queue_ and slightly update it?).",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e9f346_687b1643",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "Rewrote and mostly removed.",
+      "parentUuid": "4d5c2157_78c8d88a",
       "range": {
         "startLine": 125,
         "startChar": 2,
@@ -198,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d0ca5a6_b6379808",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "removed it.",
+      "parentUuid": "30072756_efcb5508",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b2fbc20_74bee18a",
         "filename": "test/network/simulated_network.h",
         "patchSetId": 2
@@ -209,6 +395,30 @@
       "writtenOn": "2025-06-30T09:29:18Z",
       "side": 1,
       "message": "Rename this to `next_packet_to_deliver_info_`?",
+      "range": {
+        "startLine": 136,
+        "startChar": 28,
+        "endLine": 136,
+        "endChar": 42
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de6e491_153f8f28",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-01T08:25:16Z",
+      "side": 1,
+      "message": "I think the name still make sense. I think this change make it clearer that there is actually only one packet in the capacity link at the time.",
+      "parentUuid": "2b2fbc20_74bee18a",
       "range": {
         "startLine": 136,
         "startChar": 28,
