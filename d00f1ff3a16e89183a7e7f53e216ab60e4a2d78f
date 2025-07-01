@@ -33,6 +33,24 @@
       "message": "I am unable to see how this change can solve the iOS-specific issue in webrtc:426530108.\n\nMaking API changes for the ADM to introduce a discontinue flag will affect a large amount of clients and I can\u0027t see why it is needed or what the purpose is.\n\nAlso, the new flag is not used by any real implementation so I can\u0027t determine how it is supposed to be used.\n\nGiven that the change does not solve a real or common problem I suggest that you create your own local version of the ADM and inject it into PeerConnectionFactory instead of the default ADM. That way you are free to adjust the ADM to your specific needs. I can\u0027t see that adding this new flag will benefit all users.",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c4f121_81846410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-07-01T14:23:14Z",
+      "side": 1,
+      "message": "The issue is not specific for iOS and I believe it can happen in other environments, like Android (AudioRecord and AAudio).\n\nThe reason why this seems useless - because the CL is intentionally small for easier review.\n\nThere are neighbor CLs which adds support of discontinuity to Android\u0027s ADM (https://webrtc-review.googlesource.com/c/src/+/398761/1?usp\u003drelated-change).\n\nMaybe I\u0027m wrong, but the idea was to treat first frame \u0026 discontinuation frames the same on the [ChannelSend level](https://webrtc-review.googlesource.com/c/src/+/398800).\n\nAnd to have `AudioFrame` constructed with discontinuation indicator I had to change the interface of `AudioTransport`: https://webrtc-review.googlesource.com/c/src/+/398762/1/audio/audio_transport_impl.cc\n\nI might be wrong, but just having custom ADM does not solve the problem, because it will still required change to `AudioTransport`.\n\nI\u0027m open to a suggestions with alternative ways to fix the issue of discontinuity of audio source.",
+      "parentUuid": "26c77ac8_fce371d1",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
