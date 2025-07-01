@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503a1747_e2311092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T20:34:26Z",
+      "side": 1,
+      "message": "can you give it a try?",
+      "revId": "59c7b399131e250245db16786d9bb251f774774b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c78045e_70b50144",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T20:34:26Z",
+      "side": 1,
+      "message": "this one was a bit surprising...",
+      "revId": "59c7b399131e250245db16786d9bb251f774774b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b09132_77a8b8aa",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T20:34:26Z",
+      "side": 1,
+      "message": "I *think* that can not happen? Will be obsolete once this is no longer an optional.",
+      "revId": "59c7b399131e250245db16786d9bb251f774774b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
