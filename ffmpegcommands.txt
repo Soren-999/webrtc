@@ -1,0 +1,40 @@
+ffmpeg \
+-i rollercost_vp8_2mbps.webm -i rollercost_av1_2mbps.webm -i rollercost_vp8_1250kbps.webm -i rollercost_av1_10mbps.webm \
+-t 42 \
+-filter_complex \
+"[0:v][1:v]hstack=inputs=2[top]; \
+[2:v][3:v]hstack=inputs=2[bottom]; \
+[top][bottom]vstack=inputs=2, drawtext=text='Short-term improvement (VP8 2.0Mbps)':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.5:boxborderw=5:x=10:y=10, drawtext=text='Long-term improvement (AV1 2.0Mbps)':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.5:boxborderw=5:x=1925:y=10, drawtext=text='Current Meet (VP8 1.25Mbps)':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.5:boxborderw=5:x=10:y=900, drawtext=text='Original':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.5:boxborderw=5:x=1925:y=900[v]" \
+-map "[v]" \
+finalOutput.webm
+
+
+
+ffplay \
+-i rollercost_vp8_2mbps.webm -i rollercost_av1_2mbps.webm -i rollercost_vp8_1250kbps.webm -i rollercost_av1_10mbps.webm \
+-t 10 \
+-filter_complex \
+"[0:v][1:v]hstack=inputs=2[top]; \
+[2:v][3:v]hstack=inputs=2[bottom]; \
+[top][bottom]vstack=inputs=2[v]" \
+-map "[v]" \
+finalOutput.webm
+
+
+
+-vf "drawtext=text='Current Meet (VP8 1.25Mbps)':fontcolor=white:fontsize=24:box=1:boxcolor=black@0.5:boxborderw=5:x=10:y=10"
+
+
+
+ffmpeg -i webrtc_receive_stream_2865215924-163767471678.ivf -vf "select=gte(n\, 5545), scale=1920:956" -crf 10 -b:v 0 control.webm
+
+
+ffmpeg \
+-i control.webm -i experiment.webm \
+-filter_complex "[0]drawtext=text='Current Settings':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.5:boxborderw=5:x=10:y=10, \
+drawtext=text='Improved Quality':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.5:boxborderw=5:x=1925:y=10[left];[left][1]hstack=inputs=2" \
+screencast_comparison.webm
+
+ffmpeg \
+-i control.webm -i experiment.webm \
+-filter_complex "[0:v]drawtext=text='Current Settings':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.5:boxborderw=5:x=10:y=10[left];[1:v]drawtext=text='Improved Quality':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.5:boxborderw=5:x=10:y=10[right];[left][right]hstack=inputs=2[out]" -map "[out]" screencast_comparison.webm

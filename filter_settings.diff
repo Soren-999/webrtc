@@ -1,0 +1,211 @@
+diff --git a/modules/video_coding/BUILD.gn b/modules/video_coding/BUILD.gn
+index c5c6ce13dd..6df96a83c2 100644
+--- a/modules/video_coding/BUILD.gn
++++ b/modules/video_coding/BUILD.gn
+@@ -385,6 +385,8 @@ rtc_library("video_coding_utility") {
+     "utility/bandwidth_quality_scaler.h",
+     "utility/decoded_frames_history.cc",
+     "utility/decoded_frames_history.h",
++    "utility/filter_settings_generator.cc",
++    "utility/filter_settings_generator.h",
+     "utility/frame_dropper.cc",
+     "utility/frame_dropper.h",
+     "utility/framerate_controller_deprecated.cc",
+diff --git a/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.cc b/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.cc
+index 97d6125398..ecbb0fc7c9 100644
+--- a/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.cc
++++ b/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.cc
+@@ -319,7 +319,19 @@ LibvpxVp8Encoder::LibvpxVp8Encoder(const Environment& env,
+       encoder_info_override_(env_.field_trials()),
+       max_frame_drop_interval_(ParseFrameDropInterval(env_.field_trials())),
+       android_specific_threading_settings_(env_.field_trials().IsEnabled(
+-          "WebRTC-LibvpxVp8Encoder-AndroidSpecificThreadingSettings")) {
++          "WebRTC-LibvpxVp8Encoder-AndroidSpecificThreadingSettings")),
++      fsg_(
++          FilterSettingsGenerator::RationalFunctionParameters{
++              .numerator_factor = 1.2,
++              .denumerator_term = -160,
++              .offset = 0.7},
++          FilterSettingsGenerator::ErrorThresholds{.luma = 5, .chroma = 6},
++          webrtc::FilterSettingsGenerator::TransientParameters{
++              .max_qp = 127,
++              .keyframe_threshold_offset = 1,
++              .keyframe_stddev_offset = 2.0,
++              .keyframe_offset_duration_frames = 4,
++              .large_qp_change_threshold = 25}) {
+   // TODO(eladalon/ilnik): These reservations might be wasting memory.
+   // InitEncode() is resizing to the actual size, which might be smaller.
+   raw_images_.reserve(kMaxSimulcastStreams);
+diff --git a/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.h b/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.h
+index 3f26efc395..f3c507ea03 100644
+--- a/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.h
++++ b/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.h
+@@ -29,6 +29,7 @@
+ #include "modules/video_coding/codecs/interface/libvpx_interface.h"
+ #include "modules/video_coding/codecs/vp8/include/vp8.h"
+ #include "modules/video_coding/include/video_codec_interface.h"
++#include "modules/video_coding/utility/filter_settings_generator.h"
+ #include "modules/video_coding/utility/framerate_controller_deprecated.h"
+ #include "modules/video_coding/utility/vp8_constants.h"
+ #include "rtc_base/experiments/encoder_info_settings.h"
+@@ -148,6 +149,8 @@ class LibvpxVp8Encoder : public VideoEncoder {
+   std::optional<TimeDelta> max_frame_drop_interval_;
+ 
+   bool android_specific_threading_settings_;
++
++  FilterSettingsGenerator fsg_;
+ };
+ 
+ }  // namespace webrtc
+diff --git a/modules/video_coding/utility/filter_settings_generator.cc b/modules/video_coding/utility/filter_settings_generator.cc
+new file mode 100644
+index 0000000000..50a006cd42
+--- /dev/null
++++ b/modules/video_coding/utility/filter_settings_generator.cc
+@@ -0,0 +1,69 @@
++/*
++ *  Copyright (c) 2024 The WebRTC project authors. All Rights Reserved.
++ *
++ *  Use of this source code is governed by a BSD-style license
++ *  that can be found in the LICENSE file in the root of the source
++ *  tree. An additional intellectual property rights grant can be found
++ *  in the file PATENTS.  All contributing project authors may
++ *  be found in the AUTHORS file in the root of the source tree.
++ */
++
++#include "modules/video_coding/utility/filter_settings_generator.h"
++
++#include <algorithm>
++#include <cmath>
++
++namespace webrtc {
++
++FilterSettingsGenerator::FilterSettingsGenerator(
++    const RationalFunctionParameters& function_params,
++    const ErrorThresholds& default_error_thresholds,
++    const TransientParameters& transient_params)
++    : function_params_(function_params),
++      error_thresholds_(default_error_thresholds),
++      transient_params_(transient_params),
++      frames_since_keyframe_(0) {
++  // TODO: Validate parameters
++}
++
++CorruptionDetectionFilterSettings FilterSettingsGenerator::OnFrame(
++    bool is_keyframe,
++    int qp) {
++  double std_dev = (qp * function_params_.numerator_factor) /
++                       (qp + function_params_.denumerator_term) +
++                   function_params_.offset;
++  int y_err = error_thresholds_.luma;
++  int uv_err = error_thresholds_.chroma;
++
++  if (is_keyframe || (transient_params_.large_qp_change_threshold > 0 &&
++                      std::abs(previoius_qp_.value_or(qp) - qp) >=
++                          transient_params_.large_qp_change_threshold)) {
++    frames_since_keyframe_ = 0;
++  }
++
++  if (frames_since_keyframe_ <=
++      transient_params_.keyframe_offset_duration_frames) {
++    // The progress, from the start at the keyframe at 0.0 to completely back to
++    // normal at 1.0.
++    double progress = frames_since_keyframe_ /
++                      (transient_params_.keyframe_offset_duration_frames + 1);
++    double adjusted_std_dev =
++        std::min(std_dev + transient_params_.keyframe_stddev_offset, 40.0);
++    double adjusted_y_err =
++        std::min(y_err + transient_params_.keyframe_threshold_offset, 15);
++    double adjusted_uv_err =
++        std::min(uv_err + transient_params_.keyframe_threshold_offset, 15);
++
++    std_dev = ((1.0 - progress) * adjusted_std_dev) + (progress * std_dev);
++    y_err = static_cast<int>(((1.0 - progress) * adjusted_y_err) +
++                             (progress * y_err) + 0.5);
++    uv_err = static_cast<int>(((1.0 - progress) * adjusted_uv_err) +
++                              (progress * uv_err) + 0.5);
++  }
++
++  return CorruptionDetectionFilterSettings{.std_dev = std_dev,
++                                           .luma_error_threshold = y_err,
++                                           .chroma_error_threshold = uv_err};
++}
++
++}  // namespace webrtc
+diff --git a/modules/video_coding/utility/filter_settings_generator.h b/modules/video_coding/utility/filter_settings_generator.h
+new file mode 100644
+index 0000000000..af0b66732c
+--- /dev/null
++++ b/modules/video_coding/utility/filter_settings_generator.h
+@@ -0,0 +1,71 @@
++/*
++ *  Copyright (c) 2024 The WebRTC project authors. All Rights Reserved.
++ *
++ *  Use of this source code is governed by a BSD-style license
++ *  that can be found in the LICENSE file in the root of the source
++ *  tree. An additional intellectual property rights grant can be found
++ *  in the file PATENTS.  All contributing project authors may
++ *  be found in the AUTHORS file in the root of the source tree.
++ */
++
++#ifndef MODULES_VIDEO_CODING_UTILITY_FILTER_SETTINGS_GENERATOR_H_
++#define MODULES_VIDEO_CODING_UTILITY_FILTER_SETTINGS_GENERATOR_H_
++
++#include <optional>
++
++#include "api/video/corruption_detection_filter_settings.h"
++
++namespace webrtc {
++
++class FilterSettingsGenerator {
++ public:
++  // A struct with the parameters for a ration function use to determine the
++  // standard deviation as function of the qp. It has the form f(qp) =
++  // (-numerator_factor * qp) / (denumerator_term + qp) + offset.
++  struct RationalFunctionParameters {
++    double numerator_factor = 0.0;
++    double denumerator_term = 0.0;
++    double offset = 0.0;
++  };
++
++  // Allowed error thresholds for luma (Y) and chroma (UV) channels.
++  struct ErrorThresholds {
++    int luma = 0;
++    int chroma = 0;
++  };
++
++  // Settings relating to transient events like key-frames.
++  struct TransientParameters {
++    // The max qp for the codec in use (e.g. 255 for AV1).
++    int max_qp = 0;
++
++    // Temporary increase to error thresholds on keyframes.
++    int keyframe_threshold_offset = 0;
++    // Temporary increase to std dev on keyframes.
++    double keyframe_stddev_offset = 0.0;
++    // Fade-out time (in frames) for temporary keyframe offsets.
++    int keyframe_offset_duration_frames = 0;
++
++    // How many QP points count as a "large change", or 0 to disable.
++    // A large change will trigger the same compensation as a keyframe.
++    int large_qp_change_threshold = 0;
++  };
++
++  FilterSettingsGenerator(const RationalFunctionParameters& function_params,
++                          const ErrorThresholds& default_error_thresholds,
++                          const TransientParameters& transient_params);
++
++  CorruptionDetectionFilterSettings OnFrame(bool is_keyframe, int qp);
++
++ private:
++  const RationalFunctionParameters function_params_;
++  const ErrorThresholds error_thresholds_;
++  const TransientParameters transient_params_;
++
++  int frames_since_keyframe_;
++  std::optional<int> previoius_qp_;
++};
++
++}  // namespace webrtc
++
++#endif  // MODULES_VIDEO_CODING_UTILITY_FILTER_SETTINGS_GENERATOR_H_
