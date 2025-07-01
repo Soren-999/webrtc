@@ -25,6 +25,22 @@
 
 namespace webrtc {
 
+// The `TimestampExtrapolator` is an adaptive filter that estimates the
+// local clock time of incoming RTP timestamps. It's main purpose is to handle
+// clock drift and clock offset, not to model network behaviour.
+//
+// The mechanisms applied for this are:
+//  * Recursive least-squares filter for estimating clock skew and clock offset.
+//  * Hard reset in wall clock timeout.
+//  * Hard reset on large incoming RTP timestamps.
+//  * Hard outlier rejection based on the difference between the predicted and
+//    the actual wall clock time for an RTP timestamp.
+//  * Soft outlier attenuation based on the integrated (CUSUM style) difference
+//    between predicted and actual wall clock time for an RTP timestamp.
+//
+// Not all of the mechanisms are enabled by default. Use the field trial string
+// to experiment with different settings.
+//
 // Not thread safe.
 class TimestampExtrapolator {
  public:
@@ -42,6 +58,12 @@ class TimestampExtrapolator {
       // clang-format off
       return StructParametersParser::Create(
         "hard_reset_timeout", &hard_reset_timeout,
+        "hard_reset_rtp_timestamp_jump_threshold",
+          &hard_reset_rtp_timestamp_jump_threshold,
+        "outlier_rejection_startup_delay", &outlier_rejection_startup_delay,
+        "outlier_rejection_forgetting_factor",
+          &outlier_rejection_forgetting_factor,
+        "outlier_rejection_stddev", &outlier_rejection_stddev,
         "alarm_threshold", &alarm_threshold,
         "acc_drift", &acc_drift,
         "acc_max_error", &acc_max_error,
@@ -49,8 +71,36 @@ class TimestampExtrapolator {
       // clang-format on
     }
 
+    bool OutlierRejectionEnabled() const {
+      return outlier_rejection_stddev.has_value();
+    }
+
+    // -- Hard reset behaviour --
+
     // If a frame has not been received within this timeout, do a full reset.
     TimeDelta hard_reset_timeout = TimeDelta::Seconds(10);
+
+    // A jump in the RTP timestamp of this magnitude, not accounted for by the
+    // passage of time, is considered a source clock replacement and will
+    // trigger a filter reset. 900000 ticks = 10 seconds.
+    // (Only enabled if hard outlier rejection is enabled.)
+    int hard_reset_rtp_timestamp_jump_threshold = 900000;
+
+    // -- Hard outlier rejection --
+
+    // Number of frames to wait before starting to update the filter.
+    int outlier_rejection_startup_delay = 300;
+
+    // Smoothing factor for updating residual statistics.
+    // Half-life is log(0.5)/log(0.999) ~= 693 frames ~= 23 seconds@30fps.
+    double outlier_rejection_forgetting_factor = 0.999;
+
+    // If set, will reject outliers based on this number of standard deviations
+    // of the filtered residuals.
+    // Setting this field to non-nullopt enables hard outlier rejection.
+    std::optional<double> outlier_rejection_stddev = std::nullopt;
+
+    // -- Soft outlier attenuation --
 
     // Alarm on sudden delay change if the (filtered; see below) accumulated
     // residuals are larger than this number of RTP ticks. After the
@@ -82,7 +132,9 @@ class TimestampExtrapolator {
 
  private:
   void CheckForWrapArounds(uint32_t ts90khz);
-  bool DelayChangeDetection(double error);
+  bool DelayChangeDetection(double residual);
+  bool OutlierDetection(double residual);
+  void UpdateResidualStatistics(double residual);
 
   const Config config_;
 
@@ -94,6 +146,12 @@ class TimestampExtrapolator {
   RtpTimestampUnwrapper unwrapper_;
   std::optional<int64_t> prev_unwrapped_timestamp_;
   int packet_count_;
+
+  // Hard outlier rejection.
+  double residual_mean_;
+  double residual_variance_;
+
+  // Soft outlier attenuation.
   double detector_accumulator_pos_;
   double detector_accumulator_neg_;
 };
