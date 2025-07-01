@@ -100,6 +100,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b979c51e_ca511c14",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-01T14:38:56Z",
+      "side": 1,
+      "message": "You are right.\n\nYep, const and copy SGTM.",
+      "parentUuid": "f873857e_4771a1ef",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94018dad_fc315d8c",
@@ -278,6 +302,30 @@
       "side": 1,
       "message": "Looks correct to me?",
       "parentUuid": "c4fbbfe1_4a53629e",
+      "range": {
+        "startLine": 241,
+        "startChar": 26,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f9da6b_22cb8de3",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-01T14:38:56Z",
+      "side": 1,
+      "message": "I think we should remove the word \"queue\"?\n\nConceptually it still applies but it is confusing since the type is not a queue.",
+      "parentUuid": "9326851c_a381808d",
       "range": {
         "startLine": 241,
         "startChar": 26,
