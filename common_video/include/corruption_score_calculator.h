@@ -13,6 +13,7 @@
 
 #include <optional>
 
+#include "api/video/video_content_type.h"
 #include "api/video/video_frame.h"
 #include "common_video/frame_instrumentation_data.h"
 
@@ -24,9 +25,10 @@ class CorruptionScoreCalculator {
  public:
   virtual ~CorruptionScoreCalculator() = default;
 
-  virtual std::optional<double> CalculateCorruptionScore(
+  virtual void CalculateCorruptionScore(
       const VideoFrame& frame,
-      const FrameInstrumentationData& frame_instrumentation_data) = 0;
+      const FrameInstrumentationData& frame_instrumentation_data,
+      VideoContentType content_type) = 0;
 };
 
 }  // namespace webrtc
