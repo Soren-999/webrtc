@@ -72,7 +72,7 @@ TEST(SdpVideoFormatUtilsTest,
   EXPECT_EQ("42e01f", answer_params["profile-level-id"]);
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 // Answer should not include explicit PTL info if neither local nor remote set
 // any of them.
 TEST(SdpVideoFormatUtilsTest, H265GenerateProfileTierLevelEmpty) {

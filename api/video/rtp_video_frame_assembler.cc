@@ -43,7 +43,7 @@
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/sequence_number_unwrapper.h"
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer_h265.h"
 #endif
 
@@ -65,7 +65,7 @@ std::unique_ptr<VideoRtpDepacketizer> CreateDepacketizer(
     case RtpVideoFrameAssembler::kGeneric:
       return std::make_unique<VideoRtpDepacketizerGeneric>();
     case RtpVideoFrameAssembler::kH265:
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
       return std::make_unique<VideoRtpDepacketizerH265>();
 #else
       return nullptr;

@@ -132,7 +132,7 @@ webrtc_fuzzer_test("h264_bitstream_parser_fuzzer") {
   ]
 }
 
-if (rtc_use_h265) {
+if (rtc_use_h265_decoder) {
   webrtc_fuzzer_test("h265_bitstream_parser_fuzzer") {
     sources = [ "h265_bitstream_parser_fuzzer.cc" ]
     deps = [
@@ -887,7 +887,7 @@ group("fuzzers") {
     ":webrtc_base64_decode_fuzzer",
     ":webrtc_base64_encode_fuzzer",
   ]
-  if (rtc_use_h265) {
+  if (rtc_use_h265_decoder) {
     deps += [
       ":h265_bitstream_parser_fuzzer",
       ":h265_depacketizer_fuzzer",

@@ -173,7 +173,7 @@ const uint8_t kCodedFrameVp8Qp25[] = {
     0x02, 0x47, 0x08, 0x85, 0x85, 0x88, 0x85, 0x84, 0x88, 0x0c,
     0x82, 0x00, 0x0c, 0x0d, 0x60, 0x00, 0xfe, 0xfc, 0x5c, 0xd0};
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
 // Default value from encoder_info_settings.cc
 const DataRate kDefaultH265Bitrate180p = DataRate::KilobitsPerSec(150);
 #endif
@@ -2264,10 +2264,10 @@ TEST_F(VideoStreamEncoderTest,
   video_stream_encoder_->Stop();
 }
 
-// ReconfigureEncoder checks RTC_ENABLE_H265 flag, and we want to test specific
-// behavior of H265, when bitrate limits reported from hardware encoders are 0,
-// expecting default target bitrate to be used in this case.
-#ifdef RTC_ENABLE_H265
+// ReconfigureEncoder checks RTC_ENABLE_H265_ENCODER flag, and we want to test
+// specific behavior of H265, when bitrate limits reported from hardware
+// encoders are 0, expecting default target bitrate to be used in this case.
+#ifdef RTC_ENABLE_H265_ENCODER
 TEST_F(VideoStreamEncoderTest,
        ApplyDefaultBitrateLimitsWhenEncoderInfoResolutionBitrateLimitsAreZero) {
   video_stream_encoder_->OnBitrateUpdatedAndWaitForManagedResources(

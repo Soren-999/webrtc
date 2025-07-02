@@ -18,7 +18,7 @@
 
 #include "api/rtp_parameters.h"
 #include "api/video_codecs/h264_profile_level_id.h"
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 #include "api/video_codecs/h265_profile_tier_level.h"
 #endif
 #include "absl/algorithm/container.h"
@@ -35,7 +35,7 @@ const char kVPxFmtpMaxFrameRate[] = "max-fr";
 // Max frame size for VP8 and VP9 video.
 const char kVPxFmtpMaxFrameSize[] = "max-fs";
 const int kVPxFmtpFrameSizeSubBlockPixels = 256;
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 constexpr char kH265ProfileId[] = "profile-id";
 constexpr char kH265TierFlag[] = "tier-flag";
 constexpr char kH265LevelId[] = "level-id";
@@ -72,7 +72,7 @@ std::optional<int> ParsePositiveNumberFromParams(
   return i;
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 // Compares two H265Level and return the smaller.
 H265Level H265LevelMin(H265Level a, H265Level b) {
   return a <= b ? a : b;
@@ -88,7 +88,7 @@ bool IsDefaultH265PTL(const CodecParameterMap& params) {
 
 }  // namespace
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 // Set level according to https://tools.ietf.org/html/rfc7798#section-7.1
 void H265GenerateProfileTierLevelForAnswer(
     const CodecParameterMap& local_supported_params,

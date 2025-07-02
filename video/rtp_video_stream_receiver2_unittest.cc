@@ -1754,7 +1754,7 @@ TEST_P(RtpVideoStreamReceiver2TestPlayoutDelay, PlayoutDelay) {
       received_packet.PayloadBuffer(), received_packet, video_header, 0);
 }
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
 RTPVideoHeader GetDefaultH265VideoHeader() {
   RTPVideoHeader video_header;
   video_header.codec = kVideoCodecH265;
@@ -1820,6 +1820,6 @@ TEST_F(RtpVideoStreamReceiver2TestH265, H265Bitstream) {
   rtp_video_stream_receiver_->OnReceivedPayloadData(
       CopyOnWriteBuffer(idr, sizeof(idr)), rtp_packet, video_header, 0);
 }
-#endif  // RTC_ENABLE_H265
+#endif  // RTC_ENABLE_H265_DECODER
 
 }  // namespace webrtc

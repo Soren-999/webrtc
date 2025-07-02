@@ -21,7 +21,7 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 #include "common_video/h265/h265_bitstream_parser.h"
 #endif
 
@@ -46,7 +46,7 @@ class QpParser {
 
   H264QpParser h264_parsers_[kMaxSimulcastStreams];
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
   // A thread safe wrapper for H.265 bitstream parser.
   class H265QpParser {
    public:

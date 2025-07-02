@@ -191,7 +191,7 @@ INSTANTIATE_TEST_SUITE_P(
          .codec1 = {"H264", {{kH264FmtpPacketizationMode, "0"}}},
          .codec2 = {"H264", {{kH264FmtpPacketizationMode, "1"}}},
          .expected_result = false},
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
         {.name = "H265WithSameProfile",
          .codec1 = {"H265",
                     {{kH265FmtpProfileId, "1"},
@@ -296,7 +296,7 @@ TEST(IsSameRtpCodecIgnoringLevelTest, IgnoresH264Levels) {
                                            baseline_3_1.ToCodecParameters()));
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 // For H265, the "profile-id" and "level-id" are separate so test can be simple.
 // The level-id value for Level X.Y is calculated as (X * 10 + Y) * 3.
 // The lowest Level, 1.0, is thus (1 * 10 + 0) * 3 = 30.
@@ -334,7 +334,7 @@ TEST(IsSameRtpCodecIgnoringLevelTest, IgnoresH265Levels) {
   EXPECT_FALSE(IsSameRtpCodecIgnoringLevel(
       profile_2_level_6_0, profile_1_level_6_0.ToCodecParameters()));
 }
-#endif  // RTC_ENABLE_H265
+#endif  // RTC_ENABLE_H265_DECODER || RTC_ENABLE_H265_ENCODER
 
 TEST(CodecTest, TestCodecMatches) {
   // Test a codec with a static payload type.
@@ -582,7 +582,7 @@ TEST(CodecTest, TestH264CodecMatches) {
   }
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 // Matching H.265 codecs should have matching profile/tier/level and tx-mode.
 TEST(CodecTest, TestH265CodecMatches) {
   constexpr char kProfile1[] = "1";

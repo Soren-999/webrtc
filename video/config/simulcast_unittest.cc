@@ -470,7 +470,7 @@ INSTANTIATE_TEST_SUITE_P(
     BitrateLimitsTest,
     Combine(
         Values(
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
             kVideoCodecH265,
 #endif
             kVideoCodecAV1,
@@ -495,7 +495,7 @@ INSTANTIATE_TEST_SUITE_P(
                  std::get<BitrateLimitsTestParams>(info.param).height);
     });
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
 // Test that for H.265, the simulcast layers are created with the correct
 // default temporal layers, before that is overrided by application settings.
 TEST(SimulcastTest, GetConfigForH265) {

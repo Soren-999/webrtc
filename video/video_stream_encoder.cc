@@ -1217,7 +1217,7 @@ void VideoStreamEncoder::ReconfigureEncoder() {
 
   if (encoder_config_.codec_type == kVideoCodecVP9 ||
       encoder_config_.codec_type == kVideoCodecAV1
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
       || encoder_config_.codec_type == kVideoCodecH265
 #endif
   ) {
@@ -1253,7 +1253,7 @@ void VideoStreamEncoder::ReconfigureEncoder() {
   }
   if (encoder_config_.codec_type == kVideoCodecVP9 ||
       encoder_config_.codec_type == kVideoCodecAV1
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
       || encoder_config_.codec_type == kVideoCodecH265
 #endif
   ) {
@@ -1453,7 +1453,7 @@ void VideoStreamEncoder::ReconfigureEncoder() {
   // AV1 and H.265, and leave only one stream containing all necessary
   // information.
   if ((
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
           encoder_config_.codec_type == kVideoCodecH265 ||
 #endif
           encoder_config_.codec_type == kVideoCodecVP9 ||

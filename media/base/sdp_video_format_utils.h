@@ -37,7 +37,7 @@ void H264GenerateProfileLevelIdForAnswer(
     const CodecParameterMap& remote_offered_params,
     CodecParameterMap* answer_params);
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 // Works similarly as H264GenerateProfileLevelIdForAnswer, but generates codec
 // parameters that will be used as answer for H.265.
 // Media configuration parameters, except level-id, must be used symmetrically.

@@ -480,7 +480,7 @@ INSTANTIATE_TEST_SUITE_P(
                           .max_bitrate_bps = 2'500'000,
                           .scalability_mode = ScalabilityMode::kL1T2})}}),
             Values(
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
                 kVideoCodecH265,
 #endif
                 VideoCodecType::kVideoCodecAV1,
@@ -526,7 +526,7 @@ TEST(EncoderStreamFactory, H264TemporalLayerCountTransferToStreamSettings) {
   EXPECT_EQ(streams[0].num_temporal_layers, std::nullopt);
 }
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
 TEST(EncoderStreamFactory, H265TemporalLayerCountTransferToStreamSettings) {
   VideoEncoderConfig encoder_config;
   encoder_config.codec_type = VideoCodecType::kVideoCodecH265;

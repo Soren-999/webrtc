@@ -49,7 +49,7 @@
 #include "rtc_base/logging.h"
 #include "rtc_base/unique_id_generator.h"
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 #endif
 
 namespace {
