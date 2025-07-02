@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd81718_0db839bc",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-02T03:33:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "53376889_0d082bc9",
+      "revId": "f9e87a47a54c802aa93ade60f8acc517493b7bba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3376bb4c_076c27df",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "API weirdness, the wrapper only returns true if there was no error but it needs an error for this variant.",
       "parentUuid": "3376bb4c_076c27df",
+      "range": {
+        "startLine": 525,
+        "startChar": 11,
+        "endLine": 525,
+        "endChar": 16
+      },
+      "revId": "f9e87a47a54c802aa93ade60f8acc517493b7bba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87649ca6_cf1542de",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-02T03:33:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36807793_8b86a561",
       "range": {
         "startLine": 525,
         "startChar": 11,
