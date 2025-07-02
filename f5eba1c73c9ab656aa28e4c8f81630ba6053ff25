@@ -336,6 +336,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "155a0402_455cfc62",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-02T07:06:40Z",
+      "side": 1,
+      "message": "ah, sorry, sure. Rewrote",
+      "parentUuid": "07f9da6b_22cb8de3",
+      "range": {
+        "startLine": 241,
+        "startChar": 26,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d5c2157_78c8d88a",
@@ -383,6 +407,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6f021b_1e4fc6c7",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-02T07:06:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b5e9f346_687b1643",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30072756_efcb5508",
@@ -420,6 +468,30 @@
       "side": 1,
       "message": "removed it.",
       "parentUuid": "30072756_efcb5508",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "f5eba1c73c9ab656aa28e4c8f81630ba6053ff25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb29576a_6b0c3916",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-02T07:06:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d0ca5a6_b6379808",
       "range": {
         "startLine": 131,
         "startChar": 9,

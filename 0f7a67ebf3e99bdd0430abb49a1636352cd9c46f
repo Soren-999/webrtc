@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71c9040_d54a0d36",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-02T07:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8f5889_bdc927ef",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "0f7a67ebf3e99bdd0430abb49a1636352cd9c46f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e779510_48c34f83",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-07-01T14:38:56Z",
       "side": 1,
       "message": "Since we are here, let\u0027s change this to `UpdateCapacityLink`?",
+      "range": {
+        "startLine": 204,
+        "startChar": 23,
+        "endLine": 204,
+        "endChar": 42
+      },
+      "revId": "0f7a67ebf3e99bdd0430abb49a1636352cd9c46f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d205154_98364c45",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-02T07:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e779510_48c34f83",
       "range": {
         "startLine": 204,
         "startChar": 23,
