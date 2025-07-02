@@ -16,6 +16,24 @@
       "message": "As discussed, I added a limit to the number of max consecutive frames that are detected as outliers. ptal at Patchset 12.",
       "revId": "fcfd0e5f1819c3f1530b95c9be6cce5ee611c57d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003a281a_260a0e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2025-07-02T14:28:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "b6fa973b_8860ddbd",
+      "revId": "fcfd0e5f1819c3f1530b95c9be6cce5ee611c57d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
