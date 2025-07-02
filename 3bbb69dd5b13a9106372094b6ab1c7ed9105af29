@@ -98,6 +98,30 @@
       },
       "revId": "3bbb69dd5b13a9106372094b6ab1c7ed9105af29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53bc0c1_3c688e91",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-02T16:29:02Z",
+      "side": 1,
+      "message": "we have rtp_dependency_descriptor_fuzzer.cc but that is done in isolation. VP8 + VP9 have replay fuzzers which might hit this...",
+      "parentUuid": "4664e882_ee960418",
+      "range": {
+        "startLine": 553,
+        "startChar": 6,
+        "endLine": 553,
+        "endChar": 11
+      },
+      "revId": "3bbb69dd5b13a9106372094b6ab1c7ed9105af29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
