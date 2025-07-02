@@ -139,6 +139,24 @@
       "parentUuid": "21a49785_01ae093f",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5ae463_6f9519b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-07-02T10:28:12Z",
+      "side": 1,
+      "message": "Found https://issues.webrtc.org/issues/426530108 and that is also a good start for discussions. I would still claim that filing feedback from the Meet application will add value since those who own the Meet application has access to global metrics and can judge if the issue is common/severe or not.",
+      "parentUuid": "5156bae0_b27ba90f",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
