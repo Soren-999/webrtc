@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c836a10b_80678115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-02T17:39:28Z",
+      "side": 1,
+      "message": "please take another look, seems like some transitive include caused IWYU back and forth. We\u0027ll have less of that hopefully.",
+      "revId": "954ab8b2066d6b58826c69104913cb64e116f2a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
