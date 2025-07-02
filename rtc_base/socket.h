@@ -11,11 +11,18 @@
 #ifndef RTC_BASE_SOCKET_H_
 #define RTC_BASE_SOCKET_H_
 
-#include <errno.h>
-
+#include <cerrno>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+
+#include "api/transport/ecn_marking.h"
+#include "api/units/timestamp.h"
+#include "rtc_base/buffer.h"
+#include "rtc_base/checks.h"
+#include "rtc_base/socket_address.h"
+#include "rtc_base/system/rtc_export.h"
+#include "rtc_base/third_party/sigslot/sigslot.h"
 
 // IWYU pragma: begin_exports
 #if defined(WEBRTC_POSIX)
@@ -23,18 +30,8 @@
 #include <sys/types.h>
 #define SOCKET_EACCES EACCES
 #endif
+
 // IWYU pragma: end_exports
-
-#include "api/units/timestamp.h"
-#include "rtc_base/buffer.h"
-#include "rtc_base/checks.h"
-#include "rtc_base/ip_address.h"
-#include "rtc_base/net_helpers.h"
-#include "rtc_base/network/ecn_marking.h"
-#include "rtc_base/socket_address.h"
-#include "rtc_base/system/rtc_export.h"
-#include "rtc_base/third_party/sigslot/sigslot.h"
-
 // Rather than converting errors into a private namespace,
 // Reuse the POSIX socket api errors. Note this depends on
 // Win32 compatibility.
