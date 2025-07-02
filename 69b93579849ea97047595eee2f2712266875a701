@@ -16,6 +16,23 @@
       "message": "clock is ticking for IWYU... we are below 4% of the 5k eligible files",
       "revId": "69b93579849ea97047595eee2f2712266875a701",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665fa468_5356567f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-02T13:10:05Z",
+      "side": 1,
+      "message": "IWYU CLs are getting smaller!",
+      "revId": "69b93579849ea97047595eee2f2712266875a701",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
