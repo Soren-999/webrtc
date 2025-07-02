@@ -19,41 +19,16 @@
 #include <vector>
 
 #include "api/field_trials_view.h"
+#include "api/rtc_event_log/rtc_event_log.h"
 #include "api/transport/network_types.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "modules/congestion_controller/goog_cc/loss_based_bwe.h"
 #include "modules/congestion_controller/goog_cc/loss_based_bwe_v2.h"
-#include "rtc_base/experiments/field_trial_parser.h"
+#include "modules/congestion_controller/goog_cc/rtt_based_backoff.h"
 
 namespace webrtc {
-
-class RtcEventLog;
-
-class RttBasedBackoff {
- public:
-  explicit RttBasedBackoff(const FieldTrialsView& key_value_config);
-  ~RttBasedBackoff();
-  void UpdatePropagationRtt(Timestamp at_time, TimeDelta propagation_rtt);
-  bool IsRttAboveLimit() const;
-
-  FieldTrialFlag disabled_;
-  FieldTrialParameter<TimeDelta> configured_limit_;
-  FieldTrialParameter<double> drop_fraction_;
-  FieldTrialParameter<TimeDelta> drop_interval_;
-  FieldTrialParameter<DataRate> bandwidth_floor_;
-
- public:
-  TimeDelta rtt_limit_;
-  Timestamp last_propagation_rtt_update_;
-  TimeDelta last_propagation_rtt_;
-  Timestamp last_packet_sent_;
-
- private:
-  TimeDelta CorrectedRtt() const;
-};
-
 class SendSideBandwidthEstimation {
  public:
   SendSideBandwidthEstimation() = delete;
@@ -137,17 +112,12 @@ class SendSideBandwidthEstimation {
   DataRate delay_based_limit_;
   DataRate loss_based_limit_;
 
-  // `rtt_back_off_rate_` is calculated in relation to a limit and can only be
-  // lower than the limit. If not, it is nullopt.
-  std::optional<DataRate> rtt_back_off_rate_;
-
   DataRate current_target_;  // Current combined target rate.
   DataRate last_logged_target_;
   DataRate min_bitrate_configured_;
   DataRate max_bitrate_configured_;
   Timestamp last_low_bitrate_log_;
 
-  Timestamp time_last_decrease_due_to_rtt_;
   Timestamp first_loss_report_time_;
   int initially_lost_packets_;
   DataRate bitrate_at_2_seconds_;
