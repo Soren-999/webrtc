@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '53fbac3d049bd2aae46cbc9141eee19bb0c629d9',
+  'chromium_revision': '017705af87ced65898c765eeed1b177c0b4b15ec',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -82,9 +82,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@bcc714f575df9c92b7e5c7590f5c76add347de60',
+    'https://chromium.googlesource.com/chromium/src/testing@9624d4c974b0391ce141b48f59719c5b6660cc00',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@886e76f2782d5997c0ec67204d3ee143ae6846aa',
+    'https://chromium.googlesource.com/chromium/src/third_party@719734ecd91e43c7a7f065e06349f702346f17a2',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -466,7 +466,7 @@ deps = {
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@7c56a01c1437ecdbe1d02c724573ca378947f82b',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@d1e6cbb75631d0abc8eac0290318b616f25c3eb1',
+    'https://chromium.googlesource.com/catapult.git@559a8cbd6e890a3776813429d26cffd20e666e3b',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -638,7 +638,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@f938cda8fe5ab52eed3022272300491a75ed89f4',
+    'https://chromium.googlesource.com/chromium/src/tools@3cf5e38eb6787aaf36d427d6691d8341d9173718',
 
   'src/third_party/espresso': {
       'packages': [
