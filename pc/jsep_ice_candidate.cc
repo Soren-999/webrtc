@@ -11,6 +11,7 @@
 #include "api/jsep_ice_candidate.h"
 
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <string>
 

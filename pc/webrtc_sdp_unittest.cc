@@ -1076,13 +1076,14 @@ class WebRtcSdpTest : public ::testing::Test {
     const IceCandidateCollection* video_candidates_collection =
         jdesc_.candidates(1);
     ASSERT_NE(nullptr, video_candidates_collection);
+    // TODO(tommi): Here we should be able to use `video_candidates_collection`
+    // directly.
     std::vector<Candidate> video_candidates;
     for (size_t i = 0; i < video_candidates_collection->count(); ++i) {
-      Candidate c = video_candidates_collection->at(i)->candidate();
-      c.set_transport_name("video_content_name");
-      video_candidates.push_back(c);
+      video_candidates.push_back(
+          video_candidates_collection->at(i)->candidate());
     }
-    jdesc_.RemoveCandidates(video_candidates);
+    jdesc_.RemoveCandidates("video_content_name", video_candidates);
   }
 
   // Turns the existing reference description into a description using
