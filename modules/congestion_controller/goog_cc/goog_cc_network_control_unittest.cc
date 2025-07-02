@@ -31,6 +31,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "call/video_receive_stream.h"
+#include "rtc_base/logging.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -578,6 +579,7 @@ TEST(GoogCcScenario, LimitsToFloorIfRttIsHighInTrial) {
   const int kBloatPacketCount =
       static_cast<int>(kBufferBloatDuration * kLinkCapacity / kBloatPacketSize);
   // This will cause the RTT to be large for a while.
+  RTC_LOG(LS_INFO) << " TriggerPacketBurst ";
   s.TriggerPacketBurst({send_net}, kBloatPacketCount, kBloatPacketSize.bytes());
   // Wait to allow the high RTT to be detected and acted upon.
   s.RunFor(TimeDelta::Seconds(6));
