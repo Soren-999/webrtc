@@ -39,6 +39,30 @@
       },
       "revId": "3bbb69dd5b13a9106372094b6ab1c7ed9105af29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4664e882_ee960418",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-02T08:59:22Z",
+      "side": 1,
+      "message": "This can be seen as parser responsibility to ensure only spatial id in range [0, kMaxSpatialLayer) is provided, while other values of spatial id are rejected.\n\nCHECK for spatial_id\u003e\u003d0 looks appropriate as all wire for formats of spatial id I\u0027m aware about can\u0027t communicate negative ids, so negative id would imply bug in the parser.\n\nCHECK for kMaxSpatialLayer ensures crash happens here with well-formed message rather than a bit later with out-of-bound access to `last_corruption_detection_state_by_layer_` array.\nSo adding CHECK here improves code. May be it can be improved further by rejecting too large spatial_id differently, but I suspect that it might be better to validate earlier during packet handling rather than here.\n\n(out of scope question into the air: is this code covered by a fuzzer that validates random input from the network doesn\u0027t crash it?)",
+      "parentUuid": "b82bbd94_00cc8512",
+      "range": {
+        "startLine": 553,
+        "startChar": 6,
+        "endLine": 553,
+        "endChar": 11
+      },
+      "revId": "3bbb69dd5b13a9106372094b6ab1c7ed9105af29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
