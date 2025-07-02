@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece71bd2_48276a6f",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-07-02T13:17:48Z",
+      "side": 1,
+      "message": "Please rephrase. Currently it reads as a TODO.",
+      "range": {
+        "startLine": 607,
+        "startChar": 3,
+        "endLine": 608,
+        "endChar": 13
+      },
+      "revId": "e2874ed045caceda0b7b8a0f499fa9657e2440ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
