@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac20bc6d_248614a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-02T09:23:32Z",
+      "side": 1,
+      "message": "My suggesting there was to increase unnamed namespace,\nThis change looks orthogonal to that suggestion, but is good.",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "40adcec51365d53e8f6d4deeafa6243a18c1346b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
