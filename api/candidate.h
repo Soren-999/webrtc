@@ -27,17 +27,6 @@ namespace webrtc {
 enum class IceCandidateType : int { kHost, kSrflx, kPrflx, kRelay };
 RTC_EXPORT absl::string_view IceCandidateTypeToString(IceCandidateType);
 
-// TODO(tommi): Remove. No usage in WebRTC now, remove once downstream projects
-// don't have reliance.
-[[deprecated("Use IceCandidateType")]] static constexpr char LOCAL_PORT_TYPE[] =
-    "local";
-[[deprecated("Use IceCandidateType")]] static constexpr char STUN_PORT_TYPE[] =
-    "stun";
-[[deprecated("Use IceCandidateType")]] static constexpr char PRFLX_PORT_TYPE[] =
-    "prflx";
-[[deprecated("Use IceCandidateType")]] static constexpr char RELAY_PORT_TYPE[] =
-    "relay";
-
 // TURN servers are limited to 32 in accordance with
 // https://w3c.github.io/webrtc-pc/#dom-rtcconfiguration-iceservers
 static constexpr size_t kMaxTurnServers = 32;
