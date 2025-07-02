@@ -123,7 +123,7 @@ class FullScreenMacApplicationHandler : public FullScreenApplicationHandler {
 
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& source_list,
-      int64_t timestamp) const override {
+      int64_t timestamp) override {
     return !ignore_original_window_ && IsWindowOnScreen(GetSourceId())
                ? 0
                : FindFullScreenWindowWithSamePid(source_list, timestamp);
@@ -161,7 +161,7 @@ class OpenOfficeApplicationHandler : public FullScreenMacApplicationHandler {
 
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& source_list,
-      int64_t timestamp) const override {
+      int64_t timestamp) override {
     InvalidateCacheIfNeeded(source_list, timestamp,
                             [&](const DesktopCapturer::Source& src) {
                               return GetWindowOwnerPid(src.id) == owner_pid_;

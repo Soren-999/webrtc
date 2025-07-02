@@ -101,11 +101,11 @@ DesktopCapturer::SourceList GetProcessWindows(
 
 FullScreenPowerPointHandler::FullScreenPowerPointHandler(
     DesktopCapturer::SourceId sourceId)
-    : FullScreenApplicationHandler(sourceId) {}
+    : FullScreenApplicationHandler(sourceId), is_logged_once_(false) {}
 
 DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
-    int64_t timestamp) const {
+    int64_t timestamp) {
   if (!UseHeuristicFullscreenPowerPointWindows() || window_list.empty()) {
     return 0;
   }
@@ -135,6 +135,10 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     // slide show.
     if (GetWindowType(window) == WindowType::kEditor &&
         GetDocumentTitleFromEditor(window) == original_document_title) {
+      if (!is_logged_once_) {
+        is_logged_once_ = true;
+        LogFullScreenHeuristicNotUsedInSameTitleWindows();
+      }
       return 0;
     }
 
@@ -209,7 +213,7 @@ class OpenOfficeApplicationHandler : public FullScreenApplicationHandler {
 
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
-      int64_t timestamp) const override {
+      int64_t timestamp) override {
     if (window_list.empty()) {
       return 0;
     }
