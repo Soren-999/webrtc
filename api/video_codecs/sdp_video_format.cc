@@ -21,7 +21,7 @@
 #include "api/video_codecs/av1_profile.h"
 #include "api/video_codecs/h264_profile_level_id.h"
 #include "api/video_codecs/scalability_mode.h"
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 #include "api/video_codecs/h265_profile_tier_level.h"
 #endif
 #include "api/video_codecs/video_codec.h"
@@ -81,7 +81,7 @@ bool AV1IsSameLevelIdx(const CodecParameterMap& left,
   return AV1GetLevelIdxOrDefault(left) == AV1GetLevelIdxOrDefault(right);
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 std::string GetH265TxModeOrDefault(const CodecParameterMap& params) {
   // If TxMode is not present, a value of "SRST" must be inferred.
   // https://tools.ietf.org/html/rfc7798@section-7.1
@@ -116,7 +116,7 @@ bool IsSameCodecSpecific(const std::string& name1,
       return AV1IsSameProfile(params1, params2) &&
              AV1IsSameTier(params1, params2) &&
              AV1IsSameLevelIdx(params1, params2);
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
     case kVideoCodecH265:
       return H265IsSameProfile(params1, params2) &&
              H265IsSameTier(params1, params2) &&

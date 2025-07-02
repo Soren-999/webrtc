@@ -34,7 +34,7 @@
 #include "rtc_base/thread_annotations.h"
 #include "sdk/android/native_api/jni/scoped_java_ref.h"
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
 #include "common_video/h265/h265_bitstream_parser.h"
 #endif
 
@@ -115,7 +115,7 @@ class VideoEncoderWrapper : public VideoEncoder {
   VideoCodec codec_settings_;
   EncoderInfo encoder_info_;
   H264BitstreamParser h264_bitstream_parser_;
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
   H265BitstreamParser h265_bitstream_parser_;
 #endif
 

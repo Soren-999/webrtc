@@ -386,7 +386,7 @@ VideoCodec VideoCodecInitializer::SetupCodec(
     video_codec.minBitrate = experimental_min_bitrate_kbps;
     video_codec.simulcastStream[0].minBitrate = experimental_min_bitrate_kbps;
     if (video_codec.codecType == kVideoCodecVP9 ||
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
         video_codec.codecType == kVideoCodecH265 ||
 #endif
         video_codec.codecType == kVideoCodecAV1) {

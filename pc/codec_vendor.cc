@@ -46,7 +46,7 @@
 #include "rtc_base/strings/str_join.h"
 #include "rtc_base/strings/string_builder.h"
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 #include "api/video_codecs/h265_profile_tier_level.h"
 #endif
 
@@ -411,7 +411,7 @@ void NegotiatePacketization(const Codec& local_codec,
           : std::nullopt;
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 void NegotiateTxMode(const Codec& local_codec,
                      const Codec& remote_codec,
                      Codec* negotiated_codec) {
@@ -434,7 +434,7 @@ void NegotiateVideoCodecLevelsForOffer(
   // TODO(http://crbugs.com/376306259): We should handle level-idx for AV1.
   // Ideally this should be done for all codecs, but RFCs of other codecs
   // do not clear define the expected behavior for the level in the offer.
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
   if (media_description_options.type == MediaType::VIDEO) {
     std::unordered_map<H265Profile, H265Level> supported_h265_profiles;
     // The assumption here is that H.265 codecs with the same profile and tier
@@ -509,7 +509,7 @@ RTCError NegotiateCodecs(const CodecList& local_codecs,
         webrtc::H264GenerateProfileLevelIdForAnswer(ours.params, theirs->params,
                                                     &negotiated.params);
       }
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
       if (absl::EqualsIgnoreCase(ours.name, kH265CodecName)) {
         webrtc::H265GenerateProfileTierLevelForAnswer(
             ours.params, theirs->params, &negotiated.params);

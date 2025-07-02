@@ -23,7 +23,7 @@
 #include "api/rtp_parameters.h"
 #include "api/video_codecs/av1_profile.h"
 #include "api/video_codecs/h264_profile_level_id.h"
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 #include "api/video_codecs/h265_profile_tier_level.h"
 #endif
 #include "api/video_codecs/vp9_profile.h"
@@ -77,7 +77,7 @@ std::string AV1GetLevelIdxOrDefault(const CodecParameterMap& params) {
   return GetFmtpParameterOrDefault(params, kAv1FmtpLevelIdx, "5");
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 std::string GetH265TxModeOrDefault(const CodecParameterMap& params) {
   // If TxMode is not present, a value of "SRST" must be inferred.
   // https://tools.ietf.org/html/rfc7798@section-7.1
@@ -114,7 +114,7 @@ bool IsSameCodecSpecific(const std::string& name1,
   // compare profile.
   if (either_name_matches(kAv1CodecName))
     return AV1IsSameProfile(params1, params2);
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
   if (either_name_matches(kH265CodecName)) {
     return H265IsSameProfile(params1, params2) &&
            H265IsSameTier(params1, params2) &&
@@ -244,7 +244,7 @@ CodecParameterMap InsertDefaultParams(const std::string& name,
           {kH264FmtpPacketizationMode, H264GetPacketizationModeOrDefault({})});
     }
   }
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
   if (absl::EqualsIgnoreCase(name, kH265CodecName)) {
     if (std::optional<H265ProfileTierLevel> default_params =
             ParseSdpForH265ProfileTierLevel({})) {

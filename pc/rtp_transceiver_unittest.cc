@@ -298,7 +298,7 @@ class RtpTransceiverFilteredCodecPreferencesTest
     return capabilities;
   }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
   struct H265CodecCapabilities {
     // The level-id from sender getCapabilities() or receiver getCapabilities().
     static constexpr const char* kSendOnlyLevel = "180";
@@ -341,7 +341,7 @@ class RtpTransceiverFilteredCodecPreferencesTest
         .recvonly_codec = ToRtpCodecCapability(cricket_recvonly_codec),
     };
   }
-#endif  // RTC_ENABLE_H265
+#endif  // RTC_ENABLE_H265_ENCODER || RTC_ENABLE_H265_DECODER
 
  protected:
   scoped_refptr<RtpTransceiver> transceiver_;
@@ -508,7 +508,7 @@ TEST_F(RtpTransceiverFilteredCodecPreferencesTest,
               ElementsAre(codec_capabilities[0]));
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 TEST_F(RtpTransceiverFilteredCodecPreferencesTest,
        H265LevelIdIsIgnoredByFilter) {
   const auto codecs = ConfigureH265CodecCapabilities();
@@ -552,7 +552,7 @@ TEST_F(RtpTransceiverFilteredCodecPreferencesTest,
                   "Invalid codec preferences: Missing codec from codec "
                   "capabilities."));
 }
-#endif  // RTC_ENABLE_H265
+#endif  // RTC_ENABLE_H265_ENCODER || RTC_ENABLE_H265_DECODER
 
 class RtpTransceiverTestForHeaderExtensions
     : public RtpTransceiverUnifiedPlanTest {
