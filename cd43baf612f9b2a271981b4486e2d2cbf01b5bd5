@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d66a639_51faff96",
+        "filename": "tools_webrtc/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-02T18:20:49Z",
+      "side": 1,
+      "message": "jansson@: can you please update the Android build instructions in docs/native-code/android/README.md too?\n\nI just spent a couple of minutes scratching my head until I had the idea to check how the bots are configured ;-)",
+      "revId": "cd43baf612f9b2a271981b4486e2d2cbf01b5bd5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
