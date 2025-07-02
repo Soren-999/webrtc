@@ -35,7 +35,7 @@ class FullScreenApplicationHandler {
   // criteria are met, or 0 if no such window found.
   virtual DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
-      int64_t timestamp) const;
+      int64_t timestamp);
 
   // Returns source id of original window associated with
   // FullScreenApplicationHandler

@@ -32,7 +32,7 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
 
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
-      int64_t timestamp) const override;
+      int64_t timestamp) override;
 
  private:
   WindowType GetWindowType(HWND window) const;
@@ -52,6 +52,8 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   bool IsEditorWindow(HWND window) const;
 
   bool IsSlideShowWindow(HWND window) const;
+
+  bool is_logged_once_;
 };
 
 std::unique_ptr<FullScreenApplicationHandler>
