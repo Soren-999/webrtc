@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e045a33_6869ace4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-07-02T09:10:57Z",
+      "side": 1,
+      "message": "Assuming that the parser handles negative values, no need to check here. Resolving.",
+      "parentUuid": "dc870608_210cbf60",
+      "revId": "3bbb69dd5b13a9106372094b6ab1c7ed9105af29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b82bbd94_00cc8512",
