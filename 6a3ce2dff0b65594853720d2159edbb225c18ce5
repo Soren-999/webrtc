@@ -16,6 +16,24 @@
       "message": "this should not be an optional but upgrading is a bit tricky since we have downstream code in Chromium:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/peerconnection/rtc_peer_connection_handler.cc;l\u003d883;drc\u003d757f33fea06b19e27e11d3480d2e7694b0a3afc9;bpv\u003d1;bpt\u003d1\nForward fix is here:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6695246\nbut I bet this there is similar code I can not fix ;-)",
       "revId": "6a3ce2dff0b65594853720d2159edbb225c18ce5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce404240_e81926d9",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-02T16:38:37Z",
+      "side": 1,
+      "message": "The Right Answer here depends on whether we expose a CryptoOptions() (defaults) generator or want to expose as an optional and keep default options internal.\n\nAnyway, let\u0027s do one CL at a time.",
+      "parentUuid": "4bfea2f3_1b78ef2d",
+      "revId": "6a3ce2dff0b65594853720d2159edbb225c18ce5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
