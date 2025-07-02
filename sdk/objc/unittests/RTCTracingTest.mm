@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "rtc_base/gunit.h"
+#include "test/gtest.h"
 
 #import "api/peerconnection/RTCTracing.h"
 #import "helpers/NSString+StdString.h"

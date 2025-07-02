@@ -76,6 +76,7 @@ _IGNORED_HEADERS = [
     "openssl/.*.h",  # openssl/boringssl.
     "alsa/.*.h",  # ALSA.
     "pulse/.*.h",  # PulseAudio.
+    "bits/*.*.h",  # pthreads.
 ]
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
