@@ -475,6 +475,24 @@
       "parentUuid": "6f639116_cf853403",
       "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73db129_cde7848a",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-02T10:59:43Z",
+      "side": 1,
+      "message": "That is one of the advatages.\nThough I guess the main \u0027official\u0027 advantage is that should expectation fail, the  error message would containt the full content of the \u0027....-\u003econtents()\u0027 \nWhile checking size for equality would print out only the size, and thus might need extra step to investigate what is there or what is missing in the contents that should or shouldn\u0027t be there.",
+      "parentUuid": "345e862f_4ce00d83",
+      "revId": "8f9ec7d0f78a46501544a54df70979b8d7f9ee09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
