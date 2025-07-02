@@ -14,6 +14,7 @@
 
 #include "rtc_base/gunit.h"
 #include "rtc_base/net_helpers.h"
+#include "test/gtest.h"
 
 #if !defined(WEBRTC_WIN)
 #error Only for Windows

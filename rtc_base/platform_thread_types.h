@@ -21,6 +21,7 @@
 #include <winsock2.h>
 #include <windows.h>
 #elif defined(WEBRTC_FUCHSIA)
+#include <pthread.h>
 #include <zircon/types.h>
 #include <zircon/process.h>
 #elif defined(WEBRTC_POSIX)
