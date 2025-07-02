@@ -10,23 +10,24 @@
 
 #include "rtc_base/event.h"
 
+#include <cstdint>
+#include <optional>
+
+#include "api/units/time_delta.h"
+#include "rtc_base/checks.h"
+#include "rtc_base/synchronization/yield_policy.h"
+#include "rtc_base/system/warn_current_thread_is_deadlocked.h"
+#include "rtc_base/time_utils.h"
+
 #if defined(WEBRTC_WIN)
 #include <windows.h>
 #elif defined(WEBRTC_POSIX)
 #include <errno.h>
 #include <pthread.h>
-#include <sys/time.h>
 #include <time.h>
 #else
 #error "Must define either WEBRTC_WIN or WEBRTC_POSIX."
 #endif
-
-#include <optional>
-
-#include "rtc_base/checks.h"
-#include "rtc_base/synchronization/yield_policy.h"
-#include "rtc_base/system/warn_current_thread_is_deadlocked.h"
-#include "rtc_base/time_utils.h"
 
 namespace webrtc {
 
