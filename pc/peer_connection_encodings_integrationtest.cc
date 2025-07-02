@@ -3035,7 +3035,7 @@ INSTANTIATE_TEST_SUITE_P(StandardPath,
 class PeerConnectionEncodingsFakeCodecsIntegrationTest
     : public PeerConnectionEncodingsIntegrationTest {
  public:
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
   scoped_refptr<PeerConnectionTestWrapper> CreatePcWithFakeH265(
       std::unique_ptr<FieldTrialsView> field_trials = nullptr) {
     std::unique_ptr<FakeWebRtcVideoEncoderFactory> video_encoder_factory =
@@ -3058,7 +3058,7 @@ class PeerConnectionEncodingsFakeCodecsIntegrationTest
         std::move(video_decoder_factory), std::move(field_trials));
     return pc_wrapper;
   }
-#endif  // RTC_ENABLE_H265
+#endif  // RTC_ENABLE_H265_ENCODER || RTC_ENABLE_H265_DECODER
 
   // Creates a PC where we have H264 with one sendonly, one recvonly and one
   // sendrecv "profile-level-id". The sendrecv one is constrained baseline.
@@ -3111,7 +3111,7 @@ class PeerConnectionEncodingsFakeCodecsIntegrationTest
   }
 };
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 TEST_F(PeerConnectionEncodingsFakeCodecsIntegrationTest, H265Singlecast) {
   scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper =
       CreatePcWithFakeH265();
@@ -3239,7 +3239,7 @@ TEST_F(PeerConnectionEncodingsFakeCodecsIntegrationTest,
     ASSERT_THAT(sender->SetParameters(parameters), IsRtcOk());
   }
 }
-#endif  // RTC_ENABLE_H265
+#endif  // RTC_ENABLE_H265_ENCODER || RTC_ENABLE_H265_DECODER
 
 TEST_F(PeerConnectionEncodingsFakeCodecsIntegrationTest,
        H264UnidirectionalNegotiation) {

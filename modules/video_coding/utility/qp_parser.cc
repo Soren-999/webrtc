@@ -46,7 +46,7 @@ std::optional<uint32_t> QpParser::Parse(VideoCodecType codec_type,
     return h264_parsers_[spatial_idx].Parse(frame_data, frame_size);
   } else if (codec_type == kVideoCodecH265) {
     // H.265 bitstream parser is conditionally built.
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
     return h265_parsers_[spatial_idx].Parse(frame_data, frame_size);
 #endif
   }
@@ -62,7 +62,7 @@ std::optional<uint32_t> QpParser::H264QpParser::Parse(const uint8_t* frame_data,
   return bitstream_parser_.GetLastSliceQp();
 }
 
-#ifdef RTC_ENABLE_H265
+#if defined(RTC_ENABLE_H265_ENCODER) || defined(RTC_ENABLE_H265_DECODER)
 std::optional<uint32_t> QpParser::H265QpParser::Parse(const uint8_t* frame_data,
                                                       size_t frame_size) {
   MutexLock lock(&mutex_);

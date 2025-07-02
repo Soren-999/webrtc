@@ -360,7 +360,7 @@ int VideoEncoderWrapper::ParseQp(ArrayView<const uint8_t> buffer) {
       qp = h264_bitstream_parser_.GetLastSliceQp().value_or(-1);
       success = (qp >= 0);
       break;
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_ENCODER
     case kVideoCodecH265:
       h265_bitstream_parser_.ParseBitstream(buffer);
       qp = h265_bitstream_parser_.GetLastSliceQp().value_or(-1);

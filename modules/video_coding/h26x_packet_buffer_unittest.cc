@@ -28,7 +28,7 @@
 #include "rtc_base/system/unused.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
 #include "common_video/h265/h265_common.h"
 #endif
 
@@ -261,7 +261,7 @@ CopyOnWriteBuffer H264Packet::BuildStapAPayload() const {
   return res;
 }
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
 class H265Packet {
  public:
   H265Packet() = default;
@@ -1246,7 +1246,7 @@ TEST(H26xPacketBufferTest, AssembleFrameAfterLoss) {
               SizeIs(1));
 }
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
 TEST(H26xPacketBufferTest, H265VpsSpsPpsIdrIsKeyframe) {
   H26xPacketBuffer packet_buffer(/*allow_idr_only_keyframes=*/false);
 
@@ -1404,7 +1404,7 @@ TEST(H26xPacketBufferTest, H265InsertingVpsSpsPpsLastCompletesKeyframe) {
                   .packets,
               SizeIs(2));
 }
-#endif  // RTC_ENABLE_H265
+#endif  // RTC_ENABLE_H265_DECODER
 
 }  // namespace
 }  // namespace webrtc

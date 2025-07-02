@@ -19,7 +19,7 @@ if (rtc_include_tests) {
       "video_encoder_software_fallback_wrapper_unittest.cc",
     ]
 
-    if (rtc_use_h265) {
+    if (rtc_use_h265_encoder || rtc_use_h265_decoder) {
       sources += [ "h265_profile_tier_level_unittest.cc" ]
     }
 

@@ -61,7 +61,7 @@ rtc_library("common_video") {
     "video_frame_buffer_pool.cc",
   ]
 
-  if (rtc_use_h265) {
+  if (rtc_use_h265_encoder || rtc_use_h265_decoder) {
     sources += [
       "h265/h265_bitstream_parser.cc",
       "h265/h265_bitstream_parser.h",
@@ -112,7 +112,7 @@ rtc_library("common_video") {
     "//third_party/abseil-cpp/absl/numeric:bits",
     "//third_party/libyuv",
   ]
-  if (rtc_use_h265) {
+  if (rtc_use_h265_encoder || rtc_use_h265_decoder) {
     deps += [
       "../rtc_base:compile_assert_c",
       "../rtc_base/containers:flat_map",
@@ -165,7 +165,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "video_frame_unittest.cc",
     ]
 
-    if (rtc_use_h265) {
+    if (rtc_use_h265_encoder || rtc_use_h265_decoder) {
       sources += [
         "h265/h265_bitstream_parser_unittest.cc",
         "h265/h265_pps_parser_unittest.cc",

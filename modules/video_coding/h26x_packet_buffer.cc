@@ -35,7 +35,7 @@
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/sequence_number_util.h"
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
 #include "common_video/h265/h265_common.h"
 #endif
 
@@ -87,7 +87,7 @@ int64_t* GetContinuousSequence(ArrayView<int64_t> last_continuous,
   return nullptr;
 }
 
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
 bool HasVps(const H26xPacketBuffer::Packet& packet) {
   std::vector<H265::NaluIndex> nalu_indices =
       H265::FindNaluIndices(packet.video_payload);
@@ -155,7 +155,7 @@ bool H26xPacketBuffer::BeginningOfStream(
   if (packet.codec() == kVideoCodecH264) {
     return HasSps(packet) ||
            (h264_idr_only_keyframes_allowed_ && BeginningOfIdr(packet));
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
   } else if (packet.codec() == kVideoCodecH265) {
     return HasVps(packet);
 #endif
@@ -235,7 +235,7 @@ H26xPacketBuffer::InsertResult H26xPacketBuffer::FindFrames(
 bool H26xPacketBuffer::MaybeAssembleFrame(int64_t start_seq_num_unwrapped,
                                           int64_t end_sequence_number_unwrapped,
                                           InsertResult& result) {
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
   bool has_vps = false;
 #endif
   bool has_sps = false;
@@ -262,7 +262,7 @@ bool H26xPacketBuffer::MaybeAssembleFrame(int64_t start_seq_num_unwrapped,
           return false;
         }
       }
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
     } else if (packet->codec() == kVideoCodecH265) {
       std::vector<H265::NaluIndex> nalu_indices =
           H265::FindNaluIndices(packet->video_payload);
@@ -280,7 +280,7 @@ bool H26xPacketBuffer::MaybeAssembleFrame(int64_t start_seq_num_unwrapped,
           return false;
         }
       }
-#endif  // RTC_ENABLE_H265
+#endif  // RTC_ENABLE_H265_DECODER
     }
 
     width = std::max<int>(packet->video_header.width, width);

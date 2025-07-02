@@ -69,7 +69,7 @@ rtc_library("video_codecs_api") {
     "vp9_profile.h",
   ]
 
-  if (rtc_use_h265) {
+  if (rtc_use_h265_encoder || rtc_use_h265_decoder) {
     sources += [
       "h265_profile_tier_level.cc",
       "h265_profile_tier_level.h",

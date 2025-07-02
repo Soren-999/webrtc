@@ -260,7 +260,7 @@ std::optional<uint8_t> VideoDecoderWrapper::ParseQP(
       qp = h264_bitstream_parser_.GetLastSliceQp();
       break;
     }
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
     case kVideoCodecH265:
       h265_bitstream_parser_.ParseBitstream(input_image);
       qp = h265_bitstream_parser_.GetLastSliceQp();

@@ -20,7 +20,7 @@
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer_vp8.h"
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer_vp9.h"
 #include "rtc_base/checks.h"
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer_h265.h"
 #endif
 
@@ -38,7 +38,7 @@ std::unique_ptr<VideoRtpDepacketizer> CreateVideoRtpDepacketizer(
     case kVideoCodecAV1:
       return std::make_unique<VideoRtpDepacketizerAv1>();
     case kVideoCodecH265:
-#ifdef RTC_ENABLE_H265
+#ifdef RTC_ENABLE_H265_DECODER
       return std::make_unique<VideoRtpDepacketizerH265>();
 #else
       return nullptr;

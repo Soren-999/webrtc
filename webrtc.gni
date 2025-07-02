@@ -192,12 +192,21 @@ declare_args() {
   # Use system OpenH264
   rtc_system_openh264 = false
 
-  # Enable to use H265
+  # Allow H265 encode and decode to be configured separately.
   if (build_with_chromium) {
-    rtc_use_h265 = enable_hevc_parser_and_hw_decoder
+    rtc_use_h265_decoder = enable_hevc_parser_and_hw_decoder
   } else {
-    rtc_use_h265 = proprietary_codecs
+    rtc_use_h265_decoder = proprietary_codecs
   }
+
+  if (build_with_chromium) {
+    rtc_use_h265_encoder = enable_hevc_parser_and_hw_decoder
+  } else {
+    rtc_use_h265_encoder = proprietary_codecs
+  }
+
+  # Allow back-compat while Chromium makes the necessary changes to separate encoder/decoder
+  rtc_use_h265 = rtc_use_h265_decoder || rtc_use_h265_encoder
 
   # Enable this flag to make webrtc::Mutex be implemented by absl::Mutex.
   rtc_use_absl_mutex = false

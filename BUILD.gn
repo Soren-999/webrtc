@@ -330,8 +330,12 @@ config("common_config") {
     defines += [ "RTC_ENABLE_VP9" ]
   }
 
-  if (rtc_use_h265) {
-    defines += [ "RTC_ENABLE_H265" ]
+  if (rtc_use_h265_decoder) {
+    defines += [ "RTC_ENABLE_H265_DECODER" ]
+  }
+
+  if (rtc_use_h265_encoder) {
+    defines += [ "RTC_ENABLE_H265_ENCODER" ]
   }
 
   if (rtc_include_dav1d_in_internal_decoder_factory) {
