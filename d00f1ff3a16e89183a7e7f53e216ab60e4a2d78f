@@ -157,6 +157,23 @@
       "parentUuid": "5156bae0_b27ba90f",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1daf4b72_0b94a603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-02T10:48:12Z",
+      "side": 1,
+      "message": "Bystander note: When you want approval for the first CL in a list of CLs, it\u0027s great practice to use stacked diffs (https://webrtc.googlesource.com/src/+/main/docs/native-code/development/contributing.md#stacked-diffs) and point out in the CL description where the chain leads (and its corresponding design document).",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
