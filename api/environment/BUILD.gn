@@ -32,6 +32,7 @@ rtc_library("environment_factory") {
   ]
   deps = [
     ":environment",
+    "..:field_trials_registry",
     "..:field_trials_view",
     "..:make_ref_counted",
     "..:refcountedbase",
@@ -39,11 +40,20 @@ rtc_library("environment_factory") {
     "../../rtc_base:checks",
     "../../rtc_base/system:rtc_export",
     "../../system_wrappers",
+    "../../system_wrappers:field_trial",
     "../rtc_event_log",
     "../task_queue",
     "../task_queue:default_task_queue_factory",
+<<<<<<< PATCH SET (04aa431fe9ae7c34a74ba77d6628853e2f8c6e55 Remove deprecated FieldTrialBasedConfig from api)
+    "../task_queue:task_queue",
+||||||| BASE      (6a971bea295ae5d041d6ba23da0a2c9fb5c248b9 Update WebRTC code version (2025-07-02T04:05:48).)
+    "../task_queue:task_queue",
     "../transport:field_trial_based_config",
+=======
+    "../transport:field_trial_based_config",
+>>>>>>> BASE      (b6156d8283a3d1e0f864acdf81d49a9e18f09fe9 Improve detecting full screen logic for PowerPoint windows)
     "//third_party/abseil-cpp/absl/base:nullability",
+    "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }
 
