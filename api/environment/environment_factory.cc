@@ -11,10 +11,13 @@
 #include "api/environment/environment_factory.h"
 
 #include <memory>
+#include <string>
 #include <utility>
 
 #include "absl/base/nullability.h"
+#include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
+#include "api/field_trials_registry.h"
 #include "api/field_trials_view.h"
 #include "api/make_ref_counted.h"
 #include "api/ref_counted_base.h"
@@ -22,9 +25,9 @@
 #include "api/scoped_refptr.h"
 #include "api/task_queue/default_task_queue_factory.h"
 #include "api/task_queue/task_queue_factory.h"
-#include "api/transport/field_trial_based_config.h"
 #include "rtc_base/checks.h"
 #include "system_wrappers/include/clock.h"
+#include "system_wrappers/include/field_trial.h"
 
 namespace webrtc {
 namespace {
@@ -57,6 +60,16 @@ void Store(absl_nonnull std::unique_ptr<T> value,
   // owned by one of the nodes on that branch.
   leaf = make_ref_counted<StorageNode>(std::move(leaf), std::move(value));
 }
+
+class DefaultFieldTrials : public FieldTrialsRegistry {
+ private:
+  std::string GetValue(absl::string_view key) const override {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    return field_trial::FindFullName(key);
+#pragma clang diagnostic pop
+  }
+};
 
 }  // namespace
 
@@ -100,10 +113,7 @@ void EnvironmentFactory::Set(
 
 Environment EnvironmentFactory::CreateWithDefaults() && {
   if (field_trials_ == nullptr) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-    Set(std::make_unique<FieldTrialBasedConfig>());
-#pragma clang diagnostic pop
+    Set(std::make_unique<DefaultFieldTrials>());
   }
   if (clock_ == nullptr) {
     Set(Clock::GetRealTimeClock());
