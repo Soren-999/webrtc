@@ -16,6 +16,24 @@
       "message": "no hard rule on this one I think but I \"felt\" they should be separated and gtest should come first.",
       "revId": "0fd4e0c9974dd0f4efe980e92ce3b159e7aca6ff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715d67fa_7e5e096c",
+        "filename": "pc/peer_connection_data_channel_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-02T09:28:45Z",
+      "side": 1,
+      "message": "Yes, I\u0027m not aware of any rule regarding aliasing subtypes.\n\nPersonally I combine them with other aliases. (as excuse using guidance\n“Minimize use of vertical whitespace.” from\nhttps://google.github.io/styleguide/cppguide.html#Vertical_Whitespace )\n\nBut overall find it is not important enough to worry either way.",
+      "parentUuid": "34838b9e_0f37cf27",
+      "revId": "0fd4e0c9974dd0f4efe980e92ce3b159e7aca6ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
