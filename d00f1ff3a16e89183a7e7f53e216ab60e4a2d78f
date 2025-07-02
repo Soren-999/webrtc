@@ -121,6 +121,24 @@
       "parentUuid": "d0dcfc27_ede339a1",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5156bae0_b27ba90f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-07-02T07:52:58Z",
+      "side": 1,
+      "message": "@yura.yaroshevich@gmail.com: I know about your work on the external ObjC ADM, and given that you are skilled in this area, suggesting an external ADM felt like the right thing to do since it sounded as you were trying to solve an isolated issue not tied to an existing WebRTC bug.\n\nIf you experience issues with Meet on iOS and/or Android, do file feedback from the Meet application and start the discussion from there instead. The feedback report will contain details that can be analyzed by the owners of the Meet iOS application and will reach more resources than those working in WebRTC. If stats or logs can confirm your hypothesis, and if resources are available, solutions can be discussed based on your feedback instead of here in a random CL.\n\nI appreciate your effort in trying to improve the quality of Meet on iOS but let\u0027s end this discussion here and restart it based on real feedback from the Meet application with the correct stakeholders.\n\nThanks",
+      "parentUuid": "21a49785_01ae093f",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
