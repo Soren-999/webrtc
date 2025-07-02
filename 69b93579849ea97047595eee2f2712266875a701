@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80aa57f5_14be6115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-02T06:39:53Z",
+      "side": 1,
+      "message": "clock is ticking for IWYU... we are below 4% of the 5k eligible files",
+      "revId": "69b93579849ea97047595eee2f2712266875a701",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
