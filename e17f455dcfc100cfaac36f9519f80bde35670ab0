@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560bbd73_549cf30b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-07-02T16:24:02Z",
+      "side": 1,
+      "message": "Given the US holiday and that I\u0027ll be out for the next two work days, LGTM if true/false are logged each time the metric should trigger and with a name rework; but if I\u0027m overlooking a reason to not, happy to discuss when I\u0027m back.",
+      "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d9d708_0a6fbd60",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-07-02T16:24:02Z",
+      "side": 1,
+      "message": "I *think* this code should only be triggered when a window is fullscreened and we\u0027re not using it? In that case, I don\u0027t think that we really need to track that it\u0027s only logged once.\n\nFurther, good metric design would be to log a true and a false value for this, so that we can get a sense not just of how many errors occur, but what the frequency of those errors is, relative to this heurisitc being triggered. Especially with starting to log both, I think a name change may be more appropriate, maybe just logging like \"FullScreenHeurisitcAllowed\"? (Note that we\u0027d only be logging it when we are allowed to consider the heuristic, not when it\u0027s disabled).",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
