@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fa7969_153d0270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 22684
+      },
+      "writtenOn": "2025-07-03T20:50:44Z",
+      "side": 1,
+      "message": "Chromium people prefer that change descriptions wrap at 70 characters.",
+      "range": {
+        "startLine": 9,
+        "startChar": 83,
+        "endLine": 9,
+        "endChar": 100
+      },
+      "revId": "0d04fba4934fbee825f877b22ffef67b8665127f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f157b4_9427c766",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 22684
+      },
+      "writtenOn": "2025-07-03T20:50:44Z",
+      "side": 1,
+      "message": "We should track such a large change with a bug so we can track it (and possible reverts) as it makes its way through Chromium branches.",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "0d04fba4934fbee825f877b22ffef67b8665127f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db46635_02f83266",
+        "filename": "webrtc.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 22684
+      },
+      "writtenOn": "2025-07-03T20:50:44Z",
+      "side": 1,
+      "message": "I see the two new defines used together enough times it might be worth keeping `rtc_use_h265` as you\u0027ve defined it here for places where either one applies.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 61
+      },
+      "revId": "0d04fba4934fbee825f877b22ffef67b8665127f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
