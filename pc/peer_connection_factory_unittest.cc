@@ -20,6 +20,7 @@
 #include "api/audio/audio_device.h"
 #include "api/audio_codecs/builtin_audio_decoder_factory.h"
 #include "api/audio_codecs/builtin_audio_encoder_factory.h"
+#include "api/create_modular_peer_connection_factory.h"
 #include "api/create_peerconnection_factory.h"
 #include "api/data_channel_interface.h"
 #include "api/enable_media.h"
@@ -32,6 +33,7 @@
 #include "api/media_stream_interface.h"
 #include "api/media_types.h"
 #include "api/peer_connection_interface.h"
+#include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "api/test/mock_packet_socket_factory.h"
@@ -674,6 +676,19 @@ TEST(PeerConnectionFactoryDependenciesTest,
   scoped_refptr<PeerConnectionFactory> pcf =
       PeerConnectionFactory::Create(std::move(pcf_dependencies));
   EXPECT_EQ(&pcf->field_trials(), raw_field_trials);
+}
+
+TEST(PeerConnectionFactoryDependenciesTest, CreatesWithoutDependencies) {
+  scoped_refptr<PeerConnectionFactoryInterface> pcf =
+      CreateModularPeerConnectionFactory({});
+  ASSERT_THAT(pcf, NotNull());
+
+  NullPeerConnectionObserver observer;
+  RTCErrorOr<scoped_refptr<PeerConnectionInterface>> pc =
+      pcf->CreatePeerConnectionOrError({},
+                                       PeerConnectionDependencies(&observer));
+  ASSERT_TRUE(pc.ok());
+  EXPECT_THAT(pc.value(), NotNull());
 }
 
 TEST(PeerConnectionFactoryDependenciesTest, UsesNetworkManager) {

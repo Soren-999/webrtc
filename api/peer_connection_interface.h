@@ -1610,6 +1610,11 @@ class RTC_EXPORT PeerConnectionFactoryInterface : public RefCountInterface {
 // will create the necessary thread internally. If `signaling_thread` is null,
 // the PeerConnectionFactory will use the thread on which this method is called
 // as the signaling thread, wrapping it in an Thread object if needed.
+//
+// TODO: bugs.webrtc.org/42220069 - Remove declaration of this function from
+// here in favor of the declaration in create_modular_peer_connection_factory.h
+// Declaration in this file is not acompanied by the definition of this function
+// in the same build target thus complicating managing build dependencies.
 RTC_EXPORT scoped_refptr<PeerConnectionFactoryInterface>
 CreateModularPeerConnectionFactory(
     PeerConnectionFactoryDependencies dependencies);
