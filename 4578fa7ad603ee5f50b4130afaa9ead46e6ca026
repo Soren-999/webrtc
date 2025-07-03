@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa4594c_6a3aa82a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T18:49:52Z",
+      "side": 1,
+      "message": "still amazed to see how this started with 250 lines ;-)",
+      "revId": "4578fa7ad603ee5f50b4130afaa9ead46e6ca026",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
