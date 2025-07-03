@@ -39,6 +39,30 @@
       },
       "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ad7327_5085ab6b",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-03T07:46:13Z",
+      "side": 1,
+      "message": "We only want to log it once as FindFullScreenWindow is called per captured frame for a capturing session.\n\nWe already have another histogram that is logged when we find a full screen window successfully. And it is called by wgc_capturer here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/wgc_capturer_win.cc;l\u003d270;drc\u003de7b2586e3b58f1fe83d047fa07cb8af27fa86e35 https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/desktop_capturer.cc;l\u003d45;drc\u003d17b4c42cfb3512836655464b0d41d319e819c0b6\n\nWe can also reuse the WebRTC.Screenshare.DesktopCapturerFullscreenDetector here and log a false value, but the histogram name seems generic, I think, and it doesn\u0027t convey that we are hitting it because of multiple windows having the same title.",
+      "parentUuid": "51d9d708_0a6fbd60",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
