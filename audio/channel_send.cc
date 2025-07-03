@@ -846,7 +846,7 @@ void ChannelSend::ProcessAndEncodeAudio(
 
   // Update `timestamp_` based on the capture timestamp for the first frame
   // after sending is resumed.
-  if (first_frame_.load()) {
+  if (first_frame_.load() || audio_frame->is_discontinuous()) {
     first_frame_.store(false);
     if (last_capture_timestamp_ms_ &&
         audio_frame->absolute_capture_timestamp_ms()) {
@@ -874,6 +874,9 @@ void ChannelSend::ProcessAndEncodeAudio(
         RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
         if (!encoder_queue_is_active_.load()) {
           return;
+        }
+        if (audio_frame->is_discontinuous()) {
+          audio_coding_->Reset();
         }
         // Measure time between when the audio frame is added to the task queue
         // and when the task is actually executed. Goal is to keep track of
