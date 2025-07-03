@@ -16,6 +16,29 @@
       "message": "Please?",
       "revId": "5bd55c501750f3dd3dd4e8b0d7e21c0353355489",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51b4be7_d0f7a544",
+        "filename": "modules/congestion_controller/goog_cc/rtt_based_backoff.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-07-03T08:45:38Z",
+      "side": 1,
+      "message": "nit: maybe inline this? because IsRttAboveLimit() is used only once.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "5bd55c501750f3dd3dd4e8b0d7e21c0353355489",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
