@@ -39,6 +39,30 @@
       },
       "revId": "5bd55c501750f3dd3dd4e8b0d7e21c0353355489",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8933d045_ee1f4294",
+        "filename": "modules/congestion_controller/goog_cc/rtt_based_backoff.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-03T08:50:16Z",
+      "side": 1,
+      "message": "It is still used by goog_cc for figuring out the reason for why bwe is constrained",
+      "parentUuid": "e51b4be7_d0f7a544",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "5bd55c501750f3dd3dd4e8b0d7e21c0353355489",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
