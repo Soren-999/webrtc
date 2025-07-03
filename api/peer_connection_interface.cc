@@ -10,8 +10,6 @@
 
 #include "api/peer_connection_interface.h"
 
-#include "pc/media_factory.h"
-
 namespace webrtc {
 
 PeerConnectionInterface::IceServer::IceServer() = default;
@@ -49,14 +47,5 @@ PeerConnectionDependencies::PeerConnectionDependencies(
     PeerConnectionDependencies&&) = default;
 
 PeerConnectionDependencies::~PeerConnectionDependencies() = default;
-
-PeerConnectionFactoryDependencies::PeerConnectionFactoryDependencies() =
-    default;
-
-PeerConnectionFactoryDependencies::PeerConnectionFactoryDependencies(
-    PeerConnectionFactoryDependencies&&) = default;
-
-PeerConnectionFactoryDependencies::~PeerConnectionFactoryDependencies() =
-    default;
 
 }  // namespace webrtc
