@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8e7f05_c73f3560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T15:55:17Z",
+      "side": 1,
+      "message": "poked Tommi too because he likes threads!",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3751dd59_3f42cf04",
+        "filename": "rtc_base/platform_thread_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T15:55:17Z",
+      "side": 1,
+      "message": "https://fuchsia.dev/fuchsia-src/concepts/kernel/libc says fuchsia has pthreads so this should work.\n\nMaybe pthread.h could go into !WEBRTC_WIN below?",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
