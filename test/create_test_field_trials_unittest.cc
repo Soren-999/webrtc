@@ -12,15 +12,11 @@
 
 #include <string>
 
-#include "absl/flags/declare.h"
 #include "absl/flags/flag.h"
 #include "absl/strings/string_view.h"
 #include "api/field_trials.h"
+#include "rtc_base/experiments/field_trials_command_line_flag.h"
 #include "test/gtest.h"
-
-// Declare but do not explicitly include the definition of this flag as
-// `CreateTestFieldTrials` has to depend on the definition of this flag.
-ABSL_DECLARE_FLAG(std::string, force_fieldtrials);
 
 namespace webrtc {
 namespace {

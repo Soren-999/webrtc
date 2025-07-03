@@ -32,7 +32,6 @@
 #include "api/audio/echo_detector_creator.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
-#include "api/field_trials.h"
 #include "api/scoped_refptr.h"
 #include "common_audio/wav_file.h"
 #include "modules/audio_processing/test/aec_dump_based_simulator.h"
@@ -40,6 +39,7 @@
 #include "modules/audio_processing/test/echo_canceller3_config_json.h"
 #include "modules/audio_processing/test/wav_based_simulator.h"
 #include "rtc_base/checks.h"
+#include "test/create_test_field_trials.h"
 
 constexpr int kParameterNotSpecifiedValue = -10000;
 
@@ -329,13 +329,6 @@ ABSL_FLAG(bool,
           float_wav_output,
           false,
           "Produce floating point wav output files.");
-
-ABSL_FLAG(std::string,
-          force_fieldtrials,
-          "",
-          "Field trials control experimental feature code which can be forced. "
-          "E.g. running with --force_fieldtrials=WebRTC-FooFeature/Enable/"
-          " will assign the group Enable to field trial WebRTC-FooFeature.");
 
 namespace webrtc {
 namespace test {
@@ -819,8 +812,7 @@ int RunSimulation(
     printf("%s", kUsageDescription);
     return 1;
   }
-  FieldTrials field_trials(absl::GetFlag(FLAGS_force_fieldtrials));
-  const Environment env = CreateEnvironment(&field_trials);
+  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr());
 
   SimulationSettings settings = CreateSettings();
   PerformBasicParameterSanityChecks(settings);

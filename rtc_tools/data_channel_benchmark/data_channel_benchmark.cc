@@ -40,6 +40,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/event.h"
+#include "rtc_base/experiments/field_trials_command_line_flag.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/ssl_adapter.h"
 #include "rtc_base/string_encode.h"
@@ -57,12 +58,6 @@ ABSL_FLAG(std::string, address, "localhost", "Connect to server address");
 ABSL_FLAG(uint16_t, port, 0, "Connect to port (0 for random)");
 ABSL_FLAG(uint64_t, transfer_size, 2, "Transfer size (MiB)");
 ABSL_FLAG(uint64_t, packet_size, 256 * 1024, "Packet size");
-ABSL_FLAG(std::string,
-          force_fieldtrials,
-          "",
-          "Field trials control experimental feature code which can be forced. "
-          "E.g. running with --force_fieldtrials=WebRTC-FooFeature/Enable/"
-          " will assign the group Enable to field trial WebRTC-FooFeature.");
 
 struct SetupMessage {
   size_t packet_size;
