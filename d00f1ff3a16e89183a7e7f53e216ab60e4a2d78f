@@ -228,6 +228,24 @@
       "parentUuid": "46059297_bb58b9a9",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b8eb77_89a8a6dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-07-03T11:11:06Z",
+      "side": 1,
+      "message": "\u003e I think it\u0027s correct to say RTP timestamps are connected to the stream and network, and not directly to the audio/video.\n\nNot sure about WebRTC specifically, but the RTP spec states that RTP timestamps, together with data from RTCP SR, are used for A/V synchronization - when needed (aka same media stream).\n\n\u003e Bluetooth audio have a big delay. I don\u0027t know the details of the implementations, but I assume there\u0027s something that knows the current delay of the bluetooth audio, and put the same delay on the video. \n\nFrom my experiments with a custom app (unfortunately, AppRTC demo app is discontinued), the problem isn\u0027t the inherent latency of Bluetooth audio-although it is higher than for a local microphone. The amount of desync correlates with the duration it takes to perform the device switch. I\u0027ve artificially introduced longer switching delays, and the resulting lip-sync offset on the receiver side consistently matches the delay.\n\n\u003e  But rather quickly change the delay and make a visible cut, it chooses to unnoticeable change the play speed of the video until the delay is removed.\n\nThat\u0027s indeed reasonable, unfortunately according to my experiments (I\u0027ve attached screenshot to the issue linked) currently delay compensation mechanism (video/rtp_streams_synchronizer2.cc) is first make video lag behind audio, then audio lags behind video, and they they converge, while I\u0027d expect it make A/V sync converge only in single direction.\n\n\u003e It just feels like a something Apple would handle so apps don\u0027t have to.\n\nAs far as I understand, there is no magic here, it only WebRTC decides what is played in particular moment. AudioUnit will not buffer the audio to play it later. It also WebRTC calling video rendering callback to draw video.",
+      "parentUuid": "144543a1_ceca2256",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
