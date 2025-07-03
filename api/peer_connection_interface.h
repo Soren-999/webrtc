@@ -66,7 +66,6 @@
 
 #ifndef API_PEER_CONNECTION_INTERFACE_H_
 #define API_PEER_CONNECTION_INTERFACE_H_
-// IWYU pragma: no_include "pc/media_factory.h"
 
 #include <stdint.h>
 #include <stdio.h>
@@ -81,19 +80,12 @@
 #include "absl/strings/string_view.h"
 #include "api/adaptation/resource.h"
 #include "api/async_dns_resolver.h"
-#include "api/audio/audio_device.h"
-#include "api/audio/audio_mixer.h"
-#include "api/audio/audio_processing.h"
-#include "api/audio_codecs/audio_decoder_factory.h"
-#include "api/audio_codecs/audio_encoder_factory.h"
 #include "api/audio_options.h"
 #include "api/candidate.h"
 #include "api/crypto/crypto_options.h"
 #include "api/data_channel_event_observer_interface.h"
 #include "api/data_channel_interface.h"
 #include "api/dtls_transport_interface.h"
-#include "api/environment/environment.h"
-#include "api/fec_controller.h"
 #include "api/field_trials_view.h"
 #include "api/ice_transport_interface.h"
 #include "api/jsep.h"
@@ -101,12 +93,7 @@
 #include "api/local_network_access_permission.h"
 #include "api/media_stream_interface.h"
 #include "api/media_types.h"
-#include "api/metronome/metronome.h"
-#include "api/neteq/neteq_factory.h"
-#include "api/network_state_predictor.h"
-#include "api/packet_socket_factory.h"
 #include "api/rtc_error.h"
-#include "api/rtc_event_log/rtc_event_log_factory_interface.h"
 #include "api/rtc_event_log_output.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
@@ -121,17 +108,9 @@
 #include "api/transport/bitrate_settings.h"
 #include "api/transport/enums.h"
 #include "api/transport/network_control.h"
-#include "api/transport/sctp_transport_factory_interface.h"
 #include "api/turn_customizer.h"
 #include "api/video/video_bitrate_allocator_factory.h"
-#include "api/video_codecs/video_decoder_factory.h"
-#include "api/video_codecs/video_encoder_factory.h"
-#include "call/rtp_transport_controller_send_factory_interface.h"
 #include "media/base/media_config.h"
-// TODO(bugs.webrtc.org/7447): We plan to provide a way to let applications
-// inject a PacketSocketFactory and/or NetworkManager, and not expose
-// PortAllocator in the PeerConnection api.
-#include "api/audio/audio_frame_processor.h"
 #include "api/ref_count.h"
 #include "api/units/time_delta.h"
 #include "p2p/base/port.h"
@@ -142,18 +121,17 @@
 #include "rtc_base/network_monitor_factory.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/rtc_certificate_generator.h"
-#include "rtc_base/socket_factory.h"
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/thread.h"
 
-namespace webrtc {
-// IWYU pragma: begin_keep
-// MediaFactory class definition is not part of the api.
-class MediaFactory;
+// TODO: bugs.webrtc.org/42220069 - Remove this include when users of this
+// function include "create_modular_peer_connection_factory.h" instead.
+#include "api/peer_connection_factory_dependencies.h"  // IWYU pragma: keep
 
-// IWYU pragma: end_keep
+namespace webrtc {
+
 // MediaStream container interface.
 class StreamCollectionInterface : public RefCountInterface {
  public:
@@ -1408,78 +1386,6 @@ struct RTC_EXPORT PeerConnectionDependencies final {
   std::unique_ptr<FieldTrialsView> trials;
 };
 
-// PeerConnectionFactoryDependencies holds all of the PeerConnectionFactory
-// dependencies. All new dependencies should be added here instead of
-// overloading the function. This simplifies dependency injection and makes it
-// clear which are mandatory and optional. If possible please allow the peer
-// connection factory to take ownership of the dependency by adding a unique_ptr
-// to this structure.
-struct RTC_EXPORT PeerConnectionFactoryDependencies final {
-  PeerConnectionFactoryDependencies();
-  // This object is not copyable or assignable.
-  PeerConnectionFactoryDependencies(const PeerConnectionFactoryDependencies&) =
-      delete;
-  PeerConnectionFactoryDependencies& operator=(
-      const PeerConnectionFactoryDependencies&) = delete;
-  // This object is only moveable.
-  PeerConnectionFactoryDependencies(PeerConnectionFactoryDependencies&&);
-  PeerConnectionFactoryDependencies& operator=(
-      PeerConnectionFactoryDependencies&&) = default;
-  ~PeerConnectionFactoryDependencies();
-
-  // Optional dependencies
-  Thread* network_thread = nullptr;
-  Thread* worker_thread = nullptr;
-  Thread* signaling_thread = nullptr;
-  SocketFactory* socket_factory = nullptr;
-
-  // Provides common widely used dependencies for webrtc subcomponents.
-  std::optional<Environment> env;
-
-  // The `packet_socket_factory` will only be used if CreatePeerConnection is
-  // called without a `port_allocator`.
-  std::unique_ptr<PacketSocketFactory> packet_socket_factory;
-  std::unique_ptr<RtcEventLogFactoryInterface> event_log_factory;
-  std::unique_ptr<FecControllerFactoryInterface> fec_controller_factory;
-  std::unique_ptr<NetworkStatePredictorFactoryInterface>
-      network_state_predictor_factory;
-  std::unique_ptr<NetworkControllerFactoryInterface> network_controller_factory;
-  // The `network_manager` will only be used if CreatePeerConnection is called
-  // without a `port_allocator`, causing the default allocator and network
-  // manager to be used.
-  std::unique_ptr<NetworkManager> network_manager;
-  // The `network_monitor_factory` will only be used if CreatePeerConnection is
-  // called without a `port_allocator`, and the above `network_manager' is null.
-  std::unique_ptr<NetworkMonitorFactory> network_monitor_factory;
-  std::unique_ptr<NetEqFactory> neteq_factory;
-  std::unique_ptr<SctpTransportFactoryInterface> sctp_factory;
-  std::unique_ptr<RtpTransportControllerSendFactoryInterface>
-      transport_controller_send_factory;
-  // Metronome used for decoding, must be called on the worker thread.
-  std::unique_ptr<Metronome> decode_metronome;
-  // Metronome used for encoding, must be called on the worker thread.
-  // TODO(b/304158952): Consider merging into a single metronome for all codec
-  // usage.
-  std::unique_ptr<Metronome> encode_metronome;
-
-  // Media specific dependencies. Unused when `media_factory == nullptr`.
-  scoped_refptr<AudioDeviceModule> adm;
-  scoped_refptr<AudioEncoderFactory> audio_encoder_factory;
-  scoped_refptr<AudioDecoderFactory> audio_decoder_factory;
-  scoped_refptr<AudioMixer> audio_mixer;
-  std::unique_ptr<AudioProcessingBuilderInterface> audio_processing_builder;
-  std::unique_ptr<AudioFrameProcessor> audio_frame_processor;
-  std::unique_ptr<VideoEncoderFactory> video_encoder_factory;
-  std::unique_ptr<VideoDecoderFactory> video_decoder_factory;
-
-  // The `media_factory` members allows webrtc to be optionally built without
-  // media support (i.e., if only being used for data channels).
-  // By default media is disabled. To enable media call
-  // `EnableMedia(PeerConnectionFactoryDependencies&)`. Definition of the
-  // `MediaFactory` interface is a webrtc implementation detail.
-  std::unique_ptr<MediaFactory> media_factory;
-};
-
 // PeerConnectionFactoryInterface is the factory interface used for creating
 // PeerConnection, MediaStream and MediaStreamTrack objects.
 //
@@ -1593,26 +1499,6 @@ class RTC_EXPORT PeerConnectionFactoryInterface : public RefCountInterface {
   PeerConnectionFactoryInterface() {}
   ~PeerConnectionFactoryInterface() override = default;
 };
-
-// CreateModularPeerConnectionFactory is implemented in the "peerconnection"
-// build target, which doesn't pull in the implementations of every module
-// webrtc may use.
-//
-// If an application knows it will only require certain modules, it can reduce
-// webrtc's impact on its binary size by depending only on the "peerconnection"
-// target and the modules the application requires, using
-// CreateModularPeerConnectionFactory. For example, if an application
-// only uses WebRTC for audio, it can pass in null pointers for the
-// video-specific interfaces, and omit the corresponding modules from its
-// build.
-//
-// If `network_thread` or `worker_thread` are null, the PeerConnectionFactory
-// will create the necessary thread internally. If `signaling_thread` is null,
-// the PeerConnectionFactory will use the thread on which this method is called
-// as the signaling thread, wrapping it in an Thread object if needed.
-RTC_EXPORT scoped_refptr<PeerConnectionFactoryInterface>
-CreateModularPeerConnectionFactory(
-    PeerConnectionFactoryDependencies dependencies);
 
 // https://w3c.github.io/webrtc-pc/#dom-rtcsignalingstate
 inline constexpr absl::string_view PeerConnectionInterface::AsString(
