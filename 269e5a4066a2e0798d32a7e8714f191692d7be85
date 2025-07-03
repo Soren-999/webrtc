@@ -16,6 +16,24 @@
       "message": "LGTM\nit still think it\u0027s worthwhile adding this to FakeIceTransport now...rather than later...cause it will have to be added...",
       "revId": "269e5a4066a2e0798d32a7e8714f191692d7be85",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24aaa51b_95989ae1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T12:58:22Z",
+      "side": 1,
+      "message": "Yes but we are replicating the ICE transport in the fake one. What we need is *slightly* different...\n\na fake network transport with some STUN on top of it. Enough that we can write the following test:\nA: Connection instance connected to B\nB: Fake transport that responds to STUN binding request from A with piggyback with empty ack\nand then a way to assert that a DTLS packet A sends is cleared from the resend list.",
+      "parentUuid": "bbdcffb9_83d2c3f6",
+      "revId": "269e5a4066a2e0798d32a7e8714f191692d7be85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
