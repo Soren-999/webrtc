@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe000a5_82e3921d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-03T09:38:31Z",
+      "side": 1,
+      "message": "oops, over month since I got this idea it managed to degrade.\nThat demonstrates the usefulness of this poison :)",
+      "revId": "f5b7a341b48dd63f936f57ec88eee01b31575a6e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
