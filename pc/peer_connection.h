@@ -308,8 +308,9 @@ class PeerConnection : public PeerConnectionInternal,
 
   // Functions needed by DataChannelController
   void NoteDataAddedEvent() override { NoteUsageEvent(UsageEvent::DATA_ADDED); }
-  // Returns the observer. Will crash on CHECK if the observer is removed.
-  PeerConnectionObserver* Observer() const override;
+
+  void RunWithObserver(
+      absl::AnyInvocable<void(PeerConnectionObserver*) &&> task) override;
   bool IsClosed() const override {
     RTC_DCHECK_RUN_ON(signaling_thread());
     return !sdp_handler_ ||

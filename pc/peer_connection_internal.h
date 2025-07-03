@@ -96,8 +96,10 @@ class PeerConnectionSdpMethods {
   virtual DataChannelController* data_channel_controller() = 0;
   virtual PortAllocator* port_allocator() = 0;
   virtual LegacyStatsCollector* legacy_stats() = 0;
-  // Returns the observer. Will crash on CHECK if the observer is removed.
-  virtual PeerConnectionObserver* Observer() const = 0;
+  // Run lambda on the PeerConnectionObserver. Will crash on CHECK if the
+  // observer is removed.
+  virtual void RunWithObserver(
+      absl::AnyInvocable<void(PeerConnectionObserver*) &&> task) = 0;
   virtual std::optional<SSLRole> GetSctpSslRole_n() = 0;
   virtual PeerConnectionInterface::IceConnectionState
   ice_connection_state_internal() = 0;

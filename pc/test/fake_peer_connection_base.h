@@ -361,7 +361,8 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
   DataChannelController* data_channel_controller() override { return nullptr; }
   PortAllocator* port_allocator() override { return nullptr; }
   LegacyStatsCollector* legacy_stats() override { return nullptr; }
-  PeerConnectionObserver* Observer() const override { return nullptr; }
+  void RunWithObserver(
+      absl::AnyInvocable<void(PeerConnectionObserver*) &&>) override {}
   std::optional<SSLRole> GetSctpSslRole_n() override { return std::nullopt; }
   PeerConnectionInterface::IceConnectionState ice_connection_state_internal()
       override {

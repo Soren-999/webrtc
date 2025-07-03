@@ -330,7 +330,7 @@ void DataChannelController::OnDataChannelOpenMessage(
   channel_usage_ = DataChannelUsage::kInUse;
   auto proxy = SctpDataChannel::CreateProxy(channel, signaling_safety_.flag());
 
-  pc_->Observer()->OnDataChannel(proxy);
+  pc_->RunWithObserver([&](auto observer) { observer->OnDataChannel(proxy); });
   pc_->NoteDataAddedEvent();
 
   if (ready_to_send) {
