@@ -34,6 +34,24 @@
       "parentUuid": "4bfea2f3_1b78ef2d",
       "revId": "6a3ce2dff0b65594853720d2159edbb225c18ce5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9136de8_7fd6b248",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T21:08:24Z",
+      "side": 1,
+      "message": "CryptoOptions were something a peerconnection always but, either externally configured or from the factory. This removes the factory as source.\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6655609/comment/3b19e82e_accf3e5f/\nhas the plan.",
+      "parentUuid": "ce404240_e81926d9",
+      "revId": "6a3ce2dff0b65594853720d2159edbb225c18ce5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
