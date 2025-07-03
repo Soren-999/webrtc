@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75264668_873a1cc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T18:23:13Z",
+      "side": 1,
+      "message": "excluded from the previous CL. It is a bit odd in build terms since it is built in the tools_unittests unconditionally but the pragma\u0027s would be required either way",
+      "revId": "72463ecb5c913733b1c5dbdd5c36d4cfa7c2105b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
