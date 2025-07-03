@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61131666_7a137b59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T14:51:47Z",
+      "side": 1,
+      "message": "IWYU CLs are getting smaller ;-)",
+      "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed4d27f_6404dc82",
+        "filename": "modules/video_capture/linux/camera_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T14:51:47Z",
+      "side": 1,
+      "message": "grulja: do these make sense or should we not include and suppress for the time being?",
+      "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
