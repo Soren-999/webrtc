@@ -210,6 +210,24 @@
       "parentUuid": "1daf4b72_0b94a603",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144543a1_ceca2256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7255
+      },
+      "writtenOn": "2025-07-03T08:40:18Z",
+      "side": 1,
+      "message": "A quick comment on RTP timestamps that you\u0027ve mentioned. They must be continuously rising. I\u0027m not sure if they are used to resemble the audio stream on the receiver side, but I do know they are used for detecting differences in network delays, which is an input in jitter buffer size calculations. I think it\u0027s correct to say RTP timestamps are connected to the stream and network, and not directly to the audio/video.\n\nI must emit I\u0027ve not looked through all the change you propose. I see that you want to send information about a audio input change, but I don\u0027t know what we should do with that kind of information. Meet does not attempt to force A/V sync, and in general the RTP protocol is designed so that the receiver is not forced to care, it should just need to play the stream it\u0027s getting.\n\nThis would be my guess to what\u0027s causing webrtc:426530108\nBluetooth audio have a big delay. I don\u0027t know the details of the implementations, but I assume there\u0027s `something` that knows the current delay of the bluetooth audio, and put the same delay on the video. Later when the audio is changed to internal (i.e. low delay), this same `something` knows it should remove the video delay. But rather quickly change the delay and make a visible cut, it chooses to unnoticeable change the play speed of the video until the delay is removed. That feels like a resonable solution. I would consider if it would be better to also delay the new audio data and speed them up in sync. I don\u0027t know what this `something` is in iOS, but my guess is that\u0027s it in the native code. It just feels like a something Apple would handle so apps don\u0027t have to.",
+      "parentUuid": "46059297_bb58b9a9",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
