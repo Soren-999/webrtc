@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee47c43e_6174eb4f",
+        "filename": "rtc_base/gunit.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T13:13:31Z",
+      "side": 1,
+      "message": "thread.h *might* have to stay since the macros defined herein use it.\ngtest.h is required by sdk/objc",
+      "revId": "08a80332eeffb0f39225cca19d73d25cb261e974",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

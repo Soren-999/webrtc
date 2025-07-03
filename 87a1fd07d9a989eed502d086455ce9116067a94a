@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0f01a8_e3f297a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T13:13:31Z",
+      "side": 1,
+      "message": "split into three different CLs for easier review:\nhttps://webrtc-review.googlesource.com/c/src/+/398989 (threads)\nhttps://webrtc-review.googlesource.com/c/src/+/398990 (sockets)\nhttps://webrtc-review.googlesource.com/c/src/+/399060 (misc)",
+      "revId": "87a1fd07d9a989eed502d086455ce9116067a94a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
