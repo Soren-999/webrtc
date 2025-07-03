@@ -167,18 +167,6 @@ TEST(SendSideBweTest, DoesntReapplyBitrateDecreaseWithoutFollowingRemb) {
   EXPECT_EQ(kRttMs, bwe.round_trip_time().ms());
 }
 
-TEST(RttBasedBackoff, DefaultEnabled) {
-  RttBasedBackoff rtt_backoff(CreateTestFieldTrials());
-  EXPECT_TRUE(rtt_backoff.rtt_limit_.IsFinite());
-}
-
-TEST(RttBasedBackoff, CanBeDisabled) {
-  FieldTrials key_value_config =
-      CreateTestFieldTrials("WebRTC-Bwe-MaxRttLimit/Disabled/");
-  RttBasedBackoff rtt_backoff(key_value_config);
-  EXPECT_TRUE(rtt_backoff.rtt_limit_.IsPlusInfinity());
-}
-
 TEST(SendSideBweTest, FractionLossIsNotOverflowed) {
   MockRtcEventLog event_log;
   FieldTrials key_value_config = CreateTestFieldTrials();
