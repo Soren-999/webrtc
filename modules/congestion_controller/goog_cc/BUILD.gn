@@ -164,6 +164,21 @@ rtc_library("loss_based_bwe") {
   ]
 }
 
+rtc_library("rtt_based_backoff") {
+  sources = [
+    "rtt_based_backoff.cc",
+    "rtt_based_backoff.h",
+  ]
+  deps = [
+    "../../../api:field_trials_view",
+    "../../../api/transport:network_control",
+    "../../../api/units:data_rate",
+    "../../../api/units:time_delta",
+    "../../../api/units:timestamp",
+    "../../../rtc_base/experiments:field_trial_parser",
+  ]
+}
+
 rtc_library("send_side_bwe") {
   sources = [
     "send_side_bandwidth_estimation.cc",
@@ -172,6 +187,7 @@ rtc_library("send_side_bwe") {
   deps = [
     ":loss_based_bwe",
     ":loss_based_bwe_v2",
+    ":rtt_based_backoff",
     "../../../api:field_trials_view",
     "../../../api/rtc_event_log",
     "../../../api/transport:bandwidth_usage",
@@ -290,6 +306,7 @@ if (rtc_include_tests) {
         "probe_bitrate_estimator_unittest.cc",
         "probe_controller_unittest.cc",
         "robust_throughput_estimator_unittest.cc",
+        "rtt_based_backoff_unittest.cc",
         "send_side_bandwidth_estimation_unittest.cc",
         "trendline_estimator_unittest.cc",
       ]
@@ -302,6 +319,7 @@ if (rtc_include_tests) {
         ":loss_based_bwe_v2",
         ":probe_controller",
         ":pushback_controller",
+        ":rtt_based_backoff",
         ":send_side_bwe",
         "../../../api:field_trials",
         "../../../api:field_trials_view",

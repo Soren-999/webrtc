@@ -25,6 +25,7 @@
 #include "logging/rtc_event_log/events/rtc_event_bwe_update_loss_based.h"
 #include "modules/congestion_controller/goog_cc/loss_based_bwe.h"
 #include "modules/congestion_controller/goog_cc/loss_based_bwe_v2.h"
+#include "modules/congestion_controller/goog_cc/rtt_based_backoff.h"
 #include "modules/remote_bitrate_estimator/include/bwe_defines.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/experiments/field_trial_parser.h"
@@ -61,6 +62,7 @@ RttBasedBackoff::RttBasedBackoff(const FieldTrialsView& key_value_config)
       drop_interval_("interval", TimeDelta::Seconds(1)),
       bandwidth_floor_("floor", DataRate::KilobitsPerSec(5)),
       rtt_limit_(TimeDelta::PlusInfinity()),
+      time_last_decrease_due_to_rtt_(Timestamp::MinusInfinity()),
       // By initializing this to plus infinity, we make sure that we never
       // trigger rtt backoff unless packet feedback is enabled.
       last_propagation_rtt_update_(Timestamp::PlusInfinity()),
@@ -73,6 +75,8 @@ RttBasedBackoff::RttBasedBackoff(const FieldTrialsView& key_value_config)
     rtt_limit_ = configured_limit_.Get();
   }
 }
+
+RttBasedBackoff::~RttBasedBackoff() = default;
 
 void RttBasedBackoff::UpdatePropagationRtt(Timestamp at_time,
                                            TimeDelta propagation_rtt) {
@@ -91,7 +95,26 @@ TimeDelta RttBasedBackoff::CorrectedRtt() const {
   return timeout_correction + last_propagation_rtt_;
 }
 
-RttBasedBackoff::~RttBasedBackoff() = default;
+void RttBasedBackoff::OnRouteChange() {
+  back_off_rate_ = DataRate::PlusInfinity();
+  time_last_decrease_due_to_rtt_ = Timestamp::MinusInfinity();
+}
+
+bool RttBasedBackoff::OnPeriodicUpdate(Timestamp at_time) {
+  if (IsRttAboveLimit()) {
+    if (at_time - time_last_decrease_due_to_rtt_ >= drop_interval_ &&
+        current_target_ > bandwidth_floor_) {
+      time_last_decrease_due_to_rtt_ = at_time;
+      back_off_rate_ =
+          std::max(current_target_ * drop_fraction_, bandwidth_floor_.Get());
+      return true;
+    }
+  } else if (back_off_rate_.IsFinite()) {
+    back_off_rate_ = DataRate::PlusInfinity();
+    return true;
+  }
+  return false;
+}
 
 SendSideBandwidthEstimation::SendSideBandwidthEstimation(
     const FieldTrialsView* key_value_config,
@@ -109,7 +132,7 @@ SendSideBandwidthEstimation::SendSideBandwidthEstimation(
       max_bitrate_configured_(kDefaultMaxBitrate),
 
       last_low_bitrate_log_(Timestamp::MinusInfinity()),
-      time_last_decrease_due_to_rtt_(Timestamp::MinusInfinity()),
+
       first_loss_report_time_(Timestamp::MinusInfinity()),
       initially_lost_packets_(0),
       bitrate_at_2_seconds_(DataRate::Zero()),
@@ -135,14 +158,13 @@ void SendSideBandwidthEstimation::OnRouteChange() {
   receiver_limit_ = DataRate::PlusInfinity();
   delay_based_limit_ = DataRate::PlusInfinity();
   loss_based_limit_ = DataRate::PlusInfinity();
-  time_last_decrease_due_to_rtt_ = Timestamp::MinusInfinity();
   first_loss_report_time_ = Timestamp::MinusInfinity();
   initially_lost_packets_ = 0;
   bitrate_at_2_seconds_ = DataRate::Zero();
   uma_update_state_ = kNoUpdate;
   uma_rtt_state_ = kNoUpdate;
   last_rtc_event_log_ = Timestamp::MinusInfinity();
-  rtt_back_off_rate_ = std::nullopt;
+  rtt_backoff_.OnRouteChange();
   loss_based_bwe_.OnRouteChanged();
 }
 
@@ -291,21 +313,9 @@ void SendSideBandwidthEstimation::UpdateRtt(TimeDelta rtt, Timestamp at_time) {
 }
 
 void SendSideBandwidthEstimation::OnPeriodicUpdate(Timestamp at_time) {
-  if (rtt_backoff_.IsRttAboveLimit()) {
-    if (at_time - time_last_decrease_due_to_rtt_ >=
-            rtt_backoff_.drop_interval_ &&
-        current_target_ > rtt_backoff_.bandwidth_floor_) {
-      time_last_decrease_due_to_rtt_ = at_time;
-      rtt_back_off_rate_ =
-          std::max(current_target_ * rtt_backoff_.drop_fraction_,
-                   rtt_backoff_.bandwidth_floor_.Get());
-      ApplyTargetLimits(at_time);
-    }
-  } else if (rtt_back_off_rate_.has_value()) {
-    rtt_back_off_rate_ = std::nullopt;
-    ApplyTargetLimits(at_time);
-  }
-  if (loss_based_bwe_.OnPeriodicProcess(at_time)) {
+  bool changed = rtt_backoff_.OnPeriodicUpdate(at_time);
+  changed |= loss_based_bwe_.OnPeriodicProcess(at_time);
+  if (changed) {
     loss_based_limit_ = loss_based_bwe_.GetEstimate();
     ApplyTargetLimits(at_time);
   }
@@ -318,8 +328,7 @@ void SendSideBandwidthEstimation::UpdatePropagationRtt(
 }
 
 void SendSideBandwidthEstimation::OnSentPacket(const SentPacket& sent_packet) {
-  // Only feedback-triggering packets will be reported here.
-  rtt_backoff_.last_packet_sent_ = sent_packet.send_time;
+  rtt_backoff_.OnSentPacket(sent_packet);
 }
 
 bool SendSideBandwidthEstimation::IsInStartPhase(Timestamp at_time) const {
@@ -351,16 +360,16 @@ void SendSideBandwidthEstimation::MaybeLogLossBasedEvent(Timestamp at_time) {
 }
 
 void SendSideBandwidthEstimation::ApplyTargetLimits(Timestamp at_time) {
-  current_target_ =
-      std::min({delay_based_limit_, receiver_limit_,
-                rtt_back_off_rate_.value_or(DataRate::PlusInfinity()),
-                loss_based_limit_, max_bitrate_configured_});
+  current_target_ = std::min({delay_based_limit_, receiver_limit_,
+                              rtt_backoff_.GetBackOffRate(), loss_based_limit_,
+                              max_bitrate_configured_});
 
   if (current_target_ < min_bitrate_configured_) {
     MaybeLogLowBitrateWarning(current_target_, at_time);
     current_target_ = min_bitrate_configured_;
   }
   MaybeLogLossBasedEvent(at_time);
+  rtt_backoff_.OnTargetRateChanged(current_target_);
 }
 
 }  // namespace webrtc
