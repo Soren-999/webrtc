@@ -16,6 +16,23 @@
       "message": "please take another look, seems like some transitive include caused IWYU back and forth. We\u0027ll have less of that hopefully.",
       "revId": "954ab8b2066d6b58826c69104913cb64e116f2a5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49388709_8196edef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-03T14:31:22Z",
+      "side": 1,
+      "message": "hta@ can you apply your titanic powers and see if that helps with the presubmit failure?\n\nTechnically the DEPS are not on the webrtc abseil allow list but they are already depended on implicitly and this is a standalone tool so there should be no binary size concern.",
+      "revId": "954ab8b2066d6b58826c69104913cb64e116f2a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
