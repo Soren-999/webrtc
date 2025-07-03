@@ -126,15 +126,20 @@ specific_include_rules = {
     "+p2p/base/port_interface.h",
   ],
 
-  "peer_connection_interface\.h": [
+  "peer_connection_factory_dependencies\.h": [
     "+call/rtp_transport_controller_send_factory_interface.h",
+    "+rtc_base/network.h",
+    "+rtc_base/network_monitor_factory.h",
+    "+rtc_base/socket_factory.h",
+    "+rtc_base/thread.h",
+  ],
+
+  "peer_connection_interface\.h": [
     "+media/base/media_config.h",
-    "+media/base/media_engine.h",
     "+p2p/base/port.h",
     "+p2p/base/port_allocator.h",
     "+rtc_base/network.h",
     "+rtc_base/network_constants.h",
-    "+rtc_base/network_monitor_factory.h",
     "+rtc_base/rtc_certificate.h",
     "+rtc_base/rtc_certificate_generator.h",
     "+rtc_base/socket_address.h",
