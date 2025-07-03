@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ca0b67_6dd30af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-03T13:45:45Z",
+      "side": 1,
+      "message": "Of course I have issues with the API.... but get the description of where you go with this done first.",
+      "revId": "ed0e80870ee62e00040a1631e141bf13b2195fad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e60a98f_0ca771ba",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-03T13:45:45Z",
+      "side": 1,
+      "message": "Naming bikeshed: DispatchToObserver()? InformObserver()? both of these seem to implicitly deny side effects, which may be a Good Thing, but requires some rewriting below.\nIf side effects are OK: RunAndInformObserver()?",
+      "revId": "ed0e80870ee62e00040a1631e141bf13b2195fad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517cd678_0f088a1b",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-03T13:45:45Z",
+      "side": 1,
+      "message": "Third place.",
+      "revId": "ed0e80870ee62e00040a1631e141bf13b2195fad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fb10cb_6538cdc9",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-03T13:45:45Z",
+      "side": 1,
+      "message": "OK, this is the second place where we do something unrelated to the observer in the lambda.",
+      "revId": "ed0e80870ee62e00040a1631e141bf13b2195fad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e414786f_708b03e6",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5267,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-03T13:45:45Z",
+      "side": 1,
+      "message": "This is the only place I can see where RunWithObserver() actually has a side effect. Wonder if that\u0027s a pattern that we should avoid.",
+      "revId": "ed0e80870ee62e00040a1631e141bf13b2195fad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
