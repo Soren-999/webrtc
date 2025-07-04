@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "bf0591fb9b51e6c10c1b87bee34cee7ee1ff1b47",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad8d277_119e5b83",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T10:38:24Z",
+      "side": 1,
+      "message": "turns out this is called post-close.",
+      "revId": "bf0591fb9b51e6c10c1b87bee34cee7ee1ff1b47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4f6591_fab0ddc7",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T10:38:24Z",
+      "side": 1,
+      "message": "May be too early to add this - stuff to be cleaned up first....",
+      "revId": "bf0591fb9b51e6c10c1b87bee34cee7ee1ff1b47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
