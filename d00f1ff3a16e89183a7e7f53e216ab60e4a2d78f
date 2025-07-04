@@ -246,6 +246,24 @@
       "parentUuid": "144543a1_ceca2256",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dea5e5_7b516c6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T11:53:21Z",
+      "side": 1,
+      "message": "@chxg@google.com is the actual designer of the abs-capture timestamp. The original idea was that gaps would simply be handled by noting the actual capture timestamps of the frames and letting the receiving application decide what to do about it. I don\u0027t think there was special consideration of discontinuites.\n\nWhat do you *want* to happen at a discontinuity? This is the kind of info that\u0027s much easier to discuss in a design document than on a bug or in a CL.\n\nNote: In Gerritt UI currently, all the other CLs are shown to me as \"indirect relation\". Indicating that Gerritt doesn\u0027t have the right info to realize how the chain goes.",
+      "parentUuid": "1709d476_a3d0b8c8",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
