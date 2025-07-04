@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ea8a7c_867c84c6",
+        "filename": "modules/video_capture/linux/video_capture_v4l2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-07-04T07:40:09Z",
+      "side": 1,
+      "message": "The iwyu_verifier is complaining that this is missing.\n\nYou commented that bits/ going to be ingored soon, do you mean the iwyu_verifier will be updated?",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "05fbbe440d8e5c84e0bdfdfb3b9a99fba373193e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
