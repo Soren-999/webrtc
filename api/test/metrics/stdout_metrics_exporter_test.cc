@@ -42,13 +42,17 @@ Metric PsnrForTestFoo(double mean, double stddev) {
                 .stats = Metric::Stats{.mean = mean, .stddev = stddev}};
 }
 
-TEST(StdoutMetricsExporterTest, ExportMetricFormatCorrect) {
+TEST(StdoutMetricsExporterTest,
+     ExportMetricFormatCorrectWithMergeMetadataInTestName) {
   Metric metric1{
       .name = "test_metric1",
       .unit = Unit::kMilliseconds,
       .improvement_direction = ImprovementDirection::kBiggerIsBetter,
       .test_case = "test_case_name1",
-      .metric_metadata = DefaultMetadata(),
+      .metric_metadata =
+          std::map<std::string, std::string>{{"video_stream", "alice_stream"},
+                                             {"sender", "alice"},
+                                             {"receiver", "bob"}},
       .time_series =
           Metric::TimeSeries{.samples = std::vector{Sample(10), Sample(20)}},
       .stats =
@@ -58,7 +62,7 @@ TEST(StdoutMetricsExporterTest, ExportMetricFormatCorrect) {
       .unit = Unit::kKilobitsPerSecond,
       .improvement_direction = ImprovementDirection::kSmallerIsBetter,
       .test_case = "test_case_name2",
-      .metric_metadata = DefaultMetadata(),
+      .metric_metadata = std::map<std::string, std::string>{{"peer", "alice"}},
       .time_series =
           Metric::TimeSeries{.samples = std::vector{Sample(20), Sample(40)}},
       .stats = Metric::Stats{
@@ -66,6 +70,45 @@ TEST(StdoutMetricsExporterTest, ExportMetricFormatCorrect) {
 
   testing::internal::CaptureStdout();
   StdoutMetricsExporter exporter;
+
+  std::string expected =
+      "RESULT: test_case_name1/alice_stream_alice_bob / test_metric1= "
+      "{mean=15, stddev=5} Milliseconds (BiggerIsBetter)\n"
+      "RESULT: test_case_name2/alice / test_metric2= "
+      "{mean=30, stddev=10} KilobitsPerSecond (SmallerIsBetter)\n";
+
+  EXPECT_TRUE(exporter.Export(std::vector<Metric>{metric1, metric2}));
+  EXPECT_EQ(expected, testing::internal::GetCapturedStdout());
+}
+
+TEST(StdoutMetricsExporterTest,
+     ExportMetricFormatCorrectWithoutMergeMetadataInTestName) {
+  Metric metric1{
+      .name = "test_metric1",
+      .unit = Unit::kMilliseconds,
+      .improvement_direction = ImprovementDirection::kBiggerIsBetter,
+      .test_case = "test_case_name1",
+      .metric_metadata =
+          std::map<std::string, std::string>{{"video_stream", "alice_stream"},
+                                             {"sender", "alice"},
+                                             {"receiver", "bob"}},
+      .time_series =
+          Metric::TimeSeries{.samples = std::vector{Sample(10), Sample(20)}},
+      .stats =
+          Metric::Stats{.mean = 15.0, .stddev = 5.0, .min = 10.0, .max = 20.0}};
+  Metric metric2{
+      .name = "test_metric2",
+      .unit = Unit::kKilobitsPerSecond,
+      .improvement_direction = ImprovementDirection::kSmallerIsBetter,
+      .test_case = "test_case_name2",
+      .metric_metadata = std::map<std::string, std::string>{{"peer", "alice"}},
+      .time_series =
+          Metric::TimeSeries{.samples = std::vector{Sample(20), Sample(40)}},
+      .stats = Metric::Stats{
+          .mean = 30.0, .stddev = 10.0, .min = 20.0, .max = 40.0}};
+
+  testing::internal::CaptureStdout();
+  StdoutMetricsExporter exporter(/*merge_metadata_in_test_name=*/false);
 
   std::string expected =
       "RESULT: test_case_name1 / test_metric1= "

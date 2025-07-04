@@ -102,8 +102,12 @@ static std::optional<std::vector<std::string>> g_metrics_to_plot;
       NSDocumentDirectory, NSUserDomainMask, YES);
   std::vector<std::unique_ptr<webrtc::test::MetricsExporter>> exporters;
   if (g_export_perf_results_new_api) {
-    exporters.push_back(
-        std::make_unique<webrtc::test::StdoutMetricsExporter>());
+    // When --isolated_script_test_perf_output is set, test_case names already
+    // have the stream name as suffix.
+    bool merge_metadata_in_test_name =
+        absl::GetFlag(FLAGS_isolated_script_test_perf_output).empty();
+    exporters.push_back(std::make_unique<webrtc::test::StdoutMetricsExporter>(
+        merge_metadata_in_test_name));
     if (g_write_perf_output) {
       // Stores data into a proto file under the app's document directory.
       NSString *fileName = @"perftest-output.pb";

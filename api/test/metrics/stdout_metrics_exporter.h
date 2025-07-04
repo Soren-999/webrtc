@@ -23,7 +23,7 @@ namespace test {
 // Exports all collected metrics to stdout.
 class StdoutMetricsExporter : public MetricsExporter {
  public:
-  StdoutMetricsExporter();
+  StdoutMetricsExporter(bool merge_metadata_in_test_name = true);
   ~StdoutMetricsExporter() override = default;
 
   StdoutMetricsExporter(const StdoutMetricsExporter&) = delete;
@@ -35,6 +35,7 @@ class StdoutMetricsExporter : public MetricsExporter {
   void PrintMetric(const Metric& metric);
 
   FILE* const output_;
+  bool merge_metadata_in_test_name_;
 };
 
 }  // namespace test
