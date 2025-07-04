@@ -91,6 +91,30 @@
       },
       "revId": "b28fb644bfe0af0338bdda76b849e8fad188d377",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5638e89f_6bff1483",
+        "filename": "api/test/metrics/stdout_metrics_exporter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-04T19:12:58Z",
+      "side": 1,
+      "message": "Done. I refactored and it is not as bad as I thought. Much more clean.",
+      "parentUuid": "9169d577_7cf588a7",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "b28fb644bfe0af0338bdda76b849e8fad188d377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

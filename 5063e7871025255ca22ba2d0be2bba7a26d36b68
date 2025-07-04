@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd85fe7c_3669ac7a",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-04T19:12:58Z",
+      "side": 0,
+      "message": "I removed this from here because \"webrtc\" should not be testonly. But I think this is OK since the target is built anyway through other tests.",
+      "range": {
+        "startLine": 539,
+        "startChar": 6,
+        "endLine": 539,
+        "endChar": 25
+      },
+      "revId": "5063e7871025255ca22ba2d0be2bba7a26d36b68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
