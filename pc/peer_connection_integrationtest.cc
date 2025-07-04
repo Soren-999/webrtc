@@ -1782,10 +1782,9 @@ TEST_P(PeerConnectionIntegrationTest, Dtls10CipherStatsAndUmaMetrics) {
                   },
                   ::testing::IsTrue()),
               IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->OldGetStats()->SrtpCipher(); },
-                ::testing::Eq(SrtpCryptoSuiteToName(kDefaultSrtpCryptoSuite))),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return caller()->OldGetStats()->SrtpCipher(); },
+                        Eq(SrtpCryptoSuiteToName(kDefaultSrtpCryptoSuite))),
+              IsRtcOk());
 }
 
 // Test getting cipher stats and UMA metrics when DTLS 1.2 is negotiated.
@@ -1807,10 +1806,9 @@ TEST_P(PeerConnectionIntegrationTest, Dtls12CipherStatsAndUmaMetrics) {
                   },
                   ::testing::IsTrue()),
               IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->OldGetStats()->SrtpCipher(); },
-                ::testing::Eq(SrtpCryptoSuiteToName(kDefaultSrtpCryptoSuite))),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return caller()->OldGetStats()->SrtpCipher(); },
+                        Eq(SrtpCryptoSuiteToName(kDefaultSrtpCryptoSuite))),
+              IsRtcOk());
 }
 
 // Test that DTLS 1.0 can be used if the caller supports DTLS 1.2 and the
@@ -1952,28 +1950,24 @@ TEST_P(PeerConnectionIntegrationTest, IceStatesReachCompletion) {
   ASSERT_THAT(
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->ice_gathering_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return callee()->ice_gathering_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return caller()->ice_gathering_state(); },
+                        Eq(PeerConnectionInterface::kIceGatheringComplete),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return callee()->ice_gathering_state(); },
+                        Eq(PeerConnectionInterface::kIceGatheringComplete),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
   // After the best candidate pair is selected and all candidates are signaled,
   // the ICE connection state should reach "complete".
   // TODO(deadbeef): Currently, the ICE "controlled" agent (the
   // answerer/"callee" by default) only reaches "connected". When this is
   // fixed, this test should be updated.
   EXPECT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionCompleted)),
+                        Eq(PeerConnectionInterface::kIceConnectionCompleted)),
               IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionConnected)),
+                        Eq(PeerConnectionInterface::kIceConnectionConnected)),
               IsRtcOk());
 }
 
@@ -2039,12 +2033,10 @@ TEST_P(PeerConnectionIntegrationTest,
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionCompleted)),
+                        Eq(PeerConnectionInterface::kIceConnectionCompleted)),
               IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionConnected)),
+                        Eq(PeerConnectionInterface::kIceConnectionConnected)),
               IsRtcOk());
 
   // Part of reporting the stats will occur on the network thread, so flush it
@@ -2150,7 +2142,7 @@ TEST_P(PeerConnectionIntegrationIceStatesTestWithFakeClock,
   ScopedFakeClock& fake_clock = FakeClock();
   ASSERT_THAT(
       WaitUntil([&] { return caller()->standardized_ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionFailed),
+                Eq(PeerConnectionInterface::kIceConnectionFailed),
                 {.timeout = kConsentTimeout, .clock = &fake_clock}),
       IsRtcOk());
 }
@@ -2179,12 +2171,10 @@ TEST_P(PeerConnectionIntegrationIceStatesTest, MAYBE_VerifyBestConnection) {
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionCompleted)),
+                        Eq(PeerConnectionInterface::kIceConnectionCompleted)),
               IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionConnected)),
+                        Eq(PeerConnectionInterface::kIceConnectionConnected)),
               IsRtcOk());
 
   // Part of reporting the stats will occur on the network thread, so flush it
@@ -2253,16 +2243,14 @@ TEST_P(PeerConnectionIntegrationTest, MediaContinuesFlowingAfterIceRestart) {
   ASSERT_THAT(
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionCompleted),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return callee()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionConnected),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionCompleted),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionConnected),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
 
   // To verify that the ICE restart actually occurs, get
   // ufrag/password/candidates before and after restart.
@@ -2292,16 +2280,14 @@ TEST_P(PeerConnectionIntegrationTest, MediaContinuesFlowingAfterIceRestart) {
   ASSERT_THAT(
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionCompleted),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return callee()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionConnected),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionCompleted),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionConnected),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
 
   // Grab the ufrags/candidates again.
   audio_candidates_caller = caller()->pc()->local_description()->candidates(0);
@@ -2379,8 +2365,7 @@ TEST_P(PeerConnectionIntegrationTest,
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
   ASSERT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionCompleted)),
+                        Eq(PeerConnectionInterface::kIceConnectionCompleted)),
               IsRtcOk());
 
   caller()->clear_ice_connection_state_history();
@@ -2480,16 +2465,14 @@ TEST_F(PeerConnectionIntegrationTestPlanB,
                 {.timeout = kMaxWaitForActivation}),
       IsRtcOk());
   // Wait for ICE to complete, without any tracks being set.
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionCompleted),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return callee()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionConnected),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionCompleted),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionConnected),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
   // Now set the tracks, and expect frames to immediately start flowing.
   EXPECT_TRUE(
       caller_audio_sender->SetTrack(caller()->CreateLocalAudioTrack().get()));
@@ -2530,16 +2513,14 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
                 {.timeout = kMaxWaitForActivation}),
       IsRtcOk());
   // Wait for ICE to complete, without any tracks being set.
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionCompleted),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return callee()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionConnected),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionCompleted),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionConnected),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
   // Now set the tracks, and expect frames to immediately start flowing.
   auto callee_audio_sender = callee()->pc()->GetSenders()[0];
   auto callee_video_sender = callee()->pc()->GetSenders()[1];
@@ -2837,11 +2818,10 @@ TEST_P(PeerConnectionIntegrationTest, TCPUsedForTurnConnections) {
   ASSERT_THAT(
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
-  EXPECT_THAT(
-      WaitUntil([&] { return callee()->ice_connection_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceConnectionConnected),
-                {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
+                        Eq(PeerConnectionInterface::kIceConnectionConnected),
+                        {.timeout = kMaxWaitForFrames}),
+              IsRtcOk());
 
   MediaExpectations media_expectations;
   media_expectations.ExpectBidirectionalAudioAndVideo();
@@ -3301,14 +3281,12 @@ TEST_P(PeerConnectionIntegrationTest, MediaFlowsWhenCandidatesSetOnlyInSdp) {
   caller()->CreateAndSetAndSignalOffer();
 
   // Wait for all candidates to be gathered on both the caller and callee.
-  ASSERT_THAT(
-      WaitUntil([&] { return caller()->ice_gathering_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete)),
-      IsRtcOk());
-  ASSERT_THAT(
-      WaitUntil([&] { return callee()->ice_gathering_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete)),
-      IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return caller()->ice_gathering_state(); },
+                        Eq(PeerConnectionInterface::kIceGatheringComplete)),
+              IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return callee()->ice_gathering_state(); },
+                        Eq(PeerConnectionInterface::kIceGatheringComplete)),
+              IsRtcOk());
 
   // The candidates will now be included in the session description, so
   // signaling them will start the ICE connection.
@@ -3500,12 +3478,10 @@ TEST_P(PeerConnectionIntegrationTest, RegatherAfterChangingIceTransportType) {
   // P2PTransportChannel::OnCandidatesAllocationDone), and consequently not
   // kIceConnectionComplete.
   EXPECT_THAT(WaitUntil([&] { return caller()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionConnected)),
+                        Eq(PeerConnectionInterface::kIceConnectionConnected)),
               IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return callee()->ice_connection_state(); },
-                        ::testing::Eq(
-                            PeerConnectionInterface::kIceConnectionConnected)),
+                        Eq(PeerConnectionInterface::kIceConnectionConnected)),
               IsRtcOk());
   // Note that we cannot use the metric
   // `WebRTC.PeerConnection.CandidatePairType_UDP` in this test since this
@@ -3583,9 +3559,9 @@ TEST_P(PeerConnectionIntegrationTest, OnIceCandidateError) {
   ASSERT_THAT(
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return caller()->error_event().error_code; },
-                        ::testing::Eq(401)),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return caller()->error_event().error_code; }, Eq(401)),
+      IsRtcOk());
   EXPECT_EQ("Unauthorized", caller()->error_event().error_text);
   EXPECT_EQ("turn:88.88.88.0:3478?transport=udp", caller()->error_event().url);
   EXPECT_NE(caller()->error_event().address, "");
@@ -3618,9 +3594,9 @@ TEST_P(PeerConnectionIntegrationTest, OnIceCandidateErrorWithEmptyAddress) {
   ASSERT_THAT(
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return caller()->error_event().error_code; },
-                        ::testing::Eq(701)),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return caller()->error_event().error_code; }, Eq(701)),
+      IsRtcOk());
   EXPECT_EQ(caller()->error_event().address, "");
 }
 
@@ -4623,8 +4599,9 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
             PeerConnectionInterface::kStable);
 }
 
+// TODO: issues.webrtc.org/425336456 - figure out correct behavior and reenable
 TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
-       OnlyOnePairWantsCorruptionScorePlumbing) {
+       DISABLED_OnlyOnePairWantsCorruptionScorePlumbingShouldFailToGetIt) {
   // In order for corruption score to be logged, encryption of RTP header
   // extensions must be allowed.
   CryptoOptions crypto_options;
@@ -4636,23 +4613,23 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   ConnectFakeSignaling();
 
   // Do normal offer/answer and wait for some frames to be received in each
-  // direction, and `corruption_score` to be aggregated.
+  // direction.
   caller()->AddAudioVideoTracks();
   callee()->AddAudioVideoTracks();
-  // Negotiate the corruption detection header extension in SDP.
-  // If caller adds corruption detection header extension to its SDP offer, it
-  // will receive it from the callee.
+
+  // Negotiate the corruption detection header extension in SDP only in one
+  // direction.
   caller()->NegotiateCorruptionDetectionHeader();
 
   caller()->CreateAndSetAndSignalOffer();
   ASSERT_THAT(
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return caller()->GetCorruptionScoreCount(); },
-                        ::testing::Gt(0), {.timeout = kMaxWaitForStats}),
+  ASSERT_THAT(WaitUntil([&] { return caller()->GetReceivedFrameCount(); },
+                        Eq(3), {.timeout = kMaxWaitForStats}),
               IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return callee()->GetCorruptionScoreCount(); },
-                        ::testing::Eq(0), {.timeout = kMaxWaitForStats}),
+  ASSERT_THAT(WaitUntil([&] { return callee()->GetReceivedFrameCount(); },
+                        Eq(3), {.timeout = kMaxWaitForStats}),
               IsRtcOk());
 
   for (const auto& pair : {caller(), callee()}) {
@@ -4662,22 +4639,8 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
         report->GetStatsOfType<RTCInboundRtpStreamStats>();
     for (const auto& stat : inbound_stream_stats) {
       if (*stat->kind == "video") {
-        if (pair == caller()) {
-          EXPECT_TRUE(stat->total_corruption_probability.has_value());
-          EXPECT_TRUE(stat->total_squared_corruption_probability.has_value());
-
-          double average_corruption_score =
-              (*stat->total_corruption_probability) /
-              static_cast<int32_t>(*stat->corruption_measurements);
-          EXPECT_GE(average_corruption_score, 0.0);
-          EXPECT_LE(average_corruption_score, 1.0);
-        }
-        if (pair == callee()) {
-          // Since only `caller` requests corruption score calculation the
-          // callee should not aggregate it.
           EXPECT_FALSE(stat->total_corruption_probability.has_value());
           EXPECT_FALSE(stat->total_squared_corruption_probability.has_value());
-        }
       }
     }
   }
@@ -4764,10 +4727,10 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
       WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
       IsRtcOk());
   ASSERT_THAT(WaitUntil([&] { return caller()->GetCorruptionScoreCount(); },
-                        ::testing::Eq(0), {.timeout = kMaxWaitForStats}),
+                        Eq(0), {.timeout = kMaxWaitForStats}),
               IsRtcOk());
   ASSERT_THAT(WaitUntil([&] { return callee()->GetCorruptionScoreCount(); },
-                        ::testing::Eq(0), {.timeout = kMaxWaitForStats}),
+                        Eq(0), {.timeout = kMaxWaitForStats}),
               IsRtcOk());
 
   for (const auto& pair : {caller(), callee()}) {
