@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef4db1b_e74760af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-07-04T12:11:17Z",
+      "side": 1,
+      "message": "Done, leaving the \"fix\", see the explanation in the comment above.",
+      "parentUuid": "8a6608b6_eda35ae7",
+      "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d42f55a_dcfd9bf7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-04T11:42:34Z",
       "side": 1,
       "message": "Bug: lines should use the short form reference.\n\n```suggestion\nBug: webrtc:425336456\n```",
+      "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c20f32_98abcffa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-07-04T12:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d42f55a_dcfd9bf7",
       "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2025-07-04T11:42:34Z",
       "side": 1,
       "message": "I suspect the bug is the same as the similar issue with the CCFB header: that header extensions are not pushed down on the sender correctly, so the sender sends the extension where it shouldn\u0027t.\n\nSee https://issues.webrtc.org/383078466 for details.\n\nIt\u0027s not clear what this CL is accomplishing (and the mass removal of ::testing:: makes the CL harder to review), I *think* it\u0027s preserving most of the logic, but disabling some testing.\n\nPlease make the description clearer.",
+      "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60142478_35d51a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-07-04T12:11:17Z",
+      "side": 1,
+      "message": "Yes, it looks like the same issue as in https://issues.webrtc.org/383078466, linking to it in the code as well.\n\nThe goal of the CL is to fix the *wrong* logic about expecting that the `caller` will get corruption score. The test is currently failing since the `caller` gets some corruption score from the `callee` which it ideally should not. This test should (with the updates in this CL) pass when https://issues.webrtc.org/issues/383078466 is fixed. And if we do not add the changes in this CL this test will fail when https://issues.webrtc.org/issues/383078466 is fixed.",
+      "parentUuid": "c1a82488_86c33efb",
       "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
