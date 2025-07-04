@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9123b1ea_552aa5a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T11:26:00Z",
+      "side": 1,
+      "message": "the glob/regex question needs answering. otherwise OK.",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3751dd59_3f42cf04",
@@ -31,6 +48,41 @@
       "writtenOn": "2025-07-03T15:55:17Z",
       "side": 1,
       "message": "https://fuchsia.dev/fuchsia-src/concepts/kernel/libc says fuchsia has pthreads so this should work.\n\nMaybe pthread.h could go into !WEBRTC_WIN below?",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4439384e_eaed2378",
+        "filename": "rtc_base/platform_thread_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T11:26:00Z",
+      "side": 1,
+      "message": "Reviewing WEBRTC_FUCHSIA callouts is nontrivial - let\u0027s do minimal changes in this CL. (I believe fuchsia support was added before fuchsia had pthread...)",
+      "parentUuid": "3751dd59_3f42cf04",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4348a99b_d6509241",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T11:26:00Z",
+      "side": 1,
+      "message": "are these regexes or globs? the use of .* above would suggest regex, but the use of .h without backslash suggests globs (but would exclude what needs to be included since . matches anything) ... if regex, \"/*\" doesn\u0027t make much sense.",
       "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
