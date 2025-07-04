@@ -33,6 +33,24 @@
       "message": "I know there are issues with \"public\", which is why we don\u0027t use it more. adding mbonadei@ as reviewer because of this concern (I don\u0027t remember the details between every time I encounter it).",
       "revId": "65a67eb54053a085361f94376c70b287c09eec10",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d605a2ed_b765badd",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-04T11:06:16Z",
+      "side": 1,
+      "message": "May be this is a concern:\nhttps://gn.googlesource.com/gn/+/main/docs/reference.md\n\n“Public files are inherited through the dependency tree. So if there is a\n  dependency A -\u003e B -\u003e C, then A can include C\u0027s public headers. However, the\n  same is NOT true of visibility, so unless A is in C\u0027s visibility list, the\n  include will be rejected.”\n\n\nI can hide this header from public api without splitting sources in to \u0027public\u0027 and \u0027private\u0027 if there are still issues with \"public\"",
+      "parentUuid": "7f453b16_0557ea5d",
+      "revId": "65a67eb54053a085361f94376c70b287c09eec10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
