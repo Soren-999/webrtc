@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3168fe17_fcbdfc03",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-07-04T03:59:20Z",
+      "side": 1,
+      "message": "another option is that I make an observerwrapper and\nimplement what ever checks in there ? wdyt ?\nthis has the downside that only ever 1 function at a time can be handled...\n\nusing the RunWith() a bunch of them can be put into same closure...\nwhich is sort of nice...\n\ni\u0027m can do finite/few rewrites...otherwise I can add TODOs\nI\u0027m not really comfortable modifying most of this code...\n\nanyway, I\u0027m sort of happy with RunWith() (which is why I chose it :)\nIt doesn\u0027t imply anything really...",
+      "parentUuid": "8e60a98f_0ca771ba",
+      "revId": "ed0e80870ee62e00040a1631e141bf13b2195fad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "517cd678_0f088a1b",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 3
