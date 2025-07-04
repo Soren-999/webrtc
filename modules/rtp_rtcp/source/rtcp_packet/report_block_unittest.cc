@@ -23,7 +23,7 @@ namespace webrtc {
 namespace {
 
 const uint32_t kRemoteSsrc = 0x23456789;
-const uint8_t kFractionLost = 55;
+constexpr uint8_t kFractionLost = 55;
 // Use values that are streamed differently LE and BE.
 const int32_t kCumulativeLost = 0x111213;
 const uint32_t kExtHighestSeqNum = 0x22232425;
