@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f252d7_a446ca96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-07-04T15:38:28Z",
+      "side": 1,
+      "message": "nice !",
+      "revId": "b28fb644bfe0af0338bdda76b849e8fad188d377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe58a54b_51bfd688",
+        "filename": "api/test/metrics/stdout_metrics_exporter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-07-04T15:38:28Z",
+      "side": 1,
+      "message": "Think I prefer the code where the flag is directly used instead of the \u0027merge_metadata_in_test_name\u0027 indirection.\nI makes the change more localized and easier to remove, also it is already used like this all over.",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c048f271_f3c417b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/metrics/stdout_metrics_exporter.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/test/metrics/stdout_metrics_exporter.cc",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "  std::string test_case \u003d metric.test_case;\n  if (merge_metadata_in_test_name_) {\n    if (metric.metric_metadata.contains(\"video_stream\")) {\n      test_case \u003d absl::StrCat(metric.test_case, \"/\",\n                               metric.metric_metadata.at(\"video_stream\"), \"_\",\n                               metric.metric_metadata.at(\"sender\"), \"_\",\n                               metric.metric_metadata.at(\"receiver\"));\n    }\n    if (metric.metric_metadata.contains(\"peer\")) {\n      test_case \u003d absl::StrCat(metric.test_case, \"/\",\n                               metric.metric_metadata.at(\"peer\"));\n    }\n  }\n  value_stream \u003c\u003c test_case \u003c\u003c \" / \" \u003c\u003c metric.name \u003c\u003c \"\u003d {mean\u003d\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b28fb644bfe0af0338bdda76b849e8fad188d377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
