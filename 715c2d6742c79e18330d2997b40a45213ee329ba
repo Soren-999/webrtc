@@ -121,6 +121,24 @@
       "parentUuid": "4348a99b_d6509241",
       "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbbba885_7faffd27",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T13:01:02Z",
+      "side": 1,
+      "message": "bits/*.*.h would match bits/filename.h, but would also match bitsfoobarh, bits/////foobar.cpph and many other interesting patterns. Overreaching regexps in an ignore list would exclude everything you want excluded and then some.\n\nYes, bits\\/.*\\.h seems like the most correct pattern.",
+      "parentUuid": "dffcc3fe_84c49eff",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
