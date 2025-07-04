@@ -51,6 +51,24 @@
       "parentUuid": "7f453b16_0557ea5d",
       "revId": "65a67eb54053a085361f94376c70b287c09eec10",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53678d2c_6b17c090",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-04T12:48:21Z",
+      "side": 1,
+      "message": "Yes, `public` has unexpected effects like the one you mentioned (and I am not sure how it behaves when public_deps comes into play).\n\n\u003e I can hide this header from public api without splitting sources in to \u0027public\u0027 and \u0027private\u0027 if there are still issues with \"public\"\n\nHow can you do that?",
+      "parentUuid": "d605a2ed_b765badd",
+      "revId": "65a67eb54053a085361f94376c70b287c09eec10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
