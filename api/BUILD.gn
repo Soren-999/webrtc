@@ -70,6 +70,19 @@ rtc_library("enable_media_with_defaults") {
   ]
 }
 
+rtc_source_set("create_modular_peer_connection_factory") {
+  visibility = [ "*" ]
+  allow_poison = [ "environment_construction" ]
+  sources = [ "create_modular_peer_connection_factory.h" ]
+  deps = [
+    ":libjingle_peerconnection_api",
+    ":scoped_refptr",
+    "../pc:peer_connection_factory",
+    "../rtc_base/system:rtc_export",
+    "../stats:rtc_stats",
+  ]
+}
+
 if (!build_with_chromium) {
   rtc_library("create_peerconnection_factory") {
     visibility = [ "*" ]
@@ -79,14 +92,13 @@ if (!build_with_chromium) {
       "create_peerconnection_factory.h",
     ]
     deps = [
+      ":create_modular_peer_connection_factory",
       ":enable_media",
       ":field_trials_view",
       ":libjingle_peerconnection_api",
       ":scoped_refptr",
-      "../pc:peer_connection_factory",
       "../rtc_base:threading",
       "../rtc_base/system:rtc_export",
-      "../stats:rtc_stats",
       "audio:audio_device",
       "audio:audio_mixer_api",
       "audio:audio_processing",
@@ -280,23 +292,15 @@ rtc_library("rtp_sender_interface") {
 rtc_library("libjingle_peerconnection_api") {
   visibility = [ "*" ]
   cflags = []
-  sources = [
-    "data_channel_interface.cc",
+  public = [
     "data_channel_interface.h",
-    "jsep.cc",
     "jsep.h",
-    "jsep_ice_candidate.cc",
     "jsep_ice_candidate.h",
     "jsep_session_description.h",
-    "legacy_stats_types.cc",
     "legacy_stats_types.h",
-    "peer_connection_interface.cc",
     "peer_connection_interface.h",
-    "rtp_receiver_interface.cc",
     "rtp_receiver_interface.h",
-    "rtp_transceiver_interface.cc",
     "rtp_transceiver_interface.h",
-    "sctp_transport_interface.cc",
     "sctp_transport_interface.h",
     "set_local_description_observer_interface.h",
     "set_remote_description_observer_interface.h",
@@ -307,6 +311,21 @@ rtc_library("libjingle_peerconnection_api") {
     "dtmf_sender_interface.h",
     "rtp_sender_interface.h",
   ]
+  sources = [
+    "data_channel_interface.cc",
+    "jsep.cc",
+    "jsep_ice_candidate.cc",
+    "legacy_stats_types.cc",
+    "peer_connection_interface.cc",
+    "rtp_receiver_interface.cc",
+    "rtp_transceiver_interface.cc",
+    "sctp_transport_interface.cc",
+
+    # TODO: bugs.webrtc.org/42220069 - Remove when downstream has been updated
+    # to include `create_modular_peer_connection_factory.h` instead.
+    "create_modular_peer_connection_factory_internal.h",
+  ]
+
   public_deps += [  # no-presubmit-check TODO(webrtc:8603)
     # Remove when downstream has been updated
     ":dtmf_sender_interface",
