@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6155a2bc_49f5933f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T10:44:50Z",
+      "side": 1,
+      "message": "Seems to make sense. I\u0027d love the libjingle target to go away eventually.\nhowever, deep revisions of build targets always scare me.",
+      "revId": "65a67eb54053a085361f94376c70b287c09eec10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f453b16_0557ea5d",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T10:44:50Z",
+      "side": 1,
+      "message": "I know there are issues with \"public\", which is why we don\u0027t use it more. adding mbonadei@ as reviewer because of this concern (I don\u0027t remember the details between every time I encounter it).",
+      "revId": "65a67eb54053a085361f94376c70b287c09eec10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
