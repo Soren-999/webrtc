@@ -22,6 +22,23 @@
       },
       "revId": "40adcec51365d53e8f6d4deeafa6243a18c1346b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533cd936_1023bdc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T11:27:05Z",
+      "side": 1,
+      "message": "Approve of this kind of cleanup!",
+      "revId": "40adcec51365d53e8f6d4deeafa6243a18c1346b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
