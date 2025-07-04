@@ -47,6 +47,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e53b71_57cabbd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T12:00:13Z",
+      "side": 1,
+      "message": "I would question the need for this change.\n\nMore configuration flags means more configurations to test, and offers the opportunity for things to slip by untested. Ideally, we want one CI bot that runs each supported configuration; one more configuration flag doubles the number of configurations, and calls for careful study of which combination we run tests for.\n\nIn video coding, the reason for configuration flags is usually:\n- Code size\n- Licensing issues (we want to easily show that we\u0027re not using a specific codec in specific configurations)\n\nIn the case of H.265, I don\u0027t think there\u0027s much code size to be saved by separating encoding and decoding - the codec itself is always in injected code, and one can handle that by not supplying the encoder or decoder when not needed.\n\nWith configuration, simpler is almost always better.",
+      "revId": "0d04fba4934fbee825f877b22ffef67b8665127f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db46635_02f83266",
