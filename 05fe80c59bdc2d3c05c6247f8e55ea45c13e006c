@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d53e15_22ac1e88",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-04T18:38:41Z",
+      "side": 0,
+      "message": "this didn\u0027t work out of the box as the enum is not constexpr-compatible, punting for now.",
+      "revId": "05fe80c59bdc2d3c05c6247f8e55ea45c13e006c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

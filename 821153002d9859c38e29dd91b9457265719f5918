@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b62915e_d3ae108d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-04T18:38:41Z",
+      "side": 1,
+      "message": "Got carried away. Not fully done but this seems like a \"visually pleasing diff\" that is easy to review.\nI recommend adjusting the diff context to 3 (lowest possible in gerrit) before doing \"expand all\", that lets you ignore some... not great things (like using outside of namespaces or missing namespaces) ;-)\n\nIndividual types as individual PSs, followed by manual moves and changes in PS19..20. IWYU is mostly from an pending CL for common_audio, ignoring (and crossing fingers there is no merge conflict)\n\nhttps://github.com/llvm/llvm-project/issues/115622 -- clang tidy will get support but... very hot off the press.",
+      "revId": "821153002d9859c38e29dd91b9457265719f5918",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
