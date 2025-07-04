@@ -29,7 +29,7 @@ using test::ParseSinglePacket;
 constexpr uint32_t kSsrc = 0x12345678;
 
 // clang-format off
-const uint8_t kPacket[] = { TargetBitrate::kBlockType,  // Block ID.
+constexpr uint8_t kPacket[] = { TargetBitrate::kBlockType,  // Block ID.
                                   0x00,                 // Reserved.
                                         0x00, 0x04,     // Length = 4 words.
                             0x00, 0x01, 0x02, 0x03,     // S0T0 0x010203 kbps.
