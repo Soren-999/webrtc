@@ -69,6 +69,24 @@
       "parentUuid": "d605a2ed_b765badd",
       "revId": "65a67eb54053a085361f94376c70b287c09eec10",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76c866a_b94f0178",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-04T12:51:04Z",
+      "side": 1,
+      "message": "Already did. moved the header into a separate non-public target with limitied visibility.\nSee https://webrtc-review.googlesource.com/c/src/+/399180/2..4",
+      "parentUuid": "53678d2c_6b17c090",
+      "revId": "65a67eb54053a085361f94376c70b287c09eec10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
