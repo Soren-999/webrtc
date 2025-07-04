@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d601b6df_d6493bc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-04T14:56:40Z",
+      "side": 1,
+      "message": "Deep in the bag of tricks to avoid the issue with the `testonly` dependency. :)\n\nPTAL carfully since it is easy to make mistakes and break metric names on tests. I will check again on Monday.",
+      "revId": "922df0d46fc37b3d66922399122fd1e9cffc1cfe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
