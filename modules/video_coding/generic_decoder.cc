@@ -160,6 +160,7 @@ void VCMDecodedFrameCallback::Decoded(VideoFrame& decodedImage,
   decodedImage.set_ntp_time_ms(frame_info->ntp_time_ms);
   decodedImage.set_packet_infos(frame_info->packet_infos);
   decodedImage.set_rotation(frame_info->rotation);
+  decodedImage.set_color_space(frame_info->color_space);
   VideoFrame::RenderParameters render_parameters = _timing->RenderParameters();
   if (render_parameters.max_composition_delay_in_frames) {
     // Subtract frames that are in flight.
@@ -345,6 +346,9 @@ int32_t VCMGenericDecoder::Decode(
   frame_info.ntp_time_ms = frame.ntp_time_ms_;
   frame_info.packet_infos = frame.PacketInfos();
   frame_info.frame_instrumentation_data = frame_instrumentation_data;
+  const webrtc::ColorSpace* color_space = frame.ColorSpace();
+  if (color_space)
+    frame_info.color_space = *color_space;
 
   // Set correctly only for key frames. Thus, use latest key frame
   // content type. If the corresponding key frame was lost, decode will fail
