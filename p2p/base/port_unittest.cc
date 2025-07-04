@@ -116,9 +116,9 @@ const RelayCredentials kRelayCredentials("test", "test");
 
 // TODO(?): Update these when RFC5245 is completely supported.
 // Magic value of 30 is from RFC3484, for IPv4 addresses.
-const uint32_t kDefaultPrflxPriority = ICE_TYPE_PREFERENCE_PRFLX << 24 |
-                                       30 << 8 |
-                                       (256 - ICE_CANDIDATE_COMPONENT_DEFAULT);
+constexpr uint32_t kDefaultPrflxPriority =
+    ICE_TYPE_PREFERENCE_PRFLX << 24 | 30 << 8 |
+    (256 - ICE_CANDIDATE_COMPONENT_DEFAULT);
 
 constexpr int kTiebreaker1 = 11111;
 constexpr int kTiebreaker2 = 22222;
