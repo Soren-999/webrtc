@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfed083_b9b2692d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-04T10:35:26Z",
+      "side": 1,
+      "message": "while spreading Environment, I was migrating some CreatePeerConnectionFactory to CreateModularPeerConnectionFactory.\n\nThe issue with that that using CreateModularPeerConnectionFactory requires to manually add dependencies on pc:peer_connection_factory and stats:rtc_stats to make build target to link. That is subtle: these dependencies are not from api, they need to be added with pragmas that tells automation tools not to remove them, and it took a while just to guess which targets I need to additionally link to.\n\nThe new build target suggests to solve that.\nWith IWYU private pragma some of the migrations can be automated by tools. For example, change to `create_peerconnection_factory` build target in this patch I did with include cleaner and semi-automated gn_check_autofix tools.",
+      "revId": "8b3def26e0b26dfe9b474d6b5db8a2bc89cf9557",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
