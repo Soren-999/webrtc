@@ -198,7 +198,12 @@ class TestMainImpl : public TestMain {
 
     std::vector<std::unique_ptr<test::MetricsExporter>> exporters;
     if (absl::GetFlag(FLAGS_export_perf_results_new_api)) {
-      exporters.push_back(std::make_unique<test::StdoutMetricsExporter>());
+      // When --isolated_script_test_perf_output is set, test_case names already
+      // have the stream name as suffix.
+      bool merge_metadata_in_test_name =
+          absl::GetFlag(FLAGS_isolated_script_test_perf_output).empty();
+      exporters.push_back(std::make_unique<test::StdoutMetricsExporter>(
+          merge_metadata_in_test_name));
       if (!absl::GetFlag(FLAGS_webrtc_test_metrics_output_path).empty()) {
         exporters.push_back(std::make_unique<test::MetricsSetProtoFileExporter>(
             test::MetricsSetProtoFileExporter::Options(
