@@ -109,6 +109,7 @@ rtc_library("stdout_metrics_exporter") {
     ":metrics_exporter",
     "../..:array_view",
     "../../../rtc_base:stringutils",
+    "//third_party/abseil-cpp/absl/strings",
   ]
 }
 
