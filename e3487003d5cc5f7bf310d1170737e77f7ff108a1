@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a6608b6_eda35ae7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T11:42:34Z",
+      "side": 1,
+      "message": "```suggestion\nDisable tests for usage of corruption score logic in integrationtest.\n```",
+      "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d42f55a_dcfd9bf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T11:42:34Z",
+      "side": 1,
+      "message": "Bug: lines should use the short form reference.\n\n```suggestion\nBug: webrtc:425336456\n```",
+      "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "203be210_05fb60a1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -14,6 +48,23 @@
       "writtenOn": "2025-07-04T11:17:15Z",
       "side": 1,
       "message": "I update the logic of the test here even if it is disabled. Please have a look on the logic and lmk if it is what you would expect as well.",
+      "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a82488_86c33efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T11:42:34Z",
+      "side": 1,
+      "message": "I suspect the bug is the same as the similar issue with the CCFB header: that header extensions are not pushed down on the sender correctly, so the sender sends the extension where it shouldn\u0027t.\n\nSee https://issues.webrtc.org/383078466 for details.\n\nIt\u0027s not clear what this CL is accomplishing (and the mass removal of ::testing:: makes the CL harder to review), I *think* it\u0027s preserving most of the logic, but disabling some testing.\n\nPlease make the description clearer.",
       "revId": "e3487003d5cc5f7bf310d1170737e77f7ff108a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
