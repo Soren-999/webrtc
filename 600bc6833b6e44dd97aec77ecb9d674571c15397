@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfdb201_2865e4af",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-07-04T10:27:40Z",
+      "side": 1,
+      "message": "I took the easy way for now...only duplicate the code into RtpTransmissionManager.\nThis can (will) be improved later!",
+      "parentUuid": "827184eb_5d70a668",
+      "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20f46d0b_18b83c1f",
@@ -69,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8a2bce_ace7f10a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-07-04T10:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f46d0b_18b83c1f",
+      "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f342be80_3d489087",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-07-04T10:08:36Z",
       "side": 1,
       "message": "can we make this RTC_DCHECK_NOTREACHED?",
+      "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7cd1c0_9f1ddf47",
+        "filename": "pc/test/fake_peer_connection_base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-07-04T10:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f342be80_3d489087",
       "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
