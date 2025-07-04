@@ -16,6 +16,24 @@
       "message": "I think I\u0027ve added at least half of those because I misunderstood what \u0027public\u0027 means.\n\nUsed `git grep -n \"public \u003d \\[\"` to find all usages, but fixed only easy to fix targets.\n\nIn the remaining 4 usages \u0027sources\u0027 contains header files that shouldn\u0027t be exposed, so splitting into \u0027public\u0027 and \u0027sources\u0027 doing something there.\nMight be good to fix those too, but that needs a bit more attention and thiniking how to better do so.",
       "revId": "a58f26136eac4a37c01e3f8c9d136c208b3482d7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cf28c3_dffb2a1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-04T14:06:47Z",
+      "side": 1,
+      "message": "Thanks. Yes, there is no rush, this CL already closes part of the potential issue.",
+      "parentUuid": "5a47b870_3cea28e1",
+      "revId": "a58f26136eac4a37c01e3f8c9d136c208b3482d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
