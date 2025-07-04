@@ -64,6 +64,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a44a923_eceaee68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-04T14:14:03Z",
+      "side": 1,
+      "message": "Did you consider keeping the existing flag and define and adding a new one just for the encoder? That should be a lot less noise",
+      "parentUuid": "69e53b71_57cabbd7",
+      "revId": "0d04fba4934fbee825f877b22ffef67b8665127f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db46635_02f83266",
