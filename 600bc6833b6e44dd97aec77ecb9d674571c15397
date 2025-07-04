@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc00cad0_b1cfbb83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T10:08:36Z",
+      "side": 1,
+      "message": "We\u0027re very close to the point where we can say that \"observer functions can only be reached through RunWithObserver\" - I\u0027m sure there\u0027s some clever C++ way to make the compiler enforce that, but I\u0027m not sure how.\n\nHowever, I found 2 more places where observer_ is accessed without going through the Observer() function, we should wrap those too.\n\nResolved all the comments about naming - RunWithObserver is a new name pattern, but it\u0027s not too awful - and it\u0027s all internal, so we can change it later if we want to.",
+      "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827184eb_5d70a668",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T10:08:36Z",
+      "side": 1,
+      "message": "Please consider changing the observer access here. The RtpTransmissionManager doesn\u0027t take a pc pointer (by design), it could take a lambda that invokes RunWithObserver.",
+      "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f46d0b_18b83c1f",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T10:08:36Z",
+      "side": 1,
+      "message": "Can you wrap this in RunWithObserver() too?",
+      "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f342be80_3d489087",
+        "filename": "pc/test/fake_peer_connection_base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-04T10:08:36Z",
+      "side": 1,
+      "message": "can we make this RTC_DCHECK_NOTREACHED?",
+      "revId": "600bc6833b6e44dd97aec77ecb9d674571c15397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
