@@ -390,6 +390,7 @@ if (is_ios) {
     deps = [
       ":google_test_runner_delegate",
       ":perf_test",
+      ":test_flags",
       "../api/test/metrics:chrome_perf_dashboard_metrics_exporter",
       "../api/test/metrics:global_metrics_logger_and_exporter",
       "../api/test/metrics:metrics_exporter",
@@ -397,6 +398,7 @@ if (is_ios) {
       "../api/test/metrics:print_result_proxy_metrics_exporter",
       "../api/test/metrics:stdout_metrics_exporter",
       "../sdk:helpers_objc",
+      "//third_party/abseil-cpp/absl/flags:flag",
     ]
     configs += [ ":test_support_objc_config" ]
   }

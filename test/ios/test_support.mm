@@ -10,6 +10,7 @@
 
 #import <UIKit/UIKit.h>
 
+#include "absl/flags/flag.h"
 #include "api/test/metrics/chrome_perf_dashboard_metrics_exporter.h"
 #include "api/test/metrics/global_metrics_logger_and_exporter.h"
 #include "api/test/metrics/metrics_exporter.h"
@@ -19,6 +20,7 @@
 #include "test/ios/coverage_util_ios.h"
 #include "test/ios/google_test_runner_delegate.h"
 #include "test/ios/test_support.h"
+#include "test/test_flags.h"
 #include "test/testsupport/perf_test.h"
 
 #import "sdk/objc/helpers/NSString+StdString.h"
@@ -102,8 +104,12 @@ static std::optional<std::vector<std::string>> g_metrics_to_plot;
       NSDocumentDirectory, NSUserDomainMask, YES);
   std::vector<std::unique_ptr<webrtc::test::MetricsExporter>> exporters;
   if (g_export_perf_results_new_api) {
-    exporters.push_back(
-        std::make_unique<webrtc::test::StdoutMetricsExporter>());
+    // When --isolated_script_test_perf_output is set, test_case names already
+    // have the stream name as suffix.
+    bool merge_metadata_in_test_name =
+        absl::GetFlag(FLAGS_isolated_script_test_perf_output).empty();
+    exporters.push_back(std::make_unique<webrtc::test::StdoutMetricsExporter>(
+        merge_metadata_in_test_name));
     if (g_write_perf_output) {
       // Stores data into a proto file under the app's document directory.
       NSString *fileName = @"perftest-output.pb";
