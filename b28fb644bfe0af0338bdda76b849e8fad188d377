@@ -67,6 +67,30 @@
       ],
       "revId": "b28fb644bfe0af0338bdda76b849e8fad188d377",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9169d577_7cf588a7",
+        "filename": "api/test/metrics/stdout_metrics_exporter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-04T15:41:38Z",
+      "side": 1,
+      "message": "Yes, I agree. That brings in the `testonly` issue. I will take a look if that spreads around too much or we can somehow limit it.",
+      "parentUuid": "fe58a54b_51bfd688",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "b28fb644bfe0af0338bdda76b849e8fad188d377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
