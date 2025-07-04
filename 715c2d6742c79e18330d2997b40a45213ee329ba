@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c676df_fedde493",
+        "filename": "rtc_base/platform_thread_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-04T12:54:41Z",
+      "side": 1,
+      "message": "Aye, adding a include should be fine given that we have a bot.",
+      "parentUuid": "4439384e_eaed2378",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4348a99b_d6509241",
@@ -83,6 +101,24 @@
       "writtenOn": "2025-07-04T11:26:00Z",
       "side": 1,
       "message": "are these regexes or globs? the use of .* above would suggest regex, but the use of .h without backslash suggests globs (but would exclude what needs to be included since . matches anything) ... if regex, \"/*\" doesn\u0027t make much sense.",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dffcc3fe_84c49eff",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-04T12:54:41Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/llvm-project/clang-tools-extra/include-cleaner/tool/IncludeCleaner.cpp;l\u003d69?q\u003dignore-headers says regexp. These are POSIX regexp:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/llvm-project/llvm/include/llvm/Support/Regex.h;l\u003d28?q\u003d%20llvm::Regex\n\nand they are \"regexp suffices\". So indeed a good question, why does it work as is?\nTry it e.g. with modules/video_capture/linux/video_capture_v4l2.cc\n\n`bits\\/.*\\.h` works for that and seems most correct?",
+      "parentUuid": "4348a99b_d6509241",
       "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
