@@ -100,6 +100,10 @@
     "label": "//:rtc_unittests",
     "type": "console_test_launcher",
   },
+  "rusty_base64_unittest": {
+    "label": "//rtc_base:rusty_base64_unittest",
+    "type": "console_test_launcher",
+  },
   "sdk_framework_unittests": {
     "label": "//sdk:sdk_framework_unittests",
     "type": "console_test_launcher",

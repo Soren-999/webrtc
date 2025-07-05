@@ -70,6 +70,8 @@ if (!build_with_chromium) {
         "pc:rtc_pc_unittests",
         "pc:slow_peer_connection_unittests",
         "pc:svc_tests",
+        "rtc_base:rusty_base64_unittest",
+        "rtc_base:rusty_base64_benchmark",
         "rtc_tools:video_encoder",
         "rtc_tools:video_replay",
         "stats:rtc_stats_unittests",

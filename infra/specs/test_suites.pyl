@@ -41,6 +41,7 @@
       'rtc_unittests': {
         'mixins': ['shards-6'],
       },
+      'rusty_base64_unittest': {},
       'slow_peer_connection_unittests': {},
       'svc_tests': {
         'remove_mixins': ['walleye'],
@@ -84,6 +85,7 @@
       'rtc_unittests': {
         'mixins': ['shards-6'],
       },
+      'rusty_base64_unittest': {},
       'slow_peer_connection_unittests': {},
       'svc_tests': {
         'mixins': ['shards-4'],
@@ -121,6 +123,7 @@
       # 'rtc_unittests': {},
       'rtc_p2p_unittests': {},
       'rtc_pc_unittests': {},
+      'rusty_base64_unittest': {},
       'svc_tests': {
         'mixins': ['shards-4'],
       },
@@ -156,6 +159,7 @@
       'rtc_p2p_unittests': {},
       'rtc_pc_unittests': {},
       'rtc_stats_unittests': {},
+      'rusty_base64_unittest': {},
       # TODO(bugs.webrtc.org/11362): Real XCTests fail to start on devices.
       #'sdk_framework_unittests': {'mixins': ['xcodebuild-device-runner']},
       #'sdk_unittests': {'mixins': ['xcodebuild-device-runner']},
@@ -188,6 +192,7 @@
       # 'rtc_unittests': {
       #   'mixins': ['shards-6'],
       # },
+      'rusty_base64_unittest': {},
       'sdk_framework_unittests': {
         'mixins': ['xcodebuild_sim_runner']
       },
@@ -212,6 +217,7 @@
           'shards': 4
         },
       },
+      'rusty_base64_unittest': {},
     },
     'perf_tests': {
       'video_codec_perf_tests': {
