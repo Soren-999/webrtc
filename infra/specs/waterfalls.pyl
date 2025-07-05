@@ -453,11 +453,11 @@
       'linux_compile_dbg': {},
       'linux_compile_rel': {},
       'linux_coverage': {
-        'os_type':
-        'linux',
+        'os_type': 'linux',
         'mixins': [
-          'linux-jammy', 'x86-64', 'resultdb-json-format',
-          'isolate_profile_data'
+          'linux-jammy',
+          'x86-64',
+          'resultdb-json-format',
         ],
         'test_suites': {
           'isolated_scripts': 'linux_desktop_tests_tryserver',
