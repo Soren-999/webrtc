@@ -529,17 +529,17 @@ TEST_F(JsepSessionDescriptionTest, RemoveCandidateAndSetConnectionAddress) {
   EXPECT_EQ("192.168.1.1:1236", media_desc->connection_address().ToString());
 
   candidates.push_back(candidate3);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates("audio", candidates));
   EXPECT_EQ("[::1]:1234", media_desc->connection_address().ToString());
 
   candidates.clear();
   candidates.push_back(candidate2);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates("audio", candidates));
   EXPECT_EQ("[::1]:1234", media_desc->connection_address().ToString());
 
   candidates.clear();
   candidates.push_back(candidate1);
-  ASSERT_TRUE(jsep_desc_->RemoveCandidates(candidates));
+  ASSERT_TRUE(jsep_desc_->RemoveCandidates("audio", candidates));
   EXPECT_EQ("0.0.0.0:9", media_desc->connection_address().ToString());
 }
 
