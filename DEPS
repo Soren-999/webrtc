@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '6cd29637095a5ab8c94f3d3a4c60c3993daa5ca8',
+  'chromium_revision': '0c60d4b9bc565a2ea1ff92793d15571fdfc81f2f',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,7 +78,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@757d2c2d0bcb6c75f02eaba3bed435cbf3799d62',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@58a6281e69980665613c02ba6f020fb77d7868f0',
     'condition': 'checkout_ios',
   },
   'src/testing':
@@ -323,7 +323,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@33b29ab05db63a9b90416ae352ea09ac5ca81e11',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@e205ed030bab71049235a454a79d145e8fc36bbb',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@e18275a95684e41018f9ad50aed0fae1668910b6',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@5bbf35ae6801f579c523893176789774c0726e22',
 
