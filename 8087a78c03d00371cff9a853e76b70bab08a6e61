@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fa0e93_b6538765",
+        "filename": "api/video_codecs/test/video_encoder_software_fallback_wrapper_unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-07T22:22:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure this move violates the principle of \"define stuff as close to where it\u0027s used as possible\", but I think \"define constants at the beginning\" can be taken to overrule it.",
+      "revId": "8087a78c03d00371cff9a853e76b70bab08a6e61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
