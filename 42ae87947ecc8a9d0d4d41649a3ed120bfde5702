@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2584726c_922c1696",
+        "filename": "p2p/dtls/dtls_stun_piggyback_callbacks.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-07T14:25:37Z",
+      "side": 1,
+      "message": "bad merge resolution, it is gone now.",
+      "parentUuid": "1004b916_c7301653",
+      "revId": "42ae87947ecc8a9d0d4d41649a3ed120bfde5702",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c64632da_65a888bb",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-07T06:19:37Z",
       "side": 1,
       "message": "this goes from \u003e to \u003d\u003d which is a) sensitive to errors elsewhere changing the size and b) increases the effective limit from kMaxAckSize+1 to kMaxAckSize. The latter may be correct, but it is a change in behavior. Intentional?",
+      "revId": "42ae87947ecc8a9d0d4d41649a3ed120bfde5702",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0a32e5_42d7c1c1",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-07T14:25:37Z",
+      "side": 1,
+      "message": "a) updated, good catch.\nb) previously this pushed, then checked `\u003e kMaxAckSize`. Now it pops with `\u003e\u003d kMaxAckSize` and then pushes. Can do the old style if that is less confusing.",
+      "parentUuid": "c64632da_65a888bb",
       "revId": "42ae87947ecc8a9d0d4d41649a3ed120bfde5702",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
