@@ -56,6 +56,54 @@
       },
       "revId": "4578fa7ad603ee5f50b4130afaa9ead46e6ca026",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673b00fe_2d0d41c6",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-07T03:40:36Z",
+      "side": 1,
+      "message": "sadly not std::size ;-)",
+      "parentUuid": "00c7b86d_83343770",
+      "range": {
+        "startLine": 610,
+        "startChar": 39,
+        "endLine": 610,
+        "endChar": 40
+      },
+      "revId": "4578fa7ad603ee5f50b4130afaa9ead46e6ca026",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31286614_d128ee6c",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-07T03:40:36Z",
+      "side": 1,
+      "message": "Yeah. I thought it wa",
+      "parentUuid": "00c7b86d_83343770",
+      "range": {
+        "startLine": 610,
+        "startChar": 39,
+        "endLine": 610,
+        "endChar": 40
+      },
+      "revId": "4578fa7ad603ee5f50b4130afaa9ead46e6ca026",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
