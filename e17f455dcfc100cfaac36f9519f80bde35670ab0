@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5e68ab8_0aea3692",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-07T20:24:15Z",
+      "side": 1,
+      "message": "Added an enum as discussed on chat.",
+      "parentUuid": "8914b76b_f0fb2d99",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e62b72f_5b367fad",
         "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
         "patchSetId": 3
@@ -102,6 +126,24 @@
       "writtenOn": "2025-07-07T16:32:54Z",
       "side": 1,
       "message": "I *think* it would be reasonable to tag this as \"mutable\" and then you can keep the `const` qualifiers.",
+      "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0671aba6_0b0e310d",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-07T20:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e62b72f_5b367fad",
       "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
