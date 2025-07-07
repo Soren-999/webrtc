@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5388ad41_0ef4c73d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-07-07T21:09:10Z",
+      "side": 1,
+      "message": "FYI, I believe the chomium CL will need to be updated to add an enum for this before it can be merged as well.",
+      "revId": "8d3809add49997c889d1f1ef09ff3de4c67e97a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
