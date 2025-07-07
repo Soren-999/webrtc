@@ -47,6 +47,11 @@ void LogDesktopCapturerFullscreenDetectorUsage() {
                         true);
 }
 
+void LogFullScreenHeuristicNotUsedInSameTitleWindows() {
+  RTC_HISTOGRAM_BOOLEAN(
+      "WebRTC.Screenshare.FullScreenHeuristicNotUsedInSameTitleWindows", true);
+}
+
 DesktopCapturer::~DesktopCapturer() = default;
 
 DelegatedSourceListController*

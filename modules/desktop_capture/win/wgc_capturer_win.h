@@ -175,9 +175,6 @@ class WgcCapturerWin : public DesktopCapturer {
   // This allows us to find full screen windows for applications in some
   // specific cases.
   scoped_refptr<FullScreenWindowDetector> full_screen_window_detector_;
-
-  // Used to make sure that we only log the usage of fullscreen detection once.
-  bool fullscreen_usage_logged_ = false;
 };
 
 }  // namespace webrtc

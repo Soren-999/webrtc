@@ -52,6 +52,13 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   bool IsEditorWindow(HWND window) const;
 
   bool IsSlideShowWindow(HWND window) const;
+
+  // Used to make sure that we only log the usage of fullscreen detection once.
+  mutable bool full_screen_usage_logged_;
+
+  // Used to make sure that we only log the non-usage of same title fullscreen
+  // detection once.
+  mutable bool same_title_full_screen_logged_;
 };
 
 std::unique_ptr<FullScreenApplicationHandler>
