@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e967fd3_15e23fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-07T14:37:49Z",
+      "side": 1,
+      "message": "this has been bothering me in the sdp test for a while...",
+      "revId": "7a311855a3604049fab6375f88f2ae6f4018b9a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
