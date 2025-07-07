@@ -331,11 +331,14 @@ const VideoCodec& SimulcastRateAllocator::GetCodec() const {
 }
 
 int SimulcastRateAllocator::NumTemporalStreams(size_t simulcast_id) const {
+  bool is_vp8 = codec_.simulcastStream[simulcast_id].format
+                    ? codec_.simulcastStream[simulcast_id].format->IsSameCodec(
+                          webrtc::SdpVideoFormat::VP8())
+                    : codec_.codecType == kVideoCodecVP8;
   return std::max<uint8_t>(
-      1,
-      codec_.codecType == kVideoCodecVP8 && codec_.numberOfSimulcastStreams == 0
-          ? codec_.VP8().numberOfTemporalLayers
-          : codec_.simulcastStream[simulcast_id].numberOfTemporalLayers);
+      1, is_vp8 && codec_.numberOfSimulcastStreams == 0
+             ? codec_.VP8().numberOfTemporalLayers
+             : codec_.simulcastStream[simulcast_id].numberOfTemporalLayers);
 }
 
 void SimulcastRateAllocator::SetLegacyConferenceMode(bool enabled) {

@@ -67,6 +67,9 @@ using FramerateFractions =
     absl::InlinedVector<uint8_t, webrtc::kMaxTemporalStreams>;
 
 namespace webrtc {
+
+bool IsMixedCodecForTest(const VideoCodec& codec);
+
 namespace test {
 
 namespace {
@@ -187,6 +190,97 @@ TEST(SimulcastEncoderAdapterSimulcastTest, TestDecodeWidthHeightSet) {
   InternalEncoderFactory internal_encoder_factory;
   auto fixture = CreateSpecificSimulcastTestFixture(&internal_encoder_factory);
   fixture->TestDecodeWidthHeightSet();
+}
+
+TEST(SimulcastEncoderAdapterSimulcastTest, TestIsMixedCodec) {
+  // Non mixed-codec cases
+  {
+    VideoCodec codec;
+    EXPECT_FALSE(IsMixedCodecForTest(codec));
+  }
+  {
+    VideoCodec codec;
+    codec.numberOfSimulcastStreams = 1;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP8();
+    EXPECT_FALSE(IsMixedCodecForTest(codec));
+  }
+  {
+    VideoCodec codec;
+    codec.numberOfSimulcastStreams = 2;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP8();
+    codec.simulcastStream[1].format = SdpVideoFormat::VP8();
+    EXPECT_FALSE(IsMixedCodecForTest(codec));
+  }
+  {
+    VideoCodec codec;
+    codec.numberOfSimulcastStreams = 3;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP8();
+    codec.simulcastStream[1].format = SdpVideoFormat::VP8();
+    codec.simulcastStream[2].format = SdpVideoFormat::VP8();
+    EXPECT_FALSE(IsMixedCodecForTest(codec));
+  }
+
+  // Mixed-codec cases
+  {
+    VideoCodec codec;
+    codec.numberOfSimulcastStreams = 2;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP8();
+    codec.simulcastStream[1].format = SdpVideoFormat::VP9Profile0();
+    EXPECT_TRUE(IsMixedCodecForTest(codec));
+  }
+  {
+    VideoCodec codec;
+    codec.numberOfSimulcastStreams = 2;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP9Profile0();
+    codec.simulcastStream[1].format = SdpVideoFormat::VP9Profile1();
+    EXPECT_TRUE(IsMixedCodecForTest(codec));
+  }
+  {
+    VideoCodec codec;
+    codec.numberOfSimulcastStreams = 3;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP9Profile0();
+    codec.simulcastStream[1].format = SdpVideoFormat::VP9Profile1();
+    codec.simulcastStream[2].format = SdpVideoFormat::VP9Profile0();
+    EXPECT_TRUE(IsMixedCodecForTest(codec));
+  }
+
+  // Fallback to the codecType if no format is specified.
+  {
+    VideoCodec codec;
+    codec.codecType = kVideoCodecVP8;
+    codec.numberOfSimulcastStreams = 2;
+    EXPECT_FALSE(IsMixedCodecForTest(codec));
+  }
+  {
+    VideoCodec codec;
+    codec.codecType = kVideoCodecVP8;
+    codec.numberOfSimulcastStreams = 2;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP8();
+    EXPECT_FALSE(IsMixedCodecForTest(codec));
+  }
+  {
+    VideoCodec codec;
+    codec.codecType = kVideoCodecVP9;
+    codec.numberOfSimulcastStreams = 2;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP8();
+    EXPECT_TRUE(IsMixedCodecForTest(codec));
+  }
+
+  // When the codecType is VP9, the fallback format will be VP9Profile0.
+  {
+    VideoCodec codec;
+    codec.codecType = kVideoCodecVP9;
+    codec.numberOfSimulcastStreams = 2;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP9Profile0();
+    EXPECT_FALSE(IsMixedCodecForTest(codec));
+  }
+  {
+    VideoCodec codec;
+    codec.codecType = kVideoCodecVP9;
+    codec.numberOfSimulcastStreams = 2;
+    codec.simulcastStream[0].format = SdpVideoFormat::VP9Profile1();
+    EXPECT_TRUE(IsMixedCodecForTest(codec));
+  }
 }
 
 class MockVideoEncoder;
@@ -541,6 +635,34 @@ class TestSimulcastEncoderAdapterFake : public ::testing::Test,
         codec_.simulcastStream[stream_idx] = {0};
       } else {
         codec_.simulcastStream[stream_idx].active = active_streams[stream_idx];
+      }
+    }
+    rate_allocator_ = std::make_unique<SimulcastRateAllocator>(env_, codec_);
+    EXPECT_EQ(0, adapter_->InitEncode(&codec_, kSettings));
+    adapter_->RegisterEncodeCompleteCallback(this);
+  }
+
+  struct StreamDescription {
+    bool active;
+    SdpVideoFormat format;
+  };
+
+  void SetupMixedCodec(std::vector<StreamDescription> stream_descriptions) {
+    SimulcastTestFixtureImpl::DefaultSettings(
+        &codec_, static_cast<const int*>(kTestTemporalLayerProfile),
+        kVideoCodecVP8);
+    ASSERT_LE(stream_descriptions.size(), codec_.numberOfSimulcastStreams);
+    codec_.numberOfSimulcastStreams = stream_descriptions.size();
+    for (size_t stream_idx = 0; stream_idx < kMaxSimulcastStreams;
+         ++stream_idx) {
+      if (stream_idx >= codec_.numberOfSimulcastStreams) {
+        // Reset parameters of unspecified stream.
+        codec_.simulcastStream[stream_idx] = {0};
+      } else {
+        codec_.simulcastStream[stream_idx].active =
+            stream_descriptions[stream_idx].active;
+        codec_.simulcastStream[stream_idx].format =
+            stream_descriptions[stream_idx].format;
       }
     }
     rate_allocator_ = std::make_unique<SimulcastRateAllocator>(env_, codec_);
@@ -2116,6 +2238,83 @@ TEST_F(TestSimulcastEncoderAdapterFake, PopulatesScalabilityModeOfSubcodecs) {
             ScalabilityMode::kL1T2);
   EXPECT_EQ(helper_->factory()->encoders()[2]->codec().GetScalabilityMode(),
             ScalabilityMode::kL1T3);
+}
+
+// In the case of mixed-codec simulcast, verify whether each encoder is created
+// with the specified video format.
+TEST_F(TestSimulcastEncoderAdapterFake, InitEncodeForMixedCodec) {
+  std::vector<SdpVideoFormat> codecs = {SdpVideoFormat::VP8(),
+                                        SdpVideoFormat::VP9Profile0(),
+                                        SdpVideoFormat::VP9Profile1()};
+  SetupMixedCodec({{true, SdpVideoFormat::VP8()},
+                   {true, SdpVideoFormat::VP9Profile0()},
+                   {true, SdpVideoFormat::VP9Profile1()}});
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, helper_->factory()->encoders().size());
+  EXPECT_EQ(encoders[0]->video_format(), SdpVideoFormat::VP8());
+  EXPECT_EQ(encoders[1]->video_format(), SdpVideoFormat::VP9Profile0());
+  EXPECT_EQ(encoders[2]->video_format(), SdpVideoFormat::VP9Profile1());
+  EXPECT_EQ(encoders[0]->codec().codecType, webrtc::kVideoCodecVP8);
+  EXPECT_EQ(encoders[1]->codec().codecType, webrtc::kVideoCodecVP9);
+  EXPECT_EQ(encoders[2]->codec().codecType, webrtc::kVideoCodecVP9);
+
+  SetupMixedCodec({{false, SdpVideoFormat::VP8()},
+                   {true, SdpVideoFormat::VP9Profile0()},
+                   {true, SdpVideoFormat::VP9Profile1()}});
+  encoders = helper_->factory()->encoders();
+  ASSERT_EQ(2u, helper_->factory()->encoders().size());
+  EXPECT_EQ(encoders[0]->video_format(), SdpVideoFormat::VP9Profile0());
+  EXPECT_EQ(encoders[1]->video_format(), SdpVideoFormat::VP9Profile1());
+  EXPECT_EQ(encoders[0]->codec().codecType, webrtc::kVideoCodecVP9);
+  EXPECT_EQ(encoders[1]->codec().codecType, webrtc::kVideoCodecVP9);
+}
+
+TEST_F(TestSimulcastEncoderAdapterFake,
+       CodecSpecificSettingsIsInitializedDefaultValueForMixedCodec) {
+  std::vector<SdpVideoFormat> codecs = {SdpVideoFormat::VP8(),
+                                        SdpVideoFormat::VP9Profile0(),
+                                        SdpVideoFormat::VP9Profile1()};
+  SetupMixedCodec({{true, SdpVideoFormat::VP8()},
+                   {true, SdpVideoFormat::VP9Profile0()},
+                   {true, SdpVideoFormat::VP9Profile1()}});
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, helper_->factory()->encoders().size());
+  EXPECT_EQ(encoders[0]->codec().codecType, webrtc::kVideoCodecVP8);
+  EXPECT_EQ(encoders[1]->codec().codecType, webrtc::kVideoCodecVP9);
+  EXPECT_EQ(encoders[2]->codec().codecType, webrtc::kVideoCodecVP9);
+
+  // Fields in the codec specific settings that are not set in
+  // SimulcastEncoderAdapter should be initialized with default values.
+  EXPECT_EQ(encoders[0]->codec().VP8().automaticResizeOn, false);
+  EXPECT_EQ(encoders[0]->codec().VP8().keyFrameInterval, 3000);
+  for (int i = 1; i <= 2; i++) {
+    EXPECT_EQ(encoders[i]->codec().VP9().denoisingOn, true);
+    EXPECT_EQ(encoders[i]->codec().VP9().keyFrameInterval, 3000);
+    EXPECT_EQ(encoders[i]->codec().VP9().adaptiveQpMode, true);
+    EXPECT_EQ(encoders[i]->codec().VP9().automaticResizeOn, true);
+    EXPECT_EQ(encoders[i]->codec().VP9().flexibleMode, false);
+  }
+}
+
+// In the case of mixed-codec simulcast, multiple encoders are used even if
+// supports_simulcast() == true.
+TEST_F(TestSimulcastEncoderAdapterFake,
+       CreateMultipleEncodersEvenIfSimulcastIsSupportedForMixedCodec) {
+  std::vector<SdpVideoFormat> codecs = {SdpVideoFormat::VP8(),
+                                        SdpVideoFormat::VP9Profile0(),
+                                        SdpVideoFormat::VP9Profile1()};
+  helper_->factory()->set_supports_simulcast(true);
+  SetupMixedCodec({{true, SdpVideoFormat::VP8()},
+                   {true, SdpVideoFormat::VP9Profile0()},
+                   {true, SdpVideoFormat::VP9Profile1()}});
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, helper_->factory()->encoders().size());
+  EXPECT_EQ(encoders[0]->video_format(), SdpVideoFormat::VP8());
+  EXPECT_EQ(encoders[1]->video_format(), SdpVideoFormat::VP9Profile0());
+  EXPECT_EQ(encoders[2]->video_format(), SdpVideoFormat::VP9Profile1());
+  EXPECT_EQ(encoders[0]->codec().codecType, webrtc::kVideoCodecVP8);
+  EXPECT_EQ(encoders[1]->codec().codecType, webrtc::kVideoCodecVP9);
+  EXPECT_EQ(encoders[2]->codec().codecType, webrtc::kVideoCodecVP9);
 }
 
 TEST_F(TestSimulcastEncoderAdapterFake,
