@@ -101,7 +101,9 @@ DesktopCapturer::SourceList GetProcessWindows(
 
 FullScreenPowerPointHandler::FullScreenPowerPointHandler(
     DesktopCapturer::SourceId sourceId)
-    : FullScreenApplicationHandler(sourceId) {}
+    : FullScreenApplicationHandler(sourceId),
+      full_screen_usage_logged_(false),
+      is_same_title_full_screen_logged_(false) {}
 
 DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
@@ -135,6 +137,10 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     // slide show.
     if (GetWindowType(window) == WindowType::kEditor &&
         GetDocumentTitleFromEditor(window) == original_document_title) {
+      if (!is_same_title_full_screen_logged_) {
+        is_same_title_full_screen_logged_ = true;
+        LogFullScreenHeuristicNotUsedInSameTitleWindows();
+      }
       return 0;
     }
 
@@ -144,6 +150,10 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
         GetDocumentTitleFromSlideShow(window) == original_document_title) {
       full_screen_slide_show_id = source.id;
     }
+  }
+  if (full_screen_slide_show_id && !full_screen_usage_logged_) {
+    full_screen_usage_logged_ = true;
+    LogDesktopCapturerFullscreenDetectorUsage();
   }
   return full_screen_slide_show_id;
 }

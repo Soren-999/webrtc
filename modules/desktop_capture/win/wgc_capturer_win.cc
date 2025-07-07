@@ -263,13 +263,6 @@ bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
   // `capture_id` represents the SourceId used to create  the `capture_source_`,
   // which is the module responsible for capturing the frames.
   auto capture_id = full_screen_source_id ? full_screen_source_id : id;
-  if (capture_id != id && !fullscreen_usage_logged_) {
-    // Log the usage of FullScreenDetector only once and only if it's
-    // successful.
-    fullscreen_usage_logged_ = true;
-    LogDesktopCapturerFullscreenDetectorUsage();
-  }
-
   if (!capture_source_ || capture_source_->GetSourceId() != capture_id) {
     capture_source_ = source_factory_->CreateCaptureSource(capture_id);
   }

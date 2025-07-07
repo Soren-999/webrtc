@@ -31,6 +31,7 @@
 namespace webrtc {
 
 void RTC_EXPORT LogDesktopCapturerFullscreenDetectorUsage();
+void RTC_EXPORT LogFullScreenHeuristicNotUsedInSameTitleWindows();
 
 class DesktopCaptureOptions;
 class DesktopFrame;
