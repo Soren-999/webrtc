@@ -32,8 +32,6 @@
 #include "api/test/metrics/stdout_metrics_exporter.h"
 #include "rtc_base/event_tracer.h"
 #include "rtc_base/logging.h"
-#include "rtc_base/ssl_adapter.h"
-#include "rtc_base/ssl_stream_adapter.h"
 #include "system_wrappers/include/metrics.h"
 #include "test/gtest.h"
 #include "test/test_flags.h"
@@ -146,10 +144,6 @@ class TestMainImpl : public TestMain {
 #if defined(WEBRTC_WIN)
     winsock_init_ = std::make_unique<WinsockInitializer>();
 #endif
-
-    // Initialize SSL which are used by several tests.
-    InitializeSSL();
-    SSLStreamAdapter::EnableTimeCallbackForTesting();
 
     return 0;
   }
