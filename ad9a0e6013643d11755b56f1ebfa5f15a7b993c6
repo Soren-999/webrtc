@@ -70,6 +70,30 @@
       },
       "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa661dda_ef217df2",
+        "filename": "api/test/metrics/stdout_metrics_exporter_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-07T14:33:23Z",
+      "side": 1,
+      "message": "Turns out I was overthinking it. I just had to set the flag to \"\". But we have the issue with Chromium bots failing, I think I fixed that as well.\n\nYes, the previous version was nice but like you said, since all rotates around that flag, it is dangerous to decouple it. I think this version is less elegant but more effective.",
+      "parentUuid": "97cc936d_0a61d827",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
