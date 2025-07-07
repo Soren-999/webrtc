@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7889b33f_376b08d4",
+        "filename": "rtc_base/checks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-07T18:32:15Z",
+      "side": 1,
+      "message": "I still don\u0027t get why IWYU insists on stdlib.h and stdio.h if it has cstdlib and cstdio. Will investigate once we are done with the baseline.",
+      "revId": "ed626d32652190c58c1327dbb7bae68db1120dca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
