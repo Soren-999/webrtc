@@ -63,6 +63,47 @@
       },
       "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8914b76b_f0fb2d99",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-07-07T16:32:54Z",
+      "side": 1,
+      "message": "Okay, logging only once is fine. This histogram name does *not* seem to generic to me at all, but maybe I\u0027m misunderstanding the full flow here. IMO, if we get to a certain point where we consider this heurisitic, we either use it or we don\u0027t, and both cases should be logged. Only logging one side of the histogram doesn\u0027t give us a clear picture of e.g. how *often* it actually fails/succeeds. Logging both lets us approximate an \"error rate\" as it were. Otherwise, what is the point/intention of this histogram as perhaps I\u0027m misunderstanding?",
+      "parentUuid": "c5ad7327_5085ab6b",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e62b72f_5b367fad",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-07-07T16:32:54Z",
+      "side": 1,
+      "message": "I *think* it would be reasonable to tag this as \"mutable\" and then you can keep the `const` qualifiers.",
+      "revId": "e17f455dcfc100cfaac36f9519f80bde35670ab0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
