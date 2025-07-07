@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b146aa_8929a20b",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-07-07T20:28:33Z",
+      "side": 1,
+      "message": "NIT: Suggest making kUnknown \u003d 0, so that if it ever gets default created that\u0027s what it gets created as, since we can\u0027t re-number these.\n\nWhile it\u0027s in a different repo and we can\u0027t use LINT.IfChange.... It\u0027s still a good idea to at least add a comment documenting that these values are used by metrics and should not be re-ordered.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "df67d5f832d0350c4727977b002f181531f3610b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
