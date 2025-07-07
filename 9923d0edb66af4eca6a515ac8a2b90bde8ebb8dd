@@ -1,0 +1,305 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e173ffb_a2ab2566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-07T08:59:44Z",
+      "side": 1,
+      "message": "Nice shift!\nhopefully that steer people to use constexpr in tests (and prod) more.\navoiding accidental non-const initialization.",
+      "revId": "9923d0edb66af4eca6a515ac8a2b90bde8ebb8dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbf7cfd_1dbad649",
+        "filename": "api/video_codecs/test/video_encoder_software_fallback_wrapper_unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-07T08:59:44Z",
+      "side": 1,
+      "message": "Since you moved this block, it looks reasonable to put it next to the other constants above",
+      "fixSuggestions": [
+        {
+          "fixId": "03c24ed1_f3c0c648",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/test/video_encoder_software_fallback_wrapper_unittest.cc",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "constexpr int kBitrateKbps \u003d 200;\nconstexpr int kMinPixelsPerFrame \u003d 1;\nconstexpr char kFieldTrial[] \u003d \"WebRTC-VP8-Forced-Fallback-Encoder-v2\";\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_software_fallback_wrapper_unittest.cc",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9923d0edb66af4eca6a515ac8a2b90bde8ebb8dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7644566d_8bd638ee",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet/target_bitrate_unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-07T08:59:44Z",
+      "side": 1,
+      "message": "feels like these lines would welcome reformat to align with shift in the line above.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d6a8eed_abaa9eba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet/target_bitrate_unittest.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "                                0x00,                      // Reserved.\n                                0x00, 0x04,              // Length \u003d 4 words.\n                                0x00, 0x01, 0x02, 0x03,  // S0T0 0x010203 kbps.\n                                0x01, 0x02, 0x03, 0x04,  // S0T1 0x020304 kbps.\n                                0x10, 0x03, 0x04, 0x05,  // S1T0 0x030405 kbps.\n                                0x11, 0x04, 0x05, 0x06 }; // S1T1 0x040506 kbps.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9923d0edb66af4eca6a515ac8a2b90bde8ebb8dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f04c510_d7258763",
+        "filename": "p2p/base/port_allocator_unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-07T08:59:44Z",
+      "side": 1,
+      "message": "Why these constants are not converted?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d436922_11bb87be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_allocator_unittest.cc",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "constexpr char kContentName[] \u003d \"test content\";\n"
+            },
+            {
+              "path": "p2p/base/port_allocator_unittest.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "constexpr char kIceUfrag[] \u003d \"UF00\";\n"
+            },
+            {
+              "path": "p2p/base/port_allocator_unittest.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "constexpr char kIcePwd[] \u003d \"TESTICEPWD00000000000000\";\nconstexpr char kTurnUsername[] \u003d \"test\";\nconstexpr char kTurnPassword[] \u003d \"test\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9923d0edb66af4eca6a515ac8a2b90bde8ebb8dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0dddb9e_49c1b859",
+        "filename": "pc/peer_connection_histogram_unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-07T08:59:44Z",
+      "side": 1,
+      "message": "I welcome moving aliases before constants, but you are moving them out of the unnamed namespace which is not recommended.\n\nhttps://abseil.io/tips/119\n\n“Declare namespace aliases and using-declarations inside the innermost namespace, whether named or anonymous.”",
+      "fixSuggestions": [
+        {
+          "fixId": "3d6f545a_b7e974a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_histogram_unittest.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "namespace {\n"
+            },
+            {
+              "path": "pc/peer_connection_histogram_unittest.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/peer_connection_histogram_unittest.cc",
+              "range": {
+                "startLine": 814,
+                "startChar": 0,
+                "endLine": 815,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9923d0edb66af4eca6a515ac8a2b90bde8ebb8dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085815a3_40aa9b13",
+        "filename": "rtc_base/buffer_unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-07T08:59:44Z",
+      "side": 1,
+      "message": "may be reformat to align with the previous line",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef34c388_24e2698e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "                                 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9923d0edb66af4eca6a515ac8a2b90bde8ebb8dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e28448_3e8a9240",
+        "filename": "rtc_base/copy_on_write_buffer_unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-07T08:59:44Z",
+      "side": 1,
+      "message": "reformat",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "63b09345_c7ffecd6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/copy_on_write_buffer_unittest.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "                                 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9923d0edb66af4eca6a515ac8a2b90bde8ebb8dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
