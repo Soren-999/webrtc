@@ -150,7 +150,7 @@ class VideoReceiveStream2
   }
 
   void SignalNetworkState(NetworkState state);
-  bool DeliverRtcp(const uint8_t* packet, size_t length);
+  bool DeliverRtcp(ArrayView<const uint8_t> packet);
 
   void SetSync(Syncable* audio_syncable);
 

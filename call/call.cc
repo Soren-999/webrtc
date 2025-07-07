@@ -1406,23 +1406,24 @@ void Call::DeliverRtcpPacket(CopyOnWriteBuffer packet) {
 
   receive_stats_.AddReceivedRtcpBytes(static_cast<int>(packet.size()));
   bool rtcp_delivered = false;
+  ArrayView<const uint8_t> packet_view(packet.cdata(), packet.size());
   for (VideoReceiveStream2* stream : video_receive_streams_) {
-    if (stream->DeliverRtcp(packet.cdata(), packet.size()))
+    if (stream->DeliverRtcp(packet_view))
       rtcp_delivered = true;
   }
 
   for (AudioReceiveStreamImpl* stream : audio_receive_streams_) {
-    stream->DeliverRtcp(packet.cdata(), packet.size());
+    stream->DeliverRtcp(packet_view);
     rtcp_delivered = true;
   }
 
   for (VideoSendStreamImpl* stream : video_send_streams_) {
-    stream->DeliverRtcp(packet.cdata(), packet.size());
+    stream->DeliverRtcp(packet);
     rtcp_delivered = true;
   }
 
   for (auto& kv : audio_send_ssrcs_) {
-    kv.second->DeliverRtcp(packet.cdata(), packet.size());
+    kv.second->DeliverRtcp(packet_view);
     rtcp_delivered = true;
   }
 

@@ -131,7 +131,7 @@ class RtpVideoStreamReceiver2 : public LossNotificationSender,
   // Produces the transport-related timestamps; current_delay_ms is left unset.
   std::optional<Syncable::Info> GetSyncInfo() const;
 
-  bool DeliverRtcp(const uint8_t* rtcp_packet, size_t rtcp_packet_length);
+  bool DeliverRtcp(ArrayView<const uint8_t> rtcp_packet);
 
   void FrameContinuous(int64_t seq_num);
 
