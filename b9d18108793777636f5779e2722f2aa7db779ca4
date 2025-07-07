@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0648494d_1241c475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-07T03:42:26Z",
+      "side": 1,
+      "message": "(hoping for no changes in the other CL but they should be orthogonal enough that another iteration on the parent would not invalidate any approvals on this one)",
+      "revId": "b9d18108793777636f5779e2722f2aa7db779ca4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

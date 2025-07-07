@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35de3c1e_24326ff1",
+        "filename": "rtc_base/socket_adapters.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-07T03:42:26Z",
+      "side": 0,
+      "message": "This was VS 2002. We can assume WebRTC is no longer buildable with that version ;-)\n\n(we have a bunch of those, they should go away. Also __nacl__!)",
+      "revId": "715c2d6742c79e18330d2997b40a45213ee329ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
