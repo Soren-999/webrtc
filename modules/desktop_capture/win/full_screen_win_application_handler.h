@@ -20,6 +20,13 @@
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
 
+enum class FullScreenDetectorResult {
+  kSuccess = 0,
+  kFailureDueToSameTitleWindows = 1,
+  kUnknown = 2,
+  kMaxValue = kUnknown
+};
+
 namespace webrtc {
 
 class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
@@ -52,6 +59,8 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   bool IsEditorWindow(HWND window) const;
 
   bool IsSlideShowWindow(HWND window) const;
+
+  mutable FullScreenDetectorResult full_screen_detector_result_;
 };
 
 std::unique_ptr<FullScreenApplicationHandler>
