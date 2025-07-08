@@ -511,7 +511,8 @@ if (!rtc_build_ssl) {
   }
 }
 
-if (!build_with_chromium) {
+# TODO(eshr): Compile webrtc lib with rust once toolchain is working.
+if (!build_with_chromium && !rtc_rusty_base64) {
   # Target to build all the WebRTC production code.
   rtc_static_library("webrtc") {
     # Only the root target and the test should depend on this.
@@ -521,6 +522,7 @@ if (!build_with_chromium) {
     ]
 
     sources = []
+
     complete_static_lib = true
     suppressed_configs += [ "//build/config/compiler:thin_archive" ]
     defines = []
