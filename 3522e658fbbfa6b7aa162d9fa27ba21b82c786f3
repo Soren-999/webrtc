@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e85fb0_577d2c7c",
+        "filename": "rtc_base/socket_adapters.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-08T14:25:26Z",
+      "side": 0,
+      "message": "I wonder if we should do a PSA on discuss-webrtc just for the fun of it ;-)",
+      "revId": "3522e658fbbfa6b7aa162d9fa27ba21b82c786f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
