@@ -22,8 +22,8 @@ class AsyncTCPSocketTest : public ::testing::Test, public sigslot::has_slots<> {
  public:
   AsyncTCPSocketTest()
       : vss_(new VirtualSocketServer()),
-        socket_(vss_->CreateSocket(SOCK_STREAM)),
-        tcp_socket_(new AsyncTCPSocket(socket_, true)),
+        socket_(vss_->CreateSocket(AF_INET, SOCK_STREAM)),
+        tcp_socket_(new AsyncTCPSocket(socket_)),
         ready_to_send_(false) {
     tcp_socket_->SignalReadyToSend.connect(this,
                                            &AsyncTCPSocketTest::OnReadyToSend);

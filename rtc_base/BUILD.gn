@@ -1372,6 +1372,16 @@ if (rtc_include_tests) {
       "//third_party/abseil-cpp/absl/memory",
     ]
   }
+  rtc_library("async_tcp_socket_unittest") {
+    testonly = true
+    visibility = [ "*" ]
+    sources = [ "async_tcp_socket_unittest.cc" ]
+    deps = [
+      ":async_tcp_socket",
+      ":gunit_helpers",
+      ":rtc_base_tests_utils",
+    ]
+  }
 }
 
 rtc_library("mdns_responder_interface") {
