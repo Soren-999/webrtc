@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fa818a_419486ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7529
+      },
+      "writtenOn": "2025-07-08T22:20:23Z",
+      "side": 1,
+      "message": "Adding Kari as an additional owner reviewer.",
+      "revId": "4b3dec404433c9862de3a2b9951296adf05a6845",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
