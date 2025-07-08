@@ -79,6 +79,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3e58f8_f270c8dc",
+        "filename": "media/base/rtp_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-08T18:01:12Z",
+      "side": 1,
+      "message": "Too much churn, they\u0027ll be gone in another cycle.",
+      "parentUuid": "aefedf5d_9251bcf2",
+      "range": {
+        "startLine": 190,
+        "startChar": 9,
+        "endLine": 190,
+        "endChar": 26
+      },
+      "revId": "2e092e9178ff56459692d429376563008036b822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5eda46_055bbf07",
@@ -146,6 +170,30 @@
           ]
         }
       ],
+      "revId": "2e092e9178ff56459692d429376563008036b822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16312f6_8d8c9ad0",
+        "filename": "media/base/rtp_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-08T18:01:12Z",
+      "side": 1,
+      "message": "the original code had rtp (an uint8_t pointer), it was too much work to change everything into arrayviews given that GetBE16 takes a void pointer - but packet reads better. Done.",
+      "parentUuid": "0f5eda46_055bbf07",
+      "range": {
+        "startLine": 254,
+        "startChar": 54,
+        "endLine": 254,
+        "endChar": 64
+      },
       "revId": "2e092e9178ff56459692d429376563008036b822",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
