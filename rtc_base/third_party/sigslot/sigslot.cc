@@ -8,6 +8,8 @@
 
 #include "rtc_base/third_party/sigslot/sigslot.h"
 
+#include <pthread.h>
+
 namespace sigslot {
 
 #ifdef _SIGSLOT_HAS_POSIX_THREADS
