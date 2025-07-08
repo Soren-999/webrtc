@@ -16,6 +16,75 @@
       "message": "PTAL - I verified that this works with Chromium test P2PSocketUdpWithInterceptorTest.SendPacketDropsLongQueue",
       "revId": "fb0e8196c44b8e7edf2b4daa9aa9fecf73dfbb0e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f57e464_63f54f61",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-08T12:49:41Z",
+      "side": 1,
+      "message": "nit: current",
+      "range": {
+        "startLine": 32,
+        "startChar": 38,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "fb0e8196c44b8e7edf2b4daa9aa9fecf73dfbb0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5976f46d_d2ebd1a1",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-08T12:49:41Z",
+      "side": 1,
+      "message": "Can we skip calling `SetMaxPacketCapacity` in case config.queue_length_packets is not greater than 0?\n\nIt feels strange to use `LeakyBucketNetworkQueue::kMaxPacketCapacity` as a default on `queue_` which might not be a LeakyBucketNetworkQueue.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 57
+      },
+      "revId": "fb0e8196c44b8e7edf2b4daa9aa9fecf73dfbb0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea88d9e_b867eac2",
+        "filename": "test/network/simulated_network.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-08T12:49:41Z",
+      "side": 1,
+      "message": "Thanks for adding the comment. I am a bit worried this is becoming complicated to understand/use because we have both the RaceChecker the the lock_ that is spreading around.\n\nDo you think we should push for the removal of the FakeNetworkPipe? If yes, let\u0027s open a bug with some context while still fresh. I would like to see this getting simpler with time.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "revId": "fb0e8196c44b8e7edf2b4daa9aa9fecf73dfbb0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
