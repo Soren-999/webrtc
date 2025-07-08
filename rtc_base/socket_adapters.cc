@@ -23,6 +23,10 @@
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
 
+#if defined(_MSC_VER) && _MSC_VER < 1300
+#pragma warning(disable : 4786)
+#endif
+
 namespace webrtc {
 
 BufferedReadAdapter::BufferedReadAdapter(Socket* socket, size_t size)
