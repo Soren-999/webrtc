@@ -16,6 +16,138 @@
       "message": "I think there\u0027s too many RTC_EXPORT here, and some of the deprecated functions may be unused. But probing that is for a later CL.",
       "revId": "2e092e9178ff56459692d429376563008036b822",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefedf5d_9251bcf2",
+        "filename": "media/base/rtp_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-07-08T17:31:59Z",
+      "side": 1,
+      "message": "nit: Mark as inline function in the header.",
+      "range": {
+        "startLine": 190,
+        "startChar": 9,
+        "endLine": 190,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "36bf1dc4_f7f45ce3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/rtp_utils.cc",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "media/base/rtp_utils.cc",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "media/base/rtp_utils.cc",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2e092e9178ff56459692d429376563008036b822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5eda46_055bbf07",
+        "filename": "media/base/rtp_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-07-08T17:31:59Z",
+      "side": 1,
+      "message": "nit: Don\u0027t love the name rtp_buffer since I instictively think its a webrtc::Buffer. Why not keep as `rtp`?",
+      "range": {
+        "startLine": 254,
+        "startChar": 54,
+        "endLine": 254,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "87c77af0_4aeab4af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/rtp_utils.cc",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "bool UpdateRtpAbsSendTimeExtension(ArrayView\u003cuint8_t\u003e packet,\n"
+            },
+            {
+              "path": "media/base/rtp_utils.cc",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "  if (!(packet[0] \u0026 0x10)) {\n"
+            },
+            {
+              "path": "media/base/rtp_utils.cc",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 276,
+                "endChar": 0
+              },
+              "replacement": "  size_t cc_count \u003d packet[0] \u0026 0x0F;\n"
+            },
+            {
+              "path": "media/base/rtp_utils.cc",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "  uint8_t* rtp \u003d packet.data();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e092e9178ff56459692d429376563008036b822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
