@@ -33,6 +33,23 @@
       "message": "I still don\u0027t get why IWYU insists on stdlib.h and stdio.h if it has cstdlib and cstdio. Will investigate once we are done with the baseline.",
       "revId": "ed626d32652190c58c1327dbb7bae68db1120dca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d67833_97e40e49",
+        "filename": "rtc_base/gunit.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-08T16:25:04Z",
+      "side": 1,
+      "message": "I wouldn\u0027t call these includes transitive. They are used in the implementations below. (and it is a grey area who should include right headers for symbols used in macros) \n\nBut these macros should be functions instead....\n\nThen thread.h, time_util.h, \u003ccstdint\u003e wouldn\u0027t be transitive includes...\n\nAnyway... that is a different effort. I think I\u0027ve seen somewhere where similar functionality is implemented as function, so it is more about reduce usage of the macros below.",
+      "revId": "ed626d32652190c58c1327dbb7bae68db1120dca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
