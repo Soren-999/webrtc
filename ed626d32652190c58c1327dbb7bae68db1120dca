@@ -50,6 +50,24 @@
       "message": "I wouldn\u0027t call these includes transitive. They are used in the implementations below. (and it is a grey area who should include right headers for symbols used in macros) \n\nBut these macros should be functions instead....\n\nThen thread.h, time_util.h, \u003ccstdint\u003e wouldn\u0027t be transitive includes...\n\nAnyway... that is a different effort. I think I\u0027ve seen somewhere where similar functionality is implemented as function, so it is more about reduce usage of the macros below.",
       "revId": "ed626d32652190c58c1327dbb7bae68db1120dca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bb7e49_aecca69d",
+        "filename": "rtc_base/gunit.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-08T17:20:43Z",
+      "side": 1,
+      "message": "ah... the transitive include is for gtest in sdk/, see https://webrtc-review.googlesource.com/c/src/+/398903?checksPatchset\u003d7\u0026tab\u003dchecks\n\nthread is still needed, we have seen that with macros before. Will fix the spelling when removing the need for the transitional include.",
+      "parentUuid": "c9d67833_97e40e49",
+      "revId": "ed626d32652190c58c1327dbb7bae68db1120dca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
