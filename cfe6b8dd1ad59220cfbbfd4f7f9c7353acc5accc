@@ -46,6 +46,30 @@
       },
       "revId": "cfe6b8dd1ad59220cfbbfd4f7f9c7353acc5accc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d5099d_1441aab2",
+        "filename": "webrtc.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-08T14:00:03Z",
+      "side": 1,
+      "message": "Right, but why we do need it in webrtc.gni?\n\nCan this be included only in rtc_base/BUILD.gn?",
+      "parentUuid": "63a40369_f1728d29",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 1
+      },
+      "revId": "cfe6b8dd1ad59220cfbbfd4f7f9c7353acc5accc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
