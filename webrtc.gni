@@ -331,7 +331,11 @@ declare_args() {
   rtc_disable_metrics = false
 
   # Enables an experimental rust version of base64 for building and testing.
-  rtc_rusty_base64 = true
+  rtc_rusty_base64 = false
+}
+
+if (rtc_rusty_base64) {
+  import("//build/config/rust.gni")
 }
 
 declare_args() {
