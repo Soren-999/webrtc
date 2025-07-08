@@ -37,7 +37,7 @@
 #include "rtc_base/thread_annotations.h"
 
 #if defined(WEBRTC_POSIX)
-#include <pthread.h>  // IWYU pragma: keep
+#include <pthread.h>
 #endif
 
 #if defined(WEBRTC_WIN)

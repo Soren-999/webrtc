@@ -205,7 +205,8 @@ def _modified_content(content: str) -> str:
                                   modified_content,
                                   flags=re.MULTILINE)
     for key, value in _IWYU_MAPPING.items():
-        modified_content = re.sub(rf'^#include {re.escape(key)}',
+        # Adding $ to the input regexp ignores lines having an IWYU pragma.
+        modified_content = re.sub(rf'^#include {re.escape(key)}$',
                                   f'#include {value}',
                                   modified_content,
                                   flags=re.MULTILINE)
