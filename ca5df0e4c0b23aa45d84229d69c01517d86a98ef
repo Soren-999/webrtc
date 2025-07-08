@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853f2d70_c89c0ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-08T10:43:04Z",
+      "side": 1,
+      "message": "just cleaning a resolvable TODO that noticed while browsing code for other reasons.",
+      "revId": "ca5df0e4c0b23aa45d84229d69c01517d86a98ef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
