@@ -120,6 +120,23 @@ rtc_library("pending_task_safety_flag") {
   ]
 }
 
+rtc_library("thread_safe_pending_task_safety_flag") {
+  visibility = [ "*" ]
+  sources = [
+    "thread_safe_pending_task_safety_flag.cc",
+    "thread_safe_pending_task_safety_flag.h",
+  ]
+  deps = [
+    "..:make_ref_counted",
+    "..:ref_count",
+    "..:scoped_refptr",
+    "../../rtc_base:checks",
+    "../../rtc_base:refcount",
+    "../../rtc_base:rtc_event",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
+  ]
+}
+
 if (rtc_include_tests) {
   rtc_library("task_queue_default_factory_unittests") {
     testonly = true
@@ -133,16 +150,23 @@ if (rtc_include_tests) {
 
   rtc_library("pending_task_safety_flag_unittests") {
     testonly = true
-    sources = [ "pending_task_safety_flag_unittest.cc" ]
+    sources = [
+      "pending_task_safety_flag_unittest.cc",
+      "thread_safe_pending_task_safety_flag_unittest.cc",
+    ]
     deps = [
       ":pending_task_safety_flag",
       ":task_queue",
+      ":thread_safe_pending_task_safety_flag",
       "..:scoped_refptr",
       "../../rtc_base:checks",
       "../../rtc_base:logging",
       "../../rtc_base:rtc_event",
       "../../rtc_base:task_queue_for_test",
       "../../test:test_support",
+      "../units:time_delta",
+      "//third_party/abseil-cpp/absl/functional:any_invocable",
+      "//third_party/abseil-cpp/absl/utility",
     ]
   }
 }
