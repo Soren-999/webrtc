@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b1b75d_d9209844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-08T14:57:18Z",
+      "side": 1,
+      "message": "I think there\u0027s too many RTC_EXPORT here, and some of the deprecated functions may be unused. But probing that is for a later CL.",
+      "revId": "2e092e9178ff56459692d429376563008036b822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
