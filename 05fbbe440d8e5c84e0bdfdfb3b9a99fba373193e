@@ -22,6 +22,30 @@
       },
       "revId": "05fbbe440d8e5c84e0bdfdfb3b9a99fba373193e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13312d99_6e093d99",
+        "filename": "modules/video_capture/linux/video_capture_v4l2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-08T16:34:49Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/398989 got an exclusion for pthread `bits/` and landed.",
+      "parentUuid": "25ea8a7c_867c84c6",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "05fbbe440d8e5c84e0bdfdfb3b9a99fba373193e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
