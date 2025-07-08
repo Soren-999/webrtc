@@ -16,6 +16,24 @@
       "message": "Note, I can\u0027t find the histogram in histograms.xml, so make sure the same name is added there.",
       "revId": "f3798d696dbf2eee76b9be6047352aae361bf931",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea5c67c_3bc7671f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-08T09:29:05Z",
+      "side": 1,
+      "message": "Chromium CL for the corresponding histogram: https://chromium-review.googlesource.com/c/chromium/src/+/6694760",
+      "parentUuid": "16d90a54_21e704bd",
+      "revId": "f3798d696dbf2eee76b9be6047352aae361bf931",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
