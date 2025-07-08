@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d90a54_21e704bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-07-08T09:22:11Z",
+      "side": 1,
+      "message": "Note, I can\u0027t find the histogram in histograms.xml, so make sure the same name is added there.",
+      "revId": "f3798d696dbf2eee76b9be6047352aae361bf931",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
