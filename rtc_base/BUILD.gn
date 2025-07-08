@@ -1372,6 +1372,21 @@ if (rtc_include_tests) {
       "//third_party/abseil-cpp/absl/memory",
     ]
   }
+  rtc_library("async_tcp_socket_unittest") {
+    testonly = true
+    visibility = [ "*" ]
+    sources = [ "async_tcp_socket_unittest.cc" ]
+    deps = [
+      ":async_packet_socket",
+      ":async_tcp_socket",
+      ":gunit_helpers",
+      ":net_helpers",
+      ":rtc_base_tests_utils",
+      ":socket",
+      "../test:test_support",
+      "third_party/sigslot",
+    ]
+  }
 }
 
 rtc_library("mdns_responder_interface") {
