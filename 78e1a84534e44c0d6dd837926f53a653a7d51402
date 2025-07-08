@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c59cf2_15e833ad",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-08T13:53:52Z",
+      "side": 0,
+      "message": "These should not be deleted, right?",
+      "range": {
+        "startLine": 1874,
+        "startChar": 2,
+        "endLine": 1897,
+        "endChar": 3
+      },
+      "revId": "78e1a84534e44c0d6dd837926f53a653a7d51402",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
