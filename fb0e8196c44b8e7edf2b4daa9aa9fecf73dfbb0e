@@ -112,6 +112,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e385909_865509aa",
+        "filename": "test/network/simulated_network.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-08T14:24:18Z",
+      "side": 1,
+      "message": "Yes, that SGTM.",
+      "parentUuid": "f64587cb_e1b6a253",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 57
+      },
+      "revId": "fb0e8196c44b8e7edf2b4daa9aa9fecf73dfbb0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ea88d9e_b867eac2",
