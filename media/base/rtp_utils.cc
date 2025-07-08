@@ -184,13 +184,6 @@ RtpPacketType InferRtpPacketType(ArrayView<const uint8_t> packet) {
   return RtpPacketType::kUnknown;
 }
 
-bool ValidateRtpHeader(const uint8_t* rtp,
-                       size_t length,
-                       size_t* header_length) {
-  return ValidateRtpHeader(ArrayView<const uint8_t>(rtp, length),
-                           header_length);
-}
-
 bool ValidateRtpHeader(ArrayView<const uint8_t> rtp, size_t* header_length) {
   size_t length = rtp.size();
   if (header_length) {
@@ -243,14 +236,6 @@ bool ValidateRtpHeader(ArrayView<const uint8_t> rtp, size_t* header_length) {
 
 // ValidateRtpHeader() must be called before this method to make sure, we have
 // a sane rtp packet.
-bool UpdateRtpAbsSendTimeExtension(uint8_t* rtp,
-                                   size_t length,
-                                   int extension_id,
-                                   uint64_t time_us) {
-  return UpdateRtpAbsSendTimeExtension(ArrayView<uint8_t>(rtp, length),
-                                       extension_id, time_us);
-}
-
 bool UpdateRtpAbsSendTimeExtension(ArrayView<uint8_t> rtp_buffer,
                                    int extension_id,
                                    uint64_t time_us) {
@@ -364,16 +349,6 @@ bool UpdateRtpAbsSendTimeExtension(ArrayView<uint8_t> rtp_buffer,
     }
   }
   return found;
-}
-
-bool ApplyPacketOptions(uint8_t* data,
-                        size_t length,
-                        const PacketTimeUpdateParams& packet_time_params,
-                        uint64_t time_us) {
-  RTC_DCHECK(data);
-  RTC_DCHECK(length);
-  return ApplyPacketOptions(ArrayView<uint8_t>(data, length),
-                            packet_time_params, time_us);
 }
 
 bool ApplyPacketOptions(ArrayView<uint8_t> data,
