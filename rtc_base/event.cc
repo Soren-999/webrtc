@@ -24,6 +24,9 @@
 #elif defined(WEBRTC_POSIX)
 #include <errno.h>
 #include <pthread.h>
+#ifdef WEBRTC_MAC
+#include <sys/time.h>
+#endif
 #include <time.h>
 #if defined(WEBRTC_MAC)
 #include <sys/time.h>
