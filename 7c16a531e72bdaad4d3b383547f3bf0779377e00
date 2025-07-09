@@ -51,6 +51,24 @@
       "parentUuid": "eed4d27f_6404dc82",
       "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb4a797_50d155fd",
+        "filename": "modules/video_capture/linux/camera_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-07-09T14:49:25Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m on vacation and don\u0027t know offhand. I can check with knowledgeable people tomorrow once I\u0027m back.",
+      "parentUuid": "b9583eee_b1e52120",
+      "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
