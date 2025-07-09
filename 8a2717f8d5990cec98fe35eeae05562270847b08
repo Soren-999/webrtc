@@ -16,6 +16,84 @@
       "message": "I think we will be \u003c100 files needing treatment by the end of the day!",
       "revId": "8a2717f8d5990cec98fe35eeae05562270847b08",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a502c9f0_f52c5169",
+        "filename": "rtc_base/synchronization/mutex_pthread.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-09T15:04:45Z",
+      "side": 1,
+      "message": "why move platform specific code before general includes?\n\nusually it should be after.",
+      "revId": "8a2717f8d5990cec98fe35eeae05562270847b08",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a194b1_cfdb67b5",
+        "filename": "rtc_base/third_party/sigslot/sigslot.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-09T15:04:45Z",
+      "side": 1,
+      "message": "may be join these to #ifdef blocks.\n\nit seems this file should be empty when this macro is not defined.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "41bad513_d7dd4f18",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/third_party/sigslot/sigslot.cc",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/third_party/sigslot/sigslot.cc",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/third_party/sigslot/sigslot.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8a2717f8d5990cec98fe35eeae05562270847b08",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
