@@ -15,6 +15,7 @@
 
 #include "api/video/video_frame.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
+#include "jpeglibmangler.h"
 #include "rtc_base/logging.h"
 #include "test/testsupport/frame_writer.h"
 

@@ -10,6 +10,7 @@
 
 #include "examples/peerconnection/server/data_socket.h"
 
+#include <asm-generic/socket.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,7 +25,6 @@
 #include "rtc_base/net_helpers.h"
 
 #if defined(WEBRTC_POSIX)
-#include <unistd.h>
 #endif
 
 static const char kHeaderTerminator[] = "\r\n\r\n";
