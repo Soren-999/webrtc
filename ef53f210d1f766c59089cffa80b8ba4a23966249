@@ -88,6 +88,24 @@
       ],
       "revId": "ef53f210d1f766c59089cffa80b8ba4a23966249",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120f14e7_e7f3b32e",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T13:45:54Z",
+      "side": 1,
+      "message": "copy-paste from the other two... not required for any of the three indeed.",
+      "parentUuid": "b401a956_d90233f4",
+      "revId": "ef53f210d1f766c59089cffa80b8ba4a23966249",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
