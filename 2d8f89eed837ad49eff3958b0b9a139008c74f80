@@ -16,6 +16,57 @@
       "message": "after that it is just some socket weirdness. Where is my socket programming book...",
       "revId": "2d8f89eed837ad49eff3958b0b9a139008c74f80",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c78a6a6_504f334e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-09T05:43:42Z",
+      "side": 1,
+      "message": "The workaround for self-inclusion may warrant rethinking. OTOH, this works.",
+      "revId": "2d8f89eed837ad49eff3958b0b9a139008c74f80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcad6aca_b691425a",
+        "filename": "rtc_base/event.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-09T05:43:42Z",
+      "side": 1,
+      "message": "Why include this twice on Mac?",
+      "revId": "2d8f89eed837ad49eff3958b0b9a139008c74f80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af8b3f1_724c40dd",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-09T05:43:42Z",
+      "side": 1,
+      "message": "should we have a generic \"if value \u003d\u003d filename continue\"?\nthat would seem to guard against the net_helpers case without (ab)using the pragma.\n(the pragma may be good for other reasons)\n\n(argument against: that requires code for stripping \u003c\u003e or \"\", which is more complexity)",
+      "revId": "2d8f89eed837ad49eff3958b0b9a139008c74f80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
