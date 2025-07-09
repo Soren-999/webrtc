@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0affaf09_9a45095c",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T01:16:19Z",
+      "side": 1,
+      "message": "this was necessary to keep it from replacing the instance where \u003csys/socket.h\u003e was followed by a IWYU pragma in rtc_base/net_helpers. \"No, you can not include yourself\". Sadly just adding \"$\" did not work for the path prefix includes.",
+      "revId": "e7443db6c457b9dbdaee8089d56bbba3aba0cf8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

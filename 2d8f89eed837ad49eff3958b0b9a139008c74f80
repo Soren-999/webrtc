@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ecabb1_47b9ea74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T01:16:19Z",
+      "side": 1,
+      "message": "after that it is just some socket weirdness. Where is my socket programming book...",
+      "revId": "2d8f89eed837ad49eff3958b0b9a139008c74f80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

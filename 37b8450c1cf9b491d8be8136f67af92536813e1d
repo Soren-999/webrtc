@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6256ee_b529ac5c",
+        "filename": "rtc_base/third_party/sigslot/sigslot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T01:16:19Z",
+      "side": 1,
+      "message": "*sigh*",
+      "revId": "37b8450c1cf9b491d8be8136f67af92536813e1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
