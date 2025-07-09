@@ -33,6 +33,61 @@
       "message": "Good catch!\n\nSeems to have been missing for a VERY long time.",
       "revId": "ef53f210d1f766c59089cffa80b8ba4a23966249",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b401a956_d90233f4",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-09T13:30:03Z",
+      "side": 1,
+      "message": "why do they need public visibility?\n\nunittests typically shouldn\u0027t be visible at all, except of-cause by the cap target that propagate them to an rtc_test.\n\nsilently private visibility is ok too.",
+      "fixSuggestions": [
+        {
+          "fixId": "207cbcc9_7183a3a0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 1345,
+                "startChar": 0,
+                "endLine": 1346,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 1360,
+                "startChar": 0,
+                "endLine": 1361,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 1377,
+                "startChar": 0,
+                "endLine": 1378,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ef53f210d1f766c59089cffa80b8ba4a23966249",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
