@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2eeb6f18_46d2288b",
+        "filename": "rtc_base/synchronization/mutex_pthread.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T15:41:59Z",
+      "side": 1,
+      "message": "reverted - cursing mac for requiring it and tooling for not being flexible enough to let me group semantically similar things together but it is more important to make the tooling work as we saw many times.",
+      "parentUuid": "a502c9f0_f52c5169",
+      "revId": "8a2717f8d5990cec98fe35eeae05562270847b08",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04a194b1_cfdb67b5",
         "filename": "rtc_base/third_party/sigslot/sigslot.cc",
         "patchSetId": 9
@@ -92,6 +110,30 @@
           ]
         }
       ],
+      "revId": "8a2717f8d5990cec98fe35eeae05562270847b08",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d7f24b_0988d5c1",
+        "filename": "rtc_base/third_party/sigslot/sigslot.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T15:41:59Z",
+      "side": 1,
+      "message": "Done - we should really get rid of sigslot!",
+      "parentUuid": "04a194b1_cfdb67b5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 33
+      },
       "revId": "8a2717f8d5990cec98fe35eeae05562270847b08",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
