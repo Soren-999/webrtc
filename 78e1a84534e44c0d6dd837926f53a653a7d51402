@@ -70,6 +70,30 @@
       },
       "revId": "78e1a84534e44c0d6dd837926f53a653a7d51402",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6685ad31_496ef3d1",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-07-09T07:11:59Z",
+      "side": 0,
+      "message": "The benchmark isn\u0027t deleted, base64_benchmark will use rust when compiled with rtc_rusty_base64. To compare the two, simply compile two versions with and without rtc_rusty_base64.",
+      "parentUuid": "c0a84b0d_1d331cb5",
+      "range": {
+        "startLine": 1874,
+        "startChar": 2,
+        "endLine": 1897,
+        "endChar": 3
+      },
+      "revId": "78e1a84534e44c0d6dd837926f53a653a7d51402",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
