@@ -69,6 +69,24 @@
       "parentUuid": "b9583eee_b1e52120",
       "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce6fb84_19d48983",
+        "filename": "modules/video_capture/linux/camera_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T14:53:50Z",
+      "side": 1,
+      "message": "Thank you Jan and enjoy the last day ;-)",
+      "parentUuid": "bcb4a797_50d155fd",
+      "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
