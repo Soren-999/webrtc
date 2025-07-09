@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdcdfe72_f815741b",
+        "filename": "rtc_base/event.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T14:13:22Z",
+      "side": 1,
+      "message": "once you see it you can not unsee... but you can delete. Half-finished \"should the platform-specific includes in platform specific includes be at the bottom\", thanks for catching that.",
+      "parentUuid": "dcad6aca_b691425a",
+      "revId": "2d8f89eed837ad49eff3958b0b9a139008c74f80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af8b3f1_724c40dd",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-07-09T05:43:42Z",
       "side": 1,
       "message": "should we have a generic \"if value \u003d\u003d filename continue\"?\nthat would seem to guard against the net_helpers case without (ab)using the pragma.\n(the pragma may be good for other reasons)\n\n(argument against: that requires code for stripping \u003c\u003e or \"\", which is more complexity)",
+      "revId": "2d8f89eed837ad49eff3958b0b9a139008c74f80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bf4e9d_a1e48c15",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T14:13:22Z",
+      "side": 1,
+      "message": "in this method we do not know the filename anymore.\n\nI tried a fancier regexp but in the end the simple \"ends with\" and splitting the \"path prefix\" was easier.",
+      "parentUuid": "9af8b3f1_724c40dd",
       "revId": "2d8f89eed837ad49eff3958b0b9a139008c74f80",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
