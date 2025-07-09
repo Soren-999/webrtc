@@ -315,7 +315,7 @@ TEST_F(DtlsStunPiggybackControllerTest, BasicHandshakeAckData) {
   SendClientToServer(dtls_flight1, STUN_BINDING_REQUEST);
   SendServerToClient(dtls_flight2, STUN_BINDING_RESPONSE);
   EXPECT_THAT(*server_.GetAckToPiggyback(STUN_BINDING_REQUEST),
-              ElementsAreArray({ComputeDtlsPacketHash(dtls_flight1)}));
+              ElementsAreArray(empty));
   EXPECT_THAT(*client_.GetAckToPiggyback(STUN_BINDING_RESPONSE),
               ElementsAreArray({ComputeDtlsPacketHash(dtls_flight2)}));
 
@@ -323,15 +323,9 @@ TEST_F(DtlsStunPiggybackControllerTest, BasicHandshakeAckData) {
   SendClientToServer(dtls_flight3, STUN_BINDING_REQUEST);
   SendServerToClient(dtls_flight4, STUN_BINDING_RESPONSE);
   EXPECT_THAT(*server_.GetAckToPiggyback(STUN_BINDING_RESPONSE),
-              ElementsAreArray({
-                  ComputeDtlsPacketHash(dtls_flight1),
-                  ComputeDtlsPacketHash(dtls_flight3),
-              }));
+              ElementsAreArray(empty));
   EXPECT_THAT(*client_.GetAckToPiggyback(STUN_BINDING_REQUEST),
-              ElementsAreArray({
-                  ComputeDtlsPacketHash(dtls_flight2),
-                  ComputeDtlsPacketHash(dtls_flight4),
-              }));
+              ElementsAreArray({ComputeDtlsPacketHash(dtls_flight4)}));
 
   // Post-handshake ACK
   SendServerToClient(empty, STUN_BINDING_REQUEST);

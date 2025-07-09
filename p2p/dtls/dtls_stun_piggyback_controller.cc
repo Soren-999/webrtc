@@ -80,6 +80,7 @@ void DtlsStunPiggybackController::CapturePacket(ArrayView<const uint8_t> data) {
   if (!writing_packets_) {
     pending_packets_.clear();
     writing_packets_ = true;
+    handshake_messages_received_.clear();
   }
 
   pending_packets_.Add(data);
