@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ef3ce2_19f991bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-09T20:38:27Z",
+      "side": 1,
+      "message": "rebased - with the notion that DTLS-in-STUN is an application of generalized embedded-in-stun behavior I (still) think we can do this specialization - now with a better framework.\n\nLets discuss next time",
+      "revId": "db2d90e35b1cb38c52947062fdb36d02d7febaed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
