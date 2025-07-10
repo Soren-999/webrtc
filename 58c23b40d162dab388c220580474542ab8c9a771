@@ -16,6 +16,23 @@
       "message": "The \"minor\" directories from the burndown sheet!\n\ndata_socket.h (and .cc) was a bit finicky because of cross-platform socket woes but bots compile (when they do not time out which I think is unrelated)",
       "revId": "58c23b40d162dab388c220580474542ab8c9a771",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8418a7f6_54698c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T06:08:52Z",
+      "side": 1,
+      "message": "should be ok for the trooper RS ;-)",
+      "revId": "58c23b40d162dab388c220580474542ab8c9a771",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
