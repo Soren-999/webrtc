@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea3ff8e_7ccfa292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T16:57:11Z",
+      "side": 1,
+      "message": "I would love to add a test but for that we need to resolve the W3C argument about lifetimes... maybe we wait for hbos to come?",
+      "revId": "1db9eb2e8ef4e56584eaa335731b9429736a3df7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
