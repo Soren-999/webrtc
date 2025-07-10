@@ -33,6 +33,7 @@
 #include "common_video/h264/h264_bitstream_parser.h"
 #include "modules/video_coding/codecs/h264/include/h264.h"
 #include "modules/video_coding/svc/scalable_video_controller.h"
+#include "modules/video_coding/utility/frame_sampler.h"
 #include "modules/video_coding/utility/quality_scaler.h"
 #include "third_party/openh264/src/codec/api/wels/codec_app_def.h"
 
@@ -118,6 +119,9 @@ class H264EncoderImpl : public VideoEncoder {
   bool has_reported_error_;
 
   std::vector<uint8_t> tl0sync_limit_;
+
+  // Determine whether the frame should be sampled for PSNR.
+  FrameSampler psnr_frame_sampler_;
 };
 
 }  // namespace webrtc
