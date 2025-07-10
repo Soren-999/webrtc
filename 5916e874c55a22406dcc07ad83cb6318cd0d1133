@@ -549,6 +549,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de283d3b_7c4a5b01",
+        "filename": "modules/video_coding/utility/simulcast_rate_allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-07-10T20:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0948d8_f495688d",
+      "range": {
+        "startLine": 337,
+        "startChar": 28,
+        "endLine": 337,
+        "endChar": 46
+      },
+      "revId": "5916e874c55a22406dcc07ad83cb6318cd0d1133",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24fe8a3f_7db56c68",
@@ -693,6 +717,30 @@
       "side": 1,
       "message": "Added a case where re-initialization does not occur.",
       "parentUuid": "519394c3_2360d2f6",
+      "range": {
+        "startLine": 8682,
+        "startChar": 0,
+        "endLine": 8682,
+        "endChar": 6
+      },
+      "revId": "5916e874c55a22406dcc07ad83cb6318cd0d1133",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326bbb39_6339356f",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-07-10T20:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff6426e_763d0329",
       "range": {
         "startLine": 8682,
         "startChar": 0,
