@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "third_party/jni_zero/jni_zero.h"
 #include "third_party/jni_zero/jni_zero_internal.h"
 
 #define JNI_REGISTRATION_EXPORT __attribute__((visibility("default")))

@@ -11,11 +11,14 @@
 #include "sdk/android/src/jni/jvm.h"
 
 #include <asm/unistd.h>
+#include <asm/unistd_64.h>
+#include <jni.h>
+#include <linux/prctl.h>
 #include <pthread.h>
 #include <sys/prctl.h>
-#include <sys/syscall.h>
 #include <unistd.h>
 
+#include <cstdio>
 #include <string>
 
 #include "rtc_base/checks.h"
