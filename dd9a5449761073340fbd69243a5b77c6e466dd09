@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe00d8b7_721329e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T14:06:42Z",
+      "side": 1,
+      "message": "sdk/android just became the biggest non-IWYU\u0027d part of the codebase :-)\n\nFairly reasonable, I recommend \"Expand all\" for reviewing. One question inline...",
+      "revId": "dd9a5449761073340fbd69243a5b77c6e466dd09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
