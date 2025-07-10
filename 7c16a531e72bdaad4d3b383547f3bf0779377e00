@@ -87,6 +87,24 @@
       "parentUuid": "bcb4a797_50d155fd",
       "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37857ffb_3c98cd29",
+        "filename": "modules/video_capture/linux/camera_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-07-10T10:22:24Z",
+      "side": 1,
+      "message": "I checked now, I think `#include \u003cglib.h\u003e` is sufficient, remaining two `glibconfig.h` and `glib-object.h` will get included through `glib.h`.",
+      "parentUuid": "dce6fb84_19d48983",
+      "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
