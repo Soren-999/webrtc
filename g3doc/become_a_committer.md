@@ -75,6 +75,8 @@ recommended to apply for WebRTC committer rights obtaining process.
 6.  Also as any contributor you must sign and return the
     [Contributor License Agreement][4]
 
+Two-factor authentication is a requirement for adding your account as a committer. If you haven't done so already, you'll need to set up a security key on your account.
+
 ## WebRTC Committers expiration
 
 If a WebRTC committer isn't active on Gerrit (e.g. by uploading a CL, or
