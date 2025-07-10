@@ -21,9 +21,15 @@
 #include "logging/rtc_event_log/encoder/delta_encoding.h"
 #include "logging/rtc_event_log/encoder/optional_blob_encoding.h"
 #include "logging/rtc_event_log/events/rtc_event_log_parse_status.h"
-#include "logging/rtc_event_log/rtc_event_log2_proto_include.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+
+// *.pb.h files are generated at build-time by the protobuf compiler.
+#ifdef WEBRTC_ANDROID_PLATFORM_BUILD
+#include "external/webrtc/webrtc/logging/rtc_event_log/rtc_event_log2.pb.h"
+#else
+#include "logging/rtc_event_log/rtc_event_log2.pb.h"
+#endif
 
 namespace webrtc {
 
