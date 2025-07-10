@@ -105,6 +105,24 @@
       "parentUuid": "dce6fb84_19d48983",
       "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86aac63_059c08c9",
+        "filename": "modules/video_capture/linux/camera_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T14:08:34Z",
+      "side": 1,
+      "message": "Thank you, I\u0027ll add an exclusion (in the CL for portal/)",
+      "parentUuid": "37857ffb_3c98cd29",
+      "revId": "7c16a531e72bdaad4d3b383547f3bf0779377e00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
