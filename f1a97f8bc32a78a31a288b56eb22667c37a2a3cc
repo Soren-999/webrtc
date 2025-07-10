@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2aec2d7_8da6767d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-10T08:29:09Z",
+      "side": 1,
+      "message": "Best to note that other forms of 2FA (code generators, SMS messages, other-device alerts) are NOT permitted.",
+      "revId": "f1a97f8bc32a78a31a288b56eb22667c37a2a3cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9298b90e_34071e92",
+        "filename": "g3doc/become_a_committer.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-10T08:29:09Z",
+      "side": 1,
+      "message": "```suggestion\nTwo-factor authentication with a security key is a requirement for adding your account as a committer. If you haven\u0027t done so already, you\u0027ll need to set up a security key on your account.\n```",
+      "revId": "f1a97f8bc32a78a31a288b56eb22667c37a2a3cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
