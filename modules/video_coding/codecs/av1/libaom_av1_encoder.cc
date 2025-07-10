@@ -42,6 +42,7 @@
 #include "modules/video_coding/include/video_error_codes.h"
 #include "modules/video_coding/svc/create_scalability_structure.h"
 #include "modules/video_coding/svc/scalable_video_controller.h"
+#include "modules/video_coding/utility/frame_sampler.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/experiments/encoder_info_settings.h"
 #include "rtc_base/logging.h"
@@ -155,6 +156,9 @@ class LibaomAv1Encoder final : public VideoEncoder {
   // TODO(webrtc:351644568): Remove this kill-switch after the feature is fully
   // deployed.
   const bool post_encode_frame_drop_;
+
+  // Determine whether the frame should be sampled for PSNR.
+  FrameSampler psnr_frame_sampler_;
 };
 
 int32_t VerifyCodecSettings(const VideoCodec& codec_settings) {
@@ -748,6 +752,9 @@ int32_t LibaomAv1Encoder::Encode(
 
     aom_enc_frame_flags_t flags =
         layer_frame->IsKeyframe() ? AOM_EFLAG_FORCE_KF : 0;
+    if (psnr_frame_sampler_.ShouldBeSampled(frame)) {
+      flags |= AOM_EFLAG_CALCULATE_PSNR;
+    }
 
     if (SvcEnabled()) {
       SetSvcLayerId(*layer_frame);
@@ -818,6 +825,12 @@ int32_t LibaomAv1Encoder::Encode(
 
         encoded_image.SetColorSpace(frame.color_space());
         ++data_pkt_count;
+      } else if (pkt->kind == AOM_CODEC_PSNR_PKT) {
+        // PSNR index: 0: total, 1: Y, 2: U, 3: V
+        encoded_image.set_psnr(
+            EncodedImage::Psnr({.y = pkt->data.psnr.psnr[1],
+                                .u = pkt->data.psnr.psnr[2],
+                                .v = pkt->data.psnr.psnr[3]}));
       }
     }
 
