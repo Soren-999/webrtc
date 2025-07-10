@@ -138,6 +138,32 @@ DtlsStunPiggybackController::GetAckToPiggyback(
   return handshake_messages_received_;
 }
 
+void DtlsStunPiggybackController::ProcessDtlsPacket(
+    ArrayView<const uint8_t> data) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  RTC_DCHECK(IsDtlsPacket(data));
+
+  // TODO(bugs.webrtc.org/367395350):  Does receiving a plain DTLS packet in
+  // tentative state imply the state should go to OFF?
+  RTC_DCHECK(state_ == State::TENTATIVE || state_ == State::PENDING ||
+             state_ == State::CONFIRMED);
+
+  // Extract the received message id of the handshake
+  // from the packet and prepare the ack to be sent.
+  uint32_t hash = ComputeDtlsPacketHash(data);
+
+  // Check if we already received this packet.
+  if (std::find(handshake_messages_received_.begin(),
+                handshake_messages_received_.end(),
+                hash) == handshake_messages_received_.end()) {
+    // If needed, limit size of ack attribute by removing oldest ack.
+    while (handshake_messages_received_.size() >= kMaxAckSize) {
+      handshake_messages_received_.erase(handshake_messages_received_.begin());
+    }
+    handshake_messages_received_.push_back(hash);
+  }
+}
+
 void DtlsStunPiggybackController::ReportDataPiggybacked(
     std::optional<ArrayView<uint8_t>> data,
     std::optional<std::vector<uint32_t>> acks) {
@@ -203,7 +229,6 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
   if (!data.has_value() || data->size() == 0) {
     return;
   }
-
   // Drop non-DTLS packets.
   if (!IsDtlsPacket(*data)) {
     RTC_LOG(LS_WARNING) << "Dropping non-DTLS data.";
@@ -211,22 +236,21 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
   }
   data_recv_count_++;
 
-  // Extract the received message id of the handshake
-  // from the packet and prepare the ack to be sent.
-  uint32_t hash = ComputeDtlsPacketHash(*data);
+  ProcessDtlsPacket(*data);
 
-  // Check if we already received this packet.
-  if (std::find(handshake_messages_received_.begin(),
-                handshake_messages_received_.end(),
-                hash) == handshake_messages_received_.end()) {
-    // If needed, limit size of ack attribute by removing oldest ack.
-    while (handshake_messages_received_.size() >= kMaxAckSize) {
-      handshake_messages_received_.erase(handshake_messages_received_.begin());
-    }
-    handshake_messages_received_.push_back(hash);
-  }
-
+  // Forwards the data to the DTLS layer. Note that this will call
+  // ProcessDtlsPacket() again which does not change the state.
   dtls_data_callback_(*data);
+}
+
+void DtlsStunPiggybackController::ReportDtlsPacket(
+    ArrayView<const uint8_t> data) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+
+  if (state_ == State::OFF || state_ == State::COMPLETE) {
+    return;
+  }
+  ProcessDtlsPacket(data);
 }
 
 }  // namespace webrtc
