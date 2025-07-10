@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26875e6_511745b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T14:52:23Z",
+      "side": 1,
+      "message": "Jan: more was required but... at least some things were not required, i\u0027ll take that.\n\nAlex, can you please give this (and the other CL) a try to see if it breaks anything on your version?",
+      "revId": "e57fcfd8381d52de1213e7b7d913b9b813c0921c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
