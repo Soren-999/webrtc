@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dcdfe70_495998ce",
+        "filename": "sdk/android/native_api/stacktrace/stacktrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T21:46:46Z",
+      "side": 1,
+      "message": "this wanted\n  #include \u003casm-generic/signal.h\u003e\nwhich led to e.g. https://ci.chromium.org/ui/p/webrtc/builders/try/android_arm_rel/67777/overview\nfailing due to conflicting definitions of sigset_t\n\nNot sure what the best way to keep this out is, maybe a comment saying \"ignore IWYU if it tries to re-add this ignore\" and the bot override.",
+      "revId": "9e9d2db585e99c9805f313fec318131b07c629e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
