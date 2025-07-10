@@ -33,6 +33,24 @@
       "message": "```suggestion\nTwo-factor authentication with a security key is a requirement for adding your account as a committer. If you haven\u0027t done so already, you\u0027ll need to set up a security key on your account.\n```",
       "revId": "f1a97f8bc32a78a31a288b56eb22667c37a2a3cc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e96cf9_d6abe4e2",
+        "filename": "g3doc/become_a_committer.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 3576502
+      },
+      "writtenOn": "2025-07-10T08:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9298b90e_34071e92",
+      "revId": "f1a97f8bc32a78a31a288b56eb22667c37a2a3cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
