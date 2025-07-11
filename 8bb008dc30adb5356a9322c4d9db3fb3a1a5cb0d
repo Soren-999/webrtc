@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3fc91a_6762a5fd",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-11T08:29:06Z",
+      "side": 1,
+      "message": "Discussed offline, this link is outdated. The RFC is the source of truth.",
+      "parentUuid": "cdb13969_3b09cc04",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "8bb008dc30adb5356a9322c4d9db3fb3a1a5cb0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03cf2b7b_859b4f2d",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-07-10T16:13:20Z",
       "side": 1,
       "message": "Are we OK with this in the emulation layer?\n\nWouldn\u0027t this mean this implementation is too optimistic and the L4S stream in reality will not be able to reach such throughput (since there is a fairness mechanism implemented)?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "8bb008dc30adb5356a9322c4d9db3fb3a1a5cb0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526b43aa_69b0f93b",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-11T08:29:06Z",
+      "side": 1,
+      "message": "Resolving, added TODO to follow up.",
+      "parentUuid": "03cf2b7b_859b4f2d",
       "range": {
         "startLine": 37,
         "startChar": 0,

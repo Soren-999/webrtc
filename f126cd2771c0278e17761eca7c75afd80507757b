@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf4d632_7e69f64a",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-11T08:29:06Z",
+      "side": 1,
+      "message": "I am reading up a bit on https://datatracker.ietf.org/doc/html/rfc9332#appendix-C.2:\n\n```\nFor the public Internet, a coupling factor of k \u003d 2 is recommended\nand justified below. For scenarios other than the public Internet,\na good coupling factor can be derived by plugging the appropriate\nnumbers into the same working.\n\n[...]\n\nAs a non-Internet example, for localized traffic from a particular\nISP\u0027s data centre, using the measured RTTs, it was calculated that a\nvalue of k \u003d 8 would achieve throughput equivalence, and experiments\nverified the formula very closely.\n\nBut, for a typical mix of RTTs across the general Internet, a value\nof k \u003d 2 is recommended as a good workable compromise.\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "f126cd2771c0278e17761eca7c75afd80507757b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa67d1b_758d59fd",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-11T08:29:06Z",
+      "side": 1,
+      "message": "Should this also be normalized over `kMaxMarkingProbability`?",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "f126cd2771c0278e17761eca7c75afd80507757b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
