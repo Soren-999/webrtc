@@ -182,6 +182,36 @@ TEST_F(ChannelSendTest, IncreaseRtpTimestampByPauseDuration) {
   EXPECT_EQ(timestamp_gap_ms, 10020);
 }
 
+TEST_F(ChannelSendTest, IncreaseRtpTimestampByDiscontinuityDuration) {
+  channel_->StartSend();
+  uint32_t timestamp;
+  int sent_packets = 0;
+  auto send_rtp = [&](ArrayView<const uint8_t> data,
+                      const PacketOptions& /* options */) {
+    ++sent_packets;
+    RtpPacketReceived packet;
+    packet.Parse(data);
+    timestamp = packet.Timestamp();
+    return true;
+  };
+  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(send_rtp));
+  ProcessNextFrame(CreateAudioFrame());
+  ProcessNextFrame(CreateAudioFrame());
+  EXPECT_EQ(sent_packets, 1);
+  uint32_t first_timestamp = timestamp;
+
+  time_controller_.AdvanceTime(TimeDelta::Seconds(10));
+
+  std::unique_ptr<AudioFrame> discontinuous_frame = CreateAudioFrame();
+  discontinuous_frame->set_discontinuous(true);
+  ProcessNextFrame(std::move(discontinuous_frame));
+  ProcessNextFrame(CreateAudioFrame());
+  EXPECT_EQ(sent_packets, 2);
+  int64_t timestamp_gap_ms =
+      static_cast<int64_t>(timestamp - first_timestamp) * 1000 / kRtpRateHz;
+  EXPECT_EQ(timestamp_gap_ms, 10020);
+}
+
 TEST_F(ChannelSendTest, FrameTransformerGetsCorrectTimestamp) {
   scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       make_ref_counted<MockFrameTransformer>();
