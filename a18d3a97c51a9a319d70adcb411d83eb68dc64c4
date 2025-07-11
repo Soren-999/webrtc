@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf6e6e6_2cf5d86f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-11T14:51:34Z",
+      "side": 1,
+      "message": "tiny cleanup.\nreducing usage of confusing constant \u0027kNumMicrosecsPerMillisec\u0027 by 1",
+      "revId": "a18d3a97c51a9a319d70adcb411d83eb68dc64c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
