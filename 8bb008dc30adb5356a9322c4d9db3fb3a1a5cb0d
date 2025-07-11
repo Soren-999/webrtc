@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67acb63_0c06d4c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-11T09:58:26Z",
+      "side": 1,
+      "message": "does not seem hard. Let me add a todo",
+      "parentUuid": "be9a11d8_585c1e41",
+      "revId": "8bb008dc30adb5356a9322c4d9db3fb3a1a5cb0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb13969_3b09cc04",
@@ -84,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4deba20f_0523eb1a",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-11T09:58:26Z",
+      "side": 1,
+      "message": "It looks good, The article points to a old git repo so I choose not to add it as a reference?",
+      "parentUuid": "cdb13969_3b09cc04",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "8bb008dc30adb5356a9322c4d9db3fb3a1a5cb0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03cf2b7b_859b4f2d",
         "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
         "patchSetId": 2
@@ -118,6 +160,30 @@
       "writtenOn": "2025-07-11T08:29:06Z",
       "side": 1,
       "message": "Resolving, added TODO to follow up.",
+      "parentUuid": "03cf2b7b_859b4f2d",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "8bb008dc30adb5356a9322c4d9db3fb3a1a5cb0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13d5039_e2624dc6",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-11T09:58:26Z",
+      "side": 1,
+      "message": "It prevent us from accurately testing our implementation with cross traffic. Let me add a TODO.",
       "parentUuid": "03cf2b7b_859b4f2d",
       "range": {
         "startLine": 37,

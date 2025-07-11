@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "550c23e2_9a4a5b9e",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-11T09:58:26Z",
+      "side": 1,
+      "message": "Yes, sorry I got confused.... Also updated Alpha and Beta. PTAL",
+      "parentUuid": "5bf4d632_7e69f64a",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "f126cd2771c0278e17761eca7c75afd80507757b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3aa67d1b_758d59fd",
         "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-11T08:29:06Z",
       "side": 1,
       "message": "Should this also be normalized over `kMaxMarkingProbability`?",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "f126cd2771c0278e17761eca7c75afd80507757b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381be962_66f2ddbb",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-07-11T09:58:26Z",
+      "side": 1,
+      "message": "No, the normalization above comes from squaring the probabilities where the base is not 1. The real implementation does  do two random checks instead and only drop if both succeeds. Here it would be ShouldTakeAction() \u0026\u0026 ShouldTakeAction().",
+      "parentUuid": "3aa67d1b_758d59fd",
       "range": {
         "startLine": 88,
         "startChar": 11,
