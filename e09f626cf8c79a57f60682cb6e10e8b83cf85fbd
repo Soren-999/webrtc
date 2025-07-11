@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf9a6ac_ae6c0e67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-07-11T08:25:18Z",
+      "side": 1,
+      "message": "Reformulate this. Remove \"in\"?",
+      "revId": "e09f626cf8c79a57f60682cb6e10e8b83cf85fbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
