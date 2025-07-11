@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331cac2e_c49d35b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T04:47:30Z",
+      "side": 1,
+      "message": "adding a file invalidated the +1s sadly, PTAL. This is going to be a bit of a headache for the removal/deprecation and might need an internal bot run to be on the safe side.",
+      "revId": "f6b073763196718a2bc22af20ec2d216b50ac955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
