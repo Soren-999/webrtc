@@ -94,7 +94,8 @@ class AudioRecordJni : public AudioInput {
   void DataIsRecorded(JNIEnv* env,
                       const jni_zero::JavaParamRef<jobject>& j_caller,
                       int length,
-                      int64_t capture_timestamp_ns);
+                      int64_t capture_timestamp_ns,
+                      bool is_discontinuous);
 
  private:
   // Stores thread ID in constructor.
