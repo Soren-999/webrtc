@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d37aae_ab05c9b0",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T04:51:42Z",
+      "side": 0,
+      "message": "that is VS 2002. Planning to go after these and __nacl__ next ;-)",
+      "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

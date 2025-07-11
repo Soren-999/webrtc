@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce040ac_ff5b2a38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T04:51:42Z",
+      "side": 1,
+      "message": "five files were not cross-platform enough so I added the android ifaddrs for the fun of it.",
+      "revId": "5b3fe30f741622a31c3b3f7dbae7b65baf887890",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9331e3f_e5f700df",
+        "filename": "rtc_base/platform_thread_types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T04:51:42Z",
+      "side": 1,
+      "message": "this was a bit confusing, basically arm stuff is cool enough that it does not need a special include for those syscalls? Curious minds want to know!",
+      "revId": "5b3fe30f741622a31c3b3f7dbae7b65baf887890",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
