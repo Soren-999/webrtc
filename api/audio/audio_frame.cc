@@ -63,6 +63,7 @@ void AudioFrame::ResetWithoutMuting() {
   profile_timestamp_ms_ = 0;
   packet_infos_ = RtpPacketInfos();
   absolute_capture_timestamp_ms_ = std::nullopt;
+  is_discontinuous_ = false;
 }
 
 void AudioFrame::UpdateFrame(uint32_t timestamp,

@@ -921,10 +921,10 @@ TEST_F(AudioDeviceTest, StartPlayoutVerifyCallbacks) {
 TEST_F(AudioDeviceTest, StartRecordingVerifyCallbacks) {
   MockAudioTransportAndroid mock(kRecording);
   mock.HandleCallbacks(&test_is_done_, nullptr, kNumCallbacks);
-  EXPECT_CALL(
-      mock, RecordedDataIsAvailable(NotNull(), record_frames_per_10ms_buffer(),
-                                    kBytesPerSample, record_channels(),
-                                    record_sample_rate(), _, 0, 0, false, _, _))
+  EXPECT_CALL(mock, RecordedDataIsAvailable(
+                        NotNull(), record_frames_per_10ms_buffer(),
+                        kBytesPerSample, record_channels(),
+                        record_sample_rate(), _, 0, 0, false, _, _, _))
       .Times(AtLeast(kNumCallbacks));
 
   EXPECT_EQ(0, audio_device()->RegisterAudioCallback(&mock));
@@ -942,10 +942,10 @@ TEST_F(AudioDeviceTest, StartPlayoutAndRecordingVerifyCallbacks) {
                                      kBytesPerSample, playout_channels(),
                                      playout_sample_rate(), NotNull(), _, _, _))
       .Times(AtLeast(kNumCallbacks));
-  EXPECT_CALL(
-      mock, RecordedDataIsAvailable(NotNull(), record_frames_per_10ms_buffer(),
-                                    kBytesPerSample, record_channels(),
-                                    record_sample_rate(), _, 0, 0, false, _, _))
+  EXPECT_CALL(mock, RecordedDataIsAvailable(
+                        NotNull(), record_frames_per_10ms_buffer(),
+                        kBytesPerSample, record_channels(),
+                        record_sample_rate(), _, 0, 0, false, _, _, _))
       .Times(AtLeast(kNumCallbacks));
   EXPECT_EQ(0, audio_device()->RegisterAudioCallback(&mock));
   StartPlayout();
