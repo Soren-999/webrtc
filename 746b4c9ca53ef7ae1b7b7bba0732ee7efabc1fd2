@@ -34,6 +34,24 @@
       "parentUuid": "8ecbdc01_67018f41",
       "revId": "746b4c9ca53ef7ae1b7b7bba0732ee7efabc1fd2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1cb9ec5_3f4dc4b9",
+        "filename": "common_audio/signal_processing/include/signal_processing_library.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T04:56:08Z",
+      "side": 1,
+      "message": "We can always move later when all the \"noise\" is out of the way ;-)",
+      "parentUuid": "d9865ef6_2093cae7",
+      "revId": "746b4c9ca53ef7ae1b7b7bba0732ee7efabc1fd2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
