@@ -264,6 +264,24 @@
       "parentUuid": "1709d476_a3d0b8c8",
       "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d549850e_b8d91dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-07-11T13:45:48Z",
+      "side": 1,
+      "message": "\u003e What do you want to happen at a discontinuity?\n\nI\u0027d like to sync the RTP clock after discontinuity within `ChannelSend` to make RTP clock increase linearly in time as [mandated by RTP spec](https://issues.webrtc.org/issues/426530108#comment13). This effectively fixes the linked issue.\n\n\u003e This is the kind of info that\u0027s much easier to discuss in a design document than on a bug or in a CL.\n\nCould you please share an concrete example of how it\u0027s done in WebRTC project, maybe some well known previous contributions requiring DD? I\u0027ve tried to find in bug tracker, but only found some unclear references to DD [without actual document](https://issues.webrtc.org/issues/42222768#comment1).\n\n\u003e Note: In Gerritt UI currently, all the other CLs are shown to me as \"indirect relation\". Indicating that Gerritt doesn\u0027t have the right info to realize how the chain goes.\n\nThanks, I\u0027ve fixed that. It was due to me using `git branch --set-upstream-to\u003d` rather than `git cl upstream`.",
+      "parentUuid": "d2dea5e5_7b516c6d",
+      "revId": "d00f1ff3a16e89183a7e7f53e216ab60e4a2d78f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
