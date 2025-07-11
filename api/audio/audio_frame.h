@@ -172,6 +172,18 @@ class AudioFrame {
     return absolute_capture_timestamp_ms_;
   }
 
+  /// Indicates that this audio frame is the first one following a discontinuity
+  /// in the audio input stream (e.g., after audio capture was interrupted and
+  /// restarted).
+  ///
+  /// This flag allows downstream components (e.g., RTP timestamp assignment)
+  /// to detect and account for potential gaps in media continuity. When true,
+  /// the receiver should not assume that this frame is contiguous with the
+  /// previous one in terms of sample timing.
+  bool is_discontinuous() const { return is_discontinuous_; }
+
+  void set_discontinuous(bool value) { is_discontinuous_ = value; }
+
   // Sets the sample_rate_hz and samples_per_channel properties based on a
   // given sample rate and calculates a default 10ms samples_per_channel value.
   void SetSampleRateAndChannelSize(int sample_rate);
@@ -220,6 +232,7 @@ class AudioFrame {
 
   std::array<int16_t, kMaxDataSizeSamples> data_;
   bool muted_ = true;
+  bool is_discontinuous_ = false;
   ChannelLayout channel_layout_ = CHANNEL_LAYOUT_NONE;
 
   // Absolute capture timestamp when this audio frame was originally captured.

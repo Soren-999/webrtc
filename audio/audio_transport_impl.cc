@@ -178,6 +178,8 @@ int32_t AudioTransportImpl::RecordedDataIsAvailable(
                       swap_stereo_channels, audio_processing_,
                       audio_frame.get());
 
+  audio_frame->set_discontinuous(is_discontinuous);
+
   if (estimated_capture_time_ns) {
     audio_frame->set_absolute_capture_timestamp_ms(*estimated_capture_time_ns /
                                                    1000000);
