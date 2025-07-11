@@ -16,6 +16,24 @@
       "message": "that is VS 2002. Planning to go after these and __nacl__ next ;-)",
       "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79762788_80ca0558",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-11T05:33:44Z",
+      "side": 0,
+      "message": "NACL is dead! Long live ~NACL!",
+      "parentUuid": "b4d37aae_ab05c9b0",
+      "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
