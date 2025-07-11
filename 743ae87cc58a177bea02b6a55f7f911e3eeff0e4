@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e79ecfc_5f657fe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T05:26:57Z",
+      "side": 1,
+      "message": "(i snuck in some constexpr-ify because why not)",
+      "revId": "743ae87cc58a177bea02b6a55f7f911e3eeff0e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
