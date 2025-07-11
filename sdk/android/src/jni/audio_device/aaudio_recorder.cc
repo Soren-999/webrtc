@@ -74,7 +74,7 @@ int AAudioRecorder::StartRecording() {
   RTC_DCHECK(initialized_);
   RTC_DCHECK(!recording_);
   if (fine_audio_buffer_) {
-    fine_audio_buffer_->ResetPlayout();
+    fine_audio_buffer_->ResetRecord();
   }
   if (!aaudio_.Start()) {
     return -1;
