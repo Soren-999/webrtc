@@ -322,7 +322,8 @@ int32_t AudioDeviceBuffer::DeliverRecordedData() {
   int32_t res = audio_transport_cb_->RecordedDataIsAvailable(
       rec_buffer_.data(), frames, bytes_per_frame, rec_channels_,
       rec_sample_rate_, total_delay_ms, 0, 0, typing_status_,
-      new_mic_level_dummy, capture_timestamp_ns_);
+      new_mic_level_dummy, capture_timestamp_ns_,
+      /* is_discontinuous= */ false);
   if (res == -1) {
     RTC_LOG(LS_ERROR) << "RecordedDataIsAvailable() failed";
   }

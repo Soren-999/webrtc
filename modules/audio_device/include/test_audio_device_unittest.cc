@@ -376,7 +376,8 @@ class TestAudioTransport : public AudioTransport {
       uint32_t /* current_mic_level */,
       bool /* key_pressed */,
       uint32_t& new_mic_level,
-      std::optional<int64_t> /* estimated_capture_time_ns */) override {
+      std::optional<int64_t> /* estimated_capture_time_ns */,
+      bool /*is_discontinuous*/) override {
     new_mic_level = 1;
 
     if (mode_ != Mode::kRecording) {
