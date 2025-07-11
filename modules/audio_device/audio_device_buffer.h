@@ -107,10 +107,10 @@ class AudioDeviceBuffer {
   virtual int32_t SetRecordedBuffer(const void* audio_buffer,
                                     size_t samples_per_channel);
 
-  virtual int32_t SetRecordedBuffer(
-      const void* audio_buffer,
-      size_t samples_per_channel,
-      std::optional<int64_t> capture_timestamp_ns);
+  virtual int32_t SetRecordedBuffer(const void* audio_buffer,
+                                    size_t samples_per_channel,
+                                    std::optional<int64_t> capture_timestamp_ns,
+                                    bool is_discontinuous);
   virtual void SetVQEData(int play_delay_ms, int rec_delay_ms);
   virtual int32_t DeliverRecordedData();
   uint32_t NewMicLevel() const;
@@ -194,6 +194,12 @@ class AudioDeviceBuffer {
 
   // Contains true of a key-press has been detected.
   bool typing_status_;
+
+  // Indicates that the recorded audio buffer is discontinuous
+  // with respect to the previously recorded data.
+  // For example, this may happen if the underlying ADM switched
+  // the active audio recording device or reconfigured it.
+  bool is_discontinuous_ = false;
 
   // Delay values used by the AEC.
   int play_delay_ms_;

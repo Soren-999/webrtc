@@ -174,7 +174,7 @@ void TestAudioDevice::ProcessAudio() {
       audio_buffer_->SetRecordedBuffer(
           recording_buffer_.data(),
           recording_buffer_.size() / capturer_->NumChannels(),
-          std::make_optional(TimeNanos()));
+          std::make_optional(TimeNanos()), /*is_discontinuous=*/false);
       audio_buffer_->DeliverRecordedData();
     }
     if (!keep_capturing) {

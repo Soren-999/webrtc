@@ -114,7 +114,9 @@ void RunFineBufferTest(int frame_size_in_samples) {
   {
     InSequence s;
     for (int j = 0; j < kNumberOfUpdateBufferCalls - 1; ++j) {
-      EXPECT_CALL(audio_device_buffer, SetRecordedBuffer(_, kSamplesPer10Ms, _))
+      EXPECT_CALL(
+          audio_device_buffer,
+          SetRecordedBuffer(_, kSamplesPer10Ms, _, /*is_discontinuous=*/false))
           .WillOnce(VerifyInputBuffer(j, kChannels * kSamplesPer10Ms))
           .RetiresOnSaturation();
     }
