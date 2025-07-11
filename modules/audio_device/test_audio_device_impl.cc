@@ -34,11 +34,11 @@ constexpr int kFrameLengthUs = 10000;
 }  // namespace
 
 TestAudioDevice::TestAudioDevice(
-    TaskQueueFactory* task_queue_factory,
+    const Environment& env,
     std::unique_ptr<TestAudioDeviceModule::Capturer> capturer,
     std::unique_ptr<TestAudioDeviceModule::Renderer> renderer,
     float speed)
-    : task_queue_factory_(task_queue_factory),
+    : env_(env),
       capturer_(std::move(capturer)),
       renderer_(std::move(renderer)),
       process_interval_us_(kFrameLengthUs / speed),
@@ -63,7 +63,7 @@ TestAudioDevice::TestAudioDevice(
 }
 
 AudioDeviceGeneric::InitStatus TestAudioDevice::Init() {
-  task_queue_ = task_queue_factory_->CreateTaskQueue(
+  task_queue_ = env_.task_queue_factory().CreateTaskQueue(
       "TestAudioDeviceModuleImpl", TaskQueueFactory::Priority::NORMAL);
 
   RepeatingTaskHandle::Start(task_queue_.get(), [this]() {
