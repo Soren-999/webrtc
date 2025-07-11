@@ -539,12 +539,20 @@ void ObjCAudioDeviceModule::HandleAudioInputInterrupted() {
   RTC_DLOG_F(LS_VERBOSE) << "";
   RTC_DCHECK_RUN_ON(&thread_checker_);
   io_record_thread_checker_.Detach();
+
+  if (record_fine_audio_buffer_) {
+    record_fine_audio_buffer_->ResetRecord();
+  }
 }
 
 void ObjCAudioDeviceModule::HandleAudioOutputInterrupted() {
   RTC_DLOG_F(LS_VERBOSE) << "";
   RTC_DCHECK_RUN_ON(&thread_checker_);
   io_playout_thread_checker_.Detach();
+
+  if (playout_fine_audio_buffer_) {
+    playout_fine_audio_buffer_->ResetPlayout();
+  }
 }
 
 void ObjCAudioDeviceModule::HandleAudioInputParametersChange() {
