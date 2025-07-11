@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2e7e04_dc005105",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-11T11:34:48Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "550c23e2_9a4a5b9e",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "f126cd2771c0278e17761eca7c75afd80507757b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa67d1b_758d59fd",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "No, the normalization above comes from squaring the probabilities where the base is not 1. The real implementation does  do two random checks instead and only drop if both succeeds. Here it would be ShouldTakeAction() \u0026\u0026 ShouldTakeAction().",
       "parentUuid": "3aa67d1b_758d59fd",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "f126cd2771c0278e17761eca7c75afd80507757b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf87dd8_aa49cf22",
+        "filename": "api/test/network_emulation/dual_pi2_network_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-11T11:34:48Z",
+      "side": 1,
+      "message": "Thanks, using a double is much clear.",
+      "parentUuid": "381be962_66f2ddbb",
       "range": {
         "startLine": 88,
         "startChar": 11,
