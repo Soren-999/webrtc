@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3730b8f3_a535aeb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T14:16:35Z",
+      "side": 1,
+      "message": "and with that rtc_base goes from 5(+1 android) to 0",
+      "revId": "73881b34cb9ddcaa32d5cc398b11e06f5b14f1b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
