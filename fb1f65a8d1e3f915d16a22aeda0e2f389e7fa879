@@ -16,6 +16,24 @@
       "message": "this file seems like a transitional wrapper that isn\u0027t referenced. Can it be removed or shall I add a \"keep\" pragma.",
       "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fba44bc_64495188",
+        "filename": "sdk/android/native_api/jni/jni_int_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2025-07-14T13:54:20Z",
+      "side": 0,
+      "message": "I’m discussing internally whether this can be removed. But it should soon be possible to remove it, I’ll update when I know more (hopefully tomorrow)",
+      "parentUuid": "bdb3127b_d44a14c4",
+      "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
