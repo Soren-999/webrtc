@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f90ec5_5e63b4d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T21:16:01Z",
+      "side": 1,
+      "message": "sadly SocketAddress, RtpExtension and Codec don\u0027t lend themselves to constexpr well but... we will get there",
+      "revId": "d9e90ded1ca17e7e8856bc2627686a488c7f00fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecf90a1_e387e24c",
+        "filename": "modules/audio_processing/test/conversational_speech/generator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T21:16:01Z",
+      "side": 1,
+      "message": "how was this not painful to the eye before ;-)",
+      "revId": "d9e90ded1ca17e7e8856bc2627686a488c7f00fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
