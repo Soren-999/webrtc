@@ -16,6 +16,24 @@
       "message": "this wanted\n  #include \u003casm-generic/signal.h\u003e\nwhich led to e.g. https://ci.chromium.org/ui/p/webrtc/builders/try/android_arm_rel/67777/overview\nfailing due to conflicting definitions of sigset_t\n\nNot sure what the best way to keep this out is, maybe a comment saying \"ignore IWYU if it tries to re-add this ignore\" and the bot override.",
       "revId": "9e9d2db585e99c9805f313fec318131b07c629e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812f9f7e_000e88fe",
+        "filename": "sdk/android/native_api/stacktrace/stacktrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-14T11:13:02Z",
+      "side": 1,
+      "message": "Hmm, this might be worth looking into:\n\n```\n../../third_party/android_toolchain/ndk/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/asm-generic/signal.h:58:3: error: typedef redefinition with different types (\u0027struct sigset_t\u0027 vs \u0027unsigned long\u0027)\n   58 | } sigset_t;\n      |   ^\n../../third_party/android_toolchain/ndk/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/arm-linux-androideabi/asm/signal.h:12:23: note: previous definition is here\n   12 | typedef unsigned long sigset_t;\n```\n\nDo you know what is the type that is correct? Because I wonder if including `\u003casm-generic/signal.h\u003e` leads to transitive includes to pull in 2 definitions (maybe because of a bug).",
+      "parentUuid": "9dcdfe70_495998ce",
+      "revId": "9e9d2db585e99c9805f313fec318131b07c629e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
