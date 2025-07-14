@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f3aeae_31fd17be",
+        "filename": "modules/audio_device/audio_device_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T15:46:22Z",
+      "side": 0,
+      "message": "moved to the GN file after an appropriate amount of cursing.",
+      "revId": "5782b72f52d8a3ce650710f57b367be833f32490",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd450ff6_8ceba238",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T15:46:22Z",
+      "side": 0,
+      "message": "oh this one is VS2014. Still older than a decade and no C++20 support",
+      "revId": "5782b72f52d8a3ce650710f57b367be833f32490",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

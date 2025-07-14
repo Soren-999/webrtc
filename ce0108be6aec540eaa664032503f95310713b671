@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91e0d51_67b4a735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T15:46:22Z",
+      "side": 1,
+      "message": "henrika: can you please take a look whether the Windows audio change makes sense and could maybe simplified even more?",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e9584e_88fa26bd",
+        "filename": "modules/audio_device/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T15:46:22Z",
+      "side": 1,
+      "message": "Should (can) we just delete that define?",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
