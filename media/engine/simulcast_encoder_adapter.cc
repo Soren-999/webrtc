@@ -170,7 +170,7 @@ SimulcastEncoderAdapter::EncoderContext::EncoderContext(
 
 void SimulcastEncoderAdapter::EncoderContext::Release() {
   if (encoder_) {
-    encoder_->Release();
+    // encoder_->Release();
     encoder_->RegisterEncodeCompleteCallback(nullptr);
   }
 }

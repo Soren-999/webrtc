@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "absl/flags/flag.h"
+#include "absl/flags/reflection.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/test/metrics/global_metrics_logger_and_exporter.h"
@@ -83,6 +84,7 @@ ABSL_FLAG(int,
           "Keyframe interval in frames.");
 ABSL_FLAG(int, num_frames, 300, "Number of frames to encode and/or decode.");
 ABSL_FLAG(std::string, test_name, "", "Test name.");
+ABSL_FLAG(std::string, test_metadata, "", "Test metadata.");
 ABSL_FLAG(bool, dump_decoder_input, false, "Dump decoder input.");
 ABSL_FLAG(bool, dump_decoder_output, false, "Dump decoder output.");
 ABSL_FLAG(bool, dump_encoder_input, false, "Dump encoder input.");
@@ -113,6 +115,17 @@ VideoInfo kFourPeople_1280x720_30 = {
     .framerate = Frequency::Hertz(30)};
 
 constexpr Frequency k90kHz = Frequency::Hertz(90000);
+
+//std::string GetFlags() {
+//  std::string command_line;
+//  for (const auto& [name, flag] : absl::GetAllFlags()) {
+//    if (!flag->CurrentValue().empty() &&
+//        (flag->Filename() == __FILE__ || name == "force_fieldtrials")) {
+//      absl::StrAppend(&command_line, " --", name, "=", flag->CurrentValue());
+//    }
+//  }
+//  return command_line;
+//}
 
 VideoSourceSettings ToSourceSettings(VideoInfo video_info) {
   return VideoSourceSettings{.file_path = ResourcePath(video_info.name, "yuv"),
@@ -655,7 +668,8 @@ TEST(VideoCodecTest, DISABLED_EncodeDecode) {
   if (absl::GetFlag(FLAGS_write_csv)) {
     stats->LogMetrics((StringBuilder() << TestOutputPath() << ".csv").str(),
                       stats->Slice(Filter{}, /*merge=*/false), /*metadata=*/
-                      {{"test_name", TestName()}});
+                      {{"test_name", TestName()},
+                       {"test_metadata", absl::GetFlag(FLAGS_test_metadata)}});
   }
 }
 
