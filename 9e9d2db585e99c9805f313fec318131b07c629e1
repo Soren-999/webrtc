@@ -34,6 +34,24 @@
       "parentUuid": "9dcdfe70_495998ce",
       "revId": "9e9d2db585e99c9805f313fec318131b07c629e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d60b50_3dcbee3c",
+        "filename": "sdk/android/native_api/stacktrace/stacktrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T13:51:40Z",
+      "side": 1,
+      "message": "from that signal.h:\n```\ntypedef struct {\n  unsigned long sig[_NSIG_WORDS];\n} sigset_t;\ntypedef unsigned long old_sigset_t;\n```\nso there is definetly some \"backward compat\" issue there.\n\nI\u0027d say not including asm-generic/signal.h uses the current definition.",
+      "parentUuid": "812f9f7e_000e88fe",
+      "revId": "9e9d2db585e99c9805f313fec318131b07c629e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
