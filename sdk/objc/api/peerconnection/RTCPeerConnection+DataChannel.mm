@@ -8,11 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCPeerConnection+Private.h"
-
-#import "RTCDataChannel+Private.h"
-#import "RTCDataChannelConfiguration+Private.h"
-#import "helpers/NSString+StdString.h"
+#include <MacTypes.h>
+#include <string>
+#include "api/data_channel_interface.h"
+#import "sdk/objc/RTCMacros.h"
 
 @implementation RTC_OBJC_TYPE (RTCPeerConnection)
 (DataChannel)

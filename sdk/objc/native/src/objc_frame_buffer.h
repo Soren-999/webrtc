@@ -11,9 +11,9 @@
 #ifndef SDK_OBJC_NATIVE_SRC_OBJC_FRAME_BUFFER_H_
 #define SDK_OBJC_NATIVE_SRC_OBJC_FRAME_BUFFER_H_
 
-#import <CoreVideo/CoreVideo.h>
+#include "api/scoped_refptr.h"
+#include "api/video/video_frame_buffer.h"
 
-#include "common_video/include/video_frame_buffer.h"
 #import "sdk/objc/base/RTCMacros.h"
 
 @protocol RTC_OBJC_TYPE

@@ -9,10 +9,12 @@
  */
 
 #include "sdk/objc/native/src/objc_frame_buffer.h"
+#include <cstdint>
 
 #include "api/make_ref_counted.h"
-#import "base/RTCVideoFrameBuffer.h"
-#import "sdk/objc/api/video_frame_buffer/RTCNativeI420Buffer+Private.h"
+#include "api/scoped_refptr.h"
+#include "api/video/video_frame_buffer.h"
+#import "sdk/objc/RTCMacros.h"
 
 namespace webrtc {
 

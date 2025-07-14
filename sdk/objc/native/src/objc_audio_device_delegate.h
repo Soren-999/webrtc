@@ -13,8 +13,7 @@
 
 #include "api/scoped_refptr.h"
 #include "rtc_base/thread.h"
-
-#import "components/audio/RTCAudioDevice.h"
+#import "sdk/objc/RTCMacros.h"
 
 namespace webrtc {
 namespace objc_adm {

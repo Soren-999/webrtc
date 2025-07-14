@@ -9,8 +9,11 @@
  */
 
 #import "RTCMetrics.h"
-
-#import "RTCMetricsSampleInfo+Private.h"
+#include <map>
+#include <memory>
+#include <string>
+#import "sdk/objc/RTCMacros.h"
+#include "system_wrappers/include/metrics.h"
 
 #include "rtc_base/string_utils.h"
 

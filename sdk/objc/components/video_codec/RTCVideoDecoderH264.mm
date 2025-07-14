@@ -10,13 +10,25 @@
  */
 
 #import "RTCVideoDecoderH264.h"
-
-#import <VideoToolbox/VideoToolbox.h>
+#include <CoreFoundation/CFBase.h>
+#include <CoreFoundation/CFDictionary.h>
+#include <CoreMedia/CMFormatDescription.h>
+#include <CoreMedia/CMMemoryPool.h>
+#include <CoreMedia/CMSampleBuffer.h>
+#include <CoreMedia/CMTime.h>
+#include <CoreVideo/CVImageBuffer.h>
+#include <CoreVideo/CVPixelBuffer.h>
+#include <MacTypes.h>
+#include <VideoToolbox/VTDecompressionSession.h>
+#include <VideoToolbox/VTErrors.h>
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
+#include <cstdint>
+#include <memory>
+#include "RTCVideoDecoder.h"
+#import "sdk/objc/RTCMacros.h"
 
 #import "base/RTCVideoFrame.h"
-#import "base/RTCVideoFrameBuffer.h"
-#import "components/video_frame_buffer/RTCCVPixelBuffer.h"
-#import "helpers.h"
 #import "helpers/scoped_cftyperef.h"
 
 #if defined(WEBRTC_IOS)

@@ -11,6 +11,15 @@
 
 #include "helpers.h"
 
+#include <CoreFoundation/CFBase.h>
+#include <CoreFoundation/CFNumber.h>
+#include <CoreFoundation/CFString.h>
+#include <MacTypes.h>
+#include <VideoToolbox/VTSession.h>
+
+#include <cstddef>
+#include <cstdint>
+#include <memory>
 #include <string>
 
 #include "rtc_base/checks.h"

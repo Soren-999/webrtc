@@ -8,6 +8,11 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <CoreAudioTypes/CoreAudioBaseTypes.h>
+#include <mach/kern_return.h>
+#include <cstdint>
+#include <limits>
+#include <optional>
 #import "AudioTimeStamp+Nanoseconds.h"
 
 #include <mach/mach_time.h>

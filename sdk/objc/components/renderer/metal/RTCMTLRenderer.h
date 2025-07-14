@@ -8,14 +8,14 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <Foundation/Foundation.h>
+#include <Foundation/NSObjCRuntime.h>
+#include <objc/objc.h>
+#import "sdk/objc/RTCMacros.h"
 #if TARGET_OS_IPHONE
 #import <UIKit/UIKit.h>
 #else
-#import <AppKit/AppKit.h>
 #endif
 
-#import "base/RTCVideoFrame.h"
 
 NS_ASSUME_NONNULL_BEGIN
 /**

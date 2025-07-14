@@ -9,6 +9,7 @@
  */
 
 #import "RTCTracing.h"
+#include <objc/objc.h>
 
 #include "rtc_base/event_tracer.h"
 

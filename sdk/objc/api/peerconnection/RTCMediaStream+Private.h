@@ -8,7 +8,9 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCMediaStream.h"
+#include <Foundation/NSObjCRuntime.h>
+#include "api/scoped_refptr.h"
+#import "sdk/objc/RTCMacros.h"
 
 #include "api/media_stream_interface.h"
 

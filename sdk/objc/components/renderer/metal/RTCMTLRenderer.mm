@@ -8,16 +8,22 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCMTLRenderer+Private.h"
-
-#import <Metal/Metal.h>
-#import <MetalKit/MetalKit.h>
+#include <MacTypes.h>
+#include <Metal/MTLDevice.h>
+#include <Metal/MTLPixelFormat.h>
+#include <Metal/MTLRenderCommandEncoder.h>
+#include <Metal/MTLResource.h>
+#include <dispatch/dispatch.h>
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
+#include <os/availability.h>
+#include <cstddef>
+#include <cstring>
+#import "sdk/objc/RTCMacros.h"
 
 #import "base/RTCLogging.h"
 #import "base/RTCVideoFrame.h"
-#import "base/RTCVideoFrameBuffer.h"
 
-#include "api/video/video_rotation.h"
 #include "rtc_base/checks.h"
 
 // As defined in shaderSource.

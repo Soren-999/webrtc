@@ -12,11 +12,11 @@
 #define SDK_OBJC_NATIVE_API_VIDEO_FRAME_BUFFER_H_
 
 // import
-#import "base/RTCVideoFrameBuffer.h"
+#include "api/video/video_frame_buffer.h"
+#import "sdk/objc/RTCMacros.h"
 
 // include
 #include "api/scoped_refptr.h"
-#include "common_video/include/video_frame_buffer.h"
 
 namespace webrtc {
 

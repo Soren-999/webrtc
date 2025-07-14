@@ -9,14 +9,15 @@
  */
 
 #import "RTCCallbackLogger.h"
-
-#import "helpers/NSString+StdString.h"
+#include <objc/objc.h>
+#include <string>
+#include "RTCLogging.h"
+#import "sdk/objc/RTCMacros.h"
 
 #include <memory>
 
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/log_sinks.h"
 #include "rtc_base/logging.h"
 
 namespace {

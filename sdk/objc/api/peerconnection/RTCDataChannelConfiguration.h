@@ -9,7 +9,9 @@
  */
 
 #import <AvailabilityMacros.h>
-#import <Foundation/Foundation.h>
+#include <Foundation/NSObjCRuntime.h>
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
 
 #import "sdk/objc/base/RTCMacros.h"
 

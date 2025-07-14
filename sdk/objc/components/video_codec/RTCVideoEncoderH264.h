@@ -8,10 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <Foundation/Foundation.h>
 
-#import "RTCVideoCodecInfo.h"
-#import "RTCVideoEncoder.h"
 #import "sdk/objc/base/RTCMacros.h"
 
 RTC_OBJC_EXPORT

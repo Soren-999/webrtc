@@ -9,6 +9,8 @@
  */
 
 #include "network_monitor_factory.h"
+#include <memory>
+#include "rtc_base/network_monitor_factory.h"
 
 #if defined(WEBRTC_IOS)
 #include "sdk/objc/native/src/objc_network_monitor.h"

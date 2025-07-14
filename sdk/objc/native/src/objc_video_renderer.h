@@ -11,8 +11,7 @@
 #ifndef SDK_OBJC_NATIVE_SRC_OBJC_VIDEO_RENDERER_H_
 #define SDK_OBJC_NATIVE_SRC_OBJC_VIDEO_RENDERER_H_
 
-#import <CoreGraphics/CoreGraphics.h>
-#import <Foundation/Foundation.h>
+#include <CoreFoundation/CFCGTypes.h>
 
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"

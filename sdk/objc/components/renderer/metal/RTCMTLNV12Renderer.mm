@@ -9,15 +9,19 @@
  */
 
 #import "RTCMTLNV12Renderer.h"
-
-#import <Metal/Metal.h>
-#import <MetalKit/MetalKit.h>
+#include <CoreFoundation/CFBase.h>
+#include <CoreVideo/CVBuffer.h>
+#include <CoreVideo/CVMetalTexture.h>
+#include <CoreVideo/CVMetalTextureCache.h>
+#include <CoreVideo/CVPixelBuffer.h>
+#include <CoreVideo/CVReturn.h>
+#include <MacTypes.h>
+#include <Metal/MTLPixelFormat.h>
+#include <objc/objc.h>
+#import "sdk/objc/RTCMacros.h"
 
 #import "RTCMTLRenderer+Private.h"
 #import "base/RTCLogging.h"
-#import "base/RTCVideoFrame.h"
-#import "base/RTCVideoFrameBuffer.h"
-#import "components/video_frame_buffer/RTCCVPixelBuffer.h"
 
 #include "rtc_base/checks.h"
 

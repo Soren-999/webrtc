@@ -12,9 +12,13 @@
 #ifndef SDK_OBJC_FRAMEWORK_CLASSES_VIDEOTOOLBOX_HELPERS_H_
 #define SDK_OBJC_FRAMEWORK_CLASSES_VIDEOTOOLBOX_HELPERS_H_
 
-#include <CoreFoundation/CoreFoundation.h>
+#include <CoreFoundation/CFBase.h>
+#include <CoreFoundation/CFDictionary.h>
+#include <VideoToolbox/VTSession.h>
 #include <VideoToolbox/VideoToolbox.h>
 
+#include <cstddef>
+#include <cstdint>
 #include <string>
 
 // Convenience function for creating a dictionary.

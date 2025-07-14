@@ -8,7 +8,9 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCPeerConnectionFactory.h"
+#include <Foundation/NSObjCRuntime.h>
+#include <memory>
+#import "sdk/objc/RTCMacros.h"
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_processing.h"

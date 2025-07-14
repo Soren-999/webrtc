@@ -13,8 +13,8 @@
 
 #include <memory>
 
-#import "RTCSSLCertificateVerifier.h"
 #include "rtc_base/ssl_certificate.h"
+#import "sdk/objc/RTCMacros.h"
 
 namespace webrtc {
 

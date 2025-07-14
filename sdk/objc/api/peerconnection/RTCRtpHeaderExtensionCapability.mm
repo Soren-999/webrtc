@@ -8,10 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCRtpHeaderExtensionCapability+Private.h"
-#import "RTCRtpTransceiver+Private.h"
-
-#import "helpers/NSString+StdString.h"
+#include <MacTypes.h>
+#include <optional>
+#include "api/rtp_parameters.h"
+#import "sdk/objc/RTCMacros.h"
 
 @implementation RTC_OBJC_TYPE (RTCRtpHeaderExtensionCapability)
 

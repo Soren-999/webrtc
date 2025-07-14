@@ -8,7 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <Foundation/NSObjCRuntime.h>
+#include <objc/NSObjCRuntime.h>
 #import "RTCDataChannel.h"
+#import "sdk/objc/RTCMacros.h"
 
 #include "api/data_channel_interface.h"
 #include "api/scoped_refptr.h"

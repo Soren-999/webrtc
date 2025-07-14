@@ -9,8 +9,9 @@
  */
 
 #import "RTCVideoEncoderSettings+Private.h"
-
-#import "helpers/NSString+StdString.h"
+#include "RTCVideoEncoderSettings.h"
+#include "api/video_codecs/video_codec.h"
+#import "sdk/objc/RTCMacros.h"
 
 @implementation RTC_OBJC_TYPE (RTCVideoEncoderSettings)
 (Private)

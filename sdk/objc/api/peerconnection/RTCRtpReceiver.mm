@@ -8,14 +8,22 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "api/peerconnection/RTCRtpReceiver.h"
+#include <MacTypes.h>
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
+#include <memory>
+#include <vector>
 #import "RTCRtpReceiver+Private.h"
+#include "api/crypto/frame_decryptor_interface.h"
+#include "api/media_types.h"
+#include "api/rtp_receiver_interface.h"
+#include "api/scoped_refptr.h"
+#include "api/transport/rtp/rtp_source.h"
+#include "rtc_base/checks.h"
+#import "sdk/objc/RTCMacros.h"
 
-#import "RTCMediaStreamTrack+Private.h"
-#import "RTCRtpParameters+Private.h"
-#import "RTCRtpReceiver+Native.h"
-#import "RTCRtpSource+Private.h"
 #import "base/RTCLogging.h"
-#import "helpers/NSString+StdString.h"
 
 #include "api/media_stream_interface.h"
 

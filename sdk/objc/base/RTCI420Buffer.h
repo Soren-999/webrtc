@@ -8,9 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <AVFoundation/AVFoundation.h>
-
-#import "RTCYUVPlanarBuffer.h"
+#include <Foundation/NSObjCRuntime.h>
+#import "sdk/objc/RTCMacros.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

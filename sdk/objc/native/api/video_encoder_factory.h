@@ -14,7 +14,7 @@
 #include <memory>
 
 #include "api/video_codecs/video_encoder_factory.h"
-#import "base/RTCVideoEncoderFactory.h"
+#import "sdk/objc/RTCMacros.h"
 
 namespace webrtc {
 

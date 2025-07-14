@@ -9,7 +9,12 @@
  */
 
 #import "RTCPeerConnectionFactoryBuilder.h"
-#import "RTCPeerConnectionFactory+Native.h"
+#include <memory>
+#include <utility>
+#include "api/field_trials_view.h"
+#include "api/peer_connection_interface.h"
+#include "api/scoped_refptr.h"
+#import "sdk/objc/RTCMacros.h"
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_processing.h"

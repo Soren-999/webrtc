@@ -8,6 +8,13 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <AVFoundation/AVCaptureDevice.h>
+#include <CoreFoundation/CFBase.h>
+#include <CoreFoundation/CFDictionary.h>
+#include <CoreFoundation/CFString.h>
+#include <CoreMedia/CMAttachment.h>
+#include <CoreMedia/CMSampleBuffer.h>
+#include <objc/objc.h>
 #import "AVCaptureSession+DevicePosition.h"
 
 BOOL CFStringContainsString(CFStringRef theString, CFStringRef stringToFind) {

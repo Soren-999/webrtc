@@ -8,7 +8,11 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCAudioSource+Private.h"
+#include <MacTypes.h>
+#include "api/media_stream_interface.h"
+#include "api/peerconnection/RTCMediaSource+Private.h"
+#include "api/scoped_refptr.h"
+#import "sdk/objc/RTCMacros.h"
 
 #include "rtc_base/checks.h"
 

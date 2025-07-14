@@ -12,7 +12,6 @@
 #ifndef SDK_OBJC_HELPERS_SCOPED_CFTYPEREF_H_
 #define SDK_OBJC_HELPERS_SCOPED_CFTYPEREF_H_
 
-#include <CoreFoundation/CoreFoundation.h>
 
 namespace webrtc {
 

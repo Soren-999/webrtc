@@ -8,9 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <Foundation/Foundation.h>
-
-#import "RTCVideoCapturer.h"
+#include <Foundation/NSObjCRuntime.h>
+#import "sdk/objc/RTCMacros.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

@@ -11,9 +11,21 @@
 #ifndef SDK_OBJC_NATIVE_SRC_OBJC_AUDIO_DEVICE_H_
 #define SDK_OBJC_NATIVE_SRC_OBJC_AUDIO_DEVICE_H_
 
+#include <AudioUnit/AudioUnit.h>
+#include <CoreAudioTypes/CoreAudioBaseTypes.h>
+#include <Foundation/NSDate.h>
+#include <MacTypes.h>
+#include <objc/NSObjCRuntime.h>
+#include <atomic>
+#include <cstdint>
 #include <memory>
 
+#include "api/audio/audio_device_defines.h"
+#include "api/sequence_checker.h"
 #import "components/audio/RTCAudioDevice.h"
+#include "rtc_base/buffer.h"
+#include "rtc_base/thread_annotations.h"
+#import "sdk/objc/RTCMacros.h"
 
 #include "api/audio/audio_device.h"
 #include "api/environment/environment.h"

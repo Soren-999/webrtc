@@ -14,7 +14,7 @@
 #include "api/audio/audio_device.h"
 #include "api/environment/environment.h"
 #include "api/scoped_refptr.h"
-#import "components/audio/RTCAudioDevice.h"
+#import "sdk/objc/RTCMacros.h"
 
 namespace webrtc {
 

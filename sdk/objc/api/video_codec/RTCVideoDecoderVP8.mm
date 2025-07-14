@@ -9,11 +9,10 @@
  *
  */
 
-#import <Foundation/Foundation.h>
+#include <memory>
+#include "api/environment/environment.h"
+#include "api/video_codecs/video_decoder.h"
 
-#import "RTCNativeVideoDecoder.h"
-#import "RTCNativeVideoDecoderBuilder+Native.h"
-#import "RTCVideoDecoderVP8.h"
 #import "sdk/objc/base/RTCMacros.h"
 
 #include "modules/video_coding/codecs/vp8/include/vp8.h"

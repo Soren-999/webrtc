@@ -8,16 +8,23 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCRtpTransceiver+Private.h"
+#include "api/peerconnection/RTCRtpTransceiver.h"
+#include <Foundation/NSError.h>
+#include <Foundation/NSException.h>
+#include <Foundation/NSString.h>
+#include <MacTypes.h>
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
+#include <vector>
+#include "api/peerconnection/RTCRtpHeaderExtensionCapability.h"
+#include "api/peerconnection/RTCRtpReceiver.h"
+#include "api/rtc_error.h"
+#include "api/rtp_transceiver_direction.h"
+#include "api/rtp_transceiver_interface.h"
+#include "api/scoped_refptr.h"
+#import "sdk/objc/RTCMacros.h"
 
-#import "RTCRtpCodecCapability+Private.h"
-#import "RTCRtpEncodingParameters+Private.h"
-#import "RTCRtpHeaderExtensionCapability+Private.h"
-#import "RTCRtpParameters+Private.h"
-#import "RTCRtpReceiver+Private.h"
-#import "RTCRtpSender+Private.h"
 #import "base/RTCLogging.h"
-#import "helpers/NSString+StdString.h"
 
 #include "api/rtp_parameters.h"
 

@@ -9,16 +9,34 @@
  */
 
 #include "objc_audio_device.h"
+#include <AudioUnit/AudioUnit.h>
+#include <CoreAudioTypes/CoreAudioBaseTypes.h>
+#include <Foundation/NSDate.h>
+#include <MacTypes.h>
+#include <objc/NSObjCRuntime.h>
 
+#include <atomic>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <limits>
 #include <memory>
 
+#include "api/array_view.h"
+#include "api/audio/audio_device_defines.h"
+#include "api/environment/environment.h"
+#include "api/scoped_refptr.h"
+#include "api/sequence_checker.h"
 #import "components/audio/RTCAudioDevice.h"
 #import "helpers/AudioTimeStamp+Nanoseconds.h"
 #include "modules/audio_device/fine_audio_buffer.h"
 #include "objc_audio_device_delegate.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_minmax.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
+#import "sdk/objc/RTCMacros.h"
 
 namespace {
 

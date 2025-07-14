@@ -9,7 +9,15 @@
  */
 
 #import <AudioUnit/AudioUnit.h>
-#import <Foundation/Foundation.h>
+#include <CoreAudioTypes/CoreAudioBaseTypes.h>
+#include <Foundation/NSDate.h>
+#include <MacTypes.h>
+#include <dispatch/dispatch.h>
+#include <objc/NSObjCRuntime.h>
+#include "api/scoped_refptr.h"
+#include "api/sequence_checker.h"
+#include "components/audio/RTCAudioDevice.h"
+#import "sdk/objc/RTCMacros.h"
 
 #import "objc_audio_device.h"
 #import "objc_audio_device_delegate.h"
