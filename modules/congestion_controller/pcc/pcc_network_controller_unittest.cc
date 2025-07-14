@@ -34,7 +34,7 @@ namespace webrtc {
 namespace test {
 namespace {
 
-const DataRate kInitialBitrate = DataRate::KilobitsPerSec(60);
+constexpr DataRate kInitialBitrate = DataRate::KilobitsPerSec(60);
 const Timestamp kDefaultStartTime = Timestamp::Millis(10000000);
 
 constexpr double kDataRateMargin = 0.20;

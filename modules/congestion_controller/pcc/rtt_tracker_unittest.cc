@@ -19,7 +19,7 @@ namespace webrtc {
 namespace pcc {
 namespace test {
 namespace {
-const TimeDelta kInitialRtt = TimeDelta::Micros(10);
+constexpr TimeDelta kInitialRtt = TimeDelta::Micros(10);
 constexpr double kAlpha = 0.9;
 const Timestamp kStartTime = Timestamp::Seconds(0);
 
