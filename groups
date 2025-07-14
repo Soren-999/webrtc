@@ -6,5 +6,6 @@
 ad4c2627af83fc3af20913368007c3b0afb7087b	webrtc-releasers
 cria:project-webrtc-admins              	cria/project-webrtc-admins
 cria:project-webrtc-committers          	cria/project-webrtc-committers
+cria:project-webrtc-submit-access       	cria/project-webrtc-submit-access
 dd041408fe937b6856088fa9e1ad97d4d1bd3b78	chrome-commit-bot
 global:Change-Owner                     	Change Owner
