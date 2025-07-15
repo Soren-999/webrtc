@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbc2bb4_802bd91e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-07-15T13:49:50Z",
+      "side": 1,
+      "message": "As promised in https://webrtc-review.googlesource.com/c/src/+/399200, removing the unnecessary ::testing:: prefix.",
+      "revId": "4ffda0c95d9133225abf3ba74d4015d48e871fe5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
