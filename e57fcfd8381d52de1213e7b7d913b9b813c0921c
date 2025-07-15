@@ -33,6 +33,24 @@
       "message": "I don\u0027t see this reverting `#include \u003cglibconfig.h\u003e` and `#include \u003cglib-object.h\u003e` from the previous change, it instead removes correct headers and includes these unnecessary headers again in other files.",
       "revId": "e57fcfd8381d52de1213e7b7d913b9b813c0921c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8b48f8_0502b61b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-15T15:47:24Z",
+      "side": 1,
+      "message": "extended the ignore list. I don\u0027t even see why IWYU insisted on these but who are we to argue with a tool... we just ignore it ;-)",
+      "parentUuid": "e44bba5c_ce246d53",
+      "revId": "e57fcfd8381d52de1213e7b7d913b9b813c0921c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
