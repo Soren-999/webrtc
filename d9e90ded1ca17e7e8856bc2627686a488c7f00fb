@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9b27ad67_4f2d8af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-15T07:33:26Z",
+      "side": 1,
+      "message": "There are tricks for that too, e.g. using function instead of a constant.\nconst RtpExtenasion kConstant \u003d something;\nCan become \nRtpExtension Constant() { return something; }\n\n\nBut if it is possible to make them constexpr, that would be cleaner. (In c++20 string and vector can be constexpr too)",
+      "parentUuid": "19f90ec5_5e63b4d1",
+      "revId": "d9e90ded1ca17e7e8856bc2627686a488c7f00fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4ecf90a1_e387e24c",
         "filename": "modules/audio_processing/test/conversational_speech/generator_unittest.cc",
         "patchSetId": 2
