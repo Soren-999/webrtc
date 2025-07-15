@@ -16,6 +16,23 @@
       "message": "Jan: more was required but... at least some things were not required, i\u0027ll take that.\n\nAlex, can you please give this (and the other CL) a try to see if it breaks anything on your version?",
       "revId": "e57fcfd8381d52de1213e7b7d913b9b813c0921c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44bba5c_ce246d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-07-15T05:29:23Z",
+      "side": 1,
+      "message": "I don\u0027t see this reverting `#include \u003cglibconfig.h\u003e` and `#include \u003cglib-object.h\u003e` from the previous change, it instead removes correct headers and includes these unnecessary headers again in other files.",
+      "revId": "e57fcfd8381d52de1213e7b7d913b9b813c0921c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
