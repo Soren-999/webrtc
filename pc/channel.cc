@@ -1113,7 +1113,13 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   last_recv_params_ = recv_params;
 
-  if (needs_send_params_update) {
+  if (!needs_send_params_update) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Skippable send params update, type = " << type;
+  } else {
+    RTC_LOG(LS_ERROR) << "DEBUG: Necessary send params update";
+  }
+  if (type == SdpType::kAnswer || type == SdpType::kPrAnswer ||
+      needs_send_params_update) {
     if (!media_send_channel()->SetSenderParameters(send_params)) {
       error_desc = StringFormat(
           "Failed to set send parameters for m-section with mid='%s'.",
