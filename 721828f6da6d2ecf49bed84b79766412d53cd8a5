@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6bc542_d283a7ef",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-07-15T15:49:45Z",
+      "side": 1,
+      "message": "This should probably be changed to allow the name to stay the same even if the hash/size/content changes",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 43
+      },
+      "revId": "721828f6da6d2ecf49bed84b79766412d53cd8a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
