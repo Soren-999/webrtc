@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "810b4d11_0a394598",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-15T14:53:54Z",
+      "side": 1,
+      "message": "Intentional. It was used in a nonw-deleted debugging statement, but enums with ToString functions should have AbslStringify, so I kept it.\n(There\u0027s a ton of \u003c\u003c operators in the codebase calling SdpTypeToString() - we can shorten the codebase by replacing them.)",
+      "parentUuid": "fb4691d9_2ea53381",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 1
+      },
+      "revId": "cbd498010245974fad12d5842c72036ce491a06d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15a38db_3f54188d",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-07-15T14:39:59Z",
       "side": 1,
       "message": "You can move `needs_send_params_update \u003d true;` from line 1085 to line 1057 and keep this check as is, or simply remove `needs_send_params_update` all together.",
+      "range": {
+        "startLine": 1118,
+        "startChar": 6,
+        "endLine": 1118,
+        "endChar": 62
+      },
+      "revId": "cbd498010245974fad12d5842c72036ce491a06d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e66ea23_1b61d5e5",
+        "filename": "pc/channel.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-15T14:53:54Z",
+      "side": 1,
+      "message": "Since it\u0027s only set when type is kAnswer or kPrAnswer, it\u0027s possible to delete it. Gone!",
+      "parentUuid": "a15a38db_3f54188d",
       "range": {
         "startLine": 1118,
         "startChar": 6,
