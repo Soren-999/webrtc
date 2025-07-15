@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c4943d_7d3edcae",
+        "filename": "g3doc/become_a_committer.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-15T12:42:39Z",
+      "side": 1,
+      "message": "Isn\u0027t this a duplication of https://webrtc-review.googlesource.com/c/src/+/399860?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 168
+      },
+      "revId": "b8d1c8b065840a873ccdc013d191bebd10353e8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
