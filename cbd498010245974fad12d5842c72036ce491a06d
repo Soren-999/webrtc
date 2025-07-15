@@ -16,6 +16,69 @@
       "message": "There are four places where descriptions should be updated. Updating all 4 led to strange errors in strange places. This CL tries to deal with only one update.",
       "revId": "cbd498010245974fad12d5842c72036ce491a06d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c0bf9f_e28b6cfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-07-15T14:39:59Z",
+      "side": 1,
+      "message": "I can only offer some style related comments",
+      "revId": "cbd498010245974fad12d5842c72036ce491a06d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4691d9_2ea53381",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-07-15T14:39:59Z",
+      "side": 1,
+      "message": "Is this an unintended change? I can\u0027t see that it\u0027s being used anywhere.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 1
+      },
+      "revId": "cbd498010245974fad12d5842c72036ce491a06d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15a38db_3f54188d",
+        "filename": "pc/channel.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-07-15T14:39:59Z",
+      "side": 1,
+      "message": "You can move `needs_send_params_update \u003d true;` from line 1085 to line 1057 and keep this check as is, or simply remove `needs_send_params_update` all together.",
+      "range": {
+        "startLine": 1118,
+        "startChar": 6,
+        "endLine": 1118,
+        "endChar": 62
+      },
+      "revId": "cbd498010245974fad12d5842c72036ce491a06d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
