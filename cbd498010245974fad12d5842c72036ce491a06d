@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0685a9_d452e8b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-15T14:14:27Z",
+      "side": 1,
+      "message": "There are four places where descriptions should be updated. Updating all 4 led to strange errors in strange places. This CL tries to deal with only one update.",
+      "revId": "cbd498010245974fad12d5842c72036ce491a06d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
