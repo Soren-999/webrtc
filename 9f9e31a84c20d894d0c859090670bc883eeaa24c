@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b23a49b_0ead0167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-15T13:13:12Z",
+      "side": 1,
+      "message": "Cleanup. If it passes, it\u0027s good to submit.",
+      "revId": "9f9e31a84c20d894d0c859090670bc883eeaa24c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
