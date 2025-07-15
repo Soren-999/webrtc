@@ -9,9 +9,10 @@
  */
 
 #include "sdk/objc/native/src/objc_video_renderer.h"
+#include <CoreFoundation/CFCGTypes.h>
+#include <CoreGraphics/CGGeometry.h>
 
-#import "base/RTCVideoFrame.h"
-#import "base/RTCVideoRenderer.h"
+#include "api/video/video_frame.h"
 #import "sdk/objc/base/RTCMacros.h"
 
 #include "sdk/objc/native/src/objc_video_frame.h"

@@ -13,8 +13,8 @@
 
 #include <memory>
 
+#include "RTCMacros.h"
 #include "api/video_codecs/video_decoder_factory.h"
-#import "base/RTCVideoDecoderFactory.h"
 
 namespace webrtc {
 

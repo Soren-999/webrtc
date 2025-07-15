@@ -8,9 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <Foundation/Foundation.h>
 
-#import "base/RTCVideoEncoder.h"
 #import "sdk/objc/base/RTCMacros.h"
 
 // NativeVideoEncoder pretends to conform to RTCVideoEncoder protocol, but

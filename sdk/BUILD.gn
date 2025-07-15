@@ -523,6 +523,7 @@ if (is_ios || is_mac) {
 
       deps = [
         ":audio_device_api_objc",
+        ":base_objc",
         ":core_audio_helpers_objc",
         "../api:array_view",
         "../api:make_ref_counted",
@@ -536,6 +537,7 @@ if (is_ios || is_mac) {
         "../rtc_base:buffer",
         "../rtc_base:checks",
         "../rtc_base:logging",
+        "../rtc_base:macromagic",
         "../rtc_base:safe_minmax",
         "../rtc_base:threading",
         "../rtc_base:timeutils",
@@ -565,6 +567,7 @@ if (is_ios || is_mac) {
       deps = [
         ":audio_device_api_objc",
         ":audio_device_objc",
+        ":base_objc",
         "../api:make_ref_counted",
         "../api:scoped_refptr",
         "../api/audio:audio_device",
@@ -813,7 +816,9 @@ if (is_ios || is_mac) {
         ":base_objc",
         ":helpers_objc",
         ":wrapped_native_codec_objc",
+        "../api/environment",
         "../api/video_codecs:scalability_mode",
+        "../api/video_codecs:video_codecs_api",
         "../modules/video_coding:webrtc_vp8",
         "../modules/video_coding:webrtc_vp8_scalability",
       ]
@@ -833,7 +838,9 @@ if (is_ios || is_mac) {
         ":base_objc",
         ":helpers_objc",
         ":wrapped_native_codec_objc",
+        "../api/environment",
         "../api/video_codecs:scalability_mode",
+        "../api/video_codecs:video_codecs_api",
         "../modules/video_coding:webrtc_vp9",
       ]
     }
@@ -849,6 +856,8 @@ if (is_ios || is_mac) {
       deps = [
         ":base_objc",
         ":wrapped_native_codec_objc",
+        "../api/environment",
+        "../api/video_codecs:video_codecs_api",
         "../media:rtc_media_base",
         "../modules/video_coding/codecs/av1:dav1d_decoder",
       ]
@@ -917,6 +926,7 @@ if (is_ios || is_mac) {
         ":videoframebuffer_objc",
         "../api:libjingle_peerconnection_api",
         "../api:media_stream_interface",
+        "../api/video:video_frame",
       ]
     }
 
@@ -936,6 +946,7 @@ if (is_ios || is_mac) {
       deps = [
         ":base_objc",
         "../api:media_stream_interface",
+        "../api:scoped_refptr",
         "../rtc_base:checks",
       ]
     }
@@ -964,6 +975,7 @@ if (is_ios || is_mac) {
         "../modules/video_coding:video_codec_interface",
         "../rtc_base:refcount",
         "../rtc_base:safe_conversions",
+        "//third_party/abseil-cpp/absl/container:inlined_vector",
       ]
     }
 
@@ -1119,10 +1131,12 @@ if (is_ios || is_mac) {
         "../api:field_trials_view",
         "../api:libjingle_peerconnection_api",
         "../api:media_stream_interface",
+        "../api:rtc_error",
         "../api:rtc_event_log_output_file",
         "../api:rtc_stats_api",
         "../api:rtp_parameters",
         "../api:rtp_sender_interface",
+        "../api:rtp_transceiver_direction",
         "../api:scoped_refptr",
         "../api/audio:audio_device",
         "../api/audio:audio_processing",
@@ -1738,8 +1752,14 @@ if (is_ios || is_mac) {
         ":vpx_codec_constants",
         ":wrapped_native_codec_objc",
         "../api:make_ref_counted",
+        "../api:media_stream_interface",
+        "../api:scoped_refptr",
         "../api/environment",
+        "../api/units:data_rate",
+        "../api/video:encoded_image",
+        "../api/video:render_resolution",
         "../api/video:video_frame",
+        "../api/video:video_frame_type",
         "../api/video:video_rtp_headers",
         "../api/video_codecs:video_codecs_api",
         "../common_video",
@@ -1752,6 +1772,7 @@ if (is_ios || is_mac) {
         "../rtc_base:logging",
         "../rtc_base:timestamp_aligner",
         "../rtc_base:timeutils",
+        "//third_party/abseil-cpp/absl/memory",
       ]
     }
 

@@ -8,9 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "RTCMacros.h"
 #import "RTCVideoEncoderSettings+Private.h"
-
-#import "helpers/NSString+StdString.h"
+#include "RTCVideoEncoderSettings.h"
+#include "api/video_codecs/video_codec.h"
 
 @implementation RTC_OBJC_TYPE (RTCVideoEncoderSettings)
 (Private)

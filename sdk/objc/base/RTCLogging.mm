@@ -9,6 +9,9 @@
  */
 
 #import "RTCLogging.h"
+#include <Foundation/NSString.h>
+#include <objc/objc.h>
+#include <cstring>
 
 #include "rtc_base/logging.h"
 

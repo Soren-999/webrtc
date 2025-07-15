@@ -8,7 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <Foundation/Foundation.h>
+#include <Foundation/NSObjCRuntime.h>
+#include <objc/objc.h>
 
 #import "sdk/objc/base/RTCMacros.h"
 

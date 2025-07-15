@@ -8,7 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <Foundation/Foundation.h>
+#include <CoreFoundation/CFCGTypes.h>
+#include <Foundation/NSObjCRuntime.h>
 #if TARGET_OS_IPHONE
 #import <UIKit/UIKit.h>
 #endif

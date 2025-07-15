@@ -9,8 +9,8 @@
  */
 
 #import "RTCFieldTrials.h"
-
-#include <memory>
+#include <Foundation/NSString.h>
+#include <cstddef>
 
 #import "base/RTCLogging.h"
 

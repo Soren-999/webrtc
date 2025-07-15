@@ -8,7 +8,9 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCRtpEncodingParameters.h"
+#include <Foundation/NSObjCRuntime.h>
+#include <objc/NSObjCRuntime.h>
+#include "RTCMacros.h"
 
 #include "api/rtp_parameters.h"
 

@@ -11,8 +11,8 @@
 #ifndef SDK_OBJC_NATIVE_SRC_OBJC_VIDEO_FRAME_H_
 #define SDK_OBJC_NATIVE_SRC_OBJC_VIDEO_FRAME_H_
 
+#include "RTCMacros.h"
 #include "api/video/video_frame.h"
-#import "base/RTCVideoFrame.h"
 
 namespace webrtc {
 

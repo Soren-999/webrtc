@@ -13,9 +13,9 @@
 
 #include <memory>
 
+#include "RTCMacros.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
-#import "base/RTCVideoRenderer.h"
 
 namespace webrtc {
 

@@ -9,10 +9,19 @@
  */
 
 #include "sdk/objc/native/src/objc_video_track_source.h"
+#include <cstdint>
+#include <optional>
 
-#import "base/RTCVideoFrame.h"
-#import "base/RTCVideoFrameBuffer.h"
-#import "components/video_frame_buffer/RTCCVPixelBuffer.h"
+#include "RTCMacros.h"
+#include "api/make_ref_counted.h"
+#include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
+#include "api/video/video_frame.h"
+#include "api/video/video_frame_buffer.h"
+#include "api/video/video_rotation.h"
+#include "media/base/adapted_video_track_source.h"
+#include "media/base/video_common.h"
+#include "rtc_base/time_utils.h"
 
 #include "api/video/i420_buffer.h"
 #include "sdk/objc/native/src/objc_frame_buffer.h"

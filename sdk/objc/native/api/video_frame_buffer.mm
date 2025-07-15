@@ -10,7 +10,10 @@
 
 #include "sdk/objc/native/api/video_frame_buffer.h"
 
+#include "RTCMacros.h"
 #include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
+#include "api/video/video_frame_buffer.h"
 #include "sdk/objc/native/src/objc_frame_buffer.h"
 
 namespace webrtc {

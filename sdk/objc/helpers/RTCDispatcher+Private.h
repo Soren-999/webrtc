@@ -8,7 +8,9 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <dispatch/dispatch.h>
 #import "RTCDispatcher.h"
+#include "RTCMacros.h"
 
 @interface RTC_OBJC_TYPE (RTCDispatcher)
 ()

@@ -8,11 +8,11 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCVideoRendererAdapter.h"
-
-#import "base/RTCVideoRenderer.h"
-
-#include "api/media_stream_interface.h"
+#include <Foundation/NSObjCRuntime.h>
+#include <objc/NSObjCRuntime.h>
+#include "RTCMacros.h"
+#include "api/video/video_frame.h"
+#include "api/video/video_sink_interface.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

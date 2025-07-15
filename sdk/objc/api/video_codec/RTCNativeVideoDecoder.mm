@@ -8,10 +8,12 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <Foundation/Foundation.h>
+#include <MacTypes.h>
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
+#include <cstdint>
+#include "RTCVideoDecoder.h"
 
-#import "RTCNativeVideoDecoder.h"
-#import "helpers/NSString+StdString.h"
 #include "rtc_base/checks.h"
 #import "sdk/objc/base/RTCMacros.h"
 

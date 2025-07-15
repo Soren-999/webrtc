@@ -9,14 +9,12 @@
  */
 
 #import "RTCMTLI420Renderer.h"
-
-#import <Metal/Metal.h>
-#import <MetalKit/MetalKit.h>
-
-#import "base/RTCI420Buffer.h"
-#import "base/RTCLogging.h"
-#import "base/RTCVideoFrame.h"
-#import "base/RTCVideoFrameBuffer.h"
+#include <MacTypes.h>
+#include <Metal/MTLPixelFormat.h>
+#include <Metal/MTLTexture.h>
+#include <Metal/MTLTypes.h>
+#include <objc/objc.h>
+#include "RTCMacros.h"
 
 #import "RTCMTLRenderer+Private.h"
 

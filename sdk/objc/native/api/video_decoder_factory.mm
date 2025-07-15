@@ -12,6 +12,8 @@
 
 #include <memory>
 
+#include "RTCMacros.h"
+#include "api/video_codecs/video_decoder_factory.h"
 #include "sdk/objc/native/src/objc_video_decoder_factory.h"
 
 namespace webrtc {

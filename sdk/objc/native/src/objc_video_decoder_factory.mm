@@ -9,24 +9,22 @@
  */
 
 #include "sdk/objc/native/src/objc_video_decoder_factory.h"
+#include <MacTypes.h>
+#include <cstdint>
+#include <memory>
+#include <string>
+#include <vector>
 
-#import "base/RTCVideoDecoder.h"
-#import "base/RTCVideoDecoderFactory.h"
-#import "base/RTCVideoFrame.h"
-#import "base/RTCVideoFrameBuffer.h"
-#import "components/video_codec/RTCCodecSpecificInfoH264.h"
-#import "sdk/objc/api/peerconnection/RTCEncodedImage+Private.h"
-#import "sdk/objc/api/peerconnection/RTCVideoCodecInfo+Private.h"
-#import "sdk/objc/api/video_codec/RTCNativeVideoDecoderBuilder+Native.h"
+#include "api/environment/environment.h"
+#include "api/make_ref_counted.h"
+#include "api/video/encoded_image.h"
+#include "api/video/video_frame.h"
+#include "api/video/video_rotation.h"
 #import "sdk/objc/base/RTCMacros.h"
-#import "sdk/objc/helpers/NSString+StdString.h"
 
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_decoder.h"
-#include "modules/video_coding/include/video_codec_interface.h"
 #include "modules/video_coding/include/video_error_codes.h"
-#include "rtc_base/logging.h"
-#include "rtc_base/time_utils.h"
 #include "sdk/objc/native/src/objc_frame_buffer.h"
 
 namespace webrtc {

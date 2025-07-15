@@ -11,7 +11,9 @@
 #ifndef SDK_OBJC_NATIVE_SRC_OBJC_VIDEO_ENCODER_FACTORY_H_
 #define SDK_OBJC_NATIVE_SRC_OBJC_VIDEO_ENCODER_FACTORY_H_
 
-#import <Foundation/Foundation.h>
+#include <memory>
+#include <vector>
+#include "api/video_codecs/video_encoder.h"
 
 #include <optional>
 #include <string>

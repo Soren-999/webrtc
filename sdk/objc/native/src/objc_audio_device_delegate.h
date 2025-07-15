@@ -11,10 +11,10 @@
 #ifndef SDK_OBJC_NATIVE_SRC_OBJC_AUDIO_DEVICE_DELEGATE_H_
 #define SDK_OBJC_NATIVE_SRC_OBJC_AUDIO_DEVICE_DELEGATE_H_
 
+#include "RTCMacros.h"
 #include "api/scoped_refptr.h"
 #include "rtc_base/thread.h"
 
-#import "components/audio/RTCAudioDevice.h"
 
 namespace webrtc {
 namespace objc_adm {

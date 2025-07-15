@@ -8,8 +8,9 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <CoreAudioTypes/CoreAudioTypes.h>
+#include <CoreAudioTypes/CoreAudioBaseTypes.h>
 
+#include <cstdint>
 #include <optional>
 
 std::optional<int64_t> AudioTimeStampGetNanoseconds(

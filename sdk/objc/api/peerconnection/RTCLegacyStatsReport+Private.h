@@ -8,7 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCLegacyStatsReport.h"
+#include <Foundation/NSObjCRuntime.h>
+#include "RTCMacros.h"
 
 #include "api/legacy_stats_types.h"
 

@@ -8,9 +8,9 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCDataChannelConfiguration+Private.h"
-
-#import "helpers/NSString+StdString.h"
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
+#include "RTCMacros.h"
 
 @implementation RTC_OBJC_TYPE (RTCDataChannelConfiguration)
 

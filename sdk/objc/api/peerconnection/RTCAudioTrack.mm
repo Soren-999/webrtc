@@ -8,12 +8,13 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCAudioTrack+Private.h"
+#include <Foundation/NSException.h>
+#include <string>
+#include "RTCMacros.h"
+#include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 
-#import "RTCAudioSource+Private.h"
 #import "RTCMediaStreamTrack+Private.h"
-#import "RTCPeerConnectionFactory+Private.h"
-#import "helpers/NSString+StdString.h"
 
 #include "rtc_base/checks.h"
 

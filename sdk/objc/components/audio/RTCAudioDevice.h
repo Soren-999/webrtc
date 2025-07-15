@@ -9,7 +9,13 @@
  */
 
 #import <AudioUnit/AudioUnit.h>
-#import <Foundation/Foundation.h>
+#include <CoreAudioTypes/CoreAudioBaseTypes.h>
+#include <Foundation/NSDate.h>
+#include <Foundation/NSObjCRuntime.h>
+#include <MacTypes.h>
+#include <dispatch/dispatch.h>
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
 
 #import "sdk/objc/base/RTCMacros.h"
 

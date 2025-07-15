@@ -10,8 +10,11 @@
  */
 
 #import "RTCH264ProfileLevelId.h"
+#include <Foundation/NSString.h>
+#include <optional>
+#include <string>
+#include "RTCMacros.h"
 
-#import "helpers/NSString+StdString.h"
 #if defined(WEBRTC_IOS)
 #import "UIDevice+H264Profile.h"
 #endif

@@ -11,7 +11,13 @@
 
 #include "sdk/objc/components/video_codec/nalu_rewriter.h"
 
-#include <CoreFoundation/CoreFoundation.h>
+#include <CoreFoundation/CFBase.h>
+#include <CoreFoundation/CFByteOrder.h>
+#include <CoreMedia/CMBlockBuffer.h>
+#include <CoreMedia/CMFormatDescription.h>
+#include <CoreMedia/CMMemoryPool.h>
+#include <CoreMedia/CMSampleBuffer.h>
+#include <MacTypes.h>
 
 #include <cstddef>
 #include <cstdint>

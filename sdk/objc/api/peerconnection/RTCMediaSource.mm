@@ -8,7 +8,11 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "api/peerconnection/RTCMediaSource.h"
+#include "RTCMacros.h"
 #import "RTCMediaSource+Private.h"
+#include "api/media_stream_interface.h"
+#include "api/scoped_refptr.h"
 
 #include "rtc_base/checks.h"
 

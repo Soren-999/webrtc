@@ -9,14 +9,13 @@
  */
 
 #import "RTCRtpSource.h"
-#import "RTCRtpSource+Private.h"
-
-#import "base/RTCLogging.h"
-#import "helpers/NSString+StdString.h"
+#include <CoreFoundation/CFDate.h>
+#include <MacTypes.h>
+#include <cmath>
+#include <cstdint>
+#include "RTCMacros.h"
 
 #include <optional>
-#include "api/rtp_parameters.h"
-#include "api/scoped_refptr.h"
 #include "api/transport/rtp/rtp_source.h"
 
 @implementation RTC_OBJC_TYPE (RTCRtpSource) {

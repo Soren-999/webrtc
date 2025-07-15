@@ -8,12 +8,15 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCRtpCodecCapability+Private.h"
+#include <MacTypes.h>
+#include <optional>
+#include <string>
+#include "RTCMacros.h"
+#include "api/media_types.h"
+#include "api/rtp_parameters.h"
 
 #import "RTCMediaStreamTrack.h"
-#import "helpers/NSString+StdString.h"
 
-#include "media/base/media_constants.h"
 #include "rtc_base/checks.h"
 
 @implementation RTC_OBJC_TYPE (RTCRtpCodecCapability)

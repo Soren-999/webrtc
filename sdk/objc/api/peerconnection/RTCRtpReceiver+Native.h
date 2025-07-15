@@ -8,7 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCRtpReceiver.h"
+#include <Foundation/NSObjCRuntime.h>
+#include "RTCMacros.h"
 
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/scoped_refptr.h"

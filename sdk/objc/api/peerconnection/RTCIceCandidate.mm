@@ -8,12 +8,14 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import "RTCIceCandidate+Private.h"
+#include <Foundation/NSException.h>
+#include <string>
+#include "RTCMacros.h"
+#include "api/jsep.h"
 
 #include <memory>
 
 #import "base/RTCLogging.h"
-#import "helpers/NSString+StdString.h"
 
 @implementation RTC_OBJC_TYPE (RTCIceCandidate)
 

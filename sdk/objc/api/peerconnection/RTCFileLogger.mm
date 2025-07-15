@@ -9,6 +9,15 @@
  */
 
 #import "RTCFileLogger.h"
+#include <Foundation/NSException.h>
+#include <Foundation/NSPathUtilities.h>
+#include <MacTypes.h>
+#include <objc/NSObjCRuntime.h>
+#include <objc/objc.h>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include "RTCMacros.h"
 
 #include <memory>
 

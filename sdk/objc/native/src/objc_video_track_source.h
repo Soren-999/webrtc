@@ -11,7 +11,8 @@
 #ifndef SDK_OBJC_CLASSES_VIDEO_OBJC_VIDEO_TRACK_SOURCE_H_
 #define SDK_OBJC_CLASSES_VIDEO_OBJC_VIDEO_TRACK_SOURCE_H_
 
-#import "base/RTCVideoCapturer.h"
+#include <optional>
+#include "media/base/video_broadcaster.h"
 
 #include "media/base/adapted_video_track_source.h"
 #include "rtc_base/timestamp_aligner.h"
