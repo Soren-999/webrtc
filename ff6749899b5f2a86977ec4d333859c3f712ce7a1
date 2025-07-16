@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda89605_f048c6b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-16T16:27:46Z",
+      "side": 1,
+      "message": "third_party/webrtc/modules/portal/xdg_session_details.h used to be included by xdg_desktop_portal_utils.h.\n\nRemoting should either include that directly or we move the session details to the portal utils. Looks like this may have been transitional:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/linux/wayland/xdg_session_details.h;l\u003d15?q\u003d%22xdg_session_details.h%22\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nJan: thoughts?",
+      "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
