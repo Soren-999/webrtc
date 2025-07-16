@@ -26,7 +26,14 @@ enum class FullScreenDetectorResult {
   kUnknown = 0,
   kSuccess = 1,
   kFailureDueToSameTitleWindows = 2,
-  kMaxValue = kFailureDueToSameTitleWindows
+  kFailureDueToSlideShowWasNotChosen = 3,
+  kMaxValue = kFailureDueToSlideShowWasNotChosen
+};
+
+enum class SlideShowCreationState {
+  kBeforeCapture = 0,
+  kAfterCapture = 1,
+  kMaxValue = kAfterCapture
 };
 
 namespace webrtc {
@@ -42,6 +49,9 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
       int64_t timestamp) const override;
+
+  void SetSlideShowCreationStateForTest(
+      bool was_slide_show_created_after = true) override;
 
  private:
   WindowType GetWindowType(HWND window) const;
@@ -61,6 +71,8 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   bool IsEditorWindow(HWND window) const;
 
   bool IsSlideShowWindow(HWND window) const;
+
+  mutable SlideShowCreationState slide_show_create_state_;
 
   mutable FullScreenDetectorResult full_screen_detector_result_;
 };

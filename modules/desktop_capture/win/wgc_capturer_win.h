@@ -112,7 +112,8 @@ class WgcCapturerWin : public DesktopCapturer {
   // Used in WgcCapturerTests.
   bool IsSourceBeingCaptured(SourceId id);
   void SetUpFullScreenDetectorForTest(bool use_heuristic,
-                                      DesktopCapturer::SourceId source_id);
+                                      DesktopCapturer::SourceId source_id,
+                                      bool was_slide_show_created_after = true);
 
  private:
   typedef HRESULT(WINAPI* CreateDispatcherQueueControllerFunc)(
