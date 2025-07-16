@@ -22,6 +22,30 @@
       },
       "revId": "a07370423afdb25ebe83400c47e404c165fbbbbc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a31716b_47932243",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-07-16T06:47:25Z",
+      "side": 1,
+      "message": "Updated. Not sure if there is any short-form link for that.",
+      "parentUuid": "1a63a1b9_aca4da42",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "a07370423afdb25ebe83400c47e404c165fbbbbc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
