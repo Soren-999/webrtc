@@ -22,6 +22,30 @@
       },
       "revId": "aceb93ed872750ed1af838e4c10c361d94c11959",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4b6b42_b9dd79ec",
+        "filename": "test/testsupport/jpeg_frame_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-07-16T08:51:18Z",
+      "side": 0,
+      "message": "Ah, with a fix for the underlying issue as well, great :)",
+      "parentUuid": "7e5feef0_63172140",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "aceb93ed872750ed1af838e4c10c361d94c11959",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
