@@ -26,8 +26,46 @@ enum class FullScreenDetectorResult {
   kUnknown = 0,
   kSuccess = 1,
   kFailureDueToSameTitleWindows = 2,
-  kMaxValue = kFailureDueToSameTitleWindows
+  kFailureDueToSlideShowWasNotChosen = 3,
+  kMaxValue = kFailureDueToSlideShowWasNotChosen
 };
+
+template <typename Sink>
+void AbslStringify(Sink& sink, FullScreenDetectorResult e) {
+  switch (e) {
+    case FullScreenDetectorResult::kUnknown:
+      sink.Append("kUnknown");
+      break;
+    case FullScreenDetectorResult::kSuccess:
+      sink.Append("kSuccess");
+      break;
+    case FullScreenDetectorResult::kFailureDueToSameTitleWindows:
+      sink.Append("kFailureDueToSameTitleWindows");
+      break;
+    case FullScreenDetectorResult::kFailureDueToSlideShowWasNotChosen:
+      sink.Append("kFailureDueToSlideShowWasNotChosen");
+      break;
+  }
+}
+
+enum class SlideShowCreationState {
+  kBeforeCapture = 0,
+  kAfterCapture = 1,
+  kMaxValue = kAfterCapture
+};
+
+template <typename Sink>
+void AbslStringify(Sink& sink, SlideShowCreationState e) {
+  switch (e) {
+    case SlideShowCreationState::kBeforeCapture:
+      sink.Append("kBeforeCapture");
+      break;
+    case SlideShowCreationState::kAfterCapture:
+      sink.Append("kAfterCapture");
+      break;
+  }
+}
+
 
 namespace webrtc {
 
@@ -42,6 +80,8 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
       int64_t timestamp) const override;
+
+  void SetSlideShowCreationStateForTest(bool was_created_after = true) override;
 
  private:
   WindowType GetWindowType(HWND window) const;
@@ -61,6 +101,8 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   bool IsEditorWindow(HWND window) const;
 
   bool IsSlideShowWindow(HWND window) const;
+
+  mutable SlideShowCreationState slide_show_create_state_;
 
   mutable FullScreenDetectorResult full_screen_detector_result_;
 };

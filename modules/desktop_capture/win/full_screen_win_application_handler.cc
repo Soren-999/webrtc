@@ -47,7 +47,9 @@ bool CheckWindowClassName(HWND window, const wchar_t* class_name) {
   // need to have a buffer bigger than that.
   constexpr size_t kMaxClassNameLength = 256;
   WCHAR buffer[kMaxClassNameLength];
+  RTC_LOG(LS_ERROR) << "::IsWindow(window) " << ::IsWindow(window);
 
+  
   const int length = ::GetClassNameW(window, buffer, kMaxClassNameLength);
   if (length <= 0) {
     return false;
@@ -109,17 +111,21 @@ DesktopCapturer::SourceList GetProcessWindows(
 FullScreenPowerPointHandler::FullScreenPowerPointHandler(
     DesktopCapturer::SourceId sourceId)
     : FullScreenApplicationHandler(sourceId),
+      slide_show_create_state_(SlideShowCreationState::kBeforeCapture),
       full_screen_detector_result_(FullScreenDetectorResult::kUnknown) {}
 
 DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
     int64_t timestamp) const {
   if (!UseHeuristicFullscreenPowerPointWindows() || window_list.empty()) {
+    RTC_LOG(LS_ERROR) << __func__;
+
     return 0;
   }
 
   HWND original_window = reinterpret_cast<HWND>(GetSourceId());
   if (GetWindowType(original_window) != WindowType::kEditor) {
+    RTC_LOG(LS_ERROR) << __func__;
     return 0;
   }
 
@@ -129,13 +135,17 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
   // No relevant windows with the same process id as the `original_window` were
   // found.
   if (powerpoint_windows.empty()) {
+    slide_show_create_state_ = SlideShowCreationState::kAfterCapture;
+    RTC_LOG(LS_ERROR) << __func__ << " source id " << GetSourceId();
     return 0;
   }
 
+  bool do_same_title_editors_exist = false;
+  bool does_slide_show_exist = false;
   DesktopCapturer::SourceId full_screen_slide_show_id = 0;
   const std::string original_document_title =
       GetDocumentTitleFromEditor(original_window);
-  auto result = FullScreenDetectorResult::kUnknown;
+  auto result = full_screen_detector_result_;
   for (const auto& source : powerpoint_windows) {
     HWND window = reinterpret_cast<HWND>(source.id);
 
@@ -144,23 +154,54 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     // slide show.
     if (GetWindowType(window) == WindowType::kEditor &&
         GetDocumentTitleFromEditor(window) == original_document_title) {
-      result = FullScreenDetectorResult::kFailureDueToSameTitleWindows;
-      return 0;
+      do_same_title_editors_exist = true;
+      RTC_LOG(LS_ERROR) << __func__;
     }
 
     // Looking for fullscreen slide show window for the corresponding editor
     // document.
     if (GetWindowType(window) == WindowType::kSlideShow &&
         GetDocumentTitleFromSlideShow(window) == original_document_title) {
-      result = FullScreenDetectorResult::kSuccess;
+      does_slide_show_exist = true;
       full_screen_slide_show_id = source.id;
     }
   }
+  if(does_slide_show_exist){
+    if (slide_show_create_state_ == SlideShowCreationState::kBeforeCapture){
+      full_screen_slide_show_id = 0;
+      result = FullScreenDetectorResult::kFailureDueToSlideShowWasNotChosen;
+    } else if(do_same_title_editors_exist){
+      full_screen_slide_show_id = 0;
+      result = FullScreenDetectorResult::kFailureDueToSameTitleWindows;
+    } else {
+      result = FullScreenDetectorResult::kSuccess;
+    }
+  } else{
+    RTC_LOG(LS_ERROR) << " slide_show_create_state_  "
+                      << slide_show_create_state_;
+    slide_show_create_state_ = SlideShowCreationState::kAfterCapture;
+    RTC_LOG(LS_ERROR) << "changed slide_show_create_state_  "
+                      << slide_show_create_state_;
+  }
+
   if (full_screen_detector_result_ != result) {
+    // add tests for this
+    // logging should only happen once
+      RTC_LOG(LS_ERROR) << "full_screen_slide_show_id  "
+                        << full_screen_slide_show_id;
+    RTC_LOG(LS_ERROR) << " logging result " << result;
     full_screen_detector_result_ = result;
     RecordFullScreenDetectorResult(result);
   }
   return full_screen_slide_show_id;
+}
+
+void FullScreenPowerPointHandler::SetSlideShowCreationStateForTest(bool was_created_after) {
+  if(was_created_after){
+    slide_show_create_state_ = SlideShowCreationState::kAfterCapture;
+  } else {
+    slide_show_create_state_ = SlideShowCreationState::kBeforeCapture;
+  }
 }
 
 FullScreenPowerPointHandler::WindowType

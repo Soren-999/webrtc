@@ -16,6 +16,7 @@
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
 #include "rtc_base/time_utils.h"
+#include "rtc_base/logging.h"
 
 #if defined(WEBRTC_WIN)
 #include "modules/desktop_capture/win/full_screen_win_application_handler.h"
@@ -71,7 +72,27 @@ void FullScreenWindowDetector::UpdateWindowListIfNeeded(
   DesktopCapturer::SourceList window_list;
   if (get_sources(&window_list)) {
     last_update_time_ms_ = TimeMillis();
+
+#if defined(WEBRTC_WIN)
+    bool is_original_source = ::IsWindow(reinterpret_cast<HWND>(original_source_id));
+    bool is_source_enumerated = false;
+    // Don't swap list if the original source is not found in the window_list.
+    for(auto& source: window_list){
+      if(source.id == original_source_id){
+        is_source_enumerated = true;
+      }
+    }
+    if(is_source_enumerated == is_original_source){
+      window_list_.swap(window_list);
+    }
+    else {
+    RTC_LOG(LS_ERROR) << "iswindow exist " << ::IsWindow(reinterpret_cast<HWND>(original_source_id));
+    RTC_LOG(LS_ERROR) << "incorrect enumeration size " << window_list.size();
+    }
+#elif
     window_list_.swap(window_list);
+#endif
+
   }
 }
 
@@ -96,12 +117,17 @@ void FullScreenWindowDetector::CreateApplicationHandlerIfNeeded(
 }
 
 void FullScreenWindowDetector::CreateFullScreenApplicationHandlerForTest(
-    DesktopCapturer::SourceId source_id) {
+    DesktopCapturer::SourceId source_id, 
+  bool was_created_after ) {
   if (app_handler_) {
     return;
   }
 #if defined(WEBRTC_WIN)
   app_handler_ = std::make_unique<FullScreenPowerPointHandler>(source_id);
+  if(app_handler_){
+    app_handler_->SetSlideShowCreationStateForTest(was_created_after);
+  }
+
 #endif
 }
 

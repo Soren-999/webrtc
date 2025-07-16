@@ -51,6 +51,8 @@ class FullScreenApplicationHandler {
     return use_heuristic_fullscreen_powerpoint_windows_;
   }
 
+  virtual void SetSlideShowCreationStateForTest(bool was_created_after) {}
+
  private:
   // `use_heuristic_fullscreen_powerpoint_windows_` is used to implement a
   // killswitch.

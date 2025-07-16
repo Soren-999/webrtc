@@ -76,7 +76,9 @@ class FullScreenWindowDetector
 
   // Used for tests.
   void CreateFullScreenApplicationHandlerForTest(
-      DesktopCapturer::SourceId source_id);
+      DesktopCapturer::SourceId source_id,
+  bool was_created_after = true
+    );
 
  protected:
   std::unique_ptr<FullScreenApplicationHandler> app_handler_;
