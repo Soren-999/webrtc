@@ -52,6 +52,24 @@
       "parentUuid": "812f9f7e_000e88fe",
       "revId": "9e9d2db585e99c9805f313fec318131b07c629e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b40c916_52cfa87c",
+        "filename": "sdk/android/native_api/stacktrace/stacktrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-16T08:10:47Z",
+      "side": 1,
+      "message": "Ok, so it looks like they are adding a `struct` while before it was `unsigned long`. Ok, let\u0027s do this.",
+      "parentUuid": "31d60b50_3dcbee3c",
+      "revId": "9e9d2db585e99c9805f313fec318131b07c629e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
