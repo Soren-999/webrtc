@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5feef0_63172140",
+        "filename": "test/testsupport/jpeg_frame_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-16T08:50:13Z",
+      "side": 0,
+      "message": "I think Jeremy just landed a similar one https://webrtc-review.googlesource.com/c/src/+/400641.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "aceb93ed872750ed1af838e4c10c361d94c11959",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
