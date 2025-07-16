@@ -111,17 +111,18 @@ void NetEqDecodingTest::OpenInputFile(absl::string_view rtp_file) {
 
 void NetEqDecodingTest::Process() {
   // Check if time to receive.
-  while (packet_ && clock_.TimeInMilliseconds() >= packet_->time_ms()) {
-    if (packet_->payload_length_bytes() > 0) {
+  while (packet_ && clock_.CurrentTime() >= packet_->arrival_time()) {
+    if (packet_->payload_size() > 0) {
 #ifndef WEBRTC_CODEC_ISAC
       // Ignore payload type 104 (iSAC-swb) if ISAC is not supported.
-      if (packet_->header().payloadType != 104)
+      if (packet_->PayloadType() == 104) {
+        continue;
+      }
 #endif
-        ASSERT_EQ(0, neteq_->InsertPacket(packet_->header(),
-                                          ArrayView<const uint8_t>(
-                                              packet_->payload(),
-                                              packet_->payload_length_bytes()),
-                                          clock_.CurrentTime()));
+      RTPHeader rtp_header;
+      packet_->GetHeader(&rtp_header);
+      ASSERT_EQ(0, neteq_->InsertPacket(rtp_header, packet_->payload(),
+                                        clock_.CurrentTime()));
     }
     // Get next packet.
     packet_ = rtp_source_->NextPacket();
