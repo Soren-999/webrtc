@@ -16,6 +16,40 @@
       "message": "spec decision reached, thanks for pushing it!",
       "revId": "0a989e6260cc94eb838cd678a6c21020a6782c0e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885b4ea3_99381d27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-16T18:53:03Z",
+      "side": 1,
+      "message": "Wonder about losing the error text from debugging....",
+      "revId": "0a989e6260cc94eb838cd678a6c21020a6782c0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6d5bb7_a4141985",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-16T18:53:03Z",
+      "side": 1,
+      "message": "Should we include the attr-\u003ereason in the log message?\nI hate to lose information, always....",
+      "revId": "0a989e6260cc94eb838cd678a6c21020a6782c0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
