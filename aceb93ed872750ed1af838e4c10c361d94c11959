@@ -46,6 +46,23 @@
       },
       "revId": "aceb93ed872750ed1af838e4c10c361d94c11959",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ea85bf_d3de6182",
+        "filename": "test/testsupport/jpeg_frame_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-16T08:51:59Z",
+      "side": 0,
+      "message": "May be add \n// IWYU pragma: no_include \"jpeglibmangler.h\"\n\nto avoid the IWYU warning.\n\nhttps://github.com/include-what-you-use/include-what-you-use/blob/master/docs/IWYUPragmas.md#iwyu-pragma-no_include",
+      "revId": "aceb93ed872750ed1af838e4c10c361d94c11959",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
