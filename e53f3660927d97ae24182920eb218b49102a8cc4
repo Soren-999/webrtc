@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d281bef8_a5824a35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-16T01:30:13Z",
+      "side": 1,
+      "message": "This should avoid the compilation failures that caused the revert hopefully.",
+      "revId": "e53f3660927d97ae24182920eb218b49102a8cc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
