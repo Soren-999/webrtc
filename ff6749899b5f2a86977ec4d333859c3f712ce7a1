@@ -16,6 +16,24 @@
       "message": "third_party/webrtc/modules/portal/xdg_session_details.h used to be included by xdg_desktop_portal_utils.h.\n\nRemoting should either include that directly or we move the session details to the portal utils. Looks like this may have been transitional:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/linux/wayland/xdg_session_details.h;l\u003d15?q\u003d%22xdg_session_details.h%22\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nJan: thoughts?",
       "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97167417_109d06ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-07-17T07:25:53Z",
+      "side": 1,
+      "message": "I think it should be included directly by remoting. With move of  `xdg_session_details.h` to `xdg_desktop_portal_utils.h` it would be more reasonable to also include `portal_request_response.h` and maybe use different name rather then `_utils` since it would now include definitions and not only helper functions.",
+      "parentUuid": "eda89605_f048c6b3",
+      "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
