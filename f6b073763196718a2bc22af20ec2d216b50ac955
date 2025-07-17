@@ -33,6 +33,41 @@
       "message": "(needs internal updates first)",
       "revId": "f6b073763196718a2bc22af20ec2d216b50ac955",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a7f1b0_21f004e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-17T05:26:04Z",
+      "side": 1,
+      "message": "Downstream seems OK now. (There are failures on my test run, but they appear unrelated).",
+      "revId": "f6b073763196718a2bc22af20ec2d216b50ac955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d62b44_7b2407d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-17T05:26:04Z",
+      "side": 1,
+      "message": "Downstream issues resolved.",
+      "parentUuid": "4dc58e9e_9e018b05",
+      "revId": "f6b073763196718a2bc22af20ec2d216b50ac955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
