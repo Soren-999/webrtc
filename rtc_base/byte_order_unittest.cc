@@ -10,7 +10,7 @@
 
 #include "rtc_base/byte_order.h"
 
-#include <stdint.h>
+#include <cstdint>
 
 #include "test/gtest.h"
 

@@ -10,10 +10,9 @@
 
 #include "rtc_base/system/file_wrapper.h"
 
-#include <stdio.h>
-
 #include <algorithm>
 #include <cstddef>
+#include <cstdio>
 #include <cstring>
 #include <string>
 

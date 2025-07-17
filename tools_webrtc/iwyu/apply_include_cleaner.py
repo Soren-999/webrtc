@@ -59,6 +59,12 @@ _IWYU_MAPPING = {
     '"gmock/gmock.h"': '"test/gmock.h"',
     _GTEST_KEY: _GTEST_VALUE,
     '<sys/socket.h>': '"rtc_base/net_helpers.h"',
+    '<time.h>': "<ctime>",
+    '<stdint.h>': "<cstdint>",
+    '<string.h>': "<cstring>",
+    '<stdio.h>': "<cstdio>",
+    '<stddef.h>': "<cstddef>",
+    '<stdlib.h>': "<cstdlib>",
 }
 _IWYU_THIRD_PARTY = {
     # IWYU does not refer to the complete third_party/ path.

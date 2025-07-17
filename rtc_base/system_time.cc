@@ -10,10 +10,9 @@
 
 // If WEBRTC_EXCLUDE_SYSTEM_TIME is set, an implementation of
 // webrtc::SystemTimeNanos() must be provided externally.
+#include <ctime>
 #ifndef WEBRTC_EXCLUDE_SYSTEM_TIME
 #include "rtc_base/system_time.h"
-
-#include <time.h>
 
 #include <cstdint>
 #include <ctime>

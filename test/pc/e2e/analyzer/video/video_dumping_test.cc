@@ -9,8 +9,6 @@
  */
 #include "test/pc/e2e/analyzer/video/video_dumping.h"
 
-#include <stdio.h>
-
 #include <cstdint>
 #include <cstdio>
 #include <cstring>

@@ -10,9 +10,8 @@
 
 #include "api/rtc_event_log_output_file.h"
 
-#include <stdio.h>
-
 #include <cstddef>
+#include <cstdio>
 #include <fstream>
 #include <ios>
 #include <iterator>
