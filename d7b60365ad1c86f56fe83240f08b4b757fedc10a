@@ -16,6 +16,24 @@
       "message": "this if statement without {} can make code really confusing.\n\nI assume lack of ISAC support no longer need to be tested.",
       "revId": "d7b60365ad1c86f56fe83240f08b4b757fedc10a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abc88b5_e014cf8a",
+        "filename": "modules/audio_coding/neteq/test/neteq_decoding_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-07-17T09:51:18Z",
+      "side": 0,
+      "message": "Correct, we don\u0027t support ISAC anymore.",
+      "parentUuid": "c8902820_44efdee4",
+      "revId": "d7b60365ad1c86f56fe83240f08b4b757fedc10a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
