@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925fbba0_950ffd9f",
+        "filename": "modules/audio_coding/acm2/acm_receive_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-17T09:19:09Z",
+      "side": 1,
+      "message": "Eventually I would like to remove NetEq::InsertPacket(const RTPHeader\u0026, ...) including InsertEmptyPacket\nand replace them all with\n\nNetEq::InsertPacket(const RtpPacketReceived\u0026);",
+      "range": {
+        "startLine": 120,
+        "startChar": 17,
+        "endLine": 120,
+        "endChar": 38
+      },
+      "revId": "23ba09c766344c23d7c6544e1b410a93592bd692",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
