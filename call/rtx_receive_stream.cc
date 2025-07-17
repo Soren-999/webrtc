@@ -79,12 +79,7 @@ void RtxReceiveStream::OnRtpPacket(const RtpPacketReceived& rtx_packet) {
   media_packet.set_arrival_time(rtx_packet.arrival_time());
 
   // Skip the RTX header.
-  ArrayView<const uint8_t> rtx_payload = payload.subview(kRtxHeaderSize);
-
-  uint8_t* media_payload = media_packet.AllocatePayload(rtx_payload.size());
-  RTC_DCHECK(media_payload != nullptr);
-
-  memcpy(media_payload, rtx_payload.data(), rtx_payload.size());
+  media_packet.SetPayload(payload.subview(kRtxHeaderSize));
 
   media_sink_->OnRtpPacket(media_packet);
 }
