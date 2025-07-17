@@ -10,12 +10,10 @@
 
 #include "rtc_base/async_tcp_socket.h"
 
-#include <stdint.h>
-#include <string.h>
-
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <memory>
 #include <utility>
 
@@ -32,7 +30,7 @@
 #include "rtc_base/time_utils.h"  // for TimeMillis
 
 #if defined(WEBRTC_POSIX)
-#include <errno.h>
+#include <cerrno>
 #endif  // WEBRTC_POSIX
 
 namespace webrtc {
