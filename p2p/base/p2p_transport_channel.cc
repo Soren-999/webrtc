@@ -1980,13 +1980,13 @@ void P2PTransportChannel::UpdateTransportState() {
         break;
     }
     state_ = state;
-    SignalStateChanged(this);
   }
 
   if (standardized_state_ != current_standardized_state) {
     standardized_state_ = current_standardized_state;
-    SignalIceTransportStateChanged(this);
   }
+  // Unconditionally signal change, no matter what changed.
+  SignalIceTransportStateChanged(this);
 }
 
 void P2PTransportChannel::MaybeStopPortAllocatorSessions() {
