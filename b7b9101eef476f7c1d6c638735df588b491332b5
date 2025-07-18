@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae487e1_a57ccab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-18T12:32:13Z",
+      "side": 1,
+      "message": "Seems like we should file a bug to get someone to see if the pragma can be removed, but let\u0027s get the roll unblocked first.",
+      "revId": "b7b9101eef476f7c1d6c638735df588b491332b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
