@@ -10,8 +10,6 @@
 
 #include "modules/audio_coding/include/audio_coding_module.h"
 
-#include <stdio.h>
-
 #include <array>
 #include <atomic>
 #include <cstdint>

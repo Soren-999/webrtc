@@ -10,8 +10,7 @@
 
 #include "modules/audio_processing/vad/vad_circular_buffer.h"
 
-#include <stdio.h>
-
+#include <cstdio>
 #include <memory>
 
 #include "test/gtest.h"

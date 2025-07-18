@@ -10,11 +10,10 @@
 
 #include "modules/rtp_rtcp/source/rtp_header_extensions.h"
 
-#include <string.h>
-
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 #include <optional>
 #include <string>

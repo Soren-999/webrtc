@@ -10,11 +10,10 @@
 
 #include "modules/audio_device/include/test_audio_device.h"
 
-#include <stdio.h>
-
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <memory>

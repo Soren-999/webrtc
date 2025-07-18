@@ -10,8 +10,6 @@
 
 #include "modules/audio_processing/include/aec_dump.h"
 
-#include <stdio.h>
-
 #include <array>
 #include <cstddef>
 #include <cstdint>

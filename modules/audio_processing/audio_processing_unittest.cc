@@ -9,8 +9,6 @@
  */
 #include "api/audio/audio_processing.h"
 
-#include <stdio.h>
-
 #include <algorithm>
 #include <array>
 #include <cmath>

@@ -10,11 +10,10 @@
 
 #include "modules/remote_bitrate_estimator/overuse_detector.h"
 
-#include <math.h>
-#include <stdio.h>
-
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
+#include <cstdio>
 
 #include "api/transport/bandwidth_usage.h"
 #include "rtc_base/numerics/safe_minmax.h"
