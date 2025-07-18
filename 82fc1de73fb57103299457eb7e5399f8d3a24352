@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "be2e3e6f_1079982c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-18T17:50:06Z",
+      "side": 1,
+      "message": "For some reason IWYU insists on re-adding the C variants even when the C++ variants are directly below (and from what I understand they are basically `using` the C types in the `std::` namespace.).\n\nNot in all cases. And I do not see a reason why, e.g. in byte_order_unittest or byte_order.h. I hope that once we are done with a first pass the pattern/reason for the remaining ones will become clear. It must be something trivial...\n\nI tried suppressing them in https://webrtc-review.googlesource.com/c/src/+/400920 but that turned into a mess. It might be the thing we need to do but on a smaller set of files.",
+      "parentUuid": "69487e8a_dd3c36d2",
+      "revId": "82fc1de73fb57103299457eb7e5399f8d3a24352",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "16df1a91_0b02d586",
         "filename": "rtc_base/byte_order_unittest.cc",
         "patchSetId": 2
@@ -99,6 +117,24 @@
       "writtenOn": "2025-07-18T17:21:49Z",
       "side": 1,
       "message": "This change looks like noop",
+      "revId": "82fc1de73fb57103299457eb7e5399f8d3a24352",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a48f992_a0c9a20f",
+        "filename": "rtc_base/system_time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-18T17:50:06Z",
+      "side": 1,
+      "message": "Removed. As long as IWYU does not touch this again it should be fine.",
+      "parentUuid": "68bfc464_3579ac2a",
       "revId": "82fc1de73fb57103299457eb7e5399f8d3a24352",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },

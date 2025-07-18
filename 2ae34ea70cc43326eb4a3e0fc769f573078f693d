@@ -16,6 +16,24 @@
       "message": "Removal of this empty line look unintended",
       "revId": "2ae34ea70cc43326eb4a3e0fc769f573078f693d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38ed962_25ba1a30",
+        "filename": "test/pc/e2e/analyzer/video/video_dumping_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-18T17:50:06Z",
+      "side": 0,
+      "message": "removed again.",
+      "parentUuid": "788df23c_090f1ef7",
+      "revId": "2ae34ea70cc43326eb4a3e0fc769f573078f693d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
