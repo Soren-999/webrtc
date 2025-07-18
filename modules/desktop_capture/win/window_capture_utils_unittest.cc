@@ -38,11 +38,14 @@ std::unique_ptr<Thread> SetUpUnresponsiveWindow(std::mutex& mtx,
   SendTask(window_thread.get(), [&] { info = CreateTestWindow(kWindowTitle); });
 
   // Intentionally create a deadlock to cause the window to become unresponsive.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-analysis"
   mtx.lock();
   window_thread->PostTask([&mtx]() {
     mtx.lock();
     mtx.unlock();
   });
+#pragma clang diagnostic pop
 
   return window_thread;
 }
