@@ -86,6 +86,23 @@
       "message": "hta: RS needed for apply_includer_cleaner",
       "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1369511_6164c1c9",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-18T06:06:45Z",
+      "side": 1,
+      "message": "This list is getting long. We should file a bug to review it and figure out what we can remove. But that can be done after the IWYU-the-whole-repo bug is closed.",
+      "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
