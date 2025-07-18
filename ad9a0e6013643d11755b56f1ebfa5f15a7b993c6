@@ -118,6 +118,30 @@
       },
       "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c86d41d_108ff2ef",
+        "filename": "api/test/metrics/stdout_metrics_exporter_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-18T12:56:59Z",
+      "side": 1,
+      "message": "Yeah, it is almost figured out but... \n\nSince we need to use absl::GetFlag we end up having to use absl/flags because https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_tools/frame_analyzer/frame_analyzer.cc;l\u003d171;drc\u003d83b748da4fd1fe3ca8609afc8db49a404726e486 is used in Chromium.\n\nI can switch back to the original patchset but I think there is value in this second solution. I wonder if we should remove StdoutMetricsExporter from frame_analyzer. If I remember correctly we don\u0027t use this in any tests so metrics should not be the same format at any cost. WDYT?",
+      "parentUuid": "b9fb6d83_16c63d71",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
