@@ -8,7 +8,6 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 #include "test/pc/e2e/analyzer/video/video_dumping.h"
-
 #include <stdio.h>
 
 #include <cstdint>
