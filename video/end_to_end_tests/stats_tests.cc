@@ -687,7 +687,7 @@ TEST_F(StatsEndToEndTest, VerifyNackStats) {
         start_runtime_ms_ = now_ms;
 
       int64_t elapsed_sec = (now_ms - *start_runtime_ms_) / 1000;
-      return elapsed_sec > metrics::kMinRunTimeInSeconds;
+      return elapsed_sec > metrics::kMinRunTime.seconds();
     }
 
     void ModifyVideoConfigs(

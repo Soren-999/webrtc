@@ -144,7 +144,7 @@ void ReceiveStatisticsProxy::UpdateHistograms(
                << '\n';
   }
 
-  if (fraction_lost && stream_duration_sec >= metrics::kMinRunTimeInSeconds) {
+  if (fraction_lost && stream_duration_sec >= metrics::kMinRunTime.seconds()) {
     RTC_HISTOGRAM_PERCENTAGE("WebRTC.Video.ReceivedPacketsLostInPercent",
                              *fraction_lost);
     log_stream << "WebRTC.Video.ReceivedPacketsLostInPercent " << *fraction_lost
@@ -154,7 +154,7 @@ void ReceiveStatisticsProxy::UpdateHistograms(
   if (first_decoded_frame_time_ms_) {
     const int64_t elapsed_ms =
         (clock_->TimeInMilliseconds() - *first_decoded_frame_time_ms_);
-    if (elapsed_ms >= metrics::kMinRunTimeInSeconds * kNumMillisecsPerSec) {
+    if (elapsed_ms >= metrics::kMinRunTime.ms()) {
       int decoded_fps = static_cast<int>(
           (stats_.frames_decoded * 1000.0f / elapsed_ms) + 0.5f);
       RTC_HISTOGRAM_COUNTS_100("WebRTC.Video.DecodedFramesPerSecond",
@@ -334,7 +334,7 @@ void ReceiveStatisticsProxy::UpdateHistograms(
       // Don't report these 3 metrics unsliced, as more precise variants
       // are reported separately in this method.
       float flow_duration_sec = stats.flow_duration_ms / 1000.0;
-      if (flow_duration_sec >= metrics::kMinRunTimeInSeconds) {
+      if (flow_duration_sec >= metrics::kMinRunTime.seconds()) {
         int media_bitrate_kbps = static_cast<int>(stats.total_media_bytes * 8 /
                                                   flow_duration_sec / 1000);
         RTC_HISTOGRAM_COUNTS_SPARSE_10000(
@@ -368,7 +368,7 @@ void ReceiveStatisticsProxy::UpdateHistograms(
     rtp_rtx_stats.Add(*rtx_stats);
 
   TimeDelta elapsed = rtp_rtx_stats.TimeSinceFirstPacket(clock_->CurrentTime());
-  if (elapsed >= TimeDelta::Seconds(metrics::kMinRunTimeInSeconds)) {
+  if (elapsed >= metrics::kMinRunTime) {
     int64_t elapsed_sec = elapsed.seconds();
     RTC_HISTOGRAM_COUNTS_10000(
         "WebRTC.Video.BitrateReceivedInKbps",
