@@ -145,7 +145,6 @@ if (!is_component_build) {
       "../api/test/metrics:chrome_perf_dashboard_metrics_exporter",
       "../api/test/metrics:global_metrics_logger_and_exporter",
       "../api/test/metrics:metrics_exporter",
-      "../api/test/metrics:stdout_metrics_exporter",
       "../rtc_base:stringutils",
       "//third_party/abseil-cpp/absl/flags:flag",
       "//third_party/abseil-cpp/absl/flags:parse",
