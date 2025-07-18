@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec9f7df_332d6c1a",
+        "filename": "video/call_stats2_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-18T12:35:24Z",
+      "side": 0,
+      "message": "seconds are multiplied by milliseconds and result is treated as milliseconds...\nThe intent here is unclear to me, CallStats::kUpdateInterval \u003d\u003d 1s, so by removing it I keep the behavior unchanged",
+      "range": {
+        "startLine": 298,
+        "startChar": 38,
+        "endLine": 299,
+        "endChar": 69
+      },
+      "revId": "adf7d6e93ba45020a030a07c04df505e50d686ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
