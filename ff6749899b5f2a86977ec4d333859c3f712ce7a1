@@ -34,6 +34,41 @@
       "parentUuid": "eda89605_f048c6b3",
       "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c9fa40_31e59fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-18T04:00:51Z",
+      "side": 1,
+      "message": "remoting updated. One down, I think this was the last linux dependency!",
+      "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbffd9e3_57a882de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-18T04:00:51Z",
+      "side": 1,
+      "message": "updated in https://chromium-review.googlesource.com/c/chromium/src/+/6763702",
+      "parentUuid": "97167417_109d06ba",
+      "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
