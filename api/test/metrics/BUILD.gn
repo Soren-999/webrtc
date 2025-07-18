@@ -12,14 +12,17 @@ if (rtc_enable_protobuf) {
 }
 
 group("metrics") {
+  testonly = true
   deps = [
     ":global_metrics_logger_and_exporter",
     ":metric",
     ":metrics_accumulator",
     ":metrics_exporter",
     ":metrics_logger",
-    ":stdout_metrics_exporter",
   ]
+  if (!build_with_chromium) {
+    deps += [ ":stdout_metrics_exporter" ]
+  }
 }
 
 if (rtc_include_tests) {
@@ -100,6 +103,7 @@ rtc_library("metrics_exporter") {
 
 rtc_library("stdout_metrics_exporter") {
   visibility = [ "*" ]
+  testonly = true
   sources = [
     "stdout_metrics_exporter.cc",
     "stdout_metrics_exporter.h",
@@ -109,6 +113,9 @@ rtc_library("stdout_metrics_exporter") {
     ":metrics_exporter",
     "../..:array_view",
     "../../../rtc_base:stringutils",
+    "../../../test:test_flags",
+    "//third_party/abseil-cpp/absl/flags:flag",
+    "//third_party/abseil-cpp/absl/strings",
   ]
 }
 
@@ -222,8 +229,10 @@ if (rtc_include_tests) {
     deps = [
       ":metric",
       ":stdout_metrics_exporter",
+      "../../../test:test_flags",
       "../../../test:test_support",
       "../../units:timestamp",
+      "//third_party/abseil-cpp/absl/flags:flag",
     ]
   }
 
