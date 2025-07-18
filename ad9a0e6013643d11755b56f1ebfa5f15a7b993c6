@@ -142,6 +142,30 @@
       },
       "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa80d6e_bace0c21",
+        "filename": "api/test/metrics/stdout_metrics_exporter_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-07-18T13:04:24Z",
+      "side": 1,
+      "message": "removing StdoutMetricsExporter from frame_analyzer SGTM",
+      "parentUuid": "4c86d41d_108ff2ef",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
