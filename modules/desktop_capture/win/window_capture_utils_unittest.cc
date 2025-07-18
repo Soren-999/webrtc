@@ -63,6 +63,10 @@ TEST(WindowCaptureUtilsTest, GetWindowList) {
   DestroyTestWindow(info);
 }
 
+// Disable thread-safety-analysis in order to test unresponsive Windows.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-analysis"
+
 TEST(WindowCaptureUtilsTest, IncludeUnresponsiveWindows) {
   std::mutex mtx;
   WindowInfo info;
@@ -106,6 +110,8 @@ TEST(WindowCaptureUtilsTest, IgnoreUnresponsiveWindows) {
   SendTask(window_thread.get(), [&info]() { DestroyTestWindow(info); });
   window_thread->Stop();
 }
+
+#pragma clang diagnostic pop
 
 TEST(WindowCaptureUtilsTest, IncludeUntitledWindows) {
   WindowInfo info = CreateTestWindow(L"");
