@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c53739_23466acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-18T13:15:35Z",
+      "side": 1,
+      "message": "with IWYU being done lets do this. This is about 1/3 of the affected files, modules is another 1/3.",
+      "revId": "82fc1de73fb57103299457eb7e5399f8d3a24352",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
