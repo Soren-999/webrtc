@@ -69,6 +69,23 @@
       "parentUuid": "97167417_109d06ba",
       "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b279d88_d873a38e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-18T04:49:24Z",
+      "side": 1,
+      "message": "hta: RS needed for apply_includer_cleaner",
+      "revId": "ff6749899b5f2a86977ec4d333859c3f712ce7a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
