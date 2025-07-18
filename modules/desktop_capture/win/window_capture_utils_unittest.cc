@@ -28,6 +28,8 @@ namespace {
 constexpr char kWindowThreadName[] = "window_capture_utils_test_thread";
 const WCHAR kWindowTitle[] = L"Window Capture Utils Test";
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-analysis"
 std::unique_ptr<Thread> SetUpUnresponsiveWindow(std::mutex& mtx,
                                                 WindowInfo& info) {
   std::unique_ptr<Thread> window_thread;
@@ -46,6 +48,7 @@ std::unique_ptr<Thread> SetUpUnresponsiveWindow(std::mutex& mtx,
 
   return window_thread;
 }
+#pragma clang diagnostic pop
 
 }  // namespace
 
