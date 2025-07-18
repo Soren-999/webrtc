@@ -598,6 +598,7 @@ rtc_library("neteq_tools_minimal") {
     "../../rtc_base:stringutils",
     "../../system_wrappers",
     "../rtp_rtcp:rtp_rtcp_format",
+    "//third_party/abseil-cpp/absl/base:nullability",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
   defines = audio_codec_defines
@@ -669,6 +670,7 @@ rtc_library("neteq_tools") {
     "../../api/audio:audio_frame_api",
     "../../api/audio_codecs:audio_codecs_api",
     "../../api/neteq:neteq_api",
+    "../../api/units:timestamp",
     "../../logging:rtc_event_audio",
     "../../logging:rtc_event_rtp_rtcp",
     "../../rtc_base:buffer",
