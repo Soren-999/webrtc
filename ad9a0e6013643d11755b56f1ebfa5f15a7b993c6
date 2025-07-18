@@ -190,6 +190,30 @@
       },
       "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01689e55_4bd38844",
+        "filename": "api/test/metrics/stdout_metrics_exporter_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-18T18:21:20Z",
+      "side": 1,
+      "message": "So, frame_analyzer can depend on absl flags because of https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/webrtc.gni.\n\nThere it is safe because it is an rtc_executable, but here we have rtc_libraries which are more tricky. Better to fork...",
+      "parentUuid": "4702b944_5366de51",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
