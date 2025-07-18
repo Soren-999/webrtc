@@ -214,6 +214,30 @@
       },
       "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245fdc5f_01a7709b",
+        "filename": "api/test/metrics/stdout_metrics_exporter_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-18T19:20:51Z",
+      "side": 1,
+      "message": "Fork completed.",
+      "parentUuid": "01689e55_4bd38844",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "ad9a0e6013643d11755b56f1ebfa5f15a7b993c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
