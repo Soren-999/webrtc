@@ -2,9 +2,14 @@ Name: fft
 Short Name: fft
 URL: This is the canonical repository.
 Version: N/A
+<<<<<<< PATCH SET (7bf5896865ae8863df90bd01df2864fb1eb561ba Bulk fixing metadata in webrtc)
+Update Mechanism: Static (http://crbug.com/419412821)
+||||||| BASE      (e83b2bd4c4bd054b2b4ada47881640feb3bd9fd4 Do not include TURN allocate error response phrase in IceCan)
+=======
 Update Mechanism: Static (crbug.com/419412821)
+>>>>>>> BASE      (39e1a7ca166e88e458205d295b52e2360e86d400 Set update mechanism for static webrtc deps)
 Date: 2018-07-26
-License: Custom license
+License: dtoa
 License File: LICENSE
 Security Critical: yes
 Shipped: yes
