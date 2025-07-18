@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf9fe83_c6ddeda1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-18T11:25:51Z",
+      "side": 1,
+      "message": "Found this CL sitting around since 2023, and it still made sense to submit.\nPart of the \"sigslot must die\" series, as well as the \"nonstandard ice transport state must die\" series.",
+      "revId": "6a31798491c14d9bd7c7380f4a8a65b7ff32f210",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
