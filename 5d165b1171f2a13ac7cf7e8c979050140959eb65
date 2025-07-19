@@ -106,6 +106,41 @@
       "parentUuid": "28c94b56_c06c9454",
       "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5186429f_4dfdb9da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4225437
+      },
+      "writtenOn": "2025-07-19T07:16:58Z",
+      "side": 1,
+      "message": "Create a soft link to `webrtc/src/build` in the tmp build directory.",
+      "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17043a17_4525f1ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4225437
+      },
+      "writtenOn": "2025-07-19T07:16:58Z",
+      "side": 1,
+      "message": "This solves the problem by creating a soft link in the build directory.\n\n```\n$ git diff tools_webrtc/android/build_aar.py\ndiff --git a/tools_webrtc/android/build_aar.py b/tools_webrtc/android/build_aar.py\nindex e394f75883..4a9afa4b57 100755\n--- a/tools_webrtc/android/build_aar.py\n+++ b/tools_webrtc/android/build_aar.py\n@@ -196,6 +196,13 @@ def Build(build_dir, arch, use_remoteexec, extra_gn_args, extra_gn_switches,\n     gn_args_list.extend(extra_gn_switches)\n     _RunGN(gn_args_list)\n \n+    build_link_path \u003d os.path.join(output_directory, \u0027build\u0027)\n+    src_build_path \u003d os.path.abspath(os.path.join(os.path.dirname(__file__), \u0027..\u0027, \u0027..\u0027, \u0027build\u0027))\n+    if not os.path.exists(build_link_path):\n+        logging.info(\u0027Creating soft link: %s -\u003e %s\u0027, build_link_path, src_build_path)\n+        os.symlink(src_build_path, build_link_path)\n+\n+\n     ninja_args \u003d TARGETS[:]\n     if use_remoteexec:\n         ninja_args.extend([\u0027-remote_jobs\u0027, \u0027200\u0027])\n```",
+      "parentUuid": "370fc73e_065be472",
+      "revId": "5d165b1171f2a13ac7cf7e8c979050140959eb65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
