@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b953537_e569db64",
+        "filename": "rtc_tools/frame_analyzer/frame_analyzer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-07-19T15:24:58Z",
+      "side": 1,
+      "message": "StdoutMetricsExporter",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 81,
+        "endChar": 45
+      },
+      "revId": "4c19bd952c4f95ea1e3478c5e70c0219e90a130c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
