@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3c7287_c69256fa",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-07-19T07:13:25Z",
+      "side": 1,
+      "message": "Fixed at Patchset 15",
+      "parentUuid": "3c0ebdcc_13a00111",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 1
+      },
+      "revId": "610857ec9bc753581080bf8b95f0007ebed9e6e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2734c0de_8e256e75",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-16T07:02:13Z",
       "side": 1,
       "message": "Would it be better to parameterize or break this test into small ones?",
+      "range": {
+        "startLine": 195,
+        "startChar": 43,
+        "endLine": 195,
+        "endChar": 59
+      },
+      "revId": "610857ec9bc753581080bf8b95f0007ebed9e6e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f52253b_06ea573c",
+        "filename": "media/engine/simulcast_encoder_adapter_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-07-19T07:13:25Z",
+      "side": 1,
+      "message": "Parameterized at Patchset 15",
+      "parentUuid": "2734c0de_8e256e75",
       "range": {
         "startLine": 195,
         "startChar": 43,
