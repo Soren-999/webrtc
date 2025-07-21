@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf1eabb_4d8d234c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-21T18:28:58Z",
+      "side": 1,
+      "message": "We are down to 31 files after this.\n\n28 of them have a FILE* and use fopen, fprintf et al which seems like the culprit. \nI think the other three (cpu_time, event and yield.cc in rtc_base ) are doing something with \u003ctime.h\u003e and \u003cctime\u003e which is probably timespec vs std::timespec",
+      "revId": "6451f4b8547674645f79c9bbb627427ebbd1e4e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe49e49b_951c7430",
+        "filename": "examples/peerconnection/server/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-21T18:28:58Z",
+      "side": 1,
+      "message": "*shakes fist*",
+      "revId": "6451f4b8547674645f79c9bbb627427ebbd1e4e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
