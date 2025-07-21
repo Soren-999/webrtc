@@ -34,6 +34,24 @@
       "parentUuid": "9b90660f_6f0e7c2b",
       "revId": "3cce56e265febb805d5b2afb474e39a3d2f92300",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0189921_06a20cd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-07-21T11:21:54Z",
+      "side": 1,
+      "message": "Instead of submitting a CL to the webrtc project, should I add the test to https://github.com/web-platform-tests/wpt and submit a pull request?",
+      "parentUuid": "717a4d1b_bd1540fd",
+      "revId": "3cce56e265febb805d5b2afb474e39a3d2f92300",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
