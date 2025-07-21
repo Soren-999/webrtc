@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f330031_3d9e1733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-07-21T07:25:47Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with this code, but AFAICT there are three unrelated (?) changes going on here:\n\n - Make IceConnectionState AbslStringifiable\n - Remove the SignalStateChanged slot\n - Fix a flaky test\n \nTypically I would prefer to have these in separate CLs...",
+      "revId": "795f0e645c6148c0c92d9e0b0b032e4aca306cec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
