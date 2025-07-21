@@ -16,6 +16,41 @@
       "message": "I\u0027m not very familiar with this code, but AFAICT there are three unrelated (?) changes going on here:\n\n - Make IceConnectionState AbslStringifiable\n - Remove the SignalStateChanged slot\n - Fix a flaky test\n \nTypically I would prefer to have these in separate CLs...",
       "revId": "795f0e645c6148c0c92d9e0b0b032e4aca306cec",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3484e600_1f5715b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-21T07:36:33Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "795f0e645c6148c0c92d9e0b0b032e4aca306cec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38aeec2_35fadaa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-21T07:36:33Z",
+      "side": 1,
+      "message": "I tend to do AbslStringify as sideswipes - it\u0027s usually because I needed the string to understand a debug message better. Too much bother to make a separate CL out of it.\n\nNo excuses for the flaky tests thing - that was done in 2023, and I\u0027ve forgotten the details - but I think it wasn\u0027t flaky until I made those changes. It seems logical to wait, but not clear if it\u0027s necessary or not.",
+      "parentUuid": "7f330031_3d9e1733",
+      "revId": "795f0e645c6148c0c92d9e0b0b032e4aca306cec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
