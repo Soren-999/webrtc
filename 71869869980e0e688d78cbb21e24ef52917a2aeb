@@ -16,6 +16,23 @@
       "message": "Split clang-tidy in PS1 and IWYU in PS2 to show what is going on:\nhttps://webrtc-review.googlesource.com/c/src/+/401100/1..2\n\n+ the removal is IWYU now dealing with C++ includes and figuring out they are not necessary (but then it removed math.h in PS1 and then cmath in PS2?)\n- the stdio.h that is brought back can be explained by the usage of `printf`...\n- the string.h in rtp_header_extensions.cc *might* be the memcpy which should be a std::memcpy. This theory would explain much of the remainder but I haven\u0027t seen a clang-tidy rule for it so it might be a case for sed.\n\nPS2 brings back 10 files out of the 134 which need more work in the future which seems like a good ratio for these tool-based changes.",
       "revId": "71869869980e0e688d78cbb21e24ef52917a2aeb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c6e1a4_82b5adad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-21T08:50:58Z",
+      "side": 1,
+      "message": "Some .h returned. would be curious to understand why is that.\nSame time I do not see much harm in keeping them.\n\nStill nice to convert majority of the headers. Looks neater.\n\n`git grep -n \"\\.h\u003e\" | nl` suggested there are just about 2000 of those includes to convert",
+      "revId": "71869869980e0e688d78cbb21e24ef52917a2aeb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
