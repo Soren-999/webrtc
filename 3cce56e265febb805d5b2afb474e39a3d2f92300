@@ -52,6 +52,24 @@
       "parentUuid": "717a4d1b_bd1540fd",
       "revId": "3cce56e265febb805d5b2afb474e39a3d2f92300",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985c6bec_c93b5f56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-21T12:18:02Z",
+      "side": 1,
+      "message": "You can do that, or submit it to the chromium project.\nI usually use the chromium project, because it is much easier to see there whether the test succeeds on all the chromium bots or not.",
+      "parentUuid": "d0189921_06a20cd2",
+      "revId": "3cce56e265febb805d5b2afb474e39a3d2f92300",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
