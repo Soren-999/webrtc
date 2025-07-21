@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20dfbbb8_3d3d4c5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-21T13:05:19Z",
+      "side": 1,
+      "message": "MSVC has best-effort support altogether,\nfor glib our doc is silent, but I agree there is not much point in keeping support for so old version.\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/supported-platforms-and-compilers.md\n\nso overall +1 modulo merge conflicts and preference to remove WEBRTC_WINDOWS_CORE_AUDIO macro",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e9584e_88fa26bd",
@@ -31,6 +48,41 @@
       "writtenOn": "2025-07-14T15:46:22Z",
       "side": 1,
       "message": "Should (can) we just delete that define?",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a21107_69c2bfe0",
+        "filename": "modules/audio_device/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-21T13:05:19Z",
+      "side": 1,
+      "message": "I think that would be cleaner.",
+      "parentUuid": "29e9584e_88fa26bd",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aae8a71_c1ecfabe",
+        "filename": "modules/audio_device/audio_device_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-21T13:05:19Z",
+      "side": 1,
+      "message": "probably remove this condition - audio_device_config.h defined this macro for MSC_VER \u003e\u003d 1400",
       "revId": "ce0108be6aec540eaa664032503f95310713b671",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
