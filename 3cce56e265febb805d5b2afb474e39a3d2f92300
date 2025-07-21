@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b90660f_6f0e7c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-21T07:16:47Z",
+      "side": 1,
+      "message": "Makes sense on a first quick look. Can you add (in another CL) a Web Platform Test verifying that the correct values show up at the Javascript layer?\n(not sure where they would show up, but seems like they should)",
+      "revId": "3cce56e265febb805d5b2afb474e39a3d2f92300",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
