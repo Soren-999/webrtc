@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39d65c89_ef105209",
+        "filename": "modules/audio_device/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-21T13:07:46Z",
+      "side": 1,
+      "message": "Yes, this is the same as default it always ON.\n\nLet\u0027s also delete from C++ code referring to this in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/audio_device/.",
+      "parentUuid": "29e9584e_88fa26bd",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5aae8a71_c1ecfabe",
         "filename": "modules/audio_device/audio_device_impl.cc",
         "patchSetId": 5
