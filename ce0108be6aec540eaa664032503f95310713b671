@@ -88,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "967344c5_7bc83b98",
+        "filename": "modules/audio_device/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-21T19:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39d65c89_ef105209",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aae8a71_c1ecfabe",
@@ -101,6 +119,24 @@
       "writtenOn": "2025-07-21T13:05:19Z",
       "side": 1,
       "message": "probably remove this condition - audio_device_config.h defined this macro for MSC_VER \u003e\u003d 1400",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f51f1fe_a135a774",
+        "filename": "modules/audio_device/audio_device_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-21T19:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aae8a71_c1ecfabe",
       "revId": "ce0108be6aec540eaa664032503f95310713b671",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
