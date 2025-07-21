@@ -70,6 +70,24 @@
       "parentUuid": "d0189921_06a20cd2",
       "revId": "3cce56e265febb805d5b2afb474e39a3d2f92300",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93aab23a_470d64d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-07-21T14:33:22Z",
+      "side": 1,
+      "message": "I see, understood.\nI’ll read https://chromium.googlesource.com/chromium/src/+/main/docs/testing/web_platform_tests.md and related documents, and try submitting a CL to the Chromium project. Thank you very much for the guidance.",
+      "parentUuid": "985c6bec_c93b5f56",
+      "revId": "3cce56e265febb805d5b2afb474e39a3d2f92300",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
