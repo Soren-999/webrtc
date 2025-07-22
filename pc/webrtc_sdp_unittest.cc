@@ -1077,6 +1077,7 @@ class WebRtcSdpTest : public ::testing::Test {
     }
   }
 
+  // TODO(tommi): Change to use IceCandidate instead of Candidate.
   void RemoveVideoCandidates() {
     const IceCandidateCollection* video_candidates_collection =
         jdesc_.candidates(1);

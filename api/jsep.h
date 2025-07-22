@@ -273,6 +273,7 @@ class RTC_EXPORT SessionDescriptionInterface {
   // Returns the number of candidates removed.
   // TODO: webrtc:42233526 - Deprecate and eventually remove this method in
   // favor of the IceCandidate version.
+  // [[deprecated("Use IceCandidate version")]]
   virtual size_t RemoveCandidates(const std::vector<Candidate>& candidates);
 
   // Returns the number of m= sections in the session description.

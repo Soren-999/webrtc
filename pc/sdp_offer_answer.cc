@@ -3005,24 +3005,11 @@ bool SdpOfferAnswerHandler::RemoveIceCandidate(const IceCandidate* candidate) {
   return removed;
 }
 
+// TODO(tommi): Remove this method.
 bool SdpOfferAnswerHandler::RemoveIceCandidates(
     const std::vector<Candidate>& candidates) {
   TRACE_EVENT0("webrtc", "SdpOfferAnswerHandler::RemoveIceCandidates");
   RTC_DCHECK_RUN_ON(signaling_thread());
-  if (pc_->IsClosed()) {
-    RTC_LOG(LS_ERROR) << "RemoveIceCandidates: PeerConnection is closed.";
-    return false;
-  }
-
-  if (!remote_description()) {
-    RTC_LOG(LS_ERROR) << "RemoveIceCandidates: No remote description.";
-    return false;
-  }
-
-  if (candidates.empty()) {
-    RTC_LOG(LS_ERROR) << "RemoveIceCandidates: No candidates.";
-    return false;
-  }
 
   const size_t number_removed =
       mutable_remote_description()->RemoveCandidates(candidates);
@@ -3053,6 +3040,7 @@ void SdpOfferAnswerHandler::AddLocalIceCandidate(
   }
 }
 
+// TODO(tommi): Remove this method.
 void SdpOfferAnswerHandler::RemoveLocalIceCandidates(
     const std::vector<Candidate>& candidates) {
   RTC_DCHECK_RUN_ON(signaling_thread());
