@@ -262,16 +262,15 @@ bool RemoteBitrateEstimatorTest::GenerateAndProcessFrame(uint32_t /* ssrc */,
   RTC_DCHECK_GT(bitrate_bps, 0);
   stream_generator_->SetBitrateBps(bitrate_bps);
   testing::RtpStream::PacketList packets;
-  int64_t next_time_us =
-      stream_generator_->GenerateFrame(&packets, clock_.TimeInMicroseconds());
+  Timestamp next_time = Timestamp::Micros(
+      stream_generator_->GenerateFrame(&packets, clock_.TimeInMicroseconds()));
   bool overuse = false;
   while (!packets.empty()) {
     testing::RtpStream::RtpPacket* packet = packets.front();
     bitrate_observer_->Reset();
     // The simulated clock should match the time of packet->arrival_time
     // since both are used in IncomingPacket().
-    clock_.AdvanceTimeMicroseconds(packet->arrival_time -
-                                   clock_.TimeInMicroseconds());
+    clock_.SetCurrentTime(Timestamp::Micros(packet->arrival_time));
     IncomingPacket(packet->ssrc, packet->size,
                    (packet->arrival_time + 500) / 1000, packet->rtp_timestamp,
                    AbsSendTime(packet->send_time, 1000000));
@@ -283,7 +282,7 @@ bool RemoteBitrateEstimatorTest::GenerateAndProcessFrame(uint32_t /* ssrc */,
     packets.pop_front();
   }
   bitrate_estimator_->Process();
-  clock_.AdvanceTimeMicroseconds(next_time_us - clock_.TimeInMicroseconds());
+  clock_.SetCurrentTime(next_time);
   return overuse;
 }
 

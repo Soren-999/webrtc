@@ -17,6 +17,7 @@
 
 #include "api/field_trials.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "api/video/video_frame_type.h"
 #include "modules/video_coding/deprecated/event_wrapper.h"
 #include "modules/video_coding/deprecated/jitter_buffer_common.h"
@@ -260,19 +261,18 @@ class SimulatedClockWithFrames : public SimulatedClock {
   //
   // Return true if some frame arrives between now and now+`milliseconds`.
   bool AdvanceTimeMilliseconds(int64_t milliseconds, bool stop_on_frame) {
-    return AdvanceTimeMicroseconds(milliseconds * 1000, stop_on_frame);
+    return AdvanceTime(TimeDelta::Millis(milliseconds), stop_on_frame);
   }
 
-  bool AdvanceTimeMicroseconds(int64_t microseconds, bool stop_on_frame) {
-    int64_t start_time = TimeInMicroseconds();
-    int64_t end_time = start_time + microseconds;
+  bool AdvanceTime(TimeDelta delta, bool stop_on_frame) {
+    Timestamp start_time = CurrentTime();
+    Timestamp end_time = start_time + delta;
     bool frame_injected = false;
     while (!timestamps_.empty() &&
            timestamps_.front().arrive_time <= end_time) {
       RTC_DCHECK_GE(timestamps_.front().arrive_time, start_time);
 
-      SimulatedClock::AdvanceTimeMicroseconds(timestamps_.front().arrive_time -
-                                              TimeInMicroseconds());
+      SimulatedClock::SetCurrentTime(timestamps_.front().arrive_time);
       GenerateAndInsertFrame((timestamps_.front().render_time + 500) / 1000);
       timestamps_.pop();
       frame_injected = true;
@@ -281,8 +281,8 @@ class SimulatedClockWithFrames : public SimulatedClock {
         return frame_injected;
     }
 
-    if (TimeInMicroseconds() < end_time) {
-      SimulatedClock::AdvanceTimeMicroseconds(end_time - TimeInMicroseconds());
+    if (CurrentTime() < end_time) {
+      SimulatedClock::SetCurrentTime(end_time);
     }
     return frame_injected;
   }
@@ -307,9 +307,10 @@ class SimulatedClockWithFrames : public SimulatedClock {
  private:
   struct TimestampPair {
     TimestampPair(int64_t arrive_timestamp, int64_t render_timestamp)
-        : arrive_time(arrive_timestamp), render_time(render_timestamp) {}
+        : arrive_time(Timestamp::Micros(arrive_timestamp)),
+          render_time(render_timestamp) {}
 
-    int64_t arrive_time;
+    Timestamp arrive_time;
     int64_t render_time;
   };
 

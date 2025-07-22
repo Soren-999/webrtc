@@ -194,6 +194,7 @@ rtc_library("deprecated_unittests") {
     "../../../api:field_trials",
     "../../../api:rtp_headers",
     "../../../api/units:time_delta",
+    "../../../api/units:timestamp",
     "../../../api/video:video_frame",
     "../../../api/video:video_frame_type",
     "../../../common_video",
