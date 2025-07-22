@@ -35,6 +35,51 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3477f7_c1b5bc69",
+        "filename": "modules/audio_device/win/audio_device_core_win.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-22T08:36:54Z",
+      "side": 1,
+      "message": "I think this #if is not needed at all\n\nThis file is included only for win platform already \n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_device/BUILD.gn#378\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_device/audio_device_impl.cc#30",
+      "fixSuggestions": [
+        {
+          "fixId": "a9a52fe7_f73e7b9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/win/audio_device_core_win.h",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/audio_device/win/audio_device_core_win.h",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "55f8c3978136e3047afa92bb579ffddb59bbcafb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcdcc452_0f09fb97",
