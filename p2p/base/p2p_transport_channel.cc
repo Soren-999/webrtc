@@ -724,6 +724,8 @@ void P2PTransportChannel::ParseFieldTrials(
       // go/skylift-light
       "skip_relay_to_non_relay_connections",
       &ice_field_trials_.skip_relay_to_non_relay_connections,
+      "skip_host_udp_connection_on_wifi",
+      &ice_field_trials_.skip_host_udp_connection_on_wifi,
       // Limiting pings sent.
       "max_outstanding_pings", &ice_field_trials_.max_outstanding_pings,
       // Delay initial selection of connection.
@@ -766,6 +768,10 @@ void P2PTransportChannel::ParseFieldTrials(
 
   if (ice_field_trials_.skip_relay_to_non_relay_connections) {
     RTC_LOG(LS_INFO) << "Set skip_relay_to_non_relay_connections";
+  }
+
+  if (ice_field_trials_.skip_host_udp_connection_on_wifi) {
+    RTC_LOG(LS_INFO) << "Set skip_host_udp_connection_on_wifi";
   }
 
   if (ice_field_trials_.max_outstanding_pings.has_value()) {
@@ -1010,6 +1016,15 @@ void P2PTransportChannel::OnUnknownAddress(PortInterface* port,
       candidate = &c;
       break;
     }
+  }
+
+  if (ice_field_trials_.skip_host_udp_connection_on_wifi &&
+      port->Network()->type() == rtc::ADAPTER_TYPE_WIFI &&
+      port->Type() == IceCandidateType::kHost &&
+      proto == PROTO_UDP) {
+    RTC_LOG(LS_INFO) << "P2PTransportChannel::OnUnknownAddress - "
+                        "Skip creating host UDP connection on WiFi";
+    return;
   }
 
   uint32_t remote_generation = 0;
@@ -1462,6 +1477,18 @@ bool P2PTransportChannel::CreateConnection(PortInterface* port,
   RTC_DCHECK_RUN_ON(network_thread_);
   if (!port->SupportsProtocol(remote_candidate.protocol())) {
     return false;
+  }
+
+  if (ice_field_trials_.skip_host_udp_connection_on_wifi) {
+    if (remote_candidate.is_local() &&
+        remote_candidate.protocol() == UDP_PROTOCOL_NAME &&
+        port->Type() == remote_candidate.type() &&
+        port->Network()->type() == rtc::ADAPTER_TYPE_WIFI) {
+      RTC_LOG(LS_INFO) << ToString() << ": skip creating connection "
+                                     << port->ToString() << " to "
+                                     << remote_candidate.ToString();
+      return false;
+    }
   }
 
   if (ice_field_trials_.skip_relay_to_non_relay_connections) {
