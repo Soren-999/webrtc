@@ -73,8 +73,6 @@ _SUFFICES = [".cc", ".h"]
 # Ignored headers, regexps used with `clang-include-cleaner --ignore-headers=`
 _IGNORED_HEADERS = [
     "\\.pb\\.h",  # generated protobuf files.
-    "pipewire\\/.*\\.h",  # pipewire.
-    "spa\\/.*\\.h",  # pipewire.
     "glib\\.h",  # glib.
     "glibconfig\\.h",  # glib.
     "glib-object\\.h",  # glib.
