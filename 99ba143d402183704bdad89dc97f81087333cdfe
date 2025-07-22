@@ -16,6 +16,23 @@
       "message": "nice !",
       "revId": "99ba143d402183704bdad89dc97f81087333cdfe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8b2a73_735ba6dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-22T09:29:35Z",
+      "side": 1,
+      "message": "does the internal-only failure mean that we don\u0027t generate JNI in any of the public bots?",
+      "revId": "99ba143d402183704bdad89dc97f81087333cdfe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
