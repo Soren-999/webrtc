@@ -203,11 +203,12 @@ TEST_F(RtcpSenderTest, SendSr) {
 TEST_F(RtcpSenderTest, SendConsecutiveSrWithExactSlope) {
   const uint32_t kPacketCount = 0x12345;
   const uint32_t kOctetCount = 0x23456;
-  const int kTimeBetweenSRsUs = 10043;  // Not exact value in milliseconds.
+  // Not exact value in milliseconds.
+  const TimeDelta kTimeBetweenSRs = TimeDelta::Micros(10'043);
   const int kExtraPackets = 30;
   auto rtcp_sender = CreateRtcpSender(GetDefaultConfig());
   // Make sure clock is not exactly at some milliseconds point.
-  clock_.AdvanceTimeMicroseconds(kTimeBetweenSRsUs);
+  clock_.AdvanceTime(kTimeBetweenSRs);
   rtcp_sender->SetRTCPStatus(RtcpMode::kReducedSize);
   RTCPSender::FeedbackState feedback_state = rtp_rtcp_impl_.GetFeedbackState();
   rtcp_sender->SetSendingStatus(feedback_state, true);
@@ -221,7 +222,7 @@ TEST_F(RtcpSenderTest, SendConsecutiveSrWithExactSlope) {
 
   // Send more SRs to ensure slope is always exact for different offsets
   for (int packets = 1; packets <= kExtraPackets; ++packets) {
-    clock_.AdvanceTimeMicroseconds(kTimeBetweenSRsUs);
+    clock_.AdvanceTime(kTimeBetweenSRs);
     EXPECT_EQ(0, rtcp_sender->SendRTCP(feedback_state, kRtcpSr));
     EXPECT_EQ(packets + 1, parser()->sender_report()->num_packets());
 

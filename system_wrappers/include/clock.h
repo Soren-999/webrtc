@@ -14,6 +14,7 @@
 #include <atomic>
 #include <cstdint>
 
+#include "absl/base/macros.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/numerics/divide_round.h"
@@ -81,11 +82,19 @@ class SimulatedClock : public Clock {
 
   NtpTime ConvertTimestampToNtpTime(Timestamp timestamp) override;
 
-  // Advance the simulated clock with a given number of milliseconds or
-  // microseconds.
-  void AdvanceTimeMilliseconds(int64_t milliseconds);
-  void AdvanceTimeMicroseconds(int64_t microseconds);
   void AdvanceTime(TimeDelta delta);
+  void SetCurrentTime(Timestamp now);
+
+  // TODO: bugs.webrtc.org/42223979 - Deprecate and inline once usage in
+  // WebRTC migrates to `AdvanceTime`.
+  void AdvanceTimeMilliseconds(int64_t milliseconds) {
+    AdvanceTime(TimeDelta::Millis(milliseconds));
+  }
+
+  ABSL_DEPRECATE_AND_INLINE()
+  void AdvanceTimeMicroseconds(int64_t microseconds) {
+    AdvanceTime(TimeDelta::Micros(microseconds));
+  }
 
  private:
   // The time is read and incremented with relaxed order. Each thread will see

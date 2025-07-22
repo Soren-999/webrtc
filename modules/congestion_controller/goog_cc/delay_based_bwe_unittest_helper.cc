@@ -236,15 +236,14 @@ bool DelayBasedBweTest::GenerateAndProcessFrame(uint32_t /* ssrc */,
   stream_generator_->SetBitrateBps(bitrate_bps);
   std::vector<PacketResult> packets;
 
-  int64_t next_time_us = stream_generator_->GenerateFrame(
-      clock_.TimeInMicroseconds(), &next_sequence_number_, &packets);
+  Timestamp next_time = Timestamp::Micros(stream_generator_->GenerateFrame(
+      clock_.TimeInMicroseconds(), &next_sequence_number_, &packets));
   if (packets.empty())
     return false;
 
   bool overuse = false;
   bitrate_observer_.Reset();
-  clock_.AdvanceTimeMicroseconds(packets.back().receive_time.us() -
-                                 clock_.TimeInMicroseconds());
+  clock_.SetCurrentTime(packets.back().receive_time);
   for (auto& packet : packets) {
     RTC_CHECK_GE(packet.receive_time.ms() + arrival_time_offset_ms_, 0);
     packet.receive_time += TimeDelta::Millis(arrival_time_offset_ms_);
@@ -271,7 +270,7 @@ bool DelayBasedBweTest::GenerateAndProcessFrame(uint32_t /* ssrc */,
     first_update_ = false;
   }
 
-  clock_.AdvanceTimeMicroseconds(next_time_us - clock_.TimeInMicroseconds());
+  clock_.SetCurrentTime(next_time);
   return overuse;
 }
 

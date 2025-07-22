@@ -178,6 +178,7 @@ webrtc_fuzzer_test("flexfec_sender_fuzzer") {
     "../../api:rtp_parameters",
     "../../api/environment",
     "../../api/environment:environment_factory",
+    "../../api/units:timestamp",
     "../../modules:module_fec_api",
     "../../modules/rtp_rtcp",
     "../../modules/rtp_rtcp:rtp_rtcp_format",
