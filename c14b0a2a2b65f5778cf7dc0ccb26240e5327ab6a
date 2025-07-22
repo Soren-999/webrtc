@@ -39,6 +39,24 @@
       "message": "Ping?",
       "revId": "c14b0a2a2b65f5778cf7dc0ccb26240e5327ab6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdeb6f6e_a8c813c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-22T06:45:26Z",
+      "side": 1,
+      "message": "LGTM % format of the bug in the CL description.\n\nSorry, this fell off the radar.",
+      "parentUuid": "871a6a24_8396f1fa",
+      "revId": "c14b0a2a2b65f5778cf7dc0ccb26240e5327ab6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
