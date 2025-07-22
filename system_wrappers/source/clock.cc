@@ -87,14 +87,6 @@ NtpTime SimulatedClock::ConvertTimestampToNtpTime(Timestamp timestamp) {
   return NtpTime(seconds, fractions);
 }
 
-void SimulatedClock::AdvanceTimeMilliseconds(int64_t milliseconds) {
-  AdvanceTime(TimeDelta::Millis(milliseconds));
-}
-
-void SimulatedClock::AdvanceTimeMicroseconds(int64_t microseconds) {
-  AdvanceTime(TimeDelta::Micros(microseconds));
-}
-
 // TODO(bugs.webrtc.org(12102): It's desirable to let a single thread own
 // advancement of the clock. We could then replace this read-modify-write
 // operation with just a thread checker. But currently, that breaks a couple of
@@ -102,6 +94,10 @@ void SimulatedClock::AdvanceTimeMicroseconds(int64_t microseconds) {
 // CallStatsTest.LastProcessedRtt.
 void SimulatedClock::AdvanceTime(TimeDelta delta) {
   time_us_.fetch_add(delta.us(), std::memory_order_relaxed);
+}
+
+void SimulatedClock::SetCurrentTime(Timestamp time) {
+  time_us_.store(time.us(), std::memory_order_relaxed);
 }
 
 }  // namespace webrtc
