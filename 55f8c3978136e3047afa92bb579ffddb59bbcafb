@@ -101,6 +101,30 @@
       },
       "revId": "55f8c3978136e3047afa92bb579ffddb59bbcafb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d74bcff_06384695",
+        "filename": "modules/audio_device/win/audio_device_core_win.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-22T14:14:12Z",
+      "side": 1,
+      "message": "removed the define instead ;-)",
+      "parentUuid": "dcdcc452_0f09fb97",
+      "range": {
+        "startLine": 297,
+        "startChar": 11,
+        "endLine": 297,
+        "endChar": 15
+      },
+      "revId": "55f8c3978136e3047afa92bb579ffddb59bbcafb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

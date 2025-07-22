@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfdd9f4f_65ed86df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-22T14:14:12Z",
+      "side": 1,
+      "message": "there is https://github.com/google/oss-policies-info/blob/main/foundational-cxx-support-matrix.md but projects can override this (like we do with C++20). Anyone who really wants such an old glib they can always revert this commit ;-)",
+      "parentUuid": "20dfbbb8_3d3d4c5a",
+      "revId": "ce0108be6aec540eaa664032503f95310713b671",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e9584e_88fa26bd",
