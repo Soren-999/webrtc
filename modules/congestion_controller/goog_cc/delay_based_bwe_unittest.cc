@@ -237,15 +237,15 @@ TEST_F(DelayBasedBweTest, TestTimestampPrecisionHandling) {
   // round up to 11ms which would lead in a false illusion of delay build up.
   uint32_t last_bitrate = bitrate_observer_.latest_bitrate();
   for (int i = 0; i < 1000; ++i) {
-    clock_.AdvanceTimeMicroseconds(500);
+    clock_.AdvanceTime(TimeDelta::Micros(500));
     IncomingFeedback(clock_.CurrentTime(),
                      clock_.CurrentTime() - TimeDelta::Micros(500), 1000,
                      PacedPacketInfo());
-    clock_.AdvanceTimeMicroseconds(9500);
+    clock_.AdvanceTime(TimeDelta::Micros(9'500));
     IncomingFeedback(clock_.CurrentTime(),
                      clock_.CurrentTime() - TimeDelta::Micros(250), 1000,
                      PacedPacketInfo());
-    clock_.AdvanceTimeMicroseconds(10000);
+    clock_.AdvanceTime(TimeDelta::Micros(10'000));
 
     // The bitrate should never decrease in this test.
     EXPECT_LE(last_bitrate, bitrate_observer_.latest_bitrate());

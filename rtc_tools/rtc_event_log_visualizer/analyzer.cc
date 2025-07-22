@@ -1751,11 +1751,10 @@ void EventLogAnalyzer::CreateSendSideBweSimulationGraph(Plot* plot) const {
   using TransportFeedbackType = LoggedRtcpPacketTransportFeedback;
 
   // TODO(terelius): This could be provided by the parser.
-  std::multimap<int64_t, const RtpPacketType*> outgoing_rtp;
+  std::multimap<Timestamp, const RtpPacketType*> outgoing_rtp;
   for (const auto& stream : parsed_log_.outgoing_rtp_packets_by_ssrc()) {
     for (const RtpPacketType& rtp_packet : stream.outgoing_packets)
-      outgoing_rtp.insert(
-          std::make_pair(rtp_packet.rtp.log_time_us(), &rtp_packet));
+      outgoing_rtp.emplace(rtp_packet.rtp.log_time(), &rtp_packet);
   }
 
   const std::vector<TransportFeedbackType>& incoming_rtcp =
@@ -1789,23 +1788,23 @@ void EventLogAnalyzer::CreateSendSideBweSimulationGraph(Plot* plot) const {
 
   auto NextRtpTime = [&]() {
     if (rtp_iterator != outgoing_rtp.end())
-      return static_cast<int64_t>(rtp_iterator->first);
-    return std::numeric_limits<int64_t>::max();
+      return rtp_iterator->first;
+    return Timestamp::PlusInfinity();
   };
 
   auto NextRtcpTime = [&]() {
     if (rtcp_iterator != incoming_rtcp.end())
-      return static_cast<int64_t>(rtcp_iterator->log_time_us());
-    return std::numeric_limits<int64_t>::max();
+      return rtcp_iterator->log_time();
+    return Timestamp::PlusInfinity();
   };
-  int64_t next_process_time_us_ = std::min({NextRtpTime(), NextRtcpTime()});
+  Timestamp next_process_time = std::min({NextRtpTime(), NextRtcpTime()});
 
   auto NextProcessTime = [&]() {
     if (rtcp_iterator != incoming_rtcp.end() ||
         rtp_iterator != outgoing_rtp.end()) {
-      return next_process_time_us_;
+      return next_process_time;
     }
-    return std::numeric_limits<int64_t>::max();
+    return Timestamp::PlusInfinity();
   };
 
   RateStatistics raw_acked_bitrate(750, 8000);
@@ -1819,13 +1818,12 @@ void EventLogAnalyzer::CreateSendSideBweSimulationGraph(Plot* plot) const {
   std::unique_ptr<AcknowledgedBitrateEstimatorInterface>
       acknowledged_bitrate_estimator(
           AcknowledgedBitrateEstimatorInterface::Create(&acked_bitrate_config));
-  int64_t time_us =
-      std::min({NextRtpTime(), NextRtcpTime(), NextProcessTime()});
-  int64_t last_update_us = 0;
-  while (time_us != std::numeric_limits<int64_t>::max()) {
-    clock.AdvanceTimeMicroseconds(time_us - clock.TimeInMicroseconds());
-    if (clock.TimeInMicroseconds() >= NextRtpTime()) {
-      RTC_DCHECK_EQ(clock.TimeInMicroseconds(), NextRtpTime());
+  Timestamp time = std::min({NextRtpTime(), NextRtcpTime(), NextProcessTime()});
+  Timestamp last_update = Timestamp::Zero();
+  while (time.IsFinite()) {
+    clock.SetCurrentTime(time);
+    if (clock.CurrentTime() >= NextRtpTime()) {
+      RTC_DCHECK_EQ(clock.CurrentTime(), NextRtpTime());
       const RtpPacketType& rtp_packet = *rtp_iterator->second;
       if (rtp_packet.rtp.header.extension.hasTransportSequenceNumber) {
         RtpPacketToSend send_packet(/*extensions=*/nullptr);
@@ -1866,8 +1864,8 @@ void EventLogAnalyzer::CreateSendSideBweSimulationGraph(Plot* plot) const {
         observer.Update(goog_cc->OnSentPacket(*sent_msg));
       ++rtp_iterator;
     }
-    if (clock.TimeInMicroseconds() >= NextRtcpTime()) {
-      RTC_DCHECK_EQ(clock.TimeInMicroseconds(), NextRtcpTime());
+    if (clock.CurrentTime() >= NextRtcpTime()) {
+      RTC_DCHECK_EQ(clock.CurrentTime(), NextRtcpTime());
 
       auto feedback_msg = transport_feedback.ProcessTransportFeedback(
           rtcp_iterator->transport_feedback,
@@ -1907,21 +1905,21 @@ void EventLogAnalyzer::CreateSendSideBweSimulationGraph(Plot* plot) const {
       }
       ++rtcp_iterator;
     }
-    if (clock.TimeInMicroseconds() >= NextProcessTime()) {
-      RTC_DCHECK_EQ(clock.TimeInMicroseconds(), NextProcessTime());
+    if (clock.CurrentTime() >= NextProcessTime()) {
+      RTC_DCHECK_EQ(clock.CurrentTime(), NextProcessTime());
       ProcessInterval msg;
       msg.at_time = Timestamp::Micros(clock.TimeInMicroseconds());
       observer.Update(goog_cc->OnProcessInterval(msg));
-      next_process_time_us_ += process_interval.us();
+      next_process_time += process_interval;
     }
     if (observer.GetAndResetBitrateUpdated() ||
-        time_us - last_update_us >= 1e6) {
+        time - last_update >= TimeDelta::Seconds(1)) {
       uint32_t y = observer.last_bitrate_bps() / 1000;
       float x = config_.GetCallTimeSec(clock.CurrentTime());
       time_series.points.emplace_back(x, y);
-      last_update_us = time_us;
+      last_update = time;
     }
-    time_us = std::min({NextRtpTime(), NextRtcpTime(), NextProcessTime()});
+    time = std::min({NextRtpTime(), NextRtcpTime(), NextProcessTime()});
   }
   // Add the data set to the plot.
   plot->AppendTimeSeries(std::move(time_series));

@@ -17,6 +17,7 @@
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/rtp_parameters.h"
+#include "api/units/timestamp.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/flexfec_sender.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -49,8 +50,7 @@ void FuzzOneInput(const uint8_t* data, size_t size) {
   if (size < 5 || size > 200) {
     return;
   }
-  // Set time to (1 + data[i++]);
-  clock->AdvanceTimeMicroseconds(1 + data[i++] - clock->TimeInMicroseconds());
+  clock->SetCurrentTime(Timestamp::Micros(1 + data[i++]));
   FlexfecSender sender(*env, kFlexfecPayloadType, kFlexfecSsrc, kMediaSsrc,
                        kNoMid, kNoRtpHeaderExtensions,
                        kNoRtpHeaderExtensionSizes, nullptr /* rtp_state */);

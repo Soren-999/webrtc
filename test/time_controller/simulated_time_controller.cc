@@ -176,7 +176,7 @@ void SimulatedTimeControllerImpl::StopYield(TaskQueueBase* yielding_from) {
 
 GlobalSimulatedTimeController::GlobalSimulatedTimeController(
     Timestamp start_time)
-    : sim_clock_(start_time.us()), impl_(start_time), yield_policy_(&impl_) {
+    : sim_clock_(start_time), impl_(start_time), yield_policy_(&impl_) {
   global_clock_.SetTime(start_time);
   auto main_thread = std::make_unique<SimulatedMainThread>(&impl_);
   impl_.Register(main_thread.get());
@@ -214,7 +214,7 @@ void GlobalSimulatedTimeController::AdvanceTime(TimeDelta duration) {
     impl_.AdvanceTime(next_time);
     auto delta = next_time - current_time;
     current_time = next_time;
-    sim_clock_.AdvanceTimeMicroseconds(delta.us());
+    sim_clock_.SetCurrentTime(next_time);
     global_clock_.AdvanceTime(delta);
   }
   // After time has been simulated up until `target_time` we also need to run
@@ -227,7 +227,7 @@ void GlobalSimulatedTimeController::SkipForwardBy(TimeDelta duration) {
   Timestamp current_time = impl_.CurrentTime();
   Timestamp target_time = current_time + duration;
   impl_.AdvanceTime(target_time);
-  sim_clock_.AdvanceTimeMicroseconds(duration.us());
+  sim_clock_.SetCurrentTime(target_time);
   global_clock_.AdvanceTime(duration);
 }
 
