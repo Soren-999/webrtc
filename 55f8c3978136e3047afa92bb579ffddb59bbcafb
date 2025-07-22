@@ -16,6 +16,46 @@
       "message": "I *think* this works but having the Win11 bots say \"yes\" would be great.",
       "revId": "55f8c3978136e3047afa92bb579ffddb59bbcafb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3a9387_0f4f615d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-22T06:52:59Z",
+      "side": 1,
+      "message": "LGTM, and triggering the bots one more time.",
+      "revId": "55f8c3978136e3047afa92bb579ffddb59bbcafb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdcc452_0f09fb97",
+        "filename": "modules/audio_device/win/audio_device_core_win.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-22T06:52:59Z",
+      "side": 1,
+      "message": "Nit: remove `#if` from the comment (there are some instances of this but the predominant style is without it).",
+      "range": {
+        "startLine": 297,
+        "startChar": 11,
+        "endLine": 297,
+        "endChar": 15
+      },
+      "revId": "55f8c3978136e3047afa92bb579ffddb59bbcafb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
