@@ -70,16 +70,11 @@ bool Event::Wait(TimeDelta give_up_after, TimeDelta /*warn_after*/) {
 
 #elif defined(WEBRTC_POSIX)
 
-// On MacOS, clock_gettime is available from version 10.12, and on
-// iOS, from version 10.0. So we can't use it yet.
-#if defined(WEBRTC_MAC) || defined(WEBRTC_IOS)
-#define USE_CLOCK_GETTIME 0
-#define USE_PTHREAD_COND_TIMEDWAIT_MONOTONIC_NP 0
 // On Android, pthread_condattr_setclock is available from version 21. By
 // default, we target a new enough version for 64-bit platforms but not for
 // 32-bit platforms. For older versions, use
 // pthread_cond_timedwait_monotonic_np.
-#elif defined(WEBRTC_ANDROID) && (__ANDROID_API__ < 21)
+#if defined(WEBRTC_ANDROID) && (__ANDROID_API__ < 21)
 #define USE_CLOCK_GETTIME 1
 #define USE_PTHREAD_COND_TIMEDWAIT_MONOTONIC_NP 1
 #else
