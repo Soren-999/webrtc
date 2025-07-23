@@ -16,6 +16,24 @@
       "message": "Since we\u0027re deliberately breaking copatibility, and won\u0027t add it back if asked:\n\nShould we update https://webrtc.googlesource.com/src/+/HEAD/g3doc/supported-platforms-and-compilers.md to say \"We will not attempt to be compatible with MSVC \u003c 2008 or GLIB \u003c 2012\"? (insert version numbers as appropriate)",
       "revId": "790536a2cdd1135f5df98428f2caf415e309944c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78529a5a_13722cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-23T13:24:12Z",
+      "side": 1,
+      "message": "Since we use C++ 20 that means we require at least https://devblogs.microsoft.com/cppblog/msvc-cpp20-and-the-std-cpp20-switch/ which according to https://learn.microsoft.com/en-us/cpp/overview/compiler-versions?view\u003dmsvc-170 means _MSC_VER 1929\n\nCan update the doc but will do it in a separate CL since adding a file would invalidate the +1s",
+      "parentUuid": "596ae384_11926099",
+      "revId": "790536a2cdd1135f5df98428f2caf415e309944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
