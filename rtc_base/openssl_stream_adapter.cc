@@ -144,15 +144,20 @@ int GetForceDtls13(const FieldTrialsView* field_trials) {
     return kForceDtls13Off;
   }
 #ifdef DTLS1_3_VERSION
-  auto mode = field_trials->Lookup("WebRTC-ForceDtls13");
-  RTC_LOG(LS_WARNING) << "WebRTC-ForceDtls13: " << mode;
-  if (mode == "Enabled") {
-    return kForceDtls13Enabled;
-  } else if (mode == "Only") {
+  auto mode = ;
+  if (field_trials->IsDisabled("WebRTC-ForceDtls13")) {
+    RTC_LOG(LS_WARNING) << "WebRTC-ForceDtls13 Disabled";
+    return kForceDtls13Off;
+  }
+  if (field_trials->Lookup("WebRTC-ForceDtls13") == "Only") {
+    RTC_LOG(LS_WARNING) << "WebRTC-ForceDtls13 enabled";
     return kForceDtls13Only;
   }
-#endif
+  RTC_LOG(LS_WARNING) << "WebRTC-ForceDtls13 Enabled";
+  return kForceDtls13Enabled;
+#else
   return kForceDtls13Off;
+#endif
 }
 
 }  // namespace
