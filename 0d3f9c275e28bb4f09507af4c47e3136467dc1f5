@@ -16,6 +16,23 @@
       "message": "Hi, PTAL",
       "revId": "0d3f9c275e28bb4f09507af4c47e3136467dc1f5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86563663_27616ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-24T09:29:46Z",
+      "side": 1,
+      "message": "Is this a preparation to make it easier to go to default-enabled?\nIt doesn\u0027t seem to introduce new behavior.",
+      "revId": "0d3f9c275e28bb4f09507af4c47e3136467dc1f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
