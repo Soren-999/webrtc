@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fb9c1c_dc8922ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-07-24T06:12:53Z",
+      "side": 1,
+      "message": "hei Harald - the CL is actually ready for review. I mistakenly uploaded a patchset meant for a different branch yesterday, but reverted it straight away, hence the build noise.",
+      "revId": "2408e0084fc45c416223d72df7f38269c365bccb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
