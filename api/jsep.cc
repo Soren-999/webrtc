@@ -20,12 +20,6 @@
 
 namespace webrtc {
 
-size_t SessionDescriptionInterface::RemoveCandidates(
-    absl::string_view mid,
-    const std::vector<Candidate>& /* candidates */) {
-  return 0;
-}
-
 const char SessionDescriptionInterface::kOffer[] = "offer";
 const char SessionDescriptionInterface::kPrAnswer[] = "pranswer";
 const char SessionDescriptionInterface::kAnswer[] = "answer";
