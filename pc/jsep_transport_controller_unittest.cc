@@ -278,9 +278,9 @@ class JsepTransportControllerTest : public JsepTransportController::Observer,
     return config;
   }
 
+  // TODO(bugs.webrtc.org/42233526): Remove transport_name param.
   Candidate CreateCandidate(const std::string& transport_name, int component) {
     Candidate c;
-    c.set_transport_name(transport_name);
     c.set_address(SocketAddress("192.168.1.1", 8000));
     c.set_component(component);
     c.set_protocol(UDP_PROTOCOL_NAME);
