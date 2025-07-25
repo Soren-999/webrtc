@@ -38,10 +38,6 @@ class MockSessionDescriptionInterface : public SessionDescriptionInterface {
   MOCK_METHOD(std::string, type, (), (const, override));
   MOCK_METHOD(bool, AddCandidate, (const IceCandidate*), (override));
   MOCK_METHOD(bool, RemoveCandidate, (const IceCandidate*), (override));
-  MOCK_METHOD(size_t,
-              RemoveCandidates,
-              (absl::string_view, const std::vector<Candidate>&),
-              (override));
   MOCK_METHOD(size_t, number_of_mediasections, (), (const, override));
   MOCK_METHOD(const IceCandidateCollection*,
               candidates,
