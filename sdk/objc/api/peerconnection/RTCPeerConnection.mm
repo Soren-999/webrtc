@@ -368,7 +368,10 @@ void PeerConnectionDelegateAdapter::OnIceCandidatesRemoved(
   NSMutableArray *ice_candidates =
       [NSMutableArray arrayWithCapacity:candidates.size()];
   for (const auto &candidate : candidates) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     IceCandidate candidate_wrapper(candidate.transport_name(), -1, candidate);
+#pragma clang diagnostic pop
     RTC_OBJC_TYPE(RTCIceCandidate) *ice_candidate =
         [[RTC_OBJC_TYPE(RTCIceCandidate) alloc]
             initWithNativeCandidate:&candidate_wrapper];
@@ -390,10 +393,16 @@ void PeerConnectionDelegateAdapter::OnIceSelectedCandidatePairChanged(
     return;
   }
   const auto &selected_pair = event.selected_candidate_pair;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  // TODO(tommi): This might be the common case (i.e. that transport_name() is
+  // not set).
+  RTC_DCHECK(!selected_pair.local_candidate().transport_name().empty());
   IceCandidate local_candidate_wrapper(
       selected_pair.local_candidate().transport_name(),
       -1,
       selected_pair.local_candidate());
+#pragma clang diagnostic pop
   RTC_OBJC_TYPE(RTCIceCandidate) *local_candidate =
       [[RTC_OBJC_TYPE(RTCIceCandidate) alloc]
           initWithNativeCandidate:&local_candidate_wrapper];
