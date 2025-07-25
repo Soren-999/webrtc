@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6fa2206b_e325e5c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-25T17:01:57Z",
+      "side": 1,
+      "message": "Seeing checks removed always makes me nervous (why were they there in the first place), but since no tests verify them....",
+      "revId": "54c83966058c607b323bf395f28db59f77008c0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e94b72b_fec69594",
         "filename": "pc/jsep_session_description_unittest.cc",
         "patchSetId": 8
@@ -31,6 +48,23 @@
       "writtenOn": "2025-07-25T12:03:28Z",
       "side": 1,
       "message": "Same here. This also serves as an additional validation that removing the candidate via \"IceCandidate with mid and -1\" works the same way as the PC method being changed to call the IceCandidate based implementation.",
+      "revId": "54c83966058c607b323bf395f28db59f77008c0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88575216_813cfb86",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-25T17:01:57Z",
+      "side": 1,
+      "message": "Is there no reason to reject this call if the PC is closed or doesn\u0027t have a remote description?",
       "revId": "54c83966058c607b323bf395f28db59f77008c0f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
