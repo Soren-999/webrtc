@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7607de3_6e4f1112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-25T03:26:07Z",
+      "side": 1,
+      "message": "url needs to be changed once the spec change is in but as we now know that should not invalidate approval ,-)",
+      "revId": "b935894e2711d6ba608e447d58a5188fc1b4256c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
