@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '2e623b9145d1192a8ee7ba25ec1c930e3b0d3c22',
+  'chromium_revision': '2e4c0b5cd15fbc31b9f6a286f654d0cb60b138a3',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@ae451bdfe47ca390b2a5bcb1ac8bf946bdbc0d20',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@8386a8386d3710c6bf54271689cefbaf0d5b910f',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@26f0d3392db8d67b65e29d85daa1ad878069bcdf',
+    'https://chromium.googlesource.com/chromium/src/testing@064f5341ef2808d8490683c4008b708d40cb966b',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@4139c7b109a35cd90d5e7648bb478990b71a9729',
+    'https://chromium.googlesource.com/chromium/src/third_party@86dbe282d0b89402fe76f063aa9247699711b119',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -593,7 +593,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '1bc544600f891377289e55b1e668f2bba6154020',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '12a163a82a6aa8c8c02a735c528578ec70dc362a',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + '28bf5df73ef2f345a936d9cc95d64ba8ed426a53',
   'src/third_party/libvpx/source/libvpx':
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@4319c245faf71e401dfd00807a775d334fed92ee',
+    'https://chromium.googlesource.com/chromium/src/tools@92edb3384049748e29350fdd4c5e1fc0486cadc0',
 
   'src/third_party/espresso': {
       'packages': [
