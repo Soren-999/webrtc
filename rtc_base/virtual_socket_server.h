@@ -33,7 +33,6 @@
 #include "rtc_base/socket_address_pair.h"
 #include "rtc_base/socket_server.h"
 #include "rtc_base/synchronization/mutex.h"
-#include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread_annotations.h"
 
 namespace webrtc {
@@ -43,7 +42,7 @@ class VirtualSocketServer;
 
 // Implements the socket interface using the virtual network. Packets are
 // passed in tasks using the thread of the socket server.
-class VirtualSocket : public Socket, public sigslot::has_slots<> {
+class VirtualSocket : public Socket {
  public:
   VirtualSocket(VirtualSocketServer* server, int family, int type);
   ~VirtualSocket() override;
@@ -69,6 +68,8 @@ class VirtualSocket : public Socket, public sigslot::has_slots<> {
   ConnState GetState() const override;
   int GetOption(Option opt, int* value) override;
   int SetOption(Option opt, int value) override;
+
+  void OnSocketServerReadyToSend();
 
   size_t recv_buffer_size() const { return recv_buffer_size_; }
   size_t send_buffer_size() const { return send_buffer_.size(); }
@@ -178,8 +179,6 @@ class VirtualSocket : public Socket, public sigslot::has_slots<> {
   void CompleteConnect(const SocketAddress& addr);
   int SendUdp(const void* pv, size_t cb, const SocketAddress& addr);
   int SendTcp(const void* pv, size_t cb);
-
-  void OnSocketServerReadyToSend();
 
   VirtualSocketServer* const server_;
   const int type_;
@@ -379,15 +378,15 @@ class VirtualSocketServer : public SocketServer {
   // Computes the number of milliseconds required to send a packet of this size.
   uint32_t SendDelay(uint32_t size) RTC_LOCKS_EXCLUDED(mutex_);
 
-  // Sending was previously blocked, but now isn't.
-  sigslot::signal0<> SignalReadyToSend;
-
  protected:
   // Returns a new IP not used before in this network.
   IPAddress GetNextIP(int family);
 
   // Find the socket bound to the given address
   VirtualSocket* LookupBinding(const SocketAddress& addr);
+
+  void AddStreamSocket(VirtualSocket* socket);
+  void RemoveStreamSocket(VirtualSocket* socket);
 
  private:
   friend VirtualSocket;
@@ -440,6 +439,8 @@ class VirtualSocketServer : public SocketServer {
   // permitted.
   // NB: This scheme doesn't permit non-dualstack IPv6 sockets.
   static bool CanInteractWith(VirtualSocket* local, VirtualSocket* remote);
+
+  std::vector<VirtualSocket*> stream_sockets_ RTC_GUARDED_BY(mutex_);
 
   typedef std::map<SocketAddress, VirtualSocket*> AddressMap;
   typedef std::map<SocketAddressPair, VirtualSocket*> ConnectionMap;
