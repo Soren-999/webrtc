@@ -268,6 +268,7 @@ class RTC_EXPORT SessionDescriptionInterface {
   // Returns false if no matching candidate was found (and removed).
   virtual bool RemoveCandidate(const IceCandidate* candidate) = 0;
 
+ private:
   // Removes the candidates from the description, if found.
   //
   // Returns the number of candidates removed.
@@ -276,6 +277,7 @@ class RTC_EXPORT SessionDescriptionInterface {
   virtual size_t RemoveCandidates(absl::string_view mid,
                                   const std::vector<Candidate>& candidates);
 
+ public:
   // Returns the number of m= sections in the session description.
   virtual size_t number_of_mediasections() const = 0;
 
