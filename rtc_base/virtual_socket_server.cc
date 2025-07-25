@@ -106,12 +106,16 @@ VirtualSocket::VirtualSocket(VirtualSocketServer* server, int family, int type)
       bound_(false),
       was_any_(false) {
   RTC_DCHECK((type_ == SOCK_DGRAM) || (type_ == SOCK_STREAM));
-  server->SignalReadyToSend.connect(this,
-                                    &VirtualSocket::OnSocketServerReadyToSend);
+  if (type_ == SOCK_STREAM) {
+    server_->AddStreamSocket(this);
+  }
 }
 
 VirtualSocket::~VirtualSocket() {
   Close();
+  if (type_ == SOCK_STREAM) {
+    server_->RemoveStreamSocket(this);
+  }
 }
 
 SocketAddress VirtualSocket::GetLocalAddress() const {
@@ -711,6 +715,7 @@ uint16_t VirtualSocketServer::GetNextPort() {
 }
 
 void VirtualSocketServer::SetSendingBlocked(bool blocked) {
+  std::vector<VirtualSocket*> sockets_to_signal;
   {
     MutexLock lock(&mutex_);
     if (blocked == sending_blocked_) {
@@ -718,11 +723,17 @@ void VirtualSocketServer::SetSendingBlocked(bool blocked) {
       return;
     }
     sending_blocked_ = blocked;
+    if (!blocked) {
+      sockets_to_signal = stream_sockets_;
+    }
   }
-  if (!blocked) {
-    // Sending was blocked, but is now unblocked. This signal gives sockets a
+
+  if (!sockets_to_signal.empty()) {
+    // Sending was blocked, but is now unblocked. This gives sockets a
     // chance to fire SignalWriteEvent, and for TCP, send buffered data.
-    SignalReadyToSend();
+    for (VirtualSocket* socket : sockets_to_signal) {
+      socket->OnSocketServerReadyToSend();
+    }
   }
 }
 
@@ -749,6 +760,18 @@ bool VirtualSocketServer::Wait(TimeDelta max_wait_duration, bool process_io) {
 
 void VirtualSocketServer::WakeUp() {
   wakeup_.Set();
+}
+
+void VirtualSocketServer::AddStreamSocket(VirtualSocket* socket) {
+  MutexLock lock(&mutex_);
+  stream_sockets_.push_back(socket);
+}
+
+void VirtualSocketServer::RemoveStreamSocket(VirtualSocket* socket) {
+  MutexLock lock(&mutex_);
+  stream_sockets_.erase(
+      std::remove(stream_sockets_.begin(), stream_sockets_.end(), socket),
+      stream_sockets_.end());
 }
 
 void VirtualSocketServer::SetAlternativeLocalAddress(
