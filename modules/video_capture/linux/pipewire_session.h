@@ -11,7 +11,7 @@
 #ifndef MODULES_VIDEO_CAPTURE_LINUX_PIPEWIRE_SESSION_H_
 #define MODULES_VIDEO_CAPTURE_LINUX_PIPEWIRE_SESSION_H_
 
-#include <pipewire/pipewire.h>
+#include <spa/utils/hook.h>
 
 #include <cstdint>
 #include <deque>
@@ -27,6 +27,15 @@
 #include "modules/video_capture/video_capture_options.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
+
+struct spa_dict;
+struct spa_pod;
+struct pw_proxy;
+struct pw_core;
+struct pw_context;
+struct pw_node_info;
+struct pw_registry;
+struct pw_thread_loop;
 
 namespace webrtc {
 namespace videocapturemodule {
@@ -70,8 +79,8 @@ class PipeWireNode {
                           const spa_pod* param);
   static bool ParseFormat(const spa_pod* param, VideoCaptureCapability* cap);
 
-  pw_proxy* proxy_;
-  spa_hook node_listener_;
+  struct pw_proxy* proxy_;
+  struct spa_hook node_listener_;
   PipeWireSession* session_;
   uint32_t id_;
   std::string display_name_;
