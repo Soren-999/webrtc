@@ -42,6 +42,11 @@ IceCandidate* CreateIceCandidate(const std::string& sdp_mid,
 std::unique_ptr<IceCandidate> CreateIceCandidate(const std::string& sdp_mid,
                                                  int sdp_mline_index,
                                                  const Candidate& candidate) {
+#if RTC_DCHECK_IS_ON
+  if (sdp_mid.empty() && sdp_mline_index < 0) {
+    RTC_LOG(LS_ERROR) << "Neither mid nor index supplied for IceCandidate.";
+  }
+#endif
   return std::make_unique<IceCandidate>(sdp_mid, sdp_mline_index, candidate);
 }
 
@@ -51,8 +56,21 @@ std::unique_ptr<IceCandidate> IceCandidate::Create(absl::string_view mid,
                                                    absl::string_view sdp,
                                                    SdpParseError* absl_nullable
                                                        error /*= nullptr*/) {
+#if RTC_DCHECK_IS_ON
+  if (mid.empty() && sdp_mline_index < 0) {
+    RTC_LOG(LS_ERROR) << "Neither mid nor index supplied for IceCandidate.";
+  }
+#endif
   Candidate candidate;
+  // TODO(bugs.webrtc.org/42233526): The Candidate::transport_name() property
+  // has been deprecated. At this level, the mid is already a property of
+  // IceCandidate and reduntant for Candidate. Remove this once
+  // Candidate::transport_name() is removed and don't pass mid to
+  // SdpDeserializeCandidate.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
   if (!SdpDeserializeCandidate(mid, sdp, &candidate, error)) {
+#pragma clang diagnostic pop
     return nullptr;
   }
   return std::make_unique<IceCandidate>(mid, sdp_mline_index, candidate);
