@@ -67,6 +67,24 @@
       "message": "Is there no reason to reject this call if the PC is closed or doesn\u0027t have a remote description?",
       "revId": "54c83966058c607b323bf395f28db59f77008c0f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d17181e_e86d07e6",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-07-26T08:15:09Z",
+      "side": 1,
+      "message": "The RemoveIceCandidate() method does that. The same checks as were done before, are in place, just in a different place.",
+      "parentUuid": "88575216_813cfb86",
+      "revId": "54c83966058c607b323bf395f28db59f77008c0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
