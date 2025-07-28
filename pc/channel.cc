@@ -1158,13 +1158,17 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
   send_params.conference_mode = content->conference_mode();
 
   VideoReceiverParameters recv_params = last_recv_params_;
+  const bool is_stream_active =
+      webrtc::RtpTransceiverDirectionHasRecv(content->direction());
+  MediaChannelParametersFromMediaDescription(content,
+                                             content->rtp_header_extensions(),
+                                             is_stream_active, &recv_params);
 
   // Ensure that there is a matching packetization for each receive codec. If we
   // offered to exclusively receive a non-standard packetization but the other
   // peer only accepts to send standard packetization we effectively amend our
   // offer by ignoring the packetiztion and fall back to standard packetization
   // instead.
-  bool needs_recv_params_update = false;
   if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
     flat_set<const Codec*> matched_codecs;
     for (Codec& recv_codec : recv_params.codecs) {
@@ -1194,7 +1198,6 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
 
       if (may_ignore_packetization) {
         recv_codec.packetization = std::nullopt;
-        needs_recv_params_update = true;
       } else if (!has_matching_packetization) {
         error_desc = StringFormat(
             "Failed to set remote answer due to incompatible codec "
@@ -1224,7 +1227,7 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
       media_send_channel()->SendCodecRtxTime());
   last_send_params_ = send_params;
 
-  if (needs_recv_params_update) {
+  if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
     if (!media_receive_channel()->SetReceiverParameters(recv_params)) {
       error_desc = StringFormat(
           "Failed to set recv parameters for m-section with mid='%s'.",
