@@ -368,7 +368,10 @@ void PeerConnectionDelegateAdapter::OnIceCandidatesRemoved(
   NSMutableArray *ice_candidates =
       [NSMutableArray arrayWithCapacity:candidates.size()];
   for (const auto &candidate : candidates) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     IceCandidate candidate_wrapper(candidate.transport_name(), -1, candidate);
+#pragma clang diagnostic pop
     RTC_OBJC_TYPE(RTCIceCandidate) *ice_candidate =
         [[RTC_OBJC_TYPE(RTCIceCandidate) alloc]
             initWithNativeCandidate:&candidate_wrapper];
@@ -390,17 +393,33 @@ void PeerConnectionDelegateAdapter::OnIceSelectedCandidatePairChanged(
     return;
   }
   const auto &selected_pair = event.selected_candidate_pair;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  // TODO(tommi): The `transport_name()` property seems to frequently be
+  // empty() (e.g. for apprtcmobile_tests).
+  // RTC_DCHECK(!selected_pair.local_candidate().transport_name().empty());
+  // So for now, trying out using an empty sdp_mid property consistently for
+  // OnIceSelectedCandidatePairChanged.
   IceCandidate local_candidate_wrapper(
-      selected_pair.local_candidate().transport_name(),
+      "",  // selected_pair.local_candidate().transport_name(),
       -1,
       selected_pair.local_candidate());
+#pragma clang diagnostic pop
   RTC_OBJC_TYPE(RTCIceCandidate) *local_candidate =
       [[RTC_OBJC_TYPE(RTCIceCandidate) alloc]
           initWithNativeCandidate:&local_candidate_wrapper];
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  // TODO(tommi): The remote seems to more reliably have a transport_name() set
+  // but unclear if that's always the case. Look into how the sdp_mid property
+  // is relied upon in callback implementations.
+  // For now, trying out using an empty sdp_mid property consistently for
+  // OnIceSelectedCandidatePairChanged.
   IceCandidate remote_candidate_wrapper(
-      selected_pair.remote_candidate().transport_name(),
+      "",  // selected_pair.remote_candidate().transport_name(),
       -1,
       selected_pair.remote_candidate());
+#pragma clang diagnostic pop
   RTC_OBJC_TYPE(RTCIceCandidate) *remote_candidate =
       [[RTC_OBJC_TYPE(RTCIceCandidate) alloc]
           initWithNativeCandidate:&remote_candidate_wrapper];
