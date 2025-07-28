@@ -193,7 +193,11 @@ class RTC_EXPORT Candidate {
 
   // The name of the transport channel of this candidate.
   // TODO(phoglund): remove.
-  const std::string& transport_name() const { return transport_name_; }
+  [[deprecated("Use IceCandidate::sdp_mid")]]
+  const std::string& transport_name() const {
+    return transport_name_;
+  }
+  [[deprecated("Use the IceCandidate type for sdp_mid")]]
   void set_transport_name(absl::string_view transport_name) {
     Assign(transport_name_, transport_name);
   }

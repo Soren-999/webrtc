@@ -52,7 +52,15 @@ std::unique_ptr<IceCandidate> IceCandidate::Create(absl::string_view mid,
                                                    SdpParseError* absl_nullable
                                                        error /*= nullptr*/) {
   Candidate candidate;
+  // TODO(bugs.webrtc.org/42233526): The Candidate::transport_name() property
+  // has been deprecated. At this level, the mid is already a property of
+  // IceCandidate and reduntant for Candidate. Remove this once
+  // Candidate::transport_name() is removed and don't pass mid to
+  // SdpDeserializeCandidate.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
   if (!SdpDeserializeCandidate(mid, sdp, &candidate, error)) {
+#pragma clang diagnostic pop
     return nullptr;
   }
   return std::make_unique<IceCandidate>(mid, sdp_mline_index, candidate);
