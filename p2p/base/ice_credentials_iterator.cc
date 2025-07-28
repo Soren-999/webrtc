@@ -26,7 +26,8 @@ IceCredentialsIterator::~IceCredentialsIterator() = default;
 
 IceParameters IceCredentialsIterator::CreateRandomIceCredentials() {
   return IceParameters(CreateRandomString(ICE_UFRAG_LENGTH),
-                       CreateRandomString(ICE_PWD_LENGTH), false);
+                       CreateRandomString(ICE_PWD_LENGTH),
+                       /*renomination=*/false);
 }
 
 IceParameters IceCredentialsIterator::GetIceCredentials() {

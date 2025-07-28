@@ -420,6 +420,8 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
 
   CandidateStatsList GetPooledCandidateStats() const override { return {}; }
 
+  bool CanAttemptDtlsStunPiggybacking() const override { return false; }
+
  protected:
   FieldTrials field_trials_ = CreateTestFieldTrials();
   PayloadTypePicker payload_type_picker_;

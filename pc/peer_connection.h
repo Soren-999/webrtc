@@ -469,6 +469,7 @@ class PeerConnection : public PeerConnectionInternal,
     RTC_DCHECK_RUN_ON(signaling_thread());
     sdp_handler_->DisableSdpMungingChecksForTesting();
   }
+  bool CanAttemptDtlsStunPiggybacking() const override;
 
  protected:
   // Available for webrtc::scoped_refptr creation
@@ -628,8 +629,6 @@ class PeerConnection : public PeerConnectionInternal,
 
   std::function<void(const RtpPacketReceived& parsed_packet)>
   InitializeUnDemuxablePacketHandler();
-
-  bool CanAttemptDtlsStunPiggybacking();
 
   const Environment env_;
   const scoped_refptr<ConnectionContext> context_;

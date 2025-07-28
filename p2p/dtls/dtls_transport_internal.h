@@ -111,6 +111,9 @@ class DtlsTransportInternal : public PacketTransportInternal {
     return true;
   }
 
+  // Disable DTLS-in-STUN.
+  virtual void DisableDtlsInStun() = 0;
+
   // Expose the underneath IceTransport.
   virtual IceTransportInternal* ice_transport() = 0;
 

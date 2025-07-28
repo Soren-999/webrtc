@@ -47,6 +47,9 @@ std::unique_ptr<TransportDescription> TransportDescriptionFactory::CreateOffer(
   if (options.enable_ice_renomination) {
     desc->AddOption(ICE_OPTION_RENOMINATION);
   }
+  if (options.dtls_handshake_in_stun) {
+    desc->AddOption(ICE_OPTION_SPED);
+  }
 
   // If we are not trying to establish a secure transport, don't add a
   // fingerprint.
@@ -90,6 +93,7 @@ std::unique_ptr<TransportDescription> TransportDescriptionFactory::CreateAnswer(
   if (options.enable_ice_renomination) {
     desc->AddOption(ICE_OPTION_RENOMINATION);
   }
+  desc->AddOption(ICE_OPTION_SPED);
   // Special affordance for testing: Answer without DTLS params
   // if we are insecure without a certificate, or if we are
   // insecure with a non-DTLS offer.

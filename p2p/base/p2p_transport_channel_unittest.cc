@@ -176,10 +176,11 @@ const char* kIceUfrag[4] = {"UF00", "UF01", "UF02", "UF03"};
 const char* kIcePwd[4] = {
     "TESTICEPWD00000000000000", "TESTICEPWD00000000000001",
     "TESTICEPWD00000000000002", "TESTICEPWD00000000000003"};
-const webrtc::IceParameters kIceParams[4] = {{kIceUfrag[0], kIcePwd[0], false},
-                                             {kIceUfrag[1], kIcePwd[1], false},
-                                             {kIceUfrag[2], kIcePwd[2], false},
-                                             {kIceUfrag[3], kIcePwd[3], false}};
+const webrtc::IceParameters kIceParams[4] = {
+    {kIceUfrag[0], kIcePwd[0], /*renomination=*/false},
+    {kIceUfrag[1], kIcePwd[1], /*renomination=*/false},
+    {kIceUfrag[2], kIcePwd[2], /*renomination=*/false},
+    {kIceUfrag[3], kIcePwd[3], /*renomination=*/false}};
 
 webrtc::IceConfig CreateIceConfig(
     int receiving_timeout,

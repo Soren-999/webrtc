@@ -388,6 +388,7 @@ class MockPeerConnectionInternal : public PeerConnectionInternal {
               (),
               (override));
   MOCK_METHOD(PayloadTypePicker&, payload_type_picker, (), (override));
+  MOCK_METHOD(bool, CanAttemptDtlsStunPiggybacking, (), (const, override));
 };
 
 }  // namespace webrtc

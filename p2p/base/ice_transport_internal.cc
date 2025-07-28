@@ -232,12 +232,13 @@ IceTransportInternal::~IceTransportInternal() = default;
 
 void IceTransportInternal::SetIceCredentials(absl::string_view ice_ufrag,
                                              absl::string_view ice_pwd) {
-  SetIceParameters(IceParameters(ice_ufrag, ice_pwd, false));
+  SetIceParameters(IceParameters(ice_ufrag, ice_pwd, /*renomination=*/false));
 }
 
 void IceTransportInternal::SetRemoteIceCredentials(absl::string_view ice_ufrag,
                                                    absl::string_view ice_pwd) {
-  SetRemoteIceParameters(IceParameters(ice_ufrag, ice_pwd, false));
+  SetRemoteIceParameters(IceParameters(ice_ufrag, ice_pwd,
+                                       /*renomination=*/false));
 }
 
 void IceTransportInternal::AddGatheringStateCallback(

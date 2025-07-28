@@ -116,10 +116,10 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
                     std::get<5>(GetParam())),
         client_ice_parameters_("c_ufrag",
                                "c_icepwd_something_something",
-                               false),
+                               /*renomination=*/false),
         server_ice_parameters_("s_ufrag",
                                "s_icepwd_something_something",
-                               false) {}
+                               /*renomination=*/false) {}
 
   void ConfigureEmulatedNetwork() {
     network_emulation_manager_ =
