@@ -113,10 +113,12 @@ class PeerConnectionEndToEndBaseTest : public sigslot::has_slots<>,
                                   audio_decoder_factory2));
     PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
 
-    caller_->SignalOnDataChannel.connect(
-        this, &PeerConnectionEndToEndBaseTest::OnCallerAddedDataChanel);
-    callee_->SignalOnDataChannel.connect(
-        this, &PeerConnectionEndToEndBaseTest::OnCalleeAddedDataChannel);
+    caller_->set_on_data_channel([this](webrtc::DataChannelInterface* dc) {
+      this->OnCallerAddedDataChanel(dc);
+    });
+    callee_->set_on_data_channel([this](webrtc::DataChannelInterface* dc) {
+      this->OnCalleeAddedDataChannel(dc);
+    });
   }
 
   void CreatePcs(

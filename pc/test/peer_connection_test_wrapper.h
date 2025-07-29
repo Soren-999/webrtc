@@ -16,6 +16,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_encoder_factory.h"
 #include "api/audio_options.h"
@@ -38,13 +39,11 @@
 #include "pc/test/fake_periodic_video_track_source.h"
 #include "pc/test/fake_video_track_renderer.h"
 #include "rtc_base/socket_server.h"
-#include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
 
 class PeerConnectionTestWrapper
     : public webrtc::PeerConnectionObserver,
-      public webrtc::CreateSessionDescriptionObserver,
-      public sigslot::has_slots<> {
+      public webrtc::CreateSessionDescriptionObserver {
  public:
   static void Connect(PeerConnectionTestWrapper* caller,
                       PeerConnectionTestWrapper* callee);
@@ -121,11 +120,12 @@ class PeerConnectionTestWrapper
                           const webrtc::AudioOptions& audio_options,
                           bool video);
 
-  // sigslots
-  sigslot::signal3<const std::string&, int, const std::string&>
-      SignalOnIceCandidateReady;
-  sigslot::signal1<const std::string&> SignalOnSdpReady;
-  sigslot::signal1<webrtc::DataChannelInterface*> SignalOnDataChannel;
+  void set_on_ice_candidate_ready(
+      absl::AnyInvocable<void(const std::string&, int, const std::string&)>
+          callback);
+  void set_on_sdp_ready(absl::AnyInvocable<void(const std::string&)> callback);
+  void set_on_data_channel(
+      absl::AnyInvocable<void(webrtc::DataChannelInterface*)> callback);
 
   webrtc::scoped_refptr<webrtc::MediaStreamInterface> GetUserMedia(
       bool audio,
@@ -157,6 +157,10 @@ class PeerConnectionTestWrapper
   bool pending_negotiation_;
   std::vector<webrtc::scoped_refptr<webrtc::FakePeriodicVideoTrackSource>>
       fake_video_sources_;
+  absl::AnyInvocable<void(const std::string&, int, const std::string&)>
+      on_ice_candidate_ready;
+  absl::AnyInvocable<void(const std::string&)> on_sdp_ready;
+  absl::AnyInvocable<void(webrtc::DataChannelInterface*)> on_data_channel;
 };
 
 #endif  // PC_TEST_PEER_CONNECTION_TEST_WRAPPER_H_
