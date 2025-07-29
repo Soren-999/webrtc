@@ -1187,7 +1187,6 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
   // peer only accepts to send standard packetization we effectively amend our
   // offer by ignoring the packetiztion and fall back to standard packetization
   // instead.
-  bool needs_recv_params_update = false;
   if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
     RTCErrorOr<bool> codecs_changed =
         MaybeIgnorePacketization(send_params, recv_params);
@@ -1195,7 +1194,6 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
       error_desc = codecs_changed.error().message();
       return false;
     }
-    needs_recv_params_update = codecs_changed.value();
   }
 
   if (!media_send_channel()->SetSenderParameters(send_params)) {
@@ -1205,15 +1203,8 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
         mid().c_str());
     return false;
   }
-  // adjust receive streams based on send codec
-  media_receive_channel()->SetReceiverFeedbackParameters(
-      media_send_channel()->SendCodecHasLntf(),
-      media_send_channel()->SendCodecHasNack(),
-      media_send_channel()->SendCodecRtcpMode(),
-      media_send_channel()->SendCodecRtxTime());
-  last_send_params_ = send_params;
-
-  if (needs_recv_params_update) {
+  if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
+    recv_params.extensions = send_params.extensions;
     if (!media_receive_channel()->SetReceiverParameters(recv_params)) {
       error_desc = StringFormat(
           "Failed to set recv parameters for m-section with mid='%s'.",
@@ -1222,6 +1213,13 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
     }
     last_recv_params_ = recv_params;
   }
+  // adjust receive streams based on send codec
+  media_receive_channel()->SetReceiverFeedbackParameters(
+      media_send_channel()->SendCodecHasLntf(),
+      media_send_channel()->SendCodecHasNack(),
+      media_send_channel()->SendCodecRtcpMode(),
+      media_send_channel()->SendCodecRtxTime());
+  last_send_params_ = send_params;
 
   return UpdateRemoteStreams_w(content, type, error_desc);
 }
