@@ -129,15 +129,21 @@ class FuzzyMatchedVideoEncoderFactory : public webrtc::VideoEncoderFactory {
 
 void PeerConnectionTestWrapper::Connect(PeerConnectionTestWrapper* caller,
                                         PeerConnectionTestWrapper* callee) {
-  caller->SignalOnIceCandidateReady.connect(
-      callee, &PeerConnectionTestWrapper::AddIceCandidate);
-  callee->SignalOnIceCandidateReady.connect(
-      caller, &PeerConnectionTestWrapper::AddIceCandidate);
+  caller->set_on_ice_candidate_ready([callee](const std::string& sdp_mid,
+                                              int sdp_mline_index,
+                                              const std::string& candidate) {
+    callee->AddIceCandidate(sdp_mid, sdp_mline_index, candidate);
+  });
+  callee->set_on_ice_candidate_ready([caller](const std::string& sdp_mid,
+                                              int sdp_mline_index,
+                                              const std::string& candidate) {
+    caller->AddIceCandidate(sdp_mid, sdp_mline_index, candidate);
+  });
 
-  caller->SignalOnSdpReady.connect(callee,
-                                   &PeerConnectionTestWrapper::ReceiveOfferSdp);
-  callee->SignalOnSdpReady.connect(
-      caller, &PeerConnectionTestWrapper::ReceiveAnswerSdp);
+  caller->set_on_sdp_ready(
+      [callee](const std::string& sdp) { callee->ReceiveOfferSdp(sdp); });
+  callee->set_on_sdp_ready(
+      [caller](const std::string& sdp) { caller->ReceiveAnswerSdp(sdp); });
 }
 
 PeerConnectionTestWrapper::PeerConnectionTestWrapper(
@@ -282,13 +288,17 @@ void PeerConnectionTestWrapper::OnAddTrack(
 
 void PeerConnectionTestWrapper::OnIceCandidate(const IceCandidate* candidate) {
   std::string sdp = candidate->ToString();
-  SignalOnIceCandidateReady(candidate->sdp_mid(), candidate->sdp_mline_index(),
-                            sdp);
+  if (on_ice_candidate_ready) {
+    on_ice_candidate_ready(candidate->sdp_mid(), candidate->sdp_mline_index(),
+                           sdp);
+  }
 }
 
 void PeerConnectionTestWrapper::OnDataChannel(
     webrtc::scoped_refptr<webrtc::DataChannelInterface> data_channel) {
-  SignalOnDataChannel(data_channel.get());
+  if (on_data_channel) {
+    on_data_channel(data_channel.get());
+  }
 }
 
 void PeerConnectionTestWrapper::OnSuccess(SessionDescriptionInterface* desc) {
@@ -302,7 +312,9 @@ void PeerConnectionTestWrapper::OnSuccess(SessionDescriptionInterface* desc) {
 
   SetLocalDescription(desc->GetType(), sdp);
 
-  SignalOnSdpReady(sdp);
+  if (on_sdp_ready) {
+    on_sdp_ready(sdp);
+  }
 }
 
 void PeerConnectionTestWrapper::CreateOffer(
@@ -488,4 +500,23 @@ void PeerConnectionTestWrapper::StopFakeVideoSources() {
     fake_video_source->fake_periodic_source().Stop();
   }
   fake_video_sources_.clear();
+}
+
+void PeerConnectionTestWrapper::set_on_ice_candidate_ready(
+    absl::AnyInvocable<void(const std::string&, int, const std::string&)>
+        callback) {
+  RTC_DCHECK(!on_ice_candidate_ready);
+  on_ice_candidate_ready = std::move(callback);
+}
+
+void PeerConnectionTestWrapper::set_on_sdp_ready(
+    absl::AnyInvocable<void(const std::string&)> callback) {
+  RTC_DCHECK(!on_sdp_ready);
+  on_sdp_ready = std::move(callback);
+}
+
+void PeerConnectionTestWrapper::set_on_data_channel(
+    absl::AnyInvocable<void(webrtc::DataChannelInterface*)> callback) {
+  RTC_DCHECK(!on_data_channel);
+  on_data_channel = std::move(callback);
 }

@@ -293,10 +293,18 @@ class PeerConnectionEncodingsIntegrationTest : public ::testing::Test {
   void ExchangeIceCandidates(
       scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper,
       scoped_refptr<PeerConnectionTestWrapper> remote_pc_wrapper) {
-    local_pc_wrapper->SignalOnIceCandidateReady.connect(
-        remote_pc_wrapper.get(), &PeerConnectionTestWrapper::AddIceCandidate);
-    remote_pc_wrapper->SignalOnIceCandidateReady.connect(
-        local_pc_wrapper.get(), &PeerConnectionTestWrapper::AddIceCandidate);
+    local_pc_wrapper->set_on_ice_candidate_ready(
+        [remote_pc_wrapper](const std::string& sdp_mid, int sdp_mline_index,
+                            const std::string& candidate) {
+          remote_pc_wrapper->AddIceCandidate(sdp_mid, sdp_mline_index,
+                                             candidate);
+        });
+    remote_pc_wrapper->set_on_ice_candidate_ready(
+        [local_pc_wrapper](const std::string& sdp_mid, int sdp_mline_index,
+                           const std::string& candidate) {
+          local_pc_wrapper->AddIceCandidate(sdp_mid, sdp_mline_index,
+                                            candidate);
+        });
   }
 
   // Negotiate without any tweaks (does not work for simulcast loopback).
