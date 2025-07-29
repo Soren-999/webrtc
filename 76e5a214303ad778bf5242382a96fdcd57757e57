@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "999493c6_d809e64c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-29T15:48:16Z",
+      "side": 1,
+      "message": "We enumerate the windows available every time we capture a frame to check if a fullscreen window is available. (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/wgc_capturer_win.cc;l\u003d353;drc\u003dc75642d079627158765ffca787e9a60d6a657ca5)",
+      "parentUuid": "f0dc4ae3_ea5d3f9a",
+      "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3c50825_3f5ecd1c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-29T12:44:18Z",
       "side": 1,
       "message": "Naming nit: the natural question is \"after what?\"\nI\u0027d rather use \"fullscreen_slide_show_started_after_capture_start\"; even though it\u0027s even more longwinded than what we have here.",
+      "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb768c18_ef359bec",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-29T15:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3c50825_3f5ecd1c",
       "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa8530d_af54aff9",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-29T15:48:16Z",
+      "side": 1,
+      "message": "I realised that I don\u0027t need the default arg, so I\u0027ll just remove it.",
+      "parentUuid": "2d0d064a_c98c1288",
+      "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10b9c7a7_364506db",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-29T12:44:18Z",
       "side": 1,
       "message": "was_slide_show_created_after_capture_started_?",
+      "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff1f64d_a4033d38",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-29T15:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b9c7a7_364506db",
       "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
