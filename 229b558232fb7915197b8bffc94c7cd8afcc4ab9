@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf0ac32_ae6adf9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T13:49:52Z",
+      "side": 1,
+      "message": "Thanks! Not following the suggestion, but not because I don\u0027t want to....",
+      "revId": "229b558232fb7915197b8bffc94c7cd8afcc4ab9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef9134b_7cae96ed",
+        "filename": "pc/channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T13:49:52Z",
+      "side": 1,
+      "message": "It\u0027s also strange that we set receiver parameters here without setting the complete set of parameters, we just adjust the extensions and possibly the codecs. Again, it\u0027s because I\u0027m afraid of unexpected side effects.",
+      "revId": "229b558232fb7915197b8bffc94c7cd8afcc4ab9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
