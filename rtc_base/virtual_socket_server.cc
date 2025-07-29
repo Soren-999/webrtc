@@ -106,11 +106,11 @@ VirtualSocket::VirtualSocket(VirtualSocketServer* server, int family, int type)
       bound_(false),
       was_any_(false) {
   RTC_DCHECK((type_ == SOCK_DGRAM) || (type_ == SOCK_STREAM));
-  server->SignalReadyToSend.connect(this,
-                                    &VirtualSocket::OnSocketServerReadyToSend);
+  server_->SubscribeReadyToSend(this, [this]() { this->OnReadyToSend(); });
 }
 
 VirtualSocket::~VirtualSocket() {
+  server_->UnsubscribeReadyToSend(this);
   Close();
 }
 
@@ -585,7 +585,7 @@ int VirtualSocket::SendTcp(const void* pv, size_t cb) {
   return static_cast<int>(consumed);
 }
 
-void VirtualSocket::OnSocketServerReadyToSend() {
+void VirtualSocket::OnReadyToSend() {
   if (ready_to_send_) {
     // This socket didn't encounter EWOULDBLOCK, so there's nothing to do.
     return;
@@ -710,6 +710,18 @@ uint16_t VirtualSocketServer::GetNextPort() {
   return port;
 }
 
+void VirtualSocketServer::SubscribeReadyToSend(
+    const void* tag,
+    absl::AnyInvocable<void()> callback) {
+  MutexLock lock(&mutex_);
+  callback_list_ready_to_send_.AddReceiver(tag, std::move(callback));
+}
+
+void VirtualSocketServer::UnsubscribeReadyToSend(const void* tag) {
+  MutexLock lock(&mutex_);
+  callback_list_ready_to_send_.RemoveReceivers(tag);
+}
+
 void VirtualSocketServer::SetSendingBlocked(bool blocked) {
   {
     MutexLock lock(&mutex_);
@@ -722,7 +734,8 @@ void VirtualSocketServer::SetSendingBlocked(bool blocked) {
   if (!blocked) {
     // Sending was blocked, but is now unblocked. This signal gives sockets a
     // chance to fire SignalWriteEvent, and for TCP, send buffered data.
-    SignalReadyToSend();
+    MutexLock lock(&mutex_);
+    callback_list_ready_to_send_.Send();
   }
 }
 
