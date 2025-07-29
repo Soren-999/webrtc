@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d829bab_d55166af",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-07-29T08:15:33Z",
+      "side": 1,
+      "message": "Update histogram in chromium",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14d83b68_cef0bb4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  kFailureDueToSlideShowWasNotCreated \u003d 3,\n  kFailureDueToSlideShowWasNotChosen \u003d 4,\n  kMaxValue \u003d kFailureDueToSlideShowWasNotChosen,\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    case FullScreenDetectorResult::kFailureDueToSlideShowWasNotCreated:\n      sink.Append(\"kFailureDueToSlideShowWasNotCreated\");\n      break;\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "  void SetFullScreenDetectorResult(\n      FullScreenDetectorResult full_screen_detector_result) const;\n\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\n  mutable bool has_set_result_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d9399d9de12da84e503c5c1f9ce47817d5481b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
