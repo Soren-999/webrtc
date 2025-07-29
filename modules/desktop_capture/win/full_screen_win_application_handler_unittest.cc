@@ -32,6 +32,8 @@ class FullScreenWinApplicationHandlerTest : public ::testing::Test {
     editor_window_info_ = CreateTestWindow(title, window_class);
     full_screen_ppt_handler_ = std::make_unique<FullScreenPowerPointHandler>(
         reinterpret_cast<DesktopCapturer::SourceId>(editor_window_info_.hwnd));
+    full_screen_ppt_handler_->SetSlideShowCreationStateForTest(
+        /*was_slide_show_created_after=*/true);
   }
 
   HWND CreateSlideShowWindow(const WCHAR* title) {
@@ -270,8 +272,11 @@ TEST_F(FullScreenWinApplicationHandlerTest,
 
   std::vector<std::unique_ptr<FullScreenPowerPointHandler>> handlers;
   for (auto& editor : editors) {
-    handlers.push_back(std::make_unique<FullScreenPowerPointHandler>(
-        reinterpret_cast<DesktopCapturer::SourceId>(editor.hwnd)));
+    auto handler = std::make_unique<FullScreenPowerPointHandler>(
+        reinterpret_cast<DesktopCapturer::SourceId>(editor.hwnd));
+    handler->SetSlideShowCreationStateForTest(
+        /*was_slide_show_created_after=*/true);
+    handlers.push_back(handler);
   }
 
   std::vector<HWND> slide_shows = {
