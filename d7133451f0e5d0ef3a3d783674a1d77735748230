@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e87885_00d79426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-29T22:16:26Z",
+      "side": 1,
+      "message": "Couldn\u0027t have spotted this without https://chromium-review.googlesource.com/c/webm/libvpx/+/6167966/comment/c5fd9eeb_19a2e3ee/ being in my \"context window\", thanks wtc@!\n\nDefinitions are here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/libaom/source/libaom/aom/aom_encoder.h;l\u003d379;drc\u003d8513dea10c5d530ecdc007a1ca84b9fcc5f5a830\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/libaom/source/libaom/aom/aom_codec.h;l\u003d288;drc\u003ddba2aaf00c2d56c17f7fcf8c24f6991c27e1315c\n\nVP9 variant is here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc;l\u003d1748?q\u003dlibvpx_vp9_encoder",
+      "revId": "d7133451f0e5d0ef3a3d783674a1d77735748230",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
