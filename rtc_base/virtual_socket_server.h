@@ -21,10 +21,12 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/make_ref_counted.h"
 #include "api/ref_counted_base.h"
 #include "api/scoped_refptr.h"
 #include "api/units/time_delta.h"
+#include "rtc_base/callback_list.h"
 #include "rtc_base/event.h"
 #include "rtc_base/fake_clock.h"
 #include "rtc_base/ip_address.h"
@@ -33,7 +35,6 @@
 #include "rtc_base/socket_address_pair.h"
 #include "rtc_base/socket_server.h"
 #include "rtc_base/synchronization/mutex.h"
-#include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread_annotations.h"
 
 namespace webrtc {
@@ -43,7 +44,7 @@ class VirtualSocketServer;
 
 // Implements the socket interface using the virtual network. Packets are
 // passed in tasks using the thread of the socket server.
-class VirtualSocket : public Socket, public sigslot::has_slots<> {
+class VirtualSocket : public Socket {
  public:
   VirtualSocket(VirtualSocketServer* server, int family, int type);
   ~VirtualSocket() override;
@@ -379,9 +380,6 @@ class VirtualSocketServer : public SocketServer {
   // Computes the number of milliseconds required to send a packet of this size.
   uint32_t SendDelay(uint32_t size) RTC_LOCKS_EXCLUDED(mutex_);
 
-  // Sending was previously blocked, but now isn't.
-  sigslot::signal0<> SignalReadyToSend;
-
  protected:
   // Returns a new IP not used before in this network.
   IPAddress GetNextIP(int family);
@@ -391,6 +389,11 @@ class VirtualSocketServer : public SocketServer {
 
  private:
   friend VirtualSocket;
+
+  void SubscribeReadyToSend(const void* tag,
+                            absl::AnyInvocable<void()> callback);
+  void UnsubscribeReadyToSend(const void* tag);
+
   uint16_t GetNextPort();
 
   // Find the socket pair corresponding to this server address.
@@ -485,6 +488,7 @@ class VirtualSocketServer : public SocketServer {
   size_t max_udp_payload_ RTC_GUARDED_BY(mutex_) = 65507;
 
   bool sending_blocked_ RTC_GUARDED_BY(mutex_) = false;
+  CallbackList<> callback_list_ready_to_send_ RTC_GUARDED_BY(mutex_);
 };
 
 }  // namespace webrtc

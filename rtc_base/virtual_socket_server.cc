@@ -106,12 +106,13 @@ VirtualSocket::VirtualSocket(VirtualSocketServer* server, int family, int type)
       bound_(false),
       was_any_(false) {
   RTC_DCHECK((type_ == SOCK_DGRAM) || (type_ == SOCK_STREAM));
-  server->SignalReadyToSend.connect(this,
-                                    &VirtualSocket::OnSocketServerReadyToSend);
+  server_->SubscribeReadyToSend(
+      this, [this]() { this->OnSocketServerReadyToSend(); });
 }
 
 VirtualSocket::~VirtualSocket() {
   Close();
+  server_->UnsubscribeReadyToSend(this);
 }
 
 SocketAddress VirtualSocket::GetLocalAddress() const {
@@ -700,6 +701,18 @@ IPAddress VirtualSocketServer::GetNextIP(int family) {
   return IPAddress();
 }
 
+void VirtualSocketServer::SubscribeReadyToSend(
+    const void* tag,
+    absl::AnyInvocable<void()> callback) {
+  MutexLock lock(&mutex_);
+  callback_list_ready_to_send_.AddReceiver(tag, std::move(callback));
+}
+
+void VirtualSocketServer::UnsubscribeReadyToSend(const void* tag) {
+  MutexLock lock(&mutex_);
+  callback_list_ready_to_send_.RemoveReceivers(tag);
+}
+
 uint16_t VirtualSocketServer::GetNextPort() {
   uint16_t port = next_port_;
   if (next_port_ < kLastEphemeralPort) {
@@ -722,7 +735,8 @@ void VirtualSocketServer::SetSendingBlocked(bool blocked) {
   if (!blocked) {
     // Sending was blocked, but is now unblocked. This signal gives sockets a
     // chance to fire SignalWriteEvent, and for TCP, send buffered data.
-    SignalReadyToSend();
+    MutexLock lock(&mutex_);
+    callback_list_ready_to_send_.Send();
   }
 }
 
