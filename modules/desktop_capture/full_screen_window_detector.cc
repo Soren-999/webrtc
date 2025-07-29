@@ -115,12 +115,14 @@ void FullScreenWindowDetector::CreateApplicationHandlerIfNeeded(
 }
 
 void FullScreenWindowDetector::CreateFullScreenApplicationHandlerForTest(
-    DesktopCapturer::SourceId source_id) {
+    DesktopCapturer::SourceId source_id,
+    bool was_slide_show_created_after) {
   if (app_handler_) {
     return;
   }
 #if defined(WEBRTC_WIN)
   app_handler_ = std::make_unique<FullScreenPowerPointHandler>(source_id);
+  app_handler_->SetSlideShowCreationStateForTest(was_slide_show_created_after);
 #endif
 }
 
