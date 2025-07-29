@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6596d0_9b38e598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T13:25:37Z",
+      "side": 1,
+      "message": "This is a minimal change. The non-setting of all the other parameters is not a good design, but I think that caused the rollback of the previous attempt.",
+      "revId": "932d10ac940f303c578ae4ab3dfe83a0e13ba08d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
