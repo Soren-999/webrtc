@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f00906b_f73295bd",
+        "filename": "pc/channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-07-29T11:14:57Z",
+      "side": 1,
+      "message": "```suggestion\n  bool needs_update \u003d false;\n```\n\nIn case old_params.codecs is empty for example",
+      "revId": "8434f06169153ed8441a5ca4322df36717b7da03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25556c76_8a905616",
+        "filename": "pc/channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-07-29T11:14:57Z",
+      "side": 1,
+      "message": "`changed_codecs.ok()` returns whether there\u0027s an error or not, so technically the return value (`changed_codecs.value()`) is never checked. For clarity, should we add a `RTC_DCHECK(changed_codecs.value())` following this if block?",
+      "revId": "8434f06169153ed8441a5ca4322df36717b7da03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
