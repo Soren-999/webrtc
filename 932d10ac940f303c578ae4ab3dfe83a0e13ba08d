@@ -16,6 +16,40 @@
       "message": "This is a minimal change. The non-setting of all the other parameters is not a good design, but I think that caused the rollback of the previous attempt.",
       "revId": "932d10ac940f303c578ae4ab3dfe83a0e13ba08d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e61634f_1d274fe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-07-29T13:29:20Z",
+      "side": 1,
+      "message": "lgtm with one suggestion",
+      "revId": "932d10ac940f303c578ae4ab3dfe83a0e13ba08d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e37000_47063c67",
+        "filename": "pc/channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-07-29T13:29:20Z",
+      "side": 1,
+      "message": "can this `if` block be moved above the previous one?\nIf so, then we can now merge the two `if (type \u003d\u003d SdpType::kAnswer || type \u003d\u003d SdpType::kPrAnswer) {` blocks.",
+      "revId": "932d10ac940f303c578ae4ab3dfe83a0e13ba08d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
