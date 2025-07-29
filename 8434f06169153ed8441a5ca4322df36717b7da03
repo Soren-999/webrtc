@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "069f5a8c_08b20511",
+        "filename": "pc/channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T11:27:51Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "9f00906b_f73295bd",
+      "revId": "8434f06169153ed8441a5ca4322df36717b7da03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25556c76_8a905616",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-29T11:14:57Z",
       "side": 1,
       "message": "`changed_codecs.ok()` returns whether there\u0027s an error or not, so technically the return value (`changed_codecs.value()`) is never checked. For clarity, should we add a `RTC_DCHECK(changed_codecs.value())` following this if block?",
+      "revId": "8434f06169153ed8441a5ca4322df36717b7da03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2661e24_236a46ef",
+        "filename": "pc/channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T11:27:51Z",
+      "side": 1,
+      "message": "That\u0027s the comment just below this block: the function is used twice, and the return value is used in one of them; in this other case, we do the same thing whether it returns true or false.\n(In fact a later refactoring (if it works) removes the check on the return value there too - then I can change RTCErrorOr\u003c\u003e to just RTCError).",
+      "parentUuid": "25556c76_8a905616",
       "revId": "8434f06169153ed8441a5ca4322df36717b7da03",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
