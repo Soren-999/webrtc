@@ -15,6 +15,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -2245,62 +2246,28 @@ INSTANTIATE_TEST_SUITE_P(All,
                          TurnPortIPAddressTypeMetricsTest,
                          ::testing::ValuesIn(kAllIPAddressTypeTestConfigs));
 
-struct LocalAreaNetworkPermissionTestConfig {
-  template <typename Sink>
-  friend void AbslStringify(
-      Sink& sink,
-      const LocalAreaNetworkPermissionTestConfig& config) {
-    sink.Append(config.address);
-    sink.Append("_");
-    switch (config.lna_permission_status) {
-      case webrtc::LocalNetworkAccessPermissionStatus::kDenied:
-        sink.Append("Denied");
-        break;
-      case webrtc::LocalNetworkAccessPermissionStatus::kGranted:
-        sink.Append("Granted");
-        break;
-    }
-  }
-
-  webrtc::LocalNetworkAccessPermissionStatus lna_permission_status;
-  absl::string_view address;
-  bool should_succeed;
-} kAllLocalAreNetworkPermissionTestConfigs[] = {
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "127.0.0.1",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "10.0.0.3",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "1.1.1.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "::1",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied,
-     "fd00:4860:4860::8844",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied,
-     "2001:4860:4860::8888",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "127.0.0.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "10.0.0.3",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "1.1.1.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "::1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted,
-     "fd00:4860:4860::8844",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted,
-     "2001:4860:4860::8888",
-     /*should_succeed=*/true},
+constexpr absl::string_view kTestAddresses[] = {
+    "127.0.0.1",
+    "10.0.0.3",
+    "1.1.1.1",
+    "::1",
+    "fd00:4860:4860::8844",
+    "2001:4860:4860::8888",
 };
 
 class TurnPortLocalNetworkAccessPermissionTest
     : public TurnPortWithMockDnsResolverTest,
-      public ::testing::WithParamInterface<
-          LocalAreaNetworkPermissionTestConfig> {
+      public ::testing::WithParamInterface<std::tuple<
+          absl::string_view,
+          std::optional<webrtc::LocalNetworkAccessPermissionStatus>>> {
  protected:
+  absl::string_view address() { return std::get<0>(GetParam()); }
+
+  std::optional<webrtc::LocalNetworkAccessPermissionStatus>
+  lna_permission_status() {
+    return std::get<1>(GetParam());
+  }
+
   void CreateTurnPort(
       absl::string_view address,
       LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory) {
@@ -2309,7 +2276,7 @@ class TurnPortLocalNetworkAccessPermissionTest
     // Use the test's address instead of `server_address` because
     // `server_address` might not be a resolved address with an unknown family.
     SocketAddress local_address =
-        SocketAddress(GetParam().address, 5000).family() == AF_INET6
+        SocketAddress(this->address(), 5000).family() == AF_INET6
             ? kLocalIPv6Addr
             : kLocalAddr1;
     TurnPortWithMockDnsResolverTest::CreateTurnPort(
@@ -2319,8 +2286,8 @@ class TurnPortLocalNetworkAccessPermissionTest
 
   void setup_dns_resolver_mock() {
     auto expectations =
-        [](webrtc::MockAsyncDnsResolver* resolver,
-           webrtc::MockAsyncDnsResolverResult* resolver_result) {
+        [&](webrtc::MockAsyncDnsResolver* resolver,
+            webrtc::MockAsyncDnsResolverResult* resolver_result) {
           EXPECT_CALL(*resolver, Start(_, _, _))
               .WillOnce(
                   [](const webrtc::SocketAddress& /* addr */, int /* family */,
@@ -2330,9 +2297,8 @@ class TurnPortLocalNetworkAccessPermissionTest
               .WillRepeatedly(ReturnPointee(resolver_result));
           EXPECT_CALL(*resolver_result, GetError).WillRepeatedly(Return(0));
           EXPECT_CALL(*resolver_result, GetResolvedAddress(_, _))
-              .WillOnce(DoAll(
-                  SetArgPointee<1>(SocketAddress(GetParam().address, 5000)),
-                  Return(true)));
+              .WillOnce(DoAll(SetArgPointee<1>(SocketAddress(address(), 5000)),
+                              Return(true)));
         };
 
     SetDnsResolverExpectations(std::move(expectations));
@@ -2340,14 +2306,15 @@ class TurnPortLocalNetworkAccessPermissionTest
 };
 
 TEST_P(TurnPortLocalNetworkAccessPermissionTest, ResolvedAddresses) {
-  turn_server_.AddInternalSocket({GetParam().address, 5000}, PROTO_UDP);
+  turn_server_.AddInternalSocket({address(), 5000}, PROTO_UDP);
 
-  FakeLocalNetworkAccessPermissionFactory factory(
-      GetParam().lna_permission_status);
-  CreateTurnPort(GetParam().address, &factory);
+  FakeLocalNetworkAccessPermissionFactory factory(lna_permission_status());
+  CreateTurnPort(address(), &factory);
   turn_port_->PrepareAddress();
 
-  if (GetParam().should_succeed) {
+  if (!lna_permission_status().has_value() ||
+      lna_permission_status() ==
+          webrtc::LocalNetworkAccessPermissionStatus::kGranted) {
     EXPECT_THAT(WaitUntil([&] { return turn_ready_; }, IsTrue(),
                           {.clock = &fake_clock_}),
                 IsRtcOk());
@@ -2363,15 +2330,16 @@ TEST_P(TurnPortLocalNetworkAccessPermissionTest, ResolvedAddresses) {
 }
 
 TEST_P(TurnPortLocalNetworkAccessPermissionTest, UnresolvedAddresses) {
-  turn_server_.AddInternalSocket({GetParam().address, 5000}, PROTO_UDP);
+  turn_server_.AddInternalSocket({address(), 5000}, PROTO_UDP);
   setup_dns_resolver_mock();
 
-  FakeLocalNetworkAccessPermissionFactory factory(
-      GetParam().lna_permission_status);
+  FakeLocalNetworkAccessPermissionFactory factory(lna_permission_status());
   CreateTurnPort("fakehost.test", &factory);
   turn_port_->PrepareAddress();
 
-  if (GetParam().should_succeed) {
+  if (!lna_permission_status().has_value() ||
+      lna_permission_status() ==
+          webrtc::LocalNetworkAccessPermissionStatus::kGranted) {
     EXPECT_THAT(WaitUntil([&] { return turn_ready_; }, IsTrue(),
                           {.clock = &fake_clock_}),
                 IsRtcOk());
@@ -2389,6 +2357,10 @@ TEST_P(TurnPortLocalNetworkAccessPermissionTest, UnresolvedAddresses) {
 INSTANTIATE_TEST_SUITE_P(
     All,
     TurnPortLocalNetworkAccessPermissionTest,
-    ::testing::ValuesIn(kAllLocalAreNetworkPermissionTestConfigs));
+    ::testing::Combine(
+        ::testing::ValuesIn(kTestAddresses),
+        ::testing::Values(webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+                          webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+                          std::nullopt)));
 
 }  // namespace webrtc
