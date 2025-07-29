@@ -12,6 +12,7 @@
 #define API_TEST_MOCK_LOCAL_NETWORK_ACCESS_PERMISSION_H_
 
 #include <memory>
+#include <optional>
 
 #include "absl/functional/any_invocable.h"
 #include "api/local_network_access_permission.h"
@@ -23,6 +24,11 @@ namespace webrtc {
 class MockLocalNetworkAccessPermission
     : public LocalNetworkAccessPermissionInterface {
  public:
+  MOCK_METHOD(bool,
+              ShouldRequestPermission,
+              (const SocketAddress& addr),
+              (override));
+
   MOCK_METHOD(
       void,
       RequestPermission,
@@ -45,8 +51,11 @@ class MockLocalNetworkAccessPermissionFactory
 class FakeLocalNetworkAccessPermissionFactory
     : public MockLocalNetworkAccessPermissionFactory {
  public:
+  // If `status` is nullopt,
+  // LocalNetworkAccessPermission::ShouldRequestPermission() will return false.
   explicit FakeLocalNetworkAccessPermissionFactory(
-      LocalNetworkAccessPermissionStatus status);
+      std::optional<LocalNetworkAccessPermissionStatus> status);
+
   ~FakeLocalNetworkAccessPermissionFactory() override;
 };
 

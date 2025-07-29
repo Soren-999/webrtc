@@ -11,6 +11,7 @@
 #include "api/test/mock_local_network_access_permission.h"
 
 #include <memory>
+#include <optional>
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
@@ -26,23 +27,26 @@ namespace webrtc {
 
 FakeLocalNetworkAccessPermissionFactory::
     FakeLocalNetworkAccessPermissionFactory(
-        LocalNetworkAccessPermissionStatus status) {
+        std::optional<LocalNetworkAccessPermissionStatus> status) {
   EXPECT_CALL(*this, Create()).WillRepeatedly([status]() {
     auto mock_lna_permission =
         std::make_unique<MockLocalNetworkAccessPermission>();
+    EXPECT_CALL(*mock_lna_permission, ShouldRequestPermission(_))
+        .WillRepeatedly(::testing::Return(status.has_value()));
 
-    EXPECT_CALL(*mock_lna_permission, RequestPermission(_, _))
-        .WillRepeatedly(
-            [status](
-                const SocketAddress& /* addr */,
-                absl::AnyInvocable<void(
-                    webrtc::LocalNetworkAccessPermissionStatus)> callback) {
-              Thread::Current()->PostTask(
-                  [callback = std::move(callback), status]() mutable {
-                    callback(status);
-                  });
-            });
-
+    if (status) {
+      EXPECT_CALL(*mock_lna_permission, RequestPermission(_, _))
+          .WillRepeatedly(
+              [status](
+                  const SocketAddress& /* addr */,
+                  absl::AnyInvocable<void(
+                      webrtc::LocalNetworkAccessPermissionStatus)> callback) {
+                Thread::Current()->PostTask(
+                    [callback = std::move(callback), status]() mutable {
+                      callback(status.value());
+                    });
+              });
+    }
     return mock_lna_permission;
   });
 }
