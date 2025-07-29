@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0dc4ae3_ea5d3f9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T12:44:18Z",
+      "side": 1,
+      "message": "I may not be the best reviewer ... my question: What event does Meet get that triggers learning of the fact that a new fullscreen window has appeared and that we should try to detect if it\u0027s the slideshow we\u0027re already casting?\n\nIt seems from the bug that when that happens, we should switch from casting the editor window to casting the presentation window, but I\u0027m not sure where in the code that is actually happening here.",
+      "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c50825_3f5ecd1c",
+        "filename": "modules/desktop_capture/full_screen_application_handler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T12:44:18Z",
+      "side": 1,
+      "message": "Naming nit: the natural question is \"after what?\"\nI\u0027d rather use \"fullscreen_slide_show_started_after_capture_start\"; even though it\u0027s even more longwinded than what we have here.",
+      "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0d064a_c98c1288",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T12:44:18Z",
+      "side": 1,
+      "message": "Does it work to default an argument in an override and not in the base class?",
+      "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b9c7a7_364506db",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T12:44:18Z",
+      "side": 1,
+      "message": "was_slide_show_created_after_capture_started_?",
+      "revId": "76e5a214303ad778bf5242382a96fdcd57757e57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
