@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feabb1ea_fd52ee96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-30T09:46:48Z",
+      "side": 1,
+      "message": "Passing Environment also gives AlrDetector access to the propagated Clock that I\u0027m considering to use instead of relying on the global clock.",
+      "revId": "30c7285af527c7eee5485c93347ee7ebb664b6f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
