@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'efb0340c590643af7eae52b45fcf502c2ad8bbff',
+  'chromium_revision': '4df43b12cbb2541fe27f71d79247918e28d471c0',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@7976da9ab50bb805d8b5f81584c6ba17c9f1627f',
+    'https://chromium.googlesource.com/chromium/src/build@f08f3ce8d6d83ba964a91965c68c2cd1147e8cac',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@ea47cf7cad0ada72cd2bf767e1e85a73c99b29b8',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@4457c8d68bbe40d8ebabb67b99d4910b0d91d4e1',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@cd74d910867637d19aedce339f538f4062944e14',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@ac369f7fac06313c7154d907bf9873875956ee24',
+    'https://chromium.googlesource.com/chromium/src/testing@2e9b59c2771e0fce6cc523f56a7ecf32143f29ad',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@5034583cbcd4484a73df5699f738928326ed5b2c',
+    'https://chromium.googlesource.com/chromium/src/third_party@1a9db11557b21f8aa5564f615a79e9d838b657e4',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@baf83bd3c45b02468d50e8f9d46270ca186881ba',
+    'https://chromium.googlesource.com/chromium/src/tools@7b82c824dcd1a4967fd31d73b31b144717a5a38f',
 
   'src/third_party/espresso': {
       'packages': [
@@ -691,7 +691,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'k8WzYYtRH5ciM8k0v_Wh8yDaSUoLeMxWPdUFi84vxycC',
+          'version': 'uqbcmc9_V9rxLvnDU4s1LFElOpILTWQIDOEuxLzQGcAC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -823,7 +823,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
-              'version': 'eVHebCnHTK7NZxoNjIIvqsRQO2Ifa7ANmnM3dJhFoBkC',
+              'version': 'E1AMo-t-Rt5LwuYbPzQf2e8T0QG_pZk5XbJ5quGGUMwC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
