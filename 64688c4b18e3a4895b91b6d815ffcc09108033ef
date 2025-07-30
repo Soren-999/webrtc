@@ -16,6 +16,57 @@
       "message": "does that work?",
       "revId": "64688c4b18e3a4895b91b6d815ffcc09108033ef",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0617e9_f5f539f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T19:13:03Z",
+      "side": 1,
+      "message": "don\u0027t think this version makes sense",
+      "revId": "64688c4b18e3a4895b91b6d815ffcc09108033ef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81cb746f_3f5d35cd",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T19:13:03Z",
+      "side": 1,
+      "message": "```suggestion\n    // TODO: bugs.webrtc.org/42235111 - remove after converting callers that expect an optional.\n```",
+      "revId": "64688c4b18e3a4895b91b6d815ffcc09108033ef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4d000e_56bd1bf7",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T19:13:03Z",
+      "side": 1,
+      "message": "1) it\u0027s not for testing\n2) returning an optional will make calling code be more different from what we want it to be after the change\n```suggestion\n    CryptoOptions\u0026 GetWritableCryptoOptions() {\n       if (!crypto_options) {\n          crypto_options \u003d CryptoOptions();\n       }\n```",
+      "revId": "64688c4b18e3a4895b91b6d815ffcc09108033ef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
