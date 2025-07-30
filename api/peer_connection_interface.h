@@ -660,7 +660,7 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
 
     // Defines advanced optional cryptographic settings related to SRTP and
     // frame encryption for native WebRTC.
-    std::optional<CryptoOptions> crypto_options;
+    CryptoOptions crypto_options;
 
     // TODO: bugs.webrtc.org/42235111 - remove after upgrading.
     std::optional<CryptoOptions> GetOptionalCryptoOptionsForTesting() {
