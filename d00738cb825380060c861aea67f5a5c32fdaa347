@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd1f8b22_9621b692",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T14:57:13Z",
+      "side": 1,
+      "message": "Yes, it is. A better phrasing would be \"Make this method pure virtual\".",
+      "parentUuid": "39b2f999_6f221ea3",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "d00738cb825380060c861aea67f5a5c32fdaa347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a321d98_f71ad7ed",
         "filename": "api/test/mock_local_network_access_permission.h",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-29T16:56:18Z",
       "side": 1,
       "message": "hta: Is it ok to use std::optional or should we use absl::optional for now?",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "d00738cb825380060c861aea67f5a5c32fdaa347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f928e074_eff6bfaa",
+        "filename": "api/test/mock_local_network_access_permission.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T14:57:13Z",
+      "side": 1,
+      "message": "Use std::optional. There seems to even be a presubmit check to prevent absl::optional.",
+      "parentUuid": "7a321d98_f71ad7ed",
       "range": {
         "startLine": 56,
         "startChar": 6,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eabd790_e9277462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T14:57:13Z",
+      "side": 1,
+      "message": "Seems OK (I think, despite not liking optional(2-state) to carry what\u0027s really a 3-state).\n\nI worry a bit about the duplicated code in the tests - it will be hard to keep those in sync over time. Could we centralize this somehow? (a local_network_access_permission_test_helpers.h file????)",
+      "revId": "26e4b3331abc576610f972b74b8a16e5cc2b85eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
