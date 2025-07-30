@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f4960b_7e8d528d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-30T16:28:54Z",
+      "side": 1,
+      "message": "uncontroversial but is there a way we can have presubmit check this?\n\nThere is a get_clang_tidy_path() in tools_webrtc/presubmit_checks_lib/build_helpers.py but it is not wired up to anything. Maybe it is in infra?",
+      "revId": "3ed18ceec74e08405f93853329e094588c6bd8a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
