@@ -34,6 +34,24 @@
       "parentUuid": "cf0c97d0_acdc2b2e",
       "revId": "340424a24a393f192e5a4cd9a1f830de50fa9b27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce00f05a_282105c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T21:18:40Z",
+      "side": 1,
+      "message": "The second internal CL will then be just removing ().",
+      "parentUuid": "c91aa79c_bb186a01",
+      "revId": "340424a24a393f192e5a4cd9a1f830de50fa9b27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
