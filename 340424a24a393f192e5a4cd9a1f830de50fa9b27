@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0c97d0_acdc2b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T20:18:16Z",
+      "side": 1,
+      "message": "I think I can rewrite (and simplify) all the internal code using this accessor.",
+      "revId": "340424a24a393f192e5a4cd9a1f830de50fa9b27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
