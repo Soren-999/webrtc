@@ -16,6 +16,24 @@
       "message": "I think I can rewrite (and simplify) all the internal code using this accessor.",
       "revId": "340424a24a393f192e5a4cd9a1f830de50fa9b27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91aa79c_bb186a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-30T21:04:51Z",
+      "side": 1,
+      "message": "and then remove it? (see third CL in the chain)",
+      "parentUuid": "cf0c97d0_acdc2b2e",
+      "revId": "340424a24a393f192e5a4cd9a1f830de50fa9b27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
