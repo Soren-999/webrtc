@@ -16,6 +16,23 @@
       "message": "LGTM.",
       "revId": "068b86492435cac21149a994dceb68d151e0650a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61232ce8_8d3150f4",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 20429
+      },
+      "writtenOn": "2025-07-30T06:24:40Z",
+      "side": 1,
+      "message": "Philipp: Please fix the other occurrence of this issue:\n\n```\n$ find src -name \"*\" -a -type f | xargs grep \"data.frame.flags \u0026 AOM_EFLAG_FORCE_KF\"\nsrc/api/video_codecs/libaom_av1_encoder_factory.cc:        result.frame_type \u003d pkt-\u003edata.frame.flags \u0026 AOM_EFLAG_FORCE_KF\nsrc/modules/video_coding/codecs/av1/libaom_av1_encoder.cc:        if ((pkt-\u003edata.frame.flags \u0026 AOM_EFLAG_FORCE_KF) !\u003d 0) {\n```",
+      "revId": "068b86492435cac21149a994dceb68d151e0650a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
