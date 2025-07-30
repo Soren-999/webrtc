@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48bbf5f_1a113adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-30T13:36:58Z",
+      "side": 1,
+      "message": "Sorry, there are internal usages that have to be fixed first.",
+      "revId": "742fd8b25c792cbc63e17ddb4d917ec0d4107f05",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
