@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9ad15d_39dc35f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-31T17:35:09Z",
+      "side": 1,
+      "message": "if \"ubsan passes\" is the criterion these seem obsolete (added in 2019 and 2016)",
+      "revId": "34924ee53d26eec4cf12c99e9c88235a63a7dff9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
