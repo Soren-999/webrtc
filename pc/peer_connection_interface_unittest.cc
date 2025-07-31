@@ -2398,6 +2398,19 @@ TEST_P(PeerConnectionInterfaceTest,
             RTCErrorType::INVALID_PARAMETER);
 }
 
+TEST_P(PeerConnectionInterfaceTest, UnmodifiedSetConfigurationSucceeds) {
+  RTCConfiguration config;
+  config.sdp_semantics = sdp_semantics_;
+
+  CreatePeerConnection(config);
+
+  std::unique_ptr<SessionDescriptionInterface> offer;
+  ASSERT_TRUE(DoCreateOffer(&offer, nullptr));
+  EXPECT_TRUE(DoSetLocalDescription(std::move(offer)));
+
+  EXPECT_TRUE(pc_->SetConfiguration(config).ok());
+}
+
 // Test that PeerConnection::Close changes the states to closed and all remote
 // tracks change state to ended.
 TEST_P(PeerConnectionInterfaceTest, CloseAndTestStreamsAndStates) {
