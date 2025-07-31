@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1662297c_30355d8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-31T11:57:06Z",
+      "side": 1,
+      "message": "I haven\u0027t found any RandomGenerators that would benefit from the Init call - both prod and test implementations ingore that call.\n\nExternals users that do need their RandomGenerator to be seeded likely should seed it first, only then pass it to WebRTC via SetRandomGenerator function. This moves responsibility of providing good seed to the application. Afaik seeding with current time as WebRTC does is not a good seed anyway.\n\n(side note: This cl was triggered by and naturally conflicts a bit with https://webrtc-review.googlesource.com/c/src/+/402740 )",
+      "revId": "17996a297a137c585d29fe69e57f29734e4c7c19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
