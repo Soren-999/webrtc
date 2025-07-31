@@ -28,7 +28,6 @@
 #include "rtc_base/socket_factory.h"
 #include "rtc_base/socket_server.h"
 #include "rtc_base/thread.h"
-#include "rtc_base/time_utils.h"
 
 namespace webrtc {
 
@@ -140,7 +139,7 @@ ConnectionContext::ConnectionContext(
         });
   }
 
-  InitRandom(Time32());
+  InitRandom(env.clock().CurrentTime().us());
 
   SocketFactory* socket_factory = dependencies->socket_factory;
   if (socket_factory == nullptr) {
