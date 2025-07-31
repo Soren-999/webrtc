@@ -33,6 +33,23 @@
       "message": "fingers crossed nobody gets merge conflicts!",
       "revId": "07ae95fc2c0c271eb49789556810ef5e78597551",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0ea182_ef384617",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-31T22:56:27Z",
+      "side": 1,
+      "message": "This caught my eye and I hit the break but its ok. This does not have a \":\" because it refers to the default (?) target in rtc_event_log/.\n\nWe actually have other examples of this even in the same file so are just more consistent now.",
+      "revId": "07ae95fc2c0c271eb49789556810ef5e78597551",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
