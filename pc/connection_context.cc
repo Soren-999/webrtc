@@ -140,7 +140,7 @@ ConnectionContext::ConnectionContext(
         });
   }
 
-  InitRandom(Time32());
+  InitRandom(env.clock().CurrentTime().us());
 
   SocketFactory* socket_factory = dependencies->socket_factory;
   if (socket_factory == nullptr) {
