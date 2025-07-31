@@ -2340,7 +2340,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../test:test_main",
       "../test:test_support",
       "../test:wait_until",
-      "../test/time_controller:time_controller",
+      "../test/time_controller",
       "//third_party/abseil-cpp/absl/algorithm:container",
       "//third_party/abseil-cpp/absl/strings",
     ]
@@ -2675,7 +2675,7 @@ if (rtc_include_tests && !build_with_chromium) {
         "test/android_test_initializer.h",
       ]
       deps = [
-        "../modules/utility:utility",
+        "../modules/utility",
         "../rtc_base:checks",
         "../rtc_base:ssl_adapter",
         "../sdk/android:internal_jni",
