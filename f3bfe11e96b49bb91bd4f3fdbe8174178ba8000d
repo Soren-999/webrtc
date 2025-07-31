@@ -16,6 +16,24 @@
       "message": "This is the one that fails without the revert, right? Where does it fail?",
       "revId": "f3bfe11e96b49bb91bd4f3fdbe8174178ba8000d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d87f0a2_e26f8616",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2025-07-31T13:02:55Z",
+      "side": 1,
+      "message": "Patchset #1 (before rebasing over the revert) has the failures: https://webrtc-review.googlesource.com/c/src/+/402741?checksPatchset\u003d1\u0026tab\u003dchecks.\n\nCommit 2ae34ea70c initializes configuration_.crypto_options to a default in GetCryptoOptions() (instead of returning PCF.crypto_options), which causes SetConfiguration to complain about mismatching crypto_options the next time around.\n\nI suppose a forward fix could be, if a crypto_options mismatch is detected in SetConfiguration, check if the existing crypto_options matches the default, and then assume that the incoming config also contains a default.",
+      "parentUuid": "6ec2383f_8cf2343b",
+      "revId": "f3bfe11e96b49bb91bd4f3fdbe8174178ba8000d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
