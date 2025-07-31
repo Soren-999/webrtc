@@ -34,6 +34,24 @@
       "parentUuid": "6ec2383f_8cf2343b",
       "revId": "f3bfe11e96b49bb91bd4f3fdbe8174178ba8000d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b046f9_5ae2147d",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-31T13:57:35Z",
+      "side": 1,
+      "message": "Or just fill in the missing crypto_options with the default if it\u0027s empty before comparing. There\u0027s another CL in the pipeline that makes crypto_options not optional, but that can\u0027t be landed until we\u0027ve applied fixes downstream.",
+      "parentUuid": "3d87f0a2_e26f8616",
+      "revId": "f3bfe11e96b49bb91bd4f3fdbe8174178ba8000d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
