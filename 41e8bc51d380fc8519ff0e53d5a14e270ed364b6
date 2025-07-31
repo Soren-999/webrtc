@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cdc30c8_67037ee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-31T18:51:23Z",
+      "side": 1,
+      "message": "The purpose of InitRandom(0) used to be that it gave deterministic (reproducible) behavior in tests (I think). Since it\u0027s ignored, I suppose that\u0027s not true any more, and since no tests are failing, I suppose it\u0027s not needed.\n\nGood catch.",
+      "revId": "41e8bc51d380fc8519ff0e53d5a14e270ed364b6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
