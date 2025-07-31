@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '07ea83bdf3998855bea52cd0ac8b410de33f088e',
+  'chromium_revision': 'e710ff9cf5df1216d8cd85114da372145036e612',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -82,9 +82,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@dd35b2ddfc91b1e1d80d5f3a79d4b939a663afd1',
+    'https://chromium.googlesource.com/chromium/src/testing@35ab419289d0ff9e18382afe51cbfca08bf9fdf7',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@af97571ba5c9e3b24aa54322b01c6554798fcbe1',
+    'https://chromium.googlesource.com/chromium/src/third_party@31083e969ff3c47cbcc56da6a3d0bcd8c69fc72d',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -499,7 +499,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@eb189fb2569628d790da1db31806fdc538f63256',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@c26420d4259bdfad377cabdf3c12f73f1aa6d87f',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@080b5193099f2b469656f3b0077e5cdd3c3f9609',
+    'https://chromium.googlesource.com/chromium/src/tools@b42d630497af45ccb16a1c01f0cf637b03fe10a4',
 
   'src/third_party/espresso': {
       'packages': [
@@ -691,7 +691,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': '6Z_GY4GM81aHOyYjjxHX6_CtJPe1HejlEvqJ5dKEXh0C',
+          'version': 'JlLdjteaqjYOSWKDtwPQCT_va7snC-kFR-W4CE46RTQC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -823,7 +823,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
-              'version': 'unni4p6XyH4fhaukKwB-7Y3-gYB4gcTBi-z4ceLA8IwC',
+              'version': 'cCzK7ckZ15BQofXTnq2Z3FeNUgSmzY_u1q_QWF4WDGQC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
