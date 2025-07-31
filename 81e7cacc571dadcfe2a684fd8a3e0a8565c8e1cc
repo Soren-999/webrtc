@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8215d575_6df1f239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-31T16:47:36Z",
+      "side": 1,
+      "message": "will conflict e.g. with https://webrtc-review.googlesource.com/c/src/+/402800 (hopefully auto-resolve?) so might be easier for someone from Europe to land with some coordination",
+      "revId": "81e7cacc571dadcfe2a684fd8a3e0a8565c8e1cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
