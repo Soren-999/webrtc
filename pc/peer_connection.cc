@@ -1495,9 +1495,14 @@ RTCError PeerConnection::SetConfiguration(
 
   if (has_local_description &&
       configuration.crypto_options != configuration_.crypto_options) {
-    LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_MODIFICATION,
-                         "Can't change crypto_options after calling "
-                         "SetLocalDescription.");
+    if (!configuration.crypto_options &&
+        configuration_.crypto_options == CryptoOptions()) {
+      RTC_LOG(LS_INFO) << "Ignoring no-op difference in crypto_options";
+    } else {
+      LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_MODIFICATION,
+                           "Can't change crypto_options after calling "
+                           "SetLocalDescription.");
+    }
   }
 
   // Create a new, configuration object whose Ice config will have been
