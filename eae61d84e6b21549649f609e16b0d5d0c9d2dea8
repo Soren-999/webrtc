@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0544e0de_49c87107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-31T16:40:34Z",
+      "side": 1,
+      "message": "thanks for catching this!",
+      "revId": "eae61d84e6b21549649f609e16b0d5d0c9d2dea8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bed8b90_0e3cbc36",
+        "filename": "pc/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-31T16:40:34Z",
+      "side": 1,
+      "message": "it seems gn now formats differently? Will try to get that out of the way...",
+      "revId": "eae61d84e6b21549649f609e16b0d5d0c9d2dea8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
