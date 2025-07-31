@@ -16,6 +16,40 @@
       "message": "PTAL thanks!",
       "revId": "1bcb969d5bb2be09bdf13d76fa64374b2a80cbdf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefcfb51_df8564a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-31T14:00:28Z",
+      "side": 1,
+      "message": "Looks good, with a comment on how you set crypto option values.",
+      "revId": "1bcb969d5bb2be09bdf13d76fa64374b2a80cbdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399e897d_fddbb23e",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-31T14:00:28Z",
+      "side": 1,
+      "message": "Don\u0027t use this form. Use this:\n\nCryptoOptions options;\noptions-\u003eephemeral....\nconfig.crypto_options \u003d options;\n\nThat will work both for a std::optional\u003cCryptoOptions\u003e and a naked CryptoOptions, simplifying the conversion.",
+      "revId": "1bcb969d5bb2be09bdf13d76fa64374b2a80cbdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
