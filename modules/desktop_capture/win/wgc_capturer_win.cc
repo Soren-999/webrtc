@@ -121,9 +121,9 @@ bool IsWgcSupported(CaptureType capture_type) {
     // There is a bug in the DWM (Desktop Window Manager) that prevents it from
     // providing image data if there are no displays attached. This was fixed in
     // Windows 11.
-    if (rtc_win::GetVersion() < rtc_win::Version::VERSION_WIN11) {
-      return false;
-    }
+    // if (rtc_win::GetVersion() < rtc_win::Version::VERSION_WIN11) {
+    //   return false;
+    // }
   }
 
   // A bug in the WGC API `CreateForMonitor` prevents capturing the entire
