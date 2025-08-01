@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'bc83480c6240c8c18ff5c61136caf3e6306d91ec',
+  'chromium_revision': '7d5f750db0ae836036c8c1f3b4c1ae39d05d0ea9',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -82,9 +82,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@95648f980d471b4f5cfcda0d4288eeb3a7d42b09',
+    'https://chromium.googlesource.com/chromium/src/testing@ab54e2fe1e7e0a4564b93e08ca3eb1cb99ea79d6',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@92ba2417c8b408fbe2f511fd288a27ebbe8c40de',
+    'https://chromium.googlesource.com/chromium/src/third_party@1f8d6945a841439a06282577fad592c50c1c6ada',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -493,7 +493,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@e5797fdfad58cea9abb465291a06db8156b55177',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@d2d06b12c22d27af58114e779270521074ff1f85',
   'src/third_party/flatbuffers/src':
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@885dfa88f3e63cc5154f93e65b67f9e9adafd95c',
+    'https://chromium.googlesource.com/chromium/src/tools@91ed65c1d751075b6204352157681552b74c758d',
 
   'src/third_party/espresso': {
       'packages': [
@@ -702,7 +702,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/manifest_merger',
-               'version': 'XY78mpSqG9c2zsRPfLI2m16ihBltxa3R27qOXhV9WMIC',
+               'version': 'BtwPLnZ4Yj5iZzjKdg7hRenTE46-D94IYZZ9V1M5DK8C',
           },
       ],
       'condition': 'checkout_android',
@@ -789,15 +789,15 @@ deps = {
       'packages': [
         {
           'package': 'infra/tools/luci/cas/${{platform}}',
-          'version': 'git_revision:299f8fef82a4bbdedf3cae74b19bd883dc3fa9a5',
+          'version': 'git_revision:69966f1a4984c4ade24b8e2e1af0bbc51b64d3c0',
         },
         {
           'package': 'infra/tools/luci/isolate/${{platform}}',
-          'version': 'git_revision:299f8fef82a4bbdedf3cae74b19bd883dc3fa9a5',
+          'version': 'git_revision:69966f1a4984c4ade24b8e2e1af0bbc51b64d3c0',
         },
         {
           'package': 'infra/tools/luci/swarming/${{platform}}',
-          'version': 'git_revision:299f8fef82a4bbdedf3cae74b19bd883dc3fa9a5',
+          'version': 'git_revision:69966f1a4984c4ade24b8e2e1af0bbc51b64d3c0',
         }
       ],
       'dep_type': 'cipd',
