@@ -16,6 +16,24 @@
       "message": "it is quite interesting that dtmf_sender failed to compile *only* on the Chromium bots in https://webrtc-review.googlesource.com/c/src/+/402900?checksPatchset\u003d1\u0026tab\u003dchecks\n\nMaking the bots happy for now (PS2 and PS3) but that proxy needs another visit, at the very least we can try to get rid of the webrtc:: prefix in the macro since all PROXYs should be inside webrtc::",
       "revId": "14318cca206b292bd12885a86e400dbe8c86323b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e771554e_354dd0cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-01T19:31:27Z",
+      "side": 1,
+      "message": "I\u0027ve had the opposite advice - that all macros everywhere (except if they\u0027re in a single file) should have fully qualified names, because the compiler really doesn\u0027t know where they\u0027re going to be used, and can\u0027t perform the checks....",
+      "parentUuid": "88112b09_df4c0d0b",
+      "revId": "14318cca206b292bd12885a86e400dbe8c86323b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
