@@ -371,11 +371,11 @@ RTCErrorOr<scoped_refptr<SctpDataChannel>>
 DataChannelController::CreateDataChannel(const std::string& label,
                                          InternalDataChannelInit& config) {
   std::optional<StreamId> sid = std::nullopt;
-  if (config.id != -1) {
-    if (config.id < 0 || config.id > kMaxSctpSid) {
+  if (config.id.has_value()) {
+    if (config.id.value() < 0 || config.id.value() > kMaxSctpSid) {
       return RTCError(RTCErrorType::INVALID_RANGE, "StreamId out of range.");
     }
-    sid = StreamId(config.id);
+    sid = StreamId(config.id.value());
   }
 
   RTCError err = ReserveOrAllocateSid(sid, config.fallback_ssl_role);

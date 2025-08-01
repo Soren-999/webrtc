@@ -13,11 +13,12 @@
 
 #include <stdint.h>
 
+#include <cstddef>
 #include <memory>
 #include <optional>
-#include <set>
 #include <string>
 
+#include "absl/functional/any_invocable.h"
 #include "api/data_channel_interface.h"
 #include "api/priority.h"
 #include "api/rtc_error.h"
@@ -159,7 +160,7 @@ class SctpDataChannel : public DataChannelInterface {
   std::optional<int> maxRetransmitsOpt() const override;
   std::string protocol() const override;
   bool negotiated() const override;
-  int id() const override;
+  std::optional<int> id() const override;
   PriorityValue priority() const override;
 
   uint64_t buffered_amount() const override;

@@ -742,7 +742,8 @@ TEST_P(DataChannelIntegrationTest, StressTestOpenCloseChannelNoDelay) {
           IsRtcOk());
       RTC_LOG(LS_INFO) << "Caller Channel "
                        << caller()->data_channels()[i]->label() << " with id "
-                       << caller()->data_channels()[i]->id() << " is open.";
+                       << caller()->data_channels()[i]->id().value_or(-1)
+                       << " is open.";
     }
     ASSERT_THAT(WaitUntil([&] { return callee()->data_channels().size(); },
                           Eq(kChannelCount)),
@@ -754,7 +755,8 @@ TEST_P(DataChannelIntegrationTest, StressTestOpenCloseChannelNoDelay) {
           IsRtcOk());
       RTC_LOG(LS_INFO) << "Callee Channel "
                        << callee()->data_channels()[i]->label() << " with id "
-                       << callee()->data_channels()[i]->id() << " is open.";
+                       << callee()->data_channels()[i]->id().value_or(-1)
+                       << " is open.";
     }
 
     // Closing from both sides to attempt creating races.
@@ -829,7 +831,8 @@ TEST_P(DataChannelIntegrationTest, StressTestOpenCloseChannelWithDelay) {
           IsRtcOk());
       RTC_LOG(LS_INFO) << "Caller Channel "
                        << caller()->data_channels()[i]->label() << " with id "
-                       << caller()->data_channels()[i]->id() << " is open.";
+                       << caller()->data_channels()[i]->id().value_or(-1)
+                       << " is open.";
     }
     ASSERT_THAT(WaitUntil([&] { return callee()->data_channels().size(); },
                           Eq(kChannelCount)),
@@ -841,7 +844,8 @@ TEST_P(DataChannelIntegrationTest, StressTestOpenCloseChannelWithDelay) {
           IsRtcOk());
       RTC_LOG(LS_INFO) << "Callee Channel "
                        << callee()->data_channels()[i]->label() << " with id "
-                       << callee()->data_channels()[i]->id() << " is open.";
+                       << callee()->data_channels()[i]->id().value_or(-1)
+                       << " is open.";
     }
 
     // Closing from both sides to attempt creating races.

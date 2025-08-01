@@ -12,6 +12,7 @@
 #define PC_TEST_MOCK_DATA_CHANNEL_H_
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -55,7 +56,9 @@ class MockSctpDataChannel : public SctpDataChannel {
                         false,
                         signaling_thread,
                         network_thread) {
-    EXPECT_CALL(*this, id()).WillRepeatedly(::testing::Return(id));
+    EXPECT_CALL(*this, id())
+        .WillRepeatedly(::testing::Return(id == -1 ? std::nullopt
+                                                   : std::make_optional(id)));
     EXPECT_CALL(*this, state()).WillRepeatedly(::testing::Return(state));
     EXPECT_CALL(*this, protocol()).WillRepeatedly(::testing::Return(protocol));
     EXPECT_CALL(*this, messages_sent())
@@ -67,7 +70,7 @@ class MockSctpDataChannel : public SctpDataChannel {
     EXPECT_CALL(*this, bytes_received())
         .WillRepeatedly(::testing::Return(bytes_received));
   }
-  MOCK_METHOD(int, id, (), (const, override));
+  MOCK_METHOD(std::optional<int>, id, (), (const, override));
   MOCK_METHOD(DataState, state, (), (const, override));
   MOCK_METHOD(std::string, protocol, (), (const, override));
   MOCK_METHOD(uint32_t, messages_sent, (), (const, override));
