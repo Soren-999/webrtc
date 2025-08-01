@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc5152c_ea6c606e",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-01T13:53:13Z",
+      "side": 1,
+      "message": "WS_OVERLAPPEDWINDOW includes other flags than WS_MINIMIZEBOX | WS_MAXIMIZEBOX. It seems that these things aren\u0027t common for fullscreen window, so the change seems reasonable. Was it an indended change?",
+      "range": {
+        "startLine": 79,
+        "startChar": 48,
+        "endLine": 79,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d64b21c_2429d05f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  // Check if the window style does not have WS_MINIMIZEBOX and WS_MAXIMIZEBOX\n  // as the full screen window should not have a title bar or border.\n  auto style \u003d ::GetWindowLongPtr(wnd, GWL_STYLE);\n  return !(style \u0026 WS_MINIMIZEBOX) \u0026\u0026 !(style \u0026 WS_MAXIMIZEBOX);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c6aac65fba253a94a9892836f868d3d0c339d0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
