@@ -229,13 +229,13 @@ TEST_F(SctpDataChannelTest, StateTransition) {
 // Tests that the queued control message is sent when channel is ready.
 TEST_F(SctpDataChannelTest, OpenMessageSent) {
   // Initially the id is unassigned.
-  EXPECT_EQ(-1, channel_->id());
+  EXPECT_FALSE(channel_->id().has_value());
 
   SetChannelReady();
-  EXPECT_GE(channel_->id(), 0);
+  EXPECT_TRUE(channel_->id().has_value() && channel_->id().value() >= 0);
   EXPECT_EQ(DataMessageType::kControl,
             controller_->last_send_data_params().type);
-  EXPECT_EQ(controller_->last_sid(), channel_->id());
+  EXPECT_EQ(controller_->last_sid(), channel_->id().value());
 }
 
 // Tests that the DataChannel created after transport gets ready can enter OPEN
@@ -714,7 +714,7 @@ class NoImplDataChannel : public DataChannelInterface {
   void UnregisterObserver() override {}
   std::string label() const override { return ""; }
   bool reliable() const override { return false; }
-  int id() const override { return -1; }
+  std::optional<int> id() const override { return std::nullopt; }
   DataState state() const override { return DataChannelInterface::kClosed; }
   uint32_t messages_sent() const override { return 0u; }
   uint64_t bytes_sent() const override { return 0u; }

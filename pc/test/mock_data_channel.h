@@ -67,7 +67,7 @@ class MockSctpDataChannel : public SctpDataChannel {
     EXPECT_CALL(*this, bytes_received())
         .WillRepeatedly(::testing::Return(bytes_received));
   }
-  MOCK_METHOD(int, id, (), (const, override));
+  MOCK_METHOD(std::optional<int>, id, (), (const, override));
   MOCK_METHOD(DataState, state, (), (const, override));
   MOCK_METHOD(std::string, protocol, (), (const, override));
   MOCK_METHOD(uint32_t, messages_sent, (), (const, override));

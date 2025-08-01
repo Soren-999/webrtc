@@ -159,7 +159,7 @@ class SctpDataChannel : public DataChannelInterface {
   std::optional<int> maxRetransmitsOpt() const override;
   std::string protocol() const override;
   bool negotiated() const override;
-  int id() const override;
+  std::optional<int> id() const override;
   PriorityValue priority() const override;
 
   uint64_t buffered_amount() const override;

@@ -1327,13 +1327,14 @@ void LegacyStatsCollector::ExtractDataInfo_n(StatsCollection* reports) {
   std::vector<DataChannelStats> data_stats = pc_->GetDataChannelStats();
   for (const auto& stats : data_stats) {
     StatsReport::Id id(StatsReport::NewTypedIntId(
-        StatsReport::kStatsReportTypeDataChannel, stats.id));
+        StatsReport::kStatsReportTypeDataChannel, stats.id.value_or(-1)));
     StatsReport* report = reports->ReplaceOrAddNew(id);
     report->set_timestamp(stats_gathering_started_);
     report->AddString(StatsReport::kStatsValueNameLabel, stats.label);
-    // Filter out the initial id (-1).
-    if (stats.id >= 0) {
-      report->AddInt(StatsReport::kStatsValueNameDataChannelId, stats.id);
+    // Filter out the unset id.
+    if (stats.id.has_value()) {
+      report->AddInt(StatsReport::kStatsValueNameDataChannelId,
+                     stats.id.value());
     }
     report->AddString(StatsReport::kStatsValueNameProtocol, stats.protocol);
     report->AddString(StatsReport::kStatsValueNameState,

@@ -63,8 +63,9 @@ struct DataChannelInit {
   // in-band.
   bool negotiated = false;
 
-  // The stream id, or SID, for SCTP data channels. -1 if unset (see above).
-  int id = -1;
+  // The stream id, or SID, for SCTP data channels. std::nullopt if unset (see
+  // above).
+  std::optional<int> id;
 
   // https://w3c.github.io/webrtc-priority/#new-rtcdatachannelinit-member
   std::optional<PriorityValue> priority;
@@ -167,8 +168,8 @@ class RTC_EXPORT DataChannelInterface : public RefCountInterface {
 
   // Returns the ID from the DataChannelInit, if it was negotiated out-of-band.
   // If negotiated in-band, this ID will be populated once the DTLS role is
-  // determined, and until then this will return -1.
-  virtual int id() const = 0;
+  // determined, and until then this will return std::nullopt.
+  virtual std::optional<int> id() const = 0;
   virtual PriorityValue priority() const;
   virtual DataState state() const = 0;
   // When state is kClosed, and the DataChannel was not closed using
