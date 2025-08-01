@@ -33,6 +33,24 @@
       "message": "Strange how these things grow upon you....",
       "revId": "7eeea090b43327e4e8053bf6c96f325ccfbfbd0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faec587f_7e2067e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-01T05:56:48Z",
+      "side": 1,
+      "message": "\"bitrot\"!",
+      "parentUuid": "2a276969_ac8d0855",
+      "revId": "7eeea090b43327e4e8053bf6c96f325ccfbfbd0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
