@@ -66,7 +66,7 @@ BYPASS_PROXY_CONSTMETHOD0(std::optional<int>, maxPacketLifeTime)
 BYPASS_PROXY_CONSTMETHOD0(std::string, protocol)
 BYPASS_PROXY_CONSTMETHOD0(bool, negotiated)
 // Can't bypass the proxy since the id may change.
-PROXY_SECONDARY_CONSTMETHOD0(int, id)
+PROXY_SECONDARY_CONSTMETHOD0(std::optional<int>, id)
 BYPASS_PROXY_CONSTMETHOD0(PriorityValue, priority)
 BYPASS_PROXY_CONSTMETHOD0(DataState, state)
 BYPASS_PROXY_CONSTMETHOD0(RTCError, error)
@@ -92,7 +92,7 @@ InternalDataChannelInit::InternalDataChannelInit(const DataChannelInit& base)
   } else {
     // Datachannel is externally negotiated. Ignore the id value.
     // Specified in createDataChannel, WebRTC spec section 6.1 bullet 13.
-    id = -1;
+    id = std::nullopt;
   }
   // Backwards compatibility: If maxRetransmits or maxRetransmitTime
   // are negative, the feature is not enabled.
@@ -119,7 +119,7 @@ InternalDataChannelInit::InternalDataChannelInit(const DataChannelInit& base)
 }
 
 bool InternalDataChannelInit::IsValid() const {
-  if (id < -1)
+  if (id.has_value() && id.value() < 0)
     return false;
 
   if (maxRetransmits.has_value() && maxRetransmits.value() < 0)
@@ -331,7 +331,8 @@ SctpDataChannel::SctpDataChannel(
     Thread* network_thread)
     : signaling_thread_(signaling_thread),
       network_thread_(network_thread),
-      id_n_(config.id == -1 ? std::nullopt : std::make_optional(config.id)),
+      id_n_(config.id ? std::make_optional(StreamId(config.id.value()))
+                      : std::nullopt),
       internal_id_(GenerateUniqueId()),
       label_(label),
       protocol_(config.protocol),
@@ -482,9 +483,10 @@ bool SctpDataChannel::negotiated() const {
   return negotiated_;
 }
 
-int SctpDataChannel::id() const {
+std::optional<int> SctpDataChannel::id() const {
   RTC_DCHECK_RUN_ON(network_thread_);
-  return id_n_.has_value() ? id_n_->stream_id_int() : -1;
+  return id_n_.has_value() ? std::make_optional(id_n_->stream_id_int())
+                           : std::nullopt;
 }
 
 PriorityValue SctpDataChannel::priority() const {

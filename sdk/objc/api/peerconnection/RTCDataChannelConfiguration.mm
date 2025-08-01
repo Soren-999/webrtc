@@ -77,11 +77,12 @@
 }
 
 - (int)channelId {
-  return _nativeDataChannelInit.id;
+  return _nativeDataChannelInit.id.value_or(-1);
 }
 
 - (void)setChannelId:(int)channelId {
-  _nativeDataChannelInit.id = channelId;
+  _nativeDataChannelInit.id =
+      (channelId == -1) ? std::nullopt : std::make_optional(channelId);
 }
 
 @end

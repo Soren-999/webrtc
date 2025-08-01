@@ -44,7 +44,7 @@ class MockDataChannelInterface : public RefCountedObject<DataChannelInterface> {
   MOCK_METHOD(std::optional<int>, maxPacketLifeTime, (), (const, override));
   MOCK_METHOD(std::string, protocol, (), (const, override));
   MOCK_METHOD(bool, negotiated, (), (const, override));
-  MOCK_METHOD(int, id, (), (const, override));
+  MOCK_METHOD(std::optional<int>, id, (), (const, override));
   MOCK_METHOD(PriorityValue, priority, (), (const, override));
   MOCK_METHOD(DataState, state, (), (const, override));
   MOCK_METHOD(RTCError, error, (), (const, override));

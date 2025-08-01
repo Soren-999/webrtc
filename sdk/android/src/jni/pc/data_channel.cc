@@ -83,7 +83,8 @@ DataChannelInit JavaToNativeDataChannelInit(
   init.maxRetransmits = Java_Init_getMaxRetransmits(env, j_init);
   init.protocol = JavaToStdString(env, Java_Init_getProtocol(env, j_init));
   init.negotiated = Java_Init_getNegotiated(env, j_init);
-  init.id = Java_Init_getId(env, j_init);
+  int java_id = Java_Init_getId(env, j_init);
+  init.id = (java_id == -1) ? std::nullopt : std::make_optional(java_id);
   return init;
 }
 
@@ -121,10 +122,11 @@ static jni_zero::ScopedJavaLocalRef<jstring> JNI_DataChannel_Label(
 
 static jint JNI_DataChannel_Id(JNIEnv* jni,
                                const jni_zero::JavaParamRef<jobject>& j_dc) {
-  int id = ExtractNativeDC(jni, j_dc)->id();
-  RTC_CHECK_LE(id, std::numeric_limits<int32_t>::max())
+  std::optional<int> id = ExtractNativeDC(jni, j_dc)->id();
+  int id_value = id.value_or(-1);
+  RTC_CHECK_LE(id_value, std::numeric_limits<int32_t>::max())
       << "id overflowed jint!";
-  return static_cast<jint>(id);
+  return static_cast<jint>(id_value);
 }
 
 static jni_zero::ScopedJavaLocalRef<jobject> JNI_DataChannel_State(

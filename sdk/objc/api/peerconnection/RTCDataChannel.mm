@@ -146,7 +146,7 @@ class DataChannelDelegateAdapter : public DataChannelObserver {
 }
 
 - (int)channelId {
-  return _nativeDataChannel->id();
+  return _nativeDataChannel->id().value_or(-1);
 }
 
 - (RTCDataChannelState)readyState {

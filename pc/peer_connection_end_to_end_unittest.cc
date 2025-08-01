@@ -634,16 +634,16 @@ TEST_P(PeerConnectionEndToEndTest, DataChannelIdAssignment) {
   Negotiate();
   WaitForConnection();
 
-  EXPECT_EQ(1, caller_dc_1->id() % 2);
-  EXPECT_EQ(0, callee_dc_1->id() % 2);
+  EXPECT_EQ(1, caller_dc_1->id().value() % 2);
+  EXPECT_EQ(0, callee_dc_1->id().value() % 2);
 
   webrtc::scoped_refptr<DataChannelInterface> caller_dc_2(
       caller_->CreateDataChannel("data", init));
   webrtc::scoped_refptr<DataChannelInterface> callee_dc_2(
       callee_->CreateDataChannel("data", init));
 
-  EXPECT_EQ(1, caller_dc_2->id() % 2);
-  EXPECT_EQ(0, callee_dc_2->id() % 2);
+  EXPECT_EQ(1, caller_dc_2->id().value() % 2);
+  EXPECT_EQ(0, callee_dc_2->id().value() % 2);
 }
 
 // Verifies that the message is received by the right remote DataChannel when
@@ -713,7 +713,7 @@ TEST_P(PeerConnectionEndToEndTest,
   WaitForConnection();
 
   WaitForDataChannelsToOpen(caller_dc.get(), callee_signaled_data_channels_, 0);
-  int first_channel_id = caller_dc->id();
+  int first_channel_id = caller_dc->id().value();
   // Wait for the local side to say it's closed, but not the remote side.
   // Previously, the channel on which Close is called reported being closed
   // prematurely, and this caused issues; see bugs.webrtc.org/4453.

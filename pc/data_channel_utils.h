@@ -16,6 +16,7 @@
 
 #include <deque>
 #include <memory>
+#include <optional>
 #include <string>
 
 #include "api/data_channel_interface.h"
@@ -46,7 +47,7 @@ class PacketQueue final {
 
 struct DataChannelStats {
   int internal_id;
-  int id;
+  std::optional<int> id;
   std::string label;
   std::string protocol;
   DataChannelInterface::DataState state;
