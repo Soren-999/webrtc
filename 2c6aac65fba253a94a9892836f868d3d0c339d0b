@@ -40,6 +40,30 @@
       ],
       "revId": "2c6aac65fba253a94a9892836f868d3d0c339d0b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d62ee3_79145be3",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-08-01T15:25:53Z",
+      "side": 1,
+      "message": "yes, it was. I can also add this in the CL comment.",
+      "parentUuid": "0bc5152c_ea6c606e",
+      "range": {
+        "startLine": 79,
+        "startChar": 48,
+        "endLine": 79,
+        "endChar": 67
+      },
+      "revId": "2c6aac65fba253a94a9892836f868d3d0c339d0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
