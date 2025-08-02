@@ -16,6 +16,23 @@
       "message": "looks like it is working but double check \"the bot\" please",
       "revId": "c717204c30042d3669dce2ceb5dc178cfa34251d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87f99da_05e7ed57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-02T07:21:47Z",
+      "side": 1,
+      "message": "Test run is green. We can land.",
+      "revId": "c717204c30042d3669dce2ceb5dc178cfa34251d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
