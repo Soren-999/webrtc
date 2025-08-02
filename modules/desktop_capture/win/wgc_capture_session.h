@@ -27,6 +27,7 @@
 #include "modules/desktop_capture/desktop_region.h"
 #include "modules/desktop_capture/screen_capture_frame_queue.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
+#include "rtc_base/event.h"
 
 namespace webrtc {
 
@@ -90,13 +91,18 @@ class WgcCaptureSession final {
   // Process the captured frame and copy it to the `queue_`.
   HRESULT ProcessFrame();
 
-  void RemoveEventHandler();
+  void RemoveEventHandlers();
+  void RemoveItemClosedEventHandler();
+  void RemoveFrameArrivedEventHandler();
 
   bool FrameContentCanBeCompared();
+
+  HRESULT OnFrameArrived(ABI::Windows::Graphics::Capture::IDirect3D11CaptureFramePool* frame_pool, IInspectable* event_args);
 
   bool allow_zero_hertz() const { return allow_zero_hertz_; }
 
   std::unique_ptr<EventRegistrationToken> item_closed_token_;
+  std::unique_ptr<EventRegistrationToken> frame_arrived_token_;
 
   // A Direct3D11 Device provided by the caller. We use this to create an
   // IDirect3DDevice, and also to create textures that will hold the image data.
@@ -165,6 +171,9 @@ class WgcCaptureSession final {
   // The source type of the capture session. It can be either a window or a
   // screen.
   bool is_window_source_;
+
+  // Will be signaled when the first frame is available in the `frame_pool_` and should not reset for the lifetime of `WgcCaptureSession`.
+  Event has_first_frame_arrived_;
 
   SequenceChecker sequence_checker_;
 };

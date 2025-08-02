@@ -22,6 +22,7 @@
 #include <utility>
 
 #include "api/sequence_checker.h"
+#include "api/units/time_delta.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
@@ -46,6 +47,10 @@ namespace {
 constexpr auto kPixelFormat = ABI::Windows::Graphics::DirectX::
     DirectXPixelFormat::DirectXPixelFormat_B8G8R8A8UIntNormalized;
 
+// We must wait a little longer for the first frame to avoid failing the
+// capture when there is a longer startup time.
+constexpr int kFirstFrameTimeoutMs = 5000;
+
 // These values are persisted to logs. Entries should not be renumbered and
 // numeric values should never be reused.
 enum class StartCaptureResult {
@@ -56,12 +61,13 @@ enum class StartCaptureResult {
   kD3dDelayLoadFailed = 4,
   kD3dDeviceCreationFailed = 5,
   kFramePoolActivationFailed = 6,
-  // kFramePoolCastFailed = 7, (deprecated)
+  kFramePoolCastFailed = 7,
   // kGetItemSizeFailed = 8, (deprecated)
   kCreateFramePoolFailed = 9,
   kCreateCaptureSessionFailed = 10,
   kStartCaptureFailed = 11,
-  kMaxValue = kStartCaptureFailed
+  kAddFrameArrivedFailed = 12,
+  kMaxValue = kAddFrameArrivedFailed
 };
 
 // These values are persisted to logs. Entries should not be renumbered and
@@ -107,6 +113,24 @@ bool DoesWgcSkipStaticFrames() {
 
 }  // namespace
 
+class AgileFrameArrivedHandler
+    : public Microsoft::WRL::RuntimeClass<
+          Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
+          ABI::Windows::Foundation::ITypedEventHandler<
+              WGC::Direct3D11CaptureFramePool*, IInspectable*>,
+          IAgileObject> {
+ public:
+  AgileFrameArrivedHandler(std::function<HRESULT(ABI::Windows::Graphics::Capture::IDirect3D11CaptureFramePool*, IInspectable*)> handler)
+      : handler_(std::move(handler)) {}
+
+  IFACEMETHOD(Invoke)(ABI::Windows::Graphics::Capture::IDirect3D11CaptureFramePool* sender, IInspectable* args) override {
+    return handler_ ? handler_(sender, args) : S_OK;
+  }
+
+ private:
+  std::function<HRESULT(ABI::Windows::Graphics::Capture::IDirect3D11CaptureFramePool*, IInspectable*)> handler_;
+};
+
 WgcCaptureSession::WgcCaptureSession(intptr_t source_id,
                                      ComPtr<ID3D11Device> d3d11_device,
                                      ComPtr<WGC::IGraphicsCaptureItem> item,
@@ -114,12 +138,13 @@ WgcCaptureSession::WgcCaptureSession(intptr_t source_id,
     : d3d11_device_(std::move(d3d11_device)),
       item_(std::move(item)),
       size_(size),
-      source_id_(source_id) {
+      source_id_(source_id),
+      has_first_frame_arrived_(/*manual_reset=*/true, /*initially_signaled=*/false) {
   is_window_source_ = ::IsWindow(reinterpret_cast<HWND>(source_id_));
 }
 
 WgcCaptureSession::~WgcCaptureSession() {
-  RemoveEventHandler();
+  RemoveEventHandlers();
 }
 
 HRESULT WgcCaptureSession::StartCapture(const DesktopCaptureOptions& options) {
@@ -178,12 +203,36 @@ HRESULT WgcCaptureSession::StartCapture(const DesktopCaptureOptions& options) {
     return hr;
   }
 
-  hr = frame_pool_statics->Create(direct3d_device_.Get(), kPixelFormat,
-                                  kNumBuffers, size_, &frame_pool_);
+  // Cast to FramePoolStatics2 so we can use CreateFreeThreaded and avoid the
+  // need to have a DispatcherQueue. We don't listen for the FrameArrived event,
+  // so there's no difference.
+  ComPtr<WGC::IDirect3D11CaptureFramePoolStatics2> frame_pool_statics2;
+  hr = frame_pool_statics->QueryInterface(IID_PPV_ARGS(&frame_pool_statics2));
+  if (FAILED(hr)) {
+    RecordStartCaptureResult(StartCaptureResult::kFramePoolCastFailed);
+    return hr;
+  }
+
+  hr = frame_pool_statics2->CreateFreeThreaded(
+      direct3d_device_.Get(), kPixelFormat, kNumBuffers, size_, &frame_pool_);
   if (FAILED(hr)) {
     RecordStartCaptureResult(StartCaptureResult::kCreateFramePoolFailed);
     return hr;
   }
+
+  // Listen for the FrameArrived event to process captured frames.
+  frame_arrived_token_ = std::make_unique<EventRegistrationToken>();
+  auto frame_arrived_handler = Microsoft::WRL::Make<AgileFrameArrivedHandler>(
+      [this](ABI::Windows::Graphics::Capture::IDirect3D11CaptureFramePool* sender, IInspectable* args) {
+        return this->OnFrameArrived(sender, args);
+      });
+  hr = frame_pool_->add_FrameArrived(frame_arrived_handler.Get(),
+                                     frame_arrived_token_.get());
+  if (FAILED(hr)) {
+    RecordStartCaptureResult(StartCaptureResult::kAddFrameArrivedFailed);
+    return hr;
+  }
+
 
   hr = frame_pool_->CreateCaptureSession(item_.Get(), &session_);
   if (FAILED(hr)) {
@@ -228,6 +277,12 @@ HRESULT WgcCaptureSession::StartCapture(const DesktopCaptureOptions& options) {
 }
 
 void WgcCaptureSession::EnsureFrame() {
+  // Only start the frame polling once the first frame becomes available.
+  if(!has_first_frame_arrived_.Wait(TimeDelta::Millis(kFirstFrameTimeoutMs))) {
+    RTC_LOG(LS_ERROR) << "Timed out after waiting " << kFirstFrameTimeoutMs << " ms for the first frame.";
+    return;
+  }
+
   // Try to process the captured frame and copy it to the `queue_`.
   HRESULT hr = ProcessFrame();
   if (SUCCEEDED(hr)) {
@@ -607,7 +662,7 @@ HRESULT WgcCaptureSession::OnItemClosed(WGC::IGraphicsCaptureItem* sender,
   RTC_LOG(LS_INFO) << "Capture target has been closed.";
   item_closed_ = true;
 
-  RemoveEventHandler();
+  RemoveItemClosedEventHandler();
 
   // Do not attempt to free resources in the OnItemClosed handler, as this
   // causes a race where we try to delete the item that is calling us. Removing
@@ -617,13 +672,28 @@ HRESULT WgcCaptureSession::OnItemClosed(WGC::IGraphicsCaptureItem* sender,
   return S_OK;
 }
 
-void WgcCaptureSession::RemoveEventHandler() {
+void WgcCaptureSession::RemoveEventHandlers() {
+  RemoveItemClosedEventHandler();
+  RemoveFrameArrivedEventHandler();
+}
+
+void WgcCaptureSession::RemoveItemClosedEventHandler() {
   HRESULT hr;
   if (item_ && item_closed_token_) {
     hr = item_->remove_Closed(*item_closed_token_);
     item_closed_token_.reset();
     if (FAILED(hr))
       RTC_LOG(LS_WARNING) << "Failed to remove Closed event handler: " << hr;
+  }
+}
+
+void WgcCaptureSession::RemoveFrameArrivedEventHandler() {
+  HRESULT hr;
+  if (frame_pool_ && frame_arrived_token_) {
+    hr = frame_pool_->remove_FrameArrived(*frame_arrived_token_);
+    frame_arrived_token_.reset();
+    if (FAILED(hr))
+      RTC_LOG(LS_WARNING) << "Failed to remove FrameArrived event handler: " << hr;
   }
 }
 
@@ -637,6 +707,12 @@ bool WgcCaptureSession::FrameContentCanBeCompared() {
     return false;
   }
   return current_frame->size().equals(previous_frame->size());
+}
+
+HRESULT WgcCaptureSession::OnFrameArrived(ABI::Windows::Graphics::Capture::IDirect3D11CaptureFramePool* frame_pool, IInspectable* event_args) {
+  has_first_frame_arrived_.Set();
+  RemoveFrameArrivedEventHandler();
+  return S_OK;
 }
 
 }  // namespace webrtc
