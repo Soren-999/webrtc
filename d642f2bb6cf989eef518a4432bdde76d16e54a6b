@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f5e4ae_1ca27eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-04T19:52:08Z",
+      "side": 1,
+      "message": "delete delete?\n\nIt is sad that the rebase onto main \"destroyed\" the diff stack, at least visually. https://webrtc-review.googlesource.com/c/src/+/402680 shows it from the other end.",
+      "revId": "d642f2bb6cf989eef518a4432bdde76d16e54a6b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
