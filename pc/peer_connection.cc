@@ -2090,7 +2090,10 @@ void PeerConnection::OnIceCandidatesRemoved(
   std::vector<Candidate> candidates_for_notification;
   candidates_for_notification.reserve(candidates.size());
   for (Candidate candidate : candidates) {  // Create a copy.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     candidate.set_transport_name(mid);
+#pragma clang diagnostic pop
     candidates_for_notification.push_back(candidate);
   }
   RunWithObserver([&](auto observer) {
