@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '8f2c7d1c8585203b30d8f8c893f24a269a3f5417',
+  'chromium_revision': '49ff79bacd3dd9a531960b41beb30d0ff1ce8d1a',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -82,9 +82,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@8a7a3691252a4bf3f24e88bcc05a01933c889116',
+    'https://chromium.googlesource.com/chromium/src/testing@eb50a7e53bb8c4281691b166e65f5d97c55499c4',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@99245ca5106de11d44c5479c06411f2269f33446',
+    'https://chromium.googlesource.com/chromium/src/third_party@3e353f877050cf8ecb0db98d0d4248897a0beb12',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -331,7 +331,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@37f6e68a107df43b7d7e044fd36a13cbae3413f2',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@dc425afb37a69b60c8c02fef815af29e91b61773',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@afc28bd7ad797280bd1b31f532745c1a33862738',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@adbb4a5210ae2a8a4e27fa6199221156c02a9b1a',
   'src/third_party/libc++abi/src':
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@278f3c7bee10f3cda8a3ac13c1b05245f9ca5970',
+    'https://chromium.googlesource.com/chromium/src/tools@1b35fc635300364bcc7af2fbe2da8f23217a57a0',
 
   'src/third_party/espresso': {
       'packages': [
