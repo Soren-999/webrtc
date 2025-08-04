@@ -7,7 +7,7 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
-#include "api/transport/field_trial_based_config.h"
+#include "api/environment/field_trial_based_config.h"
 
 #include <cstddef>
 #include <string>

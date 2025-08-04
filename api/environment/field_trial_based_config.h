@@ -7,8 +7,8 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
-#ifndef API_TRANSPORT_FIELD_TRIAL_BASED_CONFIG_H_
-#define API_TRANSPORT_FIELD_TRIAL_BASED_CONFIG_H_
+#ifndef API_ENVIRONMENT_FIELD_TRIAL_BASED_CONFIG_H_
+#define API_ENVIRONMENT_FIELD_TRIAL_BASED_CONFIG_H_
 
 #include <string>
 
@@ -17,13 +17,12 @@
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
-// Implementation using the field trial API fo the key value lookup.
-// TODO: bugs.webrtc.org/42220378 - Remove from public api after August 1, 2025.
-class [[deprecated]] RTC_EXPORT FieldTrialBasedConfig
-    : public FieldTrialsRegistry {
+// TODO: bugs.webrtc.org/42220378 - Delete after January 1, 2025 when functions
+// to set global field trials are deleted.
+class RTC_EXPORT FieldTrialBasedConfig : public FieldTrialsRegistry {
  private:
   std::string GetValue(absl::string_view key) const override;
 };
 }  // namespace webrtc
 
-#endif  // API_TRANSPORT_FIELD_TRIAL_BASED_CONFIG_H_
+#endif  // API_ENVIRONMENT_FIELD_TRIAL_BASED_CONFIG_H_
