@@ -11,6 +11,5 @@
 #ifndef SDK_ANDROID_NATIVE_API_JNI_JNI_INT_WRAPPER_H_
 #define SDK_ANDROID_NATIVE_API_JNI_JNI_INT_WRAPPER_H_
 
-#include "third_party/jni_zero/jni_zero.h"
 
 #endif  // SDK_ANDROID_NATIVE_API_JNI_JNI_INT_WRAPPER_H_
