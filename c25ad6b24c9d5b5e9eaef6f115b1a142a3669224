@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb85187_c1a81844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-04T10:46:54Z",
+      "side": 1,
+      "message": "Hooray for reducing conceptual complexity!",
+      "revId": "c25ad6b24c9d5b5e9eaef6f115b1a142a3669224",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
