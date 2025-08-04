@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db73f8ea_57ac66a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-04T14:01:51Z",
+      "side": 1,
+      "message": "Evan, I think it was you who introduced advance WaitUntil function.\n\nI would like your opinion on adding another variant for common scenario as exampled in one of the tests.\nI think it is much easier to follow the test logic when expectation is written as\nEXPECT_TRUE(FunctionReturningBool());\ninstead of practically\nEXPECT_TRUE((FunctionReturningBool() \u003d\u003d true) \u003d\u003d true);",
+      "revId": "671d773ca5fd807d9c54745b098f156c83c562b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
