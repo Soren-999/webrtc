@@ -16,6 +16,24 @@
       "message": "This is just logspam, right? No action to be taken, just letting people who look at the logs see that it happened?\n\nIt would be tempting to make this a LOG(FATAL) and see if it survived the bots.",
       "revId": "f614ce5709943f9130b4a4a9fd43d36154c666a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a899d9_292ad658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-04T10:49:05Z",
+      "side": 1,
+      "message": "At the moment this is just FYI. I\u0027m looking at log files to see when and how often this happens. I know that right now it\u0027s at least too frequent for it to become a dcheck unfortunately.",
+      "parentUuid": "c9ff9ab7_0e840da5",
+      "revId": "f614ce5709943f9130b4a4a9fd43d36154c666a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
