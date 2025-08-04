@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9730af_4e45cfda",
+        "filename": "api/local_network_access_permission.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-08-04T18:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd1f8b22_9621b692",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "d00738cb825380060c861aea67f5a5c32fdaa347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a321d98_f71ad7ed",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Use std::optional. There seems to even be a presubmit check to prevent absl::optional.",
       "parentUuid": "7a321d98_f71ad7ed",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "d00738cb825380060c861aea67f5a5c32fdaa347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4992e0e9_27cf1892",
+        "filename": "api/test/mock_local_network_access_permission.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-08-04T18:44:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f928e074_eff6bfaa",
       "range": {
         "startLine": 56,
         "startChar": 6,

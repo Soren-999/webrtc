@@ -16,6 +16,24 @@
       "message": "Seems OK (I think, despite not liking optional(2-state) to carry what\u0027s really a 3-state).\n\nI worry a bit about the duplicated code in the tests - it will be hard to keep those in sync over time. Could we centralize this somehow? (a local_network_access_permission_test_helpers.h file????)",
       "revId": "26e4b3331abc576610f972b74b8a16e5cc2b85eb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9545b90_044ccc09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-08-04T18:44:27Z",
+      "side": 1,
+      "message": "Hmm interesting. We could put the test initialization there i.e. the addresses and INSTANTIATE_TEST_SUITE_P(). Is that what you had in mind? I think I could make a new test class to test both Turn and Stun ports, but I think having a bespoke class for this might be harder to maintain.",
+      "parentUuid": "5eabd790_e9277462",
+      "revId": "26e4b3331abc576610f972b74b8a16e5cc2b85eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
