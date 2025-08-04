@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cc7b39_505f9993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-04T17:13:16Z",
+      "side": 1,
+      "message": "not sure I like the result of this rule, in particular for dcsctp where the current behavior looks quite intentional (but might be copy-paste)\n\ntidy-script (not ready yet, will run it through my python peeps first) moved to https://webrtc-review.googlesource.com/c/src/+/402941",
+      "revId": "f6aba66b30119b1f1cdeb492c2c10b4ea96d7a2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
