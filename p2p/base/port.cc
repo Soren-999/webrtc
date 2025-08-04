@@ -662,7 +662,7 @@ bool Port::MaybeIceRoleConflict(const SocketAddress& addr,
     case ICEROLE_CONTROLLING:
       if (ICEROLE_CONTROLLING == remote_ice_role) {
         if (remote_tiebreaker >= tiebreaker_) {
-          SignalRoleConflict(this);
+          role_conflict_callback_();
         } else {
           // Send Role Conflict (487) error response.
           SendBindingErrorResponse(stun_msg, addr, STUN_ERROR_ROLE_CONFLICT,
@@ -674,7 +674,7 @@ bool Port::MaybeIceRoleConflict(const SocketAddress& addr,
     case ICEROLE_CONTROLLED:
       if (ICEROLE_CONTROLLED == remote_ice_role) {
         if (remote_tiebreaker < tiebreaker_) {
-          SignalRoleConflict(this);
+          role_conflict_callback_();
         } else {
           // Send Role Conflict (487) error response.
           SendBindingErrorResponse(stun_msg, addr, STUN_ERROR_ROLE_CONFLICT,
@@ -986,6 +986,16 @@ void Port::OnRequestLocalNetworkAccessPermission(
 
   permission_queries_.erase(it);
   std::move(callback)(status);
+}
+
+void Port::SubscribeRoleConflict(absl::AnyInvocable<void()> callback) {
+  RTC_DCHECK(!role_conflict_callback_);
+  role_conflict_callback_ = std::move(callback);
+}
+
+void Port::OnRoleConflict() {
+  role_conflict_callback_();
+  role_conflict_callback_();
 }
 
 }  // namespace webrtc
