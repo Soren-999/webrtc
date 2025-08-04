@@ -34,6 +34,24 @@
       "parentUuid": "5eabd790_e9277462",
       "revId": "26e4b3331abc576610f972b74b8a16e5cc2b85eb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e48df7_93009013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-04T20:17:47Z",
+      "side": 1,
+      "message": "Speculating more, I\u0027m thinking more in terms of defining a LocalNetworkAccessTest class that lives in its own file and is parametrized on StunPort and TurnPort - those two types of port are more similar than different, and the LNA logic is the same for both of them.",
+      "parentUuid": "b9545b90_044ccc09",
+      "revId": "26e4b3331abc576610f972b74b8a16e5cc2b85eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
