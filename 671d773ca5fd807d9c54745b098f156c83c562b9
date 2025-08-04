@@ -16,6 +16,24 @@
       "message": "Evan, I think it was you who introduced advance WaitUntil function.\n\nI would like your opinion on adding another variant for common scenario as exampled in one of the tests.\nI think it is much easier to follow the test logic when expectation is written as\nEXPECT_TRUE(FunctionReturningBool());\ninstead of practically\nEXPECT_TRUE((FunctionReturningBool() \u003d\u003d true) \u003d\u003d true);",
       "revId": "671d773ca5fd807d9c54745b098f156c83c562b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b10bcf_6cd3610e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-04T14:16:20Z",
+      "side": 1,
+      "message": "Side effect - new function splits logic of managing time loop with logic of matching result and producing nice error message.\n\nI suspect that for boolean results extra error message is not helpful (it would always be something like Expected: true, Actual: false)",
+      "parentUuid": "db73f8ea_57ac66a8",
+      "revId": "671d773ca5fd807d9c54745b098f156c83c562b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
