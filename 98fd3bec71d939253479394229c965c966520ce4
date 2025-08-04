@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb422bec_ca34b103",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-08-04T16:33:56Z",
+      "side": 1,
+      "message": "Are we sure this is long enough?  Some low end Windows machines may run really slow when resource constrained.",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a608a5_b35c4a42",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-08-04T16:33:56Z",
+      "side": 1,
+      "message": "nit: when would handler_ be nullptr?",
+      "range": {
+        "startLine": 127,
+        "startChar": 11,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88046abf_a35fcd8f",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-08-04T16:33:56Z",
+      "side": 1,
+      "message": "We should always return S_OK from the event handler.  Most Windows callers will fail fast and crash if given an error hresult from the event handler.",
+      "range": {
+        "startLine": 127,
+        "startChar": 47,
+        "endLine": 127,
+        "endChar": 51
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631c5853_08097955",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-08-04T16:33:56Z",
+      "side": 1,
+      "message": "nit: I don\u0027t understand how this comment relates to the free threaded pool.  \n\n\"We don\u0027t listen for the FrameArrived event...\"",
+      "range": {
+        "startLine": 207,
+        "startChar": 37,
+        "endLine": 207,
+        "endChar": 80
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c51f5d7_a22ab14c",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-08-04T16:33:56Z",
+      "side": 1,
+      "message": "nit: Can we avoid using unique_ptr for EventRegistrationToken?  We can initialize to 0.",
+      "range": {
+        "startLine": 224,
+        "startChar": 30,
+        "endLine": 224,
+        "endChar": 41
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec3230d_e0e6fe42",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-08-04T16:33:56Z",
+      "side": 1,
+      "message": "How do we ensure that \"this\" is valid for the callback and remains valid?  Do we need to use reference counting?",
+      "range": {
+        "startLine": 227,
+        "startChar": 15,
+        "endLine": 227,
+        "endChar": 19
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
