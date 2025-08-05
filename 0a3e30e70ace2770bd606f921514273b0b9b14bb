@@ -16,6 +16,24 @@
       "message": "would it make more sense to add a .clang-tidy file containing these defaults? (Separate configuration from code)\nIn particular, my work on modernize-use-std-numbers showed that I had to use \"\u0027-*,modernize-use-std-numbers\u0027, CheckOptions: {modernize-use-std-numbers.DiffThreshold: 0.00001}}\", which looked awful in a command line but would look better in a .clang-tidy config file. (There were false positives with the default DiffThreshold).",
       "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8781af1f_8df4696f",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T06:15:14Z",
+      "side": 1,
+      "message": "I have an equivalent clang tidy. But doing it that way might have a bigger blat-radius on Chromium tooling.\n\nWe can try it with that, I prefer standard methods over arcane!",
+      "parentUuid": "a77770ed_87cb98db",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
