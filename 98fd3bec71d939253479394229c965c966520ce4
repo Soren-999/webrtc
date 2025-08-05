@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb78843c_fbe4f718",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-05T01:51:13Z",
+      "side": 1,
+      "message": "I increased to 10s. I would like to add a histogram to measure this too.",
+      "parentUuid": "cb422bec_ca34b103",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22a608a5_b35c4a42",
@@ -70,6 +94,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc36124_43737c63",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-05T01:51:13Z",
+      "side": 1,
+      "message": "Only if the caller pass a `nullptr` by accident. I added an `RTC_CHECK(handler_)` in the constructor to avoid this possibility.",
+      "parentUuid": "22a608a5_b35c4a42",
+      "range": {
+        "startLine": 127,
+        "startChar": 11,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd9099a_41601fb4",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-05T01:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88046abf_a35fcd8f",
+      "range": {
+        "startLine": 127,
+        "startChar": 47,
+        "endLine": 127,
+        "endChar": 51
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "631c5853_08097955",
@@ -93,6 +165,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8cc039_003211f8",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-05T01:51:13Z",
+      "side": 1,
+      "message": "Removed it. In the prototype I just copied this snippet from an older CL.",
+      "parentUuid": "631c5853_08097955",
+      "range": {
+        "startLine": 207,
+        "startChar": 37,
+        "endLine": 207,
+        "endChar": 80
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c51f5d7_a22ab14c",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-08-04T16:33:56Z",
       "side": 1,
       "message": "nit: Can we avoid using unique_ptr for EventRegistrationToken?  We can initialize to 0.",
+      "range": {
+        "startLine": 224,
+        "startChar": 30,
+        "endLine": 224,
+        "endChar": 41
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6fb74f_095260e4",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-05T01:51:13Z",
+      "side": 1,
+      "message": "I think we can. But I was following the example of item_closed_token_, which is an `std::unique_ptr\u003cEventRegistrationToken\u003e`.",
+      "parentUuid": "3c51f5d7_a22ab14c",
       "range": {
         "startLine": 224,
         "startChar": 30,
