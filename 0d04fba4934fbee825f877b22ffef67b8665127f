@@ -82,6 +82,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8d0c1b_04ded4eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-08-05T05:02:10Z",
+      "side": 1,
+      "message": "I would prefer this controlled at higher level(encoder/decoder factory) instead of guarding code using more flags.",
+      "revId": "0d04fba4934fbee825f877b22ffef67b8665127f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db46635_02f83266",
