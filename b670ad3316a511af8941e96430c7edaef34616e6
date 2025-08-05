@@ -16,6 +16,23 @@
       "message": "Am I calculating the \"binary size impact\" correctly by comparing\n  ls -al out/Default/rtc_unittests out/Default/rtc_pc_unittests\nto the version without the patch?\n  127176 bytes for rtc_pc_unittests and\n  19680 bytes for rtc_unittests\n\nNow this is just for tests but hey, bot disks fill up too!",
       "revId": "b670ad3316a511af8941e96430c7edaef34616e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f409a8f2_0f6126bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T05:33:50Z",
+      "side": 1,
+      "message": "Death to the slots!",
+      "revId": "b670ad3316a511af8941e96430c7edaef34616e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
