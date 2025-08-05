@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c51d5ac_741a5f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T11:33:29Z",
+      "side": 1,
+      "message": "Go for it! One step closer....",
+      "revId": "7d9de44f3964e3a5c44b93f3f2dbb2849c89ac17",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
