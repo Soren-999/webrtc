@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43073053_93e382df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T16:28:19Z",
+      "side": 1,
+      "message": "Tidy all the things!",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a77770ed_87cb98db",
@@ -55,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab203a05_2967337f",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T16:28:19Z",
+      "side": 1,
+      "message": "Lets land this first and then move to .clang-tidy so if that blows up we just have to revert the second change?",
+      "parentUuid": "8781af1f_8df4696f",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bec0b1d_4bea5ccf",
         "filename": "tools_webrtc/apply_clang_tidy.py",
         "patchSetId": 2
@@ -66,6 +101,24 @@
       "writtenOn": "2025-08-05T06:16:49Z",
       "side": 1,
       "message": "just personal preference: I like to have the call to parser.parse_args next to the main() function since it is the part most intimately tied to the command line.",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86d496e_205efd3a",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T16:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bec0b1d_4bea5ccf",
       "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -87,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "661b2333_5926d141",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T16:28:19Z",
+      "side": 1,
+      "message": "`check\u003dTrue` to the rescue",
+      "parentUuid": "5d55a19b_8dda9712",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d5cdd9_1b070c28",
@@ -104,6 +175,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1e9349_d24848ca",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T16:28:19Z",
+      "side": 1,
+      "message": "here we can just regenerate it unconditionally. For IWYU caching make more sense but it is probably time to change the bot to call IWYU once with all files?",
+      "parentUuid": "e5d5cdd9_1b070c28",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd066f2_f948ac1a",
@@ -117,6 +206,24 @@
       "writtenOn": "2025-08-05T06:16:49Z",
       "side": 1,
       "message": "something something throw exception on failure?",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f567e594_572278b7",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T16:28:19Z",
+      "side": 1,
+      "message": "`check\u003dTrue` actually does that: https://docs.python.org/3/library/subprocess.html#using-the-subprocess-module\n\nNot doing it for the main clang-tidy command because I think this one can return a nonzer error code - we do have the output of that one though.",
+      "parentUuid": "4cd066f2_f948ac1a",
       "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
