@@ -68,6 +68,24 @@
       "parentUuid": "fbc80d91_fc7705ff",
       "revId": "ef1b8daa6bd94323454b40bda4c349d10437bbe9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6e76f6_5905b8ae",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T14:07:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8c047a46_21c18777",
+      "revId": "ef1b8daa6bd94323454b40bda4c349d10437bbe9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
