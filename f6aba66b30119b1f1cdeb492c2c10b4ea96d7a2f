@@ -52,6 +52,23 @@
       "parentUuid": "d1193990_105a950d",
       "revId": "f6aba66b30119b1f1cdeb492c2c10b4ea96d7a2f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a545e27_6f6ac06e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T06:08:06Z",
+      "side": 1,
+      "message": "Some of those seem like documentation of \"this name exists\". But I think we can live without those.",
+      "revId": "f6aba66b30119b1f1cdeb492c2c10b4ea96d7a2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
