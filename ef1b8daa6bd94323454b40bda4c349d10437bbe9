@@ -50,6 +50,24 @@
       "message": "I assume this is the place where you check \"is congestion control working\".\nAre these numbers magic, what happened when you tried it, or are they predictable somehow?\n(I see that you set capacity to 600 above, but is it possible that the test will be flaky and occasionally wander outside this range?)",
       "revId": "ef1b8daa6bd94323454b40bda4c349d10437bbe9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c047a46_21c18777",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-05T13:58:29Z",
+      "side": 1,
+      "message": "This test run in simulated time so it should not be flaky. That said BWE depend on what is sent and thus BWE may still vary slightly.",
+      "parentUuid": "fbc80d91_fc7705ff",
+      "revId": "ef1b8daa6bd94323454b40bda4c349d10437bbe9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
