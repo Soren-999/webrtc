@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d9112b_5d76026e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T19:05:49Z",
+      "side": 1,
+      "message": "Add a TODO to go to .clang-tidy so that we see that it\u0027s deliberately not done yet!",
+      "revId": "a7e66c9bbdaf70ace4cd41b87ceef31ca83956a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
