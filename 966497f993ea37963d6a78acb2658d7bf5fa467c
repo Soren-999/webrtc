@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476b221e_ccfbf8ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-05T09:01:08Z",
+      "side": 1,
+      "message": "lgtm % request for explicit comment.",
+      "revId": "966497f993ea37963d6a78acb2658d7bf5fa467c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e4ddb6_dedd0dcc",
+        "filename": "pc/congestion_control_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-05T09:01:08Z",
+      "side": 1,
+      "message": "I have not seen this before - but seems useful. Can you please add an explicit comment that this only enable RFC8888 for the caller and the callee does not support it.",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "966497f993ea37963d6a78acb2658d7bf5fa467c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
