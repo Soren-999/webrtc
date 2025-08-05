@@ -16,6 +16,57 @@
       "message": "Can you run the bot for me please?\n\nI wonder if I can do the ice_transport_internal signal (with the same name) that is actually the one wired up to Chromium level but this might be too much internal hassle already :-|",
       "revId": "3f9a584f419596825f96ddcb53f2b3b5d286d085",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8fc8e1b_e0687d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T20:02:31Z",
+      "side": 1,
+      "message": "Are you sure the role conflict signal only has one consumer?",
+      "revId": "3f9a584f419596825f96ddcb53f2b3b5d286d085",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816aec85_08a04ddb",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T20:02:31Z",
+      "side": 1,
+      "message": "Until the signal is gone, I think you have to fire the signal here too.",
+      "revId": "3f9a584f419596825f96ddcb53f2b3b5d286d085",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9cf4870_12e44579",
+        "filename": "p2p/base/port_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T20:02:31Z",
+      "side": 1,
+      "message": "1) You mean SubscribeRoleConflict, I think\n2) [[deprecated]] doesn\u0027t compile in Chrome\n3) where\u0027s the code that fires the signal when role conflict happens?",
+      "revId": "3f9a584f419596825f96ddcb53f2b3b5d286d085",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
