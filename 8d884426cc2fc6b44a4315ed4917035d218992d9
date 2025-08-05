@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69902b7_973c5c75",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 0,
+      "message": "I think the removal of this *also* means that the ItemClosed events won\u0027t come through on the same thread, which can result in problems and was part of why we had to do this to begin with?\nThere should probably also be an explicit comment on the `OnThreadArrived` that it\u0027s on a different thread as well if that\u0027s the case, so that we can know we shouldn\u0027t just start trying to do actual work there as well....",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 19
+      },
+      "revId": "8d884426cc2fc6b44a4315ed4917035d218992d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

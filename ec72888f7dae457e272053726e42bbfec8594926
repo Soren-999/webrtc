@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6530acc_f1415b2b",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 1,
+      "message": "This is a really long time.... 10s? I think the DirectX timeout is closer to 5?",
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878b4f4e_e1dc817f",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 1,
+      "message": "Can you add the corresponding change to Chromium? Not sure if I saw it yet.",
+      "range": {
+        "startLine": 106,
+        "startChar": 33,
+        "endLine": 106,
+        "endChar": 66
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39878b51_2386adc7",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 1,
+      "message": "This gives us a pretty wide range per bucket (~500ms), and I\u0027m not sure that the max value is actually reasonable given the timeout set at the top of this page. It\u0027s not really the max value it can record, but more so that everything over this will get dumped into the same bucket, guidance is that we should aim for less than 1% of values to be over this; but I think at a minimum setting it to the same value as our first frame timeout is reasonable, otherwise everything between that max and this max is basically just a wasted bucket and decreases our granularity for no reason. FWIW, we *can* set the bucket count up to 100 if you feel that the granularity is warranted.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 70
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d5af1d_58bccbbc",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 1,
+      "message": "Will it always be the same thread for this invoke call? (Assuming a future where we allowed it to be called more than once) If so, we could pass a WeakPtr to this class.\n\n(Doesn\u0027t have to be the same thread as the rest of hte program, but the same thread for all of it\u0027s calls).",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68426613_a649d84e",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to be enforced for third_party except blink, but I\u0027m also not seeing any other usages in WebRTC: https://source.chromium.org/chromium/chromium/src/+/main:PRESUBMIT.py;drc\u003da11bca2518d14b9c16e8b665cdef569f45f3a216;l\u003d1647",
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5248d726_4aa387db",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 1,
+      "message": "TBH, this is built specifically to wrap a callback for this class, so this feels like a bit of overkill to me, when we could just either hold the raw ptr to the `this` directly (so it\u0027s obvious there\u0027s a potenital risk/pitfall here), or preferably a WeakPtr, if we can ensure the threading guarantee there.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34507915_15c2f45e",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 1,
+      "message": "This method is called every frame, not just the first one, so you need a further bool for this or you\u0027ll log it every frame: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/wgc_capture_session.cc;drc\u003dfc3d84f832fe5c6f6524866f4faf49bac3fd8c44;l\u003d287",
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

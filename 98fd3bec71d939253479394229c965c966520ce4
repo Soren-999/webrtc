@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc8b09f3_1b5ec189",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-05T18:03:25Z",
+      "side": 1,
+      "message": "Would prefer keeping the existing pattern, even if it\u0027s not 100% ideal.",
+      "parentUuid": "8e6fb74f_095260e4",
+      "range": {
+        "startLine": 224,
+        "startChar": 30,
+        "endLine": 224,
+        "endChar": 41
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ec3230d_e0e6fe42",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 4
