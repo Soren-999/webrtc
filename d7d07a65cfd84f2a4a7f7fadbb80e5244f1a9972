@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c41fa15_ffd5667e",
+        "filename": "api/environment/deprecated_global_field_trials.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-05T11:31:32Z",
+      "side": 1,
+      "message": "oops",
+      "parentUuid": "6a9bc9cb_ae3e4c95",
+      "revId": "d7d07a65cfd84f2a4a7f7fadbb80e5244f1a9972",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32cbcc3_6794a9b5",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-05T11:24:26Z",
       "side": 1,
       "message": "Is this rename done because it seems clearer than the [[deprecated]] marker?\nWe shouldn\u0027t have RTC_EXPORT on a deprecated name - if Chromium were depending on it, the compilation would have broken on [[depreacated]], so we know they are not using it. The rename will break all other callers.",
+      "revId": "d7d07a65cfd84f2a4a7f7fadbb80e5244f1a9972",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5e34e6_ba1648f5",
+        "filename": "api/environment/deprecated_global_field_trials.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-05T11:31:32Z",
+      "side": 1,
+      "message": "Yes, I think name is clearer than deprecated marker, and with move of this class into private build target [[deprecated]] attribute no longer add any value.\n\nNaming it Deprecated as an extra signal that the plan is to remove this code, and thus discourage people from asking to extend visibility, or consider adding more functionality in it.\n\nRemoved RTC_EXPORT, as it is indeed not needed now that this class is not publicly available.",
+      "parentUuid": "c32cbcc3_6794a9b5",
       "revId": "d7d07a65cfd84f2a4a7f7fadbb80e5244f1a9972",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
