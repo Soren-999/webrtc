@@ -257,6 +257,30 @@
       },
       "revId": "98fd3bec71d939253479394229c965c966520ce4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf301bec_5e2b126d",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-05T05:20:33Z",
+      "side": 1,
+      "message": "What about having the event listener attached for the scope of a function? Then there is no way that the `this` pointer will become invalid while we are listening for events.\n\n```\nbool WgcCaptureSession::TryGetFirstFrame() {\n  // Listen for the FrameArrived event to process captured frames.\n  frame_arrived_token_ \u003d std::make_unique\u003cEventRegistrationToken\u003e();\n  auto frame_arrived_handler \u003d Microsoft::WRL::Make\u003cAgileFrameArrivedHandler\u003e(\n      [this](\n          ABI::Windows::Graphics::Capture::IDirect3D11CaptureFramePool* sender,\n          IInspectable* args) {\n            return this-\u003eOnFrameArrived(sender, args); \n          });\n          \n  hr \u003d frame_pool_-\u003eadd_FrameArrived(frame_arrived_handler.Get(),\n                                     frame_arrived_token_.get());\n  if (FAILED(hr)) {\n    return false;\n  }\n\n  if (!has_first_frame_arrived_.Wait(TimeDelta::Millis(kFirstFrameTimeoutMs))) {\n    RTC_LOG(LS_ERROR) \u003c\u003c \"Timed out after waiting \" \u003c\u003c kFirstFrameTimeoutMs\n                      \u003c\u003c \" ms for the first frame.\";\n    RemoveFrameArrivedEventHandler();\n    return false;\n  }\n\n  return true;\n}\n```",
+      "parentUuid": "2ec3230d_e0e6fe42",
+      "range": {
+        "startLine": 227,
+        "startChar": 15,
+        "endLine": 227,
+        "endChar": 19
+      },
+      "revId": "98fd3bec71d939253479394229c965c966520ce4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
