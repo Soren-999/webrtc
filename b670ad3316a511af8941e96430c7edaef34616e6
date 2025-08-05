@@ -33,6 +33,24 @@
       "message": "Death to the slots!",
       "revId": "b670ad3316a511af8941e96430c7edaef34616e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecb5223_06a98321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T06:17:21Z",
+      "side": 1,
+      "message": "that means the trooper who approves this is designated death trooper and needs to be afraid of a Jedi named Kyle Katarn? ;-)",
+      "parentUuid": "f409a8f2_0f6126bb",
+      "revId": "b670ad3316a511af8941e96430c7edaef34616e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
