@@ -133,6 +133,24 @@ std::optional<uint64_t> GetPacketsSentWithEct1(
   return stats[0]->packets_sent_with_ect1;
 }
 
+std::optional<uint64_t> GetPacketsReceivedWithEct1(
+    const scoped_refptr<const RTCStatsReport>& report) {
+  auto stats = report->GetStatsOfType<RTCInboundRtpStreamStats>();
+  if (stats.empty()) {
+    return std::nullopt;
+  }
+  return stats[0]->packets_received_with_ect1;
+}
+
+std::optional<uint64_t> GetPacketsReceivedWithCe(
+    const scoped_refptr<const RTCStatsReport>& report) {
+  auto stats = report->GetStatsOfType<RTCInboundRtpStreamStats>();
+  if (stats.empty()) {
+    return std::nullopt;
+  }
+  return stats[0]->packets_received_with_ce;
+}
+
 TEST(L4STest, NegotiateAndUseCcfbIfEnabled) {
   PeerScenario s(*test_info_);
 
@@ -500,6 +518,13 @@ TEST(L4STest, SendsEct1AfterRouteChange) {
       GetPacketsSentWithEct1(GetStatsAndProcess(s, caller));
   EXPECT_EQ(packets_sent_with_ect1_stats,
             wifi_feedback_counter.ect1() + cellular_feedback_counter.ect1());
+
+  auto callee_stats = GetStatsAndProcess(s, callee);
+  auto packets_received_with_ect1_stats =
+      GetPacketsReceivedWithEct1(callee_stats);
+  auto packets_received_with_ce_stats = GetPacketsReceivedWithCe(callee_stats);
+  EXPECT_EQ(packets_received_with_ect1_stats, wifi_feedback_counter.ect1());
+  EXPECT_EQ(packets_received_with_ce_stats, 0);
 }
 
 }  // namespace

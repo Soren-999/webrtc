@@ -431,6 +431,10 @@ struct MediaReceiverInfo {
   // https://w3c.github.io/webrtc-stats/#dom-rtcinboundrtpstreamstats-headerbytesreceived
   int64_t header_and_padding_bytes_received = 0;
   int packets_received = 0;
+  // https://w3c.github.io/webrtc-stats/#dom-rtcreceivedrtpstreamstats-packetsreceivedwithect1
+  std::optional<uint64_t> packets_received_with_ect1 = 0;
+  // https://w3c.github.io/webrtc-stats/#dom-rtcreceivedrtpstreamstats-packetsreceivedwithce
+  std::optional<uint64_t> packets_received_with_ce = 0;
   int packets_lost = 0;
 
   std::optional<uint64_t> retransmitted_bytes_received;

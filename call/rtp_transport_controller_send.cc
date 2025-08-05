@@ -669,7 +669,7 @@ void RtpTransportControllerSend::HandleTransportPacketsFeedback(
     // send packets as ECT(1) if transport is ECN capable.
     sending_packets_as_ect1_ = false;
     RTC_LOG(LS_INFO) << " Transport is "
-                     << (feedback.transport_supports_ecn ? "" : " not ")
+                     << (feedback.transport_supports_ecn ? "" : "not")
                      << " ECN capable. Stop sending ECT(1).";
     packet_router_.ConfigureForRfc8888Feedback(sending_packets_as_ect1_);
   }
