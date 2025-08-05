@@ -106,6 +106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e354188b_cc5b58db",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T20:40:04Z",
+      "side": 1,
+      "message": "Done. And then we just take the new list from the commandline and if successful update the .clang-tidy... I like where this is going.",
+      "parentUuid": "7de3866f_b40724b2",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bec0b1d_4bea5ccf",
@@ -225,6 +243,24 @@
       "side": 1,
       "message": "Actually the script needs to grow a \"process all changed or added files in the CL\" argument. For later!",
       "parentUuid": "8c1e9349_d24848ca",
+      "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a040f25e_f01374c6",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-05T20:40:04Z",
+      "side": 1,
+      "message": "I *think* that works for any files added after -fix. Will test!",
+      "parentUuid": "5f9752b8_daa173e4",
       "revId": "0a3e30e70ace2770bd606f921514273b0b9b14bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
