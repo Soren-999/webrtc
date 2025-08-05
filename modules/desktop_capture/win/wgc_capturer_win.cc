@@ -44,8 +44,6 @@ namespace webrtc {
 
 namespace {
 
-constexpr wchar_t kCoreMessagingDll[] = L"CoreMessaging.dll";
-
 constexpr wchar_t kWgcSessionType[] =
     L"Windows.Graphics.Capture.GraphicsCaptureSession";
 constexpr wchar_t kApiContract[] = L"Windows.Foundation.UniversalApiContract";
@@ -208,23 +206,10 @@ WgcCapturerWin::WgcCapturerWin(
       source_enumerator_(std::move(source_enumerator)),
       allow_delayed_capturable_check_(allow_delayed_capturable_check),
       full_screen_window_detector_(options.full_screen_window_detector()) {
-  if (!core_messaging_library_) {
-    core_messaging_library_ = LoadLibraryW(kCoreMessagingDll);
-  }
-
-  if (core_messaging_library_) {
-    create_dispatcher_queue_controller_func_ =
-        reinterpret_cast<CreateDispatcherQueueControllerFunc>(GetProcAddress(
-            core_messaging_library_, "CreateDispatcherQueueController"));
-  }
   LogDirtyRegionSupport();
 }
 
-WgcCapturerWin::~WgcCapturerWin() {
-  if (core_messaging_library_) {
-    FreeLibrary(core_messaging_library_);
-  }
-}
+WgcCapturerWin::~WgcCapturerWin() = default;
 
 // static
 std::unique_ptr<DesktopCapturer> WgcCapturerWin::CreateRawWindowCapturer(
@@ -355,35 +340,12 @@ void WgcCapturerWin::CaptureFrame() {
     SelectSource(selected_source_id_);
   }
 
-  HRESULT hr;
-  if (!dispatcher_queue_created_) {
-    // Set the apartment type to NONE because this thread should already be COM
-    // initialized.
-    DispatcherQueueOptions options{
-        sizeof(DispatcherQueueOptions),
-        DISPATCHERQUEUE_THREAD_TYPE::DQTYPE_THREAD_CURRENT,
-        DISPATCHERQUEUE_THREAD_APARTMENTTYPE::DQTAT_COM_NONE};
-    ComPtr<ABI::Windows::System::IDispatcherQueueController> queue_controller;
-    hr = create_dispatcher_queue_controller_func_(options, &queue_controller);
-
-    // If there is already a DispatcherQueue on this thread, that is fine. Its
-    // lifetime is tied to the thread's, and as long as the thread has one, even
-    // if we didn't create it, the capture session's events will be delivered on
-    // this thread.
-    if (FAILED(hr) && hr != RPC_E_WRONG_THREAD) {
-      RecordWgcCapturerResult(WgcCapturerResult::kCreateDispatcherQueueFailure);
-      callback_->OnCaptureResult(DesktopCapturer::Result::ERROR_PERMANENT,
-                                 /*frame=*/nullptr);
-    } else {
-      dispatcher_queue_created_ = true;
-    }
-  }
-
   int64_t capture_start_time_nanos = TimeNanos();
 
   WgcCaptureSession* capture_session = nullptr;
   std::map<SourceId, WgcCaptureSession>::iterator session_iter =
       ongoing_captures_.find(capture_source_->GetSourceId());
+  HRESULT hr;
   if (session_iter == ongoing_captures_.end()) {
     ComPtr<WGC::IGraphicsCaptureItem> item;
     hr = capture_source_->GetCaptureItem(&item);
