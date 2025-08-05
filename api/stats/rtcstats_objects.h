@@ -196,6 +196,10 @@ class RTC_EXPORT RTCReceivedRtpStreamStats : public RTCRtpStreamStats {
 
   std::optional<double> jitter;
   std::optional<int32_t> packets_lost;  // Signed per RFC 3550
+  // https://w3c.github.io/webrtc-stats/#dom-rtcreceivedrtpstreamstats-packetsreceivedwithect1
+  std::optional<uint64_t> packets_received_with_ect1;
+  // https://w3c.github.io/webrtc-stats/#dom-rtcreceivedrtpstreamstats-packetsreceivedwithce
+  std::optional<uint64_t> packets_received_with_ce;
 
  protected:
   RTCReceivedRtpStreamStats(std::string id, Timestamp timestamp);
