@@ -16,6 +16,40 @@
       "message": "Please?",
       "revId": "ef1b8daa6bd94323454b40bda4c349d10437bbe9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9446840e_7736b778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T12:26:46Z",
+      "side": 1,
+      "message": "Seems like a good test result!",
+      "revId": "ef1b8daa6bd94323454b40bda4c349d10437bbe9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc80d91_fc7705ff",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-05T12:26:46Z",
+      "side": 1,
+      "message": "I assume this is the place where you check \"is congestion control working\".\nAre these numbers magic, what happened when you tried it, or are they predictable somehow?\n(I see that you set capacity to 600 above, but is it possible that the test will be flaky and occasionally wander outside this range?)",
+      "revId": "ef1b8daa6bd94323454b40bda4c349d10437bbe9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
