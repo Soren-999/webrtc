@@ -16,17 +16,20 @@
 #include <windows.graphics.capture.h>
 #include <windows.graphics.h>
 #include <wrl/client.h>
+#include <wrl/implements.h>
 
 #include <cstdint>
 #include <memory>
 #include <optional>
 
+#include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_region.h"
 #include "modules/desktop_capture/screen_capture_frame_queue.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
+#include "rtc_base/event.h"
 
 namespace webrtc {
 
@@ -68,6 +71,37 @@ class WgcCaptureSession final {
   static constexpr int kNumBuffers = 2;
 
  private:
+  class RefCountedEvent : public RefCountedNonVirtual<RefCountedEvent>,
+                          public Event {
+   public:
+    RefCountedEvent(bool manual_reset, bool initially_signaled);
+  };
+
+  // Handles the arrival of new frames in the Direct3D11CaptureFramePool.
+  // Whenever `Direct3D11CaptureFramePool.FrameArrived` is called,
+  // `AgileFrameArrivedHandler::Invoke` will also be called. This class needs to
+  // implement the IAgileObject interface so that we can create a WGC frame pool
+  // with `Direct3D11CaptureFramePool::CreateFreeThreaded` and be able to call
+  // `Invoke` on a thread different from the one that created this class'
+  // instance. See more:
+  class AgileFrameArrivedHandler
+      : public Microsoft::WRL::RuntimeClass<
+            Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
+            ABI::Windows::Foundation::ITypedEventHandler<
+                ABI::Windows::Graphics::Capture::Direct3D11CaptureFramePool*,
+                IInspectable*>,
+            IAgileObject> {
+   public:
+    AgileFrameArrivedHandler(scoped_refptr<RefCountedEvent> event);
+
+    IFACEMETHODIMP Invoke(
+        ABI::Windows::Graphics::Capture::IDirect3D11CaptureFramePool* sender,
+        IInspectable* args) override;
+
+   private:
+    scoped_refptr<RefCountedEvent> frame_arrived_event_;
+  };
+
   // Initializes `mapped_texture_` with the properties of the `src_texture`,
   // overrides the values of some necessary properties like the
   // D3D11_CPU_ACCESS_READ flag. Also has optional parameters for what size
@@ -90,13 +124,16 @@ class WgcCaptureSession final {
   // Process the captured frame and copy it to the `queue_`.
   HRESULT ProcessFrame();
 
-  void RemoveEventHandler();
+  void RemoveEventHandlers();
+  void RemoveItemClosedEventHandler();
+  void RemoveFrameArrivedEventHandler();
 
   bool FrameContentCanBeCompared();
 
   bool allow_zero_hertz() const { return allow_zero_hertz_; }
 
   std::unique_ptr<EventRegistrationToken> item_closed_token_;
+  std::unique_ptr<EventRegistrationToken> frame_arrived_token_;
 
   // A Direct3D11 Device provided by the caller. We use this to create an
   // IDirect3DDevice, and also to create textures that will hold the image data.
@@ -165,6 +202,19 @@ class WgcCaptureSession final {
   // The source type of the capture session. It can be either a window or a
   // screen.
   bool is_window_source_;
+
+  // To be shared between `WgcCaptureSession` and `AgileFrameHandler`.
+  // AgileFrameHandler will set this event in a WGC working thread and
+  // `WgcCaptureSession` will check its state in desktopCaptureThread. This is
+  // necessary to avoid race conditions where the desktopCaptureThread preempts
+  // the WGC worker thread and destroys the `WgcCaptureSession` while a new
+  // frame is being processed In this situation, the `AgileFrameHandler` would
+  // end accessing invalid memory, which was previously owned by
+  // `WgcCaptureSession`.
+  //
+  // Will be signaled when the first frame is available in the `frame_pool_` and
+  // should not reset for the lifetime of `WgcCaptureSession`.
+  scoped_refptr<RefCountedEvent> has_first_frame_arrived_event_;
 
   SequenceChecker sequence_checker_;
 };
