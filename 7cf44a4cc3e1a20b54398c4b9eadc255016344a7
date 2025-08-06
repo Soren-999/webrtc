@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8059f4_6f6c7f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T06:30:44Z",
+      "side": 1,
+      "message": "(leaving as \"resolved\" since this CL has been merged)",
+      "revId": "7cf44a4cc3e1a20b54398c4b9eadc255016344a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cde1ba41_e10f2371",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-08-05T18:42:12Z",
       "side": 1,
       "message": "does this also need to sum `retransmitted` and `fec`? The discrepancy between audio and video code...",
+      "revId": "7cf44a4cc3e1a20b54398c4b9eadc255016344a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca336d3_c56ce5dd",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T06:30:44Z",
+      "side": 1,
+      "message": "My thought when writing the stats defs was that it would instrument the treatment of IP packets. That means it should sum everything transmitted with the same characteristics on this path - so add in retransmitted and fec too. I think.",
+      "parentUuid": "cde1ba41_e10f2371",
       "revId": "7cf44a4cc3e1a20b54398c4b9eadc255016344a7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
