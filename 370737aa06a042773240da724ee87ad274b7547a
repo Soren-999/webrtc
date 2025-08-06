@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d947f55_1206eba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-06T17:03:44Z",
+      "side": 1,
+      "message": "@ilnik@webrtc.org, do you have thoughts about the cross-thread event? I\u0027m not as familiar with what\u0027s available in WebRTC base.",
+      "revId": "370737aa06a042773240da724ee87ad274b7547a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "966b41cd_bcc38cce",

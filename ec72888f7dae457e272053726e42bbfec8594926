@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c43089c7_6b155d30",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-06T17:03:44Z",
+      "side": 1,
+      "message": "Is there a way to capture just the Event in the lambda? This feels like something that should be a somewaht solved problem and we\u0027re borderline re-inventing part of the wheel here. Another alternative may be to simply bind a task back to the thread to de-ref the weakptr; but that may lead to deadlock with the thread waiting on the event.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/memory/ref_counted.h;drc\u003db39481fd31a44988cd75a6372b2cd5be0241bccc;l\u003d304 Makes it seem like this is also unsafe.\n\nFWIW, we *do* allow raw pointers in places where safety can be guaranteed, though obviously this is a bit riskier with destruction if the unsubscribe isn\u0027t guaranteed to be instant.",
+      "parentUuid": "2dd1471f_6c6dbbad",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68426613_a649d84e",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 5
@@ -290,6 +314,24 @@
       "side": 1,
       "message": "Is it ok to just check if `queue_.current_frame()` is not empty? That is what I am doing now. Seems to be recording correctly.",
       "parentUuid": "34507915_15c2f45e",
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c856711_c3c5ea05",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-06T17:03:44Z",
+      "side": 1,
+      "message": "Seems reasonable to me.",
+      "parentUuid": "226769e4_2217bcf7",
       "revId": "ec72888f7dae457e272053726e42bbfec8594926",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
