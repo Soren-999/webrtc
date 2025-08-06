@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec570cd_3cb1fab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T22:19:46Z",
+      "side": 1,
+      "message": "Is this working on the bot and can I rename AudioSendStream::rtt_ms + change its type too? This is still a mess with one struct setting defaults and the other not doing it and too many timestamps and aargh.\n\nWell, a little less aargh if this can land ;-)",
+      "revId": "fffc92918539501dbeb5d7b79db50f65b96edaf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
