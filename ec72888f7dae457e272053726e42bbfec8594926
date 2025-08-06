@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f628468_ceac6078",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T20:06:35Z",
+      "side": 1,
+      "message": "We considered a lot of ideas. The problem with passing a reference to the Event in the lambda is:\nWGC worker thread:\n- The frame arrives and is being processed\n- It is about to call `AgileFrameArrivedHandler::Invoke`\ndesktopCaptureThread preempts:\n- `WgcCaptureSession` is destroyed together with its internal Event object for whatever reason.\nWGC worker thread:\n- Resumes processing the frame\n- The worker thread has no way to know that the pointer is now invalid\n- Trying to set the event will result in an invalid memory access.\n\nThis is highly unlikely, but still possible. With the ref counting, we\u0027ll guarantee that the Event object will be alive if WGC needs to set it.\n \nI think that the `RefCounted` implementation for WebRTC is slightly different than the one in Chromium.src. It seems to account for multi-threaded reference counting: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/ref_counter.h;l\u003d25;drc\u003d27f899da22267983fb22a8caf88d300a9d49cf3d\n\nYeah, I agree that the task posting could lead to deadlocks. I think that the current implementation of RefCountedEvent should be fine. @stevebe@microsoft.com WDYT?",
+      "parentUuid": "c43089c7_6b155d30",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68426613_a649d84e",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 5

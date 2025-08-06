@@ -39,6 +39,30 @@
       },
       "revId": "370737aa06a042773240da724ee87ad274b7547a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf666201_8c9a5796",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T20:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966b41cd_bcc38cce",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "370737aa06a042773240da724ee87ad274b7547a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
