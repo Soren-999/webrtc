@@ -16,6 +16,57 @@
       "message": "Is this working on the bot and can I rename AudioSendStream::rtt_ms + change its type too? This is still a mess with one struct setting defaults and the other not doing it and too many timestamps and aargh.\n\nWell, a little less aargh if this can land ;-)",
       "revId": "fffc92918539501dbeb5d7b79db50f65b96edaf6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e70119_ef4d98d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T22:23:42Z",
+      "side": 1,
+      "message": "a couple more renames for consistency, otherwise looks good.",
+      "revId": "fffc92918539501dbeb5d7b79db50f65b96edaf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ec91ba_af5b6b76",
+        "filename": "audio/audio_receive_stream.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T22:23:42Z",
+      "side": 1,
+      "message": "want to bother renaming the variable too?",
+      "revId": "fffc92918539501dbeb5d7b79db50f65b96edaf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb1c459_e4f1cc4d",
+        "filename": "audio/audio_send_stream.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T22:23:42Z",
+      "side": 1,
+      "message": "and here?",
+      "revId": "fffc92918539501dbeb5d7b79db50f65b96edaf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
