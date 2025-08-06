@@ -20,7 +20,7 @@
 #include "api/field_trials_view.h"
 #include "api/transport/rtp/dependency_descriptor.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_codec_constants.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
@@ -388,10 +388,10 @@ std::optional<FrameDependencyStructure> RtpPayloadParams::GenericStructure(
           /*num_temporal_layers=*/kMaxTemporalStreams);
       const CodecSpecificInfoVP9& vp9 = codec_specific_info->codecSpecific.VP9;
       if (vp9.ss_data_available && vp9.spatial_layer_resolution_present) {
-        RenderResolution first_valid;
-        RenderResolution last_valid;
+        Resolution first_valid;
+        Resolution last_valid;
         for (size_t i = 0; i < vp9.num_spatial_layers; ++i) {
-          RenderResolution r(vp9.width[i], vp9.height[i]);
+          Resolution r(vp9.width[i], vp9.height[i]);
           if (r.Valid()) {
             if (!first_valid.Valid()) {
               first_valid = r;
@@ -409,7 +409,7 @@ std::optional<FrameDependencyStructure> RtpPayloadParams::GenericStructure(
           // setting invalid resolution (0,0). `structure->resolutions`
           // doesn't support invalid resolution, so reset them to something
           // valid.
-          for (RenderResolution& r : structure->resolutions) {
+          for (Resolution& r : structure->resolutions) {
             if (!r.Valid()) {
               r = first_valid;
             }

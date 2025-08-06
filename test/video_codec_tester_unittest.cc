@@ -207,10 +207,9 @@ class VideoCodecTesterTest : public ::testing::Test {
     int num_frames = encoded_frames.size();
     std::string yuv_path =
         CreateYuvFile(kWidth, kHeight, num_source_frames.value_or(num_frames));
-    VideoSourceSettings video_source_settings{
-        .file_path = yuv_path,
-        .resolution = {.width = kWidth, .height = kHeight},
-        .framerate = kFramerate};
+    VideoSourceSettings video_source_settings{.file_path = yuv_path,
+                                              .resolution = {kWidth, kHeight},
+                                              .framerate = kFramerate};
 
     NiceMock<MockVideoEncoderFactory> encoder_factory;
     ON_CALL(encoder_factory, Create).WillByDefault(WithoutArgs([&] {
@@ -254,7 +253,7 @@ class VideoCodecTesterTest : public ::testing::Test {
           layers_settings.emplace(
               LayerId{.spatial_idx = sidx, .temporal_idx = tidx},
               LayerSettings{
-                  .resolution = {.width = kWidth, .height = kHeight},
+                  .resolution = {kWidth, kHeight},
                   .framerate =
                       kFramerate / (1 << (num_temporal_layers - 1 - tidx)),
                   .bitrate = kBitrate});
@@ -656,10 +655,9 @@ class VideoCodecTesterTestPacing
 TEST_P(VideoCodecTesterTestPacing, PaceEncode) {
   auto [pacing_settings, expected_delta_ms] = GetParam();
   const Environment env = CreateEnvironment();
-  VideoSourceSettings video_source{
-      .file_path = source_yuv_file_path_,
-      .resolution = {.width = kSourceWidth, .height = kSourceHeight},
-      .framerate = kFramerate};
+  VideoSourceSettings video_source{.file_path = source_yuv_file_path_,
+                                   .resolution = {kSourceWidth, kSourceHeight},
+                                   .framerate = kFramerate};
 
   NiceMock<MockVideoEncoderFactory> encoder_factory;
   ON_CALL(encoder_factory, Create).WillByDefault(WithoutArgs([] {
@@ -928,7 +926,7 @@ TEST(VideoCodecTester, DISABLED_CompressedVideoSource) {
 
   VideoSourceSettings source_settings{
       .file_path = ".ivf",
-      .resolution = {.width = 320, .height = 180},
+      .resolution = {/*width=*/320, /*height=*/180},
       .framerate = Frequency::Hertz(30)};
 
   EncodingSettings encoding_settings = VideoCodecTester::CreateEncodingSettings(

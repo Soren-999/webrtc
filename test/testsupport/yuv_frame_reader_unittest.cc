@@ -31,7 +31,7 @@ namespace {
 using Ratio = FrameReader::Ratio;
 using RepeatMode = YuvFrameReaderImpl::RepeatMode;
 
-constexpr Resolution kResolution({.width = 1, .height = 1});
+constexpr Resolution kResolution = {1, 1};
 constexpr int kDefaultNumFrames = 3;
 }  // namespace
 
@@ -89,8 +89,7 @@ TEST_F(YuvFrameReaderTest, ReadFrame_randomOrder) {
 
 TEST_F(YuvFrameReaderTest, PullFrame_scale) {
   scoped_refptr<I420BufferInterface> buffer = reader_->PullFrame(
-      /*pulled_frame_num=*/nullptr, Resolution({.width = 2, .height = 2}),
-      FrameReader::kNoScale);
+      /*pulled_frame_num=*/nullptr, Resolution(2, 2), FrameReader::kNoScale);
   EXPECT_EQ(2, buffer->width());
   EXPECT_EQ(2, buffer->height());
 }

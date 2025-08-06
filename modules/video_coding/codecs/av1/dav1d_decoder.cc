@@ -88,7 +88,7 @@ Dav1dDecoder::Dav1dDecoder() = default;
 
 Dav1dDecoder::Dav1dDecoder(const Environment& env)
     : crop_to_render_resolution_(env.field_trials().IsEnabled(
-          "WebRTC-Dav1dDecoder-CropToRenderResolution")) {}
+          "WebRTC-Dav1dDecoder-CropToResolution")) {}
 
 Dav1dDecoder::~Dav1dDecoder() {
   Release();

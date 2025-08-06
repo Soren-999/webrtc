@@ -19,7 +19,7 @@
 #include "absl/algorithm/container.h"
 #include "api/array_view.h"
 #include "api/transport/rtp/dependency_descriptor.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "rtc_base/bit_buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_compare.h"
@@ -326,7 +326,7 @@ void RtpDependencyDescriptorWriter::WriteTemplateChains() {
 void RtpDependencyDescriptorWriter::WriteResolutions() {
   int max_spatial_id = structure_.templates.back().spatial_id;
   RTC_DCHECK_EQ(structure_.resolutions.size(), max_spatial_id + 1);
-  for (const RenderResolution& resolution : structure_.resolutions) {
+  for (const Resolution& resolution : structure_.resolutions) {
     RTC_DCHECK_GT(resolution.Width(), 0);
     RTC_DCHECK_LE(resolution.Width(), 1 << 16);
     RTC_DCHECK_GT(resolution.Height(), 0);

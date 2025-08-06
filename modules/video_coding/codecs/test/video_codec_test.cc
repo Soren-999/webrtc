@@ -109,7 +109,7 @@ struct VideoInfo {
 
 VideoInfo kFourPeople_1280x720_30 = {
     .name = "FourPeople_1280x720_30",
-    .resolution = {.width = 1280, .height = 720},
+    .resolution = {/*width=*/1280, /*height=*/720},
     .framerate = Frequency::Hertz(30)};
 
 constexpr Frequency k90kHz = Frequency::Hertz(90000);
@@ -578,8 +578,8 @@ TEST(VideoCodecTest, DISABLED_EncodeDecode) {
 
   VideoSourceSettings source_settings{
       .file_path = absl::GetFlag(FLAGS_input_path),
-      .resolution = {.width = absl::GetFlag(FLAGS_input_width),
-                     .height = absl::GetFlag(FLAGS_input_height)},
+      .resolution = {/*width=*/absl::GetFlag(FLAGS_input_width),
+                     /*height=*/absl::GetFlag(FLAGS_input_height)},
       .framerate =
           Frequency::Hertz<double>(absl::GetFlag(FLAGS_input_framerate_fps))};
 

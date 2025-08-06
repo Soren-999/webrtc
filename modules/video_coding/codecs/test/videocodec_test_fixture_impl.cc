@@ -778,8 +778,7 @@ bool VideoCodecTestFixtureImpl::SetUpAndInitObjects(
 
   // Create file objects for quality analysis.
   source_frame_reader_ = CreateYuvFrameReader(
-      config_.filepath,
-      Resolution({.width = clip_width, .height = clip_height}),
+      config_.filepath, Resolution(clip_width, clip_height),
       YuvFrameReaderImpl::RepeatMode::kPingPong);
 
   RTC_DCHECK(encoded_frame_writers_.empty());

@@ -17,7 +17,7 @@
 
 #include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_frame_type.h"
 #include "api/video_codecs/video_encoder.h"
 #include "modules/video_coding/include/video_codec_interface.h"
@@ -46,7 +46,7 @@ class EncodedVideoFrameProducer {
   // Encode next frame as key frame.
   EncodedVideoFrameProducer& ForceKeyFrame();
   // Resolution of the input frames.
-  EncodedVideoFrameProducer& SetResolution(RenderResolution value);
+  EncodedVideoFrameProducer& SetResolution(Resolution value);
 
   EncodedVideoFrameProducer& SetFramerateFps(int value);
 
@@ -66,7 +66,7 @@ class EncodedVideoFrameProducer {
   Timestamp presentation_timestamp_ = Timestamp::Micros(1000);
   int num_input_frames_ = 1;
   int framerate_fps_ = 30;
-  RenderResolution resolution_ = {320, 180};
+  Resolution resolution_ = {320, 180};
   std::vector<VideoFrameType> next_frame_type_ = {
       VideoFrameType::kVideoFrameKey};
 };
@@ -84,7 +84,7 @@ inline EncodedVideoFrameProducer& EncodedVideoFrameProducer::ForceKeyFrame() {
 }
 
 inline EncodedVideoFrameProducer& EncodedVideoFrameProducer::SetResolution(
-    RenderResolution value) {
+    Resolution value) {
   resolution_ = value;
   return *this;
 }

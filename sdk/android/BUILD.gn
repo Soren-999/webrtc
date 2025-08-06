@@ -709,7 +709,7 @@ if (current_os == "linux" || is_android) {
       "../../api/environment",
       "../../api/task_queue",
       "../../api/video:encoded_image",
-      "../../api/video:render_resolution",
+      "../../api/video:resolution",
       "../../api/video:video_bitrate_allocation",
       "../../api/video:video_frame",
       "../../api/video:video_frame_type",

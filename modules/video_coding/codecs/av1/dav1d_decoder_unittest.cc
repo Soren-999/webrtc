@@ -34,7 +34,7 @@ using ::testing::Eq;
 using ::testing::Not;
 using ::testing::NotNull;
 
-constexpr uint8_t kAv1FrameWith36x20EncodededAnd32x16RenderResolution[] = {
+constexpr uint8_t kAv1FrameWith36x20EncodededAnd32x16Resolution[] = {
     0x12, 0x00, 0x0a, 0x06, 0x18, 0x15, 0x23, 0x9f, 0x60, 0x10, 0x32, 0x18,
     0x20, 0x03, 0xe0, 0x01, 0xf2, 0xb0, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00,
     0x00, 0xf2, 0x44, 0xd6, 0xa5, 0x3b, 0x7c, 0x8b, 0x7c, 0x8c, 0x6b, 0x9a};
@@ -90,25 +90,25 @@ class TestAv1Decoder : public DecodedImageCallback {
 TEST(Dav1dDecoderTest, KeepsDecodedResolutionByDefault) {
   TestAv1Decoder decoder(CreateEnvironment());
   decoder.Decode(
-      CreateEncodedImage(kAv1FrameWith36x20EncodededAnd32x16RenderResolution));
+      CreateEncodedImage(kAv1FrameWith36x20EncodededAnd32x16Resolution));
   EXPECT_EQ(decoder.decoded_frame().width(), 36);
   EXPECT_EQ(decoder.decoded_frame().height(), 20);
 }
 
-TEST(Dav1dDecoderTest, CropsToRenderResolutionWhenCropIsEnabled) {
+TEST(Dav1dDecoderTest, CropsToResolutionWhenCropIsEnabled) {
   TestAv1Decoder decoder(CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-Dav1dDecoder-CropToRenderResolution/Enabled/")));
+      "WebRTC-Dav1dDecoder-CropToResolution/Enabled/")));
   decoder.Decode(
-      CreateEncodedImage(kAv1FrameWith36x20EncodededAnd32x16RenderResolution));
+      CreateEncodedImage(kAv1FrameWith36x20EncodededAnd32x16Resolution));
   EXPECT_EQ(decoder.decoded_frame().width(), 32);
   EXPECT_EQ(decoder.decoded_frame().height(), 16);
 }
 
-TEST(Dav1dDecoderTest, DoesNotCropToRenderResolutionWhenCropIsDisabled) {
+TEST(Dav1dDecoderTest, DoesNotCropToResolutionWhenCropIsDisabled) {
   TestAv1Decoder decoder(CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-Dav1dDecoder-CropToRenderResolution/Disabled/")));
+      "WebRTC-Dav1dDecoder-CropToResolution/Disabled/")));
   decoder.Decode(
-      CreateEncodedImage(kAv1FrameWith36x20EncodededAnd32x16RenderResolution));
+      CreateEncodedImage(kAv1FrameWith36x20EncodededAnd32x16Resolution));
   EXPECT_EQ(decoder.decoded_frame().width(), 36);
   EXPECT_EQ(decoder.decoded_frame().height(), 20);
 }

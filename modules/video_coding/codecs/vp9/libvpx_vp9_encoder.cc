@@ -9,6 +9,7 @@
  *
  */
 
+#include "api/video/resolution.h"
 #ifdef RTC_ENABLE_VP9
 
 #include "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.h"
@@ -34,7 +35,6 @@
 #include "api/transport/rtp/dependency_descriptor.h"
 #include "api/video/encoded_image.h"
 #include "api/video/i010_buffer.h"
-#include "api/video/render_resolution.h"
 #include "api/video/video_bitrate_allocation.h"
 #include "api/video/video_bitrate_allocator.h"
 #include "api/video/video_codec_constants.h"
@@ -1435,7 +1435,7 @@ bool LibvpxVp9Encoder::PopulateCodecSpecific(CodecSpecificInfo* codec_specific,
       auto& resolutions = codec_specific->template_structure->resolutions;
       resolutions.resize(num_spatial_layers_);
       for (int sid = 0; sid < num_spatial_layers_; ++sid) {
-        resolutions[sid] = RenderResolution(
+        resolutions[sid] = Resolution(
             /*width=*/codec_.width * scaling_factors_num_[sid] /
                 scaling_factors_den_[sid],
             /*height=*/codec_.height * scaling_factors_num_[sid] /

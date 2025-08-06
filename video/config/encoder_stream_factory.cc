@@ -483,8 +483,8 @@ Resolution EncoderStreamFactory::GetLayerResolutionFromScaleResolutionDownTo(
   // Make frame and `scale_resolution_down_to` have matching orientation.
   if ((frame_width < frame_height) !=
       (scale_resolution_down_to.width < scale_resolution_down_to.height)) {
-    scale_resolution_down_to = {.width = scale_resolution_down_to.height,
-                                .height = scale_resolution_down_to.width};
+    scale_resolution_down_to = {/*width=*/scale_resolution_down_to.height,
+                                /*height=*/scale_resolution_down_to.width};
   }
   // Downscale by smallest scaling factor, if necessary.
   if (frame_width > 0 && frame_height > 0 &&
@@ -496,7 +496,7 @@ Resolution EncoderStreamFactory::GetLayerResolutionFromScaleResolutionDownTo(
     frame_width = std::round(frame_width * scale_factor);
     frame_height = std::round(frame_height * scale_factor);
   }
-  Resolution frame = {.width = frame_width, .height = frame_height};
+  Resolution frame(frame_width, frame_height);
 
   // Maybe adapt further based on restrictions and encoder alignment.
   VideoAdapter adapter(encoder_info_requested_resolution_alignment_);
@@ -520,7 +520,7 @@ Resolution EncoderStreamFactory::GetLayerResolutionFromScaleResolutionDownTo(
                                     &out_height)) {
     RTC_LOG(LS_ERROR) << "AdaptFrameResolution returned false!";
   }
-  return {.width = out_width, .height = out_height};
+  return Resolution(out_width, out_height);
 }
 
 std::vector<Resolution> EncoderStreamFactory::GetStreamResolutions(
@@ -531,7 +531,7 @@ std::vector<Resolution> EncoderStreamFactory::GetStreamResolutions(
   std::vector<Resolution> resolutions;
   if (SimulcastUtility::IsConferenceModeScreenshare(encoder_config)) {
     for (size_t i = 0; i < encoder_config.number_of_streams; ++i) {
-      resolutions.push_back({.width = width, .height = height});
+      resolutions.emplace_back(width, height);
     }
   } else {
     size_t min_num_layers = FindRequiredActiveLayers(encoder_config);

@@ -45,7 +45,7 @@
 #include "api/video/encoded_frame.h"
 #include "api/video/encoded_image.h"
 #include "api/video/recordable_encoded_frame.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_content_type.h"
 #include "api/video/video_frame.h"
@@ -159,16 +159,16 @@ class WebRtcRecordableEncodedFrame : public RecordableEncodedFrame {
   std::optional<VideoRotation> video_rotation_;
 };
 
-RenderResolution InitialDecoderResolution(const FieldTrialsView& field_trials) {
+Resolution InitialDecoderResolution(const FieldTrialsView& field_trials) {
   FieldTrialOptional<int> width("w");
   FieldTrialOptional<int> height("h");
   ParseFieldTrial({&width, &height},
                   field_trials.Lookup("WebRTC-Video-InitialDecoderResolution"));
   if (width && height) {
-    return RenderResolution(width.Value(), height.Value());
+    return Resolution(width.Value(), height.Value());
   }
 
-  return RenderResolution(320, 180);
+  return Resolution(320, 180);
 }
 
 // Video decoder class to be used for unknown codecs. Doesn't support decoding

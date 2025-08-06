@@ -263,7 +263,7 @@ double Psnr(const scoped_refptr<I420BufferInterface>& ref_buffer,
 
 constexpr VideoEncoderFactoryInterface::StaticEncoderSettings
     kCbrEncoderSettings{
-        .max_encode_dimensions = {.width = 1920, .height = 1080},
+        .max_encode_dimensions = {/*width=*/1920, /*height=*/1080},
         .encoding_format = {.sub_sampling = EncodingFormat::SubSampling::k420,
                             .bit_depth = 8},
         .rc_mode =
@@ -275,7 +275,7 @@ constexpr VideoEncoderFactoryInterface::StaticEncoderSettings
 
 constexpr VideoEncoderFactoryInterface::StaticEncoderSettings
     kCqpEncoderSettings{
-        .max_encode_dimensions = {.width = 1920, .height = 1080},
+        .max_encode_dimensions = {/*width=*/1920, /*height=*/1080},
         .encoding_format = {.sub_sampling = EncodingFormat::SubSampling::k420,
                             .bit_depth = 8},
         .rc_mode = VideoEncoderFactoryInterface::StaticEncoderSettings::Cqp(),

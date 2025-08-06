@@ -154,7 +154,7 @@ class ObjcVideoEncoderSelector
   }
 
   std::optional<SdpVideoFormat> OnResolutionChange(
-      const RenderResolution &resolution) override {
+      const Resolution &resolution) override {
     if ([selector_
             respondsToSelector:@selector(encoderForResolutionChangeBySize:)]) {
       RTC_OBJC_TYPE(RTCVideoCodecInfo) *info = [selector_

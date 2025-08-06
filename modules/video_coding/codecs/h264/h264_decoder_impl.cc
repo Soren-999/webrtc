@@ -12,6 +12,7 @@
 // Everything declared/defined in this header is only required when WebRTC is
 // build with H264 support, please do not move anything out of the
 // #ifdef unless needed and tested.
+#include "api/video/resolution.h"
 #ifdef WEBRTC_USE_H264
 
 #include "modules/video_coding/codecs/h264/h264_decoder_impl.h"
@@ -39,7 +40,6 @@ extern "C" {
 #include "api/video/i420_buffer.h"
 #include "api/video/i422_buffer.h"
 #include "api/video/i444_buffer.h"
-#include "api/video/render_resolution.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
@@ -306,7 +306,7 @@ bool H264DecoderImpl::Configure(const Settings& settings) {
 
   av_context_->codec_type = AVMEDIA_TYPE_VIDEO;
   av_context_->codec_id = AV_CODEC_ID_H264;
-  const RenderResolution& resolution = settings.max_render_resolution();
+  const Resolution& resolution = settings.max_render_resolution();
   if (resolution.Valid()) {
     av_context_->coded_width = resolution.Width();
     av_context_->coded_height = resolution.Height();

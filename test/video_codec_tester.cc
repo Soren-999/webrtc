@@ -1627,7 +1627,7 @@ EncodingSettings VideoCodecTester::CreateEncodingSettings(
       layers_settings.emplace(
           LayerId{.spatial_idx = sidx, .temporal_idx = tidx},
           LayerSettings{
-              .resolution = {.width = layer_width, .height = layer_height},
+              .resolution = {/*width=*/layer_width, /*height=*/layer_height},
               .framerate = framerate / (1 << (num_temporal_layers - tidx - 1)),
               .bitrate = adjusted_bitrate[sidx * num_temporal_layers + tidx]});
     }

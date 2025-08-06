@@ -18,7 +18,7 @@
 
 #include "api/environment/environment.h"
 #include "api/units/data_rate.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_encoder.h"
 
@@ -54,7 +54,7 @@ class VideoEncoderFactory {
     // Called every time the encoder input resolution change. Should return a
     // non-empty if an encoder switch should be performed.
     virtual std::optional<SdpVideoFormat> OnResolutionChange(
-        const RenderResolution& /* resolution */) {
+        const Resolution& /* resolution */) {
       return std::nullopt;
     }
 

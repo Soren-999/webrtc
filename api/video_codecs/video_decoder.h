@@ -16,7 +16,7 @@
 #include <string>
 
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame.h"
 #include "rtc_base/system/rtc_export.h"
@@ -72,8 +72,8 @@ class RTC_EXPORT VideoDecoder {
     // When valid, user of the VideoDecoder interface shouldn't `Decode`
     // encoded images with render resolution larger than width and height
     // specified here.
-    RenderResolution max_render_resolution() const;
-    void set_max_render_resolution(RenderResolution value);
+    Resolution max_render_resolution() const;
+    void set_max_render_resolution(Resolution value);
 
     // Maximum number of cpu cores the decoder is allowed to use in parallel.
     // Must be positive.
@@ -86,7 +86,7 @@ class RTC_EXPORT VideoDecoder {
 
    private:
     std::optional<int> buffer_pool_size_;
-    RenderResolution max_resolution_;
+    Resolution max_resolution_;
     int number_of_cores_ = 1;
     VideoCodecType codec_type_ = kVideoCodecGeneric;
   };
@@ -132,12 +132,12 @@ inline void VideoDecoder::Settings::set_buffer_pool_size(
   buffer_pool_size_ = value;
 }
 
-inline RenderResolution VideoDecoder::Settings::max_render_resolution() const {
+inline Resolution VideoDecoder::Settings::max_render_resolution() const {
   return max_resolution_;
 }
 
 inline void VideoDecoder::Settings::set_max_render_resolution(
-    RenderResolution value) {
+    Resolution value) {
   max_resolution_ = value;
 }
 

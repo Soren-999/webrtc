@@ -15,6 +15,8 @@
 #include <optional>
 #include <vector>
 
+#include "absl/base/macros.h"
+#include "api/video/resolution.h"
 #include "api/video/video_sink_interface.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -23,14 +25,7 @@ namespace webrtc {
 // VideoSinkWants is used for notifying the source of properties a video frame
 // should have when it is delivered to a certain sink.
 struct RTC_EXPORT VideoSinkWants {
-  struct FrameSize {
-    FrameSize(int width, int height) : width(width), height(height) {}
-    FrameSize(const FrameSize&) = default;
-    ~FrameSize() = default;
-
-    int width;
-    int height;
-  };
+  using FrameSize ABSL_DEPRECATE_AND_INLINE() = Resolution;
 
   VideoSinkWants();
   VideoSinkWants(const VideoSinkWants&);
@@ -80,11 +75,11 @@ struct RTC_EXPORT VideoSinkWants {
   //
   // Note that the `resolutions` can change while frames are in flight and
   // should only be used as a hint when constructing the VideoFrame.
-  std::vector<FrameSize> resolutions;
+  std::vector<Resolution> resolutions;
 
   // This is the resolution requested by the user using RtpEncodingParameters,
   // which is the maximum `scale_resolution_down_by` value of any encoding.
-  std::optional<FrameSize> requested_resolution;
+  std::optional<Resolution> requested_resolution;
 
   // `is_active` : Is this VideoSinkWants from an encoder that is encoding any
   // layer. IF YES, it will affect how the VideoAdapter will choose to
@@ -105,16 +100,6 @@ struct RTC_EXPORT VideoSinkWants {
   };
   std::optional<Aggregates> aggregates;
 };
-
-inline bool operator==(const VideoSinkWants::FrameSize& a,
-                       const VideoSinkWants::FrameSize& b) {
-  return a.width == b.width && a.height == b.height;
-}
-
-inline bool operator!=(const VideoSinkWants::FrameSize& a,
-                       const VideoSinkWants::FrameSize& b) {
-  return !(a == b);
-}
 
 template <typename VideoFrameT>
 class VideoSourceInterface {

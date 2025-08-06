@@ -28,7 +28,7 @@ rtc_library("dependency_descriptor") {
   ]
   deps = [
     "../../../rtc_base:checks",
-    "../../video:render_resolution",
+    "../../video:resolution",
     "//third_party/abseil-cpp/absl/container:inlined_vector",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]

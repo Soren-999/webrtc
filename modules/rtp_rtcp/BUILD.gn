@@ -128,7 +128,7 @@ rtc_library("rtp_rtcp_format") {
     "../../api/units:data_rate",
     "../../api/units:time_delta",
     "../../api/units:timestamp",
-    "../../api/video:render_resolution",
+    "../../api/video:resolution",
     "../../api/video:video_layers_allocation",
     "../../api/video:video_rtp_headers",
     "../../rtc_base:bit_buffer",

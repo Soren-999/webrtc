@@ -30,7 +30,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_bitrate_allocation.h"
 #include "api/video/video_bitrate_allocator.h"
 #include "api/video/video_codec_constants.h"
@@ -1214,7 +1214,7 @@ void LibvpxVp8Encoder::PopulateCodecSpecific(CodecSpecificInfo* codec_specific,
     RTC_DCHECK_EQ(
         codec_specific->template_structure->templates.back().spatial_id, 0);
     codec_specific->template_structure->resolutions = {
-        RenderResolution(pkt.data.frame.width[0], pkt.data.frame.height[0])};
+        Resolution(pkt.data.frame.width[0], pkt.data.frame.height[0])};
   }
   switch (vpx_configs_[encoder_idx].ts_number_layers) {
     case 1:

@@ -74,7 +74,7 @@ ACTIVE_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     FieldTrial('WebRTC-DataChannelMessageInterleaving',
                41481008,
                date(2024, 10, 1)),
-    FieldTrial('WebRTC-Dav1dDecoder-CropToRenderResolution',
+    FieldTrial('WebRTC-Dav1dDecoder-CropToResolution',
                405341160,
                date(2026, 3, 21)),
     FieldTrial('WebRTC-DisableRtxRateLimiter',

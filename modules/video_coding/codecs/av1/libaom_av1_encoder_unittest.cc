@@ -29,7 +29,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_bitrate_allocation.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame.h"
@@ -254,7 +254,7 @@ TEST(LibaomAv1EncoderTest, CheckOddDimensionsWithSpatialLayers) {
   encoder->SetRates(VideoEncoder::RateControlParameters(
       allocation, codec_settings.maxFramerate));
   EncodedVideoFrameProducer evfp(*encoder);
-  evfp.SetResolution(RenderResolution{623, 405});
+  evfp.SetResolution(Resolution{623, 405});
   std::vector<EncodedVideoFrameProducer::EncodedFrame> encoded_frames =
       evfp.SetNumInputFrames(2).Encode();
   ASSERT_THAT(encoded_frames, SizeIs(6));
@@ -282,7 +282,7 @@ TEST_P(LibaomAv1EncoderMaxConsecDropTest, MaxConsecDrops) {
       EncodedVideoFrameProducer(*encoder)
           .SetNumInputFrames(60)
           .SetFramerateFps(codec_settings.maxFramerate)
-          .SetResolution(RenderResolution{320, 180})
+          .SetResolution(Resolution{320, 180})
           .Encode();
   ASSERT_GE(encoded_frames.size(), 2u);
 
@@ -551,7 +551,7 @@ TEST(LibaomAv1EncoderTest, PostEncodeFrameDrop) {
           .set_video_frame_buffer(
               test::CreateYuvFrameReader(
                   test::ResourcePath("photo_1850_1110", "yuv"),
-                  {.width = 1850, .height = 1110})
+                  {/*width=*/1850, /*height=*/1110})
                   ->PullFrame())
           .build();
 

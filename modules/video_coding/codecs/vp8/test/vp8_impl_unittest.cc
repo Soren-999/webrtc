@@ -30,7 +30,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_bitrate_allocation.h"
 #include "api/video/video_codec_constants.h"
 #include "api/video/video_codec_type.h"
@@ -299,7 +299,7 @@ TEST_F(TestVp8Impl,
 
   ASSERT_TRUE(codec_specific_info.template_structure);
   EXPECT_THAT(codec_specific_info.template_structure->resolutions,
-              ElementsAre(RenderResolution(kWidth, kHeight)));
+              ElementsAre(Resolution(kWidth, kHeight)));
 }
 
 TEST_F(TestVp8Impl, DecodedQpEqualsEncodedQp) {

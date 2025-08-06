@@ -101,9 +101,9 @@ bool WebRtcEncoderDecoderPicturePairProvider::InitializeFrameGenerator(
   }
 
   if (clip.is_yuv()) {
-    frame_generator_ = CreateYuvFrameReader(
-        clip_path, Resolution{.width = clip.width(), .height = clip.height()},
-        test::YuvFrameReaderImpl::RepeatMode::kPingPong);
+    frame_generator_ =
+        CreateYuvFrameReader(clip_path, Resolution(clip.width(), clip.height()),
+                             test::YuvFrameReaderImpl::RepeatMode::kPingPong);
   } else {
     frame_generator_ = CreateY4mFrameReader(
         clip_path, test::YuvFrameReaderImpl::RepeatMode::kPingPong);

@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/sequence_checker.h"
+#include "api/video/resolution.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_source_interface.h"
@@ -51,9 +52,9 @@ class VideoSourceSinkController {
   std::optional<double> frame_rate_upper_limit() const;
   bool rotation_applied() const;
   int resolution_alignment() const;
-  const std::vector<VideoSinkWants::FrameSize>& resolutions() const;
+  const std::vector<Resolution>& resolutions() const;
   bool active() const;
-  std::optional<VideoSinkWants::FrameSize> scale_resolution_down_to() const;
+  std::optional<Resolution> scale_resolution_down_to() const;
 
   // Updates the settings stored internally. In order for these settings to be
   // applied to the sink, PushSourceSinkSettings() must subsequently be called.
@@ -63,10 +64,10 @@ class VideoSourceSinkController {
   void SetFrameRateUpperLimit(std::optional<double> frame_rate_upper_limit);
   void SetRotationApplied(bool rotation_applied);
   void SetResolutionAlignment(int resolution_alignment);
-  void SetResolutions(std::vector<VideoSinkWants::FrameSize> resolutions);
+  void SetResolutions(std::vector<Resolution> resolutions);
   void SetActive(bool active);
   void SetScaleResolutionDownTo(
-      std::optional<VideoSinkWants::FrameSize> scale_resolution_down_to);
+      std::optional<Resolution> scale_resolution_down_to);
 
  private:
   VideoSinkWants CurrentSettingsToSinkWants() const
@@ -90,10 +91,9 @@ class VideoSourceSinkController {
       RTC_GUARDED_BY(&sequence_checker_);
   bool rotation_applied_ RTC_GUARDED_BY(&sequence_checker_) = false;
   int resolution_alignment_ RTC_GUARDED_BY(&sequence_checker_) = 1;
-  std::vector<VideoSinkWants::FrameSize> resolutions_
-      RTC_GUARDED_BY(&sequence_checker_);
+  std::vector<Resolution> resolutions_ RTC_GUARDED_BY(&sequence_checker_);
   bool active_ RTC_GUARDED_BY(&sequence_checker_) = true;
-  std::optional<VideoSinkWants::FrameSize> scale_resolution_down_to_
+  std::optional<Resolution> scale_resolution_down_to_
       RTC_GUARDED_BY(&sequence_checker_);
 };
 

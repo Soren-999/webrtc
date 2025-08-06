@@ -30,7 +30,7 @@ namespace {
 using Ratio = FrameReader::Ratio;
 using RepeatMode = YuvFrameReaderImpl::RepeatMode;
 
-constexpr Resolution kResolution({.width = 1, .height = 1});
+constexpr Resolution kResolution = {1, 1};
 constexpr char kFileHeader[] = "YUV4MPEG2 W1 H1 F30:1 C420\n";
 constexpr char kFrameHeader[] = "FRAME\n";
 constexpr char kFrameContent[3][3] = {{0, 1, 2}, {1, 2, 3}, {2, 3, 4}};
@@ -91,8 +91,7 @@ TEST_F(Y4mFrameReaderTest, ReadFrame_randomOrder) {
 
 TEST_F(Y4mFrameReaderTest, PullFrame_scale) {
   scoped_refptr<I420BufferInterface> buffer = reader_->PullFrame(
-      /*pulled_frame_num=*/nullptr, Resolution({.width = 2, .height = 2}),
-      FrameReader::kNoScale);
+      /*pulled_frame_num=*/nullptr, Resolution(2, 2), FrameReader::kNoScale);
   EXPECT_EQ(2, buffer->width());
   EXPECT_EQ(2, buffer->height());
 }
