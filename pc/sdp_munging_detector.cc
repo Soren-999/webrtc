@@ -560,7 +560,11 @@ SdpMungingType DetermineSdpMungingType(
       serialized_description == serialized_last_description) {
     return SdpMungingType::kNoModification;
   }
-  return SdpMungingType::kUnknownModification;
+  // Provocative log & crash - intended to get a log out when tests are
+  // doing SDP munging.
+  RTC_FATAL() << "Unknown modification - old:" << *last_created_desc
+              << "new:" << *sdesc;
+  // return SdpMungingType::kUnknownModification;
 }
 
 // Similar to DetermineSdpMungingType, but only checks whether the ICE ufrag or
