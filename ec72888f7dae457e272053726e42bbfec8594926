@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c425b9_e223d63b",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T03:47:41Z",
+      "side": 1,
+      "message": "Ok. I will revert it back to 5s.",
+      "parentUuid": "e6530acc_f1415b2b",
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "878b4f4e_e1dc817f",
@@ -41,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa64a70_8c915443",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T03:47:41Z",
+      "side": 1,
+      "message": "This is the CL: https://chromium-review.googlesource.com/c/chromium/src/+/6821716. Added to the CL description too.",
+      "parentUuid": "878b4f4e_e1dc817f",
+      "range": {
+        "startLine": 106,
+        "startChar": 33,
+        "endLine": 106,
+        "endChar": 66
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39878b51_2386adc7",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-08-05T18:03:25Z",
       "side": 1,
       "message": "This gives us a pretty wide range per bucket (~500ms), and I\u0027m not sure that the max value is actually reasonable given the timeout set at the top of this page. It\u0027s not really the max value it can record, but more so that everything over this will get dumped into the same bucket, guidance is that we should aim for less than 1% of values to be over this; but I think at a minimum setting it to the same value as our first frame timeout is reasonable, otherwise everything between that max and this max is basically just a wasted bucket and decreases our granularity for no reason. FWIW, we *can* set the bucket count up to 100 if you feel that the granularity is warranted.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 70
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8e88ef_152d0312",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T03:47:41Z",
+      "side": 1,
+      "message": "Thanks for the clarification. I thought that whatever was `\u003e max` would be dropped. I will do then max\u003d5000 and bucket_count\u003d100.",
+      "parentUuid": "39878b51_2386adc7",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dd1471f_6c6dbbad",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T03:47:41Z",
+      "side": 1,
+      "message": "Assuming it is always the same thread for every call, wouldn\u0027t passing a WeakPtr be racey?\n\nThe documentation lays things out in terms of sequences. But, in this case, wouldn\u0027t the WeakPtr be bound to the desktopCaptureThread and accessing it from the internal WGC thread be unsafe?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/memory/weak_ptr.h;l\u003d50\n\nDoes the current RefcountedEvent solution LGTY?",
+      "parentUuid": "a2d5af1d_58bccbbc",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68426613_a649d84e",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 5
@@ -100,6 +190,24 @@
       "writtenOn": "2025-08-05T18:03:25Z",
       "side": 1,
       "message": "Doesn\u0027t seem to be enforced for third_party except blink, but I\u0027m also not seeing any other usages in WebRTC: https://source.chromium.org/chromium/chromium/src/+/main:PRESUBMIT.py;drc\u003da11bca2518d14b9c16e8b665cdef569f45f3a216;l\u003d1647",
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56694e40_45e677d5",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T03:47:41Z",
+      "side": 1,
+      "message": "Ok. Using IFACEMETHODIMP. Thanks!",
+      "parentUuid": "68426613_a649d84e",
       "revId": "ec72888f7dae457e272053726e42bbfec8594926",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -127,6 +235,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47bd4ba_50d5c66b",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T03:47:41Z",
+      "side": 1,
+      "message": "Makes sense. I removed the callback and made some changes to make it thread-safe. Now we are sharing a `scoped_refptr\u003cRefCountedEvent\u003e`. Since the `AgileFrameArrivedHandler` will hold a `scoped_refptr\u003cRefCountedEvent\u003e`, the WGC internal callback will always call `Event::Set` on a valid object. When the WgcCaptureSession is destroyed, the WGC frame pool and the `AgileFrameArrivedHandler` will also be, thus allowing the RefCountedEvent to be destroyed.\n\nWe decided to not share a `scoped_refptr\u003cWgcCaptureSession\u003e` because we could end with deadlocks:\n- `WgcCaptureWin` would now have a `scoped_refptr\u003cWgcCaptureSession\u003e`.\n- When WgcCaptureWin is destroyed, the underlying WgcCaptureSession object would not be destroyed because the WGC frame pool would hold a `scoped_refptr\u003cWgcCaptureSession\u003e` to it.\n- Likewise, the WGC frame pool would never be destroyed because WgcCaptureSession would still be alive and ~WgcCaptureSession would never be called.",
+      "parentUuid": "5248d726_4aa387db",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34507915_15c2f45e",
@@ -140,6 +272,24 @@
       "writtenOn": "2025-08-05T18:03:25Z",
       "side": 1,
       "message": "This method is called every frame, not just the first one, so you need a further bool for this or you\u0027ll log it every frame: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/wgc_capture_session.cc;drc\u003dfc3d84f832fe5c6f6524866f4faf49bac3fd8c44;l\u003d287",
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226769e4_2217bcf7",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-06T03:47:41Z",
+      "side": 1,
+      "message": "Is it ok to just check if `queue_.current_frame()` is not empty? That is what I am doing now. Seems to be recording correctly.",
+      "parentUuid": "34507915_15c2f45e",
       "revId": "ec72888f7dae457e272053726e42bbfec8594926",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
