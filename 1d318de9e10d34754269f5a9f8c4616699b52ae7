@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "1d318de9e10d34754269f5a9f8c4616699b52ae7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58cc808d_ab883f56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-08-06T20:41:07Z",
+      "side": 1,
+      "message": "Patchset 9 looks good to me!  Thanks for fixing this!",
+      "revId": "1d318de9e10d34754269f5a9f8c4616699b52ae7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
