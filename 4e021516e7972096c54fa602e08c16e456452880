@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e1df8a_3eba462f",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-08-06T05:38:38Z",
+      "side": 1,
+      "message": "Feels like there could be some shared lib between this script and the include cleaner script.\n\nMaybe this script could be moved to a subfolder where apply_include_cleaner could also be moved to ?",
+      "revId": "4e021516e7972096c54fa602e08c16e456452880",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
