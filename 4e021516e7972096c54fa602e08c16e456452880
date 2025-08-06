@@ -16,6 +16,24 @@
       "message": "Feels like there could be some shared lib between this script and the include cleaner script.\n\nMaybe this script could be moved to a subfolder where apply_include_cleaner could also be moved to ?",
       "revId": "4e021516e7972096c54fa602e08c16e456452880",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7eac1d_005a2d28",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T14:04:15Z",
+      "side": 1,
+      "message": "yeah... will move next. Some of this made me wonder how much there is in depot_tools but even finding the depot_tools folder to add it to the import path... ;-)",
+      "parentUuid": "67e1df8a_3eba462f",
+      "revId": "4e021516e7972096c54fa602e08c16e456452880",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
