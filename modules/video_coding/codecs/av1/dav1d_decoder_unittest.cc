@@ -95,7 +95,7 @@ TEST(Dav1dDecoderTest, KeepsDecodedResolutionByDefault) {
   EXPECT_EQ(decoder.decoded_frame().height(), 20);
 }
 
-TEST(Dav1dDecoderTest, CropsToRenderResolutionWhenCropIsEnabled) {
+TEST(Dav1dDecoderTest, CropsToResolutionWhenCropIsEnabled) {
   TestAv1Decoder decoder(CreateEnvironment(CreateTestFieldTrialsPtr(
       "WebRTC-Dav1dDecoder-CropToRenderResolution/Enabled/")));
   decoder.Decode(
@@ -104,7 +104,7 @@ TEST(Dav1dDecoderTest, CropsToRenderResolutionWhenCropIsEnabled) {
   EXPECT_EQ(decoder.decoded_frame().height(), 16);
 }
 
-TEST(Dav1dDecoderTest, DoesNotCropToRenderResolutionWhenCropIsDisabled) {
+TEST(Dav1dDecoderTest, DoesNotCropToResolutionWhenCropIsDisabled) {
   TestAv1Decoder decoder(CreateEnvironment(CreateTestFieldTrialsPtr(
       "WebRTC-Dav1dDecoder-CropToRenderResolution/Disabled/")));
   decoder.Decode(

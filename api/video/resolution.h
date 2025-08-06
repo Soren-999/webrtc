@@ -17,23 +17,35 @@
 
 namespace webrtc {
 
-// A struct representing a video resolution in pixels.
-struct RTC_EXPORT Resolution {
+// A class representing a video resolution in pixels.
+class RTC_EXPORT Resolution {
+ public:
+  constexpr Resolution() = default;
+  constexpr Resolution(int width, int height) : width(width), height(height) {}
+
+  Resolution(const Resolution&) = default;
+  Resolution& operator=(const Resolution&) = default;
+
+  friend constexpr bool operator==(const Resolution&,
+                                   const Resolution&) = default;
+
+  constexpr bool Valid() const { return Width() > 0 && Height() > 0; }
+
+  constexpr int Width() const { return width; }
+  constexpr int Height() const { return height; }
+
+  void SetWidth(int value) { width = value; }
+  void SetHeight(int value) { height = value; }
+
+  constexpr int PixelCount() const { return width * height; }
+  constexpr std::pair<int, int> ToPair() const { return {width, height}; }
+
+ public:
+  // TODO(danilchap): Move the members into the private section when
+  // chromium is updated to use accessors.
   int width = 0;
   int height = 0;
-
-  // Helper methods.
-  int PixelCount() const { return width * height; }
-  std::pair<int, int> ToPair() const { return std::make_pair(width, height); }
 };
-
-inline bool operator==(const Resolution& lhs, const Resolution& rhs) {
-  return lhs.width == rhs.width && lhs.height == rhs.height;
-}
-
-inline bool operator!=(const Resolution& lhs, const Resolution& rhs) {
-  return !(lhs == rhs);
-}
 
 }  // namespace webrtc
 

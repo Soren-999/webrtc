@@ -20,7 +20,7 @@
 
 #include "absl/container/inlined_vector.h"
 #include "absl/strings/string_view.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 
 namespace webrtc {
 // Structures to build and parse dependency descriptor as described in
@@ -74,7 +74,7 @@ struct FrameDependencyStructure {
   // If chains are used (num_chains > 0), maps decode target index into index of
   // the chain protecting that target.
   absl::InlinedVector<int, 10> decode_target_protected_by_chain;
-  absl::InlinedVector<RenderResolution, 4> resolutions;
+  absl::InlinedVector<Resolution, 4> resolutions;
   std::vector<FrameDependencyTemplate> templates;
 };
 
@@ -109,7 +109,7 @@ struct DependencyDescriptor {
   bool last_packet_in_frame = true;
   int frame_number = 0;
   FrameDependencyTemplate frame_dependencies;
-  std::optional<RenderResolution> resolution;
+  std::optional<Resolution> resolution;
   std::optional<uint32_t> active_decode_targets_bitmask;
   std::unique_ptr<FrameDependencyStructure> attached_structure;
 };

@@ -246,7 +246,7 @@ class PeerConnectionEncodingsIntegrationTest : public ::testing::Test {
       std::vector<SimulcastLayer> init_layers) {
     scoped_refptr<MediaStreamInterface> stream = local->GetUserMedia(
         /*audio=*/false, AudioOptions(), /*video=*/true,
-        {.width = 1280, .height = 720});
+        {/*width=*/1280, /*height=*/720});
     scoped_refptr<VideoTrackInterface> track = stream->GetVideoTracks()[0];
 
     RTCErrorOr<scoped_refptr<RtpTransceiverInterface>> transceiver_or_error =
@@ -1420,7 +1420,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   ExchangeIceCandidates(local_pc_wrapper, remote_pc_wrapper);
 
   scoped_refptr<MediaStreamInterface> stream = local_pc_wrapper->GetUserMedia(
-      /*audio=*/false, {}, /*video=*/true, {.width = 1280, .height = 720});
+      /*audio=*/false, {}, /*video=*/true, {/*width=*/1280, /*height=*/720});
   scoped_refptr<VideoTrackInterface> track = stream->GetVideoTracks()[0];
 
   std::optional<RtpCodecCapability> vp9 =
@@ -1547,7 +1547,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   ExchangeIceCandidates(local_pc_wrapper, remote_pc_wrapper);
 
   scoped_refptr<MediaStreamInterface> stream = local_pc_wrapper->GetUserMedia(
-      /*audio=*/false, {}, /*video=*/true, {.width = 1280, .height = 720});
+      /*audio=*/false, {}, /*video=*/true, {/*width=*/1280, /*height=*/720});
   scoped_refptr<VideoTrackInterface> track = stream->GetVideoTracks()[0];
 
   std::optional<RtpCodecCapability> vp9 =
@@ -1589,7 +1589,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   ExchangeIceCandidates(local_pc_wrapper, remote_pc_wrapper);
 
   scoped_refptr<MediaStreamInterface> stream = local_pc_wrapper->GetUserMedia(
-      /*audio=*/false, {}, /*video=*/true, {.width = 1280, .height = 720});
+      /*audio=*/false, {}, /*video=*/true, {/*width=*/1280, /*height=*/720});
   scoped_refptr<VideoTrackInterface> track = stream->GetVideoTracks()[0];
 
   std::optional<RtpCodecCapability> vp9 =
@@ -2247,7 +2247,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest, ScaleToParameterChecking) {
   RtpEncodingParameters encoding;
   encoding.scale_resolution_down_to = std::nullopt;
   init.send_encodings.push_back(encoding);
-  encoding.scale_resolution_down_to = {.width = 1280, .height = 720};
+  encoding.scale_resolution_down_to = {/*width=*/1280, /*height=*/720};
   init.send_encodings.push_back(encoding);
   auto transceiver_or_error =
       pc_wrapper->pc()->AddTransceiver(MediaType::VIDEO, init);
@@ -2256,9 +2256,10 @@ TEST_F(PeerConnectionEncodingsIntegrationTest, ScaleToParameterChecking) {
             RTCErrorType::UNSUPPORTED_OPERATION);
 
   // AddTransceiver: Width and height must not be zero.
-  init.send_encodings[0].scale_resolution_down_to = {.width = 1280,
-                                                     .height = 0};
-  init.send_encodings[1].scale_resolution_down_to = {.width = 0, .height = 720};
+  init.send_encodings[0].scale_resolution_down_to = {/*width=*/1280,
+                                                     /*height=*/0};
+  init.send_encodings[1].scale_resolution_down_to = {/*width=*/0,
+                                                     /*height=*/720};
   transceiver_or_error =
       pc_wrapper->pc()->AddTransceiver(MediaType::VIDEO, init);
   EXPECT_FALSE(transceiver_or_error.ok());
@@ -2267,11 +2268,11 @@ TEST_F(PeerConnectionEncodingsIntegrationTest, ScaleToParameterChecking) {
 
   // AddTransceiver: Specifying both `scale_resolution_down_to` and
   // `scale_resolution_down_by` is allowed (the latter is ignored).
-  init.send_encodings[0].scale_resolution_down_to = {.width = 640,
-                                                     .height = 480};
+  init.send_encodings[0].scale_resolution_down_to = {/*width=*/640,
+                                                     /*height=*/480};
   init.send_encodings[0].scale_resolution_down_by = 1.0;
-  init.send_encodings[1].scale_resolution_down_to = {.width = 1280,
-                                                     .height = 720};
+  init.send_encodings[1].scale_resolution_down_to = {/*width=*/1280,
+                                                     /*height=*/720};
   init.send_encodings[1].scale_resolution_down_by = 2.0;
   transceiver_or_error =
       pc_wrapper->pc()->AddTransceiver(MediaType::VIDEO, init);
@@ -2281,8 +2282,8 @@ TEST_F(PeerConnectionEncodingsIntegrationTest, ScaleToParameterChecking) {
   // encoding it must be specified on all active encodings.
   auto sender = transceiver_or_error.value()->sender();
   auto parameters = sender->GetParameters();
-  parameters.encodings[0].scale_resolution_down_to = {.width = 640,
-                                                      .height = 480};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/640,
+                                                      /*height=*/480};
   parameters.encodings[1].scale_resolution_down_to = std::nullopt;
   auto error = sender->SetParameters(parameters);
   EXPECT_FALSE(error.ok());
@@ -2290,8 +2291,8 @@ TEST_F(PeerConnectionEncodingsIntegrationTest, ScaleToParameterChecking) {
   // But it's OK not to specify `scale_resolution_down_to` on an inactive
   // encoding.
   parameters = sender->GetParameters();
-  parameters.encodings[0].scale_resolution_down_to = {.width = 640,
-                                                      .height = 480};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/640,
+                                                      /*height=*/480};
   parameters.encodings[1].active = false;
   parameters.encodings[1].scale_resolution_down_to = std::nullopt;
   error = sender->SetParameters(parameters);
@@ -2300,11 +2301,11 @@ TEST_F(PeerConnectionEncodingsIntegrationTest, ScaleToParameterChecking) {
   // SetParameters: Width and height must not be zero.
   sender = transceiver_or_error.value()->sender();
   parameters = sender->GetParameters();
-  parameters.encodings[0].scale_resolution_down_to = {.width = 1280,
-                                                      .height = 0};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/1280,
+                                                      /*height=*/0};
   parameters.encodings[1].active = true;
-  parameters.encodings[1].scale_resolution_down_to = {.width = 0,
-                                                      .height = 720};
+  parameters.encodings[1].scale_resolution_down_to = {/*width=*/0,
+                                                      /*height=*/720};
   error = sender->SetParameters(parameters);
   EXPECT_FALSE(error.ok());
   EXPECT_EQ(error.type(), RTCErrorType::INVALID_MODIFICATION);
@@ -2312,11 +2313,11 @@ TEST_F(PeerConnectionEncodingsIntegrationTest, ScaleToParameterChecking) {
   // SetParameters: Specifying both `scale_resolution_down_to` and
   // `scale_resolution_down_by` is allowed (the latter is ignored).
   parameters = sender->GetParameters();
-  parameters.encodings[0].scale_resolution_down_to = {.width = 640,
-                                                      .height = 480};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/640,
+                                                      /*height=*/480};
   parameters.encodings[0].scale_resolution_down_by = 2.0;
-  parameters.encodings[1].scale_resolution_down_to = {.width = 1280,
-                                                      .height = 720};
+  parameters.encodings[1].scale_resolution_down_to = {/*width=*/1280,
+                                                      /*height=*/720};
   parameters.encodings[1].scale_resolution_down_by = 1.0;
   error = sender->SetParameters(parameters);
   EXPECT_TRUE(error.ok());
@@ -2328,14 +2329,14 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   scoped_refptr<PeerConnectionTestWrapper> remote_pc_wrapper = CreatePc();
 
   scoped_refptr<MediaStreamInterface> stream = local_pc_wrapper->GetUserMedia(
-      /*audio=*/false, {}, /*video=*/true, {.width = 640, .height = 360});
+      /*audio=*/false, {}, /*video=*/true, {/*width=*/640, /*height=*/360});
   scoped_refptr<VideoTrackInterface> track = stream->GetVideoTracks()[0];
 
   // Configure contradicting scaling factors (180p vs 360p).
   RtpTransceiverInit init;
   RtpEncodingParameters encoding;
   encoding.scale_resolution_down_by = 2.0;
-  encoding.scale_resolution_down_to = {.width = 640, .height = 360};
+  encoding.scale_resolution_down_to = {/*width=*/640, /*height=*/360};
   init.send_encodings.push_back(encoding);
   auto transceiver_or_error =
       local_pc_wrapper->pc()->AddTransceiver(track, init);
@@ -2519,14 +2520,14 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
   RtpParameters parameters = sender->GetParameters();
   ASSERT_THAT(parameters.encodings, SizeIs(3));
   parameters.encodings[0].scalability_mode = "L1T3";
-  parameters.encodings[0].scale_resolution_down_to = {.width = 320,
-                                                      .height = 180};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/320,
+                                                      /*height=*/180};
   parameters.encodings[1].scalability_mode = "L1T3";
-  parameters.encodings[1].scale_resolution_down_to = {.width = 640,
-                                                      .height = 360};
+  parameters.encodings[1].scale_resolution_down_to = {/*width=*/640,
+                                                      /*height=*/360};
   parameters.encodings[2].scalability_mode = "L1T3";
-  parameters.encodings[2].scale_resolution_down_to = {.width = 1280,
-                                                      .height = 720};
+  parameters.encodings[2].scale_resolution_down_to = {/*width=*/1280,
+                                                      /*height=*/720};
   sender->SetParameters(parameters);
 
   NegotiateWithSimulcastTweaks(local_pc_wrapper, remote_pc_wrapper);
@@ -2683,14 +2684,14 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
   RtpParameters parameters = sender->GetParameters();
   ASSERT_THAT(parameters.encodings, SizeIs(3));
   parameters.encodings[0].scalability_mode = "L1T1";
-  parameters.encodings[0].scale_resolution_down_to = {.width = 320,
-                                                      .height = 180};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/320,
+                                                      /*height=*/180};
   parameters.encodings[1].scalability_mode = "L1T1";
-  parameters.encodings[1].scale_resolution_down_to = {.width = 640,
-                                                      .height = 360};
+  parameters.encodings[1].scale_resolution_down_to = {/*width=*/640,
+                                                      /*height=*/360};
   parameters.encodings[2].scalability_mode = "L1T1";
-  parameters.encodings[2].scale_resolution_down_to = {.width = 1280,
-                                                      .height = 720};
+  parameters.encodings[2].scale_resolution_down_to = {/*width=*/1280,
+                                                      /*height=*/720};
   sender->SetParameters(parameters);
 
   NegotiateWithSimulcastTweaks(local_pc_wrapper, remote_pc_wrapper);
@@ -2710,12 +2711,12 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
 
   // Configure {180p, 360p, 540p}.
   parameters = sender->GetParameters();
-  parameters.encodings[0].scale_resolution_down_to = {.width = 320,
-                                                      .height = 180};
-  parameters.encodings[1].scale_resolution_down_to = {.width = 640,
-                                                      .height = 360};
-  parameters.encodings[2].scale_resolution_down_to = {.width = 960,
-                                                      .height = 540};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/320,
+                                                      /*height=*/180};
+  parameters.encodings[1].scale_resolution_down_to = {/*width=*/640,
+                                                      /*height=*/360};
+  parameters.encodings[2].scale_resolution_down_to = {/*width=*/960,
+                                                      /*height=*/540};
   sender->SetParameters(parameters);
 
   // Wait for the new resolutions to be produced.
@@ -2774,16 +2775,16 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
   RtpEncodingParameters encoding;
   encoding.scalability_mode = "L1T3";
   encoding.rid = "q";
-  encoding.scale_resolution_down_to = {.width = 40, .height = 20};
+  encoding.scale_resolution_down_to = {/*width=*/40, /*height=*/20};
   init.send_encodings.push_back(encoding);
   encoding.rid = "h";
-  encoding.scale_resolution_down_to = {.width = 80, .height = 40};
+  encoding.scale_resolution_down_to = {/*width=*/80, /*height=*/40};
   init.send_encodings.push_back(encoding);
   encoding.rid = "f";
-  encoding.scale_resolution_down_to = {.width = 160, .height = 80};
+  encoding.scale_resolution_down_to = {/*width=*/160, /*height=*/80};
   init.send_encodings.push_back(encoding);
   scoped_refptr<MediaStreamInterface> stream = local_pc_wrapper->GetUserMedia(
-      /*audio=*/false, {}, /*video=*/true, {.width = 160, .height = 80});
+      /*audio=*/false, {}, /*video=*/true, {/*width=*/160, /*height=*/80});
   scoped_refptr<VideoTrackInterface> track = stream->GetVideoTracks()[0];
   auto transceiver_or_error =
       local_pc_wrapper->pc()->AddTransceiver(track, init);
@@ -2911,8 +2912,8 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
   RtpParameters parameters = sender->GetParameters();
   ASSERT_THAT(parameters.encodings, SizeIs(1));
   parameters.encodings[0].scalability_mode = "L1T3";
-  parameters.encodings[0].scale_resolution_down_to = {.width = 640,
-                                                      .height = 360};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/640,
+                                                      /*height=*/360};
   sender->SetParameters(parameters);
   // Confirm 640x360 is sent.
   ASSERT_THAT(
@@ -2932,8 +2933,8 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
 
   // Request the full 1280x720 resolution.
   parameters = sender->GetParameters();
-  parameters.encodings[0].scale_resolution_down_to = {.width = 1280,
-                                                      .height = 720};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/1280,
+                                                      /*height=*/720};
   sender->SetParameters(parameters);
   // Confirm 1280x720 is sent.
   EXPECT_THAT(
@@ -2971,8 +2972,8 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
   scoped_refptr<RtpSenderInterface> sender = transceiver->sender();
   RtpParameters parameters = sender->GetParameters();
   ASSERT_THAT(parameters.encodings, SizeIs(1));
-  parameters.encodings[0].scale_resolution_down_to = {.width = 360,
-                                                      .height = 640};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/360,
+                                                      /*height=*/640};
   sender->SetParameters(parameters);
   // Confirm 640x360 is sent.
   EXPECT_THAT(
@@ -3009,8 +3010,8 @@ TEST_P(PeerConnectionEncodingsIntegrationParameterizedTest,
   scoped_refptr<RtpSenderInterface> sender = transceiver->sender();
   RtpParameters parameters = sender->GetParameters();
   ASSERT_THAT(parameters.encodings, SizeIs(1));
-  parameters.encodings[0].scale_resolution_down_to = {.width = 1280,
-                                                      .height = 360};
+  parameters.encodings[0].scale_resolution_down_to = {/*width=*/1280,
+                                                      /*height=*/360};
   sender->SetParameters(parameters);
   // Confirm 640x360 is sent.
   EXPECT_THAT(

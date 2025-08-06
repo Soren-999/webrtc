@@ -358,51 +358,40 @@ TEST(H265ProfileTierLevel, TestTierCompare) {
 
 TEST(H265ProfileTierLevel, TestGetSupportedH265Level) {
   // Test with 720p at 30fps
-  Resolution r{.width = 1280, .height = 720};
-  EXPECT_EQ(GetSupportedH265Level(r, 30).value_or(H265Level::kLevel1),
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/1280, /*height=*/720}, 30),
             H265Level::kLevel3);
 
   // Test with QCIF at 15fps
-  r.width = 176;
-  r.height = 144;
-  EXPECT_EQ(GetSupportedH265Level(r, 15).value_or(H265Level::kLevel2),
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/176, /*height=*/144}, 15),
             H265Level::kLevel1);
 
   // Test with 1080p at 30fps
-  r.width = 1920;
-  r.height = 1080;
-  EXPECT_EQ(GetSupportedH265Level(r, 30).value_or(H265Level::kLevel1),
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/1920, /*height=*/1080}, 30),
             H265Level::kLevel3_1);
 
   // Test with 1080p at 60fps
-  EXPECT_EQ(GetSupportedH265Level(r, 60).value_or(H265Level::kLevel1),
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/1920, /*height=*/1080}, 60),
             H265Level::kLevel3_1);
 
   // Test with 4K at 30fps
-  r.width = 3840;
-  r.height = 2160;
-  EXPECT_EQ(GetSupportedH265Level(r, 30).value_or(H265Level::kLevel1),
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/3840, /*height=*/2160}, 30),
             H265Level::kLevel4_1);
 
   // Test with 4K at 60fps
-  EXPECT_EQ(GetSupportedH265Level(r, 60).value_or(H265Level::kLevel1),
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/3840, /*height=*/2160}, 60),
             H265Level::kLevel4_1);
 
   // Test with 8K at 30fps
-  r.width = 8192;
-  r.height = 4320;
-  EXPECT_EQ(GetSupportedH265Level(r, 30).value_or(H265Level::kLevel1),
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/8192, /*height=*/4320}, 30),
             H265Level::kLevel6);
 
   // Test with 64x64 at 30fps
-  r.width = 64;
-  r.height = 64;
-  EXPECT_EQ(GetSupportedH265Level(r, 30), std::nullopt);
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/64, /*height=*/64}, 30),
+            std::nullopt);
 
   // Test with extremly large width or height at 15fps
-  r.width = 16928;
-  r.height = 64;
-  EXPECT_EQ(GetSupportedH265Level(r, 15), std::nullopt);
+  EXPECT_EQ(GetSupportedH265Level({/*width=*/16928, /*height=*/64}, 15),
+            std::nullopt);
 }
 
 }  // namespace webrtc

@@ -20,7 +20,7 @@
 #include "api/rtp_headers.h"
 #include "api/sequence_checker.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video_codecs/video_decoder.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/video_coding/encoded_frame.h"
@@ -167,8 +167,8 @@ void DEPRECATED_VCMDecoderDataBase::CreateAndInitDecoder(
   // the first frame being of a different resolution than the database values.
   // This is best effort, since there's no guarantee that width/height have been
   // parsed yet (and may be zero).
-  RenderResolution frame_resolution(frame.EncodedImage()._encodedWidth,
-                                    frame.EncodedImage()._encodedHeight);
+  Resolution frame_resolution(frame.EncodedImage()._encodedWidth,
+                              frame.EncodedImage()._encodedHeight);
   if (frame_resolution.Valid()) {
     decoder_item->second.set_max_render_resolution(frame_resolution);
   }

@@ -8131,43 +8131,43 @@ INSTANTIATE_TEST_SUITE_P(
     Combine(Values(
                 // Try layers in natural order (smallest to largest).
                 ScaleResolutionDownByTestParameters{
-                    .resolution = {.width = 1280, .height = 720},
+                    .resolution = {/*width=*/1280, /*height=*/720},
                     .scale_resolution_down_by = {4, 2, 1},
-                    .expected_resolutions = {{.width = 320, .height = 180},
-                                             {.width = 640, .height = 360},
-                                             {.width = 1280, .height = 720}}},
+                    .expected_resolutions = {{/*width=*/320, /*height=*/180},
+                                             {/*width=*/640, /*height=*/360},
+                                             {/*width=*/1280, /*height=*/720}}},
                 // Try layers in reverse natural order (largest to smallest).
                 ScaleResolutionDownByTestParameters{
-                    .resolution = {.width = 1280, .height = 720},
+                    .resolution = {/*width=*/1280, /*height=*/720},
                     .scale_resolution_down_by = {1, 2, 4},
-                    .expected_resolutions = {{.width = 1280, .height = 720},
-                                             {.width = 640, .height = 360},
-                                             {.width = 320, .height = 180}}},
+                    .expected_resolutions = {{/*width=*/1280, /*height=*/720},
+                                             {/*width=*/640, /*height=*/360},
+                                             {/*width=*/320, /*height=*/180}}},
                 // Try layers in mixed order.
                 ScaleResolutionDownByTestParameters{
-                    .resolution = {.width = 1280, .height = 720},
+                    .resolution = {/*width=*/1280, /*height=*/720},
                     .scale_resolution_down_by = {10, 2, 4},
-                    .expected_resolutions = {{.width = 128, .height = 72},
-                                             {.width = 640, .height = 360},
-                                             {.width = 320, .height = 180}}},
+                    .expected_resolutions = {{/*width=*/128, /*height=*/72},
+                                             {/*width=*/640, /*height=*/360},
+                                             {/*width=*/320, /*height=*/180}}},
                 // Try with a missing scale setting, defaults to 1.0 if any
                 // other is set.
                 ScaleResolutionDownByTestParameters{
-                    .resolution = {.width = 1280, .height = 720},
+                    .resolution = {/*width=*/1280, /*height=*/720},
                     .scale_resolution_down_by = {1, std::nullopt, 4},
-                    .expected_resolutions = {{.width = 1280, .height = 720},
-                                             {.width = 1280, .height = 720},
-                                             {.width = 320, .height = 180}}},
+                    .expected_resolutions = {{/*width=*/1280, /*height=*/720},
+                                             {/*width=*/1280, /*height=*/720},
+                                             {/*width=*/320, /*height=*/180}}},
                 // Odd resolution. Request alignment by 8 to get the resolution
                 // of the smallest layer multiple by 2.
                 ScaleResolutionDownByTestParameters{
                     .field_trials =
                         "WebRTC-NormalizeSimulcastResolution/Enabled-3/",
-                    .resolution = {.width = 2007, .height = 1207},
+                    .resolution = {/*width=*/2007, /*height=*/1207},
                     .scale_resolution_down_by = {1, 2, 4},
-                    .expected_resolutions = {{.width = 2000, .height = 1200},
-                                             {.width = 1000, .height = 600},
-                                             {.width = 500, .height = 300}}}),
+                    .expected_resolutions = {{/*width=*/2000, /*height=*/1200},
+                                             {/*width=*/1000, /*height=*/600},
+                                             {/*width=*/500, /*height=*/300}}}),
             Values(kVp8CodecName, kH264CodecName)));
 
 TEST_F(WebRtcVideoChannelTest, GetAndSetRtpSendParametersMaxFramerate) {
@@ -9991,8 +9991,8 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecast) {
     RtpParameters rtp_parameters =
         send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(1UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 640,
-                                                            .height = 360};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/640,
+                                                            /*height=*/360};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
@@ -10006,8 +10006,8 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecast) {
   {  // TEST scale_resolution_down_to == frame size
     auto rtp_parameters = send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(1UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 1280,
-                                                            .height = 720};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/1280,
+                                                            /*height=*/720};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
@@ -10020,8 +10020,8 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecast) {
   {  // TEST scale_resolution_down_to > frame size
     auto rtp_parameters = send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(1UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 2 * 1280,
-                                                            .height = 2 * 720};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/2 * 1280,
+                                                            /*height=*/2 * 720};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
@@ -10048,8 +10048,8 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecastScaling) {
   {
     auto rtp_parameters = send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(1UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 720,
-                                                            .height = 720};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/720,
+                                                            /*height=*/720};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
@@ -10065,8 +10065,8 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecastScaling) {
   {
     auto rtp_parameters = send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(1UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 1280,
-                                                            .height = 1280};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/1280,
+                                                            /*height=*/1280};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
@@ -10081,8 +10081,8 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecastScaling) {
   {
     auto rtp_parameters = send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(1UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 650,
-                                                            .height = 650};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/650,
+                                                            /*height=*/650};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     auto streams = stream->GetVideoStreams();
@@ -10096,8 +10096,8 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecastScaling) {
   {
     auto rtp_parameters = send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(1UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 2560,
-                                                            .height = 1440};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/2560,
+                                                            /*height=*/1440};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     auto streams = stream->GetVideoStreams();
@@ -10125,21 +10125,21 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSimulcast) {
     RtpParameters rtp_parameters =
         send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(3UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 320,
-                                                            .height = 180};
-    rtp_parameters.encodings[1].scale_resolution_down_to = {.width = 640,
-                                                            .height = 360};
-    rtp_parameters.encodings[2].scale_resolution_down_to = {.width = 1280,
-                                                            .height = 720};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/320,
+                                                            /*height=*/180};
+    rtp_parameters.encodings[1].scale_resolution_down_to = {/*width=*/640,
+                                                            /*height=*/360};
+    rtp_parameters.encodings[2].scale_resolution_down_to = {/*width=*/1280,
+                                                            /*height=*/720};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
 
     EXPECT_EQ(GetStreamResolutions(stream->GetVideoStreams()),
               (std::vector<Resolution>{
-                  {.width = 320, .height = 180},
-                  {.width = 640, .height = 360},
-                  {.width = 1280, .height = 720},
+                  {/*width=*/320, /*height=*/180},
+                  {/*width=*/640, /*height=*/360},
+                  {/*width=*/1280, /*height=*/720},
               }));
   }
 
@@ -10147,20 +10147,20 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSimulcast) {
     RtpParameters rtp_parameters =
         send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(3UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 320,
-                                                            .height = 180};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/320,
+                                                            /*height=*/180};
     rtp_parameters.encodings[1].active = false;
 
-    rtp_parameters.encodings[2].scale_resolution_down_to = {.width = 1280,
-                                                            .height = 720};
+    rtp_parameters.encodings[2].scale_resolution_down_to = {/*width=*/1280,
+                                                            /*height=*/720};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
 
     EXPECT_EQ(GetStreamResolutions(stream->GetVideoStreams()),
               (std::vector<Resolution>{
-                  {.width = 320, .height = 180},
-                  {.width = 1280, .height = 720},
+                  {/*width=*/320, /*height=*/180},
+                  {/*width=*/1280, /*height=*/720},
               }));
   }
 
@@ -10168,22 +10168,22 @@ TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSimulcast) {
     RtpParameters rtp_parameters =
         send_channel_->GetRtpSendParameters(last_ssrc_);
     EXPECT_EQ(3UL, rtp_parameters.encodings.size());
-    rtp_parameters.encodings[0].scale_resolution_down_to = {.width = 320,
-                                                            .height = 180};
+    rtp_parameters.encodings[0].scale_resolution_down_to = {/*width=*/320,
+                                                            /*height=*/180};
     rtp_parameters.encodings[1].active = true;
-    rtp_parameters.encodings[1].scale_resolution_down_to = {.width = 640,
-                                                            .height = 360};
-    rtp_parameters.encodings[2].scale_resolution_down_to = {.width = 960,
-                                                            .height = 540};
+    rtp_parameters.encodings[1].scale_resolution_down_to = {/*width=*/640,
+                                                            /*height=*/360};
+    rtp_parameters.encodings[2].scale_resolution_down_to = {/*width=*/960,
+                                                            /*height=*/540};
     send_channel_->SetRtpSendParameters(last_ssrc_, rtp_parameters);
 
     frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
 
     EXPECT_EQ(GetStreamResolutions(stream->GetVideoStreams()),
               (std::vector<Resolution>{
-                  {.width = 320, .height = 180},
-                  {.width = 640, .height = 360},
-                  {.width = 960, .height = 540},
+                  {/*width=*/320, /*height=*/180},
+                  {/*width=*/640, /*height=*/360},
+                  {/*width=*/960, /*height=*/540},
               }));
   }
 

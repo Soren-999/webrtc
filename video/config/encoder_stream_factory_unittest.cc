@@ -96,14 +96,14 @@ TEST(EncoderStreamFactory, SinglecastScaleResolutionDownTo) {
   VideoEncoderConfig encoder_config;
   encoder_config.number_of_streams = 1;
   encoder_config.simulcast_layers.resize(1);
-  encoder_config.simulcast_layers[0].scale_resolution_down_to = {.width = 640,
-                                                                 .height = 360};
+  encoder_config.simulcast_layers[0].scale_resolution_down_to = {
+      /*width=*/640, /*height=*/360};
   auto streams = CreateEncoderStreams(
-      field_trials, {.width = 1280, .height = 720}, encoder_config);
+      field_trials, {/*width=*/1280, /*height=*/720}, encoder_config);
   EXPECT_EQ(streams[0].scale_resolution_down_to,
-            (Resolution{.width = 640, .height = 360}));
+            (Resolution{/*width=*/640, /*height=*/360}));
   EXPECT_EQ(GetStreamResolutions(streams), (std::vector<Resolution>{
-                                               {.width = 640, .height = 360},
+                                               {/*width=*/640, /*height=*/360},
                                            }));
 }
 
@@ -116,15 +116,15 @@ TEST(EncoderStreamFactory, SinglecastScaleResolutionDownToWithAdaptation) {
   VideoEncoderConfig encoder_config;
   encoder_config.number_of_streams = 1;
   encoder_config.simulcast_layers.resize(1);
-  encoder_config.simulcast_layers[0].scale_resolution_down_to = {.width = 640,
-                                                                 .height = 360};
+  encoder_config.simulcast_layers[0].scale_resolution_down_to = {
+      /*width=*/640, /*height=*/360};
   auto streams =
-      CreateEncoderStreams(field_trials, {.width = 1280, .height = 720},
+      CreateEncoderStreams(field_trials, {/*width=*/1280, /*height=*/720},
                            encoder_config, restrictions);
   EXPECT_EQ(streams[0].scale_resolution_down_to,
-            (Resolution{.width = 640, .height = 360}));
+            (Resolution{/*width=*/640, /*height=*/360}));
   EXPECT_EQ(GetStreamResolutions(streams), (std::vector<Resolution>{
-                                               {.width = 320, .height = 180},
+                                               {/*width=*/320, /*height=*/180},
                                            }));
 }
 
@@ -133,19 +133,20 @@ TEST(EncoderStreamFactory, SimulcastScaleResolutionDownToUnrestricted) {
   VideoEncoderConfig encoder_config;
   encoder_config.number_of_streams = 3;
   encoder_config.simulcast_layers.resize(3);
-  encoder_config.simulcast_layers[0].scale_resolution_down_to = {.width = 320,
-                                                                 .height = 180};
-  encoder_config.simulcast_layers[1].scale_resolution_down_to = {.width = 640,
-                                                                 .height = 360};
-  encoder_config.simulcast_layers[2].scale_resolution_down_to = {.width = 1280,
-                                                                 .height = 720};
+  encoder_config.simulcast_layers[0].scale_resolution_down_to = {
+      /*width=*/320, /*height=*/180};
+  encoder_config.simulcast_layers[1].scale_resolution_down_to = {
+      /*width=*/640, /*height=*/360};
+  encoder_config.simulcast_layers[2].scale_resolution_down_to = {
+      /*width=*/1280, /*height=*/720};
   auto streams = CreateEncoderStreams(
-      field_trials, {.width = 1280, .height = 720}, encoder_config);
+      field_trials, {/*width=*/1280, /*height=*/720}, encoder_config);
   std::vector<Resolution> stream_resolutions = GetStreamResolutions(streams);
   ASSERT_THAT(stream_resolutions, SizeIs(3));
-  EXPECT_EQ(stream_resolutions[0], (Resolution{.width = 320, .height = 180}));
-  EXPECT_EQ(stream_resolutions[1], (Resolution{.width = 640, .height = 360}));
-  EXPECT_EQ(stream_resolutions[2], (Resolution{.width = 1280, .height = 720}));
+  EXPECT_EQ(stream_resolutions[0], (Resolution{/*width=*/320, /*height=*/180}));
+  EXPECT_EQ(stream_resolutions[1], (Resolution{/*width=*/640, /*height=*/360}));
+  EXPECT_EQ(stream_resolutions[2],
+            (Resolution{/*width=*/1280, /*height=*/720}));
 }
 
 TEST(EncoderStreamFactory, SimulcastScaleResolutionDownToWith360pRestriction) {
@@ -157,20 +158,20 @@ TEST(EncoderStreamFactory, SimulcastScaleResolutionDownToWith360pRestriction) {
   VideoEncoderConfig encoder_config;
   encoder_config.number_of_streams = 3;
   encoder_config.simulcast_layers.resize(3);
-  encoder_config.simulcast_layers[0].scale_resolution_down_to = {.width = 320,
-                                                                 .height = 180};
-  encoder_config.simulcast_layers[1].scale_resolution_down_to = {.width = 640,
-                                                                 .height = 360};
-  encoder_config.simulcast_layers[2].scale_resolution_down_to = {.width = 1280,
-                                                                 .height = 720};
+  encoder_config.simulcast_layers[0].scale_resolution_down_to = {
+      /*width=*/320, /*height=*/180};
+  encoder_config.simulcast_layers[1].scale_resolution_down_to = {
+      /*width=*/640, /*height=*/360};
+  encoder_config.simulcast_layers[2].scale_resolution_down_to = {
+      /*width=*/1280, /*height=*/720};
   auto streams =
-      CreateEncoderStreams(field_trials, {.width = 1280, .height = 720},
+      CreateEncoderStreams(field_trials, {/*width=*/1280, /*height=*/720},
                            encoder_config, restrictions);
   std::vector<Resolution> stream_resolutions = GetStreamResolutions(streams);
   // 720p layer is dropped due to 360p restrictions.
   ASSERT_THAT(stream_resolutions, SizeIs(2));
-  EXPECT_EQ(stream_resolutions[0], (Resolution{.width = 320, .height = 180}));
-  EXPECT_EQ(stream_resolutions[1], (Resolution{.width = 640, .height = 360}));
+  EXPECT_EQ(stream_resolutions[0], (Resolution{/*width=*/320, /*height=*/180}));
+  EXPECT_EQ(stream_resolutions[1], (Resolution{/*width=*/640, /*height=*/360}));
 }
 
 TEST(EncoderStreamFactory, SimulcastScaleResolutionDownToWith90pRestriction) {
@@ -182,20 +183,20 @@ TEST(EncoderStreamFactory, SimulcastScaleResolutionDownToWith90pRestriction) {
   VideoEncoderConfig encoder_config;
   encoder_config.number_of_streams = 3;
   encoder_config.simulcast_layers.resize(3);
-  encoder_config.simulcast_layers[0].scale_resolution_down_to = {.width = 320,
-                                                                 .height = 180};
-  encoder_config.simulcast_layers[1].scale_resolution_down_to = {.width = 640,
-                                                                 .height = 360};
-  encoder_config.simulcast_layers[2].scale_resolution_down_to = {.width = 1280,
-                                                                 .height = 720};
+  encoder_config.simulcast_layers[0].scale_resolution_down_to = {
+      /*width=*/320, /*height=*/180};
+  encoder_config.simulcast_layers[1].scale_resolution_down_to = {
+      /*width=*/640, /*height=*/360};
+  encoder_config.simulcast_layers[2].scale_resolution_down_to = {
+      /*width=*/1280, /*height=*/720};
   auto streams =
-      CreateEncoderStreams(field_trials, {.width = 1280, .height = 720},
+      CreateEncoderStreams(field_trials, {/*width=*/1280, /*height=*/720},
                            encoder_config, restrictions);
   std::vector<Resolution> stream_resolutions = GetStreamResolutions(streams);
   ASSERT_THAT(stream_resolutions, SizeIs(1));
   // 90p restriction means all but the first layer (180p) is dropped. The one
   // and only layer is downsized to 90p.
-  EXPECT_EQ(stream_resolutions[0], (Resolution{.width = 160, .height = 90}));
+  EXPECT_EQ(stream_resolutions[0], (Resolution{/*width=*/160, /*height=*/90}));
 }
 
 TEST(EncoderStreamFactory,
@@ -209,23 +210,23 @@ TEST(EncoderStreamFactory,
   encoder_config.number_of_streams = 3;
   encoder_config.simulcast_layers.resize(3);
   // 720p, 360p, 180p (instead of the usual 180p, 360p, 720p).
-  encoder_config.simulcast_layers[0].scale_resolution_down_to = {.width = 1280,
-                                                                 .height = 720};
-  encoder_config.simulcast_layers[1].scale_resolution_down_to = {.width = 640,
-                                                                 .height = 360};
-  encoder_config.simulcast_layers[2].scale_resolution_down_to = {.width = 320,
-                                                                 .height = 180};
+  encoder_config.simulcast_layers[0].scale_resolution_down_to = {
+      /*width=*/1280, /*height=*/720};
+  encoder_config.simulcast_layers[1].scale_resolution_down_to = {
+      /*width=*/640, /*height=*/360};
+  encoder_config.simulcast_layers[2].scale_resolution_down_to = {
+      /*width=*/320, /*height=*/180};
   auto streams =
-      CreateEncoderStreams(field_trials, {.width = 1280, .height = 720},
+      CreateEncoderStreams(field_trials, {/*width=*/1280, /*height=*/720},
                            encoder_config, restrictions);
   std::vector<Resolution> stream_resolutions = GetStreamResolutions(streams);
   // The layer dropping that is performed for lower-to-higher ordered simulcast
   // streams is not applicable when higher-to-lower order is used. In this case
   // the 360p restriction is applied to all layers.
   ASSERT_THAT(stream_resolutions, SizeIs(3));
-  EXPECT_EQ(stream_resolutions[0], (Resolution{.width = 640, .height = 360}));
-  EXPECT_EQ(stream_resolutions[1], (Resolution{.width = 640, .height = 360}));
-  EXPECT_EQ(stream_resolutions[2], (Resolution{.width = 320, .height = 180}));
+  EXPECT_EQ(stream_resolutions[0], (Resolution{/*width=*/640, /*height=*/360}));
+  EXPECT_EQ(stream_resolutions[1], (Resolution{/*width=*/640, /*height=*/360}));
+  EXPECT_EQ(stream_resolutions[2], (Resolution{/*width=*/320, /*height=*/180}));
 }
 
 TEST(EncoderStreamFactory, BitratePriority) {
@@ -235,7 +236,7 @@ TEST(EncoderStreamFactory, BitratePriority) {
   encoder_config.simulcast_layers.resize(encoder_config.number_of_streams);
   encoder_config.bitrate_priority = kBitratePriority;
   auto streams = CreateEncoderStreams(
-      /*field_trials=*/CreateTestFieldTrials(), {.width = 640, .height = 360},
+      /*field_trials=*/CreateTestFieldTrials(), {/*width=*/640, /*height=*/360},
       encoder_config);
   ASSERT_THAT(streams, SizeIs(2));
   EXPECT_EQ(streams[0].bitrate_priority, kBitratePriority);
@@ -271,7 +272,7 @@ TEST(EncoderStreamFactory, SetsMinBitrateToExperimentalValue) {
 struct StreamResolutionTestParams {
   absl::string_view field_trials;
   size_t number_of_streams = 1;
-  Resolution resolution = {.width = 640, .height = 480};
+  Resolution resolution = {/*width=*/640, /*height=*/480};
   bool is_legacy_screencast = false;
   size_t first_active_layer_idx = 0;
 };
@@ -298,9 +299,9 @@ std::vector<Resolution> CreateStreamResolutions(
 TEST(EncoderStreamFactory, KeepsResolutionUnchangedWhenAligned) {
   EXPECT_THAT(
       CreateStreamResolutions({.number_of_streams = 2,
-                               .resolution = {.width = 516, .height = 526}}),
-      ElementsAre(Resolution{.width = 516 / 2, .height = 526 / 2},
-                  Resolution{.width = 516, .height = 526}));
+                               .resolution = {/*width=*/516, /*height=*/526}}),
+      ElementsAre(Resolution(/*width=*/516 / 2, /*height=*/526 / 2),
+                  Resolution(/*width=*/516, /*height=*/526)));
 }
 
 TEST(EncoderStreamFactory, AdjustsResolutionWhenUnaligned) {
@@ -310,9 +311,9 @@ TEST(EncoderStreamFactory, AdjustsResolutionWhenUnaligned) {
   // 1)) by rounding down.
   EXPECT_THAT(
       CreateStreamResolutions({.number_of_streams = 2,
-                               .resolution = {.width = 515, .height = 517}}),
-      ElementsAre(Resolution{.width = 514 / 2, .height = 516 / 2},
-                  Resolution{.width = 514, .height = 516}));
+                               .resolution = {/*width=*/515, /*height=*/517}}),
+      ElementsAre(Resolution(/*width=*/514 / 2, /*height=*/516 / 2),
+                  Resolution(/*width=*/514, /*height=*/516)));
 }
 
 TEST(EncoderStreamFactory, MakesResolutionDivisibleBy4) {
@@ -320,29 +321,29 @@ TEST(EncoderStreamFactory, MakesResolutionDivisibleBy4) {
       CreateStreamResolutions(
           {.field_trials = "WebRTC-NormalizeSimulcastResolution/Enabled-2/",
            .number_of_streams = 2,
-           .resolution = {.width = 515, .height = 517}}),
-      ElementsAre(Resolution{.width = 512 / 2, .height = 516 / 2},
-                  Resolution{.width = 512, .height = 516}));
+           .resolution = {/*width=*/515, /*height=*/517}}),
+      ElementsAre(Resolution(/*width=*/512 / 2, /*height=*/516 / 2),
+                  Resolution(/*width=*/512, /*height=*/516)));
 }
 
 TEST(EncoderStreamFactory, KeepsStreamCountUnchangedWhenResolutionIsHigh) {
-  EXPECT_THAT(
-      CreateStreamResolutions({.number_of_streams = 3,
-                               .resolution = {.width = 1000, .height = 1000}}),
-      SizeIs(3));
+  EXPECT_THAT(CreateStreamResolutions(
+                  {.number_of_streams = 3,
+                   .resolution = {/*width=*/1000, /*height=*/1000}}),
+              SizeIs(3));
 }
 
 TEST(EncoderStreamFactory, ReducesStreamCountWhenResolutionIsLow) {
   EXPECT_THAT(
       CreateStreamResolutions({.number_of_streams = 3,
-                               .resolution = {.width = 100, .height = 100}}),
+                               .resolution = {/*width=*/100, /*height=*/100}}),
       SizeIs(1));
 }
 
 TEST(EncoderStreamFactory, ReducesStreamCountDownToFirstActiveStream) {
   EXPECT_THAT(
       CreateStreamResolutions({.number_of_streams = 3,
-                               .resolution = {.width = 100, .height = 100},
+                               .resolution = {/*width=*/100, /*height=*/100},
                                .first_active_layer_idx = 1}),
       SizeIs(2));
 }
@@ -352,7 +353,7 @@ TEST(EncoderStreamFactory,
   // At least 2 streams are expected to be configured in legacy screencast mode.
   EXPECT_THAT(
       CreateStreamResolutions({.number_of_streams = 3,
-                               .resolution = {.width = 100, .height = 100},
+                               .resolution = {/*width=*/100, /*height=*/100},
                                .is_legacy_screencast = true}),
       SizeIs(2));
 }
@@ -361,16 +362,16 @@ TEST(EncoderStreamFactory, KeepsStreamCountUnchangedWhenLegacyLimitIsDisabled) {
   EXPECT_THAT(CreateStreamResolutions(
                   {.field_trials = "WebRTC-LegacySimulcastLayerLimit/Disabled/",
                    .number_of_streams = 3,
-                   .resolution = {.width = 100, .height = 100}}),
+                   .resolution = {/*width=*/100, /*height=*/100}}),
               SizeIs(3));
 }
 
 TEST(EncoderStreamFactory, KeepsHighResolutionWhenStreamCountIsReduced) {
   EXPECT_THAT(
       CreateStreamResolutions({.number_of_streams = 3,
-                               .resolution = {.width = 640, .height = 360}}),
-      ElementsAre(Resolution{.width = 320, .height = 180},
-                  Resolution{.width = 640, .height = 360}));
+                               .resolution = {/*width=*/640, /*height=*/360}}),
+      ElementsAre(Resolution{/*width=*/320, /*height=*/180},
+                  Resolution{/*width=*/640, /*height=*/360}));
 }
 
 struct OverrideStreamSettingsTestParams {
@@ -412,7 +413,7 @@ INSTANTIATE_TEST_SUITE_P(
     Vp8H264Screencast,
     EncoderStreamFactoryOverrideStreamSettingsTest,
     Combine(Values(OverrideStreamSettingsTestParams{
-                .input_resolution = {.width = 1920, .height = 1080},
+                .input_resolution = {/*width=*/1920, /*height=*/1080},
                 .content_type = VideoEncoderConfig::ContentType::kScreen,
                 .requested_streams =
                     {CreateVideoStream(
@@ -449,7 +450,7 @@ INSTANTIATE_TEST_SUITE_P(
     Av1Vp9H265Screencast,
     EncoderStreamFactoryOverrideStreamSettingsTest,
     Combine(Values(OverrideStreamSettingsTestParams{
-                .input_resolution = {.width = 1920, .height = 1080},
+                .input_resolution = {/*width=*/1920, /*height=*/1080},
                 .content_type = VideoEncoderConfig::ContentType::kScreen,
                 .requested_streams =
                     {CreateVideoStream(

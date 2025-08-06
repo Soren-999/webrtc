@@ -12,7 +12,7 @@
 
 #include "absl/memory/memory.h"
 #include "api/environment/environment.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_frame.h"
 #include "api/video_codecs/video_decoder.h"
 #include "modules/video_coding/include/video_codec_interface.h"
@@ -69,7 +69,7 @@ bool VideoDecoderWrapper::Configure(const Settings& settings) {
 }
 
 bool VideoDecoderWrapper::ConfigureInternal(JNIEnv* jni) {
-  RenderResolution resolution = decoder_settings_.max_render_resolution();
+  Resolution resolution = decoder_settings_.max_render_resolution();
   ScopedJavaLocalRef<jobject> settings =
       Java_Settings_Constructor(jni, decoder_settings_.number_of_cores(),
                                 resolution.Width(), resolution.Height());

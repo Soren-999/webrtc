@@ -221,9 +221,9 @@ TEST(SimulcastTest, GetConfigWithLimitedMaxLayers) {
 TEST(SimulcastTest, GetConfigForScreenshareSimulcast) {
   FieldTrials trials = CreateTestFieldTrials();
   std::vector<VideoStream> streams = GetSimulcastConfig(
-      std::vector<Resolution>{{.width = 1400, .height = 800},
-                              {.width = 1400, .height = 800},
-                              {.width = 1400, .height = 800}},
+      std::vector<Resolution>{{/*width=*/1400, /*height=*/800},
+                              {/*width=*/1400, /*height=*/800},
+                              {/*width=*/1400, /*height=*/800}},
       kScreenshare, true, trials, kVideoCodecVP8);
 
   EXPECT_THAT(streams, SizeIs(2));
@@ -243,16 +243,16 @@ TEST(SimulcastTest, GetConfigForScreenshareSimulcast) {
 TEST(SimulcastTest, GetConfigForScreenshareSimulcastWithLimitedMaxLayers) {
   FieldTrials trials = CreateTestFieldTrials();
   std::vector<VideoStream> streams = GetSimulcastConfig(
-      std::vector<Resolution>{{.width = 1400, .height = 800}}, kScreenshare,
+      std::vector<Resolution>{{/*width=*/1400, /*height=*/800}}, kScreenshare,
       true, trials, kVideoCodecVP8);
   EXPECT_THAT(streams, SizeIs(1));
 }
 
 TEST(SimulcastTest, AveragesBitratesForNonStandardResolution) {
   FieldTrials trials = CreateTestFieldTrials();
-  std::vector<VideoStream> streams =
-      GetSimulcastConfig(std::vector<Resolution>{{.width = 900, .height = 800}},
-                         !kScreenshare, true, trials, kVideoCodecVP8);
+  std::vector<VideoStream> streams = GetSimulcastConfig(
+      std::vector<Resolution>{{/*width=*/900, /*height=*/800}}, !kScreenshare,
+      true, trials, kVideoCodecVP8);
 
   ASSERT_THAT(streams, SizeIs(1));
   EXPECT_EQ(900u, streams[0].width);
@@ -382,8 +382,8 @@ TEST(SimulcastTest, BitratesConsistentForVerySmallRes) {
       "WebRTC-LowresSimulcastBitrateInterpolation/Enabled/");
 
   std::vector<VideoStream> streams =
-      GetSimulcastConfig(std::vector<Resolution>{{.width = 1, .height = 1}},
-                         !kScreenshare, true, trials, kVideoCodecVP8);
+      GetSimulcastConfig(std::vector<Resolution>{{1, 1}}, !kScreenshare, true,
+                         trials, kVideoCodecVP8);
 
   ASSERT_THAT(streams, SizeIs(1));
   EXPECT_EQ(1u, streams[0].width);

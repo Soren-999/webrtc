@@ -44,7 +44,7 @@ constexpr float kMidpoint = 3;
 std::unique_ptr<FrameReader> GetFrameGenerator() {
   std::string clip_path = test::ResourcePath(kFilename, "yuv");
   EXPECT_TRUE(test::FileExists(clip_path));
-  return CreateYuvFrameReader(clip_path, {.width = kWidth, .height = kHeight},
+  return CreateYuvFrameReader(clip_path, {kWidth, kHeight},
                               test::YuvFrameReaderImpl::RepeatMode::kPingPong);
 }
 

@@ -17,7 +17,7 @@
 #include <vector>
 
 #include "api/array_view.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
 #include "common_video/h264/h264_common.h"
@@ -74,7 +74,7 @@ class H264Packet {
   H264Packet& Idr(std::vector<uint8_t> payload = {9, 9, 9}, int pps_id = -1);
   H264Packet& Slice(std::vector<uint8_t> payload = {9, 9, 9});
   H264Packet& Sps(std::vector<uint8_t> payload = {9, 9, 9}, int sps_id = -1);
-  H264Packet& SpsWithResolution(RenderResolution resolution,
+  H264Packet& SpsWithResolution(Resolution resolution,
                                 std::vector<uint8_t> payload = {9, 9, 9});
   H264Packet& Pps(std::vector<uint8_t> payload = {9, 9, 9},
                   int pps_id = -1,
@@ -139,7 +139,7 @@ H264Packet& H264Packet::Sps(std::vector<uint8_t> payload, int sps_id) {
   return *this;
 }
 
-H264Packet& H264Packet::SpsWithResolution(RenderResolution resolution,
+H264Packet& H264Packet::SpsWithResolution(Resolution resolution,
                                           std::vector<uint8_t> payload) {
   auto& h264_header = H264Header();
   h264_header.nalus.push_back(MakeNaluInfo(kSps));
@@ -271,7 +271,7 @@ class H265Packet {
                     std::vector<uint8_t> payload = {9, 9, 9});
   H265Packet& Vps(std::vector<uint8_t> payload = {9, 9, 9});
   H265Packet& Sps(std::vector<uint8_t> payload = {9, 9, 9});
-  H265Packet& SpsWithResolution(RenderResolution resolution,
+  H265Packet& SpsWithResolution(Resolution resolution,
                                 std::vector<uint8_t> payload = {9, 9, 9});
   H265Packet& Pps(std::vector<uint8_t> payload = {9, 9, 9});
   H265Packet& Aud();
@@ -316,7 +316,7 @@ H265Packet& H265Packet::Sps(std::vector<uint8_t> payload) {
   return Slice(H265::NaluType::kSps, std::move(payload));
 }
 
-H265Packet& H265Packet::SpsWithResolution(RenderResolution resolution,
+H265Packet& H265Packet::SpsWithResolution(Resolution resolution,
                                           std::vector<uint8_t> payload) {
   video_header_.width = resolution.Width();
   video_header_.height = resolution.Height();

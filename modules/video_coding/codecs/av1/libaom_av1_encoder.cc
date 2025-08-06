@@ -24,7 +24,7 @@
 #include "api/field_trials_view.h"
 #include "api/scoped_refptr.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_codec_constants.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_content_type.h"
@@ -838,12 +838,11 @@ int32_t LibaomAv1Encoder::Encode(
           for (int sid = 0; sid < svc_params_->number_spatial_layers; ++sid) {
             int n = scaling_factors_num_[sid];
             int d = scaling_factors_den_[sid];
-            resolutions[sid] =
-                RenderResolution(encoder_settings_.width * n / d,
-                                 encoder_settings_.height * n / d);
+            resolutions[sid] = Resolution(encoder_settings_.width * n / d,
+                                          encoder_settings_.height * n / d);
           }
         } else {
-          resolutions = {RenderResolution(cfg_.g_w, cfg_.g_h)};
+          resolutions = {Resolution(cfg_.g_w, cfg_.g_h)};
         }
       }
       encoded_images.emplace_back(std::move(encoded_image),

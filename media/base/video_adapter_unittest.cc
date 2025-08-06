@@ -61,10 +61,7 @@ VideoSinkWants BuildSinkWants(
   wants.max_framerate_fps = kDefaultFps;
   wants.resolution_alignment = 1;
   wants.is_active = true;
-  if (scale_resolution_down_to) {
-    wants.requested_resolution.emplace(VideoSinkWants::FrameSize(
-        scale_resolution_down_to->width, scale_resolution_down_to->height));
-  }
+  wants.requested_resolution = scale_resolution_down_to;
   wants.aggregates.emplace(VideoSinkWants::Aggregates());
   wants.aggregates->any_active_without_requested_resolution =
       any_active_without_requested_resolution;
@@ -1210,26 +1207,26 @@ TEST_P(VideoAdapterTest,
     // Both new and old API active => Use OnOutputFormatRequest
     OnOutputFormatRequest(640, 360, kDefaultFps);
     adapter_.OnSinkWants(
-        BuildSinkWants(Resolution{.width = 960, .height = 540},
+        BuildSinkWants(Resolution(/*width=*/960, /*height=*/540),
                        /* any_active_without_requested_resolution= */ true));
 
     EXPECT_THAT(
-        AdaptFrameResolution(/* input frame */ {.width = 1280, .height = 720})
+        AdaptFrameResolution(/* input frame */ {/*width=*/1280, /*height=*/720})
             .first,
-        Eq(Resolution{.width = 640, .height = 360}));
+        Eq(Resolution(/*width=*/640, /*height=*/360)));
   }
   {
     // New API active, old API inactive, ignore OnOutputFormatRequest and use
     // scale_resolution_down_to.
     OnOutputFormatRequest(640, 360, kDefaultFps);
     adapter_.OnSinkWants(
-        BuildSinkWants(Resolution{.width = 960, .height = 540},
+        BuildSinkWants(Resolution(/*width=*/960, /*height=*/540),
                        /* any_active_without_requested_resolution= */ false));
 
     EXPECT_THAT(
-        AdaptFrameResolution(/* input frame */ {.width = 1280, .height = 720})
+        AdaptFrameResolution(/* input frame */ {/*width=*/1280, /*height=*/720})
             .first,
-        Eq(Resolution{.width = 960, .height = 540}));
+        Eq(Resolution(/*width=*/960, /*height=*/540)));
   }
 
   {
@@ -1240,31 +1237,31 @@ TEST_P(VideoAdapterTest,
                        /* any_active_without_requested_resolution= */ false));
 
     EXPECT_THAT(
-        AdaptFrameResolution(/* input frame */ {.width = 1280, .height = 720})
+        AdaptFrameResolution(/* input frame */ {/*width=*/1280, /*height=*/720})
             .first,
-        Eq(Resolution{.width = 640, .height = 360}));
+        Eq(Resolution(/*width=*/640, /*height=*/360)));
   }
 
   {
     // New API active, old API inactive, remember OnOutputFormatRequest.
     OnOutputFormatRequest(640, 360, kDefaultFps);
     adapter_.OnSinkWants(
-        BuildSinkWants(Resolution{.width = 960, .height = 540},
+        BuildSinkWants(Resolution(/*width=*/960, /*height=*/540),
                        /* any_active_without_requested_resolution= */ false));
 
     EXPECT_THAT(
-        AdaptFrameResolution(/* input frame */ {.width = 1280, .height = 720})
+        AdaptFrameResolution(/* input frame */ {/*width=*/1280, /*height=*/720})
             .first,
-        Eq(Resolution{.width = 960, .height = 540}));
+        Eq(Resolution(/*width=*/960, /*height=*/540)));
 
     // This is ignored since there is not any active NOT using
     // scale_resolution_down_to.
     OnOutputFormatRequest(320, 180, kDefaultFps);
 
     EXPECT_THAT(
-        AdaptFrameResolution(/* input frame */ {.width = 1280, .height = 720})
+        AdaptFrameResolution(/* input frame */ {/*width=*/1280, /*height=*/720})
             .first,
-        Eq(Resolution{.width = 960, .height = 540}));
+        Eq(Resolution(/*width=*/960, /*height=*/540)));
 
     // Disable new API => fallback to last OnOutputFormatRequest.
     adapter_.OnSinkWants(
@@ -1272,9 +1269,9 @@ TEST_P(VideoAdapterTest,
                        /* any_active_without_requested_resolution= */ false));
 
     EXPECT_THAT(
-        AdaptFrameResolution(/* input frame */ {.width = 1280, .height = 720})
+        AdaptFrameResolution(/* input frame */ {/*width=*/1280, /*height=*/720})
             .first,
-        Eq(Resolution{.width = 320, .height = 180}));
+        Eq(Resolution(/*width=*/320, /*height=*/180)));
   }
 }
 
@@ -1282,31 +1279,31 @@ TEST_P(VideoAdapterTest, ScaleResolutionDownToIsOrientationAgnostic) {
   // Request 1280x720 when frame is 720x1280.
   {
     adapter_.OnSinkWants(
-        BuildSinkWants(Resolution{.width = 1280, .height = 720},
+        BuildSinkWants(Resolution(/*width=*/1280, /*height=*/720),
                        /* any_active_without_requested_resolution= */ false));
 
     EXPECT_THAT(
-        AdaptFrameResolution(/* input frame */ {.width = 720, .height = 1280})
+        AdaptFrameResolution(/* input frame */ {/*width=*/720, /*height=*/1280})
             .first,
-        Eq(Resolution{.width = 720, .height = 1280}));
+        Eq(Resolution(/*width=*/720, /*height=*/1280)));
   }
   // Request 720x1280 when frame is 1280x720.
   {
     adapter_.OnSinkWants(
-        BuildSinkWants(Resolution{.width = 720, .height = 1280},
+        BuildSinkWants(Resolution(/*width=*/720, /*height=*/1280),
                        /* any_active_without_requested_resolution= */ false));
 
     EXPECT_THAT(
-        AdaptFrameResolution(/* input frame */ {.width = 1280, .height = 720})
+        AdaptFrameResolution(/* input frame */ {/*width=*/1280, /*height=*/720})
             .first,
-        Eq(Resolution{.width = 1280, .height = 720}));
+        Eq(Resolution(/*width=*/1280, /*height=*/720)));
   }
 }
 
 TEST_P(VideoAdapterTest, ScaleResolutionDownToMaintainsAspectRatio) {
   // Request 720x720.
   adapter_.OnSinkWants(
-      BuildSinkWants(Resolution{.width = 720, .height = 720},
+      BuildSinkWants(Resolution(/*width=*/720, /*height=*/720),
                      /* any_active_without_requested_resolution= */ false));
 
   // A 1280x720 frame restricted to 720x720 produces 720x405.
@@ -1371,7 +1368,7 @@ TEST_P(VideoAdapterWithSourceAlignmentTest,
        ScaleResolutionDownToMaintainsAspectRatioWithAlignment) {
   // Request 720x720.
   adapter_.OnSinkWants(
-      BuildSinkWants(Resolution{.width = 720, .height = 720},
+      BuildSinkWants(Resolution(/*width=*/720, /*height=*/720),
                      /* any_active_without_requested_resolution= */ false));
 
   // A 1280x720 frame restricted to 720x720 produces 720x405 but this is not a

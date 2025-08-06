@@ -389,7 +389,7 @@ CodecSpecificInfo VideoEncoderWrapper::ParseCodecSpecificInfo(
   if (key_frame) {
     info.template_structure = svc_controller_.DependencyStructure();
     info.template_structure->resolutions = {
-        RenderResolution(frame._encodedWidth, frame._encodedHeight)};
+        Resolution(frame._encodedWidth, frame._encodedHeight)};
   }
 
   info.codecType = codec_settings_.codecType;

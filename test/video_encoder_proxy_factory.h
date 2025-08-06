@@ -20,7 +20,7 @@
 #include "api/environment/environment.h"
 #include "api/fec_controller_override.h"
 #include "api/units/data_rate.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_type.h"
 #include "api/video_codecs/sdp_video_format.h"
@@ -144,7 +144,7 @@ class VideoEncoderProxyFactory : public VideoEncoderFactory {
     }
 
     std::optional<SdpVideoFormat> OnResolutionChange(
-        const RenderResolution& resolution) override {
+        const Resolution& resolution) override {
       return encoder_selector_->OnResolutionChange(resolution);
     }
 

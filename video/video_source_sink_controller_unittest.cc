@@ -13,6 +13,7 @@
 #include <limits>
 #include <optional>
 
+#include "api/video/resolution.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_source_interface.h"
@@ -26,7 +27,6 @@ namespace webrtc {
 
 namespace {
 
-using FrameSize = VideoSinkWants::FrameSize;
 constexpr int kIntUnconstrained = std::numeric_limits<int>::max();
 
 class MockVideoSinkWithVideoFrame : public VideoSinkInterface<VideoFrame> {
@@ -167,13 +167,13 @@ TEST(VideoSourceSinkControllerTest, ScaleResolutionDownToPropagatesToWants) {
   MockVideoSinkWithVideoFrame sink;
   MockVideoSourceWithVideoFrame source;
   VideoSourceSinkController controller(&sink, &source);
-  controller.SetScaleResolutionDownTo(FrameSize(640, 360));
+  controller.SetScaleResolutionDownTo(Resolution(640, 360));
   EXPECT_TRUE(controller.scale_resolution_down_to().has_value());
 
   EXPECT_CALL(source, AddOrUpdateSink(_, _))
       .WillOnce([](VideoSinkInterface<VideoFrame>* sink,
                    const VideoSinkWants& wants) {
-        EXPECT_EQ(*wants.requested_resolution, FrameSize(640, 360));
+        EXPECT_EQ(*wants.requested_resolution, Resolution(640, 360));
       });
   controller.PushSourceSinkSettings();
 }

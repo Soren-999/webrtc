@@ -223,7 +223,7 @@ rtc_library("video_test_common") {
     "../api/task_queue",
     "../api/units:data_rate",
     "../api/video:encoded_image",
-    "../api/video:render_resolution",
+    "../api/video:resolution",
     "../api/video:video_frame",
     "../api/video:video_frame_type",
     "../api/video:video_rtp_headers",

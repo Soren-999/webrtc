@@ -49,7 +49,6 @@
 #include "api/video/encoded_image.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/nv12_buffer.h"
-#include "api/video/render_resolution.h"
 #include "api/video/resolution.h"
 #include "api/video/video_adaptation_counters.h"
 #include "api/video/video_adaptation_reason.h"
@@ -867,7 +866,7 @@ class MockEncoderSelector
               (override));
   MOCK_METHOD(std::optional<SdpVideoFormat>,
               OnResolutionChange,
-              (const RenderResolution& resolution),
+              (const Resolution& resolution),
               (override));
   MOCK_METHOD(std::optional<SdpVideoFormat>, OnEncoderBroken, (), (override));
 };
@@ -2769,14 +2768,14 @@ TEST_F(VideoStreamEncoderTest, RequestInSinkWantsBeforeFirstFrame) {
       kTargetBitrate, kTargetBitrate, 0, 0, 0);
 
   ASSERT_THAT(video_encoder_config_.simulcast_layers, SizeIs(1));
-  video_encoder_config_.simulcast_layers[0].scale_resolution_down_to.emplace(
-      Resolution({.width = 320, .height = 160}));
+  video_encoder_config_.simulcast_layers[0].scale_resolution_down_to =
+      Resolution(/*width=*/320, /*height=*/160);
 
   video_stream_encoder_->ConfigureEncoder(video_encoder_config_.Copy(),
                                           kMaxPayloadLength);
 
   EXPECT_EQ(video_source_.sink_wants().requested_resolution,
-            VideoSinkWants::FrameSize(320, 160));
+            Resolution(320, 160));
 
   video_encoder_config_.simulcast_layers[0].scale_resolution_down_to->height =
       320;
@@ -2786,7 +2785,7 @@ TEST_F(VideoStreamEncoderTest, RequestInSinkWantsBeforeFirstFrame) {
                                           kMaxPayloadLength);
 
   EXPECT_EQ(video_source_.sink_wants().requested_resolution,
-            VideoSinkWants::FrameSize(640, 320));
+            Resolution(640, 320));
 
   video_stream_encoder_->Stop();
 }
@@ -2807,7 +2806,7 @@ TEST_F(VideoStreamEncoderTest, RequestInWrongAspectRatioWithAdapter) {
 
   ASSERT_THAT(video_encoder_config_.simulcast_layers, SizeIs(1));
   video_encoder_config_.simulcast_layers[0].scale_resolution_down_to = {
-      .width = 30, .height = 30};
+      {30, 30}};
   video_stream_encoder_->ConfigureEncoder(video_encoder_config_.Copy(),
                                           kMaxPayloadLength);
 
@@ -6505,9 +6504,8 @@ class VideoStreamEncoderInitialFrameDropperTest
         break;
       case FrameResolutionChangeMethod::MODIFY_SCALE_RESOLUTION_DOWN_TO:
         ASSERT_THAT(video_encoder_config_.simulcast_layers, SizeIs(1));
-        video_encoder_config_.simulcast_layers[0]
-            .scale_resolution_down_to.emplace(
-                Resolution({.width = width, .height = height}));
+        video_encoder_config_.simulcast_layers[0].scale_resolution_down_to =
+            Resolution(width, height);
         video_stream_encoder_->ConfigureEncoder(video_encoder_config_.Copy(),
                                                 kMaxPayloadLength);
         break;
@@ -8111,9 +8109,9 @@ TEST_F(VideoStreamEncoderTest, EncoderSelectorResolutionSwitch) {
   // Reset encoder for new configuration to take effect.
   ConfigureEncoder(video_encoder_config_.Copy());
 
-  EXPECT_CALL(encoder_selector, OnResolutionChange(RenderResolution(640, 480)))
+  EXPECT_CALL(encoder_selector, OnResolutionChange(Resolution(640, 480)))
       .WillOnce(Return(std::nullopt));
-  EXPECT_CALL(encoder_selector, OnResolutionChange(RenderResolution(320, 240)))
+  EXPECT_CALL(encoder_selector, OnResolutionChange(Resolution(320, 240)))
       .WillOnce(Return(SdpVideoFormat("AV1")));
   EXPECT_CALL(switch_callback,
               RequestEncoderSwitch(Field(&SdpVideoFormat::name, "AV1"),
@@ -8708,8 +8706,7 @@ TEST_F(VideoStreamEncoderTest, EncoderResolutionsExposedInSinglecast) {
   WaitForEncodedFrame(timestamp_ms);
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
   EXPECT_THAT(video_source_.sink_wants().resolutions,
-              ::testing::ElementsAreArray(
-                  {VideoSinkWants::FrameSize(kFrameWidth, kFrameHeight)}));
+              ::testing::ElementsAre(Resolution(kFrameWidth, kFrameHeight)));
 
   video_stream_encoder_->Stop();
 }
@@ -8725,12 +8722,12 @@ TEST_F(VideoStreamEncoderTest, EncoderResolutionsExposedInSimulcast) {
   const float kDownscaleFactors[] = {8.0, 4.0, 2.0};
   const int kFrameWidth = 1280;
   const int kFrameHeight = 720;
-  const VideoSinkWants::FrameSize kLayer0Size(
-      kFrameWidth / kDownscaleFactors[0], kFrameHeight / kDownscaleFactors[0]);
-  const VideoSinkWants::FrameSize kLayer1Size(
-      kFrameWidth / kDownscaleFactors[1], kFrameHeight / kDownscaleFactors[1]);
-  const VideoSinkWants::FrameSize kLayer2Size(
-      kFrameWidth / kDownscaleFactors[2], kFrameHeight / kDownscaleFactors[2]);
+  const Resolution kLayer0Size(kFrameWidth / kDownscaleFactors[0],
+                               kFrameHeight / kDownscaleFactors[0]);
+  const Resolution kLayer1Size(kFrameWidth / kDownscaleFactors[1],
+                               kFrameHeight / kDownscaleFactors[1]);
+  const Resolution kLayer2Size(kFrameWidth / kDownscaleFactors[2],
+                               kFrameHeight / kDownscaleFactors[2]);
 
   VideoEncoderConfig config;
   test::FillEncoderConfiguration(kVideoCodecVP8, kNumSimulcastLayers, &config);
@@ -9490,12 +9487,10 @@ TEST_P(VideoStreamEncoderWithRealEncoderTest, HandlesLayerToggling) {
   const float kDownscaleFactors[] = {4.0, 2.0, 1.0};
   const int kFrameWidth = 1280;
   const int kFrameHeight = 720;
-  const VideoSinkWants::FrameSize kLayer0Size(
-      kFrameWidth / kDownscaleFactors[0], kFrameHeight / kDownscaleFactors[0]);
-  const VideoSinkWants::FrameSize kLayer1Size(
-      kFrameWidth / kDownscaleFactors[1], kFrameHeight / kDownscaleFactors[1]);
-  const VideoSinkWants::FrameSize kLayer2Size(
-      kFrameWidth / kDownscaleFactors[2], kFrameHeight / kDownscaleFactors[2]);
+  const Resolution kLayer1Size(kFrameWidth / kDownscaleFactors[1],
+                               kFrameHeight / kDownscaleFactors[1]);
+  const Resolution kLayer2Size(kFrameWidth / kDownscaleFactors[2],
+                               kFrameHeight / kDownscaleFactors[2]);
 
   VideoEncoderConfig config;
   if (codec_type_ == VideoCodecType::kVideoCodecVP9) {

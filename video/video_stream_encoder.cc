@@ -40,7 +40,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_adaptation_counters.h"
 #include "api/video/video_adaptation_reason.h"
 #include "api/video/video_bitrate_allocation.h"
@@ -929,7 +929,7 @@ void VideoStreamEncoder::ConfigureEncoder(VideoEncoderConfig config,
   // Is any layer active.
   bool active = false;
   // The max scale_resolution_down_to.
-  std::optional<VideoSinkWants::FrameSize> scale_resolution_down_to;
+  std::optional<Resolution> scale_resolution_down_to;
   for (const auto& stream : config.simulcast_layers) {
     active |= stream.active;
     if (stream.active) {
@@ -939,9 +939,7 @@ void VideoStreamEncoder::ConfigureEncoder(VideoEncoderConfig config,
     // if layer is active or not.
     if (stream.scale_resolution_down_to) {
       if (!scale_resolution_down_to) {
-        scale_resolution_down_to.emplace(
-            stream.scale_resolution_down_to->width,
-            stream.scale_resolution_down_to->height);
+        scale_resolution_down_to = stream.scale_resolution_down_to;
       } else {
         scale_resolution_down_to.emplace(
             std::max(stream.scale_resolution_down_to->width,
@@ -1282,7 +1280,7 @@ void VideoStreamEncoder::ReconfigureEncoder() {
   max_framerate_ = codec.maxFramerate;
 
   // The resolutions that we're actually encoding with.
-  std::vector<VideoSinkWants::FrameSize> encoder_resolutions;
+  std::vector<Resolution> encoder_resolutions;
   // TODO(hbos): For the case of SVC, also make use of `codec.spatialLayers`.
   // For now, SVC layers are handled by the VP9 encoder.
   for (const auto& simulcastStream : codec.simulcastStream) {

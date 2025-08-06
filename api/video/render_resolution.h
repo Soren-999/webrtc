@@ -11,35 +11,12 @@
 #ifndef API_VIDEO_RENDER_RESOLUTION_H_
 #define API_VIDEO_RENDER_RESOLUTION_H_
 
+#include "absl/base/macros.h"
+#include "api/video/resolution.h"
+
 namespace webrtc {
 
-// TODO(bugs.webrtc.org/12114) : remove in favor of Resolution.
-class RenderResolution {
- public:
-  constexpr RenderResolution() = default;
-  constexpr RenderResolution(int width, int height)
-      : width_(width), height_(height) {}
-  RenderResolution(const RenderResolution&) = default;
-  RenderResolution& operator=(const RenderResolution&) = default;
-
-  friend bool operator==(const RenderResolution& lhs,
-                         const RenderResolution& rhs) {
-    return lhs.width_ == rhs.width_ && lhs.height_ == rhs.height_;
-  }
-  friend bool operator!=(const RenderResolution& lhs,
-                         const RenderResolution& rhs) {
-    return !(lhs == rhs);
-  }
-
-  constexpr bool Valid() const { return width_ > 0 && height_ > 0; }
-
-  constexpr int Width() const { return width_; }
-  constexpr int Height() const { return height_; }
-
- private:
-  int width_ = 0;
-  int height_ = 0;
-};
+using RenderResolution ABSL_DEPRECATE_AND_INLINE() = Resolution;
 
 }  // namespace webrtc
 

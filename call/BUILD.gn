@@ -201,7 +201,7 @@ rtc_library("rtp_sender") {
     "../api/units:time_delta",
     "../api/units:timestamp",
     "../api/video:encoded_image",
-    "../api/video:render_resolution",
+    "../api/video:resolution",
     "../api/video:video_bitrate_allocation",
     "../api/video:video_codec_constants",
     "../api/video:video_frame",

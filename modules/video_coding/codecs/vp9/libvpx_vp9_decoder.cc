@@ -22,7 +22,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/color_space.h"
 #include "api/video/encoded_image.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video/video_frame_type.h"
@@ -145,7 +145,7 @@ bool LibvpxVp9Decoder::Configure(const Settings& settings) {
   //  - Make peak CPU usage under control (not depending on input)
   cfg.threads = 1;
 #else
-  const RenderResolution& resolution = settings.max_render_resolution();
+  const Resolution& resolution = settings.max_render_resolution();
   if (!resolution.Valid()) {
     // Postpone configuring number of threads until resolution is known.
     cfg.threads = 1;
@@ -212,8 +212,8 @@ int LibvpxVp9Decoder::Decode(const EncodedImage& input_image,
         ParseUncompressedVp9Header(
             MakeArrayView(input_image.data(), input_image.size()));
     if (frame_info) {
-      RenderResolution frame_resolution(frame_info->frame_width,
-                                        frame_info->frame_height);
+      Resolution frame_resolution(frame_info->frame_width,
+                                  frame_info->frame_height);
       if (frame_resolution != current_settings_.max_render_resolution()) {
         // Resolution has changed, tear down and re-init a new decoder in
         // order to get correct sizing.

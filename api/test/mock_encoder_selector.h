@@ -14,7 +14,7 @@
 #include <optional>
 
 #include "api/units/data_rate.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_encoder_factory.h"
 #include "test/gmock.h"
@@ -36,7 +36,7 @@ class MockEncoderSelector
 
   MOCK_METHOD(std::optional<SdpVideoFormat>,
               OnResolutionChange,
-              (const RenderResolution& resolution),
+              (const Resolution& resolution),
               (override));
 
   MOCK_METHOD(std::optional<SdpVideoFormat>, OnEncoderBroken, (), (override));

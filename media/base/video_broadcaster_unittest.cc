@@ -15,6 +15,7 @@
 
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
+#include "api/video/resolution.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_rotation.h"
 #include "api/video/video_sink_interface.h"
@@ -25,9 +26,9 @@
 #include "test/gtest.h"
 
 using ::webrtc::FakeVideoRenderer;
+using ::webrtc::Resolution;
 using ::webrtc::VideoBroadcaster;
 using ::webrtc::VideoSinkWants;
-using FrameSize = webrtc::VideoSinkWants::FrameSize;
 
 using ::testing::AllOf;
 using ::testing::Eq;
@@ -341,20 +342,20 @@ TEST(VideoBroadcasterTest, AppliesMaxOfSinkWantsScaleResolutionDownTo) {
   FakeVideoRenderer sink1;
   VideoSinkWants wants1;
   wants1.is_active = true;
-  wants1.requested_resolution = FrameSize(640, 360);
+  wants1.requested_resolution = Resolution(640, 360);
 
   broadcaster.AddOrUpdateSink(&sink1, wants1);
-  EXPECT_EQ(FrameSize(640, 360), *broadcaster.wants().requested_resolution);
+  EXPECT_EQ(Resolution(640, 360), *broadcaster.wants().requested_resolution);
 
   FakeVideoRenderer sink2;
   VideoSinkWants wants2;
   wants2.is_active = true;
-  wants2.requested_resolution = FrameSize(650, 350);
+  wants2.requested_resolution = Resolution(650, 350);
   broadcaster.AddOrUpdateSink(&sink2, wants2);
-  EXPECT_EQ(FrameSize(650, 360), *broadcaster.wants().requested_resolution);
+  EXPECT_EQ(Resolution(650, 360), *broadcaster.wants().requested_resolution);
 
   broadcaster.RemoveSink(&sink2);
-  EXPECT_EQ(FrameSize(640, 360), *broadcaster.wants().requested_resolution);
+  EXPECT_EQ(Resolution(640, 360), *broadcaster.wants().requested_resolution);
 }
 
 TEST(VideoBroadcasterTest, AnyActive) {
@@ -383,7 +384,7 @@ TEST(VideoBroadcasterTest, AnyActiveWithoutScaleResolutionDownTo) {
   FakeVideoRenderer sink1;
   VideoSinkWants wants1;
   wants1.is_active = true;
-  wants1.requested_resolution = FrameSize(640, 360);
+  wants1.requested_resolution = Resolution(640, 360);
 
   broadcaster.AddOrUpdateSink(&sink1, wants1);
   EXPECT_EQ(
@@ -414,7 +415,7 @@ TEST(VideoBroadcasterTest, IgnoreInactiveSinkIfNewApiUsed) {
   FakeVideoRenderer sink1;
   VideoSinkWants wants1;
   wants1.is_active = true;
-  wants1.requested_resolution = FrameSize(640, 360);
+  wants1.requested_resolution = Resolution(640, 360);
   wants1.resolution_alignment = 2;
   broadcaster.AddOrUpdateSink(&sink1, wants1);
   EXPECT_EQ(broadcaster.wants().resolution_alignment, 2);

@@ -39,7 +39,7 @@ extern "C" {
 #include "api/video/i420_buffer.h"
 #include "api/video/i422_buffer.h"
 #include "api/video/i444_buffer.h"
-#include "api/video/render_resolution.h"
+#include "api/video/resolution.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
@@ -306,7 +306,7 @@ bool H264DecoderImpl::Configure(const Settings& settings) {
 
   av_context_->codec_type = AVMEDIA_TYPE_VIDEO;
   av_context_->codec_id = AV_CODEC_ID_H264;
-  const RenderResolution& resolution = settings.max_render_resolution();
+  const Resolution& resolution = settings.max_render_resolution();
   if (resolution.Valid()) {
     av_context_->coded_width = resolution.Width();
     av_context_->coded_height = resolution.Height();

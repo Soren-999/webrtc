@@ -257,8 +257,8 @@ void VideoProcessor::ProcessFrame() {
   const size_t frame_number = last_inputed_frame_num_++;
 
   // Get input frame and store for future quality calculation.
-  Resolution resolution = Resolution({.width = config_.codec_settings.width,
-                                      .height = config_.codec_settings.height});
+  Resolution resolution(config_.codec_settings.width,
+                        config_.codec_settings.height);
   FrameReader::Ratio framerate_scale = FrameReader::Ratio(
       {.num = config_.clip_fps.value_or(config_.codec_settings.maxFramerate),
        .den = static_cast<int>(config_.codec_settings.maxFramerate)});

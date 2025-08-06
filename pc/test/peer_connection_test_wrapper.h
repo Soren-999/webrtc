@@ -132,8 +132,8 @@ class PeerConnectionTestWrapper
       const webrtc::AudioOptions& audio_options,
       bool video,
       webrtc::Resolution resolution = {
-          .width = webrtc::FakePeriodicVideoSource::kDefaultWidth,
-          .height = webrtc::FakePeriodicVideoSource::kDefaultHeight});
+          /*width=*/webrtc::FakePeriodicVideoSource::kDefaultWidth,
+          /*height=*/webrtc::FakePeriodicVideoSource::kDefaultHeight});
   void StopFakeVideoSources();
 
  private:

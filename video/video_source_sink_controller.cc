@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/sequence_checker.h"
+#include "api/video/resolution.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_source_interface.h"
@@ -100,8 +101,7 @@ int VideoSourceSinkController::resolution_alignment() const {
   return resolution_alignment_;
 }
 
-const std::vector<VideoSinkWants::FrameSize>&
-VideoSourceSinkController::resolutions() const {
+const std::vector<Resolution>& VideoSourceSinkController::resolutions() const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   return resolutions_;
 }
@@ -111,8 +111,8 @@ bool VideoSourceSinkController::active() const {
   return active_;
 }
 
-std::optional<VideoSinkWants::FrameSize>
-VideoSourceSinkController::scale_resolution_down_to() const {
+std::optional<Resolution> VideoSourceSinkController::scale_resolution_down_to()
+    const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   return scale_resolution_down_to_;
 }
@@ -147,7 +147,7 @@ void VideoSourceSinkController::SetResolutionAlignment(
 }
 
 void VideoSourceSinkController::SetResolutions(
-    std::vector<VideoSinkWants::FrameSize> resolutions) {
+    std::vector<Resolution> resolutions) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   resolutions_ = std::move(resolutions);
 }
@@ -158,7 +158,7 @@ void VideoSourceSinkController::SetActive(bool active) {
 }
 
 void VideoSourceSinkController::SetScaleResolutionDownTo(
-    std::optional<VideoSinkWants::FrameSize> scale_resolution_down_to) {
+    std::optional<Resolution> scale_resolution_down_to) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   scale_resolution_down_to_ = std::move(scale_resolution_down_to);
 }

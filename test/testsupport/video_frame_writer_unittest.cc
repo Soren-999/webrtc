@@ -165,8 +165,7 @@ TEST_F(YuvVideoFrameWriterTest, WriteFrame) {
   EXPECT_EQ(2 * kFrameLength, GetFileSize(temp_filename_));
 
   std::unique_ptr<FrameReader> frame_reader = CreateYuvFrameReader(
-      temp_filename_,
-      Resolution({.width = kFrameWidth, .height = kFrameHeight}));
+      temp_filename_, Resolution(kFrameWidth, kFrameHeight));
   AssertI420BuffersEq(frame_reader->PullFrame(), expected_buffer);
   AssertI420BuffersEq(frame_reader->PullFrame(), expected_buffer);
   EXPECT_FALSE(frame_reader->PullFrame());  // End of file.

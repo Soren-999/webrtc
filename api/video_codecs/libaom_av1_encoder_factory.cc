@@ -839,8 +839,8 @@ LibaomAv1EncoderFactory::GetEncoderCapabilities() const {
                                      FrameType::kStartFrame,
                                      FrameType::kDeltaFrame}},
       .input_constraints = {
-              .min = {.width = 64, .height = 36},
-              .max = {.width = 3840, .height = 2160},
+              .min = {/*width=*/64, /*height=*/36},
+              .max = {/*width=*/3840, /*height=*/2160},
               .pixel_alignment = 1,
               .input_formats = {kSupportedInputFormats.begin(),
                                 kSupportedInputFormats.end()},
