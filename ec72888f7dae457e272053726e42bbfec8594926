@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ae700dd_7c0506ac",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-06T20:33:07Z",
+      "side": 1,
+      "message": "Ack. I missed that I was looking at the chromium version and not the WebRTC version. This seems fine then; but I\u0027ll defer to @ilnik@webrtc.org if there\u0027s an existing type for this.",
+      "parentUuid": "9f628468_ceac6078",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68426613_a649d84e",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 5
