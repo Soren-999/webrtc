@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fed5e1d_8463d2c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T17:28:25Z",
+      "side": 1,
+      "message": "I think it can not happen but... numbers will tell!",
+      "revId": "1a4f5cebe10e1106466c6507c8eb739bf60055de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
