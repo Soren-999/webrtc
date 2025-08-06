@@ -275,7 +275,7 @@ AudioReceiveStreamInterface::Stats AudioReceiveStreamImpl::GetStats(
     stats.codec_payload_type = receive_codec->first;
   }
 
-  CallReceiveStatistics call_stats = channel_receive_->GetRTCPStatistics();
+  ChannelReceiveStatistics call_stats = channel_receive_->GetRTCPStatistics();
   stats.payload_bytes_received = call_stats.payload_bytes_received;
   stats.header_and_padding_bytes_received =
       call_stats.header_and_padding_bytes_received;

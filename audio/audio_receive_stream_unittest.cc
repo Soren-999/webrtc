@@ -74,7 +74,7 @@ constexpr double kTotalOutputEnergy = 0.25;
 constexpr double kTotalOutputDuration = 0.5;
 constexpr int64_t kPlayoutNtpTimestampMs = 5678;
 
-const CallReceiveStatistics kCallStats = {678, 234, -12, 567, 78, 890, 123};
+const ChannelReceiveStatistics kCallStats = {678, 234, -12, 567, 78, 890, 123};
 const std::pair<int, SdpAudioFormat> kReceiveCodec = {
     123,
     {"codec_name_recv", 96000, 0}};
