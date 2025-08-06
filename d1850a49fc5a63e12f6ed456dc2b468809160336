@@ -16,6 +16,23 @@
       "message": "Nice catches! One of the patterns e.g. in PeerConnectionJsepTest.CalleeDoesReoffer seems to be that the original description contains a candidate (this is a subsequent description when a candidate has already been gathered) but the serialized description does not?!",
       "revId": "d1850a49fc5a63e12f6ed456dc2b468809160336",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3cd923_250b0f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T20:31:07Z",
+      "side": 1,
+      "message": "https://gist.github.com/fippo/e8d5d134e8452aaf14614d98fae57fd7 -- useful for diffing with *some* help",
+      "revId": "d1850a49fc5a63e12f6ed456dc2b468809160336",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
