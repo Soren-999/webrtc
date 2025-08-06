@@ -51,6 +51,24 @@
       "parentUuid": "cde1ba41_e10f2371",
       "revId": "7cf44a4cc3e1a20b54398c4b9eadc255016344a7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694ff7e1_9a79c2b7",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T16:12:13Z",
+      "side": 1,
+      "message": "Ah... this already includes rtx and fec by definition, will do verification in Chrome though. That audio sums up primary and rtx is done for RTCP which seems correct too but I wonder which rtx for audio ;-)",
+      "parentUuid": "4ca336d3_c56ce5dd",
+      "revId": "7cf44a4cc3e1a20b54398c4b9eadc255016344a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
