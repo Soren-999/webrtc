@@ -43,6 +43,7 @@
 #include "media/sctp/sctp_transport_internal.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
+#include "rtc_base/network_constants.h"
 #include "rtc_base/physical_socket_server.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
@@ -808,6 +809,52 @@ TEST_P(PeerConnectionEndToEndTest, CanRestartIce) {
   ASSERT_TRUE(caller_->pc()->SetConfiguration(config).ok());
   // When solving https://crbug.com/webrtc/10504, all we need to check
   // is that we do not crash. We should also be testing that restart happens.
+}
+
+TEST_P(PeerConnectionEndToEndTest, CanSetConfigurationUnchanged) {
+  webrtc::scoped_refptr<webrtc::AudioDecoderFactory> real_decoder_factory =
+      webrtc::CreateOpusAudioDecoderFactory();
+  CreatePcs(webrtc::CreateOpusAudioEncoderFactory(),
+            CreateForwardingMockDecoderFactory(real_decoder_factory.get()));
+  GetAndAddUserMedia();
+  Negotiate();
+  WaitForCallEstablished();
+
+  // Apply the same config again without changes.
+  for (int i = 0; i < 10; i++) {
+    auto config = caller_->pc()->GetConfiguration();
+    ASSERT_TRUE(caller_->pc()->SetConfiguration(config).ok());
+  }
+}
+
+TEST_P(PeerConnectionEndToEndTest, CanSetConfigurationWithValidChanges) {
+  webrtc::scoped_refptr<webrtc::AudioDecoderFactory> real_decoder_factory =
+      webrtc::CreateOpusAudioDecoderFactory();
+  CreatePcs(webrtc::CreateOpusAudioEncoderFactory(),
+            CreateForwardingMockDecoderFactory(real_decoder_factory.get()));
+  GetAndAddUserMedia();
+  Negotiate();
+  WaitForCallEstablished();
+
+  webrtc::AdapterType types_to_use[]{webrtc::ADAPTER_TYPE_ETHERNET,
+                                     webrtc::ADAPTER_TYPE_WIFI,
+                                     webrtc::ADAPTER_TYPE_CELLULAR};
+
+  // Apply the same config again without changes.
+  for (int i = 0; i < 10; i++) {
+    auto config = caller_->pc()->GetConfiguration();
+
+    RTC_LOG(LS_INFO) << "Old network preference is "
+                     << webrtc::AdapterTypeToString(
+                            config.network_preference.value_or(
+                                webrtc::ADAPTER_TYPE_UNKNOWN));
+    config.network_preference = types_to_use[i % 3];
+    RTC_LOG(LS_INFO) << "New network preference is "
+                     << webrtc::AdapterTypeToString(*config.network_preference);
+
+    ASSERT_TRUE(caller_->pc()->SetConfiguration(config).ok());
+    WaitForCallEstablished();
+  }
 }
 
 INSTANTIATE_TEST_SUITE_P(PeerConnectionEndToEndTest,
