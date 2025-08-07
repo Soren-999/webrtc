@@ -33,6 +33,47 @@
       "message": "Patchset 9 looks good to me!  Thanks for fixing this!",
       "revId": "1d318de9e10d34754269f5a9f8c4616699b52ae7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889ea7c9_0fca5419",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-07T08:48:35Z",
+      "side": 1,
+      "message": "You should record some histogram in case of error. Maybe log kFirstFrameTimeoutMs as FirstFrameTime?",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "758a9836_90a80cee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "      RecordGetFirstFrameTime(kFirstFrameTimeoutMs);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d318de9e10d34754269f5a9f8c4616699b52ae7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

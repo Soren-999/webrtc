@@ -249,6 +249,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9671c36f_6ec92caa",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-07T08:48:35Z",
+      "side": 1,
+      "message": "Yes, RefCounted is safe to use across multiple threads.",
+      "parentUuid": "6ae700dd_7c0506ac",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "ec72888f7dae457e272053726e42bbfec8594926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68426613_a649d84e",
