@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425cdb35_b87e0fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-07T17:52:22Z",
+      "side": 1,
+      "message": "This will solve the problem locally but to get it fixed on bots we need to have this checked into whatever the root for third_party is...",
+      "revId": "d876b3a242957b058482a5cf44b430f61c72a491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
