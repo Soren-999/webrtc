@@ -1189,6 +1189,16 @@ TEST_P(DataChannelIntegrationTest,
   EXPECT_EQ(1u, callee_report->GetStatsOfType<RTCTransportStats>().size());
 }
 
+TEST_P(DataChannelIntegrationTest, CreateDataChannelInvalidatesStatsCache) {
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  auto first_report = caller()->NewGetStats();
+  caller()->CreateDataChannel();
+  auto second_report = caller()->NewGetStats();
+
+  EXPECT_EQ(0u, first_report->GetStatsOfType<RTCDataChannelStats>().size());
+  EXPECT_EQ(1u, second_report->GetStatsOfType<RTCDataChannelStats>().size());
+}
+
 TEST_P(DataChannelIntegrationTest, QueuedPacketsGetDeliveredInReliableMode) {
   CreatePeerConnectionWrappers();
   ConnectFakeSignaling();
