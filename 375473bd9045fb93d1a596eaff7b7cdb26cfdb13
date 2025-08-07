@@ -16,6 +16,88 @@
       "message": "Please?",
       "revId": "375473bd9045fb93d1a596eaff7b7cdb26cfdb13",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a0013e_7729374d",
+        "filename": "modules/remote_bitrate_estimator/congestion_control_feedback_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-07T15:29:45Z",
+      "side": 1,
+      "message": "may be use current time here too, as `first_arrival_time_since_feedback_` is used in calculating `NextFeedbackTime`",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad0e7523_bde4291b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/remote_bitrate_estimator/congestion_control_feedback_generator.cc",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    first_arrival_time_since_feedback_ \u003d env_.clock().CurrentTime();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "375473bd9045fb93d1a596eaff7b7cdb26cfdb13",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3dcb19f_e289db1c",
+        "filename": "modules/remote_bitrate_estimator/congestion_control_feedback_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-07T15:29:45Z",
+      "side": 1,
+      "message": "might be good idea to cache current time",
+      "range": {
+        "startLine": 61,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2dcc51d_1dd228e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/remote_bitrate_estimator/congestion_control_feedback_generator.cc",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  Timestamp now \u003d env_.clock().CurrentTime();\n  if (NextFeedbackTime() \u003c now) {\n    SendFeedback(now);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "375473bd9045fb93d1a596eaff7b7cdb26cfdb13",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
