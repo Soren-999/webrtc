@@ -58,7 +58,7 @@ void CongestionControlFeedbackGenerator::OnReceivedPacket(
     first_arrival_time_since_feedback_ = packet.arrival_time();
   }
   feedback_trackers_[packet.Ssrc()].ReceivedPacket(packet);
-  if (NextFeedbackTime() < packet.arrival_time()) {
+  if (NextFeedbackTime() < env_.clock().CurrentTime()) {
     SendFeedback(env_.clock().CurrentTime());
   }
 }
