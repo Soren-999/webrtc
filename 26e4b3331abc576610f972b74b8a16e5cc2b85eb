@@ -52,6 +52,24 @@
       "parentUuid": "b9545b90_044ccc09",
       "revId": "26e4b3331abc576610f972b74b8a16e5cc2b85eb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec2ac4a_57deb674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-08-07T21:22:36Z",
+      "side": 1,
+      "message": "I see! Implemented the suggestion in the latest patchset. I also removed the optional(2-state) with a explicit three state.",
+      "parentUuid": "a6e48df7_93009013",
+      "revId": "26e4b3331abc576610f972b74b8a16e5cc2b85eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
