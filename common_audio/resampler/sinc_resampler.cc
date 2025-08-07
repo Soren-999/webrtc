@@ -164,11 +164,11 @@ SincResampler::SincResampler(double io_sample_rate_ratio,
   RTC_DCHECK_GT(block_size_, kKernelSize);
 
   memset(kernel_storage_.get(), 0,
-         sizeof(*kernel_storage_.get()) * kKernelStorageSize);
+         sizeof(*kernel_storage_) * kKernelStorageSize);
   memset(kernel_pre_sinc_storage_.get(), 0,
-         sizeof(*kernel_pre_sinc_storage_.get()) * kKernelStorageSize);
+         sizeof(*kernel_pre_sinc_storage_) * kKernelStorageSize);
   memset(kernel_window_storage_.get(), 0,
-         sizeof(*kernel_window_storage_.get()) * kKernelStorageSize);
+         sizeof(*kernel_window_storage_) * kKernelStorageSize);
 
   InitializeKernel();
 }
@@ -319,7 +319,7 @@ void SincResampler::Resample(size_t frames, float* destination) {
 
     // Step (3) -- Copy r3_, r4_ to r1_, r2_.
     // This wraps the last input frames back to the start of the buffer.
-    memcpy(r1_, r3_, sizeof(*input_buffer_.get()) * kKernelSize);
+    memcpy(r1_, r3_, sizeof(*input_buffer_) * kKernelSize);
 
     // Step (4) -- Reinitialize regions if necessary.
     if (r0_ == r2_)
@@ -339,8 +339,7 @@ size_t SincResampler::ChunkSize() const {
 void SincResampler::Flush() {
   virtual_source_idx_ = 0;
   buffer_primed_ = false;
-  memset(input_buffer_.get(), 0,
-         sizeof(*input_buffer_.get()) * input_buffer_size_);
+  memset(input_buffer_.get(), 0, sizeof(*input_buffer_) * input_buffer_size_);
   UpdateRegions(false);
 }
 
