@@ -37,6 +37,67 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44b0af5f_a3c87fc7",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-07T09:29:24Z",
+      "side": 1,
+      "message": "Also, I think this is not sufficient to filter out only the first frame.\n\nHere [1] the queue will switch to another frame, but the ProcessFrame might fail later for all kinds of reasons, and the current frame will remain empty.\n\nWell, it probably happens only 2 times, I\u0027m not sure if the queue may be cleared anywhere. But an explicit flag would make it clearer and safer in my optinion.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/wgc_capture_session.cc;l\u003d361;drc\u003d921224993096d098bd295b873f3e5a5dfde576d9",
+      "range": {
+        "startLine": 288,
+        "startChar": 6,
+        "endLine": 288,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "16c7b5a5_52d4d492",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "  if (!has_first_frame_arrived_) {\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": "    has_first_frame_arrived_ \u003d true;\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 359,
+                "startChar": 0,
+                "endLine": 359,
+                "endChar": 0
+              },
+              "replacement": "  } else {\n    // If the source is not capturable, we must reset `has_first_frame_arrived_`\n    // so that the next time the source becomes capturable we can wait for the\n    // first frame again.\n    has_first_frame_arrived_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d318de9e10d34754269f5a9f8c4616699b52ae7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "889ea7c9_0fca5419",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 9
