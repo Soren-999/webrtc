@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cffe8588_227714a6",
+        "filename": "common_audio/resampler/sinc_resampler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-07T21:35:08Z",
+      "side": 1,
+      "message": "Differing versions of clang-tidy? I seem to have landed on 21.0.0.",
+      "parentUuid": "80cd7dc6_ef3638cd",
+      "revId": "4e88fd262b594cc679f3d0ff75b697bf474ec18a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "579ae120_16d98ca8",
         "filename": "common_audio/resampler/sinc_resampler.cc",
         "patchSetId": 4
