@@ -50,6 +50,29 @@
       "message": "Would you mind continuing the review?",
       "revId": "cdcd83a50d81969b9076ee900fb827c19e306452",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6339ca8d_9542f666",
+        "filename": "media/engine/simulcast_encoder_adapter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-08-07T08:08:43Z",
+      "side": 1,
+      "message": "Is this exposed to be used in tests? This is not a good reason.\n\nThis function better fits VideoCodec. https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video_codecs/video_codec.h;bpv\u003d1;bpt\u003d1.",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "cdcd83a50d81969b9076ee900fb827c19e306452",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
