@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd61dd5_1bb0c87a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-07T22:38:51Z",
+      "side": 1,
+      "message": "much less CLs attached to the bug linked than I would expect...",
+      "revId": "74b97dbdad3159411b86313c6b29fb8c73ad3f98",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
