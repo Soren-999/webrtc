@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d906de01_80f006f6",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-07T16:59:28Z",
+      "side": 0,
+      "message": "I like these kind of updates in particular - this also removes implicit conversion integer-\u003ebool",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "029cc4f4d7e18df081b098d129063025a78f3703",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c15e99e_0cc1c627",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-07T16:59:28Z",
+      "side": 0,
+      "message": ":)",
+      "range": {
+        "startLine": 1367,
+        "startChar": 52,
+        "endLine": 1367,
+        "endChar": 62
+      },
+      "revId": "029cc4f4d7e18df081b098d129063025a78f3703",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
