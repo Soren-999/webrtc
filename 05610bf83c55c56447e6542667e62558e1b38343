@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "284e8b3b_91878623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T12:58:21Z",
+      "side": 1,
+      "message": "+mbonadei@ since I\u0027ve seen you working this week :P\nAny general advice on this api folder move before \nI do the bigger follow-up refactoring?",
+      "revId": "05610bf83c55c56447e6542667e62558e1b38343",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b6d8e8b3_ea2bb340",
         "filename": "api/video/corruption_detection/filter_settings.h",
         "patchSetId": 2
@@ -31,6 +48,30 @@
       "writtenOn": "2025-08-08T12:51:01Z",
       "side": 1,
       "message": "Feels like better to keep it as `CorruptionDetectionFilterSettings`. Feels like `FilterSettings` is very general, but your call :)",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "05610bf83c55c56447e6542667e62558e1b38343",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07e1df6_a89d5bfc",
+        "filename": "api/video/corruption_detection/filter_settings.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T12:58:21Z",
+      "side": 1,
+      "message": "Yes and no. I agree it feels a little overloaded, but on the other it\u0027s only imported in very specific cases. I feel like in general we have prefixed with \"CorruptionDetection\" too often making the code quite verbose. Just one common example of not being super specific is `EncodedFrame` which technically should be `EncodedVideoFrame` to distinguish it from an encoded audio frame. Doesn\u0027t matter much since both types of frames a rarely used in the same place...\n\nBut I could be convinced either way I think.",
+      "parentUuid": "b6d8e8b3_ea2bb340",
       "range": {
         "startLine": 21,
         "startChar": 7,
