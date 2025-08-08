@@ -71,6 +71,7 @@
 #include "rtc_base/thread.h"
 #include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/ntp_time.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/time_controller/simulated_time_controller.h"
@@ -1543,9 +1544,8 @@ class RtpSenderVideoWithFrameTransformerTest : public ::testing::Test {
  public:
   RtpSenderVideoWithFrameTransformerTest()
       : time_controller_(kStartTime),
-        env_(CreateEnvironment(time_controller_.GetClock(),
-                               time_controller_.GetTaskQueueFactory())),
-        retransmission_rate_limiter_(time_controller_.GetClock(), 1000),
+        env_(CreateTestEnvironment({.time = &time_controller_})),
+        retransmission_rate_limiter_(&env_.clock(), 1000),
         rtp_module_(
             env_,
             {.outgoing_transport = &transport_,

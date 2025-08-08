@@ -1356,6 +1356,7 @@ include_rules = [
   "-absl/container/fixed_array.h",
   "+absl/functional/any_invocable.h",
   "+absl/functional/bind_front.h",
+  "+absl/functional/overload.h",
   "+absl/memory/memory.h",
   "+absl/numeric/bits.h",
   "+absl/strings/ascii.h",
