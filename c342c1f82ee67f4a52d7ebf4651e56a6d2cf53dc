@@ -34,6 +34,24 @@
       ],
       "revId": "c342c1f82ee67f4a52d7ebf4651e56a6d2cf53dc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cd8622_ee034e76",
+        "filename": "modules/audio_processing/aec3/suppression_filter_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-08T17:03:21Z",
+      "side": 1,
+      "message": "hrm... surprisingly IWYU does not remove this even though it is no longer necessary and https://ci.chromium.org/ui/p/webrtc/builders/try/iwyu_verifier/4510/overview passed on PS8.\n\nRemoving it manually does not bring it back via IWYU. Very weird but fixed.",
+      "parentUuid": "310fab04_b399182b",
+      "revId": "c342c1f82ee67f4a52d7ebf4651e56a6d2cf53dc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
