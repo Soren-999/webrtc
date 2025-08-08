@@ -149,6 +149,23 @@ rtc_library("create_frame_generator_capturer") {
   ]
 }
 
+rtc_library("create_test_environment") {
+  testonly = true
+  sources = [
+    "create_test_environment.cc",
+    "create_test_environment.h",
+  ]
+
+  deps = [
+    ":create_test_field_trials",
+    "../api:time_controller",
+    "../api/environment",
+    "../api/environment:environment_factory",
+    "//third_party/abseil-cpp/absl/functional:overload",
+    "//third_party/abseil-cpp/absl/strings:string_view",
+  ]
+}
+
 rtc_library("create_test_field_trials") {
   testonly = true
   sources = [ "create_test_field_trials.h" ]

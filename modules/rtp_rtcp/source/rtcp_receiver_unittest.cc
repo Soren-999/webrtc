@@ -184,6 +184,10 @@ struct ReceiverMocks {
 };
 
 RTCPReceiver Create(ReceiverMocks& mocks) {
+  // TODO(danilchap): Decide if should replace clock with TimeController and
+  // just do not use its task queue/thread features,
+  // update CreateTestEnvironment to support SimulatedClock too, or just leave
+  // this as is.
   return RTCPReceiver(CreateEnvironment(&mocks.clock, CreateTestFieldTrialsPtr(
                                                           mocks.field_trials)),
                       mocks.config, &mocks.rtp_rtcp_impl);

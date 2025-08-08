@@ -85,7 +85,4 @@ specific_include_rules = {
      "+p2p/test/turn_server.h",
      "+p2p/base/port_interface.h",
   ],
-  "wait_until\.cc": [
-    "+absl/functional/overload.h",
-  ],
 }
