@@ -16,6 +16,98 @@
       "message": "Please?",
       "revId": "7db66486f696c372b15511ee5d802010979e8e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927137d1_411de952",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-08T11:55:18Z",
+      "side": 1,
+      "message": "This might work as a migration step, but please note that registering the same plot under different names will cause duplicate plots in the output e.g. if `--plot\u003dall` is used.",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 44
+      },
+      "revId": "7db66486f696c372b15511ee5d802010979e8e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57e81a9_41ab09d9",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-08T11:55:18Z",
+      "side": 1,
+      "message": "nit: previously",
+      "range": {
+        "startLine": 1636,
+        "startChar": 45,
+        "endLine": 1636,
+        "endChar": 56
+      },
+      "revId": "7db66486f696c372b15511ee5d802010979e8e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c7c747_e3414264",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-08T11:55:18Z",
+      "side": 1,
+      "message": "nit: Packets",
+      "range": {
+        "startLine": 1638,
+        "startChar": 15,
+        "endLine": 1638,
+        "endChar": 21
+      },
+      "revId": "7db66486f696c372b15511ee5d802010979e8e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47497d4_9e00a986",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-08T11:55:18Z",
+      "side": 1,
+      "message": "Nice helper!",
+      "range": {
+        "startLine": 1641,
+        "startChar": 0,
+        "endLine": 1641,
+        "endChar": 29
+      },
+      "revId": "7db66486f696c372b15511ee5d802010979e8e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
