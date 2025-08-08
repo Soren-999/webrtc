@@ -17,6 +17,7 @@
 #include "absl/strings/match.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/scalability_mode.h"
+#include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/simulcast_stream.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/strings/string_builder.h"
@@ -190,6 +191,23 @@ bool VideoCodec::GetFrameDropEnabled() const {
 
 void VideoCodec::SetFrameDropEnabled(bool enabled) {
   frame_drop_enabled_ = enabled;
+}
+
+bool VideoCodec::IsMixedCodec() const {
+  if (!IsSimulcast()) {
+    return false;
+  }
+
+  const SdpVideoFormat first_format = simulcastStream[0].format.value_or(
+      SdpVideoFormat(CodecTypeToPayloadString(codecType)));
+  for (size_t i = 1; i < numberOfSimulcastStreams; ++i) {
+    SdpVideoFormat next_format = simulcastStream[i].format.value_or(
+        SdpVideoFormat(CodecTypeToPayloadString(codecType)));
+    if (!next_format.IsSameCodec(first_format)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 }  // namespace webrtc
