@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e99e764_976cdb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-08T15:36:03Z",
+      "side": 1,
+      "message": "Lets do a little \"welcome back\" present for hbos ;-)",
+      "revId": "a96e28fd6b108856e5f91d294146cb64d382dd6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
