@@ -51,11 +51,16 @@ std::unique_ptr<IceCandidate> JavaToNativeCandidate(
 
 ScopedJavaLocalRef<jobject> NativeToJavaCandidate(JNIEnv* env,
                                                   const Candidate& candidate) {
+  return NativeToJavaCandidate(env, candidate.transport_name(), candidate);
+}
+
+ScopedJavaLocalRef<jobject> NativeToJavaCandidate(JNIEnv* env,
+                                                  absl::string_view mid,
+                                                  const Candidate& candidate) {
   std::string sdp = SdpSerializeCandidate(candidate);
   RTC_CHECK(!sdp.empty()) << "got an empty ICE candidate";
   // sdp_mline_index is not used, pass an invalid value -1.
-  return CreateJavaIceCandidate(env, candidate.transport_name(),
-                                -1 /* sdp_mline_index */, sdp,
+  return CreateJavaIceCandidate(env, mid, -1 /* sdp_mline_index */, sdp,
                                 "" /* server_url */, candidate.network_type());
 }
 

@@ -1880,7 +1880,7 @@ void P2PTransportChannel::SwitchSelectedConnectionInternal(
 
   // Create event for candidate pair change.
   if (selected_connection_) {
-    CandidatePairChangeEvent pair_change;
+    CandidatePairChangeEvent pair_change(transport_name());
     pair_change.reason = IceSwitchReasonToString(reason);
     pair_change.selected_candidate_pair = *GetSelectedCandidatePair();
     pair_change.last_data_received_ms =
