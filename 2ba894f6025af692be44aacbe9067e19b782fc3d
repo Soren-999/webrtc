@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "15b9e022_182f4779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-08T15:03:55Z",
+      "side": 1,
+      "message": "sorry, missed this comment.\nYes, for ArrayView with static extent this is wrong. Yes, size of such array is known at compile time, but using type instead of variable there looks less safe.\n\n(I wonder if the check would do the same for std::span, or it would skip that particular type)",
+      "parentUuid": "25d7843f_930642a0",
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cf05cee1_cc25e7c7",
         "filename": "common_video/h265/h265_bitstream_parser_unittest.cc",
         "patchSetId": 7
