@@ -146,6 +146,7 @@ struct IceCandidateErrorEvent {
 };
 
 struct CandidatePairChangeEvent {
+  // TODO(tommi): Check transport_name for each of these candidates.
   CandidatePair selected_candidate_pair;
   int64_t last_data_received_ms;
   std::string reason;

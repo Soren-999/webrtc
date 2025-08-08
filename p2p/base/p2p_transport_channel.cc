@@ -403,10 +403,24 @@ P2PTransportChannel::GetSelectedCandidatePair() const {
     return std::nullopt;
   }
 
+  // TODO(tommi): Check transport_name for each of these candidates.
   CandidatePair pair;
   pair.local = SanitizeLocalCandidate(selected_connection_->local_candidate());
   pair.remote =
       SanitizeRemoteCandidate(selected_connection_->remote_candidate());
+
+  if (!pair.remote.transport_name().empty()) {
+    RTC_DCHECK_EQ(pair.remote.transport_name(), transport_name());
+  } else {
+    // RTC_DCHECK(false);
+  }
+
+  if (!pair.local.transport_name().empty()) {
+    RTC_DCHECK_EQ(pair.local.transport_name(), transport_name());
+    RTC_DCHECK(false);
+  }
+  // RTC_DCHECK_EQ(pair.local.transport_name(), "");
+
   return pair;
 }
 
@@ -896,6 +910,8 @@ void P2PTransportChannel::MaybeStartGathering() {
 void P2PTransportChannel::OnPortReady(PortAllocatorSession* /* session */,
                                       PortInterface* port) {
   RTC_DCHECK_RUN_ON(network_thread_);
+  // TODO(tommi): Figure out why this isn't set (in Port, the docs say it's only
+  // for debugging). RTC_DCHECK(port->content_name().empty());
 
   // Set in-effect options on the new port
   for (OptionMap::const_iterator it = options_.begin(); it != options_.end();
@@ -1210,6 +1226,8 @@ void P2PTransportChannel::AddRemoteCandidate(const Candidate& candidate) {
 
   Candidate new_remote_candidate(candidate);
   new_remote_candidate.set_generation(generation);
+  new_remote_candidate.set_transport_name(transport_name());
+
   // ICE candidates don't need to have username and password set, but
   // the code below this (specifically, ConnectionRequest::Prepare in
   // port.cc) uses the remote candidates's username.  So, we set it
@@ -1460,6 +1478,8 @@ bool P2PTransportChannel::CreateConnection(PortInterface* port,
                                            const Candidate& remote_candidate,
                                            PortInterface* origin_port) {
   RTC_DCHECK_RUN_ON(network_thread_);
+  RTC_DCHECK(!transport_name().empty());
+  // RTC_DCHECK(!port->content_name().empty());
   if (!port->SupportsProtocol(remote_candidate.protocol())) {
     return false;
   }
@@ -1894,7 +1914,7 @@ void P2PTransportChannel::SwitchSelectedConnectionInternal(
       pair_change.estimated_disconnected_time_ms = 0;
     }
     if (candidate_pair_change_callback_) {
-      candidate_pair_change_callback_(pair_change);
+      candidate_pair_change_callback_(pair_change, transport_name());
     }
   }
 
