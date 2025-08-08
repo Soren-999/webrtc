@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d7843f_930642a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-08T14:48:08Z",
+      "side": 1,
+      "message": "danilchap@: PTAL at PS1 first. I *think* this went wrong because ArrayView::size is constexpr and that is intentional, in particular for the unit tests?\n\nSo we can not apply rule in general but it was still useful to do once.",
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
