@@ -11,17 +11,15 @@
 #ifndef VIDEO_CORRUPTION_DETECTION_GENERIC_MAPPING_FUNCTIONS_H_
 #define VIDEO_CORRUPTION_DETECTION_GENERIC_MAPPING_FUNCTIONS_H_
 
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 #include "api/video/video_codec_type.h"
 
 namespace webrtc {
 
 // TODO: bugs.webrtc.org/358039777 - Remove when downstream usage is gone.
-using FilterSettings = CorruptionDetectionFilterSettings;
+using FilterSettings = FilterSettings;
 
-CorruptionDetectionFilterSettings GetCorruptionFilterSettings(
-    int qp,
-    VideoCodecType codec_type);
+FilterSettings GetCorruptionFilterSettings(int qp, VideoCodecType codec_type);
 
 }  // namespace webrtc
 

@@ -14,7 +14,7 @@
 #include <cmath>
 #include <variant>
 
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -65,9 +65,8 @@ CorruptionDetectionSettingsGenerator::CorruptionDetectionSettingsGenerator(
   ValidateParameters(default_error_thresholds, transient_params);
 }
 
-CorruptionDetectionFilterSettings CorruptionDetectionSettingsGenerator::OnFrame(
-    bool is_keyframe,
-    int qp) {
+FilterSettings CorruptionDetectionSettingsGenerator::OnFrame(bool is_keyframe,
+                                                             int qp) {
   double std_dev = CalculateStdDev(qp);
   int y_err = error_thresholds_.luma;
   int uv_err = error_thresholds_.chroma;
@@ -106,9 +105,9 @@ CorruptionDetectionFilterSettings CorruptionDetectionSettingsGenerator::OnFrame(
   std_dev = std::max(std_dev, transient_params_.std_dev_lower_bound);
   std_dev = std::min(std_dev, 40.0);
 
-  return CorruptionDetectionFilterSettings{.std_dev = std_dev,
-                                           .luma_error_threshold = y_err,
-                                           .chroma_error_threshold = uv_err};
+  return FilterSettings{.std_dev = std_dev,
+                        .luma_error_threshold = y_err,
+                        .chroma_error_threshold = uv_err};
 }
 
 double CorruptionDetectionSettingsGenerator::CalculateStdDev(int qp) const {

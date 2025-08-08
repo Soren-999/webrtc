@@ -23,7 +23,7 @@
 #include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
 #include "api/video/color_space.h"
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 #include "api/video/video_codec_constants.h"
 #include "api/video/video_content_type.h"
 #include "api/video/video_frame_type.h"
@@ -226,12 +226,11 @@ class RTC_EXPORT EncodedImage {
   VideoContentType contentType() const { return content_type_; }
   VideoRotation rotation() const { return rotation_; }
 
-  std::optional<CorruptionDetectionFilterSettings>
-  corruption_detection_filter_settings() const {
+  std::optional<FilterSettings> corruption_detection_filter_settings() const {
     return corruption_detection_filter_settings_;
   }
   void set_corruption_detection_filter_settings(
-      const CorruptionDetectionFilterSettings& settings) {
+      const FilterSettings& settings) {
     corruption_detection_filter_settings_ = settings;
   }
 
@@ -294,8 +293,7 @@ class RTC_EXPORT EncodedImage {
   // Filter settings for corruption detection suggested by the encoder
   // implementation, if any. Otherwise generic per-codec-type settings will be
   // used.
-  std::optional<CorruptionDetectionFilterSettings>
-      corruption_detection_filter_settings_;
+  std::optional<FilterSettings> corruption_detection_filter_settings_;
 };
 
 }  // namespace webrtc

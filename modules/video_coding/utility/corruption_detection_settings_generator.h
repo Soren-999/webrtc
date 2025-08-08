@@ -14,7 +14,7 @@
 #include <optional>
 #include <variant>
 
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 
 namespace webrtc {
 
@@ -73,7 +73,7 @@ class CorruptionDetectionSettingsGenerator {
       const ErrorThresholds& default_error_thresholds,
       const TransientParameters& transient_params);
 
-  CorruptionDetectionFilterSettings OnFrame(bool is_keyframe, int qp);
+  FilterSettings OnFrame(bool is_keyframe, int qp);
 
  private:
   double CalculateStdDev(int qp) const;

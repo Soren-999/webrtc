@@ -19,7 +19,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 #include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame.h"
@@ -41,11 +41,11 @@ namespace {
 // can lead to frame buffer pools draining.
 constexpr size_t kMaxPendingFrames = 3;
 
-std::optional<CorruptionDetectionFilterSettings> GetCorruptionFilterSettings(
+std::optional<FilterSettings> GetCorruptionFilterSettings(
     const EncodedImage& encoded_image,
     VideoCodecType video_codec_type,
     int layer_id) {
-  std::optional<CorruptionDetectionFilterSettings> filter_settings =
+  std::optional<FilterSettings> filter_settings =
       encoded_image.corruption_detection_filter_settings();
 
   if (!filter_settings.has_value()) {
@@ -176,7 +176,7 @@ FrameInstrumentationGenerator::OnEncodedImage(
   RTC_DCHECK(captured_frame.has_value());
   RTC_DCHECK(!sample_coordinates.empty());
 
-  std::optional<CorruptionDetectionFilterSettings> filter_settings =
+  std::optional<FilterSettings> filter_settings =
       GetCorruptionFilterSettings(encoded_image, video_codec_type_, layer_id);
   if (!filter_settings.has_value()) {
     return std::nullopt;

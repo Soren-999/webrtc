@@ -18,7 +18,7 @@
 
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 #include "api/video/encoded_image.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_codec_type.h"
@@ -728,10 +728,8 @@ TEST(FrameInstrumentationGeneratorTest,
   encoded_image.SetFrameType(VideoFrameType::kVideoFrameKey);
   encoded_image._encodedWidth = kDefaultScaledWidth;
   encoded_image._encodedHeight = kDefaultScaledHeight;
-  encoded_image.set_corruption_detection_filter_settings(
-      CorruptionDetectionFilterSettings{.std_dev = 1.0,
-                                        .luma_error_threshold = 2,
-                                        .chroma_error_threshold = 3});
+  encoded_image.set_corruption_detection_filter_settings(FilterSettings{
+      .std_dev = 1.0, .luma_error_threshold = 2, .chroma_error_threshold = 3});
 
   generator.OnCapturedFrame(frame);
   std::optional<

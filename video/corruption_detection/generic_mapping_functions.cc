@@ -12,7 +12,7 @@
 
 #include <cmath>
 
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/video_codec.h"
 #include "rtc_base/checks.h"
@@ -81,13 +81,10 @@ double MapQpToOptimalStdDev(int qp, VideoCodecType codec_type) {
 
 }  // namespace
 
-CorruptionDetectionFilterSettings GetCorruptionFilterSettings(
-    int qp,
-    VideoCodecType codec_type) {
-  return CorruptionDetectionFilterSettings{
-      .std_dev = MapQpToOptimalStdDev(qp, codec_type),
-      .luma_error_threshold = LumaThreshold(codec_type),
-      .chroma_error_threshold = ChromaThreshold(codec_type)};
+FilterSettings GetCorruptionFilterSettings(int qp, VideoCodecType codec_type) {
+  return FilterSettings{.std_dev = MapQpToOptimalStdDev(qp, codec_type),
+                        .luma_error_threshold = LumaThreshold(codec_type),
+                        .chroma_error_threshold = ChromaThreshold(codec_type)};
 }
 
 }  // namespace webrtc

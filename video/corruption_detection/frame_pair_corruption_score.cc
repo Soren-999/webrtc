@@ -15,7 +15,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/scoped_refptr.h"
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "rtc_base/checks.h"
@@ -81,8 +81,7 @@ double FramePairCorruptionScorer::CalculateScore(
                               .set_video_frame_buffer(test_buffer.ToI420())
                               .build();
 
-  CorruptionDetectionFilterSettings filter_settings =
-      GetCorruptionFilterSettings(qp, codec_type_);
+  FilterSettings filter_settings = GetCorruptionFilterSettings(qp, codec_type_);
 
   const std::vector<FilteredSample> filtered_reference_sample_values =
       GetSampleValuesForFrame(reference_frame, halton_samples,

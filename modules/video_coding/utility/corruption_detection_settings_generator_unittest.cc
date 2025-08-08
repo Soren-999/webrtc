@@ -10,7 +10,7 @@
 
 #include "modules/video_coding/utility/corruption_detection_settings_generator.h"
 
-#include "api/video/corruption_detection_filter_settings.h"
+#include "api/video/corruption_detection/filter_settings.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -32,7 +32,7 @@ TEST(CorruptionDetectionSettingsGenerator, ExponentialFunctionStdDev) {
       CorruptionDetectionSettingsGenerator::TransientParameters{});
 
   // 0.006 * e^(0.01857465 * 20 + 4.26470513) ~= 0.612
-  CorruptionDetectionFilterSettings settings =
+  FilterSettings settings =
       settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/20);
   EXPECT_THAT(settings.std_dev, DoubleNear(0.612, 0.01));
 
@@ -51,7 +51,7 @@ TEST(CorruptionDetectionSettingsGenerator, ExponentialFunctionThresholds) {
                                                             .chroma = 6},
       CorruptionDetectionSettingsGenerator::TransientParameters{});
 
-  CorruptionDetectionFilterSettings settings =
+  FilterSettings settings =
       settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/20);
   EXPECT_EQ(settings.chroma_error_threshold, 6);
   EXPECT_EQ(settings.luma_error_threshold, 5);
@@ -65,7 +65,7 @@ TEST(CorruptionDetectionSettingsGenerator, RationalFunctionStdDev) {
       CorruptionDetectionSettingsGenerator::TransientParameters{});
 
   // (20 * -5.5) / (20 - 97) - 1 ~= 0.429
-  CorruptionDetectionFilterSettings settings =
+  FilterSettings settings =
       settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/20);
   EXPECT_THAT(settings.std_dev, DoubleNear(0.429, 0.01));
 
@@ -82,7 +82,7 @@ TEST(CorruptionDetectionSettingsGenerator, RationalFunctionThresholds) {
                                                             .chroma = 6},
       CorruptionDetectionSettingsGenerator::TransientParameters{});
 
-  CorruptionDetectionFilterSettings settings =
+  FilterSettings settings =
       settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/20);
   EXPECT_EQ(settings.chroma_error_threshold, 6);
   EXPECT_EQ(settings.luma_error_threshold, 5);
@@ -102,22 +102,18 @@ TEST(CorruptionDetectionSettingsGenerator, TransientStdDevOffset) {
       });
 
   EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/1),
-              Field(&CorruptionDetectionFilterSettings::std_dev,
-                    DoubleNear(4.0, 0.001)));
+              Field(&FilterSettings::std_dev, DoubleNear(4.0, 0.001)));
 
   // Second frame has std_dev ofset interpolated halfway between keyframe
   // (2.0 + 2.0) and default (2.0) => 3.0
   EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
-              Field(&CorruptionDetectionFilterSettings::std_dev,
-                    DoubleNear(3.0, 0.001)));
+              Field(&FilterSettings::std_dev, DoubleNear(3.0, 0.001)));
 
   EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
-              Field(&CorruptionDetectionFilterSettings::std_dev,
-                    DoubleNear(2.0, 0.001)));
+              Field(&FilterSettings::std_dev, DoubleNear(2.0, 0.001)));
 
   EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
-              Field(&CorruptionDetectionFilterSettings::std_dev,
-                    DoubleNear(2.0, 0.001)));
+              Field(&FilterSettings::std_dev, DoubleNear(2.0, 0.001)));
 }
 
 TEST(CorruptionDetectionSettingsGenerator, TransientThresholdOffsets) {
@@ -133,34 +129,22 @@ TEST(CorruptionDetectionSettingsGenerator, TransientThresholdOffsets) {
           .keyframe_offset_duration_frames = 2,
       });
 
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/1),
-      AllOf(Field(&CorruptionDetectionFilterSettings::chroma_error_threshold,
-                  Eq(5)),
-            Field(&CorruptionDetectionFilterSettings::luma_error_threshold,
-                  Eq(4))));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/1),
+              AllOf(Field(&FilterSettings::chroma_error_threshold, Eq(5)),
+                    Field(&FilterSettings::luma_error_threshold, Eq(4))));
 
   // Second frame has offset interpolated halfway between keyframe and default.
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
-      AllOf(Field(&CorruptionDetectionFilterSettings::chroma_error_threshold,
-                  Eq(4)),
-            Field(&CorruptionDetectionFilterSettings::luma_error_threshold,
-                  Eq(3))));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
+              AllOf(Field(&FilterSettings::chroma_error_threshold, Eq(4)),
+                    Field(&FilterSettings::luma_error_threshold, Eq(3))));
 
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
-      AllOf(Field(&CorruptionDetectionFilterSettings::chroma_error_threshold,
-                  Eq(3)),
-            Field(&CorruptionDetectionFilterSettings::luma_error_threshold,
-                  Eq(2))));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
+              AllOf(Field(&FilterSettings::chroma_error_threshold, Eq(3)),
+                    Field(&FilterSettings::luma_error_threshold, Eq(2))));
 
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
-      AllOf(Field(&CorruptionDetectionFilterSettings::chroma_error_threshold,
-                  Eq(3)),
-            Field(&CorruptionDetectionFilterSettings::luma_error_threshold,
-                  Eq(2))));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/1),
+              AllOf(Field(&FilterSettings::chroma_error_threshold, Eq(3)),
+                    Field(&FilterSettings::luma_error_threshold, Eq(2))));
 }
 
 TEST(CorruptionDetectionSettingsGenerator, StdDevUpperBound) {
@@ -172,9 +156,8 @@ TEST(CorruptionDetectionSettingsGenerator, StdDevUpperBound) {
       CorruptionDetectionSettingsGenerator::TransientParameters{});
 
   // `std_dev` capped at max 40.0, which is the limit for the protocol.
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/1),
-      Field(&CorruptionDetectionFilterSettings::std_dev, DoubleEq(40.0)));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/1),
+              Field(&FilterSettings::std_dev, DoubleEq(40.0)));
 }
 
 TEST(CorruptionDetectionSettingsGenerator, StdDevLowerBound) {
@@ -187,9 +170,8 @@ TEST(CorruptionDetectionSettingsGenerator, StdDevLowerBound) {
           .std_dev_lower_bound = 5.0});
 
   // `std_dev` capped at lower bound of 5.0.
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/1),
-      Field(&CorruptionDetectionFilterSettings::std_dev, DoubleEq(5.0)));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/1),
+              Field(&FilterSettings::std_dev, DoubleEq(5.0)));
 }
 
 TEST(CorruptionDetectionSettingsGenerator, TreatsLargeQpChangeAsKeyFrame) {
@@ -207,24 +189,20 @@ TEST(CorruptionDetectionSettingsGenerator, TreatsLargeQpChangeAsKeyFrame) {
           .large_qp_change_threshold = 20});
 
   // +2 offset due to keyframe.
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/10),
-      Field(&CorruptionDetectionFilterSettings::luma_error_threshold, Eq(4)));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/true, /*qp=*/10),
+              Field(&FilterSettings::luma_error_threshold, Eq(4)));
 
   // Back to normal.
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/10),
-      Field(&CorruptionDetectionFilterSettings::luma_error_threshold, Eq(2)));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/10),
+              Field(&FilterSettings::luma_error_threshold, Eq(2)));
 
   // Large change in qp, treat as keyframe => add +2 offset.
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/30),
-      Field(&CorruptionDetectionFilterSettings::luma_error_threshold, Eq(4)));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/30),
+              Field(&FilterSettings::luma_error_threshold, Eq(4)));
 
   // Back to normal.
-  EXPECT_THAT(
-      settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/30),
-      Field(&CorruptionDetectionFilterSettings::luma_error_threshold, Eq(2)));
+  EXPECT_THAT(settings_generator.OnFrame(/*is_keyframe=*/false, /*qp=*/30),
+              Field(&FilterSettings::luma_error_threshold, Eq(2)));
 }
 
 }  // namespace webrtc
