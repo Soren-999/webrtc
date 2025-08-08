@@ -59,6 +59,7 @@
 #include "rtc_base/random.h"
 #include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/ntp_time.h"
+#include "test/create_test_environment.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -184,6 +185,11 @@ struct ReceiverMocks {
 };
 
 RTCPReceiver Create(ReceiverMocks& mocks) {
+  // TODO(danilchap): Decide if should replace clock with TimeController and
+  // just do not use its task queue/thread features,
+  // update CreateTestEnvironment to support SimulatedClock too, or just leave
+  // this as is.
+  Environment env2 = CreateTestEnvironment2(mocks.clock, mocks.field_trials);
   return RTCPReceiver(CreateEnvironment(&mocks.clock, CreateTestFieldTrialsPtr(
                                                           mocks.field_trials)),
                       mocks.config, &mocks.rtp_rtcp_impl);

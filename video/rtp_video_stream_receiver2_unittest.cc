@@ -21,7 +21,6 @@
 
 #include "api/array_view.h"
 #include "api/environment/environment.h"
-#include "api/environment/environment_factory.h"
 #include "api/frame_transformer_interface.h"
 #include "api/make_ref_counted.h"
 #include "api/rtp_headers.h"
@@ -63,7 +62,7 @@
 #include "rtc_base/byte_buffer.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "system_wrappers/include/ntp_time.h"
-#include "test/create_test_field_trials.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/mock_transport.h"
@@ -186,10 +185,9 @@ class RtpVideoStreamReceiver2Test : public ::testing::Test,
   RtpVideoStreamReceiver2Test() : RtpVideoStreamReceiver2Test("") {}
   explicit RtpVideoStreamReceiver2Test(std::string field_trials)
       : time_controller_(Timestamp::Millis(100)),
-        env_(CreateEnvironment(CreateTestFieldTrialsPtr(field_trials),
-                               time_controller_.GetClock(),
-                               time_controller_.GetTaskQueueFactory())),
-        task_queue_(time_controller_.GetTaskQueueFactory()->CreateTaskQueue(
+        env_(CreateTestEnvironment(
+            {.field_trials = field_trials, .time = &time_controller_})),
+        task_queue_(env_.task_queue_factory().CreateTaskQueue(
             "RtpVideoStreamReceiver2Test",
             TaskQueueFactory::Priority::NORMAL)),
         task_queue_setter_(task_queue_.get()),

@@ -52,6 +52,7 @@
 #include "modules/rtp_rtcp/mocks/mock_network_link_rtcp_observer.h"
 #include "modules/rtp_rtcp/mocks/mock_rtp_rtcp.h"
 #include "modules/rtp_rtcp/source/rtp_header_extensions.h"
+#include "test/create_test_environment.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -204,9 +205,10 @@ class ConfigHelper {
   }
 
   std::unique_ptr<internal::AudioSendStream> CreateAudioSendStream() {
+    Environment env2 = CreateTestEnvironment2(field_trials_, time_controller_);
     return std::make_unique<internal::AudioSendStream>(
-        CreateEnvironment(&field_trials_, time_controller_.GetClock(),
-                          time_controller_.GetTaskQueueFactory()),
+        CreateTestEnvironment(
+            {.field_trials = &field_trials_, .time = &time_controller_}),
         stream_config_, audio_state_, &rtp_transport_, &bitrate_allocator_,
         std::nullopt,
         std::unique_ptr<voe::ChannelSendInterface>(channel_send_));
