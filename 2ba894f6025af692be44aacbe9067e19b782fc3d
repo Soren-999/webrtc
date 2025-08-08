@@ -16,6 +16,122 @@
       "message": "danilchap@: PTAL at PS1 first. I *think* this went wrong because ArrayView::size is constexpr and that is intentional, in particular for the unit tests?\n\nSo we can not apply rule in general but it was still useful to do once.",
       "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e64ac5b_4fe56625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-08T14:58:53Z",
+      "side": 1,
+      "message": "Looking at this changes I have mixed feelings about this particular check.\nSome places looks better.\nSome places looks neutral (name already hints this is a static constant, and using it though variable produce more concise syntax)\nOne place looks clearly worse.",
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf05cee1_cc25e7c7",
+        "filename": "common_video/h265/h265_bitstream_parser_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-08T14:58:53Z",
+      "side": 1,
+      "message": "can this check also remove now unused variable?",
+      "fixSuggestions": [
+        {
+          "fixId": "68a040cb_ccddd9ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common_video/h265/h265_bitstream_parser_unittest.cc",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d72d8a_0f33b4d3",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-08T14:58:53Z",
+      "side": 1,
+      "message": "for symmetry would be nice to update this one too",
+      "range": {
+        "startLine": 735,
+        "startChar": 8,
+        "endLine": 735,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5856db2_571f8b36",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 735,
+                "startChar": 0,
+                "endLine": 736,
+                "endChar": 0
+              },
+              "replacement": "        AudioProcessing::Config::GainController1::kFixedDigital;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eda22ee_35651dec",
+        "filename": "modules/audio_processing/aec3/suppression_filter_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-08T14:58:53Z",
+      "side": 1,
+      "message": "this one looks less readable and more dangerous.\nif type would change to ArrayView with different size, this code would misbehave",
+      "range": {
+        "startLine": 110,
+        "startChar": 39,
+        "endLine": 110,
+        "endChar": 69
+      },
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
