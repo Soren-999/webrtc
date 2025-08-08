@@ -146,11 +146,23 @@ struct IceCandidateErrorEvent {
 };
 
 struct CandidatePairChangeEvent {
+  // A transport name (mid) is required for the CandidatePairChangeEvent so that
+  // IceCandidate instances can be constructed for the selected candidates.
+  explicit CandidatePairChangeEvent(const absl::string_view transport_name)
+      : transport_name_(transport_name) {}
+
+  absl::string_view transport_name() const { return transport_name_; }
+
   CandidatePair selected_candidate_pair;
   int64_t last_data_received_ms;
   std::string reason;
   // How long do we estimate that we've been disconnected.
   int64_t estimated_disconnected_time_ms;
+
+ private:
+  // Can only be assigned to via ctor or the implicit CandidatePairChangeEvent
+  // assignment operator.
+  std::string transport_name_;
 };
 
 typedef std::set<SocketAddress> ServerAddresses;
