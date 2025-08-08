@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b99589_59a1d04d",
+        "filename": "common_audio/resampler/sinc_resampler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-08T17:04:28Z",
+      "side": 1,
+      "message": "I suspect we will only know for sure once we have impartial bots!",
+      "parentUuid": "3e8fc28a_6363d667",
+      "revId": "4e88fd262b594cc679f3d0ff75b697bf474ec18a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579ae120_16d98ca8",
