@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a67984_ff6c1acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T14:33:40Z",
+      "side": 1,
+      "message": "Not exactly determined but 5-10 files would be my guess. This is about not only the messaging protocol but also about generating instrumentation data on the send side and evaluating it on the receive side...",
+      "parentUuid": "2721663c_c370614c",
+      "revId": "05610bf83c55c56447e6542667e62558e1b38343",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b6d8e8b3_ea2bb340",
@@ -114,6 +132,30 @@
       "side": 1,
       "message": "I think it also depends what you want to do with `CorruptionDetectionSettingsGenerator`. In that case, `SettingsGenerator` get even more generic (`Settings` is more used compared to `Filter`). Since we have all in one namespace nowadays it might be safer to prefix.",
       "parentUuid": "e07e1df6_a89d5bfc",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "05610bf83c55c56447e6542667e62558e1b38343",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c37330_a8cbf6ef",
+        "filename": "api/video/corruption_detection/filter_settings.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T14:33:40Z",
+      "side": 1,
+      "message": "Alright, I\u0027ll change the name back.",
+      "parentUuid": "bf259cff_d09e2725",
       "range": {
         "startLine": 21,
         "startChar": 7,
