@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8659d11_c792f883",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-08T10:35:03Z",
+      "side": 0,
+      "message": "removing this comment because it is not true, but in this test it seems it doesn\u0027t matter.",
+      "revId": "08a5f1148baf667b56ee662823493c0a1aeb62c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b664c4f_9fddadd0",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-08T10:35:03Z",
+      "side": 0,
+      "message": "Was doing some other refactoring, and this test kept failing. Took a while to understand why, and this comment really helped with that.",
+      "revId": "08a5f1148baf667b56ee662823493c0a1aeb62c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
