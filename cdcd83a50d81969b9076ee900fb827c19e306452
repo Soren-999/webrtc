@@ -73,6 +73,30 @@
       },
       "revId": "cdcd83a50d81969b9076ee900fb827c19e306452",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b166a3_c3e1bcd8",
+        "filename": "media/engine/simulcast_encoder_adapter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-08-08T08:22:26Z",
+      "side": 1,
+      "message": "Moved the IsMixedCodec function to be a member of VideoCodec in Patchset 16. Also, since there were no tests for the VideoCodec class, added api/video_codecs/test/video_codec_unittest.cc and moved the tests there.",
+      "parentUuid": "6339ca8d_9542f666",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "cdcd83a50d81969b9076ee900fb827c19e306452",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
