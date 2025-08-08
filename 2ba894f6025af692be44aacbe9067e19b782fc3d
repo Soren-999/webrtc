@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5138c1d0_0aaf67cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-08T16:07:14Z",
+      "side": 1,
+      "message": "I\u0027ll check if there is a way to say \"do not touch anything touching this block\" but NOLINTBEGIN is only affecting certain blocks.\n\nWhat the check does is reasonable but.. not for ArrayView.  I guess trying this manually every summer is sufficient, until we no longer need ArrayView ;-)",
+      "parentUuid": "15b9e022_182f4779",
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cf05cee1_cc25e7c7",
         "filename": "common_video/h265/h265_bitstream_parser_unittest.cc",
         "patchSetId": 7
@@ -129,6 +147,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25db8593_c856cc1b",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-08T16:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d72d8a_0f33b4d3",
+      "range": {
+        "startLine": 735,
+        "startChar": 8,
+        "endLine": 735,
+        "endChar": 36
+      },
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eda22ee_35651dec",
@@ -142,6 +184,30 @@
       "writtenOn": "2025-08-08T14:58:53Z",
       "side": 1,
       "message": "this one looks less readable and more dangerous.\nif type would change to ArrayView with different size, this code would misbehave",
+      "range": {
+        "startLine": 110,
+        "startChar": 39,
+        "endLine": 110,
+        "endChar": 69
+      },
+      "revId": "2ba894f6025af692be44aacbe9067e19b782fc3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20da9661_02c46ce4",
+        "filename": "modules/audio_processing/aec3/suppression_filter_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-08T16:07:14Z",
+      "side": 1,
+      "message": "Thanks for catching this, I missed that one when reverting!",
+      "parentUuid": "3eda22ee_35651dec",
       "range": {
         "startLine": 110,
         "startChar": 39,
