@@ -1004,31 +1004,6 @@ rtc_source_set("refcountedbase") {
   ]
 }
 
-rtc_library("ice_transport_factory") {
-  visibility = [ "*" ]
-  sources = [
-    "ice_transport_factory.cc",
-    "ice_transport_factory.h",
-  ]
-  deps = [
-    ":ice_transport_interface",
-    ":libjingle_peerconnection_api",
-    ":make_ref_counted",
-    ":packet_socket_factory",
-    ":scoped_refptr",
-    ":sequence_checker",
-    "../p2p:connection",
-    "../p2p:ice_transport_internal",
-    "../p2p:p2p_constants",
-    "../p2p:p2p_transport_channel",
-    "../p2p:port_allocator",
-    "../rtc_base:macromagic",
-    "../rtc_base:threading",
-    "../rtc_base/system:rtc_export",
-    "rtc_event_log",
-  ]
-}
-
 rtc_library("neteq_simulator_api") {
   visibility = [ "*" ]
   sources = [
