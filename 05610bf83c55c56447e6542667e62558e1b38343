@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2721663c_c370614c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-08-08T14:05:45Z",
+      "side": 1,
+      "message": "Hi Erik, this LGTM.\n\nBut I think you can also put this in api/video/ directly, IIUC these are going to be 3 files, right? If yes, I wonder if the extra directory is overkill since we have all the things mixed already in api/video.",
+      "parentUuid": "284e8b3b_91878623",
+      "revId": "05610bf83c55c56447e6542667e62558e1b38343",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b6d8e8b3_ea2bb340",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Yes and no. I agree it feels a little overloaded, but on the other it\u0027s only imported in very specific cases. I feel like in general we have prefixed with \"CorruptionDetection\" too often making the code quite verbose. Just one common example of not being super specific is `EncodedFrame` which technically should be `EncodedVideoFrame` to distinguish it from an encoded audio frame. Doesn\u0027t matter much since both types of frames a rarely used in the same place...\n\nBut I could be convinced either way I think.",
       "parentUuid": "b6d8e8b3_ea2bb340",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "05610bf83c55c56447e6542667e62558e1b38343",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf259cff_d09e2725",
+        "filename": "api/video/corruption_detection/filter_settings.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-08-08T14:05:45Z",
+      "side": 1,
+      "message": "I think it also depends what you want to do with `CorruptionDetectionSettingsGenerator`. In that case, `SettingsGenerator` get even more generic (`Settings` is more used compared to `Filter`). Since we have all in one namespace nowadays it might be safer to prefix.",
+      "parentUuid": "e07e1df6_a89d5bfc",
       "range": {
         "startLine": 21,
         "startChar": 7,
