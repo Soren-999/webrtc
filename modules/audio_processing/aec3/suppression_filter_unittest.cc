@@ -18,6 +18,7 @@
 #include <numeric>
 #include <vector>
 
+#include "api/array_view.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/aec3_fft.h"
 #include "modules/audio_processing/aec3/block.h"
@@ -106,7 +107,8 @@ TEST(SuppressionFilter, ComfortNoiseInUnityGain) {
     for (int channel = 0; channel < e.NumChannels(); ++channel) {
       const auto e_view = e.View(band, channel);
       const auto e_ref_view = e_ref.View(band, channel);
-      for (size_t sample = 0; sample < e_view.size(); ++sample) {
+      for (size_t sample = 0; sample < webrtc::ArrayView<float, 64>::size();
+           ++sample) {
         EXPECT_EQ(e_ref_view[sample], e_view[sample]);
       }
     }
