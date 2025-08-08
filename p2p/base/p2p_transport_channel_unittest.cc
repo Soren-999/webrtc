@@ -3859,8 +3859,9 @@ class P2PTransportChannelPingTest : public ::testing::Test,
     ch->SignalIceTransportStateChanged.connect(
         this, &P2PTransportChannelPingTest::OnChannelStateChanged);
     ch->SetCandidatePairChangeCallback(
-        [this](const CandidatePairChangeEvent& event) {
-          OnCandidatePairChanged(event);
+        [this](const CandidatePairChangeEvent& event,
+               absl::string_view transport_name) {
+          OnCandidatePairChanged(event, transport_name);
         });
   }
 
@@ -4001,7 +4002,9 @@ class P2PTransportChannelPingTest : public ::testing::Test,
   void OnChannelStateChanged(IceTransportInternal* channel) {
     channel_state_ = channel->GetState();
   }
-  void OnCandidatePairChanged(const CandidatePairChangeEvent& event) {
+  void OnCandidatePairChanged(const CandidatePairChangeEvent& event,
+                              absl::string_view transport_name) {
+    RTC_DCHECK(!transport_name.empty());
     last_candidate_change_event_ = event;
   }
 

@@ -372,7 +372,8 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
   sigslot::signal2<IceTransportInternal*, const Candidate&> SignalRouteChange;
 
   void SetCandidatePairChangeCallback(
-      absl::AnyInvocable<void(const CandidatePairChangeEvent&)> callback) {
+      absl::AnyInvocable<void(const CandidatePairChangeEvent&,
+                              absl::string_view)> callback) {
     RTC_DCHECK(!candidate_pair_change_callback_);
     candidate_pair_change_callback_ = std::move(callback);
   }
@@ -434,7 +435,8 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
   absl::AnyInvocable<void(IceTransportInternal*, const Candidates&)>
       candidates_removed_callback_;
 
-  absl::AnyInvocable<void(const CandidatePairChangeEvent&)>
+  // TODO(tommi): Include transport name (i.e. mid) here.
+  absl::AnyInvocable<void(const CandidatePairChangeEvent&, absl::string_view)>
       candidate_pair_change_callback_;
 };
 
