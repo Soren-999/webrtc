@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83d9a6a_9872cc85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-08T12:51:01Z",
+      "side": 1,
+      "message": "Looks good: LGTM.\nCannot officially vote though.",
+      "revId": "05610bf83c55c56447e6542667e62558e1b38343",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d8e8b3_ea2bb340",
+        "filename": "api/video/corruption_detection/filter_settings.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-08T12:51:01Z",
+      "side": 1,
+      "message": "Feels like better to keep it as `CorruptionDetectionFilterSettings`. Feels like `FilterSettings` is very general, but your call :)",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "05610bf83c55c56447e6542667e62558e1b38343",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
