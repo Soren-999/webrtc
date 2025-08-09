@@ -16,6 +16,94 @@
       "message": "moar TimeDelta! (how long has this been ongoing?)",
       "revId": "34ba1716de1903e9c2ac1c9538e6189247400b54",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905dfeba_86d7518b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-09T08:37:58Z",
+      "side": 1,
+      "message": "That one is eternal until someone would automate such updating.\nSuch bug exist mostly to document direction that we want to move in.",
+      "parentUuid": "506080d0_7a9304da",
+      "revId": "34ba1716de1903e9c2ac1c9538e6189247400b54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a85f33_dc52c4af",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-09T08:37:58Z",
+      "side": 1,
+      "message": "What is special about the 1st member that you initialize it explicitly?\nI suggest not to, but still use empty bracers so that primitive types would be set to 0",
+      "fixSuggestions": [
+        {
+          "fixId": "69813dbb_bcf426ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send.cc",
+              "range": {
+                "startLine": 796,
+                "startChar": 0,
+                "endLine": 797,
+                "endChar": 0
+              },
+              "replacement": "  ChannelSendStatistics stats \u003d {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34ba1716de1903e9c2ac1c9538e6189247400b54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52768e30_3bbc6160",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-09T08:37:58Z",
+      "side": 1,
+      "message": "So zero RTT would still be unsupported...\nMay be store rtt in stats as optional\u003cTimeDelta\u003e\nOr postpone such change to another CL as it is out of scope",
+      "fixSuggestions": [
+        {
+          "fixId": "e85c8a53_3313efc3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send.cc",
+              "range": {
+                "startLine": 796,
+                "startChar": 0,
+                "endLine": 798,
+                "endChar": 0
+              },
+              "replacement": "  ChannelSendStatistics stats;\n  stats.round_trip_time \u003d rtp_rtcp_-\u003eLastRtt();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34ba1716de1903e9c2ac1c9538e6189247400b54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
