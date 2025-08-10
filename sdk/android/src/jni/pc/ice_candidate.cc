@@ -52,7 +52,17 @@ std::unique_ptr<IceCandidate> JavaToNativeCandidate(
 
 ScopedJavaLocalRef<jobject> NativeToJavaCandidate(JNIEnv* env,
                                                   const Candidate& candidate) {
+  // The `transport_name` property is set to the mid of the candidate as part
+  // of the PeerConnection::OnIceCandidatesRemoved() callback since that legacy
+  // code path was based on the Candidate type and not IceCandidate.
+  // TODO(tommi): In the case of the OnIceSelectedCandidatePairChanged callback,
+  // look into how the transport_name() property affects the callback. The
+  // property seems to often be empty in that case (at least for the local
+  // candidate).
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
   return NativeToJavaIceCandidate(env, candidate.transport_name(), candidate);
+#pragma clang diagnostic pop
 }
 
 ScopedJavaLocalRef<jobject> NativeToJavaIceCandidate(
