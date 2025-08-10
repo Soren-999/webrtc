@@ -407,6 +407,15 @@ P2PTransportChannel::GetSelectedCandidatePair() const {
   pair.local = SanitizeLocalCandidate(selected_connection_->local_candidate());
   pair.remote =
       SanitizeRemoteCandidate(selected_connection_->remote_candidate());
+  // TODO(tommi): Look into how/if transport_name() might be used for this
+  // notification. On Android, the jni layers might create an IceCandidate
+  // object based on it (with -1 for the index). The local candidate
+  // seems to reliably be empty, but the remote candidate might not be.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  RTC_DCHECK(pair.local.transport_name().empty());  // passes.
+  // RTC_DCHECK(pair.remote.transport_name().empty());  // fails for many tests.
+#pragma clang diagnostic pop
   return pair;
 }
 

@@ -368,7 +368,10 @@ void PeerConnectionDelegateAdapter::OnIceCandidatesRemoved(
   NSMutableArray *ice_candidates =
       [NSMutableArray arrayWithCapacity:candidates.size()];
   for (const auto &candidate : candidates) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     IceCandidate candidate_wrapper(candidate.transport_name(), -1, candidate);
+#pragma clang diagnostic pop
     RTC_OBJC_TYPE(RTCIceCandidate) *ice_candidate =
         [[RTC_OBJC_TYPE(RTCIceCandidate) alloc]
             initWithNativeCandidate:&candidate_wrapper];
