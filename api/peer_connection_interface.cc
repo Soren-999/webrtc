@@ -39,6 +39,14 @@ PeerConnectionInterface::RTCConfiguration::RTCConfiguration(
   }
 }
 
+void PeerConnectionObserver::OnIceCandidateRemoved(
+    const IceCandidate* candidate) {
+  // Backwards compatibility stub implementation while downstream code is
+  // migrated over to `OnIceCandidateRemoved` and away from
+  // `OnIceCandidatesRemoved`.
+  OnIceCandidatesRemoved({candidate->candidate()});
+}
+
 PeerConnectionInterface::RTCConfiguration::~RTCConfiguration() = default;
 
 PeerConnectionDependencies::PeerConnectionDependencies(

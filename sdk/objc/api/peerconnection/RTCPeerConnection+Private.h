@@ -64,6 +64,7 @@ class PeerConnectionDelegateAdapter : public PeerConnectionObserver {
 
   void OnIceCandidatesRemoved(
       const std::vector<webrtc::Candidate> &candidates) override;
+  void OnIceCandidateRemoved(const webrtc::IceCandidate *candidate) override;
 
   void OnIceSelectedCandidatePairChanged(
       const webrtc::CandidatePairChangeEvent &event) override;
