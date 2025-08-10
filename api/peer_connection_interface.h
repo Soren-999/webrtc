@@ -1323,8 +1323,13 @@ class PeerConnectionObserver {
   // Ice candidates have been removed.
   // TODO(honghaiz): Make this a pure virtual method when all its subclasses
   // implement it.
+  // TODO(tommi): Mark as deprecated.
   virtual void OnIceCandidatesRemoved(
       const std::vector<Candidate>& /* candidates */) {}
+
+  // TODO(tommi): Make pure virtual when `OnIceCandidatesRemoved` can be
+  // removed.
+  virtual void OnIceCandidateRemoved(const IceCandidate* candidate);
 
   // Called when the ICE connection receiving status changes.
   virtual void OnIceConnectionReceivingChange(bool /* receiving */) {}
