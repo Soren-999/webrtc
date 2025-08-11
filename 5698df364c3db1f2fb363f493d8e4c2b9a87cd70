@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55629cfd_0575f85a",
+        "filename": "test/create_test_environment.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-11T08:47:31Z",
+      "side": 1,
+      "message": "I doesn\u0027t make sense to pass nullptr explicitly (and with variant having both raw and unique_ptr it won\u0027t even compile).\n\ndefault behavior is to not specify field trials, which would use default constructed variant, which would be empty field trials string which would produce expected default test field trials. (I do not mind adding monostate to be more explicit about the default, but not sure it is needed)\n\nHowever there are scenarios where test fixtures takes field trials pointer as a construction parameter and that pointer can be null. It is possible to handle such case in those tests, but it looks neater to handle nullptr here, and create test specific defaults instead of prod specific defaults for the field trials.\n\nHm, can\u0027t find such example in this patch, so I\u0027ll forbid nullptr, at least for now and rerun tests to see if any would actually rely on nullptr.",
+      "parentUuid": "5adc7f93_24889425",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "5698df364c3db1f2fb363f493d8e4c2b9a87cd70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d82ed7e_7aa0600e",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "5698df364c3db1f2fb363f493d8e4c2b9a87cd70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00a60b6_a67f50a7",
+        "filename": "test/create_test_environment.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-11T08:47:31Z",
+      "side": 1,
+      "message": "There are test fixtures that want to pass field trials without ownership.\nFor example see `test/call_test.cc\u0027 - there ownership of the FieldTrials is kept in the fixture. Some individual tests adjust field trials before starting testing the main behavior.\n\n(Long-term likely prefer those test to be refactored differentely where fixture doesn\u0027t own FieldTrials or Environment, but that is a bigger change)",
+      "parentUuid": "6d82ed7e_7aa0600e",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 30
+      },
       "revId": "5698df364c3db1f2fb363f493d8e4c2b9a87cd70",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
