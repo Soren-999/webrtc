@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f4bda4_13031c32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-11T17:32:20Z",
+      "side": 1,
+      "message": "ping. Please take your seats while we prepare for take off ;-)",
+      "revId": "2536d5bc43188b774d3d0b5da127b35ea81a98d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
