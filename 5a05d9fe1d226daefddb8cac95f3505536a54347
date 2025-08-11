@@ -16,6 +16,24 @@
       "message": "poked moz peeps (Andreas \\o) if that would be useful to them.",
       "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47874e7_351b2652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-08-11T06:02:40Z",
+      "side": 1,
+      "message": "It is useful, thanks. One thought is that guarding the relevant video stream stats members with the same flag might help disoverability.",
+      "parentUuid": "49266d56_7ae7ad14",
+      "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
