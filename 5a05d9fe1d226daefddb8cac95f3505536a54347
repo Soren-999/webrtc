@@ -34,6 +34,29 @@
       "parentUuid": "49266d56_7ae7ad14",
       "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb81571_40d37946",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-08-11T06:53:33Z",
+      "side": 1,
+      "message": "Nit: I think it is better to use a self explaining macro here. Something like `WEBRTC_ENCODER_PSNR_STATS`.\n\nAlso, would a field trial be better in this case? That would allow to try this without having to re-compile.",
+      "range": {
+        "startLine": 376,
+        "startChar": 18,
+        "endLine": 376,
+        "endChar": 29
+      },
+      "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
