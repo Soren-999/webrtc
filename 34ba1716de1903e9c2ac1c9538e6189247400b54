@@ -91,6 +91,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "849afcb1_4549ac3e",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-11T16:32:41Z",
+      "side": 1,
+      "message": "lg :)",
+      "parentUuid": "6260030b_410256d1",
+      "revId": "34ba1716de1903e9c2ac1c9538e6189247400b54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "52768e30_3bbc6160",
         "filename": "audio/channel_send.cc",
         "patchSetId": 4
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "I think 0 is actually fine since that is the semantics you find in RTCP for some fields (e.g. DLSR) which then translates into the RTT. Will check though.",
       "parentUuid": "52768e30_3bbc6160",
+      "revId": "34ba1716de1903e9c2ac1c9538e6189247400b54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aade1ce_32cb17f6",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-11T16:32:41Z",
+      "side": 1,
+      "message": "not for RTT though, just for \u0027absolute\u0027 timestamps.\nAnyway, this is not a new behavior, so no need to change it.",
+      "parentUuid": "a350e80a_77ac8a8e",
       "revId": "34ba1716de1903e9c2ac1c9538e6189247400b54",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
