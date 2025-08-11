@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adc7f93_24889425",
+        "filename": "test/create_test_environment.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-11T07:08:14Z",
+      "side": 1,
+      "message": "It doesn\u0027t make so much sense to pass null? I would rather use std::monostate to specify no value, and all the pointers should be non-null to avoid confusion.",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "5698df364c3db1f2fb363f493d8e4c2b9a87cd70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d82ed7e_7aa0600e",
+        "filename": "test/create_test_environment.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-11T07:08:14Z",
+      "side": 1,
+      "message": "Why both a pointer and a unique_ptr? I think it makes sense to only have the unique_ptr.",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "16e94d13_1fd14357",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/create_test_environment.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5698df364c3db1f2fb363f493d8e4c2b9a87cd70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
