@@ -82,6 +82,14 @@ ScopedJavaLocalRef<jobjectArray> NativeToJavaCandidateArray(
                                  &NativeToJavaCandidate);
 }
 
+ScopedJavaLocalRef<jobjectArray> NativeToJavaCandidateArray(
+    JNIEnv* jni,
+    const IceCandidate* candidate) {
+  return NativeToJavaObjectArray(jni, {candidate},
+                                 org_webrtc_IceCandidate_clazz(jni),
+                                 &NativeToIceJavaCandidate);
+}
+
 PeerConnectionInterface::IceTransportsType JavaToNativeIceTransportsType(
     JNIEnv* jni,
     const JavaRef<jobject>& j_ice_transports_type) {
