@@ -10,6 +10,7 @@
 
 #include "api/peer_connection_interface.h"
 
+#include "api/jsep.h"
 #include "pc/media_factory.h"
 
 namespace webrtc {

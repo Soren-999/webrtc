@@ -138,8 +138,12 @@ class LambdaPeerConnectionObserver final : public PeerConnectionObserver {
   }
   void OnIceCandidatesRemoved(
       const std::vector<Candidate>& candidates) override {
-    for (const auto& handler : handlers_->on_ice_candidates_removed)
-      handler(candidates);
+    RTC_DCHECK_NOTREACHED();
+  }
+  void OnIceCandidateRemoved(const IceCandidate* candidate) override {
+    for (const auto& handler : handlers_->on_ice_candidates_removed) {
+      handler(candidate);
+    }
   }
   void OnAddTrack(scoped_refptr<RtpReceiverInterface> receiver,
                   const std::vector<scoped_refptr<MediaStreamInterface>>&

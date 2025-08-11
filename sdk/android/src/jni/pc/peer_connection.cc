@@ -329,9 +329,16 @@ void PeerConnectionObserverJni::OnIceCandidateError(
 
 void PeerConnectionObserverJni::OnIceCandidatesRemoved(
     const std::vector<Candidate>& candidates) {
+  RTC_DCHECK_NOTREACHED();
+}
+
+void PeerConnectionObserverJni::OnIceCandidateRemoved(
+    const IceCandidate* candidate) {
   JNIEnv* env = AttachCurrentThreadIfNeeded();
   Java_Observer_onIceCandidatesRemoved(
-      env, j_observer_global_, NativeToJavaCandidateArray(env, candidates));
+      env, j_observer_global_,
+      NativeToJavaIceCandidate(env, candidate->sdp_mid(),
+                               {candidate->candidate()}));
 }
 
 void PeerConnectionObserverJni::OnSignalingChange(
