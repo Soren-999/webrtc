@@ -81,6 +81,30 @@
       },
       "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f2ae24_4b748d1e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-11T16:31:52Z",
+      "side": 1,
+      "message": "That is a better name. Not concerned about the binary size, what I want to avoid though is browsers calculating it without exposing it. I don\u0027t think Firefox uses field trials to guard.",
+      "parentUuid": "3f5576e6_7d040382",
+      "range": {
+        "startLine": 376,
+        "startChar": 18,
+        "endLine": 376,
+        "endChar": 29
+      },
+      "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
