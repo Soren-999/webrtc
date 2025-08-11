@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b491df55_7e99577f",
+        "filename": "audio/channel_receive.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-08-11T07:21:36Z",
+      "side": 1,
+      "message": "Should we use Clock::CurrentTime() instead?",
+      "range": {
+        "startLine": 661,
+        "startChar": 18,
+        "endLine": 661,
+        "endChar": 50
+      },
+      "revId": "5d9103e5b5ab7519f950d52c752d0e278f4cac10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
