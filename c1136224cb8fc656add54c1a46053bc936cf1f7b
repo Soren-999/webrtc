@@ -36,6 +36,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0e6560_78026044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-11T22:47:36Z",
+      "side": 1,
+      "message": "wait until you see the next \"our bundle handle is terrible\" issue (-:",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4126d1f7_e9f41c4c",
@@ -61,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2a3027b_df78564c",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-11T22:47:36Z",
+      "side": 1,
+      "message": "I pondered but that seemed harder and even TransportFeedbackAdapter is still under call/ while we would need pc/ (in particular JsepTransportController).\n\nAnd there is the design problem of current counters vs incremental ones, see the issue.",
+      "parentUuid": "4126d1f7_e9f41c4c",
+      "range": {
+        "startLine": 650,
+        "startChar": 6,
+        "endLine": 650,
+        "endChar": 34
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee6d2183_aa90f899",
         "filename": "call/rtp_transport_controller_send.h",
         "patchSetId": 2
@@ -72,6 +113,30 @@
       "writtenOn": "2025-08-11T07:25:03Z",
       "side": 1,
       "message": "why optional?",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 15
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6057bf94_9b6155f0",
+        "filename": "call/rtp_transport_controller_send.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-11T22:47:36Z",
+      "side": 1,
+      "message": "Mostly because that makes it easier to work with in stats where values are optional and it lets you express \"this was negotiated but hasn\u0027t received anything yet\"",
+      "parentUuid": "ee6d2183_aa90f899",
       "range": {
         "startLine": 148,
         "startChar": 7,
