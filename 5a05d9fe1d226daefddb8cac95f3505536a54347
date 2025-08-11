@@ -57,6 +57,30 @@
       },
       "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5576e6_7d040382",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-11T11:50:39Z",
+      "side": 1,
+      "message": "There already is a field trial. I\u0027m not sure we need to remove it from the psnr code from the binary entirely, unless there is binary size implications?\nWhen we\u0027ve rolled out that field trial in chrome land, we can always set the default field trial flag value to true only for chrome if we think other platforms should not be included initially. wdyt?",
+      "parentUuid": "bdb81571_40d37946",
+      "range": {
+        "startLine": 376,
+        "startChar": 18,
+        "endLine": 376,
+        "endChar": 29
+      },
+      "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
