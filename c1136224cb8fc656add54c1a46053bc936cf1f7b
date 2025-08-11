@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb570a36_717284bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-11T04:59:40Z",
+      "side": 1,
+      "message": "I think \"call/\" which assumes there is only a single bundle group is the wrong way to expose this.\n\nBut we can expose and change the implementation later, yay abstractions?",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
