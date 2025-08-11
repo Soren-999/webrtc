@@ -30,6 +30,7 @@
 #include "pc/session_description.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/string_encode.h"
 
 namespace webrtc {
 
@@ -563,7 +564,25 @@ SdpMungingType DetermineSdpMungingType(
       serialized_description == serialized_last_description) {
     return SdpMungingType::kNoModification;
   }
-  return SdpMungingType::kUnknownModification;
+  // Provocative log & crash - intended to get a log out when tests are
+  // doing SDP munging.
+  std::vector<absl::string_view> old_lines =
+      split(serialized_last_description, '\n');
+  std::vector<absl::string_view> new_lines =
+      split(serialized_description, '\n');
+  for (size_t line = 0; line < std::min(old_lines.size(), new_lines.size());
+       line++) {
+    if (old_lines[line] != new_lines[line]) {
+      RTC_LOG(LS_ERROR) << "Unknown modification at line " << line;
+      RTC_LOG(LS_ERROR) << "Old: " << old_lines[line];
+      RTC_LOG(LS_ERROR) << "New: " << new_lines[line];
+      break;
+    }
+  }
+  // If, weirdly, the difference is only appended lines in one of the descs,
+  // we'll not log, but still crash.
+  RTC_FATAL() << "old SDP:" << *last_created_desc << "new SDP:" << *sdesc;
+  // return SdpMungingType::kUnknownModification;
 }
 
 // Similar to DetermineSdpMungingType, but only checks whether the ICE ufrag or
