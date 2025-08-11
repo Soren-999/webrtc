@@ -109,6 +109,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fc54e80b_1edd0993",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-11T18:09:55Z",
+      "side": 1,
+      "message": "oh there is modernize-use-designated-initializers:\n  https://clang.llvm.org/extra/clang-tidy/checks/modernize/use-designated-initializers.html\nand the output looks fairly nice (10k line diff touching 168 files, whoops).\nWe just need a `sed` command to remove ~500 `/*name\u003d*/.name\u003d` comments.\n\nSadly it is not smart enough to recognize the \"init, then set values and automaticalyl fold but I hope we can recognize those cases when looking at the diff.",
+      "parentUuid": "849afcb1_4549ac3e",
+      "revId": "34ba1716de1903e9c2ac1c9538e6189247400b54",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "52768e30_3bbc6160",
         "filename": "audio/channel_send.cc",
         "patchSetId": 4
