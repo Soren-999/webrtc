@@ -11,9 +11,11 @@
 #include "modules/audio_coding/neteq/tools/neteq_event_log_input.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <utility>
 #include <vector>
 
 #include "api/rtp_headers.h"
@@ -22,6 +24,7 @@
 #include "logging/rtc_event_log/events/rtc_event_neteq_set_minimum_delay.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "modules/audio_coding/neteq/tools/neteq_input.h"
+#include "modules/rtp_rtcp/source/rtp_packet_received.h"
 
 namespace webrtc {
 namespace test {
@@ -42,22 +45,14 @@ class NetEqEventLogInput : public NetEqInput {
         neteq_set_minimum_delay_events_it_(
             neteq_set_minimum_delay_events_.begin()),
         end_time_ms_(end_time_ms) {
+    next_packet_ = CreateNextPacket();
+
     // Ignore all output events before the first packet.
     while (output_events_it_ != output_events_.end() &&
            output_events_it_->log_time_ms() <
                packet_stream_it_->log_time_ms()) {
       ++output_events_it_;
     }
-  }
-
-  std::optional<int64_t> NextPacketTime() const override {
-    if (packet_stream_it_ == packet_stream_.end()) {
-      return std::nullopt;
-    }
-    if (end_time_ms_ && packet_stream_it_->rtp.log_time_ms() > *end_time_ms_) {
-      return std::nullopt;
-    }
-    return packet_stream_it_->rtp.log_time_ms();
   }
 
   std::optional<int64_t> NextOutputEventTime() const override {
@@ -84,22 +79,12 @@ class NetEqEventLogInput : public NetEqInput {
         neteq_set_minimum_delay_events_it_->minimum_delay_ms);
   }
 
-  std::unique_ptr<PacketData> PopPacket() override {
+  std::unique_ptr<RtpPacketReceived> PopPacket() override {
     if (packet_stream_it_ == packet_stream_.end()) {
       return nullptr;
     }
-    auto packet_data = std::make_unique<PacketData>();
-    packet_data->header = packet_stream_it_->rtp.header;
-    packet_data->time_ms = packet_stream_it_->rtp.log_time_ms();
-
-    // This is a header-only "dummy" packet. Set the payload to all zeros, with
-    // length according to the virtual length.
-    packet_data->payload.SetSize(packet_stream_it_->rtp.total_length -
-                                 packet_stream_it_->rtp.header_length);
-    std::fill_n(packet_data->payload.data(), packet_data->payload.size(), 0);
-
     ++packet_stream_it_;
-    return packet_data;
+    return std::exchange(next_packet_, CreateNextPacket());
   }
 
   void AdvanceOutputEvent() override {
@@ -117,16 +102,43 @@ class NetEqEventLogInput : public NetEqInput {
 
   bool ended() const override { return !NextEventTime(); }
 
-  std::optional<RTPHeader> NextHeader() const override {
-    if (packet_stream_it_ == packet_stream_.end()) {
-      return std::nullopt;
-    }
-    return packet_stream_it_->rtp.header;
+  const RtpPacketReceived* NextPacket() const override {
+    return next_packet_.get();
   }
 
  private:
+  std::unique_ptr<RtpPacketReceived> CreateNextPacket() {
+    if (packet_stream_it_ == packet_stream_.end()) {
+      return nullptr;
+    }
+    const LoggedRtpPacket& logged = packet_stream_it_->rtp;
+    if (end_time_ms_.has_value() && logged.log_time_ms() > *end_time_ms_) {
+      return nullptr;
+    }
+
+    auto rtp_packet = std::make_unique<RtpPacketReceived>();
+    rtp_packet->SetPayloadType(logged.header.payloadType);
+    rtp_packet->SetMarker(logged.header.markerBit);
+    rtp_packet->SetSequenceNumber(logged.header.sequenceNumber);
+    rtp_packet->SetTimestamp(logged.header.timestamp);
+    rtp_packet->SetSsrc(logged.header.ssrc);
+    // TODO: bugs.webrtc.org/42225366 - Convert more information from RTPHeader
+    // if NetEQ would need it.
+    // When LoggedRtpPacket would switch from RTPHeader to RtpPacket for the
+    // saved header, then copying it here would become much simpler.
+
+    rtp_packet->set_arrival_time(logged.log_time());
+
+    // This is a header-only "dummy" packet. Set the payload to all zeros, with
+    // length according to the virtual length.
+    size_t payload_size = logged.total_length - logged.header_length;
+    std::fill_n(rtp_packet->AllocatePayload(payload_size), payload_size, 0);
+    return rtp_packet;
+  }
+
   const std::vector<LoggedRtpPacketIncoming> packet_stream_;
   std::vector<LoggedRtpPacketIncoming>::const_iterator packet_stream_it_;
+  std::unique_ptr<RtpPacketReceived> next_packet_;
   const std::vector<LoggedAudioPlayoutEvent> output_events_;
   std::vector<LoggedAudioPlayoutEvent>::const_iterator output_events_it_;
   const std::vector<LoggedNetEqSetMinimumDelayEvent>

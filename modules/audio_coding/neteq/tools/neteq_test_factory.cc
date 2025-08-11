@@ -31,7 +31,6 @@
 #include "api/make_ref_counted.h"
 #include "api/neteq/neteq.h"
 #include "api/neteq/neteq_factory.h"
-#include "api/rtp_headers.h"
 #include "api/scoped_refptr.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "modules/audio_coding/neteq/tools/audio_sink.h"
@@ -49,7 +48,7 @@
 #include "modules/audio_coding/neteq/tools/output_wav_file.h"
 #include "modules/audio_coding/neteq/tools/rtp_file_source.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
-#include "rtc_base/checks.h"
+#include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "test/function_audio_decoder_factory.h"
 
 namespace webrtc {
@@ -90,16 +89,15 @@ class SsrcSwitchDetector : public NetEqPostInsertPacket {
   explicit SsrcSwitchDetector(NetEqPostInsertPacket* other_callback)
       : other_callback_(other_callback) {}
 
-  void AfterInsertPacket(const NetEqInput::PacketData& packet,
+  void AfterInsertPacket(const RtpPacketReceived& packet,
                          NetEq* neteq) override {
-    if (last_ssrc_ && packet.header.ssrc != *last_ssrc_) {
+    if (last_ssrc_ && packet.Ssrc() != *last_ssrc_) {
       std::cout << "Changing streams from 0x" << std::hex << *last_ssrc_
-                << " to 0x" << std::hex << packet.header.ssrc << std::dec
-                << " (payload type "
-                << static_cast<int>(packet.header.payloadType) << ")"
-                << std::endl;
+                << " to 0x" << std::hex << packet.Ssrc() << std::dec
+                << " (payload type " << static_cast<int>(packet.PayloadType())
+                << ")" << std::endl;
     }
-    last_ssrc_ = packet.header.ssrc;
+    last_ssrc_ = packet.Ssrc();
     if (other_callback_) {
       other_callback_->AfterInsertPacket(packet, neteq);
     }
@@ -208,13 +206,12 @@ std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTest(
   // Check the sample rate.
   std::optional<int> sample_rate_hz;
   std::set<std::pair<int, uint32_t>> discarded_pt_and_ssrc;
-  while (std::optional<RTPHeader> first_rtp_header = input->NextHeader()) {
-    RTC_DCHECK(first_rtp_header);
-    sample_rate_hz = CodecSampleRate(first_rtp_header->payloadType, config);
+  while (const RtpPacketReceived* first_rtp_header = input->NextPacket()) {
+    sample_rate_hz = CodecSampleRate(first_rtp_header->PayloadType(), config);
     if (sample_rate_hz) {
       std::cout << "Found valid packet with payload type "
-                << static_cast<int>(first_rtp_header->payloadType)
-                << " and SSRC 0x" << std::hex << first_rtp_header->ssrc
+                << static_cast<int>(first_rtp_header->PayloadType())
+                << " and SSRC 0x" << std::hex << first_rtp_header->Ssrc()
                 << std::dec << std::endl;
       if (config.initial_dummy_packets > 0) {
         std::cout << "Nr of initial dummy packets: "
@@ -226,8 +223,8 @@ std::unique_ptr<NetEqTest> NetEqTestFactory::InitializeTest(
     }
     // Discard this packet and move to the next. Keep track of discarded payload
     // types and SSRCs.
-    discarded_pt_and_ssrc.emplace(first_rtp_header->payloadType,
-                                  first_rtp_header->ssrc);
+    discarded_pt_and_ssrc.emplace(first_rtp_header->PayloadType(),
+                                  first_rtp_header->Ssrc());
     input->PopPacket();
   }
   if (!discarded_pt_and_ssrc.empty()) {
