@@ -16,6 +16,70 @@
       "message": "I think \"call/\" which assumes there is only a single bundle group is the wrong way to expose this.\n\nBut we can expose and change the implementation later, yay abstractions?",
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fac028_bba3e6e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-11T07:25:03Z",
+      "side": 1,
+      "message": "Yes, Call is a bad or even wrong abstraction. In practice we only really support one transport.",
+      "parentUuid": "fb570a36_717284bb",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4126d1f7_e9f41c4c",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-11T07:25:03Z",
+      "side": 1,
+      "message": "Have you thought about how to implement RTCRemoteInboundRtpStreamStats? \nI think that would make sense to do in TransportFeedbackAdapter and thus it might make sense to move these two counters there as well.",
+      "range": {
+        "startLine": 650,
+        "startChar": 6,
+        "endLine": 650,
+        "endChar": 34
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6d2183_aa90f899",
+        "filename": "call/rtp_transport_controller_send.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-11T07:25:03Z",
+      "side": 1,
+      "message": "why optional?",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 15
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
