@@ -48,7 +48,7 @@ int ResolveHostname(absl::string_view hostname,
                     std::vector<IPAddress>& addresses) {
   addresses.clear();
   struct addrinfo* result = nullptr;
-  struct addrinfo hints = {0};
+  struct addrinfo hints = {.ai_flags = 0};
   hints.ai_family = family;
   // `family` here will almost always be AF_UNSPEC, because `family` comes from
   // AsyncResolver::addr_.family(), which comes from a SocketAddress constructed

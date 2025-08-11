@@ -766,10 +766,10 @@ TEST_P(StunPortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
 }
 
 const IPAddressTypeTestConfig kAllIPAddressTypeTestConfigs[] = {
-    {"127.0.0.1", webrtc::IPAddressType::kLoopback},
-    {"localhost", webrtc::IPAddressType::kLoopback},
-    {"10.0.0.3", webrtc::IPAddressType::kPrivate},
-    {"1.1.1.1", webrtc::IPAddressType::kPublic},
+    {.address = "127.0.0.1", .address_type = webrtc::IPAddressType::kLoopback},
+    {.address = "localhost", .address_type = webrtc::IPAddressType::kLoopback},
+    {.address = "10.0.0.3", .address_type = webrtc::IPAddressType::kPrivate},
+    {.address = "1.1.1.1", .address_type = webrtc::IPAddressType::kPublic},
 };
 
 INSTANTIATE_TEST_SUITE_P(All,
@@ -797,34 +797,54 @@ struct LocalAreaNetworkPermissionTestConfig {
   absl::string_view address;
   bool should_succeed;
 } kAllLocalAreNetworkPermissionTestConfigs[] = {
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "127.0.0.1",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "10.0.0.3",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "1.1.1.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "::1",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied,
-     "fd00:4860:4860::8844",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied,
-     "2001:4860:4860::8888",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "127.0.0.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "10.0.0.3",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "1.1.1.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "::1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted,
-     "fd00:4860:4860::8844",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted,
-     "2001:4860:4860::8888",
-     /*should_succeed=*/true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "127.0.0.1",
+     .should_succeed = false},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "10.0.0.3",
+     .should_succeed = false},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "1.1.1.1",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "::1",
+     .should_succeed = false},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "fd00:4860:4860::8844",
+     .should_succeed = false},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "2001:4860:4860::8888",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "127.0.0.1",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "10.0.0.3",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "1.1.1.1",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "::1",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "fd00:4860:4860::8844",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "2001:4860:4860::8888",
+     .should_succeed = true},
 };
 
 class StunPortLocalNetworkAccessPermissionTest
@@ -1180,9 +1200,11 @@ TEST_P(StunIPv6PortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
 }
 
 const IPAddressTypeTestConfig kAllIPv6AddressTypeTestConfigs[] = {
-    {"::1", webrtc::IPAddressType::kLoopback},
-    {"fd00:4860:4860::8844", webrtc::IPAddressType::kPrivate},
-    {"2001:4860:4860::8888", webrtc::IPAddressType::kPublic},
+    {.address = "::1", .address_type = webrtc::IPAddressType::kLoopback},
+    {.address = "fd00:4860:4860::8844",
+     .address_type = webrtc::IPAddressType::kPrivate},
+    {.address = "2001:4860:4860::8888",
+     .address_type = webrtc::IPAddressType::kPublic},
 };
 
 INSTANTIATE_TEST_SUITE_P(All,

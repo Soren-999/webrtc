@@ -2188,13 +2188,14 @@ static struct IPAddressTypeTestConfig {
   absl::string_view address;
   IPAddressType address_type;
 } kAllIPAddressTypeTestConfigs[] = {
-    {"127.0.0.1", IPAddressType::kLoopback},
-    {"localhost", IPAddressType::kLoopback},
-    {"::1", IPAddressType::kLoopback},
-    {"10.0.0.3", IPAddressType::kPrivate},
-    {"fd00:4860:4860::8844", IPAddressType::kPrivate},
-    {"1.1.1.1", IPAddressType::kPublic},
-    {"2001:4860:4860::8888", IPAddressType::kPublic},
+    {.address = "127.0.0.1", .address_type = IPAddressType::kLoopback},
+    {.address = "localhost", .address_type = IPAddressType::kLoopback},
+    {.address = "::1", .address_type = IPAddressType::kLoopback},
+    {.address = "10.0.0.3", .address_type = IPAddressType::kPrivate},
+    {.address = "fd00:4860:4860::8844",
+     .address_type = IPAddressType::kPrivate},
+    {.address = "1.1.1.1", .address_type = IPAddressType::kPublic},
+    {.address = "2001:4860:4860::8888", .address_type = IPAddressType::kPublic},
 };
 
 // Used by the test framework to print the param value for parameterized tests.
@@ -2266,34 +2267,54 @@ struct LocalAreaNetworkPermissionTestConfig {
   absl::string_view address;
   bool should_succeed;
 } kAllLocalAreNetworkPermissionTestConfigs[] = {
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "127.0.0.1",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "10.0.0.3",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "1.1.1.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied, "::1",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied,
-     "fd00:4860:4860::8844",
-     /*should_succeed=*/false},
-    {webrtc::LocalNetworkAccessPermissionStatus::kDenied,
-     "2001:4860:4860::8888",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "127.0.0.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "10.0.0.3",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "1.1.1.1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted, "::1",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted,
-     "fd00:4860:4860::8844",
-     /*should_succeed=*/true},
-    {webrtc::LocalNetworkAccessPermissionStatus::kGranted,
-     "2001:4860:4860::8888",
-     /*should_succeed=*/true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "127.0.0.1",
+     .should_succeed = false},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "10.0.0.3",
+     .should_succeed = false},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "1.1.1.1",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "::1",
+     .should_succeed = false},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "fd00:4860:4860::8844",
+     .should_succeed = false},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kDenied,
+     .address = "2001:4860:4860::8888",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "127.0.0.1",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "10.0.0.3",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "1.1.1.1",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "::1",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "fd00:4860:4860::8844",
+     .should_succeed = true},
+    {.lna_permission_status =
+         webrtc::LocalNetworkAccessPermissionStatus::kGranted,
+     .address = "2001:4860:4860::8888",
+     .should_succeed = true},
 };
 
 class TurnPortLocalNetworkAccessPermissionTest
