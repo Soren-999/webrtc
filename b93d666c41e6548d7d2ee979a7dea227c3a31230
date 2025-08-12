@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f26873_ee85ba0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-12T11:13:00Z",
+      "side": 1,
+      "message": "Seems to me that with checkout_clang_tidy in .gclient, we should be able to do better than this.",
+      "revId": "b93d666c41e6548d7d2ee979a7dea227c3a31230",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
