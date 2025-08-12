@@ -96,6 +96,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "566bfbf1_ec86e02a",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-12T01:48:47Z",
+      "side": 1,
+      "message": "Thanks! I added the extra logic around `source_should_be_capturable`. Took me longer because I had some issues with the event firing. If the frame_pool_ internal buffer is full, no new frames will be produced, and the event will never fire (apparently frames are produced during the window minimization animation, which fills the buffer). So, I had to add some logic to flush the buffer prior to start listening for the events.",
+      "parentUuid": "44b0af5f_a3c87fc7",
+      "range": {
+        "startLine": 288,
+        "startChar": 6,
+        "endLine": 288,
+        "endChar": 29
+      },
+      "revId": "1d318de9e10d34754269f5a9f8c4616699b52ae7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "889ea7c9_0fca5419",
@@ -133,6 +157,30 @@
           ]
         }
       ],
+      "revId": "1d318de9e10d34754269f5a9f8c4616699b52ae7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3970b3de_88d1e9af",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 3735736
+      },
+      "writtenOn": "2025-08-12T01:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "889ea7c9_0fca5419",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 12
+      },
       "revId": "1d318de9e10d34754269f5a9f8c4616699b52ae7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
