@@ -87,6 +87,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55784c6_bc8fb33c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-12T18:32:28Z",
+      "side": 1,
+      "message": "On rereading what I put into the webrtc-stats document, I have to reverse my position.... (arguing with my former self is THE worst argument .... former self rarely changes his opinion....)",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42598a23_6f7f650d",
@@ -118,6 +135,24 @@
       "side": 1,
       "message": "the semantic for having nullopt is \"twcc/ccfb was not negotiated\"?",
       "parentUuid": "42598a23_6f7f650d",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ee8307_661c8eea",
+        "filename": "call/call.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-12T18:32:28Z",
+      "side": 1,
+      "message": "OK, https://www.w3.org/TR/webrtc-stats/#dictionary-rtcreceivedrtpstreamstats-members says \"Only reported if support for the \"ccfb\" feedback mechanism has been negotiated\" for a lot of these. I guess we should obey the words, then.....",
+      "parentUuid": "ecfe8e01_46f03cd4",
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
