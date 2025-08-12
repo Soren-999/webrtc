@@ -145,6 +145,30 @@
       },
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81654778_d5e26f28",
+        "filename": "call/rtp_transport_controller_send.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-12T07:21:59Z",
+      "side": 1,
+      "message": "Well, hta added ReceivedCongestionControlFeedbackCountForTesting to test that negotiation work and return the number of received packets of a type regardless of negotiation.  \nNow the function does not always count, only if negotiation is correct. To me it make more sense to just have a counter, regardless of negotiation. \n\nBut I think it would be better if hta review this cl.",
+      "parentUuid": "6057bf94_9b6155f0",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 15
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
