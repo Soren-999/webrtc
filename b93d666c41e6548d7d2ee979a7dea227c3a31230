@@ -16,6 +16,24 @@
       "message": "Seems to me that with checkout_clang_tidy in .gclient, we should be able to do better than this.",
       "revId": "b93d666c41e6548d7d2ee979a7dea227c3a31230",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4a0602_073c8022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-08-12T13:34:03Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromium/src/+/main/docs/clang_tidy.md#but-i-want-to-run-it-locally\nmy interpretation of this is \"you can get clang-tidy via gclient but not clang-apply-replacements\" -- the former might be more useful to a bot only checking the rules.\n\n`find . -name clang-tidy` shows it at `./third_party/llvm-build/Release+Asserts/bin/clang-tidy` for me.",
+      "parentUuid": "18f26873_ee85ba0a",
+      "revId": "b93d666c41e6548d7d2ee979a7dea227c3a31230",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
