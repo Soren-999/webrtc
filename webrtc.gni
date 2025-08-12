@@ -523,7 +523,7 @@ template("rtc_test") {
       use_default_launcher = false
       android_manifest = webrtc_root + "test/android/AndroidManifest.xml"
       use_raw_android_executable = false
-      min_sdk_version = 21
+      min_sdk_version = 23
       target_sdk_version = 24
       deps += [
         "//build/android/gtest_apk:native_test_instrumentation_test_runner_java",
@@ -1116,11 +1116,15 @@ if (is_mac || is_ios) {
         public_headers = get_target_outputs(
                 ":create_bracket_include_headers_$this_target_name")
 
-        deps += [
+        if (!defined(bundle_deps)) {
+          bundle_deps = []
+        }
+        bundle_deps += [
           ":copy_privacy_manifest_$this_target_name",
           ":copy_umbrella_header_$this_target_name",
-          ":create_bracket_include_headers_$this_target_name",
         ]
+
+        deps += [ ":create_bracket_include_headers_$this_target_name" ]
       }
     }
 
@@ -1176,11 +1180,9 @@ if (is_mac || is_ios) {
       deps = [ ":create_bracket_include_headers_$this_target_name" ]
     }
 
-    copy("copy_umbrella_header_$target_name") {
+    bundle_data("copy_umbrella_header_$target_name") {
       sources = [ umbrella_header_path ]
-      outputs =
-          [ "$root_out_dir/$output_name.framework/$headers_dir/$output_name.h" ]
-
+      outputs = [ "{{bundle_contents_dir}}/$headers_dir/$output_name.h" ]
       deps = [ ":umbrella_header_$target_name" ]
     }
 
@@ -1195,11 +1197,9 @@ if (is_mac || is_ios) {
       outputs = [ privacy_manifest_path ]
     }
 
-    copy("copy_privacy_manifest_$target_name") {
+    bundle_data("copy_privacy_manifest_$target_name") {
       sources = [ privacy_manifest_path ]
-      outputs =
-          [ "$root_out_dir/$output_name.framework/$privacy_manifest_out_path" ]
-
+      outputs = [ "{{bundle_contents_dir}}/$privacy_manifest_out_path" ]
       deps = [ ":create_privacy_manifest_$target_name" ]
     }
   }
