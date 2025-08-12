@@ -52,6 +52,24 @@
       "parentUuid": "4fba44bc_64495188",
       "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad906bd7_ce1c5aaa",
+        "filename": "sdk/android/native_api/jni/jni_int_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2025-08-12T08:59:12Z",
+      "side": 0,
+      "message": "Sorry, I was OOO shortly after the previous message, and before I could get a conclusion on that.\n\nBut it looks like we’re good to remove this file now!",
+      "parentUuid": "cfbb74b2_911a4e33",
+      "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
