@@ -786,12 +786,17 @@ class RTCStatsReportVerifier {
       } else {
         verifier.TestAttributeIsUndefined(outbound_stream.qp_sum);
       }
+      // TODO: bugs.webrtc.org/388070060 - currently guarded by field trial.
+      verifier.TestAttributeIsUndefined(outbound_stream.psnr_sum);
+      verifier.TestAttributeIsUndefined(outbound_stream.psnr_measurements);
     } else {
       verifier.TestAttributeIsUndefined(outbound_stream.fir_count);
       verifier.TestAttributeIsUndefined(outbound_stream.pli_count);
       verifier.TestAttributeIsIDReference(outbound_stream.media_source_id,
                                           RTCAudioSourceStats::kType);
       verifier.TestAttributeIsUndefined(outbound_stream.qp_sum);
+      verifier.TestAttributeIsUndefined(outbound_stream.psnr_sum);
+      verifier.TestAttributeIsUndefined(outbound_stream.psnr_measurements);
     }
     verifier.TestAttributeIsNonNegative<uint32_t>(outbound_stream.nack_count);
     verifier.TestAttributeIsOptionalIDReference(
