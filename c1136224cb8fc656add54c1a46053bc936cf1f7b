@@ -104,6 +104,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b35d6f_5bfd33b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-12T20:36:10Z",
+      "side": 1,
+      "message": "Calvin\u0026Hobbes time machine strip comes to mind ;-)",
+      "parentUuid": "a55784c6_bc8fb33c",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42598a23_6f7f650d",
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "OK, https://www.w3.org/TR/webrtc-stats/#dictionary-rtcreceivedrtpstreamstats-members says \"Only reported if support for the \"ccfb\" feedback mechanism has been negotiated\" for a lot of these. I guess we should obey the words, then.....",
       "parentUuid": "ecfe8e01_46f03cd4",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cd8ce9_39a73928",
+        "filename": "call/call.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-12T20:36:10Z",
+      "side": 1,
+      "message": "Past hta likes consistency as does current and future hta: if you gated presence on \"nonzero value\" and you tried to add ECT1 and CE (0 so not present) to get the total number of packets this would result in NaN.\n\nNow packetsReceivedWith* from https://w3c.github.io/webrtc-stats/#receivedrtpstats-dict* are not gated by that but that makes sense since you can receive packets with that marking and expose that on inbound-rtp without sending that via rtcp.",
+      "parentUuid": "c9ee8307_661c8eea",
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
