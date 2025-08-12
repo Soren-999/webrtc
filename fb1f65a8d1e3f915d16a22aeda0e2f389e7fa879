@@ -70,6 +70,24 @@
       "parentUuid": "cfbb74b2_911a4e33",
       "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7523c3c4_db138d3d",
+        "filename": "sdk/android/native_api/jni/jni_int_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-12T16:13:16Z",
+      "side": 0,
+      "message": "\"delete delete\" it is (sadly removing a file invalidates the +1)",
+      "parentUuid": "ad906bd7_ce1c5aaa",
+      "revId": "fb1f65a8d1e3f915d16a22aeda0e2f389e7fa879",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
