@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e0f15d_9ab57970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-12T20:17:16Z",
+      "side": 1,
+      "message": "we ran into a fuzzer issue which made me think we should have rejected this a bit earlier. And made me giggle at my old attempts to use certain emojis for bundle groups ;-)",
+      "revId": "945ca15c01b17ca2d3743353c2851291ea33c2f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
