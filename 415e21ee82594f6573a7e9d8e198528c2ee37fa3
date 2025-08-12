@@ -191,6 +191,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d62b3288_18d16b3e",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-12T16:16:02Z",
+      "side": 1,
+      "message": "If we\u0027re not logging the HRESULT, we can just do:\n```suggestion\n\nif (FAILED(MaybeAddFrameArrivedEventHandler()) {\n```",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 18
+      },
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71f42665_16c61b80",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 12
@@ -287,6 +310,30 @@
           ]
         }
       ],
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1c7126_71df944a",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-12T16:16:02Z",
+      "side": 1,
+      "message": "Further the only callsite of this I\u0027m seeing has *already* made a call to `frame_pool_` without a check.",
+      "parentUuid": "56573a3a_a87d3ceb",
+      "range": {
+        "startLine": 770,
+        "startChar": 2,
+        "endLine": 770,
+        "endChar": 20
+      },
       "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
