@@ -70,6 +70,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2022c8f7_03ab6686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-12T16:35:12Z",
+      "side": 1,
+      "message": "more questions",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42598a23_6f7f650d",
@@ -83,6 +100,24 @@
       "writtenOn": "2025-08-12T14:02:58Z",
       "side": 1,
       "message": "My recommendation is to use std::optional only if there is a defined semantic for the \"missing\" state - in this case, I would argue that there really isn\u0027t a meaningful semantic - \"we have received no such message\" is zero, \"we have not negotiated support for that message\" doesn\u0027t prevent someone from sending us one.\nSo I\u0027d go with non-optional numbers here.",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfe8e01_46f03cd4",
+        "filename": "call/call.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-12T16:35:12Z",
+      "side": 1,
+      "message": "the semantic for having nullopt is \"twcc/ccfb was not negotiated\"?",
+      "parentUuid": "42598a23_6f7f650d",
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -148,6 +183,30 @@
       "side": 1,
       "message": "pc/ is allowed to refer to call/ (but not vice versa in the current codebase, I think).\n\nThe RFC8888 messages are \"report for this block of numbers\" messages - in order to have the numbers for a normal counter, one would have to sum over all distinct 8888 messages received. Doing this sensibly in the face of packet loss gives me a headache - perhaps we need a \"ccfbMissingFromReportsCount\"?",
       "parentUuid": "a2a3027b_df78564c",
+      "range": {
+        "startLine": 650,
+        "startChar": 6,
+        "endLine": 650,
+        "endChar": 34
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7a7004_e4d3733c",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-12T16:35:12Z",
+      "side": 1,
+      "message": "I suspect we have the data in the BWE but maybe the design problem is that we are trying to count totals as part of RTCP? But at BWE level the SSRC is no longer relevant...\n\nCan RFC 8888 detect lost feedback messages like TWCC? It doesn\u0027t look like it can.",
+      "parentUuid": "b0192baa_e8858e6d",
       "range": {
         "startLine": 650,
         "startChar": 6,
