@@ -33,6 +33,23 @@
       "message": "Jonas - do you mind taking a look as well?",
       "revId": "dbc7d89b958c076322abda0548ae4bd09870dce5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae50f11d_95f54949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-08-12T07:48:04Z",
+      "side": 1,
+      "message": "1) I like it\n\n2) NIT: Should you not add the \nreturn !(address.IsPrivateIP() || address.IsLoopbackIP());\n\nas the default implementation of LocalNetworkAccessPermissionInterface ?\nuntil crbug.com/421223919 is fixed ? (i.e. the method is made pure virtual)\nthis will make this cl/ a more obvious NOP...and still enable different\nbehavior...(now...maybe there only is 1 factory...but that we can\u0027t\nstrictly know can we ? maybe hackerjoe is using this feature in open-source)",
+      "revId": "dbc7d89b958c076322abda0548ae4bd09870dce5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
