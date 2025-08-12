@@ -129,6 +129,30 @@
       },
       "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104d428e_8a827d58",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-08-12T08:25:17Z",
+      "side": 1,
+      "message": "\u003e That is a better name. Not concerned about the binary size, what I want to avoid though is browsers calculating it without exposing it. I don\u0027t think Firefox uses field trials to guard.\n\nWe have a basic field trials impl that lets us override things. By default everything is `false` so if you use `IsEnabled` we won\u0027t pick it up, but can enable at will. You\u0027d have to runtime-propagate that flag to encoders to guard the extra calculations, though.",
+      "parentUuid": "105cf8e0_2fca937e",
+      "range": {
+        "startLine": 376,
+        "startChar": 18,
+        "endLine": 376,
+        "endChar": 29
+      },
+      "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
