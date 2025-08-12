@@ -196,10 +196,6 @@ class MockPeerConnectionInterface : public PeerConnectionInterface {
               (override));
   MOCK_METHOD(bool, AddIceCandidate, (const IceCandidate*), (override));
   MOCK_METHOD(bool,
-              RemoveIceCandidates,
-              (const std::vector<Candidate>&),
-              (override));
-  MOCK_METHOD(bool,
               RemoveIceCandidate,
               (const IceCandidate* candidate),
               (override));
