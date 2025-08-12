@@ -16,6 +16,279 @@
       "message": "Hey Alex and Ilya, PTAL again when convenient. Added an extra histogram to track the first frame behavior.",
       "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1bb908_786fa160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-12T08:20:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad562c8_6d6a2321",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-12T08:20:59Z",
+      "side": 1,
+      "message": "You need to also add it to tools/metrics/histograms/metadata/media/histograms.xml. You can put me as an owner (ilnik@chromium.org)",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 66
+      },
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3af08a2_ef32df75",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-12T08:20:59Z",
+      "side": 1,
+      "message": "You need to also add it to tools/metrics/histograms/metadata/media/histograms.xml. You can put me as an owner (ilnik@chromium.org)",
+      "range": {
+        "startLine": 122,
+        "startChar": 7,
+        "endLine": 122,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e3f74cf1_1d5df5ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  kGetMonitorFromDeviceIndexFailed \u003d 14,\n  kMaxValue \u003d kGetMonitorFromDeviceIndexFailed\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 605,
+                "startChar": 0,
+                "endLine": 605,
+                "endChar": 0
+              },
+              "replacement": "        RecordGetFrameResult(GetFrameResult::kGetMonitorFromDeviceIndexFailed);\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 614,
+                "startChar": 0,
+                "endLine": 615,
+                "endChar": 0
+              },
+              "replacement": "  // 1, 1.5, 2, 2.5, etc.\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 620,
+                "startChar": 0,
+                "endLine": 621,
+                "endChar": 0
+              },
+              "replacement": "  if (SUCCEEDED(scale_factor_hr) \u0026\u0026\n      device_scale_factor !\u003d DEVICE_SCALE_FACTOR_INVALID) {\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 629,
+                "startChar": 0,
+                "endLine": 634,
+                "endChar": 0
+              },
+              "replacement": "  // updating the damaged region. `DoesWgcSkipStaticFrames()`: `TryGetNextFrame()`\n  // returns a frame successfully only if there is a region that has changed.\n  // This means that we can skip the full memory comparison if the running OS is\n  // Windows 11 24H2 or later.\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 642,
+                "startChar": 0,
+                "endLine": 646,
+                "endChar": 0
+              },
+              "replacement": "  // of the screen. A comparison is performed between two 32-bit pixels\n  // (RGBA); one from the current frame and one from the previous, and as soon\n  // as a difference is detected the scan stops and `frame_content_has_changed`\n  // is set to true.\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 675,
+                "startChar": 0,
+                "endLine": 676,
+                "endChar": 0
+              },
+              "replacement": "          previous_frame-\u003esize().height() * previous_frame-\u003estride();\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 677,
+                "startChar": 0,
+                "endLine": 678,
+                "endChar": 0
+              },
+              "replacement": "          current_frame-\u003esize().height() * current_frame-\u003estride();\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 688,
+                "startChar": 0,
+                "endLine": 689,
+                "endChar": 0
+              },
+              "replacement": "        } else if (current_frame_size \u003e 0) {\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 714,
+                "startChar": 0,
+                "endLine": 715,
+                "endChar": 0
+              },
+              "replacement": "      if (current_frame-\u003esize().height() \u003e 0 \u0026\u0026\n          current_frame-\u003esize().width() \u003e 0) {\n        damage_region_.SetRect(DesktopRect::MakeSize(current_frame-\u003esize()));\n      }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f42665_16c61b80",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-12T08:20:59Z",
+      "side": 1,
+      "message": "The name indicates that this function may do nothing if the event handler is already added, but it\u0027s not the case: It always either adds it or returns a failure.",
+      "range": {
+        "startLine": 768,
+        "startChar": 27,
+        "endLine": 768,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aafd96c1_975599f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 307,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "  HRESULT hr \u003d AddFrameArrivedEventHandler();\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 768,
+                "startChar": 0,
+                "endLine": 769,
+                "endChar": 0
+              },
+              "replacement": "HRESULT WgcCaptureSession::AddFrameArrivedEventHandler() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56573a3a_a87d3ceb",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-12T08:20:59Z",
+      "side": 1,
+      "message": "Can it really be null? If `frame_pool_` creation fails in StartCapture(), it returns error and no GetFrame() should be called in the end. \n\nDid you encounter it being null in some local tests?",
+      "range": {
+        "startLine": 770,
+        "startChar": 2,
+        "endLine": 770,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4892154c_1a362cbb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 769,
+                "startChar": 0,
+                "endLine": 769,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK(frame_pool_);\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 770,
+                "startChar": 0,
+                "endLine": 781,
+                "endChar": 0
+              },
+              "replacement": "  frame_arrived_token_ \u003d std::make_unique\u003cEventRegistrationToken\u003e();\n  has_first_frame_arrived_event_-\u003eReset();\n  auto frame_arrived_handler \u003d Microsoft::WRL::Make\u003cAgileFrameArrivedHandler\u003e(\n      has_first_frame_arrived_event_);\n  hr \u003d frame_pool_-\u003eadd_FrameArrived(frame_arrived_handler.Get(),\n                                     frame_arrived_token_.get());\n  if (FAILED(hr)) {\n    RTC_LOG(LS_WARNING) \u003c\u003c \"Failed to add FrameArrived event handler: \" \u003c\u003c hr;\n    frame_arrived_token_.reset();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
