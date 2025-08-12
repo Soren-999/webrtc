@@ -12,3 +12,32 @@ rtc_source_set("filter_settings") {
   visibility = [ "*" ]
   sources = [ "corruption_detection_filter_settings.h" ]
 }
+
+rtc_library("frame_instrumentation_data") {
+  visibility = [ "*" ]
+  sources = [
+    "frame_instrumentation_data.cc",
+    "frame_instrumentation_data.h",
+  ]
+
+  deps = [
+    "../../:array_view",
+    "../../../rtc_base:checks",
+  ]
+}
+
+rtc_library("frame_instrumentation_data_reader") {
+  visibility = [ "*" ]
+  sources = [
+    "frame_instrumentation_data_reader.cc",
+    "frame_instrumentation_data_reader.h",
+  ]
+
+  deps = [
+    ":frame_instrumentation_data",
+    "../../:array_view",
+    "../../../rtc_base:checks",
+    "../../../rtc_base:logging",
+    "../../transport/rtp:corruption_detection_message",
+  ]
+}

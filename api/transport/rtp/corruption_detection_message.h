@@ -16,6 +16,7 @@
 
 #include "absl/container/inlined_vector.h"
 #include "api/array_view.h"
+#include "api/video/corruption_detection/frame_instrumentation_data.h"
 
 namespace webrtc {
 
@@ -41,6 +42,10 @@ class CorruptionDetectionMessage {
   ArrayView<const double> sample_values() const {
     return MakeArrayView(sample_values_.data(), sample_values_.size());
   }
+
+  static inline std::optional<CorruptionDetectionMessage>
+  FromFrameInstrumentationData(
+      const FrameInstrumentationData& frame_instrumentation);
 
  private:
   friend class CorruptionDetectionExtension;
@@ -147,6 +152,27 @@ class CorruptionDetectionMessage::Builder {
  private:
   CorruptionDetectionMessage message_;
 };
+
+std::optional<CorruptionDetectionMessage>
+CorruptionDetectionMessage::FromFrameInstrumentationData(
+    const FrameInstrumentationData& frame_instrumentation) {
+  int transmitted_sequence_index =
+      frame_instrumentation.holds_upper_bits()
+          ? frame_instrumentation.sequence_index() >> 7
+          : (frame_instrumentation.sequence_index() & 0b0111'111);
+  Builder builder;
+  builder.WithSequenceIndex(transmitted_sequence_index)
+      .WithInterpretSequenceIndexAsMostSignificantBits(
+          frame_instrumentation.holds_upper_bits());
+  if (!frame_instrumentation.is_sync_only()) {
+    builder.WithStdDev(frame_instrumentation.std_dev())
+        .WithLumaErrorThreshold(frame_instrumentation.luma_error_threshold())
+        .WithChromaErrorThreshold(
+            frame_instrumentation.chroma_error_threshold())
+        .WithSampleValues(frame_instrumentation.sample_values());
+  }
+  return builder.Build();
+}
 
 }  // namespace webrtc
 
