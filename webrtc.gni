@@ -523,7 +523,7 @@ template("rtc_test") {
       use_default_launcher = false
       android_manifest = webrtc_root + "test/android/AndroidManifest.xml"
       use_raw_android_executable = false
-      min_sdk_version = 21
+      min_sdk_version = 23
       target_sdk_version = 24
       deps += [
         "//build/android/gtest_apk:native_test_instrumentation_test_runner_java",
@@ -1050,10 +1050,10 @@ if (is_mac || is_ios) {
   template("apple_framework_bundle_with_umbrella_header") {
     forward_variables_from(invoker, [ "output_name" ])
     this_target_name = target_name
-    umbrella_header_path =
-        "$target_gen_dir/$output_name.framework/WebRTC/$output_name.h"
+    umbrella_header_path = "$target_gen_dir/$target_name/gen/$output_name.h"
     modulemap_path = "$target_gen_dir/Modules/module.modulemap"
-    privacy_manifest_path = "$target_gen_dir/$target_name/PrivacyInfo.xcprivacy"
+    privacy_manifest_path = (privacy_manifest_path =
+            "$target_gen_dir/$target_name/gen/PrivacyInfo.xcprivacy")
 
     action_foreach("create_bracket_include_headers_$target_name") {
       script = "//tools_webrtc/apple/copy_framework_header.py"
@@ -1069,6 +1069,45 @@ if (is_mac || is_ios) {
         rebase_path(target_gen_dir, root_build_dir) +
             "/$output_name.framework/WebRTC/{{source_file_part}}",
       ]
+    }
+
+    action("umbrella_header_$this_target_name") {
+      sources = get_target_outputs(
+              ":create_bracket_include_headers_$this_target_name")
+      script = "//tools_webrtc/ios/generate_umbrella_header.py"
+      outputs = [ umbrella_header_path ]
+      args = [
+               "--out",
+               rebase_path(umbrella_header_path, root_build_dir),
+               "--sources",
+             ] + sources
+      deps = [ ":create_bracket_include_headers_$this_target_name" ]
+    }
+
+    action("create_privacy_manifest_$target_name") {
+      script = "//tools_webrtc/apple/generate_privacy_manifest.py"
+      args = [
+        "--output",
+        rebase_path(privacy_manifest_path),
+      ]
+      outputs = [ privacy_manifest_path ]
+    }
+
+    umbrella_header_bundle_data_target =
+        "umbrella_header_bundle_data_$this_target_name"
+    privacy_manifest_bundle_data_target =
+        "privacy_manifest_bundle_data_$this_target_name"
+
+    bundle_data(umbrella_header_bundle_data_target) {
+      sources = [ umbrella_header_path ]
+      outputs = [ "{{bundle_contents_dir}}/Headers/$output_name.h" ]
+      deps = [ ":umbrella_header_$this_target_name" ]
+    }
+
+    bundle_data(privacy_manifest_bundle_data_target) {
+      sources = [ privacy_manifest_path ]
+      outputs = [ "{{bundle_contents_dir}}/PrivacyInfo.xcprivacy" ]
+      deps = [ ":create_privacy_manifest_$this_target_name" ]
     }
 
     if (is_mac) {
@@ -1092,13 +1131,10 @@ if (is_mac || is_ios) {
         ]
 
         deps += [
-          ":copy_framework_headers_$this_target_name",
+          ":$umbrella_header_bundle_data_target",
           ":copy_modulemap_$this_target_name",
-          ":copy_privacy_manifest_$this_target_name",
-          ":copy_umbrella_header_$this_target_name",
           ":create_bracket_include_headers_$this_target_name",
           ":modulemap_$this_target_name",
-          ":umbrella_header_$this_target_name",
         ]
       }
     }
@@ -1116,10 +1152,14 @@ if (is_mac || is_ios) {
         public_headers = get_target_outputs(
                 ":create_bracket_include_headers_$this_target_name")
 
-        deps += [
-          ":copy_privacy_manifest_$this_target_name",
-          ":copy_umbrella_header_$this_target_name",
-          ":create_bracket_include_headers_$this_target_name",
+        if (!defined(bundle_deps)) {
+          bundle_deps = []
+        }
+
+        deps += [ ":create_bracket_include_headers_$this_target_name" ]
+        bundle_deps += [
+          ":$privacy_manifest_bundle_data_target",
+          ":$umbrella_header_bundle_data_target",
         ]
       }
     }
@@ -1159,48 +1199,6 @@ if (is_mac || is_ios) {
       sources = [ modulemap_path ]
       outputs = [ "{{bundle_contents_dir}}/Modules/module.modulemap" ]
       deps = [ ":modulemap_$this_target_name" ]
-    }
-
-    action("umbrella_header_$this_target_name") {
-      sources = get_target_outputs(
-              ":create_bracket_include_headers_$this_target_name")
-
-      script = "//tools_webrtc/ios/generate_umbrella_header.py"
-
-      outputs = [ umbrella_header_path ]
-      args = [
-               "--out",
-               rebase_path(umbrella_header_path, root_build_dir),
-               "--sources",
-             ] + sources
-      deps = [ ":create_bracket_include_headers_$this_target_name" ]
-    }
-
-    copy("copy_umbrella_header_$target_name") {
-      sources = [ umbrella_header_path ]
-      outputs =
-          [ "$root_out_dir/$output_name.framework/$headers_dir/$output_name.h" ]
-
-      deps = [ ":umbrella_header_$target_name" ]
-    }
-
-    action("create_privacy_manifest_$target_name") {
-      script = "//tools_webrtc/apple/generate_privacy_manifest.py"
-
-      args = [
-        "--output",
-        rebase_path(privacy_manifest_path),
-      ]
-
-      outputs = [ privacy_manifest_path ]
-    }
-
-    copy("copy_privacy_manifest_$target_name") {
-      sources = [ privacy_manifest_path ]
-      outputs =
-          [ "$root_out_dir/$output_name.framework/$privacy_manifest_out_path" ]
-
-      deps = [ ":create_privacy_manifest_$target_name" ]
     }
   }
 }
