@@ -33,6 +33,24 @@
       "message": "https://gist.github.com/fippo/e8d5d134e8452aaf14614d98fae57fd7 -- useful for diffing with *some* help",
       "revId": "d1850a49fc5a63e12f6ed456dc2b468809160336",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57012bb_d4b3320e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-12T21:35:54Z",
+      "side": 1,
+      "message": "https://gist.github.com/fippo/519e4809a67dd3f08abcd078ca1e94fd\n\n-- so the test works with this pattern. This makes me think that the clone of the session description is not updated (which is what I would expect) with the candidates while the anwer is.\n\nWhich would be very surprising since the offer/answer *should* be a snapshot?\nWe would not notice usually since we call CreateOffer and then move the offer to SLD but ExchangeOfferAnswerWith does not do this?",
+      "parentUuid": "b393a70a_3fb91e6a",
+      "revId": "d1850a49fc5a63e12f6ed456dc2b468809160336",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
