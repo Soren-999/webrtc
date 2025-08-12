@@ -44,8 +44,8 @@
 #include "test/gtest.h"
 #include "test/wait_until.h"
 
-const int kRtpAuthTagLen = 10;
-static const int kTimeout = 10000;
+constexpr int kRtpAuthTagLen = 10;
+constexpr int kTimeout = 10000;
 
 /* A test using a DTLS-SRTP transport on one side and
  * SrtpTransport+DtlsTransport on the other side, connected by a
