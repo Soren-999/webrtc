@@ -16,6 +16,40 @@
       "message": "now with field trials!",
       "revId": "133fd39d918c580f866b6d43b171e0f8212d2ca3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e00a2c4_218f4187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T09:44:31Z",
+      "side": 1,
+      "message": "Think you have to do better in testing stats that only exist under a field trial.",
+      "revId": "133fd39d918c580f866b6d43b171e0f8212d2ca3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd86159_5f0ba647",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T09:44:31Z",
+      "side": 1,
+      "message": "Running all the RTCStatsIntegrationTests under this specific field trial, and no tests without this field trial, seems like a Bad Idea, since we\u0027re removing tests for the default configuration.\n If it\u0027s not too slow, suggest parameterizing RTCStatsIntegrationTest on field trial string, and then run a TEST_P with field trial string as parameter.",
+      "revId": "133fd39d918c580f866b6d43b171e0f8212d2ca3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
