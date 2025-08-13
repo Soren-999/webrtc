@@ -16,6 +16,24 @@
       "message": "I do not think it make much sense to keep this in api as it is not injectable into our VP8 ecnoder,\nbut that is a different refactoring.\n\nAnd longer term this controller probably shouldn\u0027t be VP8 specific, but instead share more with codec agnostic scalability controllers that implement various scalalbility structures. That is even bigger refactoring.",
       "revId": "9ee51bd5913e6aa3f76b18d4084d4919d854bee6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ecbd34_08824463",
+        "filename": "api/video_codecs/vp8_frame_buffer_controller.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-08-13T13:12:22Z",
+      "side": 1,
+      "message": "sprang@ knows what the idea behind this was, I\u0027m not sure if it ever lead to anything.",
+      "parentUuid": "87ff90d7_890460ec",
+      "revId": "9ee51bd5913e6aa3f76b18d4084d4919d854bee6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
