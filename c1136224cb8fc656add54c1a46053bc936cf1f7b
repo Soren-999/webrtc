@@ -349,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fc2034d_20f5d14a",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-13T20:30:43Z",
+      "side": 1,
+      "message": "kinda... it is much harder than TWCC though since you when receiving a packet with last_received_feedback+1316 you do not know how many feedback packets you lost - might be just one or you had consecutive loss.\n\nAgree on section 5. Ship and iterate ;-)",
+      "parentUuid": "ff516998_7511ae94",
+      "range": {
+        "startLine": 650,
+        "startChar": 6,
+        "endLine": 650,
+        "endChar": 34
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee6d2183_aa90f899",
         "filename": "call/rtp_transport_controller_send.h",
         "patchSetId": 2
@@ -477,6 +501,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2089e1b_9620fcec",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-13T20:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf172038_d6afb35a",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa089377_dde4f8d5",
@@ -508,6 +550,24 @@
       "side": 1,
       "message": "fuhgetaboutthis",
       "parentUuid": "fa089377_dde4f8d5",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf09afd1_842c5438",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-13T20:30:43Z",
+      "side": 1,
+      "message": "I will add a test under the field trial once we have the mechanics in place (soon)",
+      "parentUuid": "b4645806_ce1176db",
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
