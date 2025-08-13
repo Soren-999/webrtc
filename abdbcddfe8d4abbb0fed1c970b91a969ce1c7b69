@@ -85,6 +85,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5eec538b_ce19e3ce",
+        "filename": "audio/voip/voip_core.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T11:57:25Z",
+      "side": 1,
+      "message": "discussed offline, agreed during clock migration move to TimeInMicroseconds/TimeInMilliseconds over CurrentTime().us()/CurrentTime().ms()",
+      "parentUuid": "6af0ec82_114eabf8",
+      "range": {
+        "startLine": 154,
+        "startChar": 31,
+        "endLine": 154,
+        "endChar": 49
+      },
+      "revId": "abdbcddfe8d4abbb0fed1c970b91a969ce1c7b69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5fcd98ed_413e97b4",
         "filename": "modules/audio_device/test_audio_device_impl.cc",
         "patchSetId": 1
