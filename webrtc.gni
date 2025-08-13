@@ -3,7 +3,7 @@
 # Use of this source code is governed by a BSD-style license
 # that can be found in the LICENSE file in the root of the source
 # tree. An additional intellectual property rights grant can be found
-# in the file PATENTS.  All contributing project authors may
+# in the file PATENTS. All contributing project authors may
 # be found in the AUTHORS file in the root of the source tree.
 import("//build/config/arm.gni")
 import("//build/config/features.gni")
@@ -70,7 +70,7 @@ declare_args() {
   rtc_enable_objc_symbol_export = rtc_enable_symbol_export
 
   # Deprecated, this flag has no effect.
-  # TODO: bugs.webrtc.org/42220378 - Delete after August 15, 2025.
+  # TODO: webrtc:42220378 - Delete after August 15, 2025.
   rtc_exclude_field_trial_default = false
 
   # Setting this to true will define WEBRTC_EXCLUDE_METRICS_DEFAULT which
@@ -172,7 +172,7 @@ declare_args() {
   # http://www.openh264.org, https://www.ffmpeg.org/
   #
   # Enabling H264 when building with MSVC is currently not supported, see
-  # bugs.webrtc.org/9213#c13 for more info.
+  # webrtc:9213#c13 for more info.
   if (build_with_chromium) {
     rtc_use_h264 = media_use_openh264
   } else {
@@ -238,11 +238,11 @@ declare_args() {
   # been registered in accordance with the field trial policy, see
   # g3doc/field-trials.md. The value can be set to the following:
   #
-  #  "dcheck": RTC_DCHECKs that the field trial has been registered. RTC_DCHECK
-  #            must be enabled separately.
+  # "dcheck": RTC_DCHECKs that the field trial has been registered. RTC_DCHECK
+  # must be enabled separately.
   #
-  #  "warn": RTC_LOGs a message with LS_WARNING severity if the field trial
-  #          hasn't been registered.
+  # "warn": RTC_LOGs a message with LS_WARNING severity if the field trial
+  # hasn't been registered.
   rtc_strict_field_trials = ""
 
   # If different from "", symbols exported with RTC_OBJC_EXPORT will be prefixed
@@ -559,7 +559,7 @@ template("rtc_test") {
       }
     }
 
-    # TODO(crbug.com/webrtc/13556): Adding the .app folder in the runtime_deps
+    # TODO(webrtc:13556): Adding the .app folder in the runtime_deps
     # shoulnd't be necessary. this code should be removed and the same solution
     # as Chromium should be used.
     if (is_ios) {
@@ -1051,9 +1051,10 @@ if (is_mac || is_ios) {
     forward_variables_from(invoker, [ "output_name" ])
     this_target_name = target_name
     umbrella_header_path =
-        "$target_gen_dir/$output_name.framework/WebRTC/$output_name.h"
+        "$target_gen_dir/$target_name/${output_name}_umbrella.h"
     modulemap_path = "$target_gen_dir/Modules/module.modulemap"
-    privacy_manifest_path = "$target_gen_dir/$target_name/PrivacyInfo.xcprivacy"
+    privacy_manifest_path =
+        "$target_gen_dir/$target_name/${output_name}_privacy_manifest.xcprivacy"
 
     action_foreach("create_bracket_include_headers_$target_name") {
       script = "//tools_webrtc/apple/copy_framework_header.py"
@@ -1069,6 +1070,45 @@ if (is_mac || is_ios) {
         rebase_path(target_gen_dir, root_build_dir) +
             "/$output_name.framework/WebRTC/{{source_file_part}}",
       ]
+    }
+
+    umbrella_header_bundle_data_target =
+        "umbrella_header_bundle_data_$this_target_name"
+    privacy_manifest_bundle_data_target =
+        "privacy_manifest_bundle_data_$this_target_name"
+
+    action("umbrella_header_$this_target_name") {
+      sources = get_target_outputs(
+              ":create_bracket_include_headers_$this_target_name")
+      script = "//tools_webrtc/ios/generate_umbrella_header.py"
+      outputs = [ umbrella_header_path ]
+      args = [
+               "--out",
+               rebase_path(umbrella_header_path, root_build_dir),
+               "--sources",
+             ] + sources
+      deps = [ ":create_bracket_include_headers_$this_target_name" ]
+    }
+
+    action("create_privacy_manifest_$target_name") {
+      script = "//tools_webrtc/apple/generate_privacy_manifest.py"
+      args = [
+        "--output",
+        rebase_path(privacy_manifest_path),
+      ]
+      outputs = [ privacy_manifest_path ]
+    }
+
+    bundle_data(umbrella_header_bundle_data_target) {
+      sources = [ umbrella_header_path ]
+      outputs = [ "{{bundle_contents_dir}}/Headers/$output_name.h" ]
+      deps = [ ":umbrella_header_$this_target_name" ]
+    }
+
+    bundle_data(privacy_manifest_bundle_data_target) {
+      sources = [ privacy_manifest_path ]
+      outputs = [ "{{bundle_contents_dir}}/PrivacyInfo.xcprivacy" ]
+      deps = [ ":create_privacy_manifest_$target_name" ]
     }
 
     if (is_mac) {
@@ -1092,13 +1132,11 @@ if (is_mac || is_ios) {
         ]
 
         deps += [
-          ":copy_framework_headers_$this_target_name",
+          ":$privacy_manifest_bundle_data_target",
+          ":$umbrella_header_bundle_data_target",
           ":copy_modulemap_$this_target_name",
-          ":copy_privacy_manifest_$this_target_name",
-          ":copy_umbrella_header_$this_target_name",
           ":create_bracket_include_headers_$this_target_name",
           ":modulemap_$this_target_name",
-          ":umbrella_header_$this_target_name",
         ]
       }
     }
@@ -1116,10 +1154,13 @@ if (is_mac || is_ios) {
         public_headers = get_target_outputs(
                 ":create_bracket_include_headers_$this_target_name")
 
-        deps += [
-          ":copy_privacy_manifest_$this_target_name",
-          ":copy_umbrella_header_$this_target_name",
-          ":create_bracket_include_headers_$this_target_name",
+        if (!defined(bundle_deps)) {
+          bundle_deps = []
+        }
+        deps += [ ":create_bracket_include_headers_$this_target_name" ]
+        bundle_deps += [
+          ":$privacy_manifest_bundle_data_target",
+          ":$umbrella_header_bundle_data_target",
         ]
       }
     }
@@ -1127,19 +1168,13 @@ if (is_mac || is_ios) {
     if (is_mac || target_environment == "catalyst") {
       # Catalyst frameworks use the same layout as regular Mac frameworks.
       headers_dir = "Versions/A/Headers"
-
-      # The path to the privacy manifest file differs between Mac and iOS.
-      # https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/adding_a_privacy_manifest_to_your_app_or_third-party_sdk
-      privacy_manifest_out_path = "Versions/A/Resources/PrivacyInfo.xcprivacy"
     } else {
       headers_dir = "Headers"
-      privacy_manifest_out_path = "PrivacyInfo.xcprivacy"
     }
 
     bundle_data("copy_framework_headers_$this_target_name") {
       sources = get_target_outputs(
               ":create_bracket_include_headers_$this_target_name")
-
       outputs = [ "{{bundle_contents_dir}}/Headers/{{source_file_part}}" ]
       deps = [ ":create_bracket_include_headers_$this_target_name" ]
     }
@@ -1159,48 +1194,6 @@ if (is_mac || is_ios) {
       sources = [ modulemap_path ]
       outputs = [ "{{bundle_contents_dir}}/Modules/module.modulemap" ]
       deps = [ ":modulemap_$this_target_name" ]
-    }
-
-    action("umbrella_header_$this_target_name") {
-      sources = get_target_outputs(
-              ":create_bracket_include_headers_$this_target_name")
-
-      script = "//tools_webrtc/ios/generate_umbrella_header.py"
-
-      outputs = [ umbrella_header_path ]
-      args = [
-               "--out",
-               rebase_path(umbrella_header_path, root_build_dir),
-               "--sources",
-             ] + sources
-      deps = [ ":create_bracket_include_headers_$this_target_name" ]
-    }
-
-    copy("copy_umbrella_header_$target_name") {
-      sources = [ umbrella_header_path ]
-      outputs =
-          [ "$root_out_dir/$output_name.framework/$headers_dir/$output_name.h" ]
-
-      deps = [ ":umbrella_header_$target_name" ]
-    }
-
-    action("create_privacy_manifest_$target_name") {
-      script = "//tools_webrtc/apple/generate_privacy_manifest.py"
-
-      args = [
-        "--output",
-        rebase_path(privacy_manifest_path),
-      ]
-
-      outputs = [ privacy_manifest_path ]
-    }
-
-    copy("copy_privacy_manifest_$target_name") {
-      sources = [ privacy_manifest_path ]
-      outputs =
-          [ "$root_out_dir/$output_name.framework/$privacy_manifest_out_path" ]
-
-      deps = [ ":create_privacy_manifest_$target_name" ]
     }
   }
 }
