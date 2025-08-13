@@ -44,6 +44,7 @@ struct TransportChannelStats {
 typedef std::vector<TransportChannelStats> TransportChannelStatsList;
 
 // Information about the stats of a transport.
+// Note that the assigned name of the transport, is in practice the mid.
 struct TransportStats {
   std::string transport_name;
   TransportChannelStatsList channel_stats;
