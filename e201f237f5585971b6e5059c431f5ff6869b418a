@@ -16,6 +16,23 @@
       "message": "thanks! Mind taking a look again? Since I\u0027m not a committer I lost all +1s :/",
       "revId": "e201f237f5585971b6e5059c431f5ff6869b418a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce129268_3088872b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T06:44:32Z",
+      "side": 1,
+      "message": "+1 reapplied. Changes 11-\u003e13 look OK.",
+      "revId": "e201f237f5585971b6e5059c431f5ff6869b418a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
