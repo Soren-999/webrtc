@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ac8329_60d8f4af",
+        "filename": "audio/voip/voip_core.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T11:14:04Z",
+      "side": 1,
+      "message": "Personally prefer to avoid using TimeInMicroseconds() function in favor of using CurrentTime().us() directly",
+      "range": {
+        "startLine": 154,
+        "startChar": 31,
+        "endLine": 154,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "388b4b68_42ac600b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/voip/voip_core.cc",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "    Random random(env_.clock().CurrentTime().us());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "abdbcddfe8d4abbb0fed1c970b91a969ce1c7b69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcd98ed_413e97b4",
+        "filename": "modules/audio_device/test_audio_device_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T11:14:04Z",
+      "side": 1,
+      "message": "May be Timestamp should have \u0027ns()\u0027 convertor similar to \u0027TimeDelta\u0027...",
+      "range": {
+        "startLine": 177,
+        "startChar": 42,
+        "endLine": 177,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd495120_be9ad10a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/test_audio_device_impl.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/units/timestamp.h\"\n"
+            },
+            {
+              "path": "modules/audio_device/test_audio_device_impl.cc",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "          std::make_optional(env_.clock().CurrentTime().ns()));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "abdbcddfe8d4abbb0fed1c970b91a969ce1c7b69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
