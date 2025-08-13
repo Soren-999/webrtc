@@ -97,7 +97,8 @@ class JsepTransport {
   JsepTransport(const JsepTransport&) = delete;
   JsepTransport& operator=(const JsepTransport&) = delete;
 
-  // Returns the MID of this transport. This is only used for logging.
+  // Returns the MID of this transport. This is used for logging and transport
+  // stats (i.e. transport_name).
   const std::string& mid() const { return mid_; }
 
   // Must be called before applying local session description.
