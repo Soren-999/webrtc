@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd90a4a_9e079c59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T12:16:03Z",
+      "side": 1,
+      "message": "Neat!\n\nadded bunch of optional nits",
+      "revId": "155c2bb374d4a6f12bd64c784e483e48f65c799d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1662f2_37781df5",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T12:16:03Z",
+      "side": 1,
+      "message": "Might as well update this find to absl::linear_search",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bbf230b5_24e70747",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/crypto/crypto_options.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"third_party/absl/algorithm/container.h\"\n"
+            },
+            {
+              "path": "api/crypto/crypto_options.cc",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "      return absl::c_linear_search(*disabled_groups, val);\n"
+            },
+            {
+              "path": "api/crypto/crypto_options.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "      return absl::c_linear_search(*disabled_groups, val);\n"
+            },
+            {
+              "path": "api/crypto/crypto_options.cc",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "    if (!absl::c_linear_search(current, val)) {\n"
+            },
+            {
+              "path": "api/crypto/crypto_options.cc",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "    if (!absl::c_linear_search(enabled_, val)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "155c2bb374d4a6f12bd64c784e483e48f65c799d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d19b58_be807144",
+        "filename": "media/base/video_source_base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T12:16:03Z",
+      "side": 1,
+      "message": "nit - prefer auto capture when lambda can\u0027t escape current scope\n\nhttp://go/c-readability-advice#explicit-vs-implicit-lambda-capture-clauses",
+      "range": {
+        "startLine": 43,
+        "startChar": 25,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e6c67aa_e7a2bba4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/video_source_base.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  std::erase_if(sinks_, [\u0026](const SinkPair\u0026 sink_pair) {\n"
+            },
+            {
+              "path": "media/base/video_source_base.cc",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  std::erase_if(sinks_, [\u0026](const SinkPair\u0026 sink_pair) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "155c2bb374d4a6f12bd64c784e483e48f65c799d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f07b8a_cdf7c613",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T12:16:03Z",
+      "side": 1,
+      "message": "another addition to c++20 is `contains`",
+      "range": {
+        "startLine": 1883,
+        "startChar": 12,
+        "endLine": 1883,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b01a2e5_247a9fc1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp.cc",
+              "range": {
+                "startLine": 1883,
+                "startChar": 0,
+                "endLine": 1884,
+                "endChar": 0
+              },
+              "replacement": "      return to_remove.contains(rid.rid);\n"
+            },
+            {
+              "path": "pc/webrtc_sdp.cc",
+              "range": {
+                "startLine": 1899,
+                "startChar": 0,
+                "endLine": 1900,
+                "endChar": 0
+              },
+              "replacement": "      if (!to_remove.contains(layer.rid)) {\n"
+            },
+            {
+              "path": "pc/webrtc_sdp.cc",
+              "range": {
+                "startLine": 3000,
+                "startChar": 0,
+                "endLine": 3001,
+                "endChar": 0
+              },
+              "replacement": "      if (seen_msids.contains(msid)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "155c2bb374d4a6f12bd64c784e483e48f65c799d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59c246a_ea066a62",
+        "filename": "test/pc/e2e/sdp/sdp_changer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T12:16:03Z",
+      "side": 1,
+      "message": "here `contains` can be helpful too",
+      "range": {
+        "startLine": 303,
+        "startChar": 43,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3d9d3596_25743d82",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/pc/e2e/sdp/sdp_changer.cc",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "    return context_.simulcast_infos_by_mid.contains(ti.content_name);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "155c2bb374d4a6f12bd64c784e483e48f65c799d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
