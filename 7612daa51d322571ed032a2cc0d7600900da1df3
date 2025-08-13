@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471bad99_e29ba3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-13T08:38:21Z",
+      "side": 1,
+      "message": "Magnus, can you please check sdk/ as an owner",
+      "revId": "7612daa51d322571ed032a2cc0d7600900da1df3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
