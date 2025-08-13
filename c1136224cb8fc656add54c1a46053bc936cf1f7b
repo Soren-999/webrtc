@@ -122,6 +122,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f812db_8445d08f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T06:54:01Z",
+      "side": 1,
+      "message": "Updated comments according to discussion.",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42598a23_6f7f650d",
@@ -189,6 +206,24 @@
       "side": 1,
       "message": "Past hta likes consistency as does current and future hta: if you gated presence on \"nonzero value\" and you tried to add ECT1 and CE (0 so not present) to get the total number of packets this would result in NaN.\n\nNow packetsReceivedWith* from https://w3c.github.io/webrtc-stats/#receivedrtpstats-dict* are not gated by that but that makes sense since you can receive packets with that marking and expose that on inbound-rtp without sending that via rtcp.",
       "parentUuid": "c9ee8307_661c8eea",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5852ac7a_b802199b",
+        "filename": "call/call.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T06:54:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "65cd8ce9_39a73928",
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -278,6 +313,30 @@
       "side": 1,
       "message": "I suspect we have the data in the BWE but maybe the design problem is that we are trying to count totals as part of RTCP? But at BWE level the SSRC is no longer relevant...\n\nCan RFC 8888 detect lost feedback messages like TWCC? It doesn\u0027t look like it can.",
       "parentUuid": "b0192baa_e8858e6d",
+      "range": {
+        "startLine": 650,
+        "startChar": 6,
+        "endLine": 650,
+        "endChar": 34
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff516998_7511ae94",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T06:54:01Z",
+      "side": 1,
+      "message": "8888 has first sequence number and # of reports, per-ssrc. So you can tell that there are sequence numbers that you haven\u0027t received a report for - those should be lost reports. (If the receiver hasn\u0027t gotten the packet, it sets the R bit to zero; a later report may change the report on this number.)\n\nI think section 5 of RFC 8888 is wrong on this point. But of course you can\u0027t detect the loss of a feedback report until you get a subsequent one, and there\u0027s no \"please resend the report\" signal - once it\u0027s lost, it\u0027s lost.",
+      "parentUuid": "7f7a7004_e4d3733c",
       "range": {
         "startLine": 650,
         "startChar": 6,
@@ -402,6 +461,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf172038_d6afb35a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T06:54:01Z",
+      "side": 1,
+      "message": "suggest returning zero. It\u0027s simpler, and truthful.",
+      "parentUuid": "0b245736_a7c24b47",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa089377_dde4f8d5",
         "filename": "pc/rtc_stats_integrationtest.cc",
         "patchSetId": 2
@@ -413,6 +490,24 @@
       "writtenOn": "2025-08-12T14:02:58Z",
       "side": 1,
       "message": "can flip this if it\u0027s not optional.",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4645806_ce1176db",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T06:54:01Z",
+      "side": 1,
+      "message": "fuhgetaboutthis",
+      "parentUuid": "fa089377_dde4f8d5",
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
