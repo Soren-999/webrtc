@@ -51,6 +51,24 @@
       "parentUuid": "6394b588_ec7a6b82",
       "revId": "fcd4a8f9202182444cf5eb7d7a387bcfa4ec1c3a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8c9c10_761c1597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-13T18:24:29Z",
+      "side": 1,
+      "message": "https://github.com/fippo/warp-snap-sped -- now living here, hoping for initial submission this week.",
+      "parentUuid": "6bb2f932_076a8dc7",
+      "revId": "fcd4a8f9202182444cf5eb7d7a387bcfa4ec1c3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
