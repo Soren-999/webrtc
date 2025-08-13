@@ -153,6 +153,30 @@
       },
       "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a811143_2dfb3471",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-13T18:22:26Z",
+      "side": 1,
+      "message": "mid-term (or short) goal is to enable it without the field trials which is for gating the Chromium roll-out. And field trials should not be used as configuration flags which is why they have an end date (not enforced but...)",
+      "parentUuid": "104d428e_8a827d58",
+      "range": {
+        "startLine": 376,
+        "startChar": 18,
+        "endLine": 376,
+        "endChar": 29
+      },
+      "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
