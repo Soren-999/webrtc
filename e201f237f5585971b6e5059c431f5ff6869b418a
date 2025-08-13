@@ -33,6 +33,23 @@
       "message": "+1 reapplied. Changes 11-\u003e13 look OK.",
       "revId": "e201f237f5585971b6e5059c431f5ff6869b418a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16315051_f1b0c9b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4019949
+      },
+      "writtenOn": "2025-08-13T14:17:03Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "e201f237f5585971b6e5059c431f5ff6869b418a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
