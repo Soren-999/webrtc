@@ -237,6 +237,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb5f9ed_586bb082",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-13T08:15:55Z",
+      "side": 1,
+      "message": "Either way is great. Since you\u0027ve already made another CL, there\u0027s no need to do any work to merge them. Thanks!",
+      "parentUuid": "88a63885_c9980016",
+      "range": {
+        "startLine": 122,
+        "startChar": 7,
+        "endLine": 122,
+        "endChar": 73
+      },
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62b3288_18d16b3e",
@@ -448,6 +472,30 @@
       "side": 1,
       "message": "No, I didn\u0027t. I added because I was being over-cautious. I removed the `if` clause. Also made some small changes to reset the Event pointer when `WgcCaptureSession` does not need to be notified anymore.\n\n Is there in WebRTC any preference for RTC_CHECK over RTC_DCHECK like in Chromium?",
       "parentUuid": "8e1c7126_71df944a",
+      "range": {
+        "startLine": 770,
+        "startChar": 2,
+        "endLine": 770,
+        "endChar": 20
+      },
+      "revId": "415e21ee82594f6573a7e9d8e198528c2ee37fa3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6e99f3_1f0bc78f",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-13T08:15:55Z",
+      "side": 1,
+      "message": "CHECK/DCHECK should follow the same policy as chromium one. Since the frame_pool_ is dereferenced here, this should be RTC_CHECK. But I won\u0027t nitpick on it.",
+      "parentUuid": "63c6b2b4_231545c8",
       "range": {
         "startLine": 770,
         "startChar": 2,
