@@ -44,6 +44,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d312b6dc_1d470052",
+        "filename": "audio/voip/voip_core.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-13T11:21:45Z",
+      "side": 1,
+      "message": "note - this is completely the wrong way of generating random numbers. And when using an injected synthetic clock with a fixed starting point, it will generate the same number every time.\nThe random ought to be part of the env.\n\nBut that\u0027s for a different CL to fix.",
+      "revId": "abdbcddfe8d4abbb0fed1c970b91a969ce1c7b69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5fcd98ed_413e97b4",
         "filename": "modules/audio_device/test_audio_device_impl.cc",
         "patchSetId": 1
