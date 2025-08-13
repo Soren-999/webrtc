@@ -243,7 +243,7 @@ TEST_F(PeerConnectionCongestionControlTest, CcfbGetsUsed) {
       IsRtcOk());
   // There should be no transport-cc generated.
   EXPECT_THAT(pc_internal->FeedbackAccordingToTransportCcCountForTesting(),
-              Eq(0));
+              Eq(-1));
 }
 
 TEST_F(PeerConnectionCongestionControlTest, TransportCcGetsUsed) {
@@ -267,7 +267,7 @@ TEST_F(PeerConnectionCongestionControlTest, TransportCcGetsUsed) {
           Gt(0)),
       IsRtcOk());
   // Test that RFC 8888 feedback is NOT generated when field trial disabled.
-  EXPECT_THAT(pc_internal->FeedbackAccordingToRfc8888CountForTesting(), Eq(0));
+  EXPECT_THAT(pc_internal->FeedbackAccordingToRfc8888CountForTesting(), Eq(-1));
 }
 
 }  // namespace webrtc
