@@ -17,6 +17,7 @@
 #include <optional>
 #include <utility>
 
+#include "api/environment/environment.h"
 #include "api/make_ref_counted.h"
 #include "api/video/encoded_image.h"
 #include "api/video/video_bitrate_allocation.h"
@@ -65,8 +66,10 @@ FrameEncodeMetadataWriter::TimingFramesLayerInfo::~TimingFramesLayerInfo() =
     default;
 
 FrameEncodeMetadataWriter::FrameEncodeMetadataWriter(
+    const Environment& env,
     EncodedImageCallback* frame_drop_callback)
-    : frame_drop_callback_(frame_drop_callback),
+    : env_(env),
+      frame_drop_callback_(frame_drop_callback),
       framerate_fps_(0),
       last_timing_frame_time_ms_(-1),
       reordered_frames_logged_messages_(0),
@@ -118,7 +121,7 @@ void FrameEncodeMetadataWriter::OnEncodeStarted(const VideoFrame& frame) {
   timing_frames_info_.resize(num_spatial_layers_);
   FrameMetadata metadata;
   metadata.rtp_timestamp = frame.rtp_timestamp();
-  metadata.encode_start_time_ms = TimeMillis();
+  metadata.encode_start_time_ms = env_.clock().CurrentTime().ms();
   metadata.ntp_time_ms = frame.ntp_time_ms();
   metadata.timestamp_us = frame.timestamp_us();
   metadata.rotation = frame.rotation();
@@ -162,7 +165,7 @@ void FrameEncodeMetadataWriter::FillMetadataAndTimingInfo(
   std::optional<int64_t> encode_start_ms;
   uint8_t timing_flags = VideoSendTiming::kNotTriggered;
 
-  int64_t encode_done_ms = TimeMillis();
+  int64_t encode_done_ms = env_.clock().CurrentTime().ms();
 
   encode_start_ms =
       ExtractEncodeStartTimeAndFillMetadata(simulcast_svc_idx, encoded_image);
@@ -201,7 +204,7 @@ void FrameEncodeMetadataWriter::FillMetadataAndTimingInfo(
 
   // If encode start is not available that means that encoder uses internal
   // source. In that case capture timestamp may be from a different clock with a
-  // drift relative to TimeMillis(). We can't use it for Timing frames,
+  // drift relative to `env_.clock()`. We can't use it for Timing frames,
   // because to being sent in the network capture time required to be less than
   // all the other timestamps.
   if (encode_start_ms) {
