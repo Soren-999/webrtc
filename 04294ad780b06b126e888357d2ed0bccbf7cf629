@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee19e69_66000cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-14T13:37:54Z",
+      "side": 1,
+      "message": "Want to get this landed so that we can see the effect in Canary before the weekend.",
+      "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3c4e39_371b36eb",
@@ -20,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "01780104_55ac4647",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-14T13:37:54Z",
+      "side": 1,
+      "message": "It\u0027s updated. That\u0027s where the constant name comes from.\n(There\u0027s an XML file to update too, but that lives in Chromium)",
+      "parentUuid": "9d3c4e39_371b36eb",
+      "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f04dbd5d_f34ed6a1",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 3
@@ -31,6 +66,24 @@
       "writtenOn": "2025-08-14T12:15:34Z",
       "side": 1,
       "message": "if you\u0027d like to use a range based loop, you could do something like (not sure if exactly this compiles):\n```\nfor (const auto\u0026 content : last_created_contents) {\n  if (sdesc-\u003ecandidates(\u0026content - \u0026last_created_contents[0])-\u003ecount() !\u003d\n      content.count()) {\n```",
+      "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7c984f_6ae48679",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-14T13:37:54Z",
+      "side": 1,
+      "message": "This way is more reasdable to me. Pointer arithmetic is a C-ism I prefer to avoid.",
+      "parentUuid": "f04dbd5d_f34ed6a1",
       "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
