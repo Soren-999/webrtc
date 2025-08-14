@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c5cbfab_a44af895",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4270288
+      },
+      "writtenOn": "2025-08-14T06:29:47Z",
+      "side": 1,
+      "message": "https://docs.pipewire.org/page_streams.html\n\n\"After the buffers are negotiated, the stream will transition to the PW_STREAM_STATE_PAUSED state.\"\n\"From the PW_STREAM_STATE_PAUSED state, the stream can be set to the PW_STREAM_STATE_STREAMING state by the PipeWire server when data transport is started.\n\nDepending on how the stream was connected it will need to Produce or Consume data for/from PipeWire as explained in the following subsections.\"\n\nI wonder if this is new? That + differing pipewire versions could explain the differing behaviour between my local machine and CQ.",
+      "parentUuid": "4e5b893d_ea489620",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1bfe6d8_adff40d1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-08T16:25:16Z",
       "side": 1,
       "message": "Is there an existing bug? You can still flag chromium bugs within webrtc.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369dfdb9_c8b05faa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4270288
+      },
+      "writtenOn": "2025-08-14T06:29:47Z",
+      "side": 1,
+      "message": "no existing bug, lmk wdyt wrt the other comments first ill make a bug if we want",
+      "parentUuid": "a1bfe6d8_adff40d1",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -78,6 +126,24 @@
       "side": 1,
       "message": "CQ does work for WebRTC, and for these failures, so not sure why but does look like there\u0027s an issue with the CQ with this change, not 100% sure if the CQ changes here are run in the Chromium repo though....",
       "parentUuid": "ab8b53a8_2b74e381",
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2a2c4e_5ed91d0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4270288
+      },
+      "writtenOn": "2025-08-14T06:29:47Z",
+      "side": 1,
+      "message": "Ah interesting, I confirmed that the CQ does pass normally for this test: https://webrtc-review.googlesource.com/c/src/+/404400\n\nfwiw, PipeWireStreamTest.TestPipeWire fails locally for me \"out/Default/shared_screencast_stream_test --gtest_filter\u003d\u0027*PipeWireStreamTest.TestPipeWire*\u0027\" on a clean checkout, and passes with this. Maybe some system library version thing? If this uses system pipewire or something?",
+      "parentUuid": "801d6471_29fe31f5",
       "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
