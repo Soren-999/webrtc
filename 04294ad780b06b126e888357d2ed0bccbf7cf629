@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8a475f_bf966e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-14T15:01:05Z",
+      "side": 1,
+      "message": "can we fix the issue that Evan pointed out and then land?",
+      "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3c4e39_371b36eb",
@@ -55,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bd70f107_3a87c07b",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-14T15:01:05Z",
+      "side": 1,
+      "message": "I\u0027m looking here: https://source.chromium.org/chromium/chromium/src/+/main:tools/metrics/histograms/metadata/web_rtc/enums.xml?q\u003dtools%2Fmetrics%2Fhistograms%2Fmetadata%2Fweb_rtc%2Fenums.xml\u0026ss\u003dchromium\n\ndoesn\u0027t seem to be there (also checked the history)",
+      "parentUuid": "01780104_55ac4647",
+      "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f04dbd5d_f34ed6a1",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 3
@@ -84,6 +119,24 @@
       "side": 1,
       "message": "This way is more reasdable to me. Pointer arithmetic is a C-ism I prefer to avoid.",
       "parentUuid": "f04dbd5d_f34ed6a1",
+      "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c70b89_d8899dcd",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-14T15:01:05Z",
+      "side": 1,
+      "message": "sg. otoh range based loops are more modern.",
+      "parentUuid": "4f7c984f_6ae48679",
       "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
