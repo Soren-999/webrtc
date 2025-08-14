@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bbbb84_1fe98f6b",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-14T14:51:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb7b300_255c31d6",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 56
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6255b7f1_d7abc0bf",
@@ -70,6 +94,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e81cb0_c7fd0584",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-14T14:51:26Z",
+      "side": 1,
+      "message": "We do (lots of failing test in early patchsets):\nGlobal TimeMillis cuts current time down\nPropagated one relies on .ms() accessor that rounds to nearest.\nThen there is also some differences between legacy encoding and new format - former supports only milliseconds precision, while for the latter I\u0027ve drop rounding to ms so it now uses microseconds precision.",
+      "parentUuid": "bf397acb_de3877d8",
+      "range": {
+        "startLine": 1409,
+        "startChar": 42,
+        "endLine": 1409,
+        "endChar": 49
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724e4359_c15553d5",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-14T14:51:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6255b7f1_d7abc0bf",
+      "range": {
+        "startLine": 1409,
+        "startChar": 9,
+        "endLine": 1409,
+        "endChar": 19
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "343efee3_247f3fcb",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-14T14:44:58Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 1422,
+        "startChar": 9,
+        "endLine": 1422,
+        "endChar": 19
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed710da0_8f62a4b1",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-14T14:51:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343efee3_247f3fcb",
       "range": {
         "startLine": 1422,
         "startChar": 9,
