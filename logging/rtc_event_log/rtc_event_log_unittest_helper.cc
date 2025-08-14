@@ -1402,16 +1402,16 @@ void EventVerifier::VerifyLoggedStartEvent(
     int64_t start_time_us,
     int64_t utc_start_time_us,
     const LoggedStartEvent& logged_event) const {
-  EXPECT_EQ(start_time_us / 1000, logged_event.log_time_ms());
+  EXPECT_EQ(start_time_us, logged_event.log_time_us());
   if (encoding_type_ == RtcEventLog::EncodingType::NewFormat) {
-    EXPECT_EQ(utc_start_time_us / 1000, logged_event.utc_start_time.ms());
+    EXPECT_EQ(utc_start_time_us, logged_event.utc_start_time.us());
   }
 }
 
 void EventVerifier::VerifyLoggedStopEvent(
     int64_t stop_time_us,
     const LoggedStopEvent& logged_event) const {
-  EXPECT_EQ(stop_time_us / 1000, logged_event.log_time_ms());
+  EXPECT_EQ(stop_time_us, logged_event.log_time_us());
 }
 
 void VerifyLoggedStreamConfig(const rtclog::StreamConfig& original_config,
