@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "77bc270d_9f793d4a",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-14T12:21:47Z",
+      "side": 1,
+      "message": "you could ping Jonas and ask 😊\nhttps://webrtc-review.googlesource.com/c/src/+/392680/6/api/crypto/crypto_options.cc\n\nagree that an explicit clear() would be more definitive since the next few lines start populating the enabled_ vector.",
+      "parentUuid": "0fe7cac8_9b63e6ab",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "a26c5201d54379bba05e43a5a9c73944dfc8c508",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "507716e8_938e7368",
         "filename": "api/crypto/crypto_options.cc",
         "patchSetId": 2
