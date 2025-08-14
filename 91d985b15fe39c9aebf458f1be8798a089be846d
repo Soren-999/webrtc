@@ -87,6 +87,30 @@
       },
       "revId": "91d985b15fe39c9aebf458f1be8798a089be846d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ee1407_649d88fc",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-14T21:17:57Z",
+      "side": 1,
+      "message": "I looked at the code in `JsepSessionDescription` and it looks like the internal `candidate_collection_`, which is indexed by the candidates() method, is guaranteed to be the same size as `number_of_mediasections()`. It looks like that check is done above at line 406, so this seems safe. Adding an RTC_DCHECK_EQ() would help make this more readable.\n\nBtw, this function has grown to be a sizable monolith now. It\u0027s hard to read or reason about, so some follow-up to break it up might be in order.",
+      "parentUuid": "ec43547c_bedb2833",
+      "range": {
+        "startLine": 559,
+        "startChar": 8,
+        "endLine": 559,
+        "endChar": 13
+      },
+      "revId": "91d985b15fe39c9aebf458f1be8798a089be846d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
