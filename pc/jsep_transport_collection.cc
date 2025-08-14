@@ -166,7 +166,9 @@ void JsepTransportCollection::RegisterTransport(
     std::unique_ptr<JsepTransport> transport) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   SetTransportForMid(mid, transport.get());
-  jsep_transports_by_name_[mid] = std::move(transport);
+  auto ret = jsep_transports_by_name_.insert(
+      std::make_pair(mid, std::move(transport)));
+  RTC_DCHECK(ret.second) << "Transport was already registered";
   RTC_DCHECK(IsConsistent());
 }
 
@@ -201,7 +203,20 @@ const JsepTransport* JsepTransportCollection::GetTransportByName(
     const std::string& transport_name) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   auto it = jsep_transports_by_name_.find(transport_name);
-  return (it == jsep_transports_by_name_.end()) ? nullptr : it->second.get();
+  const JsepTransport* found =
+      (it == jsep_transports_by_name_.end()) ? nullptr : it->second.get();
+
+#if RTC_DCHECK_IS_ON
+  // The `mid` in the `mid_to_transport_` map and `transport_name` actually come
+  // from the same source. Check if the values are equal if they're both
+  // registered'
+  if (found) {
+    const JsepTransport* by_mid = GetTransportForMid(transport_name);
+    RTC_DCHECK(by_mid == nullptr || by_mid == found);
+    RTC_DCHECK_EQ(transport_name, found->mid());
+  }
+#endif
+  return found;
 }
 
 JsepTransport* JsepTransportCollection::GetTransportByName(
@@ -212,24 +227,17 @@ JsepTransport* JsepTransportCollection::GetTransportByName(
 }
 
 JsepTransport* JsepTransportCollection::GetTransportForMid(
-    const std::string& mid) {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
-  auto it = mid_to_transport_.find(mid);
-  return it == mid_to_transport_.end() ? nullptr : it->second;
-}
-
-const JsepTransport* JsepTransportCollection::GetTransportForMid(
-    const std::string& mid) const {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
-  auto it = mid_to_transport_.find(mid);
-  return it == mid_to_transport_.end() ? nullptr : it->second;
-}
-
-JsepTransport* JsepTransportCollection::GetTransportForMid(
     absl::string_view mid) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   // TODO(hta): should be a better way.
   auto it = mid_to_transport_.find(std::string(mid));
+#if RTC_DCHECK_IS_ON
+  if (it != mid_to_transport_.end()) {
+    // Try out e.g.
+    // `*.RenegotiateManyAudioTransceivers` in peerconnection_unittests.
+    // RTC_DCHECK_EQ(mid, it->second->mid());
+  }
+#endif
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
@@ -238,6 +246,13 @@ const JsepTransport* JsepTransportCollection::GetTransportForMid(
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   // TODO(hta): Should be a better way
   auto it = mid_to_transport_.find(std::string(mid));
+#if RTC_DCHECK_IS_ON
+  if (it != mid_to_transport_.end()) {
+    // Try out e.g.
+    // `*.RenegotiateManyAudioTransceivers` in peerconnection_unittests.
+    // RTC_DCHECK_EQ(mid, it->second->mid());
+  }
+#endif
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
