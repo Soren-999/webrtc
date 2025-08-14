@@ -142,6 +142,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8955c46c_68a6a3b6",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-14T15:25:05Z",
+      "side": 1,
+      "message": "Nit: legacy is microsecond precision. it was changed to millisecond since not all platforms supported that higher precision (and it was rarely useful).",
+      "parentUuid": "49e81cb0_c7fd0584",
+      "range": {
+        "startLine": 1409,
+        "startChar": 42,
+        "endLine": 1409,
+        "endChar": 49
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "343efee3_247f3fcb",
