@@ -11,14 +11,12 @@
 package org.webrtc;
 
 import android.content.Context;
-import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 import android.hardware.camera2.CameraMetadata;
 import android.hardware.camera2.params.StreamConfigurationMap;
-import android.os.Build;
 import android.os.SystemClock;
 import android.util.Range;
 import androidx.annotation.Nullable;
@@ -126,30 +124,9 @@ public class Camera2Enumerator implements CameraEnumerator {
   static List<Size> getSupportedSizes(CameraCharacteristics cameraCharacteristics) {
     final StreamConfigurationMap streamMap =
         cameraCharacteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
-    final int supportLevel =
-        cameraCharacteristics.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL);
 
     final android.util.Size[] nativeSizes = streamMap.getOutputSizes(SurfaceTexture.class);
-    final List<Size> sizes = convertSizes(nativeSizes);
-
-    // Video may be stretched pre LMR1 on legacy implementations.
-    // Filter out formats that have different aspect ratio than the sensor array.
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP_MR1
-        && supportLevel == CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY) {
-      final Rect activeArraySize =
-          cameraCharacteristics.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE);
-      final ArrayList<Size> filteredSizes = new ArrayList<Size>();
-
-      for (Size size : sizes) {
-        if (activeArraySize.width() * size.height == activeArraySize.height() * size.width) {
-          filteredSizes.add(size);
-        }
-      }
-
-      return filteredSizes;
-    } else {
-      return sizes;
-    }
+    return convertSizes(nativeSizes);
   }
 
   @Nullable
