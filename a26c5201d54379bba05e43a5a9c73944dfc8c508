@@ -22,6 +22,53 @@
       },
       "revId": "a26c5201d54379bba05e43a5a9c73944dfc8c508",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b5f40c_0f1b8d77",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-14T09:47:43Z",
+      "side": 1,
+      "message": "This looks weird, but not sure it is a bug.\nby moving from enabled_ author likely meant to clear `enabled_` to repopulate it.\nmove constructor does that, but not sure such behavior is clearly specified\n\nThat could be clarified either with a comment or with explicit `enabled_.clear()` on the next line.",
+      "parentUuid": "0e888920_85919474",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "a26c5201d54379bba05e43a5a9c73944dfc8c508",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507716e8_938e7368",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-14T09:47:43Z",
+      "side": 1,
+      "message": "this one re-add everything that was in the `enabled_` before, but after adding `default_groups`, so looks like intent indeed was to clear enabled_ and fill it a new.\n\nPersonally I would probably do that differently. instead of clearing then populating I would probably populate it into a new vector, then move that vector into the member.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "revId": "a26c5201d54379bba05e43a5a9c73944dfc8c508",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
