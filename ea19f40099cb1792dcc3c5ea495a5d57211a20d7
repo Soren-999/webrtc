@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5208c3e1_1662caf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-14T22:04:27Z",
+      "side": 1,
+      "message": "keep in my that my changes require four eyes before submitting ;-)",
+      "revId": "ea19f40099cb1792dcc3c5ea495a5d57211a20d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
