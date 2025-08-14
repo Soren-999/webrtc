@@ -1427,4 +1427,19 @@ TEST_F(SdpMungingTest, VideoCodecsRtcpReducedSize) {
       ElementsAre(Pair(SdpMungingType::kVideoCodecsRtcpReducedSize, 1)));
 }
 
+TEST_F(SdpMungingTest, NumberOfCandidates) {
+  auto pc = CreatePeerConnection();
+  pc->AddVideoTrack("video_track", {});
+
+  std::unique_ptr<SessionDescriptionInterface> offer = pc->CreateOffer();
+  IceCandidate candidate("", 0, Candidate());
+  EXPECT_TRUE(offer->AddCandidate(&candidate));
+
+  RTCError error;
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kIceCandidateCount, 1)));
+}
+
 }  // namespace webrtc
