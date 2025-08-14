@@ -177,6 +177,30 @@
       },
       "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19bbf99f_0acc240e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-08-14T06:59:58Z",
+      "side": 1,
+      "message": "Ok. A build flag makes sense then, thanks.",
+      "parentUuid": "9a811143_2dfb3471",
+      "range": {
+        "startLine": 376,
+        "startChar": 18,
+        "endLine": 376,
+        "endChar": 29
+      },
+      "revId": "5a05d9fe1d226daefddb8cac95f3505536a54347",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
