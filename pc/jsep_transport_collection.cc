@@ -165,6 +165,7 @@ void JsepTransportCollection::RegisterTransport(
     const std::string& mid,
     std::unique_ptr<JsepTransport> transport) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
+  RTC_DCHECK_EQ(mid, transport->mid());
   SetTransportForMid(mid, transport.get());
   jsep_transports_by_name_[mid] = std::move(transport);
   RTC_DCHECK(IsConsistent());

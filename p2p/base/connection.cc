@@ -257,6 +257,7 @@ Connection::Connection(WeakPtr<PortInterface> port,
       rtt_estimate_(DEFAULT_RTT_ESTIMATE_HALF_TIME_MS) {
   RTC_DCHECK_RUN_ON(network_thread_);
   RTC_DCHECK(port_);
+  // RTC_DCHECK(!port_->content_name().empty());
   RTC_LOG(LS_INFO) << ToString() << ": Connection created";
 }
 

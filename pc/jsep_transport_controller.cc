@@ -544,9 +544,10 @@ JsepTransportController::CreateDtlsTransport(const ContentInfo& content_info,
   dtls->ice_transport()->SignalIceTransportStateChanged.connect(
       this, &JsepTransportController::OnTransportStateChanged_n);
   dtls->ice_transport()->SetCandidatePairChangeCallback(
-      [this](const CandidatePairChangeEvent& event) {
+      [this](const CandidatePairChangeEvent& event,
+             absl::string_view transport_name) {
         RTC_DCHECK_RUN_ON(network_thread_);
-        OnTransportCandidatePairChanged_n(event);
+        OnTransportCandidatePairChanged_n(event, transport_name);
       });
 
   dtls->SubscribeDtlsHandshakeError(

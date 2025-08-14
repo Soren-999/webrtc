@@ -465,7 +465,8 @@ class JsepTransportController : public PayloadTypeSuggester,
       RTC_RUN_ON(network_thread_);
   void OnTransportStateChanged_n(IceTransportInternal* transport)
       RTC_RUN_ON(network_thread_);
-  void OnTransportCandidatePairChanged_n(const CandidatePairChangeEvent& event)
+  void OnTransportCandidatePairChanged_n(const CandidatePairChangeEvent& event,
+                                         absl::string_view transport_name)
       RTC_RUN_ON(network_thread_);
   void UpdateAggregateStates_n() RTC_RUN_ON(network_thread_);
 

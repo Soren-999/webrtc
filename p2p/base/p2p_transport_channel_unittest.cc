@@ -3589,8 +3589,9 @@ class P2PTransportChannelPingTest : public ::testing::Test,
     ch->SignalIceTransportStateChanged.connect(
         this, &P2PTransportChannelPingTest::OnChannelStateChanged);
     ch->SetCandidatePairChangeCallback(
-        [this](const CandidatePairChangeEvent& event) {
-          OnCandidatePairChanged(event);
+        [this](const CandidatePairChangeEvent& event,
+               absl::string_view transport_name) {
+          OnCandidatePairChanged(event, transport_name);
         });
   }
 
