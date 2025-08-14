@@ -26,7 +26,6 @@ import org.webrtc.ThreadUtils;
 import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackErrorCallback;
 import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackStartErrorCode;
 import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackStateCallback;
-import org.webrtc.audio.LowLatencyAudioBufferManager;
 
 class WebRtcAudioTrack {
   private static final String TAG = "WebRtcAudioTrackExternal";
@@ -229,16 +228,18 @@ class WebRtcAudioTrack {
       // before running out of data.
       if (useLowLatency && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         // On API level 26 or higher, we can use a low latency mode.
-        audioTrack = createAudioTrackOnOreoOrHigher(
-            sampleRate, channelConfig, minBufferSizeInBytes, audioAttributes);
+        audioTrack =
+            createAudioTrackOnOreoOrHigher(
+                sampleRate, channelConfig, minBufferSizeInBytes, audioAttributes);
       } else {
-        // As we are on API level 21 or higher, it is possible to use a special AudioTrack
+        // As we are on API level 23 or higher, it is possible to use a special AudioTrack
         // constructor that uses AudioAttributes and AudioFormat as input. It allows us to
         // supersede the notion of stream types for defining the behavior of audio playback,
         // and to allow certain platforms or routing policies to use this information for more
         // refined volume or routing decisions.
-        audioTrack = createAudioTrackBeforeOreo(
-            sampleRate, channelConfig, minBufferSizeInBytes, audioAttributes);
+        audioTrack =
+            createAudioTrackBeforeOreo(
+                sampleRate, channelConfig, minBufferSizeInBytes, audioAttributes);
       }
     } catch (IllegalArgumentException e) {
       reportWebRtcAudioTrackInitError(e.getMessage());
@@ -254,13 +255,8 @@ class WebRtcAudioTrack {
       releaseAudioResources();
       return -1;
     }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-      initialBufferSizeInFrames = audioTrack.getBufferSizeInFrames();
-    } else {
-      initialBufferSizeInFrames = -1;
-    }
+    initialBufferSizeInFrames = audioTrack.getBufferSizeInFrames();
     logMainParameters();
-    logMainParametersExtended();
     return minBufferSizeInBytes;
   }
 
@@ -362,26 +358,29 @@ class WebRtcAudioTrack {
 
   @CalledByNative
   private int GetPlayoutUnderrunCount() {
-    if (Build.VERSION.SDK_INT >= 24) {
-      if (audioTrack != null) {
-        return audioTrack.getUnderrunCount();
-      } else {
-        return -1;
-      }
-    } else {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
       return -2;
     }
+    if (audioTrack == null) {
+      return -1;
+    }
+    return audioTrack.getUnderrunCount();
   }
 
   private void logMainParameters() {
-    Logging.d(TAG,
-        "AudioTrack: "
-            + "session ID: " + audioTrack.getAudioSessionId() + ", "
-            + "channels: " + audioTrack.getChannelCount() + ", "
-            + "sample rate: " + audioTrack.getSampleRate()
-            + ", "
-            // Gain (>=1.0) expressed as linear multiplier on sample values.
-            + "max gain: " + AudioTrack.getMaxVolume());
+    StringBuilder info = new StringBuilder().append("AudioTrack: ");
+    info.append("session ID: ").append(audioTrack.getAudioSessionId());
+    info.append(", channels: ").append(audioTrack.getChannelCount());
+    info.append(", sample rate: ").append(audioTrack.getSampleRate());
+    // Gain (>=1.0) expressed as linear multiplier on sample values.
+    info.append(", max gain: ").append(AudioTrack.getMaxVolume());
+    // The effective size of the AudioTrack buffer that the app writes to.
+    info.append(", buffer size in frames: ").append(audioTrack.getBufferSizeInFrames());
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+      // Maximum size of the AudioTrack buffer in frames.
+      info.append(", buffer capacity in frames: ").append(audioTrack.getBufferCapacityInFrames());
+    }
+    Logging.d(TAG, info.toString());
   }
 
   private static void logNativeOutputSampleRate(int requestedSampleRateInHz) {
@@ -466,40 +465,14 @@ class WebRtcAudioTrack {
     return builder.setAllowedCapturePolicy(overrideAttributes.getAllowedCapturePolicy());
   }
 
-  private void logBufferSizeInFrames() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-      Logging.d(TAG,
-          "AudioTrack: "
-              // The effective size of the AudioTrack buffer that the app writes to.
-              + "buffer size in frames: " + audioTrack.getBufferSizeInFrames());
-    }
-  }
-
   @CalledByNative
   private int getBufferSizeInFrames() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-      return audioTrack.getBufferSizeInFrames();
-    }
-    return -1;
+    return audioTrack.getBufferSizeInFrames();
   }
 
   @CalledByNative
   private int getInitialBufferSizeInFrames() {
     return initialBufferSizeInFrames;
-  }
-
-  private void logBufferCapacityInFrames() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-      Logging.d(TAG,
-          "AudioTrack: "
-              // Maximum size of the AudioTrack buffer in frames.
-              + "buffer capacity in frames: " + audioTrack.getBufferCapacityInFrames());
-    }
-  }
-
-  private void logMainParametersExtended() {
-    logBufferSizeInFrames();
-    logBufferCapacityInFrames();
   }
 
   // Prints the number of underrun occurrences in the application-level write

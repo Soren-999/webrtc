@@ -10,7 +10,6 @@
 
 package org.appspot.apprtc;
 
-import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
@@ -19,7 +18,6 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
@@ -250,14 +248,7 @@ public class ConnectActivity extends Activity {
     }
   }
 
-  @TargetApi(Build.VERSION_CODES.M)
   private void requestPermissions() {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-      // Dynamic permissions are not required before Android M.
-      onPermissionsGranted();
-      return;
-    }
-
     String[] missingPermissions = getMissingPermissions();
     if (missingPermissions.length != 0) {
       requestPermissions(missingPermissions, PERMISSION_REQUEST);
@@ -266,12 +257,7 @@ public class ConnectActivity extends Activity {
     }
   }
 
-  @TargetApi(Build.VERSION_CODES.M)
   private String[] getMissingPermissions() {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-      return new String[0];
-    }
-
     PackageInfo info;
     try {
       info = getPackageManager().getPackageInfo(getPackageName(), PackageManager.GET_PERMISSIONS);

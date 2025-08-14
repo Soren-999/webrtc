@@ -18,7 +18,6 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
-import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import androidx.annotation.Nullable;
@@ -431,29 +430,25 @@ public class AppRTCAudioManager {
 
   /**
    * Checks whether a wired headset is connected or not.
-   * This is not a valid indication that audio playback is actually over
-   * the wired headset as audio routing depends on other conditions. We
-   * only use it as an early indicator (during initialization) of an attached
-   * wired headset.
+   *
+   * <p>This is not a valid indication that audio playback is actually over the wired headset as
+   * audio routing depends on other conditions. We only use it as an early indicator (during
+   * initialization) of an attached wired headset.
    */
   @Deprecated
   private boolean hasWiredHeadset() {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-      return audioManager.isWiredHeadsetOn();
-    } else {
-      final AudioDeviceInfo[] devices = audioManager.getDevices(AudioManager.GET_DEVICES_ALL);
-      for (AudioDeviceInfo device : devices) {
-        final int type = device.getType();
-        if (type == AudioDeviceInfo.TYPE_WIRED_HEADSET) {
-          Log.d(TAG, "hasWiredHeadset: found wired headset");
-          return true;
-        } else if (type == AudioDeviceInfo.TYPE_USB_DEVICE) {
-          Log.d(TAG, "hasWiredHeadset: found USB audio device");
-          return true;
-        }
+    final AudioDeviceInfo[] devices = audioManager.getDevices(AudioManager.GET_DEVICES_ALL);
+    for (AudioDeviceInfo device : devices) {
+      final int type = device.getType();
+      if (type == AudioDeviceInfo.TYPE_WIRED_HEADSET) {
+        Log.d(TAG, "hasWiredHeadset: found wired headset");
+        return true;
+      } else if (type == AudioDeviceInfo.TYPE_USB_DEVICE) {
+        Log.d(TAG, "hasWiredHeadset: found USB audio device");
+        return true;
       }
-      return false;
     }
+    return false;
   }
 
   /**
