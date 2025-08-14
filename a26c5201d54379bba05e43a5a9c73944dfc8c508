@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e888920_85919474",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-14T09:38:30Z",
+      "side": 1,
+      "message": "This looks weird. Bug?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "a26c5201d54379bba05e43a5a9c73944dfc8c508",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
