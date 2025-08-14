@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e3d8546_5a710a11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-14T16:56:31Z",
+      "side": 1,
+      "message": "I know @grulja@gmail.com is working on upgrading the version of PW that the tests use, so that seems likely. He\u0027d also know though.",
+      "parentUuid": "1c5cbfab_a44af895",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1bfe6d8_adff40d1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "no existing bug, lmk wdyt wrt the other comments first ill make a bug if we want",
       "parentUuid": "a1bfe6d8_adff40d1",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a554de52_10890a06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-14T16:56:31Z",
+      "side": 1,
+      "message": "Bug might be easier to track discussion; but is a requirement for landing in WebRTC anyway.",
+      "parentUuid": "369dfdb9_c8b05faa",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -144,6 +192,41 @@
       "side": 1,
       "message": "Ah interesting, I confirmed that the CQ does pass normally for this test: https://webrtc-review.googlesource.com/c/src/+/404400\n\nfwiw, PipeWireStreamTest.TestPipeWire fails locally for me \"out/Default/shared_screencast_stream_test --gtest_filter\u003d\u0027*PipeWireStreamTest.TestPipeWire*\u0027\" on a clean checkout, and passes with this. Maybe some system library version thing? If this uses system pipewire or something?",
       "parentUuid": "801d6471_29fe31f5",
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18a89fc_1d530073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-14T16:56:31Z",
+      "side": 1,
+      "message": "I suspect the issue is with your local pipewire; but Jan is the expert on PipeWire here and can confirm.",
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67232d08_aa08e08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-08-14T16:56:31Z",
+      "side": 1,
+      "message": "This test I don\u0027t believe uses system pipewire, it should be using the CIPD packages from third_party/pipewire, which Jan is working to update. I think we got ATL approval, so maybe just need to ping security.",
+      "parentUuid": "ee2a2c4e_5ed91d0a",
       "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
