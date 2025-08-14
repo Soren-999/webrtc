@@ -63,6 +63,30 @@
       },
       "revId": "91d985b15fe39c9aebf458f1be8798a089be846d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec43547c_bedb2833",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-14T16:18:23Z",
+      "side": 1,
+      "message": "That\u0027s what this line is doing. sdesc-\u003ecandidates() returns a candidate list, but that class has a count() operator, not a size() operator, and we compare the counts. That\u0027s why this test is called kIceCandidateCount.\n\nThere\u0027s a check for number of contents being the same far above in this function; if we get here, they are identical.",
+      "parentUuid": "eb2e68d0_529e0329",
+      "range": {
+        "startLine": 559,
+        "startChar": 8,
+        "endLine": 559,
+        "endChar": 13
+      },
+      "revId": "91d985b15fe39c9aebf458f1be8798a089be846d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

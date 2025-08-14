@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de49610f_5cf413f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-14T16:18:23Z",
+      "side": 1,
+      "message": "I don\u0027t think we have a problem.",
+      "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3c4e39_371b36eb",
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "I\u0027m looking here: https://source.chromium.org/chromium/chromium/src/+/main:tools/metrics/histograms/metadata/web_rtc/enums.xml?q\u003dtools%2Fmetrics%2Fhistograms%2Fmetadata%2Fweb_rtc%2Fenums.xml\u0026ss\u003dchromium\n\ndoesn\u0027t seem to be there (also checked the history)",
       "parentUuid": "01780104_55ac4647",
+      "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "523a26bf_41300d61",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-14T16:18:23Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I told you. That has to be done in Chromium; there\u0027s no need to do both at the same time.",
+      "parentUuid": "bd70f107_3a87c07b",
       "revId": "04294ad780b06b126e888357d2ed0bccbf7cf629",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
