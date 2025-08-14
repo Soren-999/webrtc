@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb7b300_255c31d6",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-14T14:44:58Z",
+      "side": 1,
+      "message": "If we need the approximate matching, then I think these should be strict inequalities. (There should definitely not be a 1ms difference between the \"true\" time and the recorded time.)",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 56
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6255b7f1_d7abc0bf",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-14T14:44:58Z",
+      "side": 1,
+      "message": "nit: approximate",
+      "range": {
+        "startLine": 1409,
+        "startChar": 9,
+        "endLine": 1409,
+        "endChar": 19
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf397acb_de3877d8",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-14T14:44:58Z",
+      "side": 1,
+      "message": "Do we use different roundings or is this hypothetical?",
+      "range": {
+        "startLine": 1409,
+        "startChar": 42,
+        "endLine": 1409,
+        "endChar": 49
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343efee3_247f3fcb",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-14T14:44:58Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1422,
+        "startChar": 9,
+        "endLine": 1422,
+        "endChar": 19
+      },
+      "revId": "51102556911f8d77bafc8440606dc32591d48053",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
