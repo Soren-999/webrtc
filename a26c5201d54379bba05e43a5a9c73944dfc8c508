@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0fe7cac8_9b63e6ab",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-14T10:58:03Z",
+      "side": 1,
+      "message": "While most implementations will leave the moved-from vector in an empty state, I don\u0027t think there\u0027s anything that guarantees this?",
+      "parentUuid": "f2b5f40c_0f1b8d77",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "a26c5201d54379bba05e43a5a9c73944dfc8c508",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "507716e8_938e7368",
         "filename": "api/crypto/crypto_options.cc",
         "patchSetId": 2
