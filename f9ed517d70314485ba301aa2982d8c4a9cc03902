@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fc52e1_b93f7940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-14T23:07:44Z",
+      "side": 1,
+      "message": "Joachim helped unblocking this \\o/\n\nI don\u0027t fully agree with the new formatting in some cases but only when you see the different variants in a diff.\n\nIn terms of readability this is a win.",
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
