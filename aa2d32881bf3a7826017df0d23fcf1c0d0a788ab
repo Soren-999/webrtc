@@ -16,6 +16,24 @@
       "message": "this made me wonder if there is a tool to make sure those well-meant comments still match the argument name...",
       "revId": "aa2d32881bf3a7826017df0d23fcf1c0d0a788ab",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b4d418_14c22514",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T00:16:44Z",
+      "side": 1,
+      "message": "https://clang.llvm.org/extra/clang-tidy/checks/bugprone/argument-comment.html\nwill touch 25 files \\o/",
+      "parentUuid": "75edb773_965fc62e",
+      "revId": "aa2d32881bf3a7826017df0d23fcf1c0d0a788ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
