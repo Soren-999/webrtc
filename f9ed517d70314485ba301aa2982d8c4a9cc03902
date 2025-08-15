@@ -16,6 +16,253 @@
       "message": "Joachim helped unblocking this \\o/\n\nI don\u0027t fully agree with the new formatting in some cases but only when you see the different variants in a diff.\n\nIn terms of readability this is a win.",
       "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdb447b_587d0c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "overall lg,\nbut is there a good reason to land it with a single patch?\n\nTo minimize merge conflicts and reduce change of a revert it might be better to shard this change into smaller ones",
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0711a373_95340def",
+        "filename": "audio/audio_receive_stream_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "Good thing this is only a test and actual values do not matter.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 73
+      },
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c151a3a_de1eb801",
+        "filename": "common_video/h264/sps_vui_rewriter_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "having default values and setting only values that matter could make this more readable.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 59
+      },
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5d378d_fe1ecfe2",
+        "filename": "examples/peerconnection/server/data_socket.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "And this why I do not like when struct is initialized with `{0}`\nNow it is visible that explicitly sets just the 1st field.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 46
+      },
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74e1f3d_b16c0393",
+        "filename": "media/engine/simulcast_encoder_adapter_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "even clearer example....\nshould really be just \u0027{}\u0027 instead of setting one out of 4 fields.",
+      "range": {
+        "startLine": 541,
+        "startChar": 45,
+        "endLine": 541,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "38878eea_b4f8825d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/simulcast_encoder_adapter_unittest.cc",
+              "range": {
+                "startLine": 541,
+                "startChar": 0,
+                "endLine": 542,
+                "endChar": 0
+              },
+              "replacement": "        codec_.simulcastStream[stream_idx] \u003d {};\n"
+            },
+            {
+              "path": "media/engine/simulcast_encoder_adapter_unittest.cc",
+              "range": {
+                "startLine": 562,
+                "startChar": 0,
+                "endLine": 563,
+                "endChar": 0
+              },
+              "replacement": "        codec_.simulcastStream[stream_idx] \u003d {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01087215_cdbbc4b7",
+        "filename": "modules/audio_processing/aec3/decimator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "it is helpful to know that \u0027b\u0027 comes before \u0027a\u0027 in this struct :)",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84207a96_1c8a6a44",
+        "filename": "modules/desktop_capture/desktop_frame_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "this doesn\u0027t look properly formatted (missing spaces around \u0027\u003d\u0027)\n\nwhy is that?\n\nSame for the rest of the file.",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 64
+      },
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae6292e_ec10664d",
+        "filename": "modules/desktop_capture/desktop_region_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "strange design choice....\nseems like using std::vector would be much simpler instead of trying to have this struct to be POD.\n\nunrelated to this patch though.",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 32
+      },
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8031a6_52fe1969",
+        "filename": "rtc_base/ssl_identity_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-15T09:28:59Z",
+      "side": 1,
+      "message": "what does this word mean?",
+      "range": {
+        "startLine": 569,
+        "startChar": 9,
+        "endLine": 569,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e0e95ec_c634e703",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ssl_identity_unittest.cc",
+              "range": {
+                "startLine": 569,
+                "startChar": 0,
+                "endLine": 570,
+                "endChar": 0
+              },
+              "replacement": "      // Too old for epoch.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9ed517d70314485ba301aa2982d8c4a9cc03902",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
