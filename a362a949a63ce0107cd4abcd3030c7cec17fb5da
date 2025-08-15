@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274b3906_79d8c815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T03:36:42Z",
+      "side": 1,
+      "message": "Tommi was right, this was getting a bit ... complex.",
+      "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf44f0a7_d7463e80",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T03:36:42Z",
+      "side": 1,
+      "message": "it feels like this should be a macro...",
+      "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
