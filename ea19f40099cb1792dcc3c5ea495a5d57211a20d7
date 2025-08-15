@@ -51,6 +51,23 @@
       "parentUuid": "e8e3870e_c6bca90d",
       "revId": "ea19f40099cb1792dcc3c5ea495a5d57211a20d7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9782779_f530ff4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T16:28:05Z",
+      "side": 1,
+      "message": "and I just shot myself in the foot with https://webrtc-review.googlesource.com/c/src/+/375021\n-- this needs to be on for all bots but off for the more configs one",
+      "revId": "ea19f40099cb1792dcc3c5ea495a5d57211a20d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
