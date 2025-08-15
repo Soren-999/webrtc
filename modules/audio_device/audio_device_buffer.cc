@@ -17,6 +17,7 @@
 #include <optional>
 
 #include "api/audio/audio_device_defines.h"
+#include "api/environment/environment.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/units/time_delta.h"
@@ -47,9 +48,10 @@ static const size_t kMinValidCallTimeTimeInMilliseconds =
 static const double k2Pi = 6.28318530717959;
 #endif
 
-AudioDeviceBuffer::AudioDeviceBuffer(TaskQueueFactory* task_queue_factory,
+AudioDeviceBuffer::AudioDeviceBuffer(const Environment& env,
                                      bool create_detached)
-    : task_queue_(task_queue_factory->CreateTaskQueue(
+    : env_(env),
+      task_queue_(env_.task_queue_factory().CreateTaskQueue(
           kTimerQueueName,
           TaskQueueFactory::Priority::NORMAL)),
       audio_transport_cb_(nullptr),
