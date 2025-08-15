@@ -35,6 +35,40 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1aa066_9be1cffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T16:27:18Z",
+      "side": 1,
+      "message": "footgunned myself",
+      "revId": "029bee23831ad2e1085d724390f9af580dde541f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d7c46a_838a91bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T16:27:18Z",
+      "side": 1,
+      "message": "ah... I shot myself in the foot with the build flag that disables in \"not Chrome\"...",
+      "revId": "029bee23831ad2e1085d724390f9af580dde541f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a079f35_ebbdaa72",
