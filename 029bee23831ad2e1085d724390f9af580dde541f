@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5be8f01_8d4cbde5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T14:57:27Z",
+      "side": 1,
+      "message": "welcome back hbos@",
+      "revId": "029bee23831ad2e1085d724390f9af580dde541f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a079f35_ebbdaa72",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-08-15T07:05:20Z",
       "side": 1,
       "message": "Please revert this file?",
+      "revId": "029bee23831ad2e1085d724390f9af580dde541f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb72b10e_ec917310",
+        "filename": "pc/DEPS",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T14:57:27Z",
+      "side": 1,
+      "message": "the gerrit ui is confusing. There are comments attached to this file hence it is shown but I reverted the actual changes in PS21 and there are no changes.",
+      "parentUuid": "5a079f35_ebbdaa72",
       "revId": "029bee23831ad2e1085d724390f9af580dde541f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
