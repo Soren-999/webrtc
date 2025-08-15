@@ -90,7 +90,7 @@ JsepTransportDescription& JsepTransportDescription::operator=(
 }
 
 JsepTransport::JsepTransport(
-    const std::string& mid,
+    absl::string_view mid,
     const scoped_refptr<RTCCertificate>& local_certificate,
     scoped_refptr<IceTransportInterface> ice_transport,
     scoped_refptr<IceTransportInterface> rtcp_ice_transport,
@@ -129,6 +129,8 @@ JsepTransport::JsepTransport(
   TRACE_EVENT0("webrtc", "JsepTransport::JsepTransport");
   RTC_DCHECK(ice_transport_);
   RTC_DCHECK(rtp_dtls_transport_);
+  RTC_DCHECK(!mid_.empty());
+
   // `rtcp_ice_transport_` must be present iff `rtcp_dtls_transport_` is
   // present.
   RTC_DCHECK_EQ((rtcp_ice_transport_ != nullptr),
@@ -293,11 +295,10 @@ RTCError JsepTransport::SetRemoteJsepTransportDescription(
 RTCError JsepTransport::AddRemoteCandidates(const Candidates& candidates) {
   RTC_DCHECK_RUN_ON(network_thread_);
   if (!local_description_ || !remote_description_) {
-    return RTCError(RTCErrorType::INVALID_STATE,
-                    mid() +
-                        " is not ready to use the remote candidate "
-                        "because the local or remote description is "
-                        "not set.");
+    StringBuilder sb(mid());
+    sb << " is not ready to use the remote candidate because the local or "
+          "remote description is not set.";
+    return RTCError(RTCErrorType::INVALID_STATE, sb.str());
   }
 
   for (const Candidate& candidate : candidates) {
@@ -305,9 +306,9 @@ RTCError JsepTransport::AddRemoteCandidates(const Candidates& candidates) {
                          ? rtp_dtls_transport_
                          : rtcp_dtls_transport_;
     if (!transport) {
-      return RTCError(RTCErrorType::INVALID_PARAMETER,
-                      "Candidate has an unknown component: " +
-                          candidate.ToSensitiveString() + " for mid " + mid());
+      StringBuilder sb("Candidate has an unknown component: ");
+      sb << candidate.ToSensitiveString() << " for mid " << mid();
+      return RTCError(RTCErrorType::INVALID_PARAMETER, sb.str());
     }
     RTC_DCHECK(transport->internal() && transport->internal()->ice_transport());
     transport->internal()->ice_transport()->AddRemoteCandidate(candidate);
