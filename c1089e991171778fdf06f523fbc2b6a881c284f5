@@ -72,6 +72,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c35dfd_2f7d7a65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-08-15T06:54:44Z",
+      "side": 1,
+      "message": "Looks good to me, but cannot be merged until we update PipeWire in Chromium. I think the old version we have doesn\u0027t follow this, maybe it was broken back then or the behavior has changed since then. Anyway, we will need this fix so I will keep you in loop.",
+      "parentUuid": "0e3d8546_5a710a11",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1bfe6d8_adff40d1",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Bug might be easier to track discussion; but is a requirement for landing in WebRTC anyway.",
       "parentUuid": "369dfdb9_c8b05faa",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19dde1c8_24a759fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-08-15T06:54:44Z",
+      "side": 1,
+      "message": "You can maybe reference https://issues.chromium.org/issues/414491370 since it\u0027s related.",
+      "parentUuid": "a554de52_10890a06",
       "range": {
         "startLine": 13,
         "startChar": 0,
