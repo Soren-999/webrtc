@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70a4ba2_3f2f0e65",
+        "filename": "api/transport/rtp/corruption_detection_message.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-15T13:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1719151_54ba2998",
+      "range": {
+        "startLine": 157,
+        "startChar": 28,
+        "endLine": 157,
+        "endChar": 56
+      },
+      "revId": "8eeb799c09edb89dbb1ddaeab8c625cc1c28501f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bdc1568_122be346",
@@ -106,6 +130,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09ec209_0807cfb6",
+        "filename": "api/transport/rtp/corruption_detection_message.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-15T13:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bdc1568_122be346",
+      "range": {
+        "startLine": 162,
+        "startChar": 57,
+        "endLine": 162,
+        "endChar": 64
+      },
+      "revId": "8eeb799c09edb89dbb1ddaeab8c625cc1c28501f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c20db438_a9325de7",
@@ -129,6 +177,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b971ec_bcad48f7",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-15T13:55:31Z",
+      "side": 1,
+      "message": "In the message format the error thresholds for luma/chroma are 4 bits each so they fit into a single byte.",
+      "parentUuid": "c20db438_a9325de7",
+      "range": {
+        "startLine": 22,
+        "startChar": 35,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "8eeb799c09edb89dbb1ddaeab8c625cc1c28501f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c32661a_f76a57e0",
@@ -142,6 +214,30 @@
       "writtenOn": "2025-08-14T12:07:38Z",
       "side": 1,
       "message": "nit: 5",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "8eeb799c09edb89dbb1ddaeab8c625cc1c28501f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002d22fe_76577c7d",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-15T13:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c32661a_f76a57e0",
       "range": {
         "startLine": 2,
         "startChar": 16,
@@ -203,6 +299,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad00cad_97c48e2c",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-15T13:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26fa6a89_d98f841b",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "8eeb799c09edb89dbb1ddaeab8c625cc1c28501f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "121831b6_f36920cf",
@@ -226,6 +346,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c52379a_0d5baa11",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-15T13:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121831b6_f36920cf",
+      "range": {
+        "startLine": 32,
+        "startChar": 56,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "8eeb799c09edb89dbb1ddaeab8c625cc1c28501f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b347a37b_17d791b4",
@@ -239,6 +383,30 @@
       "writtenOn": "2025-08-14T12:07:38Z",
       "side": 1,
       "message": "Why are we adding sample_values.size() here?",
+      "range": {
+        "startLine": 46,
+        "startChar": 52,
+        "endLine": 46,
+        "endChar": 73
+      },
+      "revId": "8eeb799c09edb89dbb1ddaeab8c625cc1c28501f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec38232d_8531912a",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-15T13:55:31Z",
+      "side": 1,
+      "message": "The sequence index in the message/frame instrumentation data corresponds to the sequence index of the first sample contained within. It\u0027s not the sequence number of the message itself. Added a comment.",
+      "parentUuid": "b347a37b_17d791b4",
       "range": {
         "startLine": 46,
         "startChar": 52,
