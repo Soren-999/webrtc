@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c94e199_e8c8ca1e",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T17:35:52Z",
+      "side": 1,
+      "message": "\"Determine\" it is.\n\nAll things that care about the number contents should live in Validate...err...DetermineContentsModification?\n\nI was pondering whether to loop over contents in the \"main\" function and then only deal with a single content but that would raise the question what to do in the cases where that loop currently continues...",
+      "parentUuid": "07482d24_c454151d",
+      "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf44f0a7_d7463e80",
         "filename": "pc/sdp_munging_detector.cc",
         "patchSetId": 1
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "There are a couple of RETURN_IF macros in the codebase, only one left in WebRTC, though.... macros are meh, but I see what you mean.",
       "parentUuid": "cf44f0a7_d7463e80",
+      "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811f7f54_532dba9d",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T17:35:52Z",
+      "side": 1,
+      "message": "We can live with the extra lines for a while and hope this code goes away.",
+      "parentUuid": "96154213_4c9f0bdf",
       "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
