@@ -18,6 +18,40 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbc71fa_90661110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-15T05:20:58Z",
+      "side": 1,
+      "message": "Commentary...",
+      "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07482d24_c454151d",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-15T05:20:58Z",
+      "side": 1,
+      "message": "Should we be consistent about naming these helpers Determine* or Validate*?\n\nWe may want a comment either here or at the (single) call site that after this check passes, you can assume that # of contents is consistent between the two descriptions.",
+      "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf44f0a7_d7463e80",
@@ -31,6 +65,24 @@
       "writtenOn": "2025-08-15T03:36:42Z",
       "side": 1,
       "message": "it feels like this should be a macro...",
+      "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96154213_4c9f0bdf",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-15T05:20:58Z",
+      "side": 1,
+      "message": "There are a couple of RETURN_IF macros in the codebase, only one left in WebRTC, though.... macros are meh, but I see what you mean.",
+      "parentUuid": "cf44f0a7_d7463e80",
       "revId": "a362a949a63ce0107cd4abcd3030c7cec17fb5da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
