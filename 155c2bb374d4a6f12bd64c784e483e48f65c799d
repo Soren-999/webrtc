@@ -177,6 +177,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "74af2242_e51bfb89",
+        "filename": "api/crypto/crypto_options.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-15T05:57:13Z",
+      "side": 1,
+      "message": "Closing",
+      "parentUuid": "4a12f0c3_bf5ea901",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "revId": "155c2bb374d4a6f12bd64c784e483e48f65c799d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "71cf42ef_9a96dd96",
         "filename": "media/base/codec.cc",
         "patchSetId": 1
