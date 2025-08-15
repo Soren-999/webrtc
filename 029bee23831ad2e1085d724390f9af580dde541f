@@ -16,6 +16,23 @@
       "message": "Better!",
       "revId": "029bee23831ad2e1085d724390f9af580dde541f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a079f35_ebbdaa72",
+        "filename": "pc/DEPS",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-15T07:05:20Z",
+      "side": 1,
+      "message": "Please revert this file?",
+      "revId": "029bee23831ad2e1085d724390f9af580dde541f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
