@@ -33,6 +33,24 @@
       "message": "Thanks!\n\nI think the CL is OK. https://ci.chromium.org/ui/p/webrtc/builders/try/linux_more_configs/79513/overview didn\u0027t run the compilation because for some reason it doesn\u0027t consider MB as a dependency. This is something we need to fix.",
       "revId": "ea19f40099cb1792dcc3c5ea495a5d57211a20d7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdbc28fb_0dbaf483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-15T14:55:32Z",
+      "side": 1,
+      "message": "yeah that was surprising",
+      "parentUuid": "e8e3870e_c6bca90d",
+      "revId": "ea19f40099cb1792dcc3c5ea495a5d57211a20d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
