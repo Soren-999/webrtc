@@ -96,6 +96,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f291a86c_6e7f2d48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4270288
+      },
+      "writtenOn": "2025-08-15T07:05:37Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "f4c35dfd_2f7d7a65",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1bfe6d8_adff40d1",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "You can maybe reference https://issues.chromium.org/issues/414491370 since it\u0027s related.",
       "parentUuid": "a554de52_10890a06",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "c1089e991171778fdf06f523fbc2b6a881c284f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8e4e25_0b0b3e19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4270288
+      },
+      "writtenOn": "2025-08-15T07:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19dde1c8_24a759fc",
       "range": {
         "startLine": 13,
         "startChar": 0,
