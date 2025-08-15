@@ -23,6 +23,7 @@
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/candidate.h"
+#include "api/environment/environment.h"
 #include "api/rtc_error.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
@@ -371,7 +372,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   class ConnectionRequest;
 
   // Constructs a new connection to the given remote port.
-  Connection(WeakPtr<PortInterface> port,
+  Connection(const Environment& env,
+             WeakPtr<PortInterface> port,
              size_t index,
              const Candidate& candidate);
 
@@ -403,6 +405,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 
   // The local port where this connection sends and receives packets.
   PortInterface* port() { return port_.get(); }
+
+  const Environment& env() { return env_; }
 
   // NOTE: A pointer to the network thread is held by `port_` so in theory we
   // shouldn't need to hold on to this pointer here, but rather defer to
@@ -436,6 +440,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   // to last message ack:ed STUN_BINDING_REQUEST.
   bool ShouldSendGoogPing(const StunMessage* message)
       RTC_RUN_ON(network_thread_);
+
+  const Environment env_;
 
   WriteState write_state_ RTC_GUARDED_BY(network_thread_);
   bool receiving_ RTC_GUARDED_BY(network_thread_);
@@ -528,7 +534,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 // ProxyConnection defers all the interesting work to the port.
 class ProxyConnection : public Connection {
  public:
-  ProxyConnection(WeakPtr<PortInterface> port,
+  ProxyConnection(const Environment& env,
+                  WeakPtr<PortInterface> port,
                   size_t index,
                   const Candidate& remote_candidate);
 
