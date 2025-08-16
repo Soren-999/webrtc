@@ -1443,4 +1443,13 @@ TEST_F(SdpMungingTest, NumberOfCandidates) {
       ElementsAre(Pair(SdpMungingType::kIceCandidateCount, 1)));
 }
 
+TEST_F(SdpMungingTest, NoMungingForDataChannels) {
+  auto pc = CreatePeerConnection();
+  pc->CreateDataChannel("somelabel");
+  EXPECT_TRUE(pc->CreateOfferAndSetAsLocal());
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kNoModification, 1)));
+}
+
 }  // namespace webrtc
