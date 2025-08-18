@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870a4260_b7e202e3",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 15039
+      },
+      "writtenOn": "2025-08-18T11:17:37Z",
+      "side": 1,
+      "message": "Nit: NetworkHandle",
+      "range": {
+        "startLine": 885,
+        "startChar": 15,
+        "endLine": 885,
+        "endChar": 27
+      },
+      "revId": "5cd6bed019d0f59c90e566f460eb14b29cfd7daf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9e5873_f88734c3",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 15039
+      },
+      "writtenOn": "2025-08-18T11:17:37Z",
+      "side": 1,
+      "message": "Still needed?",
+      "range": {
+        "startLine": 886,
+        "startChar": 0,
+        "endLine": 886,
+        "endChar": 25
+      },
+      "revId": "5cd6bed019d0f59c90e566f460eb14b29cfd7daf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af21310a_b3021eff",
+        "filename": "sdk/android/src/jni/android_network_monitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 15039
+      },
+      "writtenOn": "2025-08-18T11:17:37Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 353,
+        "endChar": 32
+      },
+      "revId": "5cd6bed019d0f59c90e566f460eb14b29cfd7daf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
