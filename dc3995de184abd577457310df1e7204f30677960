@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72747b8_00913812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-08-18T10:56:09Z",
+      "side": 1,
+      "message": "It’s been a while since I submitted a CL. Could you please take a look? Thanks.",
+      "revId": "dc3995de184abd577457310df1e7204f30677960",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
