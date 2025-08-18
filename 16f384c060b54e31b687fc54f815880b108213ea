@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f654c265_923501ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-18T13:26:03Z",
+      "side": 1,
+      "message": "looks like adding the implementation caused the lgtm to expire",
+      "revId": "16f384c060b54e31b687fc54f815880b108213ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6dd3b1d_aa65fad9",
