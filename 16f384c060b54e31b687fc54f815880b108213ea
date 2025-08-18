@@ -33,6 +33,24 @@
       "message": "```suggestion\n// deprecated, only implemented to make derived classes simpler.\n```",
       "revId": "16f384c060b54e31b687fc54f815880b108213ea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac016348_8a85e252",
+        "filename": "api/peer_connection_interface.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-18T15:59:19Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a6dd3b1d_aa65fad9",
+      "revId": "16f384c060b54e31b687fc54f815880b108213ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
