@@ -16,6 +16,24 @@
       "message": "Change to TODO(bugs.webrtc.org/42233526)?",
       "revId": "e6950cfcf02093a6f9bddacb5edd32d123c3498b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36b6099_9bde5d23",
+        "filename": "api/candidate.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-18T09:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f07c57a_697dd19b",
+      "revId": "e6950cfcf02093a6f9bddacb5edd32d123c3498b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
