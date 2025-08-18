@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0fb6c3_0bba9be8",
+        "filename": "audio/channel_receive.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-18T10:13:58Z",
+      "side": 1,
+      "message": "have you checked if this header can be removed?",
+      "fixSuggestions": [
+        {
+          "fixId": "a32e2a62_762096ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_receive.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9b965b01456531901ba75eff6608ca87a45d2b3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
