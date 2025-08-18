@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30dd811_0d792799",
+        "filename": "test/pc/e2e/stats_based_network_quality_metrics_reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-18T14:51:28Z",
+      "side": 1,
+      "message": "It\u0027s strange, I agree. Since this is test code, maybe we didn\u0027t have any tests that both\n- add peers after the constructor, and\n- rely on ip_to_peer",
+      "parentUuid": "cef13197_5fc44e42",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 3
+      },
+      "revId": "56999c706dcf8fb759f1dc933259c1590c6939c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d3fcbb8_144abc2d",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-18T13:56:46Z",
       "side": 1,
       "message": "`packet_infos.clear()` is already called on line 892, why do we add it here?",
+      "range": {
+        "startLine": 950,
+        "startChar": 6,
+        "endLine": 950,
+        "endChar": 27
+      },
+      "revId": "56999c706dcf8fb759f1dc933259c1590c6939c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5a432b_f336d53c",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-18T14:51:28Z",
+      "side": 1,
+      "message": "It\u0027s not immediately obvious that the next packet will take that branch rather than the `else` on line 906 followed by appending to the packet_infos on line 912.",
+      "parentUuid": "3d3fcbb8_144abc2d",
       "range": {
         "startLine": 950,
         "startChar": 6,
