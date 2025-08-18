@@ -16,6 +16,23 @@
       "message": "I prefer when description includes some motivation.\nFor example\n\n\u0027For consistency with TimeDelta type\u0027\nor put the real reason\n\u0027For consistency with legacy global Time functions that include TimeInNanonseconds variant\u0027",
       "revId": "ad6c8d9da5f15889cfd2fc92552af40f3452cb86",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc8d01b_bd36aabe",
+        "filename": "api/units/timestamp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-18T14:56:46Z",
+      "side": 1,
+      "message": "Note that signed nanoseconds have rollover in 2262....",
+      "revId": "ad6c8d9da5f15889cfd2fc92552af40f3452cb86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
