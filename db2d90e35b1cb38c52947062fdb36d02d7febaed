@@ -16,6 +16,23 @@
       "message": "rebased - with the notion that DTLS-in-STUN is an application of generalized embedded-in-stun behavior I (still) think we can do this specialization - now with a better framework.\n\nLets discuss next time",
       "revId": "db2d90e35b1cb38c52947062fdb36d02d7febaed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "215e0895_c4fe1e7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-18T22:09:24Z",
+      "side": 1,
+      "message": "oops, forgot to ping you on this one. It is the simpler looking CL but has implications.",
+      "revId": "db2d90e35b1cb38c52947062fdb36d02d7febaed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
