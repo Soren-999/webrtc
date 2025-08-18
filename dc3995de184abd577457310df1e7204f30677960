@@ -16,6 +16,40 @@
       "message": "It’s been a while since I submitted a CL. Could you please take a look? Thanks.",
       "revId": "dc3995de184abd577457310df1e7204f30677960",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f529aab2_9398cf47",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-18T15:07:21Z",
+      "side": 1,
+      "message": "Unfortunately IsClosed() runs only on the signaling thread, which is probably why it crashes...",
+      "revId": "dc3995de184abd577457310df1e7204f30677960",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d802b926_ca77f980",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3565,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-18T15:07:21Z",
+      "side": 1,
+      "message": "might want to EXPECT on the returned error code too.",
+      "revId": "dc3995de184abd577457310df1e7204f30677960",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
