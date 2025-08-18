@@ -16,6 +16,29 @@
       "message": "+philip for video/ and video_replay/cc\n+artem for test/\n+per for media/ and pc/",
       "revId": "56999c706dcf8fb759f1dc933259c1590c6939c2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef13197_5fc44e42",
+        "filename": "test/pc/e2e/stats_based_network_quality_metrics_reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-18T13:31:16Z",
+      "side": 1,
+      "message": "I wonder how this worked before - `endpoints` used to be empty after moving out,\nso `ip_to_peer_` wasn\u0027t populated...",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 3
+      },
+      "revId": "56999c706dcf8fb759f1dc933259c1590c6939c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
