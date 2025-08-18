@@ -39,6 +39,29 @@
       },
       "revId": "56999c706dcf8fb759f1dc933259c1590c6939c2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3fcbb8_144abc2d",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-08-18T13:56:46Z",
+      "side": 1,
+      "message": "`packet_infos.clear()` is already called on line 892, why do we add it here?",
+      "range": {
+        "startLine": 950,
+        "startChar": 6,
+        "endLine": 950,
+        "endChar": 27
+      },
+      "revId": "56999c706dcf8fb759f1dc933259c1590c6939c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
