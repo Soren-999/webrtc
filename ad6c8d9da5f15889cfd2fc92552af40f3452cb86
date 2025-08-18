@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4c5315_8a2a201f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-18T10:56:17Z",
+      "side": 1,
+      "message": "I prefer when description includes some motivation.\nFor example\n\n\u0027For consistency with TimeDelta type\u0027\nor put the real reason\n\u0027For consistency with legacy global Time functions that include TimeInNanonseconds variant\u0027",
+      "revId": "ad6c8d9da5f15889cfd2fc92552af40f3452cb86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
