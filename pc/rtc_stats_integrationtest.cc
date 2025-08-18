@@ -49,7 +49,7 @@ namespace webrtc {
 
 namespace {
 
-const int64_t kGetStatsTimeoutMs = 10000;
+constexpr int64_t kGetStatsTimeoutMs = 10000;
 
 class RTCStatsIntegrationTest : public ::testing::Test {
  public:
