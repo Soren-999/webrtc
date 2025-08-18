@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84239dd6_46c0922d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-18T14:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03e9d11_3dc68522",
+      "revId": "6cfd7b6887e85ff32dfadd75860afb2767f38bbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "517932f4_00289f4f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-18T07:20:35Z",
       "side": 1,
       "message": "it\u0027s a pity that we didn\u0027t file a separate bug for this issue/fix. that would have made downmerge requests simpler.",
+      "revId": "6cfd7b6887e85ff32dfadd75860afb2767f38bbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8031ab21_f784c987",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-18T14:57:24Z",
+      "side": 1,
+      "message": "aye. But IIUC merge requests get their own issues now anyways",
+      "parentUuid": "517932f4_00289f4f",
       "revId": "6cfd7b6887e85ff32dfadd75860afb2767f38bbd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
