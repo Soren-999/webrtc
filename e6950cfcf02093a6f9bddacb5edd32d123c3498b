@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f07c57a_697dd19b",
+        "filename": "api/candidate.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-18T07:13:25Z",
+      "side": 1,
+      "message": "Change to TODO(bugs.webrtc.org/42233526)?",
+      "revId": "e6950cfcf02093a6f9bddacb5edd32d123c3498b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
