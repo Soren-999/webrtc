@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c591d723_8a2e976a",
+        "filename": "modules/audio_device/audio_device_buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-18T15:01:23Z",
+      "side": 1,
+      "message": "I prefer to have the \"new way\" defined without reference to the \"old way\", but in this case, that would require constructing Environment here, which doesn\u0027t \"feel right\", so letting this pass. What to do when removing the \"old way\" is obvious enough.",
+      "revId": "6ee8816d375dddb4c66b2d7d632285501db26489",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
