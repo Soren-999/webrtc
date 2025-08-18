@@ -11,6 +11,7 @@
 #include "api/peer_connection_interface.h"
 
 #include "pc/media_factory.h"
+#include "rtc_base/checks.h"
 
 namespace webrtc {
 
@@ -58,5 +59,12 @@ PeerConnectionFactoryDependencies::PeerConnectionFactoryDependencies(
 
 PeerConnectionFactoryDependencies::~PeerConnectionFactoryDependencies() =
     default;
+
+// deprecated.
+bool PeerConnectionInterface::RemoveIceCandidates(
+    const std::vector<Candidate>& candidates) {
+  RTC_CHECK_NOTREACHED();
+  return false;
+}
 
 }  // namespace webrtc
