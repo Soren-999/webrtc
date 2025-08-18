@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5e03099e_33837857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-08-18T11:08:45Z",
+      "side": 1,
+      "message": "LGTM, sorry for the delay.",
+      "parentUuid": "9b91991d_15196b32",
+      "revId": "9ee51bd5913e6aa3f76b18d4084d4919d854bee6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "87ff90d7_890460ec",
         "filename": "api/video_codecs/vp8_frame_buffer_controller.h",
         "patchSetId": 1
