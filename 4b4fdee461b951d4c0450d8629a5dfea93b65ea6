@@ -16,6 +16,24 @@
       "message": "PTAL. I think enabling by default is easier for local builds than enabling it on the bots but \"downstream users\" need to be more careful.",
       "revId": "4b4fdee461b951d4c0450d8629a5dfea93b65ea6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d534d0_48ab944b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-08-18T06:33:18Z",
+      "side": 1,
+      "message": "Yes, I think this is a good idea.",
+      "parentUuid": "3a8a0bbe_4e76ac00",
+      "revId": "4b4fdee461b951d4c0450d8629a5dfea93b65ea6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
