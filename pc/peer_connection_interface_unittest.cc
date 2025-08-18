@@ -3557,6 +3557,14 @@ TEST_P(PeerConnectionInterfaceTest, SetBitrateCurrentLessThanImplicitMin) {
   EXPECT_TRUE(pc_->SetBitrate(bitrate).ok());
 }
 
+TEST_P(PeerConnectionInterfaceTest, SetBitrateAfterCloseFails) {
+  CreatePeerConnection();
+  pc_->Close();
+  BitrateSettings bitrate;
+  bitrate.start_bitrate_bps = 1;
+  EXPECT_FALSE(pc_->SetBitrate(bitrate).ok());
+}
+
 // The following tests verify that the offer can be created correctly.
 TEST_P(PeerConnectionInterfaceTest,
        CreateOfferFailsWithInvalidOfferToReceiveAudio) {
