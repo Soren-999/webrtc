@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b48ba6d_12cd0b22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-18T20:10:03Z",
+      "side": 1,
+      "message": "`git cl split` didn\u0027t work or would have been too much effort to get evenly sized so I just went for number of files in directories and *somewhat* logical grouping.",
+      "revId": "b28ec7535d2fb2253de5f0b9baf65557c3d106ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
