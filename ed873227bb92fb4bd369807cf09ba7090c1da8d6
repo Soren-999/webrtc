@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e60d519_e46c3d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-19T18:11:23Z",
+      "side": 1,
+      "message": "hta@: can you please trigger the internal bot for these four changes and let us know which ones work?\nhttps://webrtc-review.googlesource.com/c/src/+/405260\nhttps://webrtc-review.googlesource.com/c/src/+/405200\nhttps://webrtc-review.googlesource.com/c/src/+/405160\nhttps://webrtc-review.googlesource.com/c/src/+/405300\n\nLena volunteered to help get rid of sigslot \\o/",
+      "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
