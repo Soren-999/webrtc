@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a3a11c_28bd50a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T07:40:55Z",
+      "side": 1,
+      "message": "Can you link an open bug in the W3C webrtc tracker for adding this to the PeerConnection config? (the bug linked in the comment refers to making such an option default to true, which is unlikely due to backwards compatibility concerns)",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c3cdf475_38837586",
@@ -14,6 +31,74 @@
       "writtenOn": "2025-08-19T01:55:26Z",
       "side": 1,
       "message": "https://github.com/w3c/webrtc-pc/issues/735 -- is nine years later \"later\" enough? ;-)",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b932afe_89ecb406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T07:40:55Z",
+      "side": 1,
+      "message": "Makes sense for many cases, but doesn\u0027t really allow reducing codebase complexity, since we have to handle the edge cases too.",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d581ddcd_0121f9fb",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T07:40:55Z",
+      "side": 1,
+      "message": "Add \"This flag is proposed for the standard in ....\"",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969f7721_57987ae2",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4556,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T07:40:55Z",
+      "side": 1,
+      "message": "seems superfluous to create a local variable just for this....",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83310b04_b9ae1497",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T07:40:55Z",
+      "side": 1,
+      "message": "Not sure if this needs to be guarded by #ifdef WEBRTC_HAVE_SCTP, but bots will tell.",
       "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
