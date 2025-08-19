@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe7996a_34f1debf",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3568,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T07:28:33Z",
+      "side": 1,
+      "message": "Generally, EXPECTing on the text of diagnostic error messages is not good practice - it adds too much maintenance burden when one wants to include more information. The type is part of the API, and callers should expect to be able to rely on that.",
+      "revId": "436c4129a35764954a5720974cda7e0a622296a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
