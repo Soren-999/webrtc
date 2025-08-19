@@ -253,7 +253,10 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
 
   // Fired when candidates are discovered by the port. When all candidates
   // are discovered that belong to port SignalAddressReady is fired.
-  sigslot::signal2<Port*, const Candidate&> SignalCandidateReady;
+  void SubscribeCandidateReady(
+      std::function<void(Port*, const Candidate&)> callback);
+  void SendCandidateReady(const Candidate& candidate);
+
   // Provides all of the above information in one handy object.
   const std::vector<Candidate>& Candidates() const override;
   // Fired when candidate discovery failed using certain server.
@@ -517,6 +520,7 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
       permission_queries_;
 
   CallbackList<PortInterface*> port_destroyed_callback_list_;
+  CallbackList<Port*, const Candidate&> candidate_ready_callback_list_;
 
   // Keep as the last member variable.
   WeakPtrFactory<Port> weak_factory_;
