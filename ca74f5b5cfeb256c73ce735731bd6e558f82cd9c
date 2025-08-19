@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ca997b_d90c067a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-19T17:57:27Z",
+      "side": 1,
+      "message": "HAVE_SCTP should go away in 2026!",
+      "revId": "ca74f5b5cfeb256c73ce735731bd6e558f82cd9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
