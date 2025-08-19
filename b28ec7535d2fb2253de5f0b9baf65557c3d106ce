@@ -50,6 +50,24 @@
       "message": "I hesitate to call the result here \"more readable\"....",
       "revId": "b28ec7535d2fb2253de5f0b9baf65557c3d106ce",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1baa7aa9_e539b983",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-19T13:08:29Z",
+      "side": 1,
+      "message": "May be this is an indicator Rational should be better a class with two parameter constructor, not a struct that uses DI.\n\n(I do not work with type Rational often and personally find new way a bit more readable despite it taken much more space)",
+      "parentUuid": "eae624fc_95233104",
+      "revId": "b28ec7535d2fb2253de5f0b9baf65557c3d106ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
