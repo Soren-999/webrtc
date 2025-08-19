@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c596ff_84186dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-19T18:15:03Z",
+      "side": 1,
+      "message": "interesting, seems like \"no code change\" is actually smart enough to ignore changes to comments or variables names but does correctly detect that adding a define is a code change!\n\nPlease take another look",
+      "revId": "4d9b3fd292d0f6511ac3c7f90dcacd845e60232c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
