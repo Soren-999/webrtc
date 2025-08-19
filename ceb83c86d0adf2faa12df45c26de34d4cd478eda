@@ -22,6 +22,30 @@
       },
       "revId": "ceb83c86d0adf2faa12df45c26de34d4cd478eda",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d246119e_6b45876f",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-19T18:54:55Z",
+      "side": 1,
+      "message": "that will run into kAudioCodecsAdded / kVideoCodecsAdded and ...Removed which is checked before.\n\nThe order is chosen so we can measure those cases and then kindly ask folks to use setCodecPreferences, at least for removal.",
+      "parentUuid": "f70756ae_10d38934",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 4
+      },
+      "revId": "ceb83c86d0adf2faa12df45c26de34d4cd478eda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
