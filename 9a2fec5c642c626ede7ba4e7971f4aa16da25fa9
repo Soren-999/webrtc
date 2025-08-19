@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf2d4a6_026d8ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T22:03:12Z",
+      "side": 1,
+      "message": "This one passed the internals. And looks nice!",
+      "revId": "9a2fec5c642c626ede7ba4e7971f4aa16da25fa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372ea174_dd829bf2",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T22:03:12Z",
+      "side": 1,
+      "message": "No need for /*unused*/ here, I think - it\u0027s part of the declaration of the argument, not something that can be used.",
+      "revId": "9a2fec5c642c626ede7ba4e7971f4aa16da25fa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
