@@ -699,6 +699,10 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
     // The burst interval of the pacer, see TaskQueuePacedSender constructor.
     std::optional<TimeDelta> pacer_burst_interval;
 
+    // Always negotiate SCTP even if no datachannel exists currently.
+    // https://github.com/w3c/webrtc-pc/issues/3072
+    bool always_negotiate_sctp = false;
+
     //
     // Don't forget to update operator== if adding something.
     //

@@ -1744,4 +1744,22 @@ TEST_F(SdpOfferAnswerTest, PayloadTypeMatchingWithSubsequentOfferAnswer) {
   EXPECT_EQ(codecs[1].id, av1.id);
 }
 
+#ifdef WEBRTC_HAVE_SCTP
+TEST_F(SdpOfferAnswerTest, AlwaysNegotiateSctp) {
+  RTCConfiguration config;
+  config.always_negotiate_sctp = true;
+  auto caller = CreatePeerConnection(config, /*field_trials=*/"");
+
+  // No data channels are created.
+  auto video_transceiver = caller->AddTransceiver(MediaType::VIDEO);
+  auto offer = caller->CreateOffer();
+
+  auto& contents = offer->description()->contents();
+  ASSERT_EQ(contents.size(), 2u);
+  // SCTP is negotiated first.
+  EXPECT_EQ(MediaProtocolType::kSctp, contents[0].type);
+  EXPECT_EQ(MediaProtocolType::kRtp, contents[1].type);
+}
+#endif  // WEBRTC_HAVE_SCTP
+
 }  // namespace webrtc
