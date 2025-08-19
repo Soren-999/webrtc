@@ -261,7 +261,8 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
 
   // SignalPortComplete is sent when port completes the task of candidates
   // allocation.
-  sigslot::signal1<Port*> SignalPortComplete;
+  void SubscribePortComplete(std::function<void(Port*)> callback);
+  void SendPortComplete();
   // This signal sent when port fails to allocate candidates and this port
   // can't be used in establishing the connections. When port is in shared mode
   // and port fails to allocate one of the candidates, port shouldn't send
@@ -516,6 +517,7 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
   std::vector<std::unique_ptr<LocalNetworkAccessPermissionInterface>>
       permission_queries_;
 
+  CallbackList<Port*> port_complete_callback_list_;
   CallbackList<PortInterface*> port_destroyed_callback_list_;
 
   // Keep as the last member variable.

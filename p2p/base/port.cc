@@ -306,8 +306,17 @@ void Port::FinishAddingAddress(const Candidate& c, bool is_final) {
 
 void Port::PostAddAddress(bool is_final) {
   if (is_final) {
-    SignalPortComplete(this);
+    SendPortComplete();
   }
+}
+
+void Port::SubscribePortComplete(
+    std::function<void(Port* /*unused*/)> callback) {
+  port_complete_callback_list_.AddReceiver(callback);
+}
+
+void Port::SendPortComplete() {
+  port_complete_callback_list_.Send(this);
 }
 
 void Port::AddOrReplaceConnection(Connection* conn) {

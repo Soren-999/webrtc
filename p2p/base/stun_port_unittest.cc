@@ -215,8 +215,8 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
     if (stun_keepalive_lifetime_ >= 0) {
       stun_port_->set_stun_keepalive_lifetime(stun_keepalive_lifetime_);
     }
-    stun_port_->SignalPortComplete.connect(this,
-                                           &StunPortTestBase::OnPortComplete);
+    stun_port_->SubscribePortComplete(
+        [this](Port* port) { OnPortComplete(port); });
     stun_port_->SignalPortError.connect(this, &StunPortTestBase::OnPortError);
     stun_port_->SignalCandidateError.connect(
         this, &StunPortTestBase::OnCandidateError);
@@ -251,8 +251,8 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
     stun_port_->set_server_addresses(stun_servers);
     ASSERT_TRUE(stun_port_ != nullptr);
     stun_port_->SetIceTiebreaker(kTiebreakerDefault);
-    stun_port_->SignalPortComplete.connect(this,
-                                           &StunPortTestBase::OnPortComplete);
+    stun_port_->SubscribePortComplete(
+        [this](Port* port) { OnPortComplete(port); });
     stun_port_->SignalPortError.connect(this, &StunPortTestBase::OnPortError);
   }
 
