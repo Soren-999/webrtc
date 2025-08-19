@@ -1,0 +1,417 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1eac80_3c7d65ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "LGTM, some small comments only.",
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9abe4c2_1fd71f6c",
+        "filename": "api/transport/rtp/corruption_detection_message.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "Why do we have all the checkers in `Build` then? We also have the CHECK after. Maybe better to say it \"should ideally not return nullopt.\" or so.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492b3ee5_099e9106",
+        "filename": "api/transport/rtp/corruption_detection_message.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "nit: probably better to make these constants",
+      "range": {
+        "startLine": 54,
+        "startChar": 53,
+        "endLine": 54,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65de123e_25e0c5dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/rtp/corruption_detection_message.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "namespace {\n\nconstexpr double kMaxStdDev \u003d 40.0;\nconstexpr int kMaxErrorThreshold \u003d 15;\n\n}  // namespace\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message.cc",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  if (message_.std_dev_ \u003c 0.0 || message_.std_dev_ \u003e kMaxStdDev) {\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message.cc",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "      message_.luma_error_threshold_ \u003e kMaxErrorThreshold) {\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message.cc",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "      message_.chroma_error_threshold_ \u003e kMaxErrorThreshold) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c853362_71c124c4",
+        "filename": "api/transport/rtp/corruption_detection_message_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "ASSERT_TRUE might be better here.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46b20467_ba301738",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.SetSequenceIndex(1));\n  ASSERT_TRUE(data.SetStdDev(1));\n  ASSERT_TRUE(data.SetLumaErrorThreshold(5));\n  ASSERT_TRUE(data.SetChromaErrorThreshold(5));\n  ASSERT_TRUE(data.SetSampleValues({1.0, 2.0, 3.0, 4.0, 5.0}));\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.SetSequenceIndex(117 \u003c\u003c 7));\n  ASSERT_TRUE(data.SetStdDev(1));\n  ASSERT_TRUE(data.SetLumaErrorThreshold(5));\n  ASSERT_TRUE(data.SetChromaErrorThreshold(5));\n  ASSERT_TRUE(data.SetSampleValues({1.0, 2.0, 3.0, 4.0, 5.0}));\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.SetSequenceIndex((117 \u003c\u003c 7) + 118));\n  ASSERT_TRUE(data.SetStdDev(1));\n  ASSERT_TRUE(data.SetLumaErrorThreshold(5));\n  ASSERT_TRUE(data.SetChromaErrorThreshold(5));\n  ASSERT_TRUE(data.SetSampleValues({1.0, 2.0, 3.0, 4.0, 5.0}));\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.SetSequenceIndex(117 \u003c\u003c 7));\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.SetStdDev(1));\n  ASSERT_TRUE(data.SetLumaErrorThreshold(5));\n  ASSERT_TRUE(data.SetChromaErrorThreshold(5));\n  ASSERT_TRUE(data.SetSampleValues({1.0, 2.0, 3.0, 4.0, 5.0}));\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.SetSequenceIndex((117 \u003c\u003c 7) + 118));\n  ASSERT_TRUE(data.SetStdDev(1));\n  ASSERT_TRUE(data.SetLumaErrorThreshold(5));\n  ASSERT_TRUE(data.SetChromaErrorThreshold(5));\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.SetSequenceIndex(117 \u003c\u003c 7));\n  ASSERT_TRUE(data.SetStdDev(1));\n  ASSERT_TRUE(data.SetLumaErrorThreshold(5));\n  ASSERT_TRUE(data.SetChromaErrorThreshold(5));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e221a984_79400f3e",
+        "filename": "api/transport/rtp/corruption_detection_message_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "Outside of the scope of this CL, but shall we maybe check for the size of this as well? Because we always will use 13 samples IIRC",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02d916e_bb848f75",
+        "filename": "api/transport/rtp/corruption_detection_message_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "Can also add `ASSERT_TRUE(data.is_sync_only)`.",
+      "fixSuggestions": [
+        {
+          "fixId": "26ebddce_0ce8c869",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.is_sync_only());\n"
+            },
+            {
+              "path": "api/transport/rtp/corruption_detection_message_unittest.cc",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(data.is_sync_only());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827fe1db_438f6198",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da2bbfd_74379b0b",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "Maybe `SetDroppable` to be consistent, but I also see why you have it as this. Your choise...",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5b9780_58ec25d1",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "It might be better to have this 7 as a constant here and in the other files as well. Actually what might be even better is to define a new file for this kind of constants, wdyt? We can do it in a separate CL though.",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbb58c0_7c514ab1",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data_reader_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce4a68af_42484daa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/corruption_detection/frame_instrumentation_data_reader_unittest.cc",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "  // Bump index by one, but include 4 samples values, which count as index too.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7732129_19af249f",
+        "filename": "api/video/corruption_detection/frame_instrumentation_data_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-19T07:46:35Z",
+      "side": 1,
+      "message": "This is just out of curiosity: If this would happen in practice, then the sequence index 0 would be sent right?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 1
+      },
+      "revId": "389fd4f94fa7894df38282bd2c1f692c2ed11b95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
