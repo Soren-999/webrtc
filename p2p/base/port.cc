@@ -299,7 +299,7 @@ bool Port::MaybeObfuscateAddress(const Candidate& c, bool is_final) {
 
 void Port::FinishAddingAddress(const Candidate& c, bool is_final) {
   candidates_.push_back(c);
-  SignalCandidateReady(this, c);
+  SendCandidateReady(c);
 
   PostAddAddress(is_final);
 }
@@ -308,6 +308,15 @@ void Port::PostAddAddress(bool is_final) {
   if (is_final) {
     SignalPortComplete(this);
   }
+}
+
+void Port::SubscribeCandidateReady(
+    std::function<void(Port* /*unused*/, const Candidate&)> callback) {
+  candidate_ready_callback_list_.AddReceiver(callback);
+}
+
+void Port::SendCandidateReady(const Candidate& c) {
+  candidate_ready_callback_list_.Send(this, c);
 }
 
 void Port::AddOrReplaceConnection(Connection* conn) {
