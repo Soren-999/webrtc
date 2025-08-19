@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f400b582_6f2665ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19769
+      },
+      "writtenOn": "2025-08-19T06:37:43Z",
+      "side": 1,
+      "message": "Lena, I\u0027m pretty sure that sigslot is still in use in the port.h file. The `Port` class inherits from it, so this is why the IWYU bot is also complaining.",
+      "revId": "9ef4f5c79fee03c73412705a98f19a69f2f822f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
