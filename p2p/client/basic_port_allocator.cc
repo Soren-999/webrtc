@@ -929,7 +929,8 @@ void BasicPortAllocatorSession::AddAllocatedPort(Port* port,
   port->SubscribePortDestroyed(
       [this](PortInterface* port) { OnPortDestroyed(port); });
 
-  port->SignalPortError.connect(this, &BasicPortAllocatorSession::OnPortError);
+  port->SubscribePortError([this](Port* port) { OnPortError(port); });
+
   RTC_LOG(LS_INFO) << port->ToString() << ": Added port to allocator";
 
   port->PrepareAddress();

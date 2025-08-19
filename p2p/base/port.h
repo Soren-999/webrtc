@@ -267,7 +267,8 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
   // and port fails to allocate one of the candidates, port shouldn't send
   // this signal as other candidates might be usefull in establishing the
   // connection.
-  sigslot::signal1<Port*> SignalPortError;
+  void SubscribePortError(std::function<void(Port*)> callback);
+  void SendPortError();
 
   void SubscribePortDestroyed(
       std::function<void(PortInterface*)> callback) override;
@@ -517,6 +518,7 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
       permission_queries_;
 
   CallbackList<PortInterface*> port_destroyed_callback_list_;
+  CallbackList<Port*> port_error_callback_list_;
 
   // Keep as the last member variable.
   WeakPtrFactory<Port> weak_factory_;
