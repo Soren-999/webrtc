@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9c05d4_de7abeb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T22:05:33Z",
+      "side": 1,
+      "message": "Sorry, this signal is also both fired and listened to from \"downstream\".",
+      "revId": "66b2311177b4ddcc65c3765b23ac1ce82c6912d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
