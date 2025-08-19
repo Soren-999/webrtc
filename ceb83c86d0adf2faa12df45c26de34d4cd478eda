@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70756ae_10d38934",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-19T14:20:28Z",
+      "side": 1,
+      "message": "What if size() is different?",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 4
+      },
+      "revId": "ceb83c86d0adf2faa12df45c26de34d4cd478eda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
