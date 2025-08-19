@@ -614,7 +614,7 @@ void UDPPort::MaybeSetPortCompleteOrError() {
       SharedSocket()) {
     SignalPortComplete(this);
   } else {
-    SignalPortError(this);
+    this->SendPortError();
   }
 }
 

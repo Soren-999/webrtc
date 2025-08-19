@@ -366,7 +366,8 @@ class TurnPortTest : public ::testing::Test,
   void ConnectSignals() {
     turn_port_->SignalPortComplete.connect(this,
                                            &TurnPortTest::OnTurnPortComplete);
-    turn_port_->SignalPortError.connect(this, &TurnPortTest::OnTurnPortError);
+    turn_port_->SubscribePortError(
+        [this](Port* port) { OnTurnPortError(port); });
     turn_port_->SignalCandidateError.connect(this,
                                              &TurnPortTest::OnCandidateError);
     turn_port_->SignalUnknownAddress.connect(
