@@ -16,6 +16,24 @@
       "message": "I would like to change RtcEvent::timestamp_us_ type to Timestamp so that I can init it with an invalid value on construction and populate it in RtcEventLogImpl::Log instead (using injected clock)\n\nThis is the first step in that plan.\n(double without changing time type, but would look a bit more hacky that way)",
       "revId": "95bf8e89ced3ae132d1a0b8cd2a219e0161dcaa8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597adfea_3e2d4ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-19T09:29:31Z",
+      "side": 1,
+      "message": "Changing to Timestamp sgtm, but populating the value in RtcEventLogImpl might be hard since there are other subclasses. (Moving the clock further from the Event also makes the timestamp less precise, though this is likely a minor change.)",
+      "parentUuid": "79d51433_11706ac0",
+      "revId": "95bf8e89ced3ae132d1a0b8cd2a219e0161dcaa8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
