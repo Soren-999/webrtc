@@ -310,6 +310,14 @@ void Port::PostAddAddress(bool is_final) {
   }
 }
 
+void Port::SubscribePortError(std::function<void(Port* /*unused*/)> callback) {
+  port_error_callback_list_.AddReceiver(callback);
+}
+
+void Port::NotifyPortError() {
+  port_error_callback_list_.Send(this);
+}
+
 void Port::AddOrReplaceConnection(Connection* conn) {
   auto ret = connections_.insert(
       std::make_pair(conn->remote_candidate().address(), conn));
