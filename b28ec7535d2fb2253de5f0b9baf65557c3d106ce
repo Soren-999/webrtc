@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acbccf8_c97726c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-19T17:11:52Z",
+      "side": 1,
+      "message": "upside is that we don\u0027t need opinions, we need to accept the rules imposed by the system! ;-)",
+      "parentUuid": "a3b80081_026b5c28",
+      "revId": "b28ec7535d2fb2253de5f0b9baf65557c3d106ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae624fc_95233104",
