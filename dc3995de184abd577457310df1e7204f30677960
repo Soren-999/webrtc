@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6b9b131_67faf6a2",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-08-19T06:49:46Z",
+      "side": 1,
+      "message": "Thanks for clarifying. I might have rushed too much when making this CL, but now all tests pass.",
+      "parentUuid": "f529aab2_9398cf47",
+      "revId": "dc3995de184abd577457310df1e7204f30677960",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d802b926_ca77f980",
         "filename": "pc/peer_connection_interface_unittest.cc",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-18T15:07:21Z",
       "side": 1,
       "message": "might want to EXPECT on the returned error code too.",
+      "revId": "dc3995de184abd577457310df1e7204f30677960",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f26a6d7_c9298596",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3565,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-08-19T06:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d802b926_ca77f980",
       "revId": "dc3995de184abd577457310df1e7204f30677960",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
