@@ -16,6 +16,23 @@
       "message": "hta@: can you please trigger the internal bot for these four changes and let us know which ones work?\nhttps://webrtc-review.googlesource.com/c/src/+/405260\nhttps://webrtc-review.googlesource.com/c/src/+/405200\nhttps://webrtc-review.googlesource.com/c/src/+/405160\nhttps://webrtc-review.googlesource.com/c/src/+/405300\n\nLena volunteered to help get rid of sigslot \\o/",
       "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "689b78b2_30454750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-19T21:28:52Z",
+      "side": 1,
+      "message": "Sorry, CandidateReady is both listened to and fired at downstream - so you need to work out something that cross-links the two.\nI think it would work to leave the signal in, have a listener that fires the callback (for the external firing), have the callback invoker trigger the signal too, and have the listener ignore the signal if it came from the callback invoker. Complicated.....",
+      "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
