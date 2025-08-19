@@ -310,6 +310,16 @@ void Port::PostAddAddress(bool is_final) {
   }
 }
 
+void Port::SubscribeCandidateError(
+    std::function<void(Port* /*unused*/, const IceCandidateErrorEvent&)>
+        callback) {
+  candidate_error_callback_list_.AddReceiver(callback);
+}
+
+void Port::SendCandidateError(const IceCandidateErrorEvent& event) {
+  candidate_error_callback_list_.Send(this, event);
+}
+
 void Port::AddOrReplaceConnection(Connection* conn) {
   auto ret = connections_.insert(
       std::make_pair(conn->remote_candidate().address(), conn));
