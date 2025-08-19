@@ -16,6 +16,270 @@
       "message": "feel free to go up the chain until your eyes need a break or you hit the (minor) merge conflict ;-)",
       "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d94bb0_696218ff",
+        "filename": "p2p/base/basic_ice_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-19T20:46:34Z",
+      "side": 1,
+      "message": "I wonder why optional member is explicitly initialized here...\n(I do not wonder why 3rd member is omitted and relies on the default constructor)",
+      "range": {
+        "startLine": 452,
+        "startChar": 40,
+        "endLine": 452,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8eabeb53_027db42b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 452,
+                "startChar": 0,
+                "endLine": 453,
+                "endChar": 0
+              },
+              "replacement": "    return {.connection \u003d new_connection};\n"
+            },
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "    return {.connection \u003d new_connection};\n"
+            },
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 496,
+                "startChar": 0,
+                "endLine": 498,
+                "endChar": 0
+              },
+              "replacement": "  return {.recheck_event \u003d IceRecheckEvent(\n"
+            },
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 505,
+                "startChar": 0,
+                "endLine": 506,
+                "endChar": 0
+              },
+              "replacement": "    return {};\n"
+            },
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 518,
+                "startChar": 0,
+                "endLine": 519,
+                "endChar": 0
+              },
+              "replacement": "    return {};\n"
+            },
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 540,
+                "startChar": 0,
+                "endLine": 541,
+                "endChar": 0
+              },
+              "replacement": "    return {.connection \u003d new_connection};\n"
+            },
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 542,
+                "startChar": 0,
+                "endLine": 543,
+                "endChar": 0
+              },
+              "replacement": "    return {.recheck_event \u003d recheck_event};\n"
+            },
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 548,
+                "startChar": 0,
+                "endLine": 549,
+                "endChar": 0
+              },
+              "replacement": "    return {.connection \u003d new_connection};\n"
+            },
+            {
+              "path": "p2p/base/basic_ice_controller.cc",
+              "range": {
+                "startLine": 551,
+                "startChar": 0,
+                "endLine": 552,
+                "endChar": 0
+              },
+              "replacement": "  return {.recheck_event \u003d recheck_event};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20a574f_3eaa46e3",
+        "filename": "rtc_base/async_dns_resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-19T20:46:34Z",
+      "side": 1,
+      "message": "may be omit",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "380edf8a_6ae2563a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/async_dns_resolver.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  struct addrinfo hints \u003d {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42a7984_157510a9",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-19T20:46:34Z",
+      "side": 1,
+      "message": "prefer to initialize with empty \u0027{}\u0027",
+      "range": {
+        "startLine": 1634,
+        "startChar": 30,
+        "endLine": 1634,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff2333d8_6141ecfe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/physical_socket_server.cc",
+              "range": {
+                "startLine": 1634,
+                "startChar": 0,
+                "endLine": 1635,
+                "endChar": 0
+              },
+              "replacement": "  struct epoll_event event \u003d {};\n"
+            },
+            {
+              "path": "rtc_base/physical_socket_server.cc",
+              "range": {
+                "startLine": 1657,
+                "startChar": 0,
+                "endLine": 1658,
+                "endChar": 0
+              },
+              "replacement": "  struct epoll_event event \u003d {};\n"
+            },
+            {
+              "path": "rtc_base/physical_socket_server.cc",
+              "range": {
+                "startLine": 1675,
+                "startChar": 0,
+                "endLine": 1676,
+                "endChar": 0
+              },
+              "replacement": "  struct epoll_event event \u003d {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d31b97_43b3b850",
+        "filename": "rtc_base/synchronization/yield.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-19T20:46:34Z",
+      "side": 1,
+      "message": "prefer to set both or neither",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df607459_cab29af3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/synchronization/yield.cc",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  static const struct timespec ts_null \u003d {.tv_sec \u003d 0, .tv_nsec \u003d 0};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
