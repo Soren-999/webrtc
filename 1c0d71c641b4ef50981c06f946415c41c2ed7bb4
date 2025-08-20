@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6feb41_399eb577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-20T08:19:42Z",
+      "side": 1,
+      "message": "+perkj@ as api/ owner\nNote that although this changes a lot of files, this CL shouldn\u0027t break any backwards compatibility. The only theoretical exception is the type change on the frame instrumentation field of `EncodedFrame` - but that\u0027s extremely unlikely to cause issues since that type wasn\u0027t exposed in api/ before and all the code to generate instances of it has also been unexposed in the video/ directory...",
+      "revId": "1c0d71c641b4ef50981c06f946415c41c2ed7bb4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10f60eb_cda95f75",
