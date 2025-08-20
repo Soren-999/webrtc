@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a06808_84708ccd",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-20T09:05:23Z",
+      "side": 1,
+      "message": "std::move(callback)",
+      "range": {
+        "startLine": 993,
+        "startChar": 43,
+        "endLine": 993,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be55d020_4fb075b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 993,
+                "startChar": 0,
+                "endLine": 994,
+                "endChar": 0
+              },
+              "replacement": "  role_conflict_callback_list_.AddReceiver(std::move(callback));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0dbd8c061a21565055c4263dd8fb73261b7054ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
