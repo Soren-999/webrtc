@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037dedad_fd37e244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-20T09:42:01Z",
+      "side": 1,
+      "message": "This was surprisingly easy to type. Let\u0027s see if anything breaks because of it.\n(I guess AI could have done it)",
+      "revId": "d8c785d3324bae4c2a522bb7f7ff021d0022179a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
