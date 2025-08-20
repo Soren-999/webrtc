@@ -51,6 +51,24 @@
       "parentUuid": "689b78b2_30454750",
       "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3298cdb9_34407e8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-20T06:37:12Z",
+      "side": 1,
+      "message": "Not a test class, a wrapper that implements the Port interface including the signal, but uses the parent Port class\u0027s signal member. So we have to expose a way that we can change to first, then change downstream to use it, and then remove the signal - but every CL has to work independent of the others, as usual. Painful, but not really hard.",
+      "parentUuid": "e8c809b3_a7899e0b",
+      "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
