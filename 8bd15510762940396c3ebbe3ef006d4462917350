@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c5da0c5f_b4b78e93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T03:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a3a11c_28bd50a6",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c3cdf475_38837586",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcea050f_504f1abd",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T03:06:33Z",
+      "side": 1,
+      "message": "Added link to the issue. We will probably have to wait until the WG decision to land...",
+      "parentUuid": "d581ddcd_0121f9fb",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "969f7721_57987ae2",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 3
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69d6c2b6_b694d4d0",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4556,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T03:06:33Z",
+      "side": 1,
+      "message": "can we guarantee that the configuration does not change in the middle?",
+      "parentUuid": "969f7721_57987ae2",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83310b04_b9ae1497",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 3
@@ -99,6 +153,24 @@
       "writtenOn": "2025-08-19T07:40:55Z",
       "side": 1,
       "message": "Not sure if this needs to be guarded by #ifdef WEBRTC_HAVE_SCTP, but bots will tell.",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b864b5f_352416fb",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T03:06:33Z",
+      "side": 1,
+      "message": "The bots did not complain... surprisingly CreateDataChannel works too because WEBRTC_HAVE_SCTP is applied in PeerConnection::SetupDataChannelTransport_n (i.e. when the connection is being setup.\n\nGuarded but I think we should get rid of WEBRTC_HAVE_SCTP.",
+      "parentUuid": "83310b04_b9ae1497",
       "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
