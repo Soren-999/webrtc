@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae81638_41ce1274",
+        "filename": "examples/peerconnection/server/data_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-20T15:16:09Z",
+      "side": 1,
+      "message": "does this need to be initialized?",
+      "range": {
+        "startLine": 294,
+        "startChar": 25,
+        "endLine": 294,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2477a199_a863dfce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "examples/peerconnection/server/data_socket.cc",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "  struct sockaddr_in addr \u003d {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b056c4ef43a9b18d201ecaf9951226ef0a940745",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7704b3d7_80880b6c",
+        "filename": "test/pc/e2e/analyzer/video/default_video_quality_analyzer_frames_comparator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-20T15:16:09Z",
+      "side": 1,
+      "message": "the type name here looks redundand - the return type is nearby.\n(and then the question how much value adds this helper at all)",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c0d029b_4dd1bd75",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/pc/e2e/analyzer/video/default_video_quality_analyzer_frames_comparator.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  return {\n"
+            },
+            {
+              "path": "test/pc/e2e/analyzer/video/default_video_quality_analyzer_frames_comparator.cc",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  return {.value \u003d duration.ms\u003cdouble\u003e(),\n          .time \u003d sampling_time,\n          .metadata \u003d std::move(metadata)};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b056c4ef43a9b18d201ecaf9951226ef0a940745",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb566829_fc0d2677",
+        "filename": "test/rtp_file_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-20T15:16:09Z",
+      "side": 1,
+      "message": "probably \u0027{}\u0027\nas 1st member is not really special.",
+      "range": {
+        "startLine": 511,
+        "startChar": 28,
+        "endLine": 511,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6567947_373ac520",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/rtp_file_reader.cc",
+              "range": {
+                "startLine": 511,
+                "startChar": 0,
+                "endLine": 512,
+                "endChar": 0
+              },
+              "replacement": "    RtpPacketMarker marker \u003d {};\n"
+            },
+            {
+              "path": "test/rtp_file_reader.cc",
+              "range": {
+                "startLine": 560,
+                "startChar": 0,
+                "endLine": 561,
+                "endChar": 0
+              },
+              "replacement": "        RtpPacketMarker marker \u003d {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b056c4ef43a9b18d201ecaf9951226ef0a940745",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
