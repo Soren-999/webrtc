@@ -12,12 +12,12 @@
 
 #include <cstdint>
 #include <cstring>
-#include <functional>
 #include <memory>
 #include <optional>
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
@@ -58,12 +58,28 @@ namespace {
 constexpr TimeDelta kDefaultExpectedRetransmissionTime = TimeDelta::Millis(125);
 constexpr TimeDelta kRttUpdateInterval = TimeDelta::Millis(1000);
 
-RTCPSender::Configuration AddRtcpSendEvaluationCallback(
-    RTCPSender::Configuration config,
-    std::function<void(TimeDelta)> send_evaluation_callback) {
-  config.schedule_next_rtcp_send_evaluation_function =
+RTCPSender::Configuration RtcpConfiguration(
+    const RtpRtcpInterface::Configuration& configuration,
+    absl::AnyInvocable<void(TimeDelta)> send_evaluation_callback) {
+  RTCPSender::Configuration rtcp_config;
+  rtcp_config.audio = configuration.audio;
+  rtcp_config.local_media_ssrc = configuration.local_media_ssrc;
+  rtcp_config.outgoing_transport = configuration.outgoing_transport;
+  rtcp_config.non_sender_rtt_measurement =
+      configuration.non_sender_rtt_measurement;
+  if (configuration.rtcp_report_interval_ms > 0) {
+    rtcp_config.rtcp_report_interval =
+        TimeDelta::Millis(configuration.rtcp_report_interval_ms);
+  } else {
+    rtcp_config.rtcp_report_interval =
+        configuration.audio ? TimeDelta::Seconds(5) : TimeDelta::Seconds(1);
+  }
+  rtcp_config.receive_statistics = configuration.receive_statistics;
+  rtcp_config.rtcp_packet_type_counter_observer =
+      configuration.rtcp_packet_type_counter_observer;
+  rtcp_config.schedule_next_rtcp_send_evaluation =
       std::move(send_evaluation_callback);
-  return config;
+  return rtcp_config;
 }
 
 }  // namespace
@@ -90,12 +106,10 @@ ModuleRtpRtcpImpl2::ModuleRtpRtcpImpl2(const Environment& env,
     : env_(env),
       worker_queue_(TaskQueueBase::Current()),
       rtcp_sender_(env_,
-                   AddRtcpSendEvaluationCallback(
-                       RTCPSender::Configuration::FromRtpRtcpConfiguration(
-                           configuration),
-                       [this](TimeDelta duration) {
-                         ScheduleRtcpSendEvaluation(duration);
-                       })),
+                   RtcpConfiguration(configuration,
+                                     [this](TimeDelta duration) {
+                                       ScheduleRtcpSendEvaluation(duration);
+                                     })),
       rtcp_receiver_(env_, configuration, this),
       packet_overhead_(28),  // IPV4 UDP.
       nack_last_time_sent_full_ms_(0),
