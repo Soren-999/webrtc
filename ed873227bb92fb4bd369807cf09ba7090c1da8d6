@@ -33,6 +33,24 @@
       "message": "Sorry, CandidateReady is both listened to and fired at downstream - so you need to work out something that cross-links the two.\nI think it would work to leave the signal in, have a listener that fires the callback (for the external firing), have the callback invoker trigger the signal too, and have the listener ignore the signal if it came from the callback invoker. Complicated.....",
       "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c809b3_a7899e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T03:14:49Z",
+      "side": 1,
+      "message": "Bummer. So downstream is basically deriving from Port and the best way to simulate that is a test class that derives from Port and then fires and listens to signals and that class must not change in behavior with this change?",
+      "parentUuid": "689b78b2_30454750",
+      "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
