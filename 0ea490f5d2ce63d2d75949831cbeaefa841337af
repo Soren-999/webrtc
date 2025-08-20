@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcd574b_4737d99d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-20T11:59:50Z",
+      "side": 1,
+      "message": "one question about the shared socket stuff but lgtm",
+      "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68fdaeb_28c3642e",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-20T11:59:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is actually used or covered by tests - do you know?\nRemoving the shared socket logic might be a good simplification project if nobody needs it (and there\u0027s no benefit from it)",
+      "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cfa3ca_a2044f10",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-20T11:59:50Z",
+      "side": 1,
+      "message": "(Side topic, no action needed in this CL)\n\nAt this level, could we also have a check that the content name is never set to an empty string? Some tests might do this but that could be tackled separately with a ForTest method. Afaik, the only place where we need to make up for missing mids, is in the SDP code, some method for remote tracks named \"Fill*\" something - and it\u0027s only to make up for legacy behavior. It would be great if that step could somehow be taken care of before the call to SetRemoteDescription. That way, we could probably make many `mid` member variables const.",
+      "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50bb54a_57dab5e7",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-20T11:59:50Z",
+      "side": 1,
+      "message": "I think weak_factory_ does this too, but I guess an additional check doesn\u0027t hurt.",
+      "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
