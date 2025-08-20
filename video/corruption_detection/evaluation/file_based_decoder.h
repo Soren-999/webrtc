@@ -27,7 +27,8 @@ class FileBasedDecoder {
   virtual ~FileBasedDecoder() = default;
 
   // Decodes the encoded file at `encoded_file_path` to a Y4M file. Returns the
-  // path to the decoded file if successful.
+  // path to the decoded file if successful. If not successful, returns an
+  // empty string.
   virtual std::string Decode(absl::string_view encoded_file_path) = 0;
 };
 
