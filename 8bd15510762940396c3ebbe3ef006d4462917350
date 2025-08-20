@@ -173,6 +173,24 @@
       "parentUuid": "83310b04_b9ae1497",
       "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da261fd6_311ca9be",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-20T07:01:08Z",
+      "side": 1,
+      "message": "Unfortunately the requiring downstream is not us .... (and I\u0027ve mislaid my note about who it was...) ... the concern was about binary size when doing SIP gateway interop, I think (*THINK*).\n\nThe fact that the bots pass means that negotiating SCTP doesn\u0027t require SCTP to be included, which is kind of silly (we can negotiate what we can\u0027t support). But not likely to be a high priority item to \"fix\"....",
+      "parentUuid": "2b864b5f_352416fb",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
