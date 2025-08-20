@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f90817_31ece301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-20T12:12:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68fdaeb_28c3642e",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-08-20T11:59:50Z",
       "side": 1,
       "message": "I\u0027m not sure this is actually used or covered by tests - do you know?\nRemoving the shared socket logic might be a good simplification project if nobody needs it (and there\u0027s no benefit from it)",
+      "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2348b2a5_782d2d06",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-20T12:12:38Z",
+      "side": 1,
+      "message": "There is a reference to EXPECT_TRUE(turn_port_-\u003eSharedSocket()) in turn_port_unittest, so I guess it\u0027s covered by tests. Quick inspection says that it may be able to be const (ResetSharedSocket only called from OnAllocateMismatch).\n\nThe mechanism may want to be replaced with a shared_refptr (socket_ is a raw pointer, which obscures ownership).\n\nNot in this CL....",
+      "parentUuid": "c68fdaeb_28c3642e",
       "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -54,6 +89,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f421c585_35251e4f",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-20T12:12:38Z",
+      "side": 1,
+      "message": "Good question - filed https://issues.webrtc.org/440019459 to not forget.\nProbably not possible to take care of before SRD (backwards / legacy), but could be covered in an initial \"make this desc make sense\" pass before calling DoSRD.",
+      "parentUuid": "12cfa3ca_a2044f10",
+      "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e50bb54a_57dab5e7",
         "filename": "p2p/base/port.h",
         "patchSetId": 2
@@ -65,6 +118,24 @@
       "writtenOn": "2025-08-20T11:59:50Z",
       "side": 1,
       "message": "I think weak_factory_ does this too, but I guess an additional check doesn\u0027t hurt.",
+      "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a510edd7_33d5b3a4",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-20T12:12:38Z",
+      "side": 1,
+      "message": "I guarded the weak_factory_ variable itself, which made the checkers insist on this. Not sure it\u0027s necessary, but consistency is nice to have.",
+      "parentUuid": "e50bb54a_57dab5e7",
       "revId": "0ea490f5d2ce63d2d75949831cbeaefa841337af",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
