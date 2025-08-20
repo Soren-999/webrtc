@@ -139,6 +139,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb40429_6dd52403",
+        "filename": "p2p/base/basic_ice_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T01:50:44Z",
+      "side": 1,
+      "message": "I assume the tool is not smart enough to understand that there is a default-initialized third member here and can not remove members.",
+      "parentUuid": "74d94bb0_696218ff",
+      "range": {
+        "startLine": 452,
+        "startChar": 40,
+        "endLine": 452,
+        "endChar": 71
+      },
+      "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b20a574f_3eaa46e3",
@@ -176,6 +200,30 @@
           ]
         }
       ],
+      "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb87862a_05ba3e00",
+        "filename": "rtc_base/async_dns_resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T01:50:44Z",
+      "side": 1,
+      "message": "folded the lines below too.",
+      "parentUuid": "b20a574f_3eaa46e3",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 40
+      },
       "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -241,6 +289,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55b5ea6_4be11d89",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T01:50:44Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e42a7984_157510a9",
+      "range": {
+        "startLine": 1634,
+        "startChar": 30,
+        "endLine": 1634,
+        "endChar": 41
+      },
+      "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d31b97_43b3b850",
@@ -278,6 +350,30 @@
           ]
         }
       ],
+      "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "752224de_6d179e1f",
+        "filename": "rtc_base/synchronization/yield.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T01:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d31b97_43b3b850",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 53
+      },
       "revId": "6c6329d10983e02e185993b4b9836bc39ba1ecca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
