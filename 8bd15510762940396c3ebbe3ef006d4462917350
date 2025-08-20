@@ -142,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5266503_69fa63a4",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4556,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-20T10:06:27Z",
+      "side": 1,
+      "message": "configuration_ is guarded by signaling_thread(), so since configuration() didn\u0027t crash, we\u0027re on the signaling thread, so it won\u0027t change.\n\nShort: Yes.",
+      "parentUuid": "69d6c2b6_b694d4d0",
+      "revId": "8bd15510762940396c3ebbe3ef006d4462917350",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83310b04_b9ae1497",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 3
