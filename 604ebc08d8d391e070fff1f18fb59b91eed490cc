@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2a1db5_0cc466af",
+        "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T13:02:15Z",
+      "side": 1,
+      "message": "clarifying my older comment suggesting to adding default implementation so that this deprecate variant would be removable:\n\n```\nvirtual std::string Encode(const TestClip\u0026 clip, DataRate bitrate) {\n  RTCERrrorOr\u003cstd::string\u003e r \u003d Encode2(clip, bitrate);\n  if (r.ok()) {\n    return r.value();\n  } else {\n    return \"\";\n  }\n}\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 73
+      },
+      "revId": "604ebc08d8d391e070fff1f18fb59b91eed490cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c746bc_2855999a",
+        "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T13:02:15Z",
+      "side": 1,
+      "message": "realized that another option might be to provide default implementation that fallbacks to another variant:\n\nHaving 2 functions that fallback into one another require derived class to implement either, and generally allows callers and implementations to be updated independently.\n\nBut feel free to leave existent \u0027not implemented\u0027 implementation.\nThen you would first need to update all implementations of the encoder,\nthen migrate all callers, then can remove the old variant.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b0f01f42_20a54f61",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/corruption_detection/evaluation/file_based_encoder.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "    std::string encoded_file_path \u003d Encode(clip, bitrate);\n    if (encoded_file_path.empty()) {\n      return RTCError(RTCErrorType::UNKNOWN_ERROR,\n                      \"Legacy Encode returned an empty path.\");\n    }\n    return encoded_file_path;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "604ebc08d8d391e070fff1f18fb59b91eed490cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
