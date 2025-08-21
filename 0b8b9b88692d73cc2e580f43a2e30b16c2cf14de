@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f05aef_012dff68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-21T10:19:31Z",
+      "side": 1,
+      "message": "Overlaps with https://webrtc-review.googlesource.com/c/src/+/405520",
+      "revId": "0b8b9b88692d73cc2e580f43a2e30b16c2cf14de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b55474a6_730d1c8e",
+        "filename": "call/call.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-21T10:19:31Z",
+      "side": 1,
+      "message": "Should this CL have done \"git cl upstream 405520\" to incorporate this from there?",
+      "revId": "0b8b9b88692d73cc2e580f43a2e30b16c2cf14de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9de912fb_30b3ab08",
