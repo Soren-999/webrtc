@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e5c83b57_8eeade0f",
+        "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-21T13:27:59Z",
+      "side": 1,
+      "message": "Yes this one makes more sense. Done.",
+      "parentUuid": "2f2a1db5_0cc466af",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 73
+      },
+      "revId": "604ebc08d8d391e070fff1f18fb59b91eed490cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "72c746bc_2855999a",
         "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
         "patchSetId": 4
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "604ebc08d8d391e070fff1f18fb59b91eed490cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd80eac_dd492203",
+        "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-21T13:27:59Z",
+      "side": 1,
+      "message": "I think in this case it is not that hard so will keep it like this.",
+      "parentUuid": "72c746bc_2855999a",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 57
+      },
       "revId": "604ebc08d8d391e070fff1f18fb59b91eed490cc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
