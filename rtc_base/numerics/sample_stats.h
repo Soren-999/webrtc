@@ -10,9 +10,11 @@
 #ifndef RTC_BASE_NUMERICS_SAMPLE_STATS_H_
 #define RTC_BASE_NUMERICS_SAMPLE_STATS_H_
 
+#include "absl/base/attributes.h"
 #include "api/numerics/samples_stats_counter.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 
 namespace webrtc {
 template <typename T>
@@ -35,7 +37,10 @@ class SampleStats<double> : public SamplesStatsCounter {
 template <>
 class SampleStats<TimeDelta> {
  public:
+  void AddSample(TimeDelta delta, Timestamp time);
+  ABSL_DEPRECATED("Use AddSample(TimeDelta, Timestamp) instead.")
   void AddSample(TimeDelta delta);
+  ABSL_DEPRECATED("Use AddSample(TimeDelta, Timestamp) instead.")
   void AddSampleMs(double delta_ms);
   void AddSamples(const SampleStats<TimeDelta>& other);
   bool IsEmpty();
@@ -55,7 +60,10 @@ class SampleStats<TimeDelta> {
 template <>
 class SampleStats<DataRate> {
  public:
+  void AddSample(DataRate rate, Timestamp time);
+  ABSL_DEPRECATED("Use AddSample(DataRate, Timestamp) instead.")
   void AddSample(DataRate rate);
+  ABSL_DEPRECATED("Use AddSample(DataRate, Timestamp) instead.")
   void AddSampleBps(double rate_bps);
   void AddSamples(const SampleStats<DataRate>& other);
   bool IsEmpty();

@@ -1,3 +1,4 @@
+#include "absl/base/attributes.h"
 /*
  *  Copyright (c) 2018 The WebRTC project authors. All Rights Reserved.
  *
@@ -45,6 +46,7 @@ class SamplesStatsCounter {
   SamplesStatsCounter& operator=(SamplesStatsCounter&&);
 
   // Adds sample to the stats in amortized O(1) time.
+  ABSL_DEPRECATED("Use AddSample(StatsSample) instead.")
   void AddSample(double value);
   void AddSample(StatsSample sample);
 
