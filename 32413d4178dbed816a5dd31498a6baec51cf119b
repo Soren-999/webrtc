@@ -16,6 +16,29 @@
       "message": "Thanks for the review.",
       "revId": "32413d4178dbed816a5dd31498a6baec51cf119b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ff7a0c_482ee6bf",
+        "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T13:39:21Z",
+      "side": 1,
+      "message": "Another thought: if you do not like suffix \u00272\u0027,\nthen you may mimic what PeerConnection interface does with a similar migration:\nuse \u0027OrError suffix\u0027\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/api/peer_connection_interface.h#975",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "32413d4178dbed816a5dd31498a6baec51cf119b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
