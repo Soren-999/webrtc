@@ -14,6 +14,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "api/rtc_error.h"
 
 namespace webrtc {
 
@@ -28,7 +29,18 @@ class FileBasedDecoder {
 
   // Decodes the encoded file at `encoded_file_path` to a Y4M file. Returns the
   // path to the decoded file if successful.
+  // TODO: webrtc:358039777 - Remove.
+  // [[deprecated("Use following Decode instead")]]
   virtual std::string Decode(absl::string_view encoded_file_path) = 0;
+
+  // Decodes the encoded file at `encoded_file_path` to a Y4M file. Returns the
+  // path to the decoded file if successful. If not successful, returns an
+  // error.
+  // TODO: webrtc:358039777 - Make pure virtual when all subclasses uses this
+  // method.
+  virtual RTCErrorOr<std::string> Decode(absl::string_view encoded_file_path) {
+    return RTCError(RTCErrorType::NONE, "None");
+  }
 };
 
 }  // namespace webrtc
