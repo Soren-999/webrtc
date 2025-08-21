@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119ef6c5_bda6ee6a",
+        "filename": "test/fuzzers/utils/rtp_replayer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:06:06Z",
+      "side": 1,
+      "message": "RtpReplayer has own copy of the environment, you can use that one directly\n`env_.clock().TimeInMilliseconds()`",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5b7a59c_5d9e0429",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzers/utils/rtp_replayer.cc",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "    int64_t now_ms \u003d env_.clock().TimeInMilliseconds();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c61ef8725d1029ef210ea01388e1a0c0fcfa0ad5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
