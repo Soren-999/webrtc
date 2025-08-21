@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfa9696_5116721d",
+        "filename": "call/call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T09:58:23Z",
+      "side": 1,
+      "message": "usually I call such accessor \u0027env\u0027\n\nand when I add one, I deprecate \u0027trials\u0027 accessor because users can use \u0027env().field_trials()\u0027 instead unifying how field trials are retrieved.\n\n(Though generally, as mention in the child patch, I\u0027m not sure this accessor will be universally useful.)\n\n\nSo. my suggestion would be to\n```\n// TODO: bug/... - Remove this accessor in favor using \u0027env()\u0027 directly.\nconst FieldTrialsView\u0026 trials() const { return env().field_trials(); }\nvirtual const Environment\u0026 env() const \u003d 0;\n```",
+      "range": {
+        "startLine": 162,
+        "startChar": 29,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6644bf2b_ab1e1c24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/call.h",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "  virtual const Environment\u0026 env() const \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9a19acf71ad93bb6c62560d9af85728406eb66f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
