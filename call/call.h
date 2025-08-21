@@ -16,6 +16,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/adaptation/resource.h"
+#include "api/environment/environment.h"
 #include "api/fec_controller.h"
 #include "api/field_trials_view.h"
 #include "api/media_types.h"
@@ -158,6 +159,7 @@ class Call {
   virtual int FeedbackAccordingToTransportCcCount() = 0;
 
   virtual const FieldTrialsView& trials() const = 0;
+  virtual const Environment& environment() const = 0;
 
   virtual TaskQueueBase* network_thread() const = 0;
   virtual TaskQueueBase* worker_thread() const = 0;
