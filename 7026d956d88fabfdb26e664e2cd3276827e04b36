@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49acb2f_a98ac505",
+        "filename": "video/video_send_stream_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:04:13Z",
+      "side": 1,
+      "message": "This observer takes \u0027Environment\u0027 at construction.\nLooks better to save it and use it instead of relyong on `call`\n\nactually... it is already saved as a protected member in test::FakeEncoder, so you can use it directly.\n\n`start_time \u003d env_.clock().CurrentTime()`",
+      "range": {
+        "startLine": 2814,
+        "startChar": 34,
+        "endLine": 2814,
+        "endChar": 47
+      },
+      "revId": "7026d956d88fabfdb26e664e2cd3276827e04b36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6840f9f9_8158f67b",
+        "filename": "video/video_send_stream_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:04:13Z",
+      "side": 1,
+      "message": "I bet you do not need to use TimeDelta::Millis factory here",
+      "range": {
+        "startLine": 2826,
+        "startChar": 14,
+        "endLine": 2826,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b1362bd3_ed718bd7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/video_send_stream_tests.cc",
+              "range": {
+                "startLine": 2826,
+                "startChar": 0,
+                "endLine": 2828,
+                "endChar": 0
+              },
+              "replacement": "              (call_-\u003eenv().clock().CurrentTime() - start_time))));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7026d956d88fabfdb26e664e2cd3276827e04b36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
