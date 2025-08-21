@@ -2555,7 +2555,8 @@ void WebRtcVoiceReceiveChannel::OnPacketReceived(
         // applied directly in RtpTransport::DemuxPacket;
         packet.IdentifyExtensions(recv_rtp_extension_map_);
         if (!packet.arrival_time().IsFinite()) {
-          packet.set_arrival_time(Timestamp::Micros(TimeMicros()));
+          packet.set_arrival_time(
+              Timestamp::Micros(call_->env().clock().TimeInMicroseconds()));
         }
 
         call_->Receiver()->DeliverRtpPacket(
