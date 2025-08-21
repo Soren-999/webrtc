@@ -2811,7 +2811,7 @@ TEST_F(VideoSendStreamTest, ReconfigureBitratesSetsEncoderBitratesCorrectly) {
       // more than one update pending, in which case we keep waiting
       // until the correct value has been observed.
       // The target_bitrate_ is reduced by the calculated packet overhead.
-      const int64_t start_time = TimeMillis();
+      const Timestamp start_time = call_->env().clock().CurrentTime();
       do {
         MutexLock lock(&mutex_);
 
@@ -2820,10 +2820,11 @@ TEST_F(VideoSendStreamTest, ReconfigureBitratesSetsEncoderBitratesCorrectly) {
             (error >= 0 && error <= abs_error)) {
           return;
         }
-      } while (bitrate_changed_event_.Wait(
-          std::max(TimeDelta::Millis(1),
-                   test::VideoTestConstants::kDefaultTimeout -
-                       TimeDelta::Millis(TimeMillis() - start_time))));
+      } while (bitrate_changed_event_.Wait(std::max(
+          TimeDelta::Millis(1),
+          test::VideoTestConstants::kDefaultTimeout -
+              TimeDelta::Millis(call_->env().clock().CurrentTime() -
+                                start_time))));
       MutexLock lock(&mutex_);
       EXPECT_NEAR(target_bitrate_, expected_bitrate, abs_error)
           << "Timed out while waiting encoder rate to be set.";
