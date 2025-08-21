@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a7fd5d_414f8e3a",
+        "filename": "api/numerics/samples_stats_counter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-21T11:53:33Z",
+      "side": 1,
+      "message": "somewhat suspicious location 😄",
+      "revId": "3f769d3cee10c937a877f975181e6ec6385169a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0adb52_d06498ab",
+        "filename": "api/numerics/samples_stats_counter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-21T11:53:33Z",
+      "side": 1,
+      "message": "I\u0027ve been using [[deprecated]] directly actually... should I be using ABSL_DEPRECATED instead?",
+      "revId": "3f769d3cee10c937a877f975181e6ec6385169a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
