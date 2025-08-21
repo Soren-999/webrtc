@@ -19,7 +19,6 @@
 #include "api/units/time_delta.h"
 #include "modules/include/module_common_types.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
-#include "rtc_base/checks.h"
 #include "rtc_base/task_utils/repeating_task.h"
 #include "rtc_base/thread_annotations.h"
 #include "system_wrappers/include/clock.h"
@@ -90,15 +89,6 @@ class CallStats {
       // thread - which is what happens in other cases. We should probably fix
       // that so that the call consistently comes in on the right thread.
       owner_->OnRttUpdate(rtt);
-    }
-
-    int64_t LastProcessedRtt() const override {
-      // This call path shouldn't be used anymore. This impl is only for
-      // propagating the rtt from the RtpRtcp module, which does not call
-      // LastProcessedRtt(). Down the line we should consider removing
-      // LastProcessedRtt() and use the interface for event notifications only.
-      RTC_DCHECK_NOTREACHED() << "Legacy call path";
-      return 0;
     }
 
     CallStats* const owner_;
