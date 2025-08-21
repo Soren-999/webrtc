@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fcad2e_d282a6c0",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:10:22Z",
+      "side": 1,
+      "message": "Time::Micros(...TimeInMicroseconds())\nshould be safe to collapse into `CurrentTime()` right away.",
+      "range": {
+        "startLine": 2559,
+        "startChar": 14,
+        "endLine": 2559,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9cfd17b5_3a08d7a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2559,
+                "startChar": 0,
+                "endLine": 2560,
+                "endChar": 0
+              },
+              "replacement": "              call_-\u003eenv().clock().CurrentTime());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17c223876bed3b67bf18a7e2313eb7c058493e51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee5c44c_53681d19",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:10:22Z",
+      "side": 1,
+      "message": "Same as video engine I think it would be more robust to give WebRtcVoiceReceiveChannel and Environment at construction, and use that one instead of relying on `call_`\n\n(but might as well pospone such refactoring as it looks bigger than exposing environment through call",
+      "range": {
+        "startLine": 2559,
+        "startChar": 32,
+        "endLine": 2559,
+        "endChar": 44
+      },
+      "revId": "17c223876bed3b67bf18a7e2313eb7c058493e51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
