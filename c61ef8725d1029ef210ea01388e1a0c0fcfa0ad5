@@ -64,6 +64,30 @@
       },
       "revId": "c61ef8725d1029ef210ea01388e1a0c0fcfa0ad5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7bb4a48_91c94328",
+        "filename": "test/fuzzers/utils/rtp_replayer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:43:21Z",
+      "side": 1,
+      "message": "Sorry, I confused it with another class with the same name (https://webrtc.googlesource.com/src/+/refs/heads/main/rtc_tools/video_replay.cc#495)\n\nHere it smell more naturally to query time from the passed in parameter `clock`\n\n`now_ms \u003d clock-\u003eTimeNanos() / 1\u0027000\u0027000`",
+      "parentUuid": "ec444ce3_7a381730",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "revId": "c61ef8725d1029ef210ea01388e1a0c0fcfa0ad5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
