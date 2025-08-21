@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f093ae_4002ee6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-21T12:54:05Z",
+      "side": 1,
+      "message": "Ahh yeah :) Had just done a quick template CL to discuss this `RTCErrorOr` option with Artem based on his comment on another CL.",
+      "parentUuid": "bbe64163_9b5bdc6f",
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "416fb164_282c1659",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-21T10:59:03Z",
       "side": 1,
       "message": "prefer url form when reference an webrtc issue\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#comments",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d00ec51_cdaf561f",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-21T12:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "416fb164_282c1659",
       "range": {
         "startLine": 32,
         "startChar": 11,
@@ -64,6 +106,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada9cedc_b2da21cb",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-21T12:54:05Z",
+      "side": 1,
+      "message": "\u003e what does this function return currently on error?\nThis is unclear at this stage. Nothing extends this class currently. The main issue is with the `Encoder`, which is actually extended. So here I am just going to update it actually.\n\n\u003e consider adding default implementation so that derived classes can remove this variant right away.\nThis part I don\u0027t understand exactly. Isnt `RTCErrorOr\u003cstd::string\u003e r \u003d Decode(encoded_file_path);` problematic since `Decode` is currently returning just `std::string`? Shouldn\u0027t this be the other way around if we would like to do it?",
+      "parentUuid": "3ec7f6dd_6f68e1db",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f9ae58f1_4646ae5b",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-08-21T10:59:03Z",
       "side": 1,
       "message": "Personally I find this clarification unnecessary given the return type.",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff6ceb1_b27192ac",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-21T12:54:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f9ae58f1_4646ae5b",
       "range": {
         "startLine": 37,
         "startChar": 44,
@@ -128,6 +218,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d22627_04f9426e",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-21T12:54:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "922b76c4_f71a7efd",
+      "range": {
+        "startLine": 39,
+        "startChar": 68,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbdd5ff5_40fac465",
@@ -165,6 +279,30 @@
           ]
         }
       ],
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c80413_a96ed61d",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-21T12:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbdd5ff5_40fac465",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 48
+      },
       "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
