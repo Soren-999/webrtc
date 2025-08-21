@@ -33,6 +33,24 @@
       "message": "I\u0027ve been using [[deprecated]] directly actually... should I be using ABSL_DEPRECATED instead?",
       "revId": "3f769d3cee10c937a877f975181e6ec6385169a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a5ac73_b2405d23",
+        "filename": "api/numerics/samples_stats_counter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T11:56:13Z",
+      "side": 1,
+      "message": "no, prefer using [[deprecated]] or [[deprecated(\"message\")]] directly\n(unless you can use ABSL_DEPRECATE_AND_INLINE)\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#deprecation",
+      "parentUuid": "4c0adb52_d06498ab",
+      "revId": "3f769d3cee10c937a877f975181e6ec6385169a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
