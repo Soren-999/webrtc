@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de912fb_30b3ab08",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T09:53:16Z",
+      "side": 1,
+      "message": "I would rather pass Environment to the WebRtcVideoSendChannel at construction rather than rely on one in `call_`\n\nfor general consistency how environment is spread, stored, and queried.\n\n(When construction `WebRtcVideoSendChannel`, then it might be easier to get the environment from the call instead of propagating it through the RtpTransceiver, though longer term I think still nicer to pass it to RtpTransceiver at construction too)",
+      "range": {
+        "startLine": 2430,
+        "startChar": 10,
+        "endLine": 2430,
+        "endChar": 22
+      },
+      "revId": "0b8b9b88692d73cc2e580f43a2e30b16c2cf14de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
