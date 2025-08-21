@@ -103,6 +103,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c525f367_2d135110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-08-21T05:00:02Z",
+      "side": 1,
+      "message": "Will you work on the Chromium part, so that we could plumb the VEA changes accordingly?",
+      "revId": "029bee23831ad2e1085d724390f9af580dde541f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a079f35_ebbdaa72",
