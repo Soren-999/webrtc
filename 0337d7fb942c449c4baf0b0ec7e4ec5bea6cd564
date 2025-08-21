@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f9137a_274808e9",
+        "filename": "examples/peerconnection/server/data_socket.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-21T07:57:16Z",
+      "side": 1,
+      "message": "This code (char* and separate length) makes my eyes hurt, but .... different CL.",
+      "revId": "0337d7fb942c449c4baf0b0ec7e4ec5bea6cd564",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
