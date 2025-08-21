@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe64163_9b5bdc6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:59:03Z",
+      "side": 1,
+      "message": "I do not think you can have two functions with the same name, same input parameter types (and different return types)\n\nHow would compile know which one to call when you write\n`auto r \u003d decoder.Decode(\"abc\");` ?\n\nYou\u0027ll need either give these two functions different names, or add some extra parameter to distinguish them",
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416fb164_282c1659",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:59:03Z",
+      "side": 1,
+      "message": "prefer url form when reference an webrtc issue\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#comments",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec7f6dd_6f68e1db",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:59:03Z",
+      "side": 1,
+      "message": "what does this function return currently on error?\nconsider adding default implementation so that derived classes can remove this variant right away.\n\n```\nABSL_DEPRECATE_AND_INLINE\nvirtual std::string Decode2(absl::string_view encoded_file_path) {\n  RTCErrorOr\u003cstd::string\u003e r \u003d Decode(encoded_file_path);\n  if (r.ok()) {\n     return r.MoveValue();\n  } else {\n    return \"\";\n  }\n}\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ae58f1_4646ae5b",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:59:03Z",
+      "side": 1,
+      "message": "Personally I find this clarification unnecessary given the return type.",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922b76c4_f71a7efd",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:59:03Z",
+      "side": 1,
+      "message": "`uses` -\u003e `implement`",
+      "range": {
+        "startLine": 39,
+        "startChar": 68,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "44dd0330_c529f4dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/corruption_detection/evaluation/file_based_decoder.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  // TODO: webrtc:358039777 - Make pure virtual when all subclasses implement this\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdd5ff5_40fac465",
+        "filename": "video/corruption_detection/evaluation/file_based_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T10:59:03Z",
+      "side": 1,
+      "message": "might be better to return that it is not implemented by default.\nRTCError(RTCErrorType::UNSUPPORTED_OPERATION);",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ab33f0b_df5cdf42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/corruption_detection/evaluation/file_based_decoder.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    return RTCError(RTCErrorType::UNSUPPORTED_OPERATION);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0ff063fa4844ee1515706b93a27c44c8e11d8646",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
