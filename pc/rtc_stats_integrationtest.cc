@@ -33,17 +33,23 @@
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
 #include "pc/rtc_stats_traversal.h"
+#include "pc/sdp_utils.h"
+#include "pc/test/mock_peer_connection_observers.h"
 #include "pc/test/peer_connection_test_wrapper.h"
 #include "pc/test/rtc_stats_obtainer.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/trace_event.h"
 #include "rtc_base/virtual_socket_server.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/wait_until.h"
 
 using ::testing::Contains;
+using ::testing::IsTrue;
+using ::testing::SizeIs;
 
 namespace webrtc {
 
@@ -124,10 +130,10 @@ class RTCStatsIntegrationTest : public ::testing::Test {
       PeerConnectionInterface* pc) {
     scoped_refptr<RTCStatsObtainer> stats_obtainer = RTCStatsObtainer::Create();
     pc->GetStats(stats_obtainer.get());
-    EXPECT_THAT(WaitUntil([&] { return stats_obtainer->report() != nullptr; },
-                          ::testing::IsTrue(),
-                          {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return stats_obtainer->report() != nullptr; }, IsTrue(),
+                  {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
+        IsRtcOk());
     return stats_obtainer->report();
   }
 
@@ -137,10 +143,10 @@ class RTCStatsIntegrationTest : public ::testing::Test {
       scoped_refptr<T> selector) {
     scoped_refptr<RTCStatsObtainer> stats_obtainer = RTCStatsObtainer::Create();
     pc->GetStats(selector, stats_obtainer);
-    EXPECT_THAT(WaitUntil([&] { return stats_obtainer->report() != nullptr; },
-                          ::testing::IsTrue(),
-                          {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return stats_obtainer->report() != nullptr; }, IsTrue(),
+                  {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
+        IsRtcOk());
     return stats_obtainer->report();
   }
 
@@ -1050,8 +1056,7 @@ TEST_F(RTCStatsIntegrationTest, GetStatsFromCallee) {
   };
   EXPECT_THAT(
       WaitUntil([&] { return GetStatsReportAndReturnTrueIfRttIsDefined(); },
-                ::testing::IsTrue(),
-                {.timeout = TimeDelta::Millis(kMaxWaitMs)}),
+                IsTrue(), {.timeout = TimeDelta::Millis(kMaxWaitMs)}),
       IsRtcOk());
   RTCStatsReportVerifier(report.get()).VerifyReport({});
 }
@@ -1198,6 +1203,179 @@ TEST_F(RTCStatsIntegrationTest, GetStatsContainsNoDuplicateAttributes) {
     }
   }
 }
+
+class RTCStatsRtpLifetimeTest : public RTCStatsIntegrationTest,
+                                public sigslot::has_slots<> {
+ public:
+  RTCStatsRtpLifetimeTest() : RTCStatsIntegrationTest() {
+    FieldTrials field_trials =
+        CreateTestFieldTrials("WebRTC-RTP-Lifetime/Enabled/");
+
+    EXPECT_TRUE(caller_->CreatePc({}, CreateBuiltinAudioEncoderFactory(),
+                                  CreateBuiltinAudioDecoderFactory(),
+                                  std::make_unique<FieldTrials>(field_trials)));
+    EXPECT_TRUE(callee_->CreatePc({}, CreateBuiltinAudioEncoderFactory(),
+                                  CreateBuiltinAudioDecoderFactory(),
+                                  std::make_unique<FieldTrials>(field_trials)));
+
+    // Candidates are gathered but not exchanged until ExchangeIceCandidates().
+    caller_->SignalOnIceCandidateReady.connect(
+        this, &RTCStatsRtpLifetimeTest::OnCallerIceCandidate);
+    callee_->SignalOnIceCandidateReady.connect(
+        this, &RTCStatsRtpLifetimeTest::OnCalleeIceCandidate);
+  }
+
+  void Negotiate() {
+    std::unique_ptr<SessionDescriptionInterface> offer = CreateOffer(caller_);
+    scoped_refptr<MockSetSessionDescriptionObserver> p1 =
+        SetLocalDescription(caller_, offer.get());
+    scoped_refptr<MockSetSessionDescriptionObserver> p2 =
+        SetRemoteDescription(callee_, offer.get());
+    EXPECT_THAT(WaitUntil([&] { return p1->called(); }, IsTrue()), IsRtcOk());
+    EXPECT_THAT(WaitUntil([&] { return p2->called(); }, IsTrue()), IsRtcOk());
+    std::unique_ptr<SessionDescriptionInterface> answer = CreateAnswer(callee_);
+    p1 = SetLocalDescription(callee_, answer.get());
+    p2 = SetRemoteDescription(caller_, answer.get());
+    EXPECT_THAT(WaitUntil([&] { return p1->called(); }, IsTrue()), IsRtcOk());
+    EXPECT_THAT(WaitUntil([&] { return p2->called(); }, IsTrue()), IsRtcOk());
+  }
+
+  void ExchangeIceCandidates() {
+    WaitForGatheringComplete(caller_->pc());
+    WaitForGatheringComplete(callee_->pc());
+    for (const auto& ice_candidate : caller_ice_candidates_) {
+      callee_->pc()->AddIceCandidate(ice_candidate.get());
+    }
+    for (const auto& ice_candidate : callee_ice_candidates_) {
+      caller_->pc()->AddIceCandidate(ice_candidate.get());
+    }
+  }
+
+ private:
+  std::unique_ptr<SessionDescriptionInterface> CreateOffer(
+      scoped_refptr<PeerConnectionTestWrapper> pc_wrapper) {
+    auto observer = make_ref_counted<MockCreateSessionDescriptionObserver>();
+    pc_wrapper->pc()->CreateOffer(observer.get(), {});
+    EXPECT_THAT(WaitUntil([&] { return observer->called(); }, IsTrue()),
+                IsRtcOk());
+    return observer->MoveDescription();
+  }
+  std::unique_ptr<SessionDescriptionInterface> CreateAnswer(
+      scoped_refptr<PeerConnectionTestWrapper> pc_wrapper) {
+    auto observer = make_ref_counted<MockCreateSessionDescriptionObserver>();
+    pc_wrapper->pc()->CreateAnswer(observer.get(), {});
+    EXPECT_THAT(WaitUntil([&] { return observer->called(); }, IsTrue()),
+                IsRtcOk());
+    return observer->MoveDescription();
+  }
+  scoped_refptr<MockSetSessionDescriptionObserver> SetLocalDescription(
+      scoped_refptr<PeerConnectionTestWrapper> pc_wrapper,
+      SessionDescriptionInterface* sdp) {
+    auto observer = make_ref_counted<MockSetSessionDescriptionObserver>();
+    pc_wrapper->pc()->SetLocalDescription(
+        observer.get(), CloneSessionDescription(sdp).release());
+    return observer;
+  }
+  scoped_refptr<MockSetSessionDescriptionObserver> SetRemoteDescription(
+      scoped_refptr<PeerConnectionTestWrapper> pc_wrapper,
+      SessionDescriptionInterface* sdp) {
+    auto observer = make_ref_counted<MockSetSessionDescriptionObserver>();
+    pc_wrapper->pc()->SetRemoteDescription(
+        observer.get(), CloneSessionDescription(sdp).release());
+    return observer;
+  }
+
+  void OnCallerIceCandidate(const std::string& sdp_mid,
+                            int sdp_mline_index,
+                            const std::string& candidate) {
+    caller_ice_candidates_.emplace_back(
+        CreateIceCandidate(sdp_mid, sdp_mline_index, candidate, nullptr));
+  }
+  void OnCalleeIceCandidate(const std::string& sdp_mid,
+                            int sdp_mline_index,
+                            const std::string& candidate) {
+    callee_ice_candidates_.emplace_back(
+        CreateIceCandidate(sdp_mid, sdp_mline_index, candidate, nullptr));
+  }
+  void WaitForGatheringComplete(PeerConnectionInterface* pc) {
+    EXPECT_THAT(
+        WaitUntil(
+            [&] {
+              return pc->ice_gathering_state() ==
+                     PeerConnectionInterface::kIceGatheringComplete;
+            },
+            IsTrue(), {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
+        IsRtcOk());
+  }
+
+  std::vector<std::unique_ptr<IceCandidate>> caller_ice_candidates_;
+  std::vector<std::unique_ptr<IceCandidate>> callee_ice_candidates_;
+};
+
+TEST_F(RTCStatsRtpLifetimeTest, AudioInboundRtpMissingBeforeFirstPacket) {
+  // Caller to send audio.
+  scoped_refptr<MediaStreamInterface> stream = caller_->GetUserMedia(
+      /*audio=*/true, {}, /*video=*/false);
+  scoped_refptr<AudioTrackInterface> track = stream->GetAudioTracks()[0];
+  caller_->pc()->AddTransceiver(track, {});
+
+  Negotiate();
+
+  // The m-section has been negotiated but no inbound-rtp should be present
+  // since no packets have been received yet.
+  scoped_refptr<const RTCStatsReport> report = GetStats(callee_->pc());
+  std::vector<const RTCInboundRtpStreamStats*> inbound_rtps =
+      report->GetStatsOfType<RTCInboundRtpStreamStats>();
+  EXPECT_THAT(inbound_rtps, SizeIs(0));
+
+  ExchangeIceCandidates();
+
+  // Nothing is preventing packets from flowing, wait for inbound-rtp to appear.
+  EXPECT_THAT(WaitUntil(
+                  [&] {
+                    report = GetStats(callee_->pc());
+                    inbound_rtps =
+                        report->GetStatsOfType<RTCInboundRtpStreamStats>();
+                    return inbound_rtps.size() > 0;
+                  },
+                  IsTrue(), {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
+              IsRtcOk());
+  ASSERT_THAT(inbound_rtps, SizeIs(1));
+  EXPECT_GT(inbound_rtps[0]->packets_received.value_or(0), 0u);
+}
+
+TEST_F(RTCStatsRtpLifetimeTest, VideoInboundRtpMissingBeforeFirstPacket) {
+  // Caller to send video.
+  scoped_refptr<MediaStreamInterface> stream = caller_->GetUserMedia(
+      /*audio=*/false, {}, /*video=*/true);
+  scoped_refptr<VideoTrackInterface> track = stream->GetVideoTracks()[0];
+  caller_->pc()->AddTransceiver(track, {});
+
+  Negotiate();
+
+  // The m-section has been negotiated but no inbound-rtp should be present
+  // since no packets have been received yet.
+  scoped_refptr<const RTCStatsReport> report = GetStats(callee_->pc());
+  std::vector<const RTCInboundRtpStreamStats*> inbound_rtps =
+      report->GetStatsOfType<RTCInboundRtpStreamStats>();
+  EXPECT_THAT(inbound_rtps, SizeIs(0));
+
+  ExchangeIceCandidates();
+
+  // Nothing is preventing packets from flowing, wait for inbound-rtp to appear.
+  EXPECT_THAT(WaitUntil(
+                  [&] {
+                    report = GetStats(callee_->pc());
+                    inbound_rtps =
+                        report->GetStatsOfType<RTCInboundRtpStreamStats>();
+                    return inbound_rtps.size() > 0;
+                  },
+                  IsTrue(), {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
+              IsRtcOk());
+  ASSERT_THAT(inbound_rtps, SizeIs(1));
+  EXPECT_GT(inbound_rtps[0]->packets_received.value_or(0), 0u);
+}
+
 #endif  // WEBRTC_HAVE_SCTP
 
 }  // namespace
