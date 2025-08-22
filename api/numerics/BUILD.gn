@@ -22,6 +22,7 @@ rtc_library("numerics") {
     "../../rtc_base:timeutils",
     "../units:timestamp",
     "//third_party/abseil-cpp/absl/algorithm:container",
+    "//third_party/abseil-cpp/absl/base:core_headers",
   ]
 }
 
@@ -35,6 +36,7 @@ if (rtc_include_tests) {
     deps = [
       ":numerics",
       "../../test:test_support",
+      "../units:timestamp",
       "//third_party/abseil-cpp/absl/algorithm:container",
     ]
   }
