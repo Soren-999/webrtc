@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a670c9ba_8784189c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21539
+      },
+      "writtenOn": "2025-08-22T10:54:57Z",
+      "side": 1,
+      "message": "I\u0027ll get the reviews started but I\u0027ll wait until crbug.com/440182383 is closed to submit. PTAL",
+      "revId": "41e769007f6583a7f303729fc7fa7c1de2a9d093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
