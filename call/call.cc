@@ -279,8 +279,8 @@ class Call final : public webrtc::Call,
   Stats GetStats() const override;
 
   void EnableSendCongestionControlFeedbackAccordingToRfc8888() override;
-  int FeedbackAccordingToRfc8888Count() override;
-  int FeedbackAccordingToTransportCcCount() override;
+  std::optional<int> FeedbackAccordingToRfc8888Count() override;
+  std::optional<int> FeedbackAccordingToTransportCcCount() override;
 
   const FieldTrialsView& trials() const override;
   const Environment& env() const override;
@@ -1169,6 +1169,10 @@ Call::Stats Call::GetStats() const {
   stats.max_padding_bitrate_bps =
       configured_max_padding_bitrate_bps_.load(std::memory_order_relaxed);
 
+  // Congestion control feedback messages received.
+  stats.ccfb_messages_received =
+      transport_send_->ReceivedCongestionControlFeedbackCount();
+
   return stats;
 }
 
@@ -1177,11 +1181,11 @@ void Call::EnableSendCongestionControlFeedbackAccordingToRfc8888() {
   transport_send_->EnableCongestionControlFeedbackAccordingToRfc8888();
 }
 
-int Call::FeedbackAccordingToRfc8888Count() {
+std::optional<int> Call::FeedbackAccordingToRfc8888Count() {
   return transport_send_->ReceivedCongestionControlFeedbackCount();
 }
 
-int Call::FeedbackAccordingToTransportCcCount() {
+std::optional<int> Call::FeedbackAccordingToTransportCcCount() {
   return transport_send_->ReceivedTransportCcFeedbackCount();
 }
 

@@ -435,8 +435,8 @@ class FakeCall final : public Call, public PacketReceiver {
   const FieldTrialsView& trials() const override { return env_.field_trials(); }
   const Environment& env() const override { return env_; }
   void EnableSendCongestionControlFeedbackAccordingToRfc8888() override {}
-  int FeedbackAccordingToRfc8888Count() { return 0; }
-  int FeedbackAccordingToTransportCcCount() { return 0; }
+  std::optional<int> FeedbackAccordingToRfc8888Count() { return 0; }
+  std::optional<int> FeedbackAccordingToTransportCcCount() { return 0; }
 
  private:
   AudioSendStream* CreateAudioSendStream(
