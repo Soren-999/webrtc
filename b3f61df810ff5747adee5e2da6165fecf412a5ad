@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9203fc29_0573da83",
+        "filename": "pc/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-22T19:57:37Z",
+      "side": 1,
+      "message": "is this really not used by anything in pc/? Not even tests?",
+      "revId": "b3f61df810ff5747adee5e2da6165fecf412a5ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
