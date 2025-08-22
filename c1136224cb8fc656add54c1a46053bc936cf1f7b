@@ -373,6 +373,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fcaee87_43b883b7",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-22T23:25:58Z",
+      "side": 1,
+      "message": "hrm... I noticed that we basically have the same problem if we were ever to expose stats about \"burst losses\" as detect(able|ed) by TWCC feedback.",
+      "parentUuid": "4fc2034d_20f5d14a",
+      "range": {
+        "startLine": 650,
+        "startChar": 6,
+        "endLine": 650,
+        "endChar": 34
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee6d2183_aa90f899",
         "filename": "call/rtp_transport_controller_send.h",
         "patchSetId": 2
@@ -568,6 +592,24 @@
       "side": 1,
       "message": "I will add a test under the field trial once we have the mechanics in place (soon)",
       "parentUuid": "b4645806_ce1176db",
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c581900_bdcc51a0",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-22T23:25:58Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bf09afd1_842c5438",
       "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
