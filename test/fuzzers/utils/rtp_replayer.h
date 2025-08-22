@@ -78,7 +78,8 @@ class RtpReplayer final {
       size_t rtp_dump_size);
 
   // Replays each packet to from the RtpDump.
-  static void ReplayPackets(FakeClock* clock,
+  static void ReplayPackets(FakeClock* fake_clock,
+                            Clock& clock,
                             Call* call,
                             test::RtpFileReader* rtp_reader,
                             const RtpHeaderExtensionMap& extensions);
