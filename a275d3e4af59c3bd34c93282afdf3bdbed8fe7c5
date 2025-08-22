@@ -16,6 +16,41 @@
       "message": "@phancke@meta.com - suggestion for the next attempt:\n\n* Don\u0027t use CallbackList. It looks like this callback only ever needs one implementation per Port instance.\n* Set the callback function at construction time. That simplifies constness and lifetime management.\n\nAs far as steps towards removing the sigslot, a possible approach for landing without breaking code outside of webrtc, is to support both in the initial CL (ideally the sigslot would be only invoked when the callback function is nullptr, but I\u0027d have to check if that might have unwanted side effects in the other code)",
       "revId": "a275d3e4af59c3bd34c93282afdf3bdbed8fe7c5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d999b6_857132c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-22T16:10:10Z",
+      "side": 1,
+      "message": "(i now describe this as \"the game of webrtc charade\" ;-))",
+      "revId": "a275d3e4af59c3bd34c93282afdf3bdbed8fe7c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "345a8ee6_7ee13468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-22T16:10:10Z",
+      "side": 1,
+      "message": "Will try! And hey, PortParametersRef pays off ;-)",
+      "parentUuid": "0e33c811_1eb177e7",
+      "revId": "a275d3e4af59c3bd34c93282afdf3bdbed8fe7c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
