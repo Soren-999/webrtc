@@ -132,6 +132,12 @@ std::optional<T> MaybeGetValue(const std::map<size_t, T>& map, size_t key) {
   return it->second;
 }
 
+SamplesStatsCounter::StatsSample StatsSample(double value,
+                                             Timestamp sampling_time) {
+  return SamplesStatsCounter::StatsSample{.value = value,
+                                          .time = sampling_time};
+}
+
 }  // namespace
 
 DefaultVideoQualityAnalyzer::DefaultVideoQualityAnalyzer(
