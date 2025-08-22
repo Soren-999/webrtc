@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cce190_9a32d2b5",
+        "filename": "api/numerics/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-22T09:05:29Z",
+      "side": 1,
+      "message": "likely not needed now",
+      "fixSuggestions": [
+        {
+          "fixId": "7da381ba_29b37fd6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/numerics/BUILD.gn",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "22b9d90e3b57166ce7e9405fb9f48afe07f1007c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba7d6f6_cc357d21",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-22T09:05:29Z",
+      "side": 1,
+      "message": "ditto, looks not used when using [[deprecated]] attribute directly",
+      "fixSuggestions": [
+        {
+          "fixId": "67d23a9a_589a2b19",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 776,
+                "startChar": 0,
+                "endLine": 777,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "22b9d90e3b57166ce7e9405fb9f48afe07f1007c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730ca73b_4f114422",
+        "filename": "test/network/network_emulation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-22T09:05:29Z",
+      "side": 1,
+      "message": "personally I like to keep const nonnull members as references",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b30af7fb_a1cece62",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/network/network_emulation.h",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "  Clock\u0026 clock_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "22b9d90e3b57166ce7e9405fb9f48afe07f1007c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
