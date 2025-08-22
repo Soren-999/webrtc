@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "afc0a0d4_8b1438fe",
+        "filename": "api/numerics/samples_stats_counter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-22T06:38:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a7fd5d_414f8e3a",
+      "revId": "3f769d3cee10c937a877f975181e6ec6385169a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4c0adb52_d06498ab",
         "filename": "api/numerics/samples_stats_counter.h",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "no, prefer using [[deprecated]] or [[deprecated(\"message\")]] directly\n(unless you can use ABSL_DEPRECATE_AND_INLINE)\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#deprecation",
       "parentUuid": "4c0adb52_d06498ab",
+      "revId": "3f769d3cee10c937a877f975181e6ec6385169a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbbaed0_5f7dcfcd",
+        "filename": "api/numerics/samples_stats_counter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-22T06:38:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a5ac73_b2405d23",
       "revId": "3f769d3cee10c937a877f975181e6ec6385169a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
