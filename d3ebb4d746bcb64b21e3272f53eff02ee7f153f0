@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2995f4c_ee936eeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-22T10:43:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7482e37_5813e5e7",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "d3ebb4d746bcb64b21e3272f53eff02ee7f153f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a78d90_a83b0c75",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-21T10:46:04Z",
       "side": 1,
       "message": "`env_` here too",
+      "range": {
+        "startLine": 2825,
+        "startChar": 24,
+        "endLine": 2825,
+        "endChar": 36
+      },
+      "revId": "d3ebb4d746bcb64b21e3272f53eff02ee7f153f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9e36c1_7c790344",
+        "filename": "video/video_send_stream_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-22T10:43:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a78d90_a83b0c75",
       "range": {
         "startLine": 2825,
         "startChar": 24,
