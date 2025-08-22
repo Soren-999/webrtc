@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d4414b_c7f64aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-22T15:32:31Z",
+      "side": 1,
+      "message": "hbos: now that you are back... please take an early look.\n\nStill needs spec agreement but I think this is way more consistent than the spec which we are not satisfying yet and at the same time safer and it creates less object churn in edge cases.",
+      "revId": "5ace202f93b0984aba00e05c5e5dbfed707fa90b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
