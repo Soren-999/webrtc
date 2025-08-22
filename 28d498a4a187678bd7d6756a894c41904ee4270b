@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01872777_ac576ac2",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4013,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-22T10:53:48Z",
+      "side": 1,
+      "message": "may be use `CurrentTime` right away",
+      "range": {
+        "startLine": 4013,
+        "startChar": 8,
+        "endLine": 4013,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0c960e55_ba1f69de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine.cc",
+              "range": {
+                "startLine": 4012,
+                "startChar": 0,
+                "endLine": 4014,
+                "endChar": 0
+              },
+              "replacement": "    packet.set_arrival_time(call_-\u003eenv().clock().CurrentTime());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28d498a4a187678bd7d6756a894c41904ee4270b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
