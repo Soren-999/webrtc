@@ -16,6 +16,24 @@
       "message": "is this really not used by anything in pc/? Not even tests?",
       "revId": "b3f61df810ff5747adee5e2da6165fecf412a5ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d998e8_fd7660cd",
+        "filename": "pc/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-22T20:02:39Z",
+      "side": 1,
+      "message": "Not directly - tests use CreateModularPeerConnectionFwctory and depend on that target.\nOr test PCF directly, without proxy.",
+      "parentUuid": "9203fc29_0573da83",
+      "revId": "b3f61df810ff5747adee5e2da6165fecf412a5ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
