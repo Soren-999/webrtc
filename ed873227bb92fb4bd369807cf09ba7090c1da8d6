@@ -69,6 +69,24 @@
       "parentUuid": "e8c809b3_a7899e0b",
       "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f01305_d2710370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-24T14:36:18Z",
+      "side": 1,
+      "message": "Hi, @hta@webrtc.org we plan to replace the signal with CallbackList while still firing the signal to avoid breaking downstream. Once the signal is fully replaced downstream, we can safely delete it. Please let me know if this will work, and I will apply this method to other port signals. Thank you!",
+      "parentUuid": "3298cdb9_34407e8c",
+      "revId": "ed873227bb92fb4bd369807cf09ba7090c1da8d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
