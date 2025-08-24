@@ -304,6 +304,7 @@ bool Port::MaybeObfuscateAddress(const Candidate& c, bool is_final) {
 
 void Port::FinishAddingAddress(const Candidate& c, bool is_final) {
   candidates_.push_back(c);
+  SendCandidateReady(c);
   SignalCandidateReady(this, c);
 
   PostAddAddress(is_final);
@@ -324,6 +325,18 @@ void Port::SubscribeCandidateError(
 void Port::SendCandidateError(const IceCandidateErrorEvent& event) {
   RTC_DCHECK_RUN_ON(thread_);
   candidate_error_callback_list_.Send(this, event);
+}
+
+void Port::SubscribeCandidateReady(
+    std::function<void(Port*, const Candidate&)> callback) {
+  RTC_DCHECK_RUN_ON(thread_);
+  candidate_ready_callback_list_.AddReceiver(std::move(callback));
+}
+
+void Port::SendCandidateReady(const Candidate& c) {
+  RTC_DCHECK_RUN_ON(thread_);
+  candidate_ready_callback_list_.Send(this, c);
+  SignalCandidateReady(this, c);
 }
 
 void Port::AddOrReplaceConnection(Connection* conn) {
