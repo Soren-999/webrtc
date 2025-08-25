@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc42fc76_d582c80e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-25T23:40:29Z",
+      "side": 1,
+      "message": "Good thing someone asked for a frame sampler ;-)",
+      "revId": "2ce51f73d5eb7aeb026fce5c83cd8921f9aa3195",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
