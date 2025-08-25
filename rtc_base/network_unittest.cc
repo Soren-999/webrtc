@@ -426,8 +426,9 @@ TEST_F(NetworkTest, DISABLED_TestCreateNetworks) {
 TEST_F(NetworkTest, TestUpdateNetworks) {
   PhysicalSocketServer socket_server;
   BasicNetworkManager manager(env_, &socket_server);
-  manager.SignalNetworksChanged.connect(static_cast<NetworkTest*>(this),
-                                        &NetworkTest::OnNetworksChanged);
+  // manager.SignalNetworksChanged.connect(static_cast<NetworkTest*>(this),
+  //                                       &NetworkTest::OnNetworksChanged);
+  manager.SubscribeNetworksChanged([this] { OnNetworksChanged(); });
   EXPECT_EQ(NetworkManager::ENUMERATION_ALLOWED,
             manager.enumeration_permission());
   manager.StartUpdating();

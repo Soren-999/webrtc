@@ -1178,6 +1178,7 @@ rtc_library("network") {
     "network.h",
   ]
   deps = [
+    ":callback_list",
     ":checks",
     ":ifaddrs_converter",
     ":ip_address",
