@@ -833,6 +833,7 @@ AudioState* WebRtcVoiceEngine::audio_state() {
 class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
  public:
   WebRtcAudioSendStream(
+      const Environment& env,
       uint32_t ssrc,
       const std::string& mid,
       const std::string& c_name,
@@ -850,7 +851,8 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
       const std::optional<AudioCodecPairId> codec_pair_id,
       scoped_refptr<FrameEncryptorInterface> frame_encryptor,
       const CryptoOptions& crypto_options)
-      : adaptive_ptime_config_(call->trials()),
+      : env_(env),
+        adaptive_ptime_config_(env_.field_trials()),
         call_(call),
         config_(send_transport),
         max_send_bitrate_bps_(max_send_bitrate_bps),
@@ -1078,7 +1080,7 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
   RTCError SetRtpParameters(const RtpParameters& parameters,
                             SetParametersCallback callback) {
     RTCError error = CheckRtpParametersInvalidModificationAndValues(
-        rtp_parameters_, parameters, call_->trials());
+        rtp_parameters_, parameters, env_.field_trials());
     if (!error.ok()) {
       return InvokeSetParametersCallback(callback, error);
     }
@@ -1235,6 +1237,7 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
 
   int NumPreferredChannels() const override { return num_encoded_channels_; }
 
+  const Environment env_;
   const AdaptivePtimeConfig adaptive_ptime_config_;
   SequenceChecker worker_thread_checker_;
   RaceChecker audio_capture_race_checker_;
@@ -1363,7 +1366,7 @@ bool WebRtcVoiceSendChannel::SetSenderParameters(
 
   std::vector<RtpExtension> filtered_extensions =
       FilterRtpExtensions(params.extensions, RtpExtension::IsSupportedForAudio,
-                          true, call_->trials());
+                          true, engine_->env().field_trials());
   if (send_rtp_extensions_ != filtered_extensions) {
     send_rtp_extensions_.swap(filtered_extensions);
     for (auto& it : send_streams_) {
@@ -1600,8 +1603,8 @@ bool WebRtcVoiceSendChannel::AddSendStream(const StreamParams& sp) {
   std::optional<std::string> audio_network_adaptor_config =
       GetAudioNetworkAdaptorConfig(options_);
   WebRtcAudioSendStream* stream = new WebRtcAudioSendStream(
-      ssrc, mid_, sp.cname, sp.id, send_codec_spec_, ExtmapAllowMixed(),
-      send_rtp_extensions_, max_send_bitrate_bps_,
+      engine_->env(), ssrc, mid_, sp.cname, sp.id, send_codec_spec_,
+      ExtmapAllowMixed(), send_rtp_extensions_, max_send_bitrate_bps_,
       audio_config_.rtcp_report_interval_ms, audio_network_adaptor_config,
       call_, transport(), engine()->encoder_factory_, codec_pair_id_, nullptr,
       crypto_options_);
@@ -2129,7 +2132,7 @@ bool WebRtcVoiceReceiveChannel::SetReceiverParameters(
   }
   std::vector<RtpExtension> filtered_extensions =
       FilterRtpExtensions(params.extensions, RtpExtension::IsSupportedForAudio,
-                          false, call_->trials());
+                          false, engine_->env().field_trials());
   if (recv_rtp_extensions_ != filtered_extensions) {
     recv_rtp_extensions_.swap(filtered_extensions);
     recv_rtp_extension_map_ = RtpHeaderExtensionMap(recv_rtp_extensions_);
