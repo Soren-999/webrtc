@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ede184a_d03ed554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-25T14:49:02Z",
+      "side": 1,
+      "message": "great stuff - this approach *should* be downstream compatible 😊",
+      "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a0b0c2_0ee0e64f",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-25T14:49:02Z",
+      "side": 1,
+      "message": "check that `callback` is non-null?",
+      "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3da287_47d4aa44",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-25T14:49:02Z",
+      "side": 1,
+      "message": "could we also have a dcheck for there being no `SignalRoleConflict` subscribers?",
+      "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7a0782_0043d5f2",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-25T14:49:02Z",
+      "side": 1,
+      "message": "it would be nice to have xor tests here to (i.e. that one callback object should be set but not both)",
+      "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
