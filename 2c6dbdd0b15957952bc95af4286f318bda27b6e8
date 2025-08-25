@@ -16,6 +16,23 @@
       "message": "in the future two clock could be merged into single SimulatedClock, but first need to be sure it is safe to remove FakeClock that overrides global time.",
       "revId": "2c6dbdd0b15957952bc95af4286f318bda27b6e8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744261f6_7a46b3b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-25T05:57:47Z",
+      "side": 1,
+      "message": "+1 once the buildfile is fixed.",
+      "revId": "2c6dbdd0b15957952bc95af4286f318bda27b6e8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
