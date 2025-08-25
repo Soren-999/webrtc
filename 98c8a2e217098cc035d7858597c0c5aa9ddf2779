@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8364a5c4_0a448ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-25T09:59:30Z",
+      "side": 1,
+      "message": "Since you added the accessor that I don\u0027t want to use....",
+      "revId": "98c8a2e217098cc035d7858597c0c5aa9ddf2779",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
