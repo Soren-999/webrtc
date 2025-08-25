@@ -16,6 +16,24 @@
       "message": "hbos: now that you are back... please take an early look.\n\nStill needs spec agreement but I think this is way more consistent than the spec which we are not satisfying yet and at the same time safer and it creates less object churn in edge cases.",
       "revId": "5ace202f93b0984aba00e05c5e5dbfed707fa90b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bda91d_b8e4550b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-08-25T07:20:30Z",
+      "side": 1,
+      "message": "Nice CL, my take:\n- For outbound-rtp, the spec already says to wait with exposure until we\u0027ve returned to stable, which I think means the same thing as \"wait until has a currentDirection\", so I think we can already do this without spec changes and that it makes sense. Maybe a question of wording but implementation wise I think this is what we want?\n- For inbound-rtp, there is the added complication of early media where you can offer to receive and receive packets before returning back to \"stable\" so in that case I don\u0027t think we should wait for this, and instead exposing when packets are received makes more sense.\n\nI know the downside there being \"what if I have not recieved any packets yet but I want to know the SSRC that was in the SDP without having to parse the SDP myself\" but I think we\u0027ve discussed this aspect in the working group to death already.",
+      "parentUuid": "a6d4414b_c7f64aa3",
+      "revId": "5ace202f93b0984aba00e05c5e5dbfed707fa90b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
