@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "72e9c7af_7b64bf46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-25T08:04:44Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "32413d4178dbed816a5dd31498a6baec51cf119b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8ff7a0c_482ee6bf",
         "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
         "patchSetId": 5
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "I don\u0027t really fancy the \"2\" suffix, it\u0027s not very descriptive. Or is the intent to also deprecate that and go back to the old name as a next step after the older usage is gone?\n\nOtherwise I think `EncodeOrError()` seems better. Another common pattern in the webrtc code base is the \"maybe\" prefix, e.g. `MaybeEncodeClip()`.",
       "parentUuid": "b8ff7a0c_482ee6bf",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "32413d4178dbed816a5dd31498a6baec51cf119b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8830a86c_8561d4bd",
+        "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-08-25T08:04:44Z",
+      "side": 1,
+      "message": "Yes, I will delete this in the next CL. It is just to not break anything. There should ideally not be any `Encode2` at all.",
+      "parentUuid": "d98005fc_73b4647f",
       "range": {
         "startLine": 48,
         "startChar": 40,
