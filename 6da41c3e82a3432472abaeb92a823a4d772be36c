@@ -16,6 +16,24 @@
       "message": "This was the division that got us into trouble with the congestion controller. Is it safe here?",
       "revId": "6da41c3e82a3432472abaeb92a823a4d772be36c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3556bed0_915d944f",
+        "filename": "test/fuzzers/utils/rtp_replayer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-25T07:57:25Z",
+      "side": 0,
+      "message": "Safe here. The problem before was converting when an integer set from TimeMillis was instead set from Timestamp.ms(). In this case, the type is a Timestamp, not an integer, so no issue.",
+      "parentUuid": "d33f694f_40e6c8e0",
+      "revId": "6da41c3e82a3432472abaeb92a823a4d772be36c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
