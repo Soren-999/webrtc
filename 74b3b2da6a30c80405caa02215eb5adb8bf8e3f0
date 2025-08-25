@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4497896a_9edc4fb7",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-25T14:15:50Z",
+      "side": 1,
+      "message": "Constructing Environment is intentionally poisoned.\nAdding an exception would be painful and brittle (might start accidentally use default value where injected one must be used).",
+      "parentUuid": "9928aed7_65d9fa9f",
+      "revId": "74b3b2da6a30c80405caa02215eb5adb8bf8e3f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a34699_6addd231",
