@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38311907_e763aafc",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-25T14:50:38Z",
+      "side": 1,
+      "message": "decoupling the callback add logic from the signal connect. SubscribeCandidateReadyCallback only handles the addition to callback list, connect to SendCandidateReadyCallbackList will happen at the same place we used to connect to original callback.\n\nplease let me know if you have any concerns with this solution.",
+      "parentUuid": "1a5c30a5_0bd939f5",
+      "revId": "4c86e0b6d90c9fe49772c6092cc22b24d8c82033",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77bdb6c6_514e7f93",
         "filename": "p2p/base/port.cc",
         "patchSetId": 6
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-25T10:40:41Z",
       "side": 1,
       "message": "Suggested rewrite (also, there\u0027s a typo in callbacklsit in the current text)\n```suggestion\n  // Once we remove SignalCandidateReady we\u0027ll replace the invocation\n  // of SignalCandidateReady callback with candidate_ready_callback_list_.Send(this, c);\n```",
+      "revId": "4c86e0b6d90c9fe49772c6092cc22b24d8c82033",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5ad0bc_80184e19",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-25T14:50:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "77bdb6c6_514e7f93",
       "revId": "4c86e0b6d90c9fe49772c6092cc22b24d8c82033",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
