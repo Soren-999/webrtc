@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a493361_8f817e69",
+        "filename": "video/call_stats2.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-25T14:12:56Z",
+      "side": 0,
+      "message": "Removing this comment as inaccurate too.\nCall stats calculates this RTT itself, it didn\u0027t re-expose one from RtcpRttStats",
+      "revId": "90ed63787ad4bfe0cb09524a7d6e1a484e988020",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

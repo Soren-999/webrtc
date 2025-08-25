@@ -22,6 +22,30 @@
       },
       "revId": "b057f44c3f9ec7498707c4ca7b8ce8ebbf07061e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda680d4_30482ba6",
+        "filename": "video/call_stats2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-25T14:12:56Z",
+      "side": 0,
+      "message": "This comment was already inaccurate before - de-facto there was no LastProcessRtt method on RtcpRttStats.\n\nSo I\u0027m removing it. Also removing part regarding threading because it is inaccurate too (There wasn\u0027t process thread for a long while, and it seems RTT is handled now on the same task queue where it is queried)\n\nBut cleaning up threading checks prefer to be subject of another patch.",
+      "parentUuid": "1781206e_3337e395",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "b057f44c3f9ec7498707c4ca7b8ce8ebbf07061e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
