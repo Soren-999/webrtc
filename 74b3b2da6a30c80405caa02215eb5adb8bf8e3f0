@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f795539_1ba0f802",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-25T13:56:03Z",
+      "side": 1,
+      "message": "it is temporary to support chromium usage that doesn\u0027t pass the `Environment` yet.\nOnce I\u0027ll update chromium, I\u0027ll update this optional to non-optional reference.",
+      "parentUuid": "9df83e24_d3c5d3c4",
+      "revId": "74b3b2da6a30c80405caa02215eb5adb8bf8e3f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a34699_6addd231",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-25T13:46:12Z",
       "side": 1,
       "message": "If you pass in env, you shouldn\u0027t also pass in field_trials.",
+      "revId": "74b3b2da6a30c80405caa02215eb5adb8bf8e3f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f37064_8d2a6bd2",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-25T13:56:03Z",
+      "side": 1,
+      "message": "This is a private constructor that is called both by new constructor and factory that provide Environment,\nand by old constructor that doesn\u0027t provide environment. That old constructor provides `field_trials` instead.\n\nOnce Environment become non-optional, I\u0027ll remove both field_trials and event_log parameters.",
+      "parentUuid": "97a34699_6addd231",
       "revId": "74b3b2da6a30c80405caa02215eb5adb8bf8e3f0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
