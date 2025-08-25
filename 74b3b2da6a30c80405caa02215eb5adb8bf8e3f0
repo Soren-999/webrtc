@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aee644f_4d6bfa1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-25T13:46:12Z",
+      "side": 1,
+      "message": "Somewhat puzzled by departures from \"the norm\" here.",
+      "revId": "74b3b2da6a30c80405caa02215eb5adb8bf8e3f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df83e24_d3c5d3c4",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-25T13:46:12Z",
+      "side": 1,
+      "message": "Skeptical about using std::optional here - it\u0027s different from what is used for env everywhere else, which is a cognitive load on the reader. What\u0027s the argument for making it optional?",
+      "revId": "74b3b2da6a30c80405caa02215eb5adb8bf8e3f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a34699_6addd231",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-25T13:46:12Z",
+      "side": 1,
+      "message": "If you pass in env, you shouldn\u0027t also pass in field_trials.",
+      "revId": "74b3b2da6a30c80405caa02215eb5adb8bf8e3f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
