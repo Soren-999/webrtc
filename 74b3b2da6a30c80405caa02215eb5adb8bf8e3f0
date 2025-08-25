@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9928aed7_65d9fa9f",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-25T14:12:55Z",
+      "side": 1,
+      "message": "Can\u0027t you get the same effect by letting the non-env constructor make a default environment + field trials? Or is that too painful in terms of letting Environment be constructed on a temporary basis?",
+      "parentUuid": "7f795539_1ba0f802",
+      "revId": "74b3b2da6a30c80405caa02215eb5adb8bf8e3f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a34699_6addd231",
