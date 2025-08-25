@@ -395,6 +395,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6df5b94_37ce6b2a",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-25T12:27:24Z",
+      "side": 1,
+      "message": "Seems like this thread has veered away from discussing the specific CL, so resolving.",
+      "parentUuid": "1fcaee87_43b883b7",
+      "range": {
+        "startLine": 650,
+        "startChar": 6,
+        "endLine": 650,
+        "endChar": 34
+      },
+      "revId": "c1136224cb8fc656add54c1a46053bc936cf1f7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee6d2183_aa90f899",
