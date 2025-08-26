@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "503ba285_1d7842c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-26T13:37:17Z",
+      "side": 1,
+      "message": "```suggestion\nPrepare to replace sigslot signal candidate ready with callbacklist\n```",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f57446dd_aa87b20c",
@@ -31,6 +48,23 @@
       "writtenOn": "2025-08-26T13:27:33Z",
       "side": 1,
       "message": "Internal tests pass. Let\u0027s try again.",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f40fa65_15066217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-26T13:37:17Z",
+      "side": 1,
+      "message": ".. but when changing what a CL does, it\u0027s always good to update the description ...",
       "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
