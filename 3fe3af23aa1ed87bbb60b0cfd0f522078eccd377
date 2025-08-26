@@ -75,6 +75,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60aaf4c_ec45cd9a",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-26T18:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc700e0_ff79de4c",
+      "range": {
+        "startLine": 844,
+        "startChar": 38,
+        "endLine": 844,
+        "endChar": 51
+      },
+      "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63c3033f_da6b947a",
@@ -88,6 +112,24 @@
       "writtenOn": "2025-08-26T13:56:28Z",
       "side": 1,
       "message": "```suggestion\n    RTC_LOG(LS_WARNING) \u003c\u003c \"RTCP cc ack type change is not supported! Current: \"\n```",
+      "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2505a6_de4a6db2",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-26T18:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c3033f_da6b947a",
       "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -115,6 +157,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6375bd51_c8b06a36",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-26T18:49:10Z",
+      "side": 1,
+      "message": "As far as I can understand, it is not supported by SDP. But it is not impossible to do that in tests and maybe it can be done by munging.",
+      "parentUuid": "14aed1ad_dcef18cb",
+      "range": {
+        "startLine": 1384,
+        "startChar": 0,
+        "endLine": 1386,
+        "endChar": 0
+      },
+      "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e53408e_7ff7b42a",
@@ -128,6 +194,24 @@
       "writtenOn": "2025-08-26T13:56:28Z",
       "side": 1,
       "message": "This is not strictly turning off, it\u0027s falling back to the first detected ack type.\n```suggestion\n              \u003c\u003c \"Warning: Inconsistent CCFB flag - ack type changed to \" \u003c\u003c content_desc-\u003epreferred_rtcp_cc_ack_type();\n```",
+      "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1688eb89_f5115132",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5086,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-26T18:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e53408e_7ff7b42a",
       "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
