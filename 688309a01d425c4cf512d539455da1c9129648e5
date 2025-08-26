@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7740a91_10a0c0f3",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-08-26T13:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26abd3db_ede785a0",
+      "revId": "688309a01d425c4cf512d539455da1c9129648e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef2ac26c_b18d0f30",
