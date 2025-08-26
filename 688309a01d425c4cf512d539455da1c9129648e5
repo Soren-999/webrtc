@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2ac26c_b18d0f30",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-26T13:10:30Z",
+      "side": 1,
+      "message": "if we could add a dcheck for what state_ should or could be here, then that would be nice",
+      "revId": "688309a01d425c4cf512d539455da1c9129648e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
