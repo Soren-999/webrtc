@@ -39,6 +39,30 @@
       },
       "revId": "2ce51f73d5eb7aeb026fce5c83cd8921f9aa3195",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c264f819_af882d2a",
+        "filename": "modules/video_coding/utility/frame_sampler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-26T18:04:57Z",
+      "side": 1,
+      "message": "Will test what happens when the camera FPS is below 1fps (yep, that works. Or used to work many moons ago)",
+      "parentUuid": "bbee8908_11c099df",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "2ce51f73d5eb7aeb026fce5c83cd8921f9aa3195",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
