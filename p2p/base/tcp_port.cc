@@ -98,7 +98,6 @@
 #include "rtc_base/rate_tracker.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
-#include "rtc_base/time_utils.h"
 #include "rtc_base/weak_ptr.h"
 
 namespace webrtc {
@@ -410,7 +409,7 @@ int TCPConnection::Send(const void* data,
   tcp_port()->CopyPortInformationToPacketInfo(
       &modified_options.info_signaled_after_sent);
   int sent = socket_->Send(data, size, modified_options);
-  int64_t now = TimeMillis();
+  int64_t now = env().clock().TimeInMilliseconds();
   if (sent < 0) {
     stats_.sent_discarded_packets++;
     error_ = socket_->GetError();

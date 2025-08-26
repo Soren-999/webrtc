@@ -372,11 +372,6 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   class ConnectionRequest;
 
   // Constructs a new connection to the given remote port.
-  [[deprecated("bugs.webrtc.org/42223992")]]
-  Connection(WeakPtr<PortInterface> port,
-             size_t index,
-             const Candidate& candidate);
-
   Connection(const Environment& env,
              WeakPtr<PortInterface> port,
              size_t index,
@@ -411,6 +406,12 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   // The local port where this connection sends and receives packets.
   PortInterface* port() { return port_.get(); }
 
+  const Environment& env() { return env_; }
+
+ private:
+  const Environment env_;
+
+ protected:
   // NOTE: A pointer to the network thread is held by `port_` so in theory we
   // shouldn't need to hold on to this pointer here, but rather defer to
   // port_->thread(). However, some tests delete the classes in the wrong order
@@ -535,11 +536,6 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 // ProxyConnection defers all the interesting work to the port.
 class ProxyConnection : public Connection {
  public:
-  [[deprecated("bugs.webrtc.org/42223992")]]
-  ProxyConnection(WeakPtr<PortInterface> port,
-                  size_t index,
-                  const Candidate& remote_candidate);
-
   ProxyConnection(const Environment& env,
                   WeakPtr<PortInterface> port,
                   size_t index,

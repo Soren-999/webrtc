@@ -227,20 +227,12 @@ int Connection::ConnectionRequest::resend_delay() {
   return CONNECTION_RESPONSE_TIMEOUT;
 }
 
-Connection::Connection(const Environment& /*env*/,
+Connection::Connection(const Environment& env,
                        WeakPtr<PortInterface> port,
                        size_t index,
                        const Candidate& remote_candidate)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-    : Connection(std::move(port), index, remote_candidate) {
-}
-#pragma clang diagnostic pop
-
-Connection::Connection(WeakPtr<PortInterface> port,
-                       size_t index,
-                       const Candidate& remote_candidate)
-    : network_thread_(port->thread()),
+    : env_(env),
+      network_thread_(port->thread()),
       id_(CreateRandomId()),
       port_(std::move(port)),
       local_candidate_(port_->Candidates()[index]),
@@ -262,7 +254,7 @@ Connection::Connection(WeakPtr<PortInterface> port,
       last_data_received_(0),
       last_ping_response_received_(0),
       state_(IceCandidatePairState::WAITING),
-      time_created_ms_(TimeMillis()),
+      time_created_ms_(env_.clock().TimeInMilliseconds()),
       delta_internal_unix_epoch_ms_(TimeUTCMillis() - time_created_ms_),
       field_trials_(&kDefaultFieldTrials),
       rtt_estimate_(DEFAULT_RTT_ESTIMATE_HALF_TIME_MS) {
@@ -502,7 +494,7 @@ void Connection::OnReadPacket(const ReceivedIpPacket& packet) {
           packet.payload().size(), addr, &msg, &remote_ufrag)) {
     // The packet did not parse as a valid STUN message
     // This is a data packet, pass it along.
-    last_data_received_ = TimeMillis();
+    last_data_received_ = env_.clock().TimeInMilliseconds();
     UpdateReceiving(last_data_received_);
     recv_rate_tracker_.AddSamples(packet.payload().size());
     stats_.packets_received++;
@@ -684,7 +676,7 @@ void Connection::HandleStunBindingOrGoogPingRequest(IceMessage* msg) {
   if (field_trials_->extra_ice_ping && last_ping_response_received_ == 0) {
     if (local_candidate().is_relay() || local_candidate().is_prflx() ||
         remote_candidate().is_relay() || remote_candidate().is_prflx()) {
-      const int64_t now = TimeMillis();
+      const int64_t now = env_.clock().TimeInMilliseconds();
       if (last_ping_sent_ + kMinExtraPingDelayMs <= now) {
         RTC_LOG(LS_INFO) << ToString()
                          << "WebRTC-ExtraICEPing/Sending extra ping"
@@ -1215,7 +1207,7 @@ int64_t Connection::last_ping_received() const {
 
 void Connection::ReceivedPing(const std::optional<std::string>& request_id) {
   RTC_DCHECK_RUN_ON(network_thread_);
-  last_ping_received_ = TimeMillis();
+  last_ping_received_ = env_.clock().TimeInMilliseconds();
   last_ping_id_received_ = request_id;
   UpdateReceiving(last_ping_received_);
 }
@@ -1237,7 +1229,7 @@ void Connection::HandlePiggybackCheckAcknowledgementIfAny(StunMessage* msg) {
       RTC_LOG_V(sev) << ToString()
                      << ": Received piggyback STUN ping response, id="
                      << hex_encode(request_id);
-      const int64_t rtt = TimeMillis() - iter->sent_time;
+      const int64_t rtt = env_.clock().TimeInMilliseconds() - iter->sent_time;
       ReceivedPingResponse(rtt, request_id, iter->nomination);
     }
   }
@@ -1268,7 +1260,7 @@ void Connection::ReceivedPingResponse(
     acked_nomination_ = nomination.value();
   }
 
-  int64_t now = TimeMillis();
+  int64_t now = env_.clock().TimeInMilliseconds();
   total_round_trip_time_ms_ += rtt;
   current_round_trip_time_ms_ = static_cast<uint32_t>(rtt);
   rtt_estimate_.AddSample(now, rtt);
@@ -1883,14 +1875,6 @@ void Connection::ForgetLearnedState() {
   pings_since_last_response_.clear();
 }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-ProxyConnection::ProxyConnection(WeakPtr<PortInterface> port,
-                                 size_t index,
-                                 const Candidate& remote_candidate)
-    : Connection(std::move(port), index, remote_candidate) {}
-#pragma clang diagnostic pop
-
 ProxyConnection::ProxyConnection(const Environment& env,
                                  WeakPtr<PortInterface> port,
                                  size_t index,
@@ -1907,7 +1891,7 @@ int ProxyConnection::Send(const void* data,
   stats_.sent_total_packets++;
   int sent =
       port_->SendTo(data, size, remote_candidate_.address(), options, true);
-  int64_t now = TimeMillis();
+  int64_t now = env().clock().TimeInMilliseconds();
   if (sent <= 0) {
     RTC_DCHECK(sent < 0);
     error_ = port_->GetError();
