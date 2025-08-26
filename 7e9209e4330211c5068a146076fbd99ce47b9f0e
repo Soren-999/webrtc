@@ -33,6 +33,24 @@
       "message": "Seems thorough. And doesn\u0027t seem to access the MediaEngine\u0027s env.\nShould we deprecate the ConnectionContext::env() accessor?",
       "revId": "7e9209e4330211c5068a146076fbd99ce47b9f0e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af703bb_3d187a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-26T12:00:34Z",
+      "side": 1,
+      "message": "There is one-two legit uses of it  (in PeerConnectionFactory)\nand few incorect usages (in PeerConnection)\n\nI\u0027m unsure how to better keep former, but forbid latter usages....\nMay be PCF-level environment should move from ConnectionContext to PeerConnectionFactory... need to think about it. In another CL.",
+      "parentUuid": "62da4f20_0a4ec1f8",
+      "revId": "7e9209e4330211c5068a146076fbd99ce47b9f0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
