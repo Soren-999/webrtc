@@ -36,6 +36,16 @@ scoped_refptr<VideoFrameBuffer> VideoFrameBuffer::CropAndScale(
   return result;
 }
 
+void VideoFrameBuffer::PrepareMappedBufferAsync(
+    size_t width,
+    size_t height,
+    scoped_refptr<PreparedFrameHandler> handler,
+    size_t frame_identifier) {
+  // Default implementation can't do any preparations,
+  // so it just invokes the callback immediately.
+  handler->OnFramePrepared(frame_identifier);
+}
+
 const I420BufferInterface* VideoFrameBuffer::GetI420() const {
   // Overridden by subclasses that can return an I420 buffer without any
   // conversion, in particular, I420BufferInterface.
