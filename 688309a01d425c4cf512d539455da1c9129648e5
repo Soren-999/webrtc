@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26abd3db_ede785a0",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 18169
+      },
+      "writtenOn": "2025-08-26T13:55:40Z",
+      "side": 1,
+      "message": "A reader may wonder why the timeout is set only when not connecting. In fact ContinueSSL also sets the timeout.\n\nMaybe improve the comment to clarify that?",
+      "revId": "688309a01d425c4cf512d539455da1c9129648e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef2ac26c_b18d0f30",
         "filename": "rtc_base/openssl_stream_adapter.cc",
         "patchSetId": 2
