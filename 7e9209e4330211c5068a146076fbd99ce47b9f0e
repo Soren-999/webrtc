@@ -16,6 +16,23 @@
       "message": "Same purpose as https://webrtc-review.googlesource.com/c/src/+/406120\nbut \na) for video\nb) avoids not just Call::trials accessor, but also moves towards removing need from Call::env accessor",
       "revId": "7e9209e4330211c5068a146076fbd99ce47b9f0e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62da4f20_0a4ec1f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-26T11:55:41Z",
+      "side": 1,
+      "message": "Seems thorough. And doesn\u0027t seem to access the MediaEngine\u0027s env.\nShould we deprecate the ConnectionContext::env() accessor?",
+      "revId": "7e9209e4330211c5068a146076fbd99ce47b9f0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
