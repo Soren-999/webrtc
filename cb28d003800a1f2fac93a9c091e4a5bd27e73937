@@ -16,6 +16,23 @@
       "message": "this is the one with the wrong variable names in comments and {.b, .a} ;-)",
       "revId": "cb28d003800a1f2fac93a9c091e4a5bd27e73937",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc667ba_b4f518a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-26T15:57:33Z",
+      "side": 1,
+      "message": "one more after that, then the .clang-tidy file itself and then the rule that fixes the comments ;-)",
+      "revId": "cb28d003800a1f2fac93a9c091e4a5bd27e73937",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
