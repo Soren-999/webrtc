@@ -600,6 +600,21 @@ std::optional<int> ParseEncoderThreadLimit(const FieldTrialsView& trials) {
 
 }  //  namespace
 
+VideoStreamEncoder::PreparedFramesProcessor::PreparedFramesProcessor(
+    VideoStreamEncoder* parent)
+    : parent_(parent) {}
+
+void VideoStreamEncoder::PreparedFramesProcessor::Dispose() {
+  parent_ = nullptr;
+}
+
+void VideoStreamEncoder::PreparedFramesProcessor::OnFramePrepared(
+    size_t frame_identifier) {
+  if (parent_) {
+    parent_->OnFramePrepared(frame_identifier);
+  }
+}
+
 VideoStreamEncoder::EncoderRateSettings::EncoderRateSettings()
     : rate_control(), encoder_target(DataRate::Zero()) {}
 
@@ -736,7 +751,9 @@ VideoStreamEncoder::VideoStreamEncoder(
           ParseVp9LowTierCoreCountThreshold(env_.field_trials())),
       experimental_encoder_thread_limit_(
           ParseEncoderThreadLimit(env_.field_trials())),
-      encoder_queue_(std::move(encoder_queue)) {
+      encoder_queue_(std::move(encoder_queue)),
+      prepared_frames_processor_(
+          make_ref_counted<PreparedFramesProcessor>(this)) {
   TRACE_EVENT0("webrtc", "VideoStreamEncoder::VideoStreamEncoder");
   RTC_DCHECK_RUN_ON(worker_queue_);
   RTC_DCHECK(encoder_stats_observer);
@@ -780,6 +797,7 @@ VideoStreamEncoder::~VideoStreamEncoder() {
   // it doesn't expect member would be used after its destruction has started.
   encoder_queue_.get_deleter()(encoder_queue_.get());
   encoder_queue_.release();
+  prepared_frames_processor_->Dispose();
 }
 
 void VideoStreamEncoder::Stop() {
@@ -1561,6 +1579,7 @@ void VideoStreamEncoder::OnFrame(Timestamp post_time,
                                  bool queue_overload,
                                  const VideoFrame& video_frame) {
   RTC_DCHECK_RUN_ON(encoder_queue_.get());
+
   VideoFrame incoming_frame = video_frame;
 
   // In some cases, e.g., when the frame from decoder is fed to encoder,
@@ -1617,7 +1636,7 @@ void VideoStreamEncoder::OnFrame(Timestamp post_time,
       cwnd_frame_drop_interval_ &&
       (cwnd_frame_counter_++ % cwnd_frame_drop_interval_.value() == 0);
   if (!queue_overload && !cwnd_frame_drop) {
-    MaybeEncodeVideoFrame(incoming_frame, post_time.us());
+    MaybePrepareVideoFrame(incoming_frame, post_time.us());
   } else {
     if (cwnd_frame_drop) {
       // Frame drop by congestion window pushback. Do not encode this
@@ -1801,6 +1820,79 @@ void VideoStreamEncoder::SetEncoderRates(
         UpdateAllocationFromEncoderInfo(
             rate_settings.rate_control.target_bitrate,
             encoder_->GetEncoderInfo()));
+  }
+}
+
+void VideoStreamEncoder::MaybePrepareVideoFrame(const VideoFrame& video_frame,
+                                                int64_t time_when_posted_us) {
+  // Call encoders to get the resolution from encoderinfo.
+  // if !encoder_ consider no resolution. or resolution is 0x0.
+  // Put frame in preparing_frames_
+  // But, if queue is to long, just drop.
+  // Call video_frame->PrepareForMap if needed
+  // if not just call OnFramePrepared(id).
+
+  // OnFramePrepared checks if frames from the queue can be sent and call the
+  // reminder.
+
+  // Encoder has to be reconfigured after the frame has been prepared.
+  // Otherwise, if preparation takes longer than 1/fps we can try to encode an
+  // old frame with the configuration of a newer frame.
+
+  // We might miss the correct software resolution right after the resolution
+  // has changed, but that's fine, since Preparation is just a best-effort hint.
+  // Some work may be wasted but it's better than making mapping a blocking
+  // operation. If the latency is larger than 1/fps we might limit the overal
+  // throughput dramatically.
+  RTC_DCHECK_RUN_ON(encoder_queue_.get());
+  if (preparing_frames_.size() > 10) {
+    ProcessDroppedFrame(video_frame,
+                        VideoStreamEncoderObserver::DropReason::kEncoderQueue);
+    return;
+  }
+
+  std::optional<VideoEncoder::Resolution> mapped_resolution;
+  if (encoder_) {
+    mapped_resolution = encoder_->GetEncoderInfo().mapped_resolution;
+  }
+
+  preparing_frames_.push_back(
+      PreparingFrame{.frame = std::move(video_frame),
+                     .can_send = false,
+                     .frame_id = frame_counter_++,
+                     .time_when_posted_us = time_when_posted_us});
+
+  const VideoFrame& last_frame = preparing_frames_.back().frame;
+  if (mapped_resolution.has_value()) {
+    if (mapped_resolution->width > video_frame.width() ||
+        mapped_resolution->width > video_frame.width()) {
+      mapped_resolution->width = video_frame.width();
+      mapped_resolution->height = video_frame.height();
+    }
+    last_frame.video_frame_buffer()->PrepareMappedBufferAsync(
+        mapped_resolution->width, mapped_resolution->height,
+        prepared_frames_processor_, frame_counter_ - 1);
+  } else {
+    OnFramePrepared(frame_counter_ - 1);
+  }
+}
+
+void VideoStreamEncoder::OnFramePrepared(uint64_t frame_id) {
+  if (!encoder_queue_->IsCurrent()) {
+    encoder_queue_->PostTask([this, frame_id]() { OnFramePrepared(frame_id); });
+    return;
+  }
+
+  for (auto& frame : preparing_frames_) {
+    if (frame.frame_id == frame_id) {
+      frame.can_send = true;
+      break;
+    }
+  }
+  while (!preparing_frames_.empty() && preparing_frames_.front().can_send) {
+    auto& front = preparing_frames_.front();
+    MaybeEncodeVideoFrame(front.frame, front.time_when_posted_us);
+    preparing_frames_.pop_front();
   }
 }
 
