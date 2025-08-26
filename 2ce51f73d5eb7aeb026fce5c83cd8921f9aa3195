@@ -16,6 +16,29 @@
       "message": "Good thing someone asked for a frame sampler ;-)",
       "revId": "2ce51f73d5eb7aeb026fce5c83cd8921f9aa3195",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbee8908_11c099df",
+        "filename": "modules/video_coding/utility/frame_sampler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-26T16:47:22Z",
+      "side": 1,
+      "message": "Try to reason about if this could ever end up in weird edge cases, such as back-to-back frames, paused cameras with very long inter-frame times etc. But as long as time doesn\u0027t keep going backwards the worst side-effect would be slightly off timing in selecting frames to calculate PSNR for so it seems quite benign. Let\u0027s call it good enough!",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "2ce51f73d5eb7aeb026fce5c83cd8921f9aa3195",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
