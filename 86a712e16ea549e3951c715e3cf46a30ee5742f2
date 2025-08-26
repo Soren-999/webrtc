@@ -118,6 +118,24 @@
       "message": "If this code supports using the Subscribe method then can we remove the `.connect()` call in this CL?",
       "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0915fe_bd2f3b74",
+        "filename": "p2p/client/basic_port_allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-26T14:05:56Z",
+      "side": 1,
+      "message": "If someone else fires the signal, that needs to dispatch to the callback list. So no, we can\u0027t.",
+      "parentUuid": "e9d16ae0_145444fc",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
