@@ -1114,10 +1114,11 @@ if (is_mac || is_ios) {
         }
         public_headers = get_target_outputs(
                 ":create_bracket_include_headers_$this_target_name")
+        public_headers +=
+            get_target_outputs(":umbrella_header_$this_target_name")
 
         deps += [
           ":copy_privacy_manifest_$this_target_name",
-          ":copy_umbrella_header_$this_target_name",
           ":create_bracket_include_headers_$this_target_name",
         ]
       }
