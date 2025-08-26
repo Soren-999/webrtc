@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f04d9d_857e4bca",
+        "filename": "webrtc.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-08-26T15:12:45Z",
+      "side": 1,
+      "message": "why not simply \u0027testonly \u003d invoker.testonly\u0027 ?",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 9
+      },
+      "revId": "d8a1fc0c65ea7f223e4f70658c148ccf1e5f6906",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
