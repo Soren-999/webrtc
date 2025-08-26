@@ -16,6 +16,23 @@
       "message": "Fixing \"SignalCandidateReady\" dependency on the WebRTC side:\n1. Subscribe to a signal via a callback list (do not invoke callbacks directly yet).\n2. Subscribe a new callback that notifies the registered callbacks in the list to the \"SignalCandidateReady\" with.\n\nThis allows notifying all registered listeners from both sides—via the callback list on WebRTC or the sigslot signal downstream.\n\nThis can be cleaned up later by notifying directly from the callback list once the downstream dependency is resolved and the sigslot signal can be removed.",
       "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de41bee8_e529306e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-26T13:27:33Z",
+      "side": 1,
+      "message": "Internal tests pass. Let\u0027s try again.",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
