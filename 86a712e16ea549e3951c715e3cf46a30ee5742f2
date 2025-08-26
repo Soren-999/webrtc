@@ -67,6 +67,57 @@
       "message": ".. but when changing what a CL does, it\u0027s always good to update the description ...",
       "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b7fbd7_139227d9",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-26T13:48:05Z",
+      "side": 1,
+      "message": "shouldn\u0027t we fire this callback if it has subscribers?",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de07eeb9_e6bb20ff",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-26T13:48:05Z",
+      "side": 1,
+      "message": "Can we use AnyInvocable instead?",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d16ae0_145444fc",
+        "filename": "p2p/client/basic_port_allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-26T13:48:05Z",
+      "side": 1,
+      "message": "If this code supports using the Subscribe method then can we remove the `.connect()` call in this CL?",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
