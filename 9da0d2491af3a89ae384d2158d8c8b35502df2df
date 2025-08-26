@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5abf1038_671f6cbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-26T07:24:40Z",
+      "side": 1,
+      "message": "lgtm - looks promising as a general approach towards removing the slots 😊",
+      "revId": "9da0d2491af3a89ae384d2158d8c8b35502df2df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0caac624_b6fadcec",
+        "filename": "rtc_base/network_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-26T07:24:40Z",
+      "side": 1,
+      "message": "remove?",
+      "revId": "9da0d2491af3a89ae384d2158d8c8b35502df2df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
