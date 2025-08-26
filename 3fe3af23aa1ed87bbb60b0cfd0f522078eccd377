@@ -77,6 +77,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63c3033f_da6b947a",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-26T13:56:28Z",
+      "side": 1,
+      "message": "```suggestion\n    RTC_LOG(LS_WARNING) \u003c\u003c \"RTCP cc ack type change is not supported! Current: \"\n```",
+      "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14aed1ad_dcef18cb",
         "filename": "media/engine/webrtc_voice_engine.cc",
         "patchSetId": 2
@@ -94,6 +111,23 @@
         "endLine": 1386,
         "endChar": 0
       },
+      "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e53408e_7ff7b42a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5086,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-26T13:56:28Z",
+      "side": 1,
+      "message": "This is not strictly turning off, it\u0027s falling back to the first detected ack type.\n```suggestion\n              \u003c\u003c \"Warning: Inconsistent CCFB flag - ack type changed to \" \u003c\u003c content_desc-\u003epreferred_rtcp_cc_ack_type();\n```",
       "revId": "3fe3af23aa1ed87bbb60b0cfd0f522078eccd377",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
