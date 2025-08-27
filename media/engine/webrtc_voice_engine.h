@@ -418,6 +418,8 @@ class WebRtcVoiceReceiveChannel final
   void SetReceiveNonSenderRttEnabled(bool enabled) override;
 
  private:
+  void ProcessReceivedPacket(RtpPacketReceived packet);
+
   bool SetOptions(const AudioOptions& options);
   bool SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetLocalSource(uint32_t ssrc, AudioSource* source);

@@ -4006,7 +4006,7 @@ WebRtcVideoReceiveChannel::FindReceiveStream(uint32_t ssrc) {
 void WebRtcVideoReceiveChannel::ProcessReceivedPacket(
     RtpPacketReceived packet) {
   // TODO(bugs.webrtc.org/11993): This code is very similar to what
-  // WebRtcVoiceMediaChannel::OnPacketReceived does. For maintainability and
+  // WebRtcVoiceReceiveChannel::OnPacketReceived does. For maintainability and
   // consistency it would be good to move the interaction with call_->Receiver()
   // to a common implementation and provide a callback on the worker thread
   // for the exception case (DELIVERY_UNKNOWN_SSRC) and how retry is attempted.
