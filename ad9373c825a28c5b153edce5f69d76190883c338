@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a0dee4d_d12711a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T19:32:28Z",
+      "side": 1,
+      "message": "this lgtm 👍",
+      "revId": "ad9373c825a28c5b153edce5f69d76190883c338",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08155c85_1d690f83",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T19:32:28Z",
+      "side": 1,
+      "message": "prefer it if you can spell out the return type rather than require parsing the implementation. Auto-complete etc becomes harder.",
+      "revId": "ad9373c825a28c5b153edce5f69d76190883c338",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9f5d48_49c6ded5",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4039,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T19:32:28Z",
+      "side": 1,
+      "message": "epic class name 😎",
+      "revId": "ad9373c825a28c5b153edce5f69d76190883c338",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d44c89a_c3f6abab",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4041,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T19:32:28Z",
+      "side": 1,
+      "message": "nit: p instead of p1",
+      "revId": "ad9373c825a28c5b153edce5f69d76190883c338",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6130731b_87414837",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4056,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T19:32:28Z",
+      "side": 1,
+      "message": "great to include this",
+      "revId": "ad9373c825a28c5b153edce5f69d76190883c338",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
