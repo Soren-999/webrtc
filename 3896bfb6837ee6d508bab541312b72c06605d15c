@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d30ed68_86eb5447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T12:02:39Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bba5e30_99fd5d20",
@@ -72,6 +89,30 @@
           ]
         }
       ],
+      "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3205a2bb_15cfc100",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T12:02:39Z",
+      "side": 1,
+      "message": "Done. Is there a way to drop the \u0026T:: prefix at the call site and just give the signal name? But this fix applied!",
+      "parentUuid": "1bba5e30_99fd5d20",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 23
+      },
       "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -123,6 +164,30 @@
           ]
         }
       ],
+      "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fc4df5_8c34e9ee",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T12:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ab117c_26bfed4c",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 13
+      },
       "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
