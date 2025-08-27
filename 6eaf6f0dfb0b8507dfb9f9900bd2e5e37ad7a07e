@@ -33,6 +33,23 @@
       "message": "This CL does quite a bit more than flipping the default - several tests were changed to accomodate the new behavior. This may be a hint that apps may need to do the same thing.\n\nI\u0027d be happier if those changes were landed first, and the default-flip were in a pure CL that did only that.\n\nBut worth the delay? Probably not.",
       "revId": "6eaf6f0dfb0b8507dfb9f9900bd2e5e37ad7a07e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8656f863_eccb1472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T18:44:34Z",
+      "side": 1,
+      "message": "Note - two WPTs are now passing that were failing, but the third reported change (hardware-capability-stats) looks like a new failure.",
+      "revId": "6eaf6f0dfb0b8507dfb9f9900bd2e5e37ad7a07e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
