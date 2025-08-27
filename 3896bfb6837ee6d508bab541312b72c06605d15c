@@ -125,6 +125,23 @@
       ],
       "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90bce608_732e7460",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T11:47:11Z",
+      "side": 1,
+      "message": "for compatibility with some to-be-removed sigslots, it might be good to include a subscribe method that accepts a removal tag as well as a matching Unsubscribe method.",
+      "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
