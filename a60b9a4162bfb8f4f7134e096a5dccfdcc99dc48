@@ -51,6 +51,24 @@
       "parentUuid": "25ea3435_0860eb13",
       "revId": "a60b9a4162bfb8f4f7134e096a5dccfdcc99dc48",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5559e5cc_a6a68f1f",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T15:39:56Z",
+      "side": 1,
+      "message": "Just run tools_webrtc/apply_clang_tidy.py -- we need to get a bot for that!",
+      "parentUuid": "1b0a4b4f_27b9f7b3",
+      "revId": "a60b9a4162bfb8f4f7134e096a5dccfdcc99dc48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
