@@ -86,6 +86,24 @@
       "parentUuid": "6ac375ee_794c3dfd",
       "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8cc7de6_1824dc99",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T18:17:41Z",
+      "side": 1,
+      "message": "Moved. Lets see if it passes the bots, I have a gut feeling it will not or it will make upgrading more difficult.\n\nContinuiung here from https://webrtc-review.googlesource.com/c/src/+/405260/comment/95b7fbd7_139227d9/\nsigslot philosophy is \"you do not need to subscribe\".\nBut our usage is different so in DCHECK it is appropriate to check is_empty().\nAnd we do not like sigslot (anymore, thank you for two decades of service) so do not have to agree to its idioms :-)",
+      "parentUuid": "fafa6773_13370318",
+      "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

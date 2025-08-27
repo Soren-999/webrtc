@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b3817a_79ae2b51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T18:17:41Z",
+      "side": 1,
+      "message": "hrmpf, gerrit did some *really* weird stuff.",
+      "revId": "7c3ffe4496cb2f162f87fbad7cf6399bbad213c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
