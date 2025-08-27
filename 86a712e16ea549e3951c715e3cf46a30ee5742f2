@@ -122,6 +122,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41615773_d4b2dc4b",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T07:43:06Z",
+      "side": 1,
+      "message": "Yes, OK to keep this as is then.\n\nJust FYI - there is an `is_empty()` method that can be used to do something like:\n\n```\n// Once external usage of SignalCandidateReady has been removed, we can\n// remove this check and the call to SignalCandidateReady().\nif (!SignalCandidateReady.is_empty()) {\n  SignalCandidateReady(this, candidate);\n} else {\n  candidate_ready_callback_list_.Send(this, c);\n}\n```\n\nI was thinking of that in order to establish at least some amount of xor logic (at most one of those members should be used) and also make `candidate_ready_callback_list_` functional.",
+      "parentUuid": "51cfebd3_5297d95e",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de07eeb9_e6bb20ff",
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "we removed the original connect, but in order to signal subscribes on this side (who already migrated to use the callback list), from downstream we connect a different callback that notifies the callback list subscribers.",
       "parentUuid": "bb0915fe_bd2f3b74",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d474d8_c61ed8c9",
+        "filename": "p2p/client/basic_port_allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T07:43:06Z",
+      "side": 1,
+      "message": "Sounds good",
+      "parentUuid": "32476d2b_52c36b05",
       "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
