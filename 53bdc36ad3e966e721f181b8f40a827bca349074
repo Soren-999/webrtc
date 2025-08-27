@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9910923f_307f4c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T10:45:45Z",
+      "side": 1,
+      "message": "Will hold off until the android bot passes - the win failure is a known flake.",
+      "revId": "53bdc36ad3e966e721f181b8f40a827bca349074",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
