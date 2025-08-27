@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd766b3_55836704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T06:31:14Z",
+      "side": 1,
+      "message": "Last one on this chain apart from the .clang-tidy!",
+      "revId": "a2da4c6c35d25d5a8e54cbe821ac9cd2e8bcf7ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
