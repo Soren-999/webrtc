@@ -33,6 +33,23 @@
       "message": "oops, forgot to ping you on this one. It is the simpler looking CL but has implications.",
       "revId": "db2d90e35b1cb38c52947062fdb36d02d7febaed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef767d17_6c7f52c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T12:53:52Z",
+      "side": 1,
+      "message": "this is a micro-optimization which looks appealing on paper but does not offer much benefit on its own. In most normal cases implicit ack will behave largely the same already",
+      "revId": "db2d90e35b1cb38c52947062fdb36d02d7febaed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
