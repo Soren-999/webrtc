@@ -932,8 +932,13 @@ void BasicPortAllocatorSession::AddAllocatedPort(Port* port,
       [this](Port* port, const IceCandidateErrorEvent& event) {
         OnCandidateError(port, event);
       });
-  port->SignalPortComplete.connect(this,
-                                   &BasicPortAllocatorSession::OnPortComplete);
+
+  // Temporarily subscribe the callback list to the sigslot signal. Once the
+  // signal is removed downstream, we will invoke the callback list directly.
+  // port->SignalPortComplete.connect(this,
+  //                                 &BasicPortAllocatorSession::OnPortComplete);
+  port->SignalPortComplete.connect(port, &Port::SendPortCompleteCallbackList);
+  port->SubscribePortComplete([this](Port* port) { OnPortComplete(port); });
   port->SubscribePortDestroyed(
       [this](PortInterface* port) { OnPortDestroyed(port); });
 

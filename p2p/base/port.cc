@@ -315,6 +315,16 @@ void Port::PostAddAddress(bool is_final) {
   }
 }
 
+void Port::SubscribePortComplete(absl::AnyInvocable<void(Port*)> callback) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_complete_callback_list_.AddReceiver(std::move(callback));
+}
+
+void Port::SendPortCompleteCallbackList(Port*) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_complete_callback_list_.Send(this);
+}
+
 void Port::SubscribeCandidateError(
     std::function<void(Port*, const IceCandidateErrorEvent&)> callback) {
   RTC_DCHECK_RUN_ON(thread_);
