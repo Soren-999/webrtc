@@ -123,7 +123,6 @@ class RtpTransport : public RtpTransportInternal {
 
   bool IsTransportWritable();
 
-  const bool set_ready_to_send_false_if_send_fail_;
   bool rtcp_mux_enabled_;
 
   PacketTransportInternal* rtp_packet_transport_ = nullptr;
