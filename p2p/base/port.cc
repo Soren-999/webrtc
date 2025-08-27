@@ -311,8 +311,28 @@ void Port::FinishAddingAddress(const Candidate& c, bool is_final) {
 
 void Port::PostAddAddress(bool is_final) {
   if (is_final) {
-    SignalPortComplete(this);
+    SendPortComplete();
   }
+}
+
+void Port::SubscribePortComplete(absl::AnyInvocable<void(Port*)> callback) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_complete_callback_list_.AddReceiver(std::move(callback));
+}
+
+void Port::SendPortCompleteCallbackList(Port*) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_complete_callback_list_.Send(this);
+}
+
+void Port::SendPortComplete() {
+  RTC_DCHECK_RUN_ON(thread_);
+  // port_complete_callback_list_.Send(this);
+
+  // SignalPortComplete signals downstream registered callbacks and
+  // port_complete_callback_list_. After the sigslot signal is cleared
+  // downstream, port_complete_callback_list_ will be invoked directly.
+  SignalPortComplete(this);
 }
 
 void Port::SubscribeCandidateError(
