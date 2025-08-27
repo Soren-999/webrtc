@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098adf12_5525b12f",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2569,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T07:19:55Z",
+      "side": 0,
+      "message": "Do you mind updating this comment to `WebRtcVideoReceiveChannel::OnPacketReceived`?\nI noticed that that code has been updated to the same thing as this CL does, so the comment still applies.",
+      "revId": "5b6cc53a2e4ebccfb94cff4e8ab232d573f8471a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
