@@ -16,6 +16,23 @@
       "message": "how is that?",
       "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfccbe6d_d76c7fc1",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T07:09:01Z",
+      "side": 1,
+      "message": "oh, actually, here it should be fine if `SignalRoleConflict.is_empty()` passes. This check can be removed.",
+      "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
