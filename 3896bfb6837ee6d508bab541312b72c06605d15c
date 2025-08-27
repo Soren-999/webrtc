@@ -16,6 +16,23 @@
       "message": "Making small steps. This makes the trampoline available to other files, and adds instructions for use.\n\nI suspect that if you know how argument packs work, it would be simple to extract the type of the signal\u0027s argument list and apply it where needed to let the template work for signal1, signal2 and so on too. But template is not my native language.",
       "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf554aa_4e9ea8ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T11:29:28Z",
+      "side": 1,
+      "message": "Adding Evan to get ideas on how to generalize the template (but won\u0027t do that in this CL)",
+      "revId": "3896bfb6837ee6d508bab541312b72c06605d15c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
