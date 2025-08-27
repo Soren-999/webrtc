@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9e3584_9b3ca510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T06:54:04Z",
+      "side": 1,
+      "message": "A most thorough pass!\n\nInteresting to see that SendChannel now takes its env from CreateTransceiver, and not from call at all...",
+      "revId": "ae5c9bdbe1afcb1c0b90d8afe89ce129b3574271",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
