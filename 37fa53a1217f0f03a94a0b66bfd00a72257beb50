@@ -33,6 +33,24 @@
       "message": "oh, actually, here it should be fine if `SignalRoleConflict.is_empty()` passes. This check can be removed.",
       "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac375ee_794c3dfd",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T07:10:57Z",
+      "side": 1,
+      "message": "It would be useful however to check that it\u0027s empty() in the scope above:\n```\n  if (role_conflict_callback_) {\n    RTC_DCHECK(SignalRoleConflict.is_empty());\n    role_conflict_callback_();\n  } else {\n    SignalRoleConflict(this);\n  }\n```",
+      "parentUuid": "bfccbe6d_d76c7fc1",
+      "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
