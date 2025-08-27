@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaac8777_eae6da22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T13:01:28Z",
+      "side": 1,
+      "message": "beautiful test!",
+      "revId": "a60b9a4162bfb8f4f7134e096a5dccfdcc99dc48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ea3435_0860eb13",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T13:01:28Z",
+      "side": 1,
+      "message": "nit: !empty()",
+      "revId": "a60b9a4162bfb8f4f7134e096a5dccfdcc99dc48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
