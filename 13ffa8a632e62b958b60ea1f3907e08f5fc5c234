@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7e6b14_f4bda431",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T03:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a0b0c2_0ee0e64f",
+      "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a3da287_47d4aa44",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53f27b41_d2281833",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T03:53:24Z",
+      "side": 1,
+      "message": "signals `is_empty()` looked right but 0 references. Added a death test as an example.\n\nWont that blow up your internal tests though? Which is a good way to flush them out.",
+      "parentUuid": "7a3da287_47d4aa44",
+      "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e7a0782_0043d5f2",
         "filename": "p2p/base/port.cc",
         "patchSetId": 3
@@ -65,6 +101,24 @@
       "writtenOn": "2025-08-25T14:49:02Z",
       "side": 1,
       "message": "it would be nice to have xor tests here to (i.e. that one callback object should be set but not both)",
+      "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a1ad99_6b63cb34",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T03:53:24Z",
+      "side": 1,
+      "message": "Aye! Pondered if I want the death test(s) to call `NotifyRoleConflict` but... not much gain.",
+      "parentUuid": "9e7a0782_0043d5f2",
       "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
