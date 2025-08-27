@@ -88,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa64af70_2c4d57c1",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-27T06:52:57Z",
+      "side": 1,
+      "message": "I think I\u0027ve used is_empty() in the past during some of these sigslot escapades. I guess it\u0027s mostly useful in these temporary phases.\nGreat that you\u0027ve added a death test. I ran some tests and looked around to see if this could blow up, but from what I was able to find, \"this is fine\" 😊",
+      "parentUuid": "53f27b41_d2281833",
+      "revId": "13ffa8a632e62b958b60ea1f3907e08f5fc5c234",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e7a0782_0043d5f2",
