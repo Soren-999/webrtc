@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de73e94d_ae0ad727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-27T15:39:01Z",
+      "side": 1,
+      "message": "at the risk of sounding like a broken record: please wait until we had the WG meeting.",
+      "revId": "6eaf6f0dfb0b8507dfb9f9900bd2e5e37ad7a07e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
