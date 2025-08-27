@@ -46,6 +46,30 @@
       },
       "revId": "d8a1fc0c65ea7f223e4f70658c148ccf1e5f6906",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c10cf4_7c7599e2",
+        "filename": "webrtc.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 6193
+      },
+      "writtenOn": "2025-08-27T09:05:30Z",
+      "side": 1,
+      "message": "And the horrendous part of all of this is that different tools told me different things, gn args \u003e ninja \u003e git cl presubmit and finally git cl upload presubmit...",
+      "parentUuid": "bb9aac80_ee525105",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 9
+      },
+      "revId": "d8a1fc0c65ea7f223e4f70658c148ccf1e5f6906",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
