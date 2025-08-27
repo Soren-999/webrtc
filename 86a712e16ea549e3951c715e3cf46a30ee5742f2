@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "afcd4c08_b445cf47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-27T06:12:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503ba285_1d7842c3",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f57446dd_aa87b20c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -88,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51cfebd3_5297d95e",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-27T06:12:18Z",
+      "side": 1,
+      "message": "I think that sigslot doesn\u0027t provide and api to check this, based on their documentation, \n\n\"It is a deliberate design choice that emitting an unconnected signal is not an error. Rather, if nothing is connected to a signal, a signal is quietly ignored if it is emitted. No warning is generated, because this is correct behaviour\"\n\nso I guess this is ok?",
+      "parentUuid": "95b7fbd7_139227d9",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de07eeb9_e6bb20ff",
         "filename": "p2p/base/port.h",
         "patchSetId": 7
@@ -99,6 +135,24 @@
       "writtenOn": "2025-08-26T13:48:05Z",
       "side": 1,
       "message": "Can we use AnyInvocable instead?",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e238ca4e_143bd8df",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-27T06:12:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de07eeb9_e6bb20ff",
       "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -134,6 +188,24 @@
       "side": 1,
       "message": "If someone else fires the signal, that needs to dispatch to the callback list. So no, we can\u0027t.",
       "parentUuid": "e9d16ae0_145444fc",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32476d2b_52c36b05",
+        "filename": "p2p/client/basic_port_allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-27T06:12:18Z",
+      "side": 1,
+      "message": "we removed the original connect, but in order to signal subscribes on this side (who already migrated to use the callback list), from downstream we connect a different callback that notifies the callback list subscribers.",
+      "parentUuid": "bb0915fe_bd2f3b74",
       "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
