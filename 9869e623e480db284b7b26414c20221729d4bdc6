@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfb08ef_b3690ad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T10:53:09Z",
+      "side": 1,
+      "message": "Looks like a good workaround; the better workaround would probably be to prefix those getters with Get(), but that may be a wider change.\nMost of the cases where we still need the ::webrtc:: prefix are examples of bad practices, I think.",
+      "revId": "9869e623e480db284b7b26414c20221729d4bdc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
