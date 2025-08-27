@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d569019c_807561a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T10:39:25Z",
+      "side": 1,
+      "message": "Holding off on +1 until comments are resolved.",
+      "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfccbe6d_d76c7fc1",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "It would be useful however to check that it\u0027s empty() in the scope above:\n```\n  if (role_conflict_callback_) {\n    RTC_DCHECK(SignalRoleConflict.is_empty());\n    role_conflict_callback_();\n  } else {\n    SignalRoleConflict(this);\n  }\n```",
       "parentUuid": "bfccbe6d_d76c7fc1",
+      "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafa6773_13370318",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-27T10:39:25Z",
+      "side": 1,
+      "message": "If we (legitimately) have some callers using the old interface and some callers using the new interface on the same object, that RTC_DCHECK would cause crashes. But since this CL is only working if there\u0027s one and only one listener to the signal, that should probably be OK. Hope the analysis is right on that point.",
+      "parentUuid": "6ac375ee_794c3dfd",
       "revId": "37fa53a1217f0f03a94a0b66bfd00a72257beb50",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
