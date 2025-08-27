@@ -26,6 +26,7 @@
 #include "modules/audio_coding/neteq/tools/neteq_test.h"
 #include "modules/audio_coding/neteq/tools/neteq_test_factory.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/experiments/field_trials_command_line_flag.h"
 #include "rtc_base/strings/string_builder.h"
 
 using TestConfig = webrtc::test::NetEqTestFactory::Config;
@@ -35,12 +36,6 @@ ABSL_FLAG(bool,
           false,
           "Prints the mapping between RTP payload type and "
           "codec");
-ABSL_FLAG(std::string,
-          force_fieldtrials,
-          "",
-          "Field trials control experimental feature code which can be forced. "
-          "E.g. running with --force_fieldtrials=WebRTC-FooFeature/Enable/"
-          " will assign the group Enable to field trial WebRTC-FooFeature.");
 ABSL_FLAG(int, pcmu, TestConfig::default_pcmu(), "RTP payload type for PCM-u");
 ABSL_FLAG(int, pcma, TestConfig::default_pcma(), "RTP payload type for PCM-a");
 ABSL_FLAG(int, isac, TestConfig::default_isac(), "RTP payload type for iSAC");

@@ -11,6 +11,7 @@
 #ifndef EXAMPLES_PEERCONNECTION_CLIENT_FLAG_DEFS_H_
 #define EXAMPLES_PEERCONNECTION_CLIENT_FLAG_DEFS_H_
 
+#include <cstdint>
 #include <string>
 
 #include "absl/flags/flag.h"
@@ -38,15 +39,5 @@ ABSL_FLAG(
     "Call the first available other client on "
     "the server without user intervention.  Note: this flag should only be set "
     "to true on one of the two clients.");
-
-ABSL_FLAG(
-    std::string,
-    force_fieldtrials,
-    "",
-    "Field trials control experimental features. This flag specifies the field "
-    "trials in effect. E.g. running with "
-    "--force_fieldtrials=WebRTC-FooFeature/Enabled/ "
-    "will assign the group Enabled to field trial WebRTC-FooFeature. Multiple "
-    "trials are separated by \"/\"");
 
 #endif  // EXAMPLES_PEERCONNECTION_CLIENT_FLAG_DEFS_H_

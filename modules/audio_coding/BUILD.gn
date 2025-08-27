@@ -1084,6 +1084,7 @@ if (rtc_include_tests) {
         ":neteq_tools_minimal",
         "../../rtc_base:checks",
         "../../rtc_base:stringutils",
+        "../../rtc_base/experiments:field_trials_command_line_flag",
         "//third_party/abseil-cpp/absl/flags:flag",
         "//third_party/abseil-cpp/absl/flags:parse",
         "//third_party/abseil-cpp/absl/strings:string_view",

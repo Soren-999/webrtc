@@ -33,6 +33,7 @@
 #include "api/units/time_delta.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/experiments/field_trials_command_line_flag.h"
 #include "rtc_base/logging.h"
 #include "rtc_tools/rtc_event_log_visualizer/alerts.h"
 #include "rtc_tools/rtc_event_log_visualizer/analyze_audio.h"
@@ -48,14 +49,6 @@ ABSL_FLAG(std::string,
           "A comma separated list of plot names. See --list_plots for valid "
           "options.");
 
-ABSL_FLAG(
-    std::string,
-    force_fieldtrials,
-    "",
-    "Field trials control experimental feature code which can be forced. "
-    "E.g. running with --force_fieldtrials=WebRTC-FooFeature/Enabled/"
-    " will assign the group Enabled to field trial WebRTC-FooFeature. Multiple "
-    "trials are separated by \"/\"");
 ABSL_FLAG(std::string,
           wav_filename,
           "",

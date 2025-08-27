@@ -45,6 +45,25 @@ rtc_library("field_trial_parser") {
   ]
 }
 
+rtc_library("field_trials_command_line_flag") {
+  # This library depends on absl flags that are generally not allowed in WebRTC.
+  # Thus visibility is restricted to targets that can use command line flags:
+  # examples, tests, tools.
+  configs += [ "../..:no_global_constructors" ]
+  visibility = [
+    "../../examples/*",
+    "../../modules/audio_coding:neteq_rtpplay",
+    "../../rtc_tools/*",
+    "../../test:create_test_field_trials",
+    "../../test:test_support_unittests",
+  ]
+  sources = [
+    "field_trials_command_line_flag.cc",
+    "field_trials_command_line_flag.h",
+  ]
+  deps = [ "//third_party/abseil-cpp/absl/flags:flag" ]
+}
+
 rtc_library("quality_scaler_settings") {
   sources = [
     "quality_scaler_settings.cc",

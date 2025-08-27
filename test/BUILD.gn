@@ -183,7 +183,10 @@ rtc_library("create_test_field_trials") {
     sources += [ "create_test_field_trials_without_absl_flag.cc" ]
   } else {
     sources += [ "create_test_field_trials.cc" ]
-    deps += [ "//third_party/abseil-cpp/absl/flags:flag" ]
+    deps += [
+      "../rtc_base/experiments:field_trials_command_line_flag",
+      "//third_party/abseil-cpp/absl/flags:flag",
+    ]
   }
 }
 
@@ -780,6 +783,7 @@ if (rtc_include_tests) {
         "../rtc_base:rtc_base_tests_utils",
         "../rtc_base:rtc_event",
         "../rtc_base:threading",
+        "../rtc_base/experiments:field_trials_command_line_flag",
         "../rtc_base/synchronization:mutex",
         "../rtc_base/system:file_wrapper",
         "../system_wrappers",
