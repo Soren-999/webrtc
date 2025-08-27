@@ -94,4 +94,7 @@ default_args = {
 
   # Use Siso instead of Ninja.
   use_siso = true
+
+  # We need to set this flag as it's now checked in clang.
+  is_cronet_for_aosp_build = false
 }
