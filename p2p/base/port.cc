@@ -305,14 +305,26 @@ bool Port::MaybeObfuscateAddress(const Candidate& c, bool is_final) {
 void Port::FinishAddingAddress(const Candidate& c, bool is_final) {
   candidates_.push_back(c);
   SendCandidateReady(c);
+  SignalCandidateReady(this, c);
 
   PostAddAddress(is_final);
 }
 
 void Port::PostAddAddress(bool is_final) {
   if (is_final) {
-    SignalPortComplete(this);
+    SendPortComplete();
   }
+}
+
+void Port::SubscribePortComplete(absl::AnyInvocable<void(Port*)> callback) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_complete_callback_list_.AddReceiver(std::move(callback));
+}
+
+void Port::SendPortComplete() {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_complete_callback_list_.Send(this);
+  SignalPortComplete(this);
 }
 
 void Port::SubscribeCandidateError(
