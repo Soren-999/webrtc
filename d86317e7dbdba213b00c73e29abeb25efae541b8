@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a29328f_283e0e37",
+        "filename": "video/corruption_detection/evaluation/file_based_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-28T11:39:39Z",
+      "side": 1,
+      "message": "may be uncommend `deprecated` attribute.\nor better use\nABSL_DEPRECATE_AND_INLINE \n\nThough I guess usage if this function is very limited, so extra machinary of the \nABSL_DEPRECATE_AND_INLINE and official deprecation likely not needed.",
+      "fixSuggestions": [
+        {
+          "fixId": "937bc0de_a599af66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/corruption_detection/evaluation/file_based_encoder.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  [[deprecated(\"Use above Encode instead\")]]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d86317e7dbdba213b00c73e29abeb25efae541b8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
