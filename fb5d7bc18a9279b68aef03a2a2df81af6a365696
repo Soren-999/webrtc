@@ -16,6 +16,23 @@
       "message": "one down, more rules to come!",
       "revId": "fb5d7bc18a9279b68aef03a2a2df81af6a365696",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f53bcc1_585f50c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-28T10:27:12Z",
+      "side": 1,
+      "message": "We\u0027re safe to go? No exceptions encountered?\n\nOK, fire in the hole!",
+      "revId": "fb5d7bc18a9279b68aef03a2a2df81af6a365696",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
