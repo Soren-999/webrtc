@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa3daa5_5f3a40ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-28T07:34:06Z",
+      "side": 1,
+      "message": "Attempting to expand my template usage. My first attempt to use them was stymied by a different problem.",
+      "revId": "6c84e675d2c8fe334cff5a9b3d749ea625bf4c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8878da89_31bf65b9",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-28T07:34:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this should be there; does it tie together the 4 variations somehow?",
+      "revId": "6c84e675d2c8fe334cff5a9b3d749ea625bf4c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
