@@ -83,11 +83,6 @@ AudioEncoder::ReclaimContainedEncoders() {
   return nullptr;
 }
 
-bool AudioEncoder::EnableAudioNetworkAdaptor(const std::string& config_string,
-                                             RtcEventLog* /* event_log */) {
-  return EnableAudioNetworkAdaptor(config_string);
-}
-
 bool AudioEncoder::EnableAudioNetworkAdaptor(absl::string_view /*config*/) {
   return false;
 }
