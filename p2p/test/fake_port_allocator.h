@@ -186,8 +186,12 @@ class FakePortAllocatorSession : public PortAllocatorSession {
   void AddPort(Port* port) {
     port->set_component(component());
     port->set_generation(generation());
-    port->SignalPortComplete.connect(this,
-                                     &FakePortAllocatorSession::OnPortComplete);
+    // SubscribePortComplete adds the callback to a callback list but for now it
+    // is not trigger directly in the code. The CallbackList callbacks are only
+    // invoked through the SignalPortComplete signal, until we replace the
+    // to receive notifications, we register the callback list with this signal.
+    port->SignalPortComplete.connect(port, &Port::SendPortCompleteCallbackList);
+    port->SubscribePortComplete([this](Port* port) { OnPortComplete(port); });
     port->PrepareAddress();
     ready_ports_.push_back(port);
     SignalPortReady(this, port);

@@ -294,7 +294,13 @@ class TestChannel : public sigslot::has_slots<> {
  public:
   // Takes ownership of `p1` (but not `p2`).
   explicit TestChannel(std::unique_ptr<Port> p1) : port_(std::move(p1)) {
-    port_->SignalPortComplete.connect(this, &TestChannel::OnPortComplete);
+    // SubscribePortComplete adds the callback to a callback list but for now it
+    // is not trigger directly in the code. The CallbackList callbacks are only
+    // invoked through the SignalPortComplete signal, until we replace the
+    // to receive notifications, we register the callback list with this signal.
+    port_->SignalPortComplete.connect(port_.get(),
+                                      &Port::SendPortCompleteCallbackList);
+    port_->SubscribePortComplete([this](Port* port) { OnPortComplete(port); });
     port_->SignalUnknownAddress.connect(this, &TestChannel::OnUnknownAddress);
     port_->SubscribePortDestroyed(
         [this](PortInterface* port) { OnSrcPortDestroyed(port); });

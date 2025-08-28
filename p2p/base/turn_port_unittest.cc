@@ -363,8 +363,14 @@ class TurnPortTest : public ::testing::Test,
   }
 
   void ConnectSignals() {
-    turn_port_->SignalPortComplete.connect(this,
-                                           &TurnPortTest::OnTurnPortComplete);
+    // SubscribePortComplete adds the callback to a callback list but for now it
+    // is not trigger directly in the code. The CallbackList callbacks are only
+    // invoked through the SignalPortComplete signal, until we replace the
+    // to receive notifications, we register the callback list with this signal.
+    turn_port_->SignalPortComplete.connect(static_cast<Port*>(turn_port_.get()),
+                                           &Port::SendPortCompleteCallbackList);
+    turn_port_->SubscribePortComplete(
+        [this](Port* port) { OnTurnPortComplete(port); });
     turn_port_->SignalPortError.connect(this, &TurnPortTest::OnTurnPortError);
     turn_port_->SubscribeCandidateError(
         [this](Port* port, const IceCandidateErrorEvent& event) {
@@ -391,8 +397,14 @@ class TurnPortTest : public ::testing::Test,
     // UDP port will be controlled.
     udp_port_->SetIceRole(ICEROLE_CONTROLLED);
     udp_port_->SetIceTiebreaker(kTiebreakerDefault);
-    udp_port_->SignalPortComplete.connect(this,
-                                          &TurnPortTest::OnUdpPortComplete);
+    // SubscribePortComplete adds the callback to a callback list but for now it
+    // is not trigger directly in the code. The CallbackList callbacks are only
+    // invoked through the SignalPortComplete signal, until we replace the
+    // to receive notifications, we register the callback list with this signal.
+    udp_port_->SignalPortComplete.connect(static_cast<Port*>(udp_port_.get()),
+                                          &Port::SendPortCompleteCallbackList);
+    udp_port_->SubscribePortComplete(
+        [this](Port* port) { OnUdpPortComplete(port); });
   }
 
   void PrepareTurnAndUdpPorts(ProtocolType protocol_type) {
