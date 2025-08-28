@@ -193,6 +193,7 @@ class FieldTrials : public FieldTrialsView {
   std::string Lookup(absl::string_view key) const override {
     static constexpr absl::string_view kBinaryFieldTrials[] = {
         "WebRTC-Vp9IssueKeyFrameOnLayerDeactivation",
+        "WebRTC-Video-CalculatePsnr",
     };
     for (size_t i = 0; i < std::size(kBinaryFieldTrials); ++i) {
       if (key == kBinaryFieldTrials[i]) {
@@ -210,11 +211,6 @@ class FieldTrials : public FieldTrialsView {
         key == "WebRTC-VP9QualityScaler" ||
         key == "WebRTC-VP9-SvcForSimulcast" ||
         key == "WebRTC-StableTargetRate") {
-      return "";
-    }
-
-    // TODO: bugs.webrtc.org/15827 - Fuzz frame drop config.
-    if (key == "WebRTC-LibvpxVp9Encoder-SvcFrameDropConfig") {
       return "";
     }
 
