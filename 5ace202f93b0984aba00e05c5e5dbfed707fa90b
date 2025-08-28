@@ -34,6 +34,41 @@
       "parentUuid": "a6d4414b_c7f64aa3",
       "revId": "5ace202f93b0984aba00e05c5e5dbfed707fa90b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1291e7_1e382717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-28T15:09:26Z",
+      "side": 1,
+      "message": "getting the draft unstuck",
+      "revId": "5ace202f93b0984aba00e05c5e5dbfed707fa90b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1863141f_deed822c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-28T15:09:26Z",
+      "side": 1,
+      "message": "For outbound-rtp: only for the first negotiation *for a specific transceiver* which seems better than signaling state?\n\nEarly media should not be a problem on the first negotiation since you need the DTLS fingerprint to proceed. I wonder how the current code handles this case, should be possible by negotiating audio, adding video and then waiting the the SRD answer. Needs a fiddle...",
+      "parentUuid": "52bda91d_b8e4550b",
+      "revId": "5ace202f93b0984aba00e05c5e5dbfed707fa90b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
