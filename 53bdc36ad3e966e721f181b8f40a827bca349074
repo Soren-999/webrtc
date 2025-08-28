@@ -16,6 +16,24 @@
       "message": "Will hold off until the android bot passes - the win failure is a known flake.",
       "revId": "53bdc36ad3e966e721f181b8f40a827bca349074",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b01683_cb68d63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-08-28T08:26:26Z",
+      "side": 1,
+      "message": "I think both are flaky. The CL should be a pure refactoring without functional or performance effects.",
+      "parentUuid": "9910923f_307f4c99",
+      "revId": "53bdc36ad3e966e721f181b8f40a827bca349074",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
