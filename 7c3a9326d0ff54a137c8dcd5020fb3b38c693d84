@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88eec8b0_08b3e965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-28T18:32:18Z",
+      "side": 1,
+      "message": "Surprising this triggered twice around the same time. I like how \"you forgot the fuzzer\" got caught!",
+      "revId": "7c3a9326d0ff54a137c8dcd5020fb3b38c693d84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
