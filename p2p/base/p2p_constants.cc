@@ -13,6 +13,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "api/units/time_delta.h"
+
 namespace webrtc {
 
 const char CN_AUDIO[] = "audio";
@@ -57,20 +59,32 @@ const int REGATHER_ON_FAILED_NETWORKS_INTERVAL = 5 * 60 * 1000;
 // don't want to degrade the quality on a modem.  These numbers should work well
 // on a 28.8K modem, which is the slowest connection on which the voice quality
 // is reasonable at all.
-const int STUN_PING_PACKET_SIZE = 60 * 8;
-const int STRONG_PING_INTERVAL = 1000 * STUN_PING_PACKET_SIZE / 1000;  // 480ms.
-const int WEAK_PING_INTERVAL = 1000 * STUN_PING_PACKET_SIZE / 10000;   // 48ms.
-const int WEAK_OR_STABILIZING_WRITABLE_CONNECTION_PING_INTERVAL = 900;
-const int STRONG_AND_STABLE_WRITABLE_CONNECTION_PING_INTERVAL = 2500;
-const int CONNECTION_WRITE_CONNECT_TIMEOUT = 5 * 1000;  // 5 seconds
+const TimeDelta kStrongPingInterval = TimeDelta::Millis(480);
+const int STRONG_PING_INTERVAL = kStrongPingInterval.ms();
+const TimeDelta kWeakPingInterval = TimeDelta::Millis(48);
+const int WEAK_PING_INTERVAL = kWeakPingInterval.ms();
+const TimeDelta kWeakOrStabilizingWritableConnectionPingInterval =
+    TimeDelta::Millis(900);
+const int WEAK_OR_STABILIZING_WRITABLE_CONNECTION_PING_INTERVAL =
+    kWeakOrStabilizingWritableConnectionPingInterval.ms();
+const TimeDelta kStrongAndStableWritableConnectionPingInterval =
+    TimeDelta::Millis(2'500);
+const int STRONG_AND_STABLE_WRITABLE_CONNECTION_PING_INTERVAL =
+    kStrongAndStableWritableConnectionPingInterval.ms();
+const TimeDelta kConnectionWriteConnectTimeout = TimeDelta::Seconds(5);
+const int CONNECTION_WRITE_CONNECT_TIMEOUT =
+    kConnectionWriteConnectTimeout.ms();
 const uint32_t CONNECTION_WRITE_CONNECT_FAILURES = 5;   // 5 pings
 
 const int STUN_KEEPALIVE_INTERVAL = 10 * 1000;  // 10 seconds
 
-const int MIN_CONNECTION_LIFETIME = 10 * 1000;          // 10 seconds.
-const int DEAD_CONNECTION_RECEIVE_TIMEOUT = 30 * 1000;  // 30 seconds.
-const int WEAK_CONNECTION_RECEIVE_TIMEOUT = 2500;       // 2.5 seconds
-const int CONNECTION_WRITE_TIMEOUT = 15 * 1000;         // 15 seconds
+const TimeDelta kMinConnectionLifetime = TimeDelta::Seconds(10);
+const int MIN_CONNECTION_LIFETIME = kMinConnectionLifetime.ms();
+const TimeDelta kDeadConnectionReceiveTimeout = TimeDelta::Seconds(30);
+const int DEAD_CONNECTION_RECEIVE_TIMEOUT = kDeadConnectionReceiveTimeout.ms();
+const TimeDelta kWeakConnectionReceiveTimeout = TimeDelta::Millis(2'500);
+const TimeDelta kConnectionWriteTimeout = TimeDelta::Seconds(15);
+const int CONNECTION_WRITE_TIMEOUT = kConnectionWriteTimeout.ms();
 // There is no harm to keep this value high other than a small amount
 // of increased memory, but in some networks (2G), we observe up to 60s RTTs.
 const int CONNECTION_RESPONSE_TIMEOUT = 60 * 1000;  // 60 seconds

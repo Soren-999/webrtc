@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "api/units/time_delta.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -70,19 +71,23 @@ extern const int MIN_CHECK_RECEIVING_INTERVAL;
 // writable and receiving.
 //
 // Default value of IceConfig.ice_check_interval_strong_connectivity.
+extern const TimeDelta kStrongPingInterval;
 extern const int STRONG_PING_INTERVAL;
 // WEAK_PING_INTERVAL is applied when the selected connection is either
 // not writable or not receiving.
 //
 // Defaul value of IceConfig.ice_check_interval_weak_connectivity.
+extern const TimeDelta kWeakPingInterval;
 extern const int WEAK_PING_INTERVAL;
 // The next two ping intervals are at the candidate pair level.
 //
 // Writable candidate pairs are pinged at a slower rate once they are stabilized
 // and the channel is strongly connected.
+extern const TimeDelta kStrongAndStableWritableConnectionPingInterval;
 extern const int STRONG_AND_STABLE_WRITABLE_CONNECTION_PING_INTERVAL;
 // Writable candidate pairs are pinged at a faster rate while the connections
 // are stabilizing or the channel is weak.
+extern const TimeDelta kWeakOrStabilizingWritableConnectionPingInterval;
 extern const int WEAK_OR_STABILIZING_WRITABLE_CONNECTION_PING_INTERVAL;
 // Default value of IceConfig.backup_connection_ping_interval
 extern const int BACKUP_CONNECTION_PING_INTERVAL;
@@ -91,10 +96,12 @@ extern const int RECEIVING_SWITCHING_DELAY;
 // Default value of IceConfig.regather_on_failed_networks_interval.
 extern const int REGATHER_ON_FAILED_NETWORKS_INTERVAL;
 // Default vaule of IceConfig.ice_unwritable_timeout.
+extern const TimeDelta kConnectionWriteConnectTimeout;
 extern const int CONNECTION_WRITE_CONNECT_TIMEOUT;
 // Default vaule of IceConfig.ice_unwritable_min_checks.
 extern const uint32_t CONNECTION_WRITE_CONNECT_FAILURES;
 // Default value of IceConfig.ice_inactive_timeout;
+extern const TimeDelta kConnectionWriteTimeout;
 extern const int CONNECTION_WRITE_TIMEOUT;
 // Default value of IceConfig.stun_keepalive_interval;
 extern const int STUN_KEEPALIVE_INTERVAL;
@@ -105,14 +112,16 @@ static const int MIN_PINGS_AT_WEAK_PING_INTERVAL = 3;
 // state of a candidate pair.
 //
 // The timeout duration when a connection does not receive anything.
-extern const int WEAK_CONNECTION_RECEIVE_TIMEOUT;
+extern const TimeDelta kWeakConnectionReceiveTimeout;
 // A connection will be declared dead if it has not received anything for this
 // long.
+extern const TimeDelta kDeadConnectionReceiveTimeout;
 extern const int DEAD_CONNECTION_RECEIVE_TIMEOUT;
 // This is the length of time that we wait for a ping response to come back.
 extern const int CONNECTION_RESPONSE_TIMEOUT;
 // The minimum time we will wait before destroying a connection after creating
 // it.
+extern const TimeDelta kMinConnectionLifetime;
 extern const int MIN_CONNECTION_LIFETIME;
 
 // The type preference MUST be an integer from 0 to 126 inclusive.
