@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c9daa7_2eec35ad",
+        "filename": "api/video/video_frame_buffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-28T12:29:34Z",
+      "side": 1,
+      "message": "I like \"async\" to signal that it should call the callback. It\u0027s entirely new way to do things, comparing to all other methods, which just return the result.",
+      "parentUuid": "8a873af4_047d002e",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5ce812d4_4a14e725",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-28T11:59:18Z",
       "side": 1,
       "message": "Kind of sad that there is no primitive representing a video resolution in WebRTC :/",
+      "range": {
+        "startLine": 155,
+        "startChar": 20,
+        "endLine": 155,
+        "endChar": 30
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321abaf5_6c6c8388",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-28T12:29:34Z",
+      "side": 1,
+      "message": "Yeah. But it\u0027s not worth it to add it properly for just one usecase.",
+      "parentUuid": "5ce812d4_4a14e725",
       "range": {
         "startLine": 155,
         "startChar": 20,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d974954_2f2cb511",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-28T12:29:34Z",
+      "side": 1,
+      "message": "I\u0027m affraid if the async scaling is happening the old mechanism will be broken.\nThe queueing is happening here [1]. It was never sending more than 1 frame into the encoder, but it was working all the way until the encoding has started.\n\nNow it will initiate scaling for at most 1 frame at the time.\n\nBut because the async scaling might be long, we need more frames in the queue otherwise we can\u0027t maintain normal framerate.\n\nIf we want to do some rate limiting, I can drop extra frames in `VideoStreamEncoder::OnFramePrepared`, so again, only single encoding task would be made at a time.\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/video/frame_cadence_adapter.cc;l\u003d944-945;drc\u003d50ade2d8d071e10bc5d53234bb2c0b311c515940",
+      "parentUuid": "84c93f89_becbb841",
+      "range": {
+        "startLine": 1837,
+        "startChar": 33,
+        "endLine": 1837,
+        "endChar": 56
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3cc458a_796a850a",
         "filename": "video/video_stream_encoder.h",
         "patchSetId": 7
@@ -100,6 +172,30 @@
       "writtenOn": "2025-08-28T11:59:18Z",
       "side": 1,
       "message": "The current name is not very informative, could this be named `StopCallbacks` or `PreventCallbacks` or something like that?",
+      "range": {
+        "startLine": 227,
+        "startChar": 9,
+        "endLine": 227,
+        "endChar": 16
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f49e90_9f750146",
+        "filename": "video/video_stream_encoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-28T12:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3cc458a_796a850a",
       "range": {
         "startLine": 227,
         "startChar": 9,
@@ -123,6 +219,24 @@
       "writtenOn": "2025-08-28T11:59:18Z",
       "side": 1,
       "message": "`pending_scaled_frames_`?",
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8db82b_ad1c859e",
+        "filename": "video/video_stream_encoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-28T12:29:34Z",
+      "side": 1,
+      "message": "Done. But used pending_mapping_frames_.",
+      "parentUuid": "d0a98971_069fe903",
       "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
