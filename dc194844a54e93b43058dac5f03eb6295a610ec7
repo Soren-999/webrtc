@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29a42e4_fc0844e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-28T23:22:26Z",
+      "side": 1,
+      "message": "It get clang-tidy hanging, possibly because of too many rules or conflicting rules... comment-only so should be safe without splitting",
+      "revId": "dc194844a54e93b43058dac5f03eb6295a610ec7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
