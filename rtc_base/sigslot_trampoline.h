@@ -51,20 +51,51 @@ namespace webrtc {
 //     my_class_object.SubscibeMyNamedEvent(
 //         SafeInvocable(target.safety_flag_.flag(),
 //                       [target] { target.function(); }
+namespace internal {
+template <typename MemberPtrT>
+struct member_pointer_traits;
 
-template <class T, sigslot::signal0<> T::* member_signal>
-class SignalTrampoline : public sigslot::has_slots<> {
+// Used to find the type of ClassT::Member>
+template <typename ClassT, typename MemberT>
+struct member_pointer_traits<MemberT ClassT::*> {
+  using member_type = MemberT;
+};
+
+template <typename SignalT>
+class SignalTrampolineBase;
+
+template <typename... Args>
+class SignalTrampolineBase<sigslot::signal<Args...>>
+    : public sigslot::has_slots<> {
  public:
-  explicit SignalTrampoline(T* that) {
-    (that->*member_signal).connect(this, &SignalTrampoline::Notify);
+  SignalTrampolineBase() = delete;
+  explicit SignalTrampolineBase(sigslot::signal<Args...> signal) {
+    signal.connect(this, &SignalTrampolineBase::Notify);
   }
-  void Subscribe(absl::AnyInvocable<void()> callback) {
+
+  void Subscribe(absl::AnyInvocable<void(Args...)> callback) {
     callbacks_.AddReceiver(std::move(callback));
   }
 
  private:
-  void Notify() { callbacks_.Send(); }
-  CallbackList<> callbacks_;
+  void Notify(Args... args) { callbacks_.Send(args...); }
+  CallbackList<Args...> callbacks_;
+};
+
+template <typename T, auto member_signal>
+using SignalTrampolineMemberBase =
+    SignalTrampolineBase<typename internal::member_pointer_traits<
+        decltype(member_signal)>::member_type>;
+
+}  // namespace internal
+
+template <class T, auto member_signal>
+class SignalTrampoline
+    : public internal::SignalTrampolineMemberBase<T, member_signal> {
+ public:
+  explicit SignalTrampoline(T* that)
+      : internal::SignalTrampolineMemberBase<T, member_signal>(
+            that->*member_signal) {}
 };
 
 }  // namespace webrtc
