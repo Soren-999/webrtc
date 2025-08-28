@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fba4760_75210fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-28T09:42:40Z",
+      "side": 1,
+      "message": "Thanks! The internal bots passed on DCHECK, so let\u0027s see if they\u0027re still happy on CHECK...",
+      "revId": "7d54753d294b715c615ff773c8de06339ffad5c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
