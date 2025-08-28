@@ -33,6 +33,24 @@
       "message": "We\u0027re safe to go? No exceptions encountered?\n\nOK, fire in the hole!",
       "revId": "fb5d7bc18a9279b68aef03a2a2df81af6a365696",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2592a831_77050d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-28T15:08:27Z",
+      "side": 1,
+      "message": "only a regression in other rules because the have no bot yet.",
+      "parentUuid": "5f53bcc1_585f50c4",
+      "revId": "fb5d7bc18a9279b68aef03a2a2df81af6a365696",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
