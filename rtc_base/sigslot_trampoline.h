@@ -52,8 +52,11 @@ namespace webrtc {
 //         SafeInvocable(target.safety_flag_.flag(),
 //                       [target] { target.function(); }
 
+template <class T, auto member_signal>
+class SignalTrampoline;
+
 template <class T, sigslot::signal0<> T::* member_signal>
-class SignalTrampoline : public sigslot::has_slots<> {
+class SignalTrampoline<T, member_signal> : public sigslot::has_slots<> {
  public:
   explicit SignalTrampoline(T* that) {
     (that->*member_signal).connect(this, &SignalTrampoline::Notify);
@@ -65,6 +68,80 @@ class SignalTrampoline : public sigslot::has_slots<> {
  private:
   void Notify() { callbacks_.Send(); }
   CallbackList<> callbacks_;
+};
+
+template <class T, typename A1, sigslot::signal1<A1> T::* member_signal>
+class SignalTrampoline<T, member_signal> : public sigslot::has_slots<> {
+ public:
+  explicit SignalTrampoline(T* that) {
+    (that->*member_signal).connect(this, &SignalTrampoline::Notify);
+  }
+  void Subscribe(absl::AnyInvocable<void(A1)> callback) {
+    callbacks_.AddReceiver(std::move(callback));
+  }
+
+ private:
+  void Notify(A1 arg1) { callbacks_.Send(arg1); }
+  CallbackList<A1> callbacks_;
+};
+
+template <class T,
+          typename A1,
+          typename A2,
+          sigslot::signal2<A1, A2> T::* member_signal>
+class SignalTrampoline<T, member_signal> : public sigslot::has_slots<> {
+ public:
+  explicit SignalTrampoline(T* that) {
+    (that->*member_signal).connect(this, &SignalTrampoline::Notify);
+  }
+  void Subscribe(absl::AnyInvocable<void(A1, A2)> callback) {
+    callbacks_.AddReceiver(std::move(callback));
+  }
+
+ private:
+  void Notify(A1 arg1, A2 arg2) { callbacks_.Send(arg1, arg2); }
+  CallbackList<A1, A2> callbacks_;
+};
+
+template <class T,
+          typename A1,
+          typename A2,
+          typename A3,
+          sigslot::signal3<A1, A2, A3> T::* member_signal>
+class SignalTrampoline<T, member_signal> : public sigslot::has_slots<> {
+ public:
+  explicit SignalTrampoline(T* that) {
+    (that->*member_signal).connect(this, &SignalTrampoline::Notify);
+  }
+  void Subscribe(absl::AnyInvocable<void(A1, A2, A3)> callback) {
+    callbacks_.AddReceiver(std::move(callback));
+  }
+
+ private:
+  void Notify(A1 arg1, A2 arg2, A3 arg3) { callbacks_.Send(arg1, arg2, arg3); }
+  CallbackList<A1, A2, A3> callbacks_;
+};
+
+template <class T,
+          typename A1,
+          typename A2,
+          typename A3,
+          typename A4,
+          sigslot::signal4<A1, A2, A3, A4> T::* member_signal>
+class SignalTrampoline<T, member_signal> : public sigslot::has_slots<> {
+ public:
+  explicit SignalTrampoline(T* that) {
+    (that->*member_signal).connect(this, &SignalTrampoline::Notify);
+  }
+  void Subscribe(absl::AnyInvocable<void(A1, A2, A3, A4)> callback) {
+    callbacks_.AddReceiver(std::move(callback));
+  }
+
+ private:
+  void Notify(A1 arg1, A2 arg2, A3 arg3, A4 arg4) {
+    callbacks_.Send(arg1, arg2, arg3, arg4);
+  }
+  CallbackList<A1, A2, A3, A4> callbacks_;
 };
 
 }  // namespace webrtc
