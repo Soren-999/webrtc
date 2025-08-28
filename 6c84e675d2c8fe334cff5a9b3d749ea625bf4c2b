@@ -33,6 +33,29 @@
       "message": "I\u0027m not sure why this should be there; does it tie together the 4 variations somehow?",
       "revId": "6c84e675d2c8fe334cff5a9b3d749ea625bf4c2b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea3f266_77605936",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-28T08:49:38Z",
+      "side": 1,
+      "message": "You can improve this to not require the user to repeat the Args list.\n\nnamespace internal {\ntemplate \u003ctypename MemberPtrT\u003e\nstruct member_pointer_traits;\n\n// Used to find the type of ClassT::Member\u003e\ntemplate \u003ctypename ClassT, typename MemberT\u003e\nstruct member_pointer_traits\u003cMemberT ClassT::*\u003e {\n  using member_type \u003d MemberT;\n};\n\ntemplate \u003ctypename SignalT\u003e\nclass SignalTrampolineBase;\n\ntemplate \u003ctypename... Args\u003e\nclass SignalTrampolineBase\u003csigslot::signal\u003cArgs...\u003e\u003e\n    : public sigslot::has_slots\u003c\u003e {\n public:\n  SignalTrampolineBase() \u003d delete;\n  explicit SignalTrampolineBase(sigslot::signal\u003cArgs...\u003e signal) {\n    signal.connect(this, \u0026SignalTrampolineBase::Notify);\n  }\n\n  void Subscribe(absl::AnyInvocable\u003cvoid(Args...)\u003e callback) {\n    callbacks_.AddReceiver(std::move(callback));\n  }\n\n private:\n  void Notify(Args... args) { callbacks_.Send(args...); }\n  CallbackList\u003cArgs...\u003e callbacks_;\n};\n\ntemplate \u003ctypename T, auto member_signal\u003e\nusing SignalTrampolineMemberBase \u003d\n    SignalTrampolineBase\u003c\n        typename internal::member_pointer_traits\u003cdecltype(member_signal)\u003e::\n            member_type\u003e;\n\n}  // namespace internal\n\n\ntemplate \u003cclass T, auto member_signal\u003e\nclass SignalTrampoline\n    : public internal::SignalTrampolineMemberBase\u003cT, member_signal\u003e {\n public:\n  explicit SignalTrampoline(T* that)\n      : internal::SignalTrampolineMemberBase\u003cT, member_signal\u003e(\n            that-\u003e*member_signal) {}\n};",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "6c84e675d2c8fe334cff5a9b3d749ea625bf4c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
