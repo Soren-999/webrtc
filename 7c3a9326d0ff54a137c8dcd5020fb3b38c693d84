@@ -16,6 +16,57 @@
       "message": "Surprising this triggered twice around the same time. I like how \"you forgot the fuzzer\" got caught!",
       "revId": "7c3a9326d0ff54a137c8dcd5020fb3b38c693d84",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd6daae_40fc6665",
+        "filename": "test/fuzzers/vp9_encoder_references_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-29T07:50:49Z",
+      "side": 1,
+      "message": "Since this field trial doesn\u0027t affect vp9 reference structure, I suggest to put it in the ingored list. No need to fuzz it.",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6524f989_c2a134f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzers/vp9_encoder_references_fuzzer.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/fuzzers/vp9_encoder_references_fuzzer.cc",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "        key \u003d\u003d \"WebRTC-Vp9IssueKeyFrameOnLayerDeactivation\" ||\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7c3a9326d0ff54a137c8dcd5020fb3b38c693d84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
