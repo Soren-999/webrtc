@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73891570_1d07591b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-29T07:23:01Z",
+      "side": 1,
+      "message": "Turns out it\u0027s still in use in Chrome. Parking.",
+      "revId": "11d3583cea516c5327c93ad2c5165d7d0bfcc38a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
