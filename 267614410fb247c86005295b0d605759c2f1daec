@@ -16,6 +16,24 @@
       "message": "only this part needs to be reverted",
       "revId": "267614410fb247c86005295b0d605759c2f1daec",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bb980d_945aaed0",
+        "filename": "infra/config/config.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6193
+      },
+      "writtenOn": "2025-08-29T11:44:31Z",
+      "side": 1,
+      "message": "I thought we could all or nothing to keep it clean.",
+      "parentUuid": "93433e82_a9aea5da",
+      "revId": "267614410fb247c86005295b0d605759c2f1daec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
