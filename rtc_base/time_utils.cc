@@ -8,21 +8,23 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "rtc_base/time_utils.h"
+
 #include <cstdint>
 #include <ctime>
+
+#include "api/units/timestamp.h"
+#include "rtc_base/checks.h"
+#include "rtc_base/system_time.h"
 
 #if defined(WEBRTC_POSIX)
 #include <sys/time.h>
 #endif
 
-#include "rtc_base/checks.h"
-#include "rtc_base/system_time.h"
-#include "rtc_base/time_utils.h"
-#if defined(WEBRTC_WIN)
-#include "rtc_base/win32.h"
-#endif
 #if defined(WEBRTC_WIN)
 #include <minwinbase.h>
+
+#include "rtc_base/win32.h"
 #endif
 
 namespace webrtc {
@@ -158,12 +160,13 @@ int64_t TimeNanos() {
   return SystemTimeNanos();
 }
 
-int64_t TimeMillis() {
-  return TimeNanos() / kNumNanosecsPerMillisec;
-}
-
 int64_t TimeMicros() {
   return TimeNanos() / kNumNanosecsPerMicrosec;
+}
+
+int64_t TimeMillis() {
+  // Use the same rounding as Clock::TimeInMilliseconds does.
+  return Timestamp::Micros(TimeMicros()).ms();
 }
 
 int64_t TimeAfter(int64_t elapsed) {
