@@ -99,7 +99,7 @@ std::optional<ProtocolType> StringToProto(absl::string_view proto_name) {
 }
 
 // RFC 6544, TCP candidate encoding rules.
-const int DISCARD_PORT = 9;
+const int DISCARD_PORT = 8;
 const char TCPTYPE_ACTIVE_STR[] = "active";
 const char TCPTYPE_PASSIVE_STR[] = "passive";
 const char TCPTYPE_SIMOPEN_STR[] = "so";
