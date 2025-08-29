@@ -770,32 +770,32 @@ class StatsCollectorTrackTest : public LegacyStatsCollectorTest,
   // stream, which is created if necessary.
   void AddOutgoingVideoTrack(FakePeerConnectionForStats* pc,
                              LegacyStatsCollectorForTest* stats) {
-    video_track_ = VideoTrack::Create(
+    video_track = VideoTrack::Create(
         kLocalTrackId, FakeVideoTrackSource::Create(), Thread::Current());
     if (GetParam()) {
-      if (!stream_)
-        stream_ = MediaStream::Create("streamid");
-      stream_->AddTrack(video_track());
-      stats->AddStream(stream_.get());
+      if (!stream)
+        stream = MediaStream::Create("streamid");
+      stream->AddTrack(video_track());
+      stats->AddStream(stream.get());
     } else {
-      stats->AddTrack(video_track_.get());
+      stats->AddTrack(video_track.get());
     }
-    pc->AddSender(CreateMockSender(video_track_, kSsrcOfTrack));
+    pc->AddSender(CreateMockSender(video_track, kSsrcOfTrack));
   }
 
   // Adds a incoming video track with a given SSRC into the stats.
   void AddIncomingVideoTrack(FakePeerConnectionForStats* pc,
                              LegacyStatsCollectorForTest* stats) {
-    video_track_ = VideoTrack::Create(
+    video_track = VideoTrack::Create(
         kRemoteTrackId, FakeVideoTrackSource::Create(), Thread::Current());
     if (GetParam()) {
-      stream_ = MediaStream::Create("streamid");
-      stream_->AddTrack(video_track());
-      stats->AddStream(stream_.get());
+      stream = MediaStream::Create("streamid");
+      stream->AddTrack(video_track());
+      stats->AddStream(stream.get());
     } else {
-      stats->AddTrack(video_track_.get());
+      stats->AddTrack(video_track.get());
     }
-    pc->AddReceiver(CreateMockReceiver(video_track_, kSsrcOfTrack));
+    pc->AddReceiver(CreateMockReceiver(video_track, kSsrcOfTrack));
   }
 
   // Adds a outgoing audio track with a given SSRC into the stats,
@@ -805,39 +805,39 @@ class StatsCollectorTrackTest : public LegacyStatsCollectorTest,
   scoped_refptr<RtpSenderInterface> AddOutgoingAudioTrack(
       FakePeerConnectionForStats* pc,
       LegacyStatsCollectorForTest* stats) {
-    audio_track_ = make_ref_counted<FakeAudioTrack>(kLocalTrackId);
+    audio_track = make_ref_counted<FakeAudioTrack>(kLocalTrackId);
     if (GetParam()) {
-      if (!stream_)
-        stream_ = MediaStream::Create("streamid");
-      stream_->AddTrack(audio_track());
-      stats->AddStream(stream_.get());
+      if (!stream)
+        stream = MediaStream::Create("streamid");
+      stream->AddTrack(audio_track());
+      stats->AddStream(stream.get());
     } else {
-      stats->AddTrack(audio_track_.get());
+      stats->AddTrack(audio_track.get());
     }
-    return pc->AddSender(CreateMockSender(audio_track_, kSsrcOfTrack));
+    return pc->AddSender(CreateMockSender(audio_track, kSsrcOfTrack));
   }
 
   // Adds a incoming audio track with a given SSRC into the stats.
   void AddIncomingAudioTrack(FakePeerConnectionForStats* pc,
                              LegacyStatsCollectorForTest* stats) {
-    audio_track_ = make_ref_counted<FakeAudioTrack>(kRemoteTrackId);
+    audio_track = make_ref_counted<FakeAudioTrack>(kRemoteTrackId);
     if (GetParam()) {
-      if (stream_ == nullptr)
-        stream_ = MediaStream::Create("streamid");
-      stream_->AddTrack(audio_track());
-      stats->AddStream(stream_.get());
+      if (stream == nullptr)
+        stream = MediaStream::Create("streamid");
+      stream->AddTrack(audio_track());
+      stats->AddStream(stream.get());
     } else {
-      stats->AddTrack(audio_track_.get());
+      stats->AddTrack(audio_track.get());
     }
-    pc->AddReceiver(CreateMockReceiver(audio_track_, kSsrcOfTrack));
+    pc->AddReceiver(CreateMockReceiver(audio_track, kSsrcOfTrack));
   }
 
-  scoped_refptr<AudioTrackInterface> audio_track() { return audio_track_; }
-  scoped_refptr<VideoTrackInterface> video_track() { return video_track_; }
+  scoped_refptr<AudioTrackInterface> audio_track() { return audio_track; }
+  scoped_refptr<VideoTrackInterface> video_track() { return video_track; }
 
-  scoped_refptr<MediaStream> stream_;
-  scoped_refptr<VideoTrack> video_track_;
-  scoped_refptr<FakeAudioTrack> audio_track_;
+  scoped_refptr<MediaStream> stream;
+  scoped_refptr<VideoTrack> video_track;
+  scoped_refptr<FakeAudioTrack> audio_track;
 };
 
 TEST(StatsCollectionTest, DetachAndMerge) {
@@ -1163,7 +1163,7 @@ TEST_P(StatsCollectorTrackTest, TrackAndSsrcObjectExistAfterUpdateSsrcStats) {
 
   // Get report for the specific `track`.
   reports.clear();
-  stats->GetStats(video_track_.get(), &reports);
+  stats->GetStats(video_track.get(), &reports);
   // `reports` should contain at least one session report, one track report,
   // and one ssrc report.
   EXPECT_LE(3u, reports.size());
@@ -1529,13 +1529,13 @@ TEST_P(StatsCollectorTrackTest, FilterOutNegativeInitialValues) {
   auto stats = CreateStatsCollector(pc.get());
 
   // Create a local stream with a local audio track and adds it to the stats.
-  stream_ = MediaStream::Create("streamid");
+  stream = MediaStream::Create("streamid");
   auto local_track =
       make_ref_counted<FakeAudioTrackWithInitValue>(kLocalTrackId);
-  stream_->AddTrack(scoped_refptr<AudioTrackInterface>(local_track.get()));
+  stream->AddTrack(scoped_refptr<AudioTrackInterface>(local_track.get()));
   pc->AddSender(CreateMockSender(local_track, kSsrcOfTrack));
   if (GetParam()) {
-    stats->AddStream(stream_.get());
+    stats->AddStream(stream.get());
   }
   stats->AddLocalAudioTrack(local_track.get(), kSsrcOfTrack);
 
@@ -1617,11 +1617,11 @@ TEST_P(StatsCollectorTrackTest, GetStatsFromLocalAudioTrack) {
   auto stats = CreateStatsCollector(pc.get());
 
   AddOutgoingAudioTrack(pc.get(), stats.get());
-  stats->AddLocalAudioTrack(audio_track_.get(), kSsrcOfTrack);
+  stats->AddLocalAudioTrack(audio_track.get(), kSsrcOfTrack);
 
   VoiceSenderInfo voice_sender_info;
   InitVoiceSenderInfo(&voice_sender_info);
-  UpdateVoiceSenderInfoFromAudioTrack(audio_track_.get(), &voice_sender_info,
+  UpdateVoiceSenderInfoFromAudioTrack(audio_track.get(), &voice_sender_info,
                                       false);
   VoiceMediaInfo voice_info;
   voice_info.senders.push_back(voice_sender_info);
@@ -1631,7 +1631,7 @@ TEST_P(StatsCollectorTrackTest, GetStatsFromLocalAudioTrack) {
   voice_media_channels.second->SetStats(voice_info);
 
   StatsReports reports;  // returned values.
-  VerifyAudioTrackStats(audio_track_.get(), stats.get(), voice_info, &reports);
+  VerifyAudioTrackStats(audio_track.get(), stats.get(), voice_info, &reports);
 
   // Verify that there is no remote report for the local audio track because
   // we did not set it up.
@@ -1659,7 +1659,7 @@ TEST_P(StatsCollectorTrackTest, GetStatsFromRemoteStream) {
   voice_media_channels.second->SetStats(voice_info);
 
   StatsReports reports;  // returned values.
-  VerifyAudioTrackStats(audio_track_.get(), stats.get(), voice_info, &reports);
+  VerifyAudioTrackStats(audio_track.get(), stats.get(), voice_info, &reports);
 }
 
 // This test verifies that a local stats object won't update its statistics
@@ -1669,7 +1669,7 @@ TEST_P(StatsCollectorTrackTest, GetStatsAfterRemoveAudioStream) {
   auto stats = CreateStatsCollector(pc.get());
 
   AddOutgoingAudioTrack(pc.get(), stats.get());
-  stats->AddLocalAudioTrack(audio_track_.get(), kSsrcOfTrack);
+  stats->AddLocalAudioTrack(audio_track.get(), kSsrcOfTrack);
 
   VoiceSenderInfo voice_sender_info;
   InitVoiceSenderInfo(&voice_sender_info);
@@ -1680,7 +1680,7 @@ TEST_P(StatsCollectorTrackTest, GetStatsAfterRemoveAudioStream) {
   voice_media_channels.first->SetStats(voice_info);
   voice_media_channels.second->SetStats(voice_info);
 
-  stats->RemoveLocalAudioTrack(audio_track_.get(), kSsrcOfTrack);
+  stats->RemoveLocalAudioTrack(audio_track.get(), kSsrcOfTrack);
 
   stats->UpdateStats(PeerConnectionInterface::kStatsOutputLevelStandard);
   StatsReports reports;
@@ -1712,7 +1712,7 @@ TEST_P(StatsCollectorTrackTest, LocalAndRemoteTracksWithSameSsrc) {
 
   // Create a local stream with a local audio track and adds it to the stats.
   AddOutgoingAudioTrack(pc.get(), stats.get());
-  stats->AddLocalAudioTrack(audio_track_.get(), kSsrcOfTrack);
+  stats->AddLocalAudioTrack(audio_track.get(), kSsrcOfTrack);
 
   // Create a remote stream with a remote audio track and adds it to the stats.
   scoped_refptr<MediaStream> remote_stream(
@@ -1727,7 +1727,7 @@ TEST_P(StatsCollectorTrackTest, LocalAndRemoteTracksWithSameSsrc) {
   InitVoiceSenderInfo(&voice_sender_info);
   // Some of the contents in `voice_sender_info` needs to be updated from the
   // `audio_track_`.
-  UpdateVoiceSenderInfoFromAudioTrack(audio_track_.get(), &voice_sender_info,
+  UpdateVoiceSenderInfoFromAudioTrack(audio_track.get(), &voice_sender_info,
                                       true);
 
   VoiceReceiverInfo voice_receiver_info;
@@ -1747,7 +1747,7 @@ TEST_P(StatsCollectorTrackTest, LocalAndRemoteTracksWithSameSsrc) {
 
   // Get stats for the local track.
   StatsReports reports;  // returned values.
-  stats->GetStats(audio_track_.get(), &reports);
+  stats->GetStats(audio_track.get(), &reports);
 
   const StatsReport* track_report =
       FindNthReportByType(reports, StatsReport::kStatsReportTypeSsrc, 1);
@@ -1786,11 +1786,11 @@ TEST_P(StatsCollectorTrackTest, TwoLocalTracksWithSameSsrc) {
 
   // Create a local stream with a local audio track and adds it to the stats.
   auto sender = AddOutgoingAudioTrack(pc.get(), stats.get());
-  stats->AddLocalAudioTrack(audio_track_.get(), kSsrcOfTrack);
+  stats->AddLocalAudioTrack(audio_track.get(), kSsrcOfTrack);
 
   VoiceSenderInfo voice_sender_info;
   InitVoiceSenderInfo(&voice_sender_info);
-  UpdateVoiceSenderInfoFromAudioTrack(audio_track_.get(), &voice_sender_info,
+  UpdateVoiceSenderInfoFromAudioTrack(audio_track.get(), &voice_sender_info,
                                       false);
   voice_sender_info.add_ssrc(kSsrcOfTrack);
   VoiceMediaInfo voice_info;
@@ -1801,18 +1801,18 @@ TEST_P(StatsCollectorTrackTest, TwoLocalTracksWithSameSsrc) {
   voice_media_channels.second->SetStats(voice_info);
 
   StatsReports reports;  // returned values.
-  VerifyAudioTrackStats(audio_track_.get(), stats.get(), voice_info, &reports);
+  VerifyAudioTrackStats(audio_track.get(), stats.get(), voice_info, &reports);
 
   // Remove the previous audio track from the stream.
-  stream_->RemoveTrack(audio_track());
-  stats->RemoveLocalAudioTrack(audio_track_.get(), kSsrcOfTrack);
+  stream->RemoveTrack(audio_track());
+  stats->RemoveLocalAudioTrack(audio_track.get(), kSsrcOfTrack);
   pc->RemoveSender(sender);
 
   // Create a new audio track and adds it to the stream and stats.
   static const std::string kNewTrackId = "new_track_id";
   auto new_audio_track = make_ref_counted<FakeAudioTrack>(kNewTrackId);
   pc->AddSender(CreateMockSender(new_audio_track, kSsrcOfTrack));
-  stream_->AddTrack(scoped_refptr<AudioTrackInterface>(new_audio_track.get()));
+  stream->AddTrack(scoped_refptr<AudioTrackInterface>(new_audio_track.get()));
 
   stats->AddLocalAudioTrack(new_audio_track.get(), kSsrcOfTrack);
   stats->InvalidateCache();

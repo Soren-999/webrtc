@@ -22,13 +22,13 @@ constexpr uint32_t kStreamId = 123456;
 
 class StatsCounterObserverImpl : public StatsCounterObserver {
  public:
-  StatsCounterObserverImpl() : num_calls_(0), last_sample_(-1) {}
+  StatsCounterObserverImpl() : num_calls(0), last_sample(-1) {}
   void OnMetricUpdated(int sample) override {
-    ++num_calls_;
-    last_sample_ = sample;
+    ++num_calls;
+    last_sample = sample;
   }
-  int num_calls_;
-  int last_sample_;
+  int num_calls;
+  int last_sample;
 };
 }  // namespace
 
@@ -70,7 +70,7 @@ TEST_F(StatsCounterTest, TestRegisterObserver) {
   AddSampleAndAdvance(kSample, kDefaultProcessIntervalMs, &counter);
   // Trigger process (sample included in next interval).
   counter.Add(111);
-  EXPECT_EQ(1, observer->num_calls_);
+  EXPECT_EQ(1, observer->num_calls);
 }
 
 TEST_F(StatsCounterTest, HasSample) {
@@ -87,14 +87,14 @@ TEST_F(StatsCounterTest, VerifyProcessInterval) {
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs - 1);
   // Try trigger process (interval has not passed).
   counter.Add(8);
-  EXPECT_EQ(0, observer->num_calls_);
+  EXPECT_EQ(0, observer->num_calls);
   VerifyStatsIsNotSet(counter.GetStats());
   // Make process interval pass.
   clock_.AdvanceTimeMilliseconds(1);
   // Trigger process (sample included in next interval).
   counter.Add(111);
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(1, stats.num_samples);
@@ -110,8 +110,8 @@ TEST_F(StatsCounterTest, TestMetric_AvgCounter) {
   // Trigger process (sample included in next interval).
   counter.Add(111);
   // Average per interval.
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(7, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(7, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(1, stats.num_samples);
@@ -131,8 +131,8 @@ TEST_F(StatsCounterTest, TestMetric_MaxCounter) {
   // Trigger process (sample included in next interval).
   counter.Add(111);
   // Average per interval.
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(9, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(9, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(1, stats.num_samples);
@@ -150,8 +150,8 @@ TEST_F(StatsCounterTest, TestMetric_PercentCounter) {
   // Trigger process (sample included in next interval).
   counter.Add(false);
   // Percentage per interval.
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(50, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(50, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(1, stats.num_samples);
@@ -168,8 +168,8 @@ TEST_F(StatsCounterTest, TestMetric_PermilleCounter) {
   // Trigger process (sample included in next interval).
   counter.Add(false);
   // Permille per interval.
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(500, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(500, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(1, stats.num_samples);
@@ -187,8 +187,8 @@ TEST_F(StatsCounterTest, TestMetric_RateCounter) {
   // Trigger process (sample included in next interval).
   counter.Add(111);
   // Rate per interval, (186 + 350 + 22) / 2 sec = 279 samples/sec
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(279, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(279, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(1, stats.num_samples);
@@ -205,8 +205,8 @@ TEST_F(StatsCounterTest, TestMetric_RateAccCounter) {
   // Trigger process (sample included in next interval).
   counter.Set(192, kStreamId);
   // Rate per interval: (188 - 0) / 2 sec = 94 samples/sec
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(94, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(94, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(1, stats.num_samples);
@@ -224,8 +224,8 @@ TEST_F(StatsCounterTest, TestMetric_RateAccCounterWithSetLast) {
   // Trigger process (sample included in next interval).
   counter.Set(192, kStreamId);
   // Rate per interval: (188 - 98) / 2 sec = 45 samples/sec
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(45, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(45, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestMetric_RateAccCounterWithMultipleStreamIds) {
@@ -238,20 +238,20 @@ TEST_F(StatsCounterTest, TestMetric_RateAccCounterWithMultipleStreamIds) {
   // Trigger process (sample included in next interval).
   counter.Set(150, kStreamId + 1);
   // Rate per interval: ((188 - 0) + (100 - 0)) / 2 sec = 144 samples/sec
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(144, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(144, observer->last_sample);
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   // Trigger process (sample included in next interval).
   counter.Set(198, kStreamId);
   // Rate per interval: (0 + (150 - 100)) / 2 sec = 25 samples/sec
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(25, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(25, observer->last_sample);
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   // Trigger process (sample included in next interval).
   counter.Set(200, kStreamId);
   // Rate per interval: ((198 - 188) + (0)) / 2 sec = 5 samples/sec
-  EXPECT_EQ(3, observer->num_calls_);
-  EXPECT_EQ(5, observer->last_sample_);
+  EXPECT_EQ(3, observer->num_calls);
+  EXPECT_EQ(5, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(3, stats.num_samples);
@@ -310,12 +310,12 @@ TEST_F(StatsCounterTest, TestRateAccCounter_NegativeRateIgnored) {
   SetSampleAndAdvance(kSample1, kDefaultProcessIntervalMs, &counter);
   SetSampleAndAdvance(kSample2, kDefaultProcessIntervalMs, &counter);
   SetSampleAndAdvance(kSample3, kDefaultProcessIntervalMs, &counter);
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(100, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(100, observer->last_sample);
   // Trigger process (sample included in next interval).
   counter.Set(2000, kStreamId);
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(300, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(300, observer->last_sample);
   // Aggregated stats.
   AggregatedStats stats = counter.GetStats();
   EXPECT_EQ(2, stats.num_samples);
@@ -340,8 +340,8 @@ TEST_F(StatsCounterTest, TestAvgCounter_IntervalsWithoutSamplesIncluded) {
   // Make next interval pass and verify stats: [6:3],[8:1]
   clock_.AdvanceTimeMilliseconds(1);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(4, observer->num_calls_);
-  EXPECT_EQ(8, observer->last_sample_);
+  EXPECT_EQ(4, observer->num_calls);
+  EXPECT_EQ(8, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestAvgCounter_WithPause) {
@@ -353,29 +353,29 @@ TEST_F(StatsCounterTest, TestAvgCounter_WithPause) {
   AddSampleAndAdvance(6, kDefaultProcessIntervalMs * 4 - 1, &counter);
   // Trigger process and verify stats: [6:3]
   counter.ProcessAndGetStats();
-  EXPECT_EQ(3, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(3, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Make next interval pass (1 without samples).
   // Process and pause. Verify stats: [6:4].
   clock_.AdvanceTimeMilliseconds(1);
   counter.ProcessAndPause();
-  EXPECT_EQ(4, observer->num_calls_);  // Last value reported.
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(4, observer->num_calls);  // Last value reported.
+  EXPECT_EQ(6, observer->last_sample);
   // Make next interval pass (1 without samples -> ignored while paused).
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs * 2 - 1);
   counter.Add(22);  // Stops pause.
-  EXPECT_EQ(4, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(4, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Make next interval pass, [6:4][22:1]
   clock_.AdvanceTimeMilliseconds(1);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(5, observer->num_calls_);
-  EXPECT_EQ(22, observer->last_sample_);
+  EXPECT_EQ(5, observer->num_calls);
+  EXPECT_EQ(22, observer->last_sample);
   // Make 1 interval pass (1 w/o samples -> pause stopped, last value reported).
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(6, observer->num_calls_);
-  EXPECT_EQ(22, observer->last_sample_);
+  EXPECT_EQ(6, observer->num_calls);
+  EXPECT_EQ(22, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestRateAccCounter_AddSampleStopsPause) {
@@ -388,14 +388,14 @@ TEST_F(StatsCounterTest, TestRateAccCounter_AddSampleStopsPause) {
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   // Trigger process and verify stats: [6:1]
   counter.ProcessAndPause();
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Add sample and advance 1 intervals.
   counter.Set(24, kStreamId);  // Pause stopped.
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestRateAccCounter_AddSameSampleDoesNotStopPause) {
@@ -408,20 +408,20 @@ TEST_F(StatsCounterTest, TestRateAccCounter_AddSameSampleDoesNotStopPause) {
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   // Trigger process and verify stats: [6:1]
   counter.ProcessAndPause();
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Add same sample and advance 1 intervals.
   counter.Set(12, kStreamId);  // Pause not stopped.
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Add new sample and advance 1 intervals.
   counter.Set(24, kStreamId);  // Pause stopped.
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestRateAccCounter_PauseAndStopPause) {
@@ -434,21 +434,21 @@ TEST_F(StatsCounterTest, TestRateAccCounter_PauseAndStopPause) {
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   // Trigger process and verify stats: [6:1]
   counter.ProcessAndPause();
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Add same sample and advance 1 intervals.
   counter.Set(12, kStreamId);  // Pause not stopped.
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Stop pause, add sample and advance 1 intervals.
   counter.ProcessAndStopPause();
   counter.Set(12, kStreamId);
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(0, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(0, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestAvgCounter_WithoutMinPauseTimePassed) {
@@ -461,16 +461,16 @@ TEST_F(StatsCounterTest, TestAvgCounter_WithoutMinPauseTimePassed) {
   // Process and pause. Verify stats: [6:1].
   const int64_t kMinMs = 500;
   counter.ProcessAndPauseForDuration(kMinMs);
-  EXPECT_EQ(1, observer->num_calls_);  // Last value reported.
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);  // Last value reported.
+  EXPECT_EQ(6, observer->last_sample);
   // Min pause time has not pass.
   clock_.AdvanceTimeMilliseconds(kMinMs - 1);
   counter.Add(2);  // Pause not stopped.
   // Make two intervals pass (1 without samples -> ignored while paused).
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs * 2 - (kMinMs - 1));
   counter.ProcessAndGetStats();
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(2, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(2, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestAvgCounter_WithMinPauseTimePassed) {
@@ -483,16 +483,16 @@ TEST_F(StatsCounterTest, TestAvgCounter_WithMinPauseTimePassed) {
   // Process and pause. Verify stats: [6:1].
   const int64_t kMinMs = 500;
   counter.ProcessAndPauseForDuration(kMinMs);
-  EXPECT_EQ(1, observer->num_calls_);  // Last value reported.
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);  // Last value reported.
+  EXPECT_EQ(6, observer->last_sample);
   // Make min pause time pass.
   clock_.AdvanceTimeMilliseconds(kMinMs);
   counter.Add(2);  // Stop pause.
   // Make two intervals pass (1 without samples -> last value reported).
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs * 2 - kMinMs);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(3, observer->num_calls_);
-  EXPECT_EQ(2, observer->last_sample_);
+  EXPECT_EQ(3, observer->num_calls);
+  EXPECT_EQ(2, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestRateCounter_IntervalsWithoutSamplesIgnored) {
@@ -508,13 +508,13 @@ TEST_F(StatsCounterTest, TestRateCounter_IntervalsWithoutSamplesIgnored) {
   // Trigger process (sample included in next interval).
   counter.Add(kSample2);
   // [25:1], 2 intervals passed (1 without samples -> ignored).
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(25, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(25, observer->last_sample);
   // Make next interval pass and verify stats: [10:1],[25:1]
   clock_.AdvanceTimeMilliseconds(1);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(10, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(10, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestRateCounter_IntervalsWithoutSamplesIncluded) {
@@ -530,14 +530,14 @@ TEST_F(StatsCounterTest, TestRateCounter_IntervalsWithoutSamplesIncluded) {
   // Trigger process (sample included in next interval).
   counter.Add(kSample2);
   // [0:1],[25:1], 2 intervals passed (1 without samples -> zero reported).
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(0, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(0, observer->last_sample);
   // Make last interval pass and verify stats: [0:1],[10:1],[25:1]
   clock_.AdvanceTimeMilliseconds(1);
   AggregatedStats stats = counter.ProcessAndGetStats();
   EXPECT_EQ(25, stats.max);
-  EXPECT_EQ(3, observer->num_calls_);
-  EXPECT_EQ(10, observer->last_sample_);
+  EXPECT_EQ(3, observer->num_calls);
+  EXPECT_EQ(10, observer->last_sample);
 }
 
 TEST_F(StatsCounterTest, TestRateAccCounter_IntervalsWithoutSamplesIncluded) {
@@ -554,22 +554,22 @@ TEST_F(StatsCounterTest, TestRateAccCounter_IntervalsWithoutSamplesIncluded) {
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs * 4 - 1);
   // Trigger process and verify stats: [0:2][6:1]
   counter.ProcessAndGetStats();
-  EXPECT_EQ(3, observer->num_calls_);
-  EXPECT_EQ(0, observer->last_sample_);
+  EXPECT_EQ(3, observer->num_calls);
+  EXPECT_EQ(0, observer->last_sample);
   // Make next interval pass (1 w/o samples -> zero reported), [0:3][6:1]
   clock_.AdvanceTimeMilliseconds(1);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(4, observer->num_calls_);
-  EXPECT_EQ(0, observer->last_sample_);
+  EXPECT_EQ(4, observer->num_calls);
+  EXPECT_EQ(0, observer->last_sample);
   // Insert sample and advance non-complete interval, no change, [0:3][6:1]
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs - 1);
   counter.Set(60, kStreamId);
-  EXPECT_EQ(4, observer->num_calls_);
+  EXPECT_EQ(4, observer->num_calls);
   // Make next interval pass, [0:3][6:1][24:1]
   clock_.AdvanceTimeMilliseconds(1);
   AggregatedStats stats = counter.ProcessAndGetStats();
-  EXPECT_EQ(5, observer->num_calls_);
-  EXPECT_EQ(24, observer->last_sample_);
+  EXPECT_EQ(5, observer->num_calls);
+  EXPECT_EQ(24, observer->last_sample);
   EXPECT_EQ(6, stats.average);
 }
 
@@ -583,22 +583,22 @@ TEST_F(StatsCounterTest, TestRateAccCounter_IntervalsWithoutSamplesIgnored) {
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs * 4 - 1);
   // Trigger process and verify stats: [6:1]
   counter.ProcessAndGetStats();
-  EXPECT_EQ(1, observer->num_calls_);
-  EXPECT_EQ(6, observer->last_sample_);
+  EXPECT_EQ(1, observer->num_calls);
+  EXPECT_EQ(6, observer->last_sample);
   // Make next interval pass (1 w/o samples -> ignored), [6:1]
   clock_.AdvanceTimeMilliseconds(1);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(1, observer->num_calls_);
+  EXPECT_EQ(1, observer->num_calls);
   // Insert sample and advance non-complete interval, no change, [6:1]
   clock_.AdvanceTimeMilliseconds(kDefaultProcessIntervalMs - 1);
   counter.Set(60, kStreamId);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(1, observer->num_calls_);
+  EXPECT_EQ(1, observer->num_calls);
   // Make next interval pass, [6:1][24:1]
   clock_.AdvanceTimeMilliseconds(1);
   counter.ProcessAndGetStats();
-  EXPECT_EQ(2, observer->num_calls_);
-  EXPECT_EQ(24, observer->last_sample_);
+  EXPECT_EQ(2, observer->num_calls);
+  EXPECT_EQ(24, observer->last_sample);
 }
 
 }  // namespace webrtc

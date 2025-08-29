@@ -70,11 +70,11 @@ static_assert(!std::is_abstract_v<MockDataChannelSink>);
 class Peer {
  public:
   Peer()
-      : fake_dtls_transport_(kTransportName, kComponent),
-        simulated_clock_(1000),
-        env_(CreateEnvironment(&simulated_clock_)) {
+      : fake_dtls_transport(kTransportName, kComponent),
+        simulated_clock(1000),
+        env(CreateEnvironment(&simulated_clock)) {
     auto socket_ptr = std::make_unique<dcsctp::MockDcSctpSocket>();
-    socket_ = socket_ptr.get();
+    socket = socket_ptr.get();
 
     auto mock_dcsctp_socket_factory =
         std::make_unique<dcsctp::MockDcSctpSocketFactory>();
@@ -82,36 +82,36 @@ class Peer {
         .Times(1)
         .WillOnce(Return(ByMove(std::move(socket_ptr))));
 
-    sctp_transport_ = std::make_unique<DcSctpTransport>(
-        env_, Thread::Current(), &fake_dtls_transport_,
+    sctp_transport = std::make_unique<DcSctpTransport>(
+        env, Thread::Current(), &fake_dtls_transport,
         std::move(mock_dcsctp_socket_factory));
-    sctp_transport_->SetDataChannelSink(&sink_);
-    sctp_transport_->SetOnConnectedCallback([this]() { sink_.OnConnected(); });
+    sctp_transport->SetDataChannelSink(&sink);
+    sctp_transport->SetOnConnectedCallback([this]() { sink.OnConnected(); });
   }
 
-  FakeDtlsTransport fake_dtls_transport_;
-  SimulatedClock simulated_clock_;
-  Environment env_;
-  dcsctp::MockDcSctpSocket* socket_;
-  std::unique_ptr<DcSctpTransport> sctp_transport_;
-  NiceMock<MockDataChannelSink> sink_;
+  FakeDtlsTransport fake_dtls_transport;
+  SimulatedClock simulated_clock;
+  Environment env;
+  dcsctp::MockDcSctpSocket* socket;
+  std::unique_ptr<DcSctpTransport> sctp_transport;
+  NiceMock<MockDataChannelSink> sink;
 };
 }  // namespace
 
 TEST(DcSctpTransportTest, OpenSequence) {
   AutoThread main_thread;
   Peer peer_a;
-  peer_a.fake_dtls_transport_.SetWritable(true);
+  peer_a.fake_dtls_transport.SetWritable(true);
 
-  EXPECT_CALL(*peer_a.socket_, Connect)
+  EXPECT_CALL(*peer_a.socket, Connect)
       .Times(1)
-      .WillOnce(Invoke(peer_a.sctp_transport_.get(),
+      .WillOnce(Invoke(peer_a.sctp_transport.get(),
                        &dcsctp::DcSctpSocketCallbacks::OnConnected));
-  EXPECT_CALL(peer_a.sink_, OnReadyToSend);
-  EXPECT_CALL(peer_a.sink_, OnConnected);
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
+  EXPECT_CALL(peer_a.sink, OnReadyToSend);
+  EXPECT_CALL(peer_a.sink, OnConnected);
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
 }
 
 // Tests that the close sequence invoked from one end results in the stream to
@@ -120,46 +120,45 @@ TEST(DcSctpTransportTest, CloseSequence) {
   AutoThread main_thread;
   Peer peer_a;
   Peer peer_b;
-  peer_a.fake_dtls_transport_.SetDestination(&peer_b.fake_dtls_transport_,
-                                             false);
+  peer_a.fake_dtls_transport.SetDestination(&peer_b.fake_dtls_transport, false);
   {
     InSequence sequence;
 
     EXPECT_CALL(
-        *peer_a.socket_,
+        *peer_a.socket,
         SetStreamPriority(dcsctp::StreamID(1),
                           dcsctp::StreamPriority(kDefaultPriority.value())));
-    EXPECT_CALL(*peer_a.socket_, ResetStreams(ElementsAre(dcsctp::StreamID(1))))
+    EXPECT_CALL(*peer_a.socket, ResetStreams(ElementsAre(dcsctp::StreamID(1))))
         .WillOnce(Return(dcsctp::ResetStreamsStatus::kPerformed));
 
-    EXPECT_CALL(*peer_b.socket_, ResetStreams(ElementsAre(dcsctp::StreamID(1))))
+    EXPECT_CALL(*peer_b.socket, ResetStreams(ElementsAre(dcsctp::StreamID(1))))
         .WillOnce(Return(dcsctp::ResetStreamsStatus::kPerformed));
 
-    EXPECT_CALL(peer_a.sink_, OnChannelClosing(1)).Times(0);
-    EXPECT_CALL(peer_b.sink_, OnChannelClosing(1));
-    EXPECT_CALL(peer_a.sink_, OnChannelClosed(1));
-    EXPECT_CALL(peer_b.sink_, OnChannelClosed(1));
+    EXPECT_CALL(peer_a.sink, OnChannelClosing(1)).Times(0);
+    EXPECT_CALL(peer_b.sink, OnChannelClosing(1));
+    EXPECT_CALL(peer_a.sink, OnChannelClosed(1));
+    EXPECT_CALL(peer_b.sink, OnChannelClosed(1));
   }
 
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
-  peer_b.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
-  peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_b.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->ResetStream(1);
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
+  peer_b.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
+  peer_a.sctp_transport->OpenStream(1, kDefaultPriority);
+  peer_b.sctp_transport->OpenStream(1, kDefaultPriority);
+  peer_a.sctp_transport->ResetStream(1);
 
   // Simulate the callbacks from the stream resets
   dcsctp::StreamID streams[1] = {dcsctp::StreamID(1)};
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport.get())
       ->OnStreamsResetPerformed(streams);
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_b.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_b.sctp_transport.get())
       ->OnIncomingStreamsReset(streams);
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport.get())
       ->OnIncomingStreamsReset(streams);
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_b.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_b.sctp_transport.get())
       ->OnStreamsResetPerformed(streams);
 }
 
@@ -170,43 +169,42 @@ TEST(DcSctpTransportTest, CloseSequenceSimultaneous) {
   AutoThread main_thread;
   Peer peer_a;
   Peer peer_b;
-  peer_a.fake_dtls_transport_.SetDestination(&peer_b.fake_dtls_transport_,
-                                             false);
+  peer_a.fake_dtls_transport.SetDestination(&peer_b.fake_dtls_transport, false);
   {
     InSequence sequence;
 
-    EXPECT_CALL(*peer_a.socket_, ResetStreams(ElementsAre(dcsctp::StreamID(1))))
+    EXPECT_CALL(*peer_a.socket, ResetStreams(ElementsAre(dcsctp::StreamID(1))))
         .WillOnce(Return(dcsctp::ResetStreamsStatus::kPerformed));
 
-    EXPECT_CALL(*peer_b.socket_, ResetStreams(ElementsAre(dcsctp::StreamID(1))))
+    EXPECT_CALL(*peer_b.socket, ResetStreams(ElementsAre(dcsctp::StreamID(1))))
         .WillOnce(Return(dcsctp::ResetStreamsStatus::kPerformed));
 
-    EXPECT_CALL(peer_a.sink_, OnChannelClosing(1)).Times(0);
-    EXPECT_CALL(peer_b.sink_, OnChannelClosing(1)).Times(0);
-    EXPECT_CALL(peer_a.sink_, OnChannelClosed(1));
-    EXPECT_CALL(peer_b.sink_, OnChannelClosed(1));
+    EXPECT_CALL(peer_a.sink, OnChannelClosing(1)).Times(0);
+    EXPECT_CALL(peer_b.sink, OnChannelClosing(1)).Times(0);
+    EXPECT_CALL(peer_a.sink, OnChannelClosed(1));
+    EXPECT_CALL(peer_b.sink, OnChannelClosed(1));
   }
 
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
-  peer_b.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
-  peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_b.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->ResetStream(1);
-  peer_b.sctp_transport_->ResetStream(1);
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
+  peer_b.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
+  peer_a.sctp_transport->OpenStream(1, kDefaultPriority);
+  peer_b.sctp_transport->OpenStream(1, kDefaultPriority);
+  peer_a.sctp_transport->ResetStream(1);
+  peer_b.sctp_transport->ResetStream(1);
 
   // Simulate the callbacks from the stream resets
   dcsctp::StreamID streams[1] = {dcsctp::StreamID(1)};
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport.get())
       ->OnStreamsResetPerformed(streams);
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_b.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_b.sctp_transport.get())
       ->OnStreamsResetPerformed(streams);
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport.get())
       ->OnIncomingStreamsReset(streams);
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_b.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_b.sctp_transport.get())
       ->OnIncomingStreamsReset(streams);
 }
 
@@ -218,35 +216,35 @@ TEST(DcSctpTransportTest, SetStreamPriority) {
     InSequence sequence;
 
     EXPECT_CALL(
-        *peer_a.socket_,
+        *peer_a.socket,
         SetStreamPriority(dcsctp::StreamID(1), dcsctp::StreamPriority(1337)));
     EXPECT_CALL(
-        *peer_a.socket_,
+        *peer_a.socket,
         SetStreamPriority(dcsctp::StreamID(2), dcsctp::StreamPriority(3141)));
   }
 
-  EXPECT_CALL(*peer_a.socket_, Send(_, _)).Times(0);
+  EXPECT_CALL(*peer_a.socket, Send(_, _)).Times(0);
 
-  peer_a.sctp_transport_->OpenStream(1, PriorityValue(1337));
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
-  peer_a.sctp_transport_->OpenStream(2, PriorityValue(3141));
+  peer_a.sctp_transport->OpenStream(1, PriorityValue(1337));
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
+  peer_a.sctp_transport->OpenStream(2, PriorityValue(3141));
 }
 
 TEST(DcSctpTransportTest, DiscardMessageClosedChannel) {
   AutoThread main_thread;
   Peer peer_a;
 
-  EXPECT_CALL(*peer_a.socket_, Send(_, _)).Times(0);
+  EXPECT_CALL(*peer_a.socket, Send(_, _)).Times(0);
 
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
 
   SendDataParams params;
   CopyOnWriteBuffer payload;
-  EXPECT_EQ(peer_a.sctp_transport_->SendData(1, params, payload).type(),
+  EXPECT_EQ(peer_a.sctp_transport->SendData(1, params, payload).type(),
             RTCErrorType::INVALID_STATE);
 }
 
@@ -254,17 +252,17 @@ TEST(DcSctpTransportTest, DiscardMessageClosingChannel) {
   AutoThread main_thread;
   Peer peer_a;
 
-  EXPECT_CALL(*peer_a.socket_, Send(_, _)).Times(0);
+  EXPECT_CALL(*peer_a.socket, Send(_, _)).Times(0);
 
-  peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
-  peer_a.sctp_transport_->ResetStream(1);
+  peer_a.sctp_transport->OpenStream(1, kDefaultPriority);
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
+  peer_a.sctp_transport->ResetStream(1);
 
   SendDataParams params;
   CopyOnWriteBuffer payload;
-  EXPECT_EQ(peer_a.sctp_transport_->SendData(1, params, payload).type(),
+  EXPECT_EQ(peer_a.sctp_transport->SendData(1, params, payload).type(),
             RTCErrorType::INVALID_STATE);
 }
 
@@ -273,32 +271,32 @@ TEST(DcSctpTransportTest, SendDataOpenChannel) {
   Peer peer_a;
   dcsctp::DcSctpOptions options;
 
-  EXPECT_CALL(*peer_a.socket_, Send(_, _)).Times(1);
-  EXPECT_CALL(*peer_a.socket_, options()).WillOnce(ReturnPointee(&options));
+  EXPECT_CALL(*peer_a.socket, Send(_, _)).Times(1);
+  EXPECT_CALL(*peer_a.socket, options()).WillOnce(ReturnPointee(&options));
 
-  peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
+  peer_a.sctp_transport->OpenStream(1, kDefaultPriority);
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
 
   SendDataParams params;
   CopyOnWriteBuffer payload;
-  EXPECT_TRUE(peer_a.sctp_transport_->SendData(1, params, payload).ok());
+  EXPECT_TRUE(peer_a.sctp_transport->SendData(1, params, payload).ok());
 }
 
 TEST(DcSctpTransportTest, DeliversMessage) {
   AutoThread main_thread;
   Peer peer_a;
 
-  EXPECT_CALL(peer_a.sink_, OnDataReceived(1, DataMessageType::kBinary, _))
+  EXPECT_CALL(peer_a.sink, OnDataReceived(1, DataMessageType::kBinary, _))
       .Times(1);
 
-  peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
+  peer_a.sctp_transport->OpenStream(1, kDefaultPriority);
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
 
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport.get())
       ->OnMessageReceived(
           dcsctp::DcSctpMessage(dcsctp::StreamID(1), dcsctp::PPID(53), {0}));
 }
@@ -307,14 +305,14 @@ TEST(DcSctpTransportTest, DropMessageWithUnknownPpid) {
   AutoThread main_thread;
   Peer peer_a;
 
-  EXPECT_CALL(peer_a.sink_, OnDataReceived(_, _, _)).Times(0);
+  EXPECT_CALL(peer_a.sink, OnDataReceived(_, _, _)).Times(0);
 
-  peer_a.sctp_transport_->OpenStream(1, kDefaultPriority);
-  peer_a.sctp_transport_->Start({.local_port = 5000,
-                                 .remote_port = 5000,
-                                 .max_message_size = 256 * 1024});
+  peer_a.sctp_transport->OpenStream(1, kDefaultPriority);
+  peer_a.sctp_transport->Start({.local_port = 5000,
+                                .remote_port = 5000,
+                                .max_message_size = 256 * 1024});
 
-  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport_.get())
+  static_cast<dcsctp::DcSctpSocketCallbacks*>(peer_a.sctp_transport.get())
       ->OnMessageReceived(
           dcsctp::DcSctpMessage(dcsctp::StreamID(1), dcsctp::PPID(1337), {0}));
 }

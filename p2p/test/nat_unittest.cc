@@ -341,73 +341,73 @@ TEST(NatTest, TestVirtualIPv6) {
 class NatTcpTest : public ::testing::Test, public sigslot::has_slots<> {
  public:
   NatTcpTest()
-      : int_addr_("192.168.0.1", 0),
-        ext_addr_("10.0.0.1", 0),
-        connected_(false),
-        int_vss_(new TestVirtualSocketServer()),
-        ext_vss_(new TestVirtualSocketServer()),
-        int_thread_(new Thread(int_vss_.get())),
-        ext_thread_(new Thread(ext_vss_.get())),
-        nat_(new NATServer(NAT_OPEN_CONE,
-                           *int_thread_,
-                           int_vss_.get(),
-                           int_addr_,
-                           int_addr_,
-                           *ext_thread_,
-                           ext_vss_.get(),
-                           ext_addr_)),
-        natsf_(new NATSocketFactory(int_vss_.get(),
-                                    nat_->internal_udp_address(),
-                                    nat_->internal_tcp_address())) {
-    int_thread_->Start();
-    ext_thread_->Start();
+      : int_addr("192.168.0.1", 0),
+        ext_addr("10.0.0.1", 0),
+        connected(false),
+        int_vss(new TestVirtualSocketServer()),
+        ext_vss(new TestVirtualSocketServer()),
+        int_thread(new Thread(int_vss.get())),
+        ext_thread(new Thread(ext_vss.get())),
+        nat(new NATServer(NAT_OPEN_CONE,
+                          *int_thread,
+                          int_vss.get(),
+                          int_addr,
+                          int_addr,
+                          *ext_thread,
+                          ext_vss.get(),
+                          ext_addr)),
+        natsf(new NATSocketFactory(int_vss.get(),
+                                   nat->internal_udp_address(),
+                                   nat->internal_tcp_address())) {
+    int_thread->Start();
+    ext_thread->Start();
   }
 
-  void OnConnectEvent(Socket* socket) { connected_ = true; }
+  void OnConnectEvent(Socket* socket) { connected = true; }
 
   void OnAcceptEvent(Socket* socket) {
-    accepted_.reset(server_->Accept(nullptr));
+    accepted.reset(server->Accept(nullptr));
   }
 
   void OnCloseEvent(Socket* socket, int error) {}
 
   void ConnectEvents() {
-    server_->SignalReadEvent.connect(this, &NatTcpTest::OnAcceptEvent);
-    client_->SignalConnectEvent.connect(this, &NatTcpTest::OnConnectEvent);
+    server->SignalReadEvent.connect(this, &NatTcpTest::OnAcceptEvent);
+    client->SignalConnectEvent.connect(this, &NatTcpTest::OnConnectEvent);
   }
 
-  SocketAddress int_addr_;
-  SocketAddress ext_addr_;
-  bool connected_;
-  std::unique_ptr<TestVirtualSocketServer> int_vss_;
-  std::unique_ptr<TestVirtualSocketServer> ext_vss_;
-  std::unique_ptr<Thread> int_thread_;
-  std::unique_ptr<Thread> ext_thread_;
-  std::unique_ptr<NATServer> nat_;
-  std::unique_ptr<NATSocketFactory> natsf_;
-  std::unique_ptr<Socket> client_;
-  std::unique_ptr<Socket> server_;
-  std::unique_ptr<Socket> accepted_;
+  SocketAddress int_addr;
+  SocketAddress ext_addr;
+  bool connected;
+  std::unique_ptr<TestVirtualSocketServer> int_vss;
+  std::unique_ptr<TestVirtualSocketServer> ext_vss;
+  std::unique_ptr<Thread> int_thread;
+  std::unique_ptr<Thread> ext_thread;
+  std::unique_ptr<NATServer> nat;
+  std::unique_ptr<NATSocketFactory> natsf;
+  std::unique_ptr<Socket> client;
+  std::unique_ptr<Socket> server;
+  std::unique_ptr<Socket> accepted;
 };
 
 TEST_F(NatTcpTest, DISABLED_TestConnectOut) {
-  server_.reset(ext_vss_->CreateSocket(AF_INET, SOCK_STREAM));
-  server_->Bind(ext_addr_);
-  server_->Listen(5);
+  server.reset(ext_vss->CreateSocket(AF_INET, SOCK_STREAM));
+  server->Bind(ext_addr);
+  server->Listen(5);
 
-  client_.reset(natsf_->CreateSocket(AF_INET, SOCK_STREAM));
-  EXPECT_GE(0, client_->Bind(int_addr_));
-  EXPECT_GE(0, client_->Connect(server_->GetLocalAddress()));
+  client.reset(natsf->CreateSocket(AF_INET, SOCK_STREAM));
+  EXPECT_GE(0, client->Bind(int_addr));
+  EXPECT_GE(0, client->Connect(server->GetLocalAddress()));
 
   ConnectEvents();
 
-  EXPECT_THAT(WaitUntil([&] { return connected_; }, ::testing::IsTrue()),
+  EXPECT_THAT(WaitUntil([&] { return connected; }, ::testing::IsTrue()),
               IsRtcOk());
-  EXPECT_EQ(client_->GetRemoteAddress(), server_->GetLocalAddress());
-  EXPECT_EQ(accepted_->GetRemoteAddress().ipaddr(), ext_addr_.ipaddr());
+  EXPECT_EQ(client->GetRemoteAddress(), server->GetLocalAddress());
+  EXPECT_EQ(accepted->GetRemoteAddress().ipaddr(), ext_addr.ipaddr());
 
-  std::unique_ptr<TestClient> in(CreateTCPTestClient(client_.release()));
-  std::unique_ptr<TestClient> out(CreateTCPTestClient(accepted_.release()));
+  std::unique_ptr<TestClient> in(CreateTCPTestClient(client.release()));
+  std::unique_ptr<TestClient> out(CreateTCPTestClient(accepted.release()));
 
   const char* buf = "test_packet";
   size_t len = strlen(buf);

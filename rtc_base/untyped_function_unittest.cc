@@ -209,10 +209,10 @@ TEST(UntypedFunction, MoveOnlyCallable) {
 
 class Destroyer {
  public:
-  explicit Destroyer(int& destroy_count) : destroy_count_(&destroy_count) {}
-  ~Destroyer() { ++*destroy_count_; }
+  explicit Destroyer(int& destroy_count) : destroy_count(&destroy_count) {}
+  ~Destroyer() { ++*destroy_count; }
   int operator()() { return 72; }
-  int* destroy_count_;
+  int* destroy_count;
 };
 
 TEST(UntypedFunction, CallableIsDestroyed) {

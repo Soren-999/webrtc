@@ -25,10 +25,10 @@ namespace test {
 class VideoFileWriterTest : public ::testing::Test {
  public:
   void SetUp() override {
-    video_filename_ = TempFilename(test::OutputPath(), "test_video_file.y4m");
+    video_filename = TempFilename(test::OutputPath(), "test_video_file.y4m");
 
     // Create simple test video of size 6x4.
-    FILE* file = fopen(video_filename_.c_str(), "wb");
+    FILE* file = fopen(video_filename.c_str(), "wb");
     ASSERT_TRUE(file != nullptr);
     fprintf(file, "YUV4MPEG2 W6 H4 F60:1 C420 dummyParam\n");
     fprintf(file, "FRAME\n");
@@ -44,84 +44,84 @@ class VideoFileWriterTest : public ::testing::Test {
     fclose(file);
 
     // Open the newly created file.
-    video_ = test::OpenY4mFile(video_filename_);
-    ASSERT_TRUE(video_);
-    ASSERT_EQ(video_->number_of_frames(), 2u);
+    video = test::OpenY4mFile(video_filename);
+    ASSERT_TRUE(video);
+    ASSERT_EQ(video->number_of_frames(), 2u);
   }
 
   void TearDown() override {
-    if (!video_filename_.empty()) {
-      RemoveFile(video_filename_);
+    if (!video_filename.empty()) {
+      RemoveFile(video_filename);
     }
-    if (!written_video_filename_.empty()) {
-      RemoveFile(written_video_filename_);
+    if (!written_video_filename.empty()) {
+      RemoveFile(written_video_filename);
     }
   }
 
   // Write and read Y4M file.
   void WriteVideoY4m() {
     // Cleanup existing file if any.
-    if (!written_video_filename_.empty()) {
-      RemoveFile(written_video_filename_);
+    if (!written_video_filename.empty()) {
+      RemoveFile(written_video_filename);
     }
     // Create an unique filename, e.g. test_video_file2.y4mZapata.
-    written_video_filename_ =
+    written_video_filename =
         TempFilename(test::OutputPath(), "test_video_file2.y4m");
-    test::WriteY4mVideoToFile(video_, written_video_filename_, fps);
-    written_video_ = test::OpenY4mFile(written_video_filename_);
-    ASSERT_TRUE(written_video_);
+    test::WriteY4mVideoToFile(video, written_video_filename, fps);
+    written_video = test::OpenY4mFile(written_video_filename);
+    ASSERT_TRUE(written_video);
   }
 
   // Write and read YUV file.
   void WriteVideoYuv() {
     // Cleanup existing file if any.
-    if (!written_video_filename_.empty()) {
-      RemoveFile(written_video_filename_);
+    if (!written_video_filename.empty()) {
+      RemoveFile(written_video_filename);
     }
     // Create an unique filename, e.g. test_video_file2.yuvZapata.
-    written_video_filename_ =
+    written_video_filename =
         TempFilename(test::OutputPath(), "test_video_file2.yuv");
-    test::WriteYuvVideoToFile(video_, written_video_filename_, fps);
-    written_video_ = test::OpenYuvFile(written_video_filename_, width, height);
-    ASSERT_TRUE(written_video_);
+    test::WriteYuvVideoToFile(video, written_video_filename, fps);
+    written_video = test::OpenYuvFile(written_video_filename, width, height);
+    ASSERT_TRUE(written_video);
   }
 
   const int width = 6;
   const int height = 4;
   const int fps = 60;
-  scoped_refptr<test::Video> video_;
-  scoped_refptr<test::Video> written_video_;
+  scoped_refptr<test::Video> video;
+  scoped_refptr<test::Video> written_video;
   // Each video object must be backed by file!
-  std::string video_filename_;
-  std::string written_video_filename_;
+  std::string video_filename;
+  std::string written_video_filename;
 };
 
 TEST_F(VideoFileWriterTest, TestParsingFileHeaderY4m) {
   WriteVideoY4m();
-  EXPECT_EQ(video_->width(), written_video_->width());
-  EXPECT_EQ(video_->height(), written_video_->height());
+  EXPECT_EQ(video->width(), written_video->width());
+  EXPECT_EQ(video->height(), written_video->height());
 }
 
 TEST_F(VideoFileWriterTest, TestParsingFileHeaderYuv) {
   WriteVideoYuv();
-  EXPECT_EQ(video_->width(), written_video_->width());
-  EXPECT_EQ(video_->height(), written_video_->height());
+  EXPECT_EQ(video->width(), written_video->width());
+  EXPECT_EQ(video->height(), written_video->height());
 }
 
 TEST_F(VideoFileWriterTest, TestParsingNumberOfFramesY4m) {
   WriteVideoY4m();
-  EXPECT_EQ(video_->number_of_frames(), written_video_->number_of_frames());
+  EXPECT_EQ(video->number_of_frames(), written_video->number_of_frames());
 }
 
 TEST_F(VideoFileWriterTest, TestParsingNumberOfFramesYuv) {
   WriteVideoYuv();
-  EXPECT_EQ(video_->number_of_frames(), written_video_->number_of_frames());
+  EXPECT_EQ(video->number_of_frames(), written_video->number_of_frames());
 }
 
 TEST_F(VideoFileWriterTest, TestPixelContentY4m) {
   WriteVideoY4m();
   int cnt = 0;
-  for (const scoped_refptr<I420BufferInterface> frame : *written_video_) {
+  for (const scoped_refptr<I420BufferInterface> frame : *written_video) {
     for (int i = 0; i < width * height; ++i, ++cnt)
       EXPECT_EQ(cnt, frame->DataY()[i]);
     for (int i = 0; i < width / 2 * height / 2; ++i, ++cnt)
@@ -134,7 +134,7 @@ TEST_F(VideoFileWriterTest, TestPixelContentY4m) {
 TEST_F(VideoFileWriterTest, TestPixelContentYuv) {
   WriteVideoYuv();
   int cnt = 0;
-  for (const scoped_refptr<I420BufferInterface> frame : *written_video_) {
+  for (const scoped_refptr<I420BufferInterface> frame : *written_video) {
     for (int i = 0; i < width * height; ++i, ++cnt)
       EXPECT_EQ(cnt, frame->DataY()[i]);
     for (int i = 0; i < width / 2 * height / 2; ++i, ++cnt)

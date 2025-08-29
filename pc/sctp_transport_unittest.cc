@@ -119,20 +119,20 @@ class TestSctpTransportObserver : public SctpTransportObserverInterface {
 
 class SctpTransportTest : public ::testing::Test {
  public:
-  SctpTransport* transport() { return transport_.get(); }
-  SctpTransportObserverInterface* observer() { return &observer_; }
+  SctpTransport* transport() { return transport.get(); }
+  SctpTransportObserverInterface* observer() { return &observer; }
 
   void CreateTransport() {
     std::unique_ptr<DtlsTransportInternal> cricket_transport =
         std::make_unique<FakeDtlsTransport>("audio",
                                             ICE_CANDIDATE_COMPONENT_RTP);
-    dtls_transport_ =
+    dtls_transport =
         make_ref_counted<DtlsTransport>(std::move(cricket_transport));
 
     auto cricket_sctp_transport =
         absl::WrapUnique(new FakeCricketSctpTransport());
-    transport_ = make_ref_counted<SctpTransport>(
-        std::move(cricket_sctp_transport), dtls_transport_);
+    transport = make_ref_counted<SctpTransport>(
+        std::move(cricket_sctp_transport), dtls_transport);
   }
 
   void CompleteSctpHandshake() {
@@ -144,13 +144,13 @@ class SctpTransportTest : public ::testing::Test {
   }
 
   FakeCricketSctpTransport* CricketSctpTransport() {
-    return static_cast<FakeCricketSctpTransport*>(transport_->internal());
+    return static_cast<FakeCricketSctpTransport*>(transport->internal());
   }
 
-  AutoThread main_thread_;
-  scoped_refptr<SctpTransport> transport_;
-  scoped_refptr<DtlsTransport> dtls_transport_;
-  TestSctpTransportObserver observer_;
+  AutoThread main_thread;
+  scoped_refptr<SctpTransport> transport;
+  scoped_refptr<DtlsTransport> dtls_transport;
+  TestSctpTransportObserver observer;
 };
 
 TEST(SctpTransportSimpleTest, CreateClearDelete) {
@@ -176,21 +176,21 @@ TEST_F(SctpTransportTest, EventsObservedWhenConnecting) {
   CreateTransport();
   transport()->RegisterObserver(observer());
   CompleteSctpHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.State(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.State(); },
                         ::testing::Eq(SctpTransportState::kConnected)),
               IsRtcOk());
-  EXPECT_THAT(observer_.States(), ElementsAre(SctpTransportState::kConnected));
+  EXPECT_THAT(observer.States(), ElementsAre(SctpTransportState::kConnected));
 }
 
 TEST_F(SctpTransportTest, CloseWhenClearing) {
   CreateTransport();
   transport()->RegisterObserver(observer());
   CompleteSctpHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.State(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.State(); },
                         ::testing::Eq(SctpTransportState::kConnected)),
               IsRtcOk());
   transport()->Clear();
-  ASSERT_THAT(WaitUntil([&] { return observer_.State(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.State(); },
                         ::testing::Eq(SctpTransportState::kClosed)),
               IsRtcOk());
 }
@@ -199,28 +199,28 @@ TEST_F(SctpTransportTest, MaxChannelsSignalled) {
   CreateTransport();
   transport()->RegisterObserver(observer());
   EXPECT_FALSE(transport()->Information().MaxChannels());
-  EXPECT_FALSE(observer_.LastReceivedInformation().MaxChannels());
+  EXPECT_FALSE(observer.LastReceivedInformation().MaxChannels());
   CompleteSctpHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.State(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.State(); },
                         ::testing::Eq(SctpTransportState::kConnected)),
               IsRtcOk());
   EXPECT_TRUE(transport()->Information().MaxChannels());
   EXPECT_EQ(kTestMaxSctpStreams, *(transport()->Information().MaxChannels()));
-  EXPECT_TRUE(observer_.LastReceivedInformation().MaxChannels());
+  EXPECT_TRUE(observer.LastReceivedInformation().MaxChannels());
   EXPECT_EQ(kTestMaxSctpStreams,
-            *(observer_.LastReceivedInformation().MaxChannels()));
+            *(observer.LastReceivedInformation().MaxChannels()));
 }
 
 TEST_F(SctpTransportTest, CloseWhenTransportCloses) {
   CreateTransport();
   transport()->RegisterObserver(observer());
   CompleteSctpHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.State(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.State(); },
                         ::testing::Eq(SctpTransportState::kConnected)),
               IsRtcOk());
-  static_cast<FakeDtlsTransport*>(dtls_transport_->internal())
+  static_cast<FakeDtlsTransport*>(dtls_transport->internal())
       ->SetDtlsState(DtlsTransportState::kClosed);
-  ASSERT_THAT(WaitUntil([&] { return observer_.State(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.State(); },
                         ::testing::Eq(SctpTransportState::kClosed)),
               IsRtcOk());
 }

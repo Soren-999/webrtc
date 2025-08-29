@@ -87,10 +87,10 @@ class FakeEncodedImageCallback : public EncodedImageCallback {
   Result OnEncodedImage(
       const EncodedImage& /* encoded_image */,
       const CodecSpecificInfo* /* codec_specific_info */) override {
-    ++callback_count_;
-    return Result(Result::OK, callback_count_);
+    ++callback_count;
+    return Result(Result::OK, callback_count);
   }
-  int callback_count_ = 0;
+  int callback_count = 0;
 };
 
 }  // namespace
@@ -118,57 +118,57 @@ class VideoEncoderSoftwareFallbackWrapperTestBase : public ::testing::Test {
 
     int32_t InitEncode(const VideoCodec* /* codec_settings */,
                        const VideoEncoder::Settings& /* settings */) override {
-      ++init_encode_count_;
-      return init_encode_return_code_;
+      ++init_encode_count;
+      return init_encode_return_code;
     }
 
     int32_t Encode(
         const VideoFrame& frame,
         const std::vector<VideoFrameType>* /* frame_types */) override {
-      ++encode_count_;
-      last_video_frame_ = frame;
-      if (encode_complete_callback_ &&
-          encode_return_code_ == WEBRTC_VIDEO_CODEC_OK) {
-        encode_complete_callback_->OnEncodedImage(EncodedImage(), nullptr);
+      ++encode_count;
+      last_video_frame = frame;
+      if (encode_complete_callback &&
+          encode_return_code == WEBRTC_VIDEO_CODEC_OK) {
+        encode_complete_callback->OnEncodedImage(EncodedImage(), nullptr);
       }
-      return encode_return_code_;
+      return encode_return_code;
     }
 
     int32_t RegisterEncodeCompleteCallback(
         EncodedImageCallback* callback) override {
-      encode_complete_callback_ = callback;
+      encode_complete_callback = callback;
       return WEBRTC_VIDEO_CODEC_OK;
     }
 
     int32_t Release() override {
-      ++release_count_;
+      ++release_count;
       return WEBRTC_VIDEO_CODEC_OK;
     }
 
     void SetRates(const RateControlParameters& /* parameters */) override {}
 
     EncoderInfo GetEncoderInfo() const override {
-      ++supports_native_handle_count_;
+      ++supports_native_handle_count;
       EncoderInfo info;
       info.scaling_settings = ScalingSettings(kLowThreshold, kHighThreshold);
-      info.supports_native_handle = supports_native_handle_;
-      info.implementation_name = implementation_name_;
-      if (is_qp_trusted_)
-        info.is_qp_trusted = is_qp_trusted_;
+      info.supports_native_handle = supports_native_handle;
+      info.implementation_name = implementation_name;
+      if (is_qp_trusted)
+        info.is_qp_trusted = is_qp_trusted;
       return info;
     }
 
-    int init_encode_count_ = 0;
-    int32_t init_encode_return_code_ = WEBRTC_VIDEO_CODEC_OK;
-    int32_t encode_return_code_ = WEBRTC_VIDEO_CODEC_OK;
-    int encode_count_ = 0;
-    EncodedImageCallback* encode_complete_callback_ = nullptr;
-    int release_count_ = 0;
-    mutable int supports_native_handle_count_ = 0;
-    bool supports_native_handle_ = false;
-    bool is_qp_trusted_ = false;
-    std::string implementation_name_ = "fake-encoder";
-    std::optional<VideoFrame> last_video_frame_;
+    int init_encode_count = 0;
+    int32_t init_encode_return_code = WEBRTC_VIDEO_CODEC_OK;
+    int32_t encode_return_code = WEBRTC_VIDEO_CODEC_OK;
+    int encode_count = 0;
+    EncodedImageCallback* encode_complete_callback = nullptr;
+    int release_count = 0;
+    mutable int supports_native_handle_count = 0;
+    bool supports_native_handle = false;
+    bool is_qp_trusted = false;
+    std::string implementation_name = "fake-encoder";
+    std::optional<VideoFrame> last_video_frame;
   };
 
   void InitEncode();
@@ -204,7 +204,7 @@ class VideoEncoderSoftwareFallbackWrapperTest
             CreateEnvironment(),
             std::unique_ptr<VideoEncoder>(fake_sw_encoder)),
         fake_sw_encoder_(fake_sw_encoder) {
-    fake_sw_encoder_->implementation_name_ = "fake_sw_encoder";
+    fake_sw_encoder_->implementation_name = "fake_sw_encoder";
   }
 
   CountingFakeEncoder* fake_sw_encoder_;
@@ -232,7 +232,7 @@ void VideoEncoderSoftwareFallbackWrapperTestBase::EncodeFrame(
 void VideoEncoderSoftwareFallbackWrapperTestBase::InitEncode() {
   if (!wrapper_initialized_) {
     fallback_wrapper_->RegisterEncodeCompleteCallback(&callback_);
-    EXPECT_EQ(&callback_, fake_encoder_->encode_complete_callback_);
+    EXPECT_EQ(&callback_, fake_encoder_->encode_complete_callback);
   }
 
   // Register fake encoder as main.
@@ -247,7 +247,7 @@ void VideoEncoderSoftwareFallbackWrapperTestBase::InitEncode() {
     fallback_wrapper_->Release();
   }
 
-  fake_encoder_->init_encode_return_code_ = WEBRTC_VIDEO_CODEC_OK;
+  fake_encoder_->init_encode_return_code = WEBRTC_VIDEO_CODEC_OK;
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK,
             fallback_wrapper_->InitEncode(&codec_, kSettings));
 
@@ -263,7 +263,7 @@ void VideoEncoderSoftwareFallbackWrapperTestBase::InitEncode() {
 void VideoEncoderSoftwareFallbackWrapperTestBase::UtilizeFallbackEncoder() {
   if (!wrapper_initialized_) {
     fallback_wrapper_->RegisterEncodeCompleteCallback(&callback_);
-    EXPECT_EQ(&callback_, fake_encoder_->encode_complete_callback_);
+    EXPECT_EQ(&callback_, fake_encoder_->encode_complete_callback);
   }
 
   // Register with failing fake encoder. Should succeed with VP8 fallback.
@@ -278,7 +278,7 @@ void VideoEncoderSoftwareFallbackWrapperTestBase::UtilizeFallbackEncoder() {
     fallback_wrapper_->Release();
   }
 
-  fake_encoder_->init_encode_return_code_ = WEBRTC_VIDEO_CODEC_ERROR;
+  fake_encoder_->init_encode_return_code = WEBRTC_VIDEO_CODEC_ERROR;
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK,
             fallback_wrapper_->InitEncode(&codec_, kSettings));
   fallback_wrapper_->SetRates(VideoEncoder::RateControlParameters(
@@ -286,11 +286,11 @@ void VideoEncoderSoftwareFallbackWrapperTestBase::UtilizeFallbackEncoder() {
           VideoBitrateAllocationParameters(300000, kFramerate)),
       kFramerate));
 
-  int callback_count = callback_.callback_count_;
-  int encode_count = fake_encoder_->encode_count_;
+  int callback_count = callback_.callback_count;
+  int encode_count = fake_encoder_->encode_count;
   EncodeFrame();
-  EXPECT_EQ(encode_count, fake_encoder_->encode_count_);
-  EXPECT_EQ(callback_count + 1, callback_.callback_count_);
+  EXPECT_EQ(encode_count, fake_encoder_->encode_count);
+  EXPECT_EQ(callback_count + 1, callback_.callback_count);
 }
 
 void VideoEncoderSoftwareFallbackWrapperTestBase::FallbackFromEncodeRequest() {
@@ -309,30 +309,30 @@ void VideoEncoderSoftwareFallbackWrapperTestBase::FallbackFromEncodeRequest() {
       rate_allocator_->Allocate(
           VideoBitrateAllocationParameters(300000, kFramerate)),
       kFramerate));
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
 
   // Have the non-fallback encoder request a software fallback.
-  fake_encoder_->encode_return_code_ = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
-  int callback_count = callback_.callback_count_;
-  int encode_count = fake_encoder_->encode_count_;
+  fake_encoder_->encode_return_code = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
+  int callback_count = callback_.callback_count;
+  int encode_count = fake_encoder_->encode_count;
   EncodeFrame();
   // Single encode request, which returned failure.
-  EXPECT_EQ(encode_count + 1, fake_encoder_->encode_count_);
-  EXPECT_EQ(callback_count + 1, callback_.callback_count_);
+  EXPECT_EQ(encode_count + 1, fake_encoder_->encode_count);
+  EXPECT_EQ(callback_count + 1, callback_.callback_count);
 }
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest, InitializesEncoder) {
   VideoCodec codec = {};
   fallback_wrapper_->InitEncode(&codec, kSettings);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
 }
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest, EncodeRequestsFallback) {
   FallbackFromEncodeRequest();
   // After fallback, further encodes shouldn't hit the fake encoder.
-  int encode_count = fake_encoder_->encode_count_;
+  int encode_count = fake_encoder_->encode_count;
   EncodeFrame();
-  EXPECT_EQ(encode_count, fake_encoder_->encode_count_);
+  EXPECT_EQ(encode_count, fake_encoder_->encode_count);
 }
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest, CanUtilizeFallbackEncoder) {
@@ -342,33 +342,33 @@ TEST_F(VideoEncoderSoftwareFallbackWrapperTest, CanUtilizeFallbackEncoder) {
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        InternalEncoderReleasedDuringFallback) {
-  EXPECT_EQ(0, fake_encoder_->init_encode_count_);
-  EXPECT_EQ(0, fake_encoder_->release_count_);
+  EXPECT_EQ(0, fake_encoder_->init_encode_count);
+  EXPECT_EQ(0, fake_encoder_->release_count);
 
   InitEncode();
 
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
-  EXPECT_EQ(0, fake_encoder_->release_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
+  EXPECT_EQ(0, fake_encoder_->release_count);
 
   UtilizeFallbackEncoder();
 
   // One successful InitEncode(), one failed.
-  EXPECT_EQ(2, fake_encoder_->init_encode_count_);
-  EXPECT_EQ(1, fake_encoder_->release_count_);
+  EXPECT_EQ(2, fake_encoder_->init_encode_count);
+  EXPECT_EQ(1, fake_encoder_->release_count);
 
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK, fallback_wrapper_->Release());
 
   // No extra release when the fallback is released.
-  EXPECT_EQ(2, fake_encoder_->init_encode_count_);
-  EXPECT_EQ(1, fake_encoder_->release_count_);
+  EXPECT_EQ(2, fake_encoder_->init_encode_count);
+  EXPECT_EQ(1, fake_encoder_->release_count);
 }
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        InternalEncoderNotEncodingDuringFallback) {
   UtilizeFallbackEncoder();
-  int encode_count = fake_encoder_->encode_count_;
+  int encode_count = fake_encoder_->encode_count;
   EncodeFrame();
-  EXPECT_EQ(encode_count, fake_encoder_->encode_count_);
+  EXPECT_EQ(encode_count, fake_encoder_->encode_count);
 
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK, fallback_wrapper_->Release());
 }
@@ -376,7 +376,7 @@ TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        CanRegisterCallbackWhileUsingFallbackEncoder) {
   InitEncode();
-  EXPECT_EQ(&callback_, fake_encoder_->encode_complete_callback_);
+  EXPECT_EQ(&callback_, fake_encoder_->encode_complete_callback);
 
   UtilizeFallbackEncoder();
 
@@ -384,38 +384,38 @@ TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
   // instead of the main encoder.
   FakeEncodedImageCallback callback2;
   fallback_wrapper_->RegisterEncodeCompleteCallback(&callback2);
-  EXPECT_EQ(&callback_, fake_encoder_->encode_complete_callback_);
+  EXPECT_EQ(&callback_, fake_encoder_->encode_complete_callback);
 
   // Encoding a frame using the fallback should arrive at the new callback.
   std::vector<VideoFrameType> types(1, VideoFrameType::kVideoFrameKey);
   frame_->set_rtp_timestamp(frame_->rtp_timestamp() + 1000);
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK, fallback_wrapper_->Encode(*frame_, &types));
-  EXPECT_EQ(callback2.callback_count_, 1);
+  EXPECT_EQ(callback2.callback_count, 1);
 
   // Re-initialize to use the main encoder, the new callback should be in use.
   InitEncode();
-  EXPECT_EQ(&callback2, fake_encoder_->encode_complete_callback_);
+  EXPECT_EQ(&callback2, fake_encoder_->encode_complete_callback);
 
   frame_->set_rtp_timestamp(frame_->rtp_timestamp() + 2000);
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK, fallback_wrapper_->Encode(*frame_, &types));
-  EXPECT_EQ(callback2.callback_count_, 2);
+  EXPECT_EQ(callback2.callback_count, 2);
 }
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        SupportsNativeHandleForwardedWithoutFallback) {
   fallback_wrapper_->GetEncoderInfo();
-  EXPECT_EQ(1, fake_encoder_->supports_native_handle_count_);
+  EXPECT_EQ(1, fake_encoder_->supports_native_handle_count);
 }
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        SupportsNativeHandleNotForwardedDuringFallback) {
   // Fake encoder signals support for native handle, default (libvpx) does not.
-  fake_encoder_->supports_native_handle_ = true;
+  fake_encoder_->supports_native_handle = true;
   EXPECT_TRUE(fallback_wrapper_->GetEncoderInfo().supports_native_handle);
   UtilizeFallbackEncoder();
   EXPECT_FALSE(fallback_wrapper_->GetEncoderInfo().supports_native_handle);
   // Both times, both encoders are queried.
-  EXPECT_EQ(2, fake_encoder_->supports_native_handle_count_);
+  EXPECT_EQ(2, fake_encoder_->supports_native_handle_count);
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK, fallback_wrapper_->Release());
 }
 
@@ -431,7 +431,7 @@ TEST_F(VideoEncoderSoftwareFallbackWrapperTest, ReportsImplementationName) {
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        IsQpTrustedNotForwardedDuringFallback) {
   // Fake encoder signals trusted QP, default (libvpx) does not.
-  fake_encoder_->is_qp_trusted_ = true;
+  fake_encoder_->is_qp_trusted = true;
   EXPECT_TRUE(fake_encoder_->GetEncoderInfo().is_qp_trusted.value_or(false));
   UtilizeFallbackEncoder();
   EXPECT_FALSE(fallback_wrapper_->GetEncoderInfo().is_qp_trusted.has_value());
@@ -441,52 +441,52 @@ TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        ReportsFallbackImplementationName) {
   UtilizeFallbackEncoder();
-  CheckLastEncoderName(fake_sw_encoder_->implementation_name_.c_str());
+  CheckLastEncoderName(fake_sw_encoder_->implementation_name.c_str());
 }
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        OnEncodeFallbackNativeFrameScaledIfFallbackDoesNotSupportNativeFrames) {
-  fake_encoder_->supports_native_handle_ = true;
-  fake_sw_encoder_->supports_native_handle_ = false;
+  fake_encoder_->supports_native_handle = true;
+  fake_sw_encoder_->supports_native_handle = false;
   InitEncode();
   int width = codec_.width * 2;
   int height = codec_.height * 2;
   VideoFrame native_frame = test::FakeNativeBuffer::CreateFrame(
       width, height, 0, 0, VideoRotation::kVideoRotation_0);
   std::vector<VideoFrameType> types(1, VideoFrameType::kVideoFrameKey);
-  fake_encoder_->encode_return_code_ = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
+  fake_encoder_->encode_return_code = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
 
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK,
             fallback_wrapper_->Encode(native_frame, &types));
-  EXPECT_EQ(1, fake_sw_encoder_->encode_count_);
-  ASSERT_TRUE(fake_sw_encoder_->last_video_frame_.has_value());
+  EXPECT_EQ(1, fake_sw_encoder_->encode_count);
+  ASSERT_TRUE(fake_sw_encoder_->last_video_frame.has_value());
   EXPECT_NE(VideoFrameBuffer::Type::kNative,
-            fake_sw_encoder_->last_video_frame_->video_frame_buffer()->type());
-  EXPECT_EQ(codec_.width, fake_sw_encoder_->last_video_frame_->width());
-  EXPECT_EQ(codec_.height, fake_sw_encoder_->last_video_frame_->height());
+            fake_sw_encoder_->last_video_frame->video_frame_buffer()->type());
+  EXPECT_EQ(codec_.width, fake_sw_encoder_->last_video_frame->width());
+  EXPECT_EQ(codec_.height, fake_sw_encoder_->last_video_frame->height());
 }
 
 TEST_F(VideoEncoderSoftwareFallbackWrapperTest,
        OnEncodeFallbackNativeFrameForwardedToFallbackIfItSupportsNativeFrames) {
-  fake_encoder_->supports_native_handle_ = true;
-  fake_sw_encoder_->supports_native_handle_ = true;
+  fake_encoder_->supports_native_handle = true;
+  fake_sw_encoder_->supports_native_handle = true;
   InitEncode();
   int width = codec_.width * 2;
   int height = codec_.height * 2;
   VideoFrame native_frame = test::FakeNativeBuffer::CreateFrame(
       width, height, 0, 0, VideoRotation::kVideoRotation_0);
   std::vector<VideoFrameType> types(1, VideoFrameType::kVideoFrameKey);
-  fake_encoder_->encode_return_code_ = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
+  fake_encoder_->encode_return_code = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
 
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK,
             fallback_wrapper_->Encode(native_frame, &types));
-  EXPECT_EQ(1, fake_sw_encoder_->encode_count_);
-  ASSERT_TRUE(fake_sw_encoder_->last_video_frame_.has_value());
+  EXPECT_EQ(1, fake_sw_encoder_->encode_count);
+  ASSERT_TRUE(fake_sw_encoder_->last_video_frame.has_value());
   EXPECT_EQ(VideoFrameBuffer::Type::kNative,
-            fake_sw_encoder_->last_video_frame_->video_frame_buffer()->type());
-  EXPECT_EQ(native_frame.width(), fake_sw_encoder_->last_video_frame_->width());
+            fake_sw_encoder_->last_video_frame->video_frame_buffer()->type());
+  EXPECT_EQ(native_frame.width(), fake_sw_encoder_->last_video_frame->width());
   EXPECT_EQ(native_frame.height(),
-            fake_sw_encoder_->last_video_frame_->height());
+            fake_sw_encoder_->last_video_frame->height());
 }
 
 class ForcedFallbackTest : public VideoEncoderSoftwareFallbackWrapperTestBase {
@@ -572,7 +572,7 @@ class ForcedFallbackTestDisabled : public ForcedFallbackTest {
 TEST_F(ForcedFallbackTestDisabled, NoFallbackWithoutFieldTrial) {
   // Resolution above max threshold.
   InitEncode(kWidth + 1, kHeight);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
   EncodeFrameAndVerifyLastName("fake-encoder");
 
   // Resolution at max threshold.
@@ -583,7 +583,7 @@ TEST_F(ForcedFallbackTestDisabled, NoFallbackWithoutFieldTrial) {
 TEST_F(ForcedFallbackTestEnabled, FallbackIfAtMaxResolutionLimit) {
   // Resolution above max threshold.
   InitEncode(kWidth + 1, kHeight);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
   EncodeFrameAndVerifyLastName("fake-encoder");
 
   // Resolution at max threshold.
@@ -594,7 +594,7 @@ TEST_F(ForcedFallbackTestEnabled, FallbackIfAtMaxResolutionLimit) {
 TEST_F(ForcedFallbackTestEnabled, FallbackIsKeptWhenInitEncodeIsCalled) {
   // Resolution above max threshold.
   InitEncode(kWidth + 1, kHeight);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
   EncodeFrameAndVerifyLastName("fake-encoder");
 
   // Resolution at max threshold.
@@ -603,14 +603,14 @@ TEST_F(ForcedFallbackTestEnabled, FallbackIsKeptWhenInitEncodeIsCalled) {
 
   // Re-initialize encoder, still expect fallback.
   InitEncode(kWidth / 2, kHeight / 2);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);  // No change.
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);  // No change.
   EncodeFrameAndVerifyLastName("libvpx");
 }
 
 TEST_F(ForcedFallbackTestEnabled, FallbackIsEndedWhenResolutionIsTooLarge) {
   // Resolution above max threshold.
   InitEncode(kWidth + 1, kHeight);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
   EncodeFrameAndVerifyLastName("fake-encoder");
 
   // Resolution at max threshold.
@@ -619,7 +619,7 @@ TEST_F(ForcedFallbackTestEnabled, FallbackIsEndedWhenResolutionIsTooLarge) {
 
   // Re-initialize encoder with a larger resolution, expect no fallback.
   InitEncode(kWidth + 1, kHeight);
-  EXPECT_EQ(2, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(2, fake_encoder_->init_encode_count);
   EncodeFrameAndVerifyLastName("fake-encoder");
 }
 
@@ -631,13 +631,13 @@ TEST_F(ForcedFallbackTestEnabled, FallbackIsEndedForNonValidSettings) {
   // Re-initialize encoder with invalid setting, expect no fallback.
   codec_.numberOfSimulcastStreams = 2;
   InitEncode(kWidth, kHeight);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
   EncodeFrameAndVerifyLastName("fake-encoder");
 
   // Re-initialize encoder with valid setting.
   codec_.numberOfSimulcastStreams = 1;
   InitEncode(kWidth, kHeight);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
   EncodeFrameAndVerifyLastName("libvpx");
 }
 
@@ -649,7 +649,7 @@ TEST_F(ForcedFallbackTestEnabled, MultipleStartEndFallback) {
     EncodeFrameAndVerifyLastName("libvpx");
     // Resolution above max threshold.
     InitEncode(kWidth + 1, kHeight);
-    EXPECT_EQ(i, fake_encoder_->init_encode_count_);
+    EXPECT_EQ(i, fake_encoder_->init_encode_count);
     EncodeFrameAndVerifyLastName("fake-encoder");
   }
 }
@@ -657,7 +657,7 @@ TEST_F(ForcedFallbackTestEnabled, MultipleStartEndFallback) {
 TEST_F(ForcedFallbackTestDisabled, GetScaleSettings) {
   // Resolution above max threshold.
   InitEncode(kWidth + 1, kHeight);
-  EXPECT_EQ(1, fake_encoder_->init_encode_count_);
+  EXPECT_EQ(1, fake_encoder_->init_encode_count);
   EncodeFrameAndVerifyLastName("fake-encoder");
 
   // Default min pixels per frame should be used.

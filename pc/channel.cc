@@ -59,20 +59,20 @@ namespace {
 // Finds a stream based on target's Primary SSRC or RIDs.
 // This struct is used in BaseChannel::UpdateLocalStreams_w.
 struct StreamFinder {
-  explicit StreamFinder(const StreamParams* target) : target_(target) {
+  explicit StreamFinder(const StreamParams* target) : target(target) {
     RTC_DCHECK(target);
   }
 
   bool operator()(const StreamParams& sp) const {
-    if (target_->has_ssrcs() && sp.has_ssrcs()) {
-      return sp.has_ssrc(target_->first_ssrc());
+    if (target->has_ssrcs() && sp.has_ssrcs()) {
+      return sp.has_ssrc(target->first_ssrc());
     }
 
-    if (!target_->has_rids() && !sp.has_rids()) {
+    if (!target->has_rids() && !sp.has_rids()) {
       return false;
     }
 
-    const std::vector<RidDescription>& target_rids = target_->rids();
+    const std::vector<RidDescription>& target_rids = target->rids();
     const std::vector<RidDescription>& source_rids = sp.rids();
     if (source_rids.size() != target_rids.size()) {
       return false;
@@ -86,7 +86,7 @@ struct StreamFinder {
                       });
   }
 
-  const StreamParams* target_;
+  const StreamParams* target;
 };
 
 void MediaChannelParametersFromMediaDescription(

@@ -501,7 +501,7 @@ TEST_F(StatsEndToEndTest, MAYBE_ContentTypeSwitches) {
    public:
     StatsObserver()
         : BaseTest(test::VideoTestConstants::kLongTimeout),
-          num_frames_received_(0) {}
+          num_frames_received(0) {}
 
     bool ShouldCreateReceivers() const override { return true; }
 
@@ -512,8 +512,8 @@ TEST_F(StatsEndToEndTest, MAYBE_ContentTypeSwitches) {
       if (video_frame.ntp_time_ms() > 0 &&
           Clock::GetRealTimeClock()->CurrentNtpInMilliseconds() >=
               video_frame.ntp_time_ms()) {
-        MutexLock lock(&mutex_);
-        ++num_frames_received_;
+        MutexLock lock(&mutex);
+        ++num_frames_received;
       }
     }
 
@@ -526,8 +526,8 @@ TEST_F(StatsEndToEndTest, MAYBE_ContentTypeSwitches) {
     bool MinNumberOfFramesReceived() const {
       // Have some room for frames with wrong content type during switch.
       const int kMinRequiredHistogramSamples = 200 + 50;
-      MutexLock lock(&mutex_);
-      return num_frames_received_ > kMinRequiredHistogramSamples;
+      MutexLock lock(&mutex);
+      return num_frames_received > kMinRequiredHistogramSamples;
     }
 
     // May be called several times.
@@ -535,13 +535,13 @@ TEST_F(StatsEndToEndTest, MAYBE_ContentTypeSwitches) {
       EXPECT_TRUE(Wait()) << "Timed out waiting for enough packets.";
       // Reset frame counter so next PerformTest() call will do something.
       {
-        MutexLock lock(&mutex_);
-        num_frames_received_ = 0;
+        MutexLock lock(&mutex);
+        num_frames_received = 0;
       }
     }
 
-    mutable Mutex mutex_;
-    int num_frames_received_ RTC_GUARDED_BY(&mutex_);
+    mutable Mutex mutex;
+    int num_frames_received RTC_GUARDED_BY(&mutex);
   } test;
 
   metrics::Reset();

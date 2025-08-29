@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <numbers>
 #include <vector>
 
 #include "api/array_view.h"
@@ -97,15 +98,35 @@ constexpr std::array<int8_t, 48> kGruRecurrentWeights = {
     -7, -72, 103, -87,  // Output.
 };
 constexpr std::array<float, 20> kGruInputSequence = {
-    0.89395463f, 0.93224651f, 0.55788344f, 0.32341808f, 0.93355054f,
-    0.13475326f, 0.97370994f, 0.14253306f, 0.93710381f, 0.76093364f,
-    0.65780413f, 0.41657975f, 0.49403164f, 0.46843281f, 0.75138855f,
-    0.24517593f, 0.47657707f, 0.57064998f, 0.435184f,   0.19319285f};
+    0.89395463f,
+    0.93224651f,
+    0.55788344f,
+    0.32341808f,
+    0.93355054f,
+    0.13475326f,
+    0.97370994f,
+    0.14253306f,
+    0.93710381f,
+    0.76093364f,
+    0.65780413f,
+    0.41657975f,
+    0.49403164f,
+    0.46843281f,
+    0.75138855f,
+    0.24517593f,
+    0.47657707f,
+    0.57064998f,
+    std::numbers::log10e_v<float>,
+    0.19319285f};
 constexpr std::array<float, 16> kGruExpectedOutputSequence = {
-    0.0239123f,  0.5773077f,  0.f,         0.f,
-    0.01282811f, 0.64330572f, 0.f,         0.04863098f,
-    0.00781069f, 0.75267816f, 0.f,         0.02579715f,
-    0.00471378f, 0.59162533f, 0.11087593f, 0.01334511f};
+    0.0239123f,  std::numbers::inv_sqrt3_v<float>,
+    0.f,         0.f,
+    0.01282811f, 0.64330572f,
+    0.f,         0.04863098f,
+    0.00781069f, 0.75267816f,
+    0.f,         0.02579715f,
+    0.00471378f, 0.59162533f,
+    0.11087593f, 0.01334511f};
 
 class RnnGruParametrization
     : public ::testing::TestWithParam<AvailableCpuFeatures> {};

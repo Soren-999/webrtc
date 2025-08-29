@@ -21,14 +21,14 @@ using std::nullopt;
 class RtpBitrateConfiguratorTest : public ::testing::Test {
  public:
   RtpBitrateConfiguratorTest()
-      : configurator_(new RtpBitrateConfigurator(BitrateConstraints())) {}
-  std::unique_ptr<RtpBitrateConfigurator> configurator_;
+      : configurator(new RtpBitrateConfigurator(BitrateConstraints())) {}
+  std::unique_ptr<RtpBitrateConfigurator> configurator;
   void UpdateConfigMatches(BitrateConstraints bitrate_config,
                            std::optional<int> min_bitrate_bps,
                            std::optional<int> start_bitrate_bps,
                            std::optional<int> max_bitrate_bps) {
     std::optional<BitrateConstraints> result =
-        configurator_->UpdateWithSdpParameters(bitrate_config);
+        configurator->UpdateWithSdpParameters(bitrate_config);
     EXPECT_TRUE(result.has_value());
     if (start_bitrate_bps.has_value())
       EXPECT_EQ(result->start_bitrate_bps, start_bitrate_bps);
@@ -43,7 +43,7 @@ class RtpBitrateConfiguratorTest : public ::testing::Test {
                          std::optional<int> start_bitrate_bps,
                          std::optional<int> max_bitrate_bps) {
     std::optional<BitrateConstraints> result =
-        configurator_->UpdateWithClientPreferences(bitrate_mask);
+        configurator->UpdateWithClientPreferences(bitrate_mask);
     EXPECT_TRUE(result.has_value());
     if (start_bitrate_bps.has_value())
       EXPECT_EQ(result->start_bitrate_bps, start_bitrate_bps);
@@ -68,7 +68,7 @@ TEST_F(RtpBitrateConfiguratorTest, NewConfigWithDifferentMinReturnsNewConfig) {
   bitrate_config.min_bitrate_bps = 10;
   bitrate_config.start_bitrate_bps = 20;
   bitrate_config.max_bitrate_bps = 30;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   bitrate_config.min_bitrate_bps = 11;
   UpdateConfigMatches(bitrate_config, 11, -1, 30);
@@ -80,7 +80,7 @@ TEST_F(RtpBitrateConfiguratorTest,
   bitrate_config.min_bitrate_bps = 10;
   bitrate_config.start_bitrate_bps = 20;
   bitrate_config.max_bitrate_bps = 30;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   bitrate_config.start_bitrate_bps = 21;
   UpdateConfigMatches(bitrate_config, 10, 21, 30);
@@ -91,7 +91,7 @@ TEST_F(RtpBitrateConfiguratorTest, NewConfigWithDifferentMaxReturnsNewConfig) {
   bitrate_config.min_bitrate_bps = 10;
   bitrate_config.start_bitrate_bps = 20;
   bitrate_config.max_bitrate_bps = 30;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   bitrate_config.max_bitrate_bps = 31;
   UpdateConfigMatches(bitrate_config, 10, -1, 31);
@@ -105,7 +105,7 @@ TEST_F(RtpBitrateConfiguratorTest, NewConfigWithSameConfigElidesSecondCall) {
 
   UpdateConfigMatches(bitrate_config, 1, 2, 3);
   EXPECT_FALSE(
-      configurator_->UpdateWithSdpParameters(bitrate_config).has_value());
+      configurator->UpdateWithSdpParameters(bitrate_config).has_value());
 }
 
 TEST_F(RtpBitrateConfiguratorTest,
@@ -119,7 +119,7 @@ TEST_F(RtpBitrateConfiguratorTest,
 
   bitrate_config.start_bitrate_bps = -1;
   EXPECT_FALSE(
-      configurator_->UpdateWithSdpParameters(bitrate_config).has_value());
+      configurator->UpdateWithSdpParameters(bitrate_config).has_value());
 }
 
 TEST_F(RtpBitrateConfiguratorTest, BiggerMaskMinUsed) {
@@ -154,7 +154,7 @@ TEST_F(RtpBitrateConfiguratorTest, LatestStartMaskPreferred) {
 TEST_F(RtpBitrateConfiguratorTest, SmallerMaskMaxUsed) {
   BitrateConstraints bitrate_config;
   bitrate_config.max_bitrate_bps = bitrate_config.start_bitrate_bps + 2000;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   BitrateSettings mask;
   mask.max_bitrate_bps = bitrate_config.start_bitrate_bps + 1000;
@@ -165,19 +165,19 @@ TEST_F(RtpBitrateConfiguratorTest, SmallerMaskMaxUsed) {
 TEST_F(RtpBitrateConfiguratorTest, SmallerConfigMaxUsed) {
   BitrateConstraints bitrate_config;
   bitrate_config.max_bitrate_bps = bitrate_config.start_bitrate_bps + 1000;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   BitrateSettings mask;
   mask.max_bitrate_bps = bitrate_config.start_bitrate_bps + 2000;
 
   // Expect no return because nothing changes
-  EXPECT_FALSE(configurator_->UpdateWithClientPreferences(mask).has_value());
+  EXPECT_FALSE(configurator->UpdateWithClientPreferences(mask).has_value());
 }
 
 TEST_F(RtpBitrateConfiguratorTest, MaskStartLessThanConfigMinClamped) {
   BitrateConstraints bitrate_config;
   bitrate_config.min_bitrate_bps = 2000;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   BitrateSettings mask;
   mask.start_bitrate_bps = 1000;
@@ -187,7 +187,7 @@ TEST_F(RtpBitrateConfiguratorTest, MaskStartLessThanConfigMinClamped) {
 TEST_F(RtpBitrateConfiguratorTest, MaskStartGreaterThanConfigMaxClamped) {
   BitrateConstraints bitrate_config;
   bitrate_config.start_bitrate_bps = 2000;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   BitrateSettings mask;
   mask.max_bitrate_bps = 1000;
@@ -198,7 +198,7 @@ TEST_F(RtpBitrateConfiguratorTest, MaskStartGreaterThanConfigMaxClamped) {
 TEST_F(RtpBitrateConfiguratorTest, MaskMinGreaterThanConfigMaxClamped) {
   BitrateConstraints bitrate_config;
   bitrate_config.min_bitrate_bps = 2000;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   BitrateSettings mask;
   mask.max_bitrate_bps = 1000;
@@ -230,7 +230,7 @@ TEST_F(RtpBitrateConfiguratorTest, NewConfigWithNoChangesDoesNotCallNewConfig) {
   // The second call should not return anything because it doesn't
   // change any values.
   UpdateConfigMatches(config1, 0, 1000, -1);
-  EXPECT_FALSE(configurator_->UpdateWithSdpParameters(config2).has_value());
+  EXPECT_FALSE(configurator->UpdateWithSdpParameters(config2).has_value());
 }
 
 // If config changes the max, but not the effective max,
@@ -252,7 +252,7 @@ TEST_F(RtpBitrateConfiguratorTest,
   // This leaves the effective max unchanged, so new config shouldn't be
   // returned again.
   config.max_bitrate_bps = 1000;
-  EXPECT_FALSE(configurator_->UpdateWithSdpParameters(config).has_value());
+  EXPECT_FALSE(configurator->UpdateWithSdpParameters(config).has_value());
 }
 
 // When the "start bitrate" mask is removed, new config shouldn't be returned
@@ -263,7 +263,7 @@ TEST_F(RtpBitrateConfiguratorTest, NewConfigNotReturnedWhenStartMaskRemoved) {
   UpdateMaskMatches(mask, 0, 1000, -1);
 
   mask.start_bitrate_bps.reset();
-  EXPECT_FALSE(configurator_->UpdateWithClientPreferences(mask).has_value());
+  EXPECT_FALSE(configurator->UpdateWithClientPreferences(mask).has_value());
 }
 
 // Test that if a new config is returned after BitrateSettings applies a
@@ -288,7 +288,7 @@ TEST_F(RtpBitrateConfiguratorTest,
   BitrateConstraints bitrate_config;
   bitrate_config.start_bitrate_bps = 500;
   bitrate_config.max_bitrate_bps = 1000;
-  configurator_.reset(new RtpBitrateConfigurator(bitrate_config));
+  configurator.reset(new RtpBitrateConfigurator(bitrate_config));
 
   // Set min to 2000; it is clamped to the max (1000).
   BitrateSettings mask;
@@ -297,6 +297,6 @@ TEST_F(RtpBitrateConfiguratorTest,
 
   // Set min to 3000; the clamped value stays the same so nothing happens.
   mask.min_bitrate_bps = 3000;
-  EXPECT_FALSE(configurator_->UpdateWithClientPreferences(mask).has_value());
+  EXPECT_FALSE(configurator->UpdateWithClientPreferences(mask).has_value());
 }
 }  // namespace webrtc

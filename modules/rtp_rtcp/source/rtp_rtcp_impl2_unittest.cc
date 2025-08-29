@@ -111,57 +111,57 @@ class RtcpRttStatsTestImpl : public RtcpRttStats {
 class SendTransport : public Transport {
  public:
   SendTransport(TimeDelta delay, TaskQueueFactory& task_queue_factory)
-      : receiver_(nullptr),
-        delay_(delay),
-        rtp_packets_sent_(0),
-        rtcp_packets_sent_(0),
-        last_packet_(&header_extensions_),
-        rtcp_packets_(task_queue_factory.CreateTaskQueue(
+      : receiver(nullptr),
+        delay(delay),
+        rtp_packets_sent(0),
+        rtcp_packets_sent(0),
+        last_packet(&header_extensions),
+        rtcp_packets(task_queue_factory.CreateTaskQueue(
             "transport",
             TaskQueueFactory::Priority::NORMAL)) {}
 
   ~SendTransport() override = default;
 
-  void SetRtpRtcpModule(ModuleRtpRtcpImpl2* receiver) { receiver_ = receiver; }
-  void SimulateNetworkDelay(TimeDelta delay) { delay_ = delay; }
+  void SetRtpRtcpModule(ModuleRtpRtcpImpl2* receiver) { receiver = receiver; }
+  void SimulateNetworkDelay(TimeDelta delay) { delay = delay; }
   bool SendRtp(ArrayView<const uint8_t> data,
                const PacketOptions& /* options */) override {
-    EXPECT_TRUE(last_packet_.Parse(data));
-    ++rtp_packets_sent_;
+    EXPECT_TRUE(last_packet.Parse(data));
+    ++rtp_packets_sent;
     return true;
   }
   bool SendRtcp(ArrayView<const uint8_t> data,
                 const PacketOptions& /* options */) override {
     test::RtcpPacketParser parser;
     parser.Parse(data);
-    last_nack_list_ = parser.nack()->packet_ids();
+    last_nack_list = parser.nack()->packet_ids();
 
-    if (delay_ == TimeDelta::Zero()) {
-      receiver_->IncomingRtcpPacket(data);
+    if (delay == TimeDelta::Zero()) {
+      receiver->IncomingRtcpPacket(data);
     } else {
-      ModuleRtpRtcpImpl2* receiver = receiver_;
+      ModuleRtpRtcpImpl2* receiver = receiver;
       std::vector<uint8_t> packet(data.begin(), data.end());
-      rtcp_packets_->PostDelayedTask(
+      rtcp_packets->PostDelayedTask(
           [receiver, packet = std::move(packet)] {
             receiver->IncomingRtcpPacket(packet);
           },
-          delay_);
+          delay);
     }
 
-    ++rtcp_packets_sent_;
+    ++rtcp_packets_sent;
     return true;
   }
 
-  size_t NumRtcpSent() { return rtcp_packets_sent_; }
+  size_t NumRtcpSent() { return rtcp_packets_sent; }
 
-  ModuleRtpRtcpImpl2* receiver_;
-  TimeDelta delay_;
-  int rtp_packets_sent_;
-  size_t rtcp_packets_sent_;
-  std::vector<uint16_t> last_nack_list_;
-  RtpHeaderExtensionMap header_extensions_;
-  RtpPacketReceived last_packet_;
-  std::unique_ptr<TaskQueueBase, TaskQueueDeleter> rtcp_packets_;
+  ModuleRtpRtcpImpl2* receiver;
+  TimeDelta delay;
+  int rtp_packets_sent;
+  size_t rtcp_packets_sent;
+  std::vector<uint16_t> last_nack_list;
+  RtpHeaderExtensionMap header_extensions;
+  RtpPacketReceived last_packet;
+  std::unique_ptr<TaskQueueBase, TaskQueueDeleter> rtcp_packets;
 };
 
 class RtpRtcpModule : public RtcpPacketTypeCounterObserver,
@@ -177,21 +177,21 @@ class RtpRtcpModule : public RtcpPacketTypeCounterObserver,
   };
 
   RtpRtcpModule(const Environment& env, bool is_sender)
-      : env_(env),
-        is_sender_(is_sender),
-        receive_statistics_(ReceiveStatistics::Create(&env.clock())),
-        transport_(kOneWayNetworkDelay, env_.task_queue_factory()) {
+      : env(env),
+        is_sender(is_sender),
+        receive_statistics(ReceiveStatistics::Create(&env.clock())),
+        transport(kOneWayNetworkDelay, env.task_queue_factory()) {
     CreateModuleImpl();
   }
 
-  const Environment env_;
-  const bool is_sender_;
-  RtcpPacketTypeCounter packets_sent_;
-  RtcpPacketTypeCounter packets_received_;
-  std::unique_ptr<ReceiveStatistics> receive_statistics_;
-  SendTransport transport_;
-  RtcpRttStatsTestImpl rtt_stats_;
-  std::unique_ptr<ModuleRtpRtcpImpl2> impl_;
+  const Environment env;
+  const bool is_sender;
+  RtcpPacketTypeCounter packets_sent;
+  RtcpPacketTypeCounter packets_received;
+  std::unique_ptr<ReceiveStatistics> receive_statistics;
+  SendTransport transport;
+  RtcpRttStatsTestImpl rtt_stats;
+  std::unique_ptr<ModuleRtpRtcpImpl2> impl;
 
   void RtcpPacketTypesCounterUpdated(
       uint32_t ssrc,
@@ -222,27 +222,25 @@ class RtpRtcpModule : public RtcpPacketTypeCounterObserver,
 
   RtcpPacketTypeCounter RtcpSent() {
     // RTCP counters for remote SSRC.
-    return counter_map_[is_sender_ ? kReceiverSsrc : kSenderSsrc];
+    return counter_map_[is_sender ? kReceiverSsrc : kSenderSsrc];
   }
 
   RtcpPacketTypeCounter RtcpReceived() {
     // Received RTCP stats for (own) local SSRC.
-    return counter_map_[impl_->SSRC()];
+    return counter_map_[impl->SSRC()];
   }
-  int RtpSent() { return transport_.rtp_packets_sent_; }
+  int RtpSent() { return transport.rtp_packets_sent; }
   uint16_t LastRtpSequenceNumber() { return last_packet().SequenceNumber(); }
-  std::vector<uint16_t> LastNackListSent() {
-    return transport_.last_nack_list_;
-  }
+  std::vector<uint16_t> LastNackListSent() { return transport.last_nack_list; }
   void SetRtcpReportIntervalAndReset(TimeDelta rtcp_report_interval) {
     rtcp_report_interval_ = rtcp_report_interval;
     CreateModuleImpl();
   }
-  const RtpPacketReceived& last_packet() { return transport_.last_packet_; }
+  const RtpPacketReceived& last_packet() { return transport.last_packet; }
   void RegisterHeaderExtension(absl::string_view uri, int id) {
-    impl_->RegisterRtpHeaderExtension(uri, id);
-    transport_.header_extensions_.RegisterByUri(id, uri);
-    transport_.last_packet_.IdentifyExtensions(transport_.header_extensions_);
+    impl->RegisterRtpHeaderExtension(uri, id);
+    transport.header_extensions.RegisterByUri(id, uri);
+    transport.last_packet.IdentifyExtensions(transport.header_extensions);
   }
   void ReinintWithFec(VideoFecGenerator* fec_generator) {
     fec_generator_ = fec_generator;
@@ -252,22 +250,22 @@ class RtpRtcpModule : public RtcpPacketTypeCounterObserver,
   void CreateModuleImpl() {
     RtpRtcpInterface::Configuration config;
     config.audio = false;
-    config.outgoing_transport = &transport_;
-    config.receive_statistics = receive_statistics_.get();
+    config.outgoing_transport = &transport;
+    config.receive_statistics = receive_statistics.get();
     config.rtcp_packet_type_counter_observer = this;
-    config.rtt_stats = &rtt_stats_;
+    config.rtt_stats = &rtt_stats;
     config.rtcp_report_interval_ms = rtcp_report_interval_.ms();
-    config.local_media_ssrc = is_sender_ ? kSenderSsrc : kReceiverSsrc;
+    config.local_media_ssrc = is_sender ? kSenderSsrc : kReceiverSsrc;
     config.rtx_send_ssrc =
-        is_sender_ ? std::make_optional(kRtxSenderSsrc) : std::nullopt;
+        is_sender ? std::make_optional(kRtxSenderSsrc) : std::nullopt;
     config.need_rtp_packet_infos = true;
     config.non_sender_rtt_measurement = true;
     config.send_packet_observer = this;
     config.rtp_stats_callback = this;
     config.fec_generator = fec_generator_;
-    impl_ = std::make_unique<ModuleRtpRtcpImpl2>(env_, config);
-    impl_->SetRemoteSSRC(is_sender_ ? kReceiverSsrc : kSenderSsrc);
-    impl_->SetRTCPStatus(RtcpMode::kCompound);
+    impl = std::make_unique<ModuleRtpRtcpImpl2>(env, config);
+    impl->SetRemoteSSRC(is_sender ? kReceiverSsrc : kSenderSsrc);
+    impl->SetRTCPStatus(RtcpMode::kCompound);
   }
 
  private:
@@ -290,23 +288,23 @@ class RtpRtcpImpl2Test : public ::testing::Test {
 
   void SetUp() override {
     // Send module.
-    EXPECT_EQ(0, sender_.impl_->SetSendingStatus(true));
-    sender_.impl_->SetSendingMediaStatus(true);
-    sender_.impl_->SetSequenceNumber(kSequenceNumber);
-    sender_.impl_->SetStorePacketsStatus(true, 100);
+    EXPECT_EQ(0, sender_.impl->SetSendingStatus(true));
+    sender_.impl->SetSendingMediaStatus(true);
+    sender_.impl->SetSequenceNumber(kSequenceNumber);
+    sender_.impl->SetStorePacketsStatus(true, 100);
 
     RTPSenderVideo::Config video_config;
     video_config.clock = time_controller_.GetClock();
-    video_config.rtp_sender = sender_.impl_->RtpSender();
+    video_config.rtp_sender = sender_.impl->RtpSender();
     video_config.field_trials = &env_.field_trials();
     sender_video_ = std::make_unique<RTPSenderVideo>(video_config);
 
     // Receive module.
-    EXPECT_EQ(0, receiver_.impl_->SetSendingStatus(false));
-    receiver_.impl_->SetSendingMediaStatus(false);
+    EXPECT_EQ(0, receiver_.impl->SetSendingStatus(false));
+    receiver_.impl->SetSendingMediaStatus(false);
     // Transport settings.
-    sender_.transport_.SetRtpRtcpModule(receiver_.impl_.get());
-    receiver_.transport_.SetRtpRtcpModule(sender_.impl_.get());
+    sender_.transport.SetRtpRtcpModule(receiver_.impl.get());
+    receiver_.transport.SetRtpRtcpModule(sender_.impl.get());
   }
 
   void AdvanceTime(TimeDelta duration) {
@@ -316,15 +314,15 @@ class RtpRtcpImpl2Test : public ::testing::Test {
   void ReinitWithFec(VideoFecGenerator* fec_generator,
                      std::optional<int> red_payload_type) {
     sender_.ReinintWithFec(fec_generator);
-    EXPECT_EQ(0, sender_.impl_->SetSendingStatus(true));
-    sender_.impl_->SetSendingMediaStatus(true);
-    sender_.impl_->SetSequenceNumber(kSequenceNumber);
-    sender_.impl_->SetStorePacketsStatus(true, 100);
-    receiver_.transport_.SetRtpRtcpModule(sender_.impl_.get());
+    EXPECT_EQ(0, sender_.impl->SetSendingStatus(true));
+    sender_.impl->SetSendingMediaStatus(true);
+    sender_.impl->SetSequenceNumber(kSequenceNumber);
+    sender_.impl->SetStorePacketsStatus(true, 100);
+    receiver_.transport.SetRtpRtcpModule(sender_.impl.get());
 
     RTPSenderVideo::Config video_config;
     video_config.clock = time_controller_.GetClock();
-    video_config.rtp_sender = sender_.impl_->RtpSender();
+    video_config.rtp_sender = sender_.impl->RtpSender();
     video_config.field_trials = &env_.field_trials();
     video_config.fec_overhead_bytes = fec_generator->MaxPacketOverhead();
     video_config.fec_type = fec_generator->GetFecType();
@@ -373,7 +371,7 @@ class RtpRtcpImpl2Test : public ::testing::Test {
                                      .flags = false};
 
     const uint8_t payload[100] = {0};
-    bool success = module->impl_->OnSendingRtpFrame(0, 0, kPayloadType, true);
+    bool success = module->impl->OnSendingRtpFrame(0, 0, kPayloadType, true);
 
     success &= sender->SendVideo(
         kPayloadType, VideoCodecType::kVideoCodecVP8, rtp_timestamp,
@@ -383,7 +381,7 @@ class RtpRtcpImpl2Test : public ::testing::Test {
   }
 
   void IncomingRtcpNack(const RtpRtcpModule* module, uint16_t sequence_number) {
-    bool sender = module->impl_->SSRC() == kSenderSsrc;
+    bool sender = module->impl->SSRC() == kSenderSsrc;
     rtcp::Nack nack;
     uint16_t list[1];
     list[0] = sequence_number;
@@ -392,7 +390,7 @@ class RtpRtcpImpl2Test : public ::testing::Test {
     nack.SetMediaSsrc(sender ? kSenderSsrc : kReceiverSsrc);
     nack.SetPacketIds(list, kListLength);
     Buffer packet = nack.Build();
-    module->impl_->IncomingRtcpPacket(packet);
+    module->impl->IncomingRtcpPacket(packet);
   }
 };
 
@@ -431,66 +429,66 @@ TEST_F(RtpRtcpImpl2Test, Rtt) {
   packet.SetSequenceNumber(123);
   packet.SetSsrc(kSenderSsrc);
   packet.AllocatePayload(100 - 12);
-  receiver_.receive_statistics_->OnRtpPacket(packet);
+  receiver_.receive_statistics->OnRtpPacket(packet);
 
   // Send Frame before sending an SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
   // Sender module should send an SR.
-  EXPECT_EQ(0, sender_.impl_->SendRTCP(kRtcpReport));
+  EXPECT_EQ(0, sender_.impl->SendRTCP(kRtcpReport));
   AdvanceTime(kOneWayNetworkDelay);
 
   // Receiver module should send a RR with a response to the last received SR.
-  EXPECT_EQ(0, receiver_.impl_->SendRTCP(kRtcpReport));
+  EXPECT_EQ(0, receiver_.impl->SendRTCP(kRtcpReport));
   AdvanceTime(kOneWayNetworkDelay);
 
   // Verify RTT.
-  EXPECT_THAT(sender_.impl_->LastRtt(),
+  EXPECT_THAT(sender_.impl->LastRtt(),
               Near(2 * kOneWayNetworkDelay, TimeDelta::Millis(1)));
 
   // Verify RTT from rtt_stats config.
-  EXPECT_EQ(0, sender_.rtt_stats_.LastProcessedRtt());
-  EXPECT_EQ(0, sender_.impl_->rtt_ms());
+  EXPECT_EQ(0, sender_.rtt_stats.LastProcessedRtt());
+  EXPECT_EQ(0, sender_.impl->rtt_ms());
   AdvanceTime(TimeDelta::Millis(1000));
 
   EXPECT_NEAR(2 * kOneWayNetworkDelay.ms(),
-              sender_.rtt_stats_.LastProcessedRtt(), 1);
-  EXPECT_NEAR(2 * kOneWayNetworkDelay.ms(), sender_.impl_->rtt_ms(), 1);
+              sender_.rtt_stats.LastProcessedRtt(), 1);
+  EXPECT_NEAR(2 * kOneWayNetworkDelay.ms(), sender_.impl->rtt_ms(), 1);
 }
 
 TEST_F(RtpRtcpImpl2Test, RttForReceiverOnly) {
   // Receiver module should send a Receiver reference time report block (RRTR).
-  EXPECT_EQ(0, receiver_.impl_->SendRTCP(kRtcpReport));
+  EXPECT_EQ(0, receiver_.impl->SendRTCP(kRtcpReport));
 
   // Sender module should send a response to the last received RRTR (DLRR).
   AdvanceTime(TimeDelta::Millis(1000));
   // Send Frame before sending a SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  EXPECT_EQ(0, sender_.impl_->SendRTCP(kRtcpReport));
+  EXPECT_EQ(0, sender_.impl->SendRTCP(kRtcpReport));
 
   // Verify RTT.
-  EXPECT_EQ(0, receiver_.rtt_stats_.LastProcessedRtt());
-  EXPECT_EQ(0, receiver_.impl_->rtt_ms());
+  EXPECT_EQ(0, receiver_.rtt_stats.LastProcessedRtt());
+  EXPECT_EQ(0, receiver_.impl->rtt_ms());
   AdvanceTime(TimeDelta::Millis(1000));
   EXPECT_NEAR(2 * kOneWayNetworkDelay.ms(),
-              receiver_.rtt_stats_.LastProcessedRtt(), 1);
-  EXPECT_NEAR(2 * kOneWayNetworkDelay.ms(), receiver_.impl_->rtt_ms(), 1);
+              receiver_.rtt_stats.LastProcessedRtt(), 1);
+  EXPECT_NEAR(2 * kOneWayNetworkDelay.ms(), receiver_.impl->rtt_ms(), 1);
 }
 
 TEST_F(RtpRtcpImpl2Test, NoSrBeforeMedia) {
   // Ignore fake transport delays in this test.
-  sender_.transport_.SimulateNetworkDelay(TimeDelta::Zero());
-  receiver_.transport_.SimulateNetworkDelay(TimeDelta::Zero());
+  sender_.transport.SimulateNetworkDelay(TimeDelta::Zero());
+  receiver_.transport.SimulateNetworkDelay(TimeDelta::Zero());
 
   // Move ahead to the instant a rtcp is expected.
   // Verify no SR is sent before media has been sent, RR should still be sent
   // from the receiving module though.
   AdvanceTime(kDefaultReportInterval / 2);
-  EXPECT_EQ(sender_.transport_.NumRtcpSent(), 0u);
-  EXPECT_EQ(receiver_.transport_.NumRtcpSent(), 1u);
+  EXPECT_EQ(sender_.transport.NumRtcpSent(), 0u);
+  EXPECT_EQ(receiver_.transport.NumRtcpSent(), 1u);
 
   // RTCP should be triggered by the RTP send.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  EXPECT_EQ(sender_.transport_.NumRtcpSent(), 1u);
+  EXPECT_EQ(sender_.transport.NumRtcpSent(), 1u);
 }
 
 TEST_F(RtpRtcpImpl2Test, RtcpPacketTypeCounter_Nack) {
@@ -500,7 +498,7 @@ TEST_F(RtpRtcpImpl2Test, RtcpPacketTypeCounter_Nack) {
   // Receive module sends a NACK.
   const uint16_t kNackLength = 1;
   uint16_t nack_list[kNackLength] = {123};
-  EXPECT_EQ(0, receiver_.impl_->SendNACK(nack_list, kNackLength));
+  EXPECT_EQ(0, receiver_.impl->SendNACK(nack_list, kNackLength));
   AdvanceTime(kOneWayNetworkDelay);
   EXPECT_EQ(1U, receiver_.RtcpSent().nack_packets);
 
@@ -557,7 +555,7 @@ TEST_F(RtpRtcpImpl2Test, SendsInitialNackList) {
   EXPECT_EQ(0U, sender_.RtcpSent().nack_packets);
   // Send Frame before sending a compound RTCP that starts with SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  EXPECT_EQ(0, sender_.impl_->SendNACK(nack_list, kNackLength));
+  EXPECT_EQ(0, sender_.impl->SendNACK(nack_list, kNackLength));
   EXPECT_EQ(1U, sender_.RtcpSent().nack_packets);
   EXPECT_THAT(sender_.LastNackListSent(), ElementsAre(123));
 }
@@ -569,50 +567,50 @@ TEST_F(RtpRtcpImpl2Test, SendsExtendedNackList) {
   EXPECT_EQ(0U, sender_.RtcpSent().nack_packets);
   // Send Frame before sending a compound RTCP that starts with SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  EXPECT_EQ(0, sender_.impl_->SendNACK(nack_list, kNackLength));
+  EXPECT_EQ(0, sender_.impl->SendNACK(nack_list, kNackLength));
   EXPECT_EQ(1U, sender_.RtcpSent().nack_packets);
   EXPECT_THAT(sender_.LastNackListSent(), ElementsAre(123));
 
   // Same list not re-send.
-  EXPECT_EQ(0, sender_.impl_->SendNACK(nack_list, kNackLength));
+  EXPECT_EQ(0, sender_.impl->SendNACK(nack_list, kNackLength));
   EXPECT_EQ(1U, sender_.RtcpSent().nack_packets);
   EXPECT_THAT(sender_.LastNackListSent(), ElementsAre(123));
 
   // Only extended list sent.
   const uint16_t kNackExtLength = 2;
   uint16_t nack_list_ext[kNackExtLength] = {123, 124};
-  EXPECT_EQ(0, sender_.impl_->SendNACK(nack_list_ext, kNackExtLength));
+  EXPECT_EQ(0, sender_.impl->SendNACK(nack_list_ext, kNackExtLength));
   EXPECT_EQ(2U, sender_.RtcpSent().nack_packets);
   EXPECT_THAT(sender_.LastNackListSent(), ElementsAre(124));
 }
 
 TEST_F(RtpRtcpImpl2Test, ReSendsNackListAfterRttMs) {
-  sender_.transport_.SimulateNetworkDelay(TimeDelta::Zero());
+  sender_.transport.SimulateNetworkDelay(TimeDelta::Zero());
   // Send module sends a NACK.
   const uint16_t kNackLength = 2;
   uint16_t nack_list[kNackLength] = {123, 125};
   EXPECT_EQ(0U, sender_.RtcpSent().nack_packets);
   // Send Frame before sending a compound RTCP that starts with SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  EXPECT_EQ(0, sender_.impl_->SendNACK(nack_list, kNackLength));
+  EXPECT_EQ(0, sender_.impl->SendNACK(nack_list, kNackLength));
   EXPECT_EQ(1U, sender_.RtcpSent().nack_packets);
   EXPECT_THAT(sender_.LastNackListSent(), ElementsAre(123, 125));
 
   // Same list not re-send, rtt interval has not passed.
   const TimeDelta kStartupRtt = TimeDelta::Millis(100);
   AdvanceTime(kStartupRtt);
-  EXPECT_EQ(0, sender_.impl_->SendNACK(nack_list, kNackLength));
+  EXPECT_EQ(0, sender_.impl->SendNACK(nack_list, kNackLength));
   EXPECT_EQ(1U, sender_.RtcpSent().nack_packets);
 
   // Rtt interval passed, full list sent.
   AdvanceTime(TimeDelta::Millis(1));
-  EXPECT_EQ(0, sender_.impl_->SendNACK(nack_list, kNackLength));
+  EXPECT_EQ(0, sender_.impl->SendNACK(nack_list, kNackLength));
   EXPECT_EQ(2U, sender_.RtcpSent().nack_packets);
   EXPECT_THAT(sender_.LastNackListSent(), ElementsAre(123, 125));
 }
 
 TEST_F(RtpRtcpImpl2Test, UniqueNackRequests) {
-  receiver_.transport_.SimulateNetworkDelay(TimeDelta::Zero());
+  receiver_.transport.SimulateNetworkDelay(TimeDelta::Zero());
   EXPECT_EQ(0U, receiver_.RtcpSent().nack_packets);
   EXPECT_EQ(0U, receiver_.RtcpSent().nack_requests);
   EXPECT_EQ(0U, receiver_.RtcpSent().unique_nack_requests);
@@ -621,7 +619,7 @@ TEST_F(RtpRtcpImpl2Test, UniqueNackRequests) {
   // Receive module sends NACK request.
   const uint16_t kNackLength = 4;
   uint16_t nack_list[kNackLength] = {10, 11, 13, 18};
-  EXPECT_EQ(0, receiver_.impl_->SendNACK(nack_list, kNackLength));
+  EXPECT_EQ(0, receiver_.impl->SendNACK(nack_list, kNackLength));
   EXPECT_EQ(1U, receiver_.RtcpSent().nack_packets);
   EXPECT_EQ(4U, receiver_.RtcpSent().nack_requests);
   EXPECT_EQ(4U, receiver_.RtcpSent().unique_nack_requests);
@@ -638,7 +636,7 @@ TEST_F(RtpRtcpImpl2Test, UniqueNackRequests) {
   AdvanceTime(kStartupRtt + TimeDelta::Millis(1));
   const uint16_t kNackLength2 = 4;
   uint16_t nack_list2[kNackLength2] = {11, 18, 20, 21};
-  EXPECT_EQ(0, receiver_.impl_->SendNACK(nack_list2, kNackLength2));
+  EXPECT_EQ(0, receiver_.impl->SendNACK(nack_list2, kNackLength2));
   EXPECT_EQ(2U, receiver_.RtcpSent().nack_packets);
   EXPECT_EQ(8U, receiver_.RtcpSent().nack_requests);
   EXPECT_EQ(6U, receiver_.RtcpSent().unique_nack_requests);
@@ -661,70 +659,70 @@ TEST_F(RtpRtcpImpl2Test, ConfigurableRtcpReportInterval) {
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
 
   // Initial state
-  EXPECT_EQ(0u, sender_.transport_.NumRtcpSent());
+  EXPECT_EQ(0u, sender_.transport.NumRtcpSent());
 
   // Move ahead to the last ms before a rtcp is expected, no action.
   AdvanceTime(kVideoReportInterval / 2 - TimeDelta::Millis(1));
-  EXPECT_EQ(sender_.transport_.NumRtcpSent(), 0u);
+  EXPECT_EQ(sender_.transport.NumRtcpSent(), 0u);
 
   // Move ahead to the first rtcp. Send RTCP.
   AdvanceTime(TimeDelta::Millis(1));
-  EXPECT_EQ(sender_.transport_.NumRtcpSent(), 1u);
+  EXPECT_EQ(sender_.transport.NumRtcpSent(), 1u);
 
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
 
   // Move ahead to the last possible second before second rtcp is expected.
   AdvanceTime(kVideoReportInterval * 1 / 2 - TimeDelta::Millis(1));
-  EXPECT_EQ(sender_.transport_.NumRtcpSent(), 1u);
+  EXPECT_EQ(sender_.transport.NumRtcpSent(), 1u);
 
   // Move ahead into the range of second rtcp, the second rtcp may be sent.
   AdvanceTime(TimeDelta::Millis(1));
-  EXPECT_GE(sender_.transport_.NumRtcpSent(), 1u);
+  EXPECT_GE(sender_.transport.NumRtcpSent(), 1u);
 
   AdvanceTime(kVideoReportInterval / 2);
-  EXPECT_GE(sender_.transport_.NumRtcpSent(), 1u);
+  EXPECT_GE(sender_.transport.NumRtcpSent(), 1u);
 
   // Move out the range of second rtcp, the second rtcp must have been sent.
   AdvanceTime(kVideoReportInterval / 2);
-  EXPECT_EQ(sender_.transport_.NumRtcpSent(), 2u);
+  EXPECT_EQ(sender_.transport.NumRtcpSent(), 2u);
 }
 
 TEST_F(RtpRtcpImpl2Test, RtpSenderEgressTimestampOffset) {
   // RTP timestamp offset not explicitly set, default to random value.
-  uint16_t seqno = sender_.impl_->GetRtpState().sequence_number;
+  uint16_t seqno = sender_.impl->GetRtpState().sequence_number;
   uint32_t media_rtp_ts = 1001;
-  uint32_t rtp_ts = media_rtp_ts + sender_.impl_->StartTimestamp();
+  uint32_t rtp_ts = media_rtp_ts + sender_.impl->StartTimestamp();
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid, rtp_ts,
                         /*capture_time_ms=*/0));
   AdvanceTime(kOneWayNetworkDelay);
   EXPECT_THAT(
-      sender_.impl_->GetSentRtpPacketInfos(std::vector<uint16_t>{seqno}),
+      sender_.impl->GetSentRtpPacketInfos(std::vector<uint16_t>{seqno}),
       ElementsAre(Field(&RtpSequenceNumberMap::Info::timestamp, media_rtp_ts)));
 
-  RtpState saved_rtp_state = sender_.impl_->GetRtpState();
+  RtpState saved_rtp_state = sender_.impl->GetRtpState();
 
   // Change RTP timestamp offset.
-  sender_.impl_->SetStartTimestamp(2000);
+  sender_.impl->SetStartTimestamp(2000);
 
   // Restores RtpState and make sure the old timestamp offset is in place.
-  sender_.impl_->SetRtpState(saved_rtp_state);
-  seqno = sender_.impl_->GetRtpState().sequence_number;
+  sender_.impl->SetRtpState(saved_rtp_state);
+  seqno = sender_.impl->GetRtpState().sequence_number;
   media_rtp_ts = 1031;
-  rtp_ts = media_rtp_ts + sender_.impl_->StartTimestamp();
+  rtp_ts = media_rtp_ts + sender_.impl->StartTimestamp();
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid, rtp_ts,
                         /*capture_time_ms=*/0));
   AdvanceTime(kOneWayNetworkDelay);
   EXPECT_THAT(
-      sender_.impl_->GetSentRtpPacketInfos(std::vector<uint16_t>{seqno}),
+      sender_.impl->GetSentRtpPacketInfos(std::vector<uint16_t>{seqno}),
       ElementsAre(Field(&RtpSequenceNumberMap::Info::timestamp, media_rtp_ts)));
 }
 
 TEST_F(RtpRtcpImpl2Test, StoresPacketInfoForSentPackets) {
   const uint32_t kStartTimestamp = 1u;
   SetUp();
-  sender_.impl_->SetStartTimestamp(kStartTimestamp);
+  sender_.impl->SetStartTimestamp(kStartTimestamp);
 
-  sender_.impl_->SetSequenceNumber(1);
+  sender_.impl->SetSequenceNumber(1);
 
   PacedPacketInfo pacing_info;
   RtpPacketToSend packet(nullptr);
@@ -735,12 +733,12 @@ TEST_F(RtpRtcpImpl2Test, StoresPacketInfoForSentPackets) {
   packet.SetTimestamp(1);
   packet.set_first_packet_of_frame(true);
   packet.SetMarker(true);
-  sender_.impl_->TrySendPacket(std::make_unique<RtpPacketToSend>(packet),
-                               pacing_info);
+  sender_.impl->TrySendPacket(std::make_unique<RtpPacketToSend>(packet),
+                              pacing_info);
   AdvanceTime(TimeDelta::Millis(1));
 
   std::vector<RtpSequenceNumberMap::Info> seqno_info =
-      sender_.impl_->GetSentRtpPacketInfos(std::vector<uint16_t>{1});
+      sender_.impl->GetSentRtpPacketInfos(std::vector<uint16_t>{1});
 
   EXPECT_THAT(seqno_info, ElementsAre(RtpSequenceNumberMap::Info(
                               /*timestamp=*/1 - kStartTimestamp,
@@ -751,21 +749,21 @@ TEST_F(RtpRtcpImpl2Test, StoresPacketInfoForSentPackets) {
   packet.SetTimestamp(2);
   packet.set_first_packet_of_frame(true);
   packet.SetMarker(false);
-  sender_.impl_->TrySendPacket(std::make_unique<RtpPacketToSend>(packet),
-                               pacing_info);
+  sender_.impl->TrySendPacket(std::make_unique<RtpPacketToSend>(packet),
+                              pacing_info);
 
   packet.set_first_packet_of_frame(false);
-  sender_.impl_->TrySendPacket(std::make_unique<RtpPacketToSend>(packet),
-                               pacing_info);
+  sender_.impl->TrySendPacket(std::make_unique<RtpPacketToSend>(packet),
+                              pacing_info);
 
   packet.SetMarker(true);
-  sender_.impl_->TrySendPacket(std::make_unique<RtpPacketToSend>(packet),
-                               pacing_info);
+  sender_.impl->TrySendPacket(std::make_unique<RtpPacketToSend>(packet),
+                              pacing_info);
 
   AdvanceTime(TimeDelta::Millis(1));
 
   seqno_info =
-      sender_.impl_->GetSentRtpPacketInfos(std::vector<uint16_t>{2, 3, 4});
+      sender_.impl->GetSentRtpPacketInfos(std::vector<uint16_t>{2, 3, 4});
 
   EXPECT_THAT(seqno_info, ElementsAre(RtpSequenceNumberMap::Info(
                                           /*timestamp=*/2 - kStartTimestamp,
@@ -783,7 +781,7 @@ TEST_F(RtpRtcpImpl2Test, StoresPacketInfoForSentPackets) {
 
 // Checks that the sender report stats are not available if no RTCP SR was sent.
 TEST_F(RtpRtcpImpl2Test, SenderReportStatsNotAvailable) {
-  EXPECT_THAT(receiver_.impl_->GetSenderReportStats(), Eq(std::nullopt));
+  EXPECT_THAT(receiver_.impl->GetSenderReportStats(), Eq(std::nullopt));
 }
 
 // Checks that the sender report stats are available if an RTCP SR was sent.
@@ -791,9 +789,9 @@ TEST_F(RtpRtcpImpl2Test, SenderReportStatsAvailable) {
   // Send a frame in order to send an SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
   // Send an SR.
-  ASSERT_THAT(sender_.impl_->SendRTCP(kRtcpReport), Eq(0));
+  ASSERT_THAT(sender_.impl->SendRTCP(kRtcpReport), Eq(0));
   AdvanceTime(kOneWayNetworkDelay);
-  EXPECT_THAT(receiver_.impl_->GetSenderReportStats(), Not(Eq(std::nullopt)));
+  EXPECT_THAT(receiver_.impl->GetSenderReportStats(), Not(Eq(std::nullopt)));
 }
 
 // Checks that the sender report stats are not available if an RTCP SR with an
@@ -809,8 +807,8 @@ TEST_F(RtpRtcpImpl2Test, SenderReportStatsNotUpdatedWithUnexpectedSsrc) {
   sr.SetPacketCount(123u);
   sr.SetOctetCount(456u);
   auto raw_packet = sr.Build();
-  receiver_.impl_->IncomingRtcpPacket(raw_packet);
-  EXPECT_THAT(receiver_.impl_->GetSenderReportStats(), Eq(std::nullopt));
+  receiver_.impl->IncomingRtcpPacket(raw_packet);
+  EXPECT_THAT(receiver_.impl->GetSenderReportStats(), Eq(std::nullopt));
 }
 
 // Checks the stats derived from the last received RTCP SR are set correctly.
@@ -827,9 +825,9 @@ TEST_F(RtpRtcpImpl2Test, SenderReportStatsCheckStatsFromLastReport) {
   sr.SetPacketCount(kPacketCount);
   sr.SetOctetCount(kOctetCount);
   auto raw_packet = sr.Build();
-  receiver_.impl_->IncomingRtcpPacket(raw_packet);
+  receiver_.impl->IncomingRtcpPacket(raw_packet);
 
-  EXPECT_THAT(receiver_.impl_->GetSenderReportStats(),
+  EXPECT_THAT(receiver_.impl->GetSenderReportStats(),
               Optional(AllOf(
                   Field(&SenderReportStats::last_remote_ntp_timestamp, Eq(ntp)),
                   Field(&SenderReportStats::packets_sent, Eq(kPacketCount)),
@@ -842,14 +840,14 @@ TEST_F(RtpRtcpImpl2Test, SenderReportStatsCount) {
   // Send a frame in order to send an SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
   // Send the first SR.
-  ASSERT_THAT(sender_.impl_->SendRTCP(kRtcpReport), Eq(0));
+  ASSERT_THAT(sender_.impl->SendRTCP(kRtcpReport), Eq(0));
   AdvanceTime(kOneWayNetworkDelay);
-  EXPECT_THAT(receiver_.impl_->GetSenderReportStats(),
+  EXPECT_THAT(receiver_.impl->GetSenderReportStats(),
               Optional(Field(&SenderReportStats::reports_count, Eq(1u))));
   // Send the second SR.
-  ASSERT_THAT(sender_.impl_->SendRTCP(kRtcpReport), Eq(0));
+  ASSERT_THAT(sender_.impl->SendRTCP(kRtcpReport), Eq(0));
   AdvanceTime(kOneWayNetworkDelay);
-  EXPECT_THAT(receiver_.impl_->GetSenderReportStats(),
+  EXPECT_THAT(receiver_.impl->GetSenderReportStats(),
               Optional(Field(&SenderReportStats::reports_count, Eq(2u))));
 }
 
@@ -859,9 +857,9 @@ TEST_F(RtpRtcpImpl2Test, SenderReportStatsArrivalTimestampSet) {
   // Send a frame in order to send an SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
   // Send an SR.
-  ASSERT_THAT(sender_.impl_->SendRTCP(kRtcpReport), Eq(0));
+  ASSERT_THAT(sender_.impl->SendRTCP(kRtcpReport), Eq(0));
   AdvanceTime(kOneWayNetworkDelay);
-  auto stats = receiver_.impl_->GetSenderReportStats();
+  auto stats = receiver_.impl->GetSenderReportStats();
   ASSERT_THAT(stats, Not(Eq(std::nullopt)));
   EXPECT_TRUE(stats->last_arrival_ntp_timestamp.Valid());
 }
@@ -872,66 +870,66 @@ TEST_F(RtpRtcpImpl2Test, SenderReportStatsPacketByteCounters) {
   using SenderReportStats = RtpRtcpInterface::SenderReportStats;
   // Send a frame in order to send an SR.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  ASSERT_THAT(sender_.transport_.rtp_packets_sent_, Gt(0));
+  ASSERT_THAT(sender_.transport.rtp_packets_sent, Gt(0));
   // Advance time otherwise the RTCP SR report will not include any packets
   // generated by `SendFrame()`.
   AdvanceTime(TimeDelta::Millis(1));
   // Send an SR.
-  ASSERT_THAT(sender_.impl_->SendRTCP(kRtcpReport), Eq(0));
+  ASSERT_THAT(sender_.impl->SendRTCP(kRtcpReport), Eq(0));
   AdvanceTime(kOneWayNetworkDelay);
-  EXPECT_THAT(receiver_.impl_->GetSenderReportStats(),
+  EXPECT_THAT(receiver_.impl->GetSenderReportStats(),
               Optional(AllOf(Field(&SenderReportStats::packets_sent, Gt(0u)),
                              Field(&SenderReportStats::bytes_sent, Gt(0u)))));
 }
 
 TEST_F(RtpRtcpImpl2Test, SendingVideoAdvancesSequenceNumber) {
-  const uint16_t sequence_number = sender_.impl_->SequenceNumber();
+  const uint16_t sequence_number = sender_.impl->SequenceNumber();
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  ASSERT_THAT(sender_.transport_.rtp_packets_sent_, Gt(0));
-  EXPECT_EQ(sequence_number + 1, sender_.impl_->SequenceNumber());
+  ASSERT_THAT(sender_.transport.rtp_packets_sent, Gt(0));
+  EXPECT_EQ(sequence_number + 1, sender_.impl->SequenceNumber());
 }
 
 TEST_F(RtpRtcpImpl2Test, SequenceNumberNotAdvancedWhenNotSending) {
-  const uint16_t sequence_number = sender_.impl_->SequenceNumber();
-  sender_.impl_->SetSendingMediaStatus(false);
+  const uint16_t sequence_number = sender_.impl->SequenceNumber();
+  sender_.impl->SetSendingMediaStatus(false);
   EXPECT_FALSE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  ASSERT_THAT(sender_.transport_.rtp_packets_sent_, Eq(0));
-  EXPECT_EQ(sequence_number, sender_.impl_->SequenceNumber());
+  ASSERT_THAT(sender_.transport.rtp_packets_sent, Eq(0));
+  EXPECT_EQ(sequence_number, sender_.impl->SequenceNumber());
 }
 
 TEST_F(RtpRtcpImpl2Test, PaddingNotAllowedInMiddleOfFrame) {
   constexpr size_t kPaddingSize = 100;
 
   // Can't send padding before media.
-  EXPECT_THAT(sender_.impl_->GeneratePadding(kPaddingSize), SizeIs(0u));
+  EXPECT_THAT(sender_.impl->GeneratePadding(kPaddingSize), SizeIs(0u));
 
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
 
   // Padding is now ok.
-  EXPECT_THAT(sender_.impl_->GeneratePadding(kPaddingSize), SizeIs(Gt(0u)));
+  EXPECT_THAT(sender_.impl->GeneratePadding(kPaddingSize), SizeIs(Gt(0u)));
 
   // Send half a video frame.
   PacedPacketInfo pacing_info;
   std::unique_ptr<RtpPacketToSend> packet =
-      sender_.impl_->RtpSender()->AllocatePacket();
+      sender_.impl->RtpSender()->AllocatePacket();
   packet->set_packet_type(RtpPacketToSend::Type::kVideo);
   packet->set_first_packet_of_frame(true);
   packet->SetMarker(false);  // Marker false - not last packet of frame.
 
-  EXPECT_TRUE(sender_.impl_->TrySendPacket(std::move(packet), pacing_info));
+  EXPECT_TRUE(sender_.impl->TrySendPacket(std::move(packet), pacing_info));
 
   // Padding not allowed in middle of frame.
-  EXPECT_THAT(sender_.impl_->GeneratePadding(kPaddingSize), SizeIs(0u));
+  EXPECT_THAT(sender_.impl->GeneratePadding(kPaddingSize), SizeIs(0u));
 
-  packet = sender_.impl_->RtpSender()->AllocatePacket();
+  packet = sender_.impl->RtpSender()->AllocatePacket();
   packet->set_packet_type(RtpPacketToSend::Type::kVideo);
   packet->set_first_packet_of_frame(true);
   packet->SetMarker(true);
 
-  EXPECT_TRUE(sender_.impl_->TrySendPacket(std::move(packet), pacing_info));
+  EXPECT_TRUE(sender_.impl->TrySendPacket(std::move(packet), pacing_info));
 
   // Padding is OK again.
-  EXPECT_THAT(sender_.impl_->GeneratePadding(kPaddingSize), SizeIs(Gt(0u)));
+  EXPECT_THAT(sender_.impl->GeneratePadding(kPaddingSize), SizeIs(Gt(0u)));
 }
 
 TEST_F(RtpRtcpImpl2Test, PaddingTimestampMatchesMedia) {
@@ -944,10 +942,10 @@ TEST_F(RtpRtcpImpl2Test, PaddingTimestampMatchesMedia) {
   uint16_t media_seq = sender_.last_packet().SequenceNumber();
 
   // Generate and send padding.
-  auto padding = sender_.impl_->GeneratePadding(kPaddingSize);
+  auto padding = sender_.impl->GeneratePadding(kPaddingSize);
   ASSERT_FALSE(padding.empty());
   for (auto& packet : padding) {
-    sender_.impl_->TrySendPacket(std::move(packet), PacedPacketInfo());
+    sender_.impl->TrySendPacket(std::move(packet), PacedPacketInfo());
   }
 
   // Verify we sent a new packet, but with the same timestamp.
@@ -1018,7 +1016,7 @@ TEST_F(RtpRtcpImpl2Test, GeneratesFlexfec) {
   const std::vector<RtpExtensionSize> kNoRtpExtensionSizes;
 
   // Make sure FlexFec sequence numbers start at a different point than media.
-  const uint16_t fec_start_seq = sender_.impl_->SequenceNumber() + 100;
+  const uint16_t fec_start_seq = sender_.impl->SequenceNumber() + 100;
   RtpState start_state;
   start_state.sequence_number = fec_start_seq;
   FlexfecSender flexfec_sender(env_, kFlexfecPayloadType, kFlexfecSsrc,
@@ -1031,11 +1029,11 @@ TEST_F(RtpRtcpImpl2Test, GeneratesFlexfec) {
   params.fec_rate = 15;
   params.max_fec_frames = 1;
   params.fec_mask_type = kFecMaskRandom;
-  sender_.impl_->SetFecProtectionParams(params, params);
+  sender_.impl->SetFecProtectionParams(params, params);
 
   // Send a one packet frame, expect one media packet and one FEC packet.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  ASSERT_THAT(sender_.transport_.rtp_packets_sent_, Eq(2));
+  ASSERT_THAT(sender_.transport.rtp_packets_sent, Eq(2));
 
   const RtpPacketReceived& fec_packet = sender_.last_packet();
   EXPECT_EQ(fec_packet.SequenceNumber(), fec_start_seq);
@@ -1054,11 +1052,11 @@ TEST_F(RtpRtcpImpl2Test, GeneratesUlpfec) {
   params.fec_rate = 15;
   params.max_fec_frames = 1;
   params.fec_mask_type = kFecMaskRandom;
-  sender_.impl_->SetFecProtectionParams(params, params);
+  sender_.impl->SetFecProtectionParams(params, params);
 
   // Send a one packet frame, expect one media packet and one FEC packet.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
-  ASSERT_THAT(sender_.transport_.rtp_packets_sent_, Eq(2));
+  ASSERT_THAT(sender_.transport.rtp_packets_sent, Eq(2));
 
   // Ulpfec is sent on the media ssrc, sharing the sequene number series.
   const RtpPacketReceived& fec_packet = sender_.last_packet();
@@ -1085,17 +1083,17 @@ TEST_F(RtpRtcpImpl2Test, RtpStateReflectsCurrentState) {
   const Timestamp capture_time = time;
   const uint32_t timestamp = capture_time.ms() * kCaptureTimeMsToRtpTimestamp;
 
-  sender_.impl_->SetSequenceNumber(kSeq - 1);
-  sender_.impl_->SetStartTimestamp(kStartTimestamp);
+  sender_.impl->SetSequenceNumber(kSeq - 1);
+  sender_.impl->SetStartTimestamp(kStartTimestamp);
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
 
   // Simulate an RTCP receiver report in order to populate `ssrc_has_acked`.
   ReportBlockData ack[1];
   ack[0].set_source_ssrc(kSenderSsrc);
   ack[0].set_extended_highest_sequence_number(kSeq);
-  sender_.impl_->OnReceivedRtcpReportBlocks(ack);
+  sender_.impl->OnReceivedRtcpReportBlocks(ack);
 
-  RtpState state = sender_.impl_->GetRtpState();
+  RtpState state = sender_.impl->GetRtpState();
   EXPECT_EQ(state.sequence_number, kSeq);
   EXPECT_EQ(state.start_timestamp, kStartTimestamp);
   EXPECT_EQ(state.timestamp, timestamp);
@@ -1107,9 +1105,9 @@ TEST_F(RtpRtcpImpl2Test, RtpStateReflectsCurrentState) {
   // is not feasible, so just verify returned state matches what we set.
   sender_.CreateModuleImpl();
   time_controller_.AdvanceTime(TimeDelta::Millis(10));
-  sender_.impl_->SetRtpState(state);
+  sender_.impl->SetRtpState(state);
 
-  state = sender_.impl_->GetRtpState();
+  state = sender_.impl->GetRtpState();
   EXPECT_EQ(state.sequence_number, kSeq);
   EXPECT_EQ(state.start_timestamp, kStartTimestamp);
   EXPECT_EQ(state.timestamp, timestamp);
@@ -1120,31 +1118,31 @@ TEST_F(RtpRtcpImpl2Test, RtpStateReflectsCurrentState) {
 
 TEST_F(RtpRtcpImpl2Test, RtxRtpStateReflectsCurrentState) {
   // Enable RTX.
-  sender_.impl_->SetStorePacketsStatus(/*enable=*/true, /*number_to_store=*/10);
-  sender_.impl_->SetRtxSendPayloadType(kRtxPayloadType, kPayloadType);
-  sender_.impl_->SetRtxSendStatus(kRtxRetransmitted | kRtxRedundantPayloads);
+  sender_.impl->SetStorePacketsStatus(/*enable=*/true, /*number_to_store=*/10);
+  sender_.impl->SetRtxSendPayloadType(kRtxPayloadType, kPayloadType);
+  sender_.impl->SetRtxSendStatus(kRtxRetransmitted | kRtxRedundantPayloads);
 
   // `start_timestamp` is the only timestamp populate in the RTX state.
   const uint32_t kStartTimestamp = 3456;
-  sender_.impl_->SetStartTimestamp(kStartTimestamp);
+  sender_.impl->SetStartTimestamp(kStartTimestamp);
 
   // Send a frame and ask for a retransmit of the last packet. Capture the RTX
   // packet in order to verify RTX sequence number.
   EXPECT_TRUE(SendFrame(&sender_, sender_video_.get(), kBaseLayerTid));
   time_controller_.AdvanceTime(TimeDelta::Millis(5));
-  sender_.impl_->OnReceivedNack(
-      std::vector<uint16_t>{sender_.transport_.last_packet_.SequenceNumber()});
-  RtpPacketReceived& rtx_packet = sender_.transport_.last_packet_;
+  sender_.impl->OnReceivedNack(
+      std::vector<uint16_t>{sender_.transport.last_packet.SequenceNumber()});
+  RtpPacketReceived& rtx_packet = sender_.transport.last_packet;
   EXPECT_EQ(rtx_packet.Ssrc(), kRtxSenderSsrc);
 
   // Simulate an RTCP receiver report in order to populate `ssrc_has_acked`.
   ReportBlockData ack[1];
   ack[0].set_source_ssrc(kRtxSenderSsrc);
   ack[0].set_extended_highest_sequence_number(rtx_packet.SequenceNumber());
-  sender_.impl_->OnReceivedRtcpReportBlocks(ack);
+  sender_.impl->OnReceivedRtcpReportBlocks(ack);
 
-  RtpState rtp_state = sender_.impl_->GetRtpState();
-  RtpState rtx_state = sender_.impl_->GetRtxState();
+  RtpState rtp_state = sender_.impl->GetRtpState();
+  RtpState rtx_state = sender_.impl->GetRtxState();
   EXPECT_EQ(rtx_state.start_timestamp, kStartTimestamp);
   EXPECT_EQ(rtx_state.ssrc_has_acked, true);
   EXPECT_EQ(rtx_state.sequence_number, rtx_packet.SequenceNumber() + 1);
@@ -1154,10 +1152,10 @@ TEST_F(RtpRtcpImpl2Test, RtxRtpStateReflectsCurrentState) {
   // Needs SetRtpState() too in order to propagate start timestamp.
   sender_.CreateModuleImpl();
   time_controller_.AdvanceTime(TimeDelta::Millis(10));
-  sender_.impl_->SetRtpState(rtp_state);
-  sender_.impl_->SetRtxState(rtx_state);
+  sender_.impl->SetRtpState(rtp_state);
+  sender_.impl->SetRtxState(rtx_state);
 
-  rtx_state = sender_.impl_->GetRtxState();
+  rtx_state = sender_.impl->GetRtxState();
   EXPECT_EQ(rtx_state.start_timestamp, kStartTimestamp);
   EXPECT_EQ(rtx_state.ssrc_has_acked, true);
   EXPECT_EQ(rtx_state.sequence_number, rtx_packet.SequenceNumber() + 1);
@@ -1166,54 +1164,54 @@ TEST_F(RtpRtcpImpl2Test, RtxRtpStateReflectsCurrentState) {
 TEST_F(RtpRtcpImpl2Test, CanSendPacketReturnTrueForMediaPacketIfSendingMedia) {
   RtpHeaderExtensionMap extensions;
   RtpPacketToSend packet(&extensions);
-  packet.SetSsrc(sender_.impl_->SSRC());
+  packet.SetSsrc(sender_.impl->SSRC());
   packet.set_packet_type(RtpPacketMediaType::kAudio);
-  sender_.impl_->SetSendingMediaStatus(true);
+  sender_.impl->SetSendingMediaStatus(true);
 
-  EXPECT_TRUE(sender_.impl_->CanSendPacket(packet));
+  EXPECT_TRUE(sender_.impl->CanSendPacket(packet));
 }
 
 TEST_F(RtpRtcpImpl2Test,
        CanSendPacketReturnFalseForMediaPacketIfNotSendingMedia) {
   RtpHeaderExtensionMap extensions;
   RtpPacketToSend packet(&extensions);
-  packet.SetSsrc(sender_.impl_->SSRC());
+  packet.SetSsrc(sender_.impl->SSRC());
   packet.set_packet_type(RtpPacketMediaType::kAudio);
-  sender_.impl_->SetSendingMediaStatus(false);
+  sender_.impl->SetSendingMediaStatus(false);
 
-  EXPECT_FALSE(sender_.impl_->CanSendPacket(packet));
+  EXPECT_FALSE(sender_.impl->CanSendPacket(packet));
 }
 
 TEST_F(RtpRtcpImpl2Test,
        CanSendPacketReturnFalseForPaddingPacketOnMediaSsrcBeforeMediaPacket) {
   RtpHeaderExtensionMap extensions;
   RtpPacketToSend packet(&extensions);
-  packet.SetSsrc(sender_.impl_->SSRC());
+  packet.SetSsrc(sender_.impl->SSRC());
   packet.set_packet_type(RtpPacketMediaType::kPadding);
-  sender_.impl_->SetSendingMediaStatus(true);
+  sender_.impl->SetSendingMediaStatus(true);
 
-  EXPECT_FALSE(sender_.impl_->CanSendPacket(packet));
+  EXPECT_FALSE(sender_.impl->CanSendPacket(packet));
 }
 
 TEST_F(RtpRtcpImpl2Test, RtpSequenceNumberSetByAssignSequenceNumber) {
   RtpHeaderExtensionMap extensions;
   RtpPacketToSend packet(&extensions);
-  packet.SetSsrc(sender_.impl_->SSRC());
+  packet.SetSsrc(sender_.impl->SSRC());
 
-  sender_.impl_->SetSequenceNumber(1);
-  sender_.impl_->AssignSequenceNumber(packet);
+  sender_.impl->SetSequenceNumber(1);
+  sender_.impl->AssignSequenceNumber(packet);
   EXPECT_EQ(packet.SequenceNumber(), 1);
-  sender_.impl_->AssignSequenceNumber(packet);
+  sender_.impl->AssignSequenceNumber(packet);
   EXPECT_EQ(packet.SequenceNumber(), 2);
 }
 
 TEST_F(RtpRtcpImpl2Test, SendPacketSendsPacketOnTransport) {
   RtpHeaderExtensionMap extensions;
   auto packet = std::make_unique<RtpPacketToSend>(&extensions);
-  packet->SetSsrc(sender_.impl_->SSRC());
+  packet->SetSsrc(sender_.impl->SSRC());
   packet->set_packet_type(RtpPacketMediaType::kAudio);
 
-  sender_.impl_->SendPacket(std::move(packet), PacedPacketInfo());
+  sender_.impl->SendPacket(std::move(packet), PacedPacketInfo());
   EXPECT_EQ(sender_.RtpSent(), 1);
 }
 

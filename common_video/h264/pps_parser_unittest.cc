@@ -147,7 +147,7 @@ class PpsParserTest : public ::testing::Test {
   ~PpsParserTest() override {}
 
   void RunTest() {
-    VerifyParsing(generated_pps_, 0, 1, 0);
+    VerifyParsing(generated_pps, 0, 1, 0);
     const int kMaxSliceGroups = 17;  // Arbitrarily large.
     const int kMaxMapType = 6;
     int slice_group_bits = 0;
@@ -164,9 +164,9 @@ class PpsParserTest : public ::testing::Test {
         } else if (map_type == 6) {
           int max_pic_size = 1 << slice_group_bits;
           for (int pic_size = 1; pic_size < max_pic_size; ++pic_size)
-            VerifyParsing(generated_pps_, map_type, slice_group, pic_size);
+            VerifyParsing(generated_pps, map_type, slice_group, pic_size);
         } else {
-          VerifyParsing(generated_pps_, map_type, slice_group, 0);
+          VerifyParsing(generated_pps, map_type, slice_group, 0);
         }
       }
     }
@@ -176,31 +176,31 @@ class PpsParserTest : public ::testing::Test {
                      int slice_group_map_type,
                      int num_slice_groups,
                      int pic_size_in_map_units) {
-    buffer_.Clear();
+    buffer.Clear();
     WritePps(pps, slice_group_map_type, num_slice_groups, pic_size_in_map_units,
-             &buffer_);
-    parsed_pps_ = PpsParser::ParsePps(buffer_);
-    ASSERT_TRUE(parsed_pps_);
+             &buffer);
+    parsed_pps = PpsParser::ParsePps(buffer);
+    ASSERT_TRUE(parsed_pps);
     EXPECT_EQ(pps.bottom_field_pic_order_in_frame_present_flag,
-              parsed_pps_->bottom_field_pic_order_in_frame_present_flag);
+              parsed_pps->bottom_field_pic_order_in_frame_present_flag);
     EXPECT_EQ(pps.num_ref_idx_l0_default_active_minus1,
-              parsed_pps_->num_ref_idx_l0_default_active_minus1);
+              parsed_pps->num_ref_idx_l0_default_active_minus1);
     EXPECT_EQ(pps.num_ref_idx_l1_default_active_minus1,
-              parsed_pps_->num_ref_idx_l1_default_active_minus1);
-    EXPECT_EQ(pps.weighted_pred_flag, parsed_pps_->weighted_pred_flag);
-    EXPECT_EQ(pps.weighted_bipred_idc, parsed_pps_->weighted_bipred_idc);
+              parsed_pps->num_ref_idx_l1_default_active_minus1);
+    EXPECT_EQ(pps.weighted_pred_flag, parsed_pps->weighted_pred_flag);
+    EXPECT_EQ(pps.weighted_bipred_idc, parsed_pps->weighted_bipred_idc);
     EXPECT_EQ(pps.entropy_coding_mode_flag,
-              parsed_pps_->entropy_coding_mode_flag);
+              parsed_pps->entropy_coding_mode_flag);
     EXPECT_EQ(pps.redundant_pic_cnt_present_flag,
-              parsed_pps_->redundant_pic_cnt_present_flag);
-    EXPECT_EQ(pps.pic_init_qp_minus26, parsed_pps_->pic_init_qp_minus26);
-    EXPECT_EQ(pps.id, parsed_pps_->id);
-    EXPECT_EQ(pps.sps_id, parsed_pps_->sps_id);
+              parsed_pps->redundant_pic_cnt_present_flag);
+    EXPECT_EQ(pps.pic_init_qp_minus26, parsed_pps->pic_init_qp_minus26);
+    EXPECT_EQ(pps.id, parsed_pps->id);
+    EXPECT_EQ(pps.sps_id, parsed_pps->sps_id);
   }
 
-  PpsParser::PpsState generated_pps_;
-  Buffer buffer_;
-  std::optional<PpsParser::PpsState> parsed_pps_;
+  PpsParser::PpsState generated_pps;
+  Buffer buffer;
+  std::optional<PpsParser::PpsState> parsed_pps;
 };
 
 TEST_F(PpsParserTest, ZeroPps) {
@@ -208,17 +208,17 @@ TEST_F(PpsParserTest, ZeroPps) {
 }
 
 TEST_F(PpsParserTest, MaxPps) {
-  generated_pps_.bottom_field_pic_order_in_frame_present_flag = true;
-  generated_pps_.pic_init_qp_minus26 = 25;
-  generated_pps_.redundant_pic_cnt_present_flag = 1;  // 1 bit value.
-  generated_pps_.weighted_bipred_idc = (1 << 2) - 1;  // 2 bit value.
-  generated_pps_.weighted_pred_flag = true;
-  generated_pps_.entropy_coding_mode_flag = true;
-  generated_pps_.id = 2;
-  generated_pps_.sps_id = 1;
+  generated_pps.bottom_field_pic_order_in_frame_present_flag = true;
+  generated_pps.pic_init_qp_minus26 = 25;
+  generated_pps.redundant_pic_cnt_present_flag = 1;  // 1 bit value.
+  generated_pps.weighted_bipred_idc = (1 << 2) - 1;  // 2 bit value.
+  generated_pps.weighted_pred_flag = true;
+  generated_pps.entropy_coding_mode_flag = true;
+  generated_pps.id = 2;
+  generated_pps.sps_id = 1;
   RunTest();
 
-  generated_pps_.pic_init_qp_minus26 = -25;
+  generated_pps.pic_init_qp_minus26 = -25;
   RunTest();
 }
 

@@ -428,14 +428,14 @@ TEST(SvcRateAllocatorTest, CapsAllocationToMaxBitrate) {
 class SvcRateAllocatorTestParametrizedContentType : public TestWithParam<bool> {
  public:
   SvcRateAllocatorTestParametrizedContentType()
-      : is_screen_sharing_(GetParam()) {}
+      : is_screen_sharing(GetParam()) {}
 
-  const bool is_screen_sharing_;
+  const bool is_screen_sharing;
 };
 
 TEST_P(SvcRateAllocatorTestParametrizedContentType, MaxBitrate) {
   VideoCodec codec =
-      Configure(kVideoCodecVP9, 1280, 720, 3, 1, is_screen_sharing_);
+      Configure(kVideoCodecVP9, 1280, 720, 3, 1, is_screen_sharing);
   EXPECT_EQ(SvcRateAllocator::GetMaxBitrate(codec),
             DataRate::KilobitsPerSec(codec.spatialLayers[0].maxBitrate +
                                      codec.spatialLayers[1].maxBitrate +
@@ -449,7 +449,7 @@ TEST_P(SvcRateAllocatorTestParametrizedContentType, MaxBitrate) {
 
 TEST_P(SvcRateAllocatorTestParametrizedContentType, PaddingBitrate) {
   VideoCodec codec =
-      Configure(kVideoCodecVP9, 1280, 720, 3, 1, is_screen_sharing_);
+      Configure(kVideoCodecVP9, 1280, 720, 3, 1, is_screen_sharing);
   FieldTrials field_trials = CreateTestFieldTrials();
   SvcRateAllocator allocator = SvcRateAllocator(codec, field_trials);
 
@@ -496,7 +496,7 @@ TEST_P(SvcRateAllocatorTestParametrizedContentType, PaddingBitrate) {
 
 TEST_P(SvcRateAllocatorTestParametrizedContentType, TwoTemporalLayersAv1) {
   VideoCodec codec =
-      Configure(kVideoCodecAV1, 1280, 720, 1, 2, is_screen_sharing_);
+      Configure(kVideoCodecAV1, 1280, 720, 1, 2, is_screen_sharing);
   FieldTrials field_trials = CreateTestFieldTrials();
   SvcRateAllocator allocator = SvcRateAllocator(codec, field_trials);
   VideoBitrateAllocation allocation =
@@ -511,7 +511,7 @@ TEST_P(SvcRateAllocatorTestParametrizedContentType, TwoTemporalLayersAv1) {
 
 TEST_P(SvcRateAllocatorTestParametrizedContentType, ThreeTemporalLayersAv1) {
   VideoCodec codec =
-      Configure(kVideoCodecAV1, 1280, 720, 1, 3, is_screen_sharing_);
+      Configure(kVideoCodecAV1, 1280, 720, 1, 3, is_screen_sharing);
   FieldTrials field_trials = CreateTestFieldTrials();
   SvcRateAllocator allocator = SvcRateAllocator(codec, field_trials);
   VideoBitrateAllocation allocation =

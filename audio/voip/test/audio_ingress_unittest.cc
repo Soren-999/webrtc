@@ -52,46 +52,45 @@ class AudioIngressTest : public ::testing::Test {
  public:
   const SdpAudioFormat kPcmuFormat = {"pcmu", 8000, 1};
 
-  AudioIngressTest() : wave_generator_(1000.0, kAudioLevel) {
-    receive_statistics_ =
-        ReceiveStatistics::Create(time_controller_.GetClock());
+  AudioIngressTest() : wave_generator(1000.0, kAudioLevel) {
+    receive_statistics = ReceiveStatistics::Create(time_controller.GetClock());
 
     RtpRtcpInterface::Configuration rtp_config;
     rtp_config.audio = true;
-    rtp_config.receive_statistics = receive_statistics_.get();
+    rtp_config.receive_statistics = receive_statistics.get();
     rtp_config.rtcp_report_interval_ms = 5000;
-    rtp_config.outgoing_transport = &transport_;
+    rtp_config.outgoing_transport = &transport;
     rtp_config.local_media_ssrc = 0xdeadc0de;
-    rtp_rtcp_ = std::make_unique<ModuleRtpRtcpImpl2>(env_, rtp_config);
+    rtp_rtcp = std::make_unique<ModuleRtpRtcpImpl2>(env, rtp_config);
 
-    rtp_rtcp_->SetSendingMediaStatus(false);
-    rtp_rtcp_->SetRTCPStatus(RtcpMode::kCompound);
+    rtp_rtcp->SetSendingMediaStatus(false);
+    rtp_rtcp->SetRTCPStatus(RtcpMode::kCompound);
 
-    encoder_factory_ = CreateBuiltinAudioEncoderFactory();
-    decoder_factory_ = CreateBuiltinAudioDecoderFactory();
+    encoder_factory = CreateBuiltinAudioEncoderFactory();
+    decoder_factory = CreateBuiltinAudioDecoderFactory();
   }
 
   void SetUp() override {
     constexpr int kPcmuPayload = 0;
-    ingress_ = std::make_unique<AudioIngress>(
-        env_, rtp_rtcp_.get(), receive_statistics_.get(), decoder_factory_);
-    ingress_->SetReceiveCodecs({{kPcmuPayload, kPcmuFormat}});
+    ingress = std::make_unique<AudioIngress>(
+        env, rtp_rtcp.get(), receive_statistics.get(), decoder_factory);
+    ingress->SetReceiveCodecs({{kPcmuPayload, kPcmuFormat}});
 
-    egress_ = std::make_unique<AudioEgress>(env_, rtp_rtcp_.get());
-    egress_->SetEncoder(kPcmuPayload, kPcmuFormat,
-                        encoder_factory_->Create(
-                            env_, kPcmuFormat, {.payload_type = kPcmuPayload}));
-    egress_->StartSend();
-    ingress_->StartPlay();
-    rtp_rtcp_->SetSendingStatus(true);
+    egress = std::make_unique<AudioEgress>(env, rtp_rtcp.get());
+    egress->SetEncoder(kPcmuPayload, kPcmuFormat,
+                       encoder_factory->Create(env, kPcmuFormat,
+                                               {.payload_type = kPcmuPayload}));
+    egress->StartSend();
+    ingress->StartPlay();
+    rtp_rtcp->SetSendingStatus(true);
   }
 
   void TearDown() override {
-    rtp_rtcp_->SetSendingStatus(false);
-    ingress_->StopPlay();
-    egress_->StopSend();
-    egress_.reset();
-    ingress_.reset();
+    rtp_rtcp->SetSendingStatus(false);
+    ingress->StopPlay();
+    egress->StopSend();
+    egress.reset();
+    ingress.reset();
   }
 
   std::unique_ptr<AudioFrame> GetAudioFrame(int order) {
@@ -100,46 +99,46 @@ class AudioIngressTest : public ::testing::Test {
     frame->samples_per_channel_ = kPcmuFormat.clockrate_hz / 100;  // 10 ms.
     frame->num_channels_ = kPcmuFormat.num_channels;
     frame->timestamp_ = frame->samples_per_channel_ * order;
-    wave_generator_.GenerateNextFrame(frame.get());
+    wave_generator.GenerateNextFrame(frame.get());
     return frame;
   }
 
-  GlobalSimulatedTimeController time_controller_{Timestamp::Micros(123456789)};
-  const Environment env_ =
-      CreateEnvironment(time_controller_.GetClock(),
-                        time_controller_.GetTaskQueueFactory());
-  SineWaveGenerator wave_generator_;
-  NiceMock<MockTransport> transport_;
-  std::unique_ptr<ReceiveStatistics> receive_statistics_;
-  std::unique_ptr<ModuleRtpRtcpImpl2> rtp_rtcp_;
-  scoped_refptr<AudioEncoderFactory> encoder_factory_;
-  scoped_refptr<AudioDecoderFactory> decoder_factory_;
-  std::unique_ptr<AudioIngress> ingress_;
-  std::unique_ptr<AudioEgress> egress_;
+  GlobalSimulatedTimeController time_controller{Timestamp::Micros(123456789)};
+  const Environment env =
+      CreateEnvironment(time_controller.GetClock(),
+                        time_controller.GetTaskQueueFactory());
+  SineWaveGenerator wave_generator;
+  NiceMock<MockTransport> transport;
+  std::unique_ptr<ReceiveStatistics> receive_statistics;
+  std::unique_ptr<ModuleRtpRtcpImpl2> rtp_rtcp;
+  scoped_refptr<AudioEncoderFactory> encoder_factory;
+  scoped_refptr<AudioDecoderFactory> decoder_factory;
+  std::unique_ptr<AudioIngress> ingress;
+  std::unique_ptr<AudioEgress> egress;
 };
 
 TEST_F(AudioIngressTest, PlayingAfterStartAndStop) {
-  EXPECT_EQ(ingress_->IsPlaying(), true);
-  ingress_->StopPlay();
-  EXPECT_EQ(ingress_->IsPlaying(), false);
+  EXPECT_EQ(ingress->IsPlaying(), true);
+  ingress->StopPlay();
+  EXPECT_EQ(ingress->IsPlaying(), false);
 }
 
 TEST_F(AudioIngressTest, GetAudioFrameAfterRtpReceived) {
   Event event;
   auto handle_rtp = [&](ArrayView<const uint8_t> packet, Unused) {
-    ingress_->ReceivedRTPPacket(packet);
+    ingress->ReceivedRTPPacket(packet);
     event.Set();
     return true;
   };
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(handle_rtp));
-  egress_->SendAudioData(GetAudioFrame(0));
-  egress_->SendAudioData(GetAudioFrame(1));
-  time_controller_.AdvanceTime(TimeDelta::Zero());
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(handle_rtp));
+  egress->SendAudioData(GetAudioFrame(0));
+  egress->SendAudioData(GetAudioFrame(1));
+  time_controller.AdvanceTime(TimeDelta::Zero());
   ASSERT_TRUE(event.Wait(TimeDelta::Seconds(1)));
 
   AudioFrame audio_frame;
   EXPECT_EQ(
-      ingress_->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
+      ingress->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
       AudioMixer::Source::AudioFrameInfo::kNormal);
   EXPECT_FALSE(audio_frame.muted());
   EXPECT_EQ(audio_frame.num_channels_, 1u);
@@ -157,59 +156,59 @@ TEST_F(AudioIngressTest, TestSpeechOutputLevelAndEnergyDuration) {
   int rtp_count = 0;
   Event event;
   auto handle_rtp = [&](ArrayView<const uint8_t> packet, Unused) {
-    ingress_->ReceivedRTPPacket(packet);
+    ingress->ReceivedRTPPacket(packet);
     if (++rtp_count == kNumRtp) {
       event.Set();
     }
     return true;
   };
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(handle_rtp));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(handle_rtp));
   for (int i = 0; i < kNumRtp * 2; i++) {
-    egress_->SendAudioData(GetAudioFrame(i));
-    time_controller_.AdvanceTime(TimeDelta::Millis(10));
+    egress->SendAudioData(GetAudioFrame(i));
+    time_controller.AdvanceTime(TimeDelta::Millis(10));
   }
   event.Wait(/*give_up_after=*/TimeDelta::Seconds(1));
 
   for (int i = 0; i < kNumRtp * 2; ++i) {
     AudioFrame audio_frame;
     EXPECT_EQ(
-        ingress_->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
+        ingress->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
         AudioMixer::Source::AudioFrameInfo::kNormal);
   }
-  EXPECT_EQ(ingress_->GetOutputAudioLevel(), kAudioLevel);
+  EXPECT_EQ(ingress->GetOutputAudioLevel(), kAudioLevel);
 
   constexpr double kExpectedEnergy = 0.00016809565587789564;
   constexpr double kExpectedDuration = 0.11999999999999998;
 
-  EXPECT_DOUBLE_EQ(ingress_->GetOutputTotalEnergy(), kExpectedEnergy);
-  EXPECT_DOUBLE_EQ(ingress_->GetOutputTotalDuration(), kExpectedDuration);
+  EXPECT_DOUBLE_EQ(ingress->GetOutputTotalEnergy(), kExpectedEnergy);
+  EXPECT_DOUBLE_EQ(ingress->GetOutputTotalDuration(), kExpectedDuration);
 }
 
 TEST_F(AudioIngressTest, PreferredSampleRate) {
   Event event;
   auto handle_rtp = [&](ArrayView<const uint8_t> packet, Unused) {
-    ingress_->ReceivedRTPPacket(packet);
+    ingress->ReceivedRTPPacket(packet);
     event.Set();
     return true;
   };
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(handle_rtp));
-  egress_->SendAudioData(GetAudioFrame(0));
-  egress_->SendAudioData(GetAudioFrame(1));
-  time_controller_.AdvanceTime(TimeDelta::Zero());
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(handle_rtp));
+  egress->SendAudioData(GetAudioFrame(0));
+  egress->SendAudioData(GetAudioFrame(1));
+  time_controller.AdvanceTime(TimeDelta::Zero());
   ASSERT_TRUE(event.Wait(TimeDelta::Seconds(1)));
 
   AudioFrame audio_frame;
   EXPECT_EQ(
-      ingress_->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
+      ingress->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
       AudioMixer::Source::AudioFrameInfo::kNormal);
-  EXPECT_EQ(ingress_->PreferredSampleRate(), kPcmuFormat.clockrate_hz);
+  EXPECT_EQ(ingress->PreferredSampleRate(), kPcmuFormat.clockrate_hz);
 }
 
 // This test highlights the case where caller invokes StopPlay() which then
 // AudioIngress should play silence frame afterwards.
 TEST_F(AudioIngressTest, GetMutedAudioFrameAfterRtpReceivedAndStopPlay) {
   // StopPlay before we start sending RTP packet with sine wave.
-  ingress_->StopPlay();
+  ingress->StopPlay();
 
   // Send 6 RTP packets to generate more than 100 ms audio sample to get
   // valid speech level.
@@ -217,23 +216,23 @@ TEST_F(AudioIngressTest, GetMutedAudioFrameAfterRtpReceivedAndStopPlay) {
   int rtp_count = 0;
   Event event;
   auto handle_rtp = [&](ArrayView<const uint8_t> packet, Unused) {
-    ingress_->ReceivedRTPPacket(packet);
+    ingress->ReceivedRTPPacket(packet);
     if (++rtp_count == kNumRtp) {
       event.Set();
     }
     return true;
   };
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(handle_rtp));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(handle_rtp));
   for (int i = 0; i < kNumRtp * 2; i++) {
-    egress_->SendAudioData(GetAudioFrame(i));
-    time_controller_.AdvanceTime(TimeDelta::Millis(10));
+    egress->SendAudioData(GetAudioFrame(i));
+    time_controller.AdvanceTime(TimeDelta::Millis(10));
   }
   event.Wait(/*give_up_after=*/TimeDelta::Seconds(1));
 
   for (int i = 0; i < kNumRtp * 2; ++i) {
     AudioFrame audio_frame;
     EXPECT_EQ(
-        ingress_->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
+        ingress->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
         AudioMixer::Source::AudioFrameInfo::kMuted);
     const int16_t* audio_data = audio_frame.data();
     size_t length =
@@ -245,7 +244,7 @@ TEST_F(AudioIngressTest, GetMutedAudioFrameAfterRtpReceivedAndStopPlay) {
 
   // Now we should still see valid speech output level as StopPlay won't affect
   // the measurement.
-  EXPECT_EQ(ingress_->GetOutputAudioLevel(), kAudioLevel);
+  EXPECT_EQ(ingress->GetOutputAudioLevel(), kAudioLevel);
 }
 
 }  // namespace

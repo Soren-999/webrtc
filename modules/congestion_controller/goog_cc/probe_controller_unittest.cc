@@ -50,19 +50,19 @@ constexpr TimeDelta kBitrateDropTimeout = TimeDelta::Seconds(5);
 class ProbeControllerFixture {
  public:
   explicit ProbeControllerFixture(absl::string_view field_trials = "")
-      : field_trial_config_(CreateTestFieldTrials(field_trials)),
-        clock_(100000000L) {}
+      : field_trial_config(CreateTestFieldTrials(field_trials)),
+        clock(100000000L) {}
 
   std::unique_ptr<ProbeController> CreateController() {
-    return std::make_unique<ProbeController>(&field_trial_config_,
+    return std::make_unique<ProbeController>(&field_trial_config,
                                              &mock_rtc_event_log);
   }
 
-  Timestamp CurrentTime() { return clock_.CurrentTime(); }
-  void AdvanceTime(TimeDelta delta) { clock_.AdvanceTime(delta); }
+  Timestamp CurrentTime() { return clock.CurrentTime(); }
+  void AdvanceTime(TimeDelta delta) { clock.AdvanceTime(delta); }
 
-  FieldTrials field_trial_config_;
-  SimulatedClock clock_;
+  FieldTrials field_trial_config;
+  SimulatedClock clock;
   NiceMock<MockRtcEventLog> mock_rtc_event_log;
 };
 

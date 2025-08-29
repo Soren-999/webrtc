@@ -155,11 +155,11 @@ class RtcTestEvent final : public RtcEvent {
                uint32_t unsigned32,
                int64_t signed64,
                uint64_t unsigned64)
-      : b_(b),
-        signed32_(signed32),
-        unsigned32_(unsigned32),
-        signed64_(signed64),
-        unsigned64_(unsigned64) {}
+      : b(b),
+        signed32(signed32),
+        unsigned32(unsigned32),
+        signed64(signed64),
+        unsigned64(unsigned64) {}
   RtcTestEvent(bool b,
                int32_t signed32,
                uint32_t unsigned32,
@@ -169,68 +169,68 @@ class RtcTestEvent final : public RtcEvent {
                std::optional<int64_t> optional_signed64,
                uint32_t wrapping21,
                absl::string_view string)
-      : b_(b),
-        signed32_(signed32),
-        unsigned32_(unsigned32),
-        signed64_(signed64),
-        unsigned64_(unsigned64),
-        optional_signed32_(optional_signed32),
-        optional_signed64_(optional_signed64),
-        wrapping21_(wrapping21),
-        string_(string) {}
+      : b(b),
+        signed32(signed32),
+        unsigned32(unsigned32),
+        signed64(signed64),
+        unsigned64(unsigned64),
+        optional_signed32(optional_signed32),
+        optional_signed64(optional_signed64),
+        wrapping21(wrapping21),
+        string(string) {}
   ~RtcTestEvent() override = default;
 
   Type GetType() const override { return static_cast<Type>(4711); }
   bool IsConfigEvent() const override { return false; }
 
-  static constexpr EventParameters event_params{
+  static constexpr EventParameters kEventParams{
       .name = "TestEvent",
       .id = static_cast<RtcEvent::Type>(4711)};
-  static constexpr FieldParameters timestamp_params{
+  static constexpr FieldParameters kTimestampParams{
       .name = "timestamp_ms",
       .field_id = FieldParameters::kTimestampField,
       .field_type = FieldType::kVarInt,
       .value_width = 64};
-  static constexpr FieldParameters bool_params{.name = "b",
+  static constexpr FieldParameters kBoolParams{.name = "b",
                                                .field_id = 2,
                                                .field_type = FieldType::kFixed8,
                                                .value_width = 1};
-  static constexpr FieldParameters signed32_params{
+  static constexpr FieldParameters kSigned32Params{
       .name = "signed32",
       .field_id = 3,
       .field_type = FieldType::kVarInt,
       .value_width = 32};
-  static constexpr FieldParameters unsigned32_params{
+  static constexpr FieldParameters kUnsigned32Params{
       .name = "unsigned32",
       .field_id = 4,
       .field_type = FieldType::kFixed32,
       .value_width = 32};
-  static constexpr FieldParameters signed64_params{
+  static constexpr FieldParameters kSigned64Params{
       .name = "signed64",
       .field_id = 5,
       .field_type = FieldType::kFixed64,
       .value_width = 64};
-  static constexpr FieldParameters unsigned64_params{
+  static constexpr FieldParameters kUnsigned64Params{
       .name = "unsigned64",
       .field_id = 6,
       .field_type = FieldType::kVarInt,
       .value_width = 64};
-  static constexpr FieldParameters optional32_params{
+  static constexpr FieldParameters kOptional32Params{
       .name = "optional_signed32",
       .field_id = 7,
       .field_type = FieldType::kFixed32,
       .value_width = 32};
-  static constexpr FieldParameters optional64_params{
+  static constexpr FieldParameters kOptional64Params{
       .name = "optional_signed64",
       .field_id = 8,
       .field_type = FieldType::kVarInt,
       .value_width = 64};
-  static constexpr FieldParameters wrapping21_params{
+  static constexpr FieldParameters kWrapping21Params{
       .name = "wrapping21",
       .field_id = 9,
       .field_type = FieldType::kFixed32,
       .value_width = 21};
-  static constexpr FieldParameters string_params{
+  static constexpr FieldParameters kStringParams{
       .name = "string",
       .field_id = 10,
       .field_type = FieldType::kString,
@@ -238,15 +238,15 @@ class RtcTestEvent final : public RtcEvent {
 
   static constexpr Type kType = static_cast<RtcEvent::Type>(4711);
 
-  const bool b_;
-  const int32_t signed32_;
-  const uint32_t unsigned32_;
-  const int64_t signed64_;
-  const uint64_t unsigned64_;
-  const std::optional<int32_t> optional_signed32_ = std::nullopt;
-  const std::optional<int64_t> optional_signed64_ = std::nullopt;
-  const uint32_t wrapping21_ = 0;
-  const std::string string_;
+  const bool b;
+  const int32_t signed32;
+  const uint32_t unsigned32;
+  const int64_t signed64;
+  const uint64_t unsigned64;
+  const std::optional<int32_t> optional_signed32 = std::nullopt;
+  const std::optional<int64_t> optional_signed64 = std::nullopt;
+  const uint32_t wrapping21 = 0;
+  const std::string string;
 };
 
 class RtcEventFieldTest : public ::testing::Test {
@@ -294,7 +294,7 @@ class RtcEventFieldTest : public ::testing::Test {
     std::tie(success, encoded_event) = DecodeVarInt(encoded_event, &event_tag);
     ASSERT_TRUE(success);
     uint64_t event_id = event_tag >> 1;
-    ASSERT_EQ(event_id, static_cast<uint64_t>(RtcTestEvent::event_params.id));
+    ASSERT_EQ(event_id, static_cast<uint64_t>(RtcTestEvent::kEventParams.id));
     bool batched = event_tag & 1u;
     ASSERT_EQ(batched, batch_.size() > 1u);
 
@@ -306,7 +306,7 @@ class RtcEventFieldTest : public ::testing::Test {
   }
 
   void ParseAndVerifyTimestamps() {
-    auto result = parser_.ParseNumericField(RtcTestEvent::timestamp_params);
+    auto result = parser_.ParseNumericField(RtcTestEvent::kTimestampParams);
     ASSERT_TRUE(result.ok()) << result.message().c_str();
     ASSERT_EQ(result.value().size(), batch_.size());
     for (size_t i = 0; i < batch_.size(); i++) {
@@ -413,9 +413,9 @@ class RtcEventFieldTest : public ::testing::Test {
 };
 
 TEST_F(RtcEventFieldTest, EmptyList) {
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
-  encoder.EncodeField(RtcTestEvent::bool_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::b_));
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
+  encoder.EncodeField(RtcTestEvent::kBoolParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::b));
   std::string s = encoder.AsString();
   EXPECT_TRUE(s.empty());
 }
@@ -435,30 +435,27 @@ TEST_F(RtcEventFieldTest, Singleton) {
                    signed64_values, unsigned64_values, optional32_values,
                    optional64_values, wrapping21_values, string_values);
 
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
-  encoder.EncodeField(RtcTestEvent::bool_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::b_));
-  encoder.EncodeField(RtcTestEvent::signed32_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32_));
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
+  encoder.EncodeField(RtcTestEvent::kBoolParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::b));
+  encoder.EncodeField(RtcTestEvent::kSigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32));
+  encoder.EncodeField(RtcTestEvent::kUnsigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32));
+  encoder.EncodeField(RtcTestEvent::kSigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64));
+  encoder.EncodeField(RtcTestEvent::kUnsigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64));
   encoder.EncodeField(
-      RtcTestEvent::unsigned32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32_));
-  encoder.EncodeField(RtcTestEvent::signed64_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64_));
+      RtcTestEvent::kOptional32Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32));
   encoder.EncodeField(
-      RtcTestEvent::unsigned64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64_));
-  encoder.EncodeField(
-      RtcTestEvent::optional32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32_));
-  encoder.EncodeField(
-      RtcTestEvent::optional64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64_));
-  encoder.EncodeField(
-      RtcTestEvent::wrapping21_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21_));
-  encoder.EncodeField(RtcTestEvent::string_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::string_));
+      RtcTestEvent::kOptional64Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64));
+  encoder.EncodeField(RtcTestEvent::kWrapping21Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21));
+  encoder.EncodeField(RtcTestEvent::kStringParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::string));
   std::string s = encoder.AsString();
 
   // Optional debug printing
@@ -466,23 +463,23 @@ TEST_F(RtcEventFieldTest, Singleton) {
 
   ParseEventHeader(s);
   ParseAndVerifyTimestamps();
-  ParseAndVerifyField(RtcTestEvent::bool_params, bool_values,
+  ParseAndVerifyField(RtcTestEvent::kBoolParams, bool_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::signed32_params, signed32_values,
+  ParseAndVerifyField(RtcTestEvent::kSigned32Params, signed32_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::unsigned32_params, unsigned32_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned32Params, unsigned32_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::signed64_params, signed64_values,
+  ParseAndVerifyField(RtcTestEvent::kSigned64Params, signed64_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::unsigned64_params, unsigned64_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned64Params, unsigned64_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional32_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional32Params,
                               optional32_values, /*no deltas*/ 0);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional64_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional64Params,
                               optional64_values, /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::wrapping21_params, wrapping21_values,
+  ParseAndVerifyField(RtcTestEvent::kWrapping21Params, wrapping21_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyStringField(RtcTestEvent::string_params, string_values);
+  ParseAndVerifyStringField(RtcTestEvent::kStringParams, string_values);
   EXPECT_EQ(parser_.RemainingBytes(), 0u);
 }
 
@@ -506,30 +503,27 @@ TEST_F(RtcEventFieldTest, EqualElements) {
   CreateFullEvents(bool_values, signed32_values, unsigned32_values,
                    signed64_values, unsigned64_values, optional32_values,
                    optional64_values, wrapping21_values, string_values);
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
-  encoder.EncodeField(RtcTestEvent::bool_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::b_));
-  encoder.EncodeField(RtcTestEvent::signed32_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32_));
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
+  encoder.EncodeField(RtcTestEvent::kBoolParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::b));
+  encoder.EncodeField(RtcTestEvent::kSigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32));
+  encoder.EncodeField(RtcTestEvent::kUnsigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32));
+  encoder.EncodeField(RtcTestEvent::kSigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64));
+  encoder.EncodeField(RtcTestEvent::kUnsigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64));
   encoder.EncodeField(
-      RtcTestEvent::unsigned32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32_));
-  encoder.EncodeField(RtcTestEvent::signed64_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64_));
+      RtcTestEvent::kOptional32Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32));
   encoder.EncodeField(
-      RtcTestEvent::unsigned64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64_));
-  encoder.EncodeField(
-      RtcTestEvent::optional32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32_));
-  encoder.EncodeField(
-      RtcTestEvent::optional64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64_));
-  encoder.EncodeField(
-      RtcTestEvent::wrapping21_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21_));
-  encoder.EncodeField(RtcTestEvent::string_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::string_));
+      RtcTestEvent::kOptional64Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64));
+  encoder.EncodeField(RtcTestEvent::kWrapping21Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21));
+  encoder.EncodeField(RtcTestEvent::kStringParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::string));
   std::string s = encoder.AsString();
 
   // Optional debug printing
@@ -537,23 +531,23 @@ TEST_F(RtcEventFieldTest, EqualElements) {
 
   ParseEventHeader(s);
   ParseAndVerifyTimestamps();
-  ParseAndVerifyField(RtcTestEvent::bool_params, bool_values,
+  ParseAndVerifyField(RtcTestEvent::kBoolParams, bool_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::signed32_params, signed32_values,
+  ParseAndVerifyField(RtcTestEvent::kSigned32Params, signed32_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::unsigned32_params, unsigned32_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned32Params, unsigned32_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::signed64_params, signed64_values,
+  ParseAndVerifyField(RtcTestEvent::kSigned64Params, signed64_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::unsigned64_params, unsigned64_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned64Params, unsigned64_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional32_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional32Params,
                               optional32_values, /*no deltas*/ 0);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional64_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional64Params,
                               optional64_values, /*no deltas*/ 0);
-  ParseAndVerifyField(RtcTestEvent::wrapping21_params, wrapping21_values,
+  ParseAndVerifyField(RtcTestEvent::kWrapping21Params, wrapping21_values,
                       /*no deltas*/ 0);
-  ParseAndVerifyStringField(RtcTestEvent::string_params, string_values);
+  ParseAndVerifyStringField(RtcTestEvent::kStringParams, string_values);
   EXPECT_EQ(parser_.RemainingBytes(), 0u);
 }
 
@@ -577,30 +571,27 @@ TEST_F(RtcEventFieldTest, Increasing) {
                    signed64_values, unsigned64_values, optional32_values,
                    optional64_values, wrapping21_values, string_values);
 
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
-  encoder.EncodeField(RtcTestEvent::bool_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::b_));
-  encoder.EncodeField(RtcTestEvent::signed32_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32_));
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
+  encoder.EncodeField(RtcTestEvent::kBoolParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::b));
+  encoder.EncodeField(RtcTestEvent::kSigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32));
+  encoder.EncodeField(RtcTestEvent::kUnsigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32));
+  encoder.EncodeField(RtcTestEvent::kSigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64));
+  encoder.EncodeField(RtcTestEvent::kUnsigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64));
   encoder.EncodeField(
-      RtcTestEvent::unsigned32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32_));
-  encoder.EncodeField(RtcTestEvent::signed64_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64_));
+      RtcTestEvent::kOptional32Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32));
   encoder.EncodeField(
-      RtcTestEvent::unsigned64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64_));
-  encoder.EncodeField(
-      RtcTestEvent::optional32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32_));
-  encoder.EncodeField(
-      RtcTestEvent::optional64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64_));
-  encoder.EncodeField(
-      RtcTestEvent::wrapping21_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21_));
-  encoder.EncodeField(RtcTestEvent::string_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::string_));
+      RtcTestEvent::kOptional64Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64));
+  encoder.EncodeField(RtcTestEvent::kWrapping21Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21));
+  encoder.EncodeField(RtcTestEvent::kStringParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::string));
   std::string s = encoder.AsString();
 
   // Optional debug printing
@@ -608,23 +599,23 @@ TEST_F(RtcEventFieldTest, Increasing) {
 
   ParseEventHeader(s);
   ParseAndVerifyTimestamps();
-  ParseAndVerifyField(RtcTestEvent::bool_params, bool_values,
+  ParseAndVerifyField(RtcTestEvent::kBoolParams, bool_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::signed32_params, signed32_values,
+  ParseAndVerifyField(RtcTestEvent::kSigned32Params, signed32_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::unsigned32_params, unsigned32_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned32Params, unsigned32_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::signed64_params, signed64_values,
+  ParseAndVerifyField(RtcTestEvent::kSigned64Params, signed64_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::unsigned64_params, unsigned64_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned64Params, unsigned64_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional32_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional32Params,
                               optional32_values, /*expected_bits_per_delta=*/1);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional64_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional64Params,
                               optional64_values, /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::wrapping21_params, wrapping21_values,
+  ParseAndVerifyField(RtcTestEvent::kWrapping21Params, wrapping21_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyStringField(RtcTestEvent::string_params, string_values);
+  ParseAndVerifyStringField(RtcTestEvent::kStringParams, string_values);
   EXPECT_EQ(parser_.RemainingBytes(), 0u);
 }
 
@@ -648,30 +639,27 @@ TEST_F(RtcEventFieldTest, Decreasing) {
                    signed64_values, unsigned64_values, optional32_values,
                    optional64_values, wrapping21_values, string_values);
 
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
-  encoder.EncodeField(RtcTestEvent::bool_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::b_));
-  encoder.EncodeField(RtcTestEvent::signed32_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32_));
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
+  encoder.EncodeField(RtcTestEvent::kBoolParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::b));
+  encoder.EncodeField(RtcTestEvent::kSigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32));
+  encoder.EncodeField(RtcTestEvent::kUnsigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32));
+  encoder.EncodeField(RtcTestEvent::kSigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64));
+  encoder.EncodeField(RtcTestEvent::kUnsigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64));
   encoder.EncodeField(
-      RtcTestEvent::unsigned32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32_));
-  encoder.EncodeField(RtcTestEvent::signed64_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64_));
+      RtcTestEvent::kOptional32Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32));
   encoder.EncodeField(
-      RtcTestEvent::unsigned64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64_));
-  encoder.EncodeField(
-      RtcTestEvent::optional32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32_));
-  encoder.EncodeField(
-      RtcTestEvent::optional64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64_));
-  encoder.EncodeField(
-      RtcTestEvent::wrapping21_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21_));
-  encoder.EncodeField(RtcTestEvent::string_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::string_));
+      RtcTestEvent::kOptional64Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64));
+  encoder.EncodeField(RtcTestEvent::kWrapping21Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21));
+  encoder.EncodeField(RtcTestEvent::kStringParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::string));
   std::string s = encoder.AsString();
 
   // Optional debug printing
@@ -679,23 +667,23 @@ TEST_F(RtcEventFieldTest, Decreasing) {
 
   ParseEventHeader(s);
   ParseAndVerifyTimestamps();
-  ParseAndVerifyField(RtcTestEvent::bool_params, bool_values,
+  ParseAndVerifyField(RtcTestEvent::kBoolParams, bool_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::signed32_params, signed32_values,
+  ParseAndVerifyField(RtcTestEvent::kSigned32Params, signed32_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::unsigned32_params, unsigned32_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned32Params, unsigned32_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::signed64_params, signed64_values,
+  ParseAndVerifyField(RtcTestEvent::kSigned64Params, signed64_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::unsigned64_params, unsigned64_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned64Params, unsigned64_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional32_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional32Params,
                               optional32_values, /*expected_bits_per_delta=*/1);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional64_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional64Params,
                               optional64_values, /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::wrapping21_params, wrapping21_values,
+  ParseAndVerifyField(RtcTestEvent::kWrapping21Params, wrapping21_values,
                       /*expected_bits_per_delta=*/1);
-  ParseAndVerifyStringField(RtcTestEvent::string_params, string_values);
+  ParseAndVerifyStringField(RtcTestEvent::kStringParams, string_values);
   EXPECT_EQ(parser_.RemainingBytes(), 0u);
 }
 
@@ -725,30 +713,27 @@ TEST_F(RtcEventFieldTest, SkipsDeprecatedFields) {
                    signed64_values, unsigned64_values, optional32_values,
                    optional64_values, wrapping21_values, string_values);
 
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
-  encoder.EncodeField(RtcTestEvent::bool_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::b_));
-  encoder.EncodeField(RtcTestEvent::signed32_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32_));
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
+  encoder.EncodeField(RtcTestEvent::kBoolParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::b));
+  encoder.EncodeField(RtcTestEvent::kSigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32));
+  encoder.EncodeField(RtcTestEvent::kUnsigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32));
+  encoder.EncodeField(RtcTestEvent::kSigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64));
+  encoder.EncodeField(RtcTestEvent::kUnsigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64));
   encoder.EncodeField(
-      RtcTestEvent::unsigned32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned32_));
-  encoder.EncodeField(RtcTestEvent::signed64_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64_));
+      RtcTestEvent::kOptional32Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32));
   encoder.EncodeField(
-      RtcTestEvent::unsigned64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::unsigned64_));
-  encoder.EncodeField(
-      RtcTestEvent::optional32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32_));
-  encoder.EncodeField(
-      RtcTestEvent::optional64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64_));
-  encoder.EncodeField(
-      RtcTestEvent::wrapping21_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21_));
-  encoder.EncodeField(RtcTestEvent::string_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::string_));
+      RtcTestEvent::kOptional64Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64));
+  encoder.EncodeField(RtcTestEvent::kWrapping21Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21));
+  encoder.EncodeField(RtcTestEvent::kStringParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::string));
   std::string s = encoder.AsString();
 
   // Optional debug printing
@@ -756,25 +741,25 @@ TEST_F(RtcEventFieldTest, SkipsDeprecatedFields) {
 
   ParseEventHeader(s);
   ParseAndVerifyTimestamps();
-  ParseAndVerifyField(RtcTestEvent::bool_params, bool_values,
+  ParseAndVerifyField(RtcTestEvent::kBoolParams, bool_values,
                       /*expected_bits_per_delta=*/1);
   // Skips parsing the `signed32_values`. The following unsigned fields should
   // still be found.
-  ParseAndVerifyField(RtcTestEvent::unsigned32_params, unsigned32_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned32Params, unsigned32_values,
                       /*expected_bits_per_delta=*/31,
                       /*expected_skipped_bytes=*/signed32_encoding_size);
   // Skips parsing the `signed64_values`. The following unsigned fields should
   // still be found.
-  ParseAndVerifyField(RtcTestEvent::unsigned64_params, unsigned64_values,
+  ParseAndVerifyField(RtcTestEvent::kUnsigned64Params, unsigned64_values,
                       /*expected_bits_per_delta=*/63, signed64_encoding_size);
   // Skips parsing the `optional32_values`. The following unsigned fields should
   // still be found.
   ParseAndVerifyOptionalField(
-      RtcTestEvent::optional64_params, optional64_values,
+      RtcTestEvent::kOptional64Params, optional64_values,
       /*expected_bits_per_delta=*/63, optional32_encoding_size);
-  ParseAndVerifyField(RtcTestEvent::wrapping21_params, wrapping21_values,
+  ParseAndVerifyField(RtcTestEvent::kWrapping21Params, wrapping21_values,
                       /*expected_bits_per_delta=*/20);
-  ParseAndVerifyStringField(RtcTestEvent::string_params, string_values);
+  ParseAndVerifyStringField(RtcTestEvent::kStringParams, string_values);
   EXPECT_EQ(parser_.RemainingBytes(), 0u);
 }
 
@@ -797,23 +782,22 @@ TEST_F(RtcEventFieldTest, SkipsMissingFields) {
                    signed64_values, unsigned64_values, optional32_values,
                    optional64_values, wrapping21_values, string_values);
 
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
   // Skip encoding the `bool_values`.
-  encoder.EncodeField(RtcTestEvent::signed32_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32_));
+  encoder.EncodeField(RtcTestEvent::kSigned32Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed32));
   // Skip encoding the `unsigned32_values`.
-  encoder.EncodeField(RtcTestEvent::signed64_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64_));
+  encoder.EncodeField(RtcTestEvent::kSigned64Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::signed64));
   // Skip encoding the `unsigned64_values`.
   encoder.EncodeField(
-      RtcTestEvent::optional32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32_));
+      RtcTestEvent::kOptional32Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32));
   // Skip encoding the `optional64_values`.
-  encoder.EncodeField(
-      RtcTestEvent::wrapping21_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21_));
-  encoder.EncodeField(RtcTestEvent::string_params,
-                      ExtractRtcEventMember(batch_, &RtcTestEvent::string_));
+  encoder.EncodeField(RtcTestEvent::kWrapping21Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21));
+  encoder.EncodeField(RtcTestEvent::kStringParams,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::string));
   std::string s = encoder.AsString();
 
   // Optional debug printing
@@ -821,20 +805,20 @@ TEST_F(RtcEventFieldTest, SkipsMissingFields) {
 
   ParseEventHeader(s);
   ParseAndVerifyTimestamps();
-  ParseAndVerifyMissingField(RtcTestEvent::bool_params);
-  ParseAndVerifyField(RtcTestEvent::signed32_params, signed32_values,
+  ParseAndVerifyMissingField(RtcTestEvent::kBoolParams);
+  ParseAndVerifyField(RtcTestEvent::kSigned32Params, signed32_values,
                       /*expected_bits_per_delta=*/31);
-  ParseAndVerifyMissingField(RtcTestEvent::unsigned32_params);
-  ParseAndVerifyField(RtcTestEvent::signed64_params, signed64_values,
+  ParseAndVerifyMissingField(RtcTestEvent::kUnsigned32Params);
+  ParseAndVerifyField(RtcTestEvent::kSigned64Params, signed64_values,
                       /*expected_bits_per_delta=*/63);
-  ParseAndVerifyMissingField(RtcTestEvent::unsigned64_params);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional32_params,
+  ParseAndVerifyMissingField(RtcTestEvent::kUnsigned64Params);
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional32Params,
                               optional32_values,
                               /*expected_bits_per_delta=*/31);
-  ParseAndVerifyMissingOptionalField(RtcTestEvent::optional64_params);
-  ParseAndVerifyField(RtcTestEvent::wrapping21_params, wrapping21_values,
+  ParseAndVerifyMissingOptionalField(RtcTestEvent::kOptional64Params);
+  ParseAndVerifyField(RtcTestEvent::kWrapping21Params, wrapping21_values,
                       /*expected_bits_per_delta=*/20);
-  ParseAndVerifyStringField(RtcTestEvent::string_params, string_values);
+  ParseAndVerifyStringField(RtcTestEvent::kStringParams, string_values);
   EXPECT_EQ(parser_.RemainingBytes(), 0u);
 }
 
@@ -851,16 +835,15 @@ TEST_F(RtcEventFieldTest, OptionalFields) {
                                       wrapping21_values[i], ""));
   }
 
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
   encoder.EncodeField(
-      RtcTestEvent::optional32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32_));
+      RtcTestEvent::kOptional32Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32));
   encoder.EncodeField(
-      RtcTestEvent::optional64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64_));
-  encoder.EncodeField(
-      RtcTestEvent::wrapping21_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21_));
+      RtcTestEvent::kOptional64Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64));
+  encoder.EncodeField(RtcTestEvent::kWrapping21Params,
+                      ExtractRtcEventMember(batch_, &RtcTestEvent::wrapping21));
   std::string s = encoder.AsString();
 
   // Optional debug output
@@ -868,11 +851,11 @@ TEST_F(RtcEventFieldTest, OptionalFields) {
 
   ParseEventHeader(s);
   ParseAndVerifyTimestamps();
-  ParseAndVerifyOptionalField(RtcTestEvent::optional32_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional32Params,
                               optional32_values, /*expected_bits_per_delta=*/2);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional64_params,
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional64Params,
                               optional64_values, /*expected_bits_per_delta=*/1);
-  ParseAndVerifyField(RtcTestEvent::wrapping21_params, wrapping21_values,
+  ParseAndVerifyField(RtcTestEvent::kWrapping21Params, wrapping21_values,
                       /*expected_bits_per_delta=*/2);
   EXPECT_EQ(parser_.RemainingBytes(), 0u);
 }
@@ -889,13 +872,13 @@ TEST_F(RtcEventFieldTest, AllNulloptTreatedAsMissing) {
                                       optional64_values[i], 0, ""));
   }
 
-  EventEncoder encoder(RtcTestEvent::event_params, batch_);
+  EventEncoder encoder(RtcTestEvent::kEventParams, batch_);
   encoder.EncodeField(
-      RtcTestEvent::optional32_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32_));
+      RtcTestEvent::kOptional32Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed32));
   encoder.EncodeField(
-      RtcTestEvent::optional64_params,
-      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64_));
+      RtcTestEvent::kOptional64Params,
+      ExtractRtcEventMember(batch_, &RtcTestEvent::optional_signed64));
   std::string s = encoder.AsString();
 
   // Optional debug output
@@ -903,8 +886,8 @@ TEST_F(RtcEventFieldTest, AllNulloptTreatedAsMissing) {
 
   ParseEventHeader(s);
   ParseAndVerifyTimestamps();
-  ParseAndVerifyMissingOptionalField(RtcTestEvent::optional32_params);
-  ParseAndVerifyOptionalField(RtcTestEvent::optional64_params,
+  ParseAndVerifyMissingOptionalField(RtcTestEvent::kOptional32Params);
+  ParseAndVerifyOptionalField(RtcTestEvent::kOptional64Params,
                               optional64_values, /*expected_bits_per_delta=*/1);
   EXPECT_EQ(parser_.RemainingBytes(), 0u);
 }

@@ -41,24 +41,24 @@ constexpr uint32_t kTestIpAddress = 0xC0A80011;  // 192.168.0.17
 class CountingReceiver : public EmulatedNetworkReceiverInterface {
  public:
   void OnPacketReceived(EmulatedIpPacket packet) override {
-    packets_count_++;
-    total_packets_size_ += packet.size();
+    packets_count++;
+    total_packets_size += packet.size();
   }
 
-  std::atomic<int> packets_count_{0};
-  std::atomic<uint64_t> total_packets_size_{0};
+  std::atomic<int> packets_count{0};
+  std::atomic<uint64_t> total_packets_size{0};
 };
 struct TrafficCounterFixture {
   SimulatedClock clock{0};
   CountingReceiver counter;
-  TaskQueueForTest task_queue_;
+  TaskQueueForTest task_queue;
   EmulatedEndpointImpl endpoint{EmulatedEndpointImpl::Options{
                                     /*id=*/1,
                                     IPAddress(kTestIpAddress),
                                     EmulatedEndpointConfig(),
                                     EmulatedNetworkStatsGatheringMode::kDefault,
                                 },
-                                /*is_enabled=*/true, task_queue_.Get(), &clock};
+                                /*is_enabled=*/true, task_queue.Get(), &clock};
 };
 
 }  // namespace
@@ -69,8 +69,8 @@ TEST(CrossTrafficTest, TriggerPacketBurst) {
                                 &fixture.endpoint);
   traffic.TriggerPacketBurst(100, 1000);
 
-  EXPECT_EQ(fixture.counter.packets_count_, 100);
-  EXPECT_EQ(fixture.counter.total_packets_size_, 100 * 1000ul);
+  EXPECT_EQ(fixture.counter.packets_count, 100);
+  EXPECT_EQ(fixture.counter.total_packets_size, 100 * 1000ul);
 }
 
 TEST(CrossTrafficTest, PulsedPeaksCrossTraffic) {
@@ -91,11 +91,11 @@ TEST(CrossTrafficTest, PulsedPeaksCrossTraffic) {
     fixture.clock.AdvanceTimeMilliseconds(1);
   }
 
-  RTC_LOG(LS_INFO) << fixture.counter.packets_count_ << " packets; "
-                   << fixture.counter.total_packets_size_ << " bytes";
+  RTC_LOG(LS_INFO) << fixture.counter.packets_count << " packets; "
+                   << fixture.counter.total_packets_size << " bytes";
   // Using 50% duty cycle.
   const auto kExpectedDataSent = kRunTime * config.peak_rate * 0.5;
-  EXPECT_NEAR(fixture.counter.total_packets_size_, kExpectedDataSent.bytes(),
+  EXPECT_NEAR(fixture.counter.total_packets_size, kExpectedDataSent.bytes(),
               kExpectedDataSent.bytes() * 0.1);
 }
 
@@ -119,11 +119,11 @@ TEST(CrossTrafficTest, RandomWalkCrossTraffic) {
     fixture.clock.AdvanceTimeMilliseconds(1);
   }
 
-  RTC_LOG(LS_INFO) << fixture.counter.packets_count_ << " packets; "
-                   << fixture.counter.total_packets_size_ << " bytes";
+  RTC_LOG(LS_INFO) << fixture.counter.packets_count << " packets; "
+                   << fixture.counter.total_packets_size << " bytes";
   // Sending at peak rate since bias = 1.
   const auto kExpectedDataSent = kRunTime * config.peak_rate;
-  EXPECT_NEAR(fixture.counter.total_packets_size_, kExpectedDataSent.bytes(),
+  EXPECT_NEAR(fixture.counter.total_packets_size, kExpectedDataSent.bytes(),
               kExpectedDataSent.bytes() * 0.1);
 }
 

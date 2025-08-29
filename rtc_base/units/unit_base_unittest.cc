@@ -45,7 +45,7 @@ class TestUnit final : public rtc_units_impl::RelativeUnit<TestUnit> {
 
  private:
   friend class rtc_units_impl::UnitBase<TestUnit>;
-  static constexpr bool one_sided = false;
+  static constexpr bool kOneSided = false;
   using RelativeUnit<TestUnit>::RelativeUnit;
 };
 constexpr TestUnit TestUnitAddKilo(TestUnit value, int add_kilo) {

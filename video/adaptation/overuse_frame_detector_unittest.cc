@@ -54,14 +54,14 @@ class MockCpuOveruseObserver : public OveruseFrameDetectorObserverInterface {
 
 class CpuOveruseObserverImpl : public OveruseFrameDetectorObserverInterface {
  public:
-  CpuOveruseObserverImpl() : overuse_(0), normaluse_(0) {}
+  CpuOveruseObserverImpl() : overuse(0), normaluse(0) {}
   ~CpuOveruseObserverImpl() override {}
 
-  void AdaptDown() override { ++overuse_; }
-  void AdaptUp() override { ++normaluse_; }
+  void AdaptDown() override { ++overuse; }
+  void AdaptUp() override { ++normaluse; }
 
-  int overuse_;
-  int normaluse_;
+  int overuse;
+  int normaluse;
 };
 
 class OveruseFrameDetectorUnderTest : public OveruseFrameDetector {
@@ -279,10 +279,10 @@ TEST_F(OveruseFrameDetectorTest, TriggerUnderuseWithMinProcessCount) {
   InsertAndSendFramesWithInterval(1200, kFrameIntervalUs, kWidth, kHeight,
                                   kProcessTimeUs);
   overuse_detector_->CheckForOveruse(&overuse_observer);
-  EXPECT_EQ(0, overuse_observer.normaluse_);
+  EXPECT_EQ(0, overuse_observer.normaluse);
   clock_.AdvanceTime(TimeDelta::Micros(kProcessIntervalUs));
   overuse_detector_->CheckForOveruse(&overuse_observer);
-  EXPECT_EQ(1, overuse_observer.normaluse_);
+  EXPECT_EQ(1, overuse_observer.normaluse);
 }
 
 TEST_F(OveruseFrameDetectorTest, ConstantOveruseGivesNoNormalUsage) {
@@ -760,10 +760,10 @@ TEST_F(OveruseFrameDetectorTest2, TriggerUnderuseWithMinProcessCount) {
   InsertAndSendFramesWithInterval(1200, kFrameIntervalUs, kWidth, kHeight,
                                   kProcessTimeUs);
   overuse_detector_->CheckForOveruse(&overuse_observer);
-  EXPECT_EQ(0, overuse_observer.normaluse_);
+  EXPECT_EQ(0, overuse_observer.normaluse);
   clock_.AdvanceTime(TimeDelta::Micros(kProcessIntervalUs));
   overuse_detector_->CheckForOveruse(&overuse_observer);
-  EXPECT_EQ(1, overuse_observer.normaluse_);
+  EXPECT_EQ(1, overuse_observer.normaluse);
 }
 
 TEST_F(OveruseFrameDetectorTest2, ConstantOveruseGivesNoNormalUsage) {

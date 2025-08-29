@@ -210,7 +210,7 @@ class TurnEntry : public sigslot::has_slots<> {
   void OnChannelBindError(StunMessage* response, int code);
   void OnChannelBindTimeout();
   // Signal sent when TurnEntry is destroyed.
-  CallbackList<TurnEntry*> destroyed_callback_list_;
+  CallbackList<TurnEntry*> destroyed_callback_list;
 
  private:
   TurnPort* const port_;
@@ -1629,7 +1629,7 @@ TurnCreatePermissionRequest::TurnCreatePermissionRequest(
       entry_(entry),
       ext_addr_(ext_addr) {
   RTC_DCHECK(entry_);
-  entry_->destroyed_callback_list_.AddReceiver(this, [this](TurnEntry* entry) {
+  entry_->destroyed_callback_list.AddReceiver(this, [this](TurnEntry* entry) {
     RTC_DCHECK(entry_ == entry);
     entry_ = nullptr;
   });
@@ -1644,7 +1644,7 @@ TurnCreatePermissionRequest::TurnCreatePermissionRequest(
 
 TurnCreatePermissionRequest::~TurnCreatePermissionRequest() {
   if (entry_) {
-    entry_->destroyed_callback_list_.RemoveReceivers(this);
+    entry_->destroyed_callback_list.RemoveReceivers(this);
   }
 }
 
@@ -1699,7 +1699,7 @@ TurnChannelBindRequest::TurnChannelBindRequest(TurnPort* port,
       channel_id_(channel_id),
       ext_addr_(ext_addr) {
   RTC_DCHECK(entry_);
-  entry_->destroyed_callback_list_.AddReceiver(this, [this](TurnEntry* entry) {
+  entry_->destroyed_callback_list.AddReceiver(this, [this](TurnEntry* entry) {
     RTC_DCHECK(entry_ == entry);
     entry_ = nullptr;
   });
@@ -1716,7 +1716,7 @@ TurnChannelBindRequest::TurnChannelBindRequest(TurnPort* port,
 
 TurnChannelBindRequest::~TurnChannelBindRequest() {
   if (entry_) {
-    entry_->destroyed_callback_list_.RemoveReceivers(this);
+    entry_->destroyed_callback_list.RemoveReceivers(this);
   }
 }
 
@@ -1778,7 +1778,7 @@ TurnEntry::TurnEntry(TurnPort* port, Connection* conn, int channel_id)
 }
 
 TurnEntry::~TurnEntry() {
-  destroyed_callback_list_.Send(this);
+  destroyed_callback_list.Send(this);
 }
 
 void TurnEntry::TrackConnection(Connection* conn) {

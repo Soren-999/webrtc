@@ -40,18 +40,18 @@ class FakeBandwidthQualityScalerHandler
  public:
   ~FakeBandwidthQualityScalerHandler() override = default;
   void OnReportUsageBandwidthHigh() override {
-    adapt_down_event_count_++;
-    event_.Set();
+    adapt_down_event_count++;
+    event.Set();
   }
 
   void OnReportUsageBandwidthLow() override {
-    adapt_up_event_count_++;
-    event_.Set();
+    adapt_up_event_count++;
+    event.Set();
   }
 
-  Event event_;
-  int adapt_up_event_count_ = 0;
-  int adapt_down_event_count_ = 0;
+  Event event;
+  int adapt_up_event_count = 0;
+  int adapt_down_event_count = 0;
 };
 
 class BandwidthQualityScalerTest : public ::testing::Test {
@@ -203,9 +203,9 @@ TEST_P(BandwidthQualityScalerTests, AllNormalFrame_640x360) {
   // When resolution is 640*360, experimental working bitrate range is
   // [500000,800000] bps. Encoded bitrate is 654253, so it falls in the range
   // without any operation(up/down).
-  EXPECT_FALSE(handler_->event_.Wait(kWaitTime));
-  EXPECT_EQ(0, handler_->adapt_down_event_count_);
-  EXPECT_EQ(0, handler_->adapt_up_event_count_);
+  EXPECT_FALSE(handler_->event.Wait(kWaitTime));
+  EXPECT_EQ(0, handler_->adapt_down_event_count);
+  EXPECT_EQ(0, handler_->adapt_up_event_count);
 }
 
 TEST_P(BandwidthQualityScalerTests, AllNormalFrame_AboveMaxBandwidth_640x360) {
@@ -216,9 +216,9 @@ TEST_P(BandwidthQualityScalerTests, AllNormalFrame_AboveMaxBandwidth_640x360) {
   // When resolution is 640*360, experimental working bitrate range is
   // [500000,800000] bps. Encoded bitrate is 1208000 > 800000 * 0.95, so it
   // triggers adapt_up_event_count_.
-  EXPECT_TRUE(handler_->event_.Wait(kWaitTime));
-  EXPECT_EQ(0, handler_->adapt_down_event_count_);
-  EXPECT_EQ(1, handler_->adapt_up_event_count_);
+  EXPECT_TRUE(handler_->event.Wait(kWaitTime));
+  EXPECT_EQ(0, handler_->adapt_down_event_count);
+  EXPECT_EQ(1, handler_->adapt_up_event_count);
 }
 
 TEST_P(BandwidthQualityScalerTests, AllNormalFrame_Underuse_640x360) {
@@ -229,9 +229,9 @@ TEST_P(BandwidthQualityScalerTests, AllNormalFrame_Underuse_640x360) {
   // When resolution is 640*360, experimental working bitrate range is
   // [500000,800000] bps. Encoded bitrate is 377379 < 500000 * 0.8, so it
   // triggers adapt_down_event_count_.
-  EXPECT_TRUE(handler_->event_.Wait(kWaitTime));
-  EXPECT_EQ(1, handler_->adapt_down_event_count_);
-  EXPECT_EQ(0, handler_->adapt_up_event_count_);
+  EXPECT_TRUE(handler_->event.Wait(kWaitTime));
+  EXPECT_EQ(1, handler_->adapt_down_event_count);
+  EXPECT_EQ(0, handler_->adapt_up_event_count);
 }
 
 TEST_P(BandwidthQualityScalerTests, FixedFrameTypeTest1_640x360) {
@@ -246,9 +246,9 @@ TEST_P(BandwidthQualityScalerTests, FixedFrameTypeTest1_640x360) {
   // When resolution is 640*360, experimental working bitrate range is
   // [500000,800000] bps. Encoded bitrate is 1059462 > 800000 * 0.95, so it
   // triggers adapt_up_event_count_.
-  EXPECT_TRUE(handler_->event_.Wait(kWaitTime));
-  EXPECT_EQ(0, handler_->adapt_down_event_count_);
-  EXPECT_EQ(1, handler_->adapt_up_event_count_);
+  EXPECT_TRUE(handler_->event.Wait(kWaitTime));
+  EXPECT_EQ(0, handler_->adapt_down_event_count);
+  EXPECT_EQ(1, handler_->adapt_up_event_count);
 }
 
 TEST_P(BandwidthQualityScalerTests, FixedFrameTypeTest2_640x360) {
@@ -263,9 +263,9 @@ TEST_P(BandwidthQualityScalerTests, FixedFrameTypeTest2_640x360) {
   // When resolution is 640*360, experimental working bitrate range is
   // [500000,800000] bps. Encoded bitrate is 1059462 > 800000 * 0.95, so it
   // triggers adapt_up_event_count_.
-  EXPECT_TRUE(handler_->event_.Wait(kWaitTime));
-  EXPECT_EQ(0, handler_->adapt_down_event_count_);
-  EXPECT_EQ(1, handler_->adapt_up_event_count_);
+  EXPECT_TRUE(handler_->event.Wait(kWaitTime));
+  EXPECT_EQ(0, handler_->adapt_down_event_count);
+  EXPECT_EQ(1, handler_->adapt_up_event_count);
 }
 
 INSTANTIATE_TEST_SUITE_P(AllCodecs,

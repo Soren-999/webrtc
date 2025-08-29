@@ -3472,9 +3472,9 @@ void VideoSendStreamTest::TestVp9NonFlexMode(
     NonFlexibleMode(const Vp9TestParams& params,
                     bool use_scalability_mode_identifier)
         : Vp9HeaderObserver(params),
-          use_scalability_mode_identifier_(use_scalability_mode_identifier),
-          l_field_(params.num_temporal_layers > 1 ||
-                   params.num_spatial_layers > 1) {}
+          use_scalability_mode_identifier(use_scalability_mode_identifier),
+          l_field(params.num_temporal_layers > 1 ||
+                  params.num_spatial_layers > 1) {}
 
     void ModifyVideoConfigsHook(
         VideoSendStream::Config* send_config,
@@ -3495,7 +3495,7 @@ void VideoSendStreamTest::TestVp9NonFlexMode(
       vp9_settings_.flexibleMode = false;
       vp9_settings_.automaticResizeOn = false;
       vp9_settings_.keyFrameInterval = kKeyFrameInterval;
-      if (!use_scalability_mode_identifier_) {
+      if (!use_scalability_mode_identifier) {
         vp9_settings_.numberOfTemporalLayers = params_.num_temporal_layers;
         vp9_settings_.numberOfSpatialLayers = params_.num_spatial_layers;
         vp9_settings_.interLayerPred = params_.inter_layer_pred;
@@ -3569,13 +3569,13 @@ void VideoSendStreamTest::TestVp9NonFlexMode(
       }
 
       VerifyFixedTemporalLayerStructure(
-          vp9, l_field_ ? params_.num_temporal_layers : 0);
+          vp9, l_field ? params_.num_temporal_layers : 0);
 
       if (frames_sent_ > kNumFramesToSend)
         observation_complete_.Set();
     }
-    const bool use_scalability_mode_identifier_;
-    const bool l_field_;
+    const bool use_scalability_mode_identifier;
+    const bool l_field;
 
    private:
     void ModifySenderBitrateConfig(

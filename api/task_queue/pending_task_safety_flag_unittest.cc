@@ -29,13 +29,13 @@ TEST(PendingTaskSafetyFlagTest, Basic) {
     class Owner {
      public:
       Owner() = default;
-      ~Owner() { flag_->SetNotAlive(); }
+      ~Owner() { flag->SetNotAlive(); }
 
-      scoped_refptr<PendingTaskSafetyFlag> flag_ =
+      scoped_refptr<PendingTaskSafetyFlag> flag =
           PendingTaskSafetyFlag::Create();
     } owner;
-    EXPECT_TRUE(owner.flag_->alive());
-    safety_flag = owner.flag_;
+    EXPECT_TRUE(owner.flag->alive());
+    safety_flag = owner.flag;
     EXPECT_TRUE(safety_flag->alive());
   }
   // `owner` now out of scope.

@@ -1114,15 +1114,14 @@ int LibvpxVp8Encoder::Encode(const VideoFrame& frame,
     explicit CleanUpOnExit(
         vpx_image_t* raw_image,
         std::vector<scoped_refptr<VideoFrameBuffer>> prepared_buffers)
-        : raw_image_(raw_image),
-          prepared_buffers_(std::move(prepared_buffers)) {}
+        : raw_image(raw_image), prepared_buffers(std::move(prepared_buffers)) {}
     ~CleanUpOnExit() {
-      raw_image_->planes[VPX_PLANE_Y] = nullptr;
-      raw_image_->planes[VPX_PLANE_U] = nullptr;
-      raw_image_->planes[VPX_PLANE_V] = nullptr;
+      raw_image->planes[VPX_PLANE_Y] = nullptr;
+      raw_image->planes[VPX_PLANE_U] = nullptr;
+      raw_image->planes[VPX_PLANE_V] = nullptr;
     }
-    vpx_image_t* raw_image_;
-    std::vector<scoped_refptr<VideoFrameBuffer>> prepared_buffers_;
+    vpx_image_t* raw_image;
+    std::vector<scoped_refptr<VideoFrameBuffer>> prepared_buffers;
   } clean_up_on_exit(&raw_images_[0], std::move(prepared_buffers));
 
   if (send_key_frame) {

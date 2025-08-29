@@ -226,17 +226,16 @@ class VideoCodecTesterTest : public ::testing::Test {
       // the tester.
       class DecoderWrapper : public TestVideoDecoder {
        public:
-        explicit DecoderWrapper(TestVideoDecoder* decoder)
-            : decoder_(decoder) {}
+        explicit DecoderWrapper(TestVideoDecoder* decoder) : decoder(decoder) {}
         int32_t Decode(const EncodedImage& encoded_frame,
                        int64_t render_time_ms) override {
-          return decoder_->Decode(encoded_frame, render_time_ms);
+          return decoder->Decode(encoded_frame, render_time_ms);
         }
         int32_t RegisterDecodeCompleteCallback(
             DecodedImageCallback* callback) override {
-          return decoder_->RegisterDecodeCompleteCallback(callback);
+          return decoder->RegisterDecodeCompleteCallback(callback);
         }
-        TestVideoDecoder* decoder_;
+        TestVideoDecoder* decoder;
       };
       decoders_.push_back(std::make_unique<NiceMock<TestVideoDecoder>>());
       return std::make_unique<NiceMock<DecoderWrapper>>(decoders_.back().get());

@@ -312,19 +312,19 @@ class P2PTransportChannelTestBase : public ::testing::Test,
         stun_server_(TestStunServer::Create(ss_.get(), kStunAddr, main_)),
         turn_server_(&main_, ss_.get(), kTurnUdpIntAddr, kTurnUdpExtAddr),
         force_relay_(false) {
-    ep1_.role_ = ICEROLE_CONTROLLING;
-    ep2_.role_ = ICEROLE_CONTROLLED;
+    ep1_.role = ICEROLE_CONTROLLING;
+    ep2_.role = ICEROLE_CONTROLLED;
 
     metrics::Reset();
   }
 
   void CreatePortAllocators(const Environment& env) {
     ServerAddresses stun_servers = {kStunAddr};
-    ep1_.allocator_ = CreateBasicPortAllocator(
-        env, &ep1_.network_manager_, socket_factory_.get(), stun_servers,
+    ep1_.allocator = CreateBasicPortAllocator(
+        env, &ep1_.network_manager, socket_factory_.get(), stun_servers,
         kTurnUdpIntAddr, SocketAddress());
-    ep2_.allocator_ = CreateBasicPortAllocator(
-        env, &ep2_.network_manager_, socket_factory_.get(), stun_servers,
+    ep2_.allocator = CreateBasicPortAllocator(
+        env, &ep2_.network_manager, socket_factory_.get(), stun_servers,
         kTurnUdpIntAddr, SocketAddress());
   }
 
@@ -368,17 +368,17 @@ class P2PTransportChannelTestBase : public ::testing::Test,
   struct ChannelData {
     bool CheckData(const char* data, int len) {
       bool ret = false;
-      if (!ch_packets_.empty()) {
-        std::string packet = ch_packets_.front();
+      if (!ch_packets.empty()) {
+        std::string packet = ch_packets.front();
         ret = (packet == std::string(data, len));
-        ch_packets_.pop_front();
+        ch_packets.pop_front();
       }
       return ret;
     }
 
-    std::string name_;  // TODO(?) - Currently not used.
-    std::list<std::string> ch_packets_;
-    std::unique_ptr<P2PTransportChannel> ch_;
+    std::string name;  // TODO(?) - Currently not used.
+    std::list<std::string> ch_packets;
+    std::unique_ptr<P2PTransportChannel> ch;
   };
 
   struct CandidateData {
@@ -388,51 +388,49 @@ class P2PTransportChannelTestBase : public ::testing::Test,
 
   struct Endpoint : public sigslot::has_slots<> {
     Endpoint()
-        : role_(ICEROLE_UNKNOWN),
-          role_conflict_(false),
-          save_candidates_(false) {}
+        : role(ICEROLE_UNKNOWN), role_conflict(false), save_candidates(false) {}
     bool HasTransport(const PacketTransportInternal* transport) {
-      return (transport == cd1_.ch_.get() || transport == cd2_.ch_.get());
+      return (transport == cd1.ch.get() || transport == cd2.ch.get());
     }
     ChannelData* GetChannelData(PacketTransportInternal* transport) {
       if (!HasTransport(transport))
         return nullptr;
-      if (cd1_.ch_.get() == transport)
-        return &cd1_;
+      if (cd1.ch.get() == transport)
+        return &cd1;
       else
-        return &cd2_;
+        return &cd2;
     }
 
-    void SetIceRole(IceRole role) { role_ = role; }
-    IceRole ice_role() { return role_; }
-    void OnRoleConflict(bool role_conflict) { role_conflict_ = role_conflict; }
-    bool role_conflict() { return role_conflict_; }
+    void SetIceRole(IceRole role) { role = role; }
+    IceRole ice_role() { return role; }
+    void OnRoleConflict(bool role_conflict) { role_conflict = role_conflict; }
+    bool role_conflict() { return role_conflict; }
     void SetAllocationStepDelay(uint32_t delay) {
-      allocator_->set_step_delay(delay);
+      allocator->set_step_delay(delay);
     }
     void SetAllowTcpListen(bool allow_tcp_listen) {
-      allocator_->set_allow_tcp_listen(allow_tcp_listen);
+      allocator->set_allow_tcp_listen(allow_tcp_listen);
     }
 
     void OnIceRegathering(PortAllocatorSession*, IceRegatheringReason reason) {
-      ++ice_regathering_counter_[reason];
+      ++ice_regathering_counter[reason];
     }
 
     int GetIceRegatheringCountForReason(IceRegatheringReason reason) {
-      return ice_regathering_counter_[reason];
+      return ice_regathering_counter[reason];
     }
 
-    FakeNetworkManager network_manager_{Thread::Current()};
-    std::unique_ptr<BasicPortAllocator> allocator_;
-    AsyncDnsResolverFactoryInterface* async_dns_resolver_factory_ = nullptr;
-    ChannelData cd1_;
-    ChannelData cd2_;
-    IceRole role_;
-    bool role_conflict_;
-    bool save_candidates_;
-    std::vector<CandidateData> saved_candidates_;
-    bool ready_to_send_ = false;
-    std::map<IceRegatheringReason, int> ice_regathering_counter_;
+    FakeNetworkManager network_manager{Thread::Current()};
+    std::unique_ptr<BasicPortAllocator> allocator;
+    AsyncDnsResolverFactoryInterface* async_dns_resolver_factory = nullptr;
+    ChannelData cd1;
+    ChannelData cd2;
+    IceRole role;
+    bool role_conflict;
+    bool save_candidates;
+    std::vector<CandidateData> saved_candidates;
+    bool ready_to_send = false;
+    std::map<IceRegatheringReason, int> ice_regathering_counter;
   };
 
   ChannelData* GetChannelData(PacketTransportInternal* transport) {
@@ -457,17 +455,17 @@ class P2PTransportChannelTestBase : public ::testing::Test,
         IceParamsWithRenomination(kIceParams[0], renomination);
     IceParameters ice_ep2_cd1_ch =
         IceParamsWithRenomination(kIceParams[1], renomination);
-    ep1_.cd1_.ch_ = CreateChannel(env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT,
-                                  ice_ep1_cd1_ch, ice_ep2_cd1_ch);
-    ep2_.cd1_.ch_ = CreateChannel(env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT,
-                                  ice_ep2_cd1_ch, ice_ep1_cd1_ch);
-    ep1_.cd1_.ch_->SetIceConfig(ep1_config);
-    ep2_.cd1_.ch_->SetIceConfig(ep2_config);
-    ep1_.cd1_.ch_->MaybeStartGathering();
-    ep2_.cd1_.ch_->MaybeStartGathering();
-    ep1_.cd1_.ch_->allocator_session()->SignalIceRegathering.connect(
+    ep1_.cd1.ch = CreateChannel(env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                ice_ep1_cd1_ch, ice_ep2_cd1_ch);
+    ep2_.cd1.ch = CreateChannel(env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                ice_ep2_cd1_ch, ice_ep1_cd1_ch);
+    ep1_.cd1.ch->SetIceConfig(ep1_config);
+    ep2_.cd1.ch->SetIceConfig(ep2_config);
+    ep1_.cd1.ch->MaybeStartGathering();
+    ep2_.cd1.ch->MaybeStartGathering();
+    ep1_.cd1.ch->allocator_session()->SignalIceRegathering.connect(
         &ep1_, &Endpoint::OnIceRegathering);
-    ep2_.cd1_.ch_->allocator_session()->SignalIceRegathering.connect(
+    ep2_.cd1.ch->allocator_session()->SignalIceRegathering.connect(
         &ep2_, &Endpoint::OnIceRegathering);
   }
 
@@ -485,7 +483,7 @@ class P2PTransportChannelTestBase : public ::testing::Test,
     IceTransportInit init(env);
     init.set_port_allocator(GetAllocator(endpoint));
     init.set_async_dns_resolver_factory(
-        GetEndpoint(endpoint)->async_dns_resolver_factory_);
+        GetEndpoint(endpoint)->async_dns_resolver_factory);
     auto channel = P2PTransportChannel::Create("test content name", component,
                                                std::move(init));
     channel->SignalReadyToSend.connect(
@@ -517,18 +515,18 @@ class P2PTransportChannelTestBase : public ::testing::Test,
 
   void DestroyChannels() {
     safety_->SetNotAlive();
-    ep1_.cd1_.ch_.reset();
-    ep2_.cd1_.ch_.reset();
-    ep1_.cd2_.ch_.reset();
-    ep2_.cd2_.ch_.reset();
+    ep1_.cd1.ch.reset();
+    ep2_.cd1.ch.reset();
+    ep1_.cd2.ch.reset();
+    ep2_.cd2.ch.reset();
     // Process pending tasks that need to run for cleanup purposes such as
     // pending deletion of Connection objects (see Connection::Destroy).
     Thread::Current()->ProcessMessages(0);
   }
-  P2PTransportChannel* ep1_ch1() { return ep1_.cd1_.ch_.get(); }
-  P2PTransportChannel* ep1_ch2() { return ep1_.cd2_.ch_.get(); }
-  P2PTransportChannel* ep2_ch1() { return ep2_.cd1_.ch_.get(); }
-  P2PTransportChannel* ep2_ch2() { return ep2_.cd2_.ch_.get(); }
+  P2PTransportChannel* ep1_ch1() { return ep1_.cd1.ch.get(); }
+  P2PTransportChannel* ep1_ch2() { return ep1_.cd2.ch.get(); }
+  P2PTransportChannel* ep2_ch1() { return ep2_.cd1.ch.get(); }
+  P2PTransportChannel* ep2_ch2() { return ep2_.cd2.ch.get(); }
 
   TestTurnServer* test_turn_server() { return &turn_server_; }
   VirtualSocketServer* virtual_socket_server() { return vss_.get(); }
@@ -562,10 +560,10 @@ class P2PTransportChannelTestBase : public ::testing::Test,
     }
   }
   BasicPortAllocator* GetAllocator(int endpoint) {
-    return GetEndpoint(endpoint)->allocator_.get();
+    return GetEndpoint(endpoint)->allocator.get();
   }
   void AddAddress(int endpoint, const SocketAddress& addr) {
-    GetEndpoint(endpoint)->network_manager_.AddInterface(addr);
+    GetEndpoint(endpoint)->network_manager.AddInterface(addr);
   }
   void AddAddress(
       int endpoint,
@@ -573,11 +571,11 @@ class P2PTransportChannelTestBase : public ::testing::Test,
       absl::string_view ifname,
       AdapterType adapter_type,
       std::optional<AdapterType> underlying_vpn_adapter_type = std::nullopt) {
-    GetEndpoint(endpoint)->network_manager_.AddInterface(
+    GetEndpoint(endpoint)->network_manager.AddInterface(
         addr, ifname, adapter_type, underlying_vpn_adapter_type);
   }
   void RemoveAddress(int endpoint, const SocketAddress& addr) {
-    GetEndpoint(endpoint)->network_manager_.RemoveInterface(addr);
+    GetEndpoint(endpoint)->network_manager.RemoveInterface(addr);
     fw()->AddRule(false, FP_ANY, FD_ANY, addr);
   }
   void SetAllocatorFlags(int endpoint, int flags) {
@@ -823,7 +821,7 @@ class P2PTransportChannelTestBase : public ::testing::Test,
   }
 
   void OnReadyToSend(PacketTransportInternal* transport) {
-    GetEndpoint(transport)->ready_to_send_ = true;
+    GetEndpoint(transport)->ready_to_send = true;
   }
 
   // We pass the candidates directly to the other side.
@@ -831,8 +829,8 @@ class P2PTransportChannelTestBase : public ::testing::Test,
     if (force_relay_ && !c.is_relay())
       return;
 
-    if (GetEndpoint(ch)->save_candidates_) {
-      GetEndpoint(ch)->saved_candidates_.push_back(
+    if (GetEndpoint(ch)->save_candidates) {
+      GetEndpoint(ch)->saved_candidates.push_back(
           {.channel = ch, .candidate = c});
     } else {
       main_.PostTask(SafeTask(
@@ -856,7 +854,7 @@ class P2PTransportChannelTestBase : public ::testing::Test,
   }
 
   void PauseCandidates(int endpoint) {
-    GetEndpoint(endpoint)->save_candidates_ = true;
+    GetEndpoint(endpoint)->save_candidates = true;
   }
 
   void OnCandidatesRemoved(IceTransportInternal* ch,
@@ -876,7 +874,7 @@ class P2PTransportChannelTestBase : public ::testing::Test,
 
   // Tcp candidate verification has to be done when they are generated.
   void VerifySavedTcpCandidates(int endpoint, absl::string_view tcptype) {
-    for (auto& data : GetEndpoint(endpoint)->saved_candidates_) {
+    for (auto& data : GetEndpoint(endpoint)->saved_candidates) {
       EXPECT_EQ(data.candidate.protocol(), TCP_PROTOCOL_NAME);
       EXPECT_EQ(data.candidate.tcptype(), tcptype);
       if (data.candidate.tcptype() == TCPTYPE_ACTIVE_STR) {
@@ -891,7 +889,7 @@ class P2PTransportChannelTestBase : public ::testing::Test,
 
   void ResumeCandidates(int endpoint) {
     Endpoint* ed = GetEndpoint(endpoint);
-    std::vector<CandidateData> candidates = std::move(ed->saved_candidates_);
+    std::vector<CandidateData> candidates = std::move(ed->saved_candidates);
     if (!candidates.empty()) {
       main_.PostTask(SafeTask(
           safety_, [this, candidates = std::move(candidates)]() mutable {
@@ -900,8 +898,8 @@ class P2PTransportChannelTestBase : public ::testing::Test,
             }
           }));
     }
-    ed->saved_candidates_.clear();
-    ed->save_candidates_ = false;
+    ed->saved_candidates.clear();
+    ed->save_candidates = false;
   }
 
   void AddCandidate(IceTransportInternal* channel, Candidate& candidate) {
@@ -980,7 +978,7 @@ class P2PTransportChannelTestBase : public ::testing::Test,
       return nullptr;
   }
   std::list<std::string>& GetPacketList(PacketTransportInternal* transport) {
-    return GetChannelData(transport)->ch_packets_;
+    return GetChannelData(transport)->ch_packets;
   }
 
   enum RemoteIceParameterSource { FROM_CANDIDATE, FROM_SETICEPARAMETERS };
@@ -1693,8 +1691,8 @@ TEST_F(P2PTransportChannelTest,
                      kDefaultPortAllocatorFlags);
   // Only gather relay candidates, so that when the prflx candidate arrives
   // it's prioritized above the current candidate pair.
-  GetEndpoint(0)->allocator_->SetCandidateFilter(CF_RELAY);
-  GetEndpoint(1)->allocator_->SetCandidateFilter(CF_RELAY);
+  GetEndpoint(0)->allocator->SetCandidateFilter(CF_RELAY);
+  GetEndpoint(1)->allocator->SetCandidateFilter(CF_RELAY);
   // Setting this allows us to control when SetRemoteIceParameters is called.
   set_remote_ice_parameter_source(FROM_CANDIDATE);
   CreateChannels(env);
@@ -1919,8 +1917,8 @@ TEST_F(P2PTransportChannelTest, TestIceRoleConflict) {
 
   CreateChannels(env);
   bool first_endpoint_has_lower_tiebreaker =
-      GetEndpoint(0)->allocator_->ice_tiebreaker() <
-      GetEndpoint(1)->allocator_->ice_tiebreaker();
+      GetEndpoint(0)->allocator->ice_tiebreaker() <
+      GetEndpoint(1)->allocator->ice_tiebreaker();
   // Since both the channels initiated with controlling state, the channel with
   // the lower tiebreaker should receive SignalRoleConflict.
   EXPECT_TRUE(WaitUntil(
@@ -1956,8 +1954,8 @@ TEST_F(P2PTransportChannelTest, TestIceConfigWillPassDownToPort) {
   // Pick channel with the higher tiebreaker so its role won't change unless we
   // tell it to.
   P2PTransportChannel* channel =
-      GetEndpoint(0)->allocator_->ice_tiebreaker() >
-              GetEndpoint(1)->allocator_->ice_tiebreaker()
+      GetEndpoint(0)->allocator->ice_tiebreaker() >
+              GetEndpoint(1)->allocator->ice_tiebreaker()
           ? ep1_ch1()
           : ep2_ch1();
 
@@ -1991,16 +1989,16 @@ TEST_F(P2PTransportChannelTest, TestDefaultDscpValue) {
   AddAddress(1, kPublicAddrs[1]);
 
   CreateChannels(env);
-  EXPECT_EQ(DSCP_NO_CHANGE, GetEndpoint(0)->cd1_.ch_->DefaultDscpValue());
-  EXPECT_EQ(DSCP_NO_CHANGE, GetEndpoint(1)->cd1_.ch_->DefaultDscpValue());
-  GetEndpoint(0)->cd1_.ch_->SetOption(Socket::OPT_DSCP, DSCP_CS6);
-  GetEndpoint(1)->cd1_.ch_->SetOption(Socket::OPT_DSCP, DSCP_CS6);
-  EXPECT_EQ(DSCP_CS6, GetEndpoint(0)->cd1_.ch_->DefaultDscpValue());
-  EXPECT_EQ(DSCP_CS6, GetEndpoint(1)->cd1_.ch_->DefaultDscpValue());
-  GetEndpoint(0)->cd1_.ch_->SetOption(Socket::OPT_DSCP, DSCP_AF41);
-  GetEndpoint(1)->cd1_.ch_->SetOption(Socket::OPT_DSCP, DSCP_AF41);
-  EXPECT_EQ(DSCP_AF41, GetEndpoint(0)->cd1_.ch_->DefaultDscpValue());
-  EXPECT_EQ(DSCP_AF41, GetEndpoint(1)->cd1_.ch_->DefaultDscpValue());
+  EXPECT_EQ(DSCP_NO_CHANGE, GetEndpoint(0)->cd1.ch->DefaultDscpValue());
+  EXPECT_EQ(DSCP_NO_CHANGE, GetEndpoint(1)->cd1.ch->DefaultDscpValue());
+  GetEndpoint(0)->cd1.ch->SetOption(Socket::OPT_DSCP, DSCP_CS6);
+  GetEndpoint(1)->cd1.ch->SetOption(Socket::OPT_DSCP, DSCP_CS6);
+  EXPECT_EQ(DSCP_CS6, GetEndpoint(0)->cd1.ch->DefaultDscpValue());
+  EXPECT_EQ(DSCP_CS6, GetEndpoint(1)->cd1.ch->DefaultDscpValue());
+  GetEndpoint(0)->cd1.ch->SetOption(Socket::OPT_DSCP, DSCP_AF41);
+  GetEndpoint(1)->cd1.ch->SetOption(Socket::OPT_DSCP, DSCP_AF41);
+  EXPECT_EQ(DSCP_AF41, GetEndpoint(0)->cd1.ch->DefaultDscpValue());
+  EXPECT_EQ(DSCP_AF41, GetEndpoint(1)->cd1.ch->DefaultDscpValue());
   DestroyChannels();
 }
 
@@ -2103,8 +2101,8 @@ TEST_F(P2PTransportChannelTest, TestUsingPooledSessionBeforeDoneGathering) {
   ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // First create a pooled session for each endpoint.
-  auto& allocator_1 = GetEndpoint(0)->allocator_;
-  auto& allocator_2 = GetEndpoint(1)->allocator_;
+  auto& allocator_1 = GetEndpoint(0)->allocator;
+  auto& allocator_2 = GetEndpoint(1)->allocator;
   int pool_size = 1;
   allocator_1->SetConfiguration(allocator_1->stun_servers(),
                                 allocator_1->turn_servers(), pool_size,
@@ -2147,8 +2145,8 @@ TEST_F(P2PTransportChannelTest, TestUsingPooledSessionAfterDoneGathering) {
   ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // First create a pooled session for each endpoint.
-  auto& allocator_1 = GetEndpoint(0)->allocator_;
-  auto& allocator_2 = GetEndpoint(1)->allocator_;
+  auto& allocator_1 = GetEndpoint(0)->allocator;
+  auto& allocator_2 = GetEndpoint(1)->allocator;
   int pool_size = 1;
   allocator_1->SetConfiguration(allocator_1->stun_servers(),
                                 allocator_1->turn_servers(), pool_size,
@@ -2198,7 +2196,7 @@ TEST_F(P2PTransportChannelTest, TurnToTurnPresumedWritable) {
                      kDefaultPortAllocatorFlags);
   // Only configure one channel so we can control when the remote candidate
   // is added.
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(0)->cd1.ch = CreateChannel(
       env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
@@ -2224,7 +2222,7 @@ TEST_F(P2PTransportChannelTest, TurnToTurnPresumedWritable) {
   // Also expect that the channel instantly indicates that it's writable since
   // it has a TURN-TURN pair.
   EXPECT_TRUE(ep1_ch1()->writable());
-  EXPECT_TRUE(GetEndpoint(0)->ready_to_send_);
+  EXPECT_TRUE(GetEndpoint(0)->ready_to_send);
   // Also make sure we can immediately send packets.
   const char* data = "test";
   int len = static_cast<int>(strlen(data));
@@ -2252,9 +2250,9 @@ TEST_F(P2PTransportChannelTest, TurnToPrflxPresumedWritable) {
   test_turn_server()->set_enable_permission_checks(false);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(0)->cd1.ch = CreateChannel(
       env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
-  GetEndpoint(1)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(1)->cd1.ch = CreateChannel(
       env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[1], kIceParams[0]);
   ep1_ch1()->SetIceConfig(config);
   ep2_ch1()->SetIceConfig(config);
@@ -2294,9 +2292,9 @@ TEST_F(P2PTransportChannelTest, PresumedWritablePreferredOverUnreliable) {
                      kDefaultPortAllocatorFlags, kDefaultPortAllocatorFlags);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(0)->cd1.ch = CreateChannel(
       env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
-  GetEndpoint(1)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(1)->cd1.ch = CreateChannel(
       env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[1], kIceParams[0]);
   ep1_ch1()->SetIceConfig(config);
   ep2_ch1()->SetIceConfig(config);
@@ -2308,7 +2306,7 @@ TEST_F(P2PTransportChannelTest, PresumedWritablePreferredOverUnreliable) {
   const Connection* old_selected_connection = ep1_ch1()->selected_connection();
   // Destroy the second channel and wait for the current connection on the
   // first channel to become "unreliable", making it no longer writable.
-  GetEndpoint(1)->cd1_.ch_.reset();
+  GetEndpoint(1)->cd1.ch.reset();
   EXPECT_TRUE(WaitUntil([&] { return !ep1_ch1()->writable(); },
                         {.timeout = kDefaultTimeout, .clock = &fake_clock}));
   EXPECT_NE(nullptr, ep1_ch1()->selected_connection());
@@ -2319,7 +2317,7 @@ TEST_F(P2PTransportChannelTest, PresumedWritablePreferredOverUnreliable) {
   EXPECT_TRUE(LocalCandidate(ep1_ch1())->is_relay());
   EXPECT_TRUE(RemoteCandidate(ep1_ch1())->is_relay());
   EXPECT_TRUE(ep1_ch1()->writable());
-  EXPECT_TRUE(GetEndpoint(0)->ready_to_send_);
+  EXPECT_TRUE(GetEndpoint(0)->ready_to_send);
   EXPECT_NE(old_selected_connection, ep1_ch1()->selected_connection());
   // Explitly destroy channels, before fake clock is destroyed.
   DestroyChannels();
@@ -2333,7 +2331,7 @@ TEST_F(P2PTransportChannelTest, SignalReadyToSendWithPresumedWritable) {
                      kDefaultPortAllocatorFlags);
   // Only test one endpoint, so we can ensure the connection doesn't receive a
   // binding response and advance beyond being "presumed" writable.
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(0)->cd1.ch = CreateChannel(
       env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
@@ -2360,9 +2358,9 @@ TEST_F(P2PTransportChannelTest, SignalReadyToSendWithPresumedWritable) {
 
   // Reset `ready_to_send_` flag, which is set to true if the event fires as it
   // should.
-  GetEndpoint(0)->ready_to_send_ = false;
+  GetEndpoint(0)->ready_to_send = false;
   virtual_socket_server()->SetSendingBlocked(false);
-  EXPECT_TRUE(GetEndpoint(0)->ready_to_send_);
+  EXPECT_TRUE(GetEndpoint(0)->ready_to_send);
   EXPECT_EQ(len, SendData(ep1_ch1(), data, len));
   DestroyChannels();
 }
@@ -2388,9 +2386,9 @@ TEST_F(P2PTransportChannelTest,
   // to configure the server to accept packets from an address we haven't
   // explicitly installed permission for.
   test_turn_server()->set_enable_permission_checks(false);
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(0)->cd1.ch = CreateChannel(
       env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
-  GetEndpoint(1)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(1)->cd1.ch = CreateChannel(
       env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[1], kIceParams[0]);
   // Don't signal candidates from channel 2, so that channel 1 sees the TURN
   // candidate as peer reflexive.
@@ -5592,21 +5590,20 @@ TEST_F(P2PTransportChannelTest,
   ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
-  GetEndpoint(0)->network_manager_.set_mdns_responder(
+  GetEndpoint(0)->network_manager.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
 
   ResolverFactoryFixture resolver_fixture;
-  GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
+  GetEndpoint(1)->async_dns_resolver_factory = &resolver_fixture;
   CreateChannels(env);
   // Pause sending candidates from both endpoints until we find out what port
   // number is assgined to ep1's host candidate.
   PauseCandidates(0);
   PauseCandidates(1);
-  ASSERT_THAT(
-      WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
-      IsRtcOk());
-  const auto& local_candidate = GetEndpoint(0)->saved_candidates_[0].candidate;
+  ASSERT_THAT(WaitUntil([&] { return GetEndpoint(0)->saved_candidates.size(); },
+                        Eq(1u), {.timeout = kMediumTimeout}),
+              IsRtcOk());
+  const auto& local_candidate = GetEndpoint(0)->saved_candidates[0].candidate;
   // The IP address of ep1's host candidate should be obfuscated.
   EXPECT_TRUE(local_candidate.address().IsUnresolvedIP());
   // This is the underlying private IP address of the same candidate at ep1.
@@ -5663,20 +5660,19 @@ TEST_F(P2PTransportChannelTest,
   ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
-  GetEndpoint(0)->network_manager_.set_mdns_responder(
+  GetEndpoint(0)->network_manager.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
-  GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
+  GetEndpoint(1)->async_dns_resolver_factory = &resolver_fixture;
   CreateChannels(env);
   // Pause sending candidates from both endpoints until we find out what port
   // number is assgined to ep1's host candidate.
   PauseCandidates(0);
   PauseCandidates(1);
 
-  ASSERT_THAT(
-      WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
-      IsRtcOk());
-  const auto& local_candidate = GetEndpoint(0)->saved_candidates_[0].candidate;
+  ASSERT_THAT(WaitUntil([&] { return GetEndpoint(0)->saved_candidates.size(); },
+                        Eq(1u), {.timeout = kMediumTimeout}),
+              IsRtcOk());
+  const auto& local_candidate = GetEndpoint(0)->saved_candidates[0].candidate;
   // The IP address of ep1's host candidate should be obfuscated.
   ASSERT_TRUE(local_candidate.address().IsUnresolvedIP());
   // This is the underlying private IP address of the same candidate at ep1.
@@ -5730,20 +5726,19 @@ TEST_F(P2PTransportChannelTest, CanConnectWithHostCandidateWithMdnsName) {
   ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
-  GetEndpoint(0)->network_manager_.set_mdns_responder(
+  GetEndpoint(0)->network_manager.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
-  GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
+  GetEndpoint(1)->async_dns_resolver_factory = &resolver_fixture;
   CreateChannels(env);
   // Pause sending candidates from both endpoints until we find out what port
   // number is assgined to ep1's host candidate.
   PauseCandidates(0);
   PauseCandidates(1);
-  ASSERT_THAT(
-      WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
-      IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return GetEndpoint(0)->saved_candidates.size(); },
+                        Eq(1u), {.timeout = kMediumTimeout}),
+              IsRtcOk());
   const auto& local_candidate_ep1 =
-      GetEndpoint(0)->saved_candidates_[0].candidate;
+      GetEndpoint(0)->saved_candidates[0].candidate;
   // The IP address of ep1's host candidate should be obfuscated.
   EXPECT_TRUE(local_candidate_ep1.address().IsUnresolvedIP());
   // This is the underlying private IP address of the same candidate at ep1,
@@ -5785,25 +5780,23 @@ TEST_F(P2PTransportChannelTest,
                      kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
-  GetEndpoint(0)->network_manager_.set_mdns_responder(
+  GetEndpoint(0)->network_manager.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
-  GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
+  GetEndpoint(1)->async_dns_resolver_factory = &resolver_fixture;
   CreateChannels(env);
   // Pause sending candidates from both endpoints until we find out what port
   // number is assigned to ep1's host candidate.
   PauseCandidates(0);
   PauseCandidates(1);
   // Ep1 has a UDP host, a srflx and a relay candidates.
-  ASSERT_THAT(
-      WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(3u), {.timeout = kMediumTimeout}),
-      IsRtcOk());
-  ASSERT_THAT(
-      WaitUntil([&] { return GetEndpoint(1)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
-      IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return GetEndpoint(0)->saved_candidates.size(); },
+                        Eq(3u), {.timeout = kMediumTimeout}),
+              IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return GetEndpoint(1)->saved_candidates.size(); },
+                        Eq(1u), {.timeout = kMediumTimeout}),
+              IsRtcOk());
 
-  for (const auto& candidates_data : GetEndpoint(0)->saved_candidates_) {
+  for (const auto& candidates_data : GetEndpoint(0)->saved_candidates) {
     const auto& local_candidate_ep1 = candidates_data.candidate;
     if (local_candidate_ep1.is_local()) {
       // This is the underlying private IP address of the same candidate at ep1,
@@ -5986,19 +5979,18 @@ TEST_F(P2PTransportChannelTest,
   ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
-  GetEndpoint(0)->network_manager_.set_mdns_responder(
+  GetEndpoint(0)->network_manager.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
-  GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
+  GetEndpoint(1)->async_dns_resolver_factory = &resolver_fixture;
   CreateChannels(env);
   // Pause sending candidates from both endpoints until we find out what port
   // number is assigned to ep1's host candidate.
   PauseCandidates(0);
   PauseCandidates(1);
-  ASSERT_THAT(
-      WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
-      IsRtcOk());
-  const auto& candidates_data = GetEndpoint(0)->saved_candidates_[0];
+  ASSERT_THAT(WaitUntil([&] { return GetEndpoint(0)->saved_candidates.size(); },
+                        Eq(1u), {.timeout = kMediumTimeout}),
+              IsRtcOk());
+  const auto& candidates_data = GetEndpoint(0)->saved_candidates[0];
   const auto& local_candidate_ep1 = candidates_data.candidate;
   ASSERT_TRUE(local_candidate_ep1.is_local());
   // This is the underlying private IP address of the same candidate at ep1,
@@ -6040,7 +6032,7 @@ TEST_F(P2PTransportChannelTest,
   // this endpoint only gathers relay candidates.
   ConfigureEndpoints(env, OPEN, OPEN, kOnlyRelayPorts,
                      kDefaultPortAllocatorFlags);
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
+  GetEndpoint(0)->cd1.ch = CreateChannel(
       env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
   IceConfig config;
   // Start gathering and we should have only a single relay port.
@@ -6123,7 +6115,7 @@ TEST_F(P2PTransportChannelTest,
   EXPECT_CALL(*mock_mdns_responder, CreateNameForAddress(_, _))
       .Times(1)
       .WillOnce(Return());
-  GetEndpoint(0)->network_manager_.set_mdns_responder(
+  GetEndpoint(0)->network_manager.set_mdns_responder(
       std::move(mock_mdns_responder));
 
   CreateChannels(env);
@@ -6154,8 +6146,8 @@ TEST_F(P2PTransportChannelTest,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
-  ep1->allocator_->SetCandidateFilter(CF_RELAY);
-  ep2->allocator_->SetCandidateFilter(CF_RELAY);
+  ep1->allocator->SetCandidateFilter(CF_RELAY);
+  ep2->allocator->SetCandidateFilter(CF_RELAY);
   // Enable continual gathering and also resurfacing gathered candidates upon
   // the candidate filter changed in the ICE configuration.
   IceConfig ice_config = CreateIceConfig(1000, GATHER_CONTINUALLY);
@@ -6173,7 +6165,7 @@ TEST_F(P2PTransportChannelTest,
   EXPECT_TRUE(ep2_ch1()->selected_connection()->local_candidate().is_relay());
 
   // Loosen the candidate filter at ep1.
-  ep1->allocator_->SetCandidateFilter(CF_ALL);
+  ep1->allocator->SetCandidateFilter(CF_ALL);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return ep1_ch1()->selected_connection() != nullptr &&
@@ -6183,7 +6175,7 @@ TEST_F(P2PTransportChannelTest,
   EXPECT_TRUE(ep1_ch1()->selected_connection()->remote_candidate().is_relay());
 
   // Loosen the candidate filter at ep2.
-  ep2->allocator_->SetCandidateFilter(CF_ALL);
+  ep2->allocator->SetCandidateFilter(CF_ALL);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return ep2_ch1()->selected_connection() != nullptr &&
@@ -6229,8 +6221,8 @@ TEST_F(P2PTransportChannelTest,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
-  ep1->allocator_->SetCandidateFilter(CF_RELAY);
-  ep2->allocator_->SetCandidateFilter(CF_RELAY);
+  ep1->allocator->SetCandidateFilter(CF_RELAY);
+  ep2->allocator->SetCandidateFilter(CF_RELAY);
   // Enable continual gathering and also resurfacing gathered candidates upon
   // the candidate filter changed in the ICE configuration.
   IceConfig ice_config = CreateIceConfig(1000, GATHER_CONTINUALLY);
@@ -6246,7 +6238,7 @@ TEST_F(P2PTransportChannelTest,
       IsRtcOk());
   const uint32_t kCandidateFilterNoHost = CF_ALL & ~CF_HOST;
   // Loosen the candidate filter at ep1.
-  ep1->allocator_->SetCandidateFilter(kCandidateFilterNoHost);
+  ep1->allocator->SetCandidateFilter(kCandidateFilterNoHost);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return ep1_ch1()->selected_connection() != nullptr &&
@@ -6256,7 +6248,7 @@ TEST_F(P2PTransportChannelTest,
   EXPECT_TRUE(ep1_ch1()->selected_connection()->remote_candidate().is_relay());
 
   // Loosen the candidate filter at ep2.
-  ep2->allocator_->SetCandidateFilter(kCandidateFilterNoHost);
+  ep2->allocator->SetCandidateFilter(kCandidateFilterNoHost);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return ep2_ch1()->selected_connection() != nullptr &&
@@ -6297,8 +6289,8 @@ TEST_F(P2PTransportChannelTest,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
-  ep1->allocator_->SetCandidateFilter(CF_RELAY);
-  ep2->allocator_->SetCandidateFilter(CF_RELAY);
+  ep1->allocator->SetCandidateFilter(CF_RELAY);
+  ep2->allocator->SetCandidateFilter(CF_RELAY);
   // Only gather once.
   IceConfig ice_config = CreateIceConfig(1000, GATHER_ONCE);
   ice_config.surface_ice_candidates_on_ice_transport_type_changed = true;
@@ -6312,13 +6304,13 @@ TEST_F(P2PTransportChannelTest,
                 {.timeout = kDefaultTimeout, .clock = &clock}),
       IsRtcOk());
   // Loosen the candidate filter at ep1.
-  ep1->allocator_->SetCandidateFilter(CF_ALL);
+  ep1->allocator->SetCandidateFilter(CF_ALL);
   // Wait for a period for any potential surfacing of new candidates.
   SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
   EXPECT_TRUE(ep1_ch1()->selected_connection()->local_candidate().is_relay());
 
   // Loosen the candidate filter at ep2.
-  ep2->allocator_->SetCandidateFilter(CF_ALL);
+  ep2->allocator->SetCandidateFilter(CF_ALL);
   EXPECT_TRUE(ep2_ch1()->selected_connection()->local_candidate().is_relay());
   DestroyChannels();
 }
@@ -6337,8 +6329,8 @@ TEST_F(P2PTransportChannelTest,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
-  ep1->allocator_->SetCandidateFilter(CF_ALL);
-  ep2->allocator_->SetCandidateFilter(CF_ALL);
+  ep1->allocator->SetCandidateFilter(CF_ALL);
+  ep2->allocator->SetCandidateFilter(CF_ALL);
   // Enable continual gathering and also resurfacing gathered candidates upon
   // the candidate filter changed in the ICE configuration.
   IceConfig ice_config = CreateIceConfig(1000, GATHER_CONTINUALLY);
@@ -6351,7 +6343,7 @@ TEST_F(P2PTransportChannelTest,
   CreateChannels(env, ice_config, ice_config);
 
   // We have gathered host, srflx and relay candidates.
-  EXPECT_THAT(WaitUntil([&] { return ep1->saved_candidates_.size(); }, Eq(3u),
+  EXPECT_THAT(WaitUntil([&] { return ep1->saved_candidates.size(); }, Eq(3u),
                         {.timeout = kDefaultTimeout, .clock = &clock}),
               IsRtcOk());
   ResumeCandidates(0);
@@ -6387,15 +6379,15 @@ TEST_F(P2PTransportChannelTest,
   test_invariants();
 
   // Set a more restrictive candidate filter at ep1.
-  ep1->allocator_->SetCandidateFilter(CF_HOST | CF_REFLEXIVE);
+  ep1->allocator->SetCandidateFilter(CF_HOST | CF_REFLEXIVE);
   SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
   test_invariants();
 
-  ep1->allocator_->SetCandidateFilter(CF_HOST);
+  ep1->allocator->SetCandidateFilter(CF_HOST);
   SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
   test_invariants();
 
-  ep1->allocator_->SetCandidateFilter(CF_NONE);
+  ep1->allocator->SetCandidateFilter(CF_NONE);
   SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
   test_invariants();
   DestroyChannels();
@@ -6418,8 +6410,8 @@ TEST_F(P2PTransportChannelTest, SurfaceRequiresCoordination) {
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
-  ep1->allocator_->SetCandidateFilter(CF_RELAY);
-  ep2->allocator_->SetCandidateFilter(CF_ALL);
+  ep1->allocator->SetCandidateFilter(CF_RELAY);
+  ep2->allocator->SetCandidateFilter(CF_ALL);
   // Enable continual gathering and also resurfacing gathered candidates upon
   // the candidate filter changed in the ICE configuration.
   IceConfig ice_config = CreateIceConfig(1000, GATHER_CONTINUALLY);
@@ -6433,10 +6425,10 @@ TEST_F(P2PTransportChannelTest, SurfaceRequiresCoordination) {
 
   // On the caller we only have relay,
   // on the callee we have host, srflx and relay.
-  EXPECT_THAT(WaitUntil([&] { return ep1->saved_candidates_.size(); }, Eq(1u),
+  EXPECT_THAT(WaitUntil([&] { return ep1->saved_candidates.size(); }, Eq(1u),
                         {.timeout = kDefaultTimeout, .clock = &clock}),
               IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return ep2->saved_candidates_.size(); }, Eq(3u),
+  EXPECT_THAT(WaitUntil([&] { return ep2->saved_candidates.size(); }, Eq(3u),
                         {.timeout = kDefaultTimeout, .clock = &clock}),
               IsRtcOk());
 
@@ -6467,7 +6459,7 @@ TEST_F(P2PTransportChannelTest, SurfaceRequiresCoordination) {
   SIMULATED_WAIT(false, 300000, clock);
 
   // And then loosen caller candidate filter.
-  ep1->allocator_->SetCandidateFilter(CF_ALL);
+  ep1->allocator->SetCandidateFilter(CF_ALL);
 
   SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
 
@@ -6655,12 +6647,12 @@ class ForgetLearnedStateControllerFactory
     auto controller = std::make_unique<ForgetLearnedStateController>(args);
     // Keep a pointer to allow modifying calls.
     // Must not be used after the p2ptransportchannel has been destructed.
-    controller_ = controller.get();
+    controller = controller.get();
     return controller;
   }
   ~ForgetLearnedStateControllerFactory() override = default;
 
-  ForgetLearnedStateController* controller_;
+  ForgetLearnedStateController* controller;
 };
 
 TEST_F(P2PTransportChannelPingTest, TestForgetLearnedState) {
@@ -6696,7 +6688,7 @@ TEST_F(P2PTransportChannelPingTest, TestForgetLearnedState) {
 
   // Now let the ice controller signal to P2PTransportChannel that it
   // should Forget conn2.
-  factory.controller_
+  factory.controller
       ->ForgetThisConnectionNextTimeSortAndSwitchConnectionIsCalled(conn2);
 
   // We don't have a mock Connection, so verify this by checking that it
@@ -6710,7 +6702,7 @@ TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyRelay) {
   ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   auto* ep1 = GetEndpoint(0);
-  ep1->allocator_->SetCandidateFilter(CF_RELAY);
+  ep1->allocator->SetCandidateFilter(CF_RELAY);
 
   std::unique_ptr<MockAsyncDnsResolver> mock_async_resolver =
       std::make_unique<MockAsyncDnsResolver>();
@@ -6722,7 +6714,7 @@ TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyRelay) {
       .WillByDefault(
           [&mock_async_resolver]() { return std::move(mock_async_resolver); });
 
-  ep1->async_dns_resolver_factory_ = &mock_async_resolver_factory;
+  ep1->async_dns_resolver_factory = &mock_async_resolver_factory;
 
   CreateChannels(env);
 
@@ -6737,7 +6729,7 @@ TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyNone) {
   ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   auto* ep1 = GetEndpoint(0);
-  ep1->allocator_->SetCandidateFilter(CF_NONE);
+  ep1->allocator->SetCandidateFilter(CF_NONE);
 
   std::unique_ptr<MockAsyncDnsResolver> mock_async_resolver =
       std::make_unique<MockAsyncDnsResolver>();
@@ -6749,7 +6741,7 @@ TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyNone) {
       .WillByDefault(
           [&mock_async_resolver]() { return std::move(mock_async_resolver); });
 
-  ep1->async_dns_resolver_factory_ = &mock_async_resolver_factory;
+  ep1->async_dns_resolver_factory = &mock_async_resolver_factory;
 
   CreateChannels(env);
 
@@ -6764,7 +6756,7 @@ TEST_F(P2PTransportChannelTest, EnableDnsLookupsWithTransportPolicyNoHost) {
   ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   auto* ep1 = GetEndpoint(0);
-  ep1->allocator_->SetCandidateFilter(CF_ALL & ~CF_HOST);
+  ep1->allocator->SetCandidateFilter(CF_ALL & ~CF_HOST);
 
   std::unique_ptr<MockAsyncDnsResolver> mock_async_resolver =
       std::make_unique<MockAsyncDnsResolver>();
@@ -6777,7 +6769,7 @@ TEST_F(P2PTransportChannelTest, EnableDnsLookupsWithTransportPolicyNoHost) {
       .WillOnce(
           [&mock_async_resolver]() { return std::move(mock_async_resolver); });
 
-  ep1->async_dns_resolver_factory_ = &mock_async_resolver_factory;
+  ep1->async_dns_resolver_factory = &mock_async_resolver_factory;
 
   CreateChannels(env);
 
@@ -6898,8 +6890,8 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnected) {
   ConfigureEndpoints(env, OPEN, OPEN, flags, flags);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
-  ep1->allocator_->SetCandidateFilter(CF_ALL);
-  ep2->allocator_->SetCandidateFilter(CF_ALL);
+  ep1->allocator->SetCandidateFilter(CF_ALL);
+  ep2->allocator->SetCandidateFilter(CF_ALL);
 
   // Use step delay 3s which is long enough for
   // connection to be established before managing to gather relay candidates.
@@ -6915,8 +6907,8 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnected) {
   // We have gathered host candidates but not relay.
   ASSERT_TRUE(WaitUntil(
       [&] {
-        return ep1->saved_candidates_.size() == 1u &&
-               ep2->saved_candidates_.size() == 1u;
+        return ep1->saved_candidates.size() == 1u &&
+               ep2->saved_candidates.size() == 1u;
       },
       {.timeout = kDefaultTimeout, .clock = &clock}));
 
@@ -6944,12 +6936,12 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnected) {
 
   if (stop_gather_on_strongly_connected) {
     // The relay candidates gathered has not been propagated to channel.
-    EXPECT_EQ(ep1->saved_candidates_.size(), 0u);
-    EXPECT_EQ(ep2->saved_candidates_.size(), 0u);
+    EXPECT_EQ(ep1->saved_candidates.size(), 0u);
+    EXPECT_EQ(ep2->saved_candidates.size(), 0u);
   } else {
     // The relay candidates gathered has been propagated to channel.
-    EXPECT_EQ(ep1->saved_candidates_.size(), 1u);
-    EXPECT_EQ(ep2->saved_candidates_.size(), 1u);
+    EXPECT_EQ(ep1->saved_candidates.size(), 1u);
+    EXPECT_EQ(ep2->saved_candidates.size(), 1u);
   }
 }
 
@@ -6971,8 +6963,8 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnectedMultiHomed) {
   ConfigureEndpoints(env, OPEN, OPEN, flags, flags);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
-  ep1->allocator_->SetCandidateFilter(CF_ALL);
-  ep2->allocator_->SetCandidateFilter(CF_ALL);
+  ep1->allocator->SetCandidateFilter(CF_ALL);
+  ep2->allocator->SetCandidateFilter(CF_ALL);
 
   // Use step delay 3s which is long enough for
   // connection to be established before managing to gather relay candidates.
@@ -6988,8 +6980,8 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnectedMultiHomed) {
   // We have gathered host candidates but not relay.
   ASSERT_TRUE(WaitUntil(
       [&] {
-        return ep1->saved_candidates_.size() == 2u &&
-               ep2->saved_candidates_.size() == 1u;
+        return ep1->saved_candidates.size() == 2u &&
+               ep2->saved_candidates.size() == 1u;
       },
       {.timeout = kDefaultTimeout, .clock = &clock}));
 
@@ -7017,12 +7009,12 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnectedMultiHomed) {
 
   if (stop_gather_on_strongly_connected) {
     // The relay candidates gathered has not been propagated to channel.
-    EXPECT_EQ(ep1->saved_candidates_.size(), 0u);
-    EXPECT_EQ(ep2->saved_candidates_.size(), 0u);
+    EXPECT_EQ(ep1->saved_candidates.size(), 0u);
+    EXPECT_EQ(ep2->saved_candidates.size(), 0u);
   } else {
     // The relay candidates gathered has been propagated.
-    EXPECT_EQ(ep1->saved_candidates_.size(), 2u);
-    EXPECT_EQ(ep2->saved_candidates_.size(), 1u);
+    EXPECT_EQ(ep1->saved_candidates.size(), 2u);
+    EXPECT_EQ(ep2->saved_candidates.size(), 1u);
   }
 }
 
@@ -7047,12 +7039,11 @@ TEST_F(P2PTransportChannelTest, TestIceNoOldCandidatesAfterIceRestart) {
   ep1_ch1()->SetIceParameters(kIceParams[3]);
   ep1_ch1()->MaybeStartGathering();
 
-  EXPECT_THAT(
-      WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); }, Gt(0),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return GetEndpoint(0)->saved_candidates.size(); },
+                        Gt(0), {.timeout = kDefaultTimeout, .clock = &clock}),
+              IsRtcOk());
 
-  for (const auto& cd : GetEndpoint(0)->saved_candidates_) {
+  for (const auto& cd : GetEndpoint(0)->saved_candidates) {
     EXPECT_EQ(cd.candidate.username(), kIceUfrag[3]);
   }
 

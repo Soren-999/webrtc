@@ -39,30 +39,30 @@ using ::testing::ElementsAre;
 class TestDtlsTransportObserver : public DtlsTransportObserverInterface {
  public:
   void OnStateChange(DtlsTransportInformation info) override {
-    state_change_called_ = true;
-    states_.push_back(info.state());
-    info_ = info;
+    state_change_called = true;
+    states.push_back(info.state());
+    info = info;
   }
 
   void OnError(RTCError error) override {}
 
   DtlsTransportState state() {
-    if (!states_.empty()) {
-      return states_[states_.size() - 1];
+    if (!states.empty()) {
+      return states[states.size() - 1];
     } else {
       return DtlsTransportState::kNew;
     }
   }
 
-  bool state_change_called_ = false;
-  DtlsTransportInformation info_;
-  std::vector<DtlsTransportState> states_;
+  bool state_change_called = false;
+  DtlsTransportInformation info;
+  std::vector<DtlsTransportState> states;
 };
 
 class DtlsTransportTest : public ::testing::Test {
  public:
-  DtlsTransport* transport() { return transport_.get(); }
-  DtlsTransportObserverInterface* observer() { return &observer_; }
+  DtlsTransport* transport() { return transport.get(); }
+  DtlsTransportObserverInterface* observer() { return &observer; }
 
   void CreateTransport(FakeSSLCertificate* certificate = nullptr) {
     auto cricket_transport = std::make_unique<FakeDtlsTransport>(
@@ -71,11 +71,11 @@ class DtlsTransportTest : public ::testing::Test {
       cricket_transport->SetRemoteSSLCertificate(certificate);
     }
     cricket_transport->SetSslCipherSuite(kNonsenseCipherSuite);
-    transport_ = make_ref_counted<DtlsTransport>(std::move(cricket_transport));
+    transport = make_ref_counted<DtlsTransport>(std::move(cricket_transport));
   }
 
   void CompleteDtlsHandshake() {
-    auto fake_dtls1 = static_cast<FakeDtlsTransport*>(transport_->internal());
+    auto fake_dtls1 = static_cast<FakeDtlsTransport*>(transport->internal());
     auto fake_dtls2 = std::make_unique<FakeDtlsTransport>(
         "audio", ICE_CANDIDATE_COMPONENT_RTP);
     auto cert1 =
@@ -87,9 +87,9 @@ class DtlsTransportTest : public ::testing::Test {
     fake_dtls1->SetDestination(fake_dtls2.get());
   }
 
-  AutoThread main_thread_;
-  scoped_refptr<DtlsTransport> transport_;
-  TestDtlsTransportObserver observer_;
+  AutoThread main_thread;
+  scoped_refptr<DtlsTransport> transport;
+  TestDtlsTransportObserver observer;
 };
 
 TEST_F(DtlsTransportTest, CreateClearDelete) {
@@ -109,11 +109,11 @@ TEST_F(DtlsTransportTest, EventsObservedWhenConnecting) {
   CreateTransport();
   transport()->RegisterObserver(observer());
   CompleteDtlsHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state_change_called_; },
+  ASSERT_THAT(WaitUntil([&] { return observer.state_change_called; },
                         ::testing::IsTrue()),
               IsRtcOk());
   EXPECT_THAT(
-      observer_.states_,
+      observer.states,
       ElementsAre(  // FakeDtlsTransport doesn't signal the "connecting" state.
                     // TODO(hta): fix FakeDtlsTransport or file bug on it.
                     // DtlsTransportState::kConnecting,
@@ -124,11 +124,11 @@ TEST_F(DtlsTransportTest, CloseWhenClearing) {
   CreateTransport();
   transport()->RegisterObserver(observer());
   CompleteDtlsHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.state(); },
                         ::testing::Eq(DtlsTransportState::kConnected)),
               IsRtcOk());
   transport()->Clear();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.state(); },
                         ::testing::Eq(DtlsTransportState::kClosed)),
               IsRtcOk());
 }
@@ -139,10 +139,10 @@ TEST_F(DtlsTransportTest, RoleAppearsOnConnect) {
   transport()->RegisterObserver(observer());
   EXPECT_FALSE(transport()->Information().role());
   CompleteDtlsHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.state(); },
                         ::testing::Eq(DtlsTransportState::kConnected)),
               IsRtcOk());
-  EXPECT_TRUE(observer_.info_.role());
+  EXPECT_TRUE(observer.info.role());
   EXPECT_TRUE(transport()->Information().role());
   EXPECT_EQ(transport()->Information().role(), DtlsTransportTlsRole::kClient);
 }
@@ -152,10 +152,10 @@ TEST_F(DtlsTransportTest, CertificateAppearsOnConnect) {
   CreateTransport(&fake_certificate);
   transport()->RegisterObserver(observer());
   CompleteDtlsHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.state(); },
                         ::testing::Eq(DtlsTransportState::kConnected)),
               IsRtcOk());
-  EXPECT_TRUE(observer_.info_.remote_ssl_certificates() != nullptr);
+  EXPECT_TRUE(observer.info.remote_ssl_certificates() != nullptr);
 }
 
 TEST_F(DtlsTransportTest, CertificateDisappearsOnClose) {
@@ -163,31 +163,31 @@ TEST_F(DtlsTransportTest, CertificateDisappearsOnClose) {
   CreateTransport(&fake_certificate);
   transport()->RegisterObserver(observer());
   CompleteDtlsHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.state(); },
                         ::testing::Eq(DtlsTransportState::kConnected)),
               IsRtcOk());
-  EXPECT_TRUE(observer_.info_.remote_ssl_certificates() != nullptr);
+  EXPECT_TRUE(observer.info.remote_ssl_certificates() != nullptr);
   transport()->Clear();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.state(); },
                         ::testing::Eq(DtlsTransportState::kClosed)),
               IsRtcOk());
-  EXPECT_FALSE(observer_.info_.remote_ssl_certificates());
+  EXPECT_FALSE(observer.info.remote_ssl_certificates());
 }
 
 TEST_F(DtlsTransportTest, CipherSuiteVisibleWhenConnected) {
   CreateTransport();
   transport()->RegisterObserver(observer());
   CompleteDtlsHandshake();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.state(); },
                         ::testing::Eq(DtlsTransportState::kConnected)),
               IsRtcOk());
-  ASSERT_TRUE(observer_.info_.ssl_cipher_suite());
-  EXPECT_EQ(kNonsenseCipherSuite, *observer_.info_.ssl_cipher_suite());
+  ASSERT_TRUE(observer.info.ssl_cipher_suite());
+  EXPECT_EQ(kNonsenseCipherSuite, *observer.info.ssl_cipher_suite());
   transport()->Clear();
-  ASSERT_THAT(WaitUntil([&] { return observer_.state(); },
+  ASSERT_THAT(WaitUntil([&] { return observer.state(); },
                         ::testing::Eq(DtlsTransportState::kClosed)),
               IsRtcOk());
-  EXPECT_FALSE(observer_.info_.ssl_cipher_suite());
+  EXPECT_FALSE(observer.info.ssl_cipher_suite());
 }
 
 }  // namespace webrtc

@@ -89,14 +89,14 @@ TEST_F(CallOperationEndToEndTest, RendersSingleDelayedFrame) {
    public:
     void OnFrame(const VideoFrame& video_frame) override {
       Thread::SleepMs(kRenderDelayMs);
-      event_.Set();
+      event.Set();
     }
 
     bool Wait() {
-      return event_.Wait(test::VideoTestConstants::kDefaultTimeout);
+      return event.Wait(test::VideoTestConstants::kDefaultTimeout);
     }
 
-    Event event_;
+    Event event;
   } renderer;
 
   test::FrameForwarder frame_forwarder;
@@ -146,13 +146,13 @@ TEST_F(CallOperationEndToEndTest, RendersSingleDelayedFrame) {
 TEST_F(CallOperationEndToEndTest, TransmitsFirstFrame) {
   class Renderer : public VideoSinkInterface<VideoFrame> {
    public:
-    void OnFrame(const VideoFrame& video_frame) override { event_.Set(); }
+    void OnFrame(const VideoFrame& video_frame) override { event.Set(); }
 
     bool Wait() {
-      return event_.Wait(test::VideoTestConstants::kDefaultTimeout);
+      return event.Wait(test::VideoTestConstants::kDefaultTimeout);
     }
 
-    Event event_;
+    Event event;
   } renderer;
 
   std::unique_ptr<test::FrameGeneratorInterface> frame_generator;

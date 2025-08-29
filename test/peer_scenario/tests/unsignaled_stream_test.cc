@@ -64,10 +64,10 @@ std::string TestParametersMidTestConfigurationToString(
 
 class FrameObserver : public VideoSinkInterface<VideoFrame> {
  public:
-  FrameObserver() : frame_observed_(false) {}
-  void OnFrame(const VideoFrame&) override { frame_observed_ = true; }
+  FrameObserver() : frame_observed(false) {}
+  void OnFrame(const VideoFrame&) override { frame_observed = true; }
 
-  std::atomic<bool> frame_observed_;
+  std::atomic<bool> frame_observed;
 };
 
 uint32_t get_ssrc(SessionDescriptionInterface* offer, size_t track_index) {
@@ -246,7 +246,7 @@ TEST_P(UnsignaledStreamTest, ReplacesUnsignaledStreamOnCompletedSignaling) {
       });
   EXPECT_TRUE(s.WaitAndProcess(&offer_exchange_done));
   EXPECT_TRUE(s.WaitAndProcess(&got_unsignaled_packet));
-  EXPECT_TRUE(s.WaitAndProcess(&first_sink.frame_observed_));
+  EXPECT_TRUE(s.WaitAndProcess(&first_sink.frame_observed));
 
   auto second_track = caller->CreateVideo("VIDEO2", video_conf);
   FrameObserver second_sink;
@@ -266,7 +266,7 @@ TEST_P(UnsignaledStreamTest, ReplacesUnsignaledStreamOnCompletedSignaling) {
         offer_exchange_done = true;
       });
   EXPECT_TRUE(s.WaitAndProcess(&offer_exchange_done));
-  EXPECT_TRUE(s.WaitAndProcess(&second_sink.frame_observed_));
+  EXPECT_TRUE(s.WaitAndProcess(&second_sink.frame_observed));
   caller->pc()->Close();
   callee->pc()->Close();
 }

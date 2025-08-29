@@ -59,76 +59,76 @@ class VerifyingMediaStream : public RtpPacketSinkInterface {
   VerifyingMediaStream() {}
 
   void OnRtpPacket(const RtpPacketReceived& packet) override {
-    if (!sequence_numbers_.empty())
+    if (!sequence_numbers.empty())
       EXPECT_EQ(kTestSsrc, packet.Ssrc());
 
-    sequence_numbers_.push_back(packet.SequenceNumber());
+    sequence_numbers.push_back(packet.SequenceNumber());
   }
-  std::list<uint16_t> sequence_numbers_;
+  std::list<uint16_t> sequence_numbers;
 };
 
 class RtxLoopBackTransport : public Transport {
  public:
   explicit RtxLoopBackTransport(uint32_t rtx_ssrc)
-      : count_(0),
-        packet_loss_(0),
-        consecutive_drop_start_(0),
-        consecutive_drop_end_(0),
-        rtx_ssrc_(rtx_ssrc),
-        count_rtx_ssrc_(0),
-        module_(nullptr) {}
+      : count(0),
+        packet_loss(0),
+        consecutive_drop_start(0),
+        consecutive_drop_end(0),
+        rtx_ssrc(rtx_ssrc),
+        count_rtx_ssrc(0),
+        module(nullptr) {}
 
   void SetSendModule(RtpRtcpInterface* rtpRtcpModule) {
-    module_ = rtpRtcpModule;
+    module = rtpRtcpModule;
   }
 
-  void DropEveryNthPacket(int n) { packet_loss_ = n; }
+  void DropEveryNthPacket(int n) { packet_loss = n; }
 
   void DropConsecutivePackets(int start, int total) {
-    consecutive_drop_start_ = start;
-    consecutive_drop_end_ = start + total;
-    packet_loss_ = 0;
+    consecutive_drop_start = start;
+    consecutive_drop_end = start + total;
+    packet_loss = 0;
   }
 
   bool SendRtp(ArrayView<const uint8_t> data,
                const PacketOptions& /* options */) override {
-    count_++;
+    count++;
     RtpPacketReceived packet;
     if (!packet.Parse(data))
       return false;
-    if (packet.Ssrc() == rtx_ssrc_) {
-      count_rtx_ssrc_++;
+    if (packet.Ssrc() == rtx_ssrc) {
+      count_rtx_ssrc++;
     } else {
       // For non-RTX packets only.
-      expected_sequence_numbers_.insert(expected_sequence_numbers_.end(),
-                                        packet.SequenceNumber());
+      expected_sequence_numbers.insert(expected_sequence_numbers.end(),
+                                       packet.SequenceNumber());
     }
-    if (packet_loss_ > 0) {
-      if ((count_ % packet_loss_) == 0) {
+    if (packet_loss > 0) {
+      if ((count % packet_loss) == 0) {
         return true;
       }
-    } else if (count_ >= consecutive_drop_start_ &&
-               count_ < consecutive_drop_end_) {
+    } else if (count >= consecutive_drop_start &&
+               count < consecutive_drop_end) {
       return true;
     }
-    EXPECT_TRUE(stream_receiver_controller_.OnRtpPacket(packet));
+    EXPECT_TRUE(stream_receiver_controller.OnRtpPacket(packet));
     return true;
   }
 
   bool SendRtcp(ArrayView<const uint8_t> data,
                 const PacketOptions& /* options */) override {
-    module_->IncomingRtcpPacket(data);
+    module->IncomingRtcpPacket(data);
     return true;
   }
-  int count_;
-  int packet_loss_;
-  int consecutive_drop_start_;
-  int consecutive_drop_end_;
-  uint32_t rtx_ssrc_;
-  int count_rtx_ssrc_;
-  RtpRtcpInterface* module_;
-  RtpStreamReceiverController stream_receiver_controller_;
-  std::set<uint16_t> expected_sequence_numbers_;
+  int count;
+  int packet_loss;
+  int consecutive_drop_start;
+  int consecutive_drop_end;
+  uint32_t rtx_ssrc;
+  int count_rtx_ssrc;
+  RtpRtcpInterface* module;
+  RtpStreamReceiverController stream_receiver_controller;
+  std::set<uint16_t> expected_sequence_numbers;
 };
 
 class RtpRtcpRtxNackTest : public ::testing::Test {
@@ -168,7 +168,7 @@ class RtpRtcpRtxNackTest : public ::testing::Test {
 
     rtp_rtcp_module_->SetRtxSendPayloadType(kRtxPayloadType, kPayloadType);
     transport_.SetSendModule(rtp_rtcp_module_.get());
-    media_receiver_ = transport_.stream_receiver_controller_.CreateReceiver(
+    media_receiver_ = transport_.stream_receiver_controller.CreateReceiver(
         kTestSsrc, &media_stream_);
 
     for (size_t n = 0; n < sizeof(payload_data); n++) {
@@ -177,14 +177,14 @@ class RtpRtcpRtxNackTest : public ::testing::Test {
   }
 
   int BuildNackList(uint16_t* nack_list) {
-    media_stream_.sequence_numbers_.sort();
+    media_stream_.sequence_numbers.sort();
     std::list<uint16_t> missing_sequence_numbers;
-    std::list<uint16_t>::iterator it = media_stream_.sequence_numbers_.begin();
+    std::list<uint16_t>::iterator it = media_stream_.sequence_numbers.begin();
 
-    while (it != media_stream_.sequence_numbers_.end()) {
+    while (it != media_stream_.sequence_numbers.end()) {
       uint16_t sequence_number_1 = *it;
       ++it;
-      if (it != media_stream_.sequence_numbers_.end()) {
+      if (it != media_stream_.sequence_numbers.end()) {
         uint16_t sequence_number_2 = *it;
         // Add all missing sequence numbers to list
         for (uint16_t i = sequence_number_1 + 1; i < sequence_number_2; ++i) {
@@ -202,15 +202,14 @@ class RtpRtcpRtxNackTest : public ::testing::Test {
 
   bool ExpectedPacketsReceived() {
     std::list<uint16_t> received_sorted;
-    absl::c_copy(media_stream_.sequence_numbers_,
+    absl::c_copy(media_stream_.sequence_numbers,
                  std::back_inserter(received_sorted));
     received_sorted.sort();
-    return absl::c_equal(received_sorted,
-                         transport_.expected_sequence_numbers_);
+    return absl::c_equal(received_sorted, transport_.expected_sequence_numbers);
   }
 
   void RunRtxTest(RtxMode rtx_method, int loss) {
-    rtx_receiver_ = transport_.stream_receiver_controller_.CreateReceiver(
+    rtx_receiver_ = transport_.stream_receiver_controller.CreateReceiver(
         kTestRtxSsrc, &rtx_stream_);
     rtp_rtcp_module_->SetRtxSendStatus(rtx_method);
     transport_.DropEveryNthPacket(loss);
@@ -234,7 +233,7 @@ class RtpRtcpRtxNackTest : public ::testing::Test {
       // Prepare next frame.
       timestamp += 3000;
     }
-    media_stream_.sequence_numbers_.sort();
+    media_stream_.sequence_numbers.sort();
   }
 
   AutoThread main_thread_;
@@ -281,28 +280,28 @@ TEST_F(RtpRtcpRtxNackTest, LongNackList) {
     timestamp += 3000;
     fake_clock_.AdvanceTimeMilliseconds(33);
   }
-  EXPECT_FALSE(transport_.expected_sequence_numbers_.empty());
-  EXPECT_FALSE(media_stream_.sequence_numbers_.empty());
-  size_t last_receive_count = media_stream_.sequence_numbers_.size();
+  EXPECT_FALSE(transport_.expected_sequence_numbers.empty());
+  EXPECT_FALSE(media_stream_.sequence_numbers.empty());
+  size_t last_receive_count = media_stream_.sequence_numbers.size();
   int length = BuildNackList(nack_list);
   for (int i = 0; i < kNumRequiredRtcp - 1; ++i) {
     rtp_rtcp_module_->SendNACK(nack_list, length);
-    EXPECT_GT(media_stream_.sequence_numbers_.size(), last_receive_count);
-    last_receive_count = media_stream_.sequence_numbers_.size();
+    EXPECT_GT(media_stream_.sequence_numbers.size(), last_receive_count);
+    last_receive_count = media_stream_.sequence_numbers.size();
     EXPECT_FALSE(ExpectedPacketsReceived());
   }
   rtp_rtcp_module_->SendNACK(nack_list, length);
-  EXPECT_GT(media_stream_.sequence_numbers_.size(), last_receive_count);
+  EXPECT_GT(media_stream_.sequence_numbers.size(), last_receive_count);
   EXPECT_TRUE(ExpectedPacketsReceived());
 }
 
 TEST_F(RtpRtcpRtxNackTest, RtxNack) {
   RunRtxTest(kRtxRetransmitted, 10);
-  EXPECT_EQ(kTestSequenceNumber, *(media_stream_.sequence_numbers_.begin()));
+  EXPECT_EQ(kTestSequenceNumber, *(media_stream_.sequence_numbers.begin()));
   EXPECT_EQ(kTestSequenceNumber + kTestNumberOfPackets - 1,
-            *(media_stream_.sequence_numbers_.rbegin()));
-  EXPECT_EQ(kTestNumberOfPackets, media_stream_.sequence_numbers_.size());
-  EXPECT_EQ(kTestNumberOfRtxPackets, transport_.count_rtx_ssrc_);
+            *(media_stream_.sequence_numbers.rbegin()));
+  EXPECT_EQ(kTestNumberOfPackets, media_stream_.sequence_numbers.size());
+  EXPECT_EQ(kTestNumberOfRtxPackets, transport_.count_rtx_ssrc);
   EXPECT_TRUE(ExpectedPacketsReceived());
 }
 

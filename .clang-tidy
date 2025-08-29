@@ -1,17 +1,27 @@
 ---
 ---
   Checks:          '-*,
-                    bugprone-argument-comment
+                    bugprone-argument-comment,
                     llvm-namespace-comment,
                     modernize-use-designated-initializers,
                     modernize-use-override,
                     modernize-use-std-numbers,
                     readability-container-size-empty,
+                    readability-identifier-naming,
                     readability-static-definition-in-anonymous-namespace,
                     readability-redundant-smartptr-get,
                     readability-redundant-declaration'
                     # readability-static-accessed-through-instance is generally useful but produces too many false positives.
   CheckOptions:
-    # The default threshold gives false positives in test data
-    modernize-use-std-numbers.DiffThreshold: 0.00001
+    # identifier-naming
+    - key:  AggressiveDependentMemberLookup,
+      value: true
+    - key: readability-identifier-naming.PublicMemberCase,
+      value: 'lower_case'
+    - key: readability-identifier-naming.PublicMemberSuffix
+      value: ''
+    - key: readability-identifier-naming.ClassConstantCase
+      value: 'CamelCase'
+    - key: readability-identifier-naming.ClassConstantPrefix
+      value: 'k'
 ...

@@ -70,30 +70,30 @@ class AudioEgressTest : public ::testing::Test {
   static constexpr uint32_t kRemoteSsrc = 0xDEADBEEF;
   const SdpAudioFormat kPcmuFormat = {"pcmu", 8000, 1};
 
-  AudioEgressTest() : wave_generator_(1000.0, kAudioLevel) {
-    encoder_factory_ = CreateBuiltinAudioEncoderFactory();
+  AudioEgressTest() : wave_generator(1000.0, kAudioLevel) {
+    encoder_factory = CreateBuiltinAudioEncoderFactory();
   }
 
   // Prepare test on audio egress by using PCMu codec with specific
   // sequence number and its status to be running.
   void SetUp() override {
-    rtp_rtcp_ = CreateRtpStack(env_, &transport_, kRemoteSsrc);
-    egress_ = std::make_unique<AudioEgress>(env_, rtp_rtcp_.get());
+    rtp_rtcp = CreateRtpStack(env, &transport, kRemoteSsrc);
+    egress = std::make_unique<AudioEgress>(env, rtp_rtcp.get());
     constexpr int kPcmuPayload = 0;
-    egress_->SetEncoder(kPcmuPayload, kPcmuFormat,
-                        encoder_factory_->Create(
-                            env_, kPcmuFormat, {.payload_type = kPcmuPayload}));
-    egress_->StartSend();
-    rtp_rtcp_->SetSequenceNumber(kSeqNum);
-    rtp_rtcp_->SetSendingStatus(true);
+    egress->SetEncoder(kPcmuPayload, kPcmuFormat,
+                       encoder_factory->Create(env, kPcmuFormat,
+                                               {.payload_type = kPcmuPayload}));
+    egress->StartSend();
+    rtp_rtcp->SetSequenceNumber(kSeqNum);
+    rtp_rtcp->SetSendingStatus(true);
   }
 
   // Make sure we have shut down rtp stack and reset egress for each test.
   void TearDown() override {
-    egress_->StopSend();
-    rtp_rtcp_->SetSendingStatus(false);
-    egress_.reset();
-    rtp_rtcp_.reset();
+    egress->StopSend();
+    rtp_rtcp->SetSendingStatus(false);
+    egress.reset();
+    rtp_rtcp.reset();
   }
 
   // Create an audio frame prepared for pcmu encoding. Timestamp is
@@ -106,25 +106,25 @@ class AudioEgressTest : public ::testing::Test {
     frame->samples_per_channel_ = kPcmuFormat.clockrate_hz / 100;  // 10 ms.
     frame->num_channels_ = kPcmuFormat.num_channels;
     frame->timestamp_ = frame->samples_per_channel_ * order;
-    wave_generator_.GenerateNextFrame(frame.get());
+    wave_generator.GenerateNextFrame(frame.get());
     return frame;
   }
 
-  GlobalSimulatedTimeController time_controller_{Timestamp::Micros(kStartTime)};
-  const Environment env_ =
-      CreateEnvironment(time_controller_.GetClock(),
-                        time_controller_.GetTaskQueueFactory());
-  NiceMock<MockTransport> transport_;
-  SineWaveGenerator wave_generator_;
-  std::unique_ptr<ModuleRtpRtcpImpl2> rtp_rtcp_;
-  scoped_refptr<AudioEncoderFactory> encoder_factory_;
-  std::unique_ptr<AudioEgress> egress_;
+  GlobalSimulatedTimeController time_controller{Timestamp::Micros(kStartTime)};
+  const Environment env =
+      CreateEnvironment(time_controller.GetClock(),
+                        time_controller.GetTaskQueueFactory());
+  NiceMock<MockTransport> transport;
+  SineWaveGenerator wave_generator;
+  std::unique_ptr<ModuleRtpRtcpImpl2> rtp_rtcp;
+  scoped_refptr<AudioEncoderFactory> encoder_factory;
+  std::unique_ptr<AudioEgress> egress;
 };
 
 TEST_F(AudioEgressTest, SendingStatusAfterStartAndStop) {
-  EXPECT_TRUE(egress_->IsSending());
-  egress_->StopSend();
-  EXPECT_FALSE(egress_->IsSending());
+  EXPECT_TRUE(egress->IsSending());
+  egress->StopSend();
+  EXPECT_FALSE(egress->IsSending());
 }
 
 TEST_F(AudioEgressTest, ProcessAudioWithMute) {
@@ -140,14 +140,14 @@ TEST_F(AudioEgressTest, ProcessAudioWithMute) {
     return true;
   };
 
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(rtp_sent));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(rtp_sent));
 
-  egress_->SetMute(true);
+  egress->SetMute(true);
 
   // Two 10 ms audio frames will result in rtp packet with ptime 20.
   for (size_t i = 0; i < kExpected * 2; i++) {
-    egress_->SendAudioData(GetAudioFrame(i));
-    time_controller_.AdvanceTime(TimeDelta::Millis(10));
+    egress->SendAudioData(GetAudioFrame(i));
+    time_controller.AdvanceTime(TimeDelta::Millis(10));
   }
 
   event.Wait(TimeDelta::Seconds(1));
@@ -178,12 +178,12 @@ TEST_F(AudioEgressTest, ProcessAudioWithSineWave) {
     return true;
   };
 
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(rtp_sent));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(rtp_sent));
 
   // Two 10 ms audio frames will result in rtp packet with ptime 20.
   for (size_t i = 0; i < kExpected * 2; i++) {
-    egress_->SendAudioData(GetAudioFrame(i));
-    time_controller_.AdvanceTime(TimeDelta::Millis(10));
+    egress->SendAudioData(GetAudioFrame(i));
+    time_controller.AdvanceTime(TimeDelta::Millis(10));
   }
 
   event.Wait(TimeDelta::Seconds(1));
@@ -212,31 +212,31 @@ TEST_F(AudioEgressTest, SkipAudioEncodingAfterStopSend) {
     return true;
   };
 
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(rtp_sent));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(rtp_sent));
 
   // Two 10 ms audio frames will result in rtp packet with ptime 20.
   for (size_t i = 0; i < kExpected * 2; i++) {
-    egress_->SendAudioData(GetAudioFrame(i));
-    time_controller_.AdvanceTime(TimeDelta::Millis(10));
+    egress->SendAudioData(GetAudioFrame(i));
+    time_controller.AdvanceTime(TimeDelta::Millis(10));
   }
 
   event.Wait(TimeDelta::Seconds(1));
   EXPECT_EQ(rtp_count, kExpected);
 
   // Now stop send and yet feed more data.
-  egress_->StopSend();
+  egress->StopSend();
 
   // It should be safe to exit the test case while encoder_queue_ has
   // outstanding data to process. We are making sure that this doesn't
   // result in crashes or sanitizer errors due to remaining data.
   for (size_t i = 0; i < kExpected * 2; i++) {
-    egress_->SendAudioData(GetAudioFrame(i));
-    time_controller_.AdvanceTime(TimeDelta::Millis(10));
+    egress->SendAudioData(GetAudioFrame(i));
+    time_controller.AdvanceTime(TimeDelta::Millis(10));
   }
 }
 
 TEST_F(AudioEgressTest, ChangeEncoderFromPcmuToOpus) {
-  std::optional<SdpAudioFormat> pcmu = egress_->GetEncoderFormat();
+  std::optional<SdpAudioFormat> pcmu = egress->GetEncoderFormat();
   EXPECT_TRUE(pcmu);
   EXPECT_EQ(pcmu->clockrate_hz, kPcmuFormat.clockrate_hz);
   EXPECT_EQ(pcmu->num_channels, kPcmuFormat.num_channels);
@@ -244,11 +244,11 @@ TEST_F(AudioEgressTest, ChangeEncoderFromPcmuToOpus) {
   constexpr int kOpusPayload = 120;
   const SdpAudioFormat kOpusFormat = {"opus", 48000, 2};
 
-  egress_->SetEncoder(kOpusPayload, kOpusFormat,
-                      encoder_factory_->Create(env_, kOpusFormat,
-                                               {.payload_type = kOpusPayload}));
+  egress->SetEncoder(kOpusPayload, kOpusFormat,
+                     encoder_factory->Create(env, kOpusFormat,
+                                             {.payload_type = kOpusPayload}));
 
-  std::optional<SdpAudioFormat> opus = egress_->GetEncoderFormat();
+  std::optional<SdpAudioFormat> opus = egress->GetEncoderFormat();
   EXPECT_TRUE(opus);
   EXPECT_EQ(opus->clockrate_hz, kOpusFormat.clockrate_hz);
   EXPECT_EQ(opus->num_channels, kOpusFormat.num_channels);
@@ -261,11 +261,11 @@ TEST_F(AudioEgressTest, SendDTMF) {
   constexpr int kSampleRate = 8000;
   constexpr int kEvent = 3;
 
-  egress_->RegisterTelephoneEventType(kPayloadType, kSampleRate);
+  egress->RegisterTelephoneEventType(kPayloadType, kSampleRate);
   // 100 ms duration will produce total 7 DTMF
   // 1 @ 20 ms, 2 @ 40 ms, 3 @ 60 ms, 4 @ 80 ms
   // 5, 6, 7 @ 100 ms (last one sends 3 dtmf)
-  egress_->SendTelephoneEvent(kEvent, kDurationMs);
+  egress->SendTelephoneEvent(kEvent, kDurationMs);
 
   Event event;
   int dtmf_count = 0;
@@ -288,12 +288,12 @@ TEST_F(AudioEgressTest, SendDTMF) {
     return true;
   };
 
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(rtp_sent));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(rtp_sent));
 
   // Two 10 ms audio frames will result in rtp packet with ptime 20.
   for (size_t i = 0; i < kExpected * 2; i++) {
-    egress_->SendAudioData(GetAudioFrame(i));
-    time_controller_.AdvanceTime(TimeDelta::Millis(10));
+    egress->SendAudioData(GetAudioFrame(i));
+    time_controller.AdvanceTime(TimeDelta::Millis(10));
   }
 
   event.Wait(TimeDelta::Seconds(1));
@@ -313,12 +313,12 @@ TEST_F(AudioEgressTest, TestAudioInputLevelAndEnergyDuration) {
     return true;
   };
 
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(rtp_sent));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(rtp_sent));
 
   // Two 10 ms audio frames will result in rtp packet with ptime 20.
   for (size_t i = 0; i < kExpected * 2; i++) {
-    egress_->SendAudioData(GetAudioFrame(i));
-    time_controller_.AdvanceTime(TimeDelta::Millis(10));
+    egress->SendAudioData(GetAudioFrame(i));
+    time_controller.AdvanceTime(TimeDelta::Millis(10));
   }
 
   event.Wait(/*give_up_after=*/TimeDelta::Seconds(1));
@@ -327,9 +327,9 @@ TEST_F(AudioEgressTest, TestAudioInputLevelAndEnergyDuration) {
   constexpr double kExpectedEnergy = 0.00016809565587789564;
   constexpr double kExpectedDuration = 0.11999999999999998;
 
-  EXPECT_EQ(egress_->GetInputAudioLevel(), kAudioLevel);
-  EXPECT_DOUBLE_EQ(egress_->GetInputTotalEnergy(), kExpectedEnergy);
-  EXPECT_DOUBLE_EQ(egress_->GetInputTotalDuration(), kExpectedDuration);
+  EXPECT_EQ(egress->GetInputAudioLevel(), kAudioLevel);
+  EXPECT_DOUBLE_EQ(egress->GetInputTotalEnergy(), kExpectedEnergy);
+  EXPECT_DOUBLE_EQ(egress->GetInputTotalDuration(), kExpectedDuration);
 }
 
 }  // namespace

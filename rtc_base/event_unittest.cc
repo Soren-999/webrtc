@@ -47,25 +47,25 @@ TEST(EventTest, AutoReset) {
 class SignalerThread {
  public:
   void Start(Event* writer, Event* reader) {
-    writer_ = writer;
-    reader_ = reader;
-    thread_ = PlatformThread::SpawnJoinable(
+    writer = writer;
+    reader = reader;
+    thread = PlatformThread::SpawnJoinable(
         [this] {
-          while (!stop_event_.Wait(TimeDelta::Zero())) {
-            writer_->Set();
-            reader_->Wait(Event::kForever);
+          while (!stop_event.Wait(TimeDelta::Zero())) {
+            writer->Set();
+            reader->Wait(Event::kForever);
           }
         },
         "EventPerf");
   }
   void Stop() {
-    stop_event_.Set();
-    thread_.Finalize();
+    stop_event.Set();
+    thread.Finalize();
   }
-  Event stop_event_;
-  Event* writer_;
-  Event* reader_;
-  PlatformThread thread_;
+  Event stop_event;
+  Event* writer;
+  Event* reader;
+  PlatformThread thread;
 };
 
 TEST(EventTest, UnsignaledWaitDoesNotReturnBeforeTimeout) {

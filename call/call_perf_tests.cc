@@ -437,7 +437,7 @@ TEST_F(CallPerfTest, ReceivesCpuOveruseAndUnderuse) {
    public:
     LoadObserver()
         : SendTest(test::VideoTestConstants::kLongTimeout),
-          test_phase_(TestPhase::kInit) {}
+          test_phase(TestPhase::kInit) {}
 
     void OnFrameGeneratorCapturerCreated(
         test::FrameGeneratorCapturer* frame_generator_capturer) override {
@@ -466,14 +466,14 @@ TEST_F(CallPerfTest, ReceivesCpuOveruseAndUnderuse) {
           last_wants_.max_framerate_fps != wants.max_framerate_fps;
       last_wants_ = wants;
       if (!did_adapt) {
-        if (test_phase_ == TestPhase::kInit) {
-          test_phase_ = TestPhase::kStart;
+        if (test_phase == TestPhase::kInit) {
+          test_phase = TestPhase::kStart;
         }
         return;
       }
       // At kStart expect CPU overuse. Then expect CPU underuse when the encoder
       // delay has been decreased.
-      switch (test_phase_) {
+      switch (test_phase) {
         case TestPhase::kInit:
           ADD_FAILURE() << "Got unexpected adaptation request, max res = "
                         << wants.max_pixel_count << ", target res = "
@@ -484,7 +484,7 @@ TEST_F(CallPerfTest, ReceivesCpuOveruseAndUnderuse) {
           if (wants.max_pixel_count < std::numeric_limits<int>::max()) {
             // On adapting down, VideoStreamEncoder::VideoSourceProxy will set
             // only the max pixel count, leaving the target unset.
-            test_phase_ = TestPhase::kAdaptedDown;
+            test_phase = TestPhase::kAdaptedDown;
           } else {
             ADD_FAILURE() << "Got unexpected adaptation request, max res = "
                           << wants.max_pixel_count << ", target res = "
@@ -497,7 +497,7 @@ TEST_F(CallPerfTest, ReceivesCpuOveruseAndUnderuse) {
           // so all constraints will be reset.
           if (wants.max_pixel_count == std::numeric_limits<int>::max() &&
               !wants.target_pixel_count) {
-            test_phase_ = TestPhase::kAdaptedUp;
+            test_phase = TestPhase::kAdaptedUp;
             observation_complete_.Set();
           } else {
             ADD_FAILURE() << "Got unexpected adaptation request, max res = "
@@ -523,12 +523,7 @@ TEST_F(CallPerfTest, ReceivesCpuOveruseAndUnderuse) {
       EXPECT_TRUE(Wait()) << "Timed out before receiving an overuse callback.";
     }
 
-    enum class TestPhase {
-      kInit,
-      kStart,
-      kAdaptedDown,
-      kAdaptedUp
-    } test_phase_;
+    enum class TestPhase { kInit, kStart, kAdaptedDown, kAdaptedUp } test_phase;
 
    private:
     VideoSinkWants last_wants_;
@@ -948,14 +943,14 @@ void CallPerfTest::TestEncodeFramerate(VideoEncoderFactory* encoder_factory,
                       const std::vector<int>& max_framerates,
                       TaskQueueBase* task_queue)
         : EndToEndTest(test::VideoTestConstants::kDefaultTimeout),
-          clock_(Clock::GetRealTimeClock()),
-          encoder_factory_(encoder_factory),
-          payload_name_(payload_name),
-          max_framerates_(max_framerates),
-          task_queue_(task_queue),
-          start_time_(clock_->CurrentTime()),
-          last_getstats_time_(start_time_),
-          send_stream_(nullptr) {}
+          clock(Clock::GetRealTimeClock()),
+          encoder_factory(encoder_factory),
+          payload_name(payload_name),
+          max_framerates(max_framerates),
+          task_queue(task_queue),
+          start_time(clock->CurrentTime()),
+          last_getstats_time(start_time),
+          send_stream(nullptr) {}
 
     void OnFrameGeneratorCapturerCreated(
         test::FrameGeneratorCapturer* frame_generator_capturer) override {
@@ -973,27 +968,25 @@ void CallPerfTest::TestEncodeFramerate(VideoEncoderFactory* encoder_factory,
     void OnVideoStreamsCreated(VideoSendStream* send_stream,
                                const std::vector<VideoReceiveStreamInterface*>&
                                /* receive_streams */) override {
-      send_stream_ = send_stream;
+      send_stream = send_stream;
     }
 
-    size_t GetNumVideoStreams() const override {
-      return max_framerates_.size();
-    }
+    size_t GetNumVideoStreams() const override { return max_framerates.size(); }
 
     void ModifyVideoConfigs(
         VideoSendStream::Config* send_config,
         std::vector<VideoReceiveStreamInterface::Config>* /* receive_configs */,
         VideoEncoderConfig* encoder_config) override {
-      send_config->encoder_settings.encoder_factory = encoder_factory_;
-      send_config->rtp.payload_name = payload_name_;
+      send_config->encoder_settings.encoder_factory = encoder_factory;
+      send_config->rtp.payload_name = payload_name;
       send_config->rtp.payload_type =
           test::VideoTestConstants::kVideoSendPayloadType;
-      encoder_config->video_format.name = payload_name_;
-      encoder_config->codec_type = PayloadStringToCodecType(payload_name_);
+      encoder_config->video_format.name = payload_name;
+      encoder_config->codec_type = PayloadStringToCodecType(payload_name);
       encoder_config->max_bitrate_bps = kMaxBitrate.bps();
-      for (size_t i = 0; i < max_framerates_.size(); ++i) {
-        encoder_config->simulcast_layers[i].max_framerate = max_framerates_[i];
-        configured_framerates_[send_config->rtp.ssrcs[i]] = max_framerates_[i];
+      for (size_t i = 0; i < max_framerates.size(); ++i) {
+        encoder_config->simulcast_layers[i].max_framerate = max_framerates[i];
+        configured_framerates[send_config->rtp.ssrcs[i]] = max_framerates[i];
       }
     }
 
@@ -1004,10 +997,10 @@ void CallPerfTest::TestEncodeFramerate(VideoEncoderFactory* encoder_factory,
     void VerifyStats() const {
       const bool quick_perf_test = absl::GetFlag(FLAGS_webrtc_quick_perf_test);
       double input_fps = 0.0;
-      for (const auto& configured_framerate : configured_framerates_) {
+      for (const auto& configured_framerate : configured_framerates) {
         input_fps = std::max(configured_framerate.second, input_fps);
       }
-      for (const auto& encode_frame_rate_list : encode_frame_rate_lists_) {
+      for (const auto& encode_frame_rate_list : encode_frame_rate_lists) {
         const SamplesStatsCounter& values = encode_frame_rate_list.second;
         GetGlobalMetricsLogger()->LogMetric(
             "substream_fps", "encode_frame_rate", values, Unit::kUnitless,
@@ -1017,23 +1010,23 @@ void CallPerfTest::TestEncodeFramerate(VideoEncoderFactory* encoder_factory,
         }
         double average_fps = values.GetAverage();
         uint32_t ssrc = encode_frame_rate_list.first;
-        double expected_fps = configured_framerates_.find(ssrc)->second;
+        double expected_fps = configured_framerates.find(ssrc)->second;
         if (quick_perf_test && expected_fps != input_fps)
           EXPECT_NEAR(expected_fps, average_fps, kAllowedFpsDiff);
       }
     }
 
     Action OnSendRtp(ArrayView<const uint8_t> /* packet */) override {
-      const Timestamp now = clock_->CurrentTime();
-      if (now - last_getstats_time_ > kMinGetStatsInterval) {
-        last_getstats_time_ = now;
-        task_queue_->PostTask([this, now]() {
-          VideoSendStream::Stats stats = send_stream_->GetStats();
+      const Timestamp now = clock->CurrentTime();
+      if (now - last_getstats_time > kMinGetStatsInterval) {
+        last_getstats_time = now;
+        task_queue->PostTask([this, now]() {
+          VideoSendStream::Stats stats = send_stream->GetStats();
           for (const auto& stat : stats.substreams) {
-            encode_frame_rate_lists_[stat.first].AddSample(
+            encode_frame_rate_lists[stat.first].AddSample(
                 {.value = stat.second.encode_frame_rate, .time = now});
           }
-          if (now - start_time_ > kMinRunTime) {
+          if (now - start_time > kMinRunTime) {
             VerifyStats();
             observation_complete_.Set();
           }
@@ -1042,16 +1035,16 @@ void CallPerfTest::TestEncodeFramerate(VideoEncoderFactory* encoder_factory,
       return SEND_PACKET;
     }
 
-    Clock* const clock_;
-    VideoEncoderFactory* const encoder_factory_;
-    const std::string payload_name_;
-    const std::vector<int> max_framerates_;
-    TaskQueueBase* const task_queue_;
-    const Timestamp start_time_;
-    Timestamp last_getstats_time_;
-    VideoSendStream* send_stream_;
-    std::map<uint32_t, SamplesStatsCounter> encode_frame_rate_lists_;
-    std::map<uint32_t, double> configured_framerates_;
+    Clock* const clock;
+    VideoEncoderFactory* const encoder_factory;
+    const std::string payload_name;
+    const std::vector<int> max_framerates;
+    TaskQueueBase* const task_queue;
+    const Timestamp start_time;
+    Timestamp last_getstats_time;
+    VideoSendStream* send_stream;
+    std::map<uint32_t, SamplesStatsCounter> encode_frame_rate_lists;
+    std::map<uint32_t, double> configured_framerates;
   } test(encoder_factory, payload_name, max_framerates, task_queue());
 
   RunBaseTest(&test);

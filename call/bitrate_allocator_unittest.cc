@@ -66,37 +66,36 @@ class MockLimitObserver : public BitrateAllocator::LimitObserver {
 class TestBitrateObserver : public BitrateAllocatorObserver {
  public:
   TestBitrateObserver()
-      : last_bitrate_bps_(0),
-        last_fraction_loss_(0),
-        last_rtt_ms_(0),
-        last_probing_interval_ms_(0),
-        protection_ratio_(0.0) {}
+      : last_bitrate_bps(0),
+        last_fraction_loss(0),
+        last_rtt_ms(0),
+        last_probing_interval_ms(0),
+        protection_ratio(0.0) {}
 
   void SetBitrateProtectionRatio(double protection_ratio) {
-    protection_ratio_ = protection_ratio;
+    protection_ratio = protection_ratio;
   }
 
   uint32_t OnBitrateUpdated(BitrateAllocationUpdate update) override {
-    last_bitrate_bps_ = update.target_bitrate.bps();
-    last_fraction_loss_ =
-        dchecked_cast<uint8_t>(update.packet_loss_ratio * 256);
-    last_rtt_ms_ = update.round_trip_time.ms();
-    last_probing_interval_ms_ = update.bwe_period.ms();
-    return update.target_bitrate.bps() * protection_ratio_;
+    last_bitrate_bps = update.target_bitrate.bps();
+    last_fraction_loss = dchecked_cast<uint8_t>(update.packet_loss_ratio * 256);
+    last_rtt_ms = update.round_trip_time.ms();
+    last_probing_interval_ms = update.bwe_period.ms();
+    return update.target_bitrate.bps() * protection_ratio;
   }
   std::optional<DataRate> GetUsedRate() const override { return std::nullopt; }
-  uint32_t last_bitrate_bps_;
-  uint8_t last_fraction_loss_;
-  int64_t last_rtt_ms_;
-  int last_probing_interval_ms_;
-  double protection_ratio_;
+  uint32_t last_bitrate_bps;
+  uint8_t last_fraction_loss;
+  int64_t last_rtt_ms;
+  int last_probing_interval_ms;
+  double protection_ratio;
 };
 
 class TestContributingBitrateObserver : public TestBitrateObserver {
  public:
-  TestContributingBitrateObserver() : rate_usage_(DataRate::Zero()) {}
-  std::optional<DataRate> GetUsedRate() const override { return rate_usage_; }
-  DataRate rate_usage_;
+  TestContributingBitrateObserver() : rate_usage(DataRate::Zero()) {}
+  std::optional<DataRate> GetUsedRate() const override { return rate_usage; }
+  DataRate rate_usage;
 };
 
 constexpr int64_t kDefaultProbingIntervalMs = 3000;
@@ -181,28 +180,28 @@ TEST_F(BitrateAllocatorTest, RespectsPriorityBitrate) {
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(100000, 0, 0, 0));
-  EXPECT_EQ(stream_a.last_bitrate_bps_, 100000u);
-  EXPECT_EQ(stream_b.last_bitrate_bps_, 100000u);
+  EXPECT_EQ(stream_a.last_bitrate_bps, 100000u);
+  EXPECT_EQ(stream_b.last_bitrate_bps, 100000u);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(200000, 0, 0, 0));
-  EXPECT_EQ(stream_a.last_bitrate_bps_, 100000u);
-  EXPECT_EQ(stream_b.last_bitrate_bps_, 100000u);
+  EXPECT_EQ(stream_a.last_bitrate_bps, 100000u);
+  EXPECT_EQ(stream_b.last_bitrate_bps, 100000u);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(300000, 0, 0, 0));
-  EXPECT_EQ(stream_a.last_bitrate_bps_, 100000u);
-  EXPECT_EQ(stream_b.last_bitrate_bps_, 200000u);
+  EXPECT_EQ(stream_a.last_bitrate_bps, 100000u);
+  EXPECT_EQ(stream_b.last_bitrate_bps, 200000u);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(400000, 0, 0, 0));
-  EXPECT_EQ(stream_a.last_bitrate_bps_, 100000u);
-  EXPECT_EQ(stream_b.last_bitrate_bps_, 300000u);
+  EXPECT_EQ(stream_a.last_bitrate_bps, 100000u);
+  EXPECT_EQ(stream_b.last_bitrate_bps, 300000u);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(800000, 0, 0, 0));
-  EXPECT_EQ(stream_a.last_bitrate_bps_, 500000u);
-  EXPECT_EQ(stream_b.last_bitrate_bps_, 300000u);
+  EXPECT_EQ(stream_a.last_bitrate_bps, 500000u);
+  EXPECT_EQ(stream_b.last_bitrate_bps, 300000u);
 }
 
 TEST_F(BitrateAllocatorTest, UpdatingBitrateObserver) {
@@ -239,10 +238,10 @@ TEST_F(BitrateAllocatorTest, UpdatingBitrateObserver) {
   AddObserver(&bitrate_observer, kMinSendBitrateBps, kMaxBitrateBps, 0, true,
               kDefaultBitratePriority);
   EXPECT_EQ(3000000, allocator_->GetStartBitrate(&bitrate_observer));
-  EXPECT_EQ(3000000u, bitrate_observer.last_bitrate_bps_);
+  EXPECT_EQ(3000000u, bitrate_observer.last_bitrate_bps);
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(kMaxBitrateBps, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(1500000u, bitrate_observer.last_bitrate_bps_);
+  EXPECT_EQ(1500000u, bitrate_observer.last_bitrate_bps);
 }
 
 TEST_F(BitrateAllocatorTest, TwoBitrateObserversOneRtcpObserver) {
@@ -274,37 +273,35 @@ TEST_F(BitrateAllocatorTest, TwoBitrateObserversOneRtcpObserver) {
   // be allocated to all observers.
   allocator_->OnNetworkEstimateChanged(CreateTargetRateMessage(
       kObs2StartBitrateBps, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0, bitrate_observer_1.last_fraction_loss_);
-  EXPECT_EQ(50, bitrate_observer_1.last_rtt_ms_);
-  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps_);
-  EXPECT_EQ(0, bitrate_observer_2.last_fraction_loss_);
-  EXPECT_EQ(50, bitrate_observer_2.last_rtt_ms_);
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0, bitrate_observer_1.last_fraction_loss);
+  EXPECT_EQ(50, bitrate_observer_1.last_rtt_ms);
+  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps);
+  EXPECT_EQ(0, bitrate_observer_2.last_fraction_loss);
+  EXPECT_EQ(50, bitrate_observer_2.last_rtt_ms);
 
   // Test a bitrate which should be distributed equally.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(500000, 0, 50, kDefaultProbingIntervalMs));
   const uint32_t kBitrateToShare =
       500000 - kObs2StartBitrateBps - kObs1StartBitrateBps;
-  EXPECT_EQ(100000u + kBitrateToShare / 2,
-            bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(200000u + kBitrateToShare / 2,
-            bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(100000u + kBitrateToShare / 2, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(200000u + kBitrateToShare / 2, bitrate_observer_2.last_bitrate_bps);
 
   // Limited by 2x max bitrates since we leave room for FEC and
   // retransmissions.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(1500000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(600000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(600000u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(600000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(600000u, bitrate_observer_2.last_bitrate_bps);
 
   // Verify that if the bandwidth estimate is set to zero, the allocated
   // rate is
   // zero.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(0, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
 }
 
 TEST_F(BitrateAllocatorTest, RemoveObserverTriggersLimitObserver) {
@@ -367,12 +364,12 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, OneBitrateObserver) {
   // High BWE.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(150000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(150000u, bitrate_observer_1.last_bitrate_bps_);
+  EXPECT_EQ(150000u, bitrate_observer_1.last_bitrate_bps);
 
   // Low BWE.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(10000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps);
 
   EXPECT_CALL(limit_observer_,
               OnAllocationLimitsChanged(AllocationLimitsEq(0, 0)));
@@ -391,13 +388,13 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, ThreeBitrateObservers) {
   AddObserver(&bitrate_observer_2, 200000, 400000, 0, false, "",
               kDefaultBitratePriority);
   EXPECT_EQ(200000, allocator_->GetStartBitrate(&bitrate_observer_2));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);
 
   AddObserver(&bitrate_observer_3, 300000, 400000, 0, false, "",
               kDefaultBitratePriority);
   EXPECT_EQ(0, allocator_->GetStartBitrate(&bitrate_observer_3));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps);
 
   // High BWE. Make sure the controllers get a fair share of the surplus (i.e.,
   // what is left after each controller gets its min rate).
@@ -407,41 +404,41 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, ThreeBitrateObservers) {
   // and that the remaining 90000 is divided equally among the three.
   uint32_t bitrate_to_share = 690000u - 100000u - 200000u - 300000u;
   EXPECT_EQ(100000u + bitrate_to_share / 3,
-            bitrate_observer_1.last_bitrate_bps_);
+            bitrate_observer_1.last_bitrate_bps);
   EXPECT_EQ(200000u + bitrate_to_share / 3,
-            bitrate_observer_2.last_bitrate_bps_);
+            bitrate_observer_2.last_bitrate_bps);
   EXPECT_EQ(300000u + bitrate_to_share / 3,
-            bitrate_observer_3.last_bitrate_bps_);
+            bitrate_observer_3.last_bitrate_bps);
 
   // BWE below the sum of observer's min bitrate.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(300000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);  // Min bitrate.
-  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps_);  // Min bitrate.
-  EXPECT_EQ(0u, bitrate_observer_3.last_bitrate_bps_);       // Nothing.
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);  // Min bitrate.
+  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps);  // Min bitrate.
+  EXPECT_EQ(0u, bitrate_observer_3.last_bitrate_bps);       // Nothing.
 
   // Increased BWE, but still below the sum of configured min bitrates for all
   // observers and too little for observer 3. 1 and 2 will share the rest.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(500000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(200000u, bitrate_observer_1.last_bitrate_bps_);  // Min + split.
-  EXPECT_EQ(300000u, bitrate_observer_2.last_bitrate_bps_);  // Min + split.
-  EXPECT_EQ(0u, bitrate_observer_3.last_bitrate_bps_);       // Nothing.
+  EXPECT_EQ(200000u, bitrate_observer_1.last_bitrate_bps);  // Min + split.
+  EXPECT_EQ(300000u, bitrate_observer_2.last_bitrate_bps);  // Min + split.
+  EXPECT_EQ(0u, bitrate_observer_3.last_bitrate_bps);       // Nothing.
 
   // Below min for all.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(10000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_3.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_3.last_bitrate_bps);
 
   // Verify that zero estimated bandwidth, means that that all gets zero,
   // regardless of set min bitrate.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(0, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_3.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_3.last_bitrate_bps);
 
   allocator_->RemoveObserver(&bitrate_observer_1);
   allocator_->RemoveObserver(&bitrate_observer_2);
@@ -467,7 +464,7 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, OneBitrateObserverWithPacketLoss) {
   // High BWE.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(150000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(150000u, bitrate_observer.last_bitrate_bps_);
+  EXPECT_EQ(150000u, bitrate_observer.last_bitrate_bps);
 
   // Add loss and use a part of the bitrate for protection.
   const double kProtectionRatio = 0.4;
@@ -475,7 +472,7 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, OneBitrateObserverWithPacketLoss) {
   bitrate_observer.SetBitrateProtectionRatio(kProtectionRatio);
   allocator_->OnNetworkEstimateChanged(CreateTargetRateMessage(
       200000, 0, fraction_loss, kDefaultProbingIntervalMs));
-  EXPECT_EQ(200000u, bitrate_observer.last_bitrate_bps_);
+  EXPECT_EQ(200000u, bitrate_observer.last_bitrate_bps);
 
   // Above the min threshold, but not enough given the protection used.
   // Limits changed, as we will video is now off and we need to pad up to the
@@ -488,12 +485,12 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, OneBitrateObserverWithPacketLoss) {
                   0, kMinStartBitrateWithProtectionBps, kMaxBitrateBps)));
   allocator_->OnNetworkEstimateChanged(CreateTargetRateMessage(
       kMinStartBitrateBps + 1000, 0, fraction_loss, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, bitrate_observer.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(kMinStartBitrateWithProtectionBps - 1000, 0,
                               fraction_loss, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, bitrate_observer.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer.last_bitrate_bps);
 
   // Just enough to enable video again.
   EXPECT_CALL(limit_observer_, OnAllocationLimitsChanged(
@@ -502,7 +499,7 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, OneBitrateObserverWithPacketLoss) {
       CreateTargetRateMessage(kMinStartBitrateWithProtectionBps, 0,
                               fraction_loss, kDefaultProbingIntervalMs));
   EXPECT_EQ(kMinStartBitrateWithProtectionBps,
-            bitrate_observer.last_bitrate_bps_);
+            bitrate_observer.last_bitrate_bps);
 
   // Remove all protection and make sure video is not paused as earlier.
   bitrate_observer.SetBitrateProtectionRatio(0.0);
@@ -510,11 +507,11 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, OneBitrateObserverWithPacketLoss) {
       CreateTargetRateMessage(kMinStartBitrateWithProtectionBps - 1000, 0, 0,
                               kDefaultProbingIntervalMs));
   EXPECT_EQ(kMinStartBitrateWithProtectionBps - 1000,
-            bitrate_observer.last_bitrate_bps_);
+            bitrate_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(CreateTargetRateMessage(
       kMinStartBitrateBps, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(kMinStartBitrateBps, bitrate_observer.last_bitrate_bps_);
+  EXPECT_EQ(kMinStartBitrateBps, bitrate_observer.last_bitrate_bps);
 
   EXPECT_CALL(limit_observer_,
               OnAllocationLimitsChanged(AllocationLimitsEq(0, 0, 0)));
@@ -569,51 +566,51 @@ TEST_F(BitrateAllocatorTestNoEnforceMin, TwoBitrateObserverWithPacketLoss) {
   AddObserver(&bitrate_observer_2, 200000, 400000, 0, false, "",
               kDefaultBitratePriority);
   EXPECT_EQ(200000, allocator_->GetStartBitrate(&bitrate_observer_2));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);
 
   // Enough bitrate for both.
   bitrate_observer_2.SetBitrateProtectionRatio(0.5);
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(300000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps);
 
   // Above min for observer 2, but too little given the protection used.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(330000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(330000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(330000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(100000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(99999, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(119000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(120000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(120000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(120000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
 
   // Verify the protection is accounted for before resuming observer 2.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(429000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(400000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(400000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(430000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(330000u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(330000u, bitrate_observer_2.last_bitrate_bps);
 
   allocator_->RemoveObserver(&bitrate_observer_1);
   allocator_->RemoveObserver(&bitrate_observer_2);
@@ -631,21 +628,21 @@ TEST_F(BitrateAllocatorTest, ThreeBitrateObserversLowBweEnforceMin) {
   AddObserver(&bitrate_observer_2, 200000, 400000, 0, true,
               kDefaultBitratePriority);
   EXPECT_EQ(200000, allocator_->GetStartBitrate(&bitrate_observer_2));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);
 
   AddObserver(&bitrate_observer_3, 300000, 400000, 0, true,
               kDefaultBitratePriority);
   EXPECT_EQ(300000, allocator_->GetStartBitrate(&bitrate_observer_3));
-  EXPECT_EQ(100000, static_cast<int>(bitrate_observer_1.last_bitrate_bps_));
-  EXPECT_EQ(200000, static_cast<int>(bitrate_observer_2.last_bitrate_bps_));
+  EXPECT_EQ(100000, static_cast<int>(bitrate_observer_1.last_bitrate_bps));
+  EXPECT_EQ(200000, static_cast<int>(bitrate_observer_2.last_bitrate_bps));
 
   // Low BWE. Verify that all observers still get their respective min
   // bitrate.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(1000, 0, 0, kDefaultProbingIntervalMs));
-  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps_);  // Min cap.
-  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps_);  // Min cap.
-  EXPECT_EQ(300000u, bitrate_observer_3.last_bitrate_bps_);  // Min cap.
+  EXPECT_EQ(100000u, bitrate_observer_1.last_bitrate_bps);  // Min cap.
+  EXPECT_EQ(200000u, bitrate_observer_2.last_bitrate_bps);  // Min cap.
+  EXPECT_EQ(300000u, bitrate_observer_3.last_bitrate_bps);  // Min cap.
 
   allocator_->RemoveObserver(&bitrate_observer_1);
   allocator_->RemoveObserver(&bitrate_observer_2);
@@ -665,7 +662,7 @@ TEST_F(BitrateAllocatorTest, AddObserverWhileNetworkDown) {
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(0, 0, 0, kDefaultProbingIntervalMs));
 
-  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps);
 
   TestBitrateObserver bitrate_observer_2;
   // Adding an observer while the network is down should not affect the limits.
@@ -677,14 +674,14 @@ TEST_F(BitrateAllocatorTest, AddObserverWhileNetworkDown) {
   // Expect the start_bitrate to be set as if the network was still up but that
   // the new observer have been notified that the network is down.
   EXPECT_EQ(300000 / 2, allocator_->GetStartBitrate(&bitrate_observer_2));
-  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(0u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(0u, bitrate_observer_2.last_bitrate_bps);
 
   // Set network back up.
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(1500000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(750000u, bitrate_observer_1.last_bitrate_bps_);
-  EXPECT_EQ(750000u, bitrate_observer_2.last_bitrate_bps_);
+  EXPECT_EQ(750000u, bitrate_observer_1.last_bitrate_bps);
+  EXPECT_EQ(750000u, bitrate_observer_2.last_bitrate_bps);
 }
 
 TEST_F(BitrateAllocatorTest, MixedEnforecedConfigs) {
@@ -697,42 +694,42 @@ TEST_F(BitrateAllocatorTest, MixedEnforecedConfigs) {
   AddObserver(&not_enforced_observer, 30000, 2500000, 0, false,
               kDefaultBitratePriority);
   EXPECT_EQ(270000, allocator_->GetStartBitrate(&not_enforced_observer));
-  EXPECT_EQ(30000u, enforced_observer.last_bitrate_bps_);
+  EXPECT_EQ(30000u, enforced_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(36000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(6000u, enforced_observer.last_bitrate_bps_);
-  EXPECT_EQ(30000u, not_enforced_observer.last_bitrate_bps_);
+  EXPECT_EQ(6000u, enforced_observer.last_bitrate_bps);
+  EXPECT_EQ(30000u, not_enforced_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(35000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(30000u, enforced_observer.last_bitrate_bps_);
-  EXPECT_EQ(0u, not_enforced_observer.last_bitrate_bps_);
+  EXPECT_EQ(30000u, enforced_observer.last_bitrate_bps);
+  EXPECT_EQ(0u, not_enforced_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(5000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(6000u, enforced_observer.last_bitrate_bps_);
-  EXPECT_EQ(0u, not_enforced_observer.last_bitrate_bps_);
+  EXPECT_EQ(6000u, enforced_observer.last_bitrate_bps);
+  EXPECT_EQ(0u, not_enforced_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(36000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(30000u, enforced_observer.last_bitrate_bps_);
-  EXPECT_EQ(0u, not_enforced_observer.last_bitrate_bps_);
+  EXPECT_EQ(30000u, enforced_observer.last_bitrate_bps);
+  EXPECT_EQ(0u, not_enforced_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(55000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(30000u, enforced_observer.last_bitrate_bps_);
-  EXPECT_EQ(0u, not_enforced_observer.last_bitrate_bps_);
+  EXPECT_EQ(30000u, enforced_observer.last_bitrate_bps);
+  EXPECT_EQ(0u, not_enforced_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(56000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(6000u, enforced_observer.last_bitrate_bps_);
-  EXPECT_EQ(50000u, not_enforced_observer.last_bitrate_bps_);
+  EXPECT_EQ(6000u, enforced_observer.last_bitrate_bps);
+  EXPECT_EQ(50000u, not_enforced_observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(56000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(16000u, enforced_observer.last_bitrate_bps_);
-  EXPECT_EQ(40000u, not_enforced_observer.last_bitrate_bps_);
+  EXPECT_EQ(16000u, enforced_observer.last_bitrate_bps);
+  EXPECT_EQ(40000u, not_enforced_observer.last_bitrate_bps);
 
   allocator_->RemoveObserver(&enforced_observer);
   allocator_->RemoveObserver(&not_enforced_observer);
@@ -745,27 +742,27 @@ TEST_F(BitrateAllocatorTest, AvoidToggleAbsolute) {
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(30000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(30000u, observer.last_bitrate_bps_);
+  EXPECT_EQ(30000u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(20000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, observer.last_bitrate_bps_);
+  EXPECT_EQ(0u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(30000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, observer.last_bitrate_bps_);
+  EXPECT_EQ(0u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(49000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, observer.last_bitrate_bps_);
+  EXPECT_EQ(0u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(50000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(50000u, observer.last_bitrate_bps_);
+  EXPECT_EQ(50000u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(30000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(30000u, observer.last_bitrate_bps_);
+  EXPECT_EQ(30000u, observer.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer);
 }
@@ -777,27 +774,27 @@ TEST_F(BitrateAllocatorTest, AvoidTogglePercent) {
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(300000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(300000u, observer.last_bitrate_bps_);
+  EXPECT_EQ(300000u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(200000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, observer.last_bitrate_bps_);
+  EXPECT_EQ(0u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(300000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, observer.last_bitrate_bps_);
+  EXPECT_EQ(0u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(329000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(0u, observer.last_bitrate_bps_);
+  EXPECT_EQ(0u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(330000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(330000u, observer.last_bitrate_bps_);
+  EXPECT_EQ(330000u, observer.last_bitrate_bps);
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(300000, 0, 50, kDefaultProbingIntervalMs));
-  EXPECT_EQ(300000u, observer.last_bitrate_bps_);
+  EXPECT_EQ(300000u, observer.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer);
 }
@@ -809,7 +806,7 @@ TEST_F(BitrateAllocatorTest, PassProbingInterval) {
 
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(300000, 0, 50, 5000));
-  EXPECT_EQ(5000, observer.last_probing_interval_ms_);
+  EXPECT_EQ(5000, observer.last_probing_interval_ms);
 
   allocator_->RemoveObserver(&observer);
 }
@@ -824,7 +821,7 @@ TEST_F(BitrateAllocatorTest, PriorityRateOneObserverBasic) {
   allocator_->OnNetworkEstimateChanged(CreateTargetRateMessage(
       kNetworkBandwidthBps, 0, 0, kDefaultProbingIntervalMs));
 
-  EXPECT_EQ(kNetworkBandwidthBps, observer.last_bitrate_bps_);
+  EXPECT_EQ(kNetworkBandwidthBps, observer.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer);
 }
@@ -844,8 +841,8 @@ TEST_F(BitrateAllocatorTest, PriorityRateTwoObserversBasic) {
   allocator_->OnNetworkEstimateChanged(CreateTargetRateMessage(
       kNetworkBandwidthBps, 0, 0, kDefaultProbingIntervalMs));
 
-  EXPECT_EQ(kNetworkBandwidthBps / 2, observer_low_1.last_bitrate_bps_);
-  EXPECT_EQ(kNetworkBandwidthBps / 2, observer_low_2.last_bitrate_bps_);
+  EXPECT_EQ(kNetworkBandwidthBps / 2, observer_low_1.last_bitrate_bps);
+  EXPECT_EQ(kNetworkBandwidthBps / 2, observer_low_2.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_low_1);
   allocator_->RemoveObserver(&observer_low_2);
@@ -866,8 +863,8 @@ TEST_F(BitrateAllocatorTest, PriorityRateTwoObserversBasicMinEnforced) {
   allocator_->OnNetworkEstimateChanged(CreateTargetRateMessage(
       kNetworkBandwidthBps, 0, 0, kDefaultProbingIntervalMs));
 
-  EXPECT_EQ(kNetworkBandwidthBps / 2, observer_low_1.last_bitrate_bps_);
-  EXPECT_EQ(kNetworkBandwidthBps / 2, observer_low_2.last_bitrate_bps_);
+  EXPECT_EQ(kNetworkBandwidthBps / 2, observer_low_1.last_bitrate_bps);
+  EXPECT_EQ(kNetworkBandwidthBps / 2, observer_low_2.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_low_1);
   allocator_->RemoveObserver(&observer_low_2);
@@ -888,8 +885,8 @@ TEST_F(BitrateAllocatorTest, PriorityRateTwoObserversBothAllocatedMax) {
   allocator_->OnNetworkEstimateChanged(CreateTargetRateMessage(
       kNetworkBandwidthBps, 0, 0, kDefaultProbingIntervalMs));
 
-  EXPECT_EQ(kMaxSendBitrateBps, observer_low.last_bitrate_bps_);
-  EXPECT_EQ(kMaxSendBitrateBps, observer_mid.last_bitrate_bps_);
+  EXPECT_EQ(kMaxSendBitrateBps, observer_low.last_bitrate_bps);
+  EXPECT_EQ(kMaxSendBitrateBps, observer_mid.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_low);
   allocator_->RemoveObserver(&observer_mid);
@@ -906,8 +903,8 @@ TEST_F(BitrateAllocatorTest, PriorityRateTwoObserversOneAllocatedToMax) {
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(90, 0, 0, kDefaultProbingIntervalMs));
 
-  EXPECT_EQ(40u, observer_low.last_bitrate_bps_);
-  EXPECT_EQ(50u, observer_mid.last_bitrate_bps_);
+  EXPECT_EQ(40u, observer_low.last_bitrate_bps);
+  EXPECT_EQ(50u, observer_mid.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_low);
   allocator_->RemoveObserver(&observer_mid);
@@ -941,11 +938,11 @@ TEST_F(BitrateAllocatorTest,
   const double kHighFractionAllocated =
       kHighBitratePriority / kTotalBitratePriority;
   EXPECT_EQ(kLowFractionAllocated * kNetworkBandwidthBps,
-            observer_low.last_bitrate_bps_);
+            observer_low.last_bitrate_bps);
   EXPECT_EQ(kMidFractionAllocated * kNetworkBandwidthBps,
-            observer_mid.last_bitrate_bps_);
+            observer_mid.last_bitrate_bps);
   EXPECT_EQ(kHighFractionAllocated * kNetworkBandwidthBps,
-            observer_high.last_bitrate_bps_);
+            observer_high.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_low);
   allocator_->RemoveObserver(&observer_mid);
@@ -985,10 +982,10 @@ TEST_F(BitrateAllocatorTest, PriorityRateThreeObserversHighAllocatedToMax) {
   const double kMidFractionAllocated =
       kMidBitratePriority / (kLowBitratePriority + kMidBitratePriority);
   EXPECT_EQ(kMinBitrate + (kRemainingBitrate * kLowFractionAllocated),
-            observer_low.last_bitrate_bps_);
+            observer_low.last_bitrate_bps);
   EXPECT_EQ(kMinBitrate + (kRemainingBitrate * kMidFractionAllocated),
-            observer_mid.last_bitrate_bps_);
-  EXPECT_EQ(40u, observer_high.last_bitrate_bps_);
+            observer_mid.last_bitrate_bps);
+  EXPECT_EQ(40u, observer_high.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_low);
   allocator_->RemoveObserver(&observer_mid);
@@ -1028,11 +1025,11 @@ TEST_F(BitrateAllocatorTest, PriorityRateThreeObserversLowAllocatedToMax) {
       kMidBitratePriority / (kMidBitratePriority + kHighBitratePriority);
   const double kHighFractionAllocated =
       kHighBitratePriority / (kMidBitratePriority + kHighBitratePriority);
-  EXPECT_EQ(kLowMaxBitrate, observer_low.last_bitrate_bps_);
+  EXPECT_EQ(kLowMaxBitrate, observer_low.last_bitrate_bps);
   EXPECT_EQ(kMinBitrate + (kRemainingBitrate * kMidFractionAllocated),
-            observer_mid.last_bitrate_bps_);
+            observer_mid.last_bitrate_bps);
   EXPECT_EQ(kMinBitrate + (kRemainingBitrate * kHighFractionAllocated),
-            observer_high.last_bitrate_bps_);
+            observer_high.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_low);
   allocator_->RemoveObserver(&observer_mid);
@@ -1058,9 +1055,9 @@ TEST_F(BitrateAllocatorTest, PriorityRateThreeObserversTwoAllocatedToMax) {
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(110, 0, 0, kDefaultProbingIntervalMs));
 
-  EXPECT_EQ(30u, observer_low.last_bitrate_bps_);
-  EXPECT_EQ(30u, observer_mid.last_bitrate_bps_);
-  EXPECT_EQ(50u, observer_high.last_bitrate_bps_);
+  EXPECT_EQ(30u, observer_low.last_bitrate_bps);
+  EXPECT_EQ(30u, observer_mid.last_bitrate_bps);
+  EXPECT_EQ(50u, observer_high.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_low);
   allocator_->RemoveObserver(&observer_mid);
@@ -1079,14 +1076,14 @@ TEST_F(BitrateAllocatorTest, ElasticRateAllocationCanBorrowUnsedRate) {
   AddObserver(&observer_contribute, 10, 100, 0, false, 1.0,
               TrackRateElasticity::kCanContributeUnusedRate);
 
-  observer_contribute.rate_usage_ = DataRate::BitsPerSec(20);
+  observer_contribute.rate_usage = DataRate::BitsPerSec(20);
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(100, 0, 0, kDefaultProbingIntervalMs));
 
   // observer_contribute is allocated 50 but only used 20, so 30 is borrowed to
   // observer_consume who gets 50+30=80.
-  EXPECT_EQ(80u, observer_consume.last_bitrate_bps_);
-  EXPECT_EQ(50u, observer_contribute.last_bitrate_bps_);
+  EXPECT_EQ(80u, observer_consume.last_bitrate_bps);
+  EXPECT_EQ(50u, observer_contribute.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_consume);
   allocator_->RemoveObserver(&observer_contribute);
@@ -1102,12 +1099,12 @@ TEST_F(BitrateAllocatorTest, ElasticRateAllocationDefaultsInactive) {
   AddObserver(&observer_contribute, 10, 100, 0, false, 1.0,
               TrackRateElasticity::kCanContributeUnusedRate);
 
-  observer_contribute.rate_usage_ = DataRate::BitsPerSec(20);
+  observer_contribute.rate_usage = DataRate::BitsPerSec(20);
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(100, 0, 0, kDefaultProbingIntervalMs));
 
-  EXPECT_EQ(50u, observer_consume.last_bitrate_bps_);
-  EXPECT_EQ(50u, observer_contribute.last_bitrate_bps_);
+  EXPECT_EQ(50u, observer_consume.last_bitrate_bps);
+  EXPECT_EQ(50u, observer_contribute.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_consume);
   allocator_->RemoveObserver(&observer_contribute);
@@ -1125,15 +1122,15 @@ TEST_F(BitrateAllocatorTest, ElasticRateAllocationDontExceedMaxBitrate) {
   AddObserver(&observer_contribute, 10, 100, 0, false, 1.0,
               TrackRateElasticity::kCanContributeUnusedRate);
 
-  observer_contribute.rate_usage_ = DataRate::BitsPerSec(20);
+  observer_contribute.rate_usage = DataRate::BitsPerSec(20);
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(140, 0, 0, kDefaultProbingIntervalMs));
 
   // observer_contribute is allocated 70 but only used 20, so 50 is borrowed to
   // observer_consume who could get 70+50=120, but is capped by max-bitrate to
   // 100.
-  EXPECT_EQ(100u, observer_consume.last_bitrate_bps_);
-  EXPECT_EQ(70u, observer_contribute.last_bitrate_bps_);
+  EXPECT_EQ(100u, observer_consume.last_bitrate_bps);
+  EXPECT_EQ(70u, observer_contribute.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_consume);
   allocator_->RemoveObserver(&observer_contribute);
@@ -1153,14 +1150,14 @@ TEST_F(BitrateAllocatorTest, ElasticRateAllocationStayWithinUpperLimit) {
   AddObserver(&observer_contribute, 10, 100, 0, false, 1.0,
               TrackRateElasticity::kCanContributeUnusedRate);
 
-  observer_contribute.rate_usage_ = DataRate::BitsPerSec(20);
+  observer_contribute.rate_usage = DataRate::BitsPerSec(20);
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(100, 0, 0, kDefaultProbingIntervalMs));
 
   // observer_contribute is allocated 50 but only used 20, so 30 is borrowed to
   // observer_consume who could get 30+50=80, but is capped by upper_limit.
-  EXPECT_EQ(upper_limit, observer_consume.last_bitrate_bps_);
-  EXPECT_EQ(50u, observer_contribute.last_bitrate_bps_);
+  EXPECT_EQ(upper_limit, observer_consume.last_bitrate_bps);
+  EXPECT_EQ(50u, observer_contribute.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_consume);
   allocator_->RemoveObserver(&observer_contribute);
@@ -1180,15 +1177,15 @@ TEST_F(BitrateAllocatorTest, ElasticRateAllocationDontReduceAllocation) {
   AddObserver(&observer_contribute, 10, 100, 0, false, 1.0,
               TrackRateElasticity::kCanContributeUnusedRate);
 
-  observer_contribute.rate_usage_ = DataRate::BitsPerSec(20);
+  observer_contribute.rate_usage = DataRate::BitsPerSec(20);
   allocator_->OnNetworkEstimateChanged(
       CreateTargetRateMessage(200, 0, 0, kDefaultProbingIntervalMs));
 
   // observer_contribute is allocated 100 but only used 20, so 80 can be
   // borrowed to observer_consume. But observer_consume already has 100
   // (above upper_limit), so no bitrate is borrowed.
-  EXPECT_EQ(100u, observer_consume.last_bitrate_bps_);
-  EXPECT_EQ(100u, observer_contribute.last_bitrate_bps_);
+  EXPECT_EQ(100u, observer_consume.last_bitrate_bps);
+  EXPECT_EQ(100u, observer_contribute.last_bitrate_bps);
 
   allocator_->RemoveObserver(&observer_consume);
   allocator_->RemoveObserver(&observer_contribute);

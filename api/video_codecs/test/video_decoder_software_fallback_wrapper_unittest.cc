@@ -47,36 +47,36 @@ class VideoDecoderSoftwareFallbackWrapperTest : public ::testing::Test {
   class CountingFakeDecoder : public VideoDecoder {
    public:
     bool Configure(const Settings& /* settings */) override {
-      ++configure_count_;
-      return configure_return_value_;
+      ++configure_count;
+      return configure_return_value;
     }
 
     int32_t Decode(const EncodedImage& /* input_image */,
                    int64_t /* render_time_ms */) override {
-      ++decode_count_;
-      return decode_return_code_;
+      ++decode_count;
+      return decode_return_code;
     }
 
     int32_t RegisterDecodeCompleteCallback(
         DecodedImageCallback* callback) override {
-      decode_complete_callback_ = callback;
+      decode_complete_callback = callback;
       return WEBRTC_VIDEO_CODEC_OK;
     }
 
     int32_t Release() override {
-      ++release_count_;
+      ++release_count;
       return WEBRTC_VIDEO_CODEC_OK;
     }
 
     const char* ImplementationName() const override { return "fake-decoder"; }
 
-    int configure_count_ = 0;
-    int decode_count_ = 0;
-    bool configure_return_value_ = true;
-    int32_t decode_return_code_ = WEBRTC_VIDEO_CODEC_OK;
-    DecodedImageCallback* decode_complete_callback_ = nullptr;
-    int release_count_ = 0;
-    int reset_count_ = 0;
+    int configure_count = 0;
+    int decode_count = 0;
+    bool configure_return_value = true;
+    int32_t decode_return_code = WEBRTC_VIDEO_CODEC_OK;
+    DecodedImageCallback* decode_complete_callback = nullptr;
+    int release_count = 0;
+    int reset_count = 0;
   };
   FieldTrials field_trials_;
   const Environment env_;
@@ -87,95 +87,95 @@ class VideoDecoderSoftwareFallbackWrapperTest : public ::testing::Test {
 
 TEST_F(VideoDecoderSoftwareFallbackWrapperTest, InitializesDecoder) {
   fallback_wrapper_->Configure({});
-  EXPECT_EQ(1, fake_decoder_->configure_count_);
+  EXPECT_EQ(1, fake_decoder_->configure_count);
 
   EncodedImage encoded_image;
   encoded_image._frameType = VideoFrameType::kVideoFrameKey;
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(1, fake_decoder_->configure_count_)
+  EXPECT_EQ(1, fake_decoder_->configure_count)
       << "Initialized decoder should not be reinitialized.";
-  EXPECT_EQ(1, fake_decoder_->decode_count_);
+  EXPECT_EQ(1, fake_decoder_->decode_count);
 }
 
 TEST_F(VideoDecoderSoftwareFallbackWrapperTest,
        UsesFallbackDecoderAfterAnyInitDecodeFailure) {
-  fake_decoder_->configure_return_value_ = false;
+  fake_decoder_->configure_return_value = false;
   fallback_wrapper_->Configure({});
-  EXPECT_EQ(1, fake_decoder_->configure_count_);
+  EXPECT_EQ(1, fake_decoder_->configure_count);
 
   EncodedImage encoded_image;
   encoded_image._frameType = VideoFrameType::kVideoFrameKey;
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(1, fake_decoder_->configure_count_)
+  EXPECT_EQ(1, fake_decoder_->configure_count)
       << "Should not have attempted reinitializing the fallback decoder on "
          "keyframe.";
   // Unfortunately faking a VP8 frame is hard. Rely on no Decode -> using SW
   // decoder.
-  EXPECT_EQ(0, fake_decoder_->decode_count_)
+  EXPECT_EQ(0, fake_decoder_->decode_count)
       << "Decoder used even though no InitDecode had succeeded.";
 }
 
 TEST_F(VideoDecoderSoftwareFallbackWrapperTest, IsSoftwareFallbackSticky) {
   fallback_wrapper_->Configure({});
 
-  fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
+  fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
   EncodedImage encoded_image;
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(1, fake_decoder_->decode_count_);
+  EXPECT_EQ(1, fake_decoder_->decode_count);
 
   // Software fallback should be sticky, fake_decoder_ shouldn't be used.
   encoded_image._frameType = VideoFrameType::kVideoFrameKey;
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(1, fake_decoder_->decode_count_)
+  EXPECT_EQ(1, fake_decoder_->decode_count)
       << "Decoder shouldn't be used after failure.";
 
   // fake_decoder_ should have only been initialized once during the test.
-  EXPECT_EQ(1, fake_decoder_->configure_count_);
+  EXPECT_EQ(1, fake_decoder_->configure_count);
 }
 
 TEST_F(VideoDecoderSoftwareFallbackWrapperTest, DoesNotFallbackOnEveryError) {
   fallback_wrapper_->Configure({});
-  fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_ERROR;
+  fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_ERROR;
   EncodedImage encoded_image;
-  EXPECT_EQ(fake_decoder_->decode_return_code_,
+  EXPECT_EQ(fake_decoder_->decode_return_code,
             fallback_wrapper_->Decode(encoded_image, -1));
-  EXPECT_EQ(1, fake_decoder_->decode_count_);
+  EXPECT_EQ(1, fake_decoder_->decode_count);
 
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(2, fake_decoder_->decode_count_)
+  EXPECT_EQ(2, fake_decoder_->decode_count)
       << "Decoder should be active even though previous decode failed.";
 }
 
 TEST_F(VideoDecoderSoftwareFallbackWrapperTest, UsesHwDecoderAfterReinit) {
   fallback_wrapper_->Configure({});
 
-  fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
+  fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
   EncodedImage encoded_image;
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(1, fake_decoder_->decode_count_);
+  EXPECT_EQ(1, fake_decoder_->decode_count);
 
   fallback_wrapper_->Release();
   fallback_wrapper_->Configure({});
 
-  fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_OK;
+  fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_OK;
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(2, fake_decoder_->decode_count_)
+  EXPECT_EQ(2, fake_decoder_->decode_count)
       << "Should not be using fallback after reinit.";
 }
 
 TEST_F(VideoDecoderSoftwareFallbackWrapperTest, ForwardsReleaseCall) {
   fallback_wrapper_->Configure({});
   fallback_wrapper_->Release();
-  EXPECT_EQ(1, fake_decoder_->release_count_);
+  EXPECT_EQ(1, fake_decoder_->release_count);
 
   fallback_wrapper_->Configure({});
-  fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
+  fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
   EncodedImage encoded_image;
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(2, fake_decoder_->release_count_)
+  EXPECT_EQ(2, fake_decoder_->release_count)
       << "Decoder should be released during fallback.";
   fallback_wrapper_->Release();
-  EXPECT_EQ(2, fake_decoder_->release_count_);
+  EXPECT_EQ(2, fake_decoder_->release_count);
 }
 
 // TODO(pbos): Fake a VP8 frame well enough to actually receive a callback from
@@ -198,14 +198,14 @@ TEST_F(VideoDecoderSoftwareFallbackWrapperTest,
 
   fallback_wrapper_->Configure({});
   fallback_wrapper_->RegisterDecodeCompleteCallback(&callback);
-  EXPECT_EQ(&callback, fake_decoder_->decode_complete_callback_);
+  EXPECT_EQ(&callback, fake_decoder_->decode_complete_callback);
 }
 
 TEST_F(VideoDecoderSoftwareFallbackWrapperTest,
        ReportsFallbackImplementationName) {
   fallback_wrapper_->Configure({});
 
-  fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
+  fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
   EncodedImage encoded_image;
   fallback_wrapper_->Decode(encoded_image, -1);
   // Hard coded expected value since libvpx is the software implementation name
@@ -218,7 +218,7 @@ TEST_F(VideoDecoderSoftwareFallbackWrapperTest,
 TEST_F(VideoDecoderSoftwareFallbackWrapperTest, FallbacksOnTooManyErrors) {
   fallback_wrapper_->Configure({});
 
-  fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_ERROR;
+  fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_ERROR;
   EncodedImage encoded_image;
   encoded_image._frameType = VideoFrameType::kVideoFrameKey;
   // Doesn't fallback from a single error.
@@ -241,7 +241,7 @@ TEST_F(VideoDecoderSoftwareFallbackWrapperTest,
        DoesNotFallbackOnDeltaFramesErrors) {
   fallback_wrapper_->Configure({});
 
-  fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_ERROR;
+  fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_ERROR;
   EncodedImage encoded_image;
   encoded_image._frameType = VideoFrameType::kVideoFrameDelta;
 
@@ -265,9 +265,9 @@ TEST_F(VideoDecoderSoftwareFallbackWrapperTest,
   const int kNumFramesToEncode = 10;
   for (int i = 0; i < kNumFramesToEncode; ++i) {
     // Interleaved errors and successful decodes.
-    fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_ERROR;
+    fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_ERROR;
     fallback_wrapper_->Decode(encoded_image, -1);
-    fake_decoder_->decode_return_code_ = WEBRTC_VIDEO_CODEC_OK;
+    fake_decoder_->decode_return_code = WEBRTC_VIDEO_CODEC_OK;
     fallback_wrapper_->Decode(encoded_image, -1);
   }
   EXPECT_STREQ("fake-decoder", fallback_wrapper_->ImplementationName());
@@ -281,32 +281,32 @@ class ForcedSoftwareDecoderFallbackTest
       : VideoDecoderSoftwareFallbackWrapperTest(
             "WebRTC-Video-ForcedSwDecoderFallback/Enabled/") {
     fake_decoder_ = new CountingFakeDecoder();
-    sw_fallback_decoder_ = new CountingFakeDecoder();
+    sw_fallback_decoder = new CountingFakeDecoder();
     fallback_wrapper_ = CreateVideoDecoderSoftwareFallbackWrapper(
-        env_, std::unique_ptr<VideoDecoder>(sw_fallback_decoder_),
+        env_, std::unique_ptr<VideoDecoder>(sw_fallback_decoder),
         std::unique_ptr<VideoDecoder>(fake_decoder_));
   }
 
-  CountingFakeDecoder* sw_fallback_decoder_;
+  CountingFakeDecoder* sw_fallback_decoder;
 };
 
 TEST_F(ForcedSoftwareDecoderFallbackTest, UsesForcedFallback) {
   fallback_wrapper_->Configure({});
-  EXPECT_EQ(1, sw_fallback_decoder_->configure_count_);
+  EXPECT_EQ(1, sw_fallback_decoder->configure_count);
 
   EncodedImage encoded_image;
   encoded_image._frameType = VideoFrameType::kVideoFrameKey;
   fallback_wrapper_->Decode(encoded_image, -1);
-  EXPECT_EQ(1, sw_fallback_decoder_->configure_count_);
-  EXPECT_EQ(1, sw_fallback_decoder_->decode_count_);
+  EXPECT_EQ(1, sw_fallback_decoder->configure_count);
+  EXPECT_EQ(1, sw_fallback_decoder->decode_count);
 
   fallback_wrapper_->Release();
-  EXPECT_EQ(1, sw_fallback_decoder_->release_count_);
+  EXPECT_EQ(1, sw_fallback_decoder->release_count);
 
   // Only fallback decoder should have been used.
-  EXPECT_EQ(0, fake_decoder_->configure_count_);
-  EXPECT_EQ(0, fake_decoder_->decode_count_);
-  EXPECT_EQ(0, fake_decoder_->release_count_);
+  EXPECT_EQ(0, fake_decoder_->configure_count);
+  EXPECT_EQ(0, fake_decoder_->decode_count);
+  EXPECT_EQ(0, fake_decoder_->release_count);
 }
 
 }  // namespace webrtc

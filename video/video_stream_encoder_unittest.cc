@@ -447,19 +447,19 @@ class VideoStreamEncoderUnderTest : public VideoStreamEncoder {
             stats_proxy,
             settings,
             std::unique_ptr<OveruseFrameDetector>(
-                overuse_detector_proxy_ =
+                overuse_detector_proxy =
                     new CpuOveruseDetectorProxy(env, stats_proxy)),
             std::move(cadence_adapter),
             std::move(encoder_queue),
             allocation_callback_type),
-        time_controller_(time_controller),
-        fake_cpu_resource_(FakeResource::Create("FakeResource[CPU]")),
-        fake_quality_resource_(FakeResource::Create("FakeResource[QP]")),
-        fake_adaptation_constraint_("FakeAdaptationConstraint") {
-    InjectAdaptationResource(fake_quality_resource_,
+        time_controller(time_controller),
+        fake_cpu_resource(FakeResource::Create("FakeResource[CPU]")),
+        fake_quality_resource(FakeResource::Create("FakeResource[QP]")),
+        fake_adaptation_constraint("FakeAdaptationConstraint") {
+    InjectAdaptationResource(fake_quality_resource,
                              VideoAdaptationReason::kQuality);
-    InjectAdaptationResource(fake_cpu_resource_, VideoAdaptationReason::kCpu);
-    InjectAdaptationConstraint(&fake_adaptation_constraint_);
+    InjectAdaptationResource(fake_cpu_resource, VideoAdaptationReason::kCpu);
+    InjectAdaptationConstraint(&fake_adaptation_constraint);
   }
 
   void SetSourceAndWaitForRestrictionsUpdated(
@@ -475,9 +475,9 @@ class VideoStreamEncoderUnderTest : public VideoStreamEncoder {
   void SetSourceAndWaitForFramerateUpdated(
       VideoSourceInterface<VideoFrame>* source,
       const DegradationPreference& degradation_preference) {
-    overuse_detector_proxy_->framerate_updated_event()->Reset();
+    overuse_detector_proxy->framerate_updated_event()->Reset();
     SetSource(source, degradation_preference);
-    overuse_detector_proxy_->framerate_updated_event()->Wait(
+    overuse_detector_proxy->framerate_updated_event()->Wait(
         TimeDelta::Seconds(5));
   }
 
@@ -495,55 +495,55 @@ class VideoStreamEncoderUnderTest : public VideoStreamEncoder {
   // This is used as a synchronisation mechanism, to make sure that the
   // encoder queue is not blocked before we start sending it frames.
   void WaitUntilTaskQueueIsIdle() {
-    time_controller_->AdvanceTime(TimeDelta::Zero());
+    time_controller->AdvanceTime(TimeDelta::Zero());
   }
 
   // Triggers resource usage measurements on the fake CPU resource.
   void TriggerCpuOveruse() {
     Event event;
     encoder_queue()->PostTask([this, &event] {
-      fake_cpu_resource_->SetUsageState(ResourceUsageState::kOveruse);
+      fake_cpu_resource->SetUsageState(ResourceUsageState::kOveruse);
       event.Set();
     });
     ASSERT_TRUE(event.Wait(TimeDelta::Seconds(5)));
-    time_controller_->AdvanceTime(TimeDelta::Zero());
+    time_controller->AdvanceTime(TimeDelta::Zero());
   }
 
   void TriggerCpuUnderuse() {
     Event event;
     encoder_queue()->PostTask([this, &event] {
-      fake_cpu_resource_->SetUsageState(ResourceUsageState::kUnderuse);
+      fake_cpu_resource->SetUsageState(ResourceUsageState::kUnderuse);
       event.Set();
     });
     ASSERT_TRUE(event.Wait(TimeDelta::Seconds(5)));
-    time_controller_->AdvanceTime(TimeDelta::Zero());
+    time_controller->AdvanceTime(TimeDelta::Zero());
   }
 
   // Triggers resource usage measurements on the fake quality resource.
   void TriggerQualityLow() {
     Event event;
     encoder_queue()->PostTask([this, &event] {
-      fake_quality_resource_->SetUsageState(ResourceUsageState::kOveruse);
+      fake_quality_resource->SetUsageState(ResourceUsageState::kOveruse);
       event.Set();
     });
     ASSERT_TRUE(event.Wait(TimeDelta::Seconds(5)));
-    time_controller_->AdvanceTime(TimeDelta::Zero());
+    time_controller->AdvanceTime(TimeDelta::Zero());
   }
   void TriggerQualityHigh() {
     Event event;
     encoder_queue()->PostTask([this, &event] {
-      fake_quality_resource_->SetUsageState(ResourceUsageState::kUnderuse);
+      fake_quality_resource->SetUsageState(ResourceUsageState::kUnderuse);
       event.Set();
     });
     ASSERT_TRUE(event.Wait(TimeDelta::Seconds(5)));
-    time_controller_->AdvanceTime(TimeDelta::Zero());
+    time_controller->AdvanceTime(TimeDelta::Zero());
   }
 
-  TimeController* const time_controller_;
-  CpuOveruseDetectorProxy* overuse_detector_proxy_;
-  scoped_refptr<FakeResource> fake_cpu_resource_;
-  scoped_refptr<FakeResource> fake_quality_resource_;
-  FakeAdaptationConstraint fake_adaptation_constraint_;
+  TimeController* const time_controller;
+  CpuOveruseDetectorProxy* overuse_detector_proxy;
+  scoped_refptr<FakeResource> fake_cpu_resource;
+  scoped_refptr<FakeResource> fake_quality_resource;
+  FakeAdaptationConstraint fake_adaptation_constraint;
 };
 
 // Simulates simulcast behavior and makes highest stream resolutions divisible
@@ -569,17 +569,17 @@ class CroppingVideoStreamFactory
 class AdaptingFrameForwarder : public test::FrameForwarder {
  public:
   explicit AdaptingFrameForwarder(TimeController* time_controller)
-      : time_controller_(time_controller), adaptation_enabled_(false) {}
+      : time_controller(time_controller), adaptation_enabled(false) {}
   ~AdaptingFrameForwarder() override {}
 
   void set_adaptation_enabled(bool enabled) {
     MutexLock lock(&mutex_);
-    adaptation_enabled_ = enabled;
+    adaptation_enabled = enabled;
   }
 
   bool adaption_enabled() const {
     MutexLock lock(&mutex_);
-    return adaptation_enabled_;
+    return adaptation_enabled;
   }
 
   // The "last wants" is a snapshot of the previous VideoSinkWants where
@@ -588,15 +588,15 @@ class AdaptingFrameForwarder : public test::FrameForwarder {
   // and frame rate stays the same, last wants is not updated.
   VideoSinkWants last_wants() const {
     MutexLock lock(&mutex_);
-    return last_wants_;
+    return last_wants;
   }
 
-  std::optional<int> last_sent_width() const { return last_width_; }
-  std::optional<int> last_sent_height() const { return last_height_; }
+  std::optional<int> last_sent_width() const { return last_width; }
+  std::optional<int> last_sent_height() const { return last_height; }
 
   void IncomingCapturedFrame(const VideoFrame& video_frame) override {
-    RTC_DCHECK(time_controller_->GetMainThread()->IsCurrent());
-    time_controller_->AdvanceTime(TimeDelta::Zero());
+    RTC_DCHECK(time_controller->GetMainThread()->IsCurrent());
+    time_controller->AdvanceTime(TimeDelta::Zero());
 
     int cropped_width = 0;
     int cropped_height = 0;
@@ -606,7 +606,7 @@ class AdaptingFrameForwarder : public test::FrameForwarder {
       RTC_DLOG(LS_INFO) << "IncomingCapturedFrame: AdaptFrameResolution()"
                         << "w=" << video_frame.width()
                         << "h=" << video_frame.height();
-      if (adapter_.AdaptFrameResolution(
+      if (adapter.AdaptFrameResolution(
               video_frame.width(), video_frame.height(),
               video_frame.timestamp_us() * 1000, &cropped_width,
               &cropped_height, &out_width, &out_height)) {
@@ -626,17 +626,17 @@ class AdaptingFrameForwarder : public test::FrameForwarder {
                   out_height));
         }
         test::FrameForwarder::IncomingCapturedFrame(adapted_frame);
-        last_width_.emplace(adapted_frame.width());
-        last_height_.emplace(adapted_frame.height());
+        last_width.emplace(adapted_frame.width());
+        last_height.emplace(adapted_frame.height());
       } else {
-        last_width_ = std::nullopt;
-        last_height_ = std::nullopt;
+        last_width = std::nullopt;
+        last_height = std::nullopt;
       }
     } else {
       RTC_DLOG(LS_INFO) << "IncomingCapturedFrame: adaptation not enabled";
       test::FrameForwarder::IncomingCapturedFrame(video_frame);
-      last_width_.emplace(video_frame.width());
-      last_height_.emplace(video_frame.height());
+      last_width.emplace(video_frame.width());
+      last_height.emplace(video_frame.height());
     }
   }
 
@@ -645,8 +645,8 @@ class AdaptingFrameForwarder : public test::FrameForwarder {
         std::make_pair(width, height);
     std::optional<int> max_pixel_count = width * height;
     std::optional<int> max_fps;
-    adapter_.OnOutputFormatRequest(target_aspect_ratio, max_pixel_count,
-                                   max_fps);
+    adapter.OnOutputFormatRequest(target_aspect_ratio, max_pixel_count,
+                                  max_fps);
   }
 
   void AddOrUpdateSink(VideoSinkInterface<VideoFrame>* sink,
@@ -658,21 +658,21 @@ class AdaptingFrameForwarder : public test::FrameForwarder {
         prev_wants.target_pixel_count != wants.target_pixel_count ||
         prev_wants.max_framerate_fps != wants.max_framerate_fps;
     if (did_adapt) {
-      last_wants_ = prev_wants;
+      last_wants = prev_wants;
     }
-    adapter_.OnSinkWants(wants);
+    adapter.OnSinkWants(wants);
     test::FrameForwarder::AddOrUpdateSinkLocked(sink, wants);
   }
 
-  void RequestRefreshFrame() override { ++refresh_frames_requested_; }
+  void RequestRefreshFrame() override { ++refresh_frames_requested; }
 
-  TimeController* const time_controller_;
-  VideoAdapter adapter_;
-  bool adaptation_enabled_ RTC_GUARDED_BY(mutex_);
-  VideoSinkWants last_wants_ RTC_GUARDED_BY(mutex_);
-  std::optional<int> last_width_;
-  std::optional<int> last_height_;
-  int refresh_frames_requested_{0};
+  TimeController* const time_controller;
+  VideoAdapter adapter;
+  bool adaptation_enabled RTC_GUARDED_BY(mutex_);
+  VideoSinkWants last_wants RTC_GUARDED_BY(mutex_);
+  std::optional<int> last_width;
+  std::optional<int> last_height;
+  int refresh_frames_requested{0};
 };
 
 // TODO(nisse): Mock only VideoStreamEncoderObserver.
@@ -5728,7 +5728,7 @@ TEST_F(VideoStreamEncoderTest, OveruseDetectorUpdatedOnReconfigureAndAdaption) {
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
 
   EXPECT_EQ(
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate(),
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate(),
       kDefaultFramerate);
 
   // Trigger reconfigure encoder (without resetting the entire instance).
@@ -5742,7 +5742,7 @@ TEST_F(VideoStreamEncoderTest, OveruseDetectorUpdatedOnReconfigureAndAdaption) {
 
   // Detector should be updated with fps limit from codec config.
   EXPECT_EQ(
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate(),
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate(),
       kFramerate);
 
   // Trigger overuse, max framerate should be reduced.
@@ -5752,7 +5752,7 @@ TEST_F(VideoStreamEncoderTest, OveruseDetectorUpdatedOnReconfigureAndAdaption) {
   video_stream_encoder_->TriggerCpuOveruse();
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
   int adapted_framerate =
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate();
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate();
   EXPECT_LT(adapted_framerate, kFramerate);
 
   // Trigger underuse, max framerate should go back to codec configured fps.
@@ -5763,7 +5763,7 @@ TEST_F(VideoStreamEncoderTest, OveruseDetectorUpdatedOnReconfigureAndAdaption) {
   video_stream_encoder_->TriggerCpuUnderuse();
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
   EXPECT_EQ(
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate(),
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate(),
       kFramerate);
 
   video_stream_encoder_->Stop();
@@ -5793,7 +5793,7 @@ TEST_F(VideoStreamEncoderTest,
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
 
   EXPECT_EQ(
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate(),
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate(),
       kLowFramerate);
 
   // Trigger overuse, max framerate should be reduced.
@@ -5803,7 +5803,7 @@ TEST_F(VideoStreamEncoderTest,
   video_stream_encoder_->TriggerCpuOveruse();
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
   int adapted_framerate =
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate();
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate();
   EXPECT_LT(adapted_framerate, kLowFramerate);
 
   // Reconfigure the encoder with a new (higher max framerate), max fps should
@@ -5815,7 +5815,7 @@ TEST_F(VideoStreamEncoderTest,
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
 
   EXPECT_EQ(
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate(),
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate(),
       adapted_framerate);
 
   // Trigger underuse, max framerate should go back to codec configured fps.
@@ -5825,7 +5825,7 @@ TEST_F(VideoStreamEncoderTest,
   video_stream_encoder_->TriggerCpuUnderuse();
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
   EXPECT_EQ(
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate(),
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate(),
       kHighFramerate);
 
   video_stream_encoder_->Stop();
@@ -5854,7 +5854,7 @@ TEST_F(VideoStreamEncoderTest,
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
 
   EXPECT_EQ(
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate(),
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate(),
       kFramerate);
 
   // Trigger overuse, max framerate should be reduced.
@@ -5864,7 +5864,7 @@ TEST_F(VideoStreamEncoderTest,
   video_stream_encoder_->TriggerCpuOveruse();
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
   int adapted_framerate =
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate();
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate();
   EXPECT_LT(adapted_framerate, kFramerate);
 
   // Change degradation preference to not enable framerate scaling. Target
@@ -5872,7 +5872,7 @@ TEST_F(VideoStreamEncoderTest,
   video_stream_encoder_->SetSourceAndWaitForFramerateUpdated(
       &source, DegradationPreference::MAINTAIN_FRAMERATE);
   EXPECT_EQ(
-      video_stream_encoder_->overuse_detector_proxy_->GetLastTargetFramerate(),
+      video_stream_encoder_->overuse_detector_proxy->GetLastTargetFramerate(),
       kFramerate);
 
   video_stream_encoder_->Stop();
@@ -7574,10 +7574,10 @@ TEST_F(VideoStreamEncoderTest,
   video_source_.IncomingCapturedFrame(
       CreateFrame(1, kFrameWidth, kFrameHeight));
   WaitForEncodedFrame(1);
-  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy_->GetOptions()
+  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy->GetOptions()
                 .low_encode_usage_threshold_percent,
             default_options.low_encode_usage_threshold_percent);
-  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy_->GetOptions()
+  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy->GetOptions()
                 .high_encode_usage_threshold_percent,
             default_options.high_encode_usage_threshold_percent);
   video_stream_encoder_->Stop();
@@ -7597,10 +7597,10 @@ TEST_F(VideoStreamEncoderTest,
   video_source_.IncomingCapturedFrame(
       CreateFrame(1, kFrameWidth, kFrameHeight));
   WaitForEncodedFrame(1);
-  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy_->GetOptions()
+  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy->GetOptions()
                 .low_encode_usage_threshold_percent,
             hardware_options.low_encode_usage_threshold_percent);
-  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy_->GetOptions()
+  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy->GetOptions()
                 .high_encode_usage_threshold_percent,
             hardware_options.high_encode_usage_threshold_percent);
   video_stream_encoder_->Stop();
@@ -7617,10 +7617,10 @@ TEST_F(VideoStreamEncoderTest,
   video_source_.IncomingCapturedFrame(
       CreateFrame(1, kFrameWidth, kFrameHeight));
   WaitForEncodedFrame(1);
-  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy_->GetOptions()
+  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy->GetOptions()
                 .low_encode_usage_threshold_percent,
             default_options.low_encode_usage_threshold_percent);
-  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy_->GetOptions()
+  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy->GetOptions()
                 .high_encode_usage_threshold_percent,
             default_options.high_encode_usage_threshold_percent);
 
@@ -7633,10 +7633,10 @@ TEST_F(VideoStreamEncoderTest,
       CreateFrame(2, kFrameWidth, kFrameHeight));
   WaitForEncodedFrame(2);
 
-  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy_->GetOptions()
+  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy->GetOptions()
                 .low_encode_usage_threshold_percent,
             hardware_options.low_encode_usage_threshold_percent);
-  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy_->GetOptions()
+  EXPECT_EQ(video_stream_encoder_->overuse_detector_proxy->GetOptions()
                 .high_encode_usage_threshold_percent,
             hardware_options.high_encode_usage_threshold_percent);
 
@@ -9305,14 +9305,14 @@ TEST_F(VideoStreamEncoderTest,
   // Frame should be dropped and destroyed.
   ExpectDroppedFrame();
   EXPECT_TRUE(frame_destroyed_event.Wait(kDefaultTimeout));
-  EXPECT_EQ(video_source_.refresh_frames_requested_, 0);
+  EXPECT_EQ(video_source_.refresh_frames_requested, 0);
 
   // Set bitrates, unpausing the encoder and triggering a request for a refresh
   // frame.
   video_stream_encoder_->OnBitrateUpdatedAndWaitForManagedResources(
       kTargetBitrate, kTargetBitrate, 0, 0, 0);
   video_stream_encoder_->WaitUntilTaskQueueIsIdle();
-  EXPECT_EQ(video_source_.refresh_frames_requested_, 1);
+  EXPECT_EQ(video_source_.refresh_frames_requested, 1);
 
   video_stream_encoder_->Stop();
 }

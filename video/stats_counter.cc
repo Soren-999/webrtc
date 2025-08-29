@@ -106,14 +106,14 @@ class Samples {
   int64_t Sum() const {
     int64_t sum = 0;
     for (const auto& it : samples_)
-      sum += it.second.sum_;
+      sum += it.second.sum;
     return sum;
   }
 
   int Max() const {
     int max = std::numeric_limits<int>::min();
     for (const auto& it : samples_)
-      max = std::max(it.second.max_, max);
+      max = std::max(it.second.max, max);
     return max;
   }
 
@@ -127,8 +127,8 @@ class Samples {
     int64_t sum_diff = 0;
     int count = 0;
     for (const auto& it : samples_) {
-      if (it.second.count_ > 0) {
-        int64_t diff = it.second.sum_ - it.second.last_sum_;
+      if (it.second.count > 0) {
+        int64_t diff = it.second.sum - it.second.last_sum;
         if (diff >= 0) {
           sum_diff += diff;
           ++count;
@@ -141,28 +141,28 @@ class Samples {
  private:
   struct Stats {
     void Add(int sample) {
-      sum_ += sample;
-      ++count_;
-      max_ = std::max(sample, max_);
+      sum += sample;
+      ++count;
+      max = std::max(sample, max);
     }
     void Set(int64_t sample) {
-      sum_ = sample;
-      ++count_;
+      sum = sample;
+      ++count;
     }
-    void SetLast(int64_t sample) { last_sum_ = sample; }
-    int64_t GetLast() const { return last_sum_; }
+    void SetLast(int64_t sample) { last_sum = sample; }
+    int64_t GetLast() const { return last_sum; }
     void Reset() {
-      if (count_ > 0)
-        last_sum_ = sum_;
-      sum_ = 0;
-      count_ = 0;
-      max_ = std::numeric_limits<int>::min();
+      if (count > 0)
+        last_sum = sum;
+      sum = 0;
+      count = 0;
+      max = std::numeric_limits<int>::min();
     }
 
-    int max_ = std::numeric_limits<int>::min();
-    int64_t count_ = 0;
-    int64_t sum_ = 0;
-    int64_t last_sum_ = 0;
+    int max = std::numeric_limits<int>::min();
+    int64_t count = 0;
+    int64_t sum = 0;
+    int64_t last_sum = 0;
   };
 
   int64_t total_count_;

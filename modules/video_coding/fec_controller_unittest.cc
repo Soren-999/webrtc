@@ -37,14 +37,14 @@ class ProtectionBitrateCalculatorTest : public ::testing::Test {
                           uint32_t* sent_nack_rate_bps,
                           uint32_t* sent_fec_rate_bps) override {
       *sent_video_rate_bps = kCodecBitrateBps;
-      *sent_nack_rate_bps = nack_rate_bps_;
-      *sent_fec_rate_bps = fec_rate_bps_;
+      *sent_nack_rate_bps = nack_rate_bps;
+      *sent_fec_rate_bps = fec_rate_bps;
       return 0;
     }
     void SetRetransmissionMode(int /* retransmission_mode */) override {}
 
-    uint32_t fec_rate_bps_ = 0;
-    uint32_t nack_rate_bps_ = 0;
+    uint32_t fec_rate_bps = 0;
+    uint32_t nack_rate_bps = 0;
   };
 
   // Note: simulated clock starts at 1 seconds, since parts of webrtc use 0 as
@@ -66,7 +66,7 @@ TEST_F(ProtectionBitrateCalculatorTest, ProtectsUsingFecBitrate) {
   fec_controller_.SetEncodingData(640, 480, 1, 1000);
 
   // Using 10% of codec bitrate for FEC.
-  protection_callback_.fec_rate_bps_ = kCodecBitrateBps / 10;
+  protection_callback_.fec_rate_bps = kCodecBitrateBps / 10;
   uint32_t target_bitrate = fec_controller_.UpdateFecRates(
       kMaxBitrateBps, 30, 0, std::vector<bool>(1, false), 0);
 
@@ -75,7 +75,7 @@ TEST_F(ProtectionBitrateCalculatorTest, ProtectsUsingFecBitrate) {
 
   // Using as much for codec bitrate as fec rate, new target rate should share
   // both equally, but only be half of max (since that ceiling should be hit).
-  protection_callback_.fec_rate_bps_ = kCodecBitrateBps;
+  protection_callback_.fec_rate_bps = kCodecBitrateBps;
   target_bitrate = fec_controller_.UpdateFecRates(
       kMaxBitrateBps, 30, 128, std::vector<bool>(1, false), 100);
   EXPECT_EQ(kMaxBitrateBps / 2, target_bitrate);
@@ -95,7 +95,7 @@ TEST_F(ProtectionBitrateCalculatorTest, ProtectsUsingNackBitrate) {
 
   // Using as much for codec bitrate as nack rate, new target rate should share
   // both equally, but only be half of max (since that ceiling should be hit).
-  protection_callback_.nack_rate_bps_ = kMaxBitrateBps;
+  protection_callback_.nack_rate_bps = kMaxBitrateBps;
   target_bitrate = fec_controller_.UpdateFecRates(
       kMaxBitrateBps, 30, 128, std::vector<bool>(1, false), 100);
   EXPECT_EQ(kMaxBitrateBps / 2, target_bitrate);

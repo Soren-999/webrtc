@@ -43,41 +43,41 @@ class RefClass : public RefCountInterface {
 
 class RefClassWithRvalue : public RefCountInterface {
  public:
-  explicit RefClassWithRvalue(std::unique_ptr<A> a) : a_(std::move(a)) {}
+  explicit RefClassWithRvalue(std::unique_ptr<A> a) : a(std::move(a)) {}
 
  protected:
   ~RefClassWithRvalue() override {}
 
  public:
-  std::unique_ptr<A> a_;
+  std::unique_ptr<A> a;
 };
 
 class RefClassWithMixedValues : public RefCountInterface {
  public:
   RefClassWithMixedValues(std::unique_ptr<A> a, int b, absl::string_view c)
-      : a_(std::move(a)), b_(b), c_(c) {}
+      : a(std::move(a)), b(b), c(c) {}
 
  protected:
   ~RefClassWithMixedValues() override {}
 
  public:
-  std::unique_ptr<A> a_;
-  int b_;
-  std::string c_;
+  std::unique_ptr<A> a;
+  int b;
+  std::string c;
 };
 
 class Foo {
  public:
   Foo() {}
-  Foo(int i, int j) : foo_(i + j) {}
-  int foo_ = 0;
+  Foo(int i, int j) : foo(i + j) {}
+  int foo = 0;
 };
 
 class FooItf : public RefCountInterface {
  public:
   FooItf() {}
-  FooItf(int i, int j) : foo_(i + j) {}
-  int foo_ = 0;
+  FooItf(int i, int j) : foo(i + j) {}
+  int foo = 0;
 };
 
 }  // namespace
@@ -96,7 +96,7 @@ TEST(RefCountedObject, SupportRValuesInCtor) {
   std::unique_ptr<A> a(new A());
   scoped_refptr<RefClassWithRvalue> ref(
       new RefCountedObject<RefClassWithRvalue>(std::move(a)));
-  EXPECT_TRUE(ref->a_.get() != nullptr);
+  EXPECT_TRUE(ref->a.get() != nullptr);
   EXPECT_TRUE(a.get() == nullptr);
 }
 
@@ -106,10 +106,10 @@ TEST(RefCountedObject, SupportMixedTypesInCtor) {
   std::string c = "hello";
   scoped_refptr<RefClassWithMixedValues> ref(
       new RefCountedObject<RefClassWithMixedValues>(std::move(a), b, c));
-  EXPECT_TRUE(ref->a_.get() != nullptr);
+  EXPECT_TRUE(ref->a.get() != nullptr);
   EXPECT_TRUE(a.get() == nullptr);
-  EXPECT_EQ(b, ref->b_);
-  EXPECT_EQ(c, ref->c_);
+  EXPECT_EQ(b, ref->b);
+  EXPECT_EQ(c, ref->c);
 }
 
 TEST(FinalRefCountedObject, CanWrapIntoScopedRefptr) {
@@ -157,7 +157,7 @@ TEST(RefCounted, SmartPointers) {
     // Check that we get a valid FooItf reference counted object.
     auto p = make_ref_counted<FooItf>(2, 3);
     EXPECT_NE(p.get(), nullptr);
-    EXPECT_EQ(p->foo_, 5);  // the FooItf ctor just stores 2+3 in foo_.
+    EXPECT_EQ(p->foo, 5);  // the FooItf ctor just stores 2+3 in foo_.
 
     // Declaring what should result in the same type as `p` is of.
     scoped_refptr<FooItf> p2 = p;
@@ -167,7 +167,7 @@ TEST(RefCounted, SmartPointers) {
     // Same for `Foo`
     auto p = make_ref_counted<Foo>(2, 3);
     EXPECT_NE(p.get(), nullptr);
-    EXPECT_EQ(p->foo_, 5);
+    EXPECT_EQ(p->foo, 5);
     scoped_refptr<FinalRefCountedObject<Foo>> p2 = p;
   }
 }

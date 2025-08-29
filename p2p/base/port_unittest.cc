@@ -1184,10 +1184,10 @@ class FakeAsyncPacketSocket : public AsyncPacketSocket {
  public:
   // Returns current local address. Address may be set to NULL if the
   // socket is not bound yet (GetState() returns STATE_BINDING).
-  SocketAddress GetLocalAddress() const override { return local_address_; }
+  SocketAddress GetLocalAddress() const override { return local_address; }
 
   // Returns remote address. Returns zeroes if this is not a client TCP socket.
-  SocketAddress GetRemoteAddress() const override { return remote_address_; }
+  SocketAddress GetRemoteAddress() const override { return remote_address; }
 
   // Send a packet.
   int Send(const void* pv,
@@ -1219,8 +1219,8 @@ class FakeAsyncPacketSocket : public AsyncPacketSocket {
 
   void set_state(State state) { state_ = state; }
 
-  SocketAddress local_address_;
-  SocketAddress remote_address_;
+  SocketAddress local_address;
+  SocketAddress remote_address;
 
  private:
   int error_ = 0;
@@ -1802,8 +1802,8 @@ TEST_F(PortTest, TestDisableInterfaceOfTcpPort) {
 
   // A client socket.
   FakeAsyncPacketSocket* socket = new FakeAsyncPacketSocket();
-  socket->local_address_ = kLocalAddr1;
-  socket->remote_address_ = kLocalAddr2;
+  socket->local_address = kLocalAddr1;
+  socket->remote_address = kLocalAddr2;
   socket_factory.set_next_client_tcp_socket(socket);
   Connection* lconn =
       lport->CreateConnection(rport->Candidates()[0], Port::ORIGIN_MESSAGE);
@@ -4068,28 +4068,28 @@ TEST_F(PortDeathTest, AddSignalThenCallback) {
 class ConnectionTest : public PortTest {
  public:
   ConnectionTest() {
-    lport_ = CreateTestPort(kLocalAddr1, "lfrag", "lpass");
-    rport_ = CreateTestPort(kLocalAddr2, "rfrag", "rpass");
-    lport_->SetIceRole(ICEROLE_CONTROLLING);
-    lport_->SetIceTiebreaker(kTiebreaker1);
-    rport_->SetIceRole(ICEROLE_CONTROLLED);
-    rport_->SetIceTiebreaker(kTiebreaker2);
+    lport = CreateTestPort(kLocalAddr1, "lfrag", "lpass");
+    rport = CreateTestPort(kLocalAddr2, "rfrag", "rpass");
+    lport->SetIceRole(ICEROLE_CONTROLLING);
+    lport->SetIceTiebreaker(kTiebreaker1);
+    rport->SetIceRole(ICEROLE_CONTROLLED);
+    rport->SetIceTiebreaker(kTiebreaker2);
 
-    lport_->PrepareAddress();
-    rport_->PrepareAddress();
+    lport->PrepareAddress();
+    rport->PrepareAddress();
   }
 
-  ScopedFakeClock clock_;
-  int num_state_changes_ = 0;
+  ScopedFakeClock clock;
+  int num_state_changes = 0;
 
   Connection* CreateConnection(IceRole role) {
     Connection* conn;
     if (role == ICEROLE_CONTROLLING) {
-      conn = lport_->CreateConnection(rport_->Candidates()[0],
-                                      Port::ORIGIN_MESSAGE);
+      conn =
+          lport->CreateConnection(rport->Candidates()[0], Port::ORIGIN_MESSAGE);
     } else {
-      conn = rport_->CreateConnection(lport_->Candidates()[0],
-                                      Port::ORIGIN_MESSAGE);
+      conn =
+          rport->CreateConnection(lport->Candidates()[0], Port::ORIGIN_MESSAGE);
     }
     conn->SignalStateChange.connect(this,
                                     &ConnectionTest::OnConnectionStateChange);
@@ -4101,9 +4101,9 @@ class ConnectionTest : public PortTest {
                                int64_t ms,
                                BufferT<uint8_t>* reply) {
     TestPort* lport =
-        lconn->PortForTest() == lport_.get() ? lport_.get() : rport_.get();
+        lconn->PortForTest() == lport.get() ? lport.get() : rport.get();
     TestPort* rport =
-        rconn->PortForTest() == rport_.get() ? rport_.get() : lport_.get();
+        rconn->PortForTest() == rport.get() ? rport.get() : lport.get();
     lconn->Ping(TimeMillis());
     ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, IsTrue(),
                           {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
@@ -4112,7 +4112,7 @@ class ConnectionTest : public PortTest {
     rconn->OnReadPacket(ReceivedIpPacket(lport->last_stun_buf(),
                                          SocketAddress(), std::nullopt));
 
-    clock_.AdvanceTime(TimeDelta::Millis(ms));
+    clock.AdvanceTime(TimeDelta::Millis(ms));
     ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, IsTrue(),
                           {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
                 IsRtcOk());
@@ -4129,10 +4129,10 @@ class ConnectionTest : public PortTest {
     lconn->OnReadPacket(ReceivedIpPacket(reply, SocketAddress(), std::nullopt));
   }
 
-  void OnConnectionStateChange(Connection* connection) { num_state_changes_++; }
+  void OnConnectionStateChange(Connection* connection) { num_state_changes++; }
 
-  std::unique_ptr<TestPort> lport_;
-  std::unique_ptr<TestPort> rport_;
+  std::unique_ptr<TestPort> lport;
+  std::unique_ptr<TestPort> rport;
 };
 
 TEST_F(ConnectionTest, ConnectionForgetLearnedState) {
@@ -4204,18 +4204,18 @@ TEST_F(ConnectionTest, ConnectionForgetLearnedStateDoesNotTriggerStateChange) {
   Connection* lconn = CreateConnection(ICEROLE_CONTROLLING);
   Connection* rconn = CreateConnection(ICEROLE_CONTROLLED);
 
-  EXPECT_EQ(num_state_changes_, 0);
+  EXPECT_EQ(num_state_changes, 0);
   SendPingAndReceiveResponse(lconn, rconn, 10);
 
   EXPECT_TRUE(lconn->writable());
   EXPECT_TRUE(lconn->receiving());
-  EXPECT_EQ(num_state_changes_, 2);
+  EXPECT_EQ(num_state_changes, 2);
 
   lconn->ForgetLearnedState();
 
   EXPECT_FALSE(lconn->writable());
   EXPECT_FALSE(lconn->receiving());
-  EXPECT_EQ(num_state_changes_, 2);
+  EXPECT_EQ(num_state_changes, 2);
 }
 
 // Test normal happy case.
@@ -4257,21 +4257,21 @@ TEST_F(ConnectionTest, SendReceiveGoogDelta) {
       [](RTCErrorOr<const StunUInt64Attribute*> error_or__ack) {});
 
   lconn->Ping(TimeMillis(), std::move(delta));
-  ASSERT_THAT(WaitUntil([&] { return lport_->last_stun_msg(); }, IsTrue(),
+  ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, IsTrue(),
                         {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
               IsRtcOk());
-  ASSERT_GT(lport_->last_stun_buf().size(), 0u);
+  ASSERT_GT(lport->last_stun_buf().size(), 0u);
   rconn->OnReadPacket(
-      ReceivedIpPacket(lport_->last_stun_buf(), SocketAddress(), std::nullopt));
+      ReceivedIpPacket(lport->last_stun_buf(), SocketAddress(), std::nullopt));
   EXPECT_TRUE(received_goog_delta);
 
-  clock_.AdvanceTime(TimeDelta::Millis(ms));
-  ASSERT_THAT(WaitUntil([&] { return rport_->last_stun_msg(); }, IsTrue(),
+  clock.AdvanceTime(TimeDelta::Millis(ms));
+  ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, IsTrue(),
                         {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
               IsRtcOk());
-  ASSERT_GT(rport_->last_stun_buf().size(), 0u);
+  ASSERT_GT(rport->last_stun_buf().size(), 0u);
   lconn->OnReadPacket(
-      ReceivedIpPacket(rport_->last_stun_buf(), SocketAddress(), std::nullopt));
+      ReceivedIpPacket(rport->last_stun_buf(), SocketAddress(), std::nullopt));
 
   EXPECT_TRUE(received_goog_delta_ack);
 }
@@ -4299,20 +4299,20 @@ TEST_F(ConnectionTest, SendGoogDeltaNoReply) {
       });
 
   lconn->Ping(TimeMillis(), std::move(delta));
-  ASSERT_THAT(WaitUntil([&] { return lport_->last_stun_msg(); }, IsTrue(),
+  ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, IsTrue(),
                         {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
               IsRtcOk());
-  ASSERT_GT(lport_->last_stun_buf().size(), 0u);
+  ASSERT_GT(lport->last_stun_buf().size(), 0u);
   rconn->OnReadPacket(
-      ReceivedIpPacket(lport_->last_stun_buf(), SocketAddress(), std::nullopt));
+      ReceivedIpPacket(lport->last_stun_buf(), SocketAddress(), std::nullopt));
 
-  clock_.AdvanceTime(TimeDelta::Millis(ms));
-  ASSERT_THAT(WaitUntil([&] { return rport_->last_stun_msg(); }, IsTrue(),
+  clock.AdvanceTime(TimeDelta::Millis(ms));
+  ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, IsTrue(),
                         {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
               IsRtcOk());
-  ASSERT_GT(rport_->last_stun_buf().size(), 0u);
+  ASSERT_GT(rport->last_stun_buf().size(), 0u);
   lconn->OnReadPacket(
-      ReceivedIpPacket(rport_->last_stun_buf(), SocketAddress(), std::nullopt));
+      ReceivedIpPacket(rport->last_stun_buf(), SocketAddress(), std::nullopt));
   EXPECT_TRUE(received_goog_delta_ack_error);
 }
 

@@ -31,7 +31,7 @@ class H265VpsParserTest : public ::testing::Test {
   H265VpsParserTest() {}
   ~H265VpsParserTest() override {}
 
-  std::optional<H265VpsParser::VpsState> vps_;
+  std::optional<H265VpsParser::VpsState> vps;
 };
 
 TEST_F(H265VpsParserTest, TestSampleVPSId) {
@@ -40,8 +40,8 @@ TEST_F(H265VpsParserTest, TestSampleVPSId) {
       0x1c, 0x01, 0xff, 0xff, 0x04, 0x08, 0x00, 0x00, 0x03, 0x00, 0x9d,
       0x08, 0x00, 0x00, 0x03, 0x00, 0x00, 0x78, 0x95, 0x98, 0x09,
   };
-  EXPECT_TRUE(static_cast<bool>(vps_ = H265VpsParser::ParseVps(buffer)));
-  EXPECT_EQ(1u, vps_->id);
+  EXPECT_TRUE(static_cast<bool>(vps = H265VpsParser::ParseVps(buffer)));
+  EXPECT_EQ(1u, vps->id);
 }
 
 }  // namespace webrtc

@@ -60,16 +60,16 @@ using ::testing::SizeIs;
 
 class RtcpPacketTypeCounterObserverImpl : public RtcpPacketTypeCounterObserver {
  public:
-  RtcpPacketTypeCounterObserverImpl() : ssrc_(0) {}
+  RtcpPacketTypeCounterObserverImpl() : ssrc(0) {}
   ~RtcpPacketTypeCounterObserverImpl() override = default;
   void RtcpPacketTypesCounterUpdated(
       uint32_t ssrc,
       const RtcpPacketTypeCounter& packet_counter) override {
-    ssrc_ = ssrc;
-    counter_ = packet_counter;
+    ssrc = ssrc;
+    counter = packet_counter;
   }
-  uint32_t ssrc_;
-  RtcpPacketTypeCounter counter_;
+  uint32_t ssrc;
+  RtcpPacketTypeCounter counter;
 };
 
 class TestTransport : public Transport {
@@ -83,10 +83,10 @@ class TestTransport : public Transport {
   bool SendRtcp(ArrayView<const uint8_t> data,
                 const PacketOptions& options) override {
     EXPECT_FALSE(options.is_media);
-    parser_.Parse(data);
+    parser.Parse(data);
     return true;
   }
-  test::RtcpPacketParser parser_;
+  test::RtcpPacketParser parser;
 };
 
 constexpr uint32_t kSenderSsrc = 0x11111111;
@@ -145,7 +145,7 @@ class RtcpSenderTest : public ::testing::Test {
     receive_statistics_->OnRtpPacket(packet);
   }
 
-  test::RtcpPacketParser* parser() { return &test_transport_.parser_; }
+  test::RtcpPacketParser* parser() { return &test_transport_.parser; }
 
   RTCPSender::FeedbackState feedback_state() {
     return rtp_rtcp_impl_.GetFeedbackState();
@@ -603,8 +603,8 @@ TEST_F(RtcpSenderTest, TestRegisterRtcpPacketTypeObserver) {
   rtcp_sender->SetRTCPStatus(RtcpMode::kReducedSize);
   EXPECT_EQ(0, rtcp_sender->SendRTCP(feedback_state(), kRtcpPli));
   EXPECT_EQ(1, parser()->pli()->num_packets());
-  EXPECT_EQ(kRemoteSsrc, observer.ssrc_);
-  EXPECT_EQ(1U, observer.counter_.pli_packets);
+  EXPECT_EQ(kRemoteSsrc, observer.ssrc);
+  EXPECT_EQ(1U, observer.counter.pli_packets);
 }
 
 TEST_F(RtcpSenderTest, SendTmmbr) {

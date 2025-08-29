@@ -1933,39 +1933,39 @@ class MessageObserver : public StunMessageObserver {
   MessageObserver(unsigned int* message_counter,
                   unsigned int* channel_data_counter,
                   unsigned int* attr_counter)
-      : message_counter_(message_counter),
-        channel_data_counter_(channel_data_counter),
-        attr_counter_(attr_counter) {}
+      : message_counter(message_counter),
+        channel_data_counter(channel_data_counter),
+        attr_counter(attr_counter) {}
   ~MessageObserver() override {}
   void ReceivedMessage(const TurnMessage* msg) override {
-    if (message_counter_ != nullptr) {
-      (*message_counter_)++;
+    if (message_counter != nullptr) {
+      (*message_counter)++;
     }
     // Implementation defined attributes are returned as ByteString
     const StunByteStringAttribute* attr =
         msg->GetByteString(TestTurnCustomizer::STUN_ATTR_COUNTER);
-    if (attr != nullptr && attr_counter_ != nullptr) {
+    if (attr != nullptr && attr_counter != nullptr) {
       ByteBufferReader buf(attr->array_view());
       unsigned int val = ~0u;
       buf.ReadUInt32(&val);
-      (*attr_counter_)++;
+      (*attr_counter)++;
     }
   }
 
   void ReceivedChannelData(ArrayView<const uint8_t> payload) override {
-    if (channel_data_counter_ != nullptr) {
-      (*channel_data_counter_)++;
+    if (channel_data_counter != nullptr) {
+      (*channel_data_counter)++;
     }
   }
 
   // Number of TurnMessages observed.
-  unsigned int* message_counter_ = nullptr;
+  unsigned int* message_counter = nullptr;
 
   // Number of channel data observed.
-  unsigned int* channel_data_counter_ = nullptr;
+  unsigned int* channel_data_counter = nullptr;
 
   // Number of TurnMessages that had STUN_ATTR_COUNTER.
-  unsigned int* attr_counter_ = nullptr;
+  unsigned int* attr_counter = nullptr;
 };
 
 // Do a TURN allocation, establish a TLS connection, and send some data.

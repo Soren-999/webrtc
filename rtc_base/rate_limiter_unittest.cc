@@ -113,21 +113,20 @@ static constexpr TimeDelta kMaxTimeout = TimeDelta::Seconds(30);
 
 class ThreadTask {
  public:
-  explicit ThreadTask(RateLimiter* rate_limiter)
-      : rate_limiter_(rate_limiter) {}
+  explicit ThreadTask(RateLimiter* rate_limiter) : rate_limiter(rate_limiter) {}
   virtual ~ThreadTask() {}
 
   void Run() {
-    start_signal_.Wait(kMaxTimeout);
+    start_signal.Wait(kMaxTimeout);
     DoRun();
-    end_signal_.Set();
+    end_signal.Set();
   }
 
   virtual void DoRun() = 0;
 
-  RateLimiter* const rate_limiter_;
-  Event start_signal_;
-  Event end_signal_;
+  RateLimiter* const rate_limiter;
+  Event start_signal;
+  Event end_signal;
 };
 
 TEST_F(RateLimitTest, MultiThreadedUsage) {
@@ -145,7 +144,7 @@ TEST_F(RateLimitTest, MultiThreadedUsage) {
     ~SetWindowSizeTask() override {}
 
     void DoRun() override {
-      EXPECT_TRUE(rate_limiter_->SetWindowSize(kWindowSizeMs / 2));
+      EXPECT_TRUE(rate_limiter->SetWindowSize(kWindowSizeMs / 2));
     }
   } set_window_size_task(rate_limiter.get());
   auto thread1 = PlatformThread::SpawnJoinable(
@@ -157,7 +156,7 @@ TEST_F(RateLimitTest, MultiThreadedUsage) {
         : ThreadTask(rate_limiter) {}
     ~SetMaxRateTask() override {}
 
-    void DoRun() override { rate_limiter_->SetMaxRate(kMaxRateBps * 2); }
+    void DoRun() override { rate_limiter->SetMaxRate(kMaxRateBps * 2); }
   } set_max_rate_task(rate_limiter.get());
   auto thread2 = PlatformThread::SpawnJoinable(
       [&set_max_rate_task] { set_max_rate_task.Run(); }, "Thread2");
@@ -165,28 +164,28 @@ TEST_F(RateLimitTest, MultiThreadedUsage) {
   class UseRateTask : public ThreadTask {
    public:
     UseRateTask(RateLimiter* rate_limiter, SimulatedClock* clock)
-        : ThreadTask(rate_limiter), clock_(clock) {}
+        : ThreadTask(rate_limiter), clock(clock) {}
     ~UseRateTask() override {}
 
     void DoRun() override {
-      EXPECT_TRUE(rate_limiter_->TryUseRate(kRateFillingBytes / 2));
-      clock_->AdvanceTimeMilliseconds((kWindowSizeMs / 2) - 1);
-      EXPECT_TRUE(rate_limiter_->TryUseRate(kRateFillingBytes / 2));
+      EXPECT_TRUE(rate_limiter->TryUseRate(kRateFillingBytes / 2));
+      clock->AdvanceTimeMilliseconds((kWindowSizeMs / 2) - 1);
+      EXPECT_TRUE(rate_limiter->TryUseRate(kRateFillingBytes / 2));
     }
 
-    SimulatedClock* const clock_;
+    SimulatedClock* const clock;
   } use_rate_task(rate_limiter.get(), &clock_);
   auto thread3 = PlatformThread::SpawnJoinable(
       [&use_rate_task] { use_rate_task.Run(); }, "Thread3");
 
-  set_window_size_task.start_signal_.Set();
-  EXPECT_TRUE(set_window_size_task.end_signal_.Wait(kMaxTimeout));
+  set_window_size_task.start_signal.Set();
+  EXPECT_TRUE(set_window_size_task.end_signal.Wait(kMaxTimeout));
 
-  set_max_rate_task.start_signal_.Set();
-  EXPECT_TRUE(set_max_rate_task.end_signal_.Wait(kMaxTimeout));
+  set_max_rate_task.start_signal.Set();
+  EXPECT_TRUE(set_max_rate_task.end_signal.Wait(kMaxTimeout));
 
-  use_rate_task.start_signal_.Set();
-  EXPECT_TRUE(use_rate_task.end_signal_.Wait(kMaxTimeout));
+  use_rate_task.start_signal.Set();
+  EXPECT_TRUE(use_rate_task.end_signal.Wait(kMaxTimeout));
 
   // All rate consumed.
   EXPECT_FALSE(rate_limiter->TryUseRate(1));

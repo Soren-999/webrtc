@@ -105,12 +105,12 @@ struct FakeAsyncAudioProcessingHelper {
     OnAudioFrameCallback sink_callback_;
   };
 
-  NiceMock<MockAudioFrameProcessor> audio_frame_processor_;
-  FakeTaskQueueFactory task_queue_factory_;
+  NiceMock<MockAudioFrameProcessor> audio_frame_processor;
+  FakeTaskQueueFactory task_queue_factory;
 
   scoped_refptr<AsyncAudioProcessing::Factory> CreateFactory() {
     return make_ref_counted<AsyncAudioProcessing::Factory>(
-        audio_frame_processor_, task_queue_factory_);
+        audio_frame_processor, task_queue_factory);
   }
 };
 
@@ -138,7 +138,7 @@ struct ConfigHelper {
   scoped_refptr<AudioMixer> mixer() { return audio_mixer; }
   NiceMock<FakeAsyncAudioProcessingHelper::MockAudioFrameProcessor>&
   mock_audio_frame_processor() {
-    return async_audio_processing_helper_.audio_frame_processor_;
+    return async_audio_processing_helper_.audio_frame_processor;
   }
 
  private:

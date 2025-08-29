@@ -138,25 +138,25 @@ class MockOnCompleteFrameCallback
       DoOnCompleteFrameFailNullptr(nullptr);
       return;
     }
-    EXPECT_EQ(buffer_.Length(), frame->size());
-    if (buffer_.Length() != frame->size()) {
+    EXPECT_EQ(buffer.Length(), frame->size());
+    if (buffer.Length() != frame->size()) {
       DoOnCompleteFrameFailLength(frame.get());
       return;
     }
-    if (frame->size() != buffer_.Length() ||
-        memcmp(buffer_.Data(), frame->data(), buffer_.Length()) != 0) {
+    if (frame->size() != buffer.Length() ||
+        memcmp(buffer.Data(), frame->data(), buffer.Length()) != 0) {
       DoOnCompleteFrameFailBitstream(frame.get());
       return;
     }
     DoOnCompleteFrame(frame.get());
   }
 
-  void ClearExpectedBitstream() { buffer_.Clear(); }
+  void ClearExpectedBitstream() { buffer.Clear(); }
 
   void AppendExpectedBitstream(const uint8_t data[], size_t size_in_bytes) {
-    buffer_.Write(ArrayView<const uint8_t>(data, size_in_bytes));
+    buffer.Write(ArrayView<const uint8_t>(data, size_in_bytes));
   }
-  ByteBufferWriter buffer_;
+  ByteBufferWriter buffer;
 };
 
 constexpr uint32_t kSsrc = 111;

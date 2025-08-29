@@ -42,8 +42,8 @@ template <class T>
 class SessionData : public SignalingInterface {
  public:
   SessionData() {}
-  explicit SessionData(T* stream) : stream_(stream) {}
-  void SetStream(T* stream) { stream_ = stream; }
+  explicit SessionData(T* stream) : stream(stream) {}
+  void SetStream(T* stream) { stream = stream; }
 
   void SendIceCandidate(const ::webrtc::IceCandidate* candidate) override {
     RTC_LOG(LS_INFO) << "SendIceCandidate";
@@ -54,7 +54,7 @@ class SessionData : public SignalingInterface {
     proto_candidate->set_mid(candidate->sdp_mid());
     proto_candidate->set_mline_index(candidate->sdp_mline_index());
 
-    stream_->Write(message);
+    stream->Write(message);
   }
 
   void SendDescription(const SessionDescriptionInterface* sdp) override {
@@ -70,29 +70,29 @@ class SessionData : public SignalingInterface {
       message.mutable_description()->set_type(SessionDescription::ANSWER);
     message.mutable_description()->set_content(serialized_sdp);
 
-    stream_->Write(message);
+    stream->Write(message);
   }
 
   void OnRemoteDescription(
       std::function<void(std::unique_ptr<SessionDescriptionInterface> sdp)>
           callback) override {
     RTC_LOG(LS_INFO) << "OnRemoteDescription";
-    remote_description_callback_ = callback;
+    remote_description_callback = callback;
   }
 
   void OnIceCandidate(
       std::function<void(std::unique_ptr<webrtc::IceCandidate> candidate)>
           callback) override {
     RTC_LOG(LS_INFO) << "OnIceCandidate";
-    ice_candidate_callback_ = callback;
+    ice_candidate_callback = callback;
   }
 
-  T* stream_;
+  T* stream;
 
   std::function<void(std::unique_ptr<webrtc::IceCandidate>)>
-      ice_candidate_callback_;
+      ice_candidate_callback;
   std::function<void(std::unique_ptr<SessionDescriptionInterface>)>
-      remote_description_callback_;
+      remote_description_callback;
 };
 
 using ServerSessionData =
@@ -119,7 +119,7 @@ void ProcessMessages(StreamReader* stream, SessionData* session) {
           continue;
         }
 
-        session->ice_candidate_callback_(std::move(jsep_candidate));
+        session->ice_candidate_callback(std::move(jsep_candidate));
         break;
       }
       case SignalingMessage::ContentCase::kDescription: {
@@ -130,7 +130,7 @@ void ProcessMessages(StreamReader* stream, SessionData* session) {
             description.type() == SessionDescription::OFFER ? SdpType::kOffer
                                                             : SdpType::kAnswer,
             description.content());
-        session->remote_description_callback_(std::move(sdp));
+        session->remote_description_callback(std::move(sdp));
         break;
       }
       default:

@@ -51,17 +51,17 @@ struct TestMetricsExporterFactory {
   class TestMetricsExporter : public MetricsExporter {
    public:
     TestMetricsExporter(TestMetricsExporterFactory* factory, bool export_result)
-        : factory_(factory), export_result_(export_result) {}
+        : factory(factory), export_result(export_result) {}
     ~TestMetricsExporter() override = default;
 
     bool Export(ArrayView<const Metric> metrics) override {
-      factory_->exported_metrics =
+      factory->exported_metrics =
           std::vector<Metric>(metrics.begin(), metrics.end());
-      return export_result_;
+      return export_result;
     }
 
-    TestMetricsExporterFactory* factory_;
-    bool export_result_;
+    TestMetricsExporterFactory* factory;
+    bool export_result;
   };
 };
 

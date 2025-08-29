@@ -37,18 +37,18 @@ class FakeQpUsageHandler : public QualityScalerQpUsageHandlerInterface {
 
   // QualityScalerQpUsageHandlerInterface implementation.
   void OnReportQpUsageHigh() override {
-    adapt_down_events_++;
+    adapt_down_events++;
     event.Set();
   }
 
   void OnReportQpUsageLow() override {
-    adapt_up_events_++;
+    adapt_up_events++;
     event.Set();
   }
 
   Event event;
-  int adapt_up_events_ = 0;
-  int adapt_down_events_ = 0;
+  int adapt_up_events = 0;
+  int adapt_down_events = 0;
 };
 
 // Pass a lower sampling period to speed up the tests.
@@ -124,22 +124,22 @@ INSTANTIATE_TEST_SUITE_P(
 TEST_P(QualityScalerTest, DownscalesAfterContinuousFramedrop) {
   task_queue_.SendTask([this] { TriggerScale(kScaleDown); });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(1, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(1, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, KeepsScaleAtHighQp) {
   task_queue_.SendTask([this] { TriggerScale(kKeepScaleAtHighQp); });
   EXPECT_FALSE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(0, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(0, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, DownscalesAboveHighQp) {
   task_queue_.SendTask([this] { TriggerScale(kScaleDownAboveHighQp); });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(1, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(1, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, DownscalesAfterTwoThirdsFramedrop) {
@@ -151,8 +151,8 @@ TEST_P(QualityScalerTest, DownscalesAfterTwoThirdsFramedrop) {
     }
   });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(1, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(1, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, DoesNotDownscaleAfterHalfFramedrop) {
@@ -163,8 +163,8 @@ TEST_P(QualityScalerTest, DoesNotDownscaleAfterHalfFramedrop) {
     }
   });
   EXPECT_FALSE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(0, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(0, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, DownscalesAfterTwoThirdsIfFieldTrialEnabled) {
@@ -178,33 +178,33 @@ TEST_P(QualityScalerTest, DownscalesAfterTwoThirdsIfFieldTrialEnabled) {
     }
   });
   EXPECT_EQ(kDownScaleExpected, handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(kDownScaleExpected ? 1 : 0, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(kDownScaleExpected ? 1 : 0, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, KeepsScaleOnNormalQp) {
   task_queue_.SendTask([this] { TriggerScale(kKeepScaleAboveLowQp); });
   EXPECT_FALSE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(0, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(0, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, UpscalesAfterLowQp) {
   task_queue_.SendTask([this] { TriggerScale(kScaleUp); });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(0, handler_->adapt_down_events_);
-  EXPECT_EQ(1, handler_->adapt_up_events_);
+  EXPECT_EQ(0, handler_->adapt_down_events);
+  EXPECT_EQ(1, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, ScalesDownAndBackUp) {
   task_queue_.SendTask([this] { TriggerScale(kScaleDown); });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(1, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(1, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
   task_queue_.SendTask([this] { TriggerScale(kScaleUp); });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(1, handler_->adapt_down_events_);
-  EXPECT_EQ(1, handler_->adapt_up_events_);
+  EXPECT_EQ(1, handler_->adapt_down_events);
+  EXPECT_EQ(1, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, DoesNotScaleUntilEnoughFramesObserved) {
@@ -221,8 +221,8 @@ TEST_P(QualityScalerTest, DoesNotScaleUntilEnoughFramesObserved) {
     qs_->ReportQp(kLowQp, 0);
   });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(0, handler_->adapt_down_events_);
-  EXPECT_EQ(1, handler_->adapt_up_events_);
+  EXPECT_EQ(0, handler_->adapt_down_events);
+  EXPECT_EQ(1, handler_->adapt_up_events);
 
   // Samples should be cleared after an adapt request.
   task_queue_.SendTask([this] {
@@ -230,8 +230,8 @@ TEST_P(QualityScalerTest, DoesNotScaleUntilEnoughFramesObserved) {
     qs_->ReportQp(kLowQp, 0);
   });
   EXPECT_FALSE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(0, handler_->adapt_down_events_);
-  EXPECT_EQ(1, handler_->adapt_up_events_);
+  EXPECT_EQ(0, handler_->adapt_down_events);
+  EXPECT_EQ(1, handler_->adapt_up_events);
 }
 
 TEST_P(QualityScalerTest, ScalesDownAndBackUpWithMinFramesNeeded) {
@@ -241,8 +241,8 @@ TEST_P(QualityScalerTest, ScalesDownAndBackUpWithMinFramesNeeded) {
     }
   });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(1, handler_->adapt_down_events_);
-  EXPECT_EQ(0, handler_->adapt_up_events_);
+  EXPECT_EQ(1, handler_->adapt_down_events);
+  EXPECT_EQ(0, handler_->adapt_up_events);
   // Samples cleared.
   task_queue_.SendTask([this] {
     for (int i = 0; i < kMinFramesNeededToScale; ++i) {
@@ -250,8 +250,8 @@ TEST_P(QualityScalerTest, ScalesDownAndBackUpWithMinFramesNeeded) {
     }
   });
   EXPECT_TRUE(handler_->event.Wait(kDefaultTimeout));
-  EXPECT_EQ(1, handler_->adapt_down_events_);
-  EXPECT_EQ(1, handler_->adapt_up_events_);
+  EXPECT_EQ(1, handler_->adapt_down_events);
+  EXPECT_EQ(1, handler_->adapt_up_events);
 }
 
 }  // namespace webrtc

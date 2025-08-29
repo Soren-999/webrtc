@@ -925,14 +925,14 @@ class RtcEventLogCircularBufferTest
     : public ::testing::TestWithParam<RtcEventLog::EncodingType> {
  public:
   RtcEventLogCircularBufferTest()
-      : encoding_type_(GetParam()),
-        verifier_(encoding_type_),
-        log_storage_(),
-        log_output_factory_(log_storage_.CreateFactory()) {}
-  const RtcEventLog::EncodingType encoding_type_;
-  const test::EventVerifier verifier_;
-  MemoryLogStorage log_storage_;
-  std::unique_ptr<LogWriterFactoryInterface> log_output_factory_;
+      : encoding_type(GetParam()),
+        verifier(encoding_type),
+        log_storage(),
+        log_output_factory(log_storage.CreateFactory()) {}
+  const RtcEventLog::EncodingType encoding_type;
+  const test::EventVerifier verifier;
+  MemoryLogStorage log_storage;
+  std::unique_ptr<LogWriterFactoryInterface> log_output_factory;
 };
 
 TEST_P(RtcEventLogCircularBufferTest, KeepsMostRecentEvents) {
@@ -961,7 +961,7 @@ TEST_P(RtcEventLogCircularBufferTest, KeepsMostRecentEvents) {
   {
     // When `log` goes out of scope, the contents are flushed to the output.
     std::unique_ptr<RtcEventLog> log = RtcEventLogFactory().Create(
-        CreateEnvironment(CreateFieldTrialsFor(encoding_type_)));
+        CreateEnvironment(CreateFieldTrialsFor(encoding_type)));
 
     for (size_t i = 0; i < kNumEvents; i++) {
       // The purpose of the test is to verify that the log can handle
@@ -976,7 +976,7 @@ TEST_P(RtcEventLogCircularBufferTest, KeepsMostRecentEvents) {
     }
     start_time_us = TimeMicros();
     utc_start_time_us = TimeUTCMicros();
-    log->StartLogging(log_output_factory_->Create(temp_filename),
+    log->StartLogging(log_output_factory->Create(temp_filename),
                       RtcEventLog::kImmediateOutput);
     fake_clock->AdvanceTime(TimeDelta::Millis(10));
     stop_time_us = TimeMicros();
@@ -985,18 +985,18 @@ TEST_P(RtcEventLogCircularBufferTest, KeepsMostRecentEvents) {
 
   // Read the generated log from memory.
   ParsedRtcEventLog parsed_log;
-  auto it = log_storage_.logs().find(temp_filename);
-  ASSERT_TRUE(it != log_storage_.logs().end());
+  auto it = log_storage.logs().find(temp_filename);
+  ASSERT_TRUE(it != log_storage.logs().end());
   ASSERT_TRUE(parsed_log.ParseString(it->second).ok());
 
   const auto& start_log_events = parsed_log.start_log_events();
   ASSERT_EQ(start_log_events.size(), 1u);
-  verifier_.VerifyLoggedStartEvent(start_time_us, utc_start_time_us,
-                                   start_log_events[0]);
+  verifier.VerifyLoggedStartEvent(start_time_us, utc_start_time_us,
+                                  start_log_events[0]);
 
   const auto& stop_log_events = parsed_log.stop_log_events();
   ASSERT_EQ(stop_log_events.size(), 1u);
-  verifier_.VerifyLoggedStopEvent(stop_time_us, stop_log_events[0]);
+  verifier.VerifyLoggedStopEvent(stop_time_us, stop_log_events[0]);
 
   const auto& probe_success_events = parsed_log.bwe_probe_success_events();
   // If the following fails, it probably means that kNumEvents isn't larger
@@ -1017,7 +1017,7 @@ TEST_P(RtcEventLogCircularBufferTest, KeepsMostRecentEvents) {
   fake_clock->SetTime(Timestamp::Millis(first_timestamp_ms));
   for (size_t i = 1; i < probe_success_events.size(); i++) {
     fake_clock->AdvanceTime(TimeDelta::Millis(10));
-    verifier_.VerifyLoggedBweProbeSuccessEvent(
+    verifier.VerifyLoggedBweProbeSuccessEvent(
         RtcEventProbeResultSuccess(first_id + i, first_bitrate_bps + i * 1000),
         probe_success_events[i]);
   }

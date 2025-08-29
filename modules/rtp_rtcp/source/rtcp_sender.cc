@@ -117,11 +117,11 @@ class RTCPSender::RtcpContext {
   RtcpContext(const FeedbackState& feedback_state,
               ArrayView<const uint16_t> nacks,
               Timestamp now)
-      : feedback_state_(feedback_state), nacks_(nacks), now_(now) {}
+      : feedback_state(feedback_state), nacks(nacks), now(now) {}
 
-  const FeedbackState& feedback_state_;
-  const ArrayView<const uint16_t> nacks_;
-  const Timestamp now_;
+  const FeedbackState& feedback_state;
+  const ArrayView<const uint16_t> nacks;
+  const Timestamp now;
 };
 
 RTCPSender::RTCPSender(const Environment& env, Configuration config)
@@ -360,16 +360,15 @@ void RTCPSender::BuildSR(const RtcpContext& ctx, PacketSender& sender) {
   // when converted to milliseconds,
   uint32_t rtp_timestamp =
       timestamp_offset_ + last_rtp_timestamp_ +
-      ((ctx.now_.us() + 500) / 1000 - last_frame_capture_time_->ms()) *
-          rtp_rate;
+      ((ctx.now.us() + 500) / 1000 - last_frame_capture_time_->ms()) * rtp_rate;
 
   rtcp::SenderReport report;
   report.SetSenderSsrc(ssrc_);
-  report.SetNtp(env_.clock().ConvertTimestampToNtpTime(ctx.now_));
+  report.SetNtp(env_.clock().ConvertTimestampToNtpTime(ctx.now));
   report.SetRtpTimestamp(rtp_timestamp);
-  report.SetPacketCount(ctx.feedback_state_.packets_sent);
-  report.SetOctetCount(ctx.feedback_state_.media_bytes_sent);
-  report.SetReportBlocks(CreateReportBlocks(ctx.feedback_state_));
+  report.SetPacketCount(ctx.feedback_state.packets_sent);
+  report.SetOctetCount(ctx.feedback_state.media_bytes_sent);
+  report.SetReportBlocks(CreateReportBlocks(ctx.feedback_state));
   sender.AppendPacket(report);
 }
 
@@ -385,7 +384,7 @@ void RTCPSender::BuildSDES(const RtcpContext& /* ctx */, PacketSender& sender) {
 void RTCPSender::BuildRR(const RtcpContext& ctx, PacketSender& sender) {
   rtcp::ReceiverReport report;
   report.SetSenderSsrc(ssrc_);
-  report.SetReportBlocks(CreateReportBlocks(ctx.feedback_state_));
+  report.SetReportBlocks(CreateReportBlocks(ctx.feedback_state));
   if (method_ == RtcpMode::kCompound || !report.report_blocks().empty()) {
     sender.AppendPacket(report);
   }
@@ -425,7 +424,7 @@ void RTCPSender::SetTargetBitrate(unsigned int target_bitrate) {
 }
 
 void RTCPSender::BuildTMMBR(const RtcpContext& ctx, PacketSender& sender) {
-  if (ctx.feedback_state_.receiver == nullptr)
+  if (ctx.feedback_state.receiver == nullptr)
     return;
   // Before sending the TMMBR check the received TMMBN, only an owner is
   // allowed to raise the bitrate:
@@ -439,7 +438,7 @@ void RTCPSender::BuildTMMBR(const RtcpContext& ctx, PacketSender& sender) {
   // will acquire criticalSectionRTCPReceiver_ is a potential deadlock but
   // since RTCPreceiver is not doing the reverse we should be fine
   std::vector<rtcp::TmmbItem> candidates =
-      ctx.feedback_state_.receiver->BoundingSet(&tmmbr_owner);
+      ctx.feedback_state.receiver->BoundingSet(&tmmbr_owner);
 
   if (!candidates.empty()) {
     for (const auto& candidate : candidates) {
@@ -507,10 +506,10 @@ void RTCPSender::BuildNACK(const RtcpContext& ctx, PacketSender& sender) {
   rtcp::Nack nack;
   nack.SetSenderSsrc(ssrc_);
   nack.SetMediaSsrc(remote_ssrc_);
-  nack.SetPacketIds(ctx.nacks_.data(), ctx.nacks_.size());
+  nack.SetPacketIds(ctx.nacks.data(), ctx.nacks.size());
 
   // Report stats.
-  for (uint16_t sequence_number : ctx.nacks_) {
+  for (uint16_t sequence_number : ctx.nacks) {
     nack_stats_.ReportRequest(sequence_number);
   }
   packet_type_counter_.nack_requests = nack_stats_.requests();
@@ -534,11 +533,11 @@ void RTCPSender::BuildExtendedReports(const RtcpContext& ctx,
 
   if (!sending_ && xr_send_receiver_reference_time_enabled_) {
     rtcp::Rrtr rrtr;
-    rrtr.SetNtp(env_.clock().ConvertTimestampToNtpTime(ctx.now_));
+    rrtr.SetNtp(env_.clock().ConvertTimestampToNtpTime(ctx.now));
     xr.SetRrtr(rrtr);
   }
 
-  for (const rtcp::ReceiveTimeInfo& rti : ctx.feedback_state_.last_xr_rtis) {
+  for (const rtcp::ReceiveTimeInfo& rti : ctx.feedback_state.last_xr_rtis) {
     xr.AddDlrrItem(rti);
   }
 

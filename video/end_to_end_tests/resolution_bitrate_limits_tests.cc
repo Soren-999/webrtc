@@ -105,9 +105,9 @@ class ResolutionBitrateLimitsTest
     : public test::CallTest,
       public ::testing::WithParamInterface<std::string> {
  public:
-  ResolutionBitrateLimitsTest() : payload_name_(GetParam()) {}
+  ResolutionBitrateLimitsTest() : payload_name(GetParam()) {}
 
-  const std::string payload_name_;
+  const std::string payload_name;
 };
 
 INSTANTIATE_TEST_SUITE_P(PayloadName,
@@ -239,7 +239,7 @@ TEST_P(ResolutionBitrateLimitsTest, LimitsApplied) {
                      "max_bitrate_bps:3333000");
 
   InitEncodeTest test(
-      env(), payload_name_, {{.active = true}},
+      env(), payload_name, {{.active = true}},
       // Expectations:
       {{.pixels = 1280 * 720,
         .eq_bitrate = {.min = DataRate::KilobitsPerSec(32),
@@ -317,7 +317,7 @@ TEST_F(ResolutionBitrateLimitsWithScalabilityModeTest,
 
 TEST_P(ResolutionBitrateLimitsTest, EncodingsApplied) {
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = true,
         .bitrate = {.min = DataRate::KilobitsPerSec(22),
                     .max = DataRate::KilobitsPerSec(3555)}}},
@@ -336,7 +336,7 @@ TEST_P(ResolutionBitrateLimitsTest, IntersectionApplied) {
                      "max_bitrate_bps:3333000");
 
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = true,
         .bitrate = {.min = DataRate::KilobitsPerSec(22),
                     .max = DataRate::KilobitsPerSec(1555)}}},
@@ -355,7 +355,7 @@ TEST_P(ResolutionBitrateLimitsTest, LimitsAppliedMiddleActive) {
                      "max_bitrate_bps:2222000|3333000");
 
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = false}, {.active = true}, {.active = false}},
       // Expectations:
       {{.pixels = 640 * 360,
@@ -372,7 +372,7 @@ TEST_P(ResolutionBitrateLimitsTest, EncodingMinMaxBitrateAppliedMiddleActive) {
                      "max_bitrate_bps:1111000|3333000");
 
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = false,
         .bitrate = {.min = DataRate::KilobitsPerSec(28),
                     .max = DataRate::KilobitsPerSec(1000)}},
@@ -395,7 +395,7 @@ TEST_P(ResolutionBitrateLimitsTest, MinBitrateNotAboveEncodingMax) {
                      "max_bitrate_bps:1111000|3333000");
 
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = false},
        {.active = true,
         .bitrate = {.min = std::nullopt, .max = DataRate::KilobitsPerSec(25)}},
@@ -415,7 +415,7 @@ TEST_P(ResolutionBitrateLimitsTest, MaxBitrateNotBelowEncodingMin) {
                      "max_bitrate_bps:31000|32000");
 
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = false,
         .bitrate = {.min = DataRate::KilobitsPerSec(50), .max = std::nullopt}},
        {.active = true,
@@ -432,10 +432,10 @@ TEST_P(ResolutionBitrateLimitsTest, DefaultLimitsAppliedMiddleActive) {
   const std::optional<VideoEncoder::ResolutionBitrateLimits>
       kDefaultSinglecastLimits360p =
           EncoderInfoSettings::GetDefaultSinglecastBitrateLimitsForResolution(
-              PayloadStringToCodecType(payload_name_), 640 * 360);
+              PayloadStringToCodecType(payload_name), 640 * 360);
 
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = false}, {.active = true}, {.active = false}},
       // Expectations:
       {{.pixels = 640 * 360,
@@ -474,7 +474,7 @@ TEST_P(ResolutionBitrateLimitsTest, LimitsAppliedHighestActive) {
                      "max_bitrate_bps:2222000|3333000");
 
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = false}, {.active = false}, {.active = true}},
       // Expectations:
       {{.pixels = 1280 * 720,
@@ -491,7 +491,7 @@ TEST_P(ResolutionBitrateLimitsTest, EncodingMinMaxBitrateAppliedHighestActive) {
                      "max_bitrate_bps:555000|1111000");
 
   InitEncodeTest test(
-      env(), payload_name_,
+      env(), payload_name,
       {{.active = false,
         .bitrate = {.min = DataRate::KilobitsPerSec(28),
                     .max = DataRate::KilobitsPerSec(500)}},
@@ -516,7 +516,7 @@ TEST_P(ResolutionBitrateLimitsTest, LimitsNotAppliedLowestActive) {
                      "max_bitrate_bps:2222000|3333000");
 
   InitEncodeTest test(
-      env(), payload_name_, {{.active = true}, {.active = false}},
+      env(), payload_name, {{.active = true}, {.active = false}},
       // Expectations:
       {{.pixels = 640 * 360,
         .ne_bitrate = {.min = DataRate::KilobitsPerSec(31),
@@ -656,7 +656,7 @@ TEST_P(ResolutionBitrateLimitsTest, LimitsNotAppliedSimulcast) {
                      "max_bitrate_bps:2222000|3333000");
 
   InitEncodeTest test(
-      env(), payload_name_, {{.active = true}, {.active = true}},
+      env(), payload_name, {{.active = true}, {.active = true}},
       // Expectations:
       {{.pixels = 640 * 360,
         .ne_bitrate = {.min = DataRate::KilobitsPerSec(31),

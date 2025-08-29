@@ -135,13 +135,13 @@ class TestVideoCaptureCallback
 
 class VideoCaptureTest : public ::testing::Test {
  public:
-  VideoCaptureTest() : number_of_devices_(0) {}
+  VideoCaptureTest() : number_of_devices(0) {}
 
   void SetUp() override {
-    device_info_.reset(VideoCaptureFactory::CreateDeviceInfo());
-    RTC_DCHECK(device_info_.get());
-    number_of_devices_ = device_info_->NumberOfDevices();
-    ASSERT_GT(number_of_devices_, 0u);
+    device_info.reset(VideoCaptureFactory::CreateDeviceInfo());
+    RTC_DCHECK(device_info.get());
+    number_of_devices = device_info->NumberOfDevices();
+    ASSERT_GT(number_of_devices, 0u);
   }
 
   webrtc::scoped_refptr<VideoCaptureModule> OpenVideoCaptureDevice(
@@ -150,8 +150,8 @@ class VideoCaptureTest : public ::testing::Test {
     char device_name[256];
     char unique_name[256];
 
-    EXPECT_EQ(0, device_info_->GetDeviceName(device, device_name, 256,
-                                             unique_name, 256));
+    EXPECT_EQ(0, device_info->GetDeviceName(device, device_name, 256,
+                                            unique_name, 256));
 
     webrtc::scoped_refptr<VideoCaptureModule> module(
         VideoCaptureFactory::Create(unique_name));
@@ -175,8 +175,8 @@ class VideoCaptureTest : public ::testing::Test {
     EXPECT_EQ(capability.height, resulting_capability.height);
   }
 
-  std::unique_ptr<VideoCaptureModule::DeviceInfo> device_info_;
-  unsigned int number_of_devices_;
+  std::unique_ptr<VideoCaptureModule::DeviceInfo> device_info;
+  unsigned int number_of_devices;
 };
 
 #ifdef WEBRTC_MAC
@@ -196,7 +196,7 @@ TEST_F(VideoCaptureTest, MAYBE_CreateDelete) {
 
     VideoCaptureCapability capability;
 #ifndef WEBRTC_MAC
-    device_info_->GetCapability(module->CurrentDeviceName(), 0, capability);
+    device_info->GetCapability(module->CurrentDeviceName(), 0, capability);
 #else
     capability.width = kTestWidth;
     capability.height = kTestHeight;
@@ -239,7 +239,7 @@ TEST_F(VideoCaptureTest, MAYBE_Capabilities) {
   ASSERT_TRUE(module.get() != nullptr);
 
   int number_of_capabilities =
-      device_info_->NumberOfCapabilities(module->CurrentDeviceName());
+      device_info->NumberOfCapabilities(module->CurrentDeviceName());
   EXPECT_GT(number_of_capabilities, 0);
   // Key is <width>x<height>, value is vector of maxFPS values at that
   // resolution.
@@ -247,8 +247,8 @@ TEST_F(VideoCaptureTest, MAYBE_Capabilities) {
   FrameRatesByResolution frame_rates_by_resolution;
   for (int i = 0; i < number_of_capabilities; ++i) {
     VideoCaptureCapability capability;
-    EXPECT_EQ(0, device_info_->GetCapability(module->CurrentDeviceName(), i,
-                                             capability));
+    EXPECT_EQ(0, device_info->GetCapability(module->CurrentDeviceName(), i,
+                                            capability));
     std::ostringstream resolutionStream;
     resolutionStream << capability.width << "x" << capability.height;
     resolutionStream.flush();
@@ -292,7 +292,7 @@ TEST_F(VideoCaptureTest, MAYBE_Capabilities) {
 // NOTE: flaky, crashes sometimes.
 // http://code.google.com/p/webrtc/issues/detail?id=777
 TEST_F(VideoCaptureTest, DISABLED_TestTwoCameras) {
-  if (number_of_devices_ < 2) {
+  if (number_of_devices < 2) {
     printf("There are not two cameras available. Aborting test. \n");
     return;
   }
@@ -303,7 +303,7 @@ TEST_F(VideoCaptureTest, DISABLED_TestTwoCameras) {
   ASSERT_TRUE(module1.get() != nullptr);
   VideoCaptureCapability capability1;
 #ifndef WEBRTC_MAC
-  device_info_->GetCapability(module1->CurrentDeviceName(), 0, capability1);
+  device_info->GetCapability(module1->CurrentDeviceName(), 0, capability1);
 #else
   capability1.width = kTestWidth;
   capability1.height = kTestHeight;
@@ -319,7 +319,7 @@ TEST_F(VideoCaptureTest, DISABLED_TestTwoCameras) {
 
   VideoCaptureCapability capability2;
 #ifndef WEBRTC_MAC
-  device_info_->GetCapability(module2->CurrentDeviceName(), 0, capability2);
+  device_info->GetCapability(module2->CurrentDeviceName(), 0, capability2);
 #else
   capability2.width = kTestWidth;
   capability2.height = kTestHeight;
@@ -354,7 +354,7 @@ TEST_F(VideoCaptureTest, MAYBE_ConcurrentAccess) {
       OpenVideoCaptureDevice(0, &capture_observer1));
   ASSERT_TRUE(module1.get() != nullptr);
   VideoCaptureCapability capability;
-  device_info_->GetCapability(module1->CurrentDeviceName(), 0, capability);
+  device_info->GetCapability(module1->CurrentDeviceName(), 0, capability);
   capture_observer1.SetExpectedCapability(capability);
 
   TestVideoCaptureCallback capture_observer2;

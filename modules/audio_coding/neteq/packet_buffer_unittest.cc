@@ -59,10 +59,10 @@ class PacketGenerator {
       int payload_size_bytes,
       std::unique_ptr<webrtc::AudioDecoder::EncodedAudioFrame> audio_frame);
 
-  uint16_t seq_no_;
-  uint32_t ts_;
-  uint8_t pt_;
-  int frame_size_;
+  uint16_t seq_no;
+  uint32_t ts;
+  uint8_t pt;
+  int frame_size;
 };
 
 PacketGenerator::PacketGenerator(uint16_t seq_no,
@@ -76,22 +76,22 @@ void PacketGenerator::Reset(uint16_t seq_no,
                             uint32_t ts,
                             uint8_t pt,
                             int frame_size) {
-  seq_no_ = seq_no;
-  ts_ = ts;
-  pt_ = pt;
-  frame_size_ = frame_size;
+  seq_no = seq_no;
+  ts = ts;
+  pt = pt;
+  frame_size = frame_size;
 }
 
 webrtc::Packet PacketGenerator::NextPacket(
     int payload_size_bytes,
     std::unique_ptr<webrtc::AudioDecoder::EncodedAudioFrame> audio_frame) {
   webrtc::Packet packet;
-  packet.sequence_number = seq_no_;
-  packet.timestamp = ts_;
-  packet.payload_type = pt_;
+  packet.sequence_number = seq_no;
+  packet.timestamp = ts;
+  packet.payload_type = pt;
   packet.payload.SetSize(payload_size_bytes);
-  ++seq_no_;
-  ts_ += frame_size_;
+  ++seq_no;
+  ts += frame_size;
   packet.frame = std::move(audio_frame);
   return packet;
 }

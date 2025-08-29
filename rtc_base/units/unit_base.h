@@ -96,7 +96,7 @@ class UnitBase {
       typename T,
       typename std::enable_if<std::is_integral<T>::value>::type* = nullptr>
   static constexpr Unit_T FromValue(T value) {
-    if (Unit_T::one_sided)
+    if (Unit_T::kOneSided)
       RTC_DCHECK_GE(value, 0);
     RTC_DCHECK_GT(value, MinusInfinityVal());
     RTC_DCHECK_LT(value, PlusInfinityVal());
@@ -119,7 +119,7 @@ class UnitBase {
       typename T,
       typename std::enable_if<std::is_integral<T>::value>::type* = nullptr>
   static constexpr Unit_T FromFraction(int64_t denominator, T value) {
-    if (Unit_T::one_sided)
+    if (Unit_T::kOneSided)
       RTC_DCHECK_GE(value, 0);
     RTC_DCHECK_GT(value, MinusInfinityVal() / denominator);
     RTC_DCHECK_LT(value, PlusInfinityVal() / denominator);

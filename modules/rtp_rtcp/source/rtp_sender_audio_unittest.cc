@@ -76,63 +76,63 @@ class LoopbackTransportTest : public Transport {
 class RtpSenderAudioTest : public ::testing::Test {
  public:
   RtpSenderAudioTest()
-      : fake_clock_(kStartTime),
-        env_(CreateEnvironment(&fake_clock_)),
-        rtp_module_(env_,
-                    {.audio = true,
-                     .outgoing_transport = &transport_,
-                     .local_media_ssrc = kSsrc}),
-        rtp_sender_audio_(
-            std::make_unique<RTPSenderAudio>(&fake_clock_,
-                                             rtp_module_.RtpSender())) {
-    rtp_module_.SetSequenceNumber(kSeqNum);
+      : fake_clock(kStartTime),
+        env(CreateEnvironment(&fake_clock)),
+        rtp_module(env,
+                   {.audio = true,
+                    .outgoing_transport = &transport,
+                    .local_media_ssrc = kSsrc}),
+        rtp_sender_audio(
+            std::make_unique<RTPSenderAudio>(&fake_clock,
+                                             rtp_module.RtpSender())) {
+    rtp_module.SetSequenceNumber(kSeqNum);
   }
 
-  AutoThread main_thread_;
-  SimulatedClock fake_clock_;
-  const Environment env_;
-  LoopbackTransportTest transport_;
-  ModuleRtpRtcpImpl2 rtp_module_;
-  std::unique_ptr<RTPSenderAudio> rtp_sender_audio_;
+  AutoThread main_thread;
+  SimulatedClock fake_clock;
+  const Environment env;
+  LoopbackTransportTest transport;
+  ModuleRtpRtcpImpl2 rtp_module;
+  std::unique_ptr<RTPSenderAudio> rtp_sender_audio;
 };
 
 TEST_F(RtpSenderAudioTest, SendAudio) {
   const char payload_name[] = "PAYLOAD_NAME";
   const uint8_t payload_type = 127;
-  ASSERT_EQ(0, rtp_sender_audio_->RegisterAudioPayload(
+  ASSERT_EQ(0, rtp_sender_audio->RegisterAudioPayload(
                    payload_name, payload_type, 48000, 0, 1500));
   uint8_t payload[] = {47, 11, 32, 93, 89};
 
-  ASSERT_TRUE(rtp_sender_audio_->SendAudio(
+  ASSERT_TRUE(rtp_sender_audio->SendAudio(
       {.payload = payload, .payload_id = payload_type}));
 
-  auto sent_payload = transport_.last_sent_packet().payload();
+  auto sent_payload = transport.last_sent_packet().payload();
   EXPECT_THAT(sent_payload, ElementsAreArray(payload));
 }
 
 TEST_F(RtpSenderAudioTest, SendAudioWithAudioLevelExtension) {
   const uint8_t kAudioLevel = 0x5a;
-  rtp_module_.RegisterRtpHeaderExtension(AudioLevelExtension::Uri(),
-                                         kAudioLevelExtensionId);
+  rtp_module.RegisterRtpHeaderExtension(AudioLevelExtension::Uri(),
+                                        kAudioLevelExtensionId);
 
   const char payload_name[] = "PAYLOAD_NAME";
   const uint8_t payload_type = 127;
-  ASSERT_EQ(0, rtp_sender_audio_->RegisterAudioPayload(
+  ASSERT_EQ(0, rtp_sender_audio->RegisterAudioPayload(
                    payload_name, payload_type, 48000, 0, 1500));
 
   uint8_t payload[] = {47, 11, 32, 93, 89};
 
   ASSERT_TRUE(
-      rtp_sender_audio_->SendAudio({.type = AudioFrameType::kAudioFrameCN,
-                                    .payload = payload,
-                                    .payload_id = payload_type,
-                                    .audio_level_dbov = kAudioLevel}));
+      rtp_sender_audio->SendAudio({.type = AudioFrameType::kAudioFrameCN,
+                                   .payload = payload,
+                                   .payload_id = payload_type,
+                                   .audio_level_dbov = kAudioLevel}));
 
-  auto sent_payload = transport_.last_sent_packet().payload();
+  auto sent_payload = transport.last_sent_packet().payload();
   EXPECT_THAT(sent_payload, ElementsAreArray(payload));
   // Verify AudioLevel extension.
   AudioLevel audio_level;
-  EXPECT_TRUE(transport_.last_sent_packet().GetExtension<AudioLevelExtension>(
+  EXPECT_TRUE(transport.last_sent_packet().GetExtension<AudioLevelExtension>(
       &audio_level));
   EXPECT_EQ(kAudioLevel, audio_level.level());
   EXPECT_FALSE(audio_level.voice_activity());
@@ -142,42 +142,41 @@ TEST_F(RtpSenderAudioTest, SendAudioWithoutAbsoluteCaptureTime) {
   constexpr Timestamp kAbsoluteCaptureTimestamp = Timestamp::Millis(521);
   const char payload_name[] = "audio";
   const uint8_t payload_type = 127;
-  ASSERT_EQ(0, rtp_sender_audio_->RegisterAudioPayload(
+  ASSERT_EQ(0, rtp_sender_audio->RegisterAudioPayload(
                    payload_name, payload_type, 48000, 0, 1500));
   uint8_t payload[] = {47, 11, 32, 93, 89};
 
-  ASSERT_TRUE(rtp_sender_audio_->SendAudio(
-      {.payload = payload,
-       .payload_id = payload_type,
-       .capture_time = kAbsoluteCaptureTimestamp}));
+  ASSERT_TRUE(
+      rtp_sender_audio->SendAudio({.payload = payload,
+                                   .payload_id = payload_type,
+                                   .capture_time = kAbsoluteCaptureTimestamp}));
 
   // AbsoluteCaptureTimeExtension wasn't registered, thus can't be sent.
-  EXPECT_FALSE(transport_.last_sent_packet()
+  EXPECT_FALSE(transport.last_sent_packet()
                    .HasExtension<AbsoluteCaptureTimeExtension>());
 }
 
 TEST_F(RtpSenderAudioTest,
        SendAudioWithAbsoluteCaptureTimeWithCaptureClockOffset) {
-  rtp_module_.RegisterRtpHeaderExtension(AbsoluteCaptureTimeExtension::Uri(),
-                                         kAbsoluteCaptureTimeExtensionId);
+  rtp_module.RegisterRtpHeaderExtension(AbsoluteCaptureTimeExtension::Uri(),
+                                        kAbsoluteCaptureTimeExtensionId);
   constexpr Timestamp kAbsoluteCaptureTimestamp = Timestamp::Millis(521);
   const char payload_name[] = "audio";
   const uint8_t payload_type = 127;
-  ASSERT_EQ(0, rtp_sender_audio_->RegisterAudioPayload(
+  ASSERT_EQ(0, rtp_sender_audio->RegisterAudioPayload(
                    payload_name, payload_type, 48000, 0, 1500));
   uint8_t payload[] = {47, 11, 32, 93, 89};
 
-  ASSERT_TRUE(rtp_sender_audio_->SendAudio(
-      {.payload = payload,
-       .payload_id = payload_type,
-       .capture_time = kAbsoluteCaptureTimestamp}));
+  ASSERT_TRUE(
+      rtp_sender_audio->SendAudio({.payload = payload,
+                                   .payload_id = payload_type,
+                                   .capture_time = kAbsoluteCaptureTimestamp}));
 
   auto absolute_capture_time =
-      transport_.last_sent_packet()
-          .GetExtension<AbsoluteCaptureTimeExtension>();
+      transport.last_sent_packet().GetExtension<AbsoluteCaptureTimeExtension>();
   ASSERT_TRUE(absolute_capture_time);
   EXPECT_EQ(NtpTime(absolute_capture_time->absolute_capture_timestamp),
-            fake_clock_.ConvertTimestampToNtpTime(kAbsoluteCaptureTimestamp));
+            fake_clock.ConvertTimestampToNtpTime(kAbsoluteCaptureTimestamp));
   EXPECT_EQ(absolute_capture_time->estimated_capture_clock_offset, 0);
 }
 
@@ -191,59 +190,59 @@ TEST_F(RtpSenderAudioTest, CheckMarkerBitForTelephoneEvents) {
   const char* kDtmfPayloadName = "telephone-event";
   const uint32_t kPayloadFrequency = 8000;
   const uint8_t kPayloadType = 126;
-  ASSERT_EQ(0, rtp_sender_audio_->RegisterAudioPayload(
+  ASSERT_EQ(0, rtp_sender_audio->RegisterAudioPayload(
                    kDtmfPayloadName, kPayloadType, kPayloadFrequency, 0, 0));
   // For Telephone events, payload is not added to the registered payload list,
   // it will register only the payload used for audio stream.
   // Registering the payload again for audio stream with different payload name.
   const char* kPayloadName = "payload_name";
-  ASSERT_EQ(0, rtp_sender_audio_->RegisterAudioPayload(
+  ASSERT_EQ(0, rtp_sender_audio->RegisterAudioPayload(
                    kPayloadName, kPayloadType, kPayloadFrequency, 1, 0));
   // Start time is arbitrary.
   uint32_t capture_timestamp = 12345;
   // DTMF event key=9, duration=500 and attenuationdB=10
-  rtp_sender_audio_->SendTelephoneEvent(9, 500, 10);
+  rtp_sender_audio->SendTelephoneEvent(9, 500, 10);
   // During start, it takes the starting timestamp as last sent timestamp.
   // The duration is calculated as the difference of current and last sent
   // timestamp. So for first call it will skip since the duration is zero.
   ASSERT_TRUE(
-      rtp_sender_audio_->SendAudio({.type = AudioFrameType::kEmptyFrame,
-                                    .payload_id = kPayloadType,
-                                    .rtp_timestamp = capture_timestamp}));
+      rtp_sender_audio->SendAudio({.type = AudioFrameType::kEmptyFrame,
+                                   .payload_id = kPayloadType,
+                                   .rtp_timestamp = capture_timestamp}));
 
   // DTMF Sample Length is (Frequency/1000) * Duration.
   // So in this case, it is (8000/1000) * 500 = 4000.
   // Sending it as two packets.
-  ASSERT_TRUE(rtp_sender_audio_->SendAudio(
-      {.type = AudioFrameType::kEmptyFrame,
-       .payload_id = kPayloadType,
-       .rtp_timestamp = capture_timestamp + 2000}));
+  ASSERT_TRUE(
+      rtp_sender_audio->SendAudio({.type = AudioFrameType::kEmptyFrame,
+                                   .payload_id = kPayloadType,
+                                   .rtp_timestamp = capture_timestamp + 2000}));
 
   // Marker Bit should be set to 1 for first packet.
-  EXPECT_TRUE(transport_.last_sent_packet().Marker());
+  EXPECT_TRUE(transport.last_sent_packet().Marker());
 
-  ASSERT_TRUE(rtp_sender_audio_->SendAudio(
-      {.type = AudioFrameType::kEmptyFrame,
-       .payload_id = kPayloadType,
-       .rtp_timestamp = capture_timestamp + 4000}));
+  ASSERT_TRUE(
+      rtp_sender_audio->SendAudio({.type = AudioFrameType::kEmptyFrame,
+                                   .payload_id = kPayloadType,
+                                   .rtp_timestamp = capture_timestamp + 4000}));
 
   // Marker Bit should be set to 0 for rest of the packets.
-  EXPECT_FALSE(transport_.last_sent_packet().Marker());
+  EXPECT_FALSE(transport.last_sent_packet().Marker());
 }
 
 TEST_F(RtpSenderAudioTest, SendsCsrcs) {
   const char payload_name[] = "audio";
   const uint8_t payload_type = 127;
-  ASSERT_EQ(0, rtp_sender_audio_->RegisterAudioPayload(
+  ASSERT_EQ(0, rtp_sender_audio->RegisterAudioPayload(
                    payload_name, payload_type, 48000, 0, 1500));
   uint8_t payload[] = {47, 11, 32, 93, 89};
 
   std::vector<uint32_t> csrcs({123, 456, 789});
 
-  ASSERT_TRUE(rtp_sender_audio_->SendAudio(
+  ASSERT_TRUE(rtp_sender_audio->SendAudio(
       {.payload = payload, .payload_id = payload_type, .csrcs = csrcs}));
 
-  EXPECT_EQ(transport_.last_sent_packet().Csrcs(), csrcs);
+  EXPECT_EQ(transport.last_sent_packet().Csrcs(), csrcs);
 }
 
 }  // namespace webrtc

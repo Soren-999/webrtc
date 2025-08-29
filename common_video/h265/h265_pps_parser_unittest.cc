@@ -173,10 +173,10 @@ class H265PpsParserTest : public ::testing::Test {
   ~H265PpsParserTest() override {}
 
   void RunTest() {
-    VerifyParsing(generated_pps_, false, false, false, false, false, false,
+    VerifyParsing(generated_pps, false, false, false, false, false, false,
                   false);
     // Enable flags to cover more path
-    VerifyParsing(generated_pps_, true, true, false, true, true, true, false);
+    VerifyParsing(generated_pps, true, true, false, true, true, true, false);
   }
 
   void VerifyParsing(const H265PpsParser::PpsState& pps,
@@ -187,12 +187,12 @@ class H265PpsParserTest : public ::testing::Test {
                      bool pps_deblocking_filter_disabled_flag,
                      bool pps_scaling_list_data_present_flag,
                      bool scaling_list_pred_mode_flag) {
-    buffer_.Clear();
+    buffer.Clear();
     WritePps(pps, cu_qp_delta_enabled_flag, tiles_enabled_flag,
              uniform_spacing_flag, deblocking_filter_control_present_flag,
              pps_deblocking_filter_disabled_flag,
              pps_scaling_list_data_present_flag, scaling_list_pred_mode_flag,
-             &buffer_);
+             &buffer);
     const uint8_t sps_buffer[] = {
         0x01, 0x04, 0x08, 0x00, 0x00, 0x03, 0x00, 0x9d, 0x08, 0x00,
         0x00, 0x03, 0x00, 0x00, 0x5d, 0xb0, 0x02, 0x80, 0x80, 0x2d,
@@ -200,33 +200,32 @@ class H265PpsParserTest : public ::testing::Test {
         0x03, 0x00, 0x40, 0x00, 0x00, 0x07, 0x82};
     H265SpsParser::SpsState parsed_sps =
         H265SpsParser::ParseSps(sps_buffer).value();
-    parsed_pps_ = H265PpsParser::ParsePps(buffer_, &parsed_sps);
-    ASSERT_TRUE(parsed_pps_);
+    parsed_pps = H265PpsParser::ParsePps(buffer, &parsed_sps);
+    ASSERT_TRUE(parsed_pps);
     EXPECT_EQ(pps.dependent_slice_segments_enabled_flag,
-              parsed_pps_->dependent_slice_segments_enabled_flag);
-    EXPECT_EQ(pps.cabac_init_present_flag,
-              parsed_pps_->cabac_init_present_flag);
+              parsed_pps->dependent_slice_segments_enabled_flag);
+    EXPECT_EQ(pps.cabac_init_present_flag, parsed_pps->cabac_init_present_flag);
     EXPECT_EQ(pps.output_flag_present_flag,
-              parsed_pps_->output_flag_present_flag);
+              parsed_pps->output_flag_present_flag);
     EXPECT_EQ(pps.num_extra_slice_header_bits,
-              parsed_pps_->num_extra_slice_header_bits);
+              parsed_pps->num_extra_slice_header_bits);
     EXPECT_EQ(pps.num_ref_idx_l0_default_active_minus1,
-              parsed_pps_->num_ref_idx_l0_default_active_minus1);
+              parsed_pps->num_ref_idx_l0_default_active_minus1);
     EXPECT_EQ(pps.num_ref_idx_l1_default_active_minus1,
-              parsed_pps_->num_ref_idx_l1_default_active_minus1);
-    EXPECT_EQ(pps.init_qp_minus26, parsed_pps_->init_qp_minus26);
-    EXPECT_EQ(pps.weighted_pred_flag, parsed_pps_->weighted_pred_flag);
-    EXPECT_EQ(pps.weighted_bipred_flag, parsed_pps_->weighted_bipred_flag);
+              parsed_pps->num_ref_idx_l1_default_active_minus1);
+    EXPECT_EQ(pps.init_qp_minus26, parsed_pps->init_qp_minus26);
+    EXPECT_EQ(pps.weighted_pred_flag, parsed_pps->weighted_pred_flag);
+    EXPECT_EQ(pps.weighted_bipred_flag, parsed_pps->weighted_bipred_flag);
     EXPECT_EQ(pps.lists_modification_present_flag,
-              parsed_pps_->lists_modification_present_flag);
-    EXPECT_EQ(pps.pps_id, parsed_pps_->pps_id);
-    EXPECT_EQ(pps.sps_id, parsed_pps_->sps_id);
+              parsed_pps->lists_modification_present_flag);
+    EXPECT_EQ(pps.pps_id, parsed_pps->pps_id);
+    EXPECT_EQ(pps.sps_id, parsed_pps->sps_id);
   }
 
-  H265PpsParser::PpsState generated_pps_;
-  Buffer buffer_;
-  std::optional<H265PpsParser::PpsState> parsed_pps_;
-  std::optional<H265SpsParser::SpsState> parsed_sps_;
+  H265PpsParser::PpsState generated_pps;
+  Buffer buffer;
+  std::optional<H265PpsParser::PpsState> parsed_pps;
+  std::optional<H265SpsParser::SpsState> parsed_sps;
 };
 
 TEST_F(H265PpsParserTest, ZeroPps) {
@@ -234,17 +233,17 @@ TEST_F(H265PpsParserTest, ZeroPps) {
 }
 
 TEST_F(H265PpsParserTest, MaxPps) {
-  generated_pps_.dependent_slice_segments_enabled_flag = true;
-  generated_pps_.init_qp_minus26 = 25;
-  generated_pps_.num_extra_slice_header_bits = 1;  // 1 bit value.
-  generated_pps_.weighted_bipred_flag = true;
-  generated_pps_.weighted_pred_flag = true;
-  generated_pps_.cabac_init_present_flag = true;
-  generated_pps_.pps_id = 2;
-  generated_pps_.sps_id = 1;
+  generated_pps.dependent_slice_segments_enabled_flag = true;
+  generated_pps.init_qp_minus26 = 25;
+  generated_pps.num_extra_slice_header_bits = 1;  // 1 bit value.
+  generated_pps.weighted_bipred_flag = true;
+  generated_pps.weighted_pred_flag = true;
+  generated_pps.cabac_init_present_flag = true;
+  generated_pps.pps_id = 2;
+  generated_pps.sps_id = 1;
   RunTest();
 
-  generated_pps_.init_qp_minus26 = -25;
+  generated_pps.init_qp_minus26 = -25;
   RunTest();
 }
 

@@ -108,36 +108,35 @@ class RtcEventLogImplTest : public ::testing::Test {
   static constexpr TimeDelta kOutputPeriod = TimeDelta::Seconds(2);
   static constexpr Timestamp kStartTime = Timestamp::Seconds(1);
 
-  GlobalSimulatedTimeController time_controller_{kStartTime};
-  std::string written_data_;  // This must be destroyed after the event_log_.
-  std::unique_ptr<MockEventEncoder> encoder_ =
+  GlobalSimulatedTimeController time_controller{kStartTime};
+  std::string written_data;  // This must be destroyed after the event_log_.
+  std::unique_ptr<MockEventEncoder> encoder =
       std::make_unique<MockEventEncoder>();
-  MockEventEncoder* encoder_ptr_ = encoder_.get();
-  std::unique_ptr<FakeOutput> output_ =
-      std::make_unique<FakeOutput>(written_data_);
-  FakeOutput* output_ptr_ = output_.get();
-  RtcEventLogImpl event_log_{CreateTestEnvironment({.time = &time_controller_}),
-                             std::move(encoder_), kMaxEventsInHistory,
-                             kMaxEventsInConfigHistory};
+  MockEventEncoder* encoder_ptr = encoder.get();
+  std::unique_ptr<FakeOutput> output =
+      std::make_unique<FakeOutput>(written_data);
+  FakeOutput* output_ptr = output.get();
+  RtcEventLogImpl event_log{CreateTestEnvironment({.time = &time_controller}),
+                            std::move(encoder), kMaxEventsInHistory,
+                            kMaxEventsInConfigHistory};
 };
 
 TEST_F(RtcEventLogImplTest, WritesHeaderAndEventsAndTrailer) {
-  EXPECT_CALL(*encoder_ptr_, EncodeLogStart(kStartTime.us(), kStartTime.us()))
+  EXPECT_CALL(*encoder_ptr, EncodeLogStart(kStartTime.us(), kStartTime.us()))
       .WillOnce(Return("start"));
-  EXPECT_CALL(*encoder_ptr_, EncodeLogEnd(kStartTime.us()))
+  EXPECT_CALL(*encoder_ptr, EncodeLogEnd(kStartTime.us()))
       .WillOnce(Return("stop"));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Property(&RtcEvent::IsConfigEvent, true)))
+  EXPECT_CALL(*encoder_ptr, OnEncode(Property(&RtcEvent::IsConfigEvent, true)))
       .WillOnce(Return("config"));
-  EXPECT_CALL(*encoder_ptr_,
-              OnEncode(Property(&RtcEvent::IsConfigEvent, false)))
+  EXPECT_CALL(*encoder_ptr, OnEncode(Property(&RtcEvent::IsConfigEvent, false)))
       .WillOnce(Return("event"));
-  event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
-  event_log_.Log(std::make_unique<FakeEvent>());
-  event_log_.Log(std::make_unique<FakeConfigEvent>());
-  event_log_.StopLogging();
-  Mock::VerifyAndClearExpectations(encoder_ptr_);
-  EXPECT_TRUE(written_data_ == "startconfigeventstop" ||
-              written_data_ == "starteventconfigstop");
+  event_log.StartLogging(std::move(output), kOutputPeriod.ms());
+  event_log.Log(std::make_unique<FakeEvent>());
+  event_log.Log(std::make_unique<FakeConfigEvent>());
+  event_log.StopLogging();
+  Mock::VerifyAndClearExpectations(encoder_ptr);
+  EXPECT_TRUE(written_data == "startconfigeventstop" ||
+              written_data == "starteventconfigstop");
 }
 
 TEST_F(RtcEventLogImplTest, KeepsMostRecentEventsOnStart) {
@@ -145,15 +144,15 @@ TEST_F(RtcEventLogImplTest, KeepsMostRecentEventsOnStart) {
   RtcEvent* e2_ptr = e2.get();
   auto e3 = std::make_unique<FakeEvent>();
   RtcEvent* e3_ptr = e3.get();
-  event_log_.Log(std::make_unique<FakeEvent>());
-  event_log_.Log(std::move(e2));
-  event_log_.Log(std::move(e3));
+  event_log.Log(std::make_unique<FakeEvent>());
+  event_log.Log(std::move(e2));
+  event_log.Log(std::move(e3));
   InSequence s;
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*e2_ptr)));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*e3_ptr)));
-  event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
-  time_controller_.AdvanceTime(TimeDelta::Zero());
-  Mock::VerifyAndClearExpectations(encoder_ptr_);
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*e2_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*e3_ptr)));
+  event_log.StartLogging(std::move(output), kOutputPeriod.ms());
+  time_controller.AdvanceTime(TimeDelta::Zero());
+  Mock::VerifyAndClearExpectations(encoder_ptr);
 }
 
 TEST_F(RtcEventLogImplTest, KeepsConfigEventsOnStart) {
@@ -164,16 +163,16 @@ TEST_F(RtcEventLogImplTest, KeepsConfigEventsOnStart) {
   RtcEvent* c2_ptr = c2.get();
   auto c3 = std::make_unique<FakeConfigEvent>();
   RtcEvent* c3_ptr = c3.get();
-  event_log_.Log(std::move(c1));
-  event_log_.Log(std::move(c2));
-  event_log_.Log(std::move(c3));
+  event_log.Log(std::move(c1));
+  event_log.Log(std::move(c2));
+  event_log.Log(std::move(c3));
   InSequence s;
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*c1_ptr)));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*c2_ptr)));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*c3_ptr)));
-  event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
-  time_controller_.AdvanceTime(TimeDelta::Zero());
-  Mock::VerifyAndClearExpectations(encoder_ptr_);
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*c1_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*c2_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*c3_ptr)));
+  event_log.StartLogging(std::move(output), kOutputPeriod.ms());
+  time_controller.AdvanceTime(TimeDelta::Zero());
+  Mock::VerifyAndClearExpectations(encoder_ptr);
 }
 
 TEST_F(RtcEventLogImplTest, EncodesEventsOnHistoryFullPostponesLastEncode) {
@@ -183,20 +182,20 @@ TEST_F(RtcEventLogImplTest, EncodesEventsOnHistoryFullPostponesLastEncode) {
   RtcEvent* e2_ptr = e2.get();
   auto e3 = std::make_unique<FakeEvent>();
   RtcEvent* e3_ptr = e3.get();
-  event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
-  time_controller_.AdvanceTime(TimeDelta::Zero());
-  event_log_.Log(std::move(e1));
-  event_log_.Log(std::move(e2));
+  event_log.StartLogging(std::move(output), kOutputPeriod.ms());
+  time_controller.AdvanceTime(TimeDelta::Zero());
+  event_log.Log(std::move(e1));
+  event_log.Log(std::move(e2));
   // Overflows and causes immediate output, and eventual output after the output
   // period has passed.
-  event_log_.Log(std::move(e3));
+  event_log.Log(std::move(e3));
   InSequence s;
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*e1_ptr)));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*e2_ptr)));
-  time_controller_.AdvanceTime(TimeDelta::Zero());
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*e3_ptr)));
-  time_controller_.AdvanceTime(kOutputPeriod);
-  Mock::VerifyAndClearExpectations(encoder_ptr_);
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*e1_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*e2_ptr)));
+  time_controller.AdvanceTime(TimeDelta::Zero());
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*e3_ptr)));
+  time_controller.AdvanceTime(kOutputPeriod);
+  Mock::VerifyAndClearExpectations(encoder_ptr);
 }
 
 TEST_F(RtcEventLogImplTest, RewritesAllConfigEventsOnlyOnRestart) {
@@ -211,64 +210,60 @@ TEST_F(RtcEventLogImplTest, RewritesAllConfigEventsOnlyOnRestart) {
   auto c5 = std::make_unique<FakeConfigEvent>();
   RtcEvent* c5_ptr = c5.get();
   // Keep the config event before start.
-  event_log_.Log(std::move(c1));
+  event_log.Log(std::move(c1));
   // Start logging.
-  event_log_.StartLogging(std::make_unique<FakeOutput>(written_data_),
-                          kOutputPeriod.ms());
-  event_log_.Log(std::move(c2));
-  event_log_.Log(std::move(c3));
-  event_log_.StopLogging();
-  time_controller_.AdvanceTime(TimeDelta::Zero());
+  event_log.StartLogging(std::make_unique<FakeOutput>(written_data),
+                         kOutputPeriod.ms());
+  event_log.Log(std::move(c2));
+  event_log.Log(std::move(c3));
+  event_log.StopLogging();
+  time_controller.AdvanceTime(TimeDelta::Zero());
   // Restart logging.
-  event_log_.StartLogging(std::make_unique<FakeOutput>(written_data_),
-                          kOutputPeriod.ms());
-  event_log_.Log(std::move(c4));
-  event_log_.Log(std::move(c5));
-  event_log_.Log(std::make_unique<FakeEvent>());
-  event_log_.StopLogging();
-  time_controller_.AdvanceTime(TimeDelta::Zero());
+  event_log.StartLogging(std::make_unique<FakeOutput>(written_data),
+                         kOutputPeriod.ms());
+  event_log.Log(std::move(c4));
+  event_log.Log(std::move(c5));
+  event_log.Log(std::make_unique<FakeEvent>());
+  event_log.StopLogging();
+  time_controller.AdvanceTime(TimeDelta::Zero());
   InSequence s;
   // Rewrite all config events in sequence on next restart.
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*c1_ptr)));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*c2_ptr)));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*c3_ptr)));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*c4_ptr)));
-  EXPECT_CALL(*encoder_ptr_, OnEncode(Ref(*c5_ptr)));
-  EXPECT_CALL(*encoder_ptr_,
-              OnEncode(Property(&RtcEvent::IsConfigEvent, false)))
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*c1_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*c2_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*c3_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*c4_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Ref(*c5_ptr)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Property(&RtcEvent::IsConfigEvent, false)))
       .Times(0);
-  event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
-  time_controller_.AdvanceTime(TimeDelta::Zero());
-  Mock::VerifyAndClearExpectations(encoder_ptr_);
+  event_log.StartLogging(std::move(output), kOutputPeriod.ms());
+  time_controller.AdvanceTime(TimeDelta::Zero());
+  Mock::VerifyAndClearExpectations(encoder_ptr);
 }
 
 TEST_F(RtcEventLogImplTest, SchedulesWriteAfterOutputDurationPassed) {
-  event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
-  event_log_.Log(std::make_unique<FakeConfigEvent>());
-  event_log_.Log(std::make_unique<FakeEvent>());
-  EXPECT_CALL(*encoder_ptr_,
-              OnEncode(Property(&RtcEvent::IsConfigEvent, true)));
-  EXPECT_CALL(*encoder_ptr_,
+  event_log.StartLogging(std::move(output), kOutputPeriod.ms());
+  event_log.Log(std::make_unique<FakeConfigEvent>());
+  event_log.Log(std::make_unique<FakeEvent>());
+  EXPECT_CALL(*encoder_ptr, OnEncode(Property(&RtcEvent::IsConfigEvent, true)));
+  EXPECT_CALL(*encoder_ptr,
               OnEncode(Property(&RtcEvent::IsConfigEvent, false)));
-  time_controller_.AdvanceTime(kOutputPeriod);
-  Mock::VerifyAndClearExpectations(encoder_ptr_);
+  time_controller.AdvanceTime(kOutputPeriod);
+  Mock::VerifyAndClearExpectations(encoder_ptr);
 }
 
 TEST_F(RtcEventLogImplTest, DoNotDropEventsIfHistoryFullAfterStarted) {
   constexpr size_t kNumberOfEvents = 10 * kMaxEventsInHistory;
 
-  event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
-  event_log_.Log(std::make_unique<FakeConfigEvent>());
+  event_log.StartLogging(std::move(output), kOutputPeriod.ms());
+  event_log.Log(std::make_unique<FakeConfigEvent>());
   for (size_t i = 0; i < kNumberOfEvents; i++) {
-    event_log_.Log(std::make_unique<FakeEvent>());
+    event_log.Log(std::make_unique<FakeEvent>());
   }
-  EXPECT_CALL(*encoder_ptr_,
-              OnEncode(Property(&RtcEvent::IsConfigEvent, true)));
-  EXPECT_CALL(*encoder_ptr_,
-              OnEncode(Property(&RtcEvent::IsConfigEvent, false)))
+  EXPECT_CALL(*encoder_ptr, OnEncode(Property(&RtcEvent::IsConfigEvent, true)));
+  EXPECT_CALL(*encoder_ptr, OnEncode(Property(&RtcEvent::IsConfigEvent, false)))
       .Times(kNumberOfEvents);
-  time_controller_.AdvanceTime(kOutputPeriod);
-  Mock::VerifyAndClearExpectations(encoder_ptr_);
+  time_controller.AdvanceTime(kOutputPeriod);
+  Mock::VerifyAndClearExpectations(encoder_ptr);
 }
 
 TEST_F(RtcEventLogImplTest, StopOutputOnWriteFailure) {
@@ -276,32 +271,32 @@ TEST_F(RtcEventLogImplTest, StopOutputOnWriteFailure) {
   constexpr size_t kFailsWriteOnEventsCount = 5;
 
   size_t number_of_encoded_events = 0;
-  EXPECT_CALL(*encoder_ptr_, OnEncode(_))
+  EXPECT_CALL(*encoder_ptr, OnEncode(_))
       .WillRepeatedly(Invoke([this, &number_of_encoded_events]() {
         ++number_of_encoded_events;
         if (number_of_encoded_events == kFailsWriteOnEventsCount) {
-          output_ptr_->FailsNextWrite();
+          output_ptr->FailsNextWrite();
         }
         return std::string();
       }));
 
-  event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
+  event_log.StartLogging(std::move(output), kOutputPeriod.ms());
 
   // Fails `RtcEventLogOutput` on the last event.
   for (size_t i = 0; i < kFailsWriteOnEventsCount; i++) {
-    event_log_.Log(std::make_unique<FakeEvent>());
+    event_log.Log(std::make_unique<FakeEvent>());
   }
-  time_controller_.AdvanceTime(kOutputPeriod);
+  time_controller.AdvanceTime(kOutputPeriod);
   // Expect that the remainder events are not encoded.
   for (size_t i = kFailsWriteOnEventsCount; i < kNumberOfEvents; i++) {
-    event_log_.Log(std::make_unique<FakeEvent>());
+    event_log.Log(std::make_unique<FakeEvent>());
   }
-  time_controller_.AdvanceTime(kOutputPeriod);
-  event_log_.StopLogging();
+  time_controller.AdvanceTime(kOutputPeriod);
+  event_log.StopLogging();
 
   EXPECT_EQ(number_of_encoded_events, kFailsWriteOnEventsCount);
 
-  Mock::VerifyAndClearExpectations(encoder_ptr_);
+  Mock::VerifyAndClearExpectations(encoder_ptr);
 }
 
 }  // namespace

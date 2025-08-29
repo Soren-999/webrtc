@@ -59,24 +59,24 @@ class AudioChannelTest : public ::testing::Test {
   const SdpAudioFormat kPcmuFormat = {"pcmu", 8000, 1};
 
   AudioChannelTest()
-      : fake_clock_(kStartTime),
-        wave_generator_(1000.0, kAudioLevel),
-        env_(CreateEnvironment(
-            &fake_clock_,
-            std::make_unique<MockTaskQueueFactory>(&task_queue_))) {
-    audio_mixer_ = AudioMixerImpl::Create();
-    encoder_factory_ = CreateBuiltinAudioEncoderFactory();
-    decoder_factory_ = CreateBuiltinAudioDecoderFactory();
+      : fake_clock(kStartTime),
+        wave_generator(1000.0, kAudioLevel),
+        env(CreateEnvironment(
+            &fake_clock,
+            std::make_unique<MockTaskQueueFactory>(&task_queue))) {
+    audio_mixer = AudioMixerImpl::Create();
+    encoder_factory = CreateBuiltinAudioEncoderFactory();
+    decoder_factory = CreateBuiltinAudioDecoderFactory();
 
     // By default, run the queued task immediately.
-    ON_CALL(task_queue_, PostTaskImpl)
+    ON_CALL(task_queue, PostTaskImpl)
         .WillByDefault(WithArg<0>(
-            [](absl::AnyInvocable<void()&&> task) { std::move(task)(); }));
+            [](absl::AnyInvocable<void() &&> task) { std::move(task)(); }));
   }
 
-  void SetUp() override { audio_channel_ = CreateAudioChannel(kLocalSsrc); }
+  void SetUp() override { audio_channel = CreateAudioChannel(kLocalSsrc); }
 
-  void TearDown() override { audio_channel_ = nullptr; }
+  void TearDown() override { audio_channel = nullptr; }
 
   scoped_refptr<AudioChannel> CreateAudioChannel(uint32_t ssrc) {
     // Use same audio mixer here for simplicity sake as we are not checking
@@ -85,11 +85,11 @@ class AudioChannelTest : public ::testing::Test {
     // Also this uses the same transport object for different audio channel to
     // simplify network routing logic.
     scoped_refptr<AudioChannel> audio_channel = make_ref_counted<AudioChannel>(
-        env_, &transport_, ssrc, audio_mixer_.get(), decoder_factory_);
+        env, &transport, ssrc, audio_mixer.get(), decoder_factory);
     audio_channel->SetEncoder(
         kPcmuPayload, kPcmuFormat,
-        encoder_factory_->Create(env_, kPcmuFormat,
-                                 {.payload_type = kPcmuPayload}));
+        encoder_factory->Create(env, kPcmuFormat,
+                                {.payload_type = kPcmuPayload}));
     audio_channel->SetReceiveCodecs({{kPcmuPayload, kPcmuFormat}});
     audio_channel->StartSend();
     audio_channel->StartPlay();
@@ -102,19 +102,19 @@ class AudioChannelTest : public ::testing::Test {
     frame->samples_per_channel_ = kPcmuFormat.clockrate_hz / 100;  // 10 ms.
     frame->num_channels_ = kPcmuFormat.num_channels;
     frame->timestamp_ = frame->samples_per_channel_ * order;
-    wave_generator_.GenerateNextFrame(frame.get());
+    wave_generator.GenerateNextFrame(frame.get());
     return frame;
   }
 
-  SimulatedClock fake_clock_;
-  SineWaveGenerator wave_generator_;
-  NiceMock<MockTransport> transport_;
-  NiceMock<MockTaskQueue> task_queue_;
-  const Environment env_;
-  scoped_refptr<AudioMixer> audio_mixer_;
-  scoped_refptr<AudioDecoderFactory> decoder_factory_;
-  scoped_refptr<AudioEncoderFactory> encoder_factory_;
-  scoped_refptr<AudioChannel> audio_channel_;
+  SimulatedClock fake_clock;
+  SineWaveGenerator wave_generator;
+  NiceMock<MockTransport> transport;
+  NiceMock<MockTaskQueue> task_queue;
+  const Environment env;
+  scoped_refptr<AudioMixer> audio_mixer;
+  scoped_refptr<AudioDecoderFactory> decoder_factory;
+  scoped_refptr<AudioEncoderFactory> encoder_factory;
+  scoped_refptr<AudioChannel> audio_channel;
 };
 
 // Validate RTP packet generation by feeding audio frames with sine wave.
@@ -122,12 +122,12 @@ class AudioChannelTest : public ::testing::Test {
 // audio frame to see if it has some signal to indicate its validity.
 TEST_F(AudioChannelTest, PlayRtpByLocalLoop) {
   auto loop_rtp = [&](ArrayView<const uint8_t> packet, Unused) {
-    audio_channel_->ReceivedRTPPacket(packet);
+    audio_channel->ReceivedRTPPacket(packet);
     return true;
   };
-  EXPECT_CALL(transport_, SendRtp).WillOnce(Invoke(loop_rtp));
+  EXPECT_CALL(transport, SendRtp).WillOnce(Invoke(loop_rtp));
 
-  auto audio_sender = audio_channel_->GetAudioSender();
+  auto audio_sender = audio_channel->GetAudioSender();
   audio_sender->SendAudioData(GetAudioFrame(0));
   audio_sender->SendAudioData(GetAudioFrame(1));
 
@@ -135,7 +135,7 @@ TEST_F(AudioChannelTest, PlayRtpByLocalLoop) {
   empty_frame.Mute();
   empty_frame.mutable_data();  // This will zero out the data.
   audio_frame.CopyFrom(empty_frame);
-  audio_mixer_->Mix(/*number_of_channels*/ 1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels*/ 1, &audio_frame);
 
   // We expect now audio frame to pick up something.
   EXPECT_NE(memcmp(empty_frame.data(), audio_frame.data(),
@@ -150,9 +150,9 @@ TEST_F(AudioChannelTest, VerifyLocalSsrcAsAssigned) {
     rtp.Parse(packet);
     return true;
   };
-  EXPECT_CALL(transport_, SendRtp).WillOnce(Invoke(loop_rtp));
+  EXPECT_CALL(transport, SendRtp).WillOnce(Invoke(loop_rtp));
 
-  auto audio_sender = audio_channel_->GetAudioSender();
+  auto audio_sender = audio_channel->GetAudioSender();
   audio_sender->SendAudioData(GetAudioFrame(0));
   audio_sender->SendAudioData(GetAudioFrame(1));
 
@@ -162,21 +162,21 @@ TEST_F(AudioChannelTest, VerifyLocalSsrcAsAssigned) {
 // Check metrics after processing an RTP packet.
 TEST_F(AudioChannelTest, TestIngressStatistics) {
   auto loop_rtp = [&](ArrayView<const uint8_t> packet, Unused) {
-    audio_channel_->ReceivedRTPPacket(packet);
+    audio_channel->ReceivedRTPPacket(packet);
     return true;
   };
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(loop_rtp));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(loop_rtp));
 
-  auto audio_sender = audio_channel_->GetAudioSender();
+  auto audio_sender = audio_channel->GetAudioSender();
   audio_sender->SendAudioData(GetAudioFrame(0));
   audio_sender->SendAudioData(GetAudioFrame(1));
 
   AudioFrame audio_frame;
-  audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
-  audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
 
   std::optional<IngressStatistics> ingress_stats =
-      audio_channel_->GetIngressStatistics();
+      audio_channel->GetIngressStatistics();
   EXPECT_TRUE(ingress_stats);
   EXPECT_EQ(ingress_stats->neteq_stats.total_samples_received, 160ULL);
   EXPECT_EQ(ingress_stats->neteq_stats.concealed_samples, 0ULL);
@@ -194,14 +194,14 @@ TEST_F(AudioChannelTest, TestIngressStatistics) {
   EXPECT_DOUBLE_EQ(ingress_stats->total_duration, 0.02);
 
   // Now without any RTP pending in jitter buffer pull more.
-  audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
-  audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
 
   // Send another RTP packet to intentionally break PLC.
   audio_sender->SendAudioData(GetAudioFrame(2));
   audio_sender->SendAudioData(GetAudioFrame(3));
 
-  ingress_stats = audio_channel_->GetIngressStatistics();
+  ingress_stats = audio_channel->GetIngressStatistics();
   EXPECT_TRUE(ingress_stats);
   EXPECT_EQ(ingress_stats->neteq_stats.total_samples_received, 320ULL);
   EXPECT_EQ(ingress_stats->neteq_stats.concealed_samples, 168ULL);
@@ -217,10 +217,10 @@ TEST_F(AudioChannelTest, TestIngressStatistics) {
   EXPECT_DOUBLE_EQ(ingress_stats->total_duration, 0.04);
 
   // Pull the last RTP packet.
-  audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
-  audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
 
-  ingress_stats = audio_channel_->GetIngressStatistics();
+  ingress_stats = audio_channel->GetIngressStatistics();
   EXPECT_TRUE(ingress_stats);
   EXPECT_EQ(ingress_stats->neteq_stats.total_samples_received, 480ULL);
   EXPECT_EQ(ingress_stats->neteq_stats.concealed_samples, 168ULL);
@@ -239,35 +239,35 @@ TEST_F(AudioChannelTest, TestIngressStatistics) {
 // Check ChannelStatistics metric after processing RTP and RTCP packets.
 TEST_F(AudioChannelTest, TestChannelStatistics) {
   auto loop_rtp = [&](ArrayView<const uint8_t> packet, Unused) {
-    audio_channel_->ReceivedRTPPacket(packet);
+    audio_channel->ReceivedRTPPacket(packet);
     return true;
   };
   auto loop_rtcp = [&](ArrayView<const uint8_t> packet, Unused) {
-    audio_channel_->ReceivedRTCPPacket(packet);
+    audio_channel->ReceivedRTCPPacket(packet);
     return true;
   };
-  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(Invoke(loop_rtp));
-  EXPECT_CALL(transport_, SendRtcp).WillRepeatedly(Invoke(loop_rtcp));
+  EXPECT_CALL(transport, SendRtp).WillRepeatedly(Invoke(loop_rtp));
+  EXPECT_CALL(transport, SendRtcp).WillRepeatedly(Invoke(loop_rtcp));
 
   // Simulate microphone giving audio frame (10 ms). This will trigger transport
   // to send RTP as handled in loop_rtp above.
-  auto audio_sender = audio_channel_->GetAudioSender();
+  auto audio_sender = audio_channel->GetAudioSender();
   audio_sender->SendAudioData(GetAudioFrame(0));
   audio_sender->SendAudioData(GetAudioFrame(1));
 
   // Simulate speaker requesting audio frame (10 ms). This will trigger VoIP
   // engine to fetch audio samples from RTP packets stored in jitter buffer.
   AudioFrame audio_frame;
-  audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
-  audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
+  audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
 
   // Force sending RTCP SR report in order to have remote_rtcp field available
   // in channel statistics. This will trigger transport to send RTCP as handled
   // in loop_rtcp above.
-  audio_channel_->SendRTCPReportForTesting(kRtcpSr);
+  audio_channel->SendRTCPReportForTesting(kRtcpSr);
 
   std::optional<ChannelStatistics> channel_stats =
-      audio_channel_->GetChannelStatistics();
+      audio_channel->GetChannelStatistics();
   EXPECT_TRUE(channel_stats);
 
   EXPECT_EQ(channel_stats->packets_sent, 1ULL);
@@ -311,7 +311,7 @@ TEST_F(AudioChannelTest, RttIsAvailableAfterChangeOfRemoteSsrc) {
       rtp_receiver->ReceivedRTPPacket(packet);
       return true;
     };
-    ON_CALL(transport_, SendRtp).WillByDefault(route_rtp);
+    ON_CALL(transport, SendRtp).WillByDefault(route_rtp);
 
     // This will trigger route_rtp callback via transport_.
     rtp_sender->GetAudioSender()->SendAudioData(GetAudioFrame(0));
@@ -319,11 +319,11 @@ TEST_F(AudioChannelTest, RttIsAvailableAfterChangeOfRemoteSsrc) {
 
     // Process received RTP in receiver.
     AudioFrame audio_frame;
-    audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
-    audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
+    audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
+    audio_mixer->Mix(/*number_of_channels=*/1, &audio_frame);
 
     // Revert to default to avoid using reference in route_rtp lambda.
-    ON_CALL(transport_, SendRtp).WillByDefault(Return(true));
+    ON_CALL(transport, SendRtp).WillByDefault(Return(true));
   };
 
   auto send_recv_rtcp = [&](scoped_refptr<AudioChannel> rtcp_sender,
@@ -333,35 +333,35 @@ TEST_F(AudioChannelTest, RttIsAvailableAfterChangeOfRemoteSsrc) {
       rtcp_receiver->ReceivedRTCPPacket(packet);
       return true;
     };
-    ON_CALL(transport_, SendRtcp).WillByDefault(route_rtcp);
+    ON_CALL(transport, SendRtcp).WillByDefault(route_rtcp);
 
     // This will trigger route_rtcp callback via transport_.
     rtcp_sender->SendRTCPReportForTesting(kRtcpSr);
 
     // Revert to default to avoid using reference in route_rtcp lambda.
-    ON_CALL(transport_, SendRtcp).WillByDefault(Return(true));
+    ON_CALL(transport, SendRtcp).WillByDefault(Return(true));
   };
 
   // AC1 <-- RTP/RTCP --> AC2
-  send_recv_rtp(audio_channel_, ac_2);
-  send_recv_rtp(ac_2, audio_channel_);
-  send_recv_rtcp(audio_channel_, ac_2);
-  send_recv_rtcp(ac_2, audio_channel_);
+  send_recv_rtp(audio_channel, ac_2);
+  send_recv_rtp(ac_2, audio_channel);
+  send_recv_rtcp(audio_channel, ac_2);
+  send_recv_rtcp(ac_2, audio_channel);
 
   std::optional<ChannelStatistics> channel_stats =
-      audio_channel_->GetChannelStatistics();
+      audio_channel->GetChannelStatistics();
   ASSERT_TRUE(channel_stats);
   EXPECT_EQ(channel_stats->remote_ssrc, kAc2Ssrc);
   ASSERT_TRUE(channel_stats->remote_rtcp);
   EXPECT_GT(channel_stats->remote_rtcp->round_trip_time, 0.0);
 
   // AC1 <-- RTP/RTCP --> AC3
-  send_recv_rtp(audio_channel_, ac_3);
-  send_recv_rtp(ac_3, audio_channel_);
-  send_recv_rtcp(audio_channel_, ac_3);
-  send_recv_rtcp(ac_3, audio_channel_);
+  send_recv_rtp(audio_channel, ac_3);
+  send_recv_rtp(ac_3, audio_channel);
+  send_recv_rtcp(audio_channel, ac_3);
+  send_recv_rtcp(ac_3, audio_channel);
 
-  channel_stats = audio_channel_->GetChannelStatistics();
+  channel_stats = audio_channel->GetChannelStatistics();
   ASSERT_TRUE(channel_stats);
   EXPECT_EQ(channel_stats->remote_ssrc, kAc3Ssrc);
   ASSERT_TRUE(channel_stats->remote_rtcp);

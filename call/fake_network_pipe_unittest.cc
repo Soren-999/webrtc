@@ -55,9 +55,9 @@ class ReorderTestReceiver : public MockReceiver {
       RtpPacketReceived packet,
       OnUndemuxablePacketHandler /* undemuxable_packet_handler */) override {
     RTC_DCHECK_GE(packet.size(), sizeof(int));
-    delivered_sequence_numbers_.push_back(packet.SequenceNumber());
+    delivered_sequence_numbers.push_back(packet.SequenceNumber());
   }
-  std::vector<int> delivered_sequence_numbers_;
+  std::vector<int> delivered_sequence_numbers;
 };
 
 class FakeNetworkPipeTest : public ::testing::Test {
@@ -344,9 +344,9 @@ TEST_F(FakeNetworkPipeTest, DisallowReorderingThenAllowReordering) {
   pipe->Process();
 
   // Confirm that all packets have been delivered in order.
-  EXPECT_EQ(kNumPackets, receiver.delivered_sequence_numbers_.size());
+  EXPECT_EQ(kNumPackets, receiver.delivered_sequence_numbers.size());
   int last_seq_num = -1;
-  for (int seq_num : receiver.delivered_sequence_numbers_) {
+  for (int seq_num : receiver.delivered_sequence_numbers) {
     EXPECT_GT(seq_num, last_seq_num);
     last_seq_num = seq_num;
   }
@@ -355,15 +355,15 @@ TEST_F(FakeNetworkPipeTest, DisallowReorderingThenAllowReordering) {
   simulated_network->SetConfig(config);
   SendPackets(pipe.get(), kNumPackets, kPacketSize);
   fake_clock_.AdvanceTimeMilliseconds(1000);
-  receiver.delivered_sequence_numbers_.clear();
+  receiver.delivered_sequence_numbers.clear();
   pipe->Process();
 
   // Confirm that all packets have been delivered
   // and that reordering has occured.
-  EXPECT_EQ(kNumPackets, receiver.delivered_sequence_numbers_.size());
+  EXPECT_EQ(kNumPackets, receiver.delivered_sequence_numbers.size());
   bool reordering_has_occured = false;
   last_seq_num = -1;
-  for (int seq_num : receiver.delivered_sequence_numbers_) {
+  for (int seq_num : receiver.delivered_sequence_numbers) {
     if (last_seq_num > seq_num) {
       reordering_has_occured = true;
       break;
@@ -393,17 +393,17 @@ TEST_F(FakeNetworkPipeTest, BurstLoss) {
   pipe->Process();
 
   // Check that the average loss is `kLossPercent` percent.
-  int lost_packets = kNumPackets - receiver.delivered_sequence_numbers_.size();
+  int lost_packets = kNumPackets - receiver.delivered_sequence_numbers.size();
   double loss_fraction = lost_packets / static_cast<double>(kNumPackets);
 
   EXPECT_NEAR(kLossPercent / 100.0, loss_fraction, 0.05);
 
   // Find the number of bursts that has occurred.
-  size_t received_packets = receiver.delivered_sequence_numbers_.size();
+  size_t received_packets = receiver.delivered_sequence_numbers.size();
   int num_bursts = 0;
   for (size_t i = 0; i < received_packets - 1; ++i) {
-    int diff = receiver.delivered_sequence_numbers_[i + 1] -
-               receiver.delivered_sequence_numbers_[i];
+    int diff = receiver.delivered_sequence_numbers[i + 1] -
+               receiver.delivered_sequence_numbers[i];
     if (diff > 1)
       ++num_bursts;
   }

@@ -142,28 +142,28 @@ int IndexToMilliseconds(size_t index, size_t frames_per_10ms_buffer) {
 class FifoAudioStream : public AudioStream {
  public:
   void Write(ArrayView<const int16_t> source) override {
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
     const size_t size = [&] {
-      MutexLock lock(&lock_);
-      fifo_.push_back(Buffer16(source.data(), source.size()));
-      return fifo_.size();
+      MutexLock lock(&lock);
+      fifo.push_back(Buffer16(source.data(), source.size()));
+      return fifo.size();
     }();
-    if (size > max_size_) {
-      max_size_ = size;
+    if (size > max_size) {
+      max_size = size;
     }
     // Add marker once per second to signal that audio is active.
-    if (write_count_++ % 100 == 0) {
+    if (write_count++ % 100 == 0) {
       PRINTD(".");
     }
-    written_elements_ += size;
+    written_elements += size;
   }
 
   void Read(ArrayView<int16_t> destination) override {
-    MutexLock lock(&lock_);
-    if (fifo_.empty()) {
+    MutexLock lock(&lock);
+    if (fifo.empty()) {
       std::fill(destination.begin(), destination.end(), 0);
     } else {
-      const Buffer16& buffer = fifo_.front();
+      const Buffer16& buffer = fifo.front();
       if (buffer.size() == destination.size()) {
         // Default case where input and output uses same sample rate and
         // channel configuration. No conversion is needed.
@@ -185,34 +185,34 @@ class FifoAudioStream : public AudioStream {
       } else {
         RTC_DCHECK_NOTREACHED() << "Required conversion is not support";
       }
-      fifo_.pop_front();
+      fifo.pop_front();
     }
   }
 
   size_t size() const {
-    MutexLock lock(&lock_);
-    return fifo_.size();
+    MutexLock lock(&lock);
+    return fifo.size();
   }
 
   size_t max_size() const {
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
-    return max_size_;
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
+    return max_size;
   }
 
   size_t average_size() const {
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
-    return 0.5 + static_cast<float>(written_elements_ / write_count_);
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
+    return 0.5 + static_cast<float>(written_elements / write_count);
   }
 
   using Buffer16 = BufferT<int16_t>;
 
-  mutable Mutex lock_;
-  RaceChecker race_checker_;
+  mutable Mutex lock;
+  RaceChecker race_checker;
 
-  std::list<Buffer16> fifo_ RTC_GUARDED_BY(lock_);
-  size_t write_count_ RTC_GUARDED_BY(race_checker_) = 0;
-  size_t max_size_ RTC_GUARDED_BY(race_checker_) = 0;
-  size_t written_elements_ RTC_GUARDED_BY(race_checker_) = 0;
+  std::list<Buffer16> fifo RTC_GUARDED_BY(lock);
+  size_t write_count RTC_GUARDED_BY(race_checker) = 0;
+  size_t max_size RTC_GUARDED_BY(race_checker) = 0;
+  size_t written_elements RTC_GUARDED_BY(race_checker) = 0;
 };
 
 // Inserts periodic impulses and measures the latency between the time of
@@ -222,24 +222,24 @@ class LatencyAudioStream : public AudioStream {
   LatencyAudioStream() {
     // Delay thread checkers from being initialized until first callback from
     // respective thread.
-    read_thread_checker_.Detach();
-    write_thread_checker_.Detach();
+    read_thread_checker.Detach();
+    write_thread_checker.Detach();
   }
 
   // Insert periodic impulses in first two samples of `destination`.
   void Read(ArrayView<int16_t> destination) override {
-    RTC_DCHECK_RUN_ON(&read_thread_checker_);
-    if (read_count_ == 0) {
+    RTC_DCHECK_RUN_ON(&read_thread_checker);
+    if (read_count == 0) {
       PRINT("[");
     }
-    read_count_++;
+    read_count++;
     std::fill(destination.begin(), destination.end(), 0);
-    if (read_count_ % (kNumCallbacksPerSecond / kImpulseFrequencyInHz) == 0) {
+    if (read_count % (kNumCallbacksPerSecond / kImpulseFrequencyInHz) == 0) {
       PRINT(".");
       {
-        MutexLock lock(&lock_);
-        if (!pulse_time_) {
-          pulse_time_ = TimeMillis();
+        MutexLock lock(&lock);
+        if (!pulse_time) {
+          pulse_time = TimeMillis();
         }
       }
       constexpr int16_t impulse = std::numeric_limits<int16_t>::max();
@@ -250,11 +250,11 @@ class LatencyAudioStream : public AudioStream {
   // Detect received impulses in `source`, derive time between transmission and
   // detection and add the calculated delay to list of latencies.
   void Write(ArrayView<const int16_t> source) override {
-    RTC_DCHECK_RUN_ON(&write_thread_checker_);
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
-    MutexLock lock(&lock_);
-    write_count_++;
-    if (!pulse_time_) {
+    RTC_DCHECK_RUN_ON(&write_thread_checker);
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
+    MutexLock lock(&lock);
+    write_count++;
+    if (!pulse_time) {
       // Avoid detection of new impulse response until a new impulse has
       // been transmitted (sets `pulse_time_` to value larger than zero).
       return;
@@ -276,45 +276,45 @@ class LatencyAudioStream : public AudioStream {
       // received impulse. It is transmitted at sample 0 but can be received
       // at sample N where N > 0. The term `extra_delay` accounts for N and it
       // is a value between 0 and 10ms.
-      latencies_.push_back(now_time - *pulse_time_ + extra_delay);
-      pulse_time_.reset();
+      latencies.push_back(now_time - *pulse_time + extra_delay);
+      pulse_time.reset();
     } else {
       PRINTD("-");
     }
   }
 
   size_t num_latency_values() const {
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
-    return latencies_.size();
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
+    return latencies.size();
   }
 
   int min_latency() const {
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
-    if (latencies_.empty())
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
+    if (latencies.empty())
       return 0;
-    return *std::min_element(latencies_.begin(), latencies_.end());
+    return *std::min_element(latencies.begin(), latencies.end());
   }
 
   int max_latency() const {
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
-    if (latencies_.empty())
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
+    if (latencies.empty())
       return 0;
-    return *std::max_element(latencies_.begin(), latencies_.end());
+    return *std::max_element(latencies.begin(), latencies.end());
   }
 
   int average_latency() const {
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
-    if (latencies_.empty())
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
+    if (latencies.empty())
       return 0;
     return 0.5 + static_cast<double>(
-                     std::accumulate(latencies_.begin(), latencies_.end(), 0)) /
-                     latencies_.size();
+                     std::accumulate(latencies.begin(), latencies.end(), 0)) /
+                     latencies.size();
   }
 
   void PrintResults() const {
-    RTC_DCHECK_RUNS_SERIALIZED(&race_checker_);
+    RTC_DCHECK_RUNS_SERIALIZED(&race_checker);
     PRINT("] ");
-    for (auto it = latencies_.begin(); it != latencies_.end(); ++it) {
+    for (auto it = latencies.begin(); it != latencies.end(); ++it) {
       PRINTD("%d ", *it);
     }
     PRINT("\n");
@@ -322,15 +322,15 @@ class LatencyAudioStream : public AudioStream {
           max_latency(), average_latency());
   }
 
-  Mutex lock_;
-  RaceChecker race_checker_;
-  SequenceChecker read_thread_checker_;
-  SequenceChecker write_thread_checker_;
+  Mutex lock;
+  RaceChecker race_checker;
+  SequenceChecker read_thread_checker;
+  SequenceChecker write_thread_checker;
 
-  std::optional<int64_t> pulse_time_ RTC_GUARDED_BY(lock_);
-  std::vector<int> latencies_ RTC_GUARDED_BY(race_checker_);
-  size_t read_count_ RTC_GUARDED_BY(read_thread_checker_) = 0;
-  size_t write_count_ RTC_GUARDED_BY(write_thread_checker_) = 0;
+  std::optional<int64_t> pulse_time RTC_GUARDED_BY(lock);
+  std::vector<int> latencies RTC_GUARDED_BY(race_checker);
+  size_t read_count RTC_GUARDED_BY(read_thread_checker) = 0;
+  size_t write_count RTC_GUARDED_BY(write_thread_checker) = 0;
 };
 
 // Mocks the AudioTransport object and proxies actions for the two callbacks

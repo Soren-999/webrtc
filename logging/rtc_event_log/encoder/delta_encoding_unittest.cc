@@ -168,11 +168,11 @@ class DeltaEncodingTest
           std::tuple<DeltaSignedness, size_t, bool, uint64_t>> {
  public:
   DeltaEncodingTest()
-      : signedness_(std::get<0>(GetParam())),
-        num_of_values_(std::get<1>(GetParam())),
-        optional_values_(std::get<2>(GetParam())),
-        partial_random_seed_(std::get<3>(GetParam())) {
-    MaybeSetSignedness(signedness_);
+      : signedness(std::get<0>(GetParam())),
+        num_of_values(std::get<1>(GetParam())),
+        optional_values(std::get<2>(GetParam())),
+        partial_random_seed(std::get<3>(GetParam())) {
+    MaybeSetSignedness(signedness);
   }
 
   ~DeltaEncodingTest() override = default;
@@ -181,19 +181,19 @@ class DeltaEncodingTest
   // with the same sequence; avoid this by making the seed different.
   uint64_t Seed() const {
     // Multiply everything but by different primes to produce unique results.
-    return 2 * static_cast<uint64_t>(signedness_) + 3 * num_of_values_ +
-           5 * optional_values_ + 7 * partial_random_seed_;
+    return 2 * static_cast<uint64_t>(signedness) + 3 * num_of_values +
+           5 * optional_values + 7 * partial_random_seed;
   }
 
-  const DeltaSignedness signedness_;
-  const uint64_t num_of_values_;
-  const bool optional_values_;
-  const uint64_t partial_random_seed_;  // Explained where it's used.
+  const DeltaSignedness signedness;
+  const uint64_t num_of_values;
+  const bool optional_values;
+  const uint64_t partial_random_seed;  // Explained where it's used.
 };
 
 TEST_P(DeltaEncodingTest, AllValuesEqualToExistentBaseValue) {
   const std::optional<uint64_t> base(3432);
-  std::vector<std::optional<uint64_t>> values(num_of_values_);
+  std::vector<std::optional<uint64_t>> values(num_of_values);
   std::fill(values.begin(), values.end(), base);
   std::string encoded;
   TestEncodingAndDecoding(base, values, &encoded);
@@ -204,12 +204,12 @@ TEST_P(DeltaEncodingTest, AllValuesEqualToExistentBaseValue) {
 }
 
 TEST_P(DeltaEncodingTest, AllValuesEqualToNonExistentBaseValue) {
-  if (!optional_values_) {
+  if (!optional_values) {
     return;  // Test irrelevant for this case.
   }
 
   const std::optional<uint64_t> base;
-  std::vector<std::optional<uint64_t>> values(num_of_values_);
+  std::vector<std::optional<uint64_t>> values(num_of_values);
   std::fill(values.begin(), values.end(), base);
   std::string encoded;
   TestEncodingAndDecoding(base, values, &encoded);
@@ -220,12 +220,12 @@ TEST_P(DeltaEncodingTest, AllValuesEqualToNonExistentBaseValue) {
 }
 
 TEST_P(DeltaEncodingTest, BaseNonExistentButSomeOtherValuesExist) {
-  if (!optional_values_) {
+  if (!optional_values) {
     return;  // Test irrelevant for this case.
   }
 
   const std::optional<uint64_t> base;
-  std::vector<std::optional<uint64_t>> values(num_of_values_);
+  std::vector<std::optional<uint64_t>> values(num_of_values);
 
   Random prng(Seed());
 
@@ -252,10 +252,10 @@ TEST_P(DeltaEncodingTest, BaseNonExistentButSomeOtherValuesExist) {
 TEST_P(DeltaEncodingTest, MinDeltaNoWrapAround) {
   const std::optional<uint64_t> base(3432);
 
-  auto values = CreateSequenceByFirstValue(base.value() + 1, num_of_values_);
+  auto values = CreateSequenceByFirstValue(base.value() + 1, num_of_values);
   ASSERT_GT(values[values.size() - 1], base) << "Sanity; must not wrap around";
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     values[0] = std::optional<uint64_t>();
@@ -269,10 +269,10 @@ TEST_P(DeltaEncodingTest, BigDeltaNoWrapAround) {
   const std::optional<uint64_t> base(3432);
 
   auto values =
-      CreateSequenceByFirstValue(base.value() + kBigDelta, num_of_values_);
+      CreateSequenceByFirstValue(base.value() + kBigDelta, num_of_values);
   ASSERT_GT(values[values.size() - 1], base) << "Sanity; must not wrap around";
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     values[0] = std::optional<uint64_t>();
@@ -285,10 +285,10 @@ TEST_P(DeltaEncodingTest, MaxDeltaNoWrapAround) {
   const std::optional<uint64_t> base(3432);
 
   auto values = CreateSequenceByLastValue(std::numeric_limits<uint64_t>::max(),
-                                          num_of_values_);
+                                          num_of_values);
   ASSERT_GT(values[values.size() - 1], base) << "Sanity; must not wrap around";
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     values[0] = std::optional<uint64_t>();
@@ -298,16 +298,16 @@ TEST_P(DeltaEncodingTest, MaxDeltaNoWrapAround) {
 }
 
 TEST_P(DeltaEncodingTest, SmallDeltaWithWrapAroundComparedToBase) {
-  if (optional_values_ && num_of_values_ == 1) {
+  if (optional_values && num_of_values == 1) {
     return;  // Inapplicable
   }
 
   const std::optional<uint64_t> base(std::numeric_limits<uint64_t>::max());
 
-  auto values = CreateSequenceByDeltas(*base, {1, 10, 3}, num_of_values_);
+  auto values = CreateSequenceByDeltas(*base, {1, 10, 3}, num_of_values);
   ASSERT_LT(values[0], base) << "Sanity; must wrap around";
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     values[1] = std::optional<uint64_t>();
@@ -317,16 +317,16 @@ TEST_P(DeltaEncodingTest, SmallDeltaWithWrapAroundComparedToBase) {
 }
 
 TEST_P(DeltaEncodingTest, SmallDeltaWithWrapAroundInValueSequence) {
-  if (num_of_values_ == 1 || (optional_values_ && num_of_values_ < 3)) {
+  if (num_of_values == 1 || (optional_values && num_of_values < 3)) {
     return;  // Inapplicable.
   }
 
   const std::optional<uint64_t> base(std::numeric_limits<uint64_t>::max() - 2);
 
-  auto values = CreateSequenceByDeltas(*base, {1, 10, 3}, num_of_values_);
+  auto values = CreateSequenceByDeltas(*base, {1, 10, 3}, num_of_values);
   ASSERT_LT(values[values.size() - 1], values[0]) << "Sanity; must wrap around";
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     RTC_DCHECK_GT(values.size() - 1, 1u);  // Wrap around not cancelled.
@@ -342,7 +342,7 @@ TEST_P(DeltaEncodingTest, SmallDeltaWithWrapAroundInValueSequence) {
 #pragma warning(disable : 4307)
 #endif
 TEST_P(DeltaEncodingTest, BigDeltaWithWrapAroundComparedToBase) {
-  if (optional_values_ && num_of_values_ == 1) {
+  if (optional_values && num_of_values == 1) {
     return;  // Inapplicable
   }
 
@@ -351,10 +351,10 @@ TEST_P(DeltaEncodingTest, BigDeltaWithWrapAroundComparedToBase) {
                                      kBigDelta + 3);
 
   auto values =
-      CreateSequenceByFirstValue(base.value() + kBigDelta, num_of_values_);
+      CreateSequenceByFirstValue(base.value() + kBigDelta, num_of_values);
   ASSERT_LT(values[0], base.value()) << "Sanity; must wrap around";
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     values[1] = std::optional<uint64_t>();
@@ -364,7 +364,7 @@ TEST_P(DeltaEncodingTest, BigDeltaWithWrapAroundComparedToBase) {
 }
 
 TEST_P(DeltaEncodingTest, BigDeltaWithWrapAroundInValueSequence) {
-  if (num_of_values_ == 1 || (optional_values_ && num_of_values_ < 3)) {
+  if (num_of_values == 1 || (optional_values && num_of_values < 3)) {
     return;  // Inapplicable.
   }
 
@@ -373,10 +373,10 @@ TEST_P(DeltaEncodingTest, BigDeltaWithWrapAroundInValueSequence) {
                                      kBigDelta + 3);
 
   auto values = CreateSequenceByFirstValue(std::numeric_limits<uint64_t>::max(),
-                                           num_of_values_);
+                                           num_of_values);
   ASSERT_LT(values[values.size() - 1], values[0]) << "Sanity; must wrap around";
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     RTC_DCHECK_GT(values.size() - 1, 1u);  // Wrap around not cancelled.
@@ -390,14 +390,14 @@ TEST_P(DeltaEncodingTest, BigDeltaWithWrapAroundInValueSequence) {
 #endif
 
 TEST_P(DeltaEncodingTest, MaxDeltaWithWrapAroundComparedToBase) {
-  if (optional_values_ && num_of_values_ == 1) {
+  if (optional_values && num_of_values == 1) {
     return;  // Inapplicable
   }
 
   const std::optional<uint64_t> base(3432);
-  auto values = CreateSequenceByFirstValue(*base - 1, num_of_values_);
+  auto values = CreateSequenceByFirstValue(*base - 1, num_of_values);
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     values[1] = std::optional<uint64_t>();
@@ -407,17 +407,17 @@ TEST_P(DeltaEncodingTest, MaxDeltaWithWrapAroundComparedToBase) {
 }
 
 TEST_P(DeltaEncodingTest, MaxDeltaWithWrapAroundInValueSequence) {
-  if (num_of_values_ == 1 || (optional_values_ && num_of_values_ < 3)) {
+  if (num_of_values == 1 || (optional_values && num_of_values < 3)) {
     return;  // Inapplicable.
   }
 
   const std::optional<uint64_t> base(3432);
 
   auto values = CreateSequenceByDeltas(
-      *base, {0, std::numeric_limits<uint64_t>::max(), 3}, num_of_values_);
+      *base, {0, std::numeric_limits<uint64_t>::max(), 3}, num_of_values);
   // Wraps around continuously by virtue of being max(); will not ASSERT.
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     RTC_DCHECK_GT(values.size() - 1, 1u);  // Wrap around not cancelled.
@@ -437,9 +437,9 @@ TEST_P(DeltaEncodingTest, ZeroDelta) {
   // consecutive zeros.
   const std::vector<uint64_t> deltas = {0,      312, 11, 1,  1, 0, 0, 12,
                                         400321, 3,   3,  12, 5, 0, 6};
-  auto values = CreateSequenceByDeltas(base.value(), deltas, num_of_values_);
+  auto values = CreateSequenceByDeltas(base.value(), deltas, num_of_values);
 
-  if (optional_values_) {
+  if (optional_values) {
     // Arbitrarily make one of the values non-existent, to force
     // optional-supporting encoding.
     values[0] = std::optional<uint64_t>();
@@ -465,11 +465,11 @@ class DeltaEncodingCompressionQualityTest
           std::tuple<DeltaSignedness, uint64_t, uint64_t, uint64_t>> {
  public:
   DeltaEncodingCompressionQualityTest()
-      : signedness_(std::get<0>(GetParam())),
-        delta_max_bit_width_(std::get<1>(GetParam())),
-        num_of_values_(std::get<2>(GetParam())),
-        partial_random_seed_(std::get<3>(GetParam())) {
-    MaybeSetSignedness(signedness_);
+      : signedness(std::get<0>(GetParam())),
+        delta_max_bit_width(std::get<1>(GetParam())),
+        num_of_values(std::get<2>(GetParam())),
+        partial_random_seed(std::get<3>(GetParam())) {
+    MaybeSetSignedness(signedness);
   }
 
   ~DeltaEncodingCompressionQualityTest() override = default;
@@ -478,15 +478,15 @@ class DeltaEncodingCompressionQualityTest
   // with the same sequence; avoid this by making the seed different.
   uint64_t Seed() const {
     // Multiply everything but by different primes to produce unique results.
-    return 2 * static_cast<uint64_t>(signedness_) + 3 * delta_max_bit_width_ +
-           5 * delta_max_bit_width_ + 7 * num_of_values_ +
-           11 * partial_random_seed_;
+    return 2 * static_cast<uint64_t>(signedness) + 3 * delta_max_bit_width +
+           5 * delta_max_bit_width + 7 * num_of_values +
+           11 * partial_random_seed;
   }
 
-  const DeltaSignedness signedness_;
-  const uint64_t delta_max_bit_width_;
-  const uint64_t num_of_values_;
-  const uint64_t partial_random_seed_;  // Explained where it's used.
+  const DeltaSignedness signedness;
+  const uint64_t delta_max_bit_width;
+  const uint64_t num_of_values;
+  const uint64_t partial_random_seed;  // Explained where it's used.
 };
 
 // If no wrap-around occurs in the stream, the width of the values does not
@@ -499,7 +499,7 @@ TEST_P(DeltaEncodingCompressionQualityTest, BaseDoesNotAffectEfficiency) {
   const uint64_t bases[] = {0, 0x55, 0xffffffff,
                             std::numeric_limits<uint64_t>::max()};
 
-  std::vector<uint64_t> deltas(num_of_values_);
+  std::vector<uint64_t> deltas(num_of_values);
 
   // Allows us to make sure that the deltas do not produce a wrap-around.
   uint64_t last_element[std::size(bases)];
@@ -514,7 +514,7 @@ TEST_P(DeltaEncodingCompressionQualityTest, BaseDoesNotAffectEfficiency) {
   Random prng(Seed());
 
   for (size_t i = 1; i < deltas.size(); ++i) {
-    const uint64_t delta = RandomWithMaxBitWidth(&prng, delta_max_bit_width_);
+    const uint64_t delta = RandomWithMaxBitWidth(&prng, delta_max_bit_width);
 
     bool wrap_around = false;
     for (size_t j = 0; j < std::size(last_element); ++j) {
@@ -536,15 +536,14 @@ TEST_P(DeltaEncodingCompressionQualityTest, BaseDoesNotAffectEfficiency) {
   std::string encodings[std::size(bases)];
 
   for (size_t i = 0; i < std::size(bases); ++i) {
-    const auto values =
-        CreateSequenceByDeltas(bases[i], deltas, num_of_values_);
+    const auto values = CreateSequenceByDeltas(bases[i], deltas, num_of_values);
     // Produce the encoding and write it to encodings[i].
     // By using TestEncodingAndDecoding() to do this, we also sanity-test
     // the encoding/decoding, though that is not the test's focus.
     TestEncodingAndDecoding(bases[i], values, &encodings[i]);
     EXPECT_LE(encodings[i].length(),
-              EncodingLengthUpperBound(delta_max_bit_width_, num_of_values_,
-                                       signedness_));
+              EncodingLengthUpperBound(delta_max_bit_width, num_of_values,
+                                       signedness));
   }
 
   // Test focus - all of the encodings should be the same, as they are based
@@ -570,12 +569,12 @@ class DeltaEncodingFuzzerLikeTest
           std::tuple<DeltaSignedness, uint64_t, uint64_t, bool, uint64_t>> {
  public:
   DeltaEncodingFuzzerLikeTest()
-      : signedness_(std::get<0>(GetParam())),
-        delta_max_bit_width_(std::get<1>(GetParam())),
-        num_of_values_(std::get<2>(GetParam())),
-        optional_values_(std::get<3>(GetParam())),
-        partial_random_seed_(std::get<4>(GetParam())) {
-    MaybeSetSignedness(signedness_);
+      : signedness(std::get<0>(GetParam())),
+        delta_max_bit_width(std::get<1>(GetParam())),
+        num_of_values(std::get<2>(GetParam())),
+        optional_values(std::get<3>(GetParam())),
+        partial_random_seed(std::get<4>(GetParam())) {
+    MaybeSetSignedness(signedness);
   }
 
   ~DeltaEncodingFuzzerLikeTest() override = default;
@@ -584,31 +583,31 @@ class DeltaEncodingFuzzerLikeTest
   // with the same sequence; avoid this by making the seed different.
   uint64_t Seed() const {
     // Multiply everything but by different primes to produce unique results.
-    return 2 * static_cast<uint64_t>(signedness_) + 3 * delta_max_bit_width_ +
-           5 * delta_max_bit_width_ + 7 * num_of_values_ +
-           11 * static_cast<uint64_t>(optional_values_) +
-           13 * partial_random_seed_;
+    return 2 * static_cast<uint64_t>(signedness) + 3 * delta_max_bit_width +
+           5 * delta_max_bit_width + 7 * num_of_values +
+           11 * static_cast<uint64_t>(optional_values) +
+           13 * partial_random_seed;
   }
 
-  const DeltaSignedness signedness_;
-  const uint64_t delta_max_bit_width_;
-  const uint64_t num_of_values_;
-  const bool optional_values_;
-  const uint64_t partial_random_seed_;  // Explained where it's used.
+  const DeltaSignedness signedness;
+  const uint64_t delta_max_bit_width;
+  const uint64_t num_of_values;
+  const bool optional_values;
+  const uint64_t partial_random_seed;  // Explained where it's used.
 };
 
 TEST_P(DeltaEncodingFuzzerLikeTest, Test) {
   const std::optional<uint64_t> base(3432);
 
   Random prng(Seed());
-  std::vector<std::optional<uint64_t>> deltas(num_of_values_);
+  std::vector<std::optional<uint64_t>> deltas(num_of_values);
   for (size_t i = 0; i < deltas.size(); ++i) {
-    if (!optional_values_ || prng.Rand<bool>()) {
-      deltas[i] = RandomWithMaxBitWidth(&prng, delta_max_bit_width_);
+    if (!optional_values || prng.Rand<bool>()) {
+      deltas[i] = RandomWithMaxBitWidth(&prng, delta_max_bit_width);
     }
   }
   const auto values =
-      CreateSequenceByOptionalDeltas(base.value(), deltas, num_of_values_);
+      CreateSequenceByOptionalDeltas(base.value(), deltas, num_of_values);
 
   TestEncodingAndDecoding(base, values);
 }
