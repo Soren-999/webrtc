@@ -148,6 +148,30 @@
       ],
       "revId": "afeeb35b9c9cb29c49eeaecbd00024abc28ca2e0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8294cb9a_c242fe2f",
+        "filename": "rtc_base/sigslot_trampoline_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-29T07:20:21Z",
+      "side": 1,
+      "message": "The AI suggestion is weird, you don\u0027t need StrictMock, only MockFunction.\n\nMockFunction\u003cvoid()\u003e callback;\nitem.SubscribeSignal0(callback.AsStdFunction());\nEXPECT_CALL(callback, Call()).Times(1);\nitem.NotifySignal0();",
+      "parentUuid": "8bef7e69_8b9a59b2",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 4
+      },
+      "revId": "afeeb35b9c9cb29c49eeaecbd00024abc28ca2e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
