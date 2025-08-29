@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9862733_e1fdd100",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-08-29T13:09:42Z",
+      "side": 1,
+      "message": "Do I understand it correctly that this should only ever be set by SW encoders? To avoid multiple round trips to the GPU I guess? Would be good to document that as well.",
+      "range": {
+        "startLine": 278,
+        "startChar": 30,
+        "endLine": 278,
+        "endChar": 47
+      },
+      "revId": "58d77bc44044e912bb0394f5b5d07cb2625eb19c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

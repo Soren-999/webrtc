@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a298ba39_4e252d39",
+        "filename": "api/video/video_frame_buffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2025-08-29T13:09:42Z",
+      "side": 1,
+      "message": "Yes, SGTM.",
+      "parentUuid": "bbe425fc_42332de7",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ce812d4_4a14e725",
         "filename": "api/video_codecs/video_encoder.h",
         "patchSetId": 7
