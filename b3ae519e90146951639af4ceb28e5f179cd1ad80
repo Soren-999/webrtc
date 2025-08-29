@@ -22,6 +22,30 @@
       },
       "revId": "b3ae519e90146951639af4ceb28e5f179cd1ad80",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b4c03b_0970cb0b",
+        "filename": "p2p/base/connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-29T11:02:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5909a187_2697e811",
+      "range": {
+        "startLine": 434,
+        "startChar": 33,
+        "endLine": 434,
+        "endChar": 40
+      },
+      "revId": "b3ae519e90146951639af4ceb28e5f179cd1ad80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
