@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe425fc_42332de7",
+        "filename": "api/video/video_frame_buffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-29T12:08:56Z",
+      "side": 1,
+      "message": "Philipp, WDYT? Did i convince you?",
+      "parentUuid": "d6c9daa7_2eec35ad",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5ce812d4_4a14e725",
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "How \"long\" is long? I would have assumed the scaling/IPC etc to not take more than 5-10ms? If we\u0027re building a queue here that might be bad for latency. Not sure what the right solution is. Add a max delay in addition to max queue depth?",
       "parentUuid": "0d974954_2f2cb511",
+      "range": {
+        "startLine": 1837,
+        "startChar": 33,
+        "endLine": 1837,
+        "endChar": 56
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b172476_765dc261",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-08-29T12:08:56Z",
+      "side": 1,
+      "message": "Typical time is quite fast, yes, about 10ms. but I\u0027ve seen cases where it was always 60ms and even 100ms sometimes. Both mojo roundtrip times and gpu process contention a at play here.\n\nWe aren\u0027t really building a queue and increasing the latency here. \nThe actual processing is very fast, but there\u0027s a high latency before work is started in the gpu process and before we see it completed. Also, this delay is inevitable, we have to wait that time to get a cpu readable frame anyway.",
+      "parentUuid": "68cac5b8_491916dc",
       "range": {
         "startLine": 1837,
         "startChar": 33,
