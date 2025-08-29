@@ -16,6 +16,138 @@
       "message": "PTAL - adopted your suggestions with some fiddling.",
       "revId": "afeeb35b9c9cb29c49eeaecbd00024abc28ca2e0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84359321_a42bc9c7",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-29T07:15:06Z",
+      "side": 1,
+      "message": "Extra \u003e",
+      "range": {
+        "startLine": 58,
+        "startChar": 42,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21772470_91f606c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/sigslot_trampoline.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "// Used to find the type of ClassT::Member\n"
+            }
+          ]
+        }
+      ],
+      "revId": "afeeb35b9c9cb29c49eeaecbd00024abc28ca2e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bef7e69_8b9a59b2",
+        "filename": "rtc_base/sigslot_trampoline_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-08-29T07:15:06Z",
+      "side": 1,
+      "message": "Nit: Tests could use Matchers and MockFunction.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b04d1006_5829691d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/sigslot_trampoline_unittest.cc",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "#include \"test/gmock.h\"\n"
+            },
+            {
+              "path": "rtc_base/sigslot_trampoline_unittest.cc",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\nusing ::testing::MockFunction;\nusing ::testing::StrictMock;\n\n"
+            },
+            {
+              "path": "rtc_base/sigslot_trampoline_unittest.cc",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  StrictMock\u003cMockFunction\u003cvoid()\u003e\u003e mock_slot;\n  item.SubscribeSignal0(mock_slot.AsStdFunction());\n\n  EXPECT_CALL(mock_slot, Call());\n"
+            },
+            {
+              "path": "rtc_base/sigslot_trampoline_unittest.cc",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/sigslot_trampoline_unittest.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  StrictMock\u003cMockFunction\u003cvoid(int)\u003e\u003e mock_slot;\n  item.SubscribeSignal1(mock_slot.AsStdFunction());\n\n  EXPECT_CALL(mock_slot, Call(7));\n"
+            },
+            {
+              "path": "rtc_base/sigslot_trampoline_unittest.cc",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "afeeb35b9c9cb29c49eeaecbd00024abc28ca2e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
