@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7412dd_54612e2e",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-29T09:27:18Z",
+      "side": 1,
+      "message": "Please add a comment what this does",
+      "revId": "f4c0d34f633a9801c67a1ebe3266ca6a7d76d0bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc34a062_9748682f",
+        "filename": "modules/video_coding/codecs/h264/h264_encoder_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-29T09:27:18Z",
+      "side": 1,
+      "message": "nit: {}",
+      "revId": "f4c0d34f633a9801c67a1ebe3266ca6a7d76d0bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ccd10d_c3f82683",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-29T09:27:18Z",
+      "side": 1,
+      "message": "maybe have a reference to the last `PreparingFrame` instead, so you can also reference the `frame_id` field directly avoiding the fragile looking `frame_counter_ -1` below",
+      "range": {
+        "startLine": 1854,
+        "startChar": 2,
+        "endLine": 1854,
+        "endChar": 69
+      },
+      "revId": "f4c0d34f633a9801c67a1ebe3266ca6a7d76d0bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1f34d5_e8a6c1b6",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-29T09:27:18Z",
+      "side": 1,
+      "message": "Can it ever happen that preparing a frame fails and `OnFramePrepared` is not called? If so we\u0027d be completely stuck from that moment on here.\n\nMight be worth having logic to cull stale objects and warn about that.",
+      "range": {
+        "startLine": 1877,
+        "startChar": 6,
+        "endLine": 1877,
+        "endChar": 28
+      },
+      "revId": "f4c0d34f633a9801c67a1ebe3266ca6a7d76d0bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

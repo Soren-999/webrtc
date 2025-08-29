@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68cac5b8_491916dc",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-29T09:27:18Z",
+      "side": 1,
+      "message": "How \"long\" is long? I would have assumed the scaling/IPC etc to not take more than 5-10ms? If we\u0027re building a queue here that might be bad for latency. Not sure what the right solution is. Add a max delay in addition to max queue depth?",
+      "parentUuid": "0d974954_2f2cb511",
+      "range": {
+        "startLine": 1837,
+        "startChar": 33,
+        "endLine": 1837,
+        "endChar": 56
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3cc458a_796a850a",
         "filename": "video/video_stream_encoder.h",
         "patchSetId": 7
