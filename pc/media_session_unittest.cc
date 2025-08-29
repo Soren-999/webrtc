@@ -25,6 +25,8 @@
 #include "api/array_view.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/candidate.h"
+#include "api/environment/environment.h"
+#include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
 #include "api/field_trials_view.h"
 #include "api/media_types.h"
@@ -62,6 +64,7 @@
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/pc/sctp/fake_sctp_transport.h"
 
 namespace webrtc {
 namespace {
@@ -532,12 +535,25 @@ class MediaSessionDescriptionFactoryTest : public testing::Test {
  public:
   MediaSessionDescriptionFactoryTest()
       : field_trials_(CreateTestFieldTrials()),
-        tdf1_(field_trials_),
-        tdf2_(field_trials_),
-        codec_lookup_helper_1_(field_trials_),
-        codec_lookup_helper_2_(field_trials_),
-        f1_(nullptr, false, &ssrc_generator1, &tdf1_, &codec_lookup_helper_1_),
-        f2_(nullptr, false, &ssrc_generator2, &tdf2_, &codec_lookup_helper_2_) {
+        env_(CreateEnvironment(&field_trials_)),
+        tdf1_(env_.field_trials()),
+        tdf2_(env_.field_trials()),
+        codec_lookup_helper_1_(env_.field_trials()),
+        codec_lookup_helper_2_(env_.field_trials()),
+        f1_(nullptr,
+            false,
+            &ssrc_generator1,
+            &tdf1_,
+            &sctpf1_,
+            &codec_lookup_helper_1_,
+            env_),
+        f2_(nullptr,
+            false,
+            &ssrc_generator2,
+            &tdf2_,
+            &sctpf2_,
+            &codec_lookup_helper_2_,
+            env_) {
     codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(
         MAKE_VECTOR(kAudioCodecs1), MAKE_VECTOR(kAudioCodecs1));
     codec_lookup_helper_1_.GetCodecVendor()->set_video_codecs(
@@ -783,12 +799,15 @@ class MediaSessionDescriptionFactoryTest : public testing::Test {
 
  protected:
   FieldTrials field_trials_;
+  Environment env_;
   UniqueRandomIdGenerator ssrc_generator1;
   UniqueRandomIdGenerator ssrc_generator2;
   TransportDescriptionFactory tdf1_;
   TransportDescriptionFactory tdf2_;
   CodecLookupHelperForTesting codec_lookup_helper_1_;
   CodecLookupHelperForTesting codec_lookup_helper_2_;
+  FakeSctpTransportFactory sctpf1_;
+  FakeSctpTransportFactory sctpf2_;
   MediaSessionDescriptionFactory f1_;
   MediaSessionDescriptionFactory f2_;
 };
@@ -4722,12 +4741,25 @@ TEST_F(MediaSessionDescriptionFactoryTest,
 class MediaProtocolTest : public testing::TestWithParam<const char*> {
  public:
   MediaProtocolTest()
-      : tdf1_(field_trials_),
-        tdf2_(field_trials_),
-        codec_lookup_helper_1_(field_trials_),
-        codec_lookup_helper_2_(field_trials_),
-        f1_(nullptr, false, &ssrc_generator1, &tdf1_, &codec_lookup_helper_1_),
-        f2_(nullptr, false, &ssrc_generator2, &tdf2_, &codec_lookup_helper_2_) {
+      : env_(CreateEnvironment()),
+        tdf1_(env_.field_trials()),
+        tdf2_(env_.field_trials()),
+        codec_lookup_helper_1_(env_.field_trials()),
+        codec_lookup_helper_2_(env_.field_trials()),
+        f1_(nullptr,
+            false,
+            &ssrc_generator1,
+            &tdf1_,
+            &sctpf1_,
+            &codec_lookup_helper_1_,
+            env_),
+        f2_(nullptr,
+            false,
+            &ssrc_generator2,
+            &tdf2_,
+            &sctpf2_,
+            &codec_lookup_helper_2_,
+            env_) {
     codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(
         MAKE_VECTOR(kAudioCodecs1), MAKE_VECTOR(kAudioCodecs1));
     codec_lookup_helper_1_.GetCodecVendor()->set_video_codecs(
@@ -4743,11 +4775,13 @@ class MediaProtocolTest : public testing::TestWithParam<const char*> {
   }
 
  protected:
-  FieldTrials field_trials_ = CreateTestFieldTrials();
+  Environment env_;
   TransportDescriptionFactory tdf1_;
   TransportDescriptionFactory tdf2_;
   CodecLookupHelperForTesting codec_lookup_helper_1_;
   CodecLookupHelperForTesting codec_lookup_helper_2_;
+  FakeSctpTransportFactory sctpf1_;
+  FakeSctpTransportFactory sctpf2_;
   MediaSessionDescriptionFactory f1_;
   MediaSessionDescriptionFactory f2_;
   UniqueRandomIdGenerator ssrc_generator1;
@@ -4801,15 +4835,16 @@ bool CodecsMatch(const std::vector<Codec>& codecs1,
 }
 
 void TestAudioCodecsOffer(RtpTransceiverDirection direction) {
-  FieldTrials field_trials = CreateTestFieldTrials();
-  TransportDescriptionFactory tdf(field_trials);
+  Environment env(CreateEnvironment());
+  TransportDescriptionFactory tdf(env.field_trials());
   tdf.set_certificate(RTCCertificate::Create(
       std::unique_ptr<SSLIdentity>(new FakeSSLIdentity("id"))));
 
   UniqueRandomIdGenerator ssrc_generator;
-  CodecLookupHelperForTesting codec_lookup_helper(field_trials);
+  CodecLookupHelperForTesting codec_lookup_helper(env.field_trials());
+  FakeSctpTransportFactory sctpf;
   MediaSessionDescriptionFactory sf(nullptr, false, &ssrc_generator, &tdf,
-                                    &codec_lookup_helper);
+                                    &sctpf, &codec_lookup_helper, env);
   const std::vector<Codec> send_codecs = MAKE_VECTOR(kAudioCodecs1);
   const std::vector<Codec> recv_codecs = MAKE_VECTOR(kAudioCodecs2);
   const std::vector<Codec> sendrecv_codecs = MAKE_VECTOR(kAudioCodecsAnswer);
@@ -4907,21 +4942,24 @@ std::vector<T> VectorFromIndices(const T* array, const int (&indices)[IDXS]) {
 void TestAudioCodecsAnswer(RtpTransceiverDirection offer_direction,
                            RtpTransceiverDirection answer_direction,
                            bool add_legacy_stream) {
-  FieldTrials field_trials = CreateTestFieldTrials();
-  TransportDescriptionFactory offer_tdf(field_trials);
-  TransportDescriptionFactory answer_tdf(field_trials);
+  Environment env(CreateEnvironment());
+  TransportDescriptionFactory offer_tdf(env.field_trials());
+  TransportDescriptionFactory answer_tdf(env.field_trials());
+  FakeSctpTransportFactory offer_sctpf;
+  FakeSctpTransportFactory answer_sctpf;
   offer_tdf.set_certificate(RTCCertificate::Create(
       std::unique_ptr<SSLIdentity>(new FakeSSLIdentity("offer_id"))));
   answer_tdf.set_certificate(RTCCertificate::Create(
       std::unique_ptr<SSLIdentity>(new FakeSSLIdentity("answer_id"))));
   UniqueRandomIdGenerator ssrc_generator1, ssrc_generator2;
-  CodecLookupHelperForTesting offer_codec_lookup_helper(field_trials);
-  MediaSessionDescriptionFactory offer_factory(
-      nullptr, false, &ssrc_generator1, &offer_tdf, &offer_codec_lookup_helper);
-  CodecLookupHelperForTesting answer_codec_lookup_helper(field_trials);
-  MediaSessionDescriptionFactory answer_factory(nullptr, false,
-                                                &ssrc_generator2, &answer_tdf,
-                                                &answer_codec_lookup_helper);
+  CodecLookupHelperForTesting offer_codec_lookup_helper(env.field_trials());
+  MediaSessionDescriptionFactory offer_factory(nullptr, false, &ssrc_generator1,
+                                               &offer_tdf, &offer_sctpf,
+                                               &offer_codec_lookup_helper, env);
+  CodecLookupHelperForTesting answer_codec_lookup_helper(env.field_trials());
+  MediaSessionDescriptionFactory answer_factory(
+      nullptr, false, &ssrc_generator2, &answer_tdf, &answer_sctpf,
+      &answer_codec_lookup_helper, env);
 
   offer_codec_lookup_helper.GetCodecVendor()->set_audio_codecs(
       VectorFromIndices(kOfferAnswerCodecs, kOfferSendCodecs),
@@ -5063,20 +5101,25 @@ INSTANTIATE_TEST_SUITE_P(MediaSessionDescriptionFactoryTest,
 class VideoCodecsOfferH265LevelIdTest : public testing::Test {
  public:
   VideoCodecsOfferH265LevelIdTest()
-      : tdf_offerer_(field_trials_),
-        tdf_answerer_(field_trials_),
+      : env_(CreateEnvironment()),
+        tdf_offerer_(env_.field_trials()),
+        tdf_answerer_(env_.field_trials()),
         sf_offerer_(nullptr,
                     false,
                     &ssrc_generator_offerer_,
                     &tdf_offerer_,
-                    &codec_lookup_helper_offerer_),
+                    &sctpf_offerer_,
+                    &codec_lookup_helper_offerer_,
+                    env_),
         sf_answerer_(nullptr,
                      false,
                      &ssrc_generator_answerer_,
                      &tdf_answerer_,
-                     &codec_lookup_helper_answerer_),
-        codec_lookup_helper_offerer_(field_trials_),
-        codec_lookup_helper_answerer_(field_trials_) {
+                     &sctpf_answerer_,
+                     &codec_lookup_helper_answerer_,
+                     env_),
+        codec_lookup_helper_offerer_(env_.field_trials()),
+        codec_lookup_helper_answerer_(env_.field_trials()) {
     tdf_offerer_.set_certificate(RTCCertificate::Create(
         std::unique_ptr<SSLIdentity>(new FakeSSLIdentity("offer_id"))));
     tdf_answerer_.set_certificate(RTCCertificate::Create(
@@ -5095,11 +5138,13 @@ class VideoCodecsOfferH265LevelIdTest : public testing::Test {
   }
 
  protected:
-  FieldTrials field_trials_ = CreateTestFieldTrials();
+  Environment env_;
   TransportDescriptionFactory tdf_offerer_;
   TransportDescriptionFactory tdf_answerer_;
   UniqueRandomIdGenerator ssrc_generator_offerer_;
   UniqueRandomIdGenerator ssrc_generator_answerer_;
+  FakeSctpTransportFactory sctpf_offerer_;
+  FakeSctpTransportFactory sctpf_answerer_;
   MediaSessionDescriptionFactory sf_offerer_;
   MediaSessionDescriptionFactory sf_answerer_;
   CodecLookupHelperForTesting codec_lookup_helper_offerer_;
