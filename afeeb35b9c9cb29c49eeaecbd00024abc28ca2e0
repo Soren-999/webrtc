@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362762e2_3507d8cc",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-29T07:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84359321_a42bc9c7",
+      "range": {
+        "startLine": 58,
+        "startChar": 42,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "afeeb35b9c9cb29c49eeaecbd00024abc28ca2e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bef7e69_8b9a59b2",
@@ -164,6 +188,30 @@
       "side": 1,
       "message": "The AI suggestion is weird, you don\u0027t need StrictMock, only MockFunction.\n\nMockFunction\u003cvoid()\u003e callback;\nitem.SubscribeSignal0(callback.AsStdFunction());\nEXPECT_CALL(callback, Call()).Times(1);\nitem.NotifySignal0();",
       "parentUuid": "8bef7e69_8b9a59b2",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 4
+      },
+      "revId": "afeeb35b9c9cb29c49eeaecbd00024abc28ca2e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "250ac4cf_52b31ef2",
+        "filename": "rtc_base/sigslot_trampoline_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-29T07:59:54Z",
+      "side": 1,
+      "message": "Done (but I kept the StrictMock, the error report without it may be wishy-washy).",
+      "parentUuid": "8294cb9a_c242fe2f",
       "range": {
         "startLine": 51,
         "startChar": 0,
