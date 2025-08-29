@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c224467c_23773f82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-29T13:03:34Z",
+      "side": 1,
+      "message": "lgtm % fixes",
+      "revId": "1e51246b3a42b3500eeffb876f38e8724183dce0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09440bf4_4af65a4c",
+        "filename": "pc/peer_connection_header_extension_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-29T13:03:34Z",
+      "side": 1,
+      "message": "GTEST_SKIP() \u003c\u003c \"This test only works with Unified Plan\"; ?",
+      "range": {
+        "startLine": 727,
+        "startChar": 4,
+        "endLine": 727,
+        "endChar": 10
+      },
+      "revId": "1e51246b3a42b3500eeffb876f38e8724183dce0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f97035_fe043e97",
+        "filename": "pc/rtp_transmission_manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-29T13:03:34Z",
+      "side": 1,
+      "message": "std::move(header_extensions) to avoid a copy",
+      "range": {
+        "startLine": 348,
+        "startChar": 10,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "1e51246b3a42b3500eeffb876f38e8724183dce0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
