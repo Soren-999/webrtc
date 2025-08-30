@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b2ec91_16450354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-30T04:01:01Z",
+      "side": 1,
+      "message": "To avoid breaking downstream until sigslot usages are removed, we:\n\n1. Register callbacks in the callback list.\n2. Register the callback list to the original signal.\n3. Continue signaling using the original signal.\nAfter sigslot removal downstream, we will clean up sigslot and use callback list Send to notify.\n\nThanks for reviewing!",
+      "revId": "0c5e9a523ff898372534af5a7dd992c52bcc0e4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
