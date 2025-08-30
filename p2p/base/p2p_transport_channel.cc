@@ -1870,6 +1870,19 @@ void P2PTransportChannel::SwitchSelectedConnectionInternal(
 
   // Create event for candidate pair change.
   if (selected_connection_ && candidate_pair_change_callback_) {
+    if (!selected_connection_->content_name().empty()) {
+      RTC_DCHECK_EQ(transport_name(), selected_connection_->content_name());
+    }
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    auto pair = *GetSelectedCandidatePair();
+    if (!pair.local.transport_name().empty()) {
+      RTC_DCHECK_EQ(transport_name(), pair.local.transport_name());
+    }
+    if (!pair.remote.transport_name().empty()) {
+      RTC_DCHECK_EQ(transport_name(), pair.remote.transport_name());
+    }
+#pragma clang diagnostic pop
     CandidatePairChangeEvent pair_change = {
         .transport_name = transport_name(),
         .selected_candidate_pair = *GetSelectedCandidatePair(),
