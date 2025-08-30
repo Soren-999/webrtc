@@ -907,11 +907,9 @@ void BasicPortAllocatorSession::DisableEquivalentPhases(
 void BasicPortAllocatorSession::AddAllocatedPort(Port* port,
                                                  AllocationSequence* seq) {
   RTC_DCHECK_RUN_ON(network_thread_);
-  if (!port)
-    return;
+  RTC_DCHECK_EQ(port->content_name(), content_name());
 
   RTC_LOG(LS_INFO) << "Adding allocated port for " << content_name();
-  port->set_content_name(content_name());
   port->set_component(component());
   port->set_generation(generation());
   port->set_send_retransmit_count_attribute(
@@ -1453,6 +1451,7 @@ void AllocationSequence::CreateUDPPorts() {
          .network = network_,
          .ice_username_fragment = session_->username(),
          .ice_password = session_->password(),
+         .content_name = session_->content_name(),
          .lna_permission_factory =
              session_->allocator()->lna_permission_factory()},
         udp_socket_.get(), emit_local_candidate_for_anyaddress,
@@ -1465,6 +1464,7 @@ void AllocationSequence::CreateUDPPorts() {
          .network = network_,
          .ice_username_fragment = session_->username(),
          .ice_password = session_->password(),
+         .content_name = session_->content_name(),
          .lna_permission_factory =
              session_->allocator()->lna_permission_factory()},
         session_->allocator()->min_port(), session_->allocator()->max_port(),
@@ -1503,12 +1503,15 @@ void AllocationSequence::CreateTCPPorts() {
   }
 
   std::unique_ptr<Port> port = TCPPort::Create(
-      {.env = session_->allocator()->env(),
-       .network_thread = session_->network_thread(),
-       .socket_factory = session_->socket_factory(),
-       .network = network_,
-       .ice_username_fragment = session_->username(),
-       .ice_password = session_->password()},
+      {
+          .env = session_->allocator()->env(),
+          .network_thread = session_->network_thread(),
+          .socket_factory = session_->socket_factory(),
+          .network = network_,
+          .ice_username_fragment = session_->username(),
+          .ice_password = session_->password(),
+          .content_name = session_->content_name(),
+      },
       session_->allocator()->min_port(), session_->allocator()->max_port(),
       session_->allocator()->allow_tcp_listen());
   if (port) {
@@ -1542,6 +1545,7 @@ void AllocationSequence::CreateStunPorts() {
        .network = network_,
        .ice_username_fragment = session_->username(),
        .ice_password = session_->password(),
+       .content_name = session_->content_name(),
        .lna_permission_factory =
            session_->allocator()->lna_permission_factory()},
       session_->allocator()->min_port(), session_->allocator()->max_port(),
@@ -1611,6 +1615,7 @@ void AllocationSequence::CreateTurnPort(const RelayServerConfig& config,
     args.network = network_;
     args.username = session_->username();
     args.password = session_->password();
+    args.content_name = session_->content_name();
     args.server_address = &(*relay_port);
     args.config = &config;
     args.turn_customizer = session_->allocator()->turn_customizer();
