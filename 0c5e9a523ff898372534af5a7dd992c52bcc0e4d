@@ -16,6 +16,108 @@
       "message": "To avoid breaking downstream until sigslot usages are removed, we:\n\n1. Register callbacks in the callback list.\n2. Register the callback list to the original signal.\n3. Continue signaling using the original signal.\nAfter sigslot removal downstream, we will clean up sigslot and use callback list Send to notify.\n\nThanks for reviewing!",
       "revId": "0c5e9a523ff898372534af5a7dd992c52bcc0e4d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153e986a_8af9e4d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-30T05:47:12Z",
+      "side": 1,
+      "message": "Mostly looks good, a few small issues. (Gemini helped find some).\n\nFor your next conversion target, you may want to look at SignalTrampoline (rtc_base/sigslot_trampoline.h) - a helper I just added to make for less typing \u0026 leaving a consistent trail showing that this is a mid-conversion state.",
+      "revId": "0c5e9a523ff898372534af5a7dd992c52bcc0e4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a79c9c_f4896e2d",
+        "filename": "p2p/base/local_network_access_port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-30T05:47:12Z",
+      "side": 1,
+      "message": "what happens here if the callback is triggered after the test ends?\nIf it can\u0027t happen, add a comment to say so; if it can happen, use a SafeInvocable.",
+      "revId": "0c5e9a523ff898372534af5a7dd992c52bcc0e4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc90526_98f2a08c",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-30T05:47:12Z",
+      "side": 1,
+      "message": "```suggestion\n  // the sigslot directly.\n```",
+      "revId": "0c5e9a523ff898372534af5a7dd992c52bcc0e4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11ad9fb_edab76f3",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-30T05:47:12Z",
+      "side": 1,
+      "message": "Missed this one?",
+      "revId": "0c5e9a523ff898372534af5a7dd992c52bcc0e4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc84e91_4a95fec3",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-30T05:47:12Z",
+      "side": 1,
+      "message": "Why do you use std::function here and absl::AnyInvocable just above?\nAll else being equal, I think you should stick with absl::AnyInvocable.",
+      "revId": "0c5e9a523ff898372534af5a7dd992c52bcc0e4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6300b156_1b5e0090",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-30T05:47:12Z",
+      "side": 1,
+      "message": "Why subscribe twice here?",
+      "revId": "0c5e9a523ff898372534af5a7dd992c52bcc0e4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
