@@ -80,6 +80,10 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   // A unique ID assigned when the connection is created.
   uint32_t id() const { return id_; }
 
+  std::string content_name() const {
+    return port() ? port()->content_name() : "";
+  }
+
   TaskQueueBase* network_thread() const;
 
   // Implementation of virtual methods in CandidatePairInterface.
