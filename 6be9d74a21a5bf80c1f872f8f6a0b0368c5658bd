@@ -16,6 +16,23 @@
       "message": "To avoid breaking downstream until sigslot usages are removed, we:\n\n1. Register callbacks in the callback list.\n2. Register the callback list to the original signal.\n3. Continue signaling using the original signal.\nAfter sigslot removal downstream, we will clean up sigslot and use callback list Send to notify.\n\nThanks for reviewing!",
       "revId": "6be9d74a21a5bf80c1f872f8f6a0b0368c5658bd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6605b5e_a7fc66c0",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-08-30T08:34:14Z",
+      "side": 1,
+      "message": "without having a way to unsubscribe, I wonder if we may run into uaf sitations. The sigslot mechanism automatically disconnects signals when they go out of scope. If an object referenced in a callback has gone out of scope when a callback is issued, how is that guarded against?",
+      "revId": "6be9d74a21a5bf80c1f872f8f6a0b0368c5658bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
