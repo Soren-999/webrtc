@@ -148,6 +148,14 @@ Port::Port(const PortParametersRef& args,
   PostDestroyIfDead(/*delayed=*/true);
   RTC_LOG(LS_INFO) << ToString() << ": Port created with network cost "
                    << network_cost_;
+
+  // This is a temporary solution to support sigslot signals from
+  // downstream. We also register a method to send the callbacks in callback
+  // list. This will no longer be needed once downstream stops using
+  // sigslot.
+  SignalCandidateReady.connect(this, &Port::SendCandidateReadyCallbackList);
+  SignalPortComplete.connect(this, &Port::SendPortCompleteCallbackList);
+  SignalPortError.connect(this, &Port::SendPortErrorCallbackList);
 }
 
 Port::~Port() {
@@ -305,7 +313,7 @@ bool Port::MaybeObfuscateAddress(const Candidate& c, bool is_final) {
 
 void Port::FinishAddingAddress(const Candidate& c, bool is_final) {
   candidates_.push_back(c);
-  SendCandidateReady(c);
+  SignalCandidateReady(this, c);
 
   PostAddAddress(is_final);
 }
@@ -314,6 +322,21 @@ void Port::PostAddAddress(bool is_final) {
   if (is_final) {
     SignalPortComplete(this);
   }
+}
+
+void Port::SubscribePortComplete(absl::AnyInvocable<void(Port*)> callback) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_complete_callback_list_.AddReceiver(std::move(callback));
+}
+
+void Port::SendPortCompleteCallbackList(Port*) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_complete_callback_list_.Send(this);
+}
+
+void Port::SendPortErrorCallbackList(Port*) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_error_callback_list_.Send(this);
 }
 
 void Port::SubscribeCandidateError(
@@ -344,6 +367,11 @@ void Port::SendCandidateReady(const Candidate& candidate) {
   // SignalCandidateReady callback with
   // candidate_ready_callback_list_.Send(this, c);
   SignalCandidateReady(this, candidate);
+}
+
+void Port::SubscribePortError(std::function<void(Port*)> callback) {
+  RTC_DCHECK_RUN_ON(thread_);
+  port_error_callback_list_.AddReceiver(callback);
 }
 
 void Port::AddOrReplaceConnection(Connection* conn) {
