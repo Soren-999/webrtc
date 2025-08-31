@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "867362ef_06ebb46e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-31T16:27:25Z",
+      "side": 1,
+      "message": "Yep, the change was committed on a different branch, which this branch is branching off from, and it wasn\u0027t rebased. (https://webrtc-review.googlesource.com/c/src/+/405200), thanks!",
+      "revId": "cec02c816fd525e91f5e2d66945df5eef9cdceb4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
