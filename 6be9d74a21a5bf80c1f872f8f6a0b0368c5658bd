@@ -51,6 +51,24 @@
       "parentUuid": "a6605b5e_a7fc66c0",
       "revId": "6be9d74a21a5bf80c1f872f8f6a0b0368c5658bd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76938a8b_8d6036ae",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-31T13:43:58Z",
+      "side": 1,
+      "message": "Good point! I think it’s safe as long as we use the sigslot signal, since the callback list is invoked from the signal. After we remove this, it should still be fine because signaling only happens within the Port class (or does it?). If signals are triggered outside the Port class, we’ll need to use a ‘tag’ in the AddReceiver call and the RemoveReceivers API with that tag. I believe Harald plans to implement this in SignalTrampoline. Does that make sense?\nAlso, I think it makes more sense to implement this when we replace the sigslot signal with direct callback invocation. wdyt?",
+      "parentUuid": "39b50019_e59a88f1",
+      "revId": "6be9d74a21a5bf80c1f872f8f6a0b0368c5658bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
