@@ -33,6 +33,24 @@
       "message": "without having a way to unsubscribe, I wonder if we may run into uaf sitations. The sigslot mechanism automatically disconnects signals when they go out of scope. If an object referenced in a callback has gone out of scope when a callback is issued, how is that guarded against?",
       "revId": "6be9d74a21a5bf80c1f872f8f6a0b0368c5658bd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b50019_e59a88f1",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-31T12:50:25Z",
+      "side": 1,
+      "message": "That\u0027s when we have to recommend using a SafeInvocable (if previous code was relying on automatic disconnect), or add an unsubscribe method. I\u0027m going to add a Subscribe-with-tag/Unsubscribe API to SignalTrampoline when I get to a signal where unsubscribe is currently used.",
+      "parentUuid": "a6605b5e_a7fc66c0",
+      "revId": "6be9d74a21a5bf80c1f872f8f6a0b0368c5658bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
