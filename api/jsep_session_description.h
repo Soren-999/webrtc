@@ -54,8 +54,8 @@ class JsepSessionDescription : public SessionDescriptionInterface {
   }
   virtual std::string session_id() const { return session_id_; }
   virtual std::string session_version() const { return session_version_; }
-  virtual SdpType GetType() const { return type_; }
-  virtual std::string type() const { return SdpTypeToString(type_); }
+  virtual SdpType GetType() const { return sdp_type(); }
+  virtual std::string type() const { return SdpTypeToString(sdp_type()); }
   // Allows changing the type. Used for testing.
   virtual bool AddCandidate(const IceCandidate* candidate);
   virtual bool RemoveCandidate(const IceCandidate* candidate);
@@ -69,7 +69,6 @@ class JsepSessionDescription : public SessionDescriptionInterface {
   std::unique_ptr<SessionDescription> description_;
   std::string session_id_;
   std::string session_version_;
-  SdpType type_;
   std::vector<JsepCandidateCollection> candidate_collection_;
 
   bool IsValidMLineIndex(int index) const;

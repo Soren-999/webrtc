@@ -21,6 +21,7 @@
 
 namespace webrtc {
 
+// TODO(tommi): Remove from webrtc.
 class MockSessionDescriptionInterface : public SessionDescriptionInterface {
  public:
   MOCK_METHOD(std::unique_ptr<SessionDescriptionInterface>,
