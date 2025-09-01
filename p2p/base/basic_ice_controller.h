@@ -56,7 +56,7 @@ class BasicIceController : public IceControllerInterface {
 
   bool HasPingableConnection() const override;
 
-  PingResult SelectConnectionToPing(int64_t last_ping_sent_ms) override;
+  PingResult SelectConnectionToPing(Timestamp last_ping_sent) override;
 
   bool GetUseCandidateAttr(const Connection* conn,
                            NominationMode mode,
@@ -79,19 +79,22 @@ class BasicIceController : public IceControllerInterface {
     return !selected_connection_ || selected_connection_->weak();
   }
 
-  int weak_ping_interval() const {
-    return std::max(config_.ice_check_interval_weak_connectivity_or_default(),
-                    config_.ice_check_min_interval_or_default());
+  TimeDelta weak_ping_interval() const {
+    return TimeDelta::Millis(
+        std::max(config_.ice_check_interval_weak_connectivity_or_default(),
+                 config_.ice_check_min_interval_or_default()));
   }
 
-  int strong_ping_interval() const {
-    return std::max(config_.ice_check_interval_strong_connectivity_or_default(),
-                    config_.ice_check_min_interval_or_default());
+  TimeDelta strong_ping_interval() const {
+    return TimeDelta::Millis(
+        std::max(config_.ice_check_interval_strong_connectivity_or_default(),
+                 config_.ice_check_min_interval_or_default()));
   }
 
-  int check_receiving_interval() const {
-    return std::max(MIN_CHECK_RECEIVING_INTERVAL,
-                    config_.receiving_timeout_or_default() / 10);
+  TimeDelta check_receiving_interval() const {
+    return TimeDelta::Millis(
+        std::max(MIN_CHECK_RECEIVING_INTERVAL,
+                 config_.receiving_timeout_or_default() / 10));
   }
 
   const Connection* FindOldestConnectionNeedingTriggeredCheck(Timestamp now);

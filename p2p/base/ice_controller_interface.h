@@ -17,6 +17,8 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "p2p/base/connection.h"
 #include "p2p/base/ice_switch_reason.h"
 #include "p2p/base/ice_transport_internal.h"
@@ -78,9 +80,15 @@ class IceControllerInterface {
   // This represents the result of a call to SelectConnectionToPing.
   struct PingResult {
     PingResult(const Connection* conn, int _recheck_delay_ms)
-        : connection(conn ? std::optional<const Connection*>(conn)
-                          : std::nullopt),
+        : connection(conn ? std::optional(conn) : std::nullopt),
           recheck_delay_ms(_recheck_delay_ms) {}
+    PingResult(const Connection* conn, TimeDelta recheck_delay)
+        : connection(conn ? std::optional(conn) : std::nullopt),
+          recheck_delay_ms(recheck_delay.ms()) {}
+
+    TimeDelta recheck_delay() const {
+      return TimeDelta::Millis(recheck_delay_ms);
+    }
 
     // Connection that we should (optionally) ping.
     const std::optional<const Connection*> connection;
@@ -122,7 +130,11 @@ class IceControllerInterface {
   virtual bool HasPingableConnection() const = 0;
 
   // Select a connection to Ping, or nullptr if none.
-  virtual PingResult SelectConnectionToPing(int64_t last_ping_sent_ms) = 0;
+  // TODO: bugs.webrtc.org/42223979 - make pure virtual when implemented by
+  // downstream.
+  virtual PingResult SelectConnectionToPing(Timestamp last_ping_sent) {
+    return SelectConnectionToPing(last_ping_sent.ms());
+  }
 
   // Compute the "STUN_ATTR_USE_CANDIDATE" for `conn`.
   virtual bool GetUseCandidateAttr(const Connection* conn,
@@ -145,6 +157,14 @@ class IceControllerInterface {
 
   // Prune connections.
   virtual std::vector<const Connection*> PruneConnections() = 0;
+
+ private:
+  // TODO: bugs.webrtc.org/42223979 - Remove when downstream implementaions are
+  // removed.
+  virtual PingResult SelectConnectionToPing(int64_t /*last_ping_sent_ms*/) {
+    RTC_DCHECK_NOTREACHED();
+    return {nullptr, 0};
+  }
 };
 
 }  //  namespace webrtc
