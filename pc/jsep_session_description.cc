@@ -155,8 +155,12 @@ std::unique_ptr<SessionDescriptionInterface> CreateSessionDescription(
   return std::move(jsep_description);
 }
 
-JsepSessionDescription::JsepSessionDescription(SdpType type) : type_(type) {}
+JsepSessionDescription::JsepSessionDescription(SdpType type)
+    : SessionDescriptionInterface(type) {}
 
+// This constructor is deprecated, not used in webrtc and not a part of an API.
+// Error handling is intentionally ommitted for the call to SdpTypeFromString()
+// since the behavior of the constructor can't
 JsepSessionDescription::JsepSessionDescription(const std::string& type)
     : JsepSessionDescription(SdpTypeFromStringOrDie(type)) {}
 
@@ -165,10 +169,10 @@ JsepSessionDescription::JsepSessionDescription(
     std::unique_ptr<SessionDescription> description,
     absl::string_view session_id,
     absl::string_view session_version)
-    : description_(std::move(description)),
+    : SessionDescriptionInterface(type),
+      description_(std::move(description)),
       session_id_(session_id),
-      session_version_(session_version),
-      type_(type) {
+      session_version_(session_version) {
   RTC_DCHECK(description_);
   candidate_collection_.resize(number_of_mediasections());
 }
@@ -191,7 +195,7 @@ bool JsepSessionDescription::Initialize(
 
 std::unique_ptr<SessionDescriptionInterface> JsepSessionDescription::Clone()
     const {
-  auto new_description = std::make_unique<JsepSessionDescription>(type_);
+  auto new_description = std::make_unique<JsepSessionDescription>(sdp_type());
   new_description->session_id_ = session_id_;
   new_description->session_version_ = session_version_;
   if (description_) {

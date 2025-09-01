@@ -54,8 +54,8 @@ class JsepSessionDescription final : public SessionDescriptionInterface {
   }
   std::string session_id() const override { return session_id_; }
   std::string session_version() const override { return session_version_; }
-  SdpType GetType() const override { return type_; }
-  std::string type() const override { return SdpTypeToString(type_); }
+  SdpType GetType() const override { return sdp_type(); }
+  std::string type() const override { return SdpTypeToString(sdp_type()); }
   // Allows changing the type. Used for testing.
   bool AddCandidate(const IceCandidate* candidate) override;
   bool RemoveCandidate(const IceCandidate* candidate) override;
@@ -69,7 +69,6 @@ class JsepSessionDescription final : public SessionDescriptionInterface {
   std::unique_ptr<SessionDescription> description_;
   std::string session_id_;
   std::string session_version_;
-  const SdpType type_;
   std::vector<JsepCandidateCollection> candidate_collection_;
 
   bool IsValidMLineIndex(int index) const;
