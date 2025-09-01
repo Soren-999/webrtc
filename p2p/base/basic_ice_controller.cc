@@ -125,7 +125,7 @@ bool BasicIceController::HasPingableConnection() const {
 }
 
 IceControllerInterface::PingResult BasicIceController::SelectConnectionToPing(
-    int64_t last_ping_sent_ms) {
+    Timestamp last_ping_sent) {
   // When the selected connection is not receiving or not writable, or any
   // active connection has not been pinged enough times, use the weak ping
   // interval.
@@ -134,17 +134,16 @@ IceControllerInterface::PingResult BasicIceController::SelectConnectionToPing(
         return conn->active() &&
                conn->num_pings_sent() < MIN_PINGS_AT_WEAK_PING_INTERVAL;
       });
-  int ping_interval = (weak() || need_more_pings_at_weak_interval)
-                          ? weak_ping_interval()
-                          : strong_ping_interval();
+  TimeDelta ping_interval = (weak() || need_more_pings_at_weak_interval)
+                                ? weak_ping_interval()
+                                : strong_ping_interval();
 
   const Connection* conn = nullptr;
-  if (Connection::AlignTime(env_.clock().CurrentTime()).ms() >=
-      last_ping_sent_ms + ping_interval) {
+  if (Connection::AlignTime(env_.clock().CurrentTime()) >=
+      last_ping_sent + ping_interval) {
     conn = FindNextPingableConnection();
   }
-  PingResult res(conn, std::min(ping_interval, check_receiving_interval()));
-  return res;
+  return PingResult(conn, std::min(ping_interval, check_receiving_interval()));
 }
 
 void BasicIceController::MarkConnectionPinged(const Connection* conn) {
@@ -278,7 +277,7 @@ TimeDelta BasicIceController::CalculateActiveWritablePingInterval(
   // Ping each connection at a higher rate at least
   // MIN_PINGS_AT_WEAK_PING_INTERVAL times.
   if (conn->num_pings_sent() < MIN_PINGS_AT_WEAK_PING_INTERVAL) {
-    return TimeDelta::Millis(weak_ping_interval());
+    return weak_ping_interval();
   }
 
   TimeDelta stable_interval = TimeDelta::Millis(
