@@ -16,6 +16,23 @@
       "message": "The author signed the CLA",
       "revId": "6ea7a206d274d990d0386874e5e6820b34370f05",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57da70db_81da3305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-09-01T06:22:15Z",
+      "side": 1,
+      "message": "Checked that the author is in the AUTHORS file, too.\n\nThank you for your contribution to WebRTC!",
+      "revId": "6ea7a206d274d990d0386874e5e6820b34370f05",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
