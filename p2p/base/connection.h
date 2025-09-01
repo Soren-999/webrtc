@@ -436,9 +436,7 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   // While users pass in `TimeMillis()` as current time, use the same rounding.
   // At the same time steer users into passing time using `Timestamp` type
   // queried from a Clock.
-  static constexpr Timestamp AlignTime(Timestamp time) {
-    return Timestamp::Millis(time.us() / 1000);
-  }
+  static constexpr Timestamp AlignTime(Timestamp time) { return time; }
 
  protected:
   // A ConnectionRequest is a simple STUN ping used to determine writability.
