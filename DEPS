@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '8cc2538023ba369d647b80d7f9f955036a43faf1',
+  'chromium_revision': '9e3fe6877f14b6c869b6e7040becfc3e7ad1d7e2',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@8b56edebcbe137792dde4d0080e5a50f896beed2',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@8a606f4333d9e44ad7ef89a7418bed45cb0a6e26',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@1c01106921a36ef03694911f9fc38ac3aaa976b9',
+    'https://chromium.googlesource.com/chromium/src/testing@b306b515a7937b3d9b4aaa90cbf1016c869ee75b',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@75d337208257a84e4e2fafff284af52179174fc1',
+    'https://chromium.googlesource.com/chromium/src/third_party@f3ea2d63143c9edef5259a33dc2206dad884f75d',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -559,7 +559,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/kotlin_stdlib',
-              'version': 'yvQWpghyvahxBY39Wf-J0BlhSCKm66GR8qatP1sh_-IC',
+              'version': 'oWawDQgUnvOKIXGZEvlJh9_3V_8yrKEM1C3TH9si7QkC',
           },
       ],
       'condition': 'checkout_android',
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@f72cb35179c79d93164b3ba14c192f791f4dd403',
+    'https://chromium.googlesource.com/chromium/src/tools@517cacfc81a7f2623e5939ec754f846acbaf3abb',
 
   'src/third_party/espresso': {
       'packages': [
