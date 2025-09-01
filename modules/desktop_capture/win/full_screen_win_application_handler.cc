@@ -130,7 +130,7 @@ FullScreenPowerPointHandler::FullScreenPowerPointHandler(
     DesktopCapturer::SourceId sourceId)
     : FullScreenApplicationHandler(sourceId),
       was_slide_show_created_after_capture_started_(false),
-      full_screen_detector_result_(FullScreenDetectorResult::kUnknown) {}
+      full_screen_detector_result_(FullScreenDetectorResult::kUnknown), editor_source_id_(0) {}
 
 DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
@@ -139,7 +139,7 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     return 0;
   }
 
-  HWND original_window = reinterpret_cast<HWND>(GetSourceId());
+  HWND original_window = reinterpret_cast<HWND>(editor_source_id_ ? editor_source_id_ : GetSourceId());
   if (GetWindowType(original_window) != WindowType::kEditor) {
     return 0;
   }
@@ -199,6 +199,49 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     RecordFullScreenDetectorResult(result);
   }
   return full_screen_slide_show_id;
+}
+
+DesktopCapturer::SourceId FullScreenPowerPointHandler::FindEditorWindow(
+    const DesktopCapturer::SourceList& window_list) const {
+  if (window_list.empty()) {
+    return 0;
+  }
+
+  HWND original_window = reinterpret_cast<HWND>(GetSourceId());
+  if (GetWindowType(original_window) != WindowType::kSlideShow) {
+    return 0;
+  }
+
+  DesktopCapturer::SourceList powerpoint_windows = GetProcessWindows(
+      window_list, WindowProcessId(original_window), original_window);
+
+  // No relevant windows with the same process id as the `original_window` were
+  // found.
+  if (powerpoint_windows.empty()) {
+    return 0;
+  }
+// TODO: add  was_slide_show_created_after_capture_started_ = true;
+  std::unordered_set<DesktopCapturer::SourceId> editor_ids; 
+  const std::string original_document_title =
+      GetDocumentTitleFromEditor(original_window);
+  auto result = full_screen_detector_result_;
+  for (const auto& source : powerpoint_windows) {
+    HWND window = reinterpret_cast<HWND>(source.id);
+    // Looking for editor document for the corresponding fullscreen slide show window.
+    if (GetWindowType(window) == WindowType::kEditor &&
+        GetDocumentTitleFromEditor(window) == original_document_title) {
+          editor_ids.insert(source.id);
+    }
+  }
+
+  if(editor_ids.size() != 1){
+    // If `editor_ids` has more than one id, then there are multiple open editors with the same title as the full screen slide show and then there's no way of knowing which editor has opened the
+    // slide show.
+    // TODO: maybe add logging here for when editor is not found.
+    return 0;
+  }
+  editor_source_id_ = editor_ids[0];
+  return editor_source_id_;
 }
 
 void FullScreenPowerPointHandler::SetSlideShowCreationStateForTest(

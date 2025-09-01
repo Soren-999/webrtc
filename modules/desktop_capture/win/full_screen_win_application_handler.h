@@ -67,6 +67,7 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   bool IsSlideShowWindow(HWND window) const;
 
   mutable bool was_slide_show_created_after_capture_started_;
+  DesktopCapturer::SourceId const editor_source_id;
 
   mutable FullScreenDetectorResult full_screen_detector_result_;
 };
