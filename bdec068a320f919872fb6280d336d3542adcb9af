@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97d4830_48419b59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-01T11:48:30Z",
+      "side": 1,
+      "message": "Seems straightforward. And illustrates just how much preallocation costs....",
+      "revId": "bdec068a320f919872fb6280d336d3542adcb9af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
