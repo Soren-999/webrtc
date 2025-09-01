@@ -10,7 +10,6 @@
 
 #ifndef P2P_BASE_PACKET_TRANSPORT_INTERNAL_H_
 #define P2P_BASE_PACKET_TRANSPORT_INTERNAL_H_
-
 #include <cstddef>
 #include <optional>
 #include <string>
@@ -22,6 +21,7 @@
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
+#include "rtc_base/sigslot_trampoline.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
@@ -70,6 +70,13 @@ class RTC_EXPORT PacketTransportInternal : public sigslot::has_slots<> {
 
   // Emitted when the writable state, represented by `writable()`, changes.
   sigslot::signal1<PacketTransportInternal*> SignalWritableState;
+  void NotifyWritableState(PacketTransportInternal* transport) {
+    SignalWritableState(transport);
+  }
+  void SubscribeWritableState(
+      absl::AnyInvocable<void(PacketTransportInternal*)> callback) {
+    writable_state_trampoline_.Subscribe(std::move(callback));
+  }
 
   //  Emitted when the PacketTransportInternal is ready to send packets. "Ready
   //  to send" is more sensitive than the writable state; a transport may be
@@ -77,9 +84,23 @@ class RTC_EXPORT PacketTransportInternal : public sigslot::has_slots<> {
   //  underlying transport's socket buffer may be full, as indicated by
   //  SendPacket's return code and/or GetError.
   sigslot::signal1<PacketTransportInternal*> SignalReadyToSend;
+  void NotifyReadyToSend(PacketTransportInternal* transport) {
+    SignalReadyToSend(transport);
+  }
+  void SubscribeReadyToSend(
+      absl::AnyInvocable<void(PacketTransportInternal*)> callback) {
+    ready_to_send_trampoline_.Subscribe(std::move(callback));
+  }
 
   // Emitted when receiving state changes to true.
   sigslot::signal1<PacketTransportInternal*> SignalReceivingState;
+  void NotifyReceivingState(PacketTransportInternal* transport) {
+    SignalReceivingState(transport);
+  }
+  void SubscribeReceivingState(
+      absl::AnyInvocable<void(PacketTransportInternal*)> callback) {
+    receiving_state_trampoline_.Subscribe(std::move(callback));
+  }
 
   // Callback is invoked each time a packet is received on this channel.
   void RegisterReceivedPacketCallback(
@@ -92,9 +113,25 @@ class RTC_EXPORT PacketTransportInternal : public sigslot::has_slots<> {
   // Signalled each time a packet is sent on this channel.
   sigslot::signal2<PacketTransportInternal*, const SentPacketInfo&>
       SignalSentPacket;
+  void NotifySentPacket(PacketTransportInternal* transport,
+                        const SentPacketInfo& packet_info) {
+    SignalSentPacket(transport, packet_info);
+  }
+  void SubscribeSentPacket(
+      absl::AnyInvocable<void(PacketTransportInternal*, const SentPacketInfo&)>
+          callback) {
+    sent_packet_trampoline_.Subscribe(std::move(callback));
+  }
 
   // Signalled when the current network route has changed.
   sigslot::signal1<std::optional<NetworkRoute>> SignalNetworkRouteChanged;
+  void NotifyNetworkRouteChanged(std::optional<NetworkRoute> network_route) {
+    SignalNetworkRouteChanged(network_route);
+  }
+  void SubscribeNetworkRouteChanged(
+      absl::AnyInvocable<void(std::optional<NetworkRoute>)> callback) {
+    network_route_changed_trampoline_.Subscribe(std::move(callback));
+  }
 
   // Signalled when the transport is closed.
   void SetOnCloseCallback(absl::AnyInvocable<void() &&> callback);
@@ -112,6 +149,21 @@ class RTC_EXPORT PacketTransportInternal : public sigslot::has_slots<> {
   CallbackList<PacketTransportInternal*, const ReceivedIpPacket&>
       received_packet_callback_list_ RTC_GUARDED_BY(&network_checker_);
   absl::AnyInvocable<void() &&> on_close_;
+  SignalTrampoline<PacketTransportInternal,
+                   &PacketTransportInternal::SignalWritableState>
+      writable_state_trampoline_;
+  SignalTrampoline<PacketTransportInternal,
+                   &PacketTransportInternal::SignalReadyToSend>
+      ready_to_send_trampoline_;
+  SignalTrampoline<PacketTransportInternal,
+                   &PacketTransportInternal::SignalReceivingState>
+      receiving_state_trampoline_;
+  SignalTrampoline<PacketTransportInternal,
+                   &PacketTransportInternal::SignalSentPacket>
+      sent_packet_trampoline_;
+  SignalTrampoline<PacketTransportInternal,
+                   &PacketTransportInternal::SignalNetworkRouteChanged>
+      network_route_changed_trampoline_;
 };
 
 }  //  namespace webrtc
