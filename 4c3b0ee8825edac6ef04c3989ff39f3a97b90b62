@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eaacb90_a2a4da31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-01T07:32:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to need any safeties (yet).",
+      "revId": "4c3b0ee8825edac6ef04c3989ff39f3a97b90b62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
