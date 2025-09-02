@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bafca6_08d4f029",
+        "filename": "api/environment/deprecated_global_field_trials.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-02T11:14:07Z",
+      "side": 1,
+      "message": "Since this is still part of api/, should there be advice here on when it\u0027s appropriate to use this?\n\nAlso: Any time we have Deprecated in a name, I itch to see a bug reference that explains when it\u0027s going to go away, and why.",
+      "revId": "c6e6b34674af197470fb0169300678f4f92b7c6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
