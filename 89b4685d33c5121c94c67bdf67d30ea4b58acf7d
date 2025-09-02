@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbcd3ca_ab6079fe",
+        "filename": "infra/specs/variants.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 6193
+      },
+      "writtenOn": "2025-09-02T07:38:52Z",
+      "side": 1,
+      "message": "26?",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "89b4685d33c5121c94c67bdf67d30ea4b58acf7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
