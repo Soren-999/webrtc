@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c47acc4_64bdac5d",
+        "filename": "pc/peer_connection_histogram_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-02T15:52:26Z",
+      "side": 1,
+      "message": "please spell out type here\n(return type of make_unique is well known, but return type of SdpDeserialize is not)",
+      "range": {
+        "startLine": 695,
+        "startChar": 2,
+        "endLine": 695,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b66ccc5f_298a72d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_histogram_unittest.cc",
+              "range": {
+                "startLine": 695,
+                "startChar": 0,
+                "endLine": 696,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSessionDescriptionInterface\u003e offer \u003d\n      SdpDeserialize(SdpType::kOffer, sdp_with_candidates_str);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843738d1_07645ed8",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-02T15:52:26Z",
+      "side": 1,
+      "message": "may be better annotate that is is nullable than duplicate default value that doesn\u0027t really matter for the implementation:\n\n`SdpParseError* absl_nullable error`",
+      "range": {
+        "startLine": 3382,
+        "startChar": 4,
+        "endLine": 3382,
+        "endChar": 37
+      },
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da4618f_f7960cfd",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3406,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-02T15:52:26Z",
+      "side": 1,
+      "message": "please spell out type here.\n\nbtw, `CreateSessionDescription` may return nullptr.\nDo you want to check that (either return nullptr too, or use DCHECK to note it shouldn\u0027t return null in this case)",
+      "range": {
+        "startLine": 3406,
+        "startChar": 2,
+        "endLine": 3406,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11bbaf74_68f63f0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp.cc",
+              "range": {
+                "startLine": 3406,
+                "startChar": 0,
+                "endLine": 3408,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSessionDescriptionInterface\u003e description \u003d\n      CreateSessionDescription(sdp_type, session_id, session_version,\n                               std::move(desc));\n  if (!description) {\n    return nullptr;\n  }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6961589_8e7d7efc",
+        "filename": "pc/webrtc_sdp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-02T15:52:26Z",
+      "side": 1,
+      "message": "nit: the most recent recommended go/todo-style is \n`TODO: bugs.webrtc.org/442220720 - Mark as deprecated and favour`\n\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#comments",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7762dc14_826b3a53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp.h",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "// TODO: bugs.webrtc.org/442220720 - Mark as deprecated and favour\n"
+            }
+          ]
+        }
+      ],
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696f8de6_8ed9a924",
+        "filename": "pc/webrtc_sdp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-02T15:52:26Z",
+      "side": 1,
+      "message": "you might also annotate the return type as absl_nullable too:\n\n`absl_nullable std::unique_ptr\u003cSessionDescriptionInterface\u003e SdpDeserialize(`",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3176bb36_31e63f11",
+        "filename": "test/pc/e2e/sdp/sdp_changer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-02T15:52:26Z",
+      "side": 1,
+      "message": "expand this auto",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5a6dc77_8a0ad43b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/pc/e2e/sdp/sdp_changer.cc",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSessionDescriptionInterface\u003e patched_offer \u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef08736d_0caa822e",
+        "filename": "test/pc/e2e/sdp/sdp_changer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-02T15:52:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 500,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39d085de_d369ae88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/pc/e2e/sdp/sdp_changer.cc",
+              "range": {
+                "startLine": 500,
+                "startChar": 0,
+                "endLine": 501,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSessionDescriptionInterface\u003e patched_answer \u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
