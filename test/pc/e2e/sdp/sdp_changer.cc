@@ -310,9 +310,9 @@ LocalAndRemoteSdp SignalingInterceptor::PatchVp8Offer(
 
   // Create patched offer.
   auto patched_offer =
-      std::make_unique<JsepSessionDescription>(SdpType::kOffer);
-  patched_offer->Initialize(std::move(desc), offer->session_id(),
-                            offer->session_version());
+      CreateSessionDescription(SdpType::kOffer, offer->session_id(),
+                               offer->session_version(), std::move(desc));
+
   return LocalAndRemoteSdp(std::move(offer), std::move(patched_offer));
 }
 
@@ -498,9 +498,9 @@ LocalAndRemoteSdp SignalingInterceptor::PatchVp8Answer(
   desc->set_transport_infos(transport_infos);
 
   auto patched_answer =
-      std::make_unique<JsepSessionDescription>(SdpType::kAnswer);
-  patched_answer->Initialize(std::move(desc), answer->session_id(),
-                             answer->session_version());
+      CreateSessionDescription(SdpType::kAnswer, answer->session_id(),
+                               answer->session_version(), std::move(desc));
+
   return LocalAndRemoteSdp(std::move(answer), std::move(patched_answer));
 }
 
