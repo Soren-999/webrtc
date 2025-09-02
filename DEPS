@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '4662f7d7fa79e0349faac1f2fa4f398f1d3b62cd',
+  'chromium_revision': 'af4c4b4a345d0ad4a3f8aa22f873f21587a1a6e3',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@d95f6cbc04a5d4671a7d0cb7b06447018dcf637b',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@936d2f6f45b27750b18c69cc81b6ce74f751d2c4',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@10f4b7f436ee88ade6205abe6931cc1c6c99ad30',
+    'https://chromium.googlesource.com/chromium/src/testing@b92c84732c2269b50cb6f6889de201a29462c997',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@89c993bf9f8f2ec85a3d4f7c6dca43616a738e72',
+    'https://chromium.googlesource.com/chromium/src/third_party@ba08c0956cfe58b49a4fb8ef1eec18d8ab6cc186',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -337,7 +337,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@f7f5a32b3e9582092d8a4511acec036a09ae8524',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@46f8689c0b3999bd4b3a60adef01ceb3d8c0071f',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@03855c3d7eeef29b35cc8fb8c486167da6aaade1',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@92fb77dfd4d86aa120730359f5e4d6bb47f1c129',
 
@@ -493,7 +493,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@3f41e54ae17d53d4a39feecad64c3d3e6871b219',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@83ad19235f633ab5ac843b3e977d53f4b7b042a5',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@9e751092c9498b84bbb77e2e0689ef9f50fe608f',
   'src/third_party/flatbuffers/src':
@@ -599,7 +599,7 @@ deps = {
   'src/third_party/libvpx/source/libvpx':
     'https://chromium.googlesource.com/webm/libvpx.git@b122dc0932009e78f928386c5081bb69d3c2de5c',
   'src/third_party/libyuv':
-    'https://chromium.googlesource.com/libyuv/libyuv.git@36edc5fa8b2da5aa00b8c2c68b25ffd64219d0ba',
+    'https://chromium.googlesource.com/libyuv/libyuv.git@c00b83884e1f383960c8c174951c2c6fe9a953b6',
   'src/third_party/lss': {
     'url': 'https://chromium.googlesource.com/linux-syscall-support.git@ed31caa60f20a4f6569883b2d752ef7522de51e0',
     'condition': 'checkout_android or checkout_linux',
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@639ffa991413c07124d3845c9817a6439d8543ad',
+    'https://chromium.googlesource.com/chromium/src/tools@19a77c146fb72af6ae6dc1eb58d940e86d3805ae',
 
   'src/third_party/espresso': {
       'packages': [
@@ -691,7 +691,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'hK7kZXLivRFo_eXrUmSCyol5YhFDB42Qy3Pm3p6pY6sC',
+          'version': 'PZIMSQQlA-lyFob400zXKrWJc17eh0huam1uufEo8WcC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -789,15 +789,15 @@ deps = {
       'packages': [
         {
           'package': 'infra/tools/luci/cas/${{platform}}',
-          'version': 'git_revision:75f092b40e0df438e12c879c8cfff14f6de4d39c',
+          'version': 'git_revision:0ff6e38043daec0a3e3bea265820a63eab6bf21d',
         },
         {
           'package': 'infra/tools/luci/isolate/${{platform}}',
-          'version': 'git_revision:75f092b40e0df438e12c879c8cfff14f6de4d39c',
+          'version': 'git_revision:0ff6e38043daec0a3e3bea265820a63eab6bf21d',
         },
         {
           'package': 'infra/tools/luci/swarming/${{platform}}',
-          'version': 'git_revision:75f092b40e0df438e12c879c8cfff14f6de4d39c',
+          'version': 'git_revision:0ff6e38043daec0a3e3bea265820a63eab6bf21d',
         }
       ],
       'dep_type': 'cipd',
