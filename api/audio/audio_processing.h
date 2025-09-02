@@ -213,7 +213,9 @@ class RTC_EXPORT AudioProcessing : public RefCountInterface {
 
     // TODO(bugs.webrtc.org/357281131): Deprecated. Stop using and remove.
     // Enables transient suppression.
-    struct TransientSuppression {
+    struct [[deprecated(
+        "This feature is deprecated and will be "
+        "removed.")]] TransientSuppression {
       bool enabled = false;
     } transient_suppression;
 
@@ -274,7 +276,8 @@ class RTC_EXPORT AudioProcessing : public RefCountInterface {
       struct AnalogGainController {
         bool enabled = true;
         // TODO(bugs.webrtc.org/7494): Deprecated. Stop using and remove.
-        int startup_min_volume = 0;
+        [[deprecated("This field is deprecated and will be removed.")]] int
+            startup_min_volume = 0;
         // Lowest analog microphone level that will be applied in response to
         // clipping.
         int clipped_level_min = 70;
@@ -496,7 +499,8 @@ class RTC_EXPORT AudioProcessing : public RefCountInterface {
   // directly to `ProcessStream()` and `ProcessReverseStream()` is permissible.
   // If the parameters are known at init-time though, they may be provided.
   // TODO(webrtc:5298): Change to return void.
-  virtual int Initialize() = 0;
+  [[deprecated("Use Initialize(const ProcessingConfig&) instead.")]] virtual int
+  Initialize() = 0;
 
   // The int16 interfaces require:
   //   - only `NativeRate`s be used
@@ -655,7 +659,8 @@ class RTC_EXPORT AudioProcessing : public RefCountInterface {
   // during a call). If there are no remote tracks some of the stats will not be
   // set by AudioProcessing, because they only make sense if there is at least
   // one remote track.
-  virtual AudioProcessingStats GetStatistics(bool has_remote_tracks) = 0;
+  [[deprecated("Use GetStatistics() instead.")]] virtual AudioProcessingStats
+  GetStatistics(bool has_remote_tracks) = 0;
 
   // Returns the last applied configuration.
   virtual AudioProcessing::Config GetConfig() const = 0;

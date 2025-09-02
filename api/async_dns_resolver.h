@@ -92,7 +92,9 @@ class AsyncDnsResolverFactoryInterface {
   // For backwards compatibility, will be deprecated and removed.
   // One has to do a separate Start() call on the
   // resolver to start name resolution.
-  virtual std::unique_ptr<AsyncDnsResolverInterface> Create() = 0;
+  [[deprecated("Use CreateAndResolve instead")]] virtual std::unique_ptr<
+      AsyncDnsResolverInterface>
+  Create() = 0;
 };
 
 }  // namespace webrtc
