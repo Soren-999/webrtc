@@ -128,7 +128,10 @@ rtc_source_set("channel_interface") {
 }
 
 rtc_library("dtls_srtp_transport") {
-  visibility = [ ":*" ]
+  visibility = [
+   "*", # TODO remove
+    ":*",
+  ]
   sources = [
     "dtls_srtp_transport.cc",
     "dtls_srtp_transport.h",
@@ -143,11 +146,13 @@ rtc_library("dtls_srtp_transport") {
     "../rtc_base:checks",
     "../rtc_base:logging",
     "../rtc_base:ssl_adapter",
+    "../rtc_base/system:rtc_export",
   ]
 }
 
 rtc_library("dtls_transport") {
   visibility = [
+   "*", # TODO remove
     ":*",
     "../test/*",
   ]
@@ -169,6 +174,7 @@ rtc_library("dtls_transport") {
     "../rtc_base:ssl_adapter",
     "../rtc_base:threading",
     "../rtc_base/synchronization:mutex",
+    "../rtc_base/system:rtc_export",
   ]
 }
 

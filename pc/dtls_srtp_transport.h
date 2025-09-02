@@ -22,13 +22,14 @@
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "pc/srtp_transport.h"
 #include "rtc_base/buffer.h"
+#include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
 
 // The subclass of SrtpTransport is used for DTLS-SRTP. When the DTLS handshake
 // is finished, it extracts the keying materials from DtlsTransport and
 // configures the SrtpSessions in the base class.
-class DtlsSrtpTransport : public SrtpTransport {
+class RTC_EXPORT DtlsSrtpTransport : public SrtpTransport {
  public:
   DtlsSrtpTransport(bool rtcp_mux_enabled, const FieldTrialsView& field_trials);
 

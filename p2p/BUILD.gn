@@ -315,6 +315,7 @@ rtc_library("dtls_transport") {
     "../rtc_base/network:received_packet",
     "../rtc_base/network:sent_packet",
     "../rtc_base/system:no_unique_address",
+    "../rtc_base/system:rtc_export",
     "//third_party/abseil-cpp/absl/functional:any_invocable",
     "//third_party/abseil-cpp/absl/memory",
     "//third_party/abseil-cpp/absl/strings:string_view",
@@ -349,6 +350,7 @@ rtc_library("dtls_transport_internal") {
     "//third_party/abseil-cpp/absl/base:core_headers",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
+  visibility = [ "*" ] # TODO remove
 }
 
 rtc_source_set("ice_agent_interface") {

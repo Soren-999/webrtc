@@ -17,7 +17,10 @@ group("crypto") {
 }
 
 rtc_library("options") {
-  visibility = [ "*" ]
+  visibility = [
+    "*",
+    "//third_party/blink/renderer/modules/rtc_transport:__pkg__",
+  ]
   sources = [
     "crypto_options.cc",
     "crypto_options.h",

@@ -21,6 +21,7 @@
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "pc/ice_transport.h"
 #include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/system/rtc_export.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -30,7 +31,7 @@ class IceTransportWithPointer;
 
 // This implementation wraps a webrtc::DtlsTransportInternalImpl, and takes
 // ownership of it.
-class DtlsTransport : public DtlsTransportInterface {
+class RTC_EXPORT DtlsTransport : public DtlsTransportInterface {
  public:
   // This object must be constructed and updated on a consistent thread,
   // the same thread as the one the webrtc::DtlsTransportInternal object

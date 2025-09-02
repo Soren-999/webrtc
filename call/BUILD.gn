@@ -129,6 +129,7 @@ rtc_library("rtp_interfaces") {
     "../rtc_base:checks",
     "../rtc_base:network_route",
     "../rtc_base:stringutils",
+    "../rtc_base/system:rtc_export",
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
@@ -157,6 +158,7 @@ rtc_library("rtp_receiver") {
     "../rtc_base/containers:flat_map",
     "../rtc_base/containers:flat_set",
     "../rtc_base/system:no_unique_address",
+    "../rtc_base/system:rtc_export",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }

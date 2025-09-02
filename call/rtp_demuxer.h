@@ -19,6 +19,7 @@
 #include "absl/strings/string_view.h"
 #include "rtc_base/containers/flat_map.h"
 #include "rtc_base/containers/flat_set.h"
+#include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
 
@@ -27,7 +28,7 @@ class RtpPacketSinkInterface;
 
 // This struct describes the criteria that will be used to match packets to a
 // specific sink.
-class RtpDemuxerCriteria {
+class RTC_EXPORT RtpDemuxerCriteria {
  public:
   explicit RtpDemuxerCriteria(absl::string_view mid,
                               absl::string_view rsid = absl::string_view());
