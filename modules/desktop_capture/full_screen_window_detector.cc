@@ -39,6 +39,16 @@ DesktopCapturer::SourceId FullScreenWindowDetector::FindFullScreenWindow(
   return app_handler_->FindFullScreenWindow(window_list_, last_update_time_ms_);
 }
 
+
+DesktopCapturer::SourceId FullScreenWindowDetector::FindEditorWindow(
+    DesktopCapturer::SourceId original_source_id) {
+  if (app_handler_ == nullptr ||
+      app_handler_->GetSourceId() != original_source_id) {
+    return 0;
+  }
+  return app_handler_->FindFullScreenWindow(window_list_, last_update_time_ms_);
+}
+
 void FullScreenWindowDetector::UpdateWindowListIfNeeded(
     DesktopCapturer::SourceId original_source_id,
     FunctionView<bool(DesktopCapturer::SourceList*)> get_sources) {

@@ -172,6 +172,9 @@ class WgcCapturerWin : public DesktopCapturer {
   // is used as a fallback capturer.
   bool allow_delayed_capturable_check_ = false;
 
+  bool found_editor_for_chosen_slide_show_ = false;
+
+
   // A Direct3D11 device that is shared amongst the WgcCaptureSessions, who
   // require one to perform the capture.
   Microsoft::WRL::ComPtr<::ID3D11Device> d3d11_device_;

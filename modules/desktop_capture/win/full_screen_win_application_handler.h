@@ -44,7 +44,10 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
       const DesktopCapturer::SourceList& window_list,
       int64_t timestamp) const override;
 
-  void SetSlideShowCreationStateForTest(
+  DesktopCapturer::SourceId FindEditorWindow(
+      const DesktopCapturer::SourceList& window_list) const;
+
+      void SetSlideShowCreationStateForTest(
       bool fullscreen_slide_show_started_after_capture_start) override;
 
  private:
@@ -69,6 +72,9 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
   mutable bool was_slide_show_created_after_capture_started_;
 
   mutable FullScreenDetectorResult full_screen_detector_result_;
+
+  mutable DesktopCapturer::SourceId editor_source_id_;
+
 };
 
 std::unique_ptr<FullScreenApplicationHandler>

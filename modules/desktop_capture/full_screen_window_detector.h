@@ -53,6 +53,13 @@ class FullScreenWindowDetector
   DesktopCapturer::SourceId FindFullScreenWindow(
       DesktopCapturer::SourceId original_source_id);
 
+
+  // Returns the full-screen window in place of the original window if all the
+  // criteria provided by FullScreenApplicationHandler are met, or 0 if no such
+  // window found.
+  DesktopCapturer::SourceId FindEditorWindow(
+      DesktopCapturer::SourceId original_source_id);
+
   // The caller should call this function periodically, implementation will
   // update internal state no often than twice per second
   void UpdateWindowListIfNeeded(
