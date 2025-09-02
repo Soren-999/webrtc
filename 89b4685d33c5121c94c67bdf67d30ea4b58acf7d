@@ -22,6 +22,30 @@
       },
       "revId": "89b4685d33c5121c94c67bdf67d30ea4b58acf7d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9968a856_21a813d7",
+        "filename": "infra/specs/variants.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-09-02T07:40:52Z",
+      "side": 1,
+      "message": "yep, copy paste done wrong",
+      "parentUuid": "afbcd3ca_ab6079fe",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "89b4685d33c5121c94c67bdf67d30ea4b58acf7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
