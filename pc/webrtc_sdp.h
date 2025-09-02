@@ -20,6 +20,7 @@
 #ifndef PC_WEBRTC_SDP_H_
 #define PC_WEBRTC_SDP_H_
 
+#include <memory>
 #include <string>
 
 #include "absl/strings/string_view.h"
@@ -54,9 +55,16 @@ RTC_EXPORT std::string SdpSerializeCandidate(const Candidate& candidate);
 // jdesc - The JsepSessionDescription deserialized from the SDP string.
 // error - The detail error information when parsing fails.
 // return - true on success, false on failure.
+// TODO(tommi): Mark as deprecated and favour SdpDeserialize() that accepts
+// an SdpType and returns a session description object.
 bool SdpDeserialize(absl::string_view message,
                     JsepSessionDescription* jdesc,
                     SdpParseError* error);
+
+std::unique_ptr<SessionDescriptionInterface> SdpDeserialize(
+    SdpType sdp_type,
+    absl::string_view message,
+    SdpParseError* error);
 
 // Deserializes the passed in SDP string to a cricket Candidate.
 // The first line must be a=candidate line and only the first line will be
