@@ -216,8 +216,11 @@ bool UDPPort::Init() {
   stun_keepalive_lifetime_ = GetStunKeepaliveLifetime();
   if (!SharedSocket()) {
     RTC_DCHECK(socket_ == nullptr);
-    socket_ = socket_factory()->CreateUdpSocket(
-        SocketAddress(Network()->GetBestIP(), 0), min_port(), max_port());
+    socket_ =
+        socket_factory()
+            ->CreateUdpSocket(env(), SocketAddress(Network()->GetBestIP(), 0),
+                              min_port(), max_port())
+            .release();
     if (!socket_) {
       RTC_LOG(LS_WARNING) << ToString() << ": UDP socket creation failed";
       return false;
