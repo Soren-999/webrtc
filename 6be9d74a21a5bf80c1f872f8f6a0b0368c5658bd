@@ -69,6 +69,24 @@
       "parentUuid": "39b50019_e59a88f1",
       "revId": "6be9d74a21a5bf80c1f872f8f6a0b0368c5658bd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526000f1_0e58c25b",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-02T20:18:02Z",
+      "side": 1,
+      "message": "My YOLO recommendation would be to submit this and see if ASAN catches us at some level. If it doesn\u0027t, we\u0027re OK.\nThere\u0027s a step after the switchover and the sigslot removal where we check who calls all these Subscribe and Notify methods - if they turn out to be local to the class (as I suspect many of the Notify ones are), we can make them private or inline them.",
+      "parentUuid": "76938a8b_8d6036ae",
+      "revId": "6be9d74a21a5bf80c1f872f8f6a0b0368c5658bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
