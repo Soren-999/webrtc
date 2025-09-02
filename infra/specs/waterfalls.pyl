@@ -228,7 +228,7 @@
       },
       'iOS Debug (simulator)': {
         'mixins': [
-          'mac_15_x64', 'chromium-tester-service-account', 'mac_toolchain',
+          'chromium-tester-service-account', 'mac_toolchain',
           'has_native_resultdb_integration', 'out_dir_arg', 'webrtc-xctest'
         ],
         'test_suites': {
@@ -430,7 +430,7 @@
       'ios_compile_arm64_rel': {},
       'ios_dbg_simulator': {
         'mixins': [
-          'mac_15_x64', 'chromium-tester-service-account', 'mac_toolchain',
+          'chromium-tester-service-account', 'mac_toolchain',
           'has_native_resultdb_integration', 'out_dir_arg', 'webrtc-xctest'
         ],
         'test_suites': {
