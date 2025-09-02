@@ -630,7 +630,7 @@ rtc_library("port_allocator") {
     "../rtc_base:checks",
     "../rtc_base:crypto_random",
     "../rtc_base:network",
-    "../rtc_base:socket_address",
+    "../rtc_base:sigslot_trampoline",
     "../rtc_base:ssl",
     "../rtc_base:threading",
     "../rtc_base/system:rtc_export",
