@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e7eb5e_5bdfbe0b",
+        "filename": "pc/peer_connection_histogram_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T16:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c47acc4_64bdac5d",
+      "range": {
+        "startLine": 695,
+        "startChar": 2,
+        "endLine": 695,
+        "endChar": 6
+      },
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "843738d1_07645ed8",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-09-02T15:52:26Z",
       "side": 1,
       "message": "may be better annotate that is is nullable than duplicate default value that doesn\u0027t really matter for the implementation:\n\n`SdpParseError* absl_nullable error`",
+      "range": {
+        "startLine": 3382,
+        "startChar": 4,
+        "endLine": 3382,
+        "endChar": 37
+      },
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ad2e92_1b577069",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T16:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843738d1_07645ed8",
       "range": {
         "startLine": 3382,
         "startChar": 4,
@@ -108,6 +156,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c4dc26c4_0a35cd2d",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3406,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T16:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7da4618f_f7960cfd",
+      "range": {
+        "startLine": 3406,
+        "startChar": 2,
+        "endLine": 3406,
+        "endChar": 18
+      },
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c6961589_8e7d7efc",
         "filename": "pc/webrtc_sdp.h",
         "patchSetId": 5
@@ -149,6 +221,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "07edda42_a1d1a72a",
+        "filename": "pc/webrtc_sdp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T16:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6961589_8e7d7efc",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "696f8de6_8ed9a924",
         "filename": "pc/webrtc_sdp.h",
         "patchSetId": 5
@@ -160,6 +256,30 @@
       "writtenOn": "2025-09-02T15:52:26Z",
       "side": 1,
       "message": "you might also annotate the return type as absl_nullable too:\n\n`absl_nullable std::unique_ptr\u003cSessionDescriptionInterface\u003e SdpDeserialize(`",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f830936_7444d468",
+        "filename": "pc/webrtc_sdp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T16:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "696f8de6_8ed9a924",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -211,6 +331,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33882a9_007ed3e9",
+        "filename": "test/pc/e2e/sdp/sdp_changer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T16:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3176bb36_31e63f11",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 6
+      },
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef08736d_0caa822e",
@@ -248,6 +392,30 @@
           ]
         }
       ],
+      "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e549d9ad_ef1a70ec",
+        "filename": "test/pc/e2e/sdp/sdp_changer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T16:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef08736d_0caa822e",
+      "range": {
+        "startLine": 500,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 6
+      },
       "revId": "daee6213fe89c7b0b04714302a107c7686e48915",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
