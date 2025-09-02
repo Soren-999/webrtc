@@ -41,7 +41,7 @@ struct SdpParseError;
 // JsepSessionDescription has candidates.
 // jdesc - The JsepSessionDescription object to be serialized.
 // return - SDP string serialized from the arguments.
-std::string SdpSerialize(const JsepSessionDescription& jdesc);
+std::string SdpSerialize(const SessionDescriptionInterface& jdesc);
 
 // Serializes the passed in IceCandidate to a SDP string.
 // candidate - The candidate to be serialized.
