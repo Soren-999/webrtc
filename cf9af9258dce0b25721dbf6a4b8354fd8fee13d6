@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c0b629_bf260e77",
+        "filename": "p2p/base/ice_transport_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T13:21:04Z",
+      "side": 1,
+      "message": "just checking - only formatting changes in this file?",
+      "revId": "cf9af9258dce0b25721dbf6a4b8354fd8fee13d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d1165f_8926edb2",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-02T13:21:04Z",
+      "side": 1,
+      "message": "might want to fix the typo while you\u0027re here (s/rmeove/remove)",
+      "revId": "cf9af9258dce0b25721dbf6a4b8354fd8fee13d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
