@@ -232,6 +232,8 @@ class RTC_EXPORT UDPPort : public Port {
   ServerAddresses bind_request_succeeded_servers_;
   ServerAddresses bind_request_failed_servers_;
   StunRequestManager request_manager_;
+
+  // UDPPort doesn't owns `socket_` when `SharedSocket()`, and owns otherwise.
   AsyncPacketSocket* socket_;
   int error_;
   int send_error_count_ = 0;

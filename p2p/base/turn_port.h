@@ -323,6 +323,7 @@ class TurnPort : public Port {
   RelayCredentials credentials_;
   AttemptedServerSet attempted_server_addresses_;
 
+  // TurnPort doesn't owns `socket_` when `SharedSocket()`, and owns otherwise.
   AsyncPacketSocket* socket_;
   SocketOptionsMap socket_options_;
   std::unique_ptr<AsyncDnsResolverInterface> resolver_;
