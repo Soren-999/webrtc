@@ -619,22 +619,31 @@ int DtlsTransportInternalImpl::SetOption(Socket::Option opt, int value) {
 
 void DtlsTransportInternalImpl::ConnectToIceTransport() {
   RTC_DCHECK(ice_transport_);
-  ice_transport_->SignalWritableState.connect(
-      this, &DtlsTransportInternalImpl::OnWritableState);
+  ice_transport_->SubscribeWritableState(
+      [this](PacketTransportInternal* transport) {
+        OnWritableState(transport);
+      });
   ice_transport_->RegisterReceivedPacketCallback(
       this,
       [&](PacketTransportInternal* transport, const ReceivedIpPacket& packet) {
         OnReadPacket(transport, packet, /* piggybacked= */ false);
       });
 
-  ice_transport_->SignalSentPacket.connect(
-      this, &DtlsTransportInternalImpl::OnSentPacket);
-  ice_transport_->SignalReadyToSend.connect(
-      this, &DtlsTransportInternalImpl::OnReadyToSend);
-  ice_transport_->SignalReceivingState.connect(
-      this, &DtlsTransportInternalImpl::OnReceivingState);
-  ice_transport_->SignalNetworkRouteChanged.connect(
-      this, &DtlsTransportInternalImpl::OnNetworkRouteChanged);
+  ice_transport_->SubscribeSentPacket(
+      [this](PacketTransportInternal* transport,
+             const SentPacketInfo& sent_packet) {
+        OnSentPacket(transport, sent_packet);
+      });
+  ice_transport_->SubscribeReadyToSend(
+      [this](PacketTransportInternal* transport) { OnReadyToSend(transport); });
+  ice_transport_->SubscribeReceivingState(
+      [this](PacketTransportInternal* transport) {
+        OnReceivingState(transport);
+      });
+  ice_transport_->SubscribeNetworkRouteChanged(
+      [this](std::optional<NetworkRoute> network_route) {
+        OnNetworkRouteChanged(network_route);
+      });
   ice_transport_->SetDtlsStunPiggybackCallbacks(
       DtlsStunPiggybackCallbacks(
           [&](auto stun_message_type) {

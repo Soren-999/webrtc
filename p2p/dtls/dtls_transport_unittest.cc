@@ -143,15 +143,20 @@ class DtlsTestClient : public sigslot::has_slots<> {
         ssl_max_version_);
     // Note: Certificate may be null here if testing passthrough.
     dtls_transport_->SetLocalCertificate(certificate_);
-    dtls_transport_->SignalWritableState.connect(
-        this, &DtlsTestClient::OnTransportWritableState);
+    dtls_transport_->SubscribeWritableState(
+        [this](PacketTransportInternal* transport) {
+          OnTransportWritableState(transport);
+        });
     dtls_transport_->RegisterReceivedPacketCallback(
         this, [&](PacketTransportInternal* transport,
                   const ReceivedIpPacket& packet) {
           OnTransportReadPacket(transport, packet);
         });
-    dtls_transport_->SignalSentPacket.connect(
-        this, &DtlsTestClient::OnTransportSentPacket);
+    dtls_transport_->SubscribeSentPacket(
+        [this](PacketTransportInternal* transport,
+               const SentPacketInfo& sent_packet) {
+          OnTransportSentPacket(transport, sent_packet);
+        });
   }
 
   FakeIceTransport* fake_ice_transport() {
