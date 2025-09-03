@@ -347,7 +347,9 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
 
     const std::vector<uint32_t>& GetSsrcs() const;
     // Returns per ssrc VideoSenderInfos. Useful for simulcast scenario.
-    std::vector<VideoSenderInfo> GetPerLayerVideoSenderInfos(bool log_stats);
+    std::vector<VideoSenderInfo> GetPerLayerVideoSenderInfos(
+        bool log_stats,
+        std::optional<RtcpFeedbackType> rtcp_cc_ack_type);
     // Aggregates per ssrc VideoSenderInfos to single VideoSenderInfo for
     // legacy reasons. Used in old GetStats API and track stats.
     VideoSenderInfo GetAggregatedVideoSenderInfo(
@@ -702,7 +704,9 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
 
     void SetSink(VideoSinkInterface<VideoFrame>* sink);
 
-    VideoReceiverInfo GetVideoReceiverInfo(bool log_stats);
+    VideoReceiverInfo GetVideoReceiverInfo(
+        bool log_stats,
+        std::optional<RtcpFeedbackType> rtcp_cc_ack_type);
 
     void SetRecordableEncodedFrameCallback(
         std::function<void(const RecordableEncodedFrame&)> callback);

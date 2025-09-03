@@ -1227,6 +1227,11 @@ bool WebRtcVideoSendChannel::SetSenderParameters(
     for (const auto& send_codec : *changed_params.negotiated_codecs)
       RTC_LOG(LS_INFO) << "Negotiated codec: " << send_codec.codec.ToString();
   }
+  if (send_params_.rtcp_cc_ack_type.has_value() &&
+      send_params_.rtcp_cc_ack_type != params.rtcp_cc_ack_type) {
+    RTC_LOG(LS_WARNING) << "RTCP cc ack type change is not supported! Current: "
+                        << *send_params_.rtcp_cc_ack_type;
+  }
 
   send_params_ = params;
   return ApplyChangedParams(changed_params);
@@ -1645,7 +1650,8 @@ void WebRtcVideoSendChannel::FillSenderStats(
     VideoMediaSendInfo* video_media_info,
     bool log_stats) {
   for (const auto& it : send_streams_) {
-    auto infos = it.second->GetPerLayerVideoSenderInfos(log_stats);
+    auto infos = it.second->GetPerLayerVideoSenderInfos(
+        log_stats, send_params_.rtcp_cc_ack_type);
     if (infos.empty())
       continue;
     video_media_info->aggregated_senders.push_back(
@@ -2416,7 +2422,8 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::SetSend(bool send) {
 
 std::vector<VideoSenderInfo>
 WebRtcVideoSendChannel::WebRtcVideoSendStream::GetPerLayerVideoSenderInfos(
-    bool log_stats) {
+    bool log_stats,
+    std::optional<RtcpFeedbackType> rtcp_cc_ack_type) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   VideoSenderInfo common_info;
   if (parameters_.codec_settings) {
@@ -2521,8 +2528,10 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::GetPerLayerVideoSenderInfos(
         stream_stats.rtp_stats.transmitted.header_bytes +
         stream_stats.rtp_stats.transmitted.padding_bytes;
     info.packets_sent = stream_stats.rtp_stats.transmitted.packets;
-    info.packets_sent_with_ect1 =
-        stream_stats.rtp_stats.transmitted.packets_with_ect1;
+    if (rtcp_cc_ack_type == RtcpFeedbackType::CCFB) {
+      info.packets_sent_with_ect1 =
+          stream_stats.rtp_stats.transmitted.packets_with_ect1;
+    }
     info.total_packet_send_delay +=
         stream_stats.rtp_stats.transmitted.total_packet_delay;
     info.send_frame_width = stream_stats.width;
@@ -2927,6 +2936,11 @@ bool WebRtcVideoReceiveChannel::SetReceiverParameters(
   for (auto& kv : receive_streams_) {
     kv.second->SetReceiverParameters(changed_params);
   }
+  if (recv_params_.rtcp_cc_ack_type.has_value() &&
+      recv_params_.rtcp_cc_ack_type != params.rtcp_cc_ack_type) {
+    RTC_LOG(LS_WARNING) << "RTCP cc ack type change is not supported! Current: "
+                        << *recv_params_.rtcp_cc_ack_type;
+  }
   recv_params_ = params;
   return true;
 }
@@ -3200,8 +3214,8 @@ void WebRtcVideoReceiveChannel::FillReceiverStats(
     VideoMediaReceiveInfo* video_media_info,
     bool log_stats) {
   for (const auto& it : receive_streams_) {
-    video_media_info->receivers.push_back(
-        it.second->GetVideoReceiverInfo(log_stats));
+    video_media_info->receivers.push_back(it.second->GetVideoReceiverInfo(
+        log_stats, recv_params_.rtcp_cc_ack_type));
   }
 }
 
@@ -3787,7 +3801,8 @@ void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::SetSink(
 
 VideoReceiverInfo
 WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::GetVideoReceiverInfo(
-    bool log_stats) {
+    bool log_stats,
+    std::optional<RtcpFeedbackType> rtcp_cc_ack_type) {
   VideoReceiverInfo info;
   info.ssrc_groups = stream_params_.ssrc_groups;
   info.add_ssrc(config_.rtp.remote_ssrc);
@@ -3807,10 +3822,12 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::GetVideoReceiverInfo(
       stats.rtp_stats.packet_counter.header_bytes +
       stats.rtp_stats.packet_counter.padding_bytes;
   info.packets_received = stats.rtp_stats.packet_counter.packets;
-  info.packets_received_with_ect1 =
-      stats.rtp_stats.packet_counter.packets_with_ect1;
-  info.packets_received_with_ce =
-      stats.rtp_stats.packet_counter.packets_with_ce;
+  if (rtcp_cc_ack_type == RtcpFeedbackType::CCFB) {
+    info.packets_received_with_ect1 =
+        stats.rtp_stats.packet_counter.packets_with_ect1;
+    info.packets_received_with_ce =
+        stats.rtp_stats.packet_counter.packets_with_ce;
+  }
   info.packets_lost = stats.rtp_stats.packets_lost;
   info.jitter_ms = stats.rtp_stats.jitter / (kVideoCodecClockrate / 1000);
 

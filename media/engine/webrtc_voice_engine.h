@@ -481,6 +481,7 @@ class WebRtcVoiceReceiveChannel final
   // and https://code.google.com/p/chromium/issues/detail?id=547661
   uint32_t receiver_reports_ssrc_ = 0xFA17FA17u;
 
+  std::optional<RtcpFeedbackType> rtcp_cc_ack_type_;
   std::string mid_;
 
   class WebRtcAudioReceiveStream;

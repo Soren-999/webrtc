@@ -1831,7 +1831,9 @@ bool WebRtcVoiceSendChannel::GetStats(VoiceMediaSendInfo* info) {
     sinfo.header_and_padding_bytes_sent = stats.header_and_padding_bytes_sent;
     sinfo.retransmitted_bytes_sent = stats.retransmitted_bytes_sent;
     sinfo.packets_sent = stats.packets_sent;
-    sinfo.packets_sent_with_ect1 = stats.packets_sent_with_ect1;
+    if (rtcp_cc_ack_type_ == RtcpFeedbackType::CCFB) {
+      sinfo.packets_sent_with_ect1 = stats.packets_sent_with_ect1;
+    }
     sinfo.total_packet_send_delay = stats.total_packet_send_delay;
     sinfo.retransmitted_packets_sent = stats.retransmitted_packets_sent;
     sinfo.packets_lost = stats.packets_lost;
@@ -2167,6 +2169,13 @@ bool WebRtcVoiceReceiveChannel::SetReceiverParameters(
   if (recv_rtp_extensions_ != filtered_extensions) {
     recv_rtp_extensions_.swap(filtered_extensions);
     recv_rtp_extension_map_ = RtpHeaderExtensionMap(recv_rtp_extensions_);
+  }
+  if (rtcp_cc_ack_type_.has_value() &&
+      rtcp_cc_ack_type_ != params.rtcp_cc_ack_type) {
+    RTC_LOG(LS_WARNING) << "RTCP cc ack type change is not supported! Current: "
+                        << *rtcp_cc_ack_type_;
+  } else {
+    rtcp_cc_ack_type_ = params.rtcp_cc_ack_type;
   }
   // RTCP mode, NACK, and receive-side RTT are not configured here because they
   // enable send functionality in the receive channels. This functionality is
@@ -2680,6 +2689,10 @@ bool WebRtcVoiceReceiveChannel::GetStats(VoiceMediaReceiveInfo* info,
     rinfo.header_and_padding_bytes_received =
         stats.header_and_padding_bytes_received;
     rinfo.packets_received = stats.packets_received;
+    if (rtcp_cc_ack_type_ == RtcpFeedbackType::CCFB) {
+      rinfo.packets_received_with_ect1 = stats.packets_received_with_ect1;
+      rinfo.packets_received_with_ce = stats.packets_received_with_ce;
+    }
     rinfo.fec_packets_received = stats.fec_packets_received;
     rinfo.fec_packets_discarded = stats.fec_packets_discarded;
     rinfo.packets_lost = stats.packets_lost;
