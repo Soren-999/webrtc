@@ -50,6 +50,24 @@
       "message": "move it to the `private:` section below?\n(rather than having public/private/public/protected/private)",
       "revId": "fe9919aaf542cc119b778ced298056c1372d2d90",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918d2a96_af162847",
+        "filename": "rtc_base/async_packet_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-03T13:52:14Z",
+      "side": 1,
+      "message": "As the previous message said.... waiting for the bots to tell me. Turned out it was needed elsewhere, so moved it back to public.",
+      "parentUuid": "acb48636_70721974",
+      "revId": "fe9919aaf542cc119b778ced298056c1372d2d90",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
