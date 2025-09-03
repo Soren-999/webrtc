@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fbbdac_86d6f007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-03T21:25:27Z",
+      "side": 1,
+      "message": "Since it\u0027s completely unclear from the bug and the description what this CL is actually changing, it would be nice to have more text in the commit message.\n\nI take it it\u0027s changing a property of webrtc::ArrayView, but what property is it, and does it bring us closer to std::span or further away from it?",
+      "revId": "f3e7a87b82df2a6c14a0664d4a0a4daf0039161c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
