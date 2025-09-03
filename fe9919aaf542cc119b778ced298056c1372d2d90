@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf6e051_3be00f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-03T12:11:20Z",
+      "side": 1,
+      "message": "YOLO CL.\nIf this one passes tests, I\u0027ll move the Connect signal to the private section (since the main point of this CL is the Trampoline update, it doesn\u0027t make sense to delete it right away).\nIf it doesn\u0027t because of signal visibility, I\u0027ll make the signal public (for now).",
+      "revId": "fe9919aaf542cc119b778ced298056c1372d2d90",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
