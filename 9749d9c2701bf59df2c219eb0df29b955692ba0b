@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b0689d_e25b20c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-03T14:50:05Z",
+      "side": 1,
+      "message": "Thanks for this change.",
+      "revId": "9749d9c2701bf59df2c219eb0df29b955692ba0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd348cd_93487062",
+        "filename": "modules/audio_processing/aec3/echo_canceller3_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-03T14:50:05Z",
+      "side": 1,
+      "message": "maybe we can shorten a bit the comment: e.g.\n// A NeuralResidualEchoEstimator may be injected into the echo canceller and\n// will then be used.",
+      "range": {
+        "startLine": 1167,
+        "startChar": 20,
+        "endLine": 1167,
+        "endChar": 78
+      },
+      "revId": "9749d9c2701bf59df2c219eb0df29b955692ba0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
