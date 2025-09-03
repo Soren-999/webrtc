@@ -16,6 +16,40 @@
       "message": "YOLO CL.\nIf this one passes tests, I\u0027ll move the Connect signal to the private section (since the main point of this CL is the Trampoline update, it doesn\u0027t make sense to delete it right away).\nIf it doesn\u0027t because of signal visibility, I\u0027ll make the signal public (for now).",
       "revId": "fe9919aaf542cc119b778ced298056c1372d2d90",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a73b110_e8caa493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-03T13:25:23Z",
+      "side": 1,
+      "message": "lgtm - looks like the bots might have an issue though",
+      "revId": "fe9919aaf542cc119b778ced298056c1372d2d90",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb48636_70721974",
+        "filename": "rtc_base/async_packet_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-03T13:25:23Z",
+      "side": 1,
+      "message": "move it to the `private:` section below?\n(rather than having public/private/public/protected/private)",
+      "revId": "fe9919aaf542cc119b778ced298056c1372d2d90",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
