@@ -208,8 +208,10 @@ P2PTransportChannel::P2PTransportChannel(
       regathering_config, this, network_thread_);
   // We populate the change in the candidate filter to the session taken by
   // the transport.
-  allocator_->SignalCandidateFilterChanged.connect(
-      this, &P2PTransportChannel::OnCandidateFilterChanged);
+  allocator_->SubscribeCandidateFilterChanged(
+      [this](uint32_t prev_filter, uint32_t cur_filter) {
+        OnCandidateFilterChanged(prev_filter, cur_filter);
+      });
   ice_event_log_.set_event_log(&env_.event_log());
 
   ParseFieldTrials(env_.field_trials());
@@ -255,16 +257,34 @@ void P2PTransportChannel::AddAllocatorSession(
   RTC_DCHECK_RUN_ON(network_thread_);
 
   session->set_generation(static_cast<uint32_t>(allocator_sessions_.size()));
-  session->SignalPortReady.connect(this, &P2PTransportChannel::OnPortReady);
-  session->SignalPortsPruned.connect(this, &P2PTransportChannel::OnPortsPruned);
-  session->SignalCandidatesReady.connect(
-      this, &P2PTransportChannel::OnCandidatesReady);
-  session->SignalCandidateError.connect(this,
-                                        &P2PTransportChannel::OnCandidateError);
-  session->SignalCandidatesRemoved.connect(
-      this, &P2PTransportChannel::OnCandidatesRemoved);
-  session->SignalCandidatesAllocationDone.connect(
-      this, &P2PTransportChannel::OnCandidatesAllocationDone);
+
+  session->SubscribePortReady(
+      [this](PortAllocatorSession* session, PortInterface* port) {
+        OnPortReady(session, port);
+      });
+  session->SubscribePortsPruned(
+      [this](PortAllocatorSession* session,
+             const std::vector<PortInterface*>& ports) {
+        OnPortsPruned(session, ports);
+      });
+  session->SubscribeCandidatesReady(
+      [this](PortAllocatorSession* session,
+             const std::vector<Candidate>& candidate) {
+        OnCandidatesReady(session, candidate);
+      });
+  session->SubscribeCandidateError([this](PortAllocatorSession* session,
+                                          const IceCandidateErrorEvent& event) {
+    OnCandidateError(session, event);
+  });
+  session->SubscribeCandidatesRemoved(
+      [this](PortAllocatorSession* session,
+             const std::vector<Candidate>& candidates) {
+        OnCandidatesRemoved(session, candidates);
+      });
+  session->SubscribeCandidatesAllocationDone(
+      [this](PortAllocatorSession* session) {
+        OnCandidatesAllocationDone(session);
+      });
   if (!allocator_sessions_.empty()) {
     allocator_session()->PruneAllPorts();
   }
@@ -1113,6 +1133,12 @@ void P2PTransportChannel::OnUnknownAddress(PortInterface* port,
 
 void P2PTransportChannel::OnCandidateFilterChanged(uint32_t prev_filter,
                                                    uint32_t cur_filter) {
+  if (!network_thread_->IsCurrent()) {
+    network_thread_->PostTask([this, prev_filter, cur_filter] {
+      OnCandidateFilterChanged(prev_filter, cur_filter);
+    });
+    return;
+  }
   RTC_DCHECK_RUN_ON(network_thread_);
   if (prev_filter == cur_filter || allocator_session() == nullptr) {
     return;
