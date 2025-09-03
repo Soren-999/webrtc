@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05b08bb_d2c20234",
+        "filename": "p2p/base/stun_port.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-03T13:43:58Z",
+      "side": 1,
+      "message": "Sounds like a NullableSometimesOwningPointer is a needed abstraction. But appreciate not wanting to do this in this CL.",
+      "parentUuid": "0ddc9e77_944fec5d",
+      "revId": "e18b83ff53e6a6d9f57c5c8e106bbcafd91d5b2d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfab66b1_31a4ddc0",
