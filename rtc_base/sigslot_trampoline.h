@@ -94,6 +94,8 @@ class SignalTrampoline
   explicit SignalTrampoline(T* that) {
     (that->*member_signal).connect(static_cast<Base*>(this), &Base::Notify);
   }
+
+  void Disconnect(T* that) { (that->*member_signal).disconnect(this); }
 };
 
 }  // namespace webrtc
