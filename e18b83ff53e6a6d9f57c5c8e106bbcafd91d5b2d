@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ddc9e77_944fec5d",
+        "filename": "p2p/base/stun_port.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-03T12:28:02Z",
+      "side": 1,
+      "message": "Unfortunately it is not that streetlight-forward to use AlwaysValidPointer here:\nthat pointer ensures that it is never nullptr,\nbut here socket_ can be nullptr between constructor and Init() call.\n\nThere seems there can be other scenarios where socket_ is null\n\nSo to use AlwaysValidPointer we would need a larger refactoring that eliminates the \u0027Init\u0027 function in favor of the factory function.\n\nI can solve it differently by storing two pointers instead - that is almost same as using AlwaysValidPointer, but without guarantee pointers are not nullptr.",
+      "parentUuid": "045c4b46_c93dde64",
+      "revId": "e18b83ff53e6a6d9f57c5c8e106bbcafd91d5b2d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfab66b1_31a4ddc0",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-03T12:03:31Z",
       "side": 1,
       "message": "Same comment about AlwaysValidPointer....\n```suggestion\n  // TurnPort doesn\u0027t own `socket_` when `SharedSocket()`, and owns otherwise.\n```",
+      "revId": "e18b83ff53e6a6d9f57c5c8e106bbcafd91d5b2d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f41155a_724eadf8",
+        "filename": "p2p/base/turn_port.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-03T12:28:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cfab66b1_31a4ddc0",
       "revId": "e18b83ff53e6a6d9f57c5c8e106bbcafd91d5b2d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
