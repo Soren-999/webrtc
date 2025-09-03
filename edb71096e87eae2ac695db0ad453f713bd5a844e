@@ -16,6 +16,23 @@
       "message": "Thanks for your feedback! I\u0027ve responded to your comments and would appreciate your review.",
       "revId": "edb71096e87eae2ac695db0ad453f713bd5a844e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd81c8da_870a6f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-03T13:31:53Z",
+      "side": 1,
+      "message": "Abandonig as it was already merged to master",
+      "revId": "edb71096e87eae2ac695db0ad453f713bd5a844e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
