@@ -506,6 +506,14 @@ static int DecodeNative(OpusDecInst* inst,
                         int16_t* audio_type,
                         int decode_fec) {
   int res = -1;
+  if (encoded_bytes > 0) {
+    // TODO: https://issues.webrtc.org/376493209 - When fixed, remove block
+    // below.
+    inst->last_packet_num_channels = opus_packet_get_nb_channels(encoded);
+    RTC_DCHECK(inst->last_packet_num_channels == 1 ||
+               inst->last_packet_num_channels == 2);
+  }
+
   if (inst->decoder) {
     res = opus_decode(
         inst->decoder, encoded, static_cast<opus_int32>(encoded_bytes),
@@ -521,6 +529,17 @@ static int DecodeNative(OpusDecInst* inst,
     return -1;
 
   *audio_type = DetermineAudioType(inst, encoded_bytes);
+
+  // TODO: https://issues.webrtc.org/376493209 - When fixed, remove block below.
+  // When stereo decoding is enabled and the last observed non-empty packet
+  // encoded mono audio, the Opus decoder may generate non-trivial stereo audio.
+  // As that is undesired, in that case make sure that `decoded` contains
+  // trivial stereo audio by copying the left channel into the right one.
+  if (inst->channels == 2 && inst->last_packet_num_channels == 1) {
+    for (int i = 0; i < res << 1; i += 2) {
+      decoded[i + 1] = decoded[i];
+    }
+  }
 
   return res;
 }
@@ -553,26 +572,9 @@ int WebRtcOpus_Decode(OpusDecInst* inst,
     decoded_samples_per_channel = DecodeNative(
         inst, encoded, encoded_bytes,
         MaxFrameSizePerChannel(inst->sample_rate_hz), decoded, audio_type, 0);
-
-    // TODO: https://issues.webrtc.org/376493209 - When fixed, remove block
-    // below.
-    inst->last_packet_num_channels = opus_packet_get_nb_channels(encoded);
-    RTC_DCHECK(inst->last_packet_num_channels == 1 ||
-               inst->last_packet_num_channels == 2);
   }
   if (decoded_samples_per_channel < 0) {
     return -1;
-  }
-
-  // TODO: https://issues.webrtc.org/376493209 - When fixed, remove block below.
-  // When stereo decoding is enabled and the last observed non-empty packet
-  // encoded mono audio, the Opus decoder may generate non-trivial stereo audio.
-  // As that is undesired, in that case make sure that `decoded` contains
-  // trivial stereo audio by copying the left channel into the right one.
-  if (inst->channels == 2 && inst->last_packet_num_channels == 1) {
-    for (int i = 0; i < decoded_samples_per_channel << 1; i += 2) {
-      decoded[i + 1] = decoded[i];
-    }
   }
 
   return decoded_samples_per_channel;
