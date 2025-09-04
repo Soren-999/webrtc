@@ -16,6 +16,115 @@
       "message": "Hi Per, PTAL as api/audio/ owner!",
       "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db8c974_4a558cfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-04T14:56:27Z",
+      "side": 1,
+      "message": "Thanks for this CL! Looks great but I have some comments. PTAL",
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17f8bd5_b00a7fce",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-04T14:56:27Z",
+      "side": 1,
+      "message": "nice!\n\nHowever, I\u0027m not convinced about the combination of auto and view here is the best one.\ne_old_ and y_old_ are declared as\nstd::vector\u003cstd::array\u003cfloat, kFftLengthBy2\u003e\u003e e_old_;\nstd::vector\u003cstd::array\u003cfloat, kFftLengthBy2\u003e\u003e y_old_;\n\nwhich means that y_view and e_view are references to std::vectors.\n\nI think this matters for the readability of the code as the concept of view is used elsewhere in WebRTC as actual views into data-structures, and there are specific view classes used such as ArrayView, InterleavedView, DeInterleavedView, etc that does this. \n\nAs a reader, I think it is very easy to assume that y_view and e_view are ArrayViews, in particular as that matches well with the parameters on residual_echo_estimator_.Estimate(...)\n\nChanging the name to y_current and e_current would avoid this.\nAlso, I\u0027m wondering whether it would not be better for the reader if the auto keyword was not used and the type for the reference instead was spelled out (e.g., I don\u0027t think using the auto  here makes the code clearer to readers who are not familiar with the project and I don\u0027t think it makes the code safer (https://google.github.io/styleguide/cppguide.html#Type_deduction)).",
+      "range": {
+        "startLine": 395,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 30
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7970b75_ec8ed73c",
+        "filename": "modules/audio_processing/aec3/residual_echo_estimator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-04T14:56:27Z",
+      "side": 1,
+      "message": "This is a bit of a magic value to the casual reader. Could it be given an explanation\nE.g., such as\nconstexpr int kNeuralDelayHeadroomMs \u003d 12;\n\n\nAlso, somewhat Nit but the parenthesis should be removed.",
+      "range": {
+        "startLine": 209,
+        "startChar": 48,
+        "endLine": 209,
+        "endChar": 50
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ea905e_89fda152",
+        "filename": "modules/audio_processing/aec3/residual_echo_estimator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-04T14:56:27Z",
+      "side": 1,
+      "message": "This looks a bit like a bug in the sense that when we have\n\nneural_residual_echo_estimator_ !\u003d nullptr\nand\naec_state.UsableLinearEstimate() \u003d\u003d false\n\nThen R2 and R2_unbounded values produced by neural_residual_echo_estimator_-\u003eEstimate() are discarded and overwritten by the code starting at line 252.\n\nCould you please add some comments about that. E.g., whether it is intentional or not.",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 53
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add8c6b3_83ab4d38",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-04T14:56:27Z",
+      "side": 1,
+      "message": "Would be good to have some DCHECKS on config.suppressor.high_frequency_suppression.limiting_gain_band and config.suppressor.high_frequency_suppression.bands_in_limiting_gain to \n1. show the relevant ranges to the reader\n2. doublecheck that the values are safe. E.g., check against gain-\u003esize()\n\n\nAlso, as these are only local copies of the content in config.suppressor.high_frequency_suppression used to shorten the expression in 54-55, it would be good to use const-references to reduce stack usage, avoid variable reuse, readability, etc.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 74
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
