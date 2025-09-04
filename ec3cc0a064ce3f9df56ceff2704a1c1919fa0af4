@@ -39,6 +39,29 @@
       },
       "revId": "ec3cc0a064ce3f9df56ceff2704a1c1919fa0af4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a647f1_e33e61bf",
+        "filename": "modules/audio_coding/codecs/opus/opus_interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-09-04T13:39:04Z",
+      "side": 1,
+      "message": "Maybe we shouldn\u0027t do this for opus_multistream_decode...but I\u0027m honestly not sure how it works (:\n\nI guess we do it now so it shouldn\u0027t really matter..",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 0
+      },
+      "revId": "ec3cc0a064ce3f9df56ceff2704a1c1919fa0af4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
