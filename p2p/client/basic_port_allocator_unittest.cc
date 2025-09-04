@@ -288,10 +288,20 @@ class BasicPortAllocatorTestBase : public ::testing::Test,
       absl::string_view ice_pwd) {
     std::unique_ptr<PortAllocatorSession> session =
         allocator_->CreateSession(content_name, component, ice_ufrag, ice_pwd);
-    session->SignalPortReady.connect(this,
-                                     &BasicPortAllocatorTestBase::OnPortReady);
-    session->SignalPortsPruned.connect(
-        this, &BasicPortAllocatorTestBase::OnPortsPruned);
+    // session->SignalPortReady.connect(this,
+    //                                  &BasicPortAllocatorTestBase::OnPortReady);
+
+    session->SubscribePortReady(
+        [this](PortAllocatorSession* session, PortInterface* port) {
+          OnPortReady(session, port);
+        });
+    // session->SignalPortsPruned.connect(
+    //     this, &BasicPortAllocatorTestBase::OnPortsPruned);
+    session->SubscribePortsPruned(
+        [this](PortAllocatorSession* session,
+               const std::vector<PortInterface*>& ports) {
+          OnPortsPruned(session, ports);
+        });
     session->SignalCandidatesReady.connect(
         this, &BasicPortAllocatorTestBase::OnCandidatesReady);
     session->SignalCandidatesRemoved.connect(
