@@ -16,6 +16,7 @@
 #include <optional>
 #include <string>
 #include <vector>
+#include <utility>
 
 #include "absl/strings/string_view.h"
 #include "api/candidate.h"
@@ -262,6 +263,14 @@ class RTC_EXPORT PortAllocatorSession : public sigslot::has_slots<> {
   virtual void PruneAllPorts() {}
 
   sigslot::signal2<PortAllocatorSession*, PortInterface*> SignalPortReady;
+  void NotifyPortReady(PortAllocatorSession* session, PortInterface* port) {
+    SignalPortReady(session, port);
+  }
+  void SubscribePortReady(absl::AnyInvocable<void(PortAllocatorSession*,
+                                                  PortInterface*)> callback) {
+    port_ready_trampoline_.Subscribe(std::move(callback));
+  }
+
   // Fires this signal when the network of the ports failed (either because the
   // interface is down, or because there is no connection on the interface),
   // or when TURN ports are pruned because a higher-priority TURN port becomes
@@ -332,6 +341,8 @@ class RTC_EXPORT PortAllocatorSession : public sigslot::has_slots<> {
   // SetIceParameters is an implementation detail which only PortAllocator
   // should be able to call.
   friend class PortAllocator;
+  SignalTrampoline<PortAllocatorSession, &PortAllocatorSession::SignalPortReady>
+      port_ready_trampoline_;
 };
 
 // Every method of PortAllocator (including the destructor) must be called on
