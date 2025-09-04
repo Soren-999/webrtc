@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf7ec01_81304348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-04T05:12:53Z",
+      "side": 1,
+      "message": "Probably needs to be submitted with No-Try - the Mac bot failures are because the bots have been upgraded to a newer iOS version, and are unrelated to this patch.",
+      "revId": "1d958d5aaf04a75ab55808c337988a822357b219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
