@@ -329,7 +329,8 @@ declare_args() {
   rtc_build_dcsctp = !build_with_mozilla && rtc_enable_sctp
 
   # Enable gRPC used for negotiation in multiprocess tests
-  rtc_enable_grpc = rtc_enable_protobuf && (is_linux || is_mac)
+  # TODO(BUGXXX): Should we have this?
+  rtc_enable_grpc = false  # rtc_enable_protobuf && (is_linux || is_mac)
 }
 
 # Make it possible to provide custom locations for some libraries (move these
