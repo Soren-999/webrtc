@@ -1,0 +1,179 @@
+[submodule "build"]
+	path = build
+	url = https://chromium.googlesource.com/chromium/src/build
+[submodule "buildtools"]
+	path = buildtools
+	url = https://chromium.googlesource.com/chromium/src/buildtools
+	gclient-recursedeps = true
+[submodule "third_party/abseil-cpp"]
+	path = third_party/abseil-cpp
+	url = https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp
+[submodule "third_party/rust"]
+	path = third_party/rust
+	url = https://chromium.googlesource.com/chromium/src/third_party/rust
+[submodule "third_party/protobuf"]
+	path = third_party/protobuf
+	url = https://chromium.googlesource.com/chromium/src/third_party/protobuf
+[submodule "third_party/zlib"]
+	path = third_party/zlib
+	url = https://chromium.googlesource.com/chromium/src/third_party/zlib
+[submodule "examples/androidtests/third_party/gradle"]
+	path = examples/androidtests/third_party/gradle
+	url = https://chromium.googlesource.com/external/github.com/gradle/gradle
+	gclient-condition = checkout_android
+[submodule "ios"]
+	path = ios
+	url = https://chromium.googlesource.com/chromium/src/ios
+	gclient-condition = checkout_ios
+[submodule "testing"]
+	path = testing
+	url = https://chromium.googlesource.com/chromium/src/testing
+[submodule "third_party/clang-format/script"]
+	path = third_party/clang-format/script
+	url = https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format
+[submodule "third_party/compiler-rt/src"]
+	path = third_party/compiler-rt/src
+	url = https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt
+[submodule "third_party/libc++/src"]
+	path = third_party/libc++/src
+	url = https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx
+[submodule "third_party/libc++abi/src"]
+	path = third_party/libc++abi/src
+	url = https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi
+[submodule "third_party/llvm-libc/src"]
+	path = third_party/llvm-libc/src
+	url = https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc
+[submodule "third_party/libunwind/src"]
+	path = third_party/libunwind/src
+	url = https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind
+[submodule "third_party/boringssl/src"]
+	path = third_party/boringssl/src
+	url = https://boringssl.googlesource.com/boringssl
+[submodule "third_party/breakpad/breakpad"]
+	path = third_party/breakpad/breakpad
+	url = https://chromium.googlesource.com/breakpad/breakpad
+[submodule "third_party/catapult"]
+	path = third_party/catapult
+	url = https://chromium.googlesource.com/catapult
+[submodule "third_party/ced/src"]
+	path = third_party/ced/src
+	url = https://chromium.googlesource.com/external/github.com/google/compact_enc_det
+[submodule "third_party/colorama/src"]
+	path = third_party/colorama/src
+	url = https://chromium.googlesource.com/external/colorama
+[submodule "third_party/cpu_features/src"]
+	path = third_party/cpu_features/src
+	url = https://chromium.googlesource.com/external/github.com/google/cpu_features
+	gclient-condition = checkout_android
+[submodule "third_party/crc32c/src"]
+	path = third_party/crc32c/src
+	url = https://chromium.googlesource.com/external/github.com/google/crc32c
+[submodule "third_party/depot_tools"]
+	path = third_party/depot_tools
+	url = https://chromium.googlesource.com/chromium/tools/depot_tools
+[submodule "third_party/ffmpeg"]
+	path = third_party/ffmpeg
+	url = https://chromium.googlesource.com/chromium/third_party/ffmpeg
+[submodule "third_party/flatbuffers/src"]
+	path = third_party/flatbuffers/src
+	url = https://chromium.googlesource.com/external/github.com/google/flatbuffers
+[submodule "third_party/fontconfig/src"]
+	path = third_party/fontconfig/src
+	url = https://chromium.googlesource.com/external/fontconfig
+	gclient-condition = checkout_linux
+[submodule "third_party/freetype/src"]
+	path = third_party/freetype/src
+	url = https://chromium.googlesource.com/chromium/src/third_party/freetype2
+[submodule "third_party/harfbuzz-ng/src"]
+	path = third_party/harfbuzz-ng/src
+	url = https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz
+[submodule "third_party/google_benchmark/src"]
+	path = third_party/google_benchmark/src
+	url = https://chromium.googlesource.com/external/github.com/google/benchmark
+[submodule "third_party/gtest-parallel"]
+	path = third_party/gtest-parallel
+	url = https://chromium.googlesource.com/external/github.com/google/gtest-parallel
+[submodule "third_party/google-truth/src"]
+	path = third_party/google-truth/src
+	url = https://chromium.googlesource.com/external/github.com/google/truth
+	gclient-condition = checkout_android
+[submodule "third_party/googletest/src"]
+	path = third_party/googletest/src
+	url = https://chromium.googlesource.com/external/github.com/google/googletest
+[submodule "third_party/icu"]
+	path = third_party/icu
+	url = https://chromium.googlesource.com/chromium/deps/icu
+[submodule "third_party/jsoncpp/source"]
+	path = third_party/jsoncpp/source
+	url = https://chromium.googlesource.com/external/github.com/open-source-parsers/jsoncpp
+[submodule "third_party/junit/src"]
+	path = third_party/junit/src
+	url = https://chromium.googlesource.com/external/junit
+	gclient-condition = checkout_android
+[submodule "third_party/libFuzzer/src"]
+	path = third_party/libFuzzer/src
+	url = https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer
+[submodule "third_party/fuzztest/src"]
+	path = third_party/fuzztest/src
+	url = https://chromium.googlesource.com/external/github.com/google/fuzztest
+[submodule "third_party/libjpeg_turbo"]
+	path = third_party/libjpeg_turbo
+	url = https://chromium.googlesource.com/chromium/deps/libjpeg_turbo
+[submodule "third_party/libsrtp"]
+	path = third_party/libsrtp
+	url = https://chromium.googlesource.com/chromium/deps/libsrtp
+[submodule "third_party/dav1d/libdav1d"]
+	path = third_party/dav1d/libdav1d
+	url = https://chromium.googlesource.com/external/github.com/videolan/dav1d
+[submodule "third_party/libaom/source/libaom"]
+	path = third_party/libaom/source/libaom
+	url = https://aomedia.googlesource.com/aom
+[submodule "third_party/libunwindstack"]
+	path = third_party/libunwindstack
+	url = https://chromium.googlesource.com/chromium/src/third_party/libunwindstack
+	gclient-condition = checkout_android
+[submodule "third_party/perfetto"]
+	path = third_party/perfetto
+	url = https://chromium.googlesource.com/external/github.com/google/perfetto
+[submodule "third_party/protobuf-javascript/src"]
+	path = third_party/protobuf-javascript/src
+	url = https://chromium.googlesource.com/external/github.com/protocolbuffers/protobuf-javascript
+[submodule "third_party/libvpx/source/libvpx"]
+	path = third_party/libvpx/source/libvpx
+	url = https://chromium.googlesource.com/webm/libvpx
+[submodule "third_party/libyuv"]
+	path = third_party/libyuv
+	url = https://chromium.googlesource.com/libyuv/libyuv
+[submodule "third_party/lss"]
+	path = third_party/lss
+	url = https://chromium.googlesource.com/linux-syscall-support
+	gclient-condition = checkout_android or checkout_linux
+[submodule "third_party/mockito/src"]
+	path = third_party/mockito/src
+	url = https://chromium.googlesource.com/external/mockito/mockito
+	gclient-condition = checkout_android
+[submodule "third_party/instrumented_libs"]
+	path = third_party/instrumented_libs
+	url = https://chromium.googlesource.com/chromium/third_party/instrumented_libraries
+	gclient-condition = checkout_instrumented_libraries
+	gclient-recursedeps = true
+[submodule "third_party/nasm"]
+	path = third_party/nasm
+	url = https://chromium.googlesource.com/chromium/deps/nasm
+[submodule "third_party/openh264/src"]
+	path = third_party/openh264/src
+	url = https://chromium.googlesource.com/external/github.com/cisco/openh264
+[submodule "third_party/re2/src"]
+	path = third_party/re2/src
+	url = https://chromium.googlesource.com/external/github.com/google/re2
+[submodule "third_party/requests/src"]
+	path = third_party/requests/src
+	url = https://chromium.googlesource.com/external/github.com/kennethreitz/requests
+	gclient-condition = checkout_android
+[submodule "tools"]
+	path = tools
+	url = https://chromium.googlesource.com/chromium/src/tools
+[submodule "third_party/zstd/src"]
+	path = third_party/zstd/src
+	url = https://chromium.googlesource.com/external/github.com/facebook/zstd
+	gclient-condition = checkout_android
