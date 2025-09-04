@@ -16,6 +16,29 @@
       "message": "This change is ready for review.",
       "revId": "ec3cc0a064ce3f9df56ceff2704a1c1919fa0af4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfb99a8_08c42531",
+        "filename": "modules/audio_coding/codecs/opus/audio_decoder_opus_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-09-04T13:31:42Z",
+      "side": 1,
+      "message": "Use EXPECT/ASSERT as needed in the test instead of RTC_CHECK.",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 418,
+        "endChar": 13
+      },
+      "revId": "ec3cc0a064ce3f9df56ceff2704a1c1919fa0af4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
