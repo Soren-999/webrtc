@@ -1180,11 +1180,18 @@ void P2PTransportChannel::ResolveHostnameCandidate(const Candidate& candidate) {
     return;
   }
 
-  auto resolver = async_dns_resolver_factory_->Create();
-  auto resptr = resolver.get();
-  resolvers_.emplace_back(candidate, std::move(resolver));
-  resptr->Start(candidate.address(),
-                [this, resptr]() { OnCandidateResolved(resptr); });
+  resolvers_.emplace_back(candidate, nullptr);
+  CandidateAndResolver& entry = resolvers_.back();
+
+  entry.resolver = async_dns_resolver_factory_->CreateAndResolve(
+      candidate.address(),
+      [this, &entry]() { OnCandidateResolved(entry.resolver.get()); });
+
+  if (!entry.resolver) {
+    resolvers_.pop_back();
+    return;
+  }
+
   RTC_LOG(LS_INFO) << "Asynchronously resolving ICE candidate hostname "
                    << candidate.address().HostAsSensitiveURIString();
 }
