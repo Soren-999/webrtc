@@ -9,7 +9,6 @@
 # be found in the AUTHORS file in the root of the source tree.
 """Script to automatically roll dependencies in the WebRTC DEPS file."""
 
-
 import argparse
 import base64
 import collections
@@ -37,7 +36,6 @@ def FindRootPath():
     return root_dir
 
 
-
 # Skip these dependencies (list without solution name prefix).
 DONT_AUTOROLL_THESE = [
     'src/examples/androidtests/third_party/gradle',
@@ -57,7 +55,7 @@ WEBRTC_ONLY_DEPS = [
     'src/buildtools',
     'src/ios',
     'src/testing',
-    'src/third_party',
+    'src/third_party/abseil-cpp',
     'src/third_party/clang_format/script',
     'src/third_party/grpc/src',
     'src/third_party/gtest-parallel',
@@ -525,12 +523,12 @@ def CalculateChangedDeps(webrtc_deps, new_cr_deps):
 
 
 def GenerateCommitMessage(
-        rev_update,
-        current_commit_pos,
-        new_commit_pos,
-        changed_deps_list,
-        added_deps_paths=None,
-        removed_deps_paths=None,
+    rev_update,
+    current_commit_pos,
+    new_commit_pos,
+    changed_deps_list,
+    added_deps_paths=None,
+    removed_deps_paths=None,
 ):
     current_cr_rev = rev_update.current_chromium_rev[0:10]
     new_cr_rev = rev_update.new_chromium_rev[0:10]
