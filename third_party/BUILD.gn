@@ -1,0 +1,12 @@
+config("libjpeg_turbo_config") {
+  defines = [ "USE_LIBJPEG_TURBO=1" ]
+}
+
+group("jpeg_includes") {
+  public_configs = [ "//third_party/libjpeg_turbo:libjpeg_config" ]
+}
+
+group("jpeg") {
+  public_deps = [ "//third_party/libjpeg_turbo:libjpeg" ]
+  public_configs = [ ":libjpeg_turbo_config" ]
+}
