@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1493ef8e_3f24620e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-04T04:54:00Z",
+      "side": 1,
+      "message": "made me wonder... since this string only gets used by webrtc-internals, why do we need it?",
+      "revId": "724b31c168c373778f7692455253172a0f876b1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
