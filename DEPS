@@ -72,7 +72,14 @@ deps = {
     'https://chromium.googlesource.com/chromium/src/build@e89cc079bc34a495d346d4e73efda79a8167b400',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@4d04ea36c079a5ee6302365704e011801f2d9bae',
-  # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
+  'src/third_party/abseil-cpp':
+    'https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp@5141e83267542f8869adf18b5bd6440440d6801e',
+  'src/third_party/rust':
+    'https://chromium.googlesource.com/chromium/src/third_party/rust@f058a25008a8a6b48a35656b21f0589535134d0f',
+  'src/third_party/protobuf':
+    'https://chromium.googlesource.com/chromium/src/third_party/protobuf@fef7a765bb0d1122d32b99f588537b83e2dffe7b',
+  'src/third_party/zlib':
+    'https://chromium.googlesource.com/chromium/src/third_party/zlib@caf4afa1afc92e16fef429f182444bed98a46a6c',
   'src/examples/androidtests/third_party/gradle': {
     'url': 'https://chromium.googlesource.com/external/github.com/gradle/gradle.git@f2d1fb54a951d8b11d25748e4711bec8d128d7e3',
     'condition': 'checkout_android',
@@ -83,8 +90,6 @@ deps = {
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@2d03bdf7007a781b231dc8fcf08e3b1c0dddfc4a',
-  'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@8320737288e38e23729b6e7d8b4be15f1e456cbf',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -498,9 +503,6 @@ deps = {
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@9e751092c9498b84bbb77e2e0689ef9f50fe608f',
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
-  'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@ed7eaa5e54c28c81d6694f9b7baa96eb7c703b26',
-  },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
       'url': 'https://chromium.googlesource.com/external/fontconfig.git@86b48ec01ece451d5270d0c5181a43151e45a042',
