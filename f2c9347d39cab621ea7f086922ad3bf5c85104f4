@@ -16,6 +16,108 @@
       "message": "This diff includes the following changes:\n1. Subscribed sigslot signals in the connection class to the sigslot trampoline.\n2. Added a Disconnect API to the sigslot trampoline.\n3. Automatic formatting changes chaning comments.\n\nThanks!",
       "revId": "f2c9347d39cab621ea7f086922ad3bf5c85104f4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93233c30_8d602cde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-04T10:23:07Z",
+      "side": 1,
+      "message": "Sorry, this misunderstands the meaning of the \"tag\" argument to CallbackList - the tag identifies the subscriber (or really - the subscription), not the trampoline object.\n\nPlease try again.",
+      "revId": "f2c9347d39cab621ea7f086922ad3bf5c85104f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08973a65_e7cdf309",
+        "filename": "p2p/base/connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-04T10:23:07Z",
+      "side": 1,
+      "message": "This is likely the wrong \"this\" - the disconnect tag is the tag given to the two-argument form of \"Subscribe\"; since Subscribe here has only one argument, \"Disconnect\" won\u0027t disconnect anything.",
+      "revId": "f2c9347d39cab621ea7f086922ad3bf5c85104f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668ef4c2_498fa227",
+        "filename": "p2p/base/connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-04T10:23:07Z",
+      "side": 1,
+      "message": "I assume these changes are accidental byproducts of \"git cl format\". Harmless, but makes the diff bigger.\nYou might want to check that you don\u0027t have any form of special parameters set that will affect \"git cl format\" somewhere.",
+      "revId": "f2c9347d39cab621ea7f086922ad3bf5c85104f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a09bf4_17d8229e",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-04T10:23:07Z",
+      "side": 1,
+      "message": "And here the DisconnectDestroyed needs to have a const void* argument.",
+      "revId": "f2c9347d39cab621ea7f086922ad3bf5c85104f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fad522b_887342b1",
+        "filename": "p2p/base/p2p_transport_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-04T10:23:07Z",
+      "side": 1,
+      "message": "Here you have to use the two-argument form of SubscribeDestroyed (and have to implement that).",
+      "revId": "f2c9347d39cab621ea7f086922ad3bf5c85104f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e0e2a0_d3ad5d5b",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-04T10:23:07Z",
+      "side": 1,
+      "message": "Use the Subscribe/Unsubscribe methods from https://webrtc-review.googlesource.com/c/src/+/407642\n\nIt\u0027s not the trampoline object you want to reference, it\u0027s the caller of the Subscribe that needs to be the tag.",
+      "revId": "f2c9347d39cab621ea7f086922ad3bf5c85104f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
