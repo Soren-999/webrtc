@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41606e29_f2301bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-04T08:21:15Z",
+      "side": 1,
+      "message": "This diff includes the following changes:\n1. Subscribed sigslot signals in the connection class to the sigslot trampoline.\n2. Added a Disconnect API to the sigslot trampoline.\n3. Automatic formatting changes chaning comments.\n\nThanks!",
+      "revId": "f2c9347d39cab621ea7f086922ad3bf5c85104f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
