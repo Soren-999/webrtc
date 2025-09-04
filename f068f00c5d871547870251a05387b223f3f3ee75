@@ -255,6 +255,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fa0e95_88fb2e75",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-04T12:52:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b172476_765dc261",
+      "range": {
+        "startLine": 1837,
+        "startChar": 33,
+        "endLine": 1837,
+        "endChar": 56
+      },
+      "revId": "f068f00c5d871547870251a05387b223f3f3ee75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3cc458a_796a850a",
