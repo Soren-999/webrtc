@@ -45,6 +45,7 @@
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/numerics/event_based_exponential_moving_average.h"
 #include "rtc_base/rate_tracker.h"
+#include "rtc_base/sigslot_trampoline.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread_annotations.h"
@@ -159,10 +160,19 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   ConnectionInfo stats();
 
   sigslot::signal1<Connection*> SignalStateChange;
+  void SubscribeStateChange(
+      absl::AnyInvocable<void(Connection* connection)> callback) {
+    state_change_trampoline_.Subscribe(std::move(callback));
+  }
 
   // Sent when the connection has decided that it is no longer of value.  It
   // will delete itself immediately after this call.
   sigslot::signal1<Connection*> SignalDestroyed;
+  void SubscribeDestroyed(
+      absl::AnyInvocable<void(Connection* connection)> callback) {
+    destroyed_trampoline_.Subscribe(std::move(callback));
+  }
+  void DisconnectDestroyed() { destroyed_trampoline_.Disconnect(this); }
 
   // The connection can send and receive packets asynchronously.  This matches
   // the interface of AsyncPacketSocket, which may use UDP or TCP under the
@@ -181,7 +191,10 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   void DeregisterReceivedPacketCallback();
 
   sigslot::signal1<Connection*> SignalReadyToSend;
-
+  void SubscribeReadyToSend(
+      absl::AnyInvocable<void(Connection* connection)> callback) {
+    ready_to_send_trampoline_.Subscribe(std::move(callback));
+  }
   // Called when a packet is received on this connection.
   void OnReadPacket(const ReceivedIpPacket& packet);
   [[deprecated("Pass a ReceivedIpPacket")]] void
@@ -207,9 +220,9 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   // Nomination is used. https://tools.ietf.org/html/rfc5245#section-8
   // `nominated` is defined both for the controlling or controlled agent based
   // on if a nomination has been pinged or acknowledged. The controlled agent
-  // gets its `remote_nomination_` set when pinged by the controlling agent with
-  // a nomination value. The controlling agent gets its `acked_nomination_` set
-  // when receiving a response to a nominating ping.
+  // gets its `remote_nomination_` set when pinged by the controlling agent
+  // with a nomination value. The controlling agent gets its
+  // `acked_nomination_` set when receiving a response to a nominating ping.
   bool nominated() const;
 
   TimeDelta ReceivingTimeout() const;
@@ -327,6 +340,10 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   // This signal will be fired if this connection is nominated by the
   // controlling side.
   sigslot::signal1<Connection*> SignalNominated;
+  void SubscribeNominated(
+      absl::AnyInvocable<void(Connection* connection)> callback) {
+    nominated_trampoline_.Subscribe(std::move(callback));
+  }
 
   IceCandidatePairState state() const;
 
@@ -439,12 +456,12 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 
   void DeregisterDtlsPiggyback() { dtls_stun_piggyback_callbacks_.reset(); }
 
-  // TODO: bugs.webrtc.org/439515766 - Make this helper an identity or remove it
-  // when all users provide time queried from `Clock` and passed around with
-  // 'Timestamp' type. Connection class is sensative to current time rounding.
-  // While users pass in `TimeMillis()` as current time, use the same rounding.
-  // At the same time steer users into passing time using `Timestamp` type
-  // queried from a Clock.
+  // TODO: bugs.webrtc.org/439515766 - Make this helper an identity or remove
+  // it when all users provide time queried from `Clock` and passed around
+  // with 'Timestamp' type. Connection class is sensative to current time
+  // rounding. While users pass in `TimeMillis()` as current time, use the
+  // same rounding. At the same time steer users into passing time using
+  // `Timestamp` type queried from a Clock.
   static constexpr Timestamp AlignTime(Timestamp time) {
     return Timestamp::Millis(time.us() / 1000);
   }
@@ -475,8 +492,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 
   bool rtt_converged() const;
 
-  // If the response is not received within 2 * RTT, the response is assumed to
-  // be missing.
+  // If the response is not received within 2 * RTT, the response is assumed
+  // to be missing.
   bool missing_responses(Timestamp now) const;
 
   // Changes the state and signals if necessary.
@@ -518,8 +535,9 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 
   // NOTE: A pointer to the network thread is held by `port_` so in theory we
   // shouldn't need to hold on to this pointer here, but rather defer to
-  // port_->thread(). However, some tests delete the classes in the wrong order
-  // so `port_` may be deleted before an instance of this class is deleted.
+  // port_->thread(). However, some tests delete the classes in the wrong
+  // order so `port_` may be deleted before an instance of this class is
+  // deleted.
   // TODO(tommi): This ^^^ should be fixed.
   TaskQueueBase* const network_thread_;
   const uint32_t id_;
@@ -544,15 +562,15 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   bool use_candidate_attr_ RTC_GUARDED_BY(network_thread_);
   // Used by the controlling side to indicate that this connection will be
   // selected for transmission if the peer supports ICE-renomination when this
-  // value is positive. A larger-value indicates that a connection is nominated
-  // later and should be selected by the controlled side with higher precedence.
-  // A zero-value indicates not nominating this connection.
+  // value is positive. A larger-value indicates that a connection is
+  // nominated later and should be selected by the controlled side with higher
+  // precedence. A zero-value indicates not nominating this connection.
   uint32_t nomination_ RTC_GUARDED_BY(network_thread_) = 0;
   // The last nomination that has been acknowledged.
   uint32_t acked_nomination_ RTC_GUARDED_BY(network_thread_) = 0;
-  // Used by the controlled side to remember the nomination value received from
-  // the controlling side. When the peer does not support ICE re-nomination, its
-  // value will be 1 if the connection has been nominated.
+  // Used by the controlled side to remember the nomination value received
+  // from the controlling side. When the peer does not support ICE
+  // re-nomination, its value will be 1 if the connection has been nominated.
   uint32_t remote_nomination_ RTC_GUARDED_BY(network_thread_) = 0;
 
   StunRequestManager requests_ RTC_GUARDED_BY(network_thread_);
@@ -572,8 +590,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   Timestamp receiving_unchanged_since_ RTC_GUARDED_BY(network_thread_);
   std::vector<SentPing> pings_since_last_response_
       RTC_GUARDED_BY(network_thread_);
-  // Transaction ID of the last connectivity check received. Null if having not
-  // received a ping yet.
+  // Transaction ID of the last connectivity check received. Null if having
+  // not received a ping yet.
   std::optional<std::string> last_ping_id_received_
       RTC_GUARDED_BY(network_thread_);
 
@@ -617,6 +635,14 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
       const StunMessage* msg,
       const StunRequest* original_request);
   DtlsStunPiggybackCallbacks dtls_stun_piggyback_callbacks_;
+  SignalTrampoline<Connection, &Connection::SignalStateChange>
+      state_change_trampoline_;
+  SignalTrampoline<Connection, &Connection::SignalDestroyed>
+      destroyed_trampoline_;
+  SignalTrampoline<Connection, &Connection::SignalReadyToSend>
+      ready_to_send_trampoline_;
+  SignalTrampoline<Connection, &Connection::SignalNominated>
+      nominated_trampoline_;
 };
 
 // ProxyConnection defers all the interesting work to the port.
