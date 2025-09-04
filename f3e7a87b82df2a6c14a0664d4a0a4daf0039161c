@@ -16,6 +16,24 @@
       "message": "Since it\u0027s completely unclear from the bug and the description what this CL is actually changing, it would be nice to have more text in the commit message.\n\nI take it it\u0027s changing a property of webrtc::ArrayView, but what property is it, and does it bring us closer to std::span or further away from it?",
       "revId": "f3e7a87b82df2a6c14a0664d4a0a4daf0039161c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ccddf3_24ae9c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-04T11:08:15Z",
+      "side": 1,
+      "message": "Thomas and I extended the description to provide a bit more details.\n(the clang-tidy check is too new and not published yet)\n\nIn theory it brings us a bit closer to std::span. In practice that step probably is not important for migration to std::span, thus I haven\u0027t attached this change to the std::span migration issue.",
+      "parentUuid": "94fbbdac_86d6f007",
+      "revId": "f3e7a87b82df2a6c14a0664d4a0a4daf0039161c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
