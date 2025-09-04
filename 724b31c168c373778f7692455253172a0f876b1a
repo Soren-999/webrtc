@@ -16,6 +16,41 @@
       "message": "made me wonder... since this string only gets used by webrtc-internals, why do we need it?",
       "revId": "724b31c168c373778f7692455253172a0f876b1a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db15d47_fba5a795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-04T07:23:56Z",
+      "side": 1,
+      "message": "Nice catch",
+      "revId": "724b31c168c373778f7692455253172a0f876b1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12221d3_09b712a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-04T07:23:56Z",
+      "side": 1,
+      "message": "There are three uses of \"for each attribute, we need to know its string-name\":\n\n1. webrtc-internals uses it to serialize the report when passing it via IPC.\n\n2. The Android stats wrapper uses it to construct a string-value map:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/src/jni/pc/rtc_stats_collector_callback_wrapper.cc;l\u003d110;drc\u003daa6d2dcebc6e98e534252528eddcd6e34b9ba2d6\n\n3. The ObjC equivalent uses it to construct string-value dictionaries:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/objc/api/peerconnection/RTCStatisticsReport.mm;l\u003d140;drc\u003d6f17d09dd10e7e9f45f7045795f344e96c202c2f\n\nSo the name is currently needed. Perhaps 1) could be worked around by converting the C++ report to a V8/JavaScript report, and then using V8 magic to loop through each attribute and find its name that way, so basically getting the information that is contained via WebIDL? I don\u0027t know this magic but I bet it\u0027s possible.\n\nBut for 2) and 3) I think you\u0027d end up having to implement a Java and ObjC version of what we do in Chromium to convert from C++ to V8/JavaScript, i.e. third_party/blink/renderer/modules/peerconnection/rtc_stats_report.cc stuff. Just like we have WebIDL of all the metrics we\u0027d have Java and ObjC classes for all stats objects and their metrics.\n\nIt would be a significant work effort and you\u0027d have to migrate all uses. But on the plus side, you\u0027d avoid a heck of a lot of string copies in the Java and ObjC code. This overhead was significant for Chromium so it\u0027d be even more significant there probably.\n\nBut TL;DR we can\u0027t delete the names any time soon.",
+      "parentUuid": "1493ef8e_3f24620e",
+      "revId": "724b31c168c373778f7692455253172a0f876b1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
