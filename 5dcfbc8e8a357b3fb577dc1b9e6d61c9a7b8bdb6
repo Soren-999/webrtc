@@ -16,6 +16,24 @@
       "message": "I don\u0027t see any reason to delete this. It ensures that there\u0027s a compilation error if a new method is added to SessionDescriptionInterface without being reflected in MockSessionDescriptionInterface.",
       "revId": "5dcfbc8e8a357b3fb577dc1b9e6d61c9a7b8bdb6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893038b0_1f1aece3",
+        "filename": "api/test/mock_session_description_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-05T22:32:40Z",
+      "side": 0,
+      "message": "the mock class requires there to be a virtual interface. There is however only one implementation of it and there\u0027s no proxy. That\u0027s why we have an issue with getters such as local_description() and remote_description(). I\u0027d rather work on a solution for that and also have a determinative threading model for the session description objects. Multiple implementations behind an interface can make that complicated.\n\nIn the meantime, the deprecated message will discourage additional dependencies.",
+      "parentUuid": "87daec2c_fb4a9c52",
+      "revId": "5dcfbc8e8a357b3fb577dc1b9e6d61c9a7b8bdb6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
