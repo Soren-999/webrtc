@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c366e2_55f1bb12",
+        "filename": "modules/audio_coding/codecs/opus/audio_decoder_opus_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 17569
+      },
+      "writtenOn": "2025-09-05T09:21:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dfb99a8_08c42531",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 418,
+        "endChar": 13
+      },
+      "revId": "ec3cc0a064ce3f9df56ceff2704a1c1919fa0af4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15a647f1_e33e61bf",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-04T13:39:04Z",
       "side": 1,
       "message": "Maybe we shouldn\u0027t do this for opus_multistream_decode...but I\u0027m honestly not sure how it works (:\n\nI guess we do it now so it shouldn\u0027t really matter..",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 0
+      },
+      "revId": "ec3cc0a064ce3f9df56ceff2704a1c1919fa0af4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece764df_20feb61e",
+        "filename": "modules/audio_coding/codecs/opus/opus_interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 17569
+      },
+      "writtenOn": "2025-09-05T09:21:59Z",
+      "side": 1,
+      "message": "I also don\u0027t think we should do this for multistream decode. In multistream mode, the content in each decoded channel is decided by the multistream channel mapping, https://datatracker.ietf.org/doc/html/rfc7845#section-5.1.1. So the left/right channels are not expected to be the same, even for mono encoding.\n\nI have changed this so that only \"regular\" opus decoding will have identical channels when decoding mono encoded packets.",
+      "parentUuid": "15a647f1_e33e61bf",
       "range": {
         "startLine": 538,
         "startChar": 0,
