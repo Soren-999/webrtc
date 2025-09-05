@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05759975_b97de6a5",
+        "filename": "rtc_tools/network_tester/packet_sender.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T10:38:29Z",
+      "side": 1,
+      "message": "Can you please propagate Environment instead of just Clock:\n\nThe idea of Environment is to propagate things like Clock and other utility once, instead of individually for each utility.\n\nEven if you need just Clock right now, in the future it is likely other utilities from Environment would be helpful too.\n\nAmount of work to propagate Clock or to propagate Environment expect to be about the same.",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0d2a84e_fa8515b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/network_tester/packet_sender.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/environment.h\"\n"
+            },
+            {
+              "path": "rtc_tools/network_tester/packet_sender.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/network_tester/packet_sender.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  PacketSender(Environment env,\n"
+            },
+            {
+              "path": "rtc_tools/network_tester/packet_sender.h",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  const Environment env_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1ad42f36f3f5edad0c7397280eb053886e9ac59",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
