@@ -135,7 +135,7 @@ std::unique_ptr<SessionDescriptionInterface> CreateSessionDescription(
     const std::string& sdp,
     SdpParseError* error_out) {
   if (type == SdpType::kRollback) {
-    return std::make_unique<JsepSessionDescription>(type);
+    return JsepSessionDescription::CreateRollbackDescription();
   }
   return SdpDeserialize(type, sdp, error_out);
 }
@@ -145,7 +145,7 @@ std::unique_ptr<SessionDescriptionInterface> CreateSessionDescription(
     const std::string& session_id,
     const std::string& session_version,
     std::unique_ptr<SessionDescription> description) {
-  if (!description)
+  if (!description && type != SdpType::kRollback)
     return nullptr;
   return std::make_unique<JsepSessionDescription>(type, std::move(description),
                                                   session_id, session_version);
@@ -165,11 +165,20 @@ JsepSessionDescription::JsepSessionDescription(
       session_id_(session_id),
       session_version_(session_version),
       type_(type) {
-  RTC_DCHECK(description_);
+  RTC_DCHECK(description_ || type == SdpType::kRollback);
   candidate_collection_.resize(number_of_mediasections());
 }
 
 JsepSessionDescription::~JsepSessionDescription() {}
+
+// static
+std::unique_ptr<SessionDescriptionInterface>
+JsepSessionDescription::CreateRollbackDescription() {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  return std::make_unique<JsepSessionDescription>(SdpType::kRollback);
+#pragma clang diagnostic pop
+}
 
 bool JsepSessionDescription::Initialize(
     std::unique_ptr<SessionDescription> description,
