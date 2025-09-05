@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fe98f7_9fd59ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6193
+      },
+      "writtenOn": "2025-09-05T12:49:32Z",
+      "side": 1,
+      "message": "Makes it clearer whats generated and what\u0027s config files, good stuff.",
+      "revId": "a8f141bd8e98841692051c413e409661a84afc21",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
