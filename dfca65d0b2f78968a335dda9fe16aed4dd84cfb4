@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcef8ff_cce699c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T08:10:37Z",
+      "side": 1,
+      "message": "I see lots of redundant callers \u0027.get()\u0027 accessor.\nhttps://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-smartptr-get.html\n\nin expectations those could be IsNull/NonNull matchers\nor at least unique_ptr can be checked as bool directly.\n\nI haven\u0027t check the largest changed file yet",
+      "revId": "dfca65d0b2f78968a335dda9fe16aed4dd84cfb4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31837900_926d34b4",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T08:10:37Z",
+      "side": 1,
+      "message": "EXPECT_TRUE(jsep_desc);  (no need for redundant .get())\nor better\nEXPECT_THAT(jsep_desc, NotNull());",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e67e992_f12dc77e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_session_description_unittest.cc",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_THAT(jsep_desc, NotNull());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfca65d0b2f78968a335dda9fe16aed4dd84cfb4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06840a04_01d90483",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T08:10:37Z",
+      "side": 1,
+      "message": "no need for 2nd parameter in static_assert since c++17",
+      "range": {
+        "startLine": 855,
+        "startChar": 46,
+        "endLine": 855,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0983f74_39d8e59c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 855,
+                "startChar": 0,
+                "endLine": 856,
+                "endChar": 0
+              },
+              "replacement": "  static_assert(kDummyType \u003d\u003d SdpType::kOffer);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfca65d0b2f78968a335dda9fe16aed4dd84cfb4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e911ebd7_8d4e473c",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T08:10:37Z",
+      "side": 1,
+      "message": "EXPECT_THAT(SdpDeserialize(bad_sdp, \u0026error), IsNull());\n\n(no need for .get, use EXPECT instead of ASSERT here as code below doesn\u0027t depend on this failure. Prefer testing for nullability with IsNull/NonNull matchers)",
+      "range": {
+        "startLine": 877,
+        "startChar": 2,
+        "endLine": 877,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e673a596_015f124f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 877,
+                "startChar": 0,
+                "endLine": 878,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(SdpDeserialize(bad_sdp, \u0026error), ::testing::IsNull());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfca65d0b2f78968a335dda9fe16aed4dd84cfb4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d5c7c8_547b87b5",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T08:10:37Z",
+      "side": 1,
+      "message": "remove .get()\n\n(including next 2 functions too)",
+      "range": {
+        "startLine": 1529,
+        "startChar": 43,
+        "endLine": 1529,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd99bdc9_68f71c6a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1529,
+                "startChar": 0,
+                "endLine": 1530,
+                "endChar": 0
+              },
+              "replacement": "    return CompareSessionDescription(*desc1, desc2);\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1536,
+                "startChar": 0,
+                "endLine": 1537,
+                "endChar": 0
+              },
+              "replacement": "    return CompareSessionDescription(desc1, *desc2);\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1542,
+                "startChar": 0,
+                "endLine": 1544,
+                "endChar": 0
+              },
+              "replacement": "      return desc2 \u003d\u003d nullptr;\n    return CompareSessionDescription(*desc1, *desc2);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfca65d0b2f78968a335dda9fe16aed4dd84cfb4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
