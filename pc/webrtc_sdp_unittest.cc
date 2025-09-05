@@ -1698,10 +1698,7 @@ class WebRtcSdpTest : public ::testing::Test {
 
     std::string new_sdp = kSdpString;
     ReplaceRejected(audio_rejected, video_rejected, &new_sdp);
-
-    JsepSessionDescription jdesc_no_candidates(kDummyType);
-    MakeDescriptionWithoutCandidates(&jdesc_no_candidates);
-    std::string message = SdpSerialize(jdesc_no_candidates);
+    std::string message = SdpSerialize(*MakeDescriptionWithoutCandidates());
     EXPECT_EQ(new_sdp, message);
     return true;
   }
@@ -1986,16 +1983,17 @@ class WebRtcSdpTest : public ::testing::Test {
     TestSerialize(*jdesc);
   }
 
-  // Calling 'Initialize' with a copy of the inner SessionDescription will
-  // create a copy of the JsepSessionDescription without candidates. The
-  // 'connection address' field, previously set from the candidates, must also
-  // be reset.
-  void MakeDescriptionWithoutCandidates(JsepSessionDescription* jdesc) {
+  // Returns a new session description with a clone of the inner
+  // SessionDescription but no candidates. The 'connection address' field,
+  // previously set from the candidates, will also be reset.
+  std::unique_ptr<SessionDescriptionInterface>
+  MakeDescriptionWithoutCandidates() {
     SocketAddress audio_addr("0.0.0.0", 9);
     SocketAddress video_addr("0.0.0.0", 9);
     audio_desc_->set_connection_address(audio_addr);
     video_desc_->set_connection_address(video_addr);
-    ASSERT_TRUE(jdesc->Initialize(desc_.Clone(), kSessionId, kSessionVersion));
+    return CreateSessionDescription(kDummyType, kSessionId, kSessionVersion,
+                                    desc_.Clone());
   }
 
  protected:
@@ -2044,9 +2042,7 @@ TEST_F(WebRtcSdpTest, SerializeSessionDescriptionEmpty) {
 
 TEST_F(WebRtcSdpTest, SerializeSessionDescriptionWithoutCandidates) {
   // JsepSessionDescription with desc but without candidates.
-  JsepSessionDescription jdesc_no_candidates(kDummyType);
-  MakeDescriptionWithoutCandidates(&jdesc_no_candidates);
-  std::string message = SdpSerialize(jdesc_no_candidates);
+  std::string message = SdpSerialize(*MakeDescriptionWithoutCandidates());
   EXPECT_EQ(std::string(kSdpString), message);
 }
 
@@ -2147,10 +2143,7 @@ TEST_F(WebRtcSdpTest, SerializeSessionDescriptionWithAudioVideoRejected) {
 TEST_F(WebRtcSdpTest, SerializeSessionDescriptionWithSctpDataChannel) {
   bool use_sctpmap = true;
   AddSctpDataChannel(use_sctpmap);
-  JsepSessionDescription jsep_desc(kDummyType);
-
-  MakeDescriptionWithoutCandidates(&jsep_desc);
-  std::string message = SdpSerialize(jsep_desc);
+  std::string message = SdpSerialize(*MakeDescriptionWithoutCandidates());
 
   std::string expected_sdp = kSdpString;
   expected_sdp.append(kSdpSctpDataChannelString);
@@ -2169,16 +2162,30 @@ void MutateJsepSctpPort(JsepSessionDescription* jdesc,
       jdesc->Initialize(std::move(mutant), kSessionId, kSessionVersion));
 }
 
+std::unique_ptr<SessionDescriptionInterface> MutateJsepSctpPort(
+    const SessionDescriptionInterface* jdesc,
+    const SessionDescription& desc,
+    int port) {
+  EXPECT_THAT(jdesc, NotNull());
+  if (!jdesc)
+    return nullptr;
+  // Take our pre-built session description and change the SCTP port.
+  std::unique_ptr<SessionDescription> mutant = desc.Clone();
+  SctpDataContentDescription* dcdesc =
+      mutant->GetContentDescriptionByName(kDataContentName)->as_sctp();
+  dcdesc->set_port(port);
+  return CreateSessionDescription(jdesc->GetType(), jdesc->session_id(),
+                                  jdesc->session_version(), std::move(mutant));
+}
+
 TEST_F(WebRtcSdpTest, SerializeWithSctpDataChannelAndNewPort) {
   bool use_sctpmap = true;
   AddSctpDataChannel(use_sctpmap);
-  JsepSessionDescription jsep_desc(kDummyType);
-  MakeDescriptionWithoutCandidates(&jsep_desc);
-
   const int kNewPort = 1234;
-  MutateJsepSctpPort(&jsep_desc, desc_, kNewPort);
-
-  std::string message = SdpSerialize(jsep_desc);
+  std::unique_ptr<SessionDescriptionInterface> jsep_desc = MutateJsepSctpPort(
+      MakeDescriptionWithoutCandidates().get(), desc_, kNewPort);
+  ASSERT_THAT(jsep_desc, NotNull());
+  std::string message = SdpSerialize(*jsep_desc);
 
   std::string expected_sdp = kSdpString;
   expected_sdp.append(kSdpSctpDataChannelString);
@@ -2210,9 +2217,7 @@ TEST_F(WebRtcSdpTest, SerializeMediaContentDescriptionWithExtmapAllowMixed) {
 TEST_F(WebRtcSdpTest, SerializeSessionDescriptionWithExtmap) {
   bool encrypted = false;
   AddExtmap(encrypted);
-  JsepSessionDescription desc_with_extmap(kDummyType);
-  MakeDescriptionWithoutCandidates(&desc_with_extmap);
-  std::string message = SdpSerialize(desc_with_extmap);
+  std::string message = SdpSerialize(*MakeDescriptionWithoutCandidates());
 
   std::string sdp_with_extmap = kSdpString;
   InjectAfter("a=mid:audio_content_name\r\n", kExtmap, &sdp_with_extmap);
@@ -2410,10 +2415,11 @@ TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithoutRtpmapButWithFmtp) {
       "a=fmtp:18 annexb=yes\r\n"
       "a=rtpmap:103 ISAC/16000\r\n";
 
-  JsepSessionDescription jdesc(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(kSdpNoRtpmapString, &jdesc));
+  std::unique_ptr<SessionDescriptionInterface> jdesc =
+      SdpDeserialize(kSdpNoRtpmapString);
+  ASSERT_THAT(jdesc, NotNull());
   AudioContentDescription* audio =
-      GetFirstAudioContentDescription(jdesc.description());
+      GetFirstAudioContentDescription(jdesc->description());
 
   Codec g729 = audio->codecs()[0];
   EXPECT_EQ("G729", g729.name);
@@ -2447,8 +2453,9 @@ TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithBundle) {
   InjectAfter(kSessionTime,
               "a=group:BUNDLE audio_content_name video_content_name\r\n",
               &sdp_with_bundle);
-  JsepSessionDescription jdesc_with_bundle(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_bundle, &jdesc_with_bundle));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_bundle =
+      SdpDeserialize(sdp_with_bundle);
+  ASSERT_THAT(jdesc_with_bundle, NotNull());
   ContentGroup group(GROUP_TYPE_BUNDLE);
   group.AddContentName(kAudioContentName);
   group.AddContentName(kVideoContentName);
@@ -2464,8 +2471,9 @@ TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithBandwidth) {
               &sdp_with_bandwidth);
   InjectAfter("a=mid:audio_content_name\r\na=sendrecv\r\n", "b=AS:50\r\n",
               &sdp_with_bandwidth);
-  JsepSessionDescription jdesc_with_bandwidth(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_bandwidth, &jdesc_with_bandwidth));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_bandwidth =
+      SdpDeserialize(sdp_with_bandwidth);
+  ASSERT_THAT(jdesc_with_bandwidth, NotNull());
   VideoContentDescription* vcd = GetFirstVideoContentDescription(&desc_);
   vcd->set_bandwidth(100 * 1000);
   AudioContentDescription* acd = GetFirstAudioContentDescription(&desc_);
@@ -2481,8 +2489,9 @@ TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithTiasBandwidth) {
               &sdp_with_bandwidth);
   InjectAfter("a=mid:audio_content_name\r\na=sendrecv\r\n", "b=TIAS:50000\r\n",
               &sdp_with_bandwidth);
-  JsepSessionDescription jdesc_with_bandwidth(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_bandwidth, &jdesc_with_bandwidth));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_bandwidth =
+      SdpDeserialize(sdp_with_bandwidth);
+  ASSERT_THAT(jdesc_with_bandwidth, NotNull());
   VideoContentDescription* vcd = GetFirstVideoContentDescription(&desc_);
   vcd->set_bandwidth(100 * 1000);
   AudioContentDescription* acd = GetFirstAudioContentDescription(&desc_);
@@ -2499,8 +2508,9 @@ TEST_F(WebRtcSdpTest,
               "b=unknown:100000\r\n", &sdp_with_bandwidth);
   InjectAfter("a=mid:audio_content_name\r\na=sendrecv\r\n",
               "b=unknown:50000\r\n", &sdp_with_bandwidth);
-  JsepSessionDescription jdesc_with_bandwidth(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_bandwidth, &jdesc_with_bandwidth));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_bandwidth =
+      SdpDeserialize(sdp_with_bandwidth);
+  ASSERT_THAT(jdesc_with_bandwidth, NotNull());
   VideoContentDescription* vcd = GetFirstVideoContentDescription(&desc_);
   vcd->set_bandwidth(-1);
   AudioContentDescription* acd = GetFirstAudioContentDescription(&desc_);
@@ -2518,8 +2528,9 @@ TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithIceOptions) {
               &sdp_with_ice_options);
   InjectAfter(kAttributeIcePwdVideo, "a=ice-options:iceoption2\r\n",
               &sdp_with_ice_options);
-  JsepSessionDescription jdesc_with_ice_options(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_ice_options, &jdesc_with_ice_options));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_ice_options =
+      SdpDeserialize(sdp_with_ice_options);
+  ASSERT_THAT(jdesc_with_ice_options, NotNull());
   std::vector<std::string> transport_options;
   transport_options.push_back(kIceOption3);
   transport_options.push_back(kIceOption1);
@@ -2789,11 +2800,12 @@ TEST_F(WebRtcSdpTest, DeserializeSdpWithSctpDataChannelsButWrongMediaType) {
   const char needle[] = "m=application ";
   sdp.replace(sdp.find(needle), strlen(needle), "m=application:bogus ");
 
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp, &jdesc_output));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(sdp);
+  ASSERT_THAT(jdesc_output, NotNull());
 
-  EXPECT_EQ(1u, jdesc_output.description()->contents().size());
-  EXPECT_TRUE(jdesc_output.description()->contents()[0].rejected);
+  EXPECT_EQ(1u, jdesc_output->description()->contents().size());
+  EXPECT_TRUE(jdesc_output->description()->contents()[0].rejected);
 }
 
 // Helper function to set the max-message-size parameter in the
@@ -3155,11 +3167,12 @@ TEST_F(WebRtcSdpTest, DeserializeSdpWithReorderedPltypes) {
       "a=rtpmap:104 ISAC/32000\r\n";
 
   // Deserialize
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(kSdpWithReorderedPlTypesString, &jdesc_output));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(kSdpWithReorderedPlTypesString);
+  ASSERT_THAT(jdesc_output, NotNull());
 
   const AudioContentDescription* acd =
-      GetFirstAudioContentDescription(jdesc_output.description());
+      GetFirstAudioContentDescription(jdesc_output->description());
   ASSERT_THAT(acd, NotNull());
   ASSERT_FALSE(acd->codecs().empty());
   EXPECT_EQ("ISAC", acd->codecs()[0].name);
@@ -3442,9 +3455,10 @@ TEST_F(WebRtcSdpTest, SerializeVideoPacketizationAttribute) {
 TEST_F(WebRtcSdpTest, DeserializeAndSerializeSdpWithIceLite) {
   // Deserialize the baseline description, making sure it's ICE full.
   std::string sdp_with_icelite = kSdpFullString;
-  JsepSessionDescription jdesc_with_icelite(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_icelite, &jdesc_with_icelite));
-  SessionDescription* desc = jdesc_with_icelite.description();
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_icelite =
+      SdpDeserialize(sdp_with_icelite);
+  ASSERT_THAT(jdesc_with_icelite, NotNull());
+  SessionDescription* desc = jdesc_with_icelite->description();
   const TransportInfo* tinfo1 =
       desc->GetTransportInfoByName("audio_content_name");
   EXPECT_EQ(ICEMODE_FULL, tinfo1->description.ice_mode);
@@ -3454,8 +3468,9 @@ TEST_F(WebRtcSdpTest, DeserializeAndSerializeSdpWithIceLite) {
 
   // Add "a=ice-lite" and deserialize, making sure it's ICE lite.
   InjectAfter(kSessionTime, "a=ice-lite\r\n", &sdp_with_icelite);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_icelite, &jdesc_with_icelite));
-  desc = jdesc_with_icelite.description();
+  jdesc_with_icelite = SdpDeserialize(sdp_with_icelite);
+  ASSERT_THAT(jdesc_with_icelite, NotNull());
+  desc = jdesc_with_icelite->description();
   const TransportInfo* atinfo =
       desc->GetTransportInfoByName("audio_content_name");
   EXPECT_EQ(ICEMODE_LITE, atinfo->description.ice_mode);
@@ -3473,9 +3488,10 @@ TEST_F(WebRtcSdpTest, DeserializeAndSerializeSdpWithIceLite) {
 TEST_F(WebRtcSdpTest, RoundTripSdpWithSctpDataChannelsWithCandidates) {
   std::string sdp_with_data = kSdpString;
   sdp_with_data.append(kSdpSctpDataChannelWithCandidatesString);
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_data, &jdesc_output));
-  EXPECT_EQ(sdp_with_data, SdpSerialize(jdesc_output));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(sdp_with_data);
+  ASSERT_THAT(jdesc_output, NotNull());
+  EXPECT_EQ(sdp_with_data, SdpSerialize(*jdesc_output));
 }
 
 TEST_F(WebRtcSdpTest, SerializeDtlsSetupAttribute) {
@@ -3510,9 +3526,10 @@ TEST_F(WebRtcSdpTest, SerializeDtlsSetupAttribute) {
 TEST_F(WebRtcSdpTest, DeserializeDtlsSetupAttributeActpass) {
   std::string sdp_with_dtlssetup = kSdpFullString;
   InjectAfter(kSessionTime, "a=setup:actpass\r\n", &sdp_with_dtlssetup);
-  JsepSessionDescription jdesc_with_dtlssetup(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_dtlssetup, &jdesc_with_dtlssetup));
-  SessionDescription* desc = jdesc_with_dtlssetup.description();
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_dtlssetup =
+      SdpDeserialize(sdp_with_dtlssetup);
+  ASSERT_THAT(jdesc_with_dtlssetup, NotNull());
+  SessionDescription* desc = jdesc_with_dtlssetup->description();
   const TransportInfo* atinfo =
       desc->GetTransportInfoByName("audio_content_name");
   EXPECT_EQ(CONNECTIONROLE_ACTPASS, atinfo->description.connection_role);
@@ -3524,9 +3541,10 @@ TEST_F(WebRtcSdpTest, DeserializeDtlsSetupAttributeActpass) {
 TEST_F(WebRtcSdpTest, DeserializeDtlsSetupAttributeActive) {
   std::string sdp_with_dtlssetup = kSdpFullString;
   InjectAfter(kSessionTime, "a=setup:active\r\n", &sdp_with_dtlssetup);
-  JsepSessionDescription jdesc_with_dtlssetup(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_dtlssetup, &jdesc_with_dtlssetup));
-  SessionDescription* desc = jdesc_with_dtlssetup.description();
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_dtlssetup =
+      SdpDeserialize(sdp_with_dtlssetup);
+  ASSERT_THAT(jdesc_with_dtlssetup, NotNull());
+  SessionDescription* desc = jdesc_with_dtlssetup->description();
   const TransportInfo* atinfo =
       desc->GetTransportInfoByName("audio_content_name");
   EXPECT_EQ(CONNECTIONROLE_ACTIVE, atinfo->description.connection_role);
@@ -3537,9 +3555,10 @@ TEST_F(WebRtcSdpTest, DeserializeDtlsSetupAttributeActive) {
 TEST_F(WebRtcSdpTest, DeserializeDtlsSetupAttributePassive) {
   std::string sdp_with_dtlssetup = kSdpFullString;
   InjectAfter(kSessionTime, "a=setup:passive\r\n", &sdp_with_dtlssetup);
-  JsepSessionDescription jdesc_with_dtlssetup(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_with_dtlssetup, &jdesc_with_dtlssetup));
-  SessionDescription* desc = jdesc_with_dtlssetup.description();
+  std::unique_ptr<SessionDescriptionInterface> jdesc_with_dtlssetup =
+      SdpDeserialize(sdp_with_dtlssetup);
+  ASSERT_THAT(jdesc_with_dtlssetup, NotNull());
+  SessionDescription* desc = jdesc_with_dtlssetup->description();
   const TransportInfo* atinfo =
       desc->GetTransportInfoByName("audio_content_name");
   EXPECT_EQ(CONNECTIONROLE_PASSIVE, atinfo->description.connection_role);
@@ -3570,9 +3589,10 @@ TEST_F(WebRtcSdpTest, MediaContentOrderMaintainedRoundTrip) {
     for (size_t j = 0; j < 3; ++j)
       sdp_string += media_content_sdps[media_content_in_sdp[j]];
 
-    JsepSessionDescription jdesc(kDummyType);
-    EXPECT_TRUE(SdpDeserialize(sdp_string, &jdesc));
-    SessionDescription* desc = jdesc.description();
+    std::unique_ptr<SessionDescriptionInterface> jdesc =
+        SdpDeserialize(sdp_string);
+    ASSERT_THAT(jdesc, NotNull());
+    SessionDescription* desc = jdesc->description();
     EXPECT_EQ(3u, desc->contents().size());
 
     for (size_t j = 0; j < 3; ++j) {
@@ -3581,7 +3601,7 @@ TEST_F(WebRtcSdpTest, MediaContentOrderMaintainedRoundTrip) {
       EXPECT_EQ(media_types[media_content_in_sdp[j]], mdesc->type());
     }
 
-    std::string serialized_sdp = SdpSerialize(jdesc);
+    std::string serialized_sdp = SdpSerialize(*jdesc);
     EXPECT_EQ(sdp_string, serialized_sdp);
   }
 }
@@ -3835,10 +3855,11 @@ TEST_F(WebRtcSdpTest, BandwidthLimitOfNegativeOneIgnored) {
       "m=video 3457 RTP/SAVPF 120\r\n"
       "b=AS:-1\r\n";
 
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(kSdpWithBandwidthOfNegativeOne, &jdesc_output));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(kSdpWithBandwidthOfNegativeOne);
+  ASSERT_THAT(jdesc_output, NotNull());
   const VideoContentDescription* vcd =
-      GetFirstVideoContentDescription(jdesc_output.description());
+      GetFirstVideoContentDescription(jdesc_output->description());
   ASSERT_THAT(vcd, NotNull());
   EXPECT_EQ(kAutoBandwidth, vcd->bandwidth());
 }
@@ -3892,9 +3913,10 @@ TEST_F(WebRtcSdpTest, AttributeWithPartialMatchingNameIsIgnored) {
       "a=candidate:a0+B/1 1 udp 2130706432 192.168.1.5 1234 typ host "
       "generation 2\r\n";
 
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(kSdpWithFooIceCredentials, &jdesc_output));
-  const IceCandidateCollection* candidates = jdesc_output.candidates(0);
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(kSdpWithFooIceCredentials);
+  ASSERT_THAT(jdesc_output, NotNull());
+  const IceCandidateCollection* candidates = jdesc_output->candidates(0);
   ASSERT_NE(nullptr, candidates);
   ASSERT_EQ(1U, candidates->count());
   Candidate c = candidates->at(0)->candidate();
@@ -3933,9 +3955,9 @@ TEST_F(WebRtcSdpTest, DeserializeMsidAttributeWithStreamIdAndTrackId) {
       "a=rtpmap:111 opus/48000/2\r\n"
       "a=msid:stream_id track_id\r\n";
 
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp, &jdesc_output));
-  auto stream = jdesc_output.description()
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(sdp);
+  auto stream = jdesc_output->description()
                     ->contents()[0]
                     .media_description()
                     ->streams()[0];
@@ -3955,9 +3977,10 @@ TEST_F(WebRtcSdpTest, DeserializeMsidAttributeWithEmptyStreamIdAndTrackId) {
       "a=rtpmap:111 opus/48000/2\r\n"
       "a=msid:- track_id\r\n";
 
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp, &jdesc_output));
-  auto stream = jdesc_output.description()
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(sdp);
+  ASSERT_THAT(jdesc_output, NotNull());
+  auto stream = jdesc_output->description()
                     ->contents()[0]
                     .media_description()
                     ->streams()[0];
@@ -4045,9 +4068,10 @@ TEST_F(WebRtcSdpTest, DeserializeMsidAttributeWithoutAppData) {
       "a=rtpmap:111 opus/48000/2\r\n"
       "a=msid:stream_id\r\n";
 
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp, &jdesc_output));
-  auto stream = jdesc_output.description()
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(sdp);
+  ASSERT_THAT(jdesc_output, NotNull());
+  auto stream = jdesc_output->description()
                     ->contents()[0]
                     .media_description()
                     ->streams()[0];
@@ -4069,9 +4093,10 @@ TEST_F(WebRtcSdpTest, DeserializeMsidAttributeWithoutAppDataTwoStreams) {
       "a=msid:stream_id\r\n"
       "a=msid:stream_id2\r\n";
 
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp, &jdesc_output));
-  auto stream = jdesc_output.description()
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(sdp);
+  ASSERT_THAT(jdesc_output, NotNull());
+  auto stream = jdesc_output->description()
                     ->contents()[0]
                     .media_description()
                     ->streams()[0];
@@ -4329,17 +4354,15 @@ TEST_F(WebRtcSdpTest, ParseConnectionDataFailure) {
 }
 
 TEST_F(WebRtcSdpTest, SerializeAndDeserializeWithConnectionAddress) {
-  JsepSessionDescription expected_jsep(kDummyType);
-  MakeDescriptionWithoutCandidates(&expected_jsep);
   // Serialization.
-  std::string message = SdpSerialize(expected_jsep);
+  std::string message = SdpSerialize(*MakeDescriptionWithoutCandidates());
   // Deserialization.
-  JsepSessionDescription jdesc(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(message, &jdesc));
-  auto audio_desc = jdesc.description()
+  std::unique_ptr<SessionDescriptionInterface> jdesc = SdpDeserialize(message);
+  ASSERT_THAT(jdesc, NotNull());
+  auto audio_desc = jdesc->description()
                         ->GetContentByName(kAudioContentName)
                         ->media_description();
-  auto video_desc = jdesc.description()
+  auto video_desc = jdesc->description()
                         ->GetContentByName(kVideoContentName)
                         ->media_description();
   EXPECT_EQ(audio_desc_->connection_address().ToString(),
@@ -4647,9 +4670,7 @@ TEST_F(WebRtcSdpTest, ParseNoMid) {
 
 TEST_F(WebRtcSdpTest, SerializeWithDefaultSctpProtocol) {
   AddSctpDataChannel(false);  // Don't use sctpmap
-  JsepSessionDescription jsep_desc(kDummyType);
-  MakeDescriptionWithoutCandidates(&jsep_desc);
-  std::string message = SdpSerialize(jsep_desc);
+  std::string message = SdpSerialize(*MakeDescriptionWithoutCandidates());
   EXPECT_NE(std::string::npos, message.find(kMediaProtocolUdpDtlsSctp));
 }
 
@@ -4659,9 +4680,7 @@ TEST_F(WebRtcSdpTest, DeserializeWithAllSctpProtocols) {
                              kMediaProtocolTcpDtlsSctp};
   for (const auto& protocol : protocols) {
     sctp_desc_->set_protocol(protocol);
-    JsepSessionDescription jsep_desc(kDummyType);
-    MakeDescriptionWithoutCandidates(&jsep_desc);
-    std::string message = SdpSerialize(jsep_desc);
+    std::string message = SdpSerialize(*MakeDescriptionWithoutCandidates());
     EXPECT_NE(std::string::npos, message.find(protocol));
     SdpParseError error;
     EXPECT_THAT(SdpDeserialize(message, &error), NotNull());
@@ -4673,8 +4692,9 @@ TEST_F(WebRtcSdpTest, DeserializeWithAllSctpProtocols) {
 TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithoutCname) {
   std::string sdp_without_cname = kSdpFullString;
   Replace("a=ssrc:1 cname:stream_1_cname\r\n", "", &sdp_without_cname);
-  JsepSessionDescription new_jdesc(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp_without_cname, &new_jdesc));
+  std::unique_ptr<SessionDescriptionInterface> new_jdesc =
+      SdpDeserialize(sdp_without_cname);
+  ASSERT_THAT(new_jdesc, NotNull());
 
   audio_desc_->mutable_streams()[0].cname = "";
   audio_desc_->mutable_streams()[0].ssrcs = {};
@@ -4727,24 +4747,25 @@ TEST_F(WebRtcSdpTest, DeserializeSdpWithUnsupportedMediaType) {
       "c=IN IP4 0.0.0.0\r\n"
       "a=mid:somethingmid\r\n";
 
-  JsepSessionDescription jdesc_output(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp, &jdesc_output));
+  std::unique_ptr<SessionDescriptionInterface> jdesc_output =
+      SdpDeserialize(sdp);
+  ASSERT_THAT(jdesc_output, NotNull());
 
-  ASSERT_EQ(2u, jdesc_output.description()->contents().size());
-  ASSERT_NE(nullptr, jdesc_output.description()
+  ASSERT_EQ(2u, jdesc_output->description()->contents().size());
+  ASSERT_NE(nullptr, jdesc_output->description()
                          ->contents()[0]
                          .media_description()
                          ->as_unsupported());
-  ASSERT_NE(nullptr, jdesc_output.description()
+  ASSERT_NE(nullptr, jdesc_output->description()
                          ->contents()[1]
                          .media_description()
                          ->as_unsupported());
 
-  EXPECT_TRUE(jdesc_output.description()->contents()[0].rejected);
-  EXPECT_TRUE(jdesc_output.description()->contents()[1].rejected);
+  EXPECT_TRUE(jdesc_output->description()->contents()[0].rejected);
+  EXPECT_TRUE(jdesc_output->description()->contents()[1].rejected);
 
-  EXPECT_EQ(jdesc_output.description()->contents()[0].mid(), "bogusmid");
-  EXPECT_EQ(jdesc_output.description()->contents()[1].mid(), "somethingmid");
+  EXPECT_EQ(jdesc_output->description()->contents()[0].mid(), "bogusmid");
+  EXPECT_EQ(jdesc_output->description()->contents()[1].mid(), "somethingmid");
 }
 
 TEST_F(WebRtcSdpTest, MediaTypeProtocolMismatch) {
@@ -4873,10 +4894,10 @@ TEST_F(WebRtcSdpTest, ParseSessionLevelExtmapAttributes) {
       "a=sendonly\r\n"
       "a=mid:0\r\n"
       "a=rtpmap:111 opus/48000/2\r\n";
-  JsepSessionDescription jdesc(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp, &jdesc));
-  ASSERT_EQ(1u, jdesc.description()->contents().size());
-  const auto content = jdesc.description()->contents()[0];
+  std::unique_ptr<SessionDescriptionInterface> jdesc = SdpDeserialize(sdp);
+  ASSERT_THAT(jdesc, NotNull());
+  ASSERT_EQ(1u, jdesc->description()->contents().size());
+  const auto content = jdesc->description()->contents()[0];
   const auto* audio_description = content.media_description();
   ASSERT_NE(audio_description, nullptr);
   const auto& extensions = audio_description->rtp_header_extensions();
@@ -4982,10 +5003,10 @@ TEST_F(WebRtcSdpTest, BackfillsDefaultFmtpValues) {
       "a=rtpmap:98 AV1/90000\r\n"
       "a=rtpmap:99 H265/90000\r\n"
       "a=ssrc:1234 cname:test\r\n";
-  JsepSessionDescription jdesc(kDummyType);
-  EXPECT_TRUE(SdpDeserialize(sdp, &jdesc));
-  ASSERT_EQ(1u, jdesc.description()->contents().size());
-  const auto content = jdesc.description()->contents()[0];
+  std::unique_ptr<SessionDescriptionInterface> jdesc = SdpDeserialize(sdp);
+  ASSERT_THAT(jdesc, NotNull());
+  ASSERT_EQ(1u, jdesc->description()->contents().size());
+  const auto content = jdesc->description()->contents()[0];
   const auto* description = content.media_description();
   ASSERT_NE(description, nullptr);
   const std::vector<Codec> codecs = description->codecs();
