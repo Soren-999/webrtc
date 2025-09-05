@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bf3276_73b07bf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-05T21:14:32Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand this refactoring.\nIt seems to me like the job previously done by ConnectSocket() has somehow disappeared.\n\nIf its job is taken over by one of the new constructors, I think comments need updating.",
+      "revId": "94962643133ddbcc89dcdf4b22347f0e5f7850ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
