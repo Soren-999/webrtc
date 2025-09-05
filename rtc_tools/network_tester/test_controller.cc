@@ -30,14 +30,17 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_tools/network_tester/packet_sender.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
-TestController::TestController(int min_port,
+TestController::TestController(Clock* clock,
+                               int min_port,
                                int max_port,
                                const std::string& config_file_path,
                                const std::string& log_file_path)
-    : socket_server_(CreateDefaultSocketServer()),
+    : clock_(clock),
+      socket_server_(CreateDefaultSocketServer()),
       packet_sender_thread_(std::make_unique<Thread>(socket_server_.get())),
       socket_factory_(socket_server_.get()),
       config_file_path_(config_file_path),
@@ -133,9 +136,9 @@ void TestController::OnReadPacket(AsyncPacketSocket* socket,
       start_packet.set_type(NetworkTesterPacket::TEST_START);
       remote_address_ = received_packet.source_address();
       SendData(start_packet, std::nullopt);
-      packet_sender_.reset(new PacketSender(this, packet_sender_thread_.get(),
-                                            task_safety_flag_,
-                                            config_file_path_));
+      packet_sender_.reset(
+          new PacketSender(clock_, this, packet_sender_thread_.get(),
+                           task_safety_flag_, config_file_path_));
       packet_sender_->StartSending();
       MutexLock scoped_lock(&test_done_lock_);
       local_test_done_ = false;
@@ -143,9 +146,9 @@ void TestController::OnReadPacket(AsyncPacketSocket* socket,
       break;
     }
     case NetworkTesterPacket::TEST_START: {
-      packet_sender_.reset(new PacketSender(this, packet_sender_thread_.get(),
-                                            task_safety_flag_,
-                                            config_file_path_));
+      packet_sender_.reset(
+          new PacketSender(clock_, this, packet_sender_thread_.get(),
+                           task_safety_flag_, config_file_path_));
       packet_sender_->StartSending();
       MutexLock scoped_lock(&test_done_lock_);
       local_test_done_ = false;

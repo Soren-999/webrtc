@@ -21,6 +21,7 @@
 #include "api/task_queue/task_queue_base.h"
 #include "rtc_base/system/no_unique_address.h"
 #include "rtc_base/thread_annotations.h"
+#include "system_wrappers/include/clock.h"
 
 #ifdef WEBRTC_NETWORK_TESTER_PROTO
 #include "rtc_tools/network_tester/network_tester_packet.pb.h"
@@ -35,7 +36,8 @@ class TestController;
 
 class PacketSender {
  public:
-  PacketSender(TestController* test_controller,
+  PacketSender(Clock* clock,
+               TestController* test_controller,
                TaskQueueBase* worker_queue,
                scoped_refptr<PendingTaskSafetyFlag> task_safety_flag,
                const std::string& config_file_path);
@@ -54,6 +56,7 @@ class PacketSender {
   void UpdateTestSetting(size_t packet_size, int64_t send_interval_ms);
 
  private:
+  Clock* const clock_;
   RTC_NO_UNIQUE_ADDRESS SequenceChecker worker_queue_checker_;
   size_t packet_size_ RTC_GUARDED_BY(worker_queue_checker_);
   int64_t send_interval_ms_ RTC_GUARDED_BY(worker_queue_checker_);

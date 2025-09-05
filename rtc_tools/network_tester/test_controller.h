@@ -31,6 +31,7 @@
 #include "rtc_base/thread_annotations.h"
 #include "rtc_tools/network_tester/packet_logger.h"
 #include "rtc_tools/network_tester/packet_sender.h"
+#include "system_wrappers/include/clock.h"
 
 #ifdef WEBRTC_NETWORK_TESTER_PROTO
 #include "rtc_tools/network_tester/network_tester_packet.pb.h"
@@ -45,7 +46,8 @@ constexpr size_t kEthernetMtu = 1500;
 
 class TestController {
  public:
-  TestController(int min_port,
+  TestController(Clock* clock,
+                 int min_port,
                  int max_port,
                  const std::string& config_file_path,
                  const std::string& log_file_path);
@@ -66,6 +68,7 @@ class TestController {
  private:
   void OnReadPacket(AsyncPacketSocket* socket,
                     const ReceivedIpPacket& received_packet);
+  Clock* const clock_;
   RTC_NO_UNIQUE_ADDRESS SequenceChecker test_controller_thread_checker_;
   std::unique_ptr<SocketServer> socket_server_;
   std::unique_ptr<Thread> packet_sender_thread_;
