@@ -29,6 +29,13 @@ class SessionDescription;
 // Implementation of SessionDescriptionInterface.
 class JsepSessionDescription final : public SessionDescriptionInterface {
  public:
+  // TODO: bugs.webrtc.org/442220720 - Remove this constructor and make sure
+  // that JsepSessionDescription can only be constructed with a valid
+  // SessionDescription object.
+  // hmm... still needed for kRollback.
+  [[deprecated(
+      "JsepSessionDescription needs to be initialized with a valid description "
+      "object")]]
   explicit JsepSessionDescription(SdpType type);
   [[deprecated(
       "Use the CreateSessionDescription() method(s) to create an instance.")]]
@@ -41,6 +48,14 @@ class JsepSessionDescription final : public SessionDescriptionInterface {
 
   JsepSessionDescription(const JsepSessionDescription&) = delete;
   JsepSessionDescription& operator=(const JsepSessionDescription&) = delete;
+
+  static std::unique_ptr<SessionDescriptionInterface>
+  CreateRollbackDescription() {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    return std::make_unique<JsepSessionDescription>(SdpType::kRollback);
+#pragma clang diagnostic pop
+  }
 
   // Takes ownership of `description`.
   // TODO(bugs.webrtc.org/442220720): Deprecate.
@@ -61,10 +76,8 @@ class JsepSessionDescription final : public SessionDescriptionInterface {
   std::string session_version() const override { return session_version_; }
   SdpType GetType() const override { return type_; }
   std::string type() const override { return SdpTypeToString(type_); }
-  // Allows changing the type. Used for testing.
   bool AddCandidate(const IceCandidate* candidate) override;
   bool RemoveCandidate(const IceCandidate* candidate) override;
-
   size_t number_of_mediasections() const override;
   const IceCandidateCollection* candidates(
       size_t mediasection_index) const override;

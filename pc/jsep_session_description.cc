@@ -135,7 +135,7 @@ std::unique_ptr<SessionDescriptionInterface> CreateSessionDescription(
     const std::string& sdp,
     SdpParseError* error_out) {
   if (type == SdpType::kRollback) {
-    return std::make_unique<JsepSessionDescription>(type);
+    return JsepSessionDescription::CreateRollbackDescription();
   }
   return SdpDeserialize(type, sdp, error_out);
 }
