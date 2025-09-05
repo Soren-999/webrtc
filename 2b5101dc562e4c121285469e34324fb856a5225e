@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f549061a_cd7d571c",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-05T15:41:01Z",
+      "side": 1,
+      "message": "Good point about the confusing choice \"view\", I\u0027ve renamed to `y_current` and `e_current` as you suggested.\n\n\u003e Also, I\u0027m wondering whether it would not be better for the reader if the auto keyword was not used and the type for the reference instead was spelled out\n\nThe `auto` explicitly tells the user that we\u0027re preserving the type of `y_old_`, with no copies, casts or modifications. An explicit type forces readers to consider \"is this the same type as `y_old_`, or are we implicitly converting it?\". Eliminating this question is one of the benefits put forth in the style guide:\n\n\u003e It is sometimes safer to let the type be deduced, since that avoids the possibility of unintended copies or type conversions.\n\n The negative examples called out in the guide is when the type depends on faraway logic (`auto foo \u003d x.add_foo()`), but in this case we\u0027re aliasing to a quite local private member.\n\nWe do this in a handful of other places in AEC3, and I prefer keeping in line with that:\nhttps://source.chromium.org/search?q\u003d%22%20const%20auto%26%22%20-f:test\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc:third_party%2Fwebrtc%2Fmodules%2Faudio_processing%2Faec3%2F\n\nDoes that sound reasonable?",
+      "parentUuid": "f17f8bd5_b00a7fce",
+      "range": {
+        "startLine": 395,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 30
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7970b75_ec8ed73c",
         "filename": "modules/audio_processing/aec3/residual_echo_estimator.cc",
         "patchSetId": 9
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-04T14:56:27Z",
       "side": 1,
       "message": "This is a bit of a magic value to the casual reader. Could it be given an explanation\nE.g., such as\nconstexpr int kNeuralDelayHeadroomMs \u003d 12;\n\n\nAlso, somewhat Nit but the parenthesis should be removed.",
+      "range": {
+        "startLine": 209,
+        "startChar": 48,
+        "endLine": 209,
+        "endChar": 50
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8be7051_df510fb1",
+        "filename": "modules/audio_processing/aec3/residual_echo_estimator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-05T15:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7970b75_ec8ed73c",
       "range": {
         "startLine": 209,
         "startChar": 48,
@@ -104,6 +152,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb786d2d_c5163dd8",
+        "filename": "modules/audio_processing/aec3/residual_echo_estimator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-05T15:41:01Z",
+      "side": 1,
+      "message": "You\u0027re right, thanks! Done",
+      "parentUuid": "c7ea905e_89fda152",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 53
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "add8c6b3_83ab4d38",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-09-04T14:56:27Z",
       "side": 1,
       "message": "Would be good to have some DCHECKS on config.suppressor.high_frequency_suppression.limiting_gain_band and config.suppressor.high_frequency_suppression.bands_in_limiting_gain to \n1. show the relevant ranges to the reader\n2. doublecheck that the values are safe. E.g., check against gain-\u003esize()\n\n\nAlso, as these are only local copies of the content in config.suppressor.high_frequency_suppression used to shorten the expression in 54-55, it would be good to use const-references to reduce stack usage, avoid variable reuse, readability, etc.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 74
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103e8089_ebc64f91",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-05T15:41:01Z",
+      "side": 1,
+      "message": "Added checks. Also fixed some issues with the code (e.g., having made limiting_gain_band a float...).",
+      "parentUuid": "add8c6b3_83ab4d38",
       "range": {
         "startLine": 48,
         "startChar": 2,
