@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf670208_7ed4676e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T09:22:03Z",
+      "side": 1,
+      "message": "Looks much better!",
+      "revId": "98911cd24da2d50a6c13c9f3452605fe75f7d279",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ca9078_a672c196",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3036,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T09:22:03Z",
+      "side": 1,
+      "message": "May be add \nASSERT_THAT(dst,  NotNull())",
+      "fixSuggestions": [
+        {
+          "fixId": "7b92456e_068c0864",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 3036,
+                "startChar": 0,
+                "endLine": 3036,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_THAT(dst, NotNull());\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 3045,
+                "startChar": 0,
+                "endLine": 3045,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_THAT(dst, NotNull());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "98911cd24da2d50a6c13c9f3452605fe75f7d279",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
