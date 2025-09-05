@@ -135,7 +135,7 @@ std::unique_ptr<SessionDescriptionInterface> CreateSessionDescription(
     const std::string& sdp,
     SdpParseError* error_out) {
   if (type == SdpType::kRollback) {
-    return std::make_unique<JsepSessionDescription>(type);
+    return JsepSessionDescription::CreateRollbackDescription();
   }
   return SdpDeserialize(type, sdp, error_out);
 }
@@ -170,6 +170,15 @@ JsepSessionDescription::JsepSessionDescription(
 }
 
 JsepSessionDescription::~JsepSessionDescription() {}
+
+// static
+std::unique_ptr<SessionDescriptionInterface>
+JsepSessionDescription::CreateRollbackDescription() {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  return std::make_unique<JsepSessionDescription>(SdpType::kRollback);
+#pragma clang diagnostic pop
+}
 
 bool JsepSessionDescription::Initialize(
     std::unique_ptr<SessionDescription> description,
