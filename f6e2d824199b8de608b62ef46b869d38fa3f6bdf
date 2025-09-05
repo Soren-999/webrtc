@@ -1,0 +1,247 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce02175f_c1727098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:22:06Z",
+      "side": 1,
+      "message": "few minor suggestions for consistency with other usages of Environment.",
+      "revId": "f6e2d824199b8de608b62ef46b869d38fa3f6bdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9444da59_6e8bb793",
+        "filename": "rtc_tools/network_tester/network_tester_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:22:06Z",
+      "side": 1,
+      "message": "in unittests might be better to use CreateTestEnvironment\nfrom test/create_test_environment.h",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f23a0fa_95580a48",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/network_tester/network_tester_unittest.cc",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/network_tester/network_tester_unittest.cc",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \"test/create_test_environment.h\"\n"
+            },
+            {
+              "path": "rtc_tools/network_tester/network_tester_unittest.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  Environment env \u003d CreateTestEnvironment();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e2d824199b8de608b62ef46b869d38fa3f6bdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8a786e_db817bbc",
+        "filename": "rtc_tools/network_tester/packet_sender.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:22:06Z",
+      "side": 1,
+      "message": "usually environment is passed as const reference and stored as const value",
+      "fixSuggestions": [
+        {
+          "fixId": "e70aa476_a570342c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/network_tester/packet_sender.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  PacketSender(const Environment\u0026 env,\n"
+            },
+            {
+              "path": "rtc_tools/network_tester/packet_sender.h",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  const Environment env_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e2d824199b8de608b62ef46b869d38fa3f6bdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7964312d_7c9760b8",
+        "filename": "rtc_tools/network_tester/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:22:06Z",
+      "side": 1,
+      "message": "proposing no action her.\n\nJust a note that in tools I would recommend to use CreateEnvironment() like you do here,\nnot the CreateTestEnvironment().\n\n(even though that imply --field-trials flag won\u0027t be supported by default)",
+      "revId": "f6e2d824199b8de608b62ef46b869d38fa3f6bdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce77af1_9a62e83d",
+        "filename": "rtc_tools/network_tester/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:22:06Z",
+      "side": 1,
+      "message": "when there is single use of Environment and no plans to add more, I prefer to construct it in place",
+      "range": {
+        "startLine": 22,
+        "startChar": 32,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "09db3f52_da9c58b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/network_tester/server.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "  webrtc::TestController server(webrtc::CreateEnvironment(), 9090, 9090,\n                                \"server_config.dat\", \"server_packet_log.dat\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e2d824199b8de608b62ef46b869d38fa3f6bdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5410cb55_991e28e4",
+        "filename": "rtc_tools/network_tester/test_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:22:06Z",
+      "side": 1,
+      "message": "side note - in a follow up I would need Environment here to create the UdpSocket.\nso it is helpful it would be already available.",
+      "revId": "f6e2d824199b8de608b62ef46b869d38fa3f6bdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e84455c_b35d2b4a",
+        "filename": "rtc_tools/network_tester/test_controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:22:06Z",
+      "side": 1,
+      "message": "ditto, pass as const reference, save as const value.",
+      "fixSuggestions": [
+        {
+          "fixId": "d4fc2997_dd6b161f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/network_tester/test_controller.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  TestController(const Environment\u0026 env,\n"
+            },
+            {
+              "path": "rtc_tools/network_tester/test_controller.h",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "  const Environment env_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e2d824199b8de608b62ef46b869d38fa3f6bdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
