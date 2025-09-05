@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "654a493f_f283a646",
+        "filename": "modules/audio_coding/codecs/opus/opus_interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 17569
+      },
+      "writtenOn": "2025-09-05T10:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a05d05cd_5035d5a7",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 9
+      },
+      "revId": "fe23a31812621d1c9a6c38762f8c4dd92211e74d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f51fd543_50d8a6e3",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-05T09:27:40Z",
       "side": 1,
       "message": "nit: (I know this wasn\u0027t introduced in this cl) this is really unreadable, multiply by inst-\u003echannels instead (maybe subtract by 1 to be safe as well, but I guess it\u0027s not necessary)? :)",
+      "range": {
+        "startLine": 541,
+        "startChar": 30,
+        "endLine": 541,
+        "endChar": 34
+      },
+      "revId": "fe23a31812621d1c9a6c38762f8c4dd92211e74d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb89363_959c68b0",
+        "filename": "modules/audio_coding/codecs/opus/opus_interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 17569
+      },
+      "writtenOn": "2025-09-05T10:47:08Z",
+      "side": 1,
+      "message": "Changed to multiply with inst-\u003echannels but introduced a temp variable to avoid warning from comparison signed int with unsigned int.",
+      "parentUuid": "f51fd543_50d8a6e3",
       "range": {
         "startLine": 541,
         "startChar": 30,
