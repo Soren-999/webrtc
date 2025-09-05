@@ -153,6 +153,7 @@ class IceCandidateCollection final {
   void add(std::unique_ptr<IceCandidate> candidate);
   [[deprecated("Use unique_ptr version")]]
   void add(IceCandidate* candidate);
+  void add(IceCandidateCollection&& collection);
 
   // Removes the candidate that has a matching address and protocol.
   //
