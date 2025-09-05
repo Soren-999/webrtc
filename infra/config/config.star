@@ -12,6 +12,10 @@
 
 """LUCI project configuration for WebRTC CQ and CI."""
 
+load("@chromium-luci//builders.star", "cpu", "os")
+load("@chromium-luci//ci.star", "ci")
+load("@chromium-luci//chromium_luci.star", "chromium_luci")
+load("@chromium-luci//recipe_experiments.star", "register_recipe_experiments")
 load("@chromium-luci//xcode.star", "xcode")
 
 WEBRTC_GIT = "https://webrtc.googlesource.com/src"
@@ -59,6 +63,20 @@ def os_from_name(name):
         return "Windows"
     return "Linux"
 
+def new_os_from_name(name):
+    """Returns the 'os' dimension based on a builder name.
+
+    Args:
+        name: name of the builder.
+    Returns:
+        The os dimension to use for the provided builder.
+    """
+    if "ios" in name.lower() or "mac" in name.lower():
+        return os.MAC_ANY
+    if "win" in name.lower():
+        return os.WINDOWS_ANY
+    return os.LINUX_ANY
+
 # Add names of builders to remove from LKGR finder to this list. This is
 # useful when a failure can be safely ignored while fixing it without
 # blocking the LKGR finder on it.
@@ -86,6 +104,45 @@ lucicfg.config(
         "luci/project.cfg",
         "luci/realms.cfg",
     ],
+)
+
+chromium_luci.configure_project(
+    name = "project",
+    is_main = True,
+    platforms = {},
+)
+
+chromium_luci.configure_builder_health_indicators(
+    unhealthy_period_days = 7,
+    pending_time_p50_min = 20,
+)
+
+chromium_luci.configure_ci(
+    test_results_bq_dataset_name = "resultdb",
+    resultdb_index_by_timestamp = False,
+)
+
+chromium_luci.configure_recipe_experiments(
+    # This can be removed once all builders use the chromium-luci wrappers for
+    # creating builders instead of directly calling luci.builder().
+    require_builder_wrappers = False,
+)
+
+ci.defaults.set(
+    bucket = "ci",
+    executable = "standalone",
+    builder_group = "client.webrtc",
+    pool = "luci.webrtc.ci",
+    cpu = cpu.X86_64,
+    execution_timeout = 2 * time.hour,
+    priority = 30,
+    contact_team_email = "webrtc-infra@google.com",
+    service_account = "webrtc-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
+    build_numbers = True,
+    builderless = True,
+    ssd = None,
+    triggered_by = ["webrtc-gitiles-trigger-main"],
+    swarming_tags = ["vpython:native-python-wrapper"],
 )
 
 luci.project(
@@ -472,6 +529,7 @@ recipe("webrtc/libfuzzer")
 recipe("webrtc/standalone")
 recipe("webrtc/update_webrtc_binary_version")
 recipe("lkgr_finder")
+register_recipe_experiments("standalone", {})
 
 # Console definitions:
 
@@ -549,7 +607,6 @@ def webrtc_builder(
         execution_timeout = execution_timeout,
         priority = priority,
         build_numbers = True,
-        swarming_tags = ["vpython:native-python-wrapper"],
         resultdb_settings = resultdb.settings(
             enable = True,
             bq_exports = [
@@ -611,6 +668,28 @@ def ci_builder(
         repo = WEBRTC_GIT,
         notifies = notifies if enabled else None,
         **kwargs
+    )
+
+def new_ci_builder(name, ci_cat):
+    """Add a post-submit builder.
+
+    Args:
+      name: builder name (str).
+      ci_cat: the category + name for the /ci/ console, or None to omit from the console.
+    """
+    add_milo(name, {"ci": ci_cat})
+    lkgr_builders.append(name)
+    notifies = ["post_submit_failure_notifier", "infra_failure_notifier"]
+    notifies += ["webrtc_tree_closer"] if name not in skipped_lkgr_bots else []
+    ci.builder(
+        name = name,
+        description_html = "WebRTC CI bot",
+        os = new_os_from_name(name),
+        properties = make_siso_properties("rbe-webrtc-trusted"),
+        resultdb_bigquery_exports = [
+            resultdb.export_test_results(bq_table = "webrtc-ci.resultdb.ci_test_results"),
+        ],
+        notifies = notifies,
     )
 
 def try_builder(
@@ -734,7 +813,7 @@ ios_builder, ios_try_job = normal_builder_factory(
 
 # Actual builder configuration:
 
-ci_builder("Android32 (dbg)", "Android|arm|dbg")
+new_ci_builder("Android32 (dbg)", "Android|arm|dbg")
 try_builder("android_compile_arm_dbg", cq = {"experiment_percentage": 100})
 try_builder("android_arm_dbg")
 ci_builder("Android32", "Android|arm|rel")
@@ -770,7 +849,7 @@ ios_try_job("ios_dbg_simulator")
 ios_builder("iOS API Framework Builder", "iOS|fat|size", recipe = "ios_api_framework", prioritized = True)
 ios_try_job("ios_api_framework", recipe = "ios_api_framework")
 
-ci_builder("Linux32 Debug", "Linux|x86|dbg")
+new_ci_builder("Linux32 Debug", "Linux|x86|dbg")
 try_builder("linux_x86_dbg")
 ci_builder("Linux32 Release", "Linux|x86|rel")
 try_builder("linux_x86_rel")
@@ -814,7 +893,7 @@ ci_builder("Fuchsia Release", "Fuchsia|x64|rel")
 try_builder("fuchsia_rel")
 perf_builder("Perf Fuchsia", "Fuchsia|x64|Tester|", triggered_by = ["Fuchsia Builder"])
 
-ci_builder("Mac64 Debug", "Mac|x64|dbg")
+new_ci_builder("Mac64 Debug", "Mac|x64|dbg")
 try_builder("mac_dbg", cq = None)
 try_builder("mac_compile_dbg")
 ci_builder("Mac64 Release", "Mac|x64|rel")
@@ -833,7 +912,7 @@ try_builder("mac_dbg_m1")
 # TODO b/427073823 - Re-enable once the slow compilation issue is fixed.
 chromium_try_builder("mac_chromium_compile", cq = None)
 
-ci_builder("Win32 Debug (Clang)", "Win Clang|x86|dbg")
+new_ci_builder("Win32 Debug (Clang)", "Win Clang|x86|dbg")
 try_builder("win_x86_clang_dbg", cq = None)
 try_builder("win_compile_x86_clang_dbg")
 ci_builder("Win32 Release (Clang)", "Win Clang|x86|rel")
