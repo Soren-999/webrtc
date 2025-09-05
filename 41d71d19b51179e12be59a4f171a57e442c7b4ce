@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f914b79e_f0f3035e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-05T08:39:24Z",
+      "side": 1,
+      "message": "Slightly less irritating than before, even though I didn\u0027t get Gemini to remove the useless parameter.",
+      "revId": "41d71d19b51179e12be59a4f171a57e442c7b4ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
