@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5563a8fb_9c8a1ed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:27:34Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "c50704b6d5d056bbafe166a83eb4565979ba0e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28152000_472e53ed",
@@ -24,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63eb359_8797b4c1",
+        "filename": "p2p/base/basic_ice_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:27:34Z",
+      "side": 1,
+      "message": "Yes, I have some draft already, but decided to postpone this bit.\n(I think I\u0027ll update this parameter as well as all other \u0027int64_t now\u0027 parameters already in the next CL)",
+      "parentUuid": "28152000_472e53ed",
+      "range": {
+        "startLine": 293,
+        "startChar": 60,
+        "endLine": 293,
+        "endChar": 67
+      },
+      "revId": "c50704b6d5d056bbafe166a83eb4565979ba0e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f26f5e5_27695900",
@@ -37,6 +78,30 @@
       "writtenOn": "2025-09-05T12:24:01Z",
       "side": 1,
       "message": "(conn-\u003eLastPingResponseReceived() + conf,,, ).ms() ?",
+      "range": {
+        "startLine": 330,
+        "startChar": 18,
+        "endLine": 330,
+        "endChar": 45
+      },
+      "revId": "c50704b6d5d056bbafe166a83eb4565979ba0e95",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4631137_cd5b9ab5",
+        "filename": "p2p/base/basic_ice_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-05T12:27:34Z",
+      "side": 1,
+      "message": "I would like to address it in follow up when `now` would become Timestamp.\nThen .ms() conversion would disappear back.",
+      "parentUuid": "2f26f5e5_27695900",
       "range": {
         "startLine": 330,
         "startChar": 18,
