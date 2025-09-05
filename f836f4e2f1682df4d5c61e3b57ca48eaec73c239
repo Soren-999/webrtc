@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b032f3_5b7b58a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-05T12:02:52Z",
+      "side": 1,
+      "message": "look like there are some build issues - can you ping back?",
+      "revId": "f836f4e2f1682df4d5c61e3b57ca48eaec73c239",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
