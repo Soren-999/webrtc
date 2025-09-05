@@ -20,6 +20,9 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/environment/environment.h"
+#include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "p2p/base/connection.h"
 #include "p2p/base/ice_controller_factory_interface.h"
 #include "p2p/base/ice_controller_interface.h"
@@ -91,7 +94,7 @@ class BasicIceController : public IceControllerInterface {
                     config_.receiving_timeout_or_default() / 10);
   }
 
-  const Connection* FindOldestConnectionNeedingTriggeredCheck(int64_t now);
+  const Connection* FindOldestConnectionNeedingTriggeredCheck(Timestamp now);
   // Between `conn1` and `conn2`, this function returns the one which should
   // be pinged first.
   const Connection* MorePingable(const Connection* conn1,
@@ -104,14 +107,14 @@ class BasicIceController : public IceControllerInterface {
   const Connection* LeastRecentlyPinged(const Connection* conn1,
                                         const Connection* conn2);
 
-  bool IsPingable(const Connection* conn, int64_t now) const;
+  bool IsPingable(const Connection* conn, Timestamp now) const;
   bool IsBackupConnection(const Connection* conn) const;
   // Whether a writable connection is past its ping interval and needs to be
   // pinged again.
   bool WritableConnectionPastPingInterval(const Connection* conn,
-                                          int64_t now) const;
+                                          Timestamp now) const;
   TimeDelta CalculateActiveWritablePingInterval(const Connection* conn,
-                                                int64_t now) const;
+                                                Timestamp now) const;
 
   std::map<const Network*, const Connection*> GetBestConnectionByNetwork()
       const;
@@ -135,7 +138,7 @@ class BasicIceController : public IceControllerInterface {
   int CompareConnectionStates(
       const Connection* a,
       const Connection* b,
-      std::optional<int64_t> receiving_unchanged_threshold,
+      std::optional<Timestamp> receiving_unchanged_threshold,
       bool* missed_receiving_unchanged_threshold) const;
   int CompareConnectionCandidates(const Connection* a,
                                   const Connection* b) const;
@@ -146,12 +149,13 @@ class BasicIceController : public IceControllerInterface {
   // Returns a positive value if `a` is better than `b`.
   int CompareConnections(const Connection* a,
                          const Connection* b,
-                         std::optional<int64_t> receiving_unchanged_threshold,
+                         std::optional<Timestamp> receiving_unchanged_threshold,
                          bool* missed_receiving_unchanged_threshold) const;
 
   SwitchResult HandleInitialSelectDampening(IceSwitchReason reason,
                                             const Connection* new_connection);
 
+  const Environment env_;
   std::function<IceTransportStateInternal()> ice_transport_state_func_;
   std::function<IceRole()> ice_role_func_;
   std::function<bool(const Connection*)> is_connection_pruned_func_;
@@ -170,7 +174,7 @@ class BasicIceController : public IceControllerInterface {
   std::set<const Connection*> unpinged_connections_;
 
   // Timestamp for when we got the first selectable connection.
-  int64_t initial_select_timestamp_ms_ = 0;
+  std::optional<Timestamp> initial_select_timestamp_;
 };
 
 }  //  namespace webrtc
