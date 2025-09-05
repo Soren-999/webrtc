@@ -17,7 +17,10 @@
 #include <memory>
 #include <utility>
 
+#include "absl/base/nullability.h"
+#include "absl/memory/memory.h"
 #include "api/array_view.h"
+#include "api/environment/environment.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/byte_order.h"
@@ -50,10 +53,10 @@ static const size_t kMinimumRecvSize = 128;
 static const int kListenBacklog = 5;
 
 // Binds and connects `socket`
-Socket* AsyncTCPSocketBase::ConnectSocket(Socket* socket,
-                                          const SocketAddress& bind_address,
-                                          const SocketAddress& remote_address) {
-  std::unique_ptr<Socket> owned_socket(socket);
+absl_nullable std::unique_ptr<Socket> AsyncTCPSocketBase::ConnectSocket(
+    absl_nonnull std::unique_ptr<Socket> socket,
+    const SocketAddress& bind_address,
+    const SocketAddress& remote_address) {
   if (socket->Bind(bind_address) < 0) {
     RTC_LOG(LS_ERROR) << "Bind() failed with error " << socket->GetError();
     return nullptr;
@@ -62,11 +65,13 @@ Socket* AsyncTCPSocketBase::ConnectSocket(Socket* socket,
     RTC_LOG(LS_ERROR) << "Connect() failed with error " << socket->GetError();
     return nullptr;
   }
-  return owned_socket.release();
+  return socket;
 }
 
-AsyncTCPSocketBase::AsyncTCPSocketBase(Socket* socket, size_t max_packet_size)
-    : socket_(socket),
+AsyncTCPSocketBase::AsyncTCPSocketBase(
+    absl_nonnull std::unique_ptr<Socket> socket,
+    size_t max_packet_size)
+    : socket_(std::move(socket)),
       max_insize_(max_packet_size),
       max_outsize_(max_packet_size) {
   inbuf_.EnsureCapacity(kMinimumRecvSize);
@@ -244,19 +249,25 @@ void AsyncTCPSocketBase::OnCloseEvent(Socket* socket, int error) {
   NotifyClosed(error);
 }
 
-// AsyncTCPSocket
-// Binds and connects `socket` and creates AsyncTCPSocket for
-// it. Takes ownership of `socket`. Returns null if bind() or
-// connect() fail (`socket` is destroyed in that case).
-AsyncTCPSocket* AsyncTCPSocket::Create(Socket* socket,
-                                       const SocketAddress& bind_address,
-                                       const SocketAddress& remote_address) {
-  return new AsyncTCPSocket(
-      AsyncTCPSocketBase::ConnectSocket(socket, bind_address, remote_address));
+absl_nullable std::unique_ptr<AsyncTCPSocket> AsyncTCPSocket::Create(
+    const Environment& env,
+    absl_nonnull std::unique_ptr<Socket> socket,
+    const SocketAddress& bind_address,
+    const SocketAddress& remote_address) {
+  std::unique_ptr<Socket> connected_socket = AsyncTCPSocketBase::ConnectSocket(
+      std::move(socket), bind_address, remote_address);
+  if (connected_socket == nullptr) {
+    return nullptr;
+  }
+  return std::make_unique<AsyncTCPSocket>(env, std::move(connected_socket));
 }
 
+AsyncTCPSocket::AsyncTCPSocket(const Environment& /*env*/,
+                               absl_nonnull std::unique_ptr<Socket> socket)
+    : AsyncTCPSocketBase(std::move(socket), kBufSize) {}
+
 AsyncTCPSocket::AsyncTCPSocket(Socket* socket)
-    : AsyncTCPSocketBase(socket, kBufSize) {}
+    : AsyncTCPSocketBase(absl::WrapUnique(socket), kBufSize) {}
 
 int AsyncTCPSocket::Send(const void* pv,
                          size_t cb,
