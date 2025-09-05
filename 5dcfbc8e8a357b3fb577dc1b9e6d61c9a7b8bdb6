@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87daec2c_fb4a9c52",
+        "filename": "api/test/mock_session_description_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-05T21:07:51Z",
+      "side": 0,
+      "message": "I don\u0027t see any reason to delete this. It ensures that there\u0027s a compilation error if a new method is added to SessionDescriptionInterface without being reflected in MockSessionDescriptionInterface.",
+      "revId": "5dcfbc8e8a357b3fb577dc1b9e6d61c9a7b8bdb6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
