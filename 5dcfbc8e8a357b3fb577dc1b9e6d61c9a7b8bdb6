@@ -34,6 +34,24 @@
       "parentUuid": "87daec2c_fb4a9c52",
       "revId": "5dcfbc8e8a357b3fb577dc1b9e6d61c9a7b8bdb6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43cfdce_e6b09e9a",
+        "filename": "api/test/mock_session_description_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-06T09:14:43Z",
+      "side": 0,
+      "message": "oh sorry - yes you\u0027re right. Not sure why I removed the static_assert. I\u0027ll restore it. I somehow was thinking \"this\" meaning the mock class.",
+      "parentUuid": "893038b0_1f1aece3",
+      "revId": "5dcfbc8e8a357b3fb577dc1b9e6d61c9a7b8bdb6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
