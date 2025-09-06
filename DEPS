@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'c6f1359d62628f85ffc7894adc6eb5c051c0b3bd',
+  'chromium_revision': '1425e7832fc1b546e58318c42da06816f51846a5',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@58ab1c6344932de67c5a3f961d1a5678f7b4270c',
+    'https://chromium.googlesource.com/chromium/src/build@396bde5914280531dd0e9e5662ae730992484a11',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@076678f3fb2eadbd818e366788de68d5d3b6bb85',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -82,9 +82,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@e07bc823a05eaae4c4f7de1247287b40be392065',
+    'https://chromium.googlesource.com/chromium/src/testing@2936e399f82665f7aad6f71de0d934b8ef57b60e',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@3622c4ff1fe59ed51ca95598e24b513e2a0fdea0',
+    'https://chromium.googlesource.com/chromium/src/third_party@7264ec0d9ee51ab55ead78dda10ca7d19367562e',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@35b7a5c12a0327800b6309e0ab497af2dfa7acd3',
+    'https://chromium.googlesource.com/chromium/src/tools@ae7e0574e5f39044d5ddfe12e8a74ff2ffebb72c',
 
   'src/third_party/espresso': {
       'packages': [
@@ -823,7 +823,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
-              'version': '06dLAIVCyy0n8uxWVOdmazw5_YPmLHPu3NHun1s6j3wC',
+              'version': 'y3AAXwUA9Mvw-LUK1c56DTOTroCvtHb8vs42bn1SviAC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
