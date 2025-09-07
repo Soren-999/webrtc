@@ -1,0 +1,391 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b549741_c3d6810b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "first quick non-full pass,\nwill do full pass on Monday",
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4fa8d1_d9f071af",
+        "filename": "api/jsep.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "\"Do not use rvalue references (or apply the \u0026\u0026 qualifier to methods), except\"\nhttps://google.github.io/styleguide/cppguide.html#Rvalue_references\n\nThis one doesn\u0027t fall into any exception category. \nPass by value instead.",
+      "range": {
+        "startLine": 156,
+        "startChar": 33,
+        "endLine": 156,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61f2a7b2_7b9fbe0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/jsep.h",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  void add(IceCandidateCollection collection);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2388f15_b7251848",
+        "filename": "api/jsep_ice_candidate.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "please keep using the WrapUnique.\nThis is one of the primary use cases for it - legacy API.",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95fe825e_3c4bcdaf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/jsep_ice_candidate.cc",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  candidates_.push_back(absl::WrapUnique(candidate));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c019f683_82d2546e",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "could it be helpful to have a dedicated factory function for the Rollback sdp type?\n\n```\nstd::unique_ptr\u003cSessionDescriptionInterface\u003e CreateRollbackSessionDescription(\n  absl::string_view session_id,\n  absl::string_view session_version);\n```",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "179331c4_b261af97",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_session_description.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\nstd::unique_ptr\u003cSessionDescriptionInterface\u003e CreateRollbackSessionDescription(\n    absl::string_view session_id, absl::string_view session_version) {\n  return std::make_unique\u003cJsepSessionDescription\u003e(\n      SdpType::kRollback, /*description\u003d*/nullptr, session_id, session_version);\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2f53c9_4c9a1c4a",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "https://clang.llvm.org/extra/clang-tidy/checks/readability/container-size-empty.html",
+      "fixSuggestions": [
+        {
+          "fixId": "03cf1c13_9a75846d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_session_description.cc",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK(new_description-\u003ecandidate_collection_[i].empty());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0260d2_6c6c75f0",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "ASSERT_EQ for size here and at line 162 (to prevent test crash if they mismatch)",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "afb67251_fb233842",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_session_description_unittest.cc",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_EQ(jsep_desc_-\u003enumber_of_mediasections(),\n"
+            },
+            {
+              "path": "pc/jsep_session_description_unittest.cc",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_EQ(old_collection-\u003ecount(), new_collection-\u003ecount());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd910d63_3c9ada62",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "DCHECK(empty())",
+      "fixSuggestions": [
+        {
+          "fixId": "32e654a5_8d4e2c4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp.cc",
+              "range": {
+                "startLine": 3382,
+                "startChar": 0,
+                "endLine": 3383,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK(jdesc-\u003ecandidates(i)-\u003eempty());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db21ee0_77886482",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "Is it a temporary helper?\nthis one looks too small and feel like may obsucure few details rather than being helpful.\n\nSeems like tests instead should\nASSERT_THAT(sd, NotNull());",
+      "range": {
+        "startLine": 852,
+        "startChar": 0,
+        "endLine": 856,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d98ebd0_30177e38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 851,
+                "startChar": 0,
+                "endLine": 857,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1709,
+                "startChar": 0,
+                "endLine": 1710,
+                "endChar": 0
+              },
+              "replacement": "    std::unique_ptr\u003cSessionDescriptionInterface\u003e sd \u003d\n        MakeDescriptionWithoutCandidates();\n    ASSERT_THAT(sd, NotNull());\n    std::string message \u003d SdpSerialize(*sd);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810c66d0_03f62407",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:29:02Z",
+      "side": 1,
+      "message": "if you pass by pointer and do nothing to validate it is not null, you might as well pass by reference",
+      "fixSuggestions": [
+        {
+          "fixId": "974b4928_4175d0c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1119,
+                "startChar": 0,
+                "endLine": 1120,
+                "endChar": 0
+              },
+              "replacement": "  void RemoveVideoCandidates(SessionDescriptionInterface\u0026 sd) {\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1121,
+                "startChar": 0,
+                "endLine": 1122,
+                "endChar": 0
+              },
+              "replacement": "        sd.candidates(1);\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1126,
+                "startChar": 0,
+                "endLine": 1127,
+                "endChar": 0
+              },
+              "replacement": "      ASSERT_TRUE(sd.RemoveCandidate(\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1152,
+                "startChar": 0,
+                "endLine": 1153,
+                "endChar": 0
+              },
+              "replacement": "    RemoveVideoCandidates(*sd);\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1270,
+                "startChar": 0,
+                "endLine": 1271,
+                "endChar": 0
+              },
+              "replacement": "    RemoveVideoCandidates(*jdesc_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
