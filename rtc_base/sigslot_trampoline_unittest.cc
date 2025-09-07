@@ -63,7 +63,6 @@ TEST(SigslotTrampolineTest, FireSignal1) {
   EXPECT_CALL(mock_slot, Call(7));
   item.NotifySignal1(7);
 }
-
 }  // namespace
 
 }  // namespace webrtc
