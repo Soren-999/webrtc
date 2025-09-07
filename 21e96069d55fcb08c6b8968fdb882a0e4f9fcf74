@@ -16,6 +16,23 @@
       "message": "split out from the https://webrtc-review.googlesource.com/c/src/+/407824",
       "revId": "21e96069d55fcb08c6b8968fdb882a0e4f9fcf74",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7edec87_dbb353f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-07T09:32:46Z",
+      "side": 1,
+      "message": "If these functions are indeed not used anywhere downstream, this is a good simplification.",
+      "revId": "21e96069d55fcb08c6b8968fdb882a0e4f9fcf74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
