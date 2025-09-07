@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce25041f_6668d741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Thanks! Wasn\u0027t expecting you to take a look until then at the earliest. Realize that there are a lot of changes",
+      "parentUuid": "0b549741_c3d6810b",
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a4fa8d1_d9f071af",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee570e9_7398d7ed",
+        "filename": "api/jsep.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a4fa8d1_d9f071af",
+      "range": {
+        "startLine": 156,
+        "startChar": 33,
+        "endLine": 156,
+        "endChar": 35
+      },
       "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -102,6 +144,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "96e3f43d_319134d7",
+        "filename": "api/jsep_ice_candidate.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2388f15_b7251848",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c019f683_82d2546e",
         "filename": "pc/jsep_session_description.cc",
         "patchSetId": 17
@@ -143,6 +209,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "72ceea4c_42d2c81d",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c019f683_82d2546e",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 49
+      },
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e2f53c9_4c9a1c4a",
         "filename": "pc/jsep_session_description.cc",
         "patchSetId": 17
@@ -172,6 +262,24 @@
           ]
         }
       ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0722906f_d85a3bbc",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2f53c9_4c9a1c4a",
       "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -229,6 +337,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97afe826_fd1be7ec",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d0260d2_6c6c75f0",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 11
+      },
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cd910d63_3c9ada62",
         "filename": "pc/webrtc_sdp.cc",
         "patchSetId": 17
@@ -258,6 +390,24 @@
           ]
         }
       ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b69e86_22980108",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd910d63_3c9ada62",
       "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -309,6 +459,30 @@
           ]
         }
       ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47825c7f_298cb0fc",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Yes it\u0027s just a little helper, but since this is such a common operation in the tests, it ends up removing a bit of boiler plate. I could rename it to something other than SdpSerialize() though, so that it\u0027s not that easily confused with the public function.\n\nWhere this is useful is in cases where we now use a std::unique_ptr\u003c\u003e and before used either a raw pointer or reference. Some factory functions return a std::unique_ptr\u003c\u003e that might be null.\n\nBut just to take an example, in order to use those functions with SdpSerialize(), we could do this:\n\n```\n  EXPECT_EQ(SdpSerialize(*MakeDescriptionWithoutCandidates()), kExpectation));\n```\n\nHowever, dereferencing like that doesn\u0027t sit right and would cause a crash if the factory function were ever to return nullptr. So we\u0027d do this:\n\n```\n  std::unique_ptr\u003cSessionDescriptionInterface\u003e sd \u003d\n      MakeDescriptionWithoutCandidates();\n  ASSERT_THAT(sd, NotNull());\n  EXPECT_EQ(SdpSerialize(sd), kExpectation);\n```\n\nor, for non void functions:\n```\n  std::unique_ptr\u003cSessionDescriptionInterface\u003e sd \u003d\n      MakeDescriptionWithoutCandidates();\n  EXPECT_THAT(sd, NotNull());\n  if (!sd) {\n    return false;\n  }\n  EXPECT_EQ(SdpSerialize(sd), kExpectation);\n```\n\nBut this helper allows for this without crashing (granted that an assumption is that an empty sdp is not valid - except arguably for a null description):\n```\n  EXPECT_EQ(SdpSerialize(MakeDescriptionWithoutCandidates()), kExpectation));\n```",
+      "parentUuid": "5db21ee0_77886482",
+      "range": {
+        "startLine": 852,
+        "startChar": 0,
+        "endLine": 856,
+        "endChar": 1
+      },
       "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -384,6 +558,24 @@
           ]
         }
       ],
+      "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51fffda_de03c9e5",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-07T15:17:00Z",
+      "side": 1,
+      "message": "Done.\nSince all callers have a std::unique_ptr\u003c\u003e, I ended up going with\n```\nvoid RemoveVideoCandidates(std::unique_ptr\u003cSessionDescriptionInterface\u003e\u0026 sd) {\n  ASSERT_THAT(sd, NotNull());\n```",
+      "parentUuid": "810c66d0_03f62407",
       "revId": "ad089878c63b9d254946e0b5fc3a2178aece86ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
