@@ -16,6 +16,24 @@
       "message": "I don\u0027t think I understand this refactoring.\nIt seems to me like the job previously done by ConnectSocket() has somehow disappeared.\n\nIf its job is taken over by one of the new constructors, I think comments need updating.",
       "revId": "94962643133ddbcc89dcdf4b22347f0e5f7850ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b154a8f1_18a5024a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T09:01:04Z",
+      "side": 1,
+      "message": "Looks like I\u0027ve put too many changes together into the single patch.\n\nI\u0027ve split out that particular part into own change: https://webrtc-review.googlesource.com/c/src/+/408540\n\n(initially I\u0027ve refactored that \u0027Create\u0027 functions too to take Environment argument, but then I\u0027ve realize their documentation takes more than their usage, so instead proposing to remove them for simplicity)",
+      "parentUuid": "a6bf3276_73b07bf5",
+      "revId": "94962643133ddbcc89dcdf4b22347f0e5f7850ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
