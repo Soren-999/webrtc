@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c350d68b_164cc8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-07T17:53:28Z",
+      "side": 1,
+      "message": "Thanks for reviewing. Attempt 2:\nUse \"tag\" for Subscribe and Unsubscribe for Destroyed connection signal\nRevert format changes",
+      "revId": "46f500498afb18f8f30ffbed9d2155372b914e61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
