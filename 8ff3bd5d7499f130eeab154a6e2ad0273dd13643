@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47924af4_a7038342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-07T11:39:59Z",
+      "side": 1,
+      "message": "Migrating more events to use the sigslot trampoline, as preparation for the future removal of sigslot. Thanks for reviewing!",
+      "revId": "8ff3bd5d7499f130eeab154a6e2ad0273dd13643",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
