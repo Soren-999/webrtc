@@ -34,6 +34,24 @@
       "parentUuid": "a6bf3276_73b07bf5",
       "revId": "94962643133ddbcc89dcdf4b22347f0e5f7850ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa5bb90_56fdeef7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-07T11:44:22Z",
+      "side": 1,
+      "message": "Rebased and resolved merge conflicts on removal of the Create factory functions for TCP sockets.",
+      "parentUuid": "b154a8f1_18a5024a",
+      "revId": "94962643133ddbcc89dcdf4b22347f0e5f7850ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
