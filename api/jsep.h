@@ -153,6 +153,7 @@ class IceCandidateCollection final {
   void add(std::unique_ptr<IceCandidate> candidate);
   [[deprecated("Use unique_ptr version")]]
   void add(IceCandidate* candidate);
+  void add(IceCandidateCollection collection);
 
   // Removes the candidate that has a matching address and protocol.
   //
@@ -313,6 +314,11 @@ std::unique_ptr<SessionDescriptionInterface> CreateSessionDescription(
     const std::string& session_id,
     const std::string& session_version,
     std::unique_ptr<SessionDescription> description);
+
+// Creates a rollback session description object (SdpType::kRollback).
+std::unique_ptr<SessionDescriptionInterface> CreateRollbackSessionDescription(
+    absl::string_view session_id = "",
+    absl::string_view session_version = "");
 
 // CreateOffer and CreateAnswer callback interface.
 class RTC_EXPORT CreateSessionDescriptionObserver : public RefCountInterface {
