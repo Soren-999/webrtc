@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9617b04_c71f22b2",
+        "filename": "rtc_base/random.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-08T07:53:47Z",
+      "side": 1,
+      "message": "should we link to https://abseil.io/about/design/random for anyone who might be curious?\nAny concerns with \"Consequently two absl::BitGens in the same binary will yield different sequences of generated bits. Rerunning the same binary will again produce different sequences.\"?",
+      "revId": "779effa7e1d22e92b693803f64f24e9c77aa3061",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
