@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "95b9d809_7c756660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-08T09:23:07Z",
+      "side": 1,
+      "message": "Looks good!\ndefault constructor \u003d want randomness \u003d nondeterministic\nwould be nice to have a way to mark the seeded constructor as \"testonly\", but I don\u0027t know how to do that. Say so in a comment, though.",
+      "revId": "779effa7e1d22e92b693803f64f24e9c77aa3061",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b9617b04_c71f22b2",
         "filename": "rtc_base/random.h",
         "patchSetId": 1
