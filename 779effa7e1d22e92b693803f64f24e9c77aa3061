@@ -16,6 +16,24 @@
       "message": "should we link to https://abseil.io/about/design/random for anyone who might be curious?\nAny concerns with \"Consequently two absl::BitGens in the same binary will yield different sequences of generated bits. Rerunning the same binary will again produce different sequences.\"?",
       "revId": "779effa7e1d22e92b693803f64f24e9c77aa3061",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c08c74_9d81ecea",
+        "filename": "rtc_base/random.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-09-08T07:58:13Z",
+      "side": 1,
+      "message": "No change regarding the determinism of this class. The only change is we have a way to generate a new seed if one wants a random seed. I think the how can remain an internal detail for now.\n\nThere is https://g-issues.webrtc.org/issues/441128480 which states that we would like to eventually move to absl::BitGen, but low priority.",
+      "parentUuid": "b9617b04_c71f22b2",
+      "revId": "779effa7e1d22e92b693803f64f24e9c77aa3061",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
