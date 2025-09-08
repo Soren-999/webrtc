@@ -1,0 +1,318 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2981669a_6ba2858e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-08T09:15:17Z",
+      "side": 1,
+      "message": "having state in the fixture makes tests hard to follow,\nbut removing Initialize, and relying more on created/cloned descriptions makes it simpler to follow.",
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1f932f_34ff78ac",
+        "filename": "api/jsep.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-08T09:15:17Z",
+      "side": 1,
+      "message": "may be \u0027Append\u0027\n\nsnake_case for this function doesn\u0027t look motivated - it is not a simple accessor, nor does it mimic and std-like function.\n\nin WebRTC I think function that merges two containers more often uses \u0027append\u0027 verb\n(e.g. CopyOnWriteBuffer::AppendData )\nstd::vector seems also prefer that verb:\nhttps://en.cppreference.com/w/cpp/container/vector/append_range.html\n\nSo for a single element lets use one verb (e.g., keep \u0027add\u0027), but for the function that adds many elements lets use another verb - \u0027Append\u0027",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92d13b7e_6745f8cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/jsep.h",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  void Append(IceCandidateCollection collection);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aacc6a3_c8913522",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-08T09:15:17Z",
+      "side": 1,
+      "message": "or use the new dedicated factory function:\n`return CreateRollbackSessionDescription();`",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 75
+      },
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb16206_8916303d",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-08T09:15:17Z",
+      "side": 1,
+      "message": "Adding candidates then immidiately removing them, is it the same as using `NewSessionDescriptionNoCandidates` ?\n\nIf not, can you please comment what is the difference.",
+      "range": {
+        "startLine": 1151,
+        "startChar": 0,
+        "endLine": 1153,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1d33021_da7d0276",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1151,
+                "startChar": 0,
+                "endLine": 1151,
+                "endChar": 0
+              },
+              "replacement": "    // Create a session description with all default candidates.\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1153,
+                "startChar": 0,
+                "endLine": 1153,
+                "endChar": 0
+              },
+              "replacement": "    // Note: This only removes the video candidates. The audio candidates\n    // remain. Thus, this is NOT equivalent to NewSessionDescriptionNoCandidates(),\n    // which would result in a session description with no candidates at all.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12063df_539dcbf8",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-08T09:15:17Z",
+      "side": 1,
+      "message": "`NewSessionDescriptionWithCandidates` already expects result is not Null\nwhy repeat the expectation?",
+      "fixSuggestions": [
+        {
+          "fixId": "08126697_a1a2e197",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1248,
+                "startChar": 0,
+                "endLine": 1249,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f575751_8ab6f988",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-08T09:15:17Z",
+      "side": 1,
+      "message": "you can now remove `message` variable\n\nhttp://go/c-readability-advice#single-use-vars",
+      "range": {
+        "startLine": 1710,
+        "startChar": 16,
+        "endLine": 1710,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "70d302fd_a621ca91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1710,
+                "startChar": 0,
+                "endLine": 1712,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(new_sdp, SdpSerialize(MakeDescriptionWithoutCandidates()));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51057296_a1d40c26",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-08T09:15:17Z",
+      "side": 1,
+      "message": "http://go/c-readability-advice#avoid-yoda-style-comparisons\n\"When comparing the result of some computation with an expectation, put the computed (\"actual\") value on the left side of the comparison, and the expectation on the right side\"",
+      "fixSuggestions": [
+        {
+          "fixId": "5d07ee00_c64228d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 2045,
+                "startChar": 0,
+                "endLine": 2046,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(SdpSerialize(MakeDescriptionWithoutCandidates()), kSdpString);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5254bb_89e41620",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-08T09:15:17Z",
+      "side": 1,
+      "message": "This one no longer mutates, but creates a new one",
+      "range": {
+        "startLine": 2765,
+        "startChar": 45,
+        "endLine": 2765,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df2c3f07_79c19546",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 2765,
+                "startChar": 0,
+                "endLine": 2766,
+                "endChar": 0
+              },
+              "replacement": "std::unique_ptr\u003cSessionDescriptionInterface\u003e\nCreateSessionDescriptionWithSctpMaxMessageSize(\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 2782,
+                "startChar": 0,
+                "endLine": 2784,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_TRUE(CompareSessionDescription(\n      CreateSessionDescriptionWithSctpMaxMessageSize(desc_, 12345),\n      SdpDeserialize(sdp_with_data)));\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 2790,
+                "startChar": 0,
+                "endLine": 2791,
+                "endChar": 0
+              },
+              "replacement": "      CreateSessionDescriptionWithSctpMaxMessageSize(desc_, 12345);\n"
+            },
+            {
+              "path": "pc/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 2804,
+                "startChar": 0,
+                "endLine": 2805,
+                "endChar": 0
+              },
+              "replacement": "      CreateSessionDescriptionWithSctpMaxMessageSize(desc_, 65536);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
