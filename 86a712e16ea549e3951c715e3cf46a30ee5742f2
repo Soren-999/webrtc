@@ -140,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d03626_fd4bb31e",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-08T09:51:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51cfebd3_5297d95e",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de07eeb9_e6bb20ff",
@@ -241,6 +259,24 @@
       "writtenOn": "2025-08-27T07:43:06Z",
       "side": 1,
       "message": "Sounds good",
+      "parentUuid": "32476d2b_52c36b05",
+      "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2653d959_e4c08a44",
+        "filename": "p2p/client/basic_port_allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-08T09:51:17Z",
+      "side": 1,
+      "message": "Acknowledged",
       "parentUuid": "32476d2b_52c36b05",
       "revId": "86a712e16ea549e3951c715e3cf46a30ee5742f2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
