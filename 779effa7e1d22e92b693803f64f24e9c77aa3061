@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b93148f7_47f4f2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-09-08T09:29:36Z",
+      "side": 1,
+      "message": "Unfortunately there are known users of this constructor outside of WebRTC. I have added a comment for now. I think future improvements should fall under https://issues.webrtc.org/441128480.",
+      "parentUuid": "95b9d809_7c756660",
+      "revId": "779effa7e1d22e92b693803f64f24e9c77aa3061",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b9617b04_c71f22b2",
         "filename": "rtc_base/random.h",
         "patchSetId": 1
