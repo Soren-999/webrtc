@@ -40,6 +40,7 @@
 #include "api/transport/enums.h"
 #include "api/transport/stun.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "p2p/base/basic_ice_controller.h"
 #include "p2p/base/basic_packet_socket_factory.h"
 #include "p2p/base/candidate_pair_interface.h"
@@ -310,12 +311,16 @@ class P2PTransportChannelTestBase : public ::testing::Test,
         socket_factory_(new BasicPacketSocketFactory(ss_.get())),
         main_(ss_.get()),
         stun_server_(TestStunServer::Create(ss_.get(), kStunAddr, main_)),
-        turn_server_(&main_, ss_.get(), kTurnUdpIntAddr, kTurnUdpExtAddr),
         force_relay_(false) {
     ep1_.role_ = ICEROLE_CONTROLLING;
     ep2_.role_ = ICEROLE_CONTROLLED;
 
     metrics::Reset();
+  }
+
+  TestTurnServer CreateTurnServer(const Environment& env) {
+    return TestTurnServer(env, &main_, ss_.get(), kTurnUdpIntAddr,
+                          kTurnUdpExtAddr);
   }
 
   void CreatePortAllocators(const Environment& env) {
@@ -538,7 +543,6 @@ class P2PTransportChannelTestBase : public ::testing::Test,
   P2PTransportChannel* ep2_ch1() { return ep2_.cd1_.ch_.get(); }
   P2PTransportChannel* ep2_ch2() { return ep2_.cd2_.ch_.get(); }
 
-  TestTurnServer* test_turn_server() { return &turn_server_; }
   VirtualSocketServer* virtual_socket_server() { return vss_.get(); }
 
   // Common results.
@@ -1020,7 +1024,6 @@ class P2PTransportChannelTestBase : public ::testing::Test,
   scoped_refptr<PendingTaskSafetyFlag> safety_ =
       PendingTaskSafetyFlag::Create();
   TestStunServer::StunServerPtr stun_server_;
-  TestTurnServer turn_server_;
   Endpoint ep1_;
   Endpoint ep2_;
   RemoteIceParameterSource remote_ice_parameter_source_ = FROM_CANDIDATE;
@@ -1294,6 +1297,7 @@ INSTANTIATE_TEST_SUITE_P(
 // Standard Ice protocol is used.
 TEST_F(P2PTransportChannelTest, HandleUfragPwdChange) {
   const Environment env = CreateEnvironment();
+  TestTurnServer turn_server = CreateTurnServer(env);
   ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   CreateChannels(env);
@@ -2253,12 +2257,13 @@ TEST_F(P2PTransportChannelTest, TurnToPrflxPresumedWritable) {
   virtual_socket_server()->set_delay_mean(50);
   virtual_socket_server()->UpdateDelayDistribution();
 
+  TestTurnServer turn_server = CreateTurnServer(env);
   ConfigureEndpoints(env, NAT_SYMMETRIC, NAT_SYMMETRIC,
                      kDefaultPortAllocatorFlags, kDefaultPortAllocatorFlags);
   // We want the remote TURN candidate to show up as prflx. To do this we need
   // to configure the server to accept packets from an address we haven't
   // explicitly installed permission for.
-  test_turn_server()->set_enable_permission_checks(false);
+  turn_server.set_enable_permission_checks(false);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
   GetEndpoint(0)->cd1_.ch_ = CreateChannel(
@@ -2383,6 +2388,7 @@ TEST_F(P2PTransportChannelTest,
        TurnToPrflxSelectedAfterResolvingIceControllingRoleConflict) {
   ScopedFakeClock clock;
   const Environment env = CreateEnvironment();
+  TestTurnServer turn_server = CreateTurnServer(env);
   // Gather only relay candidates.
   ConfigureEndpoints(env, NAT_SYMMETRIC, NAT_SYMMETRIC,
                      kDefaultPortAllocatorFlags | PORTALLOCATOR_DISABLE_UDP |
@@ -2396,7 +2402,7 @@ TEST_F(P2PTransportChannelTest,
   // We want the remote TURN candidate to show up as prflx. To do this we need
   // to configure the server to accept packets from an address we haven't
   // explicitly installed permission for.
-  test_turn_server()->set_enable_permission_checks(false);
+  turn_server.set_enable_permission_checks(false);
   GetEndpoint(0)->cd1_.ch_ = CreateChannel(
       env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
   GetEndpoint(1)->cd1_.ch_ = CreateChannel(
@@ -2690,8 +2696,9 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControllingSide) {
 TEST_F(P2PTransportChannelMultihomedTest, TestFailoverWithManyConnections) {
   ScopedFakeClock clock;
   const Environment env = CreateEnvironment();
+  TestTurnServer test_turn_server = CreateTurnServer(env);
   CreatePortAllocators(env);
-  test_turn_server()->AddInternalSocket(kTurnTcpIntAddr, PROTO_TCP);
+  test_turn_server.AddInternalSocket(kTurnTcpIntAddr, PROTO_TCP);
   RelayServerConfig turn_server;
   turn_server.credentials = kRelayCredentials;
   turn_server.ports.push_back(ProtocolAddress(kTurnTcpIntAddr, PROTO_TCP));
@@ -5274,12 +5281,13 @@ TEST_F(P2PTransportChannelPingTest, TestMaxOutstandingPingsFieldTrial) {
 class P2PTransportChannelMostLikelyToWorkFirstTest
     : public P2PTransportChannelPingTest {
  public:
-  P2PTransportChannelMostLikelyToWorkFirstTest()
-      : turn_server_(Thread::Current(),
-                     ss(),
-                     kTurnUdpIntAddr,
-                     kTurnUdpExtAddr) {
+  P2PTransportChannelMostLikelyToWorkFirstTest() {
     network_manager_.AddInterface(kPublicAddrs[0]);
+  }
+
+  TestTurnServer CreateTurnServer(const Environment& env) {
+    return TestTurnServer(env, Thread::Current(), ss(), kTurnUdpIntAddr,
+                          kTurnUdpExtAddr);
   }
 
   BasicPortAllocator& CreatePortAllocator(const Environment& env) {
@@ -5310,8 +5318,6 @@ class P2PTransportChannelMostLikelyToWorkFirstTest
     return *channel_;
   }
 
-  TestTurnServer* turn_server() { return &turn_server_; }
-
   // This verifies the next pingable connection has the expected candidates'
   // types and, for relay local candidate, the expected relay protocol and ping
   // it.
@@ -5331,7 +5337,6 @@ class P2PTransportChannelMostLikelyToWorkFirstTest
  private:
   std::unique_ptr<BasicPortAllocator> port_allocator_;
   FakeNetworkManager network_manager_{Thread::Current()};
-  TestTurnServer turn_server_;
   std::unique_ptr<P2PTransportChannel> channel_;
 };
 
@@ -5536,7 +5541,8 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
 TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest, TestTcpTurn) {
   const Environment env = CreateEnvironment();
   // Add a Tcp Turn server.
-  turn_server()->AddInternalSocket(kTurnTcpIntAddr, PROTO_TCP);
+  TestTurnServer turn_server = CreateTurnServer(env);
+  turn_server.AddInternalSocket(kTurnTcpIntAddr, PROTO_TCP);
   RelayServerConfig config;
   config.credentials = kRelayCredentials;
   config.ports.push_back(ProtocolAddress(kTurnTcpIntAddr, PROTO_TCP));
