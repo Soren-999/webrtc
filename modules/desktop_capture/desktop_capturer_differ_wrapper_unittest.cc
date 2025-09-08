@@ -205,7 +205,7 @@ void ExecuteDifferWrapperTest(Clock* clock,
                              frame_generator.size()->height())},
       check_result, updated_region_should_exactly_match);
 
-  Random random(clock->TimeInMilliseconds());
+  Random random;
   // Fuzzing tests.
   for (int i = 0; i < 1000; i++) {
     if (enlarge_updated_region) {

@@ -118,7 +118,7 @@ TEST(ScreenDrawerTest, DISABLED_DrawRectangles) {
   }
 
   DesktopRect rect = drawer->DrawableRegion();
-  Random random(TimeMicros());
+  Random random;
   for (int i = 0; i < 100; i++) {
     // Make sure we at least draw one pixel.
     int left = random.Rand(rect.left(), rect.right() - 2);
