@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9bf2d18_77194122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-09-08T14:12:35Z",
+      "side": 1,
+      "message": "Looks right to me, although I don\u0027t know all the implications of the change.",
+      "revId": "0aa841f3d2c21f1d0eec7e1427b4939368beaf0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
