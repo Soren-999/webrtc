@@ -35,6 +35,7 @@
 #include "api/voip/voip_volume_control.h"
 #include "audio/audio_transport_impl.h"
 #include "audio/voip/audio_channel.h"
+#include "rtc_base/random.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -137,6 +138,7 @@ class VoipCore : public VoipEngine,
 
   // Synchronization for these are handled internally.
   const Environment env_;
+  Random random_;
   scoped_refptr<AudioEncoderFactory> encoder_factory_;
   scoped_refptr<AudioDecoderFactory> decoder_factory_;
 

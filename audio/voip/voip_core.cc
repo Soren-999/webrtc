@@ -151,8 +151,7 @@ ChannelId VoipCore::CreateChannel(Transport* transport,
 
   // Set local ssrc to random if not set by caller.
   if (!local_ssrc) {
-    Random random(env_.clock().TimeInMicroseconds());
-    local_ssrc = random.Rand<uint32_t>();
+    local_ssrc = random_.Rand<uint32_t>();
   }
 
   scoped_refptr<AudioChannel> channel =
