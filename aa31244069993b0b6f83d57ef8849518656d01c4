@@ -61,6 +61,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cff43a4a_11b15508",
+        "filename": "api/jsep.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-08T10:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b1f932f_34ff78ac",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 10
+      },
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5aacc6a3_c8913522",
         "filename": "pc/jsep_session_description.cc",
         "patchSetId": 19
@@ -72,6 +96,30 @@
       "writtenOn": "2025-09-08T09:15:17Z",
       "side": 1,
       "message": "or use the new dedicated factory function:\n`return CreateRollbackSessionDescription();`",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 75
+      },
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25de8950_d4d7551a",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-08T10:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aacc6a3_c8913522",
       "range": {
         "startLine": 138,
         "startChar": 11,
@@ -135,6 +183,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b3043809_654c5362",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-08T10:49:58Z",
+      "side": 1,
+      "message": "This removes the video candidates but leaves the audio candidates. That\u0027s what the function did before and I didn\u0027t want to change that behavior. Added a comment.",
+      "parentUuid": "feb16206_8916303d",
+      "range": {
+        "startLine": 1151,
+        "startChar": 0,
+        "endLine": 1153,
+        "endChar": 30
+      },
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b12063df_539dcbf8",
         "filename": "pc/webrtc_sdp_unittest.cc",
         "patchSetId": 19
@@ -164,6 +236,24 @@
           ]
         }
       ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d059dd29_0c6613e3",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-08T10:49:58Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "b12063df_539dcbf8",
       "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -211,6 +301,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dd4b9f25_8d9aec26",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-08T10:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f575751_8ab6f988",
+      "range": {
+        "startLine": 1710,
+        "startChar": 16,
+        "endLine": 1710,
+        "endChar": 23
+      },
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "51057296_a1d40c26",
         "filename": "pc/webrtc_sdp_unittest.cc",
         "patchSetId": 19
@@ -240,6 +354,24 @@
           ]
         }
       ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76543a7_8943fcf1",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-08T10:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51057296_a1d40c26",
       "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -311,6 +443,30 @@
           ]
         }
       ],
+      "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533674b5_83ca4c7e",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-08T10:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d5254bb_89e41620",
+      "range": {
+        "startLine": 2765,
+        "startChar": 45,
+        "endLine": 2765,
+        "endChar": 51
+      },
       "revId": "aa31244069993b0b6f83d57ef8849518656d01c4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
