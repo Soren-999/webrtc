@@ -22,6 +22,7 @@
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "api/environment/environment.h"
 #include "api/packet_socket_factory.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -86,8 +87,9 @@ static void InitErrorResponse(int code,
       STUN_ATTR_ERROR_CODE, code, std::string(reason)));
 }
 
-TurnServer::TurnServer(TaskQueueBase* thread)
-    : thread_(thread),
+TurnServer::TurnServer(const Environment& env, TaskQueueBase* thread)
+    : env_(env),
+      thread_(thread),
       nonce_key_(CreateRandomString(kNonceKeySize)),
       auth_hook_(nullptr),
       redirect_hook_(nullptr),
@@ -108,29 +110,28 @@ TurnServer::~TurnServer() {
   }
 }
 
-void TurnServer::AddInternalSocket(AsyncPacketSocket* socket,
+void TurnServer::AddInternalSocket(std::unique_ptr<AsyncPacketSocket> socket,
                                    ProtocolType proto) {
   RTC_DCHECK_RUN_ON(thread_);
-  RTC_DCHECK(server_sockets_.end() == server_sockets_.find(socket));
-  server_sockets_[socket] = proto;
+  RTC_DCHECK(!server_sockets_.contains(socket.get()));
   socket->RegisterReceivedPacketCallback(
       [&](AsyncPacketSocket* socket, const ReceivedIpPacket& packet) {
         RTC_DCHECK_RUN_ON(thread_);
         OnInternalPacket(socket, packet);
       });
+  server_sockets_[socket.release()] = proto;
 }
 
 void TurnServer::AddInternalServerSocket(
-    Socket* socket,
+    std::unique_ptr<Socket> socket,
     ProtocolType proto,
     std::unique_ptr<SSLAdapterFactory> ssl_adapter_factory) {
   RTC_DCHECK_RUN_ON(thread_);
 
-  RTC_DCHECK(server_listen_sockets_.end() ==
-             server_listen_sockets_.find(socket));
-  server_listen_sockets_[socket] = {
-      .proto = proto, .ssl_adapter_factory = std::move(ssl_adapter_factory)};
+  RTC_DCHECK(!server_listen_sockets_.contains(socket.get()));
   socket->SignalReadEvent.connect(this, &TurnServer::OnNewInternalConnection);
+  server_listen_sockets_[socket.release()] = {
+      .proto = proto, .ssl_adapter_factory = std::move(ssl_adapter_factory)};
 }
 
 void TurnServer::SetExternalSocketFactory(PacketSocketFactory* factory,
@@ -152,23 +153,25 @@ void TurnServer::AcceptConnection(Socket* server_socket) {
 
   // Check if someone is trying to connect to us.
   SocketAddress accept_addr;
-  Socket* accepted_socket = server_socket->Accept(&accept_addr);
+  std::unique_ptr<Socket> accepted_socket =
+      absl::WrapUnique(server_socket->Accept(&accept_addr));
   if (accepted_socket != nullptr) {
     const ServerSocketInfo& info = server_listen_sockets_[server_socket];
     if (info.ssl_adapter_factory) {
-      SSLAdapter* ssl_adapter =
-          info.ssl_adapter_factory->CreateAdapter(accepted_socket);
+      std::unique_ptr<SSLAdapter> ssl_adapter = absl::WrapUnique(
+          info.ssl_adapter_factory->CreateAdapter(accepted_socket.release()));
       ssl_adapter->StartSSL("");
-      accepted_socket = ssl_adapter;
+      accepted_socket = std::move(ssl_adapter);
     }
-    AsyncStunTCPSocket* tcp_socket = new AsyncStunTCPSocket(accepted_socket);
+    auto tcp_socket =
+        std::make_unique<AsyncStunTCPSocket>(env_, std::move(accepted_socket));
 
     tcp_socket->SubscribeCloseEvent(this,
                                     [this](AsyncPacketSocket* s, int err) {
                                       OnInternalSocketClose(s, err);
                                     });
     // Finally add the socket so it can start communicating with the client.
-    AddInternalSocket(tcp_socket, info.proto);
+    AddInternalSocket(std::move(tcp_socket), info.proto);
   }
 }
 
