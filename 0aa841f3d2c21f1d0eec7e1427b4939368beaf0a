@@ -16,6 +16,23 @@
       "message": "Looks right to me, although I don\u0027t know all the implications of the change.",
       "revId": "0aa841f3d2c21f1d0eec7e1427b4939368beaf0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10491408_65e0b478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-08T14:35:02Z",
+      "side": 1,
+      "message": "This is reverting the change in https://webrtc-review.googlesource.com/c/src/+/311941 that was done because of https://issues.webrtc.org/42224720 (synchronous destructors considered harmful).\n\nAdding the author of that CL as reviewer.\n\nIs the problem here that the MediaEngine may continue to do stuff after the Context has been finally destroyed?",
+      "revId": "0aa841f3d2c21f1d0eec7e1427b4939368beaf0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
