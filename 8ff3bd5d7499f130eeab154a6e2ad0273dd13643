@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "073f95ed_fbca4e88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-08T06:06:02Z",
+      "side": 1,
+      "message": "```suggestion\nuse sigslot trampoline for Port signals\n```\n\nand list the specific Port signals in the description (it has grown a bit).",
+      "revId": "8ff3bd5d7499f130eeab154a6e2ad0273dd13643",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "47924af4_a7038342",
@@ -14,6 +31,23 @@
       "writtenOn": "2025-09-07T11:39:59Z",
       "side": 1,
       "message": "Migrating more events to use the sigslot trampoline, as preparation for the future removal of sigslot. Thanks for reviewing!",
+      "revId": "8ff3bd5d7499f130eeab154a6e2ad0273dd13643",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a96b3af_912b5b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-08T06:06:02Z",
+      "side": 1,
+      "message": "Thanks, looks straightforward (so far).\n\nI\u0027ve started an internal run to flush out any downstream issues (there could be threading issues or use-after-free issues).",
       "revId": "8ff3bd5d7499f130eeab154a6e2ad0273dd13643",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
