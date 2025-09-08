@@ -51,6 +51,24 @@
       "parentUuid": "10491408_65e0b478",
       "revId": "0aa841f3d2c21f1d0eec7e1427b4939368beaf0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f860e806_f32a9316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-08T14:55:48Z",
+      "side": 1,
+      "message": "re problem: yes the media engine will continue doing stuff after the peer connection factory is deleted...\n\nif we had a Terminate() method...that would solve the problem too...",
+      "parentUuid": "e4d4a5ed_fd4e2f90",
+      "revId": "0aa841f3d2c21f1d0eec7e1427b4939368beaf0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
