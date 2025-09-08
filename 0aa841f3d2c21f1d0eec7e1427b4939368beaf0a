@@ -69,6 +69,24 @@
       "parentUuid": "e4d4a5ed_fd4e2f90",
       "revId": "0aa841f3d2c21f1d0eec7e1427b4939368beaf0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fdd363_76cc2a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-08T15:06:59Z",
+      "side": 1,
+      "message": "The pointer is a std::unique_ptr, so there\u0027s no joint ownership issue here.\nTeardown of MediaEngine consists of stopping the VideoEngine and VoiceEngine (destructor \u003d default).\nTeardown of VoiceEngine involves stopping a lot of stuff; teardown of WebRtcVideoEngine destroys its variables.\n\nNeither seems to do anything to the channels (they don\u0027t have pointers back to the engines, and the creators don\u0027t keep track of them). Are you sure we\u0027re looking under the right lamppost?",
+      "parentUuid": "f860e806_f32a9316",
+      "revId": "0aa841f3d2c21f1d0eec7e1427b4939368beaf0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
