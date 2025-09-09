@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "926bc542_14b12ed4",
+        "filename": "p2p/test/turn_server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T12:36:13Z",
+      "side": 1,
+      "message": "Yep, this kind of map is not easy to work with.\nIt might be possible to use unique_ptr as keys, but then searching would be become subtle - unqiue_ptr can be compared to another unique_ptr or nullptr, but not to a raw pointer.\n\nI\u0027ve removed the alias for these maps and added comment describing the subtle sitution with the keys.\nI\u0027ve also updated this insertion.\n\n(btw, proto here is not an expensive protobuf message, but a cheap enum regarding \u0027protocol type\u0027. I\u0027ve renamed the parameter to reduce confusion)",
+      "parentUuid": "22522efa_d2ae1a38",
+      "revId": "a3dfbac8963c17abe48ff314d2147371689b02ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64359788_1aef6706",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-09T12:01:08Z",
       "side": 1,
       "message": "Same sigh about server_listen_sockets_ and [].",
+      "revId": "a3dfbac8963c17abe48ff314d2147371689b02ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aee5c42_727eb7ac",
+        "filename": "p2p/test/turn_server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T12:36:13Z",
+      "side": 1,
+      "message": "Done\nusing emplace instead of \u0027contains\u0027, then operator[] also avoids redundant map lookup ( http://go/totw/132 )",
+      "parentUuid": "64359788_1aef6706",
       "revId": "a3dfbac8963c17abe48ff314d2147371689b02ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
