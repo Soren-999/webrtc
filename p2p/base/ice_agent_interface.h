@@ -11,9 +11,9 @@
 #ifndef P2P_BASE_ICE_AGENT_INTERFACE_H_
 #define P2P_BASE_ICE_AGENT_INTERFACE_H_
 
-#include <cstdint>
 
 #include "api/array_view.h"
+#include "api/units/timestamp.h"
 #include "p2p/base/connection.h"
 #include "p2p/base/ice_switch_reason.h"
 #include "p2p/base/transport_description.h"
@@ -32,7 +32,10 @@ class IceAgentInterface {
   // own, eg. in some switchover scenarios. Otherwise the ICE controller could
   // keep this state on its own.
   // TODO(bugs.webrtc.org/14367): route extra pings through the ICE controller.
-  virtual int64_t GetLastPingSentMs() const = 0;
+  virtual Timestamp GetLastPingSent() const = 0;
+  // TODO: bugs.webrtc.org/42223979 - Remove this name when chromium is updated
+  // to the name above.
+  Timestamp GetLastPingSentMs() const { return GetLastPingSent(); }
 
   // Get the ICE role of this ICE agent.
   virtual IceRole GetIceRole() const = 0;
