@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08b9e49_07db40ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-09T12:01:08Z",
+      "side": 1,
+      "message": "Appreciate the improvements in APIs.",
+      "revId": "a3dfbac8963c17abe48ff314d2147371689b02ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22522efa_d2ae1a38",
+        "filename": "p2p/test/turn_server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-09T12:01:08Z",
+      "side": 1,
+      "message": "This kind of construct makes me cry.... can you add a note to the declaration of server_sockets_ that this should really have been a map where the keys are std::unique_ptr objects?\n\nAlso, use server_sockets_.insert or equivalent - the [] thing doesn\u0027t make me happy. (constructing a default proto variable before assigning to it is cheap/free in this case, but it looks messy).",
+      "revId": "a3dfbac8963c17abe48ff314d2147371689b02ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64359788_1aef6706",
+        "filename": "p2p/test/turn_server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-09T12:01:08Z",
+      "side": 1,
+      "message": "Same sigh about server_listen_sockets_ and [].",
+      "revId": "a3dfbac8963c17abe48ff314d2147371689b02ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
