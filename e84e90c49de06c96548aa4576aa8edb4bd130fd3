@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8181fa_4a1d9228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T15:37:37Z",
+      "side": 1,
+      "message": "based on feedback comment in\nhttps://webrtc-review.googlesource.com/c/src/+/408723\n\nunique_ptr as key looks strange, but it can work.\nSearching it subtle, so adding a dedicated helper to handle that.",
+      "revId": "e84e90c49de06c96548aa4576aa8edb4bd130fd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
