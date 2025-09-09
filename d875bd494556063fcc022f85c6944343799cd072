@@ -1,0 +1,399 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cb5b88_7487cb30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T14:35:56Z",
+      "side": 1,
+      "message": "\u0027Extra\u0027 or \u0027Extract\u0027 ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c357d1_6dcb13d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T14:35:56Z",
+      "side": 1,
+      "message": "I welcome this change in spirit of \nhttps://google.github.io/styleguide/cppguide.html#Write_Short_Functions",
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72051f49_03d89c7b",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T14:35:56Z",
+      "side": 1,
+      "message": "pOpulate",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f41ab2df_88b1a8fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "void PopulateEncodedImageFrom(const VideoFrame\u0026 frame,\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 795,
+                "startChar": 0,
+                "endLine": 796,
+                "endChar": 0
+              },
+              "replacement": "      PopulateEncodedImageFrom(frame, \u0026encoded_image);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2380a62_313664f4",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T14:35:56Z",
+      "side": 1,
+      "message": "either pass by reference or validate pointer is not null\n\nhttps://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\n\n“non-optional output and input/output parameters should usually be references (which cannot be null)”",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edc726c1_364e2ec1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "                              EncodedImage\u0026 encoded_image) {\n  encoded_image.SetRtpTimestamp(frame.rtp_timestamp());\n  encoded_image.SetPresentationTimestamp(frame.presentation_timestamp());\n  encoded_image.capture_time_ms_ \u003d frame.render_time_ms();\n  encoded_image.rotation_ \u003d frame.rotation();\n  encoded_image.SetColorSpace(frame.color_space());\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 795,
+                "startChar": 0,
+                "endLine": 796,
+                "endChar": 0
+              },
+              "replacement": "      PupulateEncodedImageFrom(frame, encoded_image);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "013f129f_710100a4",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T14:35:56Z",
+      "side": 1,
+      "message": "if you use raw integer to represent duration, then please specify units.\nIs it duration_rtp ?",
+      "range": {
+        "startLine": 147,
+        "startChar": 24,
+        "endLine": 147,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "74139bbd_96eb390c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "  EncodeResult DoEncode(uint32_t duration_rtp_ticks,\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 752,
+                "startChar": 0,
+                "endLine": 754,
+                "endChar": 0
+              },
+              "replacement": "  const uint32_t duration_rtp_ticks \u003d kVideoPayloadTypeFrequency / framerate_fps_;\n  timestamp_ +\u003d duration_rtp_ticks;\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 790,
+                "startChar": 0,
+                "endLine": 791,
+                "endChar": 0
+              },
+              "replacement": "    EncodeResult encoded_image_ret \u003d\n        DoEncode(duration_rtp_ticks, flags, layer_frame);\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 829,
+                "startChar": 0,
+                "endLine": 830,
+                "endChar": 0
+              },
+              "replacement": "    uint32_t duration_rtp_ticks,\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 835,
+                "startChar": 0,
+                "endLine": 837,
+                "endChar": 0
+              },
+              "replacement": "  aom_codec_err_t ret \u003d aom_codec_encode(\u0026ctx_, frame_for_encode_, timestamp_,\n                                         duration_rtp_ticks, flags);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314feaee_ae1895ac",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T14:35:56Z",
+      "side": 1,
+      "message": "May be drop \u0027From\u0027 suffix.",
+      "range": {
+        "startLine": 151,
+        "startChar": 43,
+        "endLine": 151,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6837c91_6661820d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "  CodecSpecificInfo CreateCodecSpecificInfo(\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 801,
+                "startChar": 0,
+                "endLine": 803,
+                "endChar": 0
+              },
+              "replacement": "            CreateCodecSpecificInfo(encoded_image, *layer_frame,\n                                    end_of_picture));\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 899,
+                "startChar": 0,
+                "endLine": 900,
+                "endChar": 0
+              },
+              "replacement": "CodecSpecificInfo LibaomAv1Encoder::CreateCodecSpecificInfo(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0801383b_233d8f13",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T14:35:56Z",
+      "side": 1,
+      "message": "May be \nusing EncodeResult \u003d std::variant\u003caom_codec_err_t,EncodedImage\u003e;\n(then the only strange scenario would be EncodeResult \u003d\u003d AOM_CODEC_OK)",
+      "range": {
+        "startLine": 805,
+        "startChar": 6,
+        "endLine": 805,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cb68dc74_f13f5fca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cvariant\u003e\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "  using EncodeResult \u003d std::variant\u003caom_codec_err_t, EncodedImage\u003e;\n  EncodeResult DoEncode(\n      uint32_t duration, aom_enc_frame_flags_t flags,\n      ScalableVideoController::LayerFrameConfig* layer_frame);\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 792,
+                "startChar": 0,
+                "endLine": 795,
+                "endChar": 0
+              },
+              "replacement": "    if (std::holds_alternative\u003cEncodedImage\u003e(encoded_image_ret)) {\n      EncodedImage encoded_image \u003d\n          std::get\u003cEncodedImage\u003e(std::move(encoded_image_ret));\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 805,
+                "startChar": 0,
+                "endLine": 806,
+                "endChar": 0
+              },
+              "replacement": "      aom_codec_err_t status \u003d std::get\u003caom_codec_err_t\u003e(encoded_image_ret);\n      RTC_DCHECK_NE(status, AOM_CODEC_OK);\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 807,
+                "startChar": 0,
+                "endLine": 809,
+                "endChar": 0
+              },
+              "replacement": "                          \u003c\u003c status \u003c\u003c \" on aom_codec_encode.\";\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 838,
+                "startChar": 0,
+                "endLine": 839,
+                "endChar": 0
+              },
+              "replacement": "    return ret;\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 884,
+                "startChar": 0,
+                "endLine": 885,
+                "endChar": 0
+              },
+              "replacement": "        return AOM_CODEC_ERROR;\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 896,
+                "startChar": 0,
+                "endLine": 897,
+                "endChar": 0
+              },
+              "replacement": "  return std::move(encoded_image);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
