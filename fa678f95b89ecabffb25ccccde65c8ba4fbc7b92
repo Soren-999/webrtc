@@ -33,6 +33,24 @@
       "message": "```suggestion\n  // The media engine shares its Environment with objects that may outlive\n  // the ConnectionContext if this call is not blocking. If Environment is\n  // destroyed when ConnectionContext\u0027s destruction completes, this may cause\n  // Use-After-Free.\n  // TODO: issues.webrtc.org/xxxx - Find a better way.\n  worker_thread_-\u003eBlockingCall([\u0026] { media_engine_ \u003d nullptr;});\n```",
       "revId": "fa678f95b89ecabffb25ccccde65c8ba4fbc7b92",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e9ac91_2e6bc972",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-09T12:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e32c7ce_67cdb193",
+      "revId": "fa678f95b89ecabffb25ccccde65c8ba4fbc7b92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
