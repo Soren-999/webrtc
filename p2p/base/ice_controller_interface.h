@@ -17,6 +17,8 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "p2p/base/connection.h"
 #include "p2p/base/ice_switch_reason.h"
 #include "p2p/base/ice_transport_internal.h"
@@ -97,7 +99,7 @@ class IceControllerInterface {
     //
     // Since the IceController determines which connection to ping and
     // only returns one connection at a time, the recheck_delay_ms does not have
-    // any obvious implication on bitrate for pings. E.g the recheck_delay_ms
+    // any obvious implication on bitrate for pings. E.g the recheck_delay
     // will be shorter if there are more connections available.
     const int recheck_delay_ms = 0;
   };
@@ -129,7 +131,11 @@ class IceControllerInterface {
   virtual bool HasPingableConnection() const = 0;
 
   // Select a connection to Ping, or nullptr if none.
-  virtual PingResult SelectConnectionToPing(int64_t last_ping_sent_ms) = 0;
+  // TODO: bugs.webrtc.org/42223979 - make pure virtual when implemented by
+  // downstream.
+  virtual PingResult SelectConnectionToPing(Timestamp last_ping_sent) {
+    return SelectConnectionToPing(last_ping_sent.ms());
+  }
 
   // Compute the "STUN_ATTR_USE_CANDIDATE" for `conn`.
   virtual bool GetUseCandidateAttr(const Connection* conn,
@@ -152,6 +158,14 @@ class IceControllerInterface {
 
   // Prune connections.
   virtual std::vector<const Connection*> PruneConnections() = 0;
+
+ private:
+  // TODO: bugs.webrtc.org/42223979 - Remove when downstream implementaions are
+  // removed.
+  virtual PingResult SelectConnectionToPing(int64_t /*last_ping_sent_ms*/) {
+    RTC_DCHECK_NOTREACHED();
+    return {nullptr, 0};
+  }
 };
 
 }  //  namespace webrtc
