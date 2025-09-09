@@ -186,6 +186,7 @@ webrtc_fuzzer_test("flexfec_sender_fuzzer") {
     "../../modules/rtp_rtcp",
     "../../modules/rtp_rtcp:rtp_rtcp_format",
     "../../system_wrappers",
+    "//third_party/abseil-cpp/absl/random",
   ]
 }
 

@@ -18,6 +18,8 @@
 #include <string>
 #include <vector>
 
+#include "absl/random/bit_gen_ref.h"
+#include "absl/random/random.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
@@ -31,7 +33,6 @@
 #include "modules/rtp_rtcp/source/ulpfec_generator.h"
 #include "modules/rtp_rtcp/source/video_fec_generator.h"
 #include "rtc_base/bitrate_tracker.h"
-#include "rtc_base/random.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -51,7 +52,27 @@ class FlexfecSender : public VideoFecGenerator {
                 absl::string_view mid,
                 const std::vector<RtpExtension>& rtp_header_extensions,
                 ArrayView<const RtpExtensionSize> extension_sizes,
-                const RtpState* rtp_state);
+                const RtpState* rtp_state)
+      : FlexfecSender(env,
+                      payload_type,
+                      ssrc,
+                      protected_media_ssrc,
+                      mid,
+                      rtp_header_extensions,
+                      extension_sizes,
+                      rtp_state,
+                      absl::BitGen()) {}
+
+  FlexfecSender(const Environment& env,
+                int payload_type,
+                uint32_t ssrc,
+                uint32_t protected_media_ssrc,
+                absl::string_view mid,
+                const std::vector<RtpExtension>& rtp_header_extensions,
+                ArrayView<const RtpExtensionSize> extension_sizes,
+                const RtpState* rtp_state,
+                absl::BitGenRef random);
+
   ~FlexfecSender();
 
   FecType GetFecType() const override {
@@ -83,7 +104,6 @@ class FlexfecSender : public VideoFecGenerator {
  private:
   // Utility.
   const Environment env_;
-  Random random_;
   Timestamp last_generated_packet_ = Timestamp::MinusInfinity();
 
   // Config.
