@@ -12,8 +12,10 @@
 #include <cstdint>
 #include <cstring>
 #include <memory>
+#include <random>
 #include <vector>
 
+#include "absl/random/random.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/rtp_parameters.h"
@@ -23,7 +25,6 @@
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtp_header_extension_size.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
-#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -39,21 +40,21 @@ const std::vector<RtpExtensionSize> kNoRtpHeaderExtensionSizes;
 }  // namespace
 
 void FuzzOneInput(const uint8_t* data, size_t size) {
-  // Create Environment once because creating it for each input noticably
+  // Create Environment once because creating it for each input noticeably
   // reduces the speed of the fuzzer.
-  static SimulatedClock* const clock = new SimulatedClock(1);
-  static const Environment* const env =
-      new Environment(CreateEnvironment(clock));
+  static const Environment* const env = new Environment(CreateEnvironment());
 
   size_t i = 0;
   if (size < 5 || size > 200) {
     return;
   }
-  // Set time to (1 + data[i++]);
-  clock->AdvanceTimeMicroseconds(1 + data[i++] - clock->TimeInMicroseconds());
+  // Set random seed to (1 + data[i++]);
+  std::seed_seq seed{1 + data[i++]};
+  absl::BitGen random(seed);
   FlexfecSender sender(*env, kFlexfecPayloadType, kFlexfecSsrc, kMediaSsrc,
                        kNoMid, kNoRtpHeaderExtensions,
-                       kNoRtpHeaderExtensionSizes, nullptr /* rtp_state */);
+                       kNoRtpHeaderExtensionSizes, nullptr /* rtp_state */,
+                       random);
   FecProtectionParams params = {
       data[i++], static_cast<int>(data[i++] % 100),
       data[i++] <= 127 ? kFecMaskRandom : kFecMaskBursty};
