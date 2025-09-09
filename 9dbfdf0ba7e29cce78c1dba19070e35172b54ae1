@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81dc61f1_1422abbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-09T21:53:08Z",
+      "side": 1,
+      "message": "Does it make sense? Is it worth it?",
+      "revId": "9dbfdf0ba7e29cce78c1dba19070e35172b54ae1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
