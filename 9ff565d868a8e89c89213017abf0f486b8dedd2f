@@ -37,6 +37,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "604ce94c_f3434958",
+        "filename": "DEPS",
+        "patchSetId": 5
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T11:17:57Z",
+      "side": 1,
+      "message": "Maybe \"+absl/random\"\n(unless we want only specific part of random library be available.\nThen documentation on which parts of absl random library are allowed, and which are banned should be more detailed)",
+      "range": {
+        "startLine": 1349,
+        "startChar": 0,
+        "endLine": 1353,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34d83498_c106c805",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "DEPS",
+              "range": {
+                "startLine": 1349,
+                "startChar": 0,
+                "endLine": 1354,
+                "endChar": 0
+              },
+              "replacement": "  \"+absl/random\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ff565d868a8e89c89213017abf0f486b8dedd2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f78e7dd7_2843d871",
         "filename": "DEPS",
         "patchSetId": 5
@@ -48,6 +89,187 @@
       "writtenOn": "2025-09-09T11:08:07Z",
       "side": 1,
       "message": "why did this move? If git cl format did it, try to make it behave.\nShould be next to the + for absl/container in general.",
+      "revId": "9ff565d868a8e89c89213017abf0f486b8dedd2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429ca274_57f1a916",
+        "filename": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T11:17:57Z",
+      "side": 1,
+      "message": "please prefer to alias symbols in testing namespace",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03cba860_5f49d369",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::_;\nusing ::testing::Return;\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 321,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 343,
+                "startChar": 0,
+                "endLine": 346,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 359,
+                "startChar": 0,
+                "endLine": 362,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 390,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/flexfec_sender_unittest.cc",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "      .WillByDefault(Return(kDeterministicTimestamp));\n  ON_CALL(absl::MockUniform\u003cuint16_t\u003e(), Call(random, _, _))\n      .WillByDefault(Return(kDeterministicSequenceNumber));\n"
+            }
+          ]
+        }
+      ],
       "revId": "9ff565d868a8e89c89213017abf0f486b8dedd2f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
