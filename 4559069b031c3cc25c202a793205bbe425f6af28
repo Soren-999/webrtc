@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2db0ef7_0e0a7f7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-09-09T13:07:54Z",
+      "side": 1,
+      "message": "Is there a concrete case of UAF you can reference here? Currently the blocking nature several WebRTC calls including teardown causes both crash reports and internal bad patterns (like SetEvent/Wait) which is hard to design away, and I feel re-adding blocking would again put obstacles.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
