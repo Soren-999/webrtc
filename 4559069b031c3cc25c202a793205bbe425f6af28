@@ -22,6 +22,47 @@
       },
       "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af1ebb6_ec2ea350",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-09T14:29:39Z",
+      "side": 1,
+      "message": "1) Yes, there is a concrete case\nI explained it in some detail to hta...\nand it is being reference in WebRTC-core\nby me.\n\n2) As I said in comment, blocking thread-jumps in destructor sucks (aka is really bad), but PostTask in destructor is even worse.\n\n3) I also linked a proposal (WIP...i.e. not yet complete) document in the bug report on how we should get away from this. I plan to present this at next\ncore meeting.\n\nHowever, this is crashing today (with correct test setup / test case)\n\nPTAL",
+      "parentUuid": "a2db0ef7_0e0a7f7b",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756d62b8_8972764e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-09T14:29:39Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
