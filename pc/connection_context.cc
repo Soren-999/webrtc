@@ -180,7 +180,12 @@ ConnectionContext::ConnectionContext(
 ConnectionContext::~ConnectionContext() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   // `media_engine_` requires destruction to happen on the worker thread.
-  worker_thread_->PostTask([media_engine = std::move(media_engine_)] {});
+  // The media engine shares its Environment with objects that may outlive
+  // the ConnectionContext if this call is not blocking. If Environment is
+  // destroyed when ConnectionContext's destruction completes, this may
+  // cause Use-After-Free.
+  // TODO: webrtc:443588673 - Find a better way.
+  worker_thread_->BlockingCall([&] { media_engine_ = nullptr; });
 
   // Make sure `worker_thread()` and `signaling_thread()` outlive
   // `default_socket_factory_` and `default_network_manager_`.
