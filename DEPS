@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '9d5a0408409529d6ffdfa10a0d09b67774733c0a',
+  'chromium_revision': '0c5d2f898717dccf2a606384de5da4b1e041e3bf',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@cbd5cdbb1994fc41ffd0f16b080b0ae2c6492e08',
+    'https://chromium.googlesource.com/chromium/src/build@c1c4c30385f977563e9e85aed2ef657ed154f83a',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@10b037a661ecbc8b2e8c4f85c653d36d1d82cc36',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@e7d364aee1269360e110ca67ae7708dc9b0d376a',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@e4d484549b314c7522cef9da611f59ef258c4275',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@1d8aae3c6d37b0fe8e56f1b3fd5fcad531df01b1',
+    'https://chromium.googlesource.com/chromium/src/testing@780dfe2e6c2541a849608c291a2bb5a0e4464417',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@919041f4b30d7952b059bccc768c991887b21d1a',
+    'https://chromium.googlesource.com/chromium/src/third_party@b2da4d84b330f88ce232dee4eb207c015d2c08f2',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -652,7 +652,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@2bf2f19216abd99b93d613e927403fc4eae01d33',
+    'https://chromium.googlesource.com/chromium/src/tools@ff69e99138203ffb07abcafc75c70855bd6411c6',
 
   'src/third_party/espresso': {
       'packages': [
