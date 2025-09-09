@@ -16,6 +16,23 @@
       "message": "lgtm, thanks for this CL!",
       "revId": "c93e9b21353197cdc02cbec733c2271c074286a4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1183f3_98c9f2d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-09T11:45:36Z",
+      "side": 1,
+      "message": "Stamping for myself as owner of test/fuzzers/...",
+      "revId": "c93e9b21353197cdc02cbec733c2271c074286a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
