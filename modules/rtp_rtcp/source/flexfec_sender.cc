@@ -18,6 +18,9 @@
 #include <utility>
 #include <vector>
 
+#include "absl/random/bit_gen_ref.h"
+#include "absl/random/distributions.h"
+#include "absl/random/random.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
@@ -90,20 +93,21 @@ FlexfecSender::FlexfecSender(
     absl::string_view mid,
     const std::vector<RtpExtension>& rtp_header_extensions,
     ArrayView<const RtpExtensionSize> extension_sizes,
-    const RtpState* rtp_state)
+    const RtpState* rtp_state,
+    absl::BitGenRef random)
     : env_(env),
-      random_(env_.clock().TimeInMicroseconds()),
       payload_type_(payload_type),
       // Reset RTP state if this is not the first time we are operating.
       // Otherwise, randomize the initial timestamp offset and RTP sequence
       // numbers. (This is not intended to be cryptographically strong.)
       timestamp_offset_(rtp_state ? rtp_state->start_timestamp
-                                  : random_.Rand<uint32_t>()),
+                                  : absl::Uniform<uint32_t>(random)),
       ssrc_(ssrc),
       protected_media_ssrc_(protected_media_ssrc),
       mid_(mid),
-      seq_num_(rtp_state ? rtp_state->sequence_number
-                         : random_.Rand(1, kMaxInitRtpSeqNumber)),
+      seq_num_(rtp_state
+                   ? rtp_state->sequence_number
+                   : absl::Uniform<uint16_t>(random, 1, kMaxInitRtpSeqNumber)),
       ulpfec_generator_(
           env_,
           ForwardErrorCorrection::CreateFlexfec(ssrc, protected_media_ssrc)),

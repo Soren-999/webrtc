@@ -41,6 +41,7 @@ on a monolithic Abseil build target that will generate a shared library.
   `absl/base/macros.h`.
 * `absl/numeric/bits.h`
 * Single argument absl::StrCat
+* `absl/random/random.h`
 
 * ABSL_FLAG is allowed in tests and tools, but disallowed in in non-test code.
 
