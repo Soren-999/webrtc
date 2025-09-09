@@ -266,7 +266,7 @@ class SendStatisticsProxy : public VideoStreamEncoderObserver,
       TimeDelta send_delay;
     };
 
-    Trackers();
+    explicit Trackers(Clock* clock);
     Trackers(const Trackers&) = delete;
     Trackers& operator=(const Trackers&) = delete;
 

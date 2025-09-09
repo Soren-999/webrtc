@@ -14,20 +14,26 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "absl/base/nullability.h"
+#include "api/units/time_delta.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/time_utils.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
 static const int64_t kTimeUnset = -1;
 
-RateTracker::RateTracker(int64_t bucket_milliseconds, size_t bucket_count)
-    : bucket_milliseconds_(bucket_milliseconds),
+RateTracker::RateTracker(Clock* absl_nonnull clock,
+                         TimeDelta bucket,
+                         size_t bucket_count)
+    : clock_(*clock),
+      bucket_milliseconds_(bucket.ms()),
       bucket_count_(bucket_count),
       sample_buckets_(new int64_t[bucket_count + 1]),
       total_sample_count_(0u),
       bucket_start_time_milliseconds_(kTimeUnset) {
-  RTC_CHECK(bucket_milliseconds > 0);
+  RTC_CHECK(bucket_milliseconds_ > 0);
   RTC_CHECK(bucket_count > 0);
 }
 
@@ -139,7 +145,7 @@ void RateTracker::AddSamplesAtTime(int64_t current_time_ms,
 }
 
 int64_t RateTracker::Time() const {
-  return TimeMillis();
+  return clock_.TimeInMilliseconds();
 }
 
 void RateTracker::EnsureInitialized() {

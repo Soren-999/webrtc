@@ -14,6 +14,10 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "absl/base/nullability.h"
+#include "api/units/time_delta.h"
+#include "system_wrappers/include/clock.h"
+
 namespace webrtc {
 
 // Computes units per second over a given interval by tracking the units over
@@ -21,7 +25,16 @@ namespace webrtc {
 // that over each bucket the rate was constant.
 class RateTracker {
  public:
-  RateTracker(int64_t bucket_milliseconds, size_t bucket_count);
+  [[deprecated("Use constructor with webrtc::Clock instead.")]]
+  RateTracker(int64_t bucket_milliseconds, size_t bucket_count)
+      : RateTracker(webrtc::Clock::GetRealTimeClock(),
+                    TimeDelta::Millis(bucket_milliseconds),
+                    bucket_count) {}
+
+  RateTracker(webrtc::Clock* absl_nonnull clock,
+              TimeDelta bucket,
+              size_t bucket_count);
+
   virtual ~RateTracker();
 
   // Computes the average rate over the most recent interval_milliseconds,
@@ -51,14 +64,16 @@ class RateTracker {
   void AddSamplesAtTime(int64_t current_time_ms, int64_t sample_count);
 
  protected:
-  // overrideable for tests
+  // TODO(https://issues.webrtc.org/42223992): Remove this method once the
+  // constructor that takes a Clock* is used everywhere.
   virtual int64_t Time() const;
 
  private:
   void EnsureInitialized();
   size_t NextBucketIndex(size_t bucket_index) const;
 
-  const int64_t bucket_milliseconds_;
+  Clock& clock_;
+  int64_t bucket_milliseconds_;
   const size_t bucket_count_;
   int64_t* sample_buckets_;
   size_t total_sample_count_;
@@ -68,6 +83,5 @@ class RateTracker {
 };
 
 }  //  namespace webrtc
-
 
 #endif  // RTC_BASE_RATE_TRACKER_H_

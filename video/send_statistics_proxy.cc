@@ -64,7 +64,7 @@ const float kEncodeTimeWeigthFactor = 0.5f;
 const size_t kMaxEncodedFrameMapSize = 150;
 const int64_t kMaxEncodedFrameWindowMs = 800;
 const uint32_t kMaxEncodedFrameTimestampDiff = 900000;  // 10 sec.
-const int64_t kBucketSizeMs = 100;
+const TimeDelta kBucketSize = TimeDelta::Millis(100);
 const size_t kBucketCount = 10;
 
 const char kVp8ForcedFallbackEncoderFieldTrial[] =
@@ -179,8 +179,8 @@ SendStatisticsProxy::SendStatisticsProxy(
       start_(clock->CurrentTime()),
       encode_time_(kEncodeTimeWeigthFactor),
       quality_limitation_reason_tracker_(clock_),
-      media_byte_rate_tracker_(kBucketSizeMs, kBucketCount),
-      encoded_frame_rate_tracker_(kBucketSizeMs, kBucketCount),
+      media_byte_rate_tracker_(clock, kBucketSize, kBucketCount),
+      encoded_frame_rate_tracker_(clock, kBucketSize, kBucketCount),
       last_num_spatial_layers_(0),
       last_num_simulcast_streams_(0),
       last_spatial_layer_use_{},
@@ -204,8 +204,8 @@ SendStatisticsProxy::~SendStatisticsProxy() {
 
 SendStatisticsProxy::FallbackEncoderInfo::FallbackEncoderInfo() = default;
 
-SendStatisticsProxy::Trackers::Trackers()
-    : encoded_frame_rate(kBucketSizeMs, kBucketCount) {}
+SendStatisticsProxy::Trackers::Trackers(Clock* clock)
+    : encoded_frame_rate(clock, kBucketSize, kBucketCount) {}
 
 SendStatisticsProxy::UmaSamplesContainer::UmaSamplesContainer(
     const char* prefix,
@@ -213,7 +213,7 @@ SendStatisticsProxy::UmaSamplesContainer::UmaSamplesContainer(
     Clock* const clock)
     : uma_prefix_(prefix),
       clock_(clock),
-      input_frame_rate_tracker_(100, 10u),
+      input_frame_rate_tracker_(clock, TimeDelta::Millis(100), 10u),
       input_fps_counter_(clock, nullptr, true),
       sent_fps_counter_(clock, nullptr, true),
       total_byte_counter_(clock, nullptr, true),
@@ -809,9 +809,11 @@ void SendStatisticsProxy::SetStats(const VideoSendStream::Stats& stats) {
 void SendStatisticsProxy::PurgeOldStats() {
   Timestamp now = clock_->CurrentTime();
   for (auto& [ssrc, substream] : stats_.substreams) {
-    if (now - trackers_[ssrc].resolution_update >= kStatsTimeout) {
-      substream.width = 0;
-      substream.height = 0;
+    if (auto it = trackers_.find(ssrc); it != trackers_.end()) {
+      if (now - it->second.resolution_update >= kStatsTimeout) {
+        substream.width = 0;
+        substream.height = 0;
+      }
     }
   }
 }
@@ -1009,7 +1011,8 @@ void SendStatisticsProxy::OnSendEncodedImage(
   if (!stats)
     return;
 
-  Trackers& track = trackers_[ssrc];
+  auto [it, inserted] = trackers_.try_emplace(ssrc, clock_);
+  Trackers& track = it->second;
 
   stats->frames_encoded++;
   stats->total_encode_time_ms += encoded_image.timing_.encode_finish_ms -
@@ -1499,7 +1502,8 @@ void SendStatisticsProxy::OnSendPacket(uint32_t ssrc, Timestamp capture_time) {
   if (!stats)
     return;
 
-  Trackers& track = trackers_[ssrc];
+  auto [it, inserted] = trackers_.try_emplace(ssrc, clock_);
+  Trackers& track = it->second;
   track.AddSendDelay(now, now - capture_time);
 
   int64_t avg_delay_ms = (track.send_delay_sum / track.send_delays.size()).ms();

@@ -312,6 +312,9 @@ rtc_library("rate_tracker") {
   deps = [
     ":checks",
     ":timeutils",
+    "../api/units:time_delta",
+    "../system_wrappers",
+    "//third_party/abseil-cpp/absl/base:nullability",
   ]
 }
 

@@ -49,11 +49,12 @@
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helper.h"
+#include "rtc_base/net_helpers.h"
 #include "rtc_base/network.h"
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_constants.h"
-#include "rtc_base/platform_thread_types.h"
+#include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/string_encode.h"
 #include "rtc_base/string_utils.h"
@@ -238,8 +239,8 @@ Connection::Connection(const Environment& env,
       port_(std::move(port)),
       local_candidate_(port_->Candidates()[index]),
       remote_candidate_(remote_candidate),
-      recv_rate_tracker_(100, 10u),
-      send_rate_tracker_(100, 10u),
+      recv_rate_tracker_(&env_.clock(), TimeDelta::Millis(100), 10u),
+      send_rate_tracker_(&env_.clock(), TimeDelta::Millis(100), 10u),
       last_send_data_(Timestamp::Zero()),
       write_state_(STATE_WRITE_INIT),
       receiving_(false),
