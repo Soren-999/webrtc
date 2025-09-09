@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd679bfa_3f383a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-09T11:08:07Z",
+      "side": 1,
+      "message": "Makes sense, although it\u0027s a lot of changes....",
+      "revId": "9ff565d868a8e89c89213017abf0f486b8dedd2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f54e7f8_81c2abea",
+        "filename": "DEPS",
+        "patchSetId": 5
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-09T11:08:07Z",
+      "side": 1,
+      "message": "Do update g3doc/abseil-in-webrtc.md with adding absl/random to the allowlist!",
+      "revId": "9ff565d868a8e89c89213017abf0f486b8dedd2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78e7dd7_2843d871",
+        "filename": "DEPS",
+        "patchSetId": 5
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-09T11:08:07Z",
+      "side": 1,
+      "message": "why did this move? If git cl format did it, try to make it behave.\nShould be next to the + for absl/container in general.",
+      "revId": "9ff565d868a8e89c89213017abf0f486b8dedd2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
