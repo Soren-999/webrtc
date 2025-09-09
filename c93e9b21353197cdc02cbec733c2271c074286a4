@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7551a5e0_57aff915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-09T10:51:24Z",
+      "side": 1,
+      "message": "lgtm, thanks for this CL!",
+      "revId": "c93e9b21353197cdc02cbec733c2271c074286a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

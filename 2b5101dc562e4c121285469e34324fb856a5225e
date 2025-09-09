@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "885ae4d8_2e53c340",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-09T10:51:24Z",
+      "side": 1,
+      "message": "I think keeping the auto is ok as it became much better when the _current is used for the naming instead of _view.\n\nHowever, I don\u0027t really agree with the reasons stated.\n\nRegarding \n\"The auto explicitly tells the user that we\u0027re preserving the type of y_old_, with no copies,\"\nThat should also be the case without auto. I.e., it is not possible to set up a reference without type-preservation or by by mistake doing a copy.\n\nRegarding the negative examples listed in the style guide, what I typically trigger on is the line \n\"The fundamental rule is: use type deduction only to make the code clearer or safer, and do not use it merely to avoid the inconvenience of writing an explicit type. \"\nMy thinking is that for a language of strict typing is that it is important for the reader of the code to know the type, and using auto very often makes that trickier.\n\nI know that there are several examples of the usage of auto in the code, but I\u0027m not convinced they make the code easier to read+understand. And there are many more examples of when auto is not used. Therefore I don\u0027t really think there is a pattern to follow.\n\nAnyway, I\u0027m definitely ok with keeping auto",
+      "parentUuid": "f549061a_cd7d571c",
+      "range": {
+        "startLine": 395,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 30
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7970b75_ec8ed73c",
         "filename": "modules/audio_processing/aec3/residual_echo_estimator.cc",
         "patchSetId": 9
