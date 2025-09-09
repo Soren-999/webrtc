@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb50e93d_4c18eff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-09T17:55:53Z",
+      "side": 1,
+      "message": "Likely you want to revert\nhttps://webrtc-review.googlesource.com/c/src/+/408721\nhttps://webrtc-review.googlesource.com/c/src/+/408740",
+      "revId": "c02316480ae640039f8f0a260a7f0a254d9e3024",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
