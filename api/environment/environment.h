@@ -72,6 +72,9 @@ class RTC_EXPORT Environment final {
   Environment(Environment&&) = default;
   Environment& operator=(const Environment&) = default;
   Environment& operator=(Environment&&) = default;
+  // One should always copy an Environment if one needs to store it.
+  // Pointers to Environment are therefore forbidden.
+  Environment* operator&() = delete;  // NOLINT(runtime/operator)
 
   ~Environment() = default;
 
