@@ -106,6 +106,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7287fb_61213b79",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-09T11:42:13Z",
+      "side": 1,
+      "message": "Thank you for the discussion! Will continue offline.",
+      "parentUuid": "885ae4d8_2e53c340",
+      "range": {
+        "startLine": 395,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 30
+      },
+      "revId": "2b5101dc562e4c121285469e34324fb856a5225e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7970b75_ec8ed73c",
