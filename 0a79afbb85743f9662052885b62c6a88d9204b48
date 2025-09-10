@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4bc858_18a343a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T11:35:13Z",
+      "side": 1,
+      "message": "Preliminary comments.",
+      "revId": "0a79afbb85743f9662052885b62c6a88d9204b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd86836_45e0e153",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T11:35:13Z",
+      "side": 1,
+      "message": "Use SubscribeCandidateGathered.",
+      "revId": "0a79afbb85743f9662052885b62c6a88d9204b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2489c9_c6cb8d1d",
+        "filename": "pc/datagram_connection_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T11:35:13Z",
+      "side": 1,
+      "message": "Don\u0027t. Just don\u0027t.",
+      "revId": "0a79afbb85743f9662052885b62c6a88d9204b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ccde03_94f98f25",
+        "filename": "pc/datagram_connection_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T11:35:13Z",
+      "side": 1,
+      "message": "Make sure you get the right order of construction / destruction here. In particular, I think dtls_srtp_transport_ may need to be destroyed before dtls_transport_.",
+      "revId": "0a79afbb85743f9662052885b62c6a88d9204b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
