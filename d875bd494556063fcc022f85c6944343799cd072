@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e2f5bf4f_2c9a3148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-10T14:04:26Z",
+      "side": 1,
+      "message": "Extract :)",
+      "parentUuid": "25cb5b88_7487cb30",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "83c357d1_6dcb13d2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -92,6 +116,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "315f80aa_3651a050",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-10T14:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72051f49_03d89c7b",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2380a62_313664f4",
@@ -139,6 +187,30 @@
           ]
         }
       ],
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6be0f28_f700c02b",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-10T14:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2380a62_313664f4",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 43
+      },
       "revId": "d875bd494556063fcc022f85c6944343799cd072",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -220,6 +292,30 @@
           ]
         }
       ],
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de29fa0c_4ef06a63",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-10T14:04:26Z",
+      "side": 1,
+      "message": "Added comment.",
+      "parentUuid": "013f129f_710100a4",
+      "range": {
+        "startLine": 147,
+        "startChar": 24,
+        "endLine": 147,
+        "endChar": 41
+      },
       "revId": "d875bd494556063fcc022f85c6944343799cd072",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -392,6 +488,30 @@
           ]
         }
       ],
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6690129e_ac12754d",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-10T14:04:26Z",
+      "side": 1,
+      "message": "I did that at first, but it involved changing not only BUILD but also DEPS and even then it complained about something. That\u0027s why I copped out and did it this manual way instead. If you feel strongly about it I\u0027ll have a look at it again.",
+      "parentUuid": "0801383b_233d8f13",
+      "range": {
+        "startLine": 805,
+        "startChar": 6,
+        "endLine": 805,
+        "endChar": 60
+      },
       "revId": "d875bd494556063fcc022f85c6944343799cd072",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
