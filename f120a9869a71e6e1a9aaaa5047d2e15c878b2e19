@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ada446_8a3fe8cc",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T05:54:43Z",
+      "side": 1,
+      "message": "Is there a corresponding PSA that will go out after landing this, giving the 1-month timeline?",
+      "revId": "f120a9869a71e6e1a9aaaa5047d2e15c878b2e19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
