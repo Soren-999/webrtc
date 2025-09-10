@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090c2424_24f2e50d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T08:56:56Z",
+      "side": 1,
+      "message": "The question of \"why\" is not addressed in the referenced bug.\n\nAssuming that \"why\" is answered:\n\nThis is not a standard clone method, since it returns an object of a different class than its argument. Also, \"clone\" (all lowercase) is not style guide compliant.\n\nSuggest to call the new method CreateCopy().\n\nAlso, not referenced anywhere, not even in tests - a test giving an example of usage would be good (for instance creating a FieldTrialView, cloning it, deleting the original, and then looking up something in the clone, and verifying that we don\u0027t have a crash).",
+      "revId": "df2a7e08c2b157e4dfda70c417fc861fa3716315",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b465b991_cfb37b55",
+        "filename": "api/field_trials.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T08:56:56Z",
+      "side": 1,
+      "message": "This combines the copy constructor with creating a std::unique_ptr.",
+      "revId": "df2a7e08c2b157e4dfda70c417fc861fa3716315",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1883f877_c04a32bb",
+        "filename": "api/field_trials_view.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T08:56:56Z",
+      "side": 1,
+      "message": "RTC_CHECK_NOTREACHED. Returning nullptr is surprising behavior for something called \"clone\".",
+      "revId": "df2a7e08c2b157e4dfda70c417fc861fa3716315",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
