@@ -16,6 +16,24 @@
       "message": "Does it make sense? Is it worth it?",
       "revId": "9dbfdf0ba7e29cce78c1dba19070e35172b54ae1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4ff847_09e4fe7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-10T08:23:15Z",
+      "side": 1,
+      "message": "I think it doesn\u0027t worth it.\n\nI haven\u0027t seen attempts to store Environment by pointer, but I\u0027ve seen few tries to store it by const reference:\n```\nclass MyClass {\n public:\n  MyClass(const Environment\u0026 env) : env_(env) {}\n private:\n  const Environment\u0026 env_;\n```\ndeleting operator\u0026 won\u0027t block such misuse.\n\nAnother point is that the issue with storing pointer without ownership is not unique to Environment, so looks strange to forbid it specifically for this type.\n\nI can also imagine a valid case for using pointer to Environment: temporary constructor/factory that takes Environment optionally:\n```\nclass MyClass {\n public:\n  static MyClass LegacyFactory(int p) { return MyClass(nullptr, p);\n  static MyClass NewFactory(const Environment\u0026 env, int p) { return MyClass(\u0026env, p); \n private:\n  MyClass(const Environment* env, int p) :\n    experiment_(env !\u003d nullptr ? env-\u003efield_trials.IsEnbaled(\"...\") : false) {}\n};\n```\n\nSo overall I find benefits too small to violate style rule \n\"Do not overload unary \u0026\" (https://google.github.io/styleguide/cppguide.html#Operator_Overloading)",
+      "parentUuid": "81dc61f1_1422abbb",
+      "revId": "9dbfdf0ba7e29cce78c1dba19070e35172b54ae1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
