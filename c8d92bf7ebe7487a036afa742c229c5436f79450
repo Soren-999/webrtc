@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff02133_89cbafda",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-10T14:17:08Z",
+      "side": 1,
+      "message": "Another )optional) note - if the only thing you do with the error code is log it, then may be you can log directly in the DoEncode (and avoid double logging in one of the scenarios) and return just std::optional\u003cEncodedImage\u003e from DoEncode.",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8502c5d_ca068f21",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cEncodedImage\u003e DoEncode(\n      uint32_t duration, aom_enc_frame_flags_t flags,\n      ScalableVideoController::LayerFrameConfig* layer_frame);\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 792,
+                "startChar": 0,
+                "endLine": 793,
+                "endChar": 0
+              },
+              "replacement": "    std::optional\u003cEncodedImage\u003e encoded_image_opt \u003d\n        DoEncode(duration, flags, layer_frame);\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 794,
+                "startChar": 0,
+                "endLine": 797,
+                "endChar": 0
+              },
+              "replacement": "    if (encoded_image_opt.has_value()) {\n      EncodedImage encoded_image \u003d std::move(*encoded_image_opt);\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 807,
+                "startChar": 0,
+                "endLine": 811,
+                "endChar": 0
+              },
+              "replacement": "      // Error logged inside DoEncode.\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 830,
+                "startChar": 0,
+                "endLine": 833,
+                "endChar": 0
+              },
+              "replacement": "std::optional\u003cEncodedImage\u003e LibaomAv1Encoder::DoEncode(\n    uint32_t duration, aom_enc_frame_flags_t flags,\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 840,
+                "startChar": 0,
+                "endLine": 841,
+                "endChar": 0
+              },
+              "replacement": "    RTC_LOG(LS_WARNING) \u003c\u003c \"LibaomAv1Encoder::DoEncode returned \" \u003c\u003c ret\n                        \u003c\u003c \" on aom_codec_encode.\";\n    return std::nullopt;\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 886,
+                "startChar": 0,
+                "endLine": 887,
+                "endChar": 0
+              },
+              "replacement": "        return std::nullopt;\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 898,
+                "startChar": 0,
+                "endLine": 899,
+                "endChar": 0
+              },
+              "replacement": "  return std::move(encoded_image);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c8d92bf7ebe7487a036afa742c229c5436f79450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

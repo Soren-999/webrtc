@@ -514,6 +514,30 @@
       },
       "revId": "d875bd494556063fcc022f85c6944343799cd072",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60485fc_e6112c79",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-10T14:17:08Z",
+      "side": 1,
+      "message": "strange it required to change DEPS....\nit shouldn\u0027t require BUILD either (std::variant doesn\u0027t add build dependencies, just a single \u003cvariant\u003e include)\nare you sure you\u0027ve tried \u0027std::variant\u0027, not \u0027absl::variant\u0027 ?\n\nI do not feel strongly about it, so if that require that much work, then nevermind.",
+      "parentUuid": "6690129e_ac12754d",
+      "range": {
+        "startLine": 805,
+        "startChar": 6,
+        "endLine": 805,
+        "endChar": 60
+      },
+      "revId": "d875bd494556063fcc022f85c6944343799cd072",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
