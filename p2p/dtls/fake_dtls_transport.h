@@ -59,8 +59,10 @@ class FakeDtlsTransport : public DtlsTransportInternal {
                   const ReceivedIpPacket& packet) {
           OnIceTransportReadPacket(transport, packet);
         });
-    ice_transport_->SignalNetworkRouteChanged.connect(
-        this, &FakeDtlsTransport::OnNetworkRouteChanged);
+    ice_transport_->SubscribeNetworkRouteChanged(
+        this, [this](std::optional<NetworkRoute> network_route) {
+          OnNetworkRouteChanged(network_route);
+        });
   }
 
   explicit FakeDtlsTransport(std::unique_ptr<FakeIceTransport> ice)
@@ -74,8 +76,10 @@ class FakeDtlsTransport : public DtlsTransportInternal {
                   const ReceivedIpPacket& packet) {
           OnIceTransportReadPacket(transport, packet);
         });
-    ice_transport_->SignalNetworkRouteChanged.connect(
-        this, &FakeDtlsTransport::OnNetworkRouteChanged);
+    ice_transport_->SubscribeNetworkRouteChanged(
+        this, [this](std::optional<NetworkRoute> network_route) {
+          OnNetworkRouteChanged(network_route);
+        });
   }
 
   // If this constructor is called, a new fake ICE transport will be created,
