@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80068a2a_c06f2c3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T09:39:39Z",
+      "side": 1,
+      "message": "Deleting an uncontroversial signal, just to proof-run the instructions.",
+      "revId": "aaf8d4003915adfbe02f1255f0ea0e60406c4199",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
