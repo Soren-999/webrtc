@@ -179,7 +179,6 @@ rtc_library("media_stream_interface") {
     ":audio_options_api",
     ":make_ref_counted",
     ":ref_count",
-    ":ref_count",
     ":rtp_parameters",
     ":scoped_refptr",
     ":sequence_checker",
@@ -1047,6 +1046,37 @@ rtc_source_set("sequence_checker") {
     "../rtc_base:macromagic",
     "../rtc_base/synchronization:sequence_checker_internal",
     "task_queue",
+  ]
+}
+
+rtc_library("datagram_connection") {
+  visibility = [ "*" ]
+  sources = [ "datagram_connection.h" ]
+  deps = [
+    ":array_view",
+    ":candidate",
+    ":ref_count",
+    "../p2p:transport_description",
+    "../rtc_base:macromagic",
+    "../rtc_base/system:rtc_export",
+    "environment",
+  ]
+}
+
+rtc_library("datagram_connection_factory") {
+  visibility = [ "*" ]
+  sources = [
+    "datagram_connection_factory.cc",
+    "datagram_connection_factory.h",
+  ]
+  deps = [
+    ":datagram_connection",
+    ":ref_count",
+    "../p2p:port_allocator",
+    "../pc:datagram_connection_internal",
+    "../rtc_base:macromagic",
+    "../rtc_base/system:rtc_export",
+    "environment",
   ]
 }
 
