@@ -16,6 +16,23 @@
       "message": "Deleting an uncontroversial signal, just to proof-run the instructions.",
       "revId": "aaf8d4003915adfbe02f1255f0ea0e60406c4199",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a73fd3a_904e7e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-10T11:57:31Z",
+      "side": 1,
+      "message": "the signal I picked for the demo turned out to be used in Chrome.\nNeed to land https://chromium-review.googlesource.com/c/chromium/src/+/6935368 before this one.",
+      "revId": "aaf8d4003915adfbe02f1255f0ea0e60406c4199",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
