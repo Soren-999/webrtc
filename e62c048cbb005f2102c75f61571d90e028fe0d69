@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7fafa6_2974d1b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-10T07:21:52Z",
+      "side": 1,
+      "message": "I\u0027ve migrated a few more signals to use the sigslot trampoline. Thanks for reviewing!",
+      "revId": "e62c048cbb005f2102c75f61571d90e028fe0d69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
