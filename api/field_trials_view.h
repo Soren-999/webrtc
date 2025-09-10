@@ -10,6 +10,7 @@
 #ifndef API_FIELD_TRIALS_VIEW_H_
 #define API_FIELD_TRIALS_VIEW_H_
 
+#include <memory>
 #include <string>
 
 #include "absl/strings/match.h"
@@ -39,6 +40,13 @@ class RTC_EXPORT FieldTrialsView {
   bool IsDisabled(absl::string_view key) const {
     return absl::StartsWith(Lookup(key), "Disabled");
   }
+
+  // Create a copy of this view.
+  //
+  // This method can't be pure virtual, due to downstream projects
+  // but that is fine since they won't use the method...if they
+  // implement their own FieldTrialsView.
+  virtual std::unique_ptr<FieldTrialsView> clone() const { return nullptr; }
 };
 
 }  // namespace webrtc
