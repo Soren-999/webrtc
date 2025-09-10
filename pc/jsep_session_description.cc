@@ -158,7 +158,8 @@ std::unique_ptr<SessionDescriptionInterface> CreateRollbackSessionDescription(
       SdpType::kRollback, /*description=*/nullptr, session_id, session_version);
 }
 
-JsepSessionDescription::JsepSessionDescription(SdpType type) : type_(type) {}
+JsepSessionDescription::JsepSessionDescription(SdpType type)
+    : SessionDescriptionInterface(type) {}
 
 JsepSessionDescription::JsepSessionDescription(const std::string& type)
     : JsepSessionDescription(SdpTypeFromStringOrDie(type)) {}
@@ -168,10 +169,10 @@ JsepSessionDescription::JsepSessionDescription(
     std::unique_ptr<SessionDescription> description,
     absl::string_view session_id,
     absl::string_view session_version)
-    : description_(std::move(description)),
+    : SessionDescriptionInterface(type),
+      description_(std::move(description)),
       session_id_(session_id),
-      session_version_(session_version),
-      type_(type) {
+      session_version_(session_version) {
   RTC_DCHECK(description_ || type == SdpType::kRollback);
   candidate_collection_.resize(number_of_mediasections());
 }
@@ -181,7 +182,7 @@ JsepSessionDescription::~JsepSessionDescription() {}
 std::unique_ptr<SessionDescriptionInterface> JsepSessionDescription::Clone()
     const {
   auto new_description = std::make_unique<JsepSessionDescription>(
-      GetType(), description_.get() ? description_->Clone() : nullptr,
+      sdp_type(), description_.get() ? description_->Clone() : nullptr,
       session_id_, session_version_);
   RTC_DCHECK_EQ(new_description->candidate_collection_.size(),
                 candidate_collection_.size());
