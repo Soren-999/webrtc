@@ -16,6 +16,24 @@
       "message": "Is there a corresponding PSA that will go out after landing this, giving the 1-month timeline?",
       "revId": "f120a9869a71e6e1a9aaaa5047d2e15c878b2e19",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171c81b7_2298bf47",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-10T10:03:39Z",
+      "side": 1,
+      "message": "Done.\nhttps://groups.google.com/g/discuss-webrtc/c/v5INbBrDArc",
+      "parentUuid": "f3ada446_8a3fe8cc",
+      "revId": "f120a9869a71e6e1a9aaaa5047d2e15c878b2e19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
