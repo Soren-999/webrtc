@@ -18,6 +18,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07320f10_711310cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-10T09:12:22Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "090c2424_24f2e50d",
+      "revId": "df2a7e08c2b157e4dfda70c417fc861fa3716315",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d73506b_eafd3860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-10T09:12:22Z",
+      "side": 1,
+      "message": "thanks and PTAL",
+      "revId": "df2a7e08c2b157e4dfda70c417fc861fa3716315",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b465b991_cfb37b55",
@@ -37,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c514cd29_cda423c3",
+        "filename": "api/field_trials.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-10T09:12:22Z",
+      "side": 1,
+      "message": "yes,\nit has the default copy constructor. i.e will copy all members,\ni.e. will copy the map.\n\nthat looks correct to me, or ?",
+      "parentUuid": "b465b991_cfb37b55",
+      "revId": "df2a7e08c2b157e4dfda70c417fc861fa3716315",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1883f877_c04a32bb",
         "filename": "api/field_trials_view.h",
         "patchSetId": 1
@@ -48,6 +101,24 @@
       "writtenOn": "2025-09-10T08:56:56Z",
       "side": 1,
       "message": "RTC_CHECK_NOTREACHED. Returning nullptr is surprising behavior for something called \"clone\".",
+      "revId": "df2a7e08c2b157e4dfda70c417fc861fa3716315",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c208357_3b24006f",
+        "filename": "api/field_trials_view.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-10T09:12:22Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "1883f877_c04a32bb",
       "revId": "df2a7e08c2b157e4dfda70c417fc861fa3716315",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
