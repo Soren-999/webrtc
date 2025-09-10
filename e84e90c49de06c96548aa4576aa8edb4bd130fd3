@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb5ef8c_7ac0fc93",
+        "filename": "p2p/test/turn_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-10T08:36:17Z",
+      "side": 1,
+      "message": "I\u0027ve introduce variable `iter` here to reuse it few lines below (line#156).\nIt was a redundant lookup before this change.",
+      "parentUuid": "a3fa6687_e0355b48",
+      "revId": "e84e90c49de06c96548aa4576aa8edb4bd130fd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df50002f_78dc18dd",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-09-10T05:33:14Z",
       "side": 1,
       "message": "nit: delete reference to sigslot, this ex-signal is a callback list (in AsyncPacketSocket).\n\n```suggestion\n  // We must destroy the socket async to avoid invalidating the\n```",
+      "revId": "e84e90c49de06c96548aa4576aa8edb4bd130fd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765a1a6a_cfb29eda",
+        "filename": "p2p/test/turn_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-10T08:36:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df50002f_78dc18dd",
       "revId": "e84e90c49de06c96548aa4576aa8edb4bd130fd3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
