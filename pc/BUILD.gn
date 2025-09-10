@@ -2066,6 +2066,34 @@ rtc_source_set("libjingle_peerconnection") {
   ]
 }
 
+rtc_library("datagram_connection") {
+  # TODO: Reduce visibility
+  visibility = [ "*" ]
+
+  sources = [
+    "datagram_connection.cc",
+    "datagram_connection.h",
+  ]
+  deps = [
+    "../api:ice_transport_interface",
+    "../api:ref_count",
+    "../api/environment",
+    "../call:rtp_interfaces",
+    "../modules/rtp_rtcp:rtp_rtcp_format",
+    "../p2p:dtls_transport",
+    "../p2p:p2p_constants",
+    "../p2p:p2p_transport_channel",
+    "../p2p:port",
+    "../p2p:port_allocator",
+    "../pc:dtls_srtp_transport",
+    "../pc:dtls_transport",
+    "../rtc_base:crypto_random",
+    "../rtc_base:logging",
+    "../rtc_base:ssl_adapter",
+    "../rtc_base/system:rtc_export",
+  ]
+}
+
 if (rtc_include_tests && !build_with_chromium) {
   rtc_source_set("fake_codec_lookup_helper") {
     testonly = true
@@ -2857,7 +2885,6 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:data_channel_event_observer_interface",
       "../api:dtls_transport_interface",
       "../api:field_trials",
-      "../api:field_trials_view",
       "../api:field_trials_view",
       "../api:frame_transformer_interface",
       "../api:libjingle_logging_api",
