@@ -16,6 +16,40 @@
       "message": "An example of turning comments into actions, powered by Gemini....",
       "revId": "bde978a992a678e4d68340359b86222cbf8a53e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b6c48e_a51d6e16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-10T17:34:05Z",
+      "side": 1,
+      "message": "I don\u0027t think we can do this just yet. we need to cleanup the internal dependencies first and make sure we have alternatives for external code to migrate to.",
+      "revId": "bde978a992a678e4d68340359b86222cbf8a53e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af7e050_31bdee98",
+        "filename": "api/audio/audio_processing_statistics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-10T17:34:05Z",
+      "side": 1,
+      "message": "this doesn\u0027t need to be that wide. Better to only surround the deprecated code",
+      "revId": "bde978a992a678e4d68340359b86222cbf8a53e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
