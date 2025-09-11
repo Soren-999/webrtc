@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a729c8b_d2e42910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-11T05:53:39Z",
+      "side": 1,
+      "message": "Note: When I got the same problem (it only occurs on component builds of Chrome), I solved it by moving the \"subscribe\" functions to the .cc file, so that the C++ compiler wouldn\u0027t try to inline the template expansions.",
+      "revId": "113c64e969c4848779e3d5c7903e36bb8eac8835",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
