@@ -111,6 +111,29 @@
       "message": "PTAL",
       "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ef5e78_f2eb9726",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-09-11T07:38:28Z",
+      "side": 1,
+      "message": "Since PostTask is FIFO - how about instead posting the Environment to the worker thread for destruction (eg wt-\u003ePostTask([env \u003d std::move(env_unique_ptr)]){}) after completion of this dtor?",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 61
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
