@@ -223,6 +223,30 @@
       },
       "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca41c0c1_bd5868b4",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-11T08:47:21Z",
+      "side": 1,
+      "message": "there are 2 crashes from this\ncrash 1 is fixed (internal cl)...that was from the fact the MediaEngine was continue to be running...causing use after free when audio data came to to deallocated app\n\ncrash 2: is in review (internal cl), this is from field-trials being destructed\nand MediaEngine re-reading them (every now and then)",
+      "parentUuid": "ccd911ce_68118b6b",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 61
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
