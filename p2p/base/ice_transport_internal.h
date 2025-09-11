@@ -436,8 +436,6 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
     dictionary_writer_synced_callback_list_.RemoveReceivers(tag);
   }
 
-  virtual const FieldTrialsView* field_trials() const { return nullptr; }
-
   virtual void ResetDtlsStunPiggybackCallbacks() {}
   virtual void SetDtlsStunPiggybackCallbacks(
       DtlsStunPiggybackCallbacks&& callbacks) {}
