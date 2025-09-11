@@ -66,28 +66,37 @@ void RtpTransport::SetRtpPacketTransport(
     return;
   }
   if (rtp_packet_transport_) {
-    rtp_packet_transport_->SignalReadyToSend.disconnect(this);
+    rtp_packet_transport_->UnsubscribeReadyToSend(this);
     rtp_packet_transport_->DeregisterReceivedPacketCallback(this);
-    rtp_packet_transport_->SignalNetworkRouteChanged.disconnect(this);
-    rtp_packet_transport_->SignalWritableState.disconnect(this);
-    rtp_packet_transport_->SignalSentPacket.disconnect(this);
+    rtp_packet_transport_->UnsubscribeNetworkRouteChanged(this);
+    rtp_packet_transport_->UnsubscribeWritableState(this);
+    rtp_packet_transport_->UnsubscribeSentPacket(this);
     // Reset the network route of the old transport.
     SendNetworkRouteChanged(std::optional<NetworkRoute>());
   }
   if (new_packet_transport) {
-    new_packet_transport->SignalReadyToSend.connect(
-        this, &RtpTransport::OnReadyToSend);
+    new_packet_transport->SubscribeReadyToSend(
+        this, [this](PacketTransportInternal* transport) {
+          OnReadyToSend(transport);
+        });
     new_packet_transport->RegisterReceivedPacketCallback(
         this, [&](PacketTransportInternal* transport,
                   const ReceivedIpPacket& packet) {
           OnReadPacket(transport, packet);
         });
-    new_packet_transport->SignalNetworkRouteChanged.connect(
-        this, &RtpTransport::OnNetworkRouteChanged);
-    new_packet_transport->SignalWritableState.connect(
-        this, &RtpTransport::OnWritableState);
-    new_packet_transport->SignalSentPacket.connect(this,
-                                                   &RtpTransport::OnSentPacket);
+    new_packet_transport->SubscribeNetworkRouteChanged(
+        this, [this](std::optional<NetworkRoute> network_route) {
+          OnNetworkRouteChanged(network_route);
+        });
+    new_packet_transport->SubscribeWritableState(
+        this, [this](PacketTransportInternal* transport) {
+          OnWritableState(transport);
+        });
+    new_packet_transport->SubscribeSentPacket(
+        this, [this](PacketTransportInternal* packet_transport,
+                     const SentPacketInfo& sent_packet) {
+          OnSentPacket(packet_transport, sent_packet);
+        });
     // Set the network route for the new transport.
     SendNetworkRouteChanged(new_packet_transport->network_route());
   }
@@ -103,28 +112,37 @@ void RtpTransport::SetRtcpPacketTransport(
     return;
   }
   if (rtcp_packet_transport_) {
-    rtcp_packet_transport_->SignalReadyToSend.disconnect(this);
+    rtcp_packet_transport_->UnsubscribeReadyToSend(this);
     rtcp_packet_transport_->DeregisterReceivedPacketCallback(this);
-    rtcp_packet_transport_->SignalNetworkRouteChanged.disconnect(this);
-    rtcp_packet_transport_->SignalWritableState.disconnect(this);
-    rtcp_packet_transport_->SignalSentPacket.disconnect(this);
+    rtcp_packet_transport_->UnsubscribeNetworkRouteChanged(this);
+    rtcp_packet_transport_->UnsubscribeWritableState(this);
+    rtcp_packet_transport_->UnsubscribeSentPacket(this);
     // Reset the network route of the old transport.
     SendNetworkRouteChanged(std::optional<NetworkRoute>());
   }
   if (new_packet_transport) {
-    new_packet_transport->SignalReadyToSend.connect(
-        this, &RtpTransport::OnReadyToSend);
+    new_packet_transport->SubscribeReadyToSend(
+        this, [this](PacketTransportInternal* transport) {
+          OnReadyToSend(transport);
+        });
     new_packet_transport->RegisterReceivedPacketCallback(
         this, [&](PacketTransportInternal* transport,
                   const ReceivedIpPacket& packet) {
           OnReadPacket(transport, packet);
         });
-    new_packet_transport->SignalNetworkRouteChanged.connect(
-        this, &RtpTransport::OnNetworkRouteChanged);
-    new_packet_transport->SignalWritableState.connect(
-        this, &RtpTransport::OnWritableState);
-    new_packet_transport->SignalSentPacket.connect(this,
-                                                   &RtpTransport::OnSentPacket);
+    new_packet_transport->SubscribeNetworkRouteChanged(
+        this, [this](std::optional<NetworkRoute> network_route) {
+          OnNetworkRouteChanged(network_route);
+        });
+    new_packet_transport->SubscribeWritableState(
+        this, [this](PacketTransportInternal* transport) {
+          OnWritableState(transport);
+        });
+    new_packet_transport->SubscribeSentPacket(
+        this, [this](PacketTransportInternal* packet_transport,
+                     const SentPacketInfo& sent_packet) {
+          OnSentPacket(packet_transport, sent_packet);
+        });
     // Set the network route for the new transport.
     SendNetworkRouteChanged(new_packet_transport->network_route());
   }

@@ -662,8 +662,13 @@ void DcSctpTransport::ConnectTransportSignals() {
   if (!transport_) {
     return;
   }
+  // transport_->SubscribeWritableState(
+  //     this, [this](PacketTransportInternal* transport) {
+  //       OnTransportWritableState(transport);
+  //     });
   transport_->SignalWritableState.connect(
       this, &DcSctpTransport::OnTransportWritableState);
+
   transport_->RegisterReceivedPacketCallback(
       this,
       [&](PacketTransportInternal* transport, const ReceivedIpPacket& packet) {
@@ -687,8 +692,9 @@ void DcSctpTransport::DisconnectTransportSignals() {
   if (!transport_) {
     return;
   }
+  transport_->UnsubscribeWritableState(this);
   transport_->SignalWritableState.disconnect(this);
-  transport_->DeregisterReceivedPacketCallback(this);
+  // transport_->DeregisterReceivedPacketCallback(this);
   transport_->SetOnCloseCallback(nullptr);
   transport_->UnsubscribeDtlsTransportState(this);
 }
