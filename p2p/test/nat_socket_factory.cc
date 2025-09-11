@@ -17,6 +17,7 @@
 #include <set>
 
 #include "api/array_view.h"
+#include "api/environment/environment.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "p2p/test/nat_server.h"
@@ -361,6 +362,7 @@ NATSocketServer::Translator* NATSocketServer::GetTranslator(
 }
 
 NATSocketServer::Translator* NATSocketServer::AddTranslator(
+    const Environment& env,
     const SocketAddress& ext_ip,
     const SocketAddress& int_ip,
     NATType type) {
@@ -368,8 +370,8 @@ NATSocketServer::Translator* NATSocketServer::AddTranslator(
   if (nats_.Get(ext_ip))
     return nullptr;
 
-  return nats_.Add(
-      ext_ip, new Translator(this, type, int_ip, *msg_queue_, server_, ext_ip));
+  return nats_.Add(ext_ip, new Translator(env, this, type, int_ip, *msg_queue_,
+                                          server_, ext_ip));
 }
 
 void NATSocketServer::RemoveTranslator(const SocketAddress& ext_ip) {
@@ -410,20 +412,21 @@ Socket* NATSocketServer::CreateInternalSocket(int family,
 }
 
 // NATSocketServer::Translator
-NATSocketServer::Translator::Translator(NATSocketServer* server,
+NATSocketServer::Translator::Translator(const Environment& env,
+                                        NATSocketServer* server,
                                         NATType type,
                                         const SocketAddress& int_ip,
                                         Thread& external_socket_thread,
                                         SocketFactory* ext_factory,
                                         const SocketAddress& ext_ip)
-    : server_(server) {
+    : env_(env), server_(server) {
   // Create a new private network, and a NATServer running on the private
   // network that bridges to the external network. Also tell the private
   // network to use the same message queue as us.
   internal_server_ = std::make_unique<VirtualSocketServer>();
   internal_server_->SetMessageQueue(server_->queue());
   nat_server_ = std::make_unique<NATServer>(
-      type, *server->queue(), internal_server_.get(), int_ip, int_ip,
+      env_, type, *server->queue(), internal_server_.get(), int_ip, int_ip,
       external_socket_thread, ext_factory, ext_ip);
 }
 
@@ -445,7 +448,7 @@ NATSocketServer::Translator* NATSocketServer::Translator::AddTranslator(
     return nullptr;
 
   AddClient(ext_ip);
-  return nats_.Add(ext_ip, new Translator(server_, type, int_ip,
+  return nats_.Add(ext_ip, new Translator(env_, server_, type, int_ip,
                                           *server_->queue(), server_, ext_ip));
 }
 void NATSocketServer::Translator::RemoveTranslator(

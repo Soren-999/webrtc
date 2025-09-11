@@ -18,6 +18,7 @@
 #include <set>
 
 #include "api/array_view.h"
+#include "api/environment/environment.h"
 #include "api/units/time_delta.h"
 #include "p2p/test/nat_server.h"
 #include "p2p/test/nat_types.h"
@@ -102,7 +103,8 @@ class NATSocketServer : public SocketServer, public NATInternalSocketFactory {
   // a specific NAT
   class Translator {
    public:
-    Translator(NATSocketServer* server,
+    Translator(const Environment& env,
+               NATSocketServer* server,
                NATType type,
                const SocketAddress& int_addr,
                Thread& external_socket_thread,
@@ -131,6 +133,7 @@ class NATSocketServer : public SocketServer, public NATInternalSocketFactory {
     Translator* FindClient(const SocketAddress& int_ip);
 
    private:
+    const Environment env_;
     NATSocketServer* server_;
     std::unique_ptr<SocketServer> internal_server_;
     std::unique_ptr<NATServer> nat_server_;
@@ -147,7 +150,8 @@ class NATSocketServer : public SocketServer, public NATInternalSocketFactory {
   Thread* queue() { return msg_queue_; }
 
   Translator* GetTranslator(const SocketAddress& ext_ip);
-  Translator* AddTranslator(const SocketAddress& ext_ip,
+  Translator* AddTranslator(const Environment& env,
+                            const SocketAddress& ext_ip,
                             const SocketAddress& int_ip,
                             NATType type);
   void RemoveTranslator(const SocketAddress& ext_ip);
