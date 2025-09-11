@@ -247,6 +247,30 @@
       },
       "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8b4ea4_ad4a4f74",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-09-11T09:23:03Z",
+      "side": 1,
+      "message": "Wdym posttask doesn\u0027t work? The consequence of blocking instead is that this dtor would take those hundreds of millisecs...",
+      "parentUuid": "ca41c0c1_bd5868b4",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 61
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
