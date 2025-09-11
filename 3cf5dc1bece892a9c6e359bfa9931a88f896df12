@@ -16,6 +16,24 @@
       "message": "I strongly suspect this change would block roll into chromium.\nRunning non-default chromium bot on my draft CL fails:\nhttps://ci.chromium.org/ui/p/chromium/builders/try/linux_chromium_compile_dbg_ng/2541032/overview\n\n```\n../../third_party/blink/renderer/platform/mediastream/audio_service_audio_processor_proxy_test.cc:32:40: error: \u0027voice_detected\u0027 is deprecated: bugs.webrtc.org/11226 [-Werror,-Wdeprecated-declarations]\n   32 |   EXPECT_FALSE(received.apm_statistics.voice_detected);\n      |                                        ^\n../../third_party/webrtc/api/audio/audio_processing_statistics.h:36:5: note: \u0027voice_detected\u0027 has been explicitly marked deprecated here\n   36 |   [[deprecated(\"bugs.webrtc.org/11226\")]] std::optional\u003cbool\u003e voice_detected;\n      |     ^\n1 error generated.\n```",
       "revId": "3cf5dc1bece892a9c6e359bfa9931a88f896df12",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ba7109_526a700f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-11T12:57:21Z",
+      "side": 1,
+      "message": "I had patched this CL into Chrome and compiled everything I knew how to compile with it - what config were you using to trigger this message?",
+      "parentUuid": "5a4a75ae_f44a71f9",
+      "revId": "3cf5dc1bece892a9c6e359bfa9931a88f896df12",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
