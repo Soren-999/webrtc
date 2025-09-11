@@ -199,6 +199,30 @@
       },
       "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd911ce_68118b6b",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-11T08:16:44Z",
+      "side": 1,
+      "message": "have we established that the crash is because we try to access the ConnectionContext\u0027s env_?\nIf so, the crashes should have gone away now, because media_engine_ has its own copy of env_.\n\nBut if the crashes are because multiple copies of env_ have pointers to the same field_trials_view, of course that wouldn\u0027t help.",
+      "parentUuid": "642347e5_e7adfded",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 61
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
