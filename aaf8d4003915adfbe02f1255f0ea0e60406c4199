@@ -50,6 +50,41 @@
       "message": "looks like chrome will need to be updated first - will you ping back?",
       "revId": "aaf8d4003915adfbe02f1255f0ea0e60406c4199",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7bd9c07_3e6fbad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-11T07:59:46Z",
+      "side": 1,
+      "message": "Chrome fix landed (https://chromium-review.googlesource.com/c/chromium/src/+/6935368). Here\u0027s your ping!",
+      "parentUuid": "2a2ea5a9_5898737e",
+      "revId": "aaf8d4003915adfbe02f1255f0ea0e60406c4199",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfdb80b_b2200ccb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-11T07:59:46Z",
+      "side": 1,
+      "message": "Ping!",
+      "revId": "aaf8d4003915adfbe02f1255f0ea0e60406c4199",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
