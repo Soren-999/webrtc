@@ -13,8 +13,7 @@
 #include <memory>
 #include <vector>
 
-#include "absl/memory/memory.h"
-#include "api/environment/environment_factory.h"
+#include "api/environment/environment.h"
 #include "api/test/rtc_error_matchers.h"
 #include "p2p/test/nat_server.h"
 #include "p2p/test/nat_socket_factory.h"
@@ -36,6 +35,7 @@
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/wait_until.h"
@@ -43,18 +43,20 @@
 namespace webrtc {
 namespace {
 
-bool CheckReceive(TestClient* client,
+bool CheckReceive(TestClient& client,
                   bool should_receive,
                   const char* buf,
                   size_t size) {
-  return (should_receive) ? client->CheckNextPacket(buf, size, nullptr)
-                          : client->CheckNoPacket();
+  return (should_receive) ? client.CheckNextPacket(buf, size, nullptr)
+                          : client.CheckNoPacket();
 }
 
-webrtc::TestClient* CreateTestClient(SocketFactory* factory,
-                                     const SocketAddress& local_addr) {
-  return new TestClient(
-      absl::WrapUnique(AsyncUDPSocket::Create(factory, local_addr)));
+std::unique_ptr<webrtc::TestClient> CreateTestClient(
+    const Environment& env,
+    const SocketAddress& local_addr,
+    SocketFactory& factory) {
+  return std::make_unique<TestClient>(
+      AsyncUDPSocket::Create(env, local_addr, factory));
 }
 
 webrtc::TestClient* CreateTCPTestClient(Socket* socket) {
@@ -64,7 +66,8 @@ webrtc::TestClient* CreateTCPTestClient(Socket* socket) {
 // Tests that when sending from internal_addr to external_addrs through the
 // NAT type specified by nat_type, all external addrs receive the sent packet
 // and, if exp_same is true, all use the same mapped-address on the NAT.
-void TestSend(SocketServer* internal,
+void TestSend(const Environment& env,
+              SocketServer* internal,
               const SocketAddress& internal_addr,
               SocketServer* external,
               const SocketAddress external_addrs[4],
@@ -78,19 +81,19 @@ void TestSend(SocketServer* internal,
 
   SocketAddress server_addr = internal_addr;
   server_addr.SetPort(0);  // Auto-select a port
-  NATServer* nat =
-      new NATServer(nat_type, th_int, internal, server_addr, server_addr,
-                    th_ext, external, external_addrs[0]);
-  NATSocketFactory* natsf = new NATSocketFactory(
-      internal, nat->internal_udp_address(), nat->internal_tcp_address());
+  NATServer nat(env, nat_type, th_int, internal, server_addr, server_addr,
+                th_ext, external, external_addrs[0]);
+  NATSocketFactory natsf(internal, nat.internal_udp_address(),
+                         nat.internal_tcp_address());
 
-  TestClient* in;
-  th_int.BlockingCall([&] { in = CreateTestClient(natsf, internal_addr); });
+  std::unique_ptr<TestClient> in;
+  th_int.BlockingCall(
+      [&] { in = CreateTestClient(env, internal_addr, natsf); });
 
-  TestClient* out[4];
+  std::unique_ptr<TestClient> out[4];
   th_ext.BlockingCall([&] {
     for (int i = 0; i < 4; i++)
-      out[i] = CreateTestClient(external, external_addrs[i]);
+      out[i] = CreateTestClient(env, external_addrs[i], *external);
   });
 
   const char* buf = "filter_test";
@@ -115,17 +118,12 @@ void TestSend(SocketServer* internal,
 
   th_int.Stop();
   th_ext.Stop();
-
-  delete nat;
-  delete natsf;
-  delete in;
-  for (int i = 0; i < 4; i++)
-    delete out[i];
 }
 
 // Tests that when sending from external_addrs to internal_addr, the packet
 // is delivered according to the specified filter_ip and filter_port rules.
-void TestRecv(SocketServer* internal,
+void TestRecv(const Environment& env,
+              SocketServer* internal,
               const SocketAddress& internal_addr,
               SocketServer* external,
               const SocketAddress external_addrs[4],
@@ -139,19 +137,19 @@ void TestRecv(SocketServer* internal,
   server_addr.SetPort(0);  // Auto-select a port
   th_int.Start();
   th_ext.Start();
-  NATServer* nat =
-      new NATServer(nat_type, th_int, internal, server_addr, server_addr,
-                    th_ext, external, external_addrs[0]);
-  NATSocketFactory* natsf = new NATSocketFactory(
-      internal, nat->internal_udp_address(), nat->internal_tcp_address());
+  NATServer nat(env, nat_type, th_int, internal, server_addr, server_addr,
+                th_ext, external, external_addrs[0]);
+  NATSocketFactory natsf(internal, nat.internal_udp_address(),
+                         nat.internal_tcp_address());
 
-  TestClient* in = nullptr;
-  th_int.BlockingCall([&] { in = CreateTestClient(natsf, internal_addr); });
+  std::unique_ptr<TestClient> in = nullptr;
+  th_int.BlockingCall(
+      [&] { in = CreateTestClient(env, internal_addr, natsf); });
 
-  TestClient* out[4];
+  std::unique_ptr<TestClient> out[4];
   th_ext.BlockingCall([&] {
     for (int i = 0; i < 4; i++)
-      out[i] = CreateTestClient(external, external_addrs[i]);
+      out[i] = CreateTestClient(env, external_addrs[i], *external);
   });
 
   const char* buf = "filter_test";
@@ -164,56 +162,52 @@ void TestRecv(SocketServer* internal,
 
   th_ext.BlockingCall([&] { out[1]->SendTo(buf, len, trans_addr); });
   th_int.BlockingCall(
-      [&] { EXPECT_TRUE(CheckReceive(in, !filter_ip, buf, len)); });
+      [&] { EXPECT_TRUE(CheckReceive(*in, !filter_ip, buf, len)); });
   th_ext.BlockingCall([&] { out[2]->SendTo(buf, len, trans_addr); });
 
   th_int.BlockingCall(
-      [&] { EXPECT_TRUE(CheckReceive(in, !filter_port, buf, len)); });
+      [&] { EXPECT_TRUE(CheckReceive(*in, !filter_port, buf, len)); });
 
   th_ext.BlockingCall([&] { out[3]->SendTo(buf, len, trans_addr); });
 
   th_int.BlockingCall([&] {
-    EXPECT_TRUE(CheckReceive(in, !filter_ip && !filter_port, buf, len));
+    EXPECT_TRUE(CheckReceive(*in, !filter_ip && !filter_port, buf, len));
   });
 
   th_int.Stop();
   th_ext.Stop();
-
-  delete nat;
-  delete natsf;
-  delete in;
-  for (int i = 0; i < 4; i++)
-    delete out[i];
 }
 
 // Tests that NATServer allocates bindings properly.
-void TestBindings(SocketServer* internal,
+void TestBindings(const Environment& env,
+                  SocketServer* internal,
                   const SocketAddress& internal_addr,
                   SocketServer* external,
                   const SocketAddress external_addrs[4]) {
-  TestSend(internal, internal_addr, external, external_addrs, NAT_OPEN_CONE,
-           true);
-  TestSend(internal, internal_addr, external, external_addrs,
+  TestSend(env, internal, internal_addr, external, external_addrs,
+           NAT_OPEN_CONE, true);
+  TestSend(env, internal, internal_addr, external, external_addrs,
            NAT_ADDR_RESTRICTED, true);
-  TestSend(internal, internal_addr, external, external_addrs,
+  TestSend(env, internal, internal_addr, external, external_addrs,
            NAT_PORT_RESTRICTED, true);
-  TestSend(internal, internal_addr, external, external_addrs, NAT_SYMMETRIC,
-           false);
+  TestSend(env, internal, internal_addr, external, external_addrs,
+           NAT_SYMMETRIC, false);
 }
 
 // Tests that NATServer filters packets properly.
-void TestFilters(SocketServer* internal,
+void TestFilters(const Environment& env,
+                 SocketServer* internal,
                  const SocketAddress& internal_addr,
                  SocketServer* external,
                  const SocketAddress external_addrs[4]) {
-  TestRecv(internal, internal_addr, external, external_addrs, NAT_OPEN_CONE,
-           false, false);
-  TestRecv(internal, internal_addr, external, external_addrs,
+  TestRecv(env, internal, internal_addr, external, external_addrs,
+           NAT_OPEN_CONE, false, false);
+  TestRecv(env, internal, internal_addr, external, external_addrs,
            NAT_ADDR_RESTRICTED, true, false);
-  TestRecv(internal, internal_addr, external, external_addrs,
+  TestRecv(env, internal, internal_addr, external, external_addrs,
            NAT_PORT_RESTRICTED, true, true);
-  TestRecv(internal, internal_addr, external, external_addrs, NAT_SYMMETRIC,
-           true, true);
+  TestRecv(env, internal, internal_addr, external, external_addrs,
+           NAT_SYMMETRIC, true, true);
 }
 
 bool TestConnectivity(const SocketAddress& src, const IPAddress& dst) {
@@ -241,7 +235,8 @@ bool TestConnectivity(const SocketAddress& src, const IPAddress& dst) {
 void TestPhysicalInternal(const SocketAddress& int_addr) {
   AutoThread main_thread;
   PhysicalSocketServer socket_server;
-  BasicNetworkManager network_manager(CreateEnvironment(), &socket_server);
+  const Environment env = CreateTestEnvironment();
+  BasicNetworkManager network_manager(env, &socket_server);
   network_manager.StartUpdating();
   // Process pending messages so the network list is updated.
   Thread::Current()->ProcessMessages(0);
@@ -281,8 +276,8 @@ void TestPhysicalInternal(const SocketAddress& int_addr) {
   std::unique_ptr<PhysicalSocketServer> int_pss(new PhysicalSocketServer());
   std::unique_ptr<PhysicalSocketServer> ext_pss(new PhysicalSocketServer());
 
-  TestBindings(int_pss.get(), int_addr, ext_pss.get(), ext_addrs);
-  TestFilters(int_pss.get(), int_addr, ext_pss.get(), ext_addrs);
+  TestBindings(env, int_pss.get(), int_addr, ext_pss.get(), ext_addrs);
+  TestFilters(env, int_pss.get(), int_addr, ext_pss.get(), ext_addrs);
 }
 
 TEST(NatTest, TestPhysicalIPv4) {
@@ -309,6 +304,7 @@ class TestVirtualSocketServer : public VirtualSocketServer {
 
 void TestVirtualInternal(int family) {
   AutoThread main_thread;
+  const Environment env = CreateTestEnvironment();
   std::unique_ptr<TestVirtualSocketServer> int_vss(
       new TestVirtualSocketServer());
   std::unique_ptr<TestVirtualSocketServer> ext_vss(
@@ -322,8 +318,8 @@ void TestVirtualInternal(int family) {
   ext_addrs[2].SetIP(ext_addrs[0].ipaddr());
   ext_addrs[3].SetIP(ext_addrs[1].ipaddr());
 
-  TestBindings(int_vss.get(), int_addr, ext_vss.get(), ext_addrs);
-  TestFilters(int_vss.get(), int_addr, ext_vss.get(), ext_addrs);
+  TestBindings(env, int_vss.get(), int_addr, ext_vss.get(), ext_addrs);
+  TestFilters(env, int_vss.get(), int_addr, ext_vss.get(), ext_addrs);
 }
 
 TEST(NatTest, TestVirtualIPv4) {
@@ -348,7 +344,8 @@ class NatTcpTest : public ::testing::Test, public sigslot::has_slots<> {
         ext_vss_(new TestVirtualSocketServer()),
         int_thread_(new Thread(int_vss_.get())),
         ext_thread_(new Thread(ext_vss_.get())),
-        nat_(new NATServer(NAT_OPEN_CONE,
+        nat_(new NATServer(CreateTestEnvironment(),
+                           NAT_OPEN_CONE,
                            *int_thread_,
                            int_vss_.get(),
                            int_addr_,
