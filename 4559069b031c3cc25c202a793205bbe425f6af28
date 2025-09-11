@@ -113,6 +113,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf8993c_eee83981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-11T08:13:12Z",
+      "side": 1,
+      "message": "replied, PTAL",
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ef5e78_f2eb9726",
@@ -150,6 +167,30 @@
       "side": 1,
       "message": "If Environment is kept as attribute inside some bigger aggregate, can that aggregate be posted?\n\nIf that is the wrong thread to destroy on, then perhaps worker-\u003ePostTask([]{right_context-\u003ePostTask[aggr \u003d std::move(aggr)]{}))?",
       "parentUuid": "d1ef5e78_f2eb9726",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 61
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ec3285_c39a896c",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-11T08:13:12Z",
+      "side": 1,
+      "message": "PostTask doesn\u0027t work on mobile...\nOn a loaded device...it can take hundreds of millis before it gets executed.\nWhich will surface timing bugs...\n\nAlso the \"contract\" that the object isn\u0027t fully destructed when the destructor is run is too hard for humans...even if I fix all bugs introduced by this, there will be a new bug introduced tomorrow...where someone assumes that once it\u0027s destroyed...it is done.\n\nSummary: On mobile we need BlockingCall\n\n---\n\nIf you are adament of posting...i can add a config that makes it possible\nfor you to do that in chrome...",
+      "parentUuid": "642347e5_e7adfded",
       "range": {
         "startLine": 184,
         "startChar": 57,
