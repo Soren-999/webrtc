@@ -134,6 +134,30 @@
       },
       "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642347e5_e7adfded",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-09-11T07:58:13Z",
+      "side": 1,
+      "message": "If Environment is kept as attribute inside some bigger aggregate, can that aggregate be posted?\n\nIf that is the wrong thread to destroy on, then perhaps worker-\u003ePostTask([]{right_context-\u003ePostTask[aggr \u003d std::move(aggr)]{}))?",
+      "parentUuid": "d1ef5e78_f2eb9726",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 61
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
