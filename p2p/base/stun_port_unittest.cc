@@ -147,7 +147,8 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
   StunPortTestBase(const webrtc::IPAddress address,
                    const std::set<webrtc::SocketAddress>& stun_server_addresses,
                    const webrtc::SocketAddress& nat_server_address)
-      : ss_(new webrtc::VirtualSocketServer()),
+      : env_(CreateTestEnvironment()),
+        ss_(new webrtc::VirtualSocketServer()),
         thread_(ss_.get()),
         nat_factory_(ss_.get(), nat_server_address, nat_server_address),
         nat_socket_factory_(&nat_factory_),
@@ -167,8 +168,8 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
 
   std::unique_ptr<webrtc::NATServer> CreateNatServer(const SocketAddress& addr,
                                                      webrtc::NATType type) {
-    return std::make_unique<webrtc::NATServer>(type, thread_, ss_.get(), addr,
-                                               addr, thread_, ss_.get(), addr);
+    return std::make_unique<webrtc::NATServer>(
+        env_, type, thread_, ss_.get(), addr, addr, thread_, ss_.get(), addr);
   }
 
   virtual webrtc::PacketSocketFactory* socket_factory() {
@@ -198,8 +199,13 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
 
   void CreateStunPort(const ServerAddresses& stun_servers,
                       const webrtc::FieldTrialsView* field_trials = nullptr) {
+    // Overwrite field trials if provided.
+    EnvironmentFactory env_factory(env_);
+    env_factory.Set(field_trials);
+    Environment env = env_factory.Create();
+
     stun_port_ = webrtc::StunPort::Create(
-        {.env = CreateEnvironment(field_trials),
+        {.env = env,
          .network_thread = &thread_,
          .socket_factory = socket_factory(),
          .network = network_,
@@ -227,8 +233,11 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
       const webrtc::SocketAddress& server_addr,
       webrtc::AsyncPacketSocket* socket,
       const webrtc::FieldTrialsView* field_trials = nullptr) {
-    const Environment env =
-        CreateTestEnvironment({.field_trials = field_trials});
+    // Overwrite field trials if provided.
+    EnvironmentFactory env_factory(env_);
+    env_factory.Set(field_trials);
+    Environment env = env_factory.Create();
+
     if (socket) {
       socket_.reset(socket);
     } else {
@@ -310,6 +319,7 @@ class StunPortTestBase : public ::testing::Test, public sigslot::has_slots<> {
   webrtc::SocketFactory* nat_factory() { return &nat_factory_; }
 
  private:
+  const Environment env_;
   std::vector<webrtc::Network> networks_;
   webrtc::Network* network_;
 
