@@ -39,6 +39,30 @@
       },
       "revId": "246231b166be7d0b589da2869910d5876d560d50",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167e7e5b_31b211d5",
+        "filename": "p2p/base/basic_ice_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-11T22:06:40Z",
+      "side": 1,
+      "message": "I do not see a strong reason to mark parameter passed by value const. In particular existent code didn\u0027t do that. \n(Unlike in declaration, const in definition can be beneficial, but same as with local variables it can also be seen as noisy).",
+      "parentUuid": "314a8d36_cf803ed8",
+      "range": {
+        "startLine": 127,
+        "startChar": 55,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "revId": "246231b166be7d0b589da2869910d5876d560d50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
