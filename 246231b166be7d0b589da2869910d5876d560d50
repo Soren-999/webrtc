@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7b2b04_ab627d1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-11T15:17:51Z",
+      "side": 1,
+      "message": "depended changes we rolled into chromium (initially rolled back)\nSo this CL is again ready for review",
+      "revId": "246231b166be7d0b589da2869910d5876d560d50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
