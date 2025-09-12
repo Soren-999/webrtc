@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf263f9f_f2a053d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-12T11:27:57Z",
+      "side": 1,
+      "message": "mostly ok...but I want stronger (documented!) guarantees on the callback\n\n1) it shall always be executed on signalling thread\n2) it shall always be executed on a *clean* stack-frame without capture\nso that it is fully reentrant,\ni.e. it call be possible to delete object from the callback...\n\nimplication is that the callback must be made with a PostTask([cb\u003dstd::move(callback) /* only capture*] { cb(); });",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
