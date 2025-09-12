@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec68d946_8bfe70ea",
+        "filename": "api/jsep_session_description.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T15:49:04Z",
+      "side": 1,
+      "message": "personally I like a more concise and universal \u0027{}\u0027\nto avoid repeating long type name",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "87552666_e8848bc2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/jsep_session_description.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "                         std::vector\u003cIceCandidateCollection\u003e candidates \u003d {});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80753b8647d84c8d9491d967cf61620b7f24fac1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52573886_1b2f2b12",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T15:49:04Z",
+      "side": 1,
+      "message": "push_back\n\nhttps://abseil.io/tips/112\n“in general, if both push_back() and emplace_back() would work with the same arguments, you should prefer push_back”",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "614b68bb_8a2dabde",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_session_description.cc",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "    ret.push_back(collection.Clone());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80753b8647d84c8d9491d967cf61620b7f24fac1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
