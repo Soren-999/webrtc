@@ -102,6 +102,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f4ce4a94_9d63bd7d",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T12:56:18Z",
+      "side": 1,
+      "message": "Just wanted to be sure it is not an oversight.",
+      "parentUuid": "8e55cdc9_2894dbbf",
+      "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b2d30a9c_ce6ffb62",
         "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
         "patchSetId": 6
