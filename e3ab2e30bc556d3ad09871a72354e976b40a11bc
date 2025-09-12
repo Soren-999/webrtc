@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e1a4a8_34fca7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T19:29:14Z",
+      "side": 1,
+      "message": "One suggestion for further cleanup..... not necessary, but would be nice.",
+      "revId": "e3ab2e30bc556d3ad09871a72354e976b40a11bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c27eb0b_a6b3a961",
+        "filename": "rtc_base/async_tcp_socket_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T19:29:14Z",
+      "side": 1,
+      "message": "hmmm.... AsyncPacketSocket hasn\u0027t been trampolined yet, sadly, so this is necessary.",
+      "revId": "e3ab2e30bc556d3ad09871a72354e976b40a11bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff34fa40_4897a61d",
+        "filename": "rtc_base/test_echo_server.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T19:29:14Z",
+      "side": 1,
+      "message": "Change this to contain std::unique_ptr\u003cAsyncTCPSocket\u003e?",
+      "revId": "e3ab2e30bc556d3ad09871a72354e976b40a11bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
