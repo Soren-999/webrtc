@@ -1768,7 +1768,20 @@ const SessionDescriptionInterface* PeerConnection::pending_remote_description()
   return sdp_handler_->pending_remote_description();
 }
 
+void PeerConnection::Terminate(absl::AnyInvocable<void()> callback) {
+  signaling_thread()->PostTask([&] {
+    CloseInternal();
+    callback();
+  });
+}
+
 void PeerConnection::Close() {
+  Event close_completed;
+  Terminate([&] { close_completed.Set(); });
+  close_completed.Wait(TimeDelta::PlusInfinity());
+}
+
+void PeerConnection::CloseInternal() {
   RTC_DCHECK_RUN_ON(signaling_thread());
   TRACE_EVENT0("webrtc", "PeerConnection::Close");
 

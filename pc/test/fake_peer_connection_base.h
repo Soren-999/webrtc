@@ -284,7 +284,7 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
       std::unique_ptr<DataChannelEventObserverInterface> observer) override {}
 
   void StopRtcEventLog() override {}
-
+  void Terminate(absl::AnyInvocable<void()>) override {}
   void Close() override {}
 
   // PeerConnectionInternal implementation.

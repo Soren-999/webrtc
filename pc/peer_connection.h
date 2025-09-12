@@ -263,7 +263,9 @@ class PeerConnection : public PeerConnectionInternal,
   void SetDataChannelEventObserver(
       std::unique_ptr<DataChannelEventObserverInterface> observer) override;
 
+  void Terminate(absl::AnyInvocable<void()> callback) override;
   void Close() override;
+  void CloseInternal();
 
   Thread* signaling_thread() const final {
     return context_->signaling_thread();
