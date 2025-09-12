@@ -122,6 +122,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "61c812e9_c5b9b2be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-12T04:44:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8787fc00_d99554fe",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "756d62b8_8972764e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
