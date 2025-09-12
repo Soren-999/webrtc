@@ -16,6 +16,23 @@
       "message": "hbos has meddled in these waters before; what codecs should be considered equal is a very complex question.",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3365c5_f3709e3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-12T07:15:31Z",
+      "side": 1,
+      "message": "I\u0027d like Harald to also take a look, there has been a lot of refactoring and changes in the codec comparison area and I am not fully up-to-speed about which function is used where and what the implications are for changing them, but I am happy to have a look once Harald has had a chance to review it",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
