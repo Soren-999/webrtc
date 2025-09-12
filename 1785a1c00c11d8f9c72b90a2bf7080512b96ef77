@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d148279_8c1e15c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-12T07:57:32Z",
+      "side": 1,
+      "message": "thanks folks!\nI\u0027ll continue on the doc next week...",
+      "revId": "1785a1c00c11d8f9c72b90a2bf7080512b96ef77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

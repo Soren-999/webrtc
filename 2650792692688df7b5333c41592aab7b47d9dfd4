@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c624f5e2_85792246",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-12T07:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9493323_54c5cbe1",
+      "revId": "2650792692688df7b5333c41592aab7b47d9dfd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "524e99ac_1aa2e19c",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-12T07:35:08Z",
       "side": 1,
       "message": "```suggestion\n    // control this with field trial `WebRTC-SynchronousDestructors`.\n```",
+      "revId": "2650792692688df7b5333c41592aab7b47d9dfd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2cb3aa_5307d216",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-12T07:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524e99ac_1aa2e19c",
       "revId": "2650792692688df7b5333c41592aab7b47d9dfd4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
