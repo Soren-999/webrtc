@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac765f3e_da9ea586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T09:09:16Z",
+      "side": 1,
+      "message": "OK, Java + JNI + C++ \u003d pain.",
+      "revId": "d8074e79d03c641b62793aa3674f0aa5682cdde4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad67c947_49868e9c",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "We need to get the value somehow from the java enum object. In java land it\u0027s an object so that code fetches the name of the object, converts it to lower case and then returns it (yes it\u0027s a lot of steps). I don\u0027t know what dependencies there may be on the java code either, so I\u0027m also hesitant to remove the additional lower-casing step.",
       "parentUuid": "ad67c947_49868e9c",
+      "revId": "d8074e79d03c641b62793aa3674f0aa5682cdde4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92c90f1_f3c379d1",
+        "filename": "sdk/android/src/jni/pc/session_description.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T09:09:16Z",
+      "side": 1,
+      "message": "argh, I forgot that enum values in Java are objects, not dressed-up ints.\n\nSeems to me there should be a Better Way still that avoids the need for that RTC_CHECK, but this seems like the quickest way to get rid of the SdpTypeFromString() call.",
+      "parentUuid": "ab897e85_fdd002b3",
       "revId": "d8074e79d03c641b62793aa3674f0aa5682cdde4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
