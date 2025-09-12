@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a935ac3_887609ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-12T10:21:50Z",
+      "side": 1,
+      "message": "Fixed the SVC tests and moved to std::variant. ptal again 😊",
+      "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

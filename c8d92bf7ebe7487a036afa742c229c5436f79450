@@ -120,6 +120,53 @@
       ],
       "revId": "c8d92bf7ebe7487a036afa742c229c5436f79450",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7bca80_5471c08a",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-12T10:21:50Z",
+      "side": 1,
+      "message": "We have three different cases: success encode with encoded result, success but no frame produced (e.g. frame dropped due to rc), or actual error.\n\nI totally forgot we use std::variant, not absl::variant now, that works fine so moved to that.",
+      "parentUuid": "0ff02133_89cbafda",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 53
+      },
+      "revId": "c8d92bf7ebe7487a036afa742c229c5436f79450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3765ed42_5f0f1a56",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-12T10:21:50Z",
+      "side": 1,
+      "message": "After some tricky debugging I found this to be the root cause of DD+SVC test failures. It needs to be placed after `aom_codec_encode` but before producing an EncodedImage.",
+      "range": {
+        "startLine": 814,
+        "startChar": 4,
+        "endLine": 816,
+        "endChar": 5
+      },
+      "revId": "c8d92bf7ebe7487a036afa742c229c5436f79450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
