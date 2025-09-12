@@ -33,6 +33,24 @@
       "message": "getTypeInCanonicalForm converts an enum to a string. The next line converts a string to an enum (and adds an RTC_CHECK).\nCan we avoid the roundtrip through the string and just map jni.Type directly?\n\n(Perhaps we can even delete getTypeInCanonicalForm?)",
       "revId": "d8074e79d03c641b62793aa3674f0aa5682cdde4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab897e85_fdd002b3",
+        "filename": "sdk/android/src/jni/pc/session_description.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-12T09:01:07Z",
+      "side": 1,
+      "message": "We need to get the value somehow from the java enum object. In java land it\u0027s an object so that code fetches the name of the object, converts it to lower case and then returns it (yes it\u0027s a lot of steps). I don\u0027t know what dependencies there may be on the java code either, so I\u0027m also hesitant to remove the additional lower-casing step.",
+      "parentUuid": "ad67c947_49868e9c",
+      "revId": "d8074e79d03c641b62793aa3674f0aa5682cdde4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
