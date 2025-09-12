@@ -206,13 +206,56 @@ void AbslStringify(Sink& sink, SdpType sdp_type) {
 RTC_EXPORT std::optional<SdpType> SdpTypeFromString(
     const std::string& type_str);
 
+// TODO: bugs.webrtc.org/442220720 - This class is temporarily here while
+// SessionDescriptionInterface transforms from a pure interface into a simple
+// non-virtual class. The purpose of `SessionDescriptionInternal` is to provide
+// protected methods to classes currently inheriting from
+// SessionDescriptionInterface, the basic implementation that satisified the
+// interface. Once the migration of the implementation is complete, the
+// SessionDescriptionInterface class can be made non-virtual, final and
+// SessionDescriptionInternal can effectively be renamed to
+// SessionDescriptionInterface. The reason for all of this is that access to and
+// modification of the internal state needs to be made thread aware so that
+// concurrent operations aren't executed on different threads or that the
+// state can be declared const when no known modifications are pending.
+class SessionDescriptionInternal {
+ public:
+  explicit SessionDescriptionInternal(
+      SdpType type,
+      std::unique_ptr<SessionDescription> description,
+      absl::string_view id,
+      absl::string_view version);
+
+  ~SessionDescriptionInternal();
+
+  SdpType sdp_type() const { return sdp_type_; }
+  absl::string_view id() const { return id_; }
+  absl::string_view version() const { return version_; }
+  const SessionDescription* description() const { return description_.get(); }
+  SessionDescription* description() { return description_.get(); }
+
+ private:
+  const SdpType sdp_type_;
+  const std::string id_;
+  const std::string version_;
+  const std::unique_ptr<SessionDescription> description_;
+};
+
 // Class representation of an SDP session description.
 //
 // An instance of this interface is supposed to be owned by one class at a time
 // and is therefore not expected to be thread safe.
 //
 // An instance can be created by CreateSessionDescription.
-class RTC_EXPORT SessionDescriptionInterface {
+class RTC_EXPORT SessionDescriptionInterface
+    : protected SessionDescriptionInternal {
+ protected:
+  explicit SessionDescriptionInterface(
+      SdpType type,
+      std::unique_ptr<SessionDescription> description,
+      absl::string_view id,
+      absl::string_view version);
+
  public:
   // String representations of the supported SDP types.
   static const char kOffer[];
@@ -227,17 +270,21 @@ class RTC_EXPORT SessionDescriptionInterface {
   virtual std::unique_ptr<SessionDescriptionInterface> Clone() const = 0;
 
   // Only for use internally.
-  virtual SessionDescription* description() = 0;
-  virtual const SessionDescription* description() const = 0;
+  virtual SessionDescription* description() {
+    return SessionDescriptionInternal::description();
+  }
+  virtual const SessionDescription* description() const {
+    return SessionDescriptionInternal::description();
+  }
 
   // Get the session id and session version, which are defined based on
   // RFC 4566 for the SDP o= line.
-  virtual std::string session_id() const = 0;
-  virtual std::string session_version() const = 0;
+  virtual std::string session_id() const { return std::string(id()); }
+  virtual std::string session_version() const { return std::string(version()); }
 
   // Returns the type of this session description as an SdpType. Descriptions of
   // the various types are found in the SdpType documentation.
-  virtual SdpType GetType() const = 0;
+  virtual SdpType GetType() const { return sdp_type(); }
 
   // kOffer/kPrAnswer/kAnswer
   // TODO(steveanton): Remove this in favor of `GetType` that returns SdpType.
