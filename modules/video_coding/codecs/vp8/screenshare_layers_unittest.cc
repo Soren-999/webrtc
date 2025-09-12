@@ -120,7 +120,8 @@ class ScreenshareLayerTest : public ::testing::Test {
 
   Vp8FrameConfig NextFrameConfig(size_t stream_index, uint32_t timestamp) {
     int64_t timestamp_ms = timestamp / 90;
-    clock_.AdvanceTime(TimeDelta::Millis(timestamp_ms - TimeMillis()));
+    clock_.AdvanceTime(
+        TimeDelta::Millis(timestamp_ms - env_.clock().TimeInMilliseconds()));
     return layers_->NextFrameConfig(stream_index, timestamp);
   }
 

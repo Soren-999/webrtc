@@ -196,9 +196,9 @@ TEST_P(PeerConnectionDataChannelOpenTest, OpenAtCaller) {
 
   auto dc = local_pc_wrapper->CreateDataChannel("test", {});
   Negotiate(local_pc_wrapper, remote_pc_wrapper, role);
-  uint64_t start_time = TimeNanos();
+  uint64_t start_time = env_.clock().CurrentTime().ns();
   EXPECT_TRUE(WaitForDataChannelOpen(dc));
-  uint64_t open_time = TimeNanos();
+  uint64_t open_time = env_.clock().CurrentTime().ns();
   uint64_t setup_time = open_time - start_time;
 
   double setup_time_millis = setup_time / kNumNanosecsPerMillisec;
