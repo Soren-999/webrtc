@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfd4a84_2f6e5461",
+        "filename": "api/jsep_session_description.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-12T15:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec68d946_8bfe70ea",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "revId": "80753b8647d84c8d9491d967cf61620b7f24fac1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52573886_1b2f2b12",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "80753b8647d84c8d9491d967cf61620b7f24fac1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de5208b_5dda8b59",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-12T15:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52573886_1b2f2b12",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 20
+      },
       "revId": "80753b8647d84c8d9491d967cf61620b7f24fac1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
