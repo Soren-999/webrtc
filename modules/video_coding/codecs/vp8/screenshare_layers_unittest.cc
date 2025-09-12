@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "api/environment/environment.h"
+#include "api/units/timestamp.h"
 #include "api/units/time_delta.h"
 #include "api/video_codecs/vp8_frame_buffer_controller.h"
 #include "api/video_codecs/vp8_frame_config.h"
@@ -119,8 +120,7 @@ class ScreenshareLayerTest : public ::testing::Test {
   }
 
   Vp8FrameConfig NextFrameConfig(size_t stream_index, uint32_t timestamp) {
-    int64_t timestamp_ms = timestamp / 90;
-    clock_.AdvanceTime(TimeDelta::Millis(timestamp_ms - TimeMillis()));
+    clock_.SetTime(Timestamp::Millis(timestamp / 90));
     return layers_->NextFrameConfig(stream_index, timestamp);
   }
 
