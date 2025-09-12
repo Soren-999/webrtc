@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9507443b_ca9ffda8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T08:55:15Z",
+      "side": 1,
+      "message": "be even more brutal?",
+      "revId": "d8074e79d03c641b62793aa3674f0aa5682cdde4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad67c947_49868e9c",
+        "filename": "sdk/android/src/jni/pc/session_description.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T08:55:15Z",
+      "side": 1,
+      "message": "getTypeInCanonicalForm converts an enum to a string. The next line converts a string to an enum (and adds an RTC_CHECK).\nCan we avoid the roundtrip through the string and just map jni.Type directly?\n\n(Perhaps we can even delete getTypeInCanonicalForm?)",
+      "revId": "d8074e79d03c641b62793aa3674f0aa5682cdde4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
