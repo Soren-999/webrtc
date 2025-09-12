@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ee4c5935_e5f321de",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-12T12:46:16Z",
+      "side": 1,
+      "message": "That seems like a good idea. Done.",
+      "parentUuid": "163038cd_f445b646",
+      "range": {
+        "startLine": 792,
+        "startChar": 4,
+        "endLine": 793,
+        "endChar": 69
+      },
+      "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ad8ba16_8f52c001",
         "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2025-09-12T11:29:20Z",
       "side": 1,
       "message": "this wasn\u0027t an error before [only a log warning], now it is.\nIntended?",
+      "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e55cdc9_2894dbbf",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-12T12:46:16Z",
+      "side": 1,
+      "message": "Debatable if I should change it in this CL, but given that we `Release()` and thus destroy the encoder if this happens, I think it makes sense to return an error code rather than logging a warning and potentially return success...",
+      "parentUuid": "5ad8ba16_8f52c001",
       "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -95,6 +137,30 @@
           ]
         }
       ],
+      "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e27c53_e5f8b332",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-12T12:46:16Z",
+      "side": 1,
+      "message": "At least it compiles without the move. 😊\nI\u0027m unsure of the conditions...",
+      "parentUuid": "b2d30a9c_ce6ffb62",
+      "range": {
+        "startLine": 899,
+        "startChar": 9,
+        "endLine": 899,
+        "endChar": 19
+      },
       "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
