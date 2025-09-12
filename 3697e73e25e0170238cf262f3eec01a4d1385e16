@@ -33,6 +33,40 @@
       "message": "I\u0027d like Harald to also take a look, there has been a lot of refactoring and changes in the codec comparison area and I am not fully up-to-speed about which function is used where and what the implications are for changing them, but I am happy to have a look once Harald has had a chance to review it",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b07f64_f8a3c778",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-12T07:22:38Z",
+      "side": 1,
+      "message": "Harald correct me if I\u0027m wrong, but the `IsSameCodecSpecific` inside `sdp_video_format.cc` is only used to comparing codec information based on SDP and can thus be very close to SDP rules.\n\nBut then we also have a function of the same name inside `codec_comparisons.cc`. This one has uses both relating to payload type matching and used for API calls, both with and without ignoring levels...\n\nI forget if/why there should be differences between these methods",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4802bdba_1559e41a",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-12T07:22:38Z",
+      "side": 1,
+      "message": "This looks like trying to align with what the `IsSameCodecSpecific` from `codec_comparisons.cc` is already doing here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/media/base/codec_comparators.cc;l\u003d110;drc\u003d521d252c93b6be7fa459c30375803e4dd347f83c\n\nThat does look like one step closer to having a single codec comparison function - Harald is that the goal?",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
