@@ -16,6 +16,70 @@
       "message": "Fixed the SVC tests and moved to std::variant. ptal again 😊",
       "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163038cd_f445b646",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T11:27:21Z",
+      "side": 1,
+      "message": "alternative approach might be to use std::visit to be sure now alternatives are overlooked, but for variant with just two options that actually might make code less readable.\n\nhods_alternative + get can be replaces with get_if\ngiven there some additional constraints in each branch, may that can also be used to keep code flow similar to existent one. in particular favor early returns.\n\n```\nif (aom_codec_error_t* status \u003d std::get_if\u003caom_codec_err_t)(\u0026result);\n    status !\u003d nullptr) {\n if (*status \u003d\u003d AOME_CODEC_OK) {\n   // AOM_CODEC_OK means success with no image, so do nothing.\n   continue;\n } else {\n   LOG; return;\n }\n} \n\nif (non_enccoded_layer_frame) {\n  continue;\n}\n\nRTC_DCHECK(std::hold_alternative\u003cEncodedImage\u003e(result));\nEncodedImage encoded_image \u003d std::get\u003cEncodedImage\u003e(std::move(result));\n\n\n// Now start the main code path of handling the image.\n```",
+      "range": {
+        "startLine": 792,
+        "startChar": 4,
+        "endLine": 793,
+        "endChar": 69
+      },
+      "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d30a9c_ce6ffb62",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T11:27:21Z",
+      "side": 1,
+      "message": "Is this move still necessary?\n\n(I remember there are some nuances when return type doesn\u0027t match exactly type of the variable, I also remember that some of those nuances were fixed with newer C++ version, so not sure if it is still needed fro std::variant implicit constructor)",
+      "range": {
+        "startLine": 899,
+        "startChar": 9,
+        "endLine": 899,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b27e9985_e966d784",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 899,
+                "startChar": 0,
+                "endLine": 900,
+                "endChar": 0
+              },
+              "replacement": "  return encoded_image;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

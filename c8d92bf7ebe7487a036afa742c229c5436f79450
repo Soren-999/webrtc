@@ -148,6 +148,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5f7f4283_7242c397",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T11:27:21Z",
+      "side": 1,
+      "message": "absl::variant no longer exists. (it is an alias to std::variant after abseil moved to c++17 as minimum version)\n\nhttps://github.com/abseil/abseil-cpp/blob/master/absl/types/variant.h#L38",
+      "parentUuid": "ff7bca80_5471c08a",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 53
+      },
+      "revId": "c8d92bf7ebe7487a036afa742c229c5436f79450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3765ed42_5f0f1a56",
         "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
         "patchSetId": 5
