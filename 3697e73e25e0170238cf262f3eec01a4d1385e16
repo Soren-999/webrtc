@@ -67,6 +67,24 @@
       "message": "This looks like trying to align with what the `IsSameCodecSpecific` from `codec_comparisons.cc` is already doing here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/media/base/codec_comparators.cc;l\u003d110;drc\u003d521d252c93b6be7fa459c30375803e4dd347f83c\n\nThat does look like one step closer to having a single codec comparison function - Harald is that the goal?",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a94cc7_5ae83e47",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-12T07:25:00Z",
+      "side": 1,
+      "message": "I think what this CL is doing makes sense at a glance I just want to make sure there aren\u0027t any unexpected foot guns due to.. history..",
+      "parentUuid": "4802bdba_1559e41a",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
