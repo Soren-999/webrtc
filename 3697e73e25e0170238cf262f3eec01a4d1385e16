@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4e6797_42b9bacb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:29:39Z",
+      "side": 1,
+      "message": "So many comparisons, so little consistency....",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b07f64_f8a3c778",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-09-12T07:22:38Z",
       "side": 1,
       "message": "Harald correct me if I\u0027m wrong, but the `IsSameCodecSpecific` inside `sdp_video_format.cc` is only used to comparing codec information based on SDP and can thus be very close to SDP rules.\n\nBut then we also have a function of the same name inside `codec_comparisons.cc`. This one has uses both relating to payload type matching and used for API calls, both with and without ignoring levels...\n\nI forget if/why there should be differences between these methods",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9b64a0_31b851bf",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:29:39Z",
+      "side": 1,
+      "message": "Three purposes, as far as I remember:\n\n1 - the codec comes from a remote SDP offer (recv or sendrecv). Can we encode to this codec? (true if we support this profile or a lower one)\n2 - the codec comes from a remote SDP offer (sendonly or sendrecv). Can we decode this codec? (true if we support this profile or a higher one)\n3 - internal logic tries to add the codec to a list. Is it already in the list or isn\u0027t it? (true if what\u0027s in the list supports this profile or a higher one)\n\nWhat we\u0027re doing for sendrecv is left as an exercise for the reader :-)",
+      "parentUuid": "57b07f64_f8a3c778",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -82,6 +117,24 @@
       "writtenOn": "2025-09-12T07:25:00Z",
       "side": 1,
       "message": "I think what this CL is doing makes sense at a glance I just want to make sure there aren\u0027t any unexpected foot guns due to.. history..",
+      "parentUuid": "4802bdba_1559e41a",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaba0813_7eb9454f",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:29:39Z",
+      "side": 1,
+      "message": "It\u0027s a goal to have all those comparators in the same place. Not sure we can have only one comparator (see above).",
       "parentUuid": "4802bdba_1559e41a",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
