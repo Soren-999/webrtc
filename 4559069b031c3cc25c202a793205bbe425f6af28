@@ -154,6 +154,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9b2dd6_03f31b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-12T04:43:45Z",
+      "side": 1,
+      "message": "new version after hours of haggling\nPTAL",
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ef5e78_f2eb9726",
@@ -311,6 +328,30 @@
       "side": 1,
       "message": "the consequence is that the mobile code will do other stuff during those 100:eds of ms that will race with this destructor.\n\nI have 2 such bugs\n1) a mobile app that destroys the field-trials,\nwhich is being used by media engine\n2) a mobile app that destroys an internal audio-moniutor\nthat is injected in the media engine.\n\n/Jonas",
       "parentUuid": "cf8b4ea4_ad4a4f74",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 61
+      },
+      "revId": "4559069b031c3cc25c202a793205bbe425f6af28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbe038c_82b7a353",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-12T04:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bca1e44_dd79adc3",
       "range": {
         "startLine": 184,
         "startChar": 57,
