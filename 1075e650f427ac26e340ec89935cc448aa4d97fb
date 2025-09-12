@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f5310c_ebf9bc31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "More serious review.\nAnd - it\u0027s never too early to add tests.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd3e00e_c3461dce",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "Add a class comment explaining what this class is for (and that it\u0027s experimental and subject to change without notice, unlike other api/ exposed functions).",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fe3aec_4ef10224",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "Add an OnError handler. Possibly OnSendError and OnConnectionError to distinguish between errors from a specific send and errors that Just Happen.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c04875_673e12c8",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "Need an OnWritable method to signal when packets can be sent (assuming that there are states where they can\u0027t be - buffer full at least, whether it\u0027s writable before connecting is a design question).",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "228d78a2_e4dad093",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "Add a comment saying what this state variable is supposed to mean.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1dc12c1_54cc77a7",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "Per discussion elsewhere - add a Terminate() method, with a corresponding TerminateCompleted in the form of either a callback argument or an observer callback.\n\nThis would initiate connection close, and when connection is closed, release all resources and call TerminateCompleted. Destruction isn\u0027t the right place for that.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e86cf8a_ba081ad9",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "Make it 0x1EE7 or something else distinguishable. Zero is the worst possible value.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29066cc_fbfe12af",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "add a TODO: may change after further consideration.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79accf02_ce852d3f",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "At the moment, this isn\u0027t connected to anything. Add a TODO.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e8cf7d_1fa1416b",
+        "filename": "pc/datagram_connection_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T07:20:32Z",
+      "side": 1,
+      "message": "Is this a blocking call?",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
