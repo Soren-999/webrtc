@@ -43,6 +43,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5ad8ba16_8f52c001",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T11:29:20Z",
+      "side": 1,
+      "message": "this wasn\u0027t an error before [only a log warning], now it is.\nIntended?",
+      "revId": "d3b942a548798076aca5ef19af57ffb3cb44bdf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b2d30a9c_ce6ffb62",
         "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
         "patchSetId": 6
