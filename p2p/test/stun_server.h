@@ -28,7 +28,7 @@ const int STUN_SERVER_PORT = 3478;
 class StunServer {
  public:
   // Creates a STUN server, which will listen on the given socket.
-  explicit StunServer(AsyncUDPSocket* socket);
+  explicit StunServer(std::unique_ptr<AsyncUDPSocket> socket);
   // Removes the STUN server from the socket and deletes the socket.
   virtual ~StunServer();
 
