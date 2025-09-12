@@ -11,6 +11,7 @@
 #ifndef API_FIELD_TRIALS_H_
 #define API_FIELD_TRIALS_H_
 
+#include <atomic>
 #include <memory>
 #include <string>
 #include <utility>
@@ -72,7 +73,11 @@ class FieldTrials : public FieldTrialsRegistry {
 
   // Create a copy of this view.
   std::unique_ptr<FieldTrialsView> CreateCopy() const override {
-    return std::make_unique<FieldTrials>(*this);
+    auto copy = std::make_unique<FieldTrials>(*this);
+#ifndef NDEBUG
+    copy->get_value_called_ = false;
+#endif
+    return copy;
   }
 
  private:
@@ -80,6 +85,10 @@ class FieldTrials : public FieldTrialsRegistry {
       : key_value_map_(std::move(key_value_map)) {}
 
   std::string GetValue(absl::string_view key) const override;
+
+#ifndef NDEBUG
+  std::atomic<bool> get_value_called_ = false;
+#endif
 
   flat_map<std::string, std::string> key_value_map_;
 };
