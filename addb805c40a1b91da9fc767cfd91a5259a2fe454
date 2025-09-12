@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f344f783_ac5403db",
+        "filename": "modules/video_coding/codecs/vp8/screenshare_layers_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T12:49:21Z",
+      "side": 1,
+      "message": "I think this should be clock_.SetTime\n\notherwise this looks too strange with two clocks, strange than it was before this patch.",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a101c328_961e940f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/vp8/screenshare_layers_unittest.cc",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/units/timestamp.h\"\n"
+            },
+            {
+              "path": "modules/video_coding/codecs/vp8/screenshare_layers_unittest.cc",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "    clock_.SetTime(Timestamp::Millis(timestamp / 90));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "addb805c40a1b91da9fc767cfd91a5259a2fe454",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95227f0_d95d500a",
+        "filename": "pc/peer_connection_callsetup_perf_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-12T12:49:21Z",
+      "side": 1,
+      "message": "May be use \u0027ms()\u0027 above and drop this division.",
+      "range": {
+        "startLine": 204,
+        "startChar": 40,
+        "endLine": 204,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ce6c3ef_03e6cc33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_callsetup_perf_tests.cc",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "  TimeDelta start_time \u003d env_.clock().CurrentTime();\n"
+            },
+            {
+              "path": "pc/peer_connection_callsetup_perf_tests.cc",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "  TimeDelta open_time \u003d env_.clock().CurrentTime();\n  TimeDelta setup_time \u003d open_time - start_time;\n"
+            },
+            {
+              "path": "pc/peer_connection_callsetup_perf_tests.cc",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "  double setup_time_millis \u003d setup_time.ms();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "addb805c40a1b91da9fc767cfd91a5259a2fe454",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
