@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9a6cc5_49b6b9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-09-12T14:48:48Z",
+      "side": 1,
+      "message": "This should be submittable once 409120 lands.",
+      "revId": "ab1cf18cb2950cba75ebee0e97c70623b8d581bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
