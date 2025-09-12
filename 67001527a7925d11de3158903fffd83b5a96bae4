@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa2dc1e_cd1a962c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-12T09:53:58Z",
+      "side": 1,
+      "message": "Trying-out-the-design CL - make PeerConnection\u0027s Close (which today is blocking) add a level of indirection via a non-blocking Terminate method.",
+      "revId": "67001527a7925d11de3158903fffd83b5a96bae4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
