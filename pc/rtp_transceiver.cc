@@ -485,6 +485,16 @@ void RtpTransceiver::OnFirstPacketReceived() {
   }
 }
 
+void RtpTransceiver::OnPacketReceived() {
+  if (!RtpTransceiverDirectionHasRecv(direction_)) {
+    return;
+  }
+
+  for (const auto& receiver : receivers_) {
+    receiver->internal()->NotifyPacketReceived();
+  }
+}
+
 void RtpTransceiver::OnFirstPacketSent() {
   for (const auto& sender : senders_) {
     sender->internal()->NotifyFirstPacketSent();

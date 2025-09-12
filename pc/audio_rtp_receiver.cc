@@ -357,4 +357,11 @@ void AudioRtpReceiver::NotifyFirstPacketReceived() {
   received_first_packet_ = true;
 }
 
+void AudioRtpReceiver::NotifyPacketReceived() {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  if (observer_) {
+    observer_->OnPacketReceived(media_type());
+  }
+}
+
 }  // namespace webrtc
