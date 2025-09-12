@@ -1223,10 +1223,13 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
 
   // Terminates all media, closes the transports, and in general releases any
   // resources used by the PeerConnection. This is an irreversible operation.
-  //
-  // Note that after this method completes, the PeerConnection will no longer
-  // use the PeerConnectionObserver interface passed in on construction, and
+  // Note that after this method's callback is called completes,
+  // the PeerConnection will no longer use the PeerConnectionObserver
+  // interface passed in on construction, and
   // thus the observer object can be safely destroyed.
+  virtual void Terminate(absl::AnyInvocable<void()> callback) = 0;
+  // Calls Terminate() and does a blocking wait for its callback to complete.
+  // Provided for backwards compatibility.
   virtual void Close() = 0;
 
   // The thread on which all PeerConnectionObserver callbacks will be invoked,
