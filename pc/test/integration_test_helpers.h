@@ -691,9 +691,8 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
     auto observer = make_ref_counted<FakeSetRemoteDescriptionObserver>();
     std::string sdp;
     EXPECT_TRUE(desc->ToString(&sdp));
-    RTC_LOG(LS_INFO) << debug_name_
-                     << ": SetRemoteDescription SDP: type=" << desc->type()
-                     << " contents=\n"
+    RTC_LOG(LS_INFO) << debug_name_ << ": SetRemoteDescription SDP: type="
+                     << SdpTypeToString(desc->GetType()) << " contents=\n"
                      << sdp;
     pc()->SetRemoteDescription(std::move(desc), observer);  // desc.release());
     RemoveUnusedVideoRenderers();
@@ -778,7 +777,8 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
     SdpType type = desc->GetType();
     std::string sdp;
     EXPECT_TRUE(desc->ToString(&sdp));
-    RTC_LOG(LS_INFO) << debug_name_ << ": local SDP type=" << desc->type()
+    RTC_LOG(LS_INFO) << debug_name_
+                     << ": local SDP type=" << SdpTypeToString(desc->GetType())
                      << " contents=\n"
                      << sdp;
     pc()->SetLocalDescription(observer.get(), desc.release());
