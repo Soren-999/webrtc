@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8015387c_69ea1474",
+        "filename": "rtc_base/async_tcp_socket_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-13T18:27:21Z",
+      "side": 1,
+      "message": "Once trampolined, I suspect Observer helper struct would be able to disappear.",
+      "parentUuid": "1c27eb0b_a6b3a961",
+      "revId": "e3ab2e30bc556d3ad09871a72354e976b40a11bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff34fa40_4897a61d",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-12T19:29:14Z",
       "side": 1,
       "message": "Change this to contain std::unique_ptr\u003cAsyncTCPSocket\u003e?",
+      "revId": "e3ab2e30bc556d3ad09871a72354e976b40a11bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49eae5cc_0379db31",
+        "filename": "rtc_base/test_echo_server.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-13T18:27:21Z",
+      "side": 1,
+      "message": "I\u0027ve tried that, but that makes removing elements from the list in OnClose more complicated. I\u0027ve got another idea.... But prefer to try that in a separate change as it is not streightforward.",
+      "parentUuid": "ff34fa40_4897a61d",
       "revId": "e3ab2e30bc556d3ad09871a72354e976b40a11bc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
