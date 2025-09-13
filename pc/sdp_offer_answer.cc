@@ -3048,6 +3048,8 @@ void SdpOfferAnswerHandler::RemoveLocalIceCandidates(
 const SessionDescriptionInterface* SdpOfferAnswerHandler::local_description()
     const {
   RTC_DCHECK_RUN_ON(signaling_thread());
+  // TODO(tommi): Proxy or somehow make sure that the returned object is
+  // thread aware/safe.
   return pending_local_description_ ? pending_local_description_.get()
                                     : current_local_description_.get();
 }
@@ -3055,6 +3057,8 @@ const SessionDescriptionInterface* SdpOfferAnswerHandler::local_description()
 const SessionDescriptionInterface* SdpOfferAnswerHandler::remote_description()
     const {
   RTC_DCHECK_RUN_ON(signaling_thread());
+  // TODO(tommi): Proxy or somehow make sure that the returned object is
+  // thread aware/safe.
   return pending_remote_description_ ? pending_remote_description_.get()
                                      : current_remote_description_.get();
 }
