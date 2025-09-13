@@ -39,6 +39,7 @@
 #include "rtc_base/logging.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 #include "test/wait_until.h"
 
 namespace webrtc {
@@ -175,18 +176,26 @@ bool PeerConnectionWrapper::SetLocalDescription(
       error_out);
 }
 
+// The expectation is that SetLocalDescription() is called on a test thread
+// which is not the same as the signaling thread.
 bool PeerConnectionWrapper::SetLocalDescription(
     std::unique_ptr<SessionDescriptionInterface> desc,
     RTCError* error_out) {
-  auto observer = make_ref_counted<FakeSetLocalDescriptionObserver>();
+  RTC_DCHECK(!pc()->signaling_thread()->IsCurrent());
+  test::RunLoop loop;
+  RTCError error(RTCErrorType::INTERNAL_ERROR);
+  auto observer =
+      make_ref_counted<SetLocalDescriptionCallback>([&](RTCError err) {
+        loop.PostTask([&, err = std::move(err)]() {
+          error = std::move(err);
+          loop.Quit();
+        });
+      });
   pc()->SetLocalDescription(std::move(desc), observer);
-  EXPECT_THAT(
-      WaitUntil([&] { return observer->called(); }, ::testing::IsTrue()),
-      IsRtcOk());
-  bool ok = observer->error().ok();
+  loop.Run();
   if (error_out)
-    *error_out = std::move(observer->error());
-  return ok;
+    *error_out = error;
+  return error.ok();
 }
 
 bool PeerConnectionWrapper::SetRemoteDescription(
