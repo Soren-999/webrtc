@@ -1426,18 +1426,92 @@ void PeerConnection::CreateAnswer(CreateSessionDescriptionObserver* observer,
   sdp_handler_->CreateAnswer(observer, options);
 }
 
-void PeerConnection::SetLocalDescription(
-    SetSessionDescriptionObserver* observer,
-    SessionDescriptionInterface* desc_ptr) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetLocalDescription(observer, desc_ptr);
+template <typename Observer,
+          typename std::enable_if_t<
+              std::is_same_v<Observer, SetSessionDescriptionObserver*>,
+              bool> = true>
+void ReportFailure(Observer& o, RTCError error) {
+  // TODO(tommi): Wrap in scoped_refptr<> and use PostTask?
+  o->OnFailure(error);
+}
+
+template <
+    typename Observer,
+    typename std::enable_if_t<
+        std::is_same_v<Observer,
+                       scoped_refptr<SetLocalDescriptionObserverInterface>>,
+        bool> = true>
+void ReportFailure(Observer& o, RTCError error) {
+  // TODO(tommi): PostTask?
+  o->OnSetLocalDescriptionComplete(error);
+}
+template <
+    typename Observer,
+    typename std::enable_if_t<
+        std::is_same_v<Observer,
+                       scoped_refptr<SetRemoteDescriptionObserverInterface>>,
+        bool> = true>
+void ReportFailure(Observer& o, RTCError error) {
+  // TODO(tommi): PostTask?
+  o->OnSetRemoteDescriptionComplete(error);
+}
+
+template <typename Observer, typename Description>
+bool CheckValidArgs(Observer& observer, Description& desc) {
+  if (!observer) {
+    RTC_LOG(LS_ERROR) << "Observer is NULL.";
+    return false;
+  } else if (!desc) {
+    ReportFailure<Observer>(observer, RTCError(RTCErrorType::INVALID_PARAMETER,
+                                               "SessionDescription is NULL."));
+    return false;
+  }
+  return true;
 }
 
 void PeerConnection::SetLocalDescription(
+    SetSessionDescriptionObserver* observer,
+    SessionDescriptionInterface* desc) {
+  // TODO(tommi): Remove the matching checks in SdpOfferAnswerHandler.
+  if (!CheckValidArgs(observer, desc))
+    return;
+
+  desc->RelinquishThreadOwnership();
+
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetLocalDescription(observer, desc);
+  } else {
+    signaling_thread()->PostTask(SafeTask(
+        signaling_thread_safety_.flag(), [this, desc, observer]() mutable {
+          RTC_DCHECK_RUN_ON(signaling_thread());
+          sdp_handler_->SetLocalDescription(observer, desc);
+        }));
+  }
+}
+
+// This method bypasses the proxy, so can be called from any thread.
+void PeerConnection::SetLocalDescription(
     std::unique_ptr<SessionDescriptionInterface> desc,
     scoped_refptr<SetLocalDescriptionObserverInterface> observer) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetLocalDescription(std::move(desc), observer);
+  // TODO(tommi): Remove the matching checks in SdpOfferAnswerHandler.
+  if (!CheckValidArgs(observer, desc))
+    return;
+
+  desc->RelinquishThreadOwnership();
+
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetLocalDescription(std::move(desc), observer);
+  } else {
+    signaling_thread()->PostTask(
+        SafeTask(signaling_thread_safety_.flag(),
+                 [this, desc = std::move(desc),
+                  observer = std::move(observer)]() mutable {
+                   RTC_DCHECK_RUN_ON(signaling_thread());
+                   sdp_handler_->SetLocalDescription(std::move(desc), observer);
+                 }));
+  }
 }
 
 void PeerConnection::SetLocalDescription(
@@ -1454,16 +1528,42 @@ void PeerConnection::SetLocalDescription(
 
 void PeerConnection::SetRemoteDescription(
     SetSessionDescriptionObserver* observer,
-    SessionDescriptionInterface* desc_ptr) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetRemoteDescription(observer, desc_ptr);
+    SessionDescriptionInterface* desc) {
+  // TODO(tommi): Remove the matching checks in SdpOfferAnswerHandler.
+  if (!CheckValidArgs(observer, desc))
+    return;
+  desc->RelinquishThreadOwnership();
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetRemoteDescription(observer, desc);
+  } else {
+    signaling_thread()->PostTask(SafeTask(
+        signaling_thread_safety_.flag(), [this, desc, observer]() mutable {
+          RTC_DCHECK_RUN_ON(signaling_thread());
+          sdp_handler_->SetRemoteDescription(observer, desc);
+        }));
+  }
 }
 
 void PeerConnection::SetRemoteDescription(
     std::unique_ptr<SessionDescriptionInterface> desc,
     scoped_refptr<SetRemoteDescriptionObserverInterface> observer) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetRemoteDescription(std::move(desc), observer);
+  // TODO(tommi): Remove the matching checks in SdpOfferAnswerHandler.
+  if (!CheckValidArgs(observer, desc))
+    return;
+  desc->RelinquishThreadOwnership();
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetRemoteDescription(std::move(desc), observer);
+  } else {
+    signaling_thread()->PostTask(SafeTask(
+        signaling_thread_safety_.flag(),
+        [this, desc = std::move(desc),
+         observer = std::move(observer)]() mutable {
+          RTC_DCHECK_RUN_ON(signaling_thread());
+          sdp_handler_->SetRemoteDescription(std::move(desc), observer);
+        }));
+  }
 }
 
 PeerConnectionInterface::RTCConfiguration PeerConnection::GetConfiguration() {
@@ -1735,37 +1835,41 @@ scoped_refptr<SctpTransportInterface> PeerConnection::GetSctpTransport() const {
 }
 
 const SessionDescriptionInterface* PeerConnection::local_description() const {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  return sdp_handler_->local_description();
+  return HandleSessionDescriptionAccesssor<
+      &SdpStateProvider::local_description>(local_description_clone_);
 }
 
 const SessionDescriptionInterface* PeerConnection::remote_description() const {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  return sdp_handler_->remote_description();
+  return HandleSessionDescriptionAccesssor<
+      &SdpStateProvider::remote_description>(remote_description_clone_);
 }
 
 const SessionDescriptionInterface* PeerConnection::current_local_description()
     const {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  return sdp_handler_->current_local_description();
+  return HandleSessionDescriptionAccesssor<
+      &SdpStateProvider::current_local_description>(
+      current_local_description_clone_);
 }
 
 const SessionDescriptionInterface* PeerConnection::current_remote_description()
     const {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  return sdp_handler_->current_remote_description();
+  return HandleSessionDescriptionAccesssor<
+      &SdpStateProvider::current_remote_description>(
+      current_remote_description_clone_);
 }
 
 const SessionDescriptionInterface* PeerConnection::pending_local_description()
     const {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  return sdp_handler_->pending_local_description();
+  return HandleSessionDescriptionAccesssor<
+      &SdpStateProvider::pending_local_description>(
+      pending_local_description_clone_);
 }
 
 const SessionDescriptionInterface* PeerConnection::pending_remote_description()
     const {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  return sdp_handler_->pending_remote_description();
+  return HandleSessionDescriptionAccesssor<
+      &SdpStateProvider::pending_remote_description>(
+      pending_remote_description_clone_);
 }
 
 void PeerConnection::Close() {
