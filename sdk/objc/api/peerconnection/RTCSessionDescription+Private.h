@@ -35,7 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (std::string)stdStringForType:(RTCSdpType)type;
 
-+ (RTCSdpType)typeForStdString:(const std::string &)string;
++ (RTCSdpType)typeForSdpType:(webrtc::SdpType)type;
 
 @end
 

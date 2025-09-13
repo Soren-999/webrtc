@@ -241,6 +241,7 @@ class RTC_EXPORT SessionDescriptionInterface {
 
   // kOffer/kPrAnswer/kAnswer
   // TODO(steveanton): Remove this in favor of `GetType` that returns SdpType.
+  [[deprecated("Prefer GetType()")]]
   virtual std::string type() const = 0;
 
   // Adds the specified candidate to the description.

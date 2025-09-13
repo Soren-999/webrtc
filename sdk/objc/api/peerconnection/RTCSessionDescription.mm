@@ -26,11 +26,6 @@
   return [NSString stringForStdString:string];
 }
 
-+ (RTCSdpType)typeForString:(NSString *)string {
-  std::string typeString = string.stdString;
-  return [[self class] typeForStdString:typeString];
-}
-
 - (instancetype)initWithType:(RTCSdpType)type sdp:(NSString *)sdp {
   self = [super init];
   if (self) {
@@ -70,7 +65,7 @@
   NSParameterAssert(nativeDescription);
   std::string sdp;
   nativeDescription->ToString(&sdp);
-  RTCSdpType type = [[self class] typeForStdString:nativeDescription->type()];
+  RTCSdpType type = [[self class] typeForSdpType:nativeDescription->GetType()];
 
   return [self initWithType:type sdp:[NSString stringForStdString:sdp]];
 }
@@ -88,14 +83,14 @@
   }
 }
 
-+ (RTCSdpType)typeForStdString:(const std::string &)string {
-  if (string == webrtc::SessionDescriptionInterface::kOffer) {
++ (RTCSdpType)typeForSdpType:(webrtc::SdpType)type {
+  if (type == webrtc::SdpType::kOffer) {
     return RTCSdpTypeOffer;
-  } else if (string == webrtc::SessionDescriptionInterface::kPrAnswer) {
+  } else if (type == webrtc::SdpType::kPrAnswer) {
     return RTCSdpTypePrAnswer;
-  } else if (string == webrtc::SessionDescriptionInterface::kAnswer) {
+  } else if (type == webrtc::SdpType::kAnswer) {
     return RTCSdpTypeAnswer;
-  } else if (string == webrtc::SessionDescriptionInterface::kRollback) {
+  } else if (type == webrtc::SdpType::kRollback) {
     return RTCSdpTypeRollback;
   } else {
     RTC_DCHECK_NOTREACHED();
