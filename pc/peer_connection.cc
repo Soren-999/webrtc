@@ -1428,16 +1428,61 @@ void PeerConnection::CreateAnswer(CreateSessionDescriptionObserver* observer,
 
 void PeerConnection::SetLocalDescription(
     SetSessionDescriptionObserver* observer,
-    SessionDescriptionInterface* desc_ptr) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetLocalDescription(observer, desc_ptr);
+    SessionDescriptionInterface* desc) {
+  // TODO(tommi): These error checks are from `DoSetLocalDescription`.
+  // They don't need to be in both places.
+  if (!observer) {
+    RTC_LOG(LS_ERROR) << "SetLocalDescription - observer is NULL.";
+    return;
+  } else if (!desc) {
+    observer->OnFailure(RTCError(RTCErrorType::INVALID_PARAMETER,
+                                 "SessionDescription is NULL."));
+    return;
+  }
+
+  desc->RelinquishThreadOwnership();
+
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetLocalDescription(observer, desc);
+  } else {
+    signaling_thread()->PostTask(SafeTask(
+        signaling_thread_safety_.flag(), [this, desc, observer]() mutable {
+          RTC_DCHECK_RUN_ON(signaling_thread());
+          sdp_handler_->SetLocalDescription(observer, desc);
+        }));
+  }
 }
 
+// This method bypasses the proxy, so can be called from any thread.
 void PeerConnection::SetLocalDescription(
     std::unique_ptr<SessionDescriptionInterface> desc,
     scoped_refptr<SetLocalDescriptionObserverInterface> observer) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetLocalDescription(std::move(desc), observer);
+  // TODO(tommi): These error checks are from `DoSetLocalDescription`.
+  // They don't need to be in both places.
+  if (!observer) {
+    RTC_LOG(LS_ERROR) << "SetLocalDescription - observer is NULL.";
+    return;
+  } else if (!desc) {
+    observer->OnSetLocalDescriptionComplete(
+        RTCError(RTCErrorType::INTERNAL_ERROR, "SessionDescription is NULL."));
+    return;
+  }
+
+  desc->RelinquishThreadOwnership();
+
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetLocalDescription(std::move(desc), observer);
+  } else {
+    signaling_thread()->PostTask(
+        SafeTask(signaling_thread_safety_.flag(),
+                 [this, desc = std::move(desc),
+                  observer = std::move(observer)]() mutable {
+                   RTC_DCHECK_RUN_ON(signaling_thread());
+                   sdp_handler_->SetLocalDescription(std::move(desc), observer);
+                 }));
+  }
 }
 
 void PeerConnection::SetLocalDescription(
@@ -1454,16 +1499,50 @@ void PeerConnection::SetLocalDescription(
 
 void PeerConnection::SetRemoteDescription(
     SetSessionDescriptionObserver* observer,
-    SessionDescriptionInterface* desc_ptr) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetRemoteDescription(observer, desc_ptr);
+    SessionDescriptionInterface* desc) {
+  if (!desc) {
+    if (observer) {
+      observer->OnFailure(RTCError(RTCErrorType::INVALID_PARAMETER,
+                                   "SessionDescription is NULL."));
+    }
+    return;
+  }
+  desc->RelinquishThreadOwnership();
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetRemoteDescription(observer, desc);
+  } else {
+    signaling_thread()->PostTask(SafeTask(
+        signaling_thread_safety_.flag(), [this, desc, observer]() mutable {
+          RTC_DCHECK_RUN_ON(signaling_thread());
+          sdp_handler_->SetRemoteDescription(observer, desc);
+        }));
+  }
 }
 
 void PeerConnection::SetRemoteDescription(
     std::unique_ptr<SessionDescriptionInterface> desc,
     scoped_refptr<SetRemoteDescriptionObserverInterface> observer) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetRemoteDescription(std::move(desc), observer);
+  if (!desc) {
+    if (observer) {
+      observer->OnSetRemoteDescriptionComplete(RTCError(
+          RTCErrorType::INVALID_PARAMETER, "SessionDescription is NULL."));
+    }
+    return;
+  }
+  desc->RelinquishThreadOwnership();
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetRemoteDescription(std::move(desc), observer);
+  } else {
+    signaling_thread()->PostTask(SafeTask(
+        signaling_thread_safety_.flag(),
+        [this, desc = std::move(desc),
+         observer = std::move(observer)]() mutable {
+          RTC_DCHECK_RUN_ON(signaling_thread());
+          sdp_handler_->SetRemoteDescription(std::move(desc), observer);
+        }));
+  }
 }
 
 PeerConnectionInterface::RTCConfiguration PeerConnection::GetConfiguration() {
