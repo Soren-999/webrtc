@@ -128,10 +128,10 @@ PROXY_METHOD2(void,
               CreateAnswer,
               CreateSessionDescriptionObserver*,
               const RTCOfferAnswerOptions&)
-PROXY_METHOD2(void,
-              SetLocalDescription,
-              std::unique_ptr<SessionDescriptionInterface>,
-              scoped_refptr<SetLocalDescriptionObserverInterface>)
+BYPASS_PROXY_METHOD2(void,
+                     SetLocalDescription,
+                     std::unique_ptr<SessionDescriptionInterface>,
+                     scoped_refptr<SetLocalDescriptionObserverInterface>)
 PROXY_METHOD1(void,
               SetLocalDescription,
               scoped_refptr<SetLocalDescriptionObserverInterface>)

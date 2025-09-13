@@ -1433,11 +1433,32 @@ void PeerConnection::SetLocalDescription(
   sdp_handler_->SetLocalDescription(observer, desc_ptr);
 }
 
+// This method bypasses the proxy, so can be called from any thread.
 void PeerConnection::SetLocalDescription(
     std::unique_ptr<SessionDescriptionInterface> desc,
     scoped_refptr<SetLocalDescriptionObserverInterface> observer) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  sdp_handler_->SetLocalDescription(std::move(desc), observer);
+  // TODO(tommi): These error checks are from `DoSetLocalDescription`.
+  // They don't need to be in both places.
+  if (!observer) {
+    RTC_LOG(LS_ERROR) << "SetLocalDescription - observer is NULL.";
+    return;
+  } else if (!desc) {
+    observer->OnSetLocalDescriptionComplete(
+        RTCError(RTCErrorType::INTERNAL_ERROR, "SessionDescription is NULL."));
+    return;
+  }
+
+  desc->RelinquishThreadOwnership();
+
+  if (signaling_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    sdp_handler_->SetLocalDescription(std::move(desc), observer);
+  } else {
+    signaling_thread()->BlockingCall([&] {
+      RTC_DCHECK_RUN_ON(signaling_thread());
+      sdp_handler_->SetLocalDescription(std::move(desc), observer);
+    });
+  }
 }
 
 void PeerConnection::SetLocalDescription(
