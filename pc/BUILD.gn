@@ -2334,6 +2334,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:scoped_refptr",
       "../rtc_base:checks",
       "../rtc_base:logging",
+      "../test:run_loop",
       "../test:test_support",
       "../test:wait_until",
     ]
