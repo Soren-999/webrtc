@@ -24,6 +24,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/data_channel_interface.h"
 #include "api/jsep.h"
 #include "api/legacy_stats_types.h"
@@ -350,10 +351,18 @@ class MockSetSessionDescriptionObserver : public SetSessionDescriptionObserver {
   std::string error_;
 };
 
+// Warning: Using this class in a way that polls the `called()` method
+// on one thread to wait for a call to `OnSetLocalDescriptionComplete()`
+// to happen on a different thread, is not a thread safe thing to do.
+// It will trigger errors on tsan bots, unless masked by other behavior.
+// Instead of doing that, consider using SetLocalDescriptionCallback
+// instead together with something like a RunLoop instance that waits
+// on the original thread.
 class FakeSetLocalDescriptionObserver
     : public SetLocalDescriptionObserverInterface {
  public:
   bool called() const { return error_.has_value(); }
+
   RTCError& error() {
     RTC_DCHECK(error_.has_value());
     return *error_;
@@ -367,6 +376,21 @@ class FakeSetLocalDescriptionObserver
  private:
   // Set on complete, on success this is set to an RTCError::OK() error.
   std::optional<RTCError> error_;
+};
+
+class SetLocalDescriptionCallback
+    : public SetLocalDescriptionObserverInterface {
+ public:
+  explicit SetLocalDescriptionCallback(
+      absl::AnyInvocable<void(RTCError) &&> on_complete)
+      : on_complete_(std::move(on_complete)) {}
+
+ private:
+  void OnSetLocalDescriptionComplete(RTCError error) override {
+    std::move(on_complete_)(error);
+  }
+
+  absl::AnyInvocable<void(RTCError) &&> on_complete_;
 };
 
 class FakeSetRemoteDescriptionObserver
