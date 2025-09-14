@@ -510,8 +510,8 @@ TEST_P(PeerConnectionSignalingTest,
   auto callee = CreatePeerConnection();
 
   auto original_offer = caller->CreateOfferAndSetAsLocal();
-  const std::string original_id = original_offer->session_id();
-  const std::string original_version = original_offer->session_version();
+  const auto original_id = original_offer->session_id();
+  const auto original_version = original_offer->session_version();
 
   ASSERT_TRUE(callee->SetRemoteDescription(std::move(original_offer)));
   ASSERT_TRUE(caller->SetRemoteDescription(callee->CreateAnswer()));
@@ -533,8 +533,8 @@ TEST_P(PeerConnectionSignalingTest,
   ASSERT_TRUE(callee->SetRemoteDescription(caller->CreateOfferAndSetAsLocal()));
 
   auto original_answer = callee->CreateAnswer();
-  const std::string original_id = original_answer->session_id();
-  const std::string original_version = original_answer->session_version();
+  const auto original_id = original_answer->session_id();
+  const auto original_version = original_answer->session_version();
 
   // Add track to get a different answer.
   callee->AddAudioTrack("a");
