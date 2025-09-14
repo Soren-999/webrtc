@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fffbcf7_eb2c7ea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-14T06:44:04Z",
+      "side": 1,
+      "message": "Seems like an OK thing to do, but I\u0027m not sure it will accomplish what\u0027s needed.\nThe last_created_ members were added by fippo very recently as part of his SDP munge detection work - they are used to catch differences between the created SDP and the SDP passed in to SetLocalDescription(). They\u0027re not the copies that are stored in local_description/remote_description and get candidates added to them.\n\nStill +1, because it makes sense.",
+      "revId": "4c18932dac61dc13b3ed93b5f76c7eadfc8bc6f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ab61b8_92418793",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-14T06:44:04Z",
+      "side": 1,
+      "message": "```suggestion\n// offer/answer can be stored.\n// This object can be used only once.\n```\nFrom looking at the invoking code, I think this is true, but adding the std::moves of the callbacks makes it impossible to use twice.",
+      "revId": "4c18932dac61dc13b3ed93b5f76c7eadfc8bc6f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
