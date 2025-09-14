@@ -260,7 +260,7 @@ class SessionDescriptionInternal {
 // and is therefore not expected to be thread safe.
 //
 // An instance can be created by CreateSessionDescription.
-class RTC_EXPORT SessionDescriptionInterface
+class RTC_EXPORT SessionDescriptionInterface final
     : protected SessionDescriptionInternal {
  public:
   // TODO(tommi): Expose a Create() method instead of having the
@@ -278,7 +278,7 @@ class RTC_EXPORT SessionDescriptionInterface
   static const char kAnswer[];
   static const char kRollback[];
 
-  virtual ~SessionDescriptionInterface() {}
+  ~SessionDescriptionInterface() = default;
 
   SessionDescriptionInterface(const SessionDescriptionInterface&) = delete;
   SessionDescriptionInterface& operator=(const SessionDescriptionInterface&) =
