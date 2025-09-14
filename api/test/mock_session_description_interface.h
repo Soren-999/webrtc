@@ -30,17 +30,6 @@ class [[deprecated(
  public:
   MockSessionDescriptionInterface()
       : SessionDescriptionInterface(SdpType::kRollback, nullptr, "", "") {}
-  MOCK_METHOD(std::unique_ptr<SessionDescriptionInterface>,
-              Clone,
-              (),
-              (const, override));
-  MOCK_METHOD(bool, AddCandidate, (const IceCandidate*), (override));
-  MOCK_METHOD(bool, RemoveCandidate, (const IceCandidate*), (override));
-  MOCK_METHOD(const IceCandidateCollection*,
-              candidates,
-              (size_t),
-              (const, override));
-  MOCK_METHOD(bool, ToString, (std::string*), (const, override));
 };
 
 #pragma clang diagnostic push
