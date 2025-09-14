@@ -931,6 +931,9 @@ class VoiceMediaReceiveChannelInterface : public MediaReceiveChannelInterface {
   virtual bool SetDefaultOutputVolume(double volume) = 0;
   virtual void SetRawAudioSink(uint32_t ssrc,
                                std::unique_ptr<AudioSinkInterface> sink) = 0;
+  virtual void SetAudioLevelCallback(
+      std::optional<uint32_t> ssrc,
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback) = 0;
   virtual void SetDefaultRawAudioSink(
       std::unique_ptr<AudioSinkInterface> sink) = 0;
   virtual bool GetStats(VoiceMediaReceiveInfo* stats, bool reset_legacy) = 0;
