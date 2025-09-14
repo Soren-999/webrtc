@@ -134,8 +134,8 @@ std::unique_ptr<SessionDescriptionInterface> CreateSessionDescription(
 
 std::unique_ptr<SessionDescriptionInterface> CreateSessionDescription(
     SdpType type,
-    const std::string& session_id,
-    const std::string& session_version,
+    absl::string_view session_id,
+    absl::string_view session_version,
     std::unique_ptr<SessionDescription> description) {
   if (!description && type != SdpType::kRollback)
     return nullptr;

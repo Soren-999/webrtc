@@ -3134,8 +3134,12 @@ void PeerConnection::RunOnSignalingThread(absl::AnyInvocable<void() &&> task) {
   if (signaling_thread()->IsCurrent()) {
     std::move(task)();
   } else {
+#if 0
     signaling_thread()->PostTask(
         SafeTask(signaling_thread_safety_.flag(), std::move(task)));
+#else
+    signaling_thread()->BlockingCall([&] { std::move(task)(); });
+#endif
   }
 }
 
