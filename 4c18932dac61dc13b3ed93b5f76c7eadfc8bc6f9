@@ -33,6 +33,24 @@
       "message": "```suggestion\n// offer/answer can be stored.\n// This object can be used only once.\n```\nFrom looking at the invoking code, I think this is true, but adding the std::moves of the callbacks makes it impossible to use twice.",
       "revId": "4c18932dac61dc13b3ed93b5f76c7eadfc8bc6f9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081005eb_1ee22815",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-14T07:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ab61b8_92418793",
+      "revId": "4c18932dac61dc13b3ed93b5f76c7eadfc8bc6f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
