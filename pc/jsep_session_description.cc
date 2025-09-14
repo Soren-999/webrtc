@@ -196,13 +196,6 @@ std::string SessionDescriptionInterface::ToString() const {
   return SdpSerialize(*this);
 }
 
-JsepSessionDescription::JsepSessionDescription(SdpType type)
-    : SessionDescriptionInterface(type,
-                                  nullptr,
-                                  absl::string_view(),
-                                  absl::string_view()) {}
-JsepSessionDescription::~JsepSessionDescription() = default;
-
 std::unique_ptr<SessionDescriptionInterface>
 SessionDescriptionInterface::Clone() const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);

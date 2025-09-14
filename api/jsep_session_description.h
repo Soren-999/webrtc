@@ -22,27 +22,4 @@
 #include "absl/strings/string_view.h"
 #include "api/jsep.h"
 
-namespace webrtc {
-
-class SessionDescription;
-
-class [[deprecated(
-    "Use SessionDescriptionInterface and related factory functions instead.")]]
-JsepSessionDescription final : public SessionDescriptionInterface {
- public:
-  // TODO: bugs.webrtc.org/442220720 - Remove this constructor and make sure
-  // that JsepSessionDescription can only be constructed with a valid
-  // SessionDescription object (with the exception of kRollback).
-  [[deprecated(
-      "JsepSessionDescription needs to be initialized with a valid description "
-      "object")]]
-  explicit JsepSessionDescription(SdpType type);
-  ~JsepSessionDescription() override;
-
-  JsepSessionDescription(const JsepSessionDescription&) = delete;
-  JsepSessionDescription& operator=(const JsepSessionDescription&) = delete;
-};
-
-}  // namespace webrtc
-
 #endif  // API_JSEP_SESSION_DESCRIPTION_H_
