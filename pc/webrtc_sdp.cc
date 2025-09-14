@@ -3238,11 +3238,11 @@ std::string SdpSerialize(const SessionDescriptionInterface& jdesc) {
   // <unicast-address>
   StringBuilder os;
   InitLine(kLineTypeOrigin, kSessionOriginUsername, &os);
-  const std::string& session_id =
+  const absl::string_view session_id =
       jdesc.session_id().empty() ? kSessionOriginSessionId : jdesc.session_id();
-  const std::string& session_version = jdesc.session_version().empty()
-                                           ? kSessionOriginSessionVersion
-                                           : jdesc.session_version();
+  const absl::string_view session_version = jdesc.session_version().empty()
+                                                ? kSessionOriginSessionVersion
+                                                : jdesc.session_version();
   os << " " << session_id << " " << session_version << " "
      << kSessionOriginNettype << " " << kSessionOriginAddrtype << " "
      << kSessionOriginAddress;
