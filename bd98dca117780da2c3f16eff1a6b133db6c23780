@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c920680a_5c37f5ec",
+        "filename": "pc/test/mock_peer_connection_observers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-15T08:28:52Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be simpler to guard with a mutex than with a thread hop?",
+      "fixSuggestions": [
+        {
+          "fixId": "32391701_07b3029a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/mock_peer_connection_observers.h",
+              "range": {
+                "startLine": 364,
+                "startChar": 0,
+                "endLine": 367,
+                "endChar": 0
+              },
+              "replacement": "  FakeDescriptionObserver() \u003d default;\n"
+            },
+            {
+              "path": "pc/test/mock_peer_connection_observers.h",
+              "range": {
+                "startLine": 369,
+                "startChar": 0,
+                "endLine": 370,
+                "endChar": 0
+              },
+              "replacement": "    MutexLock lock(\u0026mutex_);\n"
+            },
+            {
+              "path": "pc/test/mock_peer_connection_observers.h",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "    MutexLock lock(\u0026mutex_);\n"
+            },
+            {
+              "path": "pc/test/mock_peer_connection_observers.h",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 390,
+                "endChar": 0
+              },
+              "replacement": "    MutexLock lock(\u0026mutex_);\n    error_ \u003d std::move(error);\n"
+            },
+            {
+              "path": "pc/test/mock_peer_connection_observers.h",
+              "range": {
+                "startLine": 393,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "  mutable Mutex mutex_;\n  std::optional\u003cRTCError\u003e error_ RTC_GUARDED_BY(mutex_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd98dca117780da2c3f16eff1a6b133db6c23780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
