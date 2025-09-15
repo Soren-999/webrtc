@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836bc7a8_8b4e87a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T12:38:28Z",
+      "side": 1,
+      "message": "Nit. Sad that we can\u0027t do it for all :-)",
+      "revId": "4189687403d25aa4874feb8f57271e58413e8c82",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
