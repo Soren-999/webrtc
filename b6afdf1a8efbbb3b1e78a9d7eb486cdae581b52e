@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c5e36e2_45a4cc72",
+        "filename": "video/corruption_detection/evaluation/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-09-15T11:10:04Z",
+      "side": 1,
+      "message": "I am getting this error:\n```\nIn file included from ../../video/corruption_detection/evaluation/qp_parser_unittest.cc:11:\nIn file included from ../../video/corruption_detection/evaluation/qp_parser.h:21:\n../../third_party/libgav1/src/src/buffer_pool.h:29:10: fatal error: \u0027src/dsp/common.h\u0027 file not found\n   29 | #include \"src/dsp/common.h\"\n      |          ^~~~~~~~~~~~~~~~~~\n1 error generated.\n[15/52] LINK ./modules_unittests\nninja: build stopped: subcommand failed.\n```\n\nwhich is the same if I do `//third_party/libgav1:libgav1_parser` or `//third_party/libgav1_parser` or `+//third_party/libgav1:libgav1_parser` etc.\n\nI think it is because of how libgav1 is imported in Chromium: https://source.chromium.org/chromium/chromium/src/+/main:third_party/libgav1/BUILD.gn;l\u003d57;drc\u003deef8347cbe61c690cadb05c68b65c6872c70107e. It does not have the `src/dsp/common.h` in sources. It looks like Chromium only uses libgav1 for parsing as well and therefore just use a subset of the files.",
+      "parentUuid": "8b3bd55f_713f2987",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "b6afdf1a8efbbb3b1e78a9d7eb486cdae581b52e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1bb3b1e_e739058c",
         "filename": "video/corruption_detection/evaluation/qp_parser.h",
         "patchSetId": 1
