@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce5827c_a38818b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T12:26:11Z",
+      "side": 1,
+      "message": "Suggesting a way to ensure the \"two clients\" problem doesn\u0027t happen.",
+      "revId": "e2efa85a7849e2f731fb337ac72f1d556216c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028532fb_ae5b0cfd",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 52
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T12:26:11Z",
+      "side": 1,
+      "message": "Suggestion:\n// For consistency, all calls using the clones must be made from a single thread.\nSequenceChecker clone_checker_(SequenceChecker::kDetached);",
+      "revId": "e2efa85a7849e2f731fb337ac72f1d556216c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a5778f_71d76cb4",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 52
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T12:26:11Z",
+      "side": 1,
+      "message": "RTC_GUARDED_BY_(\u0026clone_checker_);",
+      "revId": "e2efa85a7849e2f731fb337ac72f1d556216c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
