@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68dee385_07a6d540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T11:49:10Z",
+      "side": 1,
+      "message": "I understand this. I can\u0027t say I like this (for reasons mentioned in chat), but it seems like a net improvement over the status quo.\n\nBut still... comments.",
+      "revId": "71354f8692a26206a977f334336efe9d762a6548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8080e2d6_2c1891f3",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T11:49:10Z",
+      "side": 1,
+      "message": "This is actually the common case where a client constructs a description from a string form and then passes it in via SetLocalDescription / SetRemoteDescription.\nAny time the argument is passed across a thread boundary, it seems like Relinquish needs to be called.",
+      "revId": "71354f8692a26206a977f334336efe9d762a6548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e14266c_591617c2",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T11:49:10Z",
+      "side": 1,
+      "message": "```suggestion\n  const SessionDescriptionInterface* HandleSessionDescriptionAccessor(\n```",
+      "revId": "71354f8692a26206a977f334336efe9d762a6548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9421759a_7a0bd7c6",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T11:49:10Z",
+      "side": 1,
+      "message": "If I really want to be confusing here, I\u0027ll invoke the scenario where there are TWO non-signaling threads that access the description. Are we sure that one copy will suffice?\n\nWhen the second thread calls the function, the copy made for the first thread will turn into a pointer to unallocated memory. Is that OK?\n\nWe\u0027re cloning on every cross-thread access, which is probably unavoidable.",
+      "revId": "71354f8692a26206a977f334336efe9d762a6548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

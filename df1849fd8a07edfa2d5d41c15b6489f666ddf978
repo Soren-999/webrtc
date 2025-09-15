@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa93c69_bd9e887a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T11:49:10Z",
+      "side": 0,
+      "message": "makes me nervous (changed behavior), but I don\u0027t think there\u0027s a good case for not having an observer here.",
+      "revId": "df1849fd8a07edfa2d5d41c15b6489f666ddf978",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
