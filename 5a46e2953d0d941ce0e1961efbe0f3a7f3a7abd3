@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1b6a1e_5e53be19",
+        "filename": "api/DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-15T10:26:04Z",
+      "side": 1,
+      "message": "side note... wonder if it would be possible to use c++20 attribute `[[no_unique_address]]` directly, or if there are still some toolchains where it is not supported.\n\nIf we can use it directly, then there will be no need for extra include, extra dependency, and extra DEPS exception.",
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c945d7_47c02daf",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-15T10:26:04Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Access_Control\n\n“Make classes\u0027 data members private, unless they are constants.”\n\nif derived classes need access to it, add a protected accessor.",
+      "range": {
+        "startLine": 247,
+        "startChar": 52,
+        "endLine": 247,
+        "endChar": 53
+      },
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee24dee_ac928d99",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-15T10:26:04Z",
+      "side": 1,
+      "message": "may be document with nullability annotation if this member (and matching constructor parameter) can be null.",
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b88fe2_9c9a350b",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-15T10:26:04Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Inheritance\n\n“When using inheritance, make it public.”\n\nalternatively use composition instead of inheritance",
+      "range": {
+        "startLine": 264,
+        "startChar": 6,
+        "endLine": 264,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "572143b5_7354c416",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/jsep.h",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "    : public SessionDescriptionInternal {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa2ba11_f05ec917",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-15T10:26:04Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Declaration_Order\n\n“A class definition should usually start with a public: section, followed by protected:, then private:.”\n\nwhy protected section is before public in this class?",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "68042e14_6413763c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/jsep.h",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/jsep.h",
+              "range": {
+                "startLine": 349,
+                "startChar": 0,
+                "endLine": 349,
+                "endChar": 0
+              },
+              "replacement": "\n protected:\n  explicit SessionDescriptionInterface(\n      SdpType type,\n      std::unique_ptr\u003cSessionDescription\u003e description,\n      absl::string_view id,\n      absl::string_view version);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae486b6b_c38a0b10",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-15T10:26:04Z",
+      "side": 1,
+      "message": "personally I think using \"\" is more readable.",
+      "range": {
+        "startLine": 185,
+        "startChar": 34,
+        "endLine": 185,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec6f1572_b5887d41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_session_description.cc",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "                                  nullptr, \"\", \"\") {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
