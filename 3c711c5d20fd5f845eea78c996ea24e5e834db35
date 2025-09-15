@@ -16,6 +16,24 @@
       "message": "LGTM. I don\u0027t have vote powers on this repo though.",
       "revId": "3c711c5d20fd5f845eea78c996ea24e5e834db35",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c32d056_ed047851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6193
+      },
+      "writtenOn": "2025-09-15T08:52:29Z",
+      "side": 1,
+      "message": "Thanks, I just wanted to confirm the realms config was compliant.",
+      "parentUuid": "2b93e2af_68300217",
+      "revId": "3c711c5d20fd5f845eea78c996ea24e5e834db35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
