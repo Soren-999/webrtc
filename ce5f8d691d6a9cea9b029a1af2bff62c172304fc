@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7914ba_51b4615c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T16:17:14Z",
+      "side": 1,
+      "message": "Done a quick pass, tomorrow I will look at the C++.",
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6635dcbc_8dcbc5f1",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T16:17:14Z",
+      "side": 1,
+      "message": "Nit: extra space.",
+      "range": {
+        "startLine": 774,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 2
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c8c761_672f88a2",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T16:17:14Z",
+      "side": 1,
+      "message": "Nit: extra space.",
+      "range": {
+        "startLine": 840,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 4
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5743765_7725f475",
+        "filename": "build_overrides/build.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T16:17:14Z",
+      "side": 1,
+      "message": "Is this something we need to default to https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/.gn;l\u003d43;drc\u003d92434d8574e847c2a9d7d5c4e944d2090afdb9a3?\n\nIIUC, this only affects standalone WebRTC, not the Chromium build, where we use Chromium\u0027s defaults.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 45
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01be4eb3_16300d68",
+        "filename": "modules/audio_processing/aec3/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T16:17:14Z",
+      "side": 1,
+      "message": "Why not residual_echo_estimator.proto (same for the target name)? Since we have residual_echo_estimator, I think we can avoid the acronym.",
+      "range": {
+        "startLine": 295,
+        "startChar": 17,
+        "endLine": 295,
+        "endChar": 20
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8e7979_00b88bb0",
+        "filename": "modules/audio_processing/aec3/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T16:17:14Z",
+      "side": 1,
+      "message": "This should be `poisonous`, allow_poison will be used by the binary depending on it (e.g. unit tests).",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 16
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
