@@ -74,6 +74,24 @@
       ],
       "revId": "bd98dca117780da2c3f16eff1a6b133db6c23780",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4584530c_8cd89249",
+        "filename": "pc/test/mock_peer_connection_observers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T09:09:27Z",
+      "side": 1,
+      "message": "Thanks. I prefer a thread hop over adding more Mutex usage. These test classes could be done differently, e.g. by supporting a callback object, but this CL just fixes the current implementation.",
+      "parentUuid": "c920680a_5c37f5ec",
+      "revId": "bd98dca117780da2c3f16eff1a6b133db6c23780",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
