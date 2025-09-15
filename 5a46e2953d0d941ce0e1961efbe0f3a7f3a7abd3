@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7454320d_49e7096d",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T11:16:15Z",
+      "side": 1,
+      "message": "I added documentation that explains why the variable is protected right now and when it will be made private. Since the SessionDescriptionInterface implementation is currently in 4 classes (including the mock class) and a few different build targets.",
+      "parentUuid": "d7c945d7_47c02daf",
+      "range": {
+        "startLine": 247,
+        "startChar": 52,
+        "endLine": 247,
+        "endChar": 53
+      },
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3ee24dee_ac928d99",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-09-15T10:26:04Z",
       "side": 1,
       "message": "may be document with nullability annotation if this member (and matching constructor parameter) can be null.",
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ac54e7_5707d72a",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T11:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee24dee_ac928d99",
       "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -95,6 +137,30 @@
           ]
         }
       ],
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d4b5de_5ce1d36e",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T11:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b88fe2_9c9a350b",
+      "range": {
+        "startLine": 264,
+        "startChar": 6,
+        "endLine": 264,
+        "endChar": 15
+      },
       "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -152,6 +218,47 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e466c477_2f09a167",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T11:16:15Z",
+      "side": 1,
+      "message": "Changed. The reason was that I figured that the convention of having the constructor at the top of the class, was more common.",
+      "parentUuid": "7fa2ba11_f05ec917",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 0
+      },
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b4083f_946300d1",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T11:16:15Z",
+      "side": 1,
+      "message": "This is now removed since I changed the public/protected layout of the base class.",
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ae486b6b_c38a0b10",
         "filename": "pc/jsep_session_description.cc",
         "patchSetId": 3
@@ -187,6 +294,30 @@
           ]
         }
       ],
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1254265e_1980c722",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T11:16:15Z",
+      "side": 1,
+      "message": "Fixed (and agree - not sure why I did that 😊)",
+      "parentUuid": "ae486b6b_c38a0b10",
+      "range": {
+        "startLine": 185,
+        "startChar": 34,
+        "endLine": 185,
+        "endChar": 53
+      },
       "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
