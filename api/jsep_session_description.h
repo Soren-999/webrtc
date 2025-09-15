@@ -26,8 +26,9 @@ namespace webrtc {
 
 class SessionDescription;
 
-// Implementation of SessionDescriptionInterface.
-class JsepSessionDescription final : public SessionDescriptionInterface {
+class [[deprecated(
+    "Use SessionDescriptionInterface and related factory functions instead.")]]
+JsepSessionDescription final : public SessionDescriptionInterface {
  public:
   // TODO: bugs.webrtc.org/442220720 - Remove this constructor and make sure
   // that JsepSessionDescription can only be constructed with a valid
@@ -36,30 +37,10 @@ class JsepSessionDescription final : public SessionDescriptionInterface {
       "JsepSessionDescription needs to be initialized with a valid description "
       "object")]]
   explicit JsepSessionDescription(SdpType type);
-  JsepSessionDescription(SdpType type,
-                         std::unique_ptr<SessionDescription> description,
-                         absl::string_view session_id,
-                         absl::string_view session_version,
-                         std::vector<IceCandidateCollection> candidates = {});
   ~JsepSessionDescription() override;
 
   JsepSessionDescription(const JsepSessionDescription&) = delete;
   JsepSessionDescription& operator=(const JsepSessionDescription&) = delete;
-
-  std::unique_ptr<SessionDescriptionInterface> Clone() const override;
-  bool AddCandidate(const IceCandidate* candidate) override;
-  bool RemoveCandidate(const IceCandidate* candidate) override;
-  const IceCandidateCollection* candidates(
-      size_t mediasection_index) const override;
-  bool ToString(std::string* out) const override;
-
- private:
-  std::vector<IceCandidateCollection> candidate_collection_
-      RTC_GUARDED_BY(sequence_checker_);
-
-  bool IsValidMLineIndex(int index) const;
-  bool GetMediasectionIndex(const IceCandidate* candidate, size_t* index) const;
-  int GetMediasectionIndex(absl::string_view mid) const;
 };
 
 }  // namespace webrtc
