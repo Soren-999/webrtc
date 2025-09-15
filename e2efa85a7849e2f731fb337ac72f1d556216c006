@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29e6a1f_f49fc743",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T13:17:49Z",
+      "side": 1,
+      "message": "Here, ownership of `desc` is relinquished on the calling thread before the description object is handed over to the signaling thread.",
+      "revId": "e2efa85a7849e2f731fb337ac72f1d556216c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "028532fb_ae5b0cfd",
@@ -35,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3464d5a7_a97484f8",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 52
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T13:17:49Z",
+      "side": 1,
+      "message": "Yes it\u0027s a concern in theory at least - hope that it\u0027s not a problem in practice. If there are implementations that use thread pools/fibers but still do things correctly in therms of operational order, then the clone checker might hit that. Leaving for follow-up investigation if we need that.",
+      "parentUuid": "028532fb_ae5b0cfd",
+      "revId": "e2efa85a7849e2f731fb337ac72f1d556216c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2a5778f_71d76cb4",
@@ -48,6 +83,41 @@
       "writtenOn": "2025-09-15T12:26:11Z",
       "side": 1,
       "message": "RTC_GUARDED_BY_(\u0026clone_checker_);",
+      "revId": "e2efa85a7849e2f731fb337ac72f1d556216c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1a3081_7f6afa7d",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 52
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T13:17:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2a5778f_71d76cb4",
+      "revId": "e2efa85a7849e2f731fb337ac72f1d556216c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ca35f2_46c879b8",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T13:17:49Z",
+      "side": 1,
+      "message": "and here thread ownership is relinquished before passing to the outside.",
       "revId": "e2efa85a7849e2f731fb337ac72f1d556216c006",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

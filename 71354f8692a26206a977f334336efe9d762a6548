@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba52424e_5e6824d3",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T13:17:49Z",
+      "side": 1,
+      "message": "With this CL, I made the common (or default) case to be that ownership is relinquished on the owning thread before passing the object over to a different thread. Within webrtc, this should be how it always happens although it\u0027s possible I missed something, but I know of cases outside of webrtc where some \"exceptional\" stunts are being pulled 😊 (see below)\n\nBy default, the common/default case should also be that ownership is relinquished before the object is handed over to another thread. I added a separate comment to where that\u0027s done for SetLocalDescription/SetRemoteDescription.\n\nWhere non-webrtc code does some thread hopping of its own and then calls those methods already on the signaling thread, webrtc doesn\u0027t get a chance to do this automatically, hence no RTC_DCHECK here.\n\nHere\u0027s an example from Chromium:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/peerconnection/rtc_peer_connection_handler.cc;drc\u003da4d719f330ae8f9707df3cb80ea6eafe9e0e5775;l\u003d1212",
+      "parentUuid": "8080e2d6_2c1891f3",
+      "revId": "71354f8692a26206a977f334336efe9d762a6548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e14266c_591617c2",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "905abee6_516a8ea5",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T13:17:49Z",
+      "side": 1,
+      "message": "ugh - thankss. Fixed.",
+      "parentUuid": "7e14266c_591617c2",
+      "revId": "71354f8692a26206a977f334336efe9d762a6548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9421759a_7a0bd7c6",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-09-15T11:49:10Z",
       "side": 1,
       "message": "If I really want to be confusing here, I\u0027ll invoke the scenario where there are TWO non-signaling threads that access the description. Are we sure that one copy will suffice?\n\nWhen the second thread calls the function, the copy made for the first thread will turn into a pointer to unallocated memory. Is that OK?\n\nWe\u0027re cloning on every cross-thread access, which is probably unavoidable.",
+      "revId": "71354f8692a26206a977f334336efe9d762a6548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25b0f66_cf8081cc",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T13:17:49Z",
+      "side": 1,
+      "message": "Yes, the clone is limited in that sense.\nThe design of the getters (local_description() etc) is to return a pointer to a single threaded object, so that\u0027s what the clones are.\nIn theory a proxy object could maintain a map of threads to a per-thread cache of description objects, but I hope we don\u0027t need that.",
+      "parentUuid": "9421759a_7a0bd7c6",
       "revId": "71354f8692a26206a977f334336efe9d762a6548",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
