@@ -16,6 +16,40 @@
       "message": "Follow up to the comment in https://webrtc-review.googlesource.com/c/src/+/409180",
       "revId": "dc473f8191a85e04a9cc47f5251b98a43322e1bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27908e3_7dccc487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T09:22:05Z",
+      "side": 1,
+      "message": "Looks less hacky than the \"temporary unique pointer\" solution. Approval.",
+      "revId": "dc473f8191a85e04a9cc47f5251b98a43322e1bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e410de_6f8ad9e2",
+        "filename": "rtc_base/memory/less_unique_ptr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T09:22:05Z",
+      "side": 1,
+      "message": "Is the reason for 2 types T and U that one can use a pointer where T is a (subclass/superclass) of U (as long as comparing the pointers is well defined)?",
+      "revId": "dc473f8191a85e04a9cc47f5251b98a43322e1bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
