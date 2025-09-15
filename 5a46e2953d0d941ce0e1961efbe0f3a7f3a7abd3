@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "957db54a_8c2dc885",
+        "filename": "api/jsep.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-15T11:33:10Z",
+      "side": 1,
+      "message": "Sorry, I still do not understand why it needs to be protected for now.\nI see an explanation when it can become private, but not why it can\u0027t be private now.\n\n```\nprotecated:\n SequenceChecker\u0026 sequence_checker() { return sequence_checker_; }\n \n \nprivate:\n ... SequenceChecker sequence_checker_;\n ```",
+      "parentUuid": "7454320d_49e7096d",
+      "range": {
+        "startLine": 247,
+        "startChar": 52,
+        "endLine": 247,
+        "endChar": 53
+      },
+      "revId": "5a46e2953d0d941ce0e1961efbe0f3a7f3a7abd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3ee24dee_ac928d99",
