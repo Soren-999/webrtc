@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7146c651_43910972",
+        "filename": "video/corruption_detection/evaluation/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T11:33:19Z",
+      "side": 1,
+      "message": "There are two things at play here.\n\n1. You are right, third_party/libgav1/BUILD.gn should have the file listed. This doesn\u0027t break GN though, as GN is happy to ignore that there is a mentioned in C++ land that it doesn\u0027t know about (Bazel would complain). I think we should add it, for correctness, maybe if you have 10 minutes file the owners a CL.\n\n2. The compiler -I flag is not propagated. That flag comes from these lines https://source.chromium.org/chromium/chromium/src/+/main:third_party/libgav1/BUILD.gn;l\u003d11-14;drc\u003deef8347cbe61c690cadb05c68b65c6872c70107e. public_deps automatically pushes up this line https://source.chromium.org/chromium/chromium/src/+/main:third_party/libgav1/BUILD.gn;l\u003d55;drc\u003deef8347cbe61c690cadb05c68b65c6872c70107e to depenent targets so when you use public_deps it works. To make it work without public_deps, do this in this target and move it back to deps:\n\n```\npublic_configs \u003d [ \"//third_party/libgav1:libgav1_public_config\" ]\n```\n\nThis is the best we can do, better than exposing libgav1 headers from this target. :)",
+      "parentUuid": "0c5e36e2_45a4cc72",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "b6afdf1a8efbbb3b1e78a9d7eb486cdae581b52e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1bb3b1e_e739058c",
         "filename": "video/corruption_detection/evaluation/qp_parser.h",
         "patchSetId": 1
