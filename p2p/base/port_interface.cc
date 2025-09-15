@@ -10,8 +10,6 @@
 
 #include "p2p/base/port_interface.h"
 
-
-
 namespace webrtc {
 
 PortInterface::PortInterface() = default;
