@@ -54,13 +54,19 @@ class SignalObserver : public sigslot::has_slots<> {
           OnNetworkRouteChanged(route);
         });
     if (transport->rtp_packet_transport()) {
-      transport->rtp_packet_transport()->SignalSentPacket.connect(
-          this, &SignalObserver::OnSentPacket);
+      transport->rtp_packet_transport()->SubscribeSentPacket(
+          this, [this](PacketTransportInternal* packet_transport,
+                       const SentPacketInfo& sent_packet) {
+            OnSentPacket(packet_transport, sent_packet);
+          });
     }
 
     if (transport->rtcp_packet_transport()) {
-      transport->rtcp_packet_transport()->SignalSentPacket.connect(
-          this, &SignalObserver::OnSentPacket);
+      transport->rtcp_packet_transport()->SubscribeSentPacket(
+          this, [this](PacketTransportInternal* packet_transport,
+                       const SentPacketInfo& sent_packet) {
+            OnSentPacket(packet_transport, sent_packet);
+          });
     }
   }
 
