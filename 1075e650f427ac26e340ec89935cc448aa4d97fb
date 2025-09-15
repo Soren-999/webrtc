@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6e1494_2b7ca9bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "Tests ahoy!",
+      "parentUuid": "e9f5310c_ebf9bc31",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd3e00e_c3461dce",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-12T07:20:32Z",
       "side": 1,
       "message": "Add a class comment explaining what this class is for (and that it\u0027s experimental and subject to change without notice, unlike other api/ exposed functions).",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9f1cfe_4e8ac925",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dd3e00e_c3461dce",
       "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed3d347_249c19f7",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "Done, but we don\u0027t have much to hook them up to atm. Added a synchronous boolean return to indicate when SendPacket() fails directly though.",
+      "parentUuid": "75fe3aec_4ef10224",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c04875_673e12c8",
@@ -69,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b1602a_4d062056",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c04875_673e12c8",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "228d78a2_e4dad093",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-09-12T07:20:32Z",
       "side": 1,
       "message": "Add a comment saying what this state variable is supposed to mean.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadea989_d67db017",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "228d78a2_e4dad093",
       "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "645e8819_1d651bd5",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "Added a Terminate() method, but not sure how much cleanup to do - everything I\u0027ve come across seems synchronous and currently well suited to the destructor - similar to the destruction of mostly the same objects in a PeerConnection\u0027s jsep_transport.h. What extra steps were you thinking about?",
+      "parentUuid": "f1dc12c1_54cc77a7",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e86cf8a_ba081ad9",
         "filename": "pc/datagram_connection_internal.cc",
         "patchSetId": 9
@@ -116,6 +224,24 @@
       "writtenOn": "2025-09-12T07:20:32Z",
       "side": 1,
       "message": "Make it 0x1EE7 or something else distinguishable. Zero is the worst possible value.",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24ce234_1f8367e1",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "Heh, true. This will at some point be set in the spec, but let\u0027s use 0x1EE7 for now 😄",
+      "parentUuid": "6e86cf8a_ba081ad9",
       "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -137,6 +263,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a070e3_0e3e5c28",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c29066cc_fbfe12af",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79accf02_ce852d3f",
@@ -154,6 +298,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "586fa4be_b86d9952",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "It\u0027s the implementation of the RtpPacketSinkInterface, so gets invoked thanks to registering `this` in `dtls_srtp_transport_-\u003eRegisterRtpDemuxerSink()`",
+      "parentUuid": "79accf02_ce852d3f",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38e8cf7d_1fa1416b",
@@ -167,6 +329,24 @@
       "writtenOn": "2025-09-12T07:20:32Z",
       "side": 1,
       "message": "Is this a blocking call?",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95f39f2_3d6e9a28",
+        "filename": "pc/datagram_connection_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-15T10:11:36Z",
+      "side": 1,
+      "message": "It just removes this from the demuxer\u0027s flat_map of sinks, so not much work. Moved to Terminate() for now anyway, per the above comment.",
+      "parentUuid": "38e8cf7d_1fa1416b",
       "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
