@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706fc613_dff36f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T07:00:22Z",
+      "side": 1,
+      "message": "Good improvement, but use AbslStringify in RTC_LOG statements.",
+      "revId": "fad1a9baf801f837143d6df226597e24e69631aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca69f76_7febebfb",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T07:00:22Z",
+      "side": 1,
+      "message": "SdpType has an AbslStringify, so explicit call to SdpTypeToString is just clutter.",
+      "revId": "fad1a9baf801f837143d6df226597e24e69631aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfd436e_bb165b17",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-15T07:00:22Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "fad1a9baf801f837143d6df226597e24e69631aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
