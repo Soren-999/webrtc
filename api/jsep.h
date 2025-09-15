@@ -34,6 +34,7 @@
 #include "api/candidate.h"
 #include "api/ref_count.h"
 #include "api/rtc_error.h"
+#include "api/sequence_checker.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -144,8 +145,14 @@ class IceCandidateCollection final {
   IceCandidateCollection(const IceCandidateCollection&) = delete;
   IceCandidateCollection& operator=(const IceCandidateCollection&) = delete;
 
-  size_t count() const { return candidates_.size(); }
-  bool empty() const { return candidates_.empty(); }
+  size_t count() const {
+    RTC_DCHECK_RUN_ON(&sequence_checker_);
+    return candidates_.size();
+  }
+  bool empty() const {
+    RTC_DCHECK_RUN_ON(&sequence_checker_);
+    return candidates_.empty();
+  }
   const IceCandidate* at(size_t index) const;
 
   // Adds and takes ownership of the IceCandidate.
@@ -171,7 +178,9 @@ class IceCandidateCollection final {
   IceCandidateCollection Clone() const;
 
  private:
-  std::vector<std::unique_ptr<IceCandidate>> candidates_;
+  MovableSequenceChecker sequence_checker_;
+  std::vector<std::unique_ptr<IceCandidate>> candidates_
+      RTC_GUARDED_BY(sequence_checker_);
 };
 
 // TODO: webrtc:406795492 - Deprecate.

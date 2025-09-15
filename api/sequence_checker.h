@@ -72,6 +72,23 @@ class RTC_LOCKABLE SequenceChecker
   void Detach() { Impl::Detach(); }
 };
 
+// A variant of SequenceChecker where moving and copying is allowed,
+// and will automatically detach from the current thread.
+class MovableSequenceChecker : public SequenceChecker {
+ public:
+  MovableSequenceChecker() : SequenceChecker(kDetached) {}
+  MovableSequenceChecker(const MovableSequenceChecker& o)
+      : SequenceChecker(kDetached) {}
+  MovableSequenceChecker operator=(const MovableSequenceChecker& o) {
+    return MovableSequenceChecker();
+  }
+  MovableSequenceChecker(MovableSequenceChecker&& o)
+      : SequenceChecker(kDetached) {}
+  MovableSequenceChecker operator=(MovableSequenceChecker&& o) {
+    return MovableSequenceChecker();
+  }
+};
+
 }  // namespace webrtc
 
 // RTC_RUN_ON/RTC_GUARDED_BY/RTC_DCHECK_RUN_ON macros allows to annotate
