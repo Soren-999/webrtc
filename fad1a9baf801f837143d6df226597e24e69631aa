@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4873288_aeb8c7a4",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T07:42:39Z",
+      "side": 1,
+      "message": "W00t!",
+      "parentUuid": "1ca69f76_7febebfb",
+      "revId": "fad1a9baf801f837143d6df226597e24e69631aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bfd436e_bb165b17",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-15T07:00:22Z",
       "side": 1,
       "message": "Same.",
+      "revId": "fad1a9baf801f837143d6df226597e24e69631aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3ed365_fcb65d06",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-15T07:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bfd436e_bb165b17",
       "revId": "fad1a9baf801f837143d6df226597e24e69631aa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
