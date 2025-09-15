@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b93e2af_68300217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21143
+      },
+      "writtenOn": "2025-09-15T01:38:19Z",
+      "side": 1,
+      "message": "LGTM. I don\u0027t have vote powers on this repo though.",
+      "revId": "3c711c5d20fd5f845eea78c996ea24e5e834db35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
