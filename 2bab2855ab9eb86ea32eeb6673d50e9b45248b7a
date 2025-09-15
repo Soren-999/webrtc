@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f0311d_d82a7c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-09-15T02:33:13Z",
+      "side": 1,
+      "message": "I saw your comment (https://webrtc-review.googlesource.com/c/src/+/384200/comment/7d66a639_51faff96/) and encountered the same issue. 😟 Could you review this?",
+      "revId": "2bab2855ab9eb86ea32eeb6673d50e9b45248b7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
