@@ -16,6 +16,24 @@
       "message": "add \"in Chrome\" so as to make it clear what\u0027s not being done.",
       "revId": "85b12884cdf4096b35570de334b8359a6109a70b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06617973_8e5f5a89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-09-15T14:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23801ffa_0a936c7f",
+      "revId": "85b12884cdf4096b35570de334b8359a6109a70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
