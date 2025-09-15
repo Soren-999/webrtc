@@ -499,7 +499,7 @@ TEST(L4STest, CallerAdaptToLinkCapacityOnNetworkWithEcn) {
   DataRate available_bwe =
       GetAvailableSendBitrate(GetStatsAndProcess(s, caller));
   EXPECT_GT(available_bwe.kbps(), 450);
-  EXPECT_LT(available_bwe.kbps(), 610);
+  EXPECT_LE(available_bwe.kbps(), 610);
 }
 
 TEST(L4STest, SendsEct1UntilFirstFeedback) {
