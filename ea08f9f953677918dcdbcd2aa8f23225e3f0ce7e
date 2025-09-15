@@ -16,6 +16,23 @@
       "message": "Thank you for the help 🙏",
       "revId": "ea08f9f953677918dcdbcd2aa8f23225e3f0ce7e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0f8ab6_85e359d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T14:27:28Z",
+      "side": 1,
+      "message": "LGTM for the BUILD.gn and DEPS changes.",
+      "revId": "ea08f9f953677918dcdbcd2aa8f23225e3f0ce7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

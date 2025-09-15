@@ -137,6 +137,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6ad4b1_b735c681",
+        "filename": "video/corruption_detection/evaluation/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-15T14:27:28Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "36d86851_90f04988",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "b6afdf1a8efbbb3b1e78a9d7eb486cdae581b52e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1bb3b1e_e739058c",
