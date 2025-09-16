@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48dd2cad_7b0daacf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T11:52:10Z",
+      "side": 1,
+      "message": "Looks good.",
+      "revId": "02ff68c5290633a2c90512e74dc3000dcd8a630b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd2c953_f3dd4733",
+        "filename": "pc/congestion_control_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T11:52:10Z",
+      "side": 1,
+      "message": "```suggestion\n       OfferDoesNotContainCcfbEvenIfEnabled) {\n```",
+      "revId": "02ff68c5290633a2c90512e74dc3000dcd8a630b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafab555_50ea9915",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T11:52:10Z",
+      "side": 1,
+      "message": "Nice to have the field trials only mentioned in one place.",
+      "revId": "02ff68c5290633a2c90512e74dc3000dcd8a630b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
