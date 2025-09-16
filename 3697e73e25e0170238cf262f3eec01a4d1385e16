@@ -191,6 +191,24 @@
       "parentUuid": "8208284b_c136a9da",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91ea4a7_9423e028",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2025-09-16T10:14:01Z",
+      "side": 1,
+      "message": "@hta@webrtc.org\nIn my case, I\u0027m trying to get Av1 with level-idx 19 to work, however, due to that WebRTC will offfer always level 5, the comparison of levels between offer and answer fails.\n\nOffer will have level-idx \u003d 5\nAnswer will have level-idx \u003d 19\nWhich will always fail.\n\nActual place which makes troubles for me is here:\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/media/engine/webrtc_video_engine.cc#1041\nWhere we are selecting encoders which we should use.\n\nThe same issue would occur in selecting receive here:\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/media/engine/webrtc_video_engine.cc#2848\nAV1 would never be selected as parameters would not match.\n\nThere are couple places in which this comparator is in use, however i have not found any place in which we wouldn\u0027t want this change.",
+      "parentUuid": "3f312530_afbe2bf2",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
