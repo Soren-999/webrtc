@@ -266,7 +266,7 @@ class SessionDescriptionInternal {
 // and is therefore not expected to be thread safe.
 //
 // An instance can be created by CreateSessionDescription.
-class RTC_EXPORT SessionDescriptionInterface
+class RTC_EXPORT SessionDescriptionInterface final
     : public SessionDescriptionInternal {
  public:
   static std::unique_ptr<SessionDescriptionInterface> Create(
@@ -286,7 +286,7 @@ class RTC_EXPORT SessionDescriptionInterface
   static const char kAnswer[];
   static const char kRollback[];
 
-  virtual ~SessionDescriptionInterface() {}
+  ~SessionDescriptionInterface() = default;
 
   // Create a new SessionDescriptionInterface object
   // with the same values as the old object.
