@@ -16,6 +16,24 @@
       "message": "```suggestion\nUnwrap TestClient from unique_ptr where unique_ptr is not moved\n```",
       "revId": "abb91a1196523aea314aebf32efce2ddc536fab8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1460b67b_1903c9c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-16T09:55:44Z",
+      "side": 1,
+      "message": "Fix applied.\n(was typing too much NETwork related code)",
+      "parentUuid": "e46b0f31_6faa55e5",
+      "revId": "abb91a1196523aea314aebf32efce2ddc536fab8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
