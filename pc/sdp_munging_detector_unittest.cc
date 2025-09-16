@@ -79,22 +79,12 @@ using ::testing::Eq;
 using ::testing::IsTrue;
 using ::testing::Pair;
 
-namespace {
-
-std::unique_ptr<Thread> CreateAndStartThread() {
-  auto thread = Thread::Create();
-  thread->Start();
-  return thread;
-}
-
-}  // namespace
-
 class SdpMungingTest : public ::testing::Test {
  public:
   SdpMungingTest()
-      // Note: We use a PeerConnectionFactory with a distinct
-      // signaling thread, so that thread handling can be tested.
-      : signaling_thread_(CreateAndStartThread()),
+      // Note: Since we use internal, non-proxied functions to manipulate
+      // the SDP description, we run the test thread as the signaling thread.
+      : signaling_thread_(Thread::Current()),
         pc_factory_(CreatePeerConnectionFactory(
             nullptr,
             nullptr,

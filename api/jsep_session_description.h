@@ -53,6 +53,8 @@ class JsepSessionDescription final : public SessionDescriptionInterface {
       size_t mediasection_index) const override;
   bool ToString(std::string* out) const override;
 
+  void RelinquishThreadOwnership() override;
+
  private:
   std::vector<IceCandidateCollection> candidate_collection_
       RTC_GUARDED_BY(sequence_checker());
