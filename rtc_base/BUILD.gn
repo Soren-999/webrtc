@@ -1332,6 +1332,7 @@ rtc_library("async_udp_socket") {
     ":checks",
     ":logging",
     ":macromagic",
+    ":net_helpers",
     ":socket",
     ":socket_address",
     ":socket_factory",
