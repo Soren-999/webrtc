@@ -33,6 +33,23 @@
       "message": "Looks good!",
       "revId": "9a1580b8582cc25d332c7c739aff1c0f684e492d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271a84d2_7fb4ed28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-16T12:12:11Z",
+      "side": 1,
+      "message": "+Guido for a second committer +1",
+      "revId": "9a1580b8582cc25d332c7c739aff1c0f684e492d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
