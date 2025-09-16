@@ -30,24 +30,26 @@ class [[deprecated(
  public:
   MockSessionDescriptionInterface()
       : SessionDescriptionInterface(SdpType::kRollback, nullptr, "", "") {}
-  MOCK_METHOD(std::unique_ptr<SessionDescriptionInterface>,
-              Clone,
-              (),
-              (const, override));
-  MOCK_METHOD(SessionDescription*, description, (), (override));
-  MOCK_METHOD(const SessionDescription*, description, (), (const, override));
-  MOCK_METHOD(std::string, session_id, (), (const, override));
-  MOCK_METHOD(std::string, session_version, (), (const, override));
-  MOCK_METHOD(SdpType, GetType, (), (const, override));
-  MOCK_METHOD(std::string, type, (), (const, override));
-  MOCK_METHOD(bool, AddCandidate, (const IceCandidate*), (override));
-  MOCK_METHOD(bool, RemoveCandidate, (const IceCandidate*), (override));
-  MOCK_METHOD(size_t, number_of_mediasections, (), (const, override));
-  MOCK_METHOD(const IceCandidateCollection*,
-              candidates,
-              (size_t),
-              (const, override));
-  MOCK_METHOD(bool, ToString, (std::string*), (const, override));
+  /*
+MOCK_METHOD(std::unique_ptr<SessionDescriptionInterface>,
+          Clone,
+          (),
+          (const, override));
+MOCK_METHOD(SessionDescription*, description, (), (override));
+MOCK_METHOD(const SessionDescription*, description, (), (const, override));
+MOCK_METHOD(std::string, session_id, (), (const, override));
+MOCK_METHOD(std::string, session_version, (), (const, override));
+MOCK_METHOD(SdpType, GetType, (), (const, override));
+MOCK_METHOD(std::string, type, (), (const, override));
+MOCK_METHOD(bool, AddCandidate, (const IceCandidate*), (override));
+MOCK_METHOD(bool, RemoveCandidate, (const IceCandidate*), (override));
+MOCK_METHOD(size_t, number_of_mediasections, (), (const, override));
+MOCK_METHOD(const IceCandidateCollection*,
+          candidates,
+          (size_t),
+          (const, override));
+MOCK_METHOD(bool, ToString, (std::string*), (const, override));
+*/
 };
 
 #pragma clang diagnostic push
