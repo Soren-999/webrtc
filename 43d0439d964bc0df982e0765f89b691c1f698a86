@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61703957_294124e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-16T19:12:54Z",
+      "side": 1,
+      "message": "Thanks for the detailed review. I have updated the code but left 2 opened comments. Please, have a look.",
+      "revId": "43d0439d964bc0df982e0765f89b691c1f698a86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
