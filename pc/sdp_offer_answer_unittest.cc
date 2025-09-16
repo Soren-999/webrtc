@@ -1182,9 +1182,9 @@ TEST_F(SdpOfferAnswerTest, MsidSignalingInSubsequentOfferAnswer) {
 
   // Check the generated SDP.
   std::unique_ptr<SessionDescriptionInterface> answer = pc->CreateAnswer();
-  answer->ToString(&sdp);
+  // Because ToString() tags the description to this thread, clone it.
+  answer->Clone()->ToString(&sdp);
   EXPECT_NE(std::string::npos, sdp.find("a=msid:- audio_track\r\n"));
-
   EXPECT_TRUE(pc->SetLocalDescription(std::move(answer)));
 
   // Check the local description object.

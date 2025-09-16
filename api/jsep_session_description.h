@@ -53,9 +53,14 @@ class JsepSessionDescription final : public SessionDescriptionInterface {
       size_t mediasection_index) const override;
   bool ToString(std::string* out) const override;
 
+  void RelinquishThreadOwnership() override;
+
  private:
-  std::vector<IceCandidateCollection> candidate_collection_
-      RTC_GUARDED_BY(sequence_checker());
+  // When relinquishing thread ownership, one has to iterate over the
+  // candidate_collection_, but we don't know which thread was used
+  // to prepare the description. Therefore, we can't have
+  // RTC_GUARDED_BY(sequence_checker()) on this variable.
+  std::vector<IceCandidateCollection> candidate_collection_;
 
   bool IsValidMLineIndex(int index) const;
   bool GetMediasectionIndex(const IceCandidate* candidate, size_t* index) const;
