@@ -14,6 +14,9 @@
 #include <optional>
 #include <string>
 
+#include "absl/memory/memory.h"
+#include "pc/session_description.h"
+
 namespace webrtc {
 
 const char SessionDescriptionInterface::kOffer[] = "offer";
@@ -47,6 +50,20 @@ std::optional<SdpType> SdpTypeFromString(const std::string& type_str) {
   } else {
     return std::nullopt;
   }
+}
+
+// static
+std::unique_ptr<SessionDescriptionInterface>
+SessionDescriptionInterface::Create(
+    SdpType type,
+    std::unique_ptr<SessionDescription> description,
+    absl::string_view id,
+    absl::string_view version,
+    std::vector<IceCandidateCollection> candidates) {
+  if (!description && type != SdpType::kRollback)
+    return nullptr;
+  return absl::WrapUnique(new SessionDescriptionInterface(
+      type, std::move(description), id, version, std::move(candidates)));
 }
 
 }  // namespace webrtc

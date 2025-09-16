@@ -782,7 +782,6 @@ rtc_library("session_description") {
   deps = [
     ":media_protocol_names",
     ":simulcast_description",
-    "../api:libjingle_peerconnection_api",
     "../api:rtp_parameters",
     "../api:rtp_transceiver_direction",
     "../media:codec",
