@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb78b0d_a86ae2c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T08:50:40Z",
+      "side": 1,
+      "message": "```suggestion\nThis reverts commit 113c64e969c4848779e3d5c7903e36bb8eac8835.\nReason for reland: Moved problematic functions to .cc file.\n```",
+      "revId": "ca20dd3257b047dbece29cef26b884cf378315c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "516859c5_38be82ea",
@@ -14,6 +31,23 @@
       "writtenOn": "2025-09-16T08:46:13Z",
       "side": 1,
       "message": "Attempt #2: Based on Harald\u0027s advice, I defined Subscribe and Notify methods as pure virtual in PortInterface and moved the implementation of the to Port.cc and .",
+      "revId": "ca20dd3257b047dbece29cef26b884cf378315c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e114f4aa_95d1b373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T08:50:40Z",
+      "side": 1,
+      "message": "Looks good. When relanding, always make sure to say in the description why you think it will pass this time.",
       "revId": "ca20dd3257b047dbece29cef26b884cf378315c6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
