@@ -290,7 +290,7 @@ class RTC_EXPORT SessionDescriptionInterface
 
   // Create a new SessionDescriptionInterface object
   // with the same values as the old object.
-  virtual std::unique_ptr<SessionDescriptionInterface> Clone() const;
+  std::unique_ptr<SessionDescriptionInterface> Clone() const;
 
   // Only for use internally.
   virtual SessionDescription* description() {
@@ -319,7 +319,7 @@ class RTC_EXPORT SessionDescriptionInterface
   // Returns false if the session description does not have a media section
   // that corresponds to `candidate.sdp_mid()` or
   // `candidate.sdp_mline_index()`.
-  virtual bool AddCandidate(const IceCandidate* candidate);
+  bool AddCandidate(const IceCandidate* candidate);
 
   // Removes the first matching candidate (at most 1) from the description
   // that meets the `Candidate::MatchesForRemoval()` requirement and matches
@@ -327,7 +327,7 @@ class RTC_EXPORT SessionDescriptionInterface
   // `IceCandidate::sdp_mline_index()`.
   //
   // Returns false if no matching candidate was found (and removed).
-  virtual bool RemoveCandidate(const IceCandidate* candidate);
+  bool RemoveCandidate(const IceCandidate* candidate);
 
   // Returns the number of m= sections in the session description.
   virtual size_t number_of_mediasections() const {
@@ -348,10 +348,12 @@ class RTC_EXPORT SessionDescriptionInterface
     absl::Format(&sink, "%v", p.GetType());
     sink.Append(" ---\n");
     std::string temp;
-    if (p.ToString(&temp)) {
-      sink.Append(temp);
+    if (p.description()) {
+      std::string str;
+      p.ToString(&str);
+      sink.Append(str);
     } else {
-      sink.Append("Error in ToString\n");
+      sink.Append("<no description>\n");
     }
     sink.Append("--- END SDP ---\n");
   }
