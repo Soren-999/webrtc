@@ -138,6 +138,24 @@
       "parentUuid": "4802bdba_1559e41a",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8208284b_c136a9da",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2025-09-16T07:39:44Z",
+      "side": 1,
+      "message": "@hta@webrtc.org Could you point what should be updated/fixed to go further with this PR?\nAs I\u0027m not sure what I should do now about it",
+      "parentUuid": "aaba0813_7eb9454f",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
