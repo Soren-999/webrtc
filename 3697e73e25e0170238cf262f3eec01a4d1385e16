@@ -209,6 +209,24 @@
       "parentUuid": "3f312530_afbe2bf2",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599217db_d94aa53e",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T13:12:31Z",
+      "side": 1,
+      "message": "The AV1 spec says:\n\n7.2.3. Usage with the SDP Offer/Answer Model\nWhen AV1 is offered over RTP using SDP in an Offer/Answer model as described in [RFC3264] for negotiation for unicast usage, the following limitations and rules apply:\n\nThe media format configuration is identified by level-idx, profile and tier. These media configuration parameters are asymmetrical and the answerer MAY declare its own media configuration if the answerer receiving capabilities are different from the offerer.\n\nThe AV1 stream sent by either the offerer or the answerer MUST be encoded with a profile, level and tier, lesser or equal to the values of the level-idx, profile and tier declared in the SDP by the receiving agent.\n\n\nSo it looks fine to have an offer of 5 replied to by an answer of 19, and an offer of 19 replied to by an answer of 5.\n\nIn which case I think this change should do no harm. But hbos is the expert.\n\nhttps://aomediacodec.github.io/av1-rtp-spec/v1.0.0.html#sdp-offer-answer",
+      "parentUuid": "e91ea4a7_9423e028",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
