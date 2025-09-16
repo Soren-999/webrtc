@@ -16,6 +16,108 @@
       "message": "mostly ok...but I want stronger (documented!) guarantees on the callback\n\n1) it shall always be executed on signalling thread\n2) it shall always be executed on a *clean* stack-frame without capture\nso that it is fully reentrant,\ni.e. it call be possible to delete object from the callback...\n\nimplication is that the callback must be made with a PostTask([cb\u003dstd::move(callback) /* only capture*] { cb(); });",
       "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7e4313_180baa28",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-16T15:24:26Z",
+      "side": 1,
+      "message": "Since this is an async alternative to Close(), I think we should call this\n`Close(absl::AnyInvocable\u003cvoid()\u003e callback)` and then work towards deprecating the synchronous Close() method.\n\nI do think that having an async option is a good idea and it\u0027s something we were lacking when we had to do some custom thread hoping in Chrome to achieve the same thing.",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d75fc7_f52c29f6",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-16T15:24:26Z",
+      "side": 1,
+      "message": "as is, the Terminate() method is declared as proxied. That means we\u0027ll always be on the signaling thread here anyway. Wouldn\u0027t it be simpler to bypass the proxy to avoid the initial blocking call for callers that are on a different thread?\n\nAs is, this just adds one more post tasks to situations such as in chrome.",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de30bda_442b3180",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-16T15:24:26Z",
+      "side": 1,
+      "message": "need to document that the callback is always called on the signaling thread.",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769215e1_c50ebe68",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-16T15:24:26Z",
+      "side": 1,
+      "message": "you could use this to track down how many times and where we block in this method. Those should be places where the operation could truly become asynchronous.",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41078dc2_edc05082",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-16T15:24:26Z",
+      "side": 1,
+      "message": "make this private?",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3756eeb9_85431122",
+        "filename": "pc/peer_connection_proxy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-16T15:24:26Z",
+      "side": 1,
+      "message": "might want to try out bypassing the proxy for this method",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
