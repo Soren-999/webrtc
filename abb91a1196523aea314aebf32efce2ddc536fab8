@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46b0f31_6faa55e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T09:53:59Z",
+      "side": 1,
+      "message": "```suggestion\nUnwrap TestClient from unique_ptr where unique_ptr is not moved\n```",
+      "revId": "abb91a1196523aea314aebf32efce2ddc536fab8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
