@@ -205,10 +205,6 @@ SessionDescriptionInterface::SessionDescriptionInterface(
   candidate_collection_.resize(number_of_mediasections());
 }
 
-JsepSessionDescription::JsepSessionDescription(SdpType type)
-    : SessionDescriptionInterface(type, nullptr, "", "", {}) {}
-JsepSessionDescription::~JsepSessionDescription() = default;
-
 std::unique_ptr<SessionDescriptionInterface>
 SessionDescriptionInterface::Clone() const {
   RTC_DCHECK_RUN_ON(sequence_checker());

@@ -20,23 +20,4 @@
 #include "pc/session_description.h"
 #include "test/gmock.h"
 
-namespace webrtc {
-
-class [[deprecated(
-    "Use the SessionDescriptionInterface directly instead, including the "
-    "static Create() methods within the "
-    "interface.")]] MockSessionDescriptionInterface
-    : public SessionDescriptionInterface {
- public:
-  MockSessionDescriptionInterface()
-      : SessionDescriptionInterface(SdpType::kRollback, nullptr, "", "", {}) {}
-};
-
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-static_assert(!std::is_abstract_v<MockSessionDescriptionInterface>);
-#pragma clang diagnostic pop
-
-}  // namespace webrtc
-
 #endif  // API_TEST_MOCK_SESSION_DESCRIPTION_INTERFACE_H_

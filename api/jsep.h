@@ -266,7 +266,7 @@ class SessionDescriptionInternal {
 // and is therefore not expected to be thread safe.
 //
 // An instance can be created by CreateSessionDescription.
-class RTC_EXPORT SessionDescriptionInterface
+class RTC_EXPORT SessionDescriptionInterface final
     : public SessionDescriptionInternal {
  public:
   static std::unique_ptr<SessionDescriptionInterface> Create(
@@ -286,31 +286,31 @@ class RTC_EXPORT SessionDescriptionInterface
   static const char kAnswer[];
   static const char kRollback[];
 
-  virtual ~SessionDescriptionInterface() {}
+  ~SessionDescriptionInterface() = default;
 
   // Create a new SessionDescriptionInterface object
   // with the same values as the old object.
   std::unique_ptr<SessionDescriptionInterface> Clone() const;
 
   // Only for use internally.
-  virtual SessionDescription* description() {
+  SessionDescription* description() {
     return SessionDescriptionInternal::description();
   }
-  virtual const SessionDescription* description() const {
+  const SessionDescription* description() const {
     return SessionDescriptionInternal::description();
   }
 
   // Get the session id and session version, which are defined based on
   // RFC 4566 for the SDP o= line.
-  virtual std::string session_id() const { return std::string(id()); }
-  virtual std::string session_version() const { return std::string(version()); }
+  std::string session_id() const { return std::string(id()); }
+  std::string session_version() const { return std::string(version()); }
 
   // Returns the type of this session description as an SdpType. Descriptions of
   // the various types are found in the SdpType documentation.
-  virtual SdpType GetType() const { return sdp_type(); }
+  SdpType GetType() const { return sdp_type(); }
 
   // TODO(steveanton): Remove this in favor of `GetType` that returns SdpType.
-  virtual std::string type() const { return SdpTypeToString(sdp_type()); }
+  std::string type() const { return SdpTypeToString(sdp_type()); }
 
   // Adds the specified candidate to the description.
   //
@@ -330,17 +330,14 @@ class RTC_EXPORT SessionDescriptionInterface
   bool RemoveCandidate(const IceCandidate* candidate);
 
   // Returns the number of m= sections in the session description.
-  virtual size_t number_of_mediasections() const {
-    return mediasection_count();
-  }
+  size_t number_of_mediasections() const { return mediasection_count(); }
 
   // Returns a collection of all candidates that belong to a certain m=
   // section.
-  virtual const IceCandidateCollection* candidates(
-      size_t mediasection_index) const;
+  const IceCandidateCollection* candidates(size_t mediasection_index) const;
 
   // Serializes the description to SDP.
-  virtual bool ToString(std::string* out) const;
+  bool ToString(std::string* out) const;
 
   template <typename Sink>
   friend void AbslStringify(Sink& sink, const SessionDescriptionInterface& p) {
