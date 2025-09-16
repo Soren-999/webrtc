@@ -213,6 +213,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f575c87_7ddaa1ec",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T10:06:00Z",
+      "side": 1,
+      "message": "have had too many destructors with blocking calls in them. At the moment this is a placeholder, to get clients to call it.",
+      "parentUuid": "645e8819_1d651bd5",
+      "revId": "1075e650f427ac26e340ec89935cc448aa4d97fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e86cf8a_ba081ad9",
         "filename": "pc/datagram_connection_internal.cc",
         "patchSetId": 9
