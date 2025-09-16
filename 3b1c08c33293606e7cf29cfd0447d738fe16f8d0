@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736bce51_b41e8340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-16T08:56:07Z",
+      "side": 1,
+      "message": "All signals were replaced except for SignalSentPacket, which failed the RTC_CHECK send_in_progress_ in callback_list.cc (line 75, in Send method) causing the \"RtpTransportTest.RecursiveOnSentPacketDoesNotCrash\" unit test to break.\n\nFixing this will require adding locking support to the callback list. I will address this after migrating the trivial cases.",
+      "revId": "3b1c08c33293606e7cf29cfd0447d738fe16f8d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
