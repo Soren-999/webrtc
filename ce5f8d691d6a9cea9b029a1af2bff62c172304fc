@@ -131,6 +131,75 @@
       },
       "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd4e72b_384d334a",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-16T07:51:40Z",
+      "side": 1,
+      "message": "Nit: these are borderline for the style guide https://google.github.io/styleguide/cppguide.html#Variable_Names.\n\nCan we use `s2`, `y2`, etc..?",
+      "range": {
+        "startLine": 77,
+        "startChar": 69,
+        "endLine": 77,
+        "endChar": 71
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ace4ab_633411e0",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-16T07:51:40Z",
+      "side": 1,
+      "message": "Nit: move right before data_dumper_.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 66
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c06c75_498df3b2",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-16T07:51:40Z",
+      "side": 1,
+      "message": "Why do we need to keep track of how many instances of this class we have?",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
