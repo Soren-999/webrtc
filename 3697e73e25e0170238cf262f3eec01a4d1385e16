@@ -52,6 +52,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7769f364_5d87e761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T09:47:46Z",
+      "side": 1,
+      "message": "Suggestion for further analysis....",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b07f64_f8a3c778",
@@ -154,6 +171,24 @@
       "side": 1,
       "message": "@hta@webrtc.org Could you point what should be updated/fixed to go further with this PR?\nAs I\u0027m not sure what I should do now about it",
       "parentUuid": "aaba0813_7eb9454f",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f312530_afbe2bf2",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-16T09:47:46Z",
+      "side": 1,
+      "message": "First thing is to figure out which call to the comparator makes trouble for you. If that\u0027s the only call to that comparator, the change is OK. If there are multiple calls to that comparator, you need to evaluate whether they all want the same behavior or not. If they need different behavior, we have to split the comparators (somehow). If they can all use what you propose, we can land this.",
+      "parentUuid": "8208284b_c136a9da",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
