@@ -22,8 +22,6 @@ import android.media.MediaRecorder.AudioSource;
 import android.os.Build;
 import android.os.Process;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
-import java.lang.System;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -311,21 +309,11 @@ class WebRtcAudioRecord {
     int bufferSizeInBytes = Math.max(BUFFER_SIZE_FACTOR * minBufferSize, byteBuffer.capacity());
     Logging.d(TAG, "bufferSizeInBytes: " + bufferSizeInBytes);
     try {
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        // Use the AudioRecord.Builder class on Android M (23) and above.
-        // Throws IllegalArgumentException.
-        audioRecord = createAudioRecordOnMOrHigher(
-            audioSource, sampleRate, channelConfig, audioFormat, bufferSizeInBytes);
-        audioSourceMatchesRecordingSessionRef.set(null);
-        if (preferredDevice != null) {
-          setPreferredDevice(preferredDevice);
-        }
-      } else {
-        // Use the old AudioRecord constructor for API levels below 23.
-        // Throws UnsupportedOperationException.
-        audioRecord = createAudioRecordOnLowerThanM(
-            audioSource, sampleRate, channelConfig, audioFormat, bufferSizeInBytes);
-        audioSourceMatchesRecordingSessionRef.set(null);
+      audioRecord =
+          createAudioRecord(audioSource, sampleRate, channelConfig, audioFormat, bufferSizeInBytes);
+      audioSourceMatchesRecordingSessionRef.set(null);
+      if (preferredDevice != null) {
+        setPreferredDevice(preferredDevice);
       }
     } catch (IllegalArgumentException | UnsupportedOperationException e) {
       // Report of exception message is sufficient. Example: "Cannot create AudioRecord".
@@ -340,7 +328,6 @@ class WebRtcAudioRecord {
     }
     effects.enable(audioRecord.getAudioSessionId());
     logMainParameters();
-    logMainParametersExtended();
     // Check number of active recording sessions. Should be zero but we have seen conflict cases
     // and adding a log for it can help us figure out details about conflicting sessions.
     final int numActiveRecordingSessions =
@@ -358,8 +345,6 @@ class WebRtcAudioRecord {
    * Prefer a specific {@link AudioDeviceInfo} device for recording. Calling after recording starts
    * is valid but may cause a temporary interruption if the audio routing changes.
    */
-  @RequiresApi(Build.VERSION_CODES.M)
-  @TargetApi(Build.VERSION_CODES.M)
   void setPreferredDevice(@Nullable AudioDeviceInfo preferredDevice) {
     Logging.d(
         TAG, "setPreferredDevice " + (preferredDevice != null ? preferredDevice.getId() : null));
@@ -417,43 +402,30 @@ class WebRtcAudioRecord {
     return true;
   }
 
-  @TargetApi(Build.VERSION_CODES.M)
-  private static AudioRecord createAudioRecordOnMOrHigher(
+  private static AudioRecord createAudioRecord(
       int audioSource, int sampleRate, int channelConfig, int audioFormat, int bufferSizeInBytes) {
-    Logging.d(TAG, "createAudioRecordOnMOrHigher");
+    Logging.d(TAG, "createAudioRecord");
     return new AudioRecord.Builder()
         .setAudioSource(audioSource)
-        .setAudioFormat(new AudioFormat.Builder()
-                            .setEncoding(audioFormat)
-                            .setSampleRate(sampleRate)
-                            .setChannelMask(channelConfig)
-                            .build())
+        .setAudioFormat(
+            new AudioFormat.Builder()
+                .setEncoding(audioFormat)
+                .setSampleRate(sampleRate)
+                .setChannelMask(channelConfig)
+                .build())
         .setBufferSizeInBytes(bufferSizeInBytes)
         .build();
   }
 
-  private static AudioRecord createAudioRecordOnLowerThanM(
-      int audioSource, int sampleRate, int channelConfig, int audioFormat, int bufferSizeInBytes) {
-    Logging.d(TAG, "createAudioRecordOnLowerThanM");
-    return new AudioRecord(audioSource, sampleRate, channelConfig, audioFormat, bufferSizeInBytes);
-  }
-
   private void logMainParameters() {
-    Logging.d(TAG,
+    Logging.d(
+        TAG,
         "AudioRecord: "
-            + "session ID: " + audioRecord.getAudioSessionId() + ", "
-            + "channels: " + audioRecord.getChannelCount() + ", "
-            + "sample rate: " + audioRecord.getSampleRate());
-  }
-
-  @TargetApi(Build.VERSION_CODES.M)
-  private void logMainParametersExtended() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-      Logging.d(TAG,
-          "AudioRecord: "
-              // The frame count of the native AudioRecord buffer.
-              + "buffer size in frames: " + audioRecord.getBufferSizeInFrames());
-    }
+            + ("session ID: " + audioRecord.getAudioSessionId())
+            + (", channels: " + audioRecord.getChannelCount())
+            + (", sample rate: " + audioRecord.getSampleRate())
+            // The frame count of the native AudioRecord buffer.
+            + (", buffer size in frames: " + audioRecord.getBufferSizeInFrames()));
   }
 
   @TargetApi(Build.VERSION_CODES.N)

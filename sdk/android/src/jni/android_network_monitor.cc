@@ -82,11 +82,6 @@ const char* NetworkTypeToString(NetworkType type) {
 
 }  // namespace
 
-enum AndroidSdkVersion {
-  SDK_VERSION_LOLLIPOP = 21,
-  SDK_VERSION_MARSHMALLOW = 23
-};
-
 static NetworkType GetNetworkTypeFromJava(
     JNIEnv* jni,
     const JavaRef<jobject>& j_network_type) {
@@ -351,64 +346,30 @@ NetworkBindingResult AndroidNetworkMonitor::BindSocketToNetwork(
     return NetworkBindingResult::NOT_IMPLEMENTED;
   }
 
-  int rv = 0;
-  if (android_sdk_int_ >= SDK_VERSION_MARSHMALLOW) {
-    // See declaration of android_setsocknetwork() here:
-    // http://androidxref.com/6.0.0_r1/xref/development/ndk/platforms/android-M/include/android/multinetwork.h#65
-    // Function cannot be called directly as it will cause app to fail to load
-    // on pre-marshmallow devices.
-    typedef int (*MarshmallowSetNetworkForSocket)(NetworkHandle net,
-                                                  int socket);
-    static MarshmallowSetNetworkForSocket marshmallowSetNetworkForSocket;
-    // This is not thread-safe, but we are running this only on the worker
-    // thread.
-    if (!marshmallowSetNetworkForSocket) {
-      const std::string android_native_lib_path = "libandroid.so";
-      void* lib = dlopen(android_native_lib_path.c_str(), RTLD_NOW);
-      if (lib == nullptr) {
-        RTC_LOG(LS_ERROR) << "Library " << android_native_lib_path
-                          << " not found!";
-        return NetworkBindingResult::NOT_IMPLEMENTED;
-      }
-      marshmallowSetNetworkForSocket =
-          reinterpret_cast<MarshmallowSetNetworkForSocket>(
-              dlsym(lib, "android_setsocknetwork"));
-    }
-    if (!marshmallowSetNetworkForSocket) {
-      RTC_LOG(LS_ERROR) << "Symbol marshmallowSetNetworkForSocket is not found";
+  // TODO: bugs.webrtc.org/42224006 - replace by a direct call to the function
+  // See declaration of android_setsocknetwork() here:
+  // http://androidxref.com/6.0.0_r1/xref/development/ndk/platforms/android-M/include/android/multinetwork.h#65
+  typedef int (*MarshmallowSetNetworkForSocket)(NetworkHandle net, int socket);
+  static MarshmallowSetNetworkForSocket marshmallowSetNetworkForSocket;
+  // This is not thread-safe, but we are running this only on the worker
+  // thread.
+  if (!marshmallowSetNetworkForSocket) {
+    const std::string android_native_lib_path = "libandroid.so";
+    void* lib = dlopen(android_native_lib_path.c_str(), RTLD_NOW);
+    if (lib == nullptr) {
+      RTC_LOG(LS_ERROR) << "Library " << android_native_lib_path
+                        << " not found!";
       return NetworkBindingResult::NOT_IMPLEMENTED;
     }
-    rv = marshmallowSetNetworkForSocket(*network_handle, socket_fd);
-  } else {
-    // NOTE: This relies on Android implementation details, but it won't
-    // change because Lollipop is already released.
-    typedef int (*LollipopSetNetworkForSocket)(unsigned net, int socket);
-    static LollipopSetNetworkForSocket lollipopSetNetworkForSocket;
-    // This is not threadsafe, but we are running this only on the worker
-    // thread.
-    if (!lollipopSetNetworkForSocket) {
-      // Android's netd client library should always be loaded in our address
-      // space as it shims libc functions like connect().
-      const std::string net_library_path = "libnetd_client.so";
-      // Use RTLD_NOW to match Android's prior loading of the library:
-      // http://androidxref.com/6.0.0_r5/xref/bionic/libc/bionic/NetdClient.cpp#37
-      // Use RTLD_NOLOAD to assert that the library is already loaded and
-      // avoid doing any disk IO.
-      void* lib = dlopen(net_library_path.c_str(), RTLD_NOW | RTLD_NOLOAD);
-      if (lib == nullptr) {
-        RTC_LOG(LS_ERROR) << "Library " << net_library_path << " not found!";
-        return NetworkBindingResult::NOT_IMPLEMENTED;
-      }
-      lollipopSetNetworkForSocket =
-          reinterpret_cast<LollipopSetNetworkForSocket>(
-              dlsym(lib, "setNetworkForSocket"));
-    }
-    if (!lollipopSetNetworkForSocket) {
-      RTC_LOG(LS_ERROR) << "Symbol lollipopSetNetworkForSocket is not found ";
-      return NetworkBindingResult::NOT_IMPLEMENTED;
-    }
-    rv = lollipopSetNetworkForSocket(*network_handle, socket_fd);
+    marshmallowSetNetworkForSocket =
+        reinterpret_cast<MarshmallowSetNetworkForSocket>(
+            dlsym(lib, "android_setsocknetwork"));
   }
+  if (!marshmallowSetNetworkForSocket) {
+    RTC_LOG(LS_ERROR) << "Symbol marshmallowSetNetworkForSocket is not found";
+    return NetworkBindingResult::NOT_IMPLEMENTED;
+  }
+  int rv = marshmallowSetNetworkForSocket(*network_handle, socket_fd);
 
   // If `network` has since disconnected, `rv` will be ENONET. Surface this as
   // ERR_NETWORK_CHANGED, rather than MapSystemError(ENONET) which gives back

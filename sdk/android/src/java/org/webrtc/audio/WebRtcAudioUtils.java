@@ -237,21 +237,16 @@ public final class WebRtcAudioUtils {
     if (!fixedVolume) {
       for (int stream : streams) {
         StringBuilder info = new StringBuilder();
-        info.append("  " + streamTypeToString(stream) + ": ");
+        info.append("  ").append(streamTypeToString(stream)).append(": ");
         info.append("volume=").append(audioManager.getStreamVolume(stream));
         info.append(", max=").append(audioManager.getStreamMaxVolume(stream));
-        if (Build.VERSION.SDK_INT >= VERSION_CODES.M) {
-          info.append(", muted=").append(audioManager.isStreamMute(stream));
-        }
+        info.append(", muted=").append(audioManager.isStreamMute(stream));
         Logging.d(tag, info.toString());
       }
     }
   }
 
   private static void logAudioDeviceInfo(String tag, AudioManager audioManager) {
-    if (Build.VERSION.SDK_INT < VERSION_CODES.M) {
-      return;
-    }
     final AudioDeviceInfo[] devices = audioManager.getDevices(AudioManager.GET_DEVICES_ALL);
     if (devices.length == 0) {
       return;
