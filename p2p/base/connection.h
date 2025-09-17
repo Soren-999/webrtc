@@ -159,7 +159,6 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   // populated (default value false).
   ConnectionInfo stats();
 
-  sigslot::signal1<Connection*> SignalStateChange;
   void SubscribeStateChange(
       absl::AnyInvocable<void(Connection* connection)> callback) {
     state_change_trampoline_.Subscribe(std::move(callback));
@@ -167,7 +166,6 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 
   // Sent when the connection has decided that it is no longer of value.  It
   // will delete itself immediately after this call.
-  sigslot::signal1<Connection*> SignalDestroyed;
   void SubscribeDestroyed(
       void* tag,
       absl::AnyInvocable<void(Connection* connection)> callback) {
@@ -193,7 +191,6 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
           received_packet_callback);
   void DeregisterReceivedPacketCallback();
 
-  sigslot::signal1<Connection*> SignalReadyToSend;
   void SubscribeReadyToSend(
       absl::AnyInvocable<void(Connection* connection)> callback) {
     ready_to_send_trampoline_.Subscribe(std::move(callback));
@@ -343,11 +340,11 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 
   // This signal will be fired if this connection is nominated by the
   // controlling side.
-  sigslot::signal1<Connection*> SignalNominated;
   void SubscribeNominated(
       absl::AnyInvocable<void(Connection* connection)> callback) {
     nominated_trampoline_.Subscribe(std::move(callback));
   }
+  void NotifyNominated(Connection* connection) { SignalNominated(connection); }
 
   IceCandidatePairState state() const;
 
@@ -519,6 +516,11 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   void set_last_send_data(Timestamp now) { last_send_data_ = AlignTime(now); }
 
  private:
+  sigslot::signal1<Connection*> SignalStateChange;
+  sigslot::signal1<Connection*> SignalDestroyed;
+  sigslot::signal1<Connection*> SignalReadyToSend;
+  sigslot::signal1<Connection*> SignalNominated;
+
   // Update the local candidate based on the mapped address attribute.
   // If the local candidate changed, fires SignalStateChange.
   void MaybeUpdateLocalCandidate(StunRequest* request, StunMessage* response)
