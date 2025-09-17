@@ -16,6 +16,23 @@
       "message": "Looks like you are being suggested by the bot 😊 https://logs.chromium.org/logs/webrtc/buildbucket/cr-buildbucket/8703473128205285473/+/u/presubmit/stdout",
       "revId": "2a77c8b0cf3ed4c64c68a98affb25eb992102403",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67af1b15_bf2e9392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-09-17T14:40:09Z",
+      "side": 1,
+      "message": "I am not an owner in this code base. Looks like you are good to go as is.",
+      "revId": "2a77c8b0cf3ed4c64c68a98affb25eb992102403",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
