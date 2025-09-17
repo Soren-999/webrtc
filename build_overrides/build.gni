@@ -35,6 +35,10 @@ ignore_elf32_limitations = true
 perfetto_build_with_embedder = true
 enable_perfetto_trace_processor = true
 
+# Flag needed for the tflite and xnnpack libraries for creating targers that
+# does not depend on //base.
+build_with_internal_optimization_guide = true
+
 # Use bundled hermetic Xcode installation maintainted by Chromium,
 # except for local iOS builds where it's unsupported.
 # Allow for mac cross compile on linux machines.
