@@ -41,6 +41,9 @@ class RtpReceiverObserverInterface {
   // OnFirstPacketReceived when a packet is received specifically for its
   // SSRC/mid.
   virtual void OnFirstPacketReceived(MediaType media_type) = 0;
+  // Similar to the above but done whenever the receive direction changed.
+  virtual void OnFirstPacketReceivedAfterDirectionChange(
+      MediaType media_type) = 0;
 
  protected:
   virtual ~RtpReceiverObserverInterface() {}

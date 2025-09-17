@@ -328,6 +328,7 @@ void RtpTransceiver::SetChannel(
           thread->PostTask(
               SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
         });
+    channel_->SetPacketReceivedCallback_n([this]() { OnPacketReceived(); });
   });
   PushNewMediaChannel();
 
@@ -485,6 +486,22 @@ void RtpTransceiver::OnFirstPacketReceived() {
   }
 }
 
+void RtpTransceiver::OnPacketReceived() {
+  if (!receptive_) {
+    return;
+  }
+  if (packet_notified_direction_.has_value() &&
+      packet_notified_direction_ == direction_) {
+    return;
+  }
+  packet_notified_direction_ = direction_;
+  thread_->PostTask([this]() {
+    for (const auto& receiver : receivers_) {
+      receiver->internal()->NotifyFirstPacketReceivedAfterDirectionChange();
+    }
+  });
+}
+
 void RtpTransceiver::OnFirstPacketSent() {
   for (const auto& sender : senders_) {
     sender->internal()->NotifyFirstPacketSent();
@@ -554,6 +571,7 @@ RTCError RtpTransceiver::SetDirectionWithError(
   }
 
   direction_ = new_direction;
+  packet_notified_direction_ = std::nullopt;
   on_negotiation_needed_();
 
   return RTCError::OK();
@@ -569,6 +587,14 @@ std::optional<RtpTransceiverDirection> RtpTransceiver::current_direction()
 
 std::optional<RtpTransceiverDirection> RtpTransceiver::fired_direction() const {
   return fired_direction_;
+}
+
+bool RtpTransceiver::receptive() const {
+  return receptive_;
+}
+
+void RtpTransceiver::set_receptive(bool receptive) {
+  receptive_ = receptive;
 }
 
 void RtpTransceiver::StopSendingAndReceiving() {
