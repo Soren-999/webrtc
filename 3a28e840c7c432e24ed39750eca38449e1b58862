@@ -69,6 +69,108 @@
       "parentUuid": "e4975439_bf24b0d4",
       "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09286bc7_f3c39c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-17T19:51:01Z",
+      "side": 1,
+      "message": "I think this CL looks good, just a few minor comments",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b68fd3_d7006980",
+        "filename": "api/video_codecs/simulcast_stream.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-17T19:51:01Z",
+      "side": 1,
+      "message": "Can you add a comment when this is expected to be or not be set? I.e. is this only set for mixed-codec simulcast or may it be set in other use cases as well?",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e738950_515b192c",
+        "filename": "api/video_codecs/video_codec.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-17T19:51:01Z",
+      "side": 1,
+      "message": "For mixed-codec simulcast I think it makes sense that for all active `simulcastStream[i]` (0\u003c\u003di\u003cnumberOfSimulcastStreams) to have a value, rather than some of them having a value and some not having a value as that seems more confusing and error prone. But it may also make sense to allow it not to be set for inactive layers?\n\nSuggestion:\n```\nstd::optional\u003cSdpVideoFormat\u003e first_format;\nfor (size_t i \u003d 0; i \u003c numberOfSimulcastStreams; ++i) {\n  if (!simulcastStream[i].active) {\n    continue;\n  }\n  if (!simulcastStream[i].format.has_value()) {\n    return false;  // Format is always set for active layers in mixed-codec.\n  }\n  if (!first_format.has_value()) {\n    first_format \u003d simulcastStream[i].format;  // First active layer\u0027s format.\n  } else if (!first_format-\u003eIsSameCodec(*simulcastStream[i].format) {\n    return true;\n  }\n}\nreturn false;\n```\n\nAnd then add a test where you set active \u003d false on some layer",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96cd3d9e_bb488eee",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-17T19:51:01Z",
+      "side": 1,
+      "message": "nit:\n```\n// Ensure default codec specifics matches the correct codec type for this stream.\n// This can only differ in mixed-codec simulcast.\n```",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91490611_00db1149",
+        "filename": "media/engine/simulcast_encoder_adapter_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-17T19:51:01Z",
+      "side": 1,
+      "message": "Since the idea is to match with \"the defaults\", but we don\u0027t really care what those defaults are at this level, can we replace the magic values with an EXPECT_EQ of values that come from VideoEncoder::GetDefaultFooSettings()? Then the default value magic constants don\u0027t have to be duplicated in the test.",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8aeaf0e_bdf475cd",
+        "filename": "video/config/video_encoder_config.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-17T19:51:01Z",
+      "side": 1,
+      "message": "Same question here that I have for SimulcastStream:\n\nCan you add a comment when this is expected to be or not be set? I.e. is this only set for mixed-codec simulcast or may it be set in other use cases as well?",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
