@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d460153b_db3c5c98",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-17T07:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38630211_f05806e7",
+      "revId": "64d45d596bcf240d9867eab8da7483bcafe24966",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7525229_b5f61bb3",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-17T07:31:19Z",
       "side": 1,
       "message": "So what you\u0027re doing here is to set the per-peerconnection field trials in the PeerConnectionDependencies, and still setting them in the env passed to PeerConnectionIntegrationWrapper (which creates a new factory per wrapper).\n\nHow exactly does this change anything?",
+      "revId": "64d45d596bcf240d9867eab8da7483bcafe24966",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8dc724a_67adfc43",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-17T07:43:36Z",
+      "side": 1,
+      "message": "it doesn\u0027t really \"change anything\",\nbut it \"exercises\" the new code...\n\ni first tried not setting them on pcf...\nbut there was hundreds of test depending on that...\n\nshould I create a new type of field trials only set on peer connection ?\n(or keep it like this)\n\nPlease advise",
+      "parentUuid": "c7525229_b5f61bb3",
       "revId": "64d45d596bcf240d9867eab8da7483bcafe24966",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
