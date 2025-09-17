@@ -81,6 +81,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   // Creates an SdpOfferAnswerHandler. Modifies dependencies.
   static std::unique_ptr<SdpOfferAnswerHandler> Create(
       PeerConnectionSdpMethods* pc,
+      const Environment& env,
       const PeerConnectionInterface::RTCConfiguration& configuration,
       std::unique_ptr<RTCCertificateGeneratorInterface> cert_generator,
       std::unique_ptr<webrtc::VideoBitrateAllocatorFactory>
@@ -214,6 +215,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
 
   // Only called by the Create() function.
   explicit SdpOfferAnswerHandler(PeerConnectionSdpMethods* pc,
+                                 const Environment& env,
                                  ConnectionContext* context);
   // Called from the `Create()` function. Can only be called
   // once. Modifies dependencies.
@@ -587,6 +589,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   bool ConfiguredForMedia() const;
 
   PeerConnectionSdpMethods* const pc_;
+  const Environment& env_;
   ConnectionContext* const context_;
 
   std::unique_ptr<WebRtcSessionDescriptionFactory> webrtc_session_desc_factory_

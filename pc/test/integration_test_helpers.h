@@ -1480,14 +1480,13 @@ class PeerConnectionIntegrationBaseTest : public ::testing::Test {
     std::string field_trials = field_trials_;
     auto it = field_trials_overrides_.find(debug_name);
     if (it != field_trials_overrides_.end()) {
-      field_trials = it->second;
+      dependencies.trials = std::make_unique<FieldTrials>(it->second);
+    } else if (field_trials.size() > 0) {
+      dependencies.trials = std::make_unique<FieldTrials>(field_trials_);
     }
-    // Override the field trials in the environment.
-    EnvironmentFactory env = EnvironmentFactory(env_);
-    env.Set(CreateTestFieldTrialsPtr(field_trials));
 
     std::unique_ptr<PeerConnectionIntegrationWrapper> client(
-        new PeerConnectionIntegrationWrapper(debug_name, env.Create()));
+        new PeerConnectionIntegrationWrapper(debug_name, env_));
 
     if (!client->Init(options, &modified_config, std::move(dependencies),
                       fss_.get(), network_thread_.get(), worker_thread_.get(),
