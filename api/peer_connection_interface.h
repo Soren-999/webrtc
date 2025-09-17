@@ -1229,6 +1229,9 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
 
   // NetworkController instance being used by this PeerConnection, to be used
   // to identify instances when using a custom NetworkControllerFactory.
+  // TODO(crbug.com/345101934): Remove this after it's been deprecated a while,
+  //                            ~November 2025.
+  [[deprecated("No longer supported")]]
   virtual NetworkControllerInterface* GetNetworkController() = 0;
 
  protected:
