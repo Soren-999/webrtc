@@ -300,6 +300,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb628d9_8e38ad3a",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-17T08:46:40Z",
+      "side": 1,
+      "message": "Yes, the \"So, in a sense, people working with the code quickly understand the meaning of the signals ...\" it what I was not aware of. If this is well aligned with a convention used by folks touching this (and similar) code, then this is OK.",
+      "parentUuid": "6d712e39_2c366b55",
+      "range": {
+        "startLine": 77,
+        "startChar": 69,
+        "endLine": 77,
+        "endChar": 71
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ace4ab_633411e0",
@@ -384,6 +408,30 @@
       "side": 1,
       "message": "It is used for creating the dump filenames. It is used like that in all AEC3. It is for opening the right files when offline debugging issues.",
       "parentUuid": "37c06c75_498df3b2",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "ce5f8d691d6a9cea9b029a1af2bff62c172304fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d437732d_2917254a",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-09-17T08:46:40Z",
+      "side": 1,
+      "message": "Got it, thanks.",
+      "parentUuid": "1bc0057a_1d9d413b",
       "range": {
         "startLine": 101,
         "startChar": 13,
