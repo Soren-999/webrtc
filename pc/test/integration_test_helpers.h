@@ -196,6 +196,9 @@ class MockRtpReceiverObserver : public RtpReceiverObserverInterface {
     ASSERT_EQ(expected_media_type_, media_type);
     first_packet_received_ = true;
   }
+  void OnFirstPacketReceivedAfterDirectionChange(webrtc::MediaType media_type) {
+    ASSERT_EQ(expected_media_type_, media_type);
+  }
 
   bool first_packet_received() const { return first_packet_received_; }
 
