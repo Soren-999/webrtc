@@ -16,6 +16,23 @@
       "message": "Let\u0027s chat before reverting :)",
       "revId": "20176188d1b93301cea7a96bb7ade5982be5bad1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "252d44c3_7bb8228a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-17T07:43:30Z",
+      "side": 1,
+      "message": "Looks like the current plan is to fix the test rather than revert the CL",
+      "revId": "20176188d1b93301cea7a96bb7ade5982be5bad1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
