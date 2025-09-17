@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56e0b05_e755eaa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-17T07:31:19Z",
+      "side": 1,
+      "message": "Heh. This was a bug introduced when PeerConnection got its own Env.\nStill needs a change....",
+      "revId": "64d45d596bcf240d9867eab8da7483bcafe24966",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38630211_f05806e7",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-17T07:31:19Z",
+      "side": 1,
+      "message": "Good change. We did not catch that SdpOfferAnswerHandler uses the env from context when we made it possible to have one context with multiple PCs using different env values (because of field trials).\n\nBut anyway,\nPut the env argument first.",
+      "revId": "64d45d596bcf240d9867eab8da7483bcafe24966",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7525229_b5f61bb3",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-17T07:31:19Z",
+      "side": 1,
+      "message": "So what you\u0027re doing here is to set the per-peerconnection field trials in the PeerConnectionDependencies, and still setting them in the env passed to PeerConnectionIntegrationWrapper (which creates a new factory per wrapper).\n\nHow exactly does this change anything?",
+      "revId": "64d45d596bcf240d9867eab8da7483bcafe24966",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
