@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4dca3b_cb5bf889",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-17T08:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc5377c8_50ee6627",
+      "range": {
+        "startLine": 356,
+        "startChar": 12,
+        "endLine": 356,
+        "endChar": 13
+      },
+      "revId": "43d0439d964bc0df982e0765f89b691c1f698a86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f3618b8_664bf0cb",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-16T20:00:05Z",
       "side": 1,
       "message": "Runby comment.\nHere, and below\nThe design of the ApmDataDumper is such that there is no need to check whether data_dumper_-\u003eIsAvailable(). If it is not available what happens is that the DumpRaw() calls are empty so they have no effect, which in turn allows the compiler to exclude those calls fully (as those functions are inlined.\n\nI think it is better to not at all check for data_dumper_-\u003eIsAvailable() as that\n1. Makes it a bit less certain that the compiler exclusion of this dumping code fully works. (should probably be fine, but the if-statement makes it less clear that it works)\n2. The extra boilerplate for the data_dumping clutters the code if data_dumper_-\u003eIsAvailable() is used extensively, which goes against how the  data dumping functions initially were designed.",
+      "range": {
+        "startLine": 358,
+        "startChar": 6,
+        "endLine": 358,
+        "endChar": 40
+      },
+      "revId": "43d0439d964bc0df982e0765f89b691c1f698a86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa485c42_2ac1714d",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-17T08:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3618b8_664bf0cb",
       "range": {
         "startLine": 358,
         "startChar": 6,
