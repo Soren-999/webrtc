@@ -245,6 +245,24 @@
       "parentUuid": "599217db_d94aa53e",
       "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba73d835_fcc57b69",
+        "filename": "api/video_codecs/sdp_video_format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-17T08:49:35Z",
+      "side": 1,
+      "message": "It sounds like we all agree that what this CL is trying to do makes sense per spec and intended behavior and that it takes us one step closer to unifying codec comparison functions where possible.\n\nI say +1, let\u0027s land and hope that it sticks, I also can\u0027t think of a reason why the other code references wouldn\u0027t want this behavior",
+      "parentUuid": "2d893f15_57d42743",
+      "revId": "3697e73e25e0170238cf262f3eec01a4d1385e16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
