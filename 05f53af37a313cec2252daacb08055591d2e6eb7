@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d0362f_cc657288",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-17T10:56:35Z",
+      "side": 1,
+      "message": "A brutal way to ensure that we\u0027ll never look at ConnectionContext\u0027s Environment: Remove it.",
+      "revId": "05f53af37a313cec2252daacb08055591d2e6eb7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
