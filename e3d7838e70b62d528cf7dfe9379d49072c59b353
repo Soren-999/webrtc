@@ -16,6 +16,23 @@
       "message": "+1 if you want to make the test a separate CL.",
       "revId": "e3d7838e70b62d528cf7dfe9379d49072c59b353",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63aab79_68e31e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-17T07:53:55Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "e3d7838e70b62d528cf7dfe9379d49072c59b353",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
