@@ -16,6 +16,23 @@
       "message": "Adding hta@ for root OWNERS approval",
       "revId": "c611306804810cd57867b1ced45c83549be52b88",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88a2f1d_297932c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-17T17:47:04Z",
+      "side": 1,
+      "message": "He seems a bit lonely in a few of those files, but that\u0027s not a change....",
+      "revId": "c611306804810cd57867b1ced45c83549be52b88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
