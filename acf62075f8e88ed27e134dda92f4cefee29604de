@@ -33,6 +33,24 @@
       "message": "Are we even using BackgroundNoise? :) \nLooks to me like gain is always set to 0.\nhttps://webrtc-review.googlesource.com/c/src/+/71485 seems to confirm this, but I\u0027m not sure why it wasn\u0027t deleted.\nShouldn\u0027t we just delete it if it is currently wasting CPU cycles?",
       "revId": "acf62075f8e88ed27e134dda92f4cefee29604de",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a82af1_bd4d6522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-09-18T08:25:48Z",
+      "side": 1,
+      "message": "Yeah, I was wondering that too. But since the class wasn\u0027t deleted, I thought it was still used. 😊\n\nI\u0027ll make another CL instead, after verifying that it is indeed not used.\n\nBut it was fun doing some AI coding 😄",
+      "parentUuid": "9d821e27_f5034238",
+      "revId": "acf62075f8e88ed27e134dda92f4cefee29604de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
