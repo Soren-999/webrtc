@@ -24,12 +24,12 @@ namespace webrtc {
 
 namespace {
 
-// Removes frequencies above 19.5kHz.
-// sos = signal.iirdesign(
-//    19200 * 2 / 48000, 19500 * 2 / 48000,
-//    3, 20, ftype='cheby2', output="sos")
-constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 4>
+constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 6>
     kPostFilterCoefficients48kHz = {{
+        // Removes frequencies above 19.5kHz.
+        // sos = signal.iirdesign(
+        //    19200 * 2 / 48000, 19500 * 2 / 48000,
+        //    3, 20, ftype='cheby2', output="sos")
         {.b = {0.56142156f, 1.11499931f, 0.56142156f},
          .a = {1.57914249f, 0.63379496f}},
         {.b = {1.00000000f, 1.88944170f, 1.00000000f},
@@ -38,6 +38,14 @@ constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 4>
          .a = {1.53001328f, 0.78591224f}},
         {.b = {1.00000000f, 1.67448535f, 1.00000000f},
          .a = {1.56506670f, 0.92096576f}},
+        // https://www.w3.org/TR/audio-eq-cookbook/
+        //   - Peaking EQ +3dB at 8kHz with Q=4
+        {.b = {1.034439e+00f, -9.165200e-01f, 7.986013e-01f},
+         .a = {-9.165200e-01f, 8.330399e-01f}},
+        // https://www.w3.org/TR/audio-eq-cookbook/
+        //   - Peaking EQ +3dB at 16kHz with Q=4
+        {.b = {1.034439e+00f, 9.165200e-01f, 7.986013e-01f},
+         .a = {9.165200e-01f, 8.330399e-01f}},
     }};
 }  // namespace
 
