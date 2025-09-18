@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c33c7ff_8bad239a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-18T09:35:58Z",
+      "side": 1,
+      "message": "All internal blockers for landing this have been cleared.\n\nNote: Changes outside of the removal of the signals could have been done earlier, as part of the preparation CL.",
+      "revId": "828a459abb86812713bcbc4688b6966c45c4bcab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
