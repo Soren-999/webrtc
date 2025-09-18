@@ -12,6 +12,7 @@
 
 #include <functional>
 #include <memory>
+#include <utility>
 
 #include "absl/functional/any_invocable.h"
 #include "api/function_view.h"
@@ -25,6 +26,7 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 
+using testing::Eq;
 using testing::HasSubstr;
 
 namespace webrtc {
@@ -232,4 +234,60 @@ TEST(SequenceCheckerTest, TestAnnotationsOnWrongQueueRelease) {
 }
 #endif
 #endif  // GTEST_HAS_DEATH_TEST
+
+class MovableObject {
+ public:
+  MovableObject() = default;
+  // Copy operators
+  MovableObject(const MovableObject& o) = default;
+  MovableObject& operator=(const MovableObject& o) = default;
+  // Move operators
+  MovableObject(MovableObject&& o) = default;
+  MovableObject& operator=(MovableObject&& o) = default;
+
+  int any_member RTC_GUARDED_BY(sequence_checker_) = 4711;
+  MovableSequenceChecker sequence_checker_;
+};
+
+TEST(MovableSequenceCheckerTest, CanDeclareMovable) {
+  MovableObject foo;
+  RTC_DCHECK_RUN_ON(&foo.sequence_checker_);
+  EXPECT_THAT(foo.any_member, Eq(4711));
+}
+
+TEST(MovableSequenceCheckerTest, CanCopy) {
+  MovableObject foo;
+  RTC_DCHECK_RUN_ON(&foo.sequence_checker_);
+  foo.any_member = 12;
+  MovableObject bar = foo;
+  RTC_DCHECK_RUN_ON(&bar.sequence_checker_);
+  EXPECT_THAT(bar.any_member, Eq(12));
+}
+
+TEST(MovableSequenceCheckerTest, MoveDetaches) {
+  TaskQueueForTest queue;
+  MovableObject foo;
+  RTC_DCHECK_RUN_ON(&foo.sequence_checker_);
+  queue.PostTask(
+      [bar = std::move(foo)]() { RTC_DCHECK_RUN_ON(&bar.sequence_checker_); });
+}
+
+TEST(MovableSequenceCheckerTest, CopyDetaches) {
+  TaskQueueForTest queue;
+  MovableObject foo;
+  RTC_DCHECK_RUN_ON(&foo.sequence_checker_);
+  queue.PostTask([bar = foo]() { RTC_DCHECK_RUN_ON(&bar.sequence_checker_); });
+}
+
+#if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID) && RTC_DCHECK_IS_ON
+TEST(MovableSequenceCheckerDeathTest, NotMovingStillCrashes) {
+  TaskQueueForTest queue;
+  MovableObject unmoved_object;
+  RTC_DCHECK_RUN_ON(&unmoved_object.sequence_checker_);
+  queue.PostTask([&unmoved_object]() {
+    ASSERT_DEATH({RTC_DCHECK_RUN_ON(&unmoved_object.sequence_checker_)}, "");
+  });
+}
+
+#endif
 }  // namespace webrtc
