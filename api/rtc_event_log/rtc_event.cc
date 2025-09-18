@@ -10,10 +10,11 @@
 
 #include "api/rtc_event_log/rtc_event.h"
 
+#include "api/units/timestamp.h"
 #include "rtc_base/time_utils.h"
 
 namespace webrtc {
 
-RtcEvent::RtcEvent() : timestamp_us_(TimeMillis() * 1000) {}
+RtcEvent::RtcEvent() : timestamp_(Timestamp::Millis(TimeMillis())) {}
 
 }  // namespace webrtc
