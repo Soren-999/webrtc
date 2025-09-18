@@ -1773,7 +1773,7 @@ TEST_F(PortTest, TestDelayedBindingUdp) {
   port->PrepareAddress();
 
   EXPECT_EQ(0U, port->Candidates().size());
-  socket->SignalAddressReady(socket, kLocalAddr2);
+  socket->NotifyAddressReady(socket, kLocalAddr2);
 
   EXPECT_EQ(1U, port->Candidates().size());
 }
@@ -1834,7 +1834,7 @@ void PortTest::TestCrossFamilyPorts(int type) {
       factory.set_next_udp_socket(socket);
       ports[i] = CreateUdpPort(addresses[i], &factory);
       socket->set_state(AsyncPacketSocket::STATE_BINDING);
-      socket->SignalAddressReady(socket, addresses[i]);
+      socket->NotifyAddressReady(socket, addresses[i]);
     } else if (type == SOCK_STREAM) {
       FakeAsyncListenSocket* socket = new FakeAsyncListenSocket();
       factory.set_next_server_tcp_socket(socket);
@@ -1903,7 +1903,7 @@ TEST_F(PortTest, TestUdpSingleAddressV6CrossTypePorts) {
     factory.set_next_udp_socket(socket);
     ports[i] = CreateUdpPort(addresses[i], &factory);
     socket->set_state(AsyncPacketSocket::STATE_BINDING);
-    socket->SignalAddressReady(socket, addresses[i]);
+    socket->NotifyAddressReady(socket, addresses[i]);
     ports[i]->PrepareAddress();
   }
 
@@ -1936,7 +1936,7 @@ TEST_F(PortTest, TestUdpMultipleAddressesV6CrossTypePorts) {
         CreateUdpPortMultipleAddrs(addresses[i], kLinkLocalIPv6Addr, &factory);
     ports[i]->SetIceTiebreaker(kTiebreakerDefault);
     socket->set_state(AsyncPacketSocket::STATE_BINDING);
-    socket->SignalAddressReady(socket, addresses[i]);
+    socket->NotifyAddressReady(socket, addresses[i]);
     ports[i]->PrepareAddress();
   }
 
