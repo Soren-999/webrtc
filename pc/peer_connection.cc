@@ -1843,7 +1843,20 @@ const SessionDescriptionInterface* PeerConnection::pending_remote_description()
       pending_remote_description_clone_);
 }
 
+void PeerConnection::Terminate(absl::AnyInvocable<void()> callback) {
+  signaling_thread()->PostTask(
+      [this, callback = std::move(callback)]() mutable {
+        CloseInternal();
+        std::move(callback)();
+      });
+}
+
 void PeerConnection::Close() {
+  // For backwards compatibility, this is required to be synchronous.
+  CloseInternal();
+}
+
+void PeerConnection::CloseInternal() {
   RTC_DCHECK_RUN_ON(signaling_thread());
   TRACE_EVENT0("webrtc", "PeerConnection::Close");
 
@@ -1904,7 +1917,11 @@ void PeerConnection::Close() {
   if (ConfiguredForMedia()) {
     rtp_manager_->Close();
   }
+  CloseInternalNetworkThread();
+}
 
+void PeerConnection::CloseInternalNetworkThread() {
+  RTC_DCHECK_RUN_ON(signaling_thread());
   network_thread()->BlockingCall([this] {
     RTC_DCHECK_RUN_ON(network_thread());
     TeardownDataChannelTransport_n({});
@@ -1914,7 +1931,11 @@ void PeerConnection::Close() {
       network_thread_safety_->SetNotAlive();
     }
   });
+  CloseInternalWorkerThread();
+}
 
+void PeerConnection::CloseInternalWorkerThread() {
+  RTC_DCHECK_RUN_ON(signaling_thread());
   sctp_mid_s_.reset();
   SetSctpTransportName("");
 
@@ -1924,6 +1945,11 @@ void PeerConnection::Close() {
     call_.reset();
     StopRtcEventLog_w();
   });
+  CloseInternalFinish();
+}
+
+void PeerConnection::CloseInternalFinish() {
+  RTC_DCHECK_RUN_ON(signaling_thread());
   ReportUsagePattern();
   ReportCloseUsageMetrics();
 

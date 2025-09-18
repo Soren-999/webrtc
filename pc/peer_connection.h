@@ -262,6 +262,7 @@ class PeerConnection : public PeerConnectionInternal,
   void SetDataChannelEventObserver(
       std::unique_ptr<DataChannelEventObserverInterface> observer) override;
 
+  void Terminate(absl::AnyInvocable<void()> callback) override;
   void Close() override;
 
   Thread* signaling_thread() const final {
@@ -634,6 +635,14 @@ class PeerConnection : public PeerConnectionInternal,
   // signaling thread and run asynchronously behind the
   // `signaling_thread_safety_` flag.
   void RunOnSignalingThread(absl::AnyInvocable<void() &&> task);
+
+  // Common method for Close() and Terminate().
+  void CloseInternal();
+  // Components of CloseInternal(). Once they are non-blocking, they will
+  // be called in sequence by CloseInternal().
+  void CloseInternalNetworkThread();
+  void CloseInternalWorkerThread();
+  void CloseInternalFinish();
 
   const Environment env_;
   const scoped_refptr<ConnectionContext> context_;

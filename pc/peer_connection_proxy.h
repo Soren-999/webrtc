@@ -191,6 +191,8 @@ PROXY_METHOD0(void, StopRtcEventLog)
 PROXY_METHOD1(void,
               SetDataChannelEventObserver,
               std::unique_ptr<DataChannelEventObserverInterface>)
+// Terminate starts off with a PostTask, so another jump is not needed.
+BYPASS_PROXY_METHOD1(void, Terminate, absl::AnyInvocable<void()>)
 PROXY_METHOD0(void, Close)
 PROXY_METHOD0(NetworkControllerInterface*, GetNetworkController)
 BYPASS_PROXY_CONSTMETHOD0(Thread*, signaling_thread)

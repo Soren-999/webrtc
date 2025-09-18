@@ -235,6 +235,7 @@ class MockPeerConnectionInterface : public PeerConnectionInterface {
               (std::unique_ptr<DataChannelEventObserverInterface>),
               (override));
   MOCK_METHOD(void, StopRtcEventLog, (), (override));
+  MOCK_METHOD(void, Terminate, (absl::AnyInvocable<void()>), (override));
   MOCK_METHOD(void, Close, (), (override));
   MOCK_METHOD(Thread*, signaling_thread, (), (const, override));
   MOCK_METHOD(NetworkControllerInterface*,

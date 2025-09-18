@@ -2434,6 +2434,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "peer_connection_interface_unittest.cc",
       "peer_connection_jsep_unittest.cc",
       "peer_connection_media_unittest.cc",
+      "peer_connection_multithread_unittest.cc",
       "peer_connection_rtp_unittest.cc",
       "peer_connection_signaling_unittest.cc",
       "peer_connection_simulcast_unittest.cc",
