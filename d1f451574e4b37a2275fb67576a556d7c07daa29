@@ -74,6 +74,46 @@
       "parentUuid": "a025f381_d83df697",
       "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3450b10c_963f0cbb",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1846,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-18T12:52:36Z",
+      "side": 1,
+      "message": "I think you should add a TerminatableImpl, that can \"auto manage\" dependant Terminate and call callback at correct place, with correct capture...\n\nI think it will be hard doing it by hand...(i.e hard to change, easy to get bugs)",
+      "range": {
+        "startLine": 1846,
+        "startChar": 21,
+        "endLine": 1846,
+        "endChar": 30
+      },
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03461167_93cad022",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-18T12:52:36Z",
+      "side": 1,
+      "message": "this is not reentrant enough, or ?\nwon\u0027t capturing the \u0027this*\u0027 prevent the callback from deleteing the PC ?",
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
