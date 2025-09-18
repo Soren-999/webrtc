@@ -229,9 +229,17 @@ bool UDPPort::Init() {
           OnReadPacket(socket, packet);
         });
   }
-  socket_->SignalSentPacket.connect(this, &UDPPort::OnSentPacket);
-  socket_->SignalReadyToSend.connect(this, &UDPPort::OnReadyToSend);
-  socket_->SignalAddressReady.connect(this, &UDPPort::OnLocalAddressReady);
+
+  socket_->SubscribeSentPacket(
+      [this](AsyncPacketSocket* socket, const SentPacketInfo& sent_packet) {
+        OnSentPacket(socket, sent_packet);
+      });
+  socket_->SubscribeReadyToSend(
+      [this](AsyncPacketSocket* socket) { OnReadyToSend(socket); });
+  socket_->SubscribeAddressReady(
+      [this](AsyncPacketSocket* socket, const SocketAddress& address) {
+        OnLocalAddressReady(socket, address);
+      });
   return true;
 }
 
