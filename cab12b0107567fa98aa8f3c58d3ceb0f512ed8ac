@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d91309_45730f13",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-09-18T07:42:47Z",
+      "side": 1,
+      "message": "Remove two dots.",
+      "range": {
+        "startLine": 221,
+        "startChar": 71,
+        "endLine": 221,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1ce095e5_0720b8c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/desktop_capture_options.h",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "  // WS_POPUP or WS_EX_TOOLWINDOW styles that intersect the main window. The\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cab12b0107567fa98aa8f3c58d3ceb0f512ed8ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56653424_c6e0bc7c",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-09-18T07:42:47Z",
+      "side": 1,
+      "message": "Why the extra `//` here?",
+      "range": {
+        "startLine": 276,
+        "startChar": 7,
+        "endLine": 276,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a18c9da8_e17ea71a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/wgc_capture_session.cc",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 277,
+                "endChar": 0
+              },
+              "replacement": "  // /modules/desktop_capture/desktop_capture_options.h for more details.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cab12b0107567fa98aa8f3c58d3ceb0f512ed8ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
