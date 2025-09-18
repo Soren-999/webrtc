@@ -123,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f70e622_bd471940",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T13:09:50Z",
+      "side": 1,
+      "message": "yes - at the moment RelinquishThreadOwnership() is only called from within webrtc. For chrome, we could take a look at removing the custom thread hopping that currently is the biggest reason for having RelinquishThreadOwnership() callable from any thread, then we might not need it.",
+      "parentUuid": "9c66fa8e_782da0bd",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "657598a8_5ef0e193",
         "filename": "api/sequence_checker.h",
         "patchSetId": 6
@@ -158,6 +176,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "211387fa_96652e71",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T13:09:50Z",
+      "side": 1,
+      "message": "I meant elaborate on it in the class documentation.",
+      "parentUuid": "aedafdf6_cc1625b4",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f9dd73f_bab16b6d",
         "filename": "api/sequence_checker.h",
         "patchSetId": 6
@@ -187,6 +223,24 @@
       "side": 1,
       "message": "See above. The object that holds the SequenceChecker will get a new SequenceChecker that is not attached to the current thread.",
       "parentUuid": "2f9dd73f_bab16b6d",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de916a6_80635b29",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T13:09:50Z",
+      "side": 1,
+      "message": "Suggest writing a test for this. The other assignment operator has the same problem.",
+      "parentUuid": "c2ea53eb_65f6c5ea",
       "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
