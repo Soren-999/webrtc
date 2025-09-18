@@ -146,8 +146,14 @@ class IceCandidateCollection final {
   IceCandidateCollection(const IceCandidateCollection&) = delete;
   IceCandidateCollection& operator=(const IceCandidateCollection&) = delete;
 
-  size_t count() const { return candidates_.size(); }
-  bool empty() const { return candidates_.empty(); }
+  size_t count() const {
+    RTC_DCHECK_RUN_ON(&sequence_checker_);
+    return candidates_.size();
+  }
+  bool empty() const {
+    RTC_DCHECK_RUN_ON(&sequence_checker_);
+    return candidates_.empty();
+  }
   const IceCandidate* at(size_t index) const;
 
   // Adds and takes ownership of the IceCandidate.
@@ -171,9 +177,12 @@ class IceCandidateCollection final {
   bool HasCandidate(const IceCandidate* candidate) const;
 
   IceCandidateCollection Clone() const;
+  void RelinquishThreadOwnership();
 
  private:
-  std::vector<std::unique_ptr<IceCandidate>> candidates_;
+  MovableSequenceChecker sequence_checker_;
+  std::vector<std::unique_ptr<IceCandidate>> candidates_
+      RTC_GUARDED_BY(sequence_checker_);
 };
 
 // TODO: webrtc:406795492 - Deprecate.
@@ -228,13 +237,13 @@ class SessionDescriptionInternal {
       absl::string_view id,
       absl::string_view version);
 
-  ~SessionDescriptionInternal();
+  virtual ~SessionDescriptionInternal();
 
   // Resets the internal sequence_checker_ to not be attached to a particular
   // thread. Used when transfering object ownership between threads. Must be
   // called by the thread that currently owns the object before transferring the
   // ownership.
-  void RelinquishThreadOwnership();
+  virtual void RelinquishThreadOwnership();
 
  protected:
   // Only meant for the SessionDescriptionInterface implementation.
@@ -356,6 +365,8 @@ class RTC_EXPORT SessionDescriptionInterface
     sink.Append("--- END SDP ---\n");
   }
 
+  void RelinquishThreadOwnership() override;
+
  protected:
   explicit SessionDescriptionInterface(
       SdpType type,
@@ -369,8 +380,10 @@ class RTC_EXPORT SessionDescriptionInterface
   bool GetMediasectionIndex(const IceCandidate* candidate, size_t* index) const;
   int GetMediasectionIndex(absl::string_view mid) const;
 
-  std::vector<IceCandidateCollection> candidate_collection_
-      RTC_GUARDED_BY(sequence_checker());
+  // Because candidate_collection_ is iterated over in
+  // SessionDescriptionInterface::RelinquishThreadOwnership,
+  // it cannot be RTC_GUARDED_BY(sequence_checker());
+  std::vector<IceCandidateCollection> candidate_collection_;
 };
 
 // Creates a SessionDescriptionInterface based on the SDP string and the type.
