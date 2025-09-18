@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1cd557d_d58e05c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:32:55Z",
+      "side": 1,
+      "message": "I think we need tests for the new class",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0678a003_6bfb4f2c",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:32:55Z",
+      "side": 1,
+      "message": "RTC_NO_UNIQUE_ADDRESS",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343473ff_385d5132",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:32:55Z",
+      "side": 1,
+      "message": "let\u0027s not add virtual. There\u0027s ongoing work to do the exact opposite. Instead, you can move `sequence_checker_` and `RelinquishThreadOwnership()` to SessionDescriptionInterface",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c83c470_0a7251d9",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:32:55Z",
+      "side": 1,
+      "message": "and then override isn\u0027t needed",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a295a4_e2564f1a",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:32:55Z",
+      "side": 1,
+      "message": "not sure about this requirement. Will think about it some more",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657598a8_5ef0e193",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:32:55Z",
+      "side": 1,
+      "message": "can you elaborate a bit more on this. Having a code example that shows exactly how it\u0027s supposed to be used and what happens at each step, can help. (the documentation also currently doesn\u0027t say when the automatic behavior happens)",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9dd73f_bab16b6d",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:32:55Z",
+      "side": 1,
+      "message": "how does this work?",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106a0219_dfa70b6a",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:32:55Z",
+      "side": 1,
+      "message": "perhaps there\u0027s another way of accomplishing this that allows `candidate_collection_` to still be guarded.",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
