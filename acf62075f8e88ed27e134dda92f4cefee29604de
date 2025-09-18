@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "acf62075f8e88ed27e134dda92f4cefee29604de",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d821e27_f5034238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-09-18T08:19:39Z",
+      "side": 1,
+      "message": "Are we even using BackgroundNoise? :) \nLooks to me like gain is always set to 0.\nhttps://webrtc-review.googlesource.com/c/src/+/71485 seems to confirm this, but I\u0027m not sure why it wasn\u0027t deleted.\nShouldn\u0027t we just delete it if it is currently wasting CPU cycles?",
+      "revId": "acf62075f8e88ed27e134dda92f4cefee29604de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
