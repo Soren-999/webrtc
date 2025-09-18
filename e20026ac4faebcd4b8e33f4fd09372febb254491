@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67aa0aec_58629b7c",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-18T12:42:54Z",
+      "side": 1,
+      "message": "Not a greatly important thing to me, but Close() is a sync method defined in the Javascript API. If we want somewhat different semantics, and want to make it uniform throughout WebRTC, staying away from the previously defined name \"Close\" could be a Good Thing.",
+      "parentUuid": "3e7e4313_180baa28",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88d75fc7_f52c29f6",
         "filename": "pc/peer_connection.cc",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-16T15:24:26Z",
       "side": 1,
       "message": "as is, the Terminate() method is declared as proxied. That means we\u0027ll always be on the signaling thread here anyway. Wouldn\u0027t it be simpler to bypass the proxy to avoid the initial blocking call for callers that are on a different thread?\n\nAs is, this just adds one more post tasks to situations such as in chrome.",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36790cf6_5f151d84",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-18T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d75fc7_f52c29f6",
       "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2025-09-16T15:24:26Z",
       "side": 1,
       "message": "need to document that the callback is always called on the signaling thread.",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85baf787_5e5db035",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-18T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8de30bda_442b3180",
       "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -103,6 +157,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873aec33_c83224b9",
+        "filename": "pc/peer_connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-18T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41078dc2_edc05082",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3756eeb9_85431122",
@@ -116,6 +188,24 @@
       "writtenOn": "2025-09-16T15:24:26Z",
       "side": 1,
       "message": "might want to try out bypassing the proxy for this method",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5178871c_4a2f2edd",
+        "filename": "pc/peer_connection_proxy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-18T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3756eeb9_85431122",
       "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
