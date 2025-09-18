@@ -16,6 +16,23 @@
       "message": "All internal blockers for landing this have been cleared.\n\nNote: Changes outside of the removal of the signals could have been done earlier, as part of the preparation CL.",
       "revId": "828a459abb86812713bcbc4688b6966c45c4bcab",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0dc7823_a9e47e8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-18T11:51:41Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "828a459abb86812713bcbc4688b6966c45c4bcab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
