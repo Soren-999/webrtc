@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c119fe_1dbf504d",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-09-18T16:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d91309_45730f13",
+      "range": {
+        "startLine": 221,
+        "startChar": 71,
+        "endLine": 221,
+        "endChar": 72
+      },
+      "revId": "cab12b0107567fa98aa8f3c58d3ceb0f512ed8ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56653424_c6e0bc7c",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "cab12b0107567fa98aa8f3c58d3ceb0f512ed8ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a7cef8_77c0de08",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 13004
+      },
+      "writtenOn": "2025-09-18T16:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56653424_c6e0bc7c",
+      "range": {
+        "startLine": 276,
+        "startChar": 7,
+        "endLine": 276,
+        "endChar": 14
+      },
       "revId": "cab12b0107567fa98aa8f3c58d3ceb0f512ed8ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
