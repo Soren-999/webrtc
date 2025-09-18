@@ -81,9 +81,8 @@ int AsyncStunTCPSocket::Send(const void* pv,
     return res;
   }
 
-  SentPacketInfo sent_packet(options.packet_id,
-                             env_.clock().TimeInMilliseconds());
-  SignalSentPacket(this, sent_packet);
+  SentPacketInfo sent_packet(options.packet_id, TimeMillis());
+  NotifySentPacket(this, sent_packet);
 
   // We claim to have sent the whole thing, even if we only sent partial
   return static_cast<int>(cb);
