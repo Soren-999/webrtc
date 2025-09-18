@@ -26,7 +26,7 @@ namespace webrtc {
 
 RtcEventBeginLog::RtcEventBeginLog(Timestamp timestamp,
                                    Timestamp utc_start_time)
-    : RtcEvent(timestamp.us()), utc_start_time_ms_(utc_start_time.ms()) {}
+    : RtcEvent(timestamp), utc_start_time_ms_(utc_start_time.ms()) {}
 
 RtcEventBeginLog::~RtcEventBeginLog() = default;
 

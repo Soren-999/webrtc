@@ -24,8 +24,7 @@
 
 namespace webrtc {
 
-RtcEventEndLog::RtcEventEndLog(Timestamp timestamp)
-    : RtcEvent(timestamp.us()) {}
+RtcEventEndLog::RtcEventEndLog(Timestamp timestamp) : RtcEvent(timestamp) {}
 
 RtcEventEndLog::~RtcEventEndLog() = default;
 
