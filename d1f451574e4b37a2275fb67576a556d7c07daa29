@@ -56,6 +56,24 @@
       "message": "should we add a \"ClosableInterface\" that PeerConnection (and factory and ADM)\ncan implement, so that it is clean that the semantincs is the same.\n\nwhen callback is called\nno async processing is performed\nreentrance guarantees etc..",
       "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d686d5f_ec6f9109",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-18T12:49:22Z",
+      "side": 1,
+      "message": "or maybe it should be called TerminatableInterface",
+      "parentUuid": "a025f381_d83df697",
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
