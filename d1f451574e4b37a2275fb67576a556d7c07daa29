@@ -16,6 +16,46 @@
       "message": "Took me a while to write a test (and it uncovered some issues that I\u0027m not sure I really understand yet....) small items fixed.",
       "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cc4735_375ef43a",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-18T12:48:40Z",
+      "side": 1,
+      "message": "document properties about reentrace,\ncallback is guaranteed to be called on \"clean\" stack",
+      "range": {
+        "startLine": 1221,
+        "startChar": 9,
+        "endLine": 1221,
+        "endChar": 17
+      },
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a025f381_d83df697",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-18T12:48:40Z",
+      "side": 1,
+      "message": "should we add a \"ClosableInterface\" that PeerConnection (and factory and ADM)\ncan implement, so that it is clean that the semantincs is the same.\n\nwhen callback is called\nno async processing is performed\nreentrance guarantees etc..",
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
