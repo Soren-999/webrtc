@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c24045d_8a718be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-19T13:37:26Z",
+      "side": 1,
+      "message": "Missed this comment, Sorry, relying now.\nImmutable by design: this was my obvious intention when adding it in the first place.\n\nHowever this was never encoded by a CHECK, and\nI found in the after math of the use after free debacle\nthat code had been added that depended on mutatation, while  having a \"const\" Environment...\nAnd that this anti-feature was partially reason for\nUse-after-free.\n\nI have since fixed the app...but don\u0027t want to do it again in the future...",
+      "parentUuid": "cb6c60a7_44b7b55e",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3b7dcf5_b63538d0",
