@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58d92e00_318cb585",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T14:46:38Z",
+      "side": 1,
+      "message": "That\u0027s where I started. Do we need an option to attach? (ie are there errors that will only be caught if we do?)",
+      "parentUuid": "082881db_7be5321e",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32cf49f6_96c81d85",
         "filename": "api/sequence_checker.h",
         "patchSetId": 9
@@ -71,6 +95,24 @@
       "writtenOn": "2025-09-19T11:38:09Z",
       "side": 1,
       "message": "couldn\u0027t this happen unintentionally? What if an object is moved on the wrong thread?",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8370850a_898ec4e1",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T14:46:38Z",
+      "side": 1,
+      "message": "The case I was thinking of was the case where some object is produced on one thread and then passed to another thread, and where the other thread immediately does a std::move of the object into storage. It\u0027s not clear to me that this is \"wrong\" per se, so since I\u0027m introducing checks where no checks existed before, I chose this behavior.",
+      "parentUuid": "32cf49f6_96c81d85",
       "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -94,6 +136,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91f0eee9_a9d77d27",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T14:46:38Z",
+      "side": 1,
+      "message": "Good, we\u0027re having a discussion on what correct behavior is.\nWhat\u0027s the right behavior, and according to what principle?",
+      "parentUuid": "69817b1f_014d3cf2",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "799f9400_db28c3e5",
         "filename": "api/sequence_checker_unittest.cc",
         "patchSetId": 9
@@ -105,6 +165,24 @@
       "writtenOn": "2025-09-19T11:38:09Z",
       "side": 1,
       "message": "I don\u0027t see tests that check if the state of a MovableSequenceChecker sequence checker is correct. The death test just relies on the behavior of a regular SequenceChecker.",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910dd214_0f09dbc3",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T14:46:38Z",
+      "side": 1,
+      "message": "I\u0027m confused by this comment.\nWe test that:\n- The compiler will accept the MovableSequenceChecker as part of an object with Move and Copy operators\n- The Copy operator actually copies the rest of the object\n- A Move operator makes it possible to pass the object to another thread (this fails with plain SequenceChecker)\n- A Copy operator makes it possible to pass the object to another thread\n- A Copy operator will unlink the copied-to object from the thread that was previously using it\n- We have not damaged the property that passing an object between threads without detaching it will result in a debug DEATH\n\nWhat property of the state of the MovableSequenceChecker is not checked?",
+      "parentUuid": "799f9400_db28c3e5",
       "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

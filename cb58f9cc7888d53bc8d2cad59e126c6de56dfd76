@@ -123,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f33e4ce_0c33bd8d",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T14:46:38Z",
+      "side": 1,
+      "message": "Was convinced I\u0027d done it, because it was clear what to do, but hadn\u0027t..... sigh.",
+      "parentUuid": "f32ddb11_eacc7775",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c83c470_0a7251d9",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Marked as unresolved.",
       "parentUuid": "3ec9d6d7_9c93309f",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a17acf_8d2a5ffd",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T14:46:38Z",
+      "side": 1,
+      "message": "Now done.",
+      "parentUuid": "e97a2615_804e9531",
       "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -332,6 +368,24 @@
       "side": 1,
       "message": "Re \"This implementation is lock-free\" - it is not - but for a sequence checker, that\u0027s irrelevant.\n\nStill missing an example of use and in particular, since the change is in combination with the session description, explain how it works with objects that are managed via std::unique_ptr.",
       "parentUuid": "7feb7e18_55231774",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd9f75e_90d38137",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T14:46:38Z",
+      "side": 1,
+      "message": "What\u0027s missing from the example in IceCandidateCollection?\nAs long as you don\u0027t move the objects, the behavior is identical to the standard SequenceChecker.",
+      "parentUuid": "6f783dd8_b9794251",
       "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
