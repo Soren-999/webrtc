@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bebc8a40_01a9ad69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3785966
+      },
+      "writtenOn": "2025-09-19T05:20:26Z",
+      "side": 1,
+      "message": "want 2 lgtm (not a webrtc committer)",
+      "revId": "08f18d2ffb526a11d5e02a27072919ec03fee36e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
