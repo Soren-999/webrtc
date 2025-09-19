@@ -619,7 +619,9 @@ PeerConnection::PeerConnection(
   if (call_ptr_) {
     worker_thread()->BlockingCall([this, tc = transport_controller_copy_] {
       RTC_DCHECK_RUN_ON(worker_thread());
-      context_->AddMediaEngineReference();
+      RTC_DCHECK(context_);
+      media_engine_ref_ =
+          std::make_unique<ConnectionContext::MediaEngineReference>(context_);
       call_->SetPayloadTypeSuggester(tc);
     });
   }
@@ -712,12 +714,8 @@ PeerConnection::~PeerConnection() {
   worker_thread()->BlockingCall([this] {
     RTC_DCHECK_RUN_ON(worker_thread());
     worker_thread_safety_->SetNotAlive();
-    if (call_ptr_) {
-      call_.reset();
-      context_->FreeMediaEngineReference();
-    } else {
-      RTC_DCHECK(!call_);
-    }
+    call_.reset();
+    media_engine_ref_.reset();
   });
 
   data_channel_controller_.PrepareForShutdown();
@@ -1727,7 +1725,8 @@ void PeerConnection::SetAudioPlayout(bool playout) {
         [this, playout] { SetAudioPlayout(playout); });
     return;
   }
-  auto audio_state = context_->media_engine()->voice().GetAudioState();
+  RTC_DCHECK_RUN_ON(worker_thread());
+  auto audio_state = media_engine_ref_->media_engine()->voice().GetAudioState();
   audio_state->SetPlayout(playout);
 }
 
@@ -1737,7 +1736,8 @@ void PeerConnection::SetAudioRecording(bool recording) {
         [this, recording] { SetAudioRecording(recording); });
     return;
   }
-  auto audio_state = context_->media_engine()->voice().GetAudioState();
+  RTC_DCHECK_RUN_ON(worker_thread());
+  auto audio_state = media_engine_ref_->media_engine()->voice().GetAudioState();
   audio_state->SetRecording(recording);
 }
 

@@ -207,18 +207,22 @@ ConnectionContext::~ConnectionContext() {
     ThreadManager::Instance()->UnwrapCurrentThread();
 }
 
-void ConnectionContext::AddMediaEngineReference() {
+bool ConnectionContext::AddMediaEngineReference() {
   RTC_DCHECK_RUN_ON(worker_thread());
+  if (!media_engine_)
+    return false;
   RTC_DCHECK_GE(media_engine_reference_count_, 0);
   ++media_engine_reference_count_;
   if (media_engine_reference_count_ == 1) {
     media_engine_->Init();
   }
+  return true;
 }
 
 void ConnectionContext::FreeMediaEngineReference() {
   RTC_DCHECK_RUN_ON(worker_thread());
   RTC_DCHECK_GT(media_engine_reference_count_, 0);
+  RTC_DCHECK(media_engine_);
   --media_engine_reference_count_;
   if (media_engine_reference_count_ == 0) {
     media_engine_->Terminate();

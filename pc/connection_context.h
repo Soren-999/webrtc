@@ -12,6 +12,7 @@
 #define PC_CONNECTION_CONTEXT_H_
 
 #include <memory>
+#include <utility>
 
 #include "api/environment/environment.h"
 #include "api/packet_socket_factory.h"
@@ -45,6 +46,29 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   static scoped_refptr<ConnectionContext> Create(
       const Environment& env,
       PeerConnectionFactoryDependencies* dependencies);
+
+  class MediaEngineReference {
+   public:
+    explicit MediaEngineReference(scoped_refptr<ConnectionContext> c)
+        : c_(std::move(c)), have_ref_(c_->AddMediaEngineReference()) {}
+    ~MediaEngineReference() {
+      if (have_ref_)
+        c_->FreeMediaEngineReference();
+    }
+
+    // Ideally, access to the media engine should be constrainted to the worker
+    // thread. This accessor is provided to help ensure that a reference is held
+    // and that the call is being issued on the worker thread.
+    MediaEngineInterface* media_engine() const {
+      RTC_DCHECK_RUN_ON(c_->worker_thread());
+      RTC_DCHECK(have_ref_);
+      return c_->media_engine();
+    }
+
+   private:
+    const scoped_refptr<ConnectionContext> c_;
+    const bool have_ref_;
+  };
 
   // This class is not copyable or movable.
   ConnectionContext(const ConnectionContext&) = delete;
@@ -87,7 +111,7 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   // For use by tests.
   void set_use_rtx(bool use_rtx) { use_rtx_ = use_rtx; }
 
-  void AddMediaEngineReference();
+  bool AddMediaEngineReference();
   void FreeMediaEngineReference();
 
  protected:
