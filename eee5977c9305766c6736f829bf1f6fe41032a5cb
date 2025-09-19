@@ -154,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c28dfe8_09bd2f1a",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T15:29:21Z",
+      "side": 1,
+      "message": "The principle is just C++. See more below.",
+      "parentUuid": "91f0eee9_a9d77d27",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "799f9400_db28c3e5",
         "filename": "api/sequence_checker_unittest.cc",
         "patchSetId": 9
@@ -183,6 +201,41 @@
       "side": 1,
       "message": "I\u0027m confused by this comment.\nWe test that:\n- The compiler will accept the MovableSequenceChecker as part of an object with Move and Copy operators\n- The Copy operator actually copies the rest of the object\n- A Move operator makes it possible to pass the object to another thread (this fails with plain SequenceChecker)\n- A Copy operator makes it possible to pass the object to another thread\n- A Copy operator will unlink the copied-to object from the thread that was previously using it\n- We have not damaged the property that passing an object between threads without detaching it will result in a debug DEATH\n\nWhat property of the state of the MovableSequenceChecker is not checked?",
       "parentUuid": "799f9400_db28c3e5",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4636eb_c2369c71",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T15:29:21Z",
+      "side": 1,
+      "message": "The implementation of the assignment operators doesn\u0027t do anything except that it now just calls `Detach() (the previous two implementations just returned). More below.",
+      "parentUuid": "910dd214_0f09dbc3",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb62aa6e_fdf2ff97",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T15:29:21Z",
+      "side": 1,
+      "message": "based on the implementation, this is the same as doing:\n\n`detached.Detach();`\n\nIt doesn\u0027t assign any state from `attached` as the comment indicates and there\u0027s also nothing that checks the states of the objects in the tests.",
       "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
