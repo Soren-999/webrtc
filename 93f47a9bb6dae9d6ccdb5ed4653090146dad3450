@@ -67,6 +67,24 @@
       "message": "nit: For this particular expectation I would change it like so to show the more surprising aspect of this change:\n```\n  codec \u003d CreateVideoCodecForMixedCodec(\n      kVideoCodecVP8, {true, true, true},\n      SdpVideoFormat::VP8(), std::nullopt, SdpVideoFormat::VP9Profile1()});\n  EXPECT_FALSE(codec.IsMixedCodec());\n```\nThis one looks like mixed simulcast but gets evaluated to false because it is invalid to not set it on all active layers.\n\nVersus what the test currently expects here which is one that looks like it isn\u0027t mixed anyway.",
       "revId": "93f47a9bb6dae9d6ccdb5ed4653090146dad3450",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815e3011_38e6215b",
+        "filename": "api/video_codecs/test/video_codec_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-09-19T07:28:19Z",
+      "side": 1,
+      "message": "That\u0027s right, this was entirely my mistake. I\u0027ve fixed it.",
+      "parentUuid": "79df1f9d_1a8f97fc",
+      "revId": "93f47a9bb6dae9d6ccdb5ed4653090146dad3450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
