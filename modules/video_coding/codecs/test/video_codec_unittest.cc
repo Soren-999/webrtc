@@ -81,6 +81,9 @@ void VideoCodecUnitTest::FakeDecodeCompleteCallback::Decoded(
 }
 
 void VideoCodecUnitTest::SetUp() {
+  EnvironmentFactory factory(env_);
+  factory.Set(field_trials_.CreateCopy());
+  env_ = factory.Create();
   test::CodecSettings(kVideoCodecVP8, &codec_settings_);
   codec_settings_.startBitrate = kStartBitrate;
   codec_settings_.maxBitrate = kMaxBitrate;

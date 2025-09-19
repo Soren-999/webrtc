@@ -925,7 +925,8 @@ class VideoStreamEncoderTest : public ::testing::Test {
           allocation_callback_type =
               VideoStreamEncoder::BitrateAllocationCallbackType::
                   kVideoBitrateAllocationWhenScreenSharing,
-      int num_cores = 1) {
+      int num_cores = 1,
+      const FieldTrialsView* field_trials = nullptr) {
     if (video_stream_encoder_)
       video_stream_encoder_->Stop();
 
@@ -935,7 +936,14 @@ class VideoStreamEncoderTest : public ::testing::Test {
     std::unique_ptr<FrameCadenceAdapterInterface> cadence_adapter =
         FrameCadenceAdapterInterface::Create(
             time_controller_.GetClock(), encoder_queue_ptr,
-            /*metronome=*/nullptr, /*worker_queue=*/nullptr, field_trials_);
+            /*metronome=*/nullptr, /*worker_queue=*/nullptr,
+            field_trials ? *field_trials : field_trials_);
+    if (field_trials) {
+      auto factory = EnvironmentFactory(env_);
+      factory.Set(field_trials->CreateCopy());
+      env_ = factory.Create();
+    }
+
     video_stream_encoder_ = std::make_unique<VideoStreamEncoderUnderTest>(
         env_, &time_controller_, std::move(cadence_adapter),
         std::move(encoder_queue), stats_proxy_.get(),
@@ -1694,10 +1702,9 @@ class VideoStreamEncoderTest : public ::testing::Test {
  protected:
   FieldTrials field_trials_ = CreateTestFieldTrials();
   GlobalSimulatedTimeController time_controller_{Timestamp::Micros(1234)};
-  const Environment env_ =
-      CreateEnvironment(&field_trials_,
-                        time_controller_.GetClock(),
-                        time_controller_.GetTaskQueueFactory());
+  Environment env_ = CreateEnvironment(&field_trials_,
+                                       time_controller_.GetClock(),
+                                       time_controller_.GetTaskQueueFactory());
   VideoSendStream::Config video_send_config_;
   VideoEncoderConfig video_encoder_config_;
   int codec_width_;
@@ -4554,9 +4561,14 @@ TEST_F(VideoStreamEncoderTest, DropFirstFramesIfBwEstimateIsTooLow) {
 
 class BalancedDegradationTest : public VideoStreamEncoderTest {
  protected:
-  void SetupTest() {
+  void SetupTestWithFieldTrial(absl::string_view key, absl::string_view value) {
+    extra_trials_ = std::make_unique<FieldTrials>(field_trials_);
+    extra_trials_->Set(key, value);
     // Reset encoder for field trials to take effect.
-    ConfigureEncoder(video_encoder_config_.Copy());
+    ConfigureEncoder(video_encoder_config_.Copy(),
+                     VideoStreamEncoder::BitrateAllocationCallbackType::
+                         kVideoLayersAllocation,
+                     /* num_cores= */ 1, extra_trials_.get());
     OnBitrateUpdated(kTargetBitrate);
 
     // Enable BALANCED preference.
@@ -4584,12 +4596,13 @@ class BalancedDegradationTest : public VideoStreamEncoderTest {
   const int64_t kFrameIntervalMs = 150;  // Use low fps to not drop any frame.
   int64_t timestamp_ms_ = 0;
   AdaptingFrameForwarder source_{&time_controller_};
+  std::unique_ptr<FieldTrials> extra_trials_;
 };
 
 TEST_F(BalancedDegradationTest, AdaptDownTwiceIfMinFpsDiffLtThreshold) {
-  field_trials_.Set("WebRTC-Video-BalancedDegradationSettings",
-                    "pixels:57600|129600|230400,fps:7|10|24,fps_diff:1|1|1");
-  SetupTest();
+  SetupTestWithFieldTrial(
+      "WebRTC-Video-BalancedDegradationSettings",
+      "pixels:57600|129600|230400,fps:7|10|24,fps_diff:1|1|1");
 
   // Force input frame rate.
   const int kInputFps = 24;
@@ -4610,9 +4623,9 @@ TEST_F(BalancedDegradationTest, AdaptDownTwiceIfMinFpsDiffLtThreshold) {
 }
 
 TEST_F(BalancedDegradationTest, AdaptDownOnceIfFpsDiffGeThreshold) {
-  field_trials_.Set("WebRTC-Video-BalancedDegradationSettings",
-                    "pixels:57600|129600|230400,fps:7|10|24,fps_diff:1|1|1");
-  SetupTest();
+  SetupTestWithFieldTrial(
+      "WebRTC-Video-BalancedDegradationSettings",
+      "pixels:57600|129600|230400,fps:7|10|24,fps_diff:1|1|1");
 
   // Force input frame rate.
   const int kInputFps = 25;
@@ -4632,9 +4645,9 @@ TEST_F(BalancedDegradationTest, AdaptDownOnceIfFpsDiffGeThreshold) {
 }
 
 TEST_F(BalancedDegradationTest, AdaptDownUsesCodecSpecificFps) {
-  field_trials_.Set("WebRTC-Video-BalancedDegradationSettings",
-                    "pixels:57600|129600|230400,fps:7|10|24,vp8_fps:8|11|22");
-  SetupTest();
+  SetupTestWithFieldTrial(
+      "WebRTC-Video-BalancedDegradationSettings",
+      "pixels:57600|129600|230400,fps:7|10|24,vp8_fps:8|11|22");
 
   EXPECT_EQ(kVideoCodecVP8, video_encoder_config_.codec_type);
 
@@ -4649,9 +4662,9 @@ TEST_F(BalancedDegradationTest, AdaptDownUsesCodecSpecificFps) {
 }
 
 TEST_F(BalancedDegradationTest, NoAdaptUpIfBwEstimateIsLessThanMinBitrate) {
-  field_trials_.Set("WebRTC-Video-BalancedDegradationSettings",
-                    "pixels:57600|129600|230400,fps:7|10|14,kbps:0|0|425");
-  SetupTest();
+  SetupTestWithFieldTrial(
+      "WebRTC-Video-BalancedDegradationSettings",
+      "pixels:57600|129600|230400,fps:7|10|14,kbps:0|0|425");
 
   const DataRate kMinBitrate = DataRate::KilobitsPerSec(425);
   const DataRate kTooLowMinBitrate = DataRate::KilobitsPerSec(424);
@@ -4697,9 +4710,8 @@ TEST_F(BalancedDegradationTest, NoAdaptUpIfBwEstimateIsLessThanMinBitrate) {
 
 TEST_F(BalancedDegradationTest,
        InitialFrameDropAdaptsFpsAndResolutionInOneStep) {
-  field_trials_.Set("WebRTC-Video-BalancedDegradationSettings",
-                    "pixels:57600|129600|230400,fps:7|24|24");
-  SetupTest();
+  SetupTestWithFieldTrial("WebRTC-Video-BalancedDegradationSettings",
+                          "pixels:57600|129600|230400,fps:7|24|24");
   OnBitrateUpdated(kLowTargetBitrate);
 
   EXPECT_THAT(source_.sink_wants(), UnlimitedSinkWants());
@@ -4727,9 +4739,9 @@ TEST_F(BalancedDegradationTest,
 
 TEST_F(BalancedDegradationTest,
        NoAdaptUpInResolutionIfBwEstimateIsLessThanMinBitrate) {
-  field_trials_.Set("WebRTC-Video-BalancedDegradationSettings",
-                    "pixels:57600|129600|230400,fps:7|10|14,kbps_res:0|0|435");
-  SetupTest();
+  SetupTestWithFieldTrial(
+      "WebRTC-Video-BalancedDegradationSettings",
+      "pixels:57600|129600|230400,fps:7|10|14,kbps_res:0|0|435");
 
   const DataRate kResolutionMinBitrate = DataRate::KilobitsPerSec(435);
   const DataRate kTooLowMinResolutionBitrate = DataRate::KilobitsPerSec(434);
@@ -4780,10 +4792,9 @@ TEST_F(BalancedDegradationTest,
 
 TEST_F(BalancedDegradationTest,
        NoAdaptUpInFpsAndResolutionIfBwEstimateIsLessThanMinBitrate) {
-  field_trials_.Set(
+  SetupTestWithFieldTrial(
       "WebRTC-Video-BalancedDegradationSettings",
       "pixels:57600|129600|230400,fps:7|10|14,kbps:0|0|425,kbps_res:0|0|435");
-  SetupTest();
 
   const DataRate kMinBitrate = DataRate::KilobitsPerSec(425);
   const DataRate kTooLowMinBitrate = DataRate::KilobitsPerSec(424);
