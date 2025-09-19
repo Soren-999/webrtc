@@ -617,6 +617,7 @@ PeerConnection::PeerConnection(
   if (call_ptr_) {
     worker_thread()->BlockingCall([this, tc = transport_controller_copy_] {
       RTC_DCHECK_RUN_ON(worker_thread());
+      context_->AddMediaEngineReference();
       call_->SetPayloadTypeSuggester(tc);
     });
   }
@@ -709,7 +710,12 @@ PeerConnection::~PeerConnection() {
   worker_thread()->BlockingCall([this] {
     RTC_DCHECK_RUN_ON(worker_thread());
     worker_thread_safety_->SetNotAlive();
-    call_.reset();
+    if (call_ptr_) {
+      call_.reset();
+      context_->FreeMediaEngineReference();
+    } else {
+      RTC_DCHECK(!call_);
+    }
   });
 
   data_channel_controller_.PrepareForShutdown();

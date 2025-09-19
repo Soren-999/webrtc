@@ -93,6 +93,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
 
   // Does initialization that needs to occur on the worker thread.
   void Init() override;
+  void Terminate() override;
   scoped_refptr<AudioState> GetAudioState() const override;
 
   std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
@@ -161,8 +162,8 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
   std::unique_ptr<AudioFrameProcessor> audio_frame_processor_;
   // The primary instance of WebRtc VoiceEngine.
   scoped_refptr<AudioState> audio_state_;
-  std::vector<Codec> send_codecs_;
-  std::vector<Codec> recv_codecs_;
+  std::vector<Codec> legacy_send_codecs_;
+  std::vector<Codec> legacy_recv_codecs_;
   bool is_dumping_aec_ = false;
   bool initialized_ = false;
 
