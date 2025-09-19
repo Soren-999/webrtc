@@ -153,8 +153,8 @@ class AudioDeviceBuffer {
   // edge cases and it is IMHO not worth the risk to use them in this class.
   // TODO(henrika): see if it is possible to refactor and annotate all members.
 
-  // Main thread on which this object is created.
-  SequenceChecker main_thread_checker_;
+  // Main thread for where this object is used.
+  SequenceChecker main_thread_checker_{SequenceChecker::kDetached};
 
   Mutex lock_;
 
