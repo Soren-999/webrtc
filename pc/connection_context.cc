@@ -169,18 +169,14 @@ ConnectionContext::ConnectionContext(
   worker_thread_->SetDispatchWarningMs(30);
   network_thread_->SetDispatchWarningMs(10);
 
-  if (media_engine_) {
-    // TODO(tommi): Change VoiceEngine to do ctor time initialization so that
-    // this isn't necessary.
-    worker_thread_->BlockingCall([&] { media_engine_->Init(); });
-  }
-
   blocking_media_engine_destruction_ =
       env.field_trials().IsEnabled("WebRTC-SynchronousDestructors");
 }
 
 ConnectionContext::~ConnectionContext() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+
+#if 0
   // `media_engine_` requires destruction to happen on the worker thread.
   if (blocking_media_engine_destruction_) {
     // The media engine shares its Environment with objects that may outlive
@@ -195,6 +191,10 @@ ConnectionContext::~ConnectionContext() {
   } else {
     worker_thread_->PostTask([media_engine = std::move(media_engine_)] {});
   }
+#else
+  RTC_DCHECK_EQ(media_engine_reference_count_, 0);
+  worker_thread_->PostTask([media_engine = std::move(media_engine_)] {});
+#endif
 
   // Make sure `worker_thread()` and `signaling_thread()` outlive
   // `default_socket_factory_` and `default_network_manager_`.
@@ -203,6 +203,24 @@ ConnectionContext::~ConnectionContext() {
 
   if (wraps_current_thread_)
     ThreadManager::Instance()->UnwrapCurrentThread();
+}
+
+void ConnectionContext::AddMediaEngineReference() {
+  RTC_DCHECK_RUN_ON(worker_thread());
+  RTC_DCHECK_GE(media_engine_reference_count_, 0);
+  ++media_engine_reference_count_;
+  if (media_engine_reference_count_ == 1) {
+    media_engine_->Init();
+  }
+}
+
+void ConnectionContext::FreeMediaEngineReference() {
+  RTC_DCHECK_RUN_ON(worker_thread());
+  RTC_DCHECK_GT(media_engine_reference_count_, 0);
+  --media_engine_reference_count_;
+  if (media_engine_reference_count_ == 0) {
+    media_engine_->Terminate();
+  }
 }
 
 }  // namespace webrtc
