@@ -16,6 +16,80 @@
       "message": "Is this one easier to read?",
       "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082881db_7be5321e",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T11:38:09Z",
+      "side": 1,
+      "message": "why always detached?",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cf49f6_96c81d85",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T11:38:09Z",
+      "side": 1,
+      "message": "couldn\u0027t this happen unintentionally? What if an object is moved on the wrong thread?",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69817b1f_014d3cf2",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T11:38:09Z",
+      "side": 1,
+      "message": "This is incorrect behavior",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799f9400_db28c3e5",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T11:38:09Z",
+      "side": 1,
+      "message": "I don\u0027t see tests that check if the state of a MovableSequenceChecker sequence checker is correct. The death test just relies on the behavior of a regular SequenceChecker.",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

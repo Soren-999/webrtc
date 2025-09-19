@@ -284,6 +284,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f783dd8_b9794251",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T11:38:09Z",
+      "side": 1,
+      "message": "Re \"This implementation is lock-free\" - it is not - but for a sequence checker, that\u0027s irrelevant.\n\nStill missing an example of use and in particular, since the change is in combination with the session description, explain how it works with objects that are managed via std::unique_ptr.",
+      "parentUuid": "7feb7e18_55231774",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f9dd73f_bab16b6d",
         "filename": "api/sequence_checker.h",
         "patchSetId": 6
