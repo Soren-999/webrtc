@@ -451,6 +451,19 @@ std::vector<Codec> LegacyCollectCodecs(const std::vector<AudioCodecSpec>& specs,
   return out;
 }
 
+scoped_refptr<AudioDeviceModule> EnsureAudioDeviceModule(
+    const Environment& env,
+    scoped_refptr<AudioDeviceModule>& adm) {
+#if defined(WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE)
+  // No ADM supplied? Create a default one.
+  if (!adm) {
+    return CreateAudioDeviceModule(env,
+                                   AudioDeviceModule::kPlatformDefaultAudio);
+  }
+#endif  // WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE
+  return std::move(adm);
+}
+
 }  // namespace
 
 WebRtcVoiceEngine::WebRtcVoiceEngine(
@@ -462,7 +475,7 @@ WebRtcVoiceEngine::WebRtcVoiceEngine(
     scoped_refptr<AudioProcessing> audio_processing,
     std::unique_ptr<AudioFrameProcessor> audio_frame_processor)
     : env_(env),
-      adm_(std::move(adm)),
+      adm_(EnsureAudioDeviceModule(env, adm)),
       encoder_factory_(std::move(encoder_factory)),
       decoder_factory_(std::move(decoder_factory)),
       audio_mixer_(std::move(audio_mixer)),
@@ -476,58 +489,23 @@ WebRtcVoiceEngine::WebRtcVoiceEngine(
   RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::WebRtcVoiceEngine";
   RTC_DCHECK(decoder_factory_);
   RTC_DCHECK(encoder_factory_);
-  // The rest of our initialization will happen in Init.
-}
-
-WebRtcVoiceEngine::~WebRtcVoiceEngine() {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::~WebRtcVoiceEngine";
-  if (initialized_) {
-    StopAecDump();
-
-    // Stop AudioDevice.
-    adm()->StopPlayout();
-    adm()->StopRecording();
-    adm()->RegisterAudioCallback(nullptr);
-    adm()->Terminate();
-  }
-}
-
-void WebRtcVoiceEngine::Init() {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::Init";
-
-  // TaskQueue expects to be created/destroyed on the same thread.
-  RTC_DCHECK(!low_priority_worker_queue_);
-  low_priority_worker_queue_ = env_.task_queue_factory().CreateTaskQueue(
-      "rtc-low-prio", TaskQueueFactory::Priority::LOW);
 
   // Load our audio codec lists.
   RTC_LOG(LS_VERBOSE) << "Supported send codecs in order of preference:";
-  send_codecs_ =
+  legacy_send_codecs_ =
       LegacyCollectCodecs(encoder_factory_->GetSupportedEncoders(),
                           !payload_types_in_transport_trial_enabled_);
-  for (const Codec& codec : send_codecs_) {
+  for (const Codec& codec : legacy_send_codecs_) {
     RTC_LOG(LS_VERBOSE) << ToString(codec);
   }
 
   RTC_LOG(LS_VERBOSE) << "Supported recv codecs in order of preference:";
-  recv_codecs_ =
+  legacy_recv_codecs_ =
       LegacyCollectCodecs(decoder_factory_->GetSupportedDecoders(),
                           !payload_types_in_transport_trial_enabled_);
-  for (const Codec& codec : recv_codecs_) {
+  for (const Codec& codec : legacy_recv_codecs_) {
     RTC_LOG(LS_VERBOSE) << ToString(codec);
   }
-
-#if defined(WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE)
-  // No ADM supplied? Create a default one.
-  if (!adm_) {
-    adm_ =
-        CreateAudioDeviceModule(env_, AudioDeviceModule::kPlatformDefaultAudio);
-  }
-#endif  // WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE
-  RTC_CHECK(adm());
-  adm_helpers::Init(adm());
 
   // Set up AudioState.
   {
@@ -546,6 +524,27 @@ void WebRtcVoiceEngine::Init() {
     }
     audio_state_ = AudioState::Create(config);
   }
+
+  // The rest of our initialization will happen in Init.
+}
+
+WebRtcVoiceEngine::~WebRtcVoiceEngine() {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::~WebRtcVoiceEngine";
+  RTC_DCHECK(!initialized_);
+}
+
+void WebRtcVoiceEngine::Init() {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::Init";
+
+  // TaskQueue expects to be created/destroyed on the same thread.
+  RTC_DCHECK(!low_priority_worker_queue_);
+  low_priority_worker_queue_ = env_.task_queue_factory().CreateTaskQueue(
+      "rtc-low-prio", TaskQueueFactory::Priority::LOW);
+
+  RTC_CHECK(adm());
+  adm_helpers::Init(adm());
 
   // Connect the ADM to our audio path.
   adm()->RegisterAudioCallback(audio_state()->audio_transport());
@@ -569,6 +568,25 @@ void WebRtcVoiceEngine::Init() {
     ApplyOptions(options);
   }
   initialized_ = true;
+}
+
+void WebRtcVoiceEngine::Terminate() {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::Terminate";
+
+  if (!initialized_)
+    return;
+
+  StopAecDump();
+
+  // Stop AudioDevice.
+  adm()->StopPlayout();
+  adm()->StopRecording();
+  adm()->RegisterAudioCallback(nullptr);
+  adm()->Terminate();
+  low_priority_worker_queue_ = nullptr;
+
+  initialized_ = false;
 }
 
 scoped_refptr<AudioState> WebRtcVoiceEngine::GetAudioState() const {
@@ -749,12 +767,12 @@ void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
 
 const std::vector<Codec>& WebRtcVoiceEngine::LegacySendCodecs() const {
   RTC_DCHECK(signal_thread_checker_.IsCurrent());
-  return send_codecs_;
+  return legacy_send_codecs_;
 }
 
 const std::vector<Codec>& WebRtcVoiceEngine::LegacyRecvCodecs() const {
   RTC_DCHECK(signal_thread_checker_.IsCurrent());
-  return recv_codecs_;
+  return legacy_recv_codecs_;
 }
 
 std::vector<RtpHeaderExtensionCapability>
