@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b00156_5d64989a",
+        "filename": "audio/audio_state_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-19T18:00:52Z",
+      "side": 1,
+      "message": ".get() is redundant.\nASSERT_TRUE(audio_state);\nor\nASSERT_THAT(audio_state, NotNull());\n(Though I\u0027m not sure NotNull/IsNull matcher works for scoped_refptr)",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b534a06_67a12140",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_state_unittest.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_TRUE(audio_state);\n"
+            },
+            {
+              "path": "audio/audio_state_unittest.cc",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(audio_state);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac4ce9a38fc595c5aad6e664b1d58355c52f0a36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b67fbf_e529ae5f",
+        "filename": "audio/audio_state_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-19T18:00:52Z",
+      "side": 1,
+      "message": "go/c-readability-advice#single-use-vars\n\"Avoid single-use variables in test assertions\"",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 214,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "754ba7e6_7d561ad8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_state_unittest.cc",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(audio_state.release()-\u003eRelease(),\n              RefCountReleaseStatus::kDroppedLastRef);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac4ce9a38fc595c5aad6e664b1d58355c52f0a36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
