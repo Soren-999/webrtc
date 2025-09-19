@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7bc740_e2f7d2ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-09-19T02:16:23Z",
+      "side": 1,
+      "message": "Thank you for the review. I’ve fixed all the issues you pointed out. However, I’m concerned that the Android tests were failing. Could this be unrelated to my changes?",
+      "revId": "93f47a9bb6dae9d6ccdb5ed4653090146dad3450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
