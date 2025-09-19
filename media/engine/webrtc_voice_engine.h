@@ -38,6 +38,7 @@
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/crypto/frame_encryptor_interface.h"
 #include "api/environment/environment.h"
+#include "api/field_trials_view.h"
 #include "api/frame_transformer_interface.h"
 #include "api/media_types.h"
 #include "api/rtc_error.h"
@@ -93,6 +94,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
 
   // Does initialization that needs to occur on the worker thread.
   void Init() override;
+  void Terminate() override;
   scoped_refptr<AudioState> GetAudioState() const override;
 
   std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
@@ -151,7 +153,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
   SequenceChecker worker_thread_checker_{SequenceChecker::kDetached};
 
   // The audio device module.
-  scoped_refptr<AudioDeviceModule> adm_;
+  const scoped_refptr<AudioDeviceModule> adm_;
   scoped_refptr<AudioEncoderFactory> encoder_factory_;
   scoped_refptr<AudioDecoderFactory> decoder_factory_;
   scoped_refptr<AudioMixer> audio_mixer_;
@@ -161,8 +163,8 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
   std::unique_ptr<AudioFrameProcessor> audio_frame_processor_;
   // The primary instance of WebRtc VoiceEngine.
   scoped_refptr<AudioState> audio_state_;
-  std::vector<Codec> send_codecs_;
-  std::vector<Codec> recv_codecs_;
+  std::vector<Codec> legacy_send_codecs_;
+  std::vector<Codec> legacy_recv_codecs_;
   bool is_dumping_aec_ = false;
   bool initialized_ = false;
 
