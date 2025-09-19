@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fd15a3_21d2bc8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-19T09:59:30Z",
+      "side": 1,
+      "message": "Sergey/Rasmus please +1 again, the review bits got cleared",
+      "revId": "9581820753a03e4c215dbc434278fe7644a0ac1c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
