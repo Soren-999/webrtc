@@ -123,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9bb009_97c2d01f",
+        "filename": "api/video_codecs/simulcast_stream.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-19T07:16:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c8c33059_0e06260b",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e738950_515b192c",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "I think it\u0027s a very good implementation to return false if even one format does not have a value. I\u0027ve fixed it and the test.",
       "parentUuid": "1e738950_515b192c",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0dd17a_4accd470",
+        "filename": "api/video_codecs/video_codec.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-19T07:16:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab4251b3_a8679fd1",
       "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -193,6 +229,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "194b5316_a8fd4d54",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-19T07:16:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49612024_c8eacb9f",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91490611_00db1149",
@@ -228,6 +282,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dac2ce7_0c3c2872",
+        "filename": "media/engine/simulcast_encoder_adapter_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-19T07:16:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58287c5d_74b11e05",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8aeaf0e_bdf475cd",
@@ -259,6 +331,24 @@
       "side": 1,
       "message": "Added comments.",
       "parentUuid": "b8aeaf0e_bdf475cd",
+      "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4d3122_92df5577",
+        "filename": "video/config/video_encoder_config.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-19T07:16:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e98bec9_a0a09199",
       "revId": "3a28e840c7c432e24ed39750eca38449e1b58862",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

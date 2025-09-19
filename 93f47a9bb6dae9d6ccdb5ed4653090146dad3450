@@ -16,6 +16,40 @@
       "message": "Thank you for the review. I’ve fixed all the issues you pointed out. However, I’m concerned that the Android tests were failing. Could this be unrelated to my changes?",
       "revId": "93f47a9bb6dae9d6ccdb5ed4653090146dad3450",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b43e92_ea5fd9a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-19T07:16:24Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "93f47a9bb6dae9d6ccdb5ed4653090146dad3450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79df1f9d_1a8f97fc",
+        "filename": "api/video_codecs/test/video_codec_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-19T07:16:24Z",
+      "side": 1,
+      "message": "nit: For this particular expectation I would change it like so to show the more surprising aspect of this change:\n```\n  codec \u003d CreateVideoCodecForMixedCodec(\n      kVideoCodecVP8, {true, true, true},\n      SdpVideoFormat::VP8(), std::nullopt, SdpVideoFormat::VP9Profile1()});\n  EXPECT_FALSE(codec.IsMixedCodec());\n```\nThis one looks like mixed simulcast but gets evaluated to false because it is invalid to not set it on all active layers.\n\nVersus what the test currently expects here which is one that looks like it isn\u0027t mixed anyway.",
+      "revId": "93f47a9bb6dae9d6ccdb5ed4653090146dad3450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
