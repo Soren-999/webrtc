@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61aad666_f350e4ef",
+        "filename": "api/field_trials_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-19T12:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b7dcf5_b63538d0",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c2482a2_97b42c43",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-19T11:59:05Z",
       "side": 1,
       "message": "Why is this needed?\n\nFrom what I see of usage, it\u0027s because you want to change field trials in the test, but the constructor creates items that read from FieldTrials, and thus locks it.\n\nIf you really need this, I think you should call this function ChangeFieldTrials with a string argument. The number of items that need recreating is unfortunate.",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a2e50e_134eb0f7",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-19T12:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2482a2_97b42c43",
       "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ce1af4_844e1976",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-19T12:15:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f52a0634_1b5e9a28",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8741e2e_f64c927c",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-09-19T11:59:05Z",
       "side": 1,
       "message": "This block could be made into a ChangeFieldTrials() function too.",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b26845_f6bc3473",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-19T12:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8741e2e_f64c927c",
       "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
