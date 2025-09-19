@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb0b82f9_ddbc5473",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T06:07:55Z",
+      "side": 1,
+      "message": "If it\u0027s not important to you, let\u0027s go with Close. Having two names for the same thing isn\u0027t a good thing.",
+      "parentUuid": "67aa0aec_58629b7c",
+      "revId": "e20026ac4faebcd4b8e33f4fd09372febb254491",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88d75fc7_f52c29f6",
         "filename": "pc/peer_connection.cc",
         "patchSetId": 3
