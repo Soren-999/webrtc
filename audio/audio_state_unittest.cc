@@ -37,6 +37,7 @@
 #include "modules/audio_device/include/mock_audio_device.h"
 #include "modules/audio_mixer/audio_mixer_impl.h"
 #include "modules/audio_processing/include/mock_audio_processing.h"
+#include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/thread.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -198,6 +199,20 @@ TEST_P(AudioStateTest, ConstructDestruct) {
   ConfigHelper helper(GetParam());
   scoped_refptr<internal::AudioState> audio_state(
       make_ref_counted<internal::AudioState>(helper.config()));
+}
+
+TEST_P(AudioStateTest, CreateUseDeleteOnDifferentThread) {
+  ConfigHelper helper(GetParam());
+  scoped_refptr<AudioState> audio_state = AudioState::Create(helper.config());
+  ASSERT_TRUE(audio_state.get());
+  TaskQueueForTest queue;
+  queue.SendTask([&] {
+    // Attach to the current TQ.
+    audio_state->SetStereoChannelSwapping(true);
+    // Ensure the object gets deleted on the current thread.
+    RefCountReleaseStatus ref = audio_state.release()->Release();
+    EXPECT_EQ(ref, RefCountReleaseStatus::kDroppedLastRef);
+  });
 }
 
 TEST_P(AudioStateTest, RecordedAudioArrivesAtSingleStream) {
