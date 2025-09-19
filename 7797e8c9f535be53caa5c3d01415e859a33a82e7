@@ -16,6 +16,24 @@
       "message": "Not at all sure it\u0027s right. I\u0027m trying to make the tests fail, and they don\u0027t fail when I think they should.",
       "revId": "7797e8c9f535be53caa5c3d01415e859a33a82e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a02b01_cb17ba94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-19T06:04:44Z",
+      "side": 1,
+      "message": "It\u0027s because the implementation currently doesn\u0027t do anything.\n\nTry running a test like this (I\u0027m assuming that moving the sequence checker is the main goal) and perhaps it\u0027ll help:\n\n```\n  MovableSequenceChecker s;\n  RTC_LOG(LS_INFO) \u003c\u003c \"Should not be attached (s): \"\n                    \u003c\u003c s.ExpectationToString();\n  s.IsCurrent();\n  RTC_LOG(LS_INFO) \u003c\u003c \"Should be attached (s): \" \u003c\u003c s.ExpectationToString();\n  auto s2 \u003d std::move(s);\n  RTC_LOG(LS_INFO) \u003c\u003c \"Should not be attached (s): \"\n                    \u003c\u003c s.ExpectationToString();\n  RTC_LOG(LS_INFO) \u003c\u003c \"Should be attached (s2): \" \u003c\u003c s2.ExpectationToString();\n```\n\nThe IsCurrent() behavior, is inherited. The std::move() support hasn\u0027t been implemented which is what I was pointing out with the assignment operators (I thought it was an oversight).\n\nThe last two log statements will print that a) `s` is attached - which it should not be, and that b) s2 is not attached - which I think is your goal, but it\u0027s not attached because it\u0027s just constructed. Not because of being detached. However, I\u0027m not sure that\u0027s a good idea. It might lead to subtle unintentional bugs.\n\nFor that reason I think it would be good to updated the documentation to clarify how the class is supposed to be used, how it might behave when an instance is a member of an object that is managed via a std::unique_ptr\u003c\u003e (i.e. the pointer will be std::moved(), but the object itself won\u0027t be).",
+      "parentUuid": "843cefc1_1f743311",
+      "revId": "7797e8c9f535be53caa5c3d01415e859a33a82e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
