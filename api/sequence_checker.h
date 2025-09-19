@@ -72,6 +72,32 @@ class RTC_LOCKABLE SequenceChecker
   void Detach() { Impl::Detach(); }
 };
 
+// A variant of SequenceChecker where moving and copying is allowed,
+// and will automatically detach from the current thread.
+// This allows a SequenceChecker to be used in objects that are used
+// with standard classes such as std::vector.
+//
+// Letting objects created by copy be detached is consistent with
+// the behavior of other objects created as detached.
+class MovableSequenceChecker : public SequenceChecker {
+ public:
+  MovableSequenceChecker() : SequenceChecker(kDetached) {}
+  MovableSequenceChecker(const MovableSequenceChecker& o)
+      : SequenceChecker(kDetached) {}
+  MovableSequenceChecker& operator=(const MovableSequenceChecker& o) {
+    Detach();
+    return *this;
+  }
+  MovableSequenceChecker(MovableSequenceChecker&& o)
+      : SequenceChecker(kDetached) {}
+  MovableSequenceChecker& operator=(MovableSequenceChecker&& o) {
+    // TODO: Debate whether we should instead copy the thread association
+    // info from the moved-from object.
+    Detach();
+    return *this;
+  }
+};
+
 }  // namespace webrtc
 
 // RTC_RUN_ON/RTC_GUARDED_BY/RTC_DCHECK_RUN_ON macros allows to annotate
