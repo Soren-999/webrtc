@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0a3cb0_267a38cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-19T15:43:01Z",
+      "side": 1,
+      "message": "I have a feeling we\u0027re going to get questions re perf as we roll out, so let\u0027s have a configurable sampling interval ready as a potential mitigation.",
+      "revId": "2c7896b9b38cf19852d354cfa41cc995a44da1f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
