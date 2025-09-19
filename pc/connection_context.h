@@ -87,6 +87,9 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   // For use by tests.
   void set_use_rtx(bool use_rtx) { use_rtx_ = use_rtx; }
 
+  void AddMediaEngineReference();
+  void FreeMediaEngineReference();
+
  protected:
   ConnectionContext(const Environment& env,
                     PeerConnectionFactoryDependencies* dependencies);
@@ -109,6 +112,7 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   // This object is const over the lifetime of the ConnectionContext, and is
   // only altered in the destructor.
   std::unique_ptr<MediaEngineInterface> media_engine_;
+  int media_engine_reference_count_ RTC_GUARDED_BY(worker_thread()) = 0;
 
   // This object should be used to generate any SSRC that is not explicitly
   // specified by the user (or by the remote party).
