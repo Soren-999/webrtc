@@ -1818,5 +1818,67 @@ TEST_F(LossBasedBweV2Test, SelectHigherCandidateIfHavingSameObjective) {
       loss_based_bandwidth_estimator.GetLossBasedResult().bandwidth_estimate,
       delay_based_estimate);
 }
+
+TEST_F(LossBasedBweV2Test, MatchDelayBasedEstimateIfNoLoss) {
+  FieldTrials key_value_config =
+      ShortObservationConfig("MatchDelayBasedEstimateIfNoLoss:true");
+  LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
+  const DataRate kStartBitrate = DataRate::KilobitsPerSec(1000);
+  loss_based_bandwidth_estimator.SetBandwidthEstimate(kStartBitrate);
+
+  std::vector<PacketResult> one_feedback(1);
+  one_feedback[0].sent_packet.sequence_number = 1;
+  one_feedback[0].sent_packet.size = DataSize::Bytes(kPacketSize);
+  one_feedback[0].sent_packet.send_time = Timestamp::Zero();
+  one_feedback[0].receive_time = Timestamp::Zero() + TimeDelta::Millis(1);
+
+  // Verify that the estimate is changed if the delay based estimate is higher.
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(
+      one_feedback, DataRate::KilobitsPerSec(2000),
+      /*in_alr=*/false);
+  EXPECT_EQ(loss_based_bandwidth_estimator.GetLossBasedResult().state,
+            LossBasedState::kDelayBasedEstimate);
+  EXPECT_EQ(
+      loss_based_bandwidth_estimator.GetLossBasedResult().bandwidth_estimate,
+      DataRate::KilobitsPerSec(2000));
+}
+
+TEST_F(LossBasedBweV2Test, NotMatchDelayBasedEstimateIfHavingLoss) {
+  FieldTrials key_value_config =
+      ShortObservationConfig("MatchDelayBasedEstimateIfNoLoss:true");
+  LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
+  loss_based_bandwidth_estimator.SetBandwidthEstimate(
+      DataRate::KilobitsPerSec(2500));
+
+  // Set the state to kDecreasing by sending a packet with high packet loss.
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(
+      CreatePacketResultsWith50pPacketLossRate(
+          /*first_packet_timestamp=*/Timestamp::Zero()),
+      /*delay_based_estimate=*/DataRate::KilobitsPerSec(2000),
+      /*in_alr=*/false);
+  ASSERT_EQ(loss_based_bandwidth_estimator.GetLossBasedResult().state,
+            LossBasedState::kDecreasing);
+  DataRate estimate =
+      loss_based_bandwidth_estimator.GetLossBasedResult().bandwidth_estimate;
+  ASSERT_LT(estimate, DataRate::KilobitsPerSec(2000));
+
+  // Verify that the estimate is not changed even if the delay based estimate is
+  // higher.
+  std::vector<PacketResult> one_feedback(1);
+  one_feedback[0].sent_packet.sequence_number = 10;
+  one_feedback[0].sent_packet.size = DataSize::Bytes(kPacketSize);
+  one_feedback[0].sent_packet.send_time =
+      Timestamp::Zero() + kObservationDurationLowerBound;
+  one_feedback[0].receive_time =
+      Timestamp::Zero() + kObservationDurationLowerBound + TimeDelta::Millis(1);
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(
+      one_feedback,
+      /*delay_based_estimate=*/DataRate::KilobitsPerSec(2000),
+      /*in_alr=*/false);
+  EXPECT_EQ(
+      loss_based_bandwidth_estimator.GetLossBasedResult().bandwidth_estimate,
+      estimate);
+}
+
 }  // namespace
 }  // namespace webrtc

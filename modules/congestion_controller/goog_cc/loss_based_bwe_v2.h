@@ -127,6 +127,7 @@ class LossBasedBweV2 {
     bool bound_best_candidate = false;
     bool pace_at_loss_based_estimate = false;
     double median_sending_rate_factor = 0.0;
+    bool match_delay_based_estimate_if_no_loss = false;
   };
 
   struct Derivatives {

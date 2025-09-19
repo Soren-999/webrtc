@@ -204,6 +204,15 @@ void LossBasedBweV2::UpdateBandwidthEstimate(
   }
 
   if (!PushBackObservation(packet_results)) {
+    // If the observation_duration is small and the network does not have loss,
+    // then loss based bwe should match the delay based estimate.
+    if (config_->match_delay_based_estimate_if_no_loss &&
+        loss_based_result_.state == LossBasedState::kDelayBasedEstimate) {
+      if (IsValid(delay_based_estimate)) {
+        loss_based_result_.bandwidth_estimate = delay_based_estimate;
+        current_best_estimate_.loss_limited_bandwidth = delay_based_estimate;
+      }
+    }
     return;
   }
 
@@ -476,6 +485,8 @@ std::optional<LossBasedBweV2::Config> LossBasedBweV2::CreateConfig(
   FieldTrialParameter<bool> bound_best_candidate("BoundBestCandidate", true);
   FieldTrialParameter<double> median_sending_rate_factor(
       "MedianSendingRateFactor", 2.0);
+  FieldTrialParameter<bool> match_delay_based_estimate_if_no_loss(
+      "UpdateIfNoLoss", false);
   if (key_value_config) {
     ParseFieldTrial({&enabled,
                      &bandwidth_rampup_upper_bound_factor,
@@ -516,7 +527,8 @@ std::optional<LossBasedBweV2::Config> LossBasedBweV2::CreateConfig(
                      &use_byte_loss_rate,
                      &padding_duration,
                      &bound_best_candidate,
-                     &median_sending_rate_factor},
+                     &median_sending_rate_factor,
+                     &match_delay_based_estimate_if_no_loss},
                     key_value_config->Lookup("WebRTC-Bwe-LossBasedBweV2"));
   }
 
@@ -582,6 +594,8 @@ std::optional<LossBasedBweV2::Config> LossBasedBweV2::CreateConfig(
   config.padding_duration = padding_duration.Get();
   config.bound_best_candidate = bound_best_candidate.Get();
   config.median_sending_rate_factor = median_sending_rate_factor.Get();
+  config.match_delay_based_estimate_if_no_loss =
+      match_delay_based_estimate_if_no_loss.Get();
   return config;
 }
 
