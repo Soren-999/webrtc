@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91be86f_306bfc51",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0678a003_6bfb4f2c",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "343473ff_385d5132",
@@ -69,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b350563_17d14ba1",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343473ff_385d5132",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c83c470_0a7251d9",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-09-18T11:32:55Z",
       "side": 1,
       "message": "and then override isn\u0027t needed",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec9d6d7_9c93309f",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c83c470_0a7251d9",
       "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -135,6 +189,24 @@
       "side": 1,
       "message": "yes - at the moment RelinquishThreadOwnership() is only called from within webrtc. For chrome, we could take a look at removing the custom thread hopping that currently is the biggest reason for having RelinquishThreadOwnership() callable from any thread, then we might not need it.",
       "parentUuid": "9c66fa8e_782da0bd",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2081c38b_d790bb22",
+        "filename": "api/jsep.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:16:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f70e622_bd471940",
       "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -194,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7feb7e18_55231774",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:16:47Z",
+      "side": 1,
+      "message": "Added some words about why this class is useful.",
+      "parentUuid": "211387fa_96652e71",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f9dd73f_bab16b6d",
         "filename": "api/sequence_checker.h",
         "patchSetId": 6
@@ -241,6 +331,24 @@
       "side": 1,
       "message": "Suggest writing a test for this. The other assignment operator has the same problem.",
       "parentUuid": "c2ea53eb_65f6c5ea",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45b5bae_4f985e32",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:16:47Z",
+      "side": 1,
+      "message": "Tests added, and implementation of copy operators changed.",
+      "parentUuid": "5de916a6_80635b29",
       "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
