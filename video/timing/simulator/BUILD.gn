@@ -1,0 +1,67 @@
+# Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+#
+# Use of this source code is governed by a BSD-style license
+# that can be found in the LICENSE file in the root of the source
+# tree. An additional intellectual property rights grant can be found
+# in the file PATENTS.  All contributing project authors may
+# be found in the AUTHORS file in the root of the source tree.
+
+import("//webrtc.gni")
+
+rtc_library("video_timing_simulator") {
+  visibility = [ "*" ]
+  sources = [
+    "assembled_frame_simulator.cc",
+    "assembled_frame_simulator.h",
+    "decodable_frame_simulator.cc",
+    "decodable_frame_simulator.h",
+    "frame_simulator.cc",
+    "frame_simulator.h",
+    "metadata_tracker.cc",
+    "metadata_tracker.h",
+    "rendered_frame_simulator.cc",
+    "rendered_frame_simulator.h",
+  ]
+  deps = [
+    "//api:array_view",
+    "//api:field_trials_view",
+    "//api:rtp_parameters",
+    "//api:sequence_checker",
+    "//api:time_controller",
+    "//api:transport_api",
+    "//api/environment",
+    "//api/task_queue",
+    "//api/units:data_size",
+    "//api/units:timestamp",
+    "//api/video:encoded_frame",
+    "//api/video:frame_buffer",
+    "//api/video:video_frame",
+    "//call:video_receive_stream_api",
+    "//logging:rtc_event_log_parser",
+    "//logging:rtc_event_rtp_rtcp",
+    "//modules/rtp_rtcp",
+    "//modules/rtp_rtcp:rtp_rtcp_format",
+    "//modules/video_coding/timing:timing_module",
+    "//rtc_base:logging",
+    "//rtc_base:macromagic",
+    "//video",
+    "//video:task_queue_frame_decode_scheduler",
+    "//video:video_stream_buffer_controller",
+    "//video/render:incoming_video_stream",
+  ]
+}
+
+if (rtc_include_tests) {
+  rtc_library("video_timing_simulator_tests") {
+    testonly = true
+    sources = [ "frame_simulator_unittest.cc" ]
+    deps = [
+      ":video_timing_simulator",
+      "//api:create_time_controller",
+      "//api:time_controller",
+      "//logging:rtc_event_log_parser",
+      "//test:create_test_environment",
+      "//test:test_support",
+    ]
+  }
+}
