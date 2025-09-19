@@ -165,5 +165,26 @@ TEST(FieldTrialsTest, CreateCopy) {
   EXPECT_EQ(copy->Lookup("Audio"), "Enabled");
 }
 
+TEST(FieldTrials, Immutable) {
+  FieldTrials f("Audio/Enabled/");
+  f.RegisterKeysForTesting({"Audio"});
+
+  // Has never been read, modifyable
+  f.Set("Audio", "Disabled");
+  EXPECT_EQ(f.Lookup("Audio"), "Disabled");
+
+  // A copy can be modified.
+  FieldTrials c(f);
+  c.Set("Audio", "Enabled");
+
+#if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
+#ifndef NDEBUG
+  // But a FieldTrialsView that has been read from,
+  // must not be modified.
+  EXPECT_DEATH(f.Set("Audio", "Enabled"), "");
+#endif
+#endif
+}
+
 }  // namespace
 }  // namespace webrtc
