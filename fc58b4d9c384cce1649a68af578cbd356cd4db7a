@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6c60a7_44b7b55e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:59:05Z",
+      "side": 1,
+      "message": "The amount of complexity that this incurs in tests worries me.\nWe already have FieldTrialsView that is immutable by design (I think). What additional protection do we get by making FieldTrials immutable-after-read?",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b7dcf5_b63538d0",
+        "filename": "api/field_trials_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:59:05Z",
+      "side": 1,
+      "message": "Is the comment or the type wrong? f is a FieldTrials not a FieldTrialsView.",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2482a2_97b42c43",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:59:05Z",
+      "side": 1,
+      "message": "Why is this needed?\n\nFrom what I see of usage, it\u0027s because you want to change field trials in the test, but the constructor creates items that read from FieldTrials, and thus locks it.\n\nIf you really need this, I think you should call this function ChangeFieldTrials with a string argument. The number of items that need recreating is unfortunate.",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52a0634_1b5e9a28",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:59:05Z",
+      "side": 1,
+      "message": "This is the other way to do it. Choose your poison wisely....",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8741e2e_f64c927c",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-19T11:59:05Z",
+      "side": 1,
+      "message": "This block could be made into a ChangeFieldTrials() function too.",
+      "revId": "fc58b4d9c384cce1649a68af578cbd356cd4db7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
