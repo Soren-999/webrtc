@@ -300,7 +300,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
                            const MediaContentDescription* content);
 
  private:
-  MediaEngineInterface* media_engine() const {
+  MediaEngineInterface* media_engine() const
+      RTC_RUN_ON(context()->worker_thread()) {
     return context_->media_engine();
   }
   ConnectionContext* context() const { return context_; }
