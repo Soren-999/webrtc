@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3f849e_d5c1cbea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-20T21:28:52Z",
+      "side": 1,
+      "message": "```suggestion\nUse sigslot trampoline in ProxyBinding\n```",
+      "revId": "9f3336e95aa57c3b86b1c92a2872070db54dae40",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7d367eb6_8f4191a6",
