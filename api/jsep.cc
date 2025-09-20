@@ -10,9 +10,11 @@
 
 #include "api/jsep.h"
 
-#include <cstddef>
+#include <memory>
 #include <optional>
 #include <string>
+
+#include "api/candidate.h"
 
 namespace webrtc {
 
