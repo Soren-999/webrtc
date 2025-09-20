@@ -3340,17 +3340,7 @@ std::string SdpSerializeCandidate(const IceCandidate& candidate) {
 
 // Serializes a cricket Candidate.
 std::string SdpSerializeCandidate(const Candidate& candidate) {
-  std::string message;
-  std::vector<Candidate> candidates(1, candidate);
-  BuildCandidate(candidates, true, &message);
-  // From WebRTC draft section 4.8.1.1 candidate-attribute will be
-  // just candidate:<candidate> not a=candidate:<blah>CRLF
-  RTC_DCHECK(message.find("a=") == 0);
-  message.erase(0, 2);
-  RTC_DCHECK(message.find(kLineBreak) == message.size() - 2);
-  message.resize(message.size() - 2);
-  RTC_DCHECK_EQ(candidate.SdpSerialize(true), message);
-  return message;
+  return candidate.SdpSerialize(true);
 }
 
 std::unique_ptr<SessionDescriptionInterface> SdpDeserialize(

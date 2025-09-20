@@ -97,4 +97,8 @@ size_t JsepCandidateCollection::remove(const IceCandidate* candidate) {
   return 0u;
 }
 
+std::string IceCandidate::ToString() const {
+  return candidate_.SdpSerialize(true);
+}
+
 }  // namespace webrtc
