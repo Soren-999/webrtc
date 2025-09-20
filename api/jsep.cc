@@ -49,4 +49,10 @@ std::optional<SdpType> SdpTypeFromString(const std::string& type_str) {
   }
 }
 
+std::unique_ptr<IceCandidate> CreateIceCandidate(const std::string& sdp_mid,
+                                                 int sdp_mline_index,
+                                                 const Candidate& candidate) {
+  return std::make_unique<IceCandidate>(sdp_mid, sdp_mline_index, candidate);
+}
+
 }  // namespace webrtc
