@@ -656,9 +656,15 @@ void VideoReceiveStream2::CalculateCorruptionScore(
     const VideoFrame& frame,
     const FrameInstrumentationData& frame_instrumentation_data,
     VideoContentType content_type) {
-  RTC_DCHECK_RUN_ON(&decode_sequence_checker_);
-  frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data, frame,
-                                        content_type);
+  // Post corruption detection logic to the worker to avoid potentially waiting
+  // for a `ToI420()` readback on this thread.
+  call_->worker_thread()->PostTask(
+      SafeTask(task_safety_.flag(),
+               [frame, frame_instrumentation_data, content_type, this]() {
+                 RTC_DCHECK_RUN_ON(&worker_sequence_checker_);
+                 frame_evaluator_->OnInstrumentedFrame(
+                     frame_instrumentation_data, frame, content_type);
+               }));
 }
 
 bool VideoReceiveStream2::SetBaseMinimumPlayoutDelayMs(int delay_ms) {

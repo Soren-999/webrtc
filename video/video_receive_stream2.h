@@ -363,7 +363,7 @@ class VideoReceiveStream2
       RTC_GUARDED_BY(decode_sequence_checker_);
 
   std::unique_ptr<FrameInstrumentationEvaluation> frame_evaluator_
-      RTC_GUARDED_BY(decode_sequence_checker_);
+      RTC_GUARDED_BY(worker_sequence_checker_);
 
   // Used to signal destruction to potentially pending tasks.
   ScopedTaskSafety task_safety_;
