@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <iterator>
 #include <limits>
 #include <memory>
 #include <string>
@@ -95,6 +96,10 @@ size_t JsepCandidateCollection::remove(const IceCandidate* candidate) {
     return 1u;
   }
   return 0u;
+}
+
+std::string IceCandidate::ToString() const {
+  return candidate_.ToCandidateAttribute(true);
 }
 
 }  // namespace webrtc
