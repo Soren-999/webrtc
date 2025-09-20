@@ -12,6 +12,7 @@
 #define PC_CONNECTION_CONTEXT_H_
 
 #include <memory>
+#include <utility>
 
 #include "api/environment/environment.h"
 #include "api/packet_socket_factory.h"
@@ -45,6 +46,33 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   static scoped_refptr<ConnectionContext> Create(
       const Environment& env,
       PeerConnectionFactoryDependencies* dependencies);
+
+  class MediaEngineReference {
+   public:
+    explicit MediaEngineReference(scoped_refptr<ConnectionContext> c)
+        : c_(std::move(c)) {
+      if (c_->media_engine()) {
+        c_->AddRefMediaEngine();
+      }
+    }
+    ~MediaEngineReference() {
+      if (c_->media_engine()) {
+        c_->ReleaseMediaEngine();
+      }
+    }
+
+    // Ideally, access to the media engine should be constrainted to the worker
+    // thread. This accessor is provided to help ensure that a reference is held
+    // and that the call is being issued on the worker thread.
+    MediaEngineInterface* media_engine() const {
+      RTC_DCHECK_RUN_ON(c_->worker_thread());
+      RTC_DCHECK(c_->media_engine());
+      return c_->media_engine();
+    }
+
+   private:
+    const scoped_refptr<ConnectionContext> c_;
+  };
 
   // This class is not copyable or movable.
   ConnectionContext(const ConnectionContext&) = delete;
@@ -89,6 +117,8 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   // For use by tests.
   void set_use_rtx(bool use_rtx) { use_rtx_ = use_rtx; }
 
+ protected:
+  friend class MediaEngineReference;
   // Registers a media engine usage. Calls Init() to initialize the media engine
   // on the first reference. Must be called on the worker thread.
   void AddRefMediaEngine();
@@ -97,7 +127,6 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
   // media engine on the last reference. Must be called on the worker thread.
   void ReleaseMediaEngine();
 
- protected:
   ConnectionContext(const Environment& env,
                     PeerConnectionFactoryDependencies* dependencies);
 
