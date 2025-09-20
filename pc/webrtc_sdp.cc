@@ -997,7 +997,16 @@ void BuildCandidate(const std::vector<Candidate>& candidates,
          << candidate.network_cost();
     }
 
-    AddLine(os.str(), message);
+    const std::string& line = os.str();
+#if RTC_DCHECK_IS_ON
+    // While moving this functionality into the Candidate class itself,
+    // verify that what this loop produces, is identical to what the
+    // SdpSerialize() method returns.
+    // Note that SdpSerialize will not return the "a=" part.
+    std::string compare = candidate.SdpSerialize(include_ufrag);
+    RTC_DCHECK_EQ(line.substr(2), compare);
+#endif
+    AddLine(line, message);
   }
 }
 
