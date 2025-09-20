@@ -10,9 +10,11 @@
 
 #include "api/jsep.h"
 
-#include <cstddef>
+#include <memory>
 #include <optional>
 #include <string>
+
+#include "api/candidate.h"
 
 namespace webrtc {
 
@@ -47,6 +49,17 @@ std::optional<SdpType> SdpTypeFromString(const std::string& type_str) {
   } else {
     return std::nullopt;
   }
+}
+
+IceCandidateCollection IceCandidateCollection::Clone() const {
+  IceCandidateCollection new_collection;
+  new_collection.candidates_.reserve(candidates_.size());
+  for (const auto& candidate : candidates_) {
+    new_collection.candidates_.push_back(std::make_unique<IceCandidate>(
+        candidate->sdp_mid(), candidate->sdp_mline_index(),
+        candidate->candidate()));
+  }
+  return new_collection;
 }
 
 }  // namespace webrtc
