@@ -41,18 +41,10 @@ constexpr char kAttributeCandidateNetworkCost[] = "network-cost";
 constexpr absl::string_view kSdpDelimiterColon = ":";
 constexpr char kTcpCandidateType[] = "tcptype";
 
-// From WebRTC draft section 4.8.1.1 candidate-attribute will be
-// just candidate:<candidate> not a=candidate:<blah>CRLF
+// Returns the `candidate-attribute` as described in:
+// https://www.rfc-editor.org/rfc/rfc5245#section-15.1
 std::string BuildCandidate(const Candidate& candidate, bool include_ufrag) {
   StringBuilder os;
-
-  // TODO(tommi): Update comment. The returned string doesn't contain `a=`.
-  // Also will not containe \r\n.
-  // RFC 5245
-  // a=candidate:<foundation> <component-id> <transport> <priority>
-  // <connection-address> <port> typ <candidate-types>
-  // [raddr <connection-address>] [rport <port>]
-  // *(SP extension-att-name SP extension-att-value)
   os << kAttributeCandidate;
 
   absl::string_view type = candidate.type_name();
