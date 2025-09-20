@@ -322,6 +322,10 @@ bool CompositeMediaEngine::Init() {
   return true;
 }
 
+void CompositeMediaEngine::Terminate() {
+  voice().Terminate();
+}
+
 VoiceEngineInterface& CompositeMediaEngine::voice() {
   return *voice_engine_;
 }
