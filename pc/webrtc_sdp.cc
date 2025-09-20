@@ -997,7 +997,15 @@ void BuildCandidate(const std::vector<Candidate>& candidates,
          << candidate.network_cost();
     }
 
-    AddLine(os.str(), message);
+    const std::string& line = os.str();
+#if RTC_DCHECK_IS_ON
+    // While moving this functionality into the Candidate class itself,
+    // verify that what this loop produces, is identical to what the
+    // ToSdpString() method returns.
+    std::string compare = candidate.ToSdpString(include_ufrag);
+    RTC_DCHECK_EQ(line, compare);
+#endif
+    AddLine(line, message);
   }
 }
 
