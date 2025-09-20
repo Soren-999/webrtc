@@ -10,7 +10,6 @@
 
 #include "api/jsep_ice_candidate.h"
 
-#include <cstddef>
 #include <memory>
 #include <string>
 
@@ -56,17 +55,6 @@ std::unique_ptr<IceCandidate> IceCandidate::Create(absl::string_view mid,
     return nullptr;
   }
   return std::make_unique<IceCandidate>(mid, sdp_mline_index, candidate);
-}
-
-IceCandidateCollection IceCandidateCollection::Clone() const {
-  IceCandidateCollection new_collection;
-  new_collection.candidates_.reserve(candidates_.size());
-  for (const auto& candidate : candidates_) {
-    new_collection.candidates_.push_back(std::make_unique<IceCandidate>(
-        candidate->sdp_mid(), candidate->sdp_mline_index(),
-        candidate->candidate()));
-  }
-  return new_collection;
 }
 
 std::string IceCandidate::ToString() const {
