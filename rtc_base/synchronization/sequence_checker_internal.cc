@@ -83,6 +83,11 @@ std::string SequenceCheckerImpl::ExpectationToString() const {
 
   return message.Release();
 }
+
+bool SequenceCheckerImpl::IsAttachedForTesting() const {
+  MutexLock scoped_lock(&lock_);
+  return attached_;
+}
 #endif  // RTC_DCHECK_IS_ON
 
 }  // namespace webrtc_sequence_checker_internal
