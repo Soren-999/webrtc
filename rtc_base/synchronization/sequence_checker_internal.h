@@ -46,6 +46,11 @@ class RTC_EXPORT SequenceCheckerImpl {
   // This is used in conjunction with the RTC_DCHECK_RUN_ON() macro.
   std::string ExpectationToString() const;
 
+  // Returns whether or not the checker is attached.
+  // Exists only in the SequenceChecker that is used when RTC_DCHECK_IS_ON
+  // is set, so tests using it must check that flag.
+  bool IsAttachedForTesting() const;
+
  private:
   mutable Mutex lock_;
   // These are mutable so that IsCurrent can set them.

@@ -12,12 +12,14 @@
 
 #include <functional>
 #include <memory>
+#include <utility>
 
 #include "absl/functional/any_invocable.h"
 #include "api/function_view.h"
 #include "api/units/time_delta.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/event.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/platform_thread.h"
 #include "rtc_base/synchronization/sequence_checker_internal.h"
 #include "rtc_base/task_queue_for_test.h"
@@ -25,6 +27,7 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 
+using testing::Eq;
 using testing::HasSubstr;
 
 namespace webrtc {
@@ -232,4 +235,80 @@ TEST(SequenceCheckerTest, TestAnnotationsOnWrongQueueRelease) {
 }
 #endif
 #endif  // GTEST_HAS_DEATH_TEST
+
+class MovableObject {
+ public:
+  MovableObject() = default;
+  // Copy operators
+  MovableObject(const MovableObject& o) = default;
+  MovableObject& operator=(const MovableObject& o) = default;
+  // Move operators
+  MovableObject(MovableObject&& o) = default;
+  MovableObject& operator=(MovableObject&& o) = default;
+
+  int any_member RTC_GUARDED_BY(sequence_checker_) = 4711;
+  MovableSequenceChecker sequence_checker_;
+};
+
+TEST(MovableSequenceCheckerTest, CanDeclareMovable) {
+  MovableObject foo;
+  RTC_DCHECK_RUN_ON(&foo.sequence_checker_);
+  EXPECT_THAT(foo.any_member, Eq(4711));
+}
+
+TEST(MovableSequenceCheckerTest, CanCopy) {
+  MovableObject foo;
+  RTC_DCHECK_RUN_ON(&foo.sequence_checker_);
+  foo.any_member = 12;
+  MovableObject bar = foo;
+  RTC_DCHECK_RUN_ON(&bar.sequence_checker_);
+  EXPECT_THAT(bar.any_member, Eq(12));
+}
+
+TEST(MovableSequenceCheckerTest, MoveDetachesFromCurrentThread) {
+  TaskQueueForTest queue;
+  MovableObject foo;
+  RTC_DCHECK_RUN_ON(&foo.sequence_checker_);
+  queue.PostTask(
+      [bar = std::move(foo)]() { RTC_DCHECK_RUN_ON(&bar.sequence_checker_); });
+}
+
+TEST(MovableSequenceCheckerTest, CopyDetachesFromCurrentThread) {
+  TaskQueueForTest queue;
+  MovableObject foo;
+  RTC_DCHECK_RUN_ON(&foo.sequence_checker_);
+  queue.PostTask([bar = foo]() { RTC_DCHECK_RUN_ON(&bar.sequence_checker_); });
+}
+
+TEST(MovableSequenceCheckerTest, OverwriteDetachesFromCurrentThread) {
+  TaskQueueForTest queue;
+  MovableObject attached;
+  MovableObject detached;
+  // Attach both objects to the current thread.
+  RTC_DCHECK_RUN_ON(&attached.sequence_checker_);
+  RTC_DCHECK_RUN_ON(&detached.sequence_checker_);
+  // Overwrite `detached` with `attached`, detaching it.
+  detached = attached;
+  bool flag = false;
+  queue.SendTask([&detached, &flag]() {
+    RTC_DCHECK_RUN_ON(&detached.sequence_checker_);
+    flag = true;
+  });
+  // Verify that the queue thread did not crash
+  EXPECT_TRUE(flag);
+}
+
+#if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID) && RTC_DCHECK_IS_ON
+TEST(MovableSequenceCheckerDeathTest, NotMovingCrashes) {
+  TaskQueueForTest queue;
+  MovableObject unmoved_object;
+  // Attach `unmoved_object` to the queue, not the main thread
+  queue.SendTask([&unmoved_object]() {
+    RTC_DCHECK_RUN_ON(&unmoved_object.sequence_checker_);
+  });
+  ASSERT_DEATH({RTC_DCHECK_RUN_ON(&unmoved_object.sequence_checker_)},
+               "IsCurrent");
+}
+
+#endif
 }  // namespace webrtc
