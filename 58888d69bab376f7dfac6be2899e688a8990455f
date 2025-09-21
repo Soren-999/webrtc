@@ -33,6 +33,57 @@
       "message": "Accidentally replied from my chromium account.\n\nBut please fix this. Search the webrtc codebase and you\u0027ll find that the only instances of `#ifndef NDEBUG` are in the field_trial code.",
       "revId": "58888d69bab376f7dfac6be2899e688a8990455f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167fe994_d2e5a04a",
+        "filename": "api/field_trials.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-21T10:41:06Z",
+      "side": 1,
+      "message": "`get_value_called_` should be behind a different guard:\n\n#if RTC_DCHECK_IS_ON\n\nThen here, an additional #if / #endif section should not be needed.  Just do:\n\nRTC_DCHECK(!get_value_called_);\n\nSame throughout to reduce boilerplate code.",
+      "revId": "58888d69bab376f7dfac6be2899e688a8990455f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e8c2f9_8ca9a8bf",
+        "filename": "api/field_trials.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-21T10:41:06Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be needed",
+      "revId": "58888d69bab376f7dfac6be2899e688a8990455f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef825ab6_5f362b22",
+        "filename": "api/field_trials.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-21T10:41:06Z",
+      "side": 1,
+      "message": "see here",
+      "revId": "58888d69bab376f7dfac6be2899e688a8990455f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
