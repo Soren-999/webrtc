@@ -3322,6 +3322,45 @@ bool ParseCandidate(absl::string_view message,
                     bool is_raw) {
   RTC_DCHECK(candidate != nullptr);
 
+  // While candidate parsing is being moved over to the Candidate class,
+  // Verify that the moved functionality performs identically.
+  class VerifyResults {
+   public:
+    VerifyResults(absl::string_view message,
+                  const Candidate* c,
+                  const SdpParseError* e)
+        : error_(e), candidate_(c) {
+#if RTC_DCHECK_IS_ON
+      cand_ = Candidate::ParseCandidateString(message);
+#endif
+    }
+
+    ~VerifyResults() {
+#if RTC_DCHECK_IS_ON
+      if (success_) {
+        RTC_DCHECK(cand_.ok()) << cand_.error();
+        RTC_DCHECK(cand_.value().IsEquivalent(*candidate_))
+            << "*** Mismatch ***\nParsed candidate (parsed vs webrtc_sdp):\n"
+            << cand_.value().ToString() << "\n"
+            << candidate_->ToString();
+      } else {
+        RTC_DCHECK(!cand_.ok());
+        if (error_) {
+          // TODO(tommi): Compare error strings?
+        }
+      }
+#endif
+    }
+
+    void set_success() { success_ = true; }
+
+   private:
+    bool success_ = false;
+    RTCErrorOr<Candidate> cand_;
+    const SdpParseError* error_;
+    const Candidate* candidate_;
+  } verify(message, candidate, error);
+
   // Makes sure `message` contains only one line.
   absl::string_view first_line;
 
@@ -3515,6 +3554,9 @@ bool ParseCandidate(absl::string_view message,
                          generation, foundation, network_id, network_cost);
   candidate->set_related_address(related_address);
   candidate->set_tcptype(tcptype);
+
+  verify.set_success();
+
   return true;
 }
 
