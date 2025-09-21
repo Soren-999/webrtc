@@ -50,6 +50,24 @@
       "message": "for this variable, you could follow the example used in MutexImpl and have an inline method:\n\n```\n  void AssertNotCalled() const {\n#if RTC_DCHECK_IS_ON\n    RTC_DCHECK(!get_value_called_) \u003c\u003c\n      \"FieldTrials are immutable once first Lookup has been performed\";\n#endif\n  }\n```\n\nand then call:\n\n```\nvoid FieldTrials::Merge(const FieldTrials\u0026 other) {\n  AssertNotCalled();\n  for (const auto\u0026 [trial, group] : other.key_value_map_) {\n    key_value_map_.insert_or_assign(trial, group);\n  }\n}\n```",
       "revId": "ad3440e139c6ee9d359f99290a79317e8bf3c4ff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9876f0_9d4746b7",
+        "filename": "api/field_trials.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-21T14:23:53Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "9a73cdc6_99144120",
+      "revId": "ad3440e139c6ee9d359f99290a79317e8bf3c4ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
