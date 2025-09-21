@@ -272,8 +272,9 @@ class PeerConnectionIceBaseTest : public ::testing::Test {
     PeerConnection* pc = static_cast<PeerConnection*>(pc_proxy->internal());
     for (const auto& transceiver : pc->GetTransceiversInternal()) {
       if (transceiver->media_type() == MediaType::AUDIO) {
+        // TODO(tommi): Get the mid from the transceiver instead.
         auto dtls_transport = pc->LookupDtlsTransportByMidInternal(
-            transceiver->internal()->channel()->mid());
+            transceiver->internal()->channel_s()->mid());
         return dtls_transport->ice_transport()->internal()->GetIceRole();
       }
     }

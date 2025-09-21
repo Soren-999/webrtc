@@ -2142,6 +2142,7 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
     Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
     for (const auto& transceiver_proxy : transceivers) {
+      // TODO(tommi): This could be done on the signaling thread.
       RtpTransceiver* transceiver = transceiver_proxy->internal();
       MediaType media_type = transceiver->media_type();
 
@@ -2152,13 +2153,20 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
       stats.transceiver = transceiver;
       stats.media_type = media_type;
 
-      ChannelInterface* channel = transceiver->channel();
+      // TODO(tommi): See if we can't avoid accessing the channel object here.
+      // What is needed is just the transport name.
+      ChannelInterface* channel = transceiver->channel_n();
       if (!channel) {
         // The remaining fields require a BaseChannel.
         continue;
       }
 
+      // TODO(tommi): Use transceiver->mid()?
       stats.mid = channel->mid();
+      // TODO(tommi): Is the transport_name() going to be the same
+      // as the channel's mid? This call is the main reason why this
+      // blocking call is on the network thread. The media engines
+      // actually require access on the worker thread.
       stats.transport_name = std::string(channel->transport_name());
 
       if (media_type == MediaType::AUDIO) {
@@ -2226,7 +2234,7 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
       auto transceiver = stats.transceiver;
       std::optional<VoiceMediaInfo> voice_media_info;
       std::optional<VideoMediaInfo> video_media_info;
-      auto channel = transceiver->channel();
+      auto channel = transceiver->channel_w();
       if (channel) {
         MediaType media_type = transceiver->media_type();
         if (media_type == MediaType::AUDIO) {

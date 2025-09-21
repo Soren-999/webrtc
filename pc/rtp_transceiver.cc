@@ -212,7 +212,7 @@ RTCError RtpTransceiver::CreateChannel(
     VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
     std::function<RtpTransportInternal*(absl::string_view)> transport_lookup) {
   RTC_DCHECK_RUN_ON(thread_);
-  RTC_DCHECK(!channel());
+  RTC_DCHECK(channel_.get());
 
   std::unique_ptr<ChannelInterface> new_channel;
   if (media_type() == MediaType::AUDIO) {
@@ -312,14 +312,16 @@ void RtpTransceiver::SetChannel(
   // Similarly, if the channel() accessor is limited to the network thread, that
   // helps with keeping the channel implementation requirements being met and
   // avoids synchronization for accessing the pointer or network related state.
-  context()->network_thread()->BlockingCall([&]() {
-    channel_->SetRtpTransport(transport_lookup(channel_->mid()));
-    channel_->SetFirstPacketReceivedCallback(
+  context()->network_thread()->BlockingCall([&, ch = channel_.get()]() {
+    // TODO(tommi): Should we stash away the transport_name here (returned by
+    // transport_lookup) and make it available on the signaling thread?
+    ch->SetRtpTransport(transport_lookup(ch->mid()));
+    ch->SetFirstPacketReceivedCallback(
         [thread = thread_, flag = signaling_thread_safety_, this]() mutable {
           thread->PostTask(
               SafeTask(std::move(flag), [this]() { OnFirstPacketReceived(); }));
         });
-    channel_->SetFirstPacketSentCallback(
+    ch->SetFirstPacketSentCallback(
         [thread = thread_, flag = signaling_thread_safety_, this]() mutable {
           thread->PostTask(
               SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
@@ -342,10 +344,10 @@ void RtpTransceiver::ClearChannel() {
   signaling_thread_safety_->SetNotAlive();
   signaling_thread_safety_ = nullptr;
 
-  context()->network_thread()->BlockingCall([&]() {
-    channel_->SetFirstPacketReceivedCallback(nullptr);
-    channel_->SetFirstPacketSentCallback(nullptr);
-    channel_->SetRtpTransport(nullptr);
+  context()->network_thread()->BlockingCall([ch = channel_.get()]() {
+    ch->SetFirstPacketReceivedCallback(nullptr);
+    ch->SetFirstPacketSentCallback(nullptr);
+    ch->SetRtpTransport(nullptr);
   });
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
@@ -359,37 +361,36 @@ void RtpTransceiver::PushNewMediaChannel() {
   if (senders_.empty() && receivers_.empty()) {
     return;
   }
-  context()->worker_thread()->BlockingCall([&]() {
-    // Push down the new media_channel.
-    auto* media_send_channel = channel_->media_send_channel();
-    for (const auto& sender : senders_) {
-      sender->internal()->SetMediaChannel(media_send_channel);
-    }
-
-    auto* media_receive_channel = channel_->media_receive_channel();
-    for (const auto& receiver : receivers_) {
-      receiver->internal()->SetMediaChannel(media_receive_channel);
-    }
-  });
+  // Push down the new media_channel.
+  context()->worker_thread()->BlockingCall(
+      [&, send_ch = channel_->media_send_channel(),
+       receive_ch = channel_->media_receive_channel()]() {
+        for (const auto& sender : senders_) {
+          sender->internal()->SetMediaChannel(send_ch);
+        }
+        for (const auto& receiver : receivers_) {
+          receiver->internal()->SetMediaChannel(receive_ch);
+        }
+      });
 }
 
 void RtpTransceiver::DeleteChannel() {
   RTC_DCHECK(channel_);
   // Ensure that channel_ is not reachable via transceiver, but is deleted
   // only after clearing the references in senders_ and receivers_.
-  context()->worker_thread()->BlockingCall([&]() {
-    auto channel_to_delete = std::move(channel_);
-    // Clear the media channel reference from senders and receivers.
-    for (const auto& sender : senders_) {
-      sender->internal()->SetMediaChannel(nullptr);
-    }
-    for (const auto& receiver : receivers_) {
-      receiver->internal()->SetMediaChannel(nullptr);
-    }
-    // The channel is destroyed here, on the worker thread as it needs to
-    // be.
-    channel_to_delete.reset();
-  });
+  context()->worker_thread()->BlockingCall(
+      [&, channel_to_delete = std::move(channel_)]() mutable {
+        // Clear the media channel reference from senders and receivers.
+        for (const auto& sender : senders_) {
+          sender->internal()->SetMediaChannel(nullptr);
+        }
+        for (const auto& receiver : receivers_) {
+          receiver->internal()->SetMediaChannel(nullptr);
+        }
+        // The channel is destroyed here, on the worker thread as it needs to
+        // be.
+        channel_to_delete.reset();
+      });
 }
 
 void RtpTransceiver::AddSender(

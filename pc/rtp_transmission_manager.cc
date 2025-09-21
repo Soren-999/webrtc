@@ -104,7 +104,7 @@ VoiceMediaSendChannelInterface*
 RtpTransmissionManager::voice_media_send_channel() const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   RTC_DCHECK(!IsUnifiedPlan());
-  auto* voice_channel = GetAudioTransceiver()->internal()->channel();
+  auto* voice_channel = GetAudioTransceiver()->internal()->channel_s();
   if (voice_channel) {
     return voice_channel->voice_media_send_channel();
   } else {
@@ -116,7 +116,7 @@ VideoMediaSendChannelInterface*
 RtpTransmissionManager::video_media_send_channel() const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   RTC_DCHECK(!IsUnifiedPlan());
-  auto* video_channel = GetVideoTransceiver()->internal()->channel();
+  auto* video_channel = GetVideoTransceiver()->internal()->channel_s();
   if (video_channel) {
     return video_channel->video_media_send_channel();
   } else {
@@ -127,7 +127,7 @@ VoiceMediaReceiveChannelInterface*
 RtpTransmissionManager::voice_media_receive_channel() const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   RTC_DCHECK(!IsUnifiedPlan());
-  auto* voice_channel = GetAudioTransceiver()->internal()->channel();
+  auto* voice_channel = GetAudioTransceiver()->internal()->channel_s();
   if (voice_channel) {
     return voice_channel->voice_media_receive_channel();
   } else {
@@ -135,11 +135,13 @@ RtpTransmissionManager::voice_media_receive_channel() const {
   }
 }
 
+// TODO(tommi): Consider how these accessors are used. The objects themselves
+// need to be accessed on the worker thread.
 VideoMediaReceiveChannelInterface*
 RtpTransmissionManager::video_media_receive_channel() const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   RTC_DCHECK(!IsUnifiedPlan());
-  auto* video_channel = GetVideoTransceiver()->internal()->channel();
+  auto* video_channel = GetVideoTransceiver()->internal()->channel_s();
   if (video_channel) {
     return video_channel->video_media_receive_channel();
   } else {

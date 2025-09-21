@@ -117,8 +117,34 @@ class RtpTransceiver : public RtpTransceiverInterface {
 
   // Returns the Voice/VideoChannel set for this transceiver. May be null if
   // the transceiver is not in the currently set local/remote description.
-  ChannelInterface* channel() const { return channel_.get(); }
+  // This accessor can only be called on the signaling thread.
+  ChannelInterface* channel_s() const {
+    RTC_DCHECK_RUN_ON(thread_);
+    return channel_.get();
+  }
 
+  // Returns the Voice/VideoChannel set for this transceiver. May be null if
+  // the transceiver is not in the currently set local/remote description.
+  // TODO(tommi): Callers to this method need to be removed. Access to the
+  // channel object from the transceiver should be restricted to the signaling
+  // thread. Actual use of the channel object itself, should be restricted to
+  // the worker thread.
+  ChannelInterface* channel_n() const {
+    RTC_DCHECK_RUN_ON(context_->network_thread());
+    return channel_.get();
+  }
+
+  // Returns the Voice/VideoChannel set for this transceiver. May be null if
+  // the transceiver is not in the currently set local/remote description.
+  // TODO(tommi): Perhaps access from the worker thread is acceptable. But look
+  // into whether that calling code needs the channel object of if it could read
+  // the transceiver properties instead on the signaling thread.
+  ChannelInterface* channel_w() const {
+    RTC_DCHECK_RUN_ON(context_->worker_thread());
+    return channel_.get();
+  }
+
+ public:
   // Creates the Voice/VideoChannel and sets it.
   RTCError CreateChannel(
       absl::string_view mid,
@@ -323,7 +349,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
       const std::vector<RtpCodecCapability>& codecs);
 
   const Environment env_;
-  // Enforce that this object is created, used and destroyed on one thread.
+  // Enforce that this object is created, used and destroyed on one thread
+  // (aka the signaling thread).
   TaskQueueBase* const thread_;
   const bool unified_plan_;
   const MediaType media_type_;
@@ -348,7 +375,9 @@ class RtpTransceiver : public RtpTransceiverInterface {
   // Accessed on both thread_ and the network thread. Considered safe
   // because all access on the network thread is within an invoke()
   // from thread_.
-  std::unique_ptr<ChannelInterface> channel_ = nullptr;
+  // TODO(tommi): RTC_GUARDED_BY(thread_). This can't be done right now since
+  // there are calls to `channel()` from the network thread.
+  std::unique_ptr<ChannelInterface> channel_;
   ConnectionContext* const context_;
   CodecLookupHelper* const codec_lookup_helper_;
   std::vector<RtpCodecCapability> codec_preferences_;

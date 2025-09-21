@@ -1946,7 +1946,7 @@ RTCError SdpOfferAnswerHandler::ApplyLocalDescription(
         if (!content) {
           continue;
         }
-        ChannelInterface* channel = transceiver->channel();
+        ChannelInterface* channel = transceiver->channel_s();
         if (content->rejected || !channel || channel->local_streams().empty()) {
           // 0 is a special value meaning "this sender has no associated send
           // stream". Need to call this so the sender won't attempt to configure
@@ -1955,6 +1955,8 @@ RTCError SdpOfferAnswerHandler::ApplyLocalDescription(
           transceiver->sender_internal()->SetSsrc(0);
         } else {
           // Get the StreamParams from the channel which could generate SSRCs.
+          // TODO(tommi): Calling `local_streams()` here does not seem safe.
+          // The streams are modified on the worker thread.
           const std::vector<StreamParams>& streams = channel->local_streams();
           transceiver->sender_internal()->set_stream_ids(
               streams[0].stream_ids());
@@ -4148,7 +4150,7 @@ RTCError SdpOfferAnswerHandler::UpdateTransceiverChannel(
   TRACE_EVENT0("webrtc", "SdpOfferAnswerHandler::UpdateTransceiverChannel");
   RTC_DCHECK(IsUnifiedPlan());
   RTC_DCHECK(transceiver);
-  ChannelInterface* channel = transceiver->internal()->channel();
+  ChannelInterface* channel = transceiver->internal()->channel_s();
   if (content.rejected) {
     if (channel) {
       transceiver->internal()->ClearChannel();
@@ -5005,7 +5007,7 @@ void SdpOfferAnswerHandler::EnableSending() {
     return;
   }
   for (const auto& transceiver : transceivers()->ListInternal()) {
-    ChannelInterface* channel = transceiver->channel();
+    ChannelInterface* channel = transceiver->channel_s();
     if (channel) {
       channel->Enable(true);
     }
@@ -5041,7 +5043,7 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
     for (const auto& transceiver : rtp_transceivers) {
       const ContentInfo* content_info =
           FindMediaSectionForTransceiver(transceiver, sdesc);
-      ChannelInterface* channel = transceiver->channel();
+      ChannelInterface* channel = transceiver->channel_s();
       if (!channel || !content_info || content_info->rejected) {
         continue;
       }
@@ -5443,7 +5445,7 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
   RTC_DCHECK_RUN_ON(signaling_thread());
   const ContentInfo* voice = GetFirstAudioContent(&desc);
   if (voice && !voice->rejected &&
-      !rtp_manager()->GetAudioTransceiver()->internal()->channel()) {
+      !rtp_manager()->GetAudioTransceiver()->internal()->channel_s()) {
     auto error =
         rtp_manager()->GetAudioTransceiver()->internal()->CreateChannel(
             voice->mid(), pc_->call_ptr(), pc_->configuration()->media_config,
@@ -5460,7 +5462,7 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
 
   const ContentInfo* video = GetFirstVideoContent(&desc);
   if (video && !video->rejected &&
-      !rtp_manager()->GetVideoTransceiver()->internal()->channel()) {
+      !rtp_manager()->GetVideoTransceiver()->internal()->channel_s()) {
     auto error =
         rtp_manager()->GetVideoTransceiver()->internal()->CreateChannel(
             video->mid(), pc_->call_ptr(), pc_->configuration()->media_config,
@@ -5700,7 +5702,7 @@ bool SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
   // single BlockingCall; necessary due to thread guards.
   std::vector<std::pair<bool, ChannelInterface*>> channels_to_update;
   for (const auto& transceiver : transceivers()->ListInternal()) {
-    ChannelInterface* channel = transceiver->channel();
+    ChannelInterface* channel = transceiver->channel_s();
     const ContentInfo* content =
         FindMediaSectionForTransceiver(transceiver, sdesc);
     if (!channel || !content) {
@@ -5741,7 +5743,7 @@ bool SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
       }
     }
 
-    channels_to_update.emplace_back(pt_demux_enabled, transceiver->channel());
+    channels_to_update.emplace_back(pt_demux_enabled, transceiver->channel_s());
   }
 
   if (channels_to_update.empty()) {

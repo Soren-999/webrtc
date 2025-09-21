@@ -328,12 +328,12 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
         CryptoOptions(), context_->ssrc_generator(), transport_name);
     auto transceiver =
         GetOrCreateFirstTransceiverOfType(webrtc::MediaType::AUDIO)->internal();
-    if (transceiver->channel()) {
+    if (transceiver->channel_s()) {
       // This transceiver already has a channel, create a new one.
       transceiver =
           CreateTransceiverOfType(webrtc::MediaType::AUDIO)->internal();
     }
-    RTC_DCHECK(!transceiver->channel());
+    RTC_DCHECK(!transceiver->channel_s());
     transceiver->SetChannel(std::move(voice_channel),
                             [](const std::string&) { return nullptr; });
     voice_media_send_channel_ptr->SetStats(initial_stats);
@@ -360,12 +360,12 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
         CryptoOptions(), context_->ssrc_generator(), transport_name);
     auto transceiver =
         GetOrCreateFirstTransceiverOfType(webrtc::MediaType::VIDEO)->internal();
-    if (transceiver->channel()) {
+    if (transceiver->channel_s()) {
       // This transceiver already has a channel, create a new one.
       transceiver =
           CreateTransceiverOfType(webrtc::MediaType::VIDEO)->internal();
     }
-    RTC_DCHECK(!transceiver->channel());
+    RTC_DCHECK(!transceiver->channel_s());
     transceiver->SetChannel(std::move(video_channel),
                             [](const std::string&) { return nullptr; });
     video_media_send_channel_ptr->SetStats(initial_stats);

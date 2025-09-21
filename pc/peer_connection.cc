@@ -2837,9 +2837,9 @@ void PeerConnection::ReportTransportStats(
   std::map<std::string, std::set<webrtc::MediaType>>
       media_types_by_transport_name;
   for (const auto& transceiver : transceivers) {
-    if (transceiver->internal()->channel()) {
+    if (transceiver->internal()->channel_n()) {
       std::string transport_name(
-          transceiver->internal()->channel()->transport_name());
+          transceiver->internal()->channel_n()->transport_name());
       media_types_by_transport_name[transport_name].insert(
           transceiver->media_type());
     }
@@ -2991,7 +2991,11 @@ bool PeerConnection::OnTransportChanged(
   if (ConfiguredForMedia()) {
     for (const auto& transceiver :
          rtp_manager()->transceivers()->UnsafeList()) {
-      ChannelInterface* channel = transceiver->internal()->channel();
+      // TODO(tommi): Perhaps the transport name needs to be accessible
+      // on the transceiver from the signaling thread to avoid
+      // getting that property via the channel. Here the transport has
+      // changed however, so see also rtp_transceiver.cc.
+      ChannelInterface* channel = transceiver->internal()->channel_n();
       if (channel && channel->mid() == mid) {
         ret = channel->SetRtpTransport(rtp_transport);
       }

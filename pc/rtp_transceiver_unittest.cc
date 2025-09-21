@@ -120,11 +120,11 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
     EXPECT_EQ(mid, content_name);
     return nullptr;
   });
-  EXPECT_EQ(channel1_ptr, transceiver->channel());
+  EXPECT_EQ(channel1_ptr, transceiver->channel_s());
 
   // Stop the transceiver.
   transceiver->StopInternal();
-  EXPECT_EQ(channel1_ptr, transceiver->channel());
+  EXPECT_EQ(channel1_ptr, transceiver->channel_s());
 
   auto channel2 = std::make_unique<NiceMock<MockChannelInterface>>();
   EXPECT_CALL(*channel2, media_type()).WillRepeatedly(Return(MediaType::AUDIO));
@@ -132,11 +132,11 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   // Clear the current channel - required to allow SetChannel()
   EXPECT_CALL(*channel1_ptr, SetFirstPacketReceivedCallback(_));
   transceiver->ClearChannel();
-  ASSERT_EQ(nullptr, transceiver->channel());
+  ASSERT_EQ(nullptr, transceiver->channel_s());
   // Channel can no longer be set, so this call should be a no-op.
   transceiver->SetChannel(std::move(channel2),
                           [](const std::string&) { return nullptr; });
-  EXPECT_EQ(nullptr, transceiver->channel());
+  EXPECT_EQ(nullptr, transceiver->channel_s());
 }
 
 // Checks that a channel can be unset on a stopped `RtpTransceiver`
@@ -156,15 +156,15 @@ TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
     EXPECT_EQ(mid, content_name);
     return nullptr;
   });
-  EXPECT_EQ(channel_ptr, transceiver->channel());
+  EXPECT_EQ(channel_ptr, transceiver->channel_s());
 
   // Stop the transceiver.
   transceiver->StopInternal();
-  EXPECT_EQ(channel_ptr, transceiver->channel());
+  EXPECT_EQ(channel_ptr, transceiver->channel_s());
 
   // Set the channel to `nullptr`.
   transceiver->ClearChannel();
-  EXPECT_EQ(nullptr, transceiver->channel());
+  EXPECT_EQ(nullptr, transceiver->channel_s());
 }
 
 class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {
