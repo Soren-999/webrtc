@@ -16,6 +16,23 @@
       "message": "@hta@webrtc.org and @jonaso@webrtc.org:\n\nInstead of `#ifndef NDEBUG` use `#if RTC_DCHECK_IS_ON`.\nWebRTC is most of the time compiled in release mode. #ifndef NDEBUG is not the switch for RTC_DCHECK.",
       "revId": "58888d69bab376f7dfac6be2899e688a8990455f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c0ed3f_42eac4ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-21T10:19:18Z",
+      "side": 1,
+      "message": "Accidentally replied from my chromium account.\n\nBut please fix this. Search the webrtc codebase and you\u0027ll find that the only instances of `#ifndef NDEBUG` are in the field_trial code.",
+      "revId": "58888d69bab376f7dfac6be2899e688a8990455f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
