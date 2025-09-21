@@ -74,7 +74,7 @@ class FieldTrials : public FieldTrialsRegistry {
   // Create a copy of this view.
   std::unique_ptr<FieldTrialsView> CreateCopy() const override {
     auto copy = std::make_unique<FieldTrials>(*this);
-#ifndef NDEBUG
+#if RTC_DCHECK_IS_ON
     copy->get_value_called_ = false;
 #endif
     return copy;
@@ -86,7 +86,7 @@ class FieldTrials : public FieldTrialsRegistry {
 
   std::string GetValue(absl::string_view key) const override;
 
-#ifndef NDEBUG
+#if RTC_DCHECK_IS_ON
   mutable bool get_value_called_ = false;
 #endif
 
