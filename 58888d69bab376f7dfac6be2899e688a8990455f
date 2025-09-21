@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d0457b_07aaad58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6720
+      },
+      "writtenOn": "2025-09-21T10:17:12Z",
+      "side": 1,
+      "message": "@hta@webrtc.org and @jonaso@webrtc.org:\n\nInstead of `#ifndef NDEBUG` use `#if RTC_DCHECK_IS_ON`.\nWebRTC is most of the time compiled in release mode. #ifndef NDEBUG is not the switch for RTC_DCHECK.",
+      "revId": "58888d69bab376f7dfac6be2899e688a8990455f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
