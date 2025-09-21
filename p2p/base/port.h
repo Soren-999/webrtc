@@ -108,9 +108,6 @@ class CandidateStats {
 
 typedef std::vector<CandidateStats> CandidateStatsList;
 
-const char* ProtoToString(ProtocolType proto);
-std::optional<ProtocolType> StringToProto(absl::string_view proto_name);
-
 struct ProtocolAddress {
   SocketAddress address;
   ProtocolType proto;
