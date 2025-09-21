@@ -40,6 +40,23 @@ int EnsureValidMLineIndex(int sdp_mline_index) {
 }
 }  // namespace
 
+// static
+std::unique_ptr<IceCandidate> IceCandidate::Create(absl::string_view mid,
+                                                   int sdp_mline_index,
+                                                   absl::string_view sdp,
+                                                   SdpParseError* absl_nullable
+                                                       error /*= nullptr*/) {
+  RTCErrorOr<Candidate> c = Candidate::ParseCandidateString(sdp);
+  if (!c.ok()) {
+    if (error) {
+      error->line = sdp;
+      error->description = c.error().message();
+    }
+    return nullptr;
+  }
+  return std::make_unique<IceCandidate>(mid, sdp_mline_index, c.value());
+}
+
 IceCandidate::IceCandidate(absl::string_view sdp_mid,
                            int sdp_mline_index,
                            const Candidate& candidate)
