@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d2bedd_ad680713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-21T11:15:23Z",
+      "side": 1,
+      "message": "thanks for reacting so quickly (there\u0027s no stress though)",
+      "revId": "ad3440e139c6ee9d359f99290a79317e8bf3c4ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257b6beb_eba756a9",
+        "filename": "api/field_trials.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-21T11:15:23Z",
+      "side": 1,
+      "message": "since the variable is already initialized to `false`, I don\u0027t think this is needed",
+      "revId": "ad3440e139c6ee9d359f99290a79317e8bf3c4ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a73cdc6_99144120",
+        "filename": "api/field_trials.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-21T11:15:23Z",
+      "side": 1,
+      "message": "for this variable, you could follow the example used in MutexImpl and have an inline method:\n\n```\n  void AssertNotCalled() const {\n#if RTC_DCHECK_IS_ON\n    RTC_DCHECK(!get_value_called_) \u003c\u003c\n      \"FieldTrials are immutable once first Lookup has been performed\";\n#endif\n  }\n```\n\nand then call:\n\n```\nvoid FieldTrials::Merge(const FieldTrials\u0026 other) {\n  AssertNotCalled();\n  for (const auto\u0026 [trial, group] : other.key_value_map_) {\n    key_value_map_.insert_or_assign(trial, group);\n  }\n}\n```",
+      "revId": "ad3440e139c6ee9d359f99290a79317e8bf3c4ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
