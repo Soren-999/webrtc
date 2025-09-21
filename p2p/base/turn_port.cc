@@ -482,9 +482,13 @@ bool TurnPort::CreateTurnClientSocket() {
         });
   }
 
-  socket_->SignalReadyToSend.connect(this, &TurnPort::OnReadyToSend);
+  socket_->SubscribeReadyToSend(
+      [this](AsyncPacketSocket* socket) { OnReadyToSend(socket); });
 
-  socket_->SignalSentPacket.connect(this, &TurnPort::OnSentPacket);
+  socket_->SubscribeSentPacket(
+      [this](AsyncPacketSocket* socket, const SentPacketInfo& sent_packet) {
+        OnSentPacket(socket, sent_packet);
+      });
 
   // TCP port is ready to send stun requests after the socket is connected,
   // while UDP port is ready to do so once the socket is created.
