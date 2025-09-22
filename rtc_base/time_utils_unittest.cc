@@ -20,6 +20,7 @@
 #include "rtc_base/event.h"
 #include "rtc_base/fake_clock.h"
 #include "rtc_base/thread.h"
+#include "system_wrappers/include/clock.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -166,14 +167,34 @@ TEST(FakeClock, TimeFunctionsUseFakeClock) {
   SetClockForTesting(&clock);
 
   clock.SetTime(Timestamp::Micros(987654));
-  EXPECT_EQ(987, TimeMillis());
+  EXPECT_EQ(988, TimeMillis());
   EXPECT_EQ(987654, TimeMicros());
   EXPECT_EQ(987654000, TimeNanos());
-  EXPECT_EQ(1000u, TimeAfter(13));
+  EXPECT_EQ(1001u, TimeAfter(13));
 
   SetClockForTesting(nullptr);
   // After it's unset, we should get a normal time.
-  EXPECT_NE(987, TimeMillis());
+  EXPECT_NE(988, TimeMillis());
+}
+
+TEST(FakeClock, GlobalTimeFunctionsAlignWithClock) {
+  FakeClock clock;
+  SetClockForTesting(&clock);
+  Clock* global = Clock::GetRealTimeClock();
+
+  clock.SetTime(Timestamp::Micros(987'154));
+  EXPECT_EQ(global->TimeInMilliseconds(), TimeMillis());
+  EXPECT_EQ(global->TimeInMicroseconds(), TimeMicros());
+
+  clock.SetTime(Timestamp::Micros(987'500));
+  EXPECT_EQ(global->TimeInMilliseconds(), TimeMillis());
+  EXPECT_EQ(global->TimeInMicroseconds(), TimeMicros());
+
+  clock.SetTime(Timestamp::Micros(987'678));
+  EXPECT_EQ(global->TimeInMilliseconds(), TimeMillis());
+  EXPECT_EQ(global->TimeInMicroseconds(), TimeMicros());
+
+  SetClockForTesting(nullptr);
 }
 
 TEST(FakeClock, InitialTime) {
