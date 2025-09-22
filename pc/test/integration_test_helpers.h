@@ -36,6 +36,7 @@
 #include "api/dtls_transport_interface.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/field_trials.h"
 #include "api/ice_transport_interface.h"
 #include "api/jsep.h"
 #include "api/make_ref_counted.h"
@@ -195,6 +196,9 @@ class MockRtpReceiverObserver : public RtpReceiverObserverInterface {
   void OnFirstPacketReceived(webrtc::MediaType media_type) override {
     ASSERT_EQ(expected_media_type_, media_type);
     first_packet_received_ = true;
+  }
+  void OnFirstPacketReceivedAfterReceptiveChange(webrtc::MediaType media_type) {
+    ASSERT_EQ(expected_media_type_, media_type);
   }
 
   bool first_packet_received() const { return first_packet_received_; }
