@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc5bb03_8559cded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-22T16:03:04Z",
+      "side": 1,
+      "message": "Here is a 1st draft of the refactoring I\u0027ve mentioned in emails.\n\nCan you please take a quick look,\nspecially at the fuzz_data_helper.(h|cc)\nand webrtc_fuzzer_main.cc\n\nAre you generally ok with these changes?\nHow small would you prefer me to cut this change to be reviewable?\n\nE.g. I can first do all the changes to the FuzzDataHelper\nThen do bunch of changes to individual fuzzers to use FuzzDataHelper to generate data instead of using raw bytes,\nThen do one big patch where fuzz_main pass FuzzDataHelper, but each individual fuzzer will already be ready to use that object.\nOr I can go futher and split last last change into lot\u0027s of smaller changes by having two \u0027fuzzer_main\u0027 targets and then migrate each fuzzer from one to another small group by group.",
+      "revId": "a72100173e874b5deb182d0572bb66ddc8a59335",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
