@@ -15,9 +15,7 @@
 #include "api/array_view.h"
 
 namespace webrtc {
-namespace test {
 
 FuzzDataHelper::FuzzDataHelper(ArrayView<const uint8_t> data) : data_(data) {}
 
-}  // namespace test
 }  // namespace webrtc

@@ -17,12 +17,12 @@
 #include <limits>
 #include <type_traits>
 
+#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
-namespace test {
 
 // Helper class to take care of the fuzzer input, read from it, and keep track
 // of when the end of the data has been reached.
@@ -84,6 +84,23 @@ class FuzzDataHelper {
     return data_.subview(index_to_return, bytes);
   }
 
+  // Returns all unused fuzzing bytes. May return an empty view.
+  ArrayView<const uint8_t> ReadRemaining() {
+    ArrayView<const uint8_t> result = data_.subview(data_ix_);
+    data_ix_ = data_.size();
+    return result;
+  }
+
+  // Returns all unused fuzzing bytes as a string.
+  absl::string_view ReadString() {
+    ArrayView<const uint8_t> raw = ReadRemaining();
+    if (raw.empty()) {
+      return "";
+    }
+    return absl::string_view(reinterpret_cast<const char*>(raw.data()),
+                             raw.size());
+  }
+
   // If sizeof(T) > BytesLeft then the remaining bytes will be used and the rest
   // of the object will be zero initialized.
   template <typename T>
@@ -99,12 +116,13 @@ class FuzzDataHelper {
 
   size_t BytesLeft() const { return data_.size() - data_ix_; }
 
+  size_t size() const { return data_.size(); }
+
  private:
   ArrayView<const uint8_t> data_;
   size_t data_ix_ = 0;
 };
 
-}  // namespace test
 }  // namespace webrtc
 
 #endif  // TEST_FUZZERS_FUZZ_DATA_HELPER_H_
