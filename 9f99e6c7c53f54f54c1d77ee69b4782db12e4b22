@@ -16,6 +16,40 @@
       "message": "It looks like I need another CR vote for the change. mfoltz@ PTAL thanks!",
       "revId": "9f99e6c7c53f54f54c1d77ee69b4782db12e4b22",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c864fb_57d693c2",
+        "filename": "modules/desktop_capture/mouse_cursor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-09-22T22:07:22Z",
+      "side": 1,
+      "message": "This API is bad.  It should take a value or a std::unique_ptr for `image` and move it to take ownership.   How hard would it be to fix callers?",
+      "revId": "9f99e6c7c53f54f54c1d77ee69b4782db12e4b22",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdab0ad0_48a00a42",
+        "filename": "modules/desktop_capture/mouse_cursor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-09-22T22:07:22Z",
+      "side": 1,
+      "message": "This should probably CHECK-fail if image_ is not set, unless downstream code is already designed for this.",
+      "revId": "9f99e6c7c53f54f54c1d77ee69b4782db12e4b22",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
