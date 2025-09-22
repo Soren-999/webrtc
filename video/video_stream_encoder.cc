@@ -1401,7 +1401,7 @@ void VideoStreamEncoder::ReconfigureEncoder() {
       if (settings_.enable_frame_instrumentation_generator) {
         frame_instrumentation_generator_ =
             std::make_unique<FrameInstrumentationGenerator>(
-                encoder_config_.codec_type);
+                env_.field_trials(), encoder_config_.codec_type);
       }
     }
 

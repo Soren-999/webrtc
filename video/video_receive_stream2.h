@@ -211,6 +211,20 @@ class VideoReceiveStream2
 
   void UpdateRtxSsrc(uint32_t ssrc) override;
 
+ protected:
+  // Constructor for testing purposes only.
+  VideoReceiveStream2(
+      const Environment& env,
+      Call* call,
+      int num_cpu_cores,
+      PacketRouter* packet_router,
+      VideoReceiveStreamInterface::Config config,
+      CallStats* call_stats,
+      std::unique_ptr<VCMTiming> timing,
+      NackPeriodicProcessor* nack_periodic_processor,
+      DecodeSynchronizer* decode_sync,
+      std::unique_ptr<FrameInstrumentationEvaluation> frame_evaluator);
+
  private:
   // FrameSchedulingReceiver implementation.
   // Called on packet sequence.
@@ -362,8 +376,9 @@ class VideoReceiveStream2
   std::vector<std::unique_ptr<EncodedFrame>> buffered_encoded_frames_
       RTC_GUARDED_BY(decode_sequence_checker_);
 
-  std::unique_ptr<FrameInstrumentationEvaluation> frame_evaluator_
-      RTC_GUARDED_BY(decode_sequence_checker_);
+  // TODO: bugs.webrtc.org/358039777 - add sequence checker once it can only
+  // be one.
+  std::unique_ptr<FrameInstrumentationEvaluation> frame_evaluator_;
 
   // Used to signal destruction to potentially pending tasks.
   ScopedTaskSafety task_safety_;
@@ -375,6 +390,11 @@ class VideoReceiveStream2
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> decode_queue_;
 
   std::optional<uint32_t> last_decoded_rtp_timestamp_;
+
+  // If true, post frame instrumentation data to the worker thread for
+  // processing, otherwise perform the corruption detection on the decoder
+  // thread.
+  const bool use_async_corruption_detection_;
 };
 
 }  // namespace internal

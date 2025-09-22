@@ -14,6 +14,7 @@
 #include <optional>
 
 #include "absl/strings/string_view.h"
+#include "api/field_trials_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_buffer.h"
 #include "video/corruption_detection/corruption_classifier.h"
@@ -44,14 +45,16 @@ class FramePairCorruptionScorer {
   // `scale_factor` is the parameter constructing the scaling function, which is
   // used to calculate the corruption score. `sample_fraction` is the fraction
   // of pixels to sample.
-  FramePairCorruptionScorer(absl::string_view codec_name,
+  FramePairCorruptionScorer(const FieldTrialsView& field_trials,
+                            absl::string_view codec_name,
                             float scale_factor,
                             std::optional<float> sample_fraction);
 
   // `growth_rate` and `midpoint` are parameters constructing a logistic
   // function, which is used to calculate the corruption score.
   // `sample_fraction` is the fraction of pixels to sample.
-  FramePairCorruptionScorer(absl::string_view codec_name,
+  FramePairCorruptionScorer(const FieldTrialsView& field_trials,
+                            absl::string_view codec_name,
                             float growth_rate,
                             float midpoint,
                             std::optional<float> sample_fraction);

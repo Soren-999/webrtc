@@ -19,6 +19,7 @@
 #include "api/video/i420_buffer.h"
 #include "api/video/video_content_type.h"
 #include "api/video/video_frame.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -61,7 +62,8 @@ TEST(FrameInstrumentationEvaluationTest,
 
   MockCorruptionScoreObserver observer;
   std::unique_ptr<FrameInstrumentationEvaluation> evaluator =
-      FrameInstrumentationEvaluation::Create(&observer);
+      FrameInstrumentationEvaluation::Create(CreateTestFieldTrials(),
+                                             &observer);
   EXPECT_CALL(observer, OnCorruptionScore).Times(0);
   evaluator->OnInstrumentedFrame(data, frame, VideoContentType::UNSPECIFIED);
 }
@@ -78,7 +80,8 @@ TEST(FrameInstrumentationEvaluationTest,
 
   MockCorruptionScoreObserver observer;
   std::unique_ptr<FrameInstrumentationEvaluation> evaluator =
-      FrameInstrumentationEvaluation::Create(&observer);
+      FrameInstrumentationEvaluation::Create(CreateTestFieldTrials(),
+                                             &observer);
   EXPECT_CALL(observer, OnCorruptionScore(1.0, VideoContentType::SCREENSHARE));
   evaluator->OnInstrumentedFrame(data, frame, VideoContentType::SCREENSHARE);
 }
@@ -97,7 +100,8 @@ TEST(FrameInstrumentationEvaluationTest,
 
   MockCorruptionScoreObserver observer;
   std::unique_ptr<FrameInstrumentationEvaluation> evaluator =
-      FrameInstrumentationEvaluation::Create(&observer);
+      FrameInstrumentationEvaluation::Create(CreateTestFieldTrials(),
+                                             &observer);
   EXPECT_CALL(observer, OnCorruptionScore(AllOf(Ge(0.0), Le(1.0)), _));
   evaluator->OnInstrumentedFrame(data, frame, VideoContentType::UNSPECIFIED);
 }
@@ -117,7 +121,8 @@ TEST(FrameInstrumentationEvaluationTest,
 
   MockCorruptionScoreObserver observer;
   std::unique_ptr<FrameInstrumentationEvaluation> evaluator =
-      FrameInstrumentationEvaluation::Create(&observer);
+      FrameInstrumentationEvaluation::Create(CreateTestFieldTrials(),
+                                             &observer);
   EXPECT_CALL(observer, OnCorruptionScore(AllOf(Ge(0.0), Le(1.0)), _));
   evaluator->OnInstrumentedFrame(data, frame, VideoContentType::UNSPECIFIED);
 }
@@ -137,7 +142,8 @@ TEST(FrameInstrumentationEvaluationTest, ApplySequenceIndexWhenProvided) {
 
   MockCorruptionScoreObserver observer;
   std::unique_ptr<FrameInstrumentationEvaluation> evaluator =
-      FrameInstrumentationEvaluation::Create(&observer);
+      FrameInstrumentationEvaluation::Create(CreateTestFieldTrials(),
+                                             &observer);
   EXPECT_CALL(observer, OnCorruptionScore(AllOf(Ge(0.0), Le(1.0)), _));
   evaluator->OnInstrumentedFrame(data, frame, VideoContentType::UNSPECIFIED);
 }

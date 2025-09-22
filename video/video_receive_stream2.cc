@@ -233,6 +233,30 @@ VideoReceiveStream2::VideoReceiveStream2(
     std::unique_ptr<VCMTiming> timing,
     NackPeriodicProcessor* nack_periodic_processor,
     DecodeSynchronizer* decode_sync)
+    : VideoReceiveStream2(
+          env,
+          call,
+          num_cpu_cores,
+          packet_router,
+          std::move(config),
+          call_stats,
+          std::move(timing),
+          nack_periodic_processor,
+          decode_sync,
+          FrameInstrumentationEvaluation::Create(env.field_trials(),
+                                                 &stats_proxy_)) {}
+
+VideoReceiveStream2::VideoReceiveStream2(
+    const Environment& env,
+    Call* call,
+    int num_cpu_cores,
+    PacketRouter* packet_router,
+    VideoReceiveStreamInterface::Config config,
+    CallStats* call_stats,
+    std::unique_ptr<VCMTiming> timing,
+    NackPeriodicProcessor* nack_periodic_processor,
+    DecodeSynchronizer* decode_sync,
+    std::unique_ptr<FrameInstrumentationEvaluation> frame_evaluator)
     : env_(env),
       packet_sequence_checker_(SequenceChecker::kDetached),
       decode_sequence_checker_(SequenceChecker::kDetached),
@@ -266,10 +290,12 @@ VideoReceiveStream2::VideoReceiveStream2(
       max_wait_for_frame_(DetermineMaxWaitForFrame(
           TimeDelta::Millis(config_.rtp.nack.rtp_history_ms),
           false)),
-      frame_evaluator_(FrameInstrumentationEvaluation::Create(&stats_proxy_)),
+      frame_evaluator_(std::move(frame_evaluator)),
       decode_queue_(env_.task_queue_factory().CreateTaskQueue(
           "DecodingQueue",
-          TaskQueueFactory::Priority::HIGH)) {
+          TaskQueueFactory::Priority::HIGH)),
+      use_async_corruption_detection_(env_.field_trials().IsEnabled(
+          "WebRTC-Video-ReduceAcdInducedLatency")) {
   RTC_LOG(LS_INFO) << "VideoReceiveStream2: " << config_.ToString();
 
   RTC_DCHECK(call_->worker_thread());
@@ -656,9 +682,22 @@ void VideoReceiveStream2::CalculateCorruptionScore(
     const VideoFrame& frame,
     const FrameInstrumentationData& frame_instrumentation_data,
     VideoContentType content_type) {
-  RTC_DCHECK_RUN_ON(&decode_sequence_checker_);
-  frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data, frame,
-                                        content_type);
+  if (use_async_corruption_detection_) {
+    // Post corruption detection logic to the worker to avoid potentially
+    // waiting for a `ToI420()` readback on this thread.
+    call_->worker_thread()->PostTask(
+        SafeTask(task_safety_.flag(),
+                 [frame, frame_instrumentation_data, content_type, this]() {
+                   RTC_DCHECK_RUN_ON(&worker_sequence_checker_);
+                   frame_evaluator_->OnInstrumentedFrame(
+                       frame_instrumentation_data, frame, content_type);
+                 }));
+  } else {
+    // Run the corruption detection right here on the decoder thread.
+    RTC_DCHECK_RUN_ON(&decode_sequence_checker_);
+    frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data, frame,
+                                          content_type);
+  }
 }
 
 bool VideoReceiveStream2::SetBaseMinimumPlayoutDelayMs(int delay_ms) {

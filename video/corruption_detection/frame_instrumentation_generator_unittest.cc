@@ -25,6 +25,7 @@
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_type.h"
 #include "rtc_base/ref_counted_object.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -71,14 +72,16 @@ scoped_refptr<I420Buffer> MakeI420FrameBufferWithDifferentPixelValues() {
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsNothingWhenNoFramesHaveBeenProvided) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecGeneric);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecGeneric);
 
   EXPECT_FALSE(generator.OnEncodedImage(EncodedImage()).has_value());
 }
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsNothingWhenNoFrameWithTheSameTimestampIsProvided) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecGeneric);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecGeneric);
   VideoFrame frame = VideoFrame::Builder()
                          .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                          .set_rtp_timestamp(1)
@@ -93,7 +96,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsNothingWhenTheFirstFrameOfASpatialOrSimulcastLayerIsNotAKeyFrame) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecGeneric);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecGeneric);
   VideoFrame frame = VideoFrame::Builder()
                          .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                          .set_rtp_timestamp(1)
@@ -114,7 +118,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsNothingWhenQpIsUnsetAndNotParseable) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecGeneric);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecGeneric);
   VideoFrame frame = VideoFrame::Builder()
                          .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                          .set_rtp_timestamp(1)
@@ -133,7 +138,8 @@ TEST(FrameInstrumentationGeneratorTest,
 #if GTEST_HAS_DEATH_TEST
 TEST(FrameInstrumentationGeneratorTest, FailsWhenCodecIsUnsupported) {
   // No available mapping from codec to filter parameters.
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecGeneric);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecGeneric);
   VideoFrame frame = VideoFrame::Builder()
                          .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                          .set_rtp_timestamp(1)
@@ -152,7 +158,8 @@ TEST(FrameInstrumentationGeneratorTest, FailsWhenCodecIsUnsupported) {
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsInstrumentationDataForVP8KeyFrameWithQpSet) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   VideoFrame frame = VideoFrame::Builder()
                          .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                          .set_rtp_timestamp(1)
@@ -179,7 +186,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsInstrumentationDataWhenQpIsParseable) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   VideoFrame frame = VideoFrame::Builder()
                          .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                          .set_rtp_timestamp(1)
@@ -214,7 +222,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsInstrumentationDataForUpperLayerOfAnSvcKeyFrame) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP9);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP9);
   VideoFrame frame = VideoFrame::Builder()
                          .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                          .set_rtp_timestamp(1)
@@ -251,7 +260,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsNothingWhenNotEnoughTimeHasPassedSinceLastSampledFrame) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   VideoFrame frame1 = VideoFrame::Builder()
                           .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                           .set_rtp_timestamp(1)
@@ -287,7 +297,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      ReturnsInstrumentationDataForUpperLayerOfASecondSvcKeyFrame) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP9);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP9);
   VideoFrame frame1 = VideoFrame::Builder()
                           .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                           .set_rtp_timestamp(1)
@@ -331,7 +342,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      SvcLayersSequenceIndicesIncreaseIndependentOnEachother) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP9);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP9);
   VideoFrame frame1 =
       VideoFrame::Builder()
           .set_video_frame_buffer(MakeI420FrameBufferWithDifferentPixelValues())
@@ -384,7 +396,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      OutputsDeltaFrameInstrumentationDataForSimulcast) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP9);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP9);
   bool has_found_delta_frame = false;
   // 34 frames is the minimum number of frames to be able to sample a delta
   // frame.
@@ -440,7 +453,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      SequenceIndexIncreasesCorrectlyAtNewKeyFrame) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   VideoFrame frame1 =
       VideoFrame::Builder()
           .set_video_frame_buffer(MakeI420FrameBufferWithDifferentPixelValues())
@@ -488,7 +502,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      SequenceIndexThatWouldOverflowTo15BitsIncreasesCorrectlyAtNewKeyFrame) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   VideoFrame frame1 =
       VideoFrame::Builder()
           .set_video_frame_buffer(MakeI420FrameBufferWithDifferentPixelValues())
@@ -536,7 +551,8 @@ TEST(FrameInstrumentationGeneratorTest,
 
 TEST(FrameInstrumentationGeneratorTest,
      SequenceIndexIncreasesCorrectlyAtNewKeyFrameAlreadyZeroes) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   VideoFrame frame1 =
       VideoFrame::Builder()
           .set_video_frame_buffer(MakeI420FrameBufferWithDifferentPixelValues())
@@ -583,7 +599,8 @@ TEST(FrameInstrumentationGeneratorTest,
 }
 TEST(FrameInstrumentationGeneratorTest,
      SequenceIndexThatWouldOverflowTo15BitsIncreasesCorrectlyAtNewDeltaFrame) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   generator.OnCapturedFrame(
       VideoFrame::Builder()
           .set_video_frame_buffer(MakeI420FrameBufferWithDifferentPixelValues())
@@ -631,7 +648,8 @@ TEST(FrameInstrumentationGeneratorTest,
 }
 
 TEST(FrameInstrumentationGeneratorTest, GetterAndSetterOperatesAsExpected) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   // `std::nullopt` when uninitialized.
   EXPECT_FALSE(generator.GetHaltonSequenceIndex(1).has_value());
 
@@ -660,7 +678,7 @@ TEST(FrameInstrumentationGeneratorTest, GetterAndSetterOperatesAsExpected) {
 
 TEST(FrameInstrumentationGeneratorTest, QueuesAtMostThreeInputFrames) {
   auto generator = std::make_unique<FrameInstrumentationGenerator>(
-      VideoCodecType::kVideoCodecVP8);
+      CreateTestFieldTrials(), VideoCodecType::kVideoCodecVP8);
 
   bool frames_destroyed[4] = {};
   class TestBuffer : public I420Buffer {
@@ -695,7 +713,8 @@ TEST(FrameInstrumentationGeneratorTest, QueuesAtMostThreeInputFrames) {
 
 TEST(FrameInstrumentationGeneratorTest,
      UsesFilterSettingsFromFrameWhenAvailable) {
-  FrameInstrumentationGenerator generator(VideoCodecType::kVideoCodecVP8);
+  FrameInstrumentationGenerator generator(CreateTestFieldTrials(),
+                                          VideoCodecType::kVideoCodecVP8);
   VideoFrame frame = VideoFrame::Builder()
                          .set_video_frame_buffer(MakeDefaultI420FrameBuffer())
                          .set_rtp_timestamp(1)

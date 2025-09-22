@@ -19,6 +19,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "video/corruption_detection/video_frame_sampler.h"
@@ -163,7 +164,7 @@ TEST(GaussianFilteringTest, RoundingErrorsShouldNotHappen) {
 }
 
 TEST(HaltonFrameSamplerTest, FrameIsNotSampledWhenTimestampsAreEqual) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
 
   EXPECT_THAT(
       halton_frame_sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
@@ -385,7 +386,7 @@ TEST(HaltonFrameSamplerGaussianFilteringTest,
 }
 
 TEST(HaltonFrameSamplerTest, CoordinatesFollowsHaltonSequence) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   const int kNumSamples = 1;
   EXPECT_THAT(halton_frame_sampler.GetSampleCoordinatesForFrame(kNumSamples),
               ElementsAre(AllOf(Field(&Coordinates::row, DoubleEq(0.0)),
@@ -417,7 +418,7 @@ TEST(HaltonFrameSamplerTest, CoordinatesFollowsHaltonSequence) {
 }
 
 TEST(HaltonFrameSamplerTest, GeneratesMultipleSamplesWhenRequested) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   EXPECT_THAT(
       halton_frame_sampler.GetSampleCoordinatesForFrame(3),
       ElementsAre(AllOf(Field(&Coordinates::row, DoubleEq(0.0)),
@@ -429,7 +430,7 @@ TEST(HaltonFrameSamplerTest, GeneratesMultipleSamplesWhenRequested) {
 }
 
 TEST(HaltonFrameSamplerTest, ShouldChangeIndexWhenRequestedTo) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   halton_frame_sampler.SetCurrentIndex(1);
   EXPECT_EQ(halton_frame_sampler.GetCurrentIndex(), 1);
   EXPECT_THAT(
@@ -439,7 +440,7 @@ TEST(HaltonFrameSamplerTest, ShouldChangeIndexWhenRequestedTo) {
 }
 
 TEST(HaltonFrameSamplerTest, FirstFrameIsSampled) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   EXPECT_THAT(
       halton_frame_sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
           /*is_key_frame=*/false, /*rtp_timestamp=*/0, /*num_samples=*/1),
@@ -448,7 +449,7 @@ TEST(HaltonFrameSamplerTest, FirstFrameIsSampled) {
 
 TEST(HaltonFrameSamplerTest,
      DeltaFrameFollowingSampledFrameWithTooShortTimeDeltaIsNotSampled) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   halton_frame_sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
       /*is_key_frame=*/false, /*rtp_timestamp=*/0, /*num_samples=*/1);
   EXPECT_THAT(
@@ -459,7 +460,7 @@ TEST(HaltonFrameSamplerTest,
 
 TEST(HaltonFrameSamplerTest,
      DeltaFramesAreSampledBasedOnHowManyFramesHasPassedSinceLastSampledFrame) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   uint32_t rtp_timestamp = 0;
   const int kNumSamples = 1;
 
@@ -488,7 +489,7 @@ TEST(HaltonFrameSamplerTest,
 }
 
 TEST(HaltonFrameSamplerTest, KeyFrameIsSampled) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   EXPECT_THAT(
       halton_frame_sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
           /*is_key_frame=*/false, /*rtp_timestamp=*/0, /*num_samples=*/1),
@@ -501,7 +502,7 @@ TEST(HaltonFrameSamplerTest, KeyFrameIsSampled) {
 
 TEST(HaltonFrameSamplerTest,
      SampleFramesWhenEnoughTimeHasPassedSinceLastSampledFrame) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   const uint32_t kRtpTimestamp = 0;
   const int kNumSamples = 1;
   const uint32_t kSufficientDuration = 90'000;
@@ -527,7 +528,7 @@ TEST(HaltonFrameSamplerTest,
 
 TEST(HaltonFrameSamplerTest,
      FrameIsNotSampledWhenTooShortTimeHasPassedSinceLastSampledFrame) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
   const uint32_t kRtpTimestamp = 0;
   const uint32_t kTooShortDuration = 90'000 - 1;
   halton_frame_sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
@@ -541,7 +542,7 @@ TEST(HaltonFrameSamplerTest,
 
 TEST(HaltonFrameSamplerTest,
      SampleFramesWhenEnoughTimeWithWraparoundHasPassedSinceLastSampledFrame) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
 
   // Time delta = 90'000.
   EXPECT_THAT(
@@ -558,7 +559,7 @@ TEST(HaltonFrameSamplerTest,
 TEST(
     HaltonFrameSamplerTest,
     FrameIsNotSampledWhenTooShortTimeDeltaWithWraparoundSinceLastSampledFrame) {
-  HaltonFrameSampler halton_frame_sampler;
+  HaltonFrameSampler halton_frame_sampler(CreateTestFieldTrials());
 
   // Time delta = 89'999.
   EXPECT_THAT(
@@ -570,6 +571,59 @@ TEST(
       halton_frame_sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
           /*is_key_frame=*/false, /*rtp_timestamp=*/1, /*num_samples=*/1),
       IsEmpty());
+}
+
+TEST(HaltonFrameSamplerTest, FieldTrialDisabled) {
+  HaltonFrameSampler sampler(
+      CreateTestFieldTrials("WebRTC-Video-ReduceAcdInducedLatency/Disabled/"));
+  // Should use default 1000ms.
+  uint32_t rtp_timestamp = 0;
+  sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(false,
+                                                             rtp_timestamp, 1);
+  rtp_timestamp += 90000 - 1;
+  EXPECT_THAT(sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
+                  false, rtp_timestamp, 1),
+              IsEmpty());
+  rtp_timestamp += 1;
+  EXPECT_THAT(sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
+                  false, rtp_timestamp, 1),
+              Not(IsEmpty()));
+}
+
+TEST(HaltonFrameSamplerTest, FieldTrialEnabledValidDuration) {
+  HaltonFrameSampler sampler(
+      CreateTestFieldTrials("WebRTC-Video-ReduceAcdInducedLatency/"
+                            "Enabled,max_duration_between_samples:500ms/"));
+  // Should use 500ms.
+  uint32_t rtp_timestamp = 0;
+  sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(false,
+                                                             rtp_timestamp, 1);
+  rtp_timestamp += 45000 - 1;
+  EXPECT_THAT(sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
+                  false, rtp_timestamp, 1),
+              IsEmpty());
+  rtp_timestamp += 1;
+  EXPECT_THAT(sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
+                  false, rtp_timestamp, 1),
+              Not(IsEmpty()));
+}
+
+TEST(HaltonFrameSamplerTest, FieldTrialEnabledInvalidDuration) {
+  HaltonFrameSampler sampler(
+      CreateTestFieldTrials("WebRTC-Video-ReduceAcdInducedLatency/"
+                            "Enabled,max_duration_between_samples:-100ms/"));
+  // Should use default 1000ms.
+  uint32_t rtp_timestamp = 0;
+  sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(false,
+                                                             rtp_timestamp, 1);
+  rtp_timestamp += 90000 - 1;
+  EXPECT_THAT(sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
+                  false, rtp_timestamp, 1),
+              IsEmpty());
+  rtp_timestamp += 1;
+  EXPECT_THAT(sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
+                  false, rtp_timestamp, 1),
+              Not(IsEmpty()));
 }
 
 }  // namespace
