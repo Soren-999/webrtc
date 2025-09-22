@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6391044e_34bd4cb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-22T10:55:52Z",
+      "side": 1,
+      "message": "basically https://webrtc-review.googlesource.com/c/src/+/410041 but adding receptive first, then notifying",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
