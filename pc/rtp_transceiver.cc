@@ -122,6 +122,7 @@ RtpTransceiver::RtpTransceiver(const Environment& env,
       thread_(GetCurrentTaskQueueOrThread()),
       unified_plan_(false),
       media_type_(media_type),
+      receptive_(false),
       context_(context),
       codec_lookup_helper_(codec_lookup_helper) {
   RTC_DCHECK(media_type == MediaType::AUDIO || media_type == MediaType::VIDEO);
@@ -569,6 +570,14 @@ std::optional<RtpTransceiverDirection> RtpTransceiver::current_direction()
 
 std::optional<RtpTransceiverDirection> RtpTransceiver::fired_direction() const {
   return fired_direction_;
+}
+
+bool RtpTransceiver::receptive() const {
+  return receptive_;
+}
+
+void RtpTransceiver::set_receptive(bool receptive) {
+  receptive_ = receptive;
 }
 
 void RtpTransceiver::StopSendingAndReceiving() {
