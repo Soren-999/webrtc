@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f38d82_21a24c0a",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-09-22T06:53:46Z",
+      "side": 1,
+      "message": "up to you but I prefer how it was before. Output on failures (unless DataRate is infinite) is much more readable.",
+      "range": {
+        "startLine": 504,
+        "startChar": 27,
+        "endLine": 504,
+        "endChar": 35
+      },
+      "revId": "f553e6c289e15ec30a63d7a20949db306a932338",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
