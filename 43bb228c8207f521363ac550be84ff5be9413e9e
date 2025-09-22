@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbf5faf_cf1ea6cc",
+        "filename": "api/rtp_transceiver_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-22T13:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a70819e_b35161c6",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c710e19_981d57ba",
@@ -89,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abf0cc3b_bc87f5c0",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-22T13:32:04Z",
+      "side": 1,
+      "message": "`currentDirection` is null after SLD (apart from answers, thanks for making me see that subtle bug!) so the transceiver would not be receptive if early media is received. \n\nAnd hrm, since unmute currently happens in SRD this would not even work right now?",
+      "parentUuid": "ab570e55_24dee861",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ff56690_702a0b6a",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 6
@@ -100,6 +136,24 @@
       "writtenOn": "2025-09-22T13:15:12Z",
       "side": 1,
       "message": "I\u0027m not clear on when CurrentDirection and FiredDirection differ per spec, though.",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40199f11_09cbb83c",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3331,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-22T13:32:04Z",
+      "side": 1,
+      "message": "rollback...",
+      "parentUuid": "1ff56690_702a0b6a",
       "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
