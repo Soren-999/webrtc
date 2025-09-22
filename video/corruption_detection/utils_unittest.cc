@@ -34,5 +34,33 @@ TEST(UtilsTest, IfCodecDoesNotExistRaiseError) {
 }
 #endif  // GTEST_HAS_DEATH_TEST
 
+TEST(UtilsTest, GetLayerIdReturnsZeroForEmptyIndices) {
+  EncodedImage encoded_image;
+  EXPECT_EQ(GetSpatialLayerId(encoded_image), 0);
+}
+
+TEST(UtilsTest, GetLayerIdReturnsSpatialIndexWhenSet) {
+  EncodedImage encoded_image;
+  encoded_image.SetSpatialIndex(2);
+  EXPECT_EQ(GetSpatialLayerId(encoded_image), 2);
+}
+
+TEST(UtilsTest, GetLayerIdReturnsSimulcastIndexWhenSet) {
+  EncodedImage encoded_image;
+  encoded_image.SetSimulcastIndex(1);
+  EXPECT_EQ(GetSpatialLayerId(encoded_image), 1);
+}
+
+TEST(UtilsTest, GetLayerIdReturnsMaxOfSpatialAndSimulcastIndex) {
+  EncodedImage encoded_image;
+  encoded_image.SetSpatialIndex(1);
+  encoded_image.SetSimulcastIndex(2);
+  EXPECT_EQ(GetSpatialLayerId(encoded_image), 2);
+
+  encoded_image.SetSpatialIndex(3);
+  encoded_image.SetSimulcastIndex(1);
+  EXPECT_EQ(GetSpatialLayerId(encoded_image), 3);
+}
+
 }  // namespace
 }  // namespace webrtc
