@@ -82,6 +82,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b605047_a9507e59",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T09:24:10Z",
+      "side": 1,
+      "message": "Resolved in off-CL discussion.",
+      "parentUuid": "58d92e00_318cb585",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32cf49f6_96c81d85",
@@ -113,6 +137,24 @@
       "side": 1,
       "message": "The case I was thinking of was the case where some object is produced on one thread and then passed to another thread, and where the other thread immediately does a std::move of the object into storage. It\u0027s not clear to me that this is \"wrong\" per se, so since I\u0027m introducing checks where no checks existed before, I chose this behavior.",
       "parentUuid": "32cf49f6_96c81d85",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a856e65_6d7448db",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T09:24:10Z",
+      "side": 1,
+      "message": "Resolved in off-CL discussion; move will detach.",
+      "parentUuid": "8370850a_898ec4e1",
       "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -170,6 +212,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf166e6f_b04e3e96",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T09:24:10Z",
+      "side": 1,
+      "message": "Moving will now also detach \"o\", which is consistent with other C++ containers.",
+      "parentUuid": "5c28dfe8_09bd2f1a",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "799f9400_db28c3e5",
@@ -223,6 +283,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "248c8863_bf155860",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T09:24:10Z",
+      "side": 1,
+      "message": "Resolved in off-CL discussion.",
+      "parentUuid": "2b4636eb_c2369c71",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb62aa6e_fdf2ff97",
@@ -236,6 +314,24 @@
       "writtenOn": "2025-09-19T15:29:21Z",
       "side": 1,
       "message": "based on the implementation, this is the same as doing:\n\n`detached.Detach();`\n\nIt doesn\u0027t assign any state from `attached` as the comment indicates and there\u0027s also nothing that checks the states of the objects in the tests.",
+      "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9c32b9_5d45f0ea",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T09:24:10Z",
+      "side": 1,
+      "message": "Resolved in off-CL discussion; copy will copy state, move will detach.",
+      "parentUuid": "bb62aa6e_fdf2ff97",
       "revId": "eee5977c9305766c6736f829bf1f6fe41032a5cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

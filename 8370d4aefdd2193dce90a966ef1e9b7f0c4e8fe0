@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cecff758_118b743f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T09:24:10Z",
+      "side": 1,
+      "message": "Per offline discussion, made updates and marked all comments as resolved.\nDoes this look better?",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

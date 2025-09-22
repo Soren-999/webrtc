@@ -390,6 +390,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc0ce98_744d1ace",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T09:24:10Z",
+      "side": 1,
+      "message": "Improved documentation.",
+      "parentUuid": "2fd9f75e_90d38137",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9dd73f_bab16b6d",
@@ -492,6 +510,24 @@
       "side": 1,
       "message": "Looking forward to seeing one. It\u0027s a vector of std::unique_ptr, so the internal guard and the external guard are guarding against two disjoint sets of modifications, so it would be good to have both.",
       "parentUuid": "106a0219_dfa70b6a",
+      "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e06e85_1914e9ae",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T09:24:10Z",
+      "side": 1,
+      "message": "Found a way around this.",
+      "parentUuid": "7e132179_f2d6a32f",
       "revId": "cb58f9cc7888d53bc8d2cad59e126c6de56dfd76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
