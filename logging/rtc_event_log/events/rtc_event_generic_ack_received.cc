@@ -18,6 +18,7 @@
 #include "absl/memory/memory.h"
 #include "api/array_view.h"
 #include "api/rtc_event_log/rtc_event.h"
+#include "api/units/timestamp.h"
 #include "rtc_base/time_utils.h"
 
 namespace webrtc {
@@ -27,22 +28,22 @@ RtcEventGenericAckReceived::CreateLogs(
     int64_t packet_number,
     ArrayView<const AckedPacket> acked_packets) {
   std::vector<std::unique_ptr<RtcEventGenericAckReceived>> result;
-  int64_t time_us = TimeMicros();
+  Timestamp time = Timestamp::Micros(TimeMicros());
   result.reserve(acked_packets.size());
   for (const AckedPacket& packet : acked_packets) {
     result.emplace_back(new RtcEventGenericAckReceived(
-        time_us, packet_number, packet.packet_number,
+        time, packet_number, packet.packet_number,
         packet.receive_acked_packet_time_ms));
   }
   return result;
 }
 
 RtcEventGenericAckReceived::RtcEventGenericAckReceived(
-    int64_t timestamp_us,
+    Timestamp timestamp,
     int64_t packet_number,
     int64_t acked_packet_number,
     std::optional<int64_t> receive_acked_packet_time_ms)
-    : RtcEvent(timestamp_us),
+    : RtcEvent(timestamp),
       packet_number_(packet_number),
       acked_packet_number_(acked_packet_number),
       receive_acked_packet_time_ms_(receive_acked_packet_time_ms) {}

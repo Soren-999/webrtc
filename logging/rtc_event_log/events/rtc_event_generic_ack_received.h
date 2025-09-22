@@ -105,7 +105,7 @@ class RtcEventGenericAckReceived final : public RtcEvent {
   // received on the remote side. The `receive_acked_packet_time_ms` may be
   // null.
   RtcEventGenericAckReceived(
-      int64_t timestamp_us,
+      Timestamp timestamp,
       int64_t packet_number,
       int64_t acked_packet_number,
       std::optional<int64_t> receive_acked_packet_time_ms);
