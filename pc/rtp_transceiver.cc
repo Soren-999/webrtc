@@ -324,6 +324,7 @@ void RtpTransceiver::SetChannel(
           thread->PostTask(
               SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
         });
+    channel_->SetPacketReceivedCallback_n([this]() { OnPacketReceived(); });
   });
   PushNewMediaChannel();
 
@@ -481,6 +482,21 @@ void RtpTransceiver::OnFirstPacketReceived() {
   }
 }
 
+void RtpTransceiver::OnPacketReceived() {
+  if (!receptive_) {
+    return;
+  }
+  if (packet_notified_after_receptive_) {
+    return;
+  }
+  packet_notified_after_receptive_ = true;
+  thread_->PostTask([this]() {
+    for (const auto& receiver : receivers_) {
+      receiver->internal()->NotifyFirstPacketReceivedAfterReceptiveChange();
+    }
+  });
+}
+
 void RtpTransceiver::OnFirstPacketSent() {
   for (const auto& sender : senders_) {
     sender->internal()->NotifyFirstPacketSent();
@@ -572,6 +588,9 @@ bool RtpTransceiver::receptive() const {
 }
 
 void RtpTransceiver::set_receptive(bool receptive) {
+  if (receptive && !receptive_) {
+    packet_notified_after_receptive_ = false;
+  }
   receptive_ = receptive;
 }
 

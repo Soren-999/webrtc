@@ -313,6 +313,7 @@ class RtpTransceiver : public RtpTransceiverInterface {
     return *codec_lookup_helper_->GetCodecVendor();
   }
   void OnFirstPacketReceived();
+  void OnPacketReceived();
   void OnFirstPacketSent();
   void StopSendingAndReceiving();
   // Tell the senders and receivers about possibly-new media channels
@@ -348,6 +349,7 @@ class RtpTransceiver : public RtpTransceiverInterface {
   bool reused_for_addtrack_ = false;
   bool has_ever_been_used_to_send_ = false;
   bool receptive_ = false;
+  bool packet_notified_after_receptive_ = false;
 
   // Accessed on both thread_ and the network thread. Considered safe
   // because all access on the network thread is within an invoke()
