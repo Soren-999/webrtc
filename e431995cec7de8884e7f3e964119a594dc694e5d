@@ -156,6 +156,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "762a3900_3d3bdeb9",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-22T13:50:01Z",
+      "side": 1,
+      "message": "style guide requires them to be private:\n\nhttps://google.github.io/styleguide/cppguide.html#Access_Control\n“Make classes\u0027 data members private, unless they are constants.”",
+      "parentUuid": "d02ddfcd_aa1a2876",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71cbd6c3_bf24c7a4",
         "filename": "rtc_base/synchronization/sequence_checker_internal.h",
         "patchSetId": 14
