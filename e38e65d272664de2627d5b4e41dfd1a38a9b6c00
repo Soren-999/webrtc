@@ -53,6 +53,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66686f50_71eb95e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T19:17:13Z",
+      "side": 1,
+      "message": "switched to dry-run for now.\n\nI don\u0027t think that there\u0027s a risk here though for the blocking operation path - the experiment flag still exists and will still delete the media engine synchonously. The difference is that what previously ran as part of the destruction, will have already been done, and that more affects the async, PostTask(), path.",
+      "revId": "e38e65d272664de2627d5b4e41dfd1a38a9b6c00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00fd3910_7a01e7ff",
