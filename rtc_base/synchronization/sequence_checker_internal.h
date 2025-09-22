@@ -46,7 +46,12 @@ class RTC_EXPORT SequenceCheckerImpl {
   // This is used in conjunction with the RTC_DCHECK_RUN_ON() macro.
   std::string ExpectationToString() const;
 
- private:
+  // Returns whether or not the checker is attached.
+  // Exists only in the SequenceChecker that is used when RTC_DCHECK_IS_ON
+  // is set, so tests using it must check that flag.
+  bool IsAttachedForTesting() const;
+
+ protected:
   mutable Mutex lock_;
   // These are mutable so that IsCurrent can set them.
   mutable bool attached_ RTC_GUARDED_BY(lock_);
@@ -84,6 +89,55 @@ std::enable_if_t<!std::is_base_of_v<SequenceCheckerImpl, ThreadLikeObject>,
 ExpectationToString(const ThreadLikeObject*) {
   return std::string();
 }
+
+class AutoDetachingSequenceCheckerImpl : public SequenceCheckerImpl {
+ public:
+  enum InitialState : bool { kDetached = false, kAttached = true };
+
+  AutoDetachingSequenceCheckerImpl() : SequenceCheckerImpl(kDetached) {}
+
+  AutoDetachingSequenceCheckerImpl(const AutoDetachingSequenceCheckerImpl& o)
+      : SequenceCheckerImpl(kDetached) {
+    AssignStateFrom(o);
+  }
+
+  AutoDetachingSequenceCheckerImpl& operator=(
+      const AutoDetachingSequenceCheckerImpl& o) {
+    AssignStateFrom(o);
+    return *this;
+  }
+
+  AutoDetachingSequenceCheckerImpl(AutoDetachingSequenceCheckerImpl&& o)
+      : SequenceCheckerImpl(kDetached) {
+    o.Detach();
+  }
+
+  AutoDetachingSequenceCheckerImpl& operator=(
+      AutoDetachingSequenceCheckerImpl&& o) {
+    Detach();
+    o.Detach();
+    return *this;
+  }
+
+  void AssignStateFrom(const AutoDetachingSequenceCheckerImpl& o);
+};
+
+class AutoDetachingSequenceCheckerDoNothing {
+ public:
+  AutoDetachingSequenceCheckerDoNothing() {}
+  AutoDetachingSequenceCheckerDoNothing(
+      const AutoDetachingSequenceCheckerDoNothing& o) {}
+  AutoDetachingSequenceCheckerDoNothing& operator=(
+      const AutoDetachingSequenceCheckerDoNothing& o) {
+    return *this;
+  }
+  AutoDetachingSequenceCheckerDoNothing(
+      AutoDetachingSequenceCheckerDoNothing&& o) {}
+  AutoDetachingSequenceCheckerDoNothing& operator=(
+      AutoDetachingSequenceCheckerDoNothing&& o) {
+    return *this;
+  }
+};
 
 }  // namespace webrtc_sequence_checker_internal
 }  // namespace webrtc
