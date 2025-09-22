@@ -2076,6 +2076,8 @@ rtc_library("datagram_connection_internal") {
     "datagram_connection_internal.h",
   ]
   deps = [
+    ":dtls_srtp_transport",
+    ":dtls_transport",
     "../api:datagram_connection",
     "../api:ice_transport_interface",
     "../api:ref_count",
@@ -2089,6 +2091,7 @@ rtc_library("datagram_connection_internal") {
     "../p2p:port_allocator",
     "../pc:dtls_srtp_transport",
     "../pc:dtls_transport",
+    "../rtc_base:copy_on_write_buffer",
     "../rtc_base:crypto_random",
     "../rtc_base:logging",
     "../rtc_base:macromagic",

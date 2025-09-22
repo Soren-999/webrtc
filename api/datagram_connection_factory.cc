@@ -23,9 +23,10 @@ scoped_refptr<DatagramConnection> CreateDatagramConnection(
     absl::string_view transport_name,
     bool ice_controlling,
     scoped_refptr<RTCCertificate> certificate,
-    std::unique_ptr<DatagramConnection::Observer> observer) {
+    std::unique_ptr<DatagramConnection::Observer> observer,
+    DatagramConnection::WireProtocol wire_protocol) {
   return make_ref_counted<DatagramConnectionInternal>(
       env, std::move(port_allocator), transport_name, ice_controlling,
-      certificate, std::move(observer));
+      certificate, std::move(observer), wire_protocol);
 }
 }  // namespace webrtc
