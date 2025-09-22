@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffcf9fe8_ce188414",
+        "filename": "modules/desktop_capture/mouse_cursor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-09-22T22:08:49Z",
+      "side": 1,
+      "message": "FWIW, it looks like this API/constructor hasn\u0027t been touched since 2013.",
+      "parentUuid": "17c864fb_57d693c2",
+      "revId": "9f99e6c7c53f54f54c1d77ee69b4782db12e4b22",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdab0ad0_48a00a42",
         "filename": "modules/desktop_capture/mouse_cursor.h",
         "patchSetId": 2
