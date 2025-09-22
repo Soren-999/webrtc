@@ -16,6 +16,91 @@
       "message": "Per offline discussion, made updates and marked all comments as resolved.\nDoes this look better?",
       "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f10642_9c409031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T10:28:08Z",
+      "side": 1,
+      "message": "will take another look in an hour or two - here\u0027s what I got so far. Clever solution for the candidate list.",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cde7d5_06c9d567",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T10:28:08Z",
+      "side": 1,
+      "message": "since AutoDetachingSequenceChecker, as is, is an implementation, if it should inherit from SequenceCheckerImpl in RTC_DCHECK_IS_ON builds (like SequenceChecker does) and have a clear no-op class for non-dcheck builds?",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ecb5c2_2becc7d1",
+        "filename": "pc/jsep_session_description.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T10:28:08Z",
+      "side": 1,
+      "message": "ah - I guess this was the aha moment",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b512b97_ec0ad8ce",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T10:28:08Z",
+      "side": 1,
+      "message": "nit: \"threading\" might not necessarily be what the checker is assigned to. `AssignStateFrom`?\n\nAlternatively, would it make sense to implement an assignment operator?",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d6a3fb_bbc7791e",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T10:28:08Z",
+      "side": 1,
+      "message": "is this used somewhere?",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
