@@ -13,6 +13,7 @@
 
 #include <memory>
 
+#include "api/field_trials_view.h"
 #include "api/video/corruption_detection/frame_instrumentation_data.h"
 #include "api/video/video_content_type.h"
 #include "api/video/video_frame.h"
@@ -32,7 +33,11 @@ class CorruptionScoreObserver {
 
 class FrameInstrumentationEvaluation {
  public:
+  // TODO: bugs.webrtc.org/358039777 - Remove when safe.
   static std::unique_ptr<FrameInstrumentationEvaluation> Create(
+      CorruptionScoreObserver* observer);
+  static std::unique_ptr<FrameInstrumentationEvaluation> Create(
+      const FieldTrialsView& field_trials,
       CorruptionScoreObserver* observer);
 
   virtual ~FrameInstrumentationEvaluation() = default;

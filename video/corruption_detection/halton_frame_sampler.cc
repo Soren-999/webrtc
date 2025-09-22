@@ -16,12 +16,13 @@
 #include <memory>
 #include <vector>
 
-#include "api/scoped_refptr.h"
+#include "api/field_trials_view.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/nv12_buffer.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_minmax.h"
 #include "video/corruption_detection/halton_sequence.h"
@@ -34,20 +35,46 @@ const double kCutoff = 0.2;
 const int kLowerBoundKernelSize = 3;
 constexpr int kMaxFramesBetweenSamples = 33;
 
-// Corresponds to 1 second for RTP timestamps (which are 90kHz).
-constexpr uint32_t kMaxDurationBetweenSamples = 90'000;
+constexpr char kAcdLatencyFieldTrialName[] =
+    "WebRTC-Video-ReduceAcdInducedLatency";
+constexpr TimeDelta kDefaultMaxDurationBetweenSamples = TimeDelta::Seconds(1);
+constexpr uint32_t kTimestampTicksPerMs = 90;  // RTP timestamps use 90kHz.
 
 // The second *time* is always later than the first. If the second *timestamp*
 // is smaller than the first, we interpret that as if one wraparound has
 // occurred.
-uint32_t EnoughTimeHasPassed(uint32_t from, uint32_t to) {
-  return (to - from) >= kMaxDurationBetweenSamples;
+bool EnoughTimeHasPassed(uint32_t from,
+                         uint32_t to,
+                         TimeDelta max_duration_between_samples) {
+  return (to - from) >=
+         (kTimestampTicksPerMs * max_duration_between_samples.ms());
+}
+
+TimeDelta GetMaxDurationBetweenSamples(const FieldTrialsView& field_trials) {
+  if (!field_trials.IsEnabled(kAcdLatencyFieldTrialName)) {
+    return kDefaultMaxDurationBetweenSamples;
+  }
+
+  FieldTrialParameter<TimeDelta> duration_parameter(
+      "max_duration_between_samples", kDefaultMaxDurationBetweenSamples);
+  ParseFieldTrial({&duration_parameter},
+                  field_trials.Lookup(kAcdLatencyFieldTrialName));
+  if (duration_parameter.Get() < TimeDelta::Zero()) {
+    RTC_LOG(LS_WARNING) << "Invalid duration between samples in "
+                           "WebRTC-Video-ReduceAcdInducedLatency: "
+                        << field_trials.Lookup(kAcdLatencyFieldTrialName);
+    return kDefaultMaxDurationBetweenSamples;
+  }
+
+  return duration_parameter.Get();
 }
 
 }  // namespace
 
-HaltonFrameSampler::HaltonFrameSampler()
-    : coordinate_sampler_prng_(HaltonSequence(2)) {}
+HaltonFrameSampler::HaltonFrameSampler(const FieldTrialsView& field_trials)
+    : coordinate_sampler_prng_(HaltonSequence(2)),
+      max_duration_between_samples_(
+          GetMaxDurationBetweenSamples(field_trials)) {}
 
 std::vector<HaltonFrameSampler::Coordinates>
 HaltonFrameSampler::GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
@@ -62,7 +89,8 @@ HaltonFrameSampler::GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
   }
   if (is_key_frame || frames_until_next_sample_ <= 0 ||
       !rtp_timestamp_last_frame_sampled_.has_value() ||
-      EnoughTimeHasPassed(*rtp_timestamp_last_frame_sampled_, rtp_timestamp)) {
+      EnoughTimeHasPassed(*rtp_timestamp_last_frame_sampled_, rtp_timestamp,
+                          max_duration_between_samples_)) {
     frames_until_next_sample_ =
         (kMaxFramesBetweenSamples - 1) - (frames_sampled_ % 8);
     ++frames_sampled_;

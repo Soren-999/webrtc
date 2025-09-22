@@ -73,8 +73,9 @@ std::optional<CorruptionDetectionFilterSettings> GetCorruptionFilterSettings(
 }  // namespace
 
 FrameInstrumentationGenerator::FrameInstrumentationGenerator(
+    const FieldTrialsView& field_trials,
     VideoCodecType video_codec_type)
-    : video_codec_type_(video_codec_type) {}
+    : field_trials_(field_trials), video_codec_type_(video_codec_type) {}
 
 void FrameInstrumentationGenerator::OnCapturedFrame(VideoFrame frame) {
   MutexLock lock(&mutex_);
@@ -121,10 +122,14 @@ FrameInstrumentationGenerator::OnEncodedImage(
         }
       }
     }
+
+    auto it = contexts_.find(layer_id);
     if (is_key_frame) {
-      contexts_[layer_id].rtp_timestamp_of_last_key_frame =
-          encoded_image.RtpTimestamp();
-    } else if (contexts_.find(layer_id) == contexts_.end()) {
+      if (it == contexts_.end()) {
+        it = contexts_.try_emplace(layer_id, field_trials_).first;
+      }
+      it->second.rtp_timestamp_of_last_key_frame = encoded_image.RtpTimestamp();
+    } else if (it == contexts_.end()) {
       // TODO: bugs.webrtc.org/358039777 - Update this if statement such that
       // LxTy scalability modes work properly. It is not a problem for LxTy_KEY
       // scalability.
@@ -139,27 +144,27 @@ FrameInstrumentationGenerator::OnEncodedImage(
       return std::nullopt;
     }
 
-    int sequence_index = contexts_[layer_id].frame_sampler.GetCurrentIndex();
+    int sequence_index = it->second.frame_sampler.GetCurrentIndex();
     if (is_key_frame && ((sequence_index & 0b0111'1111) != 0)) {
       // Increase until all the last 7 bits are zeroes.
       sequence_index >>= 7;
       sequence_index += 1;
       sequence_index <<= 7;
-      contexts_[layer_id].frame_sampler.SetCurrentIndex(sequence_index);
+      it->second.frame_sampler.SetCurrentIndex(sequence_index);
     }
 
     if (sequence_index >= (1 << 14)) {
       // Overflow of 14 bit counter, reset to 0.
       sequence_index = 0;
-      contexts_[layer_id].frame_sampler.SetCurrentIndex(sequence_index);
+      it->second.frame_sampler.SetCurrentIndex(sequence_index);
     }
 
     RTC_CHECK(data.SetSequenceIndex(sequence_index));
 
     // TODO: bugs.webrtc.org/358039777 - Maybe allow other sample sizes as well
     sample_coordinates =
-        contexts_[layer_id]
-            .frame_sampler.GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
+        it->second.frame_sampler
+            .GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
                 is_key_frame, captured_frame->rtp_timestamp(),
                 /*num_samples=*/13);
     if (sample_coordinates.empty()) {
@@ -210,7 +215,11 @@ void FrameInstrumentationGenerator::SetHaltonSequenceIndex(int index,
                                                            int layer_id) {
   MutexLock lock(&mutex_);
   if (index <= 0x3FFF) {
-    contexts_[layer_id].frame_sampler.SetCurrentIndex(index);
+    auto it = contexts_.find(layer_id);
+    if (it == contexts_.end()) {
+      it = contexts_.try_emplace(layer_id, field_trials_).first;
+    }
+    it->second.frame_sampler.SetCurrentIndex(index);
   }
   RTC_DCHECK_LE(index, 0x3FFF) << "Index must not be larger than 0x3FFF";
 }

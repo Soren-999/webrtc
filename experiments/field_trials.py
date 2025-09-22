@@ -227,6 +227,9 @@ ACTIVE_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     FieldTrial('WebRTC-RTP-Lifetime',
                440975167,
                date(2026, 1, 1)),
+    FieldTrial('WebRTC-Video-ReduceAcdInducedLatency',
+               358039777,
+               date(2026, 1, 1)),
     # keep-sorted end
 ])  # yapf: disable
 

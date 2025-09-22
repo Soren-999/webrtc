@@ -35,6 +35,8 @@
 #include "api/units/frequency.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "api/video/corruption_detection/frame_instrumentation_data.h"
+#include "api/video/corruption_detection/frame_instrumentation_evaluation.h"
 #include "api/video/recordable_encoded_frame.h"
 #include "api/video/test/video_frame_matchers.h"
 #include "api/video/video_frame.h"
@@ -52,6 +54,7 @@
 #include "modules/video_coding/nack_requester.h"
 #include "rtc_base/logging.h"
 #include "system_wrappers/include/clock.h"
+#include "test/create_test_field_trials.h"
 #include "test/fake_decoder.h"
 #include "test/fake_encoded_frame.h"
 #include "test/gmock.h"
@@ -62,7 +65,6 @@
 #include "test/video_decoder_proxy_factory.h"
 #include "video/call_stats2.h"
 #include "video/decode_synchronizer.h"
-
 namespace webrtc {
 
 namespace {
@@ -84,6 +86,8 @@ using ::testing::Pointee;
 using ::testing::Property;
 using ::testing::Return;
 using ::testing::SizeIs;
+using ::testing::TestParamInfo;
+using ::testing::Values;
 using ::testing::WithoutArgs;
 
 auto RenderedFrameWith(::testing::Matcher<VideoFrame> m) {
@@ -175,20 +179,75 @@ Timestamp ReceiveTimeForFrame(int id) {
   return kStartTime + id * k30FpsDelay;
 }
 
+class MockFrameInstrumentationEvaluation
+    : public FrameInstrumentationEvaluation {
+ public:
+  MOCK_METHOD(void,
+              OnInstrumentedFrame,
+              (const FrameInstrumentationData&,
+               const VideoFrame&,
+               VideoContentType),
+              (override));
+};
+
+struct TestParams {
+  bool use_metronome = false;
+  // TODO: bugs.webrtc.org/358039777 - Remove when
+  // WebRTC-Video-ReduceAcdInducedLatency is cleaned up.
+  bool use_async_corruption_detection = false;
+
+  std::string GetFieldTrialString() const {
+    return use_async_corruption_detection
+               ? "WebRTC-Video-ReduceAcdInducedLatency/Enabled/"
+               : "";
+  }
+};
+
+class VideoReceiveStreamForTest : public internal::VideoReceiveStream2 {
+ public:
+  VideoReceiveStreamForTest(
+      const Environment& env,
+      Call* call,
+      int num_cpu_cores,
+      PacketRouter* packet_router,
+      VideoReceiveStreamInterface::Config config,
+      internal::CallStats* call_stats,
+      std::unique_ptr<VCMTiming> timing,
+      NackPeriodicProcessor* nack_periodic_processor,
+      DecodeSynchronizer* decode_sync,
+      std::unique_ptr<FrameInstrumentationEvaluation> frame_evaluator)
+      : VideoReceiveStream2(env,
+                            call,
+                            num_cpu_cores,
+                            packet_router,
+                            std::move(config),
+                            call_stats,
+                            std::move(timing),
+                            nack_periodic_processor,
+                            decode_sync,
+                            std::move(frame_evaluator)) {}
+};
+
 }  // namespace
 
-class VideoReceiveStream2Test : public ::testing::TestWithParam<bool> {
+class VideoReceiveStream2Test : public ::testing::TestWithParam<TestParams> {
  public:
   auto DefaultDecodeAction() {
     return Invoke(&fake_decoder_, &test::FakeDecoder::Decode);
   }
 
-  bool UseMetronome() const { return GetParam(); }
+  bool UseMetronome() const { return GetParam().use_metronome; }
+
+  bool UseAsyncCorruptionDetection() const {
+    return GetParam().use_async_corruption_detection;
+  }
 
   VideoReceiveStream2Test()
       : time_controller_(kStartTime),
-        env_(CreateEnvironment(time_controller_.CreateTaskQueueFactory(),
-                               time_controller_.GetClock())),
+        env_(CreateEnvironment(
+            CreateTestFieldTrialsPtr(GetParam().GetFieldTrialString()),
+            time_controller_.CreateTaskQueueFactory(),
+            time_controller_.GetClock())),
         config_(&mock_transport_, &mock_decoder_factory_),
         call_stats_(&env_.clock(), time_controller_.GetMainThread()),
         fake_renderer_(&time_controller_),
@@ -197,11 +256,11 @@ class VideoReceiveStream2Test : public ::testing::TestWithParam<bool> {
         decode_sync_(&env_.clock(),
                      &fake_metronome_,
                      time_controller_.GetMainThread()),
-        h264_decoder_factory_(&mock_decoder_) {
+        decoder_factory_(&mock_decoder_) {
     // By default, mock decoder factory is backed by VideoDecoderProxyFactory.
     ON_CALL(mock_decoder_factory_, Create)
-        .WillByDefault(Invoke(&h264_decoder_factory_,
-                              &test::VideoDecoderProxyFactory::Create));
+        .WillByDefault(
+            Invoke(&decoder_factory_, &test::VideoDecoderProxyFactory::Create));
 
     // By default, mock decode will wrap the fake decoder.
     ON_CALL(mock_decoder_, Configure)
@@ -257,10 +316,16 @@ class VideoReceiveStream2Test : public ::testing::TestWithParam<bool> {
       video_receive_stream_ = nullptr;
     }
     timing_ = new VCMTiming(&env_.clock(), env_.field_trials());
-    video_receive_stream_ = std::make_unique<internal::VideoReceiveStream2>(
+
+    // The video receive stream will own the FrameInstrumentationEvaluation
+    // object, we only keep a raw pointer to it here.
+    auto frame_evaluator =
+        std::make_unique<MockFrameInstrumentationEvaluation>();
+    frame_evaluator_ = frame_evaluator.get();
+    video_receive_stream_ = std::make_unique<VideoReceiveStreamForTest>(
         env_, &fake_call_, kDefaultNumCpuCores, &packet_router_, config_.Copy(),
         &call_stats_, absl::WrapUnique(timing_), &nack_periodic_processor_,
-        UseMetronome() ? &decode_sync_ : nullptr);
+        UseMetronome() ? &decode_sync_ : nullptr, std::move(frame_evaluator));
     video_receive_stream_->RegisterWithTransport(
         &rtp_stream_receiver_controller_);
     if (state)
@@ -281,13 +346,14 @@ class VideoReceiveStream2Test : public ::testing::TestWithParam<bool> {
   test::RtcpPacketParser rtcp_packet_parser_;
   PacketRouter packet_router_;
   RtpStreamReceiverController rtp_stream_receiver_controller_;
-  std::unique_ptr<internal::VideoReceiveStream2> video_receive_stream_;
+  std::unique_ptr<VideoReceiveStreamForTest> video_receive_stream_;
   VCMTiming* timing_;
   test::FakeMetronome fake_metronome_;
   DecodeSynchronizer decode_sync_;
+  MockFrameInstrumentationEvaluation* frame_evaluator_ = nullptr;
 
  private:
-  test::VideoDecoderProxyFactory h264_decoder_factory_;
+  test::VideoDecoderProxyFactory decoder_factory_;
   test::FakeDecoder fake_decoder_;
 };
 
@@ -1279,13 +1345,52 @@ TEST_P(VideoReceiveStream2Test, StreamShouldNotTimeoutWhileWaitingForFrame) {
   video_receive_stream_->Stop();
 }
 
-INSTANTIATE_TEST_SUITE_P(VideoReceiveStream2Test,
-                         VideoReceiveStream2Test,
-                         testing::Bool(),
-                         [](const auto& test_param_info) {
-                           return (test_param_info.param
-                                       ? "ScheduleDecodesWithMetronome"
-                                       : "ScheduleDecodesWithPostTask");
-                         });
+TEST_P(VideoReceiveStream2Test, FrameInstrumentation) {
+  video_receive_stream_->Start();
+  EXPECT_CALL(mock_transport_, SendRtcp).Times(AnyNumber());
 
+  std::unique_ptr<test::FakeEncodedFrame> test_frame =
+      test::FakeFrameBuilder()
+          .Id(0)
+          .PayloadType(kH264PayloadType)
+          .Time(RtpTimestampForFrame(0))
+          .ReceivedTime(ReceiveTimeForFrame(0))
+          .AsLast()
+          .Build();
+
+  CodecSpecificInfo codec_specific = *test_frame->CodecSpecific();
+  codec_specific.frame_instrumentation_data.emplace();
+  test_frame->SetCodecSpecific(&codec_specific);
+
+  EXPECT_CALL(*frame_evaluator_, OnInstrumentedFrame).WillOnce([&]() {
+    // We should be running on the worker thread only if the
+    // `use_async_corruption_detection` feature is on.
+    EXPECT_EQ(UseAsyncCorruptionDetection(),
+              static_cast<Call*>(&fake_call_)->worker_thread()->IsCurrent());
+  });
+
+  video_receive_stream_->OnCompleteFrame(std::move(test_frame));
+  time_controller_.AdvanceTime(k30FpsDelay);
+  video_receive_stream_->Stop();
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    VideoReceiveStream2Test,
+    VideoReceiveStream2Test,
+    Values(TestParams{.use_metronome = false,
+                      .use_async_corruption_detection = false},
+           TestParams{.use_metronome = true,
+                      .use_async_corruption_detection = false},
+           TestParams{.use_metronome = false,
+                      .use_async_corruption_detection = true},
+           TestParams{.use_metronome = true,
+                      .use_async_corruption_detection = true}),
+    [](testing::TestParamInfo<TestParams> const& test_param_info) {
+      return std::string(test_param_info.param.use_metronome
+                             ? "ScheduleDecodesWithMetronome"
+                             : "ScheduleDecodesWithPostTask") +
+             (test_param_info.param.use_async_corruption_detection
+                  ? "_AsyncCorruptionDetection"
+                  : "_SynchronousCorruptionDetection");
+    });
 }  // namespace webrtc

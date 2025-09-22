@@ -29,6 +29,7 @@ rtc_library("frame_instrumentation_generator") {
   deps = [
     ":generic_mapping_functions",
     ":halton_frame_sampler",
+    "../../api:field_trials_view",
     "../../api:scoped_refptr",
     "../../api/video:encoded_image",
     "../../api/video:video_frame",
@@ -56,6 +57,7 @@ rtc_library("frame_pair_corruption_score") {
     ":generic_mapping_functions",
     ":halton_frame_sampler",
     ":utils",
+    "../../api:field_trials_view",
     "../../api:scoped_refptr",
     "../../api/video:video_frame",
     "../../api/video/corruption_detection:filter_settings",
@@ -85,11 +87,14 @@ rtc_library("halton_frame_sampler") {
   deps = [
     ":halton_sequence",
     ":video_frame_sampler",
+    "../../api:field_trials_view",
     "../../api:scoped_refptr",
+    "../../api/units:time_delta",
     "../../api/video:video_frame",
     "../../rtc_base:checks",
     "../../rtc_base:logging",
     "../../rtc_base:safe_minmax",
+    "../../rtc_base/experiments:field_trial_parser",
   ]
 }
 
@@ -151,6 +156,7 @@ if (rtc_include_tests) {
       "../../api/video/corruption_detection:filter_settings",
       "../../api/video/corruption_detection:frame_instrumentation_data",
       "../../rtc_base:refcount",
+      "../../test:create_test_field_trials",
       "../../test:test_support",
     ]
   }
@@ -162,6 +168,7 @@ if (rtc_include_tests) {
       ":frame_pair_corruption_score",
       "../../api:scoped_refptr",
       "../../api/video:video_frame",
+      "../../test:create_test_field_trials",
       "../../test:fileutils",
       "../../test:test_support",
       "../../test:video_test_support",
@@ -189,6 +196,7 @@ if (rtc_include_tests) {
       "../../api:array_view",
       "../../api:scoped_refptr",
       "../../api/video:video_frame",
+      "../../test:create_test_field_trials",
       "../../test:test_support",
     ]
   }

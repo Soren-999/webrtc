@@ -16,6 +16,7 @@
 #include <optional>
 #include <queue>
 
+#include "api/field_trials_view.h"
 #include "api/video/corruption_detection/frame_instrumentation_data.h"
 #include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
@@ -29,7 +30,8 @@ namespace webrtc {
 class FrameInstrumentationGenerator {
  public:
   FrameInstrumentationGenerator() = delete;
-  explicit FrameInstrumentationGenerator(VideoCodecType video_codec_type);
+  FrameInstrumentationGenerator(const FieldTrialsView& field_trials,
+                                VideoCodecType video_codec_type);
 
   FrameInstrumentationGenerator(const FrameInstrumentationGenerator&) = delete;
   FrameInstrumentationGenerator& operator=(
@@ -51,6 +53,9 @@ class FrameInstrumentationGenerator {
 
  private:
   struct Context {
+    explicit Context(const FieldTrialsView& field_trials)
+        : frame_sampler(field_trials) {}
+
     HaltonFrameSampler frame_sampler;
     uint32_t rtp_timestamp_of_last_key_frame = 0;
   };
@@ -59,6 +64,7 @@ class FrameInstrumentationGenerator {
   std::queue<VideoFrame> captured_frames_ RTC_GUARDED_BY(mutex_);
   // Map from spatial or simulcast index to sampling context.
   std::map<int, Context> contexts_ RTC_GUARDED_BY(mutex_);
+  const FieldTrialsView& field_trials_;
   const VideoCodecType video_codec_type_;
   mutable Mutex mutex_;
 };

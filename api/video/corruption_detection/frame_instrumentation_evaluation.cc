@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/field_trials_view.h"
 #include "api/video/corruption_detection/frame_instrumentation_data.h"
 #include "api/video/video_content_type.h"
 #include "api/video/video_frame.h"
@@ -45,8 +46,11 @@ std::vector<FilteredSample> ConvertSampleValuesToFilteredSamples(
 class FrameInstrumentationEvaluationImpl
     : public FrameInstrumentationEvaluation {
  public:
-  explicit FrameInstrumentationEvaluationImpl(CorruptionScoreObserver* observer)
-      : observer_(observer), classifier_(/*scale_factor=*/3) {
+  FrameInstrumentationEvaluationImpl(const FieldTrialsView& field_trials,
+                                     CorruptionScoreObserver* observer)
+      : observer_(observer),
+        frame_sampler_(field_trials),
+        classifier_(/*scale_factor=*/3) {
     RTC_CHECK(observer);
   }
   ~FrameInstrumentationEvaluationImpl() override = default;
@@ -99,13 +103,15 @@ class FrameInstrumentationEvaluationImpl
 };
 
 std::unique_ptr<FrameInstrumentationEvaluation>
-FrameInstrumentationEvaluation::Create(CorruptionScoreObserver* observer) {
+FrameInstrumentationEvaluation::Create(const FieldTrialsView& field_trials,
+                                       CorruptionScoreObserver* observer) {
   if (!observer) {
     RTC_LOG(LS_WARNING)
         << "Cannot create FrameInstrumentationEvaluation with no observer.";
     return nullptr;
   }
-  return std::make_unique<FrameInstrumentationEvaluationImpl>(observer);
+  return std::make_unique<FrameInstrumentationEvaluationImpl>(field_trials,
+                                                              observer);
 }
 
 }  // namespace webrtc

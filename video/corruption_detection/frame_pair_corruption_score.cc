@@ -31,11 +31,13 @@ constexpr float kDefaultSampleFraction = 0.5;
 }  // namespace
 
 FramePairCorruptionScorer::FramePairCorruptionScorer(
+    const FieldTrialsView& field_trials,
     absl::string_view codec_name,
     float scale_factor,
     std::optional<float> sample_fraction)
     : codec_type_(GetVideoCodecType(codec_name)),
       sample_fraction_(sample_fraction.value_or(kDefaultSampleFraction)),
+      halton_frame_sampler_(field_trials),
       corruption_classifier_(scale_factor) {
   RTC_CHECK_GE(sample_fraction_, 0) << "Sample fraction must be non-negative.";
   RTC_CHECK_LE(sample_fraction_, 1) << "Sample fraction must be less than or "
@@ -43,12 +45,14 @@ FramePairCorruptionScorer::FramePairCorruptionScorer(
 }
 
 FramePairCorruptionScorer::FramePairCorruptionScorer(
+    const FieldTrialsView& field_trials,
     absl::string_view codec_name,
     float growth_rate,
     float midpoint,
     std::optional<float> sample_fraction)
     : codec_type_(GetVideoCodecType(codec_name)),
       sample_fraction_(sample_fraction.value_or(kDefaultSampleFraction)),
+      halton_frame_sampler_(field_trials),
       corruption_classifier_(growth_rate, midpoint) {
   RTC_CHECK_GE(sample_fraction_, 0) << "Sample fraction must be non-negative.";
   RTC_CHECK_LE(sample_fraction_, 1) << "Sample fraction must be less than or "

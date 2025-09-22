@@ -15,7 +15,9 @@
 #include <optional>
 #include <vector>
 
+#include "api/field_trials_view.h"
 #include "api/scoped_refptr.h"
+#include "api/units/time_delta.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "video/corruption_detection/halton_sequence.h"
@@ -39,11 +41,9 @@ class HaltonFrameSampler {
     double column = 0;
   };
 
-  HaltonFrameSampler();
+  explicit HaltonFrameSampler(const FieldTrialsView& field_trials);
   HaltonFrameSampler(const HaltonFrameSampler&) = default;
   HaltonFrameSampler(HaltonFrameSampler&&) = default;
-  HaltonFrameSampler& operator=(const HaltonFrameSampler&) = default;
-  HaltonFrameSampler& operator=(HaltonFrameSampler&&) = default;
 
   std::vector<Coordinates> GetSampleCoordinatesForFrameIfFrameShouldBeSampled(
       bool is_key_frame,
@@ -61,6 +61,7 @@ class HaltonFrameSampler {
   std::optional<uint32_t> rtp_timestamp_last_frame_sampled_;
   int frames_sampled_ = 0;
   int frames_until_next_sample_ = 0;
+  const TimeDelta max_duration_between_samples_;
 };
 
 // 1. Scale the frame buffer to the resolution given by `scaled_width` and

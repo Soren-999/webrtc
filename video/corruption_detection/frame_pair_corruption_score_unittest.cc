@@ -18,6 +18,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame_buffer.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 #include "test/testsupport/frame_reader.h"
@@ -62,7 +63,7 @@ TEST(FramePairCorruptionScorerTest, SameFrameReturnsNoCorruptionScaleFunction) {
   scoped_refptr<I420Buffer> frame = frame_reader->PullFrame();
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kScaleFactor, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kScaleFactor, std::nullopt);
   EXPECT_LT(
       frame_pair_corruption_score.CalculateScore(/*qp=*/1, *frame, *frame),
       0.5);
@@ -74,7 +75,8 @@ TEST(FramePairCorruptionScorerTest,
   scoped_refptr<I420Buffer> frame = frame_reader->PullFrame();
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kGrowthRate, kMidpoint, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kGrowthRate, kMidpoint,
+      std::nullopt);
   EXPECT_LT(
       frame_pair_corruption_score.CalculateScore(/*qp=*/1, *frame, *frame),
       0.5);
@@ -86,7 +88,7 @@ TEST(FramePairCorruptionScorerTest,
   scoped_refptr<I420Buffer> frame = frame_reader->PullFrame();
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kScaleFactor, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kScaleFactor, std::nullopt);
   EXPECT_LT(frame_pair_corruption_score.CalculateScore(
                 /*qp=*/1, *frame,
                 *GetDowscaledFrame(frame, /*downscale_factor=*/0.5)),
@@ -99,7 +101,8 @@ TEST(FramePairCorruptionScorerTest,
   scoped_refptr<I420Buffer> frame = frame_reader->PullFrame();
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kGrowthRate, kMidpoint, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kGrowthRate, kMidpoint,
+      std::nullopt);
   EXPECT_LT(frame_pair_corruption_score.CalculateScore(
                 /*qp=*/1, *frame,
                 *GetDowscaledFrame(frame, /*downscale_factor=*/0.5)),
@@ -111,7 +114,7 @@ TEST(FramePairCorruptionScorerTest, QuarterScaledFrameReturnsNoCorruption) {
   scoped_refptr<I420Buffer> frame = frame_reader->PullFrame();
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kScaleFactor, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kScaleFactor, std::nullopt);
   EXPECT_LT(frame_pair_corruption_score.CalculateScore(
                 /*qp=*/1, *frame,
                 *GetDowscaledFrame(frame, /*downscale_factor=*/0.25)),
@@ -129,7 +132,7 @@ TEST(FramePairCorruptionScorerTest,
       frame_reader->ReadFrame(/*frame_num=*/5);
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kScaleFactor, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kScaleFactor, std::nullopt);
   EXPECT_GT(frame_pair_corruption_score.CalculateScore(/*qp=*/1, *frame,
                                                        *different_frame),
             0.5);
@@ -146,7 +149,8 @@ TEST(FramePairCorruptionScorerTest,
       frame_reader->ReadFrame(/*frame_num=*/5);
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kGrowthRate, kMidpoint, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kGrowthRate, kMidpoint,
+      std::nullopt);
   EXPECT_GT(frame_pair_corruption_score.CalculateScore(/*qp=*/1, *frame,
                                                        *different_frame),
             0.5);
@@ -163,7 +167,7 @@ TEST(FramePairCorruptionScorerTest,
       frame_reader->ReadFrame(/*frame_num=*/5);
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kScaleFactor, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kScaleFactor, std::nullopt);
   EXPECT_GT(frame_pair_corruption_score.CalculateScore(
                 /*qp=*/1, *frame,
                 *GetDowscaledFrame(different_frame, /*downscale_factor=*/0.25)),
@@ -181,7 +185,8 @@ TEST(FramePairCorruptionScorerTest,
       frame_reader->ReadFrame(/*frame_num=*/5);
 
   FramePairCorruptionScorer frame_pair_corruption_score(
-      kCodecName, kGrowthRate, kMidpoint, std::nullopt);
+      CreateTestFieldTrials(), kCodecName, kGrowthRate, kMidpoint,
+      std::nullopt);
   EXPECT_GT(frame_pair_corruption_score.CalculateScore(
                 /*qp=*/1, *frame,
                 *GetDowscaledFrame(different_frame, /*downscale_factor=*/0.25)),
