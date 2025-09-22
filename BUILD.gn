@@ -738,6 +738,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "test:video_test_common",
       "video:video_tests",
       "video/adaptation:video_adaptation_tests",
+      "video/timing:video_timing_tests",
     ]
 
     data_deps = [ "resources:video_engine_tests_data" ]
