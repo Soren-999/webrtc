@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3a14349a_43f5bcb7",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T12:36:12Z",
+      "side": 1,
+      "message": "Done. Learned new things about operator forwarding, but tests now pass again.",
+      "parentUuid": "88cde7d5_06c9d567",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "96ecb5c2_2becc7d1",
         "filename": "pc/jsep_session_description.cc",
         "patchSetId": 13
@@ -86,6 +104,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3119a6a_1c4786b9",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T12:36:12Z",
+      "side": 1,
+      "message": "Moved the implmeentation to AutoDetaching... since it\u0027s only used there. This required making the state variables protected rather than private.\nRenamed as suggested.",
+      "parentUuid": "4b512b97_ec0ad8ce",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31d6a3fb_bbc7791e",
@@ -99,6 +135,24 @@
       "writtenOn": "2025-09-22T10:28:08Z",
       "side": 1,
       "message": "is this used somewhere?",
+      "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86917211_076e4462",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T12:36:12Z",
+      "side": 1,
+      "message": "Wrote it to use in a test, then deleted that test. Now using it again.",
+      "parentUuid": "31d6a3fb_bbc7791e",
       "revId": "8370d4aefdd2193dce90a966ef1e9b7f0c4e8fe0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
