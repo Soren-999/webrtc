@@ -34,4 +34,8 @@ MouseCursor* MouseCursor::CopyOf(const MouseCursor& cursor) {
              : new MouseCursor();
 }
 
+std::unique_ptr<DesktopFrame> MouseCursor::TakeImage() {
+  return std::move(image_);
+}
+
 }  // namespace webrtc

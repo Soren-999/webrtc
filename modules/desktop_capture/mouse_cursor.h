@@ -36,6 +36,10 @@ class RTC_EXPORT MouseCursor {
   void set_image(DesktopFrame* image) { image_.reset(image); }
   const DesktopFrame* image() const { return image_.get(); }
 
+  // Extracts and takes ownership of the underlying cursor image. This is
+  // useful, e.g., to share the cursor image using SharedDesktopFrame.
+  std::unique_ptr<DesktopFrame> TakeImage();
+
   void set_hotspot(const DesktopVector& hotspot) { hotspot_ = hotspot; }
   const DesktopVector& hotspot() const { return hotspot_; }
 
