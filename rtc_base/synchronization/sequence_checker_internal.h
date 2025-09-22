@@ -41,10 +41,17 @@ class RTC_EXPORT SequenceCheckerImpl {
   // used exclusively on another thread.
   void Detach();
 
+  void CopyThreadingAssignmentFrom(const SequenceCheckerImpl& o);
+
   // Returns a string that is formatted to match with the error string printed
   // by RTC_CHECK() when a condition is not met.
   // This is used in conjunction with the RTC_DCHECK_RUN_ON() macro.
   std::string ExpectationToString() const;
+
+  // Returns whether or not the checker is attached.
+  // Exists only in the SequenceChecker that is used when RTC_DCHECK_IS_ON
+  // is set, so tests using it must check that flag.
+  bool IsAttachedForTesting() const;
 
  private:
   mutable Mutex lock_;
