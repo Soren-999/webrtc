@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4dc95f_2cbb2b03",
+        "filename": "api/jsep.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T21:25:55Z",
+      "side": 1,
+      "message": "Do you mean a death test that tries to access the object from multiple threads?\nNot clear what \"this capability\" refers to - I think RelinquishThreadOwnership deserves testing, but there are no tests for the one in jsep_session_description to pattern a test here from.",
+      "parentUuid": "b5448124_497e4712",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "46f87873_1bec592b",
@@ -86,6 +104,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9f171b_01c109cb",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T21:25:55Z",
+      "side": 1,
+      "message": "I have the opposite preference, given that the class only exists in order to be part of some other class. It\u0027s important that the default copy and move operators work well with this class.\nI could unpack the thread-jumping tests from the constructed object - order shouldn\u0027t matter.",
+      "parentUuid": "977807f0_c5bf61ee",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e45a1d4c_34fda5f9",
@@ -99,6 +135,24 @@
       "writtenOn": "2025-09-22T13:10:46Z",
       "side": 1,
       "message": "possible tests to add for AutoDetachingSequenceChecker:\n- That it\u0027s initially detached.\n- constructing from another object (attached and detached), state is identical\n- Copying works as expected - state identical\n- moving works as expected - always detached.",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37850da1_7d6f050a",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T21:25:55Z",
+      "side": 1,
+      "message": "That\u0027s approximately what the current tests do. I can unpack the checker from the object for the threading test and sprinkle some more IsAttachedForTesting calls around to verify some more state.",
+      "parentUuid": "e45a1d4c_34fda5f9",
       "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -122,6 +176,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04d93683_b4f124d3",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T21:25:55Z",
+      "side": 1,
+      "message": "Actually sensible reuse of a container having this kind of checker would mean writing to other (guarded) parts of the container, which would lock the checker to the accessing thread. But I can add a test for that - just an IsAttachedForTesting should do it.",
+      "parentUuid": "598f0f0f_cc99d297",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3ba816f_84e78425",
         "filename": "api/sequence_checker_unittest.cc",
         "patchSetId": 14
@@ -133,6 +205,24 @@
       "writtenOn": "2025-09-22T13:10:46Z",
       "side": 1,
       "message": "add expectations here about the state that object1 and object2 are in?\nAbout whether or not they\u0027re both attached, possibly that the ExpectationToString() method returns identical strings.",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14075d6d_ac10f0a7",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T21:25:55Z",
+      "side": 1,
+      "message": "The state of object2 is checked after the lambda completes (by crashing if it is not attached to mainthread). I can switch to using IsAttachedForTesting - it makes failures easier to read. And add checks for object1.",
+      "parentUuid": "d3ba816f_84e78425",
       "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -172,6 +262,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8087d2_368ba9e9",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T21:25:55Z",
+      "side": 1,
+      "message": "OK, we can move IsAttachedForTesting and AssignStateFrom to SequenceCheckerImpl, that will remove the need for \"protected\".\n(The webrtc codebase has 957 uses of \"protected:\" - we may want to revisit this usage some time.)\nDone.",
+      "parentUuid": "762a3900_3d3bdeb9",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71cbd6c3_bf24c7a4",
@@ -185,6 +293,24 @@
       "writtenOn": "2025-09-22T13:10:46Z",
       "side": 1,
       "message": "is defining a new enum needed?",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9cec32_f890dfde",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T21:25:55Z",
+      "side": 1,
+      "message": "Copying the pattern from SequenceChecker (which this class does not inherit from, and therefore can\u0027t use its enum, but \"kDetached\" is easier on my eyes than \"false\".",
+      "parentUuid": "71cbd6c3_bf24c7a4",
       "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

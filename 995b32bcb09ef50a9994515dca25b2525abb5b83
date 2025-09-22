@@ -16,6 +16,24 @@
       "message": "It feels strange to add sequence checker, while you move object of this type across task queues.\n\nThis class looks like \u0027data class\u0027, i.e. it doesn\u0027t do much other than carries information regarding ice candidates.\nSame as with std container classes it is recommended not to force synchronization on such types.\n\nhttp://go/cpp-primer#thread-compatible\n“Data classes should be thread-compatible by default”\n\nI think a better practice is to guard instances of this type, rather than type itself.",
       "revId": "995b32bcb09ef50a9994515dca25b2525abb5b83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ade267_4aa7593f",
+        "filename": "api/jsep.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T21:25:55Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment - what does it mean to \"guard the type itself\"? I think of this checker as guarding instances of IceCandidateCollection.\n\nThe (now-disappeared, we hope) threading violation involved inserting extra candidates into the collection after the description containing it had been handed off to another thread.",
+      "parentUuid": "ce85561d_198065cf",
+      "revId": "995b32bcb09ef50a9994515dca25b2525abb5b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
