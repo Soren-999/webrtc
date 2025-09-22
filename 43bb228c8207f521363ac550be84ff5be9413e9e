@@ -16,6 +16,23 @@
       "message": "basically https://webrtc-review.googlesource.com/c/src/+/410041 but adding receptive first, then notifying",
       "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c710e19_981d57ba",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-22T11:52:13Z",
+      "side": 1,
+      "message": "There is a theoretical risk that this new \"receptive\" flag diverges from whether or not the receiver is _actually_ receptive, such as if we miss some edge case like rollback or other stuff changes in the future. What I mean is, if the receiver is receptive shouldn\u0027t this be observable via the existence of a [media_channel_](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/video_rtp_receiver.h;l\u003d145;drc\u003d035b4908ea6bfcae363424c40ea3b0f4e2b42cf5) or is it not that simple?\n\nBecause if this maps 1:1 to being \"receptive\", I\u0027d prefer to:\n```\nbool RtpTransceiver::receptive() const {\n  // New internal API implemented as \"has media_chanel_\".\n  return receiver_internal()-\u003ereceptive();\n}\n```\n\nHarald do you think this would work?",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
