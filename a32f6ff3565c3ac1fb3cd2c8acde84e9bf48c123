@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e579fda_d2dc7f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T13:41:42Z",
+      "side": 1,
+      "message": "The downside of this dependency inversion is that we spread out the knowledge of RFC 5245 rules into multiple parts of the codebase, instead of concentrating it in webrtc_sdp.cc and friends.\n\nWhat\u0027s the point at which we need the SDP serialization of a candidate and don\u0027t have access to something that depends on the webrtc_sdp module?\n\nIf there are very few such points, would it make more sense to have ToCandidateAttribute as a free function?",
+      "revId": "a32f6ff3565c3ac1fb3cd2c8acde84e9bf48c123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f999c4_bbc6fff6",
+        "filename": "api/candidate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T13:41:42Z",
+      "side": 1,
+      "message": "Would be good to see at least a basic test added to candidate_unittests.",
+      "revId": "a32f6ff3565c3ac1fb3cd2c8acde84e9bf48c123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddd275d_3a67ffc7",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-22T13:41:42Z",
+      "side": 1,
+      "message": "TODO: bug - remove this check and replace the code block in BuildCandidate with AddLine(\"a\u003d\" + candidate.ToCandidateAttribute\n\nUsing debug builds as an unittest is kind of iffy, but it does mean that you implicitly test ToCandidateAttribute by means of all the webrtc_sdp_unittest tests.",
+      "revId": "a32f6ff3565c3ac1fb3cd2c8acde84e9bf48c123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
