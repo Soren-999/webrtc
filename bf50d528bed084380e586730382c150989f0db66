@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e631e7_37797a54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-22T08:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab01e59e_3ae7cd9c",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "bf50d528bed084380e586730382c150989f0db66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc2f7135_d65c22da",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-22T07:01:20Z",
       "side": 1,
       "message": "Documentation in public API would be nice.\nWhat is this? What is it doing? why",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "bf50d528bed084380e586730382c150989f0db66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83067b07_7c5467b3",
+        "filename": "api/video/corruption_detection/frame_instrumentation_generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-22T08:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc2f7135_d65c22da",
       "range": {
         "startLine": 24,
         "startChar": 6,
