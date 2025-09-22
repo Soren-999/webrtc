@@ -16,6 +16,159 @@
       "message": "Addressed comments (I think)",
       "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b11df3_7459321e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "Danil - do you mind taking a look at the comment below?",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5448124_497e4712",
+        "filename": "api/jsep.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "Now that we have this capability in `IceCandidateCollection` can we include a test for it there?",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f87873_1bec592b",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "nit: remove empty line. documentation lgtm.",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977807f0_c5bf61ee",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "General observation - All the tests in this file test `MovableObject`, not necessarily `AutoDetachingSequenceChecker` directly (although it\u0027s good to test the `RTC_GUARDED_BY` compatibility). My preference would be to first focus on direct use of `AutoDetachingSequenceChecker`, ensure that its behavior was correct, _then_ that it also works with a surrogate object.",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45a1d4c_34fda5f9",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "possible tests to add for AutoDetachingSequenceChecker:\n- That it\u0027s initially detached.\n- constructing from another object (attached and detached), state is identical\n- Copying works as expected - state identical\n- moving works as expected - always detached.",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598f0f0f_cc99d297",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "also add a check for `foo`:\n```\nEXPECT_FALSE(foo.sequence_checker_.IsAttachedForTesting());\n```\nSince foo has been moved away from, the variable should be usable again in a different context. If `foo` were left in an attached state after moving from it, then a test like this would fail:\n```\nMovableObject bar \u003d std::move(foo);\nqueue.SendTask([\u0026]() {\n    RTC_DCHECK_RUN_ON(\u0026foo.sequence_checker_);\n```",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ba816f_84e78425",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "add expectations here about the state that object1 and object2 are in?\nAbout whether or not they\u0027re both attached, possibly that the ExpectationToString() method returns identical strings.",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02ddfcd_aa1a2876",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "prefer `private:` but I\u0027ll defer to Danil who\u0027s very knowledgable about these sort of design patterns\n\n@danil?",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71cbd6c3_bf24c7a4",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-22T13:10:46Z",
+      "side": 1,
+      "message": "is defining a new enum needed?",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
