@@ -76,6 +76,15 @@ class MockEchoControlFactory : public EchoControlFactory {
     next_mock_ = std::make_unique<MockEchoControl>();
     return mock;
   }
+  std::unique_ptr<EchoControl> Create(
+      const Environment& env,
+      int sample_rate_hz,
+      int num_render_channels,
+      int num_capture_channels,
+      NeuralResidualEchoEstimator* neural_residual_echo_estimator) override {
+    return Create(env, sample_rate_hz, num_render_channels,
+                  num_capture_channels);
+  }
 
  private:
   std::unique_ptr<MockEchoControl> next_mock_;
