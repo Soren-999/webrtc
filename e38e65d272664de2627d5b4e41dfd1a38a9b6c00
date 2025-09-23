@@ -87,6 +87,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76af0319_f2dcfa03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-23T11:38:55Z",
+      "side": 1,
+      "message": "unblocking submit,\nafter discussion offline, the conclusion was that my only comments was about naming\nand now it\u0027s named Start/Stop which SGTM.",
+      "revId": "e38e65d272664de2627d5b4e41dfd1a38a9b6c00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00fd3910_7a01e7ff",
