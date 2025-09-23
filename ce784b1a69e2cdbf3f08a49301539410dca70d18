@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe482314_2f718f94",
+        "filename": "video/corruption_detection/halton_frame_sampler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-09-23T09:09:09Z",
+      "side": 1,
+      "message": "Have you considered separating concerns specifically out how we check whether it\u0027s time to do a sampling to some other component? Since it complicates stuff here and elsewhere (map logic in the generator in this CL)",
+      "revId": "ce784b1a69e2cdbf3f08a49301539410dca70d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10089021_e604269c",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-09-23T09:09:09Z",
+      "side": 1,
+      "message": "I\u0027m concerned posting to the worker may regress the current situation unfortunately. If the readback takes 50 ms it means that in Chrome we\u0027ll halt incoming and outgoing packets for that time, for all receivers \u0026 senders. Seems like this is one of those rare situations where we should do the work on another context than network/worker or decode contexts.\n\nSince VideoReceiveStream2 will be 1 per visible receiver (up to 49 in Meet), with each VRS2 creating it\u0027s own task queue for this \u0026 the wrong TaskQueueFactory we\u0027ll end up creating 49 threads which seems excessive (This won\u0027t happen in Chrome due to ThreadPooling but other clients will suffer). I think I\u0027d recommend a single context for this injected into each VRS2 instead.\n\nAs we discussed offline, triggering the metric updates after successful readback \u0026 computation should be possible. Simply PostTask a self-contained work package to the other context, including a callback that you bind to the worker context using task safety which does the final metric bits...",
+      "revId": "ce784b1a69e2cdbf3f08a49301539410dca70d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
