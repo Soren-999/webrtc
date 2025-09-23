@@ -34,16 +34,21 @@ rtc_library("fuzz_data_helper") {
     "fuzz_data_helper.cc",
     "fuzz_data_helper.h",
   ]
-  deps = [
-    "../../api:array_view",
-    "../../modules/rtp_rtcp:rtp_rtcp_format",
-    "../../rtc_base:checks",
-  ]
+  deps = [ "../../api:array_view" ]
 
   # Only fuzzer targets can depend on this.
   visibility = [
     ":*",
     "utils:*",
+  ]
+}
+
+rtc_library("fuzz_data_helper_unittest") {
+  testonly = true
+  sources = [ "fuzz_data_helper_unittest.cc" ]
+  deps = [
+    ":fuzz_data_helper",
+    "..:test_support",
   ]
 }
 
