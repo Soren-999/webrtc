@@ -16,6 +16,23 @@
       "message": "I have a feeling we\u0027re going to get questions re perf as we roll out, so let\u0027s have a configurable sampling interval ready as a potential mitigation.",
       "revId": "2c7896b9b38cf19852d354cfa41cc995a44da1f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b81218_3862f5ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-23T11:43:43Z",
+      "side": 1,
+      "message": "+1 -- we should be safe but...",
+      "revId": "2c7896b9b38cf19852d354cfa41cc995a44da1f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
