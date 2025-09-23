@@ -19,5 +19,19 @@ namespace test {
 
 FuzzDataHelper::FuzzDataHelper(ArrayView<const uint8_t> data) : data_(data) {}
 
+void FuzzDataHelper::Read(ArrayView<uint8_t> memory) {
+  size_t bytes_left = BytesLeft();
+  if (bytes_left >= memory.size()) {
+    memcpy(memory.data(), data_.data() + data_ix_, memory.size());
+    data_ix_ += memory.size();
+  } else {
+    if (bytes_left > 0) {
+      memcpy(memory.data(), data_.data() + data_ix_, bytes_left);
+      data_ix_ += bytes_left;
+    }
+    memset(memory.data() + bytes_left, 0, memory.size() - bytes_left);
+  }
+}
+
 }  // namespace test
 }  // namespace webrtc
