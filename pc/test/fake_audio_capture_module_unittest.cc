@@ -35,8 +35,11 @@ class FakeAdmTest : public ::testing::Test, public webrtc::AudioTransport {
 
   void SetUp() override {
     fake_audio_capture_module_ = FakeAudioCaptureModule::Create();
+    fake_audio_capture_module_->Init();
     EXPECT_TRUE(fake_audio_capture_module_.get() != nullptr);
   }
+
+  void TearDown() override { fake_audio_capture_module_->Terminate(); }
 
   // Callbacks inherited from webrtc::AudioTransport.
   // ADM is pushing data.
