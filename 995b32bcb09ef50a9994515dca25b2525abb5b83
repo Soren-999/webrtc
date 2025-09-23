@@ -34,6 +34,24 @@
       "parentUuid": "ce85561d_198065cf",
       "revId": "995b32bcb09ef50a9994515dca25b2525abb5b83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec909e4_762322a9",
+        "filename": "api/jsep.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-23T10:00:46Z",
+      "side": 1,
+      "message": "I just generally do not understand benefit of guarding `SessionDescriptionInterface` type with an internal sequence checker.\nThe class comment tells \"An instance of this interface is supposed to be owned by one class at a time and is therefore not expected to be thread safe.\"\nSuch comment is natural for a class that main purpose is to pass around some data (\"data class\")\n\ninstances of such class are natural to guard like it is already done\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/pc/sdp_offer_answer.h#599\n\nputting guards inside such a class adds additional constraints how it can be used that might be too strict. For example, this check disallows application to guard an instance of a `SessionDescriptionInterface` with a mutex.\n\n\u0027inserting extra candidate after it had been handed to another thread\u0027 - that sounds like \u0027use after move\u0027 issue.\n\nAnyway, this code I\u0027m not really familiar with, so rather than trying to understand the issue this patch solves, I\u0027ll remove myself from reviewers after I\u0027ve answered one specific question I was asked.",
+      "parentUuid": "c9ade267_4aa7593f",
+      "revId": "995b32bcb09ef50a9994515dca25b2525abb5b83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
