@@ -33,6 +33,24 @@
       "message": "nit: Could be helpful to passers by to know why this is DCHECK only",
       "revId": "a0bb323a1c84d6ebc27558d553aaee04a42d7a43",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e21b33_15fa13bd",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T20:23:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e3a0a507_6069d980",
+      "revId": "a0bb323a1c84d6ebc27558d553aaee04a42d7a43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

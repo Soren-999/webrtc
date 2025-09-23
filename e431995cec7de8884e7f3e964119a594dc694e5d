@@ -72,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4529aaf7_6d30ce74",
+        "filename": "api/jsep.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T20:23:56Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "5b4dc95f_2cbb2b03",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46f87873_1bec592b",
         "filename": "api/sequence_checker.h",
         "patchSetId": 14
@@ -157,6 +175,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c2870d_c941020b",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T20:23:56Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "37850da1_7d6f050a",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "598f0f0f_cc99d297",
@@ -188,6 +224,24 @@
       "side": 1,
       "message": "Actually sensible reuse of a container having this kind of checker would mean writing to other (guarded) parts of the container, which would lock the checker to the accessing thread. But I can add a test for that - just an IsAttachedForTesting should do it.",
       "parentUuid": "598f0f0f_cc99d297",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3537c111_0858e596",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T20:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d93683_b4f124d3",
       "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
