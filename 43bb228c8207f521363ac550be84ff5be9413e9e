@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe61f353_de0b6f18",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T09:31:06Z",
+      "side": 1,
+      "message": "The spec doesn\u0027t seem to acknowledge early media (which can only happen on reoffers) as a reason for flipping \"receptive\". Should it?\nlet\u0027s keep \"muted\" out of discussion on *this* CL.....",
+      "parentUuid": "937595b5_567830b1",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ff56690_702a0b6a",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 6
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "rollback...",
       "parentUuid": "1ff56690_702a0b6a",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c726b5_e3fa6b71",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3331,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T09:31:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40199f11_09cbb83c",
       "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
