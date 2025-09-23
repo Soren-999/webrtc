@@ -36,7 +36,6 @@
 #include "logging/rtc_event_log/events/rtc_event_dtls_transport_state.h"
 #include "logging/rtc_event_log/events/rtc_event_dtls_writable_state.h"
 #include "logging/rtc_event_log/events/rtc_event_frame_decoded.h"
-#include "logging/rtc_event_log/events/rtc_event_generic_ack_received.h"
 #include "logging/rtc_event_log/events/rtc_event_generic_packet_received.h"
 #include "logging/rtc_event_log/events/rtc_event_generic_packet_sent.h"
 #include "logging/rtc_event_log/events/rtc_event_ice_candidate_pair.h"
@@ -197,8 +196,6 @@ class RtcEventLogSession
       dtls_writable_state_list_;
   std::map<uint32_t, std::vector<std::unique_ptr<RtcEventFrameDecoded>>>
       frame_decoded_event_map_;
-  std::vector<std::unique_ptr<RtcEventGenericAckReceived>>
-      generic_acks_received_;
   std::vector<std::unique_ptr<RtcEventGenericPacketReceived>>
       generic_packets_received_;
   std::vector<std::unique_ptr<RtcEventGenericPacketSent>> generic_packets_sent_;
@@ -588,15 +585,6 @@ void RtcEventLogSession::WriteLog(EventCounts count,
     }
     selection -= count.generic_packets_received;
 
-    if (selection < count.generic_acks_received) {
-      auto event = gen_.NewGenericAckReceived();
-      generic_acks_received_.push_back(event->Copy());
-      event_log->Log(std::move(event));
-      count.generic_acks_received--;
-      continue;
-    }
-    selection -= count.generic_acks_received;
-
     RTC_DCHECK_NOTREACHED();
   }
 
@@ -824,13 +812,6 @@ void RtcEventLogSession::ReadAndVerifyLog() {
   for (size_t i = 0; i < parsed_generic_packets_sent.size(); i++) {
     verifier_.VerifyLoggedGenericPacketSent(*generic_packets_sent_[i],
                                             parsed_generic_packets_sent[i]);
-  }
-
-  auto& parsed_generic_acks_received = parsed_log.generic_acks_received();
-  ASSERT_EQ(parsed_generic_acks_received.size(), generic_acks_received_.size());
-  for (size_t i = 0; i < parsed_generic_acks_received.size(); i++) {
-    verifier_.VerifyLoggedGenericAckReceived(*generic_acks_received_[i],
-                                             parsed_generic_acks_received[i]);
   }
 
   EXPECT_EQ(first_timestamp_ms_, parsed_log.first_timestamp().ms());
