@@ -90,6 +90,7 @@ class RTPSenderVideo : public RTPVideoFrameSenderInterface {
     const FieldTrialsView* field_trials = nullptr;
     scoped_refptr<FrameTransformerInterface> frame_transformer;
     TaskQueueFactory* task_queue_factory = nullptr;
+    bool raw_packetization = false;
   };
 
   explicit RTPSenderVideo(const Config& config);
@@ -257,6 +258,8 @@ class RTPSenderVideo : public RTPVideoFrameSenderInterface {
 
   const scoped_refptr<RTPSenderVideoFrameTransformerDelegate>
       frame_transformer_delegate_;
+
+  const bool raw_packetization_;
 };
 
 }  // namespace webrtc

@@ -185,7 +185,8 @@ RTPSenderVideo::RTPSenderVideo(const Config& config)
                     config.frame_transformer,
                     rtp_sender_->SSRC(),
                     config.task_queue_factory)
-              : nullptr) {
+              : nullptr),
+      raw_packetization_(config.raw_packetization) {
   if (frame_transformer_delegate_)
     frame_transformer_delegate_->Init();
 }
@@ -509,7 +510,7 @@ bool RTPSenderVideo::SendVideo(int payload_type,
   }
 
   int32_t retransmission_settings = retransmission_settings_;
-  if (codec_type == VideoCodecType::kVideoCodecH264) {
+  if (!raw_packetization_ && codec_type == VideoCodecType::kVideoCodecH264) {
     // Backward compatibility for older receivers without temporal layer logic.
     retransmission_settings = kRetransmitBaseLayer | kRetransmitHigherLayers;
   }
@@ -674,7 +675,8 @@ bool RTPSenderVideo::SendVideo(int payload_type,
   }
 
   std::unique_ptr<RtpPacketizer> packetizer =
-      RtpPacketizer::Create(codec_type, payload, limits, video_header);
+      RtpPacketizer::Create(!raw_packetization_ ? std::nullopt : codec_type,
+                            payload, limits, video_header);
 
   const size_t num_packets = packetizer->NumPackets();
 
