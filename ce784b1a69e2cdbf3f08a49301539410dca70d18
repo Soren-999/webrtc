@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88970de1_be8af456",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-09-23T09:59:22Z",
+      "side": 1,
+      "message": "Could you separate the offloading \u0026 the sampling interval into different CLs if possible?",
+      "range": {
+        "startLine": 15,
+        "startChar": 53,
+        "endLine": 15,
+        "endChar": 152
+      },
+      "revId": "ce784b1a69e2cdbf3f08a49301539410dca70d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe482314_2f718f94",
         "filename": "video/corruption_detection/halton_frame_sampler.cc",
         "patchSetId": 3
