@@ -15,6 +15,7 @@
 #include <string>
 
 #include "api/adaptation/resource.h"
+#include "api/field_trials_view.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
 #include "call/adaptation/video_stream_input_state_provider.h"
@@ -23,26 +24,21 @@
 
 namespace webrtc {
 
-// An adaptation resource designed to be used in the TestBed. Used to simulate
-// being CPU limited.
-//
-// Periodically reports "overuse" or "underuse" (every 5 seconds) until the
-// stream is within the bounds specified in terms of a maximum resolution and
-// one resolution step lower than that (this avoids toggling when this is the
-// only resource in play). When multiple resources come in to play some amount
-// of toggling is still possible in edge cases but that is OK for testing
-// purposes.
+// An adaptation resource that reports kOveruse or kUnderuse for testing
+// purposes, see PixelLimitResourceParams in the .cc file for instructions on
+// how to use the field trial that enables it.
 class PixelLimitResource : public Resource {
  public:
-  static scoped_refptr<PixelLimitResource> Create(
+  static scoped_refptr<PixelLimitResource> CreateIfFieldTrialEnabled(
+      const FieldTrialsView& field_trials,
       TaskQueueBase* task_queue,
       VideoStreamInputStateProvider* input_state_provider);
 
   PixelLimitResource(TaskQueueBase* task_queue,
-                     VideoStreamInputStateProvider* input_state_provider);
+                     VideoStreamInputStateProvider* input_state_provider,
+                     std::optional<int> pixels,
+                     std::optional<TimeDelta> duration);
   ~PixelLimitResource() override;
-
-  void SetMaxPixels(int max_pixels);
 
   // Resource implementation.
   std::string Name() const override { return "PixelLimitResource"; }
@@ -51,9 +47,12 @@ class PixelLimitResource : public Resource {
  private:
   TaskQueueBase* const task_queue_;
   VideoStreamInputStateProvider* const input_state_provider_;
-  std::optional<int> max_pixels_ RTC_GUARDED_BY(task_queue_);
+  const std::optional<int> pixels_;
+  const std::optional<TimeDelta> duration_;
   ResourceListener* listener_ RTC_GUARDED_BY(task_queue_);
   RepeatingTaskHandle repeating_task_ RTC_GUARDED_BY(task_queue_);
+  bool inverse_measurement_ RTC_GUARDED_BY(task_queue_);
+  TimeDelta time_since_prev_inverse_ RTC_GUARDED_BY(task_queue_);
 };
 
 }  // namespace webrtc
