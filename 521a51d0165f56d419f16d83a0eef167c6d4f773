@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6b1ee5_0c68a7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T05:52:36Z",
+      "side": 1,
+      "message": "I guess multithread access to const, std::atomic and mutable are a good triplet ... since this is debug only, there should be no performance concerns.",
+      "revId": "521a51d0165f56d419f16d83a0eef167c6d4f773",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
