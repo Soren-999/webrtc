@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25359e2a_f63f462d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-23T15:57:59Z",
+      "side": 1,
+      "message": "If direction is \"sendrecv\" or \"recvonly\", set transceiver.[[Receptive]] to true, otherwise set it to false.\n\nin https://w3c.github.io/webrtc-pc/#set-the-session-description bullet 10 (not rollback).\n\nBut it is worse, what happens with insertable streams that do not receive data from the network but where things get inserted...",
+      "parentUuid": "fe61f353_de0b6f18",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ff56690_702a0b6a",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 6
