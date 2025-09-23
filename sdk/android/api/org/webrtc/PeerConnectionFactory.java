@@ -12,15 +12,18 @@ package org.webrtc;
 
 import android.content.Context;
 import android.os.Process;
+
 import androidx.annotation.Nullable;
-import java.util.List;
+
 import org.webrtc.Logging.Severity;
 import org.webrtc.audio.AudioDeviceModule;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
+import java.util.List;
+
 /**
- * Java wrapper for a C++ PeerConnectionFactoryInterface.  Main entry point to
- * the PeerConnection API for clients.
+ * Java wrapper for a C++ PeerConnectionFactoryInterface. Main entry point to the PeerConnection API
+ * for clients.
  */
 public class PeerConnectionFactory {
   public static final String TRIAL_ENABLED = "Enabled";
@@ -162,16 +165,16 @@ public class PeerConnectionFactory {
     boolean getDisableNetworkMonitor() {
       return disableNetworkMonitor;
     }
-  }
+    }
 
-  public static class Builder {
-    @Nullable private Options options;
-    private Environment.Builder envBuilder = Environment.builder();
-    @Nullable private AudioDeviceModule audioDeviceModule;
-    private AudioEncoderFactoryFactory audioEncoderFactoryFactory =
-        new BuiltinAudioEncoderFactoryFactory();
-    private AudioDecoderFactoryFactory audioDecoderFactoryFactory =
-        new BuiltinAudioDecoderFactoryFactory();
+    public static class Builder {
+        @Nullable private Options options;
+        private final Environment.Builder envBuilder = Environment.builder();
+        @Nullable private AudioDeviceModule audioDeviceModule;
+        private AudioEncoderFactoryFactory audioEncoderFactoryFactory =
+                new BuiltinAudioEncoderFactoryFactory();
+        private AudioDecoderFactoryFactory audioDecoderFactoryFactory =
+                new BuiltinAudioDecoderFactoryFactory();
     @Nullable private VideoEncoderFactory videoEncoderFactory;
     @Nullable private VideoDecoderFactory videoDecoderFactory;
     @Nullable private AudioProcessingFactory audioProcessingFactory;

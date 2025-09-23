@@ -15,25 +15,25 @@ import static org.junit.Assert.assertTrue;
 
 import androidx.test.InstrumentationRegistry;
 import androidx.test.filters.SmallTest;
-import java.util.ArrayList;
+
 import org.junit.Test;
-import org.webrtc.Loggable;
 import org.webrtc.Logging.Severity;
-import org.webrtc.PeerConnectionFactory;
+
+import java.util.ArrayList;
 
 public class LoggableTest {
-  private static String TAG = "LoggableTest";
-  private static String NATIVE_FILENAME_TAG = "loggable_test.cc";
+    private static final String TAG = "LoggableTest";
+    private static final String NATIVE_FILENAME_TAG = "loggable_test.cc";
 
-  private static class MockLoggable implements Loggable {
-    private ArrayList<String> messages = new ArrayList<>();
-    private ArrayList<Severity> sevs = new ArrayList<>();
-    private ArrayList<String> tags = new ArrayList<>();
+    private static class MockLoggable implements Loggable {
+        private final ArrayList<String> messages = new ArrayList<>();
+        private final ArrayList<Severity> sevs = new ArrayList<>();
+        private final ArrayList<String> tags = new ArrayList<>();
 
-    @Override
-    public void onLogMessage(String message, Severity sev, String tag) {
-      messages.add(message);
-      sevs.add(sev);
+        @Override
+        public void onLogMessage(String message, Severity sev, String tag) {
+            messages.add(message);
+            sevs.add(sev);
       tags.add(tag);
     }
 

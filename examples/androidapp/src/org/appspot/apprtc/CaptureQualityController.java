@@ -12,28 +12,34 @@ package org.appspot.apprtc;
 
 import android.widget.SeekBar;
 import android.widget.TextView;
+
+import org.webrtc.CameraEnumerationAndroid.CaptureFormat;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import org.webrtc.CameraEnumerationAndroid.CaptureFormat;
 
 /**
  * Control capture format based on a seekbar listener.
  */
 public class CaptureQualityController implements SeekBar.OnSeekBarChangeListener {
-  private final List<CaptureFormat> formats =
-      Arrays.asList(new CaptureFormat(1280, 720, 0, 30000), new CaptureFormat(960, 540, 0, 30000),
-          new CaptureFormat(640, 480, 0, 30000), new CaptureFormat(480, 360, 0, 30000),
-          new CaptureFormat(320, 240, 0, 30000), new CaptureFormat(256, 144, 0, 30000));
-  // Prioritize framerate below this threshold and resolution above the threshold.
-  private static final int FRAMERATE_THRESHOLD = 15;
-  private TextView captureFormatText;
-  private CallFragment.OnCallEvents callEvents;
-  private int width;
-  private int height;
-  private int framerate;
-  private double targetBandwidth;
+    private final List<CaptureFormat> formats =
+            Arrays.asList(
+                    new CaptureFormat(1280, 720, 0, 30000),
+                    new CaptureFormat(960, 540, 0, 30000),
+                    new CaptureFormat(640, 480, 0, 30000),
+                    new CaptureFormat(480, 360, 0, 30000),
+                    new CaptureFormat(320, 240, 0, 30000),
+                    new CaptureFormat(256, 144, 0, 30000));
+    // Prioritize framerate below this threshold and resolution above the threshold.
+    private static final int FRAMERATE_THRESHOLD = 15;
+    private final TextView captureFormatText;
+    private final CallFragment.OnCallEvents callEvents;
+    private int width;
+    private int height;
+    private int framerate;
+    private double targetBandwidth;
 
   public CaptureQualityController(
       TextView captureFormatText, CallFragment.OnCallEvents callEvents) {

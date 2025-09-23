@@ -11,6 +11,7 @@
 package org.webrtc;
 
 import static com.google.common.truth.Truth.assertThat;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
@@ -21,6 +22,14 @@ import androidx.annotation.Nullable;
 import androidx.test.InstrumentationRegistry;
 import androidx.test.filters.MediumTest;
 import androidx.test.filters.SmallTest;
+
+import org.junit.Before;
+import org.junit.Test;
+import org.webrtc.PeerConnection.IceConnectionState;
+import org.webrtc.PeerConnection.IceGatheringState;
+import org.webrtc.PeerConnection.PeerConnectionState;
+import org.webrtc.PeerConnection.SignalingState;
+
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
@@ -31,17 +40,10 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Queue;
 import java.util.TreeSet;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import org.junit.Before;
-import org.junit.Test;
-import org.webrtc.PeerConnection.IceConnectionState;
-import org.webrtc.PeerConnection.IceGatheringState;
-import org.webrtc.PeerConnection.PeerConnectionState;
-import org.webrtc.PeerConnection.SignalingState;
 
 /** End-to-end tests for {@link PeerConnection}. */
 public class PeerConnectionEndToEndTest {
@@ -64,27 +66,29 @@ public class PeerConnectionEndToEndTest {
     private int expectedIceCandidates;
     private int expectedErrors;
     private int expectedRenegotiations;
-    private int expectedWidth;
-    private int expectedHeight;
-    private int expectedFramesDelivered;
-    private int expectedTracksAdded;
-    private Queue<SignalingState> expectedSignalingChanges = new ArrayDeque<>();
-    private Queue<IceConnectionState> expectedIceConnectionChanges = new ArrayDeque<>();
-    private Queue<IceConnectionState> expectedStandardizedIceConnectionChanges = new ArrayDeque<>();
-    private Queue<PeerConnectionState> expectedConnectionChanges = new ArrayDeque<>();
-    private Queue<IceGatheringState> expectedIceGatheringChanges = new ArrayDeque<>();
-    private Queue<String> expectedAddStreamLabels = new ArrayDeque<>();
-    private Queue<String> expectedRemoveStreamLabels = new ArrayDeque<>();
-    private final List<IceCandidate> gotIceCandidates = new ArrayList<>();
-    private Map<MediaStream, WeakReference<VideoSink>> videoSinks = new IdentityHashMap<>();
-    private DataChannel dataChannel;
-    private Queue<DataChannel.Buffer> expectedBuffers = new ArrayDeque<>();
-    private Queue<DataChannel.State> expectedStateChanges = new ArrayDeque<>();
-    private Queue<String> expectedRemoteDataChannelLabels = new ArrayDeque<>();
-    private int expectedOldStatsCallbacks;
-    private int expectedNewStatsCallbacks;
-    private List<StatsReport[]> gotStatsReports = new ArrayList<>();
-    private final HashSet<MediaStream> gotRemoteStreams = new HashSet<>();
+        private int expectedWidth;
+        private int expectedHeight;
+        private int expectedFramesDelivered;
+        private int expectedTracksAdded;
+        private final Queue<SignalingState> expectedSignalingChanges = new ArrayDeque<>();
+        private final Queue<IceConnectionState> expectedIceConnectionChanges = new ArrayDeque<>();
+        private final Queue<IceConnectionState> expectedStandardizedIceConnectionChanges =
+                new ArrayDeque<>();
+        private final Queue<PeerConnectionState> expectedConnectionChanges = new ArrayDeque<>();
+        private final Queue<IceGatheringState> expectedIceGatheringChanges = new ArrayDeque<>();
+        private final Queue<String> expectedAddStreamLabels = new ArrayDeque<>();
+        private final Queue<String> expectedRemoveStreamLabels = new ArrayDeque<>();
+        private final List<IceCandidate> gotIceCandidates = new ArrayList<>();
+        private final IdentityHashMap<MediaStream, WeakReference<VideoSink>> videoSinks =
+                new IdentityHashMap<>();
+        private DataChannel dataChannel;
+        private final Queue<DataChannel.Buffer> expectedBuffers = new ArrayDeque<>();
+        private final Queue<DataChannel.State> expectedStateChanges = new ArrayDeque<>();
+        private final Queue<String> expectedRemoteDataChannelLabels = new ArrayDeque<>();
+        private int expectedOldStatsCallbacks;
+        private int expectedNewStatsCallbacks;
+        private List<StatsReport[]> gotStatsReports = new ArrayList<>();
+        private final HashSet<MediaStream> gotRemoteStreams = new HashSet<>();
     private int expectedFirstAudioPacket;
     private int expectedFirstVideoPacket;
 
@@ -564,16 +568,16 @@ public class PeerConnectionEndToEndTest {
         return new ArrayList<IceCandidate>(gotIceCandidates);
       }
     }
-  }
-
-  // Sets the expected resolution for an ObserverExpectations once a frame
-  // has been captured.
-  private static class ExpectedResolutionSetter implements VideoSink {
-    private ObserverExpectations observer;
-
-    public ExpectedResolutionSetter(ObserverExpectations observer) {
-      this.observer = observer;
     }
+
+    // Sets the expected resolution for an ObserverExpectations once a frame
+    // has been captured.
+    private static class ExpectedResolutionSetter implements VideoSink {
+        private final ObserverExpectations observer;
+
+        public ExpectedResolutionSetter(ObserverExpectations observer) {
+            this.observer = observer;
+        }
 
     @Override
     // TODO(bugs.webrtc.org/8491): Remove NoSynchronizedMethodCheck suppression.
@@ -588,16 +592,16 @@ public class PeerConnectionEndToEndTest {
     }
   }
 
-  static class SdpObserverLatch implements SdpObserver {
-    private boolean success;
-    private @Nullable SessionDescription sdp;
-    private @Nullable String error;
-    private CountDownLatch latch = new CountDownLatch(1);
+    static class SdpObserverLatch implements SdpObserver {
+        private boolean success;
+        private @Nullable SessionDescription sdp;
+        private @Nullable String error;
+        private final CountDownLatch latch = new CountDownLatch(1);
 
-    public SdpObserverLatch() {}
+        public SdpObserverLatch() {}
 
-    @Override
-    public void onCreateSuccess(SessionDescription sdp) {
+        @Override
+        public void onCreateSuccess(SessionDescription sdp) {
       this.sdp = sdp;
       onSetSuccess();
     }

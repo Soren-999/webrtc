@@ -10,7 +10,6 @@
 
 package org.appspot.apprtc;
 
-import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -18,7 +17,9 @@ import android.os.BatteryManager;
 import android.os.Build;
 import android.os.SystemClock;
 import android.util.Log;
+
 import androidx.annotation.Nullable;
+
 import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -116,14 +117,14 @@ class CpuMonitor {
     }
   }
 
-  private static class MovingAverage {
-    private final int size;
-    private double sum;
-    private double currentValue;
-    private double[] circBuffer;
-    private int circBufferIndex;
+    private static class MovingAverage {
+        private final int size;
+        private double sum;
+        private double currentValue;
+        private final double[] circBuffer;
+        private int circBufferIndex;
 
-    public MovingAverage(int size) {
+        public MovingAverage(int size) {
       if (size <= 0) {
         throw new AssertionError("Size value in MovingAverage ctor should be positive.");
       }

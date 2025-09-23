@@ -464,6 +464,18 @@ deps = {
       'dep_type': 'cipd',
   },
 
+
+  'src/third_party/android_build_tools/nullaway/cipd': {
+      'packages': [
+          {
+               'package': 'chromium/third_party/android_build_tools/nullaway',
+               'version': 'N8e9CN_YH72RHiFh5wTuXkcMtNbQBBrtot_-HePTmAwC',
+          },
+      ],
+      'condition': 'checkout_android and non_git_source',
+      'dep_type': 'cipd',
+  },
+
   'src/third_party/aosp_dalvik/cipd': {
       'packages': [
           {
@@ -510,6 +522,19 @@ deps = {
     'https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@d3668e00da732654b50e4e81f982544ed6e26390',
   'src/third_party/harfbuzz-ng/src':
     'https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git@7d936359a27abb2d7cb14ecc102463bb15c11843',
+  
+  'src/third_party/google-java-format/cipd': {
+    'packages': [
+        {
+            'package': 'chromium/third_party/google-java-format',
+            'version': 'AQn4F5NfPAs_GKX-z3OW_Q7-yJ9N6tPrDnmnDScjkTEC',
+        },
+    ],
+    # Needed on Linux for use on chromium_presubmit.
+    'condition': '(checkout_android or checkout_linux) and non_git_source',
+    'dep_type': 'cipd',
+  },
+  
   'src/third_party/google_benchmark/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/benchmark.git@761305ec3b33abf30e08d50eb829e19a802581cc',
   },

@@ -115,28 +115,33 @@ public class RendererCommon {
     }
   }
 
-  // Types of video scaling:
-  // SCALE_ASPECT_FIT - video frame is scaled to fit the size of the view by
-  //    maintaining the aspect ratio (black borders may be displayed).
-  // SCALE_ASPECT_FILL - video frame is scaled to fill the size of the view by
-  //    maintaining the aspect ratio. Some portion of the video frame may be
-  //    clipped.
-  // SCALE_ASPECT_BALANCED - Compromise between FIT and FILL. Video frame will fill as much as
-  // possible of the view while maintaining aspect ratio, under the constraint that at least
-  // `BALANCED_VISIBLE_FRACTION` of the frame content will be shown.
-  public static enum ScalingType { SCALE_ASPECT_FIT, SCALE_ASPECT_FILL, SCALE_ASPECT_BALANCED }
-  // The minimum fraction of the frame content that will be shown for `SCALE_ASPECT_BALANCED`.
-  // This limits excessive cropping when adjusting display size.
-  private static float BALANCED_VISIBLE_FRACTION = 0.5625f;
+    // Types of video scaling:
+    // SCALE_ASPECT_FIT - video frame is scaled to fit the size of the view by
+    //    maintaining the aspect ratio (black borders may be displayed).
+    // SCALE_ASPECT_FILL - video frame is scaled to fill the size of the view by
+    //    maintaining the aspect ratio. Some portion of the video frame may be
+    //    clipped.
+    // SCALE_ASPECT_BALANCED - Compromise between FIT and FILL. Video frame will fill as much as
+    // possible of the view while maintaining aspect ratio, under the constraint that at least
+    // `BALANCED_VISIBLE_FRACTION` of the frame content will be shown.
+    public static enum ScalingType {
+        SCALE_ASPECT_FIT,
+        SCALE_ASPECT_FILL,
+        SCALE_ASPECT_BALANCED
+    }
 
-  /**
-   * Returns layout transformation matrix that applies an optional mirror effect and compensates
-   * for video vs display aspect ratio.
-   */
-  public static float[] getLayoutMatrix(
-      boolean mirror, float videoAspectRatio, float displayAspectRatio) {
-    float scaleX = 1;
-    float scaleY = 1;
+    // The minimum fraction of the frame content that will be shown for `SCALE_ASPECT_BALANCED`.
+    // This limits excessive cropping when adjusting display size.
+    private static final float BALANCED_VISIBLE_FRACTION = 0.5625f;
+
+    /**
+     * Returns layout transformation matrix that applies an optional mirror effect and compensates
+     * for video vs display aspect ratio.
+     */
+    public static float[] getLayoutMatrix(
+            boolean mirror, float videoAspectRatio, float displayAspectRatio) {
+        float scaleX = 1;
+        float scaleY = 1;
     // Scale X or Y dimension so that video and display size have same aspect ratio.
     if (displayAspectRatio > videoAspectRatio) {
       scaleY = videoAspectRatio / displayAspectRatio;

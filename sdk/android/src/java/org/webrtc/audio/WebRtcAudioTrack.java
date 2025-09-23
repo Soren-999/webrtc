@@ -18,15 +18,17 @@ import android.media.AudioManager;
 import android.media.AudioTrack;
 import android.os.Build;
 import android.os.Process;
+
 import androidx.annotation.Nullable;
-import java.nio.ByteBuffer;
+
 import org.webrtc.CalledByNative;
 import org.webrtc.Logging;
 import org.webrtc.ThreadUtils;
 import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackErrorCallback;
 import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackStartErrorCode;
 import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackStateCallback;
-import org.webrtc.audio.LowLatencyAudioBufferManager;
+
+import java.nio.ByteBuffer;
 
 class WebRtcAudioTrack {
   private static final String TAG = "WebRtcAudioTrackExternal";
@@ -75,21 +77,20 @@ class WebRtcAudioTrack {
   private int initialBufferSizeInFrames;
 
   private final @Nullable AudioTrackErrorCallback errorCallback;
-  private final @Nullable AudioTrackStateCallback stateCallback;
+    private final @Nullable AudioTrackStateCallback stateCallback;
 
-  /**
-   * Audio thread which keeps calling AudioTrack.write() to stream audio.
-   * Data is periodically acquired from the native WebRTC layer using the
-   * nativeGetPlayoutData callback function.
-   * This thread uses a Process.THREAD_PRIORITY_URGENT_AUDIO priority.
-   */
-  private class AudioTrackThread extends Thread {
-    private volatile boolean keepAlive = true;
-    private LowLatencyAudioBufferManager bufferManager;
+    /**
+     * Audio thread which keeps calling AudioTrack.write() to stream audio. Data is periodically
+     * acquired from the native WebRTC layer using the nativeGetPlayoutData callback function. This
+     * thread uses a Process.THREAD_PRIORITY_URGENT_AUDIO priority.
+     */
+    private class AudioTrackThread extends Thread {
+        private volatile boolean keepAlive = true;
+        private final LowLatencyAudioBufferManager bufferManager;
 
-    public AudioTrackThread(String name) {
-      super(name);
-      bufferManager = new LowLatencyAudioBufferManager();
+        public AudioTrackThread(String name) {
+            super(name);
+            bufferManager = new LowLatencyAudioBufferManager();
     }
 
     @Override

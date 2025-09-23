@@ -13,16 +13,14 @@ package org.webrtc.native_test;
 import android.app.Activity;
 import android.os.Bundle;
 
-/**
- * Activity that uses RTCNativeUnitTest to run the tests.
- */
+/** Activity that uses RTCNativeUnitTest to run the tests. */
 public class RTCNativeUnitTestActivity extends Activity {
-  private RTCNativeUnitTest mTest = new RTCNativeUnitTest();
+    private final RTCNativeUnitTest mTest = new RTCNativeUnitTest();
 
-  @Override
-  public void onCreate(Bundle savedInstanceState) {
-    mTest.preCreate(this);
-    super.onCreate(savedInstanceState);
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        mTest.preCreate(this);
+        super.onCreate(savedInstanceState);
     mTest.postCreate(this);
   }
 

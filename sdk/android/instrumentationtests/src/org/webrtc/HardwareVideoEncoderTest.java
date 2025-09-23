@@ -18,22 +18,23 @@ import static org.junit.Assert.fail;
 import android.graphics.Matrix;
 import android.opengl.GLES11Ext;
 import android.util.Log;
+
 import androidx.annotation.Nullable;
 import androidx.test.filters.SmallTest;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.TimeUnit;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameters;
+
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 
 @RunWith(Parameterized.class)
 public class HardwareVideoEncoderTest {
@@ -65,20 +66,20 @@ public class HardwareVideoEncoderTest {
   private static final int NUM_ENCODE_TRIES = 100;
   private static final int ENCODE_RETRY_SLEEP_MS = 1;
   private static final int PIXEL_ALIGNMENT_REQUIRED = 16;
-  private static final boolean APPLY_ALIGNMENT_TO_ALL_SIMULCAST_LAYERS = false;
+    private static final boolean APPLY_ALIGNMENT_TO_ALL_SIMULCAST_LAYERS = false;
 
-  // # Mock classes
-  /**
-   * Mock encoder callback that allows easy verification of the general properties of the encoded
-   * frame such as width and height. Also used from AndroidVideoDecoderInstrumentationTest.
-   */
-  static class MockEncoderCallback implements VideoEncoder.Callback {
-    private BlockingQueue<EncodedImage> frameQueue = new LinkedBlockingQueue<>();
+    // # Mock classes
+    /**
+     * Mock encoder callback that allows easy verification of the general properties of the encoded
+     * frame such as width and height. Also used from AndroidVideoDecoderInstrumentationTest.
+     */
+    static class MockEncoderCallback implements VideoEncoder.Callback {
+        private final BlockingQueue<EncodedImage> frameQueue = new LinkedBlockingQueue<>();
 
-    @Override
-    public void onEncodedFrame(EncodedImage frame, VideoEncoder.CodecSpecificInfo info) {
-      assertNotNull(frame);
-      assertNotNull(info);
+        @Override
+        public void onEncodedFrame(EncodedImage frame, VideoEncoder.CodecSpecificInfo info) {
+            assertNotNull(frame);
+            assertNotNull(info);
 
       // Make a copy because keeping a reference to the buffer is not allowed.
       final ByteBuffer bufferCopy = ByteBuffer.allocateDirect(frame.buffer.remaining());
@@ -260,20 +261,21 @@ public class HardwareVideoEncoderTest {
     }
   }
 
-  // # Test fields
-  private final Object referencedFramesLock = new Object();
-  private int referencedFrames;
+    // # Test fields
+    private final Object referencedFramesLock = new Object();
+    private int referencedFrames;
 
-  private Runnable releaseFrameCallback = new Runnable() {
-    @Override
-    public void run() {
-      synchronized (referencedFramesLock) {
-        --referencedFrames;
-      }
-    }
-  };
+    private final Runnable releaseFrameCallback =
+            new Runnable() {
+                @Override
+                public void run() {
+                    synchronized (referencedFramesLock) {
+                        --referencedFrames;
+                    }
+                }
+            };
 
-  private EglBase14 eglBase;
+    private EglBase14 eglBase;
   private long lastTimestampNs;
 
   // # Helper methods

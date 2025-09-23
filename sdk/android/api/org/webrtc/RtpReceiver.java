@@ -11,7 +11,6 @@
 package org.webrtc;
 
 import androidx.annotation.Nullable;
-import org.webrtc.MediaStreamTrack;
 
 /** Java wrapper for a C++ RtpReceiverInterface. */
 public class RtpReceiver {
@@ -22,15 +21,15 @@ public class RtpReceiver {
     public void onFirstPacketReceived(MediaStreamTrack.MediaType media_type);
   }
 
-  private long nativeRtpReceiver;
-  private long nativeObserver;
+    private long nativeRtpReceiver;
+    private long nativeObserver;
 
-  @Nullable private MediaStreamTrack cachedTrack;
+    @Nullable private final MediaStreamTrack cachedTrack;
 
-  @CalledByNative
-  public RtpReceiver(long nativeRtpReceiver) {
-    this.nativeRtpReceiver = nativeRtpReceiver;
-    long nativeTrack = nativeGetTrack(nativeRtpReceiver);
+    @CalledByNative
+    public RtpReceiver(long nativeRtpReceiver) {
+        this.nativeRtpReceiver = nativeRtpReceiver;
+        long nativeTrack = nativeGetTrack(nativeRtpReceiver);
     cachedTrack = MediaStreamTrack.createMediaStreamTrack(nativeTrack);
   }
 

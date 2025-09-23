@@ -11,6 +11,7 @@
 package org.webrtc;
 
 import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,16 +45,16 @@ public class MediaConstraints {
       return key + ": " + value;
     }
 
-    @Override
-    public boolean equals(@Nullable Object other) {
-      if (this == other) {
-        return true;
-      }
-      if (other == null || getClass() != other.getClass()) {
-        return false;
-      }
-      KeyValuePair that = (KeyValuePair) other;
-      return key.equals(that.key) && value.equals(that.value);
+        @Override
+        public boolean equals(@Nullable Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof KeyValuePair)) {
+                return false;
+            }
+            KeyValuePair that = (KeyValuePair) other;
+            return key.equals(that.key) && value.equals(that.value);
     }
 
     @Override

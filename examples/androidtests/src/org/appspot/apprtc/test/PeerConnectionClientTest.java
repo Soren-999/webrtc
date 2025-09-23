@@ -13,17 +13,12 @@ package org.appspot.apprtc.test;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import android.os.Build;
 import android.util.Log;
+
 import androidx.test.InstrumentationRegistry;
 import androidx.test.filters.SmallTest;
 import androidx.test.runner.AndroidJUnit4;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
+
 import org.appspot.apprtc.AppRTCClient.SignalingParameters;
 import org.appspot.apprtc.PeerConnectionClient;
 import org.appspot.apprtc.PeerConnectionClient.PeerConnectionEvents;
@@ -44,6 +39,13 @@ import org.webrtc.SessionDescription;
 import org.webrtc.VideoCapturer;
 import org.webrtc.VideoFrame;
 import org.webrtc.VideoSink;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 @RunWith(AndroidJUnit4.class)
 public class PeerConnectionClientTest implements PeerConnectionEvents {
@@ -73,25 +75,25 @@ public class PeerConnectionClientTest implements PeerConnectionEvents {
   private volatile PeerConnectionClient pcClient;
   private volatile boolean loopback;
 
-  // These are protected by their respective event objects.
-  private ExecutorService signalingExecutor;
-  private boolean isClosed;
-  private boolean isIceConnected;
-  private SessionDescription localDesc;
-  private List<IceCandidate> iceCandidates = new ArrayList<>();
-  private final Object localDescEvent = new Object();
-  private final Object iceCandidateEvent = new Object();
-  private final Object iceConnectedEvent = new Object();
-  private final Object closeEvent = new Object();
+    // These are protected by their respective event objects.
+    private ExecutorService signalingExecutor;
+    private boolean isClosed;
+    private boolean isIceConnected;
+    private SessionDescription localDesc;
+    private final List<IceCandidate> iceCandidates = new ArrayList<>();
+    private final Object localDescEvent = new Object();
+    private final Object iceCandidateEvent = new Object();
+    private final Object iceConnectedEvent = new Object();
+    private final Object closeEvent = new Object();
 
-  // Mock VideoSink implementation.
-  private static class MockSink implements VideoSink {
-    // These are protected by 'this' since we gets called from worker threads.
-    private String rendererName;
-    private boolean renderFrameCalled;
+    // Mock VideoSink implementation.
+    private static class MockSink implements VideoSink {
+        // These are protected by 'this' since we gets called from worker threads.
+        private final String rendererName;
+        private boolean renderFrameCalled;
 
-    // Thread-safe in itself.
-    private CountDownLatch doneRendering;
+        // Thread-safe in itself.
+        private CountDownLatch doneRendering;
 
     public MockSink(int expectedFrames, String rendererName) {
       this.rendererName = rendererName;

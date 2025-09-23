@@ -21,12 +21,15 @@ import android.media.AudioManager;
 import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
+
 import androidx.annotation.Nullable;
+
+import org.appspot.apprtc.util.AppRTCUtils;
+import org.webrtc.ThreadUtils;
+
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-import org.appspot.apprtc.util.AppRTCUtils;
-import org.webrtc.ThreadUtils;
 
 /**
  * AppRTCAudioManager manages all audio related parts of the AppRTC demo.
@@ -55,16 +58,14 @@ public class AppRTCAudioManager {
     // Callback fired once audio device is changed or list of available audio devices changed.
     void onAudioDeviceChanged(
         AudioDevice selectedAudioDevice, Set<AudioDevice> availableAudioDevices);
-  }
+    }
 
-  private final Context apprtcContext;
-  @Nullable
-  private AudioManager audioManager;
+    private final Context apprtcContext;
+    @Nullable private final AudioManager audioManager;
 
-  @Nullable
-  private AudioManagerEvents audioManagerEvents;
-  private AudioManagerState amState;
-  private int savedAudioMode = AudioManager.MODE_INVALID;
+    @Nullable private AudioManagerEvents audioManagerEvents;
+    private AudioManagerState amState;
+    private int savedAudioMode = AudioManager.MODE_INVALID;
   private boolean savedIsSpeakerPhoneOn;
   private boolean savedIsMicrophoneMute;
   private boolean hasWiredHeadset;
@@ -98,22 +99,21 @@ public class AppRTCAudioManager {
   // Handles all tasks related to Bluetooth headset devices.
   private final AppRTCBluetoothManager bluetoothManager;
 
-  // Contains a list of available audio devices. A Set collection is used to
-  // avoid duplicate elements.
-  private Set<AudioDevice> audioDevices = new HashSet<>();
+    // Contains a list of available audio devices. A Set collection is used to
+    // avoid duplicate elements.
+    private Set<AudioDevice> audioDevices = new HashSet<>();
 
-  // Broadcast receiver for wired headset intent broadcasts.
-  private BroadcastReceiver wiredHeadsetReceiver;
+    // Broadcast receiver for wired headset intent broadcasts.
+    private final BroadcastReceiver wiredHeadsetReceiver;
 
-  // Callback method for changes in audio focus.
-  @Nullable
-  private AudioManager.OnAudioFocusChangeListener audioFocusChangeListener;
+    // Callback method for changes in audio focus.
+    @Nullable private AudioManager.OnAudioFocusChangeListener audioFocusChangeListener;
 
-  /**
-   * This method is called when the proximity sensor reports a state change,
-   * e.g. from "NEAR to FAR" or from "FAR to NEAR".
-   */
-  private void onProximitySensorChangedState() {
+    /**
+     * This method is called when the proximity sensor reports a state change, e.g. from "NEAR to
+     * FAR" or from "FAR to NEAR".
+     */
+    private void onProximitySensorChangedState() {
     if (!useSpeakerphone.equals(SPEAKERPHONE_AUTO)) {
       return;
     }

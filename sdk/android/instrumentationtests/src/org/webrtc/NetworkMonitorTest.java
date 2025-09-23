@@ -16,7 +16,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mock;
 
 import android.annotation.SuppressLint;
@@ -27,44 +26,37 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
 import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.annotation.Nullable;
+
 import androidx.test.InstrumentationRegistry;
 import androidx.test.filters.MediumTest;
 import androidx.test.filters.SmallTest;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
 import org.webrtc.NetworkChangeDetector.ConnectionType;
 import org.webrtc.NetworkChangeDetector.NetworkInformation;
 import org.webrtc.NetworkMonitorAutoDetect.ConnectivityManagerDelegate;
 import org.webrtc.NetworkMonitorAutoDetect.NetworkState;
-import org.webrtc.NetworkMonitorAutoDetect.SimpleNetworkCallback;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * Tests for org.webrtc.NetworkMonitor.
  *
- * TODO(deadbeef): These tests don't cover the interaction between
- * NetworkManager.java and androidnetworkmonitor.cc, which is how this
- * class is used in practice in WebRTC.
+ * <p>TODO(deadbeef): These tests don't cover the interaction between NetworkManager.java and
+ * androidnetworkmonitor.cc, which is how this class is used in practice in WebRTC.
  */
 @SuppressLint("NewApi")
 public class NetworkMonitorTest {
-  private static final long INVALID_NET_ID = -1;
-  private NetworkChangeDetector detector;
-  private String fieldTrialsString = "";
+    private static final long INVALID_NET_ID = -1;
+    private NetworkChangeDetector detector;
+    private final String fieldTrialsString = "";
 
-  /**
-   * Listens for alerts fired by the NetworkMonitor when network status changes.
-   */
-  private static class NetworkMonitorTestObserver implements NetworkMonitor.NetworkObserver {
-    private boolean receivedNotification;
+    /** Listens for alerts fired by the NetworkMonitor when network status changes. */
+    private static class NetworkMonitorTestObserver implements NetworkMonitor.NetworkObserver {
+        private boolean receivedNotification;
 
     @Override
     public void onConnectionTypeChanged(ConnectionType connectionType) {
@@ -145,14 +137,14 @@ public class NetworkMonitorTest {
     public void setWifiSSID(String wifiSSID) {
       this.wifiSSID = wifiSSID;
     }
-  }
+    }
 
-  // A dummy NetworkMonitorAutoDetect.Observer.
-  private static class TestNetworkMonitorAutoDetectObserver
-      extends NetworkMonitorAutoDetect.Observer {
-    final String fieldTrialsString;
+    // A dummy NetworkMonitorAutoDetect.Observer.
+    private static class TestNetworkMonitorAutoDetectObserver
+            extends NetworkChangeDetector.Observer {
+        final String fieldTrialsString;
 
-    TestNetworkMonitorAutoDetectObserver(String fieldTrialsString) {
+        TestNetworkMonitorAutoDetectObserver(String fieldTrialsString) {
       this.fieldTrialsString = fieldTrialsString;
     }
 
@@ -213,18 +205,16 @@ public class NetworkMonitorTest {
     createTestMonitor();
   }
 
-  /**
-   * Tests that the receiver registers for connectivity intents during construction.
-   */
-  @Test
-  @SmallTest
-  public void testNetworkMonitorRegistersInConstructor() throws InterruptedException {
-    Context context = InstrumentationRegistry.getTargetContext();
+    /** Tests that the receiver registers for connectivity intents during construction. */
+    @Test
+    @SmallTest
+    public void testNetworkMonitorRegistersInConstructor() throws InterruptedException {
+        Context context = InstrumentationRegistry.getTargetContext();
 
-    NetworkMonitorAutoDetect.Observer observer =
-        new TestNetworkMonitorAutoDetectObserver(fieldTrialsString);
+        NetworkChangeDetector.Observer observer =
+                new TestNetworkMonitorAutoDetectObserver(fieldTrialsString);
 
-    NetworkMonitorAutoDetect receiver = new NetworkMonitorAutoDetect(observer, context);
+        NetworkMonitorAutoDetect receiver = new NetworkMonitorAutoDetect(observer, context);
 
     assertTrue(receiver.isReceiverRegisteredForTesting());
   }
@@ -361,22 +351,22 @@ public class NetworkMonitorTest {
     return new ConnectivityManagerDelegate(
         (ConnectivityManager) null, new HashSet<>(), fieldTrialsString)
         .createNetworkRequest();
-  }
+    }
 
-  /**
-   * Tests that NetworkMonitorAutoDetect queryable APIs don't crash. This test cannot rely
-   * on having any active network connections so it cannot usefully check results, but it can at
-   * least check that the functions don't crash.
-   */
-  @Test
-  @SmallTest
-  public void testQueryableAPIsDoNotCrash() {
-    NetworkMonitorAutoDetect.Observer observer =
-        new TestNetworkMonitorAutoDetectObserver(fieldTrialsString);
-    NetworkMonitorAutoDetect ncn =
-        new NetworkMonitorAutoDetect(observer, InstrumentationRegistry.getTargetContext());
-    ncn.getDefaultNetId();
-  }
+    /**
+     * Tests that NetworkMonitorAutoDetect queryable APIs don't crash. This test cannot rely on
+     * having any active network connections so it cannot usefully check results, but it can at
+     * least check that the functions don't crash.
+     */
+    @Test
+    @SmallTest
+    public void testQueryableAPIsDoNotCrash() {
+        NetworkChangeDetector.Observer observer =
+                new TestNetworkMonitorAutoDetectObserver(fieldTrialsString);
+        NetworkMonitorAutoDetect ncn =
+                new NetworkMonitorAutoDetect(observer, InstrumentationRegistry.getTargetContext());
+        ncn.getDefaultNetId();
+    }
 
   /**
    * Tests startMonitoring and stopMonitoring correctly set the autoDetect and number of observers.

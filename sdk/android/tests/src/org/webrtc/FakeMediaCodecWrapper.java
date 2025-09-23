@@ -18,7 +18,9 @@ import android.media.MediaCrypto;
 import android.media.MediaFormat;
 import android.os.Bundle;
 import android.view.Surface;
+
 import androidx.annotation.Nullable;
+
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
@@ -57,20 +59,20 @@ public class FakeMediaCodecWrapper implements MediaCodecWrapper {
     public Primary getPrimary() {
       return primary;
     }
-  }
+    }
 
-  /** Represents an output buffer that will be returned by dequeueOutputBuffer. */
-  public static class QueuedOutputBufferInfo {
-    private int index;
-    private int offset;
-    private int size;
-    private long presentationTimeUs;
-    private int flags;
+    /** Represents an output buffer that will be returned by dequeueOutputBuffer. */
+    public static class QueuedOutputBufferInfo {
+        private final int index;
+        private final int offset;
+        private final int size;
+        private final long presentationTimeUs;
+        private final int flags;
 
-    private QueuedOutputBufferInfo(
-        int index, int offset, int size, long presentationTimeUs, int flags) {
-      this.index = index;
-      this.offset = offset;
+        private QueuedOutputBufferInfo(
+                int index, int offset, int size, long presentationTimeUs, int flags) {
+            this.index = index;
+            this.offset = offset;
       this.size = size;
       this.presentationTimeUs = presentationTimeUs;
       this.flags = flags;

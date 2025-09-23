@@ -13,7 +13,9 @@ package org.appspot.apprtc;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.util.Log;
+
 import androidx.annotation.Nullable;
+
 import org.appspot.apprtc.RoomParametersFetcher.RoomParametersFetcherEvents;
 import org.appspot.apprtc.WebSocketChannelClient.WebSocketChannelEvents;
 import org.appspot.apprtc.WebSocketChannelClient.WebSocketConnectionState;
@@ -43,15 +45,18 @@ public class WebSocketRTCClient implements AppRTCClient, WebSocketChannelEvents 
 
   private enum ConnectionState { NEW, CONNECTED, CLOSED, ERROR }
 
-  private enum MessageType { MESSAGE, LEAVE }
+    private enum MessageType {
+        MESSAGE,
+        LEAVE
+    }
 
-  private final Handler handler;
-  private boolean initiator;
-  private SignalingEvents events;
-  private WebSocketChannelClient wsClient;
-  private ConnectionState roomState;
-  private RoomConnectionParameters connectionParameters;
-  private String messageUrl;
+    private final Handler handler;
+    private boolean initiator;
+    private final SignalingEvents events;
+    private WebSocketChannelClient wsClient;
+    private ConnectionState roomState;
+    private RoomConnectionParameters connectionParameters;
+    private String messageUrl;
   private String leaveUrl;
 
   public WebSocketRTCClient(SignalingEvents events) {

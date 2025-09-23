@@ -22,14 +22,14 @@ public final class PeerConnectionDependencies {
   // Mandatory dependencies.
   private final PeerConnection.Observer observer;
 
-  // Optional fields.
-  private final SSLCertificateVerifier sslCertificateVerifier;
+    // Optional fields.
+    private final SSLCertificateVerifier sslCertificateVerifier;
 
-  public static class Builder {
-    private PeerConnection.Observer observer;
-    private SSLCertificateVerifier sslCertificateVerifier;
+    public static class Builder {
+        private final PeerConnection.Observer observer;
+        private SSLCertificateVerifier sslCertificateVerifier;
 
-    private Builder(PeerConnection.Observer observer) {
+        private Builder(PeerConnection.Observer observer) {
       this.observer = observer;
     }
 

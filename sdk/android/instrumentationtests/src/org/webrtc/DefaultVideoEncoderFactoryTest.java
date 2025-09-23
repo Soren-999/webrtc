@@ -14,19 +14,20 @@ import static org.junit.Assert.assertEquals;
 
 import androidx.annotation.Nullable;
 import androidx.test.filters.SmallTest;
-import java.util.ArrayList;
-import java.util.HashMap;
+
 import org.junit.Before;
 import org.junit.Test;
 
+import java.util.HashMap;
+
 /** Unit tests for {@link DefaultVideoEncoderFactory}. */
 public class DefaultVideoEncoderFactoryTest {
-  static class CustomHardwareVideoEncoderFactory implements VideoEncoderFactory {
-    private VideoCodecInfo supportedCodec;
+    static class CustomHardwareVideoEncoderFactory implements VideoEncoderFactory {
+        private final VideoCodecInfo supportedCodec;
 
-    public CustomHardwareVideoEncoderFactory(VideoCodecInfo supportedCodec) {
-      this.supportedCodec = supportedCodec;
-    }
+        public CustomHardwareVideoEncoderFactory(VideoCodecInfo supportedCodec) {
+            this.supportedCodec = supportedCodec;
+        }
 
     @Override
     public @Nullable VideoEncoder createEncoder(VideoCodecInfo info) {

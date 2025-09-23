@@ -11,27 +11,27 @@
 package org.webrtc;
 
 class NativeLibrary {
-  private static String TAG = "NativeLibrary";
+    private static final String TAG = "NativeLibrary";
 
-  static class DefaultLoader implements NativeLibraryLoader {
-    @Override
-    public boolean load(String name) {
+    static class DefaultLoader implements NativeLibraryLoader {
+        @Override
+        public boolean load(String name) {
       Logging.d(TAG, "Loading library: " + name);
       System.loadLibrary(name);
 
-      // Not relevant, but kept for API compatibility.
-      return true;
+            // Not relevant, but kept for API compatibility.
+            return true;
+        }
     }
-  }
 
-  private static Object lock = new Object();
-  private static boolean libraryLoaded;
+    private static final Object lock = new Object();
+    private static boolean libraryLoaded;
 
-  /**
-   * Loads the native library. Clients should call PeerConnectionFactory.initialize. It will call
-   * this method for them.
-   */
-  static void initialize(NativeLibraryLoader loader, String libraryName) {
+    /**
+     * Loads the native library. Clients should call PeerConnectionFactory.initialize. It will call
+     * this method for them.
+     */
+    static void initialize(NativeLibraryLoader loader, String libraryName) {
     synchronized (lock) {
       if (libraryLoaded) {
         Logging.d(TAG, "Native library has already been loaded.");

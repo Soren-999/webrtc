@@ -29,10 +29,12 @@ import android.net.wifi.p2p.WifiP2pGroup;
 import android.net.wifi.p2p.WifiP2pManager;
 import android.os.Build;
 import android.telephony.TelephonyManager;
+
 import androidx.annotation.GuardedBy;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
@@ -91,14 +93,15 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
     public int getUnderlyingNetworkSubtypeForVpn() {
       return underlyingNetworkSubtypeForVpn;
     }
-  }
+    }
 
-  @SuppressLint("NewApi")
-  @VisibleForTesting()
-  class SimpleNetworkCallback extends NetworkCallback {
-    @GuardedBy("availableNetworks") final Set<Network> availableNetworks;
+    @SuppressLint("NewApi")
+    @VisibleForTesting
+    class SimpleNetworkCallback extends NetworkCallback {
+        @GuardedBy("availableNetworks")
+        final Set<Network> availableNetworks;
 
-    SimpleNetworkCallback(Set<Network> availableNetworks) {
+        SimpleNetworkCallback(Set<Network> availableNetworks) {
       this.availableNetworks = availableNetworks;
     }
 
@@ -444,16 +447,17 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
       final NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(network);
       return capabilities != null
           && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-    }
+        }
 
-    @SuppressLint("NewApi")
-    @VisibleForTesting()
-    NetworkRequest createNetworkRequest() {
-      // Requests the following capabilities by default: NOT_VPN, NOT_RESTRICTED, TRUSTED
-      NetworkRequest.Builder builder =
-          new NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        @SuppressLint("NewApi")
+        @VisibleForTesting
+        NetworkRequest createNetworkRequest() {
+            // Requests the following capabilities by default: NOT_VPN, NOT_RESTRICTED, TRUSTED
+            NetworkRequest.Builder builder =
+                    new NetworkRequest.Builder()
+                            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
 
-      if (requestVPN) {
+            if (requestVPN) {
         builder.removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN);
       }
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && includeOtherUidNetworks) {

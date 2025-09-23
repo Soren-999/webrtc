@@ -16,12 +16,14 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import android.content.Context;
+
 import androidx.annotation.Nullable;
+
+import org.webrtc.CameraEnumerationAndroid.CaptureFormat;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
-import org.webrtc.CameraEnumerationAndroid.CaptureFormat;
-import org.webrtc.VideoFrame;
 
 class CameraVideoCapturerTestFixtures {
   static final String TAG = "CameraVideoCapturerTestFixtures";
@@ -316,20 +318,23 @@ class CameraVideoCapturerTestFixtures {
     abstract public CameraEnumerator getCameraEnumerator();
     abstract public Context getAppContext();
 
-    // CameraVideoCapturer API is too slow for some of our tests where we need to open a competing
-    // camera. These methods are used instead.
-    abstract public Object rawOpenCamera(String cameraName);
-    abstract public void rawCloseCamera(Object camera);
-  }
+        // CameraVideoCapturer API is too slow for some of our tests where we need to open a
+        // competing
+        // camera. These methods are used instead.
+        public abstract Object rawOpenCamera(String cameraName);
 
-  private PeerConnectionFactory peerConnectionFactory;
-  private TestObjectFactory testObjectFactory;
+        public abstract void rawCloseCamera(Object camera);
+    }
 
-  CameraVideoCapturerTestFixtures(TestObjectFactory testObjectFactory) {
-    PeerConnectionFactory.initialize(
-        PeerConnectionFactory.InitializationOptions.builder(testObjectFactory.getAppContext())
-            .setNativeLibraryName(TestConstants.NATIVE_LIBRARY)
-            .createInitializationOptions());
+    private final PeerConnectionFactory peerConnectionFactory;
+    private final TestObjectFactory testObjectFactory;
+
+    CameraVideoCapturerTestFixtures(TestObjectFactory testObjectFactory) {
+        PeerConnectionFactory.initialize(
+                PeerConnectionFactory.InitializationOptions.builder(
+                                testObjectFactory.getAppContext())
+                        .setNativeLibraryName(TestConstants.NATIVE_LIBRARY)
+                        .createInitializationOptions());
 
     this.peerConnectionFactory = PeerConnectionFactory.builder().createPeerConnectionFactory();
     this.testObjectFactory = testObjectFactory;

@@ -14,8 +14,9 @@ import static android.media.MediaCodec.BUFFER_FLAG_CODEC_CONFIG;
 import static android.media.MediaCodec.BUFFER_FLAG_SYNC_FRAME;
 import static android.media.MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Planar;
 import static android.media.MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar;
+
 import static com.google.common.truth.Truth.assertThat;
-import static java.util.concurrent.TimeUnit.SECONDS;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -24,7 +25,6 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.inOrder;
-import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.webrtc.VideoCodecMimeType.AV1;
@@ -33,14 +33,14 @@ import static org.webrtc.VideoCodecMimeType.H265;
 import static org.webrtc.VideoCodecMimeType.VP8;
 import static org.webrtc.VideoCodecMimeType.VP9;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
+
 import android.media.MediaCodec;
 import android.media.MediaFormat;
 import android.os.Bundle;
+
 import androidx.test.runner.AndroidJUnit4;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-import java.util.Map;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -50,19 +50,19 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.Spy;
 import org.robolectric.annotation.Config;
-import org.webrtc.EncodedImage;
 import org.webrtc.EncodedImage.FrameType;
 import org.webrtc.FakeMediaCodecWrapper.State;
-import org.webrtc.Logging;
-import org.webrtc.VideoCodecStatus;
-import org.webrtc.VideoEncoder;
 import org.webrtc.VideoEncoder.BitrateAllocation;
 import org.webrtc.VideoEncoder.CodecSpecificInfo;
 import org.webrtc.VideoEncoder.EncodeInfo;
 import org.webrtc.VideoEncoder.Settings;
-import org.webrtc.VideoFrame;
 import org.webrtc.VideoFrame.Buffer;
 import org.webrtc.VideoFrame.I420Buffer;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
 
 @RunWith(AndroidJUnit4.class)
 @Config(manifest = Config.NONE)
@@ -83,18 +83,34 @@ public class HardwareVideoEncoderTest {
   private static final EncodeInfo ENCODE_INFO_DELTA_FRAME =
       new EncodeInfo(new FrameType[] {FrameType.VideoFrameDelta});
 
-  private static class TestEncoder extends HardwareVideoEncoder {
-    private final Object deliverEncodedImageLock = new Object();
-    private boolean deliverEncodedImageDone = true;
-    private boolean isEncodingStatisticsSupported;
+    private static class TestEncoder extends HardwareVideoEncoder {
+        private final Object deliverEncodedImageLock = new Object();
+        private boolean deliverEncodedImageDone = true;
+        private final boolean isEncodingStatisticsSupported;
 
-    TestEncoder(MediaCodecWrapperFactory mediaCodecWrapperFactory, String codecName,
-        VideoCodecMimeType codecType, Integer surfaceColorFormat, Integer yuvColorFormat,
-        Map<String, String> params, int keyFrameIntervalSec, int forceKeyFrameIntervalMs,
-        BitrateAdjuster bitrateAdjuster, EglBase14.Context sharedContext,
-        boolean isEncodingStatisticsSupported) {
-      super(mediaCodecWrapperFactory, codecName, codecType, surfaceColorFormat, yuvColorFormat,
-          params, keyFrameIntervalSec, forceKeyFrameIntervalMs, bitrateAdjuster, sharedContext);
+        TestEncoder(
+                MediaCodecWrapperFactory mediaCodecWrapperFactory,
+                String codecName,
+                VideoCodecMimeType codecType,
+                Integer surfaceColorFormat,
+                Integer yuvColorFormat,
+                Map<String, String> params,
+                int keyFrameIntervalSec,
+                int forceKeyFrameIntervalMs,
+                BitrateAdjuster bitrateAdjuster,
+                EglBase14.Context sharedContext,
+                boolean isEncodingStatisticsSupported) {
+            super(
+                    mediaCodecWrapperFactory,
+                    codecName,
+                    codecType,
+                    surfaceColorFormat,
+                    yuvColorFormat,
+                    params,
+                    keyFrameIntervalSec,
+                    forceKeyFrameIntervalMs,
+                    bitrateAdjuster,
+                    sharedContext);
       this.isEncodingStatisticsSupported = isEncodingStatisticsSupported;
     }
 

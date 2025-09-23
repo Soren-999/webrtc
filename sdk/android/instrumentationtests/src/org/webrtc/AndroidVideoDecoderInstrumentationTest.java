@@ -15,20 +15,20 @@ import static org.junit.Assert.assertNotNull;
 
 import androidx.annotation.Nullable;
 import androidx.test.filters.SmallTest;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.TimeUnit;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameters;
+
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 
 /** Unit tests for {@link AndroidVideoDecoder}. */
 @RunWith(Parameterized.class)
@@ -68,16 +68,16 @@ public final class AndroidVideoDecoderInstrumentationTest {
           /* capabilities= */ new VideoEncoder.Capabilities(false /* lossNotification */));
 
   private static final int DECODE_TIMEOUT_MS = 1000;
-  private static final VideoDecoder.Settings SETTINGS =
-      new VideoDecoder.Settings(1 /* core */, TEST_FRAME_WIDTH, TEST_FRAME_HEIGHT);
+    private static final VideoDecoder.Settings SETTINGS =
+            new VideoDecoder.Settings(1 /* core */, TEST_FRAME_WIDTH, TEST_FRAME_HEIGHT);
 
-  private static class MockDecodeCallback implements VideoDecoder.Callback {
-    private BlockingQueue<VideoFrame> frameQueue = new LinkedBlockingQueue<>();
+    private static class MockDecodeCallback implements VideoDecoder.Callback {
+        private final BlockingQueue<VideoFrame> frameQueue = new LinkedBlockingQueue<>();
 
-    @Override
-    public void onDecodedFrame(VideoFrame frame, Integer decodeTimeMs, Integer qp) {
-      assertNotNull(frame);
-      frameQueue.offer(frame);
+        @Override
+        public void onDecodedFrame(VideoFrame frame, Integer decodeTimeMs, Integer qp) {
+            assertNotNull(frame);
+            frameQueue.offer(frame);
     }
 
     public void assertFrameDecoded(EncodedImage testImage, VideoFrame.I420Buffer testBuffer) {

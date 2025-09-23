@@ -11,19 +11,18 @@
 package org.webrtc.examples.androidvoip;
 
 import android.content.Context;
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.List;
+
 import org.webrtc.CalledByNative;
 
-public class VoipClient {
-  private long nativeClient;
-  private OnVoipClientTaskCompleted listener;
+import java.util.List;
 
-  public VoipClient(Context applicationContext, OnVoipClientTaskCompleted listener) {
-    this.listener = listener;
-    nativeClient = nativeCreateClient(applicationContext, this);
+public class VoipClient {
+    private long nativeClient;
+    private final OnVoipClientTaskCompleted listener;
+
+    public VoipClient(Context applicationContext, OnVoipClientTaskCompleted listener) {
+        this.listener = listener;
+        nativeClient = nativeCreateClient(applicationContext, this);
   }
 
   private boolean isInitialized() {

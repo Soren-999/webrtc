@@ -13,8 +13,6 @@ package org.webrtc;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.RtpParameters;
 
 /**
  * Java wrapper for a C++ RtpTransceiverInterface.
@@ -108,16 +106,16 @@ public class RtpTransceiver {
     List<RtpParameters.Encoding> getSendEncodings() {
       return new ArrayList<RtpParameters.Encoding>(this.sendEncodings);
     }
-  }
+    }
 
-  private long nativeRtpTransceiver;
-  private RtpSender cachedSender;
-  private RtpReceiver cachedReceiver;
+    private long nativeRtpTransceiver;
+    private final RtpSender cachedSender;
+    private final RtpReceiver cachedReceiver;
 
-  @CalledByNative
-  protected RtpTransceiver(long nativeRtpTransceiver) {
-    this.nativeRtpTransceiver = nativeRtpTransceiver;
-    cachedSender = nativeGetSender(nativeRtpTransceiver);
+    @CalledByNative
+    protected RtpTransceiver(long nativeRtpTransceiver) {
+        this.nativeRtpTransceiver = nativeRtpTransceiver;
+        cachedSender = nativeGetSender(nativeRtpTransceiver);
     cachedReceiver = nativeGetReceiver(nativeRtpTransceiver);
   }
 

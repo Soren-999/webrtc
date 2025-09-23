@@ -13,7 +13,6 @@ package org.webrtc.examples.androidvoip;
 import android.Manifest.permission;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -29,15 +28,18 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ToggleButton;
+
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+
+import org.webrtc.ContextUtils;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.webrtc.ContextUtils;
 
 public class MainActivity extends Activity implements OnVoipClientTaskCompleted {
   private static final int NUM_SUPPORTED_CODECS = 6;
@@ -121,49 +123,59 @@ public class MainActivity extends Activity implements OnVoipClientTaskCompleted 
     return decoders;
   }
 
-  private void setUpDecoderSelectionButton(List<String> supportedCodecs) {
-    decoderSelectionButton.setOnClickListener((view) -> {
-      AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(this);
-      dialogBuilder.setTitle(R.string.dialog_title);
+    private void setUpDecoderSelectionButton(List<String> supportedCodecs) {
+        decoderSelectionButton.setOnClickListener(
+                (view) -> {
+                    AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(this);
+                    dialogBuilder.setTitle(R.string.dialog_title);
 
-      // Populate multi choice items with supported decoders.
-      String[] supportedCodecsArray = supportedCodecs.toArray(new String[0]);
-      dialogBuilder.setMultiChoiceItems(
-          supportedCodecsArray, isDecoderSelected, (dialog, position, isChecked) -> {
-            if (isChecked) {
-              selectedDecoders.add(position);
-            } else if (!isChecked) {
-              selectedDecoders.remove(position);
-            }
-          });
+                    // Populate multi choice items with supported decoders.
+                    String[] supportedCodecsArray = supportedCodecs.toArray(new String[0]);
+                    dialogBuilder.setMultiChoiceItems(
+                            supportedCodecsArray,
+                            isDecoderSelected,
+                            (dialog, position, isChecked) -> {
+                                if (isChecked) {
+                                    selectedDecoders.add(position);
+                                } else {
+                                    selectedDecoders.remove(position);
+                                }
+                            });
 
-      // "Ok" button.
-      dialogBuilder.setPositiveButton(R.string.ok_label, (dialog, position) -> {
-        List<String> decoders = getSelectedDecoders();
-        String result = decoders.stream().collect(Collectors.joining(", "));
-        if (result.isEmpty()) {
-          decodersTextView.setText(R.string.decoders_text_view_default);
-        } else {
-          decodersTextView.setText(result);
-        }
-        voipClient.setDecoders(decoders);
-      });
+                    // "Ok" button.
+                    dialogBuilder.setPositiveButton(
+                            R.string.ok_label,
+                            (dialog, position) -> {
+                                List<String> decoders = getSelectedDecoders();
+                                String result = decoders.stream().collect(Collectors.joining(", "));
+                                if (result.isEmpty()) {
+                                    decodersTextView.setText(R.string.decoders_text_view_default);
+                                } else {
+                                    decodersTextView.setText(result);
+                                }
+                                voipClient.setDecoders(decoders);
+                            });
 
-      // "Dismiss" button.
-      dialogBuilder.setNegativeButton(
-          R.string.dismiss_label, (dialog, position) -> { dialog.dismiss(); });
+                    // "Dismiss" button.
+                    dialogBuilder.setNegativeButton(
+                            R.string.dismiss_label,
+                            (dialog, position) -> {
+                                dialog.dismiss();
+                            });
 
-      // "Clear All" button.
-      dialogBuilder.setNeutralButton(R.string.clear_all_label, (dialog, position) -> {
-        Arrays.fill(isDecoderSelected, false);
-        selectedDecoders.clear();
-        decodersTextView.setText(R.string.decoders_text_view_default);
-      });
+                    // "Clear All" button.
+                    dialogBuilder.setNeutralButton(
+                            R.string.clear_all_label,
+                            (dialog, position) -> {
+                                Arrays.fill(isDecoderSelected, false);
+                                selectedDecoders.clear();
+                                decodersTextView.setText(R.string.decoders_text_view_default);
+                            });
 
-      AlertDialog dialog = dialogBuilder.create();
-      dialog.show();
-    });
-  }
+                    AlertDialog dialog = dialogBuilder.create();
+                    dialog.show();
+                });
+    }
 
   private void setUpSessionButton() {
     sessionButton.setOnCheckedChangeListener((button, isChecked) -> {
