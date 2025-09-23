@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2a25298_9e138b82",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T10:34:59Z",
+      "side": 1,
+      "message": "This CL doesn\u0027t have proper handling of the case of Terminate(cb1); Terminate(cb2); \u003ctermination finishes\u003e ... I don\u0027t think doing the cleanup twice is a good idea, obviously we want \u003ctermination is done once\u003e; cb1; cb2 - if we have a CallbackList for \"termination finished\", that\u0027s easy, but may be overkill???",
+      "parentUuid": "65cc4735_375ef43a",
+      "range": {
+        "startLine": 1221,
+        "startChar": 9,
+        "endLine": 1221,
+        "endChar": 17
+      },
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a025f381_d83df697",
         "filename": "api/peer_connection_interface.h",
         "patchSetId": 4
@@ -89,6 +113,24 @@
       "side": 1,
       "message": "or maybe it should be called TerminatableInterface",
       "parentUuid": "a025f381_d83df697",
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5870549a_1db9bdfa",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T10:34:59Z",
+      "side": 1,
+      "message": "InterfaceForObjectsWithSlowlyReleasingResources? :-)",
+      "parentUuid": "4d686d5f_ec6f9109",
       "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -129,6 +171,24 @@
       "writtenOn": "2025-09-18T12:52:36Z",
       "side": 1,
       "message": "this is not reentrant enough, or ?\nwon\u0027t capturing the \u0027this*\u0027 prevent the callback from deleteing the PC ?",
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2d49fb_4a1fb26a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-23T10:34:59Z",
+      "side": 1,
+      "message": "Good question. May have to do another PostTask - the capture of \"this\" is to have access to CloseInternal(). But \"this\" is a raw pointer, and never accessed after the execution of the callback, so it \"should work\".",
+      "parentUuid": "03461167_93cad022",
       "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
