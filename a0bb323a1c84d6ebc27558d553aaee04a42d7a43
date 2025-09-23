@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812e9cef_828f9afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-23T15:43:40Z",
+      "side": 1,
+      "message": "lgtm - nice job with the tests",
+      "revId": "a0bb323a1c84d6ebc27558d553aaee04a42d7a43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a0a507_6069d980",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-23T15:43:40Z",
+      "side": 1,
+      "message": "nit: Could be helpful to passers by to know why this is DCHECK only",
+      "revId": "a0bb323a1c84d6ebc27558d553aaee04a42d7a43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

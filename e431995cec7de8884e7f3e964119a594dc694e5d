@@ -227,6 +227,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b147ba9_f15d76f4",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-23T15:43:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "14075d6d_ac10f0a7",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d02ddfcd_aa1a2876",
@@ -311,6 +329,24 @@
       "side": 1,
       "message": "Copying the pattern from SequenceChecker (which this class does not inherit from, and therefore can\u0027t use its enum, but \"kDetached\" is easier on my eyes than \"false\".",
       "parentUuid": "71cbd6c3_bf24c7a4",
+      "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d46f17_15c43471",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-23T15:43:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e9cec32_f890dfde",
       "revId": "e431995cec7de8884e7f3e964119a594dc694e5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
