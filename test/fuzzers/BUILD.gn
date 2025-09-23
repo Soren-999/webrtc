@@ -47,6 +47,15 @@ rtc_library("fuzz_data_helper") {
   ]
 }
 
+rtc_library("fuzz_data_helper_unittest") {
+  testonly = true
+  sources = [ "fuzz_data_helper_unittest.cc" ]
+  deps = [
+    ":fuzz_data_helper",
+    "..:test_support",
+  ]
+}
+
 set_defaults("webrtc_fuzzer_test") {
   configs = rtc_add_configs
 }
