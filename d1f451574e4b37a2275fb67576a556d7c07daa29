@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb3d0f48_a8830bae",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-23T11:44:49Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s overkill, I think a CallbackList is \u0027the right thing todo\u0027\nwhich is btw also I think we should create a helper class for this...",
+      "parentUuid": "e2a25298_9e138b82",
+      "range": {
+        "startLine": 1221,
+        "startChar": 9,
+        "endLine": 1221,
+        "endChar": 17
+      },
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a025f381_d83df697",
         "filename": "api/peer_connection_interface.h",
         "patchSetId": 4
@@ -131,6 +155,24 @@
       "side": 1,
       "message": "InterfaceForObjectsWithSlowlyReleasingResources? :-)",
       "parentUuid": "4d686d5f_ec6f9109",
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad3cef1_3344f715",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-23T11:44:49Z",
+      "side": 1,
+      "message": "maybe only TerminateInterface ?",
+      "parentUuid": "5870549a_1db9bdfa",
       "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -189,6 +231,24 @@
       "side": 1,
       "message": "Good question. May have to do another PostTask - the capture of \"this\" is to have access to CloseInternal(). But \"this\" is a raw pointer, and never accessed after the execution of the callback, so it \"should work\".",
       "parentUuid": "03461167_93cad022",
+      "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbed70d_b98918bd",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-09-23T11:44:49Z",
+      "side": 1,
+      "message": "add a testcase for that ?\ni.e. deleting the PC in the callback ?",
+      "parentUuid": "9c2d49fb_4a1fb26a",
       "revId": "d1f451574e4b37a2275fb67576a556d7c07daa29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
