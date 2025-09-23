@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdcb5d4_b6effbe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-23T17:53:19Z",
+      "side": 1,
+      "message": "I have too many distracting ideas...\nHere is another idea to make FuzzDataHelper more helpful.\n\nOnce again, no rush, just think it can make fuzzers a bit cleaner if we want to migrate all of them to use FuzzDataHelper.",
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
