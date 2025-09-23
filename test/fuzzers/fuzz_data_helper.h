@@ -11,15 +11,12 @@
 #ifndef TEST_FUZZERS_FUZZ_DATA_HELPER_H_
 #define TEST_FUZZERS_FUZZ_DATA_HELPER_H_
 
-#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <type_traits>
 
 #include "api/array_view.h"
-#include "modules/rtp_rtcp/source/byte_io.h"
-#include "rtc_base/checks.h"
 
 namespace webrtc {
 namespace test {
@@ -28,19 +25,30 @@ namespace test {
 // of when the end of the data has been reached.
 class FuzzDataHelper {
  public:
+  class DelayedReaderDoNotUseDirectly {
+   public:
+    explicit DelayedReaderDoNotUseDirectly(FuzzDataHelper& fuzz_data)
+        : fuzz_data_(fuzz_data) {}
+
+    template <typename T>
+    operator T() && {
+      return fuzz_data_.Read<T>();
+    }
+
+   private:
+    FuzzDataHelper& fuzz_data_;
+  };
+
   explicit FuzzDataHelper(ArrayView<const uint8_t> data);
 
   // Returns true if n bytes can be read.
   bool CanReadBytes(size_t n) const { return data_ix_ + n <= data_.size(); }
 
   // Reads and returns data of type T.
-  template <typename T>
-  T Read() {
-    RTC_CHECK(CanReadBytes(sizeof(T)));
-    T x = ByteReader<T>::ReadLittleEndian(&data_[data_ix_]);
-    data_ix_ += sizeof(T);
-    return x;
-  }
+  // When type to read is not specified, returns a temporary object that must
+  // be immideately converted to desired type to read.
+  template <typename T = DelayedReaderDoNotUseDirectly>
+  T Read();
 
   // Reads and returns data of type T. Returns default_value if not enough
   // fuzzer input remains to read a T.
@@ -75,6 +83,10 @@ class FuzzDataHelper {
     return select_from[index];
   }
 
+  // Reads up to `memory.size()` bytes from the fuzz data.
+  // if `memory.size() > BytesLeft()`, fills remaining bytes with zeros.
+  void Read(ArrayView<uint8_t> memory);
+
   ArrayView<const uint8_t> ReadByteArray(size_t bytes) {
     if (!CanReadBytes(bytes)) {
       return ArrayView<const uint8_t>(nullptr, 0);
@@ -88,11 +100,7 @@ class FuzzDataHelper {
   // of the object will be zero initialized.
   template <typename T>
   void CopyTo(T* object) {
-    memset(object, 0, sizeof(T));
-
-    size_t bytes_to_copy = std::min(BytesLeft(), sizeof(T));
-    memcpy(object, data_.data() + data_ix_, bytes_to_copy);
-    data_ix_ += bytes_to_copy;
+    *object = Read<T>();
   }
 
   size_t BytesRead() const { return data_ix_; }
@@ -103,6 +111,19 @@ class FuzzDataHelper {
   ArrayView<const uint8_t> data_;
   size_t data_ix_ = 0;
 };
+
+template <typename T>
+T FuzzDataHelper::Read() {
+  uint8_t memory[sizeof(T)];
+  Read(memory);
+  return *reinterpret_cast<T*>(memory);
+}
+
+template <>
+inline FuzzDataHelper::DelayedReaderDoNotUseDirectly
+FuzzDataHelper::Read<FuzzDataHelper::DelayedReaderDoNotUseDirectly>() {
+  return DelayedReaderDoNotUseDirectly(*this);
+}
 
 }  // namespace test
 }  // namespace webrtc

@@ -1,0 +1,88 @@
+/*
+ *  Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+ *
+ *  Use of this source code is governed by a BSD-style license
+ *  that can be found in the LICENSE file in the root of the source
+ *  tree. An additional intellectual property rights grant can be found
+ *  in the file PATENTS.  All contributing project authors may
+ *  be found in the AUTHORS file in the root of the source tree.
+ */
+
+#include "test/fuzzers/fuzz_data_helper.h"
+
+#include <cstdint>
+
+#include "api/units/timestamp.h"
+#include "test/gmock.h"
+#include "test/gtest.h"
+
+namespace webrtc::test {
+namespace {
+
+using ::testing::ElementsAre;
+
+TEST(FuzzDataHelperTest, ReadsIntegers) {
+  const uint8_t kData[] = {0xFE, 0x01, 0x02, 0x03, 0x04, 0x05};
+  FuzzDataHelper fuzz_data(kData);
+  ASSERT_EQ(fuzz_data.BytesLeft(), 6u);
+
+  EXPECT_EQ(fuzz_data.Read<int8_t>(), -2);
+  EXPECT_EQ(fuzz_data.BytesLeft(), 5u);
+
+  EXPECT_EQ(fuzz_data.Read<uint8_t>(), 0x01);
+  EXPECT_EQ(fuzz_data.BytesLeft(), 4u);
+
+  EXPECT_EQ(fuzz_data.Read<uint16_t>(), 0x0302);
+  EXPECT_EQ(fuzz_data.BytesLeft(), 2u);
+
+  // Read 4 bytes while only two left in `kData` - expect that succeed and
+  // returns predictable results (fills missing data with zeros).
+  EXPECT_EQ(fuzz_data.Read<uint32_t>(), 0x0000'0504u);
+  EXPECT_EQ(fuzz_data.BytesLeft(), 0u);
+}
+
+struct PlainOldData {
+  uint32_t value;
+  uint8_t array[3];
+};
+
+TEST(FuzzDataHelperTest, ReadsAnyType) {
+  const uint8_t kData[] = {0x01, 0x01, 0x02, 0x03, 0x04, 0x05};
+  FuzzDataHelper fuzz_data(kData);
+
+  PlainOldData pod = fuzz_data.Read<PlainOldData>();
+  EXPECT_EQ(pod.value, 0x03020101u);
+  EXPECT_THAT(pod.array, ElementsAre(0x04, 0x05, 0));
+}
+
+TEST(FuzzDataHelperTest, CanReadTypeWithoutDefaultConstructor) {
+  const uint8_t kData[] = {0x01, 0x01, 0x02, 0x03, 0x04, 0x05};
+  FuzzDataHelper fuzz_data(kData);
+
+  EXPECT_EQ(fuzz_data.Read<Timestamp>(), Timestamp::Micros(0x050403020101));
+}
+
+TEST(FuzzDataHelperTest, ReadAndAssignDoesntNeedTypeSpecfied) {
+  const uint8_t kData[] = {0xFE, 0x01, 0x02, 0x03, 0x04, 0x05};
+  FuzzDataHelper fuzz_data(kData);
+  ASSERT_EQ(fuzz_data.BytesLeft(), 6u);
+
+  int8_t i8 = fuzz_data.Read();
+  EXPECT_EQ(i8, -2);
+  EXPECT_EQ(fuzz_data.BytesLeft(), 5u);
+
+  uint8_t u8 = fuzz_data.Read();
+  EXPECT_EQ(u8, 0x01);
+  EXPECT_EQ(fuzz_data.BytesLeft(), 4u);
+
+  uint16_t u16 = fuzz_data.Read();
+  EXPECT_EQ(u16, 0x0302);
+  EXPECT_EQ(fuzz_data.BytesLeft(), 2u);
+
+  PlainOldData pod = fuzz_data.Read();
+  EXPECT_EQ(pod.value, 0x0000'0504u);
+  EXPECT_EQ(fuzz_data.BytesLeft(), 0u);
+}
+
+}  // namespace
+}  // namespace webrtc::test
