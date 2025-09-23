@@ -185,7 +185,8 @@ RTPSenderVideo::RTPSenderVideo(const Config& config)
                     config.frame_transformer,
                     rtp_sender_->SSRC(),
                     config.task_queue_factory)
-              : nullptr) {
+              : nullptr),
+      raw_packetization_(config.raw_packetization) {
   if (frame_transformer_delegate_)
     frame_transformer_delegate_->Init();
 }
@@ -498,6 +499,9 @@ bool RTPSenderVideo::SendVideo(int payload_type,
                                std::vector<uint32_t> csrcs) {
   RTC_CHECK_RUNS_SERIALIZED(&send_checker_);
 
+  // Codec type can only be absent when using raw packetization.
+  RTC_CHECK(raw_packetization_ || codec_type.has_value());
+
   if (video_header.frame_type == VideoFrameType::kEmptyFrame)
     return true;
 
@@ -674,7 +678,8 @@ bool RTPSenderVideo::SendVideo(int payload_type,
   }
 
   std::unique_ptr<RtpPacketizer> packetizer =
-      RtpPacketizer::Create(codec_type, payload, limits, video_header);
+      RtpPacketizer::Create(raw_packetization_ ? std::nullopt : codec_type,
+                            payload, limits, video_header);
 
   const size_t num_packets = packetizer->NumPackets();
 
