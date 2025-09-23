@@ -76,7 +76,8 @@ class MostlyMockVoiceEngineInterface : public VoiceEngineInterface {
               GetRtpHeaderExtensions,
               (const FieldTrialsView*),
               (const, override));
-  MOCK_METHOD(void, Init, (), (override));
+  MOCK_METHOD(void, Start, (), (override));
+  MOCK_METHOD(void, Stop, (), (override));
   MOCK_METHOD(scoped_refptr<AudioState>, GetAudioState, (), (const, override));
   MOCK_METHOD(std::vector<Codec>&, LegacySendCodecs, (), (const, override));
   MOCK_METHOD(std::vector<Codec>&, LegacyRecvCodecs, (), (const, override));
