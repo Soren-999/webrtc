@@ -286,9 +286,15 @@ PeerConnectionFactory::CreatePeerConnectionOrError(
   dependencies.allocator->SetNetworkIgnoreMask(options().network_ignore_mask);
   dependencies.allocator->SetVpnList(configuration.vpn_list);
 
+// TODO(crbug.com/345101934): Remove when deleting the
+// dependencies.network_controller_factory.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
   std::unique_ptr<NetworkControllerFactoryInterface>
       network_controller_factory =
           std::move(dependencies.network_controller_factory);
+#pragma clang diagnostic pop
+
   std::unique_ptr<Call> call = worker_thread()->BlockingCall(
       [this, &env, &configuration, &network_controller_factory] {
         return CreateCall_w(env, std::move(configuration),

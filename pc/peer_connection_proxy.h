@@ -192,7 +192,13 @@ PROXY_METHOD1(void,
               SetDataChannelEventObserver,
               std::unique_ptr<DataChannelEventObserverInterface>)
 PROXY_METHOD0(void, Close)
+
+// TODO(crbug.com/345101934): Remove once the API method is gone.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 PROXY_METHOD0(NetworkControllerInterface*, GetNetworkController)
+#pragma clang diagnostic pop
+
 BYPASS_PROXY_CONSTMETHOD0(Thread*, signaling_thread)
 END_PROXY_MAP(PeerConnection)
 

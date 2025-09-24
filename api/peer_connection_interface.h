@@ -1229,6 +1229,9 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
 
   // NetworkController instance being used by this PeerConnection, to be used
   // to identify instances when using a custom NetworkControllerFactory.
+  // TODO(crbug.com/345101934): Remove this after it's been deprecated a while,
+  //                            ~November 2025.
+  [[deprecated("No longer supported")]]
   virtual NetworkControllerInterface* GetNetworkController() = 0;
 
  protected:
@@ -1389,7 +1392,13 @@ struct RTC_EXPORT PeerConnectionDependencies final {
   std::unique_ptr<VideoBitrateAllocatorFactory> video_bitrate_allocator_factory;
   // Optional network controller factory to use.
   // Overrides that set in PeerConnectionFactoryDependencies.
-  std::unique_ptr<NetworkControllerFactoryInterface> network_controller_factory;
+  // TODO(crbug.com/345101934): Remove this after it's been deprecated a while,
+  //                            ~November 2025.
+  [[deprecated(
+      "Supply in PeerConnectionFactoryDependencies::network_controller_factory "
+      "instead")]]
+  std::unique_ptr<NetworkControllerFactoryInterface>
+      network_controller_factory = nullptr;
 
   // Optional permission factory to request Local Network Access permission.
   std::unique_ptr<LocalNetworkAccessPermissionFactoryInterface>
