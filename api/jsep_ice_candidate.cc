@@ -106,6 +106,10 @@ size_t IceCandidateCollection::remove(const IceCandidate* candidate) {
   return 0u;
 }
 
+std::string IceCandidate::ToString() const {
+  return candidate_.ToCandidateAttribute(true);
+}
+
 void IceCandidateCollection::RelinquishThreadOwnership() {
   sequence_checker_.Detach();
 }
