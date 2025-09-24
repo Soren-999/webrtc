@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebf3c1b_0fc08517",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-24T11:47:54Z",
+      "side": 1,
+      "message": "Note - I tried to make this into an OrderedLock class (allowing RAII \u0026 release-on-exit), but I couldn\u0027t find a way to use RTC_UNLOCK_FUNCTION to say that the destructor releases the two locks passed as constructor arguments.",
+      "revId": "5391d9046de12e081220e142f939f54499576e1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
