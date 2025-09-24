@@ -101,7 +101,8 @@ void RunFilterUpdateTest(const Environment& env,
   std::vector<float> y(kBlockSize, 0.f);
   config.delay.default_delay = 1;
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, kNumRenderChannels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                kNumRenderChannels));
   AecState aec_state(env, config, kNumCaptureChannels);
   RenderSignalAnalyzer render_signal_analyzer(config);
   std::optional<DelayEstimate> delay_estimate;

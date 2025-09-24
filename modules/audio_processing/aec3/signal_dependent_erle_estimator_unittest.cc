@@ -19,6 +19,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/echo_canceller3_config.h"
+#include "api/environment/environment_factory.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "modules/audio_processing/aec3/render_buffer.h"
@@ -88,8 +89,10 @@ class TestInputs {
 TestInputs::TestInputs(const EchoCanceller3Config& cfg,
                        size_t num_render_channels,
                        size_t num_capture_channels)
-    : render_delay_buffer_(
-          RenderDelayBuffer::Create(cfg, 16000, num_render_channels)),
+    : render_delay_buffer_(RenderDelayBuffer::Create(CreateEnvironment(),
+                                                     cfg,
+                                                     16000,
+                                                     num_render_channels)),
       Y2_(num_capture_channels),
       E2_(num_capture_channels),
       H2_(num_capture_channels,

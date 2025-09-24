@@ -13,8 +13,8 @@
 
 #include <stddef.h>
 
-
 #include "api/audio/echo_canceller3_config.h"
+#include "api/environment/environment.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "modules/audio_processing/aec3/downsampled_render_buffer.h"
 #include "modules/audio_processing/aec3/render_buffer.h"
@@ -32,7 +32,8 @@ class RenderDelayBuffer {
     kApiCallSkew
   };
 
-  static RenderDelayBuffer* Create(const EchoCanceller3Config& config,
+  static RenderDelayBuffer* Create(const Environment& env,
+                                   const EchoCanceller3Config& config,
                                    int sample_rate_hz,
                                    size_t num_render_channels);
   virtual ~RenderDelayBuffer() = default;

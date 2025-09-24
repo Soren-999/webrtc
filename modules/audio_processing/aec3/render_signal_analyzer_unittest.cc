@@ -21,6 +21,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/echo_canceller3_config.h"
+#include "api/environment/environment_factory.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/aec3_fft.h"
 #include "modules/audio_processing/aec3/block.h"
@@ -69,7 +70,8 @@ void RunNarrowBandDetectionTest(size_t num_channels) {
   Aec3Fft fft;
   EchoCanceller3Config config;
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, num_channels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                num_channels));
 
   std::array<float, kFftLengthBy2Plus1> mask;
   x_old.fill(0.f);
@@ -136,7 +138,8 @@ TEST(RenderSignalAnalyzer, NoFalseDetectionOfNarrowBands) {
     Block x(3, num_channels);
     std::array<float, kBlockSize> x_old;
     std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-        RenderDelayBuffer::Create(EchoCanceller3Config(), 48000, num_channels));
+        RenderDelayBuffer::Create(CreateEnvironment(), EchoCanceller3Config(),
+                                  48000, num_channels));
     std::array<float, kFftLengthBy2Plus1> mask;
     x_old.fill(0.f);
 

@@ -45,7 +45,8 @@ void RunNormalUsageTest(size_t num_render_channels,
   std::optional<DelayEstimate> delay_estimate =
       DelayEstimate(DelayEstimate::Quality::kRefined, 10);
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, num_render_channels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                num_render_channels));
   std::vector<std::array<float, kFftLengthBy2Plus1>> E2_refined(
       num_capture_channels);
   std::vector<std::array<float, kFftLengthBy2Plus1>> Y2(num_capture_channels);
@@ -260,7 +261,7 @@ TEST(AecState, ConvergedFilterDelay) {
   EchoCanceller3Config config;
   AecState state(CreateEnvironment(), config, kNumCaptureChannels);
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, 48000, 1));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, 48000, 1));
   std::optional<DelayEstimate> delay_estimate;
   std::vector<std::array<float, kFftLengthBy2Plus1>> E2_refined(
       kNumCaptureChannels);

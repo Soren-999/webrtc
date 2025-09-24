@@ -15,6 +15,7 @@
 #include <string>
 
 #include "api/audio/echo_canceller3_config.h"
+#include "api/environment/environment_factory.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "rtc_base/checks.h"
@@ -38,8 +39,8 @@ TEST(RenderDelayBuffer, BufferOverflow) {
   for (auto num_channels : {1, 2, 8}) {
     for (auto rate : {16000, 32000, 48000}) {
       SCOPED_TRACE(ProduceDebugText(rate));
-      std::unique_ptr<RenderDelayBuffer> delay_buffer(
-          RenderDelayBuffer::Create(config, rate, num_channels));
+      std::unique_ptr<RenderDelayBuffer> delay_buffer(RenderDelayBuffer::Create(
+          CreateEnvironment(), config, rate, num_channels));
       Block block_to_insert(NumBandsForRate(rate), num_channels);
       for (size_t k = 0; k < 10; ++k) {
         EXPECT_EQ(RenderDelayBuffer::BufferingEvent::kNone,
@@ -64,8 +65,9 @@ TEST(RenderDelayBuffer, AvailableBlock) {
   constexpr size_t kNumChannels = 1;
   constexpr int kSampleRateHz = 48000;
   constexpr size_t kNumBands = NumBandsForRate(kSampleRateHz);
-  std::unique_ptr<RenderDelayBuffer> delay_buffer(RenderDelayBuffer::Create(
-      EchoCanceller3Config(), kSampleRateHz, kNumChannels));
+  std::unique_ptr<RenderDelayBuffer> delay_buffer(
+      RenderDelayBuffer::Create(CreateEnvironment(), EchoCanceller3Config(),
+                                kSampleRateHz, kNumChannels));
   Block input_block(kNumBands, kNumChannels, 1.0f);
   EXPECT_EQ(RenderDelayBuffer::BufferingEvent::kNone,
             delay_buffer->Insert(input_block));
@@ -76,7 +78,7 @@ TEST(RenderDelayBuffer, AvailableBlock) {
 TEST(RenderDelayBuffer, AlignFromDelay) {
   EchoCanceller3Config config;
   std::unique_ptr<RenderDelayBuffer> delay_buffer(
-      RenderDelayBuffer::Create(config, 16000, 1));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, 16000, 1));
   ASSERT_TRUE(delay_buffer->Delay());
   delay_buffer->Reset();
   size_t initial_internal_delay = 0;
@@ -93,8 +95,8 @@ TEST(RenderDelayBuffer, AlignFromDelay) {
 // TODO(peah): Re-enable the test once the issue with memory leaks during DEATH
 // tests on test bots has been fixed.
 TEST(RenderDelayBufferDeathTest, DISABLED_WrongDelay) {
-  std::unique_ptr<RenderDelayBuffer> delay_buffer(
-      RenderDelayBuffer::Create(EchoCanceller3Config(), 48000, 1));
+  std::unique_ptr<RenderDelayBuffer> delay_buffer(RenderDelayBuffer::Create(
+      CreateEnvironment(), EchoCanceller3Config(), 48000, 1));
   EXPECT_DEATH(delay_buffer->AlignFromDelay(21), "");
 }
 
@@ -104,7 +106,7 @@ TEST(RenderDelayBufferDeathTest, WrongNumberOfBands) {
     for (size_t num_channels : {1, 2, 8}) {
       SCOPED_TRACE(ProduceDebugText(rate));
       std::unique_ptr<RenderDelayBuffer> delay_buffer(RenderDelayBuffer::Create(
-          EchoCanceller3Config(), rate, num_channels));
+          CreateEnvironment(), EchoCanceller3Config(), rate, num_channels));
       Block block_to_insert(
           NumBandsForRate(rate < 48000 ? rate + 16000 : 16000), num_channels);
       EXPECT_DEATH(delay_buffer->Insert(block_to_insert), "");
@@ -118,7 +120,7 @@ TEST(RenderDelayBufferDeathTest, WrongNumberOfChannels) {
     for (size_t num_channels : {1, 2, 8}) {
       SCOPED_TRACE(ProduceDebugText(rate));
       std::unique_ptr<RenderDelayBuffer> delay_buffer(RenderDelayBuffer::Create(
-          EchoCanceller3Config(), rate, num_channels));
+          CreateEnvironment(), EchoCanceller3Config(), rate, num_channels));
       Block block_to_insert(NumBandsForRate(rate), num_channels + 1);
       EXPECT_DEATH(delay_buffer->Insert(block_to_insert), "");
     }
