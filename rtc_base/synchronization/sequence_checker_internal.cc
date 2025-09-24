@@ -53,7 +53,6 @@ void SequenceCheckerImpl::Detach() {
   // reset on the next call to IsCurrent().
 }
 
-#if RTC_DCHECK_IS_ON
 void SequenceCheckerImpl::AssignStateFrom(const SequenceCheckerImpl& o) {
   MutexLock this_lock(&lock_);
   MutexLock that_lock(&o.lock_);
@@ -62,6 +61,7 @@ void SequenceCheckerImpl::AssignStateFrom(const SequenceCheckerImpl& o) {
   valid_queue_ = o.valid_queue_;
 }
 
+#if RTC_DCHECK_IS_ON
 std::string SequenceCheckerImpl::ExpectationToString() const {
   const TaskQueueBase* const current_queue = TaskQueueBase::Current();
   const PlatformThreadRef current_thread = CurrentThreadRef();
@@ -91,6 +91,7 @@ std::string SequenceCheckerImpl::ExpectationToString() const {
 
   return message.Release();
 }
+#endif  // RTC_DCHECK_IS_ON
 
 bool SequenceCheckerImpl::IsAttachedForTesting() const {
   MutexLock scoped_lock(&lock_);
@@ -110,8 +111,6 @@ bool SequenceCheckerImpl::HasSameAttachmentForTesting(
   }
   return true;
 }
-
-#endif  // RTC_DCHECK_IS_ON
 
 }  // namespace webrtc_sequence_checker_internal
 }  // namespace webrtc
