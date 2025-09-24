@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "476a98fe_c1d30e53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-24T20:09:15Z",
+      "side": 1,
+      "message": "I think this is OK. Or - the places that it is not OK are spec bugs, if any.",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fdf8f39_f1d39d63",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-09-24T10:20:58Z",
       "side": 1,
       "message": "spec doesn\u0027t mention [[Receptive]] and rollback but this seems like what should happen?",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30048e08_5658173a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3378,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-24T20:09:15Z",
+      "side": 1,
+      "message": "Is this deserving of a spec bug?\nIf so, file one and add the link as a comment in this position.",
+      "parentUuid": "0fdf8f39_f1d39d63",
       "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
