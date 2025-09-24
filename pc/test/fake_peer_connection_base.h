@@ -406,10 +406,6 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
 
   const FieldTrialsView& trials() const override { return field_trials_; }
 
-  NetworkControllerInterface* GetNetworkController() override {
-    return nullptr;
-  }
-
   PayloadTypePicker& payload_type_picker() override {
     return payload_type_picker_;
   }

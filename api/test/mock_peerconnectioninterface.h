@@ -237,10 +237,6 @@ class MockPeerConnectionInterface : public PeerConnectionInterface {
   MOCK_METHOD(void, StopRtcEventLog, (), (override));
   MOCK_METHOD(void, Close, (), (override));
   MOCK_METHOD(Thread*, signaling_thread, (), (const, override));
-  MOCK_METHOD(NetworkControllerInterface*,
-              GetNetworkController,
-              (),
-              (override));
 };
 
 static_assert(

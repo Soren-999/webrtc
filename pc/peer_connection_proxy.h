@@ -192,7 +192,7 @@ PROXY_METHOD1(void,
               SetDataChannelEventObserver,
               std::unique_ptr<DataChannelEventObserverInterface>)
 PROXY_METHOD0(void, Close)
-PROXY_METHOD0(NetworkControllerInterface*, GetNetworkController)
+
 BYPASS_PROXY_CONSTMETHOD0(Thread*, signaling_thread)
 END_PROXY_MAP(PeerConnection)
 
