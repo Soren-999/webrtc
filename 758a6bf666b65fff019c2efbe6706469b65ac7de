@@ -33,6 +33,24 @@
       "message": "should adm()-\u003eTerminate() really be inside Stop()\nwill this not prevent a subsequent Start()",
       "revId": "758a6bf666b65fff019c2efbe6706469b65ac7de",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579bc0e9_37d03cf5",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-24T07:14:19Z",
+      "side": 1,
+      "message": "yes it needs to be here.\nno it won\u0027t prevent a subsequent start",
+      "parentUuid": "a7565d8b_f6ec447e",
+      "revId": "758a6bf666b65fff019c2efbe6706469b65ac7de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
