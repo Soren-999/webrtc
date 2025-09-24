@@ -95,7 +95,8 @@ TEST(SuppressionGain, BasicGainComputation) {
   Subtractor subtractor(env, config, kNumRenderChannels, kNumCaptureChannels,
                         &data_dumper, DetectOptimization());
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, kNumRenderChannels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                kNumRenderChannels));
   std::optional<DelayEstimate> delay_estimate;
 
   // Ensure that a strong noise is detected to mask any echoes.

@@ -69,8 +69,9 @@ TEST_P(EchoRemoverMultiChannel, BasicApiCalls) {
     std::unique_ptr<EchoRemover> remover = EchoRemover::Create(
         env, EchoCanceller3Config(), rate, num_render_channels,
         num_capture_channels, /*neural_residual_echo_estimator=*/nullptr);
-    std::unique_ptr<RenderDelayBuffer> render_buffer(RenderDelayBuffer::Create(
-        EchoCanceller3Config(), rate, num_render_channels));
+    std::unique_ptr<RenderDelayBuffer> render_buffer(
+        RenderDelayBuffer::Create(CreateEnvironment(), EchoCanceller3Config(),
+                                  rate, num_render_channels));
 
     Block render(NumBandsForRate(rate), num_render_channels);
     Block capture(NumBandsForRate(rate), num_capture_channels);
@@ -113,8 +114,8 @@ TEST(EchoRemoverDeathTest, DISABLED_WrongCaptureNumBands) {
     std::unique_ptr<EchoRemover> remover =
         EchoRemover::Create(env, EchoCanceller3Config(), rate, 1, 1,
                             /*neural_residual_echo_estimator=*/nullptr);
-    std::unique_ptr<RenderDelayBuffer> render_buffer(
-        RenderDelayBuffer::Create(EchoCanceller3Config(), rate, 1));
+    std::unique_ptr<RenderDelayBuffer> render_buffer(RenderDelayBuffer::Create(
+        CreateEnvironment(), EchoCanceller3Config(), rate, 1));
     Block capture(NumBandsForRate(rate == 48000 ? 16000 : rate + 16000), 1);
     EchoPathVariability echo_path_variability(
         false, EchoPathVariability::DelayAdjustment::kNone, false);
@@ -131,8 +132,8 @@ TEST(EchoRemoverDeathTest, NullCapture) {
   std::unique_ptr<EchoRemover> remover =
       EchoRemover::Create(CreateEnvironment(), EchoCanceller3Config(), 16000, 1,
                           1, /*neural_residual_echo_estimator=*/nullptr);
-  std::unique_ptr<RenderDelayBuffer> render_buffer(
-      RenderDelayBuffer::Create(EchoCanceller3Config(), 16000, 1));
+  std::unique_ptr<RenderDelayBuffer> render_buffer(RenderDelayBuffer::Create(
+      CreateEnvironment(), EchoCanceller3Config(), 16000, 1));
   EchoPathVariability echo_path_variability(
       false, EchoPathVariability::DelayAdjustment::kNone, false);
   EXPECT_DEATH(remover->ProcessCapture(
@@ -163,7 +164,8 @@ TEST(EchoRemover, BasicEchoRemoval) {
             EchoRemover::Create(env, config, rate, num_channels, num_channels,
                                 /*neural_residual_echo_estimator=*/nullptr);
         std::unique_ptr<RenderDelayBuffer> render_buffer(
-            RenderDelayBuffer::Create(config, rate, num_channels));
+            RenderDelayBuffer::Create(CreateEnvironment(), config, rate,
+                                      num_channels));
         render_buffer->AlignFromDelay(delay_samples / kBlockSize);
 
         std::vector<std::vector<std::unique_ptr<DelayBuffer<float>>>>

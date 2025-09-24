@@ -243,8 +243,8 @@ std::unique_ptr<BlockProcessor> BlockProcessor::Create(
     size_t num_render_channels,
     size_t num_capture_channels,
     NeuralResidualEchoEstimator* neural_residual_echo_estimator) {
-  std::unique_ptr<RenderDelayBuffer> render_buffer(
-      RenderDelayBuffer::Create(config, sample_rate_hz, num_render_channels));
+  std::unique_ptr<RenderDelayBuffer> render_buffer(RenderDelayBuffer::Create(
+      env, config, sample_rate_hz, num_render_channels));
   std::unique_ptr<RenderDelayController> delay_controller;
   if (!config.delay.use_external_delay_estimator) {
     delay_controller.reset(RenderDelayController::Create(config, sample_rate_hz,

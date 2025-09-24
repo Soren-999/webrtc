@@ -21,6 +21,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/echo_canceller3_config.h"
+#include "api/environment/environment_factory.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "modules/audio_processing/aec3/decimator.h"
@@ -285,7 +286,8 @@ TEST_P(MatchedFilterTest, LagEstimation) {
           config.delay.delay_candidate_detection_threshold, kDetectPreEcho);
 
       std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-          RenderDelayBuffer::Create(config, kSampleRateHz, kNumChannels));
+          RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                    kNumChannels));
 
       // Analyze the correlation between render and capture.
       for (size_t k = 0; k < (600 + delay_samples / sub_block_size); ++k) {
@@ -359,7 +361,8 @@ TEST_P(MatchedFilterTest, PreEchoEstimation) {
         config.delay.delay_estimate_smoothing_delay_found,
         config.delay.delay_candidate_detection_threshold, kDetectPreEcho);
     std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-        RenderDelayBuffer::Create(config, kSampleRateHz, kNumChannels));
+        RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                  kNumChannels));
     // Analyze the correlation between render and capture.
     for (size_t k = 0; k < (600 + echo_delay_samples / sub_block_size); ++k) {
       for (size_t band = 0; band < kNumBands; ++band) {
@@ -425,7 +428,8 @@ TEST_P(MatchedFilterTest, LagNotReliableForUncorrelatedRenderAndCapture) {
     std::fill(capture.begin(), capture.end(), 0.f);
     ApmDataDumper data_dumper(0);
     std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-        RenderDelayBuffer::Create(config, kSampleRateHz, kNumChannels));
+        RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                  kNumChannels));
     MatchedFilter filter(
         &data_dumper, DetectOptimization(), sub_block_size,
         kWindowSizeSubBlocks, kNumMatchedFilters, kAlignmentShiftSubBlocks, 150,
@@ -474,8 +478,8 @@ TEST_P(MatchedFilterTest, LagNotUpdatedForLowLevelRender) {
         config.delay.delay_estimate_smoothing_delay_found,
         config.delay.delay_candidate_detection_threshold, kDetectPreEcho);
     std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-        RenderDelayBuffer::Create(EchoCanceller3Config(), kSampleRateHz,
-                                  kNumChannels));
+        RenderDelayBuffer::Create(CreateEnvironment(), EchoCanceller3Config(),
+                                  kSampleRateHz, kNumChannels));
     Decimator capture_decimator(down_sampling_factor);
 
     // Analyze the correlation between render and capture.
