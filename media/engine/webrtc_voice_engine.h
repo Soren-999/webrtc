@@ -93,7 +93,8 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
   ~WebRtcVoiceEngine() override;
 
   // Does initialization that needs to occur on the worker thread.
-  void Init() override;
+  void Start() override;
+  void Stop() override;
   scoped_refptr<AudioState> GetAudioState() const override;
 
   std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
