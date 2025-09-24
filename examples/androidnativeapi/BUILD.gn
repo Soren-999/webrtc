@@ -6,8 +6,7 @@ if (is_android) {
     testonly = true
     apk_name = "androidnativeapi"
     android_manifest = "AndroidManifest.xml"
-    min_sdk_version = 23
-    target_sdk_version = 31
+    manifest_package = "org.webrtc.examples.androidnativeapi"
 
     sources = [
       "java/org/webrtc/examples/androidnativeapi/CallClient.java",
