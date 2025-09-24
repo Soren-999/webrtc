@@ -60,6 +60,29 @@ class RTC_EXPORT SequenceCheckerImpl {
   bool HasSameAttachmentForTesting(const SequenceCheckerImpl& o) const;
 
  private:
+  // Functions that will lock two locks in the same order independent
+  // of the order of arguments, and unlock in reverse order.
+  // Used by AssignStateFrom and HasSameAttachmentForTesting.
+  static void LockInOrder(Mutex& lock1, Mutex& lock2)
+      RTC_EXCLUSIVE_LOCK_FUNCTION(lock1, lock2) {
+    if (&lock1 < &lock2) {
+      lock1.Lock();
+      lock2.Lock();
+    } else {
+      lock2.Lock();
+      lock1.Lock();
+    }
+  }
+  static void UnlockInOrder(Mutex& lock1, Mutex& lock2)
+      RTC_UNLOCK_FUNCTION(lock1, lock2) {
+    if (&lock1 < &lock2) {
+      lock2.Unlock();
+      lock1.Unlock();
+    } else {
+      lock1.Unlock();
+      lock2.Unlock();
+    }
+  }
   mutable Mutex lock_;
   // These are mutable so that IsCurrent can set them.
   mutable bool attached_ RTC_GUARDED_BY(lock_);
