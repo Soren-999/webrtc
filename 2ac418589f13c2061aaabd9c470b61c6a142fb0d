@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d45075c_9cd3ca31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-24T12:42:17Z",
+      "side": 1,
+      "message": "Other way around, no?",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "2ac418589f13c2061aaabd9c470b61c6a142fb0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81845c8_e7a43e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-24T12:42:17Z",
+      "side": 1,
+      "message": "Very nice!",
+      "revId": "2ac418589f13c2061aaabd9c470b61c6a142fb0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
