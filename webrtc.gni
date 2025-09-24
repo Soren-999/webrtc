@@ -27,6 +27,10 @@ if (!build_with_chromium && is_component_build) {
   assert(!is_component_build, "Component builds are not supported in WebRTC.")
 }
 
+if (is_android) {
+  import("//build/config/android/config.gni")
+}
+
 if (is_ios) {
   import("//build/config/ios/rules.gni")
 }
@@ -526,7 +530,6 @@ template("rtc_test") {
       android_manifest = webrtc_root + "test/android/AndroidManifest.xml"
       use_raw_android_executable = false
       min_sdk_version = 23
-      target_sdk_version = 24
       deps += [
         "//build/android/gtest_apk:native_test_instrumentation_test_runner_java",
         webrtc_root + "sdk/android:native_test_jni_onload",

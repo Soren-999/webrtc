@@ -14,7 +14,6 @@ be found in the AUTHORS file in the root of the source tree.
       android:versionCode="1"
       android:versionName="1.0">
 
-    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="23" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.BLUETOOTH"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
@@ -36,7 +35,8 @@ be found in the AUTHORS file in the root of the source tree.
                 android:configChanges="orientation|keyboardHidden"
                 android:requestLegacyExternalStorage="true"
                 android:memtagMode="sync"
-                android:process=":test_process">
+                android:process=":test_process"
+                android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
