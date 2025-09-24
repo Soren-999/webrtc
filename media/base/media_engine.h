@@ -91,7 +91,9 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface {
 
   // Initialization
   // Starts the engine.
-  virtual void Init() = 0;
+  virtual void Start() = 0;
+  // Stops the engine.
+  virtual void Stop() = 0;
 
   // TODO(solenberg): Remove once VoE API refactoring is done.
   virtual scoped_refptr<AudioState> GetAudioState() const = 0;
@@ -195,8 +197,10 @@ class MediaEngineInterface {
  public:
   virtual ~MediaEngineInterface() {}
 
-  // Initialization. Needs to be called on the worker thread.
-  virtual bool Init() = 0;
+  // Starts . Needs to be called on the worker thread.
+  virtual void Start() = 0;
+  // Stops. Needs to be called on the worker thread.
+  virtual void Stop() = 0;
 
   virtual VoiceEngineInterface& voice() = 0;
   virtual VideoEngineInterface& video() = 0;
@@ -216,8 +220,8 @@ class CompositeMediaEngine : public MediaEngineInterface {
                        std::unique_ptr<VideoEngineInterface> video_engine);
   ~CompositeMediaEngine() override;
 
-  // Always succeeds.
-  bool Init() override;
+  void Start() override;
+  void Stop() override;
 
   VoiceEngineInterface& voice() override;
   VideoEngineInterface& video() override;
