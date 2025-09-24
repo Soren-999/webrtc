@@ -83,6 +83,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08f4178_36678749",
+        "filename": "rtc_base/numerics/windowed_min_filter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-24T08:51:23Z",
+      "side": 1,
+      "message": "May be add comment \u0027why\u0027.\nE.g. you can mention that checking front first allows to skip check for empty container when comparing with bakc",
+      "revId": "cc350c8ad6de7b3ee621ec0fb2c06552266e0f00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74ab0d1_8fd6cfae",
