@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "api/audio/echo_canceller3_config.h"
+#include "api/environment/environment_factory.h"
 #include "modules/audio_processing/aec3/adaptive_fir_filter.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/aec3_fft.h"
@@ -63,7 +64,8 @@ void RunFilterUpdateTest(int num_blocks_to_process,
   constexpr int kSampleRateHz = 48000;
   config.delay.default_delay = 1;
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, num_render_channels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                num_render_channels));
 
   CoarseFilterUpdateGain coarse_gain(
       config.filter.coarse, config.filter.config_change_duration_blocks);

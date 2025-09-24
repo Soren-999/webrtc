@@ -69,7 +69,8 @@ std::vector<float> RunSubtractorTest(
   std::vector<SubtractorOutput> output(num_capture_channels);
   config.delay.default_delay = 1;
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, num_render_channels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                num_render_channels));
   RenderSignalAnalyzer render_signal_analyzer(config);
   Random random_generator(42U);
   Aec3Fft fft;

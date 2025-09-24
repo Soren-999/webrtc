@@ -299,8 +299,8 @@ TEST(BlockProcessor, ExternalDelayAppliedCorrectlyWithInitialCaptureCalls) {
   EchoCanceller3Config config;
   config.delay.use_external_delay_estimator = true;
 
-  std::unique_ptr<RenderDelayBuffer> delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, kNumRenderChannels));
+  std::unique_ptr<RenderDelayBuffer> delay_buffer(RenderDelayBuffer::Create(
+      CreateEnvironment(), config, kSampleRateHz, kNumRenderChannels));
 
   std::unique_ptr<testing::NiceMock<test::MockEchoRemover>> echo_remover_mock(
       new NiceMock<test::MockEchoRemover>());

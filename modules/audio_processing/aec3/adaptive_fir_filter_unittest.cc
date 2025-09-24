@@ -83,8 +83,8 @@ TEST_P(AdaptiveFirFilterOneTwoFourEightRenderChannels,
     constexpr size_t kNumBands = NumBandsForRate(kSampleRateHz);
 
     std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-        RenderDelayBuffer::Create(EchoCanceller3Config(), kSampleRateHz,
-                                  num_render_channels));
+        RenderDelayBuffer::Create(CreateEnvironment(), EchoCanceller3Config(),
+                                  kSampleRateHz, num_render_channels));
     Random random_generator(42U);
     Block x(kNumBands, num_render_channels);
     FftData S_C;
@@ -193,8 +193,8 @@ TEST_P(AdaptiveFirFilterOneTwoFourEightRenderChannels,
   if (use_sse2) {
     for (size_t num_partitions : {2, 5, 12, 30, 50}) {
       std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-          RenderDelayBuffer::Create(EchoCanceller3Config(), kSampleRateHz,
-                                    num_render_channels));
+          RenderDelayBuffer::Create(CreateEnvironment(), EchoCanceller3Config(),
+                                    kSampleRateHz, num_render_channels));
       Random random_generator(42U);
       Block x(kNumBands, num_render_channels);
       FftData S_C;
@@ -265,8 +265,8 @@ TEST_P(AdaptiveFirFilterOneTwoFourEightRenderChannels,
   if (use_avx2) {
     for (size_t num_partitions : {2, 5, 12, 30, 50}) {
       std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-          RenderDelayBuffer::Create(EchoCanceller3Config(), kSampleRateHz,
-                                    num_render_channels));
+          RenderDelayBuffer::Create(CreateEnvironment(), EchoCanceller3Config(),
+                                    kSampleRateHz, num_render_channels));
       Random random_generator(42U);
       Block x(kNumBands, num_render_channels);
       FftData S_C;
@@ -409,7 +409,8 @@ TEST(AdaptiveFirFilterDeathTest, NullFilterOutput) {
   ApmDataDumper data_dumper(42);
   AdaptiveFirFilter filter(9, 9, 250, 1, DetectOptimization(), &data_dumper);
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(EchoCanceller3Config(), 48000, 1));
+      RenderDelayBuffer::Create(CreateEnvironment(), EchoCanceller3Config(),
+                                48000, 1));
   EXPECT_DEATH(filter.Filter(*render_delay_buffer->GetRenderBuffer(), nullptr),
                "");
 }
@@ -500,7 +501,8 @@ TEST_P(AdaptiveFirFilterMultiChannel, FilterAndAdapt) {
   Aec3Fft fft;
   config.delay.default_delay = 1;
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, num_render_channels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                num_render_channels));
   CoarseFilterUpdateGain gain(config.filter.coarse,
                               config.filter.config_change_duration_blocks);
   Random random_generator(42U);

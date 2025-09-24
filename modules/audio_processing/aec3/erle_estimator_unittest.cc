@@ -176,7 +176,8 @@ TEST_P(ErleEstimatorMultiChannel, VerifyErleIncreaseAndHold) {
           std::vector<std::array<float, kFftLengthBy2Plus1>>(
               num_capture_channels));
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, num_render_channels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                num_render_channels));
 
   GetFilterFreq(config.delay.delay_headroom_samples, filter_frequency_response);
 
@@ -239,7 +240,8 @@ TEST_P(ErleEstimatorMultiChannel, VerifyErleTrackingOnOnsets) {
           std::vector<std::array<float, kFftLengthBy2Plus1>>(
               num_capture_channels));
   std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-      RenderDelayBuffer::Create(config, kSampleRateHz, num_render_channels));
+      RenderDelayBuffer::Create(CreateEnvironment(), config, kSampleRateHz,
+                                num_render_channels));
 
   GetFilterFreq(config.delay.delay_headroom_samples, filter_frequency_response);
 

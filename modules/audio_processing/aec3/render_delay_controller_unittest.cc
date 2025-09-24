@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/audio/echo_canceller3_config.h"
+#include "api/environment/environment_factory.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "modules/audio_processing/aec3/delay_estimate.h"
@@ -66,7 +67,8 @@ TEST(RenderDelayController, DISABLED_NoRenderSignal) {
         for (auto rate : {16000, 32000, 48000}) {
           SCOPED_TRACE(ProduceDebugText(rate));
           std::unique_ptr<RenderDelayBuffer> delay_buffer(
-              RenderDelayBuffer::Create(config, rate, num_render_channels));
+              RenderDelayBuffer::Create(CreateEnvironment(), config, rate,
+                                        num_render_channels));
           std::unique_ptr<RenderDelayController> delay_controller(
               RenderDelayController::Create(config, rate,
                                             /*num_capture_channels*/ 1));
@@ -101,7 +103,8 @@ TEST(RenderDelayController, DISABLED_BasicApiCalls) {
           for (auto rate : {16000, 32000, 48000}) {
             Block render_block(NumBandsForRate(rate), num_render_channels);
             std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-                RenderDelayBuffer::Create(config, rate, num_render_channels));
+                RenderDelayBuffer::Create(CreateEnvironment(), config, rate,
+                                          num_render_channels));
             std::unique_ptr<RenderDelayController> delay_controller(
                 RenderDelayController::Create(EchoCanceller3Config(), rate,
                                               num_capture_channels));
@@ -148,7 +151,8 @@ TEST(RenderDelayController, DISABLED_Alignment) {
                                             num_render_channels,
                                             num_capture_channels));
               std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-                  RenderDelayBuffer::Create(config, rate, num_render_channels));
+                  RenderDelayBuffer::Create(CreateEnvironment(), config, rate,
+                                            num_render_channels));
               std::unique_ptr<RenderDelayController> delay_controller(
                   RenderDelayController::Create(config, rate,
                                                 num_capture_channels));
@@ -211,7 +215,8 @@ TEST(RenderDelayController, DISABLED_NonCausalAlignment) {
                                             num_render_channels,
                                             num_capture_channels));
               std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-                  RenderDelayBuffer::Create(config, rate, num_render_channels));
+                  RenderDelayBuffer::Create(CreateEnvironment(), config, rate,
+                                            num_render_channels));
               std::unique_ptr<RenderDelayController> delay_controller(
                   RenderDelayController::Create(EchoCanceller3Config(), rate,
                                                 num_capture_channels));
@@ -267,7 +272,8 @@ TEST(RenderDelayController, DISABLED_AlignmentWithJitter) {
                                             num_render_channels,
                                             num_capture_channels));
               std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-                  RenderDelayBuffer::Create(config, rate, num_render_channels));
+                  RenderDelayBuffer::Create(CreateEnvironment(), config, rate,
+                                            num_render_channels));
               std::unique_ptr<RenderDelayController> delay_controller(
                   RenderDelayController::Create(config, rate,
                                                 num_capture_channels));
@@ -324,7 +330,7 @@ TEST(RenderDelayControllerDeathTest, DISABLED_WrongSampleRate) {
     SCOPED_TRACE(ProduceDebugText(rate));
     EchoCanceller3Config config;
     std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
-        RenderDelayBuffer::Create(config, rate, 1));
+        RenderDelayBuffer::Create(CreateEnvironment(), config, rate, 1));
     EXPECT_DEATH(
         std::unique_ptr<RenderDelayController>(
             RenderDelayController::Create(EchoCanceller3Config(), rate, 1)),
