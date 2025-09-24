@@ -223,7 +223,7 @@ void ResourceAdaptationProcessor::OnResourceUsageStateMeasured(
     // successfully adapted since - don't log to avoid spam.
     return;
   }
-  RTC_LOG(LS_INFO) << "Resource \"" << resource->Name() << "\" signalled "
+  RTC_LOG(LS_ERROR) << "Resource \"" << resource->Name() << "\" signalled "
                    << ResourceUsageStateToString(usage_state) << ". "
                    << result_and_message.message;
   if (result_and_message.result == MitigationResult::kAdaptationApplied) {
