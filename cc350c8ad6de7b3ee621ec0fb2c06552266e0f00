@@ -16,6 +16,141 @@
       "message": "Please?",
       "revId": "cc350c8ad6de7b3ee621ec0fb2c06552266e0f00",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb1ee90_4856d38f",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-24T08:46:12Z",
+      "side": 1,
+      "message": "Prefer to put new code into new dedicated build target.\n\n(Unittest should be ok to keep in one large build target)",
+      "fixSuggestions": [
+        {
+          "fixId": "df8b33dd_953299cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 739,
+                "startChar": 0,
+                "endLine": 739,
+                "endChar": 0
+              },
+              "replacement": "\nrtc_library(\"windowed_min_filter\") {\n  sources \u003d [ \"numerics/windowed_min_filter.h\" ]\n  deps \u003d [ \":checks\" ]\n}\n"
+            },
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 755,
+                "startChar": 0,
+                "endLine": 756,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 760,
+                "startChar": 0,
+                "endLine": 760,
+                "endChar": 0
+              },
+              "replacement": "    \":windowed_min_filter\",\n"
+            },
+            {
+              "path": "rtc_base/BUILD.gn",
+              "range": {
+                "startLine": 2229,
+                "startChar": 0,
+                "endLine": 2229,
+                "endChar": 0
+              },
+              "replacement": "        \":windowed_min_filter\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc350c8ad6de7b3ee621ec0fb2c06552266e0f00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74ab0d1_8fd6cfae",
+        "filename": "rtc_base/numerics/windowed_min_filter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-24T08:46:12Z",
+      "side": 1,
+      "message": "In webrtc we now have a check and a preference to use designated initializes over aggregate initialization.",
+      "fixSuggestions": [
+        {
+          "fixId": "ac709d3e_1ef1bbb6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/numerics/windowed_min_filter.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "    min_values_.push_back({.value \u003d value, .index \u003d index_});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc350c8ad6de7b3ee621ec0fb2c06552266e0f00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66734f5_8ad732c6",
+        "filename": "test/fuzzers/windowed_min_filter_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-24T08:46:12Z",
+      "side": 1,
+      "message": "Drop \u0027webrtc::\u0027",
+      "fixSuggestions": [
+        {
+          "fixId": "b2cf0c93_50b36443",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzers/windowed_min_filter_fuzzer.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  test::FuzzDataHelper fuzz_data(MakeArrayView(data, size));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc350c8ad6de7b3ee621ec0fb2c06552266e0f00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
