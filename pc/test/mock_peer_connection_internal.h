@@ -379,10 +379,6 @@ class MockPeerConnectionInternal : public PeerConnectionInternal {
               OnSctpDataChannelStateChanged,
               (int channel_id, DataChannelInterface::DataState),
               (override));
-  MOCK_METHOD(NetworkControllerInterface*,
-              GetNetworkController,
-              (),
-              (override));
   MOCK_METHOD(PayloadTypePicker&, payload_type_picker, (), (override));
 };
 
