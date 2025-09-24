@@ -24,6 +24,7 @@
 #include "api/audio/audio_processing.h"
 #include "api/audio/builtin_audio_processing_builder.h"
 #include "api/audio/echo_control.h"
+#include "api/audio/neural_residual_echo_estimator.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
@@ -75,6 +76,15 @@ class MockEchoControlFactory : public EchoControlFactory {
     std::unique_ptr<EchoControl> mock = std::move(next_mock_);
     next_mock_ = std::make_unique<MockEchoControl>();
     return mock;
+  }
+  std::unique_ptr<EchoControl> Create(
+      const Environment& env,
+      int sample_rate_hz,
+      int num_render_channels,
+      int num_capture_channels,
+      NeuralResidualEchoEstimator* neural_residual_echo_estimator) override {
+    return Create(env, sample_rate_hz, num_render_channels,
+                  num_capture_channels);
   }
 
  private:
