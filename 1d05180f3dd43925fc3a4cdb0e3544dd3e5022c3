@@ -16,6 +16,74 @@
       "message": "Please?",
       "revId": "1d05180f3dd43925fc3a4cdb0e3544dd3e5022c3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3471b4_ccacf86e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-24T20:04:21Z",
+      "side": 1,
+      "message": "The libfuzzer is just a build failure.\n+1 to get myself out of the way, but given that you are using a type-independent template, I *really* think you should test with something that is not an int.",
+      "revId": "1d05180f3dd43925fc3a4cdb0e3544dd3e5022c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20a4568_c9003400",
+        "filename": "rtc_base/numerics/windowed_min_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-24T20:04:21Z",
+      "side": 1,
+      "message": "Interesting question: What happens if you Insert(-10) into an int filter?\nIt seems to me that this would cause the min filter to drop from 0 to -10, which may be surprising behavior.",
+      "revId": "1d05180f3dd43925fc3a4cdb0e3544dd3e5022c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368ffeb4_76880fb8",
+        "filename": "rtc_base/numerics/windowed_min_filter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-24T20:04:21Z",
+      "side": 1,
+      "message": "Only testing on int seems like an under-test for a type-independent template.\nSuggest testing with std::string or Timestamp.",
+      "revId": "1d05180f3dd43925fc3a4cdb0e3544dd3e5022c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15f0184_46f7e080",
+        "filename": "rtc_base/numerics/windowed_min_filter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-24T20:04:21Z",
+      "side": 1,
+      "message": "This depends on int() returning zero.",
+      "revId": "1d05180f3dd43925fc3a4cdb0e3544dd3e5022c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
