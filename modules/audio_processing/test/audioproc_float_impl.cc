@@ -789,15 +789,13 @@ EchoCanceller3Config ReadAec3ConfigFromJsonFile(absl::string_view filename) {
 
 void SetDependencies(const SimulationSettings& settings,
                      BuiltinAudioProcessingBuilder& builder) {
-  // Create and set an EchoCanceller3Factory if needed.
-  if (settings.use_aec && *settings.use_aec) {
-    EchoCanceller3Config cfg;
-    if (settings.aec_settings_filename) {
-      if (settings.use_verbose_logging) {
-        std::cout << "Reading AEC Parameters from JSON input." << std::endl;
-      }
-      cfg = ReadAec3ConfigFromJsonFile(*settings.aec_settings_filename);
+  EchoCanceller3Config cfg;
+  if (settings.aec_settings_filename) {
+    if (settings.use_verbose_logging) {
+      std::cout << "Reading AEC Parameters from JSON input." << std::endl;
     }
+    cfg = ReadAec3ConfigFromJsonFile(*settings.aec_settings_filename);
+  }
 
     if (settings.linear_aec_output_filename) {
       cfg.filter.export_linear_aec_output = true;
@@ -809,18 +807,16 @@ void SetDependencies(const SimulationSettings& settings,
       }
       std::cout << Aec3ConfigToJsonString(cfg) << std::endl;
     }
+    builder.SetEchoCancellerConfig(cfg, std::nullopt);
 
-    builder.SetEchoControlFactory(std::make_unique<EchoCanceller3Factory>(cfg));
-  }
-
-  if (settings.neural_echo_residual_estimator_model) {
-    auto model_runner = NeuralResidualEchoEstimatorImpl::LoadTfLiteModel(
-        *settings.neural_echo_residual_estimator_model);
-    RTC_CHECK(model_runner);
-    builder.SetNeuralResidualEchoEstimator(
-        std::make_unique<NeuralResidualEchoEstimatorImpl>(
-            std::move(model_runner)));
-  }
+    if (settings.neural_echo_residual_estimator_model) {
+      auto model_runner = NeuralResidualEchoEstimatorImpl::LoadTfLiteModel(
+          *settings.neural_echo_residual_estimator_model);
+      RTC_CHECK(model_runner);
+      builder.SetNeuralResidualEchoEstimator(
+          std::make_unique<NeuralResidualEchoEstimatorImpl>(
+              std::move(model_runner)));
+    }
 
   if (settings.use_ed && *settings.use_ed) {
     builder.SetEchoDetector(CreateEchoDetector());
