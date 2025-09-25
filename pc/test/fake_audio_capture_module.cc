@@ -52,7 +52,9 @@ FakeAudioCaptureModule::FakeAudioCaptureModule()
       frames_received_(0) {}
 
 FakeAudioCaptureModule::~FakeAudioCaptureModule() {
-  RTC_DCHECK(!initialized_);
+  if (process_thread_) {
+    process_thread_->Stop();
+  }
 }
 
 webrtc::scoped_refptr<FakeAudioCaptureModule> FakeAudioCaptureModule::Create() {
@@ -82,23 +84,18 @@ int32_t FakeAudioCaptureModule::RegisterAudioCallback(
 }
 
 int32_t FakeAudioCaptureModule::Init() {
-  // Initialize is called by the factory method.
-  initialized_ = true;
+  // Initialize is called by the factory method. Safe to ignore this Init call.
   return 0;
 }
 
 int32_t FakeAudioCaptureModule::Terminate() {
-  StopPlayout();
-  StopRecording();
-  if (process_thread_) {
-    process_thread_->Stop();
-  }
-  initialized_ = false;
+  // Clean up in the destructor. No action here, just success.
   return 0;
 }
 
 bool FakeAudioCaptureModule::Initialized() const {
-  return initialized_;
+  RTC_DCHECK_NOTREACHED();
+  return 0;
 }
 
 int16_t FakeAudioCaptureModule::PlayoutDevices() {
@@ -197,8 +194,6 @@ int32_t FakeAudioCaptureModule::StopPlayout() {
   bool start = false;
   {
     webrtc::MutexLock lock(&mutex_);
-    if (!playing_)
-      return 0;
     playing_ = false;
     start = ShouldStartProcessing();
   }
@@ -228,8 +223,6 @@ int32_t FakeAudioCaptureModule::StopRecording() {
   bool start = false;
   {
     webrtc::MutexLock lock(&mutex_);
-    if (!recording_)
-      return 0;
     recording_ = false;
     start = ShouldStartProcessing();
   }
@@ -431,7 +424,6 @@ bool FakeAudioCaptureModule::ShouldStartProcessing() {
 }
 
 void FakeAudioCaptureModule::UpdateProcessing(bool start) {
-  RTC_DCHECK(initialized_);
   if (start) {
     if (!process_thread_) {
       process_thread_ = webrtc::Thread::Create();
