@@ -62,6 +62,54 @@
       },
       "revId": "78e16b8a7eee3026ac782a656b3754b27b1fe486",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5a0988_26f867e5",
+        "filename": "modules/audio_processing/aec3/render_delay_buffer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-25T10:26:34Z",
+      "side": 1,
+      "message": "Thanks! Good point! I really like that variant!\nMy guess is that the accuracy is ok with the old variant but I like the suggested variant more as it removes any doubts that accuracy would be an issue.\n\nAnother aspect is that it is much cheaper in that one division is replaced by a multiplication.",
+      "parentUuid": "4a067042_bc97f3e2",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 344,
+        "endChar": 21
+      },
+      "revId": "78e16b8a7eee3026ac782a656b3754b27b1fe486",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4732d311_941bd63b",
+        "filename": "modules/audio_processing/aec3/render_delay_buffer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-25T10:26:34Z",
+      "side": 1,
+      "message": "Ah, thanks! Good point!",
+      "parentUuid": "400f5658_ee868d16",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 344,
+        "endChar": 20
+      },
+      "revId": "78e16b8a7eee3026ac782a656b3754b27b1fe486",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
