@@ -45,6 +45,8 @@ rtc_source_set("mutex") {
 
 rtc_library("sequence_checker_internal") {
   visibility = [
+    # Not working: ":synchronization_unittests",
+    ":*",
     "../../api:rtc_api_unittests",
     "../../api:sequence_checker",
   ]
@@ -80,10 +82,12 @@ if (rtc_include_tests && rtc_enable_google_benchmarks) {
     testonly = true
     sources = [
       "mutex_unittest.cc",
+      "sequence_checker_internal_unittest.cc",
       "yield_policy_unittest.cc",
     ]
     deps = [
       ":mutex",
+      ":sequence_checker_internal",
       ":yield",
       ":yield_policy",
       "..:checks",
