@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583bb6c8_3289d1d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T12:54:40Z",
+      "side": 1,
+      "message": "with desire to keep int64_t as member representation of the time, this change just slightly prettify RtcEventLogBegin and RtcEvengLogEnd constructors and no longer helps me with another patch currently in draft, so abandoning this minor cleanup.",
+      "revId": "0af1c667fe788f277fa357bff7cd124ef8e50bc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
