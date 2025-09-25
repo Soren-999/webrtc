@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff2a62b4_58c2ca7d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-25T12:07:39Z",
+      "side": 1,
+      "message": "If I understand correctly, a receiver\u0027s `media_channel_` can continue to exist even while we shouldn\u0027t be receiving anything, such as if direction changes to inactive. I don\u0027t know if this is a bug or a feature, but even if this is a bug that seems out of scope of this CL to fix, so not depending on that SGTM. And as discussed we can\u0027t trust direction or currentDirection, so having a new boolean that represents the [[Receptive]] slot sounds good to me.\n\nI don\u0027t think there\u0027s a problem with Insertable Streams, unless you think it\u0027s a valid use case to insert frames into an inactive receiver, but I think even if you use Insertable Streams you would still do valid O/A negotiations (i.e. make it receptive), no?\n\nSo I\u0027m happy to close this comment thread.",
+      "parentUuid": "25359e2a_f63f462d",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ff56690_702a0b6a",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 6

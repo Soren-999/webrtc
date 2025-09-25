@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f45265a_a5bc25bb",
+        "filename": "api/rtp_transceiver_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-25T12:07:39Z",
+      "side": 1,
+      "message": "nit: did the style guide change yet another time or shouldn\u0027t this be \"TODO(https://crbug.com/40821064): Make pure virtual.\" ?",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ad1b46_f5a6eaa5",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-25T12:07:39Z",
+      "side": 1,
+      "message": "This should probably be RTC_GUARDED_BY(thread_)? Probably everything here should, but that\u0027s outside of scope of this CL",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f75390e_35003ffa",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-25T12:07:39Z",
+      "side": 1,
+      "message": "In the spec, we only set [[Receptive]] to true in setLocalDescription(). Which I think makes sense:\n- If we offer to receive, it becomes true \"early\".\n- If we answer to receive, it becomes true after we have accepted the offer, not while the remote offer is pending.\n\nSo I think you should delete this line and all tests should pass anyway IIUC.",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdf8f39_f1d39d63",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
@@ -49,6 +100,41 @@
       "side": 1,
       "message": "Is this deserving of a spec bug?\nIf so, file one and add the link as a comment in this position.",
       "parentUuid": "0fdf8f39_f1d39d63",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3c185c_d9da9d50",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3378,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-25T12:07:39Z",
+      "side": 1,
+      "message": "Spec does mention [[Receptive]] in \"process remote tracks\" and we invoke \"process remote tracks\" from \"Otherwise, (if description is of type \"rollback\") run the following steps:\", so the spec has you covered.\n\nThere is a mistake here though, we should base the receptiveness on [[CurrentDirection]], not [[Direction]] because [[Direction]] does not reflect what we are trying to rollback to, it reflects what the app wants future negotiations to change the direction to.\n\nFor example if currentDirection is \u0027inactive\u0027 and I try to change it to \u0027sendrecv\u0027, doing half of a negotiation and then rolling back should not make it receptive, it should make it non-receptive until the next O/A exchange completes.\n\nPlease add a rollback test that fails with the current code and passes when you change this to current_direction().",
+      "parentUuid": "30048e08_5658173a",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db74caf_bbdf4a9e",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3379,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-25T12:07:39Z",
+      "side": 1,
+      "message": "I noticed something kind of strange with `transceiver.stop()`:\n\nThe spec does NOT say to set [[Receptive]] to false and it does NOT mute the remote track when stop() is called - this is delayed until going from \"stopping\" to \"stopped\", i.e. delayed until we \"process remote tracks\". This is the case despite \"stop receiving media with receiver\" being an immediate step of stop() that is not delayed until O/A time.\n\nIn other words a \"stopping\" transceiver is non-receptive while having [[Receptive]] true and having a track that may be stuck in the unmuted state until O/A completes...\n\nAt first I thought this was an obvious bug, but in the view that only* O/A can mute a track, it actually makes sense to think of [[Receptive]] as something that is only modified in O/A... otherwise rollback becomes a headache if [[Receptive]] does not necessarily align with the [[CurrentDirection]] we\u0027re rolling back to.\n\nSo for now I just want to point this out, but I suggest we leave the CL as-is to be spec-compliant here. In case this weird edge case comes back to bite us in the future.\n\n_(* only: ignoring RTP timeout or BYE.)_",
       "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
