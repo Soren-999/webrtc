@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80943d9_5915d747",
+        "filename": "api/rtp_transceiver_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-25T13:59:47Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/g3doc/style-guide.md;l\u003d70?q\u003dg3doc%2Fstyle-guide.md - yet another time.",
+      "parentUuid": "8f45265a_a5bc25bb",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ad1b46_f5a6eaa5",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b689d27_02251477",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-25T13:59:47Z",
+      "side": 1,
+      "message": "GUARD all the things!",
+      "parentUuid": "10ad1b46_f5a6eaa5",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f75390e_35003ffa",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-09-25T12:07:39Z",
       "side": 1,
       "message": "In the spec, we only set [[Receptive]] to true in setLocalDescription(). Which I think makes sense:\n- If we offer to receive, it becomes true \"early\".\n- If we answer to receive, it becomes true after we have accepted the offer, not while the remote offer is pending.\n\nSo I think you should delete this line and all tests should pass anyway IIUC.",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a9a7d5_6e8b9431",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-25T13:59:47Z",
+      "side": 1,
+      "message": "no, this is applying a remote description which does change local things. Deleting this breaks the renego at the end of SdpOfferAnswerTest.TransceiverReceptive",
+      "parentUuid": "9f75390e_35003ffa",
       "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -118,6 +172,24 @@
       "side": 1,
       "message": "Spec does mention [[Receptive]] in \"process remote tracks\" and we invoke \"process remote tracks\" from \"Otherwise, (if description is of type \"rollback\") run the following steps:\", so the spec has you covered.\n\nThere is a mistake here though, we should base the receptiveness on [[CurrentDirection]], not [[Direction]] because [[Direction]] does not reflect what we are trying to rollback to, it reflects what the app wants future negotiations to change the direction to.\n\nFor example if currentDirection is \u0027inactive\u0027 and I try to change it to \u0027sendrecv\u0027, doing half of a negotiation and then rolling back should not make it receptive, it should make it non-receptive until the next O/A exchange completes.\n\nPlease add a rollback test that fails with the current code and passes when you change this to current_direction().",
       "parentUuid": "30048e08_5658173a",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1bafd5_4b313f9b",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3378,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-25T13:59:47Z",
+      "side": 1,
+      "message": "Initial receptiveness must be based on direction, not current direction because early media? You you can tell me not to listen but I do not have to close my ears because of that :-p\n\nTest added which behaves like I would expect without a code change.",
+      "parentUuid": "3a3c185c_d9da9d50",
       "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
