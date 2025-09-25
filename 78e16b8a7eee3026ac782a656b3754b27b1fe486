@@ -39,6 +39,29 @@
       },
       "revId": "78e16b8a7eee3026ac782a656b3754b27b1fe486",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400f5658_ee868d16",
+        "filename": "modules/audio_processing/aec3/render_delay_buffer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-25T09:06:17Z",
+      "side": 1,
+      "message": "nit: we have `kBlockSizeMs` in `aec3_common.h` for this:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/audio_processing/aec3/aec3_common.h;l\u003d49;drc\u003dc223e2036ebeb2d0f770ccefc9cfb7efce292a47",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 344,
+        "endChar": 20
+      },
+      "revId": "78e16b8a7eee3026ac782a656b3754b27b1fe486",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
