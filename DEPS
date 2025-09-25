@@ -12,7 +12,7 @@ vars = {
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
   'chromium_revision': '6da4010a623148651c081aac49c112dff7c8e9c0',
 
-  # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
+  # Fetch the prrebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
   # the gn arg 'use_clang_coverage').
   'checkout_clang_coverage_tools': False,
