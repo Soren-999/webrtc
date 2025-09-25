@@ -195,6 +195,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce4ea5e_96d01991",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-25T12:11:28Z",
+      "side": 1,
+      "message": "Upon realizing that [[Receptive]] specifically only changes in response to O/A, not even in response to stop(), I think we NECESSARILY have to have `receptive_` be a separate variable and not tied to other internal states, because you can \"stop receiving media on receiver\" while still being [[Receptive]] true - see other comment thread. Closing this one.",
+      "parentUuid": "ff2a62b4_58c2ca7d",
+      "revId": "43bb228c8207f521363ac550be84ff5be9413e9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ff56690_702a0b6a",
