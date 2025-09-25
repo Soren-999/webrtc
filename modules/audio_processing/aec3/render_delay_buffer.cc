@@ -335,7 +335,12 @@ void RenderDelayBufferImpl::SetAudioBufferDelay(int delay_ms) {
   }
 
   // Convert delay from milliseconds to blocks (rounded down).
-  external_audio_buffer_delay_ = delay_ms / 4;
+  constexpr int kNumMsPerBlock = 4;
+  constexpr int kSampleRateForFixedCaptureDelay = 16000;
+  external_audio_buffer_delay_ =
+      (delay_ms + config_.delay.fixed_capture_delay_samples * 1000 /
+                      kSampleRateForFixedCaptureDelay) /
+      kNumMsPerBlock;
 }
 
 bool RenderDelayBufferImpl::HasReceivedBufferDelay() {
