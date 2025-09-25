@@ -115,7 +115,8 @@ class RenderDelayBufferImpl final : public RenderDelayBuffer {
 
 std::atomic<int> RenderDelayBufferImpl::instance_count_ = 0;
 
-RenderDelayBufferImpl::RenderDelayBufferImpl(const EchoCanceller3Config& config,
+RenderDelayBufferImpl::RenderDelayBufferImpl(const Environment& env,
+                                             const EchoCanceller3Config& config,
                                              int sample_rate_hz,
                                              size_t num_render_channels)
     : data_dumper_(new ApmDataDumper(instance_count_.fetch_add(1) + 1)),
@@ -335,7 +336,12 @@ void RenderDelayBufferImpl::SetAudioBufferDelay(int delay_ms) {
   }
 
   // Convert delay from milliseconds to blocks (rounded down).
-  external_audio_buffer_delay_ = delay_ms / 4;
+  constexpr int kNumMsPerBlock = 4;
+  constexpr int kSampleRateForFixedCaptureDelay = 16000;
+  external_audio_buffer_delay_ =
+      (delay_ms + config_.delay.fixed_capture_delay_samples * 1000 /
+                      kSampleRateForFixedCaptureDelay) /
+      kNumMsPerBlock;
 }
 
 bool RenderDelayBufferImpl::HasReceivedBufferDelay() {
@@ -497,10 +503,12 @@ bool RenderDelayBufferImpl::RenderUnderrun() {
 
 }  // namespace
 
-RenderDelayBuffer* RenderDelayBuffer::Create(const EchoCanceller3Config& config,
+RenderDelayBuffer* RenderDelayBuffer::Create(const Environment& env,
+                                             const EchoCanceller3Config& config,
                                              int sample_rate_hz,
                                              size_t num_render_channels) {
-  return new RenderDelayBufferImpl(config, sample_rate_hz, num_render_channels);
+  return new RenderDelayBufferImpl(env, config, sample_rate_hz,
+                                   num_render_channels);
 }
 
 }  // namespace webrtc
