@@ -16,6 +16,645 @@
       "message": "Please?",
       "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d97cfa2_9e08978f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "1st pass.\nDo both of these test helpers need to be committed together?\nMay be be first extend the leaky_bucket_network_queue,\nThen introduce the new generator.",
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e32e1ca_4026cd68",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "min + max \u003d clamp",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7d477052_14de80fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/network_emulation/leaky_bucket_network_queue.cc",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  double p_mark \u003d std::clamp(\n      (sojourn_time - target_ect1_sojourn_time_).seconds\u003cdouble\u003e() /\n          (max_ect1_sojourn_time_ - target_ect1_sojourn_time_)\n              .seconds\u003cdouble\u003e(),\n      0.0, 1.0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9891f7c3_3eb63f15",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "no need to convert to double seconds:\n`TimeDelta / TimeDelta` already uses double division\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/rtc_base/units/unit_base.h#250",
+      "range": {
+        "startLine": 78,
+        "startChar": 57,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f7e5b83_15b6ecb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/network_emulation/leaky_bucket_network_queue.cc",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "               (sojourn_time - target_ect1_sojourn_time_) /\n                   (max_ect1_sojourn_time_ - target_ect1_sojourn_time_)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "867ada13_ba8429a5",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "May be expand this test to show that condition is \u0027MoreOrEqualTo\u0027\nor at least change the test name as a documentation.",
+      "range": {
+        "startLine": 75,
+        "startChar": 66,
+        "endLine": 75,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3628a8a4_cd1ab1e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/network_emulation/leaky_bucket_network_queue_unittest.cc",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "TEST(LeakyBucketNetworkQueueTest,\n     Ect1PacketMarkedCeIfSoujournTimeMoreOrEqualToMax) {\n"
+            },
+            {
+              "path": "api/test/network_emulation/leaky_bucket_network_queue_unittest.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\n  // Enqueue again and test with sojourn time greater than max.\n  queue.EnqueuePacket(packet_info);\n  EXPECT_THAT(\n      queue.DequeuePacket(Timestamp::Seconds(123) + TimeDelta::Millis(11)),\n      Optional(Field(\u0026PacketInFlightInfo::ecn, EcnMarking::kCe)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c43044_ecaf0dcc",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "this condition in the test name looks misleading:\nECT0 packets are never marked as CE",
+      "range": {
+        "startLine": 90,
+        "startChar": 26,
+        "endLine": 90,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad13bf17_59e19179",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/network_emulation/leaky_bucket_network_queue_unittest.cc",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "TEST(LeakyBucketNetworkQueueTest, Ect0PacketNeverMarkedCe) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32804ae2_ce3dd5dc",
+        "filename": "api/test/network_emulation/leaky_bucket_network_queue_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "may be expand the test a bit to demonstrate behavior \u0027LessOrEqual\u0027",
+      "range": {
+        "startLine": 105,
+        "startChar": 42,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6f36852_cc5ec7f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/network_emulation/leaky_bucket_network_queue_unittest.cc",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "     Ect1PacketNotMarkedAsCeIfSoujournTimeLessOrEqualTarget) {\n"
+            },
+            {
+              "path": "api/test/network_emulation/leaky_bucket_network_queue_unittest.cc",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\n  // Re-enqueue and test with less than target sojourn time.\n  queue.EnqueuePacket(packet_info);\n  EXPECT_THAT(\n      queue.DequeuePacket(Timestamp::Seconds(123) + TimeDelta::Millis(4)),\n      Optional(Field(\u0026PacketInFlightInfo::ecn, EcnMarking::kEct1)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4313ab0_9ccb29fb",
+        "filename": "modules/congestion_controller/scream/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "prefer to create BUILD.gn files next to code.",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "19aa75e8_ee376f7c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/BUILD.gn",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "      \"feedback_generator.cc\",\n      \"feedback_generator.h\",\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/BUILD.gn",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    sources \u003d [ \"feedback_generator_unittest.cc\" ]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4ac543_ac4cf83e",
+        "filename": "modules/congestion_controller/scream/test/feedback_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "prefer specify type when iterating over linear container",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "17b29832_263058aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  for (const PacketResult\u0026 packet : feedback.packet_feedbacks) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4826cd66_6a49029c",
+        "filename": "modules/congestion_controller/scream/test/feedback_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "may be\nRTC_CHECK(!network_config.allow_reordering)\n\n(looks a bit odd when boolean are compared with \u003d\u003d)",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f263b340_f123cdd9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.cc",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  RTC_CHECK(!network_config.allow_reordering) \u003c\u003c \"Reordering is not supported\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d264335_aac53d2c",
+        "filename": "modules/congestion_controller/scream/test/feedback_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "do not use terminating underscores for local variable.",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f04ddcc5_5a4c462e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.cc",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  Timestamp end_time \u003d clock.CurrentTime() + max_time;\n  while (clock.CurrentTime() \u003c end_time) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27931cc9_aec2be23",
+        "filename": "modules/congestion_controller/scream/test/feedback_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "you can stream TimeDelta directly",
+      "range": {
+        "startLine": 74,
+        "startChar": 55,
+        "endLine": 74,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2cddbc36_2dc36def",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  RTC_CHECK(false) \u003c\u003c \"No feedback received after \" \u003c\u003c max_time;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd109422_11c3a234",
+        "filename": "modules/congestion_controller/scream/test/feedback_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "Since this is a test class, may be use\nADD_FAILURE instead crashing CHECK",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d74e6f6a_fe16b8f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.cc",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "#include \"testing/gtest/include/gtest/gtest.h\"\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  ADD_FAILURE() \u003c\u003c \"No feedback received after \" \u003c\u003c max_time.ms() \u003c\u003c \"ms\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8caf6d_10582965",
+        "filename": "modules/congestion_controller/scream/test/feedback_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "move this include next to other includes",
+      "fixSuggestions": [
+        {
+          "fixId": "34240f5f_51b75e85",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/test/network_emulation/leaky_bucket_network_queue.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed236e6_429c0951",
+        "filename": "modules/congestion_controller/scream/test/feedback_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "there is already a class `FeedbackGenerator` in the webrtc namespace.\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/api/transport/test/feedback_generator_interface.h#26\n\nPlease pick a unique name",
+      "fixSuggestions": [
+        {
+          "fixId": "e65d2aad_db15301b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "class ScreamFeedbackGenerator {\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  ScreamFeedbackGenerator(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7967760c_6299c461",
+        "filename": "modules/congestion_controller/scream/test/feedback_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-25T11:40:49Z",
+      "side": 1,
+      "message": "so many parameters and lots of them use default values, consider using a struct.\n(in particular that would allow to override e.g., 4th parameter while keeping default value for the 3rd parameter)",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1385a5e_d3f87b34",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/test/feedback_generator.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  struct Config {\n    TimeDelta time_between_feedback \u003d TimeDelta::Millis(25);\n    bool send_as_ect1 \u003d true;\n    std::unique_ptr\u003cNetworkQueue\u003e queue \u003d\n        std::make_unique\u003cLeakyBucketNetworkQueue\u003e(\n            LeakyBucketNetworkQueue::Config{\n                .max_ect1_sojourn_time \u003d TimeDelta::Millis(8),\n                .target_ect1_sojourn_time \u003d TimeDelta::Millis(4)});\n    DataSize packet_size \u003d DataSize::Bytes(1000);\n  };\n\n  FeedbackGenerator(SimulatedNetwork::Config network_config, Config config);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40d995715221b24c14c0ad3fb049b7f5c10d2d2c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
