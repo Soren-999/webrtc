@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9e0fea_905d2c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-25T08:55:09Z",
+      "side": 1,
+      "message": "thanks for this CL, just a small comment",
+      "revId": "78e16b8a7eee3026ac782a656b3754b27b1fe486",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a067042_bc97f3e2",
+        "filename": "modules/audio_processing/aec3/render_delay_buffer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-25T08:55:09Z",
+      "side": 1,
+      "message": "I wonder if \n(delay_ms * kNumSamplesPerMs + config_.delay.fixed_capture_delay_samples )/(kNumMsPerBlock * kNumSamplesPerMs)\n\nwould give you better resolution.",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 344,
+        "endChar": 21
+      },
+      "revId": "78e16b8a7eee3026ac782a656b3754b27b1fe486",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
