@@ -89,7 +89,10 @@ class MockModelRunner : public NeuralResidualEchoEstimatorImpl::ModelRunner {
                                           constants_.frame_size_by_2_plus_1);
   }
 
-  MOCK_METHOD(audioproc::ReeModelMetadata, GetMetadata, (), (const, override));
+  MOCK_METHOD(const audioproc::ReeModelMetadata&,
+              GetMetadata,
+              (),
+              (const, override));
   MOCK_METHOD(bool, Invoke, (), (override));
 
   const ModelConstants constants_;
