@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e964e9_1739c4d2",
+        "filename": "rtc_base/synchronization/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-25T07:59:50Z",
+      "side": 1,
+      "message": "would like this to be fixed before landing",
+      "revId": "5bbbe5876c9521beb2000753d6d3004c0010cbbc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be28a00_0e81a686",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-25T07:59:50Z",
+      "side": 1,
+      "message": "not sure about this. This seems very specific to a problem that we haven\u0027t had until the recent auto sequence checker.",
+      "revId": "5bbbe5876c9521beb2000753d6d3004c0010cbbc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
