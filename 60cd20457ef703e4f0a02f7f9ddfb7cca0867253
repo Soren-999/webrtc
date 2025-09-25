@@ -56,6 +56,30 @@
       },
       "revId": "60cd20457ef703e4f0a02f7f9ddfb7cca0867253",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e894c261_ef2f2c38",
+        "filename": "modules/audio_processing/audio_processing_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-25T08:06:10Z",
+      "side": 1,
+      "message": "We do need it by policy ([style guide](https://google.github.io/styleguide/cppguide.html#Include_What_You_Use)) and police (IWYU bot) since `audio_processing_impl.cc` uses the `NeuralResidualEchoEstimator` symbol.\n\nHistorically in WebRTC, I think we haven\u0027t required the corresponding #include in .cc files if it\u0027s already included in the .h file, but that seems to no longer be the case.",
+      "parentUuid": "b42c48a6_b4863a10",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 53
+      },
+      "revId": "60cd20457ef703e4f0a02f7f9ddfb7cca0867253",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
