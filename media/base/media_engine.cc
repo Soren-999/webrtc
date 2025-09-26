@@ -317,9 +317,12 @@ CompositeMediaEngine::CompositeMediaEngine(
 
 CompositeMediaEngine::~CompositeMediaEngine() = default;
 
-bool CompositeMediaEngine::Init() {
-  voice().Init();
-  return true;
+void CompositeMediaEngine::Start() {
+  voice().Start();
+}
+
+void CompositeMediaEngine::Stop() {
+  voice().Stop();
 }
 
 VoiceEngineInterface& CompositeMediaEngine::voice() {
