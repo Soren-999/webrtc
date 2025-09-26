@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fc3113_7360477a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-26T13:11:38Z",
+      "side": 1,
+      "message": "I\u0027ve checked some places were log an event, in particular all places where we log event regarding incoming or outgoing packet.\npattern is the the same: event_log().Log(std::make_unique\u003cRtcEventSomething\u003e(...));\n\nso the time between event is constructed, and Log function starts processing it should be negligible.",
+      "revId": "c442a3c2b12439e22176242b3c514ebccca4ebaa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
