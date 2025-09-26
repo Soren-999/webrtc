@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ac4119_afb62b09",
+        "filename": "modules/congestion_controller/scream/test/cc_feedback_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-26T09:21:32Z",
+      "side": 1,
+      "message": "This kind of comment is discouraged\n\nhttp://go/c-readability-advice#static-comments",
+      "revId": "bd55e3f22c85944bbb855fde16c683974f839398",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
