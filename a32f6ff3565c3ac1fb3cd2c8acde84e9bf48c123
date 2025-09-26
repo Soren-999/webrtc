@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5ae057_004d598c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-26T21:07:01Z",
+      "side": 1,
+      "message": "I thought that was true too but turns out that even before this change there were _more_ references to RFC 5245 in candidate.h and.cc than there are in webrtc_sdp.h and .cc. However, together with the set of related follow-up changes, this will overall concentrate the knowledge.\n\n```\nWhat\u0027s the point at which we need the SDP serialization of a candidate\nand don\u0027t have access to something that depends on the webrtc_sdp module?\n```\n\nNot sure I fully understand - do you have an example? Access to Candidate would always be required anyway, so needing SDP serialization will have fewer dependencies if it\u0027s a part of the Candidate class (as opposed to requiring both Candidate and webrtc_sdp + possibly some other thing?)",
+      "parentUuid": "9e579fda_d2dc7f2f",
+      "revId": "a32f6ff3565c3ac1fb3cd2c8acde84e9bf48c123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80f999c4_bbc6fff6",
@@ -35,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08469cd8_5d7ddbb5",
+        "filename": "api/candidate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-26T21:07:01Z",
+      "side": 1,
+      "message": "Good point, added.",
+      "parentUuid": "80f999c4_bbc6fff6",
+      "revId": "a32f6ff3565c3ac1fb3cd2c8acde84e9bf48c123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fddd275d_3a67ffc7",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-09-22T13:41:42Z",
       "side": 1,
       "message": "TODO: bug - remove this check and replace the code block in BuildCandidate with AddLine(\"a\u003d\" + candidate.ToCandidateAttribute\n\nUsing debug builds as an unittest is kind of iffy, but it does mean that you implicitly test ToCandidateAttribute by means of all the webrtc_sdp_unittest tests.",
+      "revId": "a32f6ff3565c3ac1fb3cd2c8acde84e9bf48c123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab034b5_04da5c24",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-26T21:07:01Z",
+      "side": 1,
+      "message": "Done. (that change is in the next CL btw)\n\nYes, iffy - my rationale for that is a belt and suspenders approach with moving the code. I figured I\u0027d do it this way temporarily with the aim of catching any potential discrepancies that tests might not. Propagate this patch and then the next step swaps the active implementation and removes the check.",
+      "parentUuid": "fddd275d_3a67ffc7",
       "revId": "a32f6ff3565c3ac1fb3cd2c8acde84e9bf48c123",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
