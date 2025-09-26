@@ -181,6 +181,14 @@ RtcEventLogImpl::EventHistories RtcEventLogImpl::ExtractRecentHistories() {
 void RtcEventLogImpl::Log(std::unique_ptr<RtcEvent> event) {
   RTC_CHECK(event);
   MutexLock lock(&mutex_);
+  // Precision is lowered to minimize the change and behave same way as
+  // constructor does using `TimeMillis`, in particular to postpone updating all
+  // the tests that expects timestamp would be exactly as set in the default
+  // constructor.
+  // TODO: bugs.webrtc.org/439515766 - Simplify by removing rounding letting
+  // rtc event log encoders decide how to better align time.
+  event->SetTimestamp(
+      Timestamp::Millis(env_.clock().TimeInMicroseconds() / 1000));
 
   LogToMemory(std::move(event));
   if (logging_state_started_) {

@@ -242,6 +242,37 @@ TEST_F(RtcEventLogImplTest, RewritesAllConfigEventsOnlyOnRestart) {
   Mock::VerifyAndClearExpectations(encoder_ptr_);
 }
 
+TEST_F(RtcEventLogImplTest, SetsEventTimestampOnLog) {
+  // Silence expected, but unimportant calls for this test.
+  EXPECT_CALL(*encoder_ptr_, EncodeLogStart);
+  EXPECT_CALL(*encoder_ptr_, EncodeLogEnd);
+  // Setup the main expectation of this test.
+  // Right value for the `expected_log_time` would be set later during the test.
+  Timestamp expected_log_time = Timestamp::MinusInfinity();
+  EXPECT_CALL(*encoder_ptr_, OnEncode).WillOnce([&](const RtcEvent& event) {
+    // This should be called after expected_log_time is set.
+    EXPECT_TRUE(expected_log_time.IsFinite());
+    EXPECT_EQ(event.timestamp(), expected_log_time);
+    return "";
+  });
+
+  event_log_.StartLogging(std::make_unique<FakeOutput>(written_data_),
+                          kOutputPeriod.ms());
+  auto event = std::make_unique<FakeEvent>();
+  // Change time to have different time of construction of the event, and
+  // time of logging the event. In production code they are normally about the
+  // same.
+  time_controller_.AdvanceTime(TimeDelta::Millis(100));
+
+  expected_log_time = time_controller_.GetClock()->CurrentTime();
+  event_log_.Log(std::move(event));
+
+  // Cleanup: stop the `event_log_` to wait until all events are written.
+  bool stopped = false;
+  event_log_.StopLogging([&] { stopped = true; });
+  EXPECT_TRUE(time_controller_.Wait([&] { return stopped; }));
+}
+
 TEST_F(RtcEventLogImplTest, SchedulesWriteAfterOutputDurationPassed) {
   event_log_.StartLogging(std::move(output_), kOutputPeriod.ms());
   event_log_.Log(std::make_unique<FakeConfigEvent>());
