@@ -301,11 +301,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
                            const MediaContentDescription* content);
 
  private:
-  MediaEngineInterface* media_engine() const
-      RTC_RUN_ON(context()->worker_thread()) {
-    return context_->media_engine();
-  }
-  ConnectionContext* context() const { return context_; }
+  MediaEngineInterface* media_engine() RTC_RUN_ON(context()->worker_thread());
+  ConnectionContext* context() const { return context_.get(); }
   CodecVendor& codec_vendor() {
     return *codec_lookup_helper_->GetCodecVendor();
   }
@@ -349,7 +346,9 @@ class RtpTransceiver : public RtpTransceiverInterface {
   // because all access on the network thread is within an invoke()
   // from thread_.
   std::unique_ptr<ChannelInterface> channel_ = nullptr;
-  ConnectionContext* const context_;
+  std::unique_ptr<ConnectionContext::MediaEngineReference> media_engine_ref_
+      RTC_GUARDED_BY(context()->worker_thread());
+  scoped_refptr<ConnectionContext> const context_;
   CodecLookupHelper* const codec_lookup_helper_;
   std::vector<RtpCodecCapability> codec_preferences_;
   std::vector<RtpCodecCapability> sendrecv_codec_preferences_;

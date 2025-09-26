@@ -102,9 +102,10 @@ PeerConnectionFactory::PeerConnectionFactory(
     : env_(env),
       context_(context ? context
                        : ConnectionContext::Create(env_, dependencies)),
-      codec_vendor_(context_->media_engine(),
-                    context_->use_rtx(),
-                    env_.field_trials()),
+      codec_vendor_(
+          static_cast<const ConnectionContext*>(context_.get())->media_engine(),
+          context_->use_rtx(),
+          env_.field_trials()),
 
       event_log_factory_(std::move(dependencies->event_log_factory)),
       fec_controller_factory_(std::move(dependencies->fec_controller_factory)),
@@ -194,16 +195,16 @@ scoped_refptr<AudioSourceInterface> PeerConnectionFactory::CreateAudioSource(
 
 bool PeerConnectionFactory::StartAecDump(FILE* file, int64_t max_size_bytes) {
   RTC_DCHECK_RUN_ON(worker_thread());
-  return media_engine()->voice().StartAecDump(FileWrapper(file),
-                                              max_size_bytes);
+  return context_->media_engine_w()->voice().StartAecDump(FileWrapper(file),
+                                                          max_size_bytes);
 }
 
 void PeerConnectionFactory::StopAecDump() {
   RTC_DCHECK_RUN_ON(worker_thread());
-  media_engine()->voice().StopAecDump();
+  context_->media_engine_w()->voice().StopAecDump();
 }
 
-MediaEngineInterface* PeerConnectionFactory::media_engine() const {
+const MediaEngineInterface* PeerConnectionFactory::media_engine() const {
   RTC_DCHECK(context_);
   return context_->media_engine();
 }
@@ -343,7 +344,7 @@ std::unique_ptr<Call> PeerConnectionFactory::CreateCall_w(
   RTC_DCHECK_RUN_ON(worker_thread());
 
   CallConfig call_config(env, network_thread());
-  if (!media_engine() || !context_->call_factory()) {
+  if (!context_->media_engine() || !context_->call_factory()) {
     return nullptr;
   }
   call_config.audio_state = media_engine()->voice().GetAudioState();

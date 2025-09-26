@@ -680,7 +680,7 @@ bool AcceptOfferWithRfc8888(const FieldTrialsView& field_trials) {
 }  // namespace
 
 MediaSessionDescriptionFactory::MediaSessionDescriptionFactory(
-    MediaEngineInterface* media_engine,
+    const MediaEngineInterface* media_engine,
     bool rtx_enabled,
     UniqueRandomIdGenerator* ssrc_generator,
     const TransportDescriptionFactory* transport_desc_factory,

@@ -566,7 +566,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
 
   // ==================================================================
   // Access to pc_ variables
-  MediaEngineInterface* media_engine() const;
+  const MediaEngineInterface* media_engine() const;
   TransceiverList* transceivers();
   const TransceiverList* transceivers() const;
   DataChannelController* data_channel_controller();
