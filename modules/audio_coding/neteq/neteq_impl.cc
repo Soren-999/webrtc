@@ -37,6 +37,7 @@
 #include "api/rtp_packet_infos.h"
 #include "api/scoped_refptr.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "modules/audio_coding/codecs/cng/webrtc_cng.h"
 #include "modules/audio_coding/neteq/accelerate.h"
 #include "modules/audio_coding/neteq/background_noise.h"
@@ -1961,7 +1962,7 @@ int NetEqImpl::ExtractPackets(size_t required_samples,
     TimeDelta processing_time = TimeDelta::Zero();
 
     if (packet->packet_info.has_value() &&
-        !packet->packet_info->receive_time().IsMinusInfinity()) {
+        packet->packet_info->receive_time() > Timestamp::Zero()) {
       processing_time =
           env_.clock().CurrentTime() - packet->packet_info->receive_time();
     }

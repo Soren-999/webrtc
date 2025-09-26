@@ -895,6 +895,8 @@ void NetEqDecodingTestFaxMode::TestJitterBufferDelay(bool apply_packet_loss) {
   int expected_delay = 0;
   int expected_target_delay = 0;
   uint64_t expected_emitted_count = 0;
+  // Start at a non-zero time to always calculate the processing time.
+  clock_.AdvanceTimeMilliseconds(1000);
   while (packets_received < kNumPackets) {
     // Insert packet.
     if (packets_sent < kNumPackets) {
