@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ea8691_0c63a1f6",
+        "filename": "pc/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-26T15:25:27Z",
+      "side": 1,
+      "message": "this is just a by-the-way fix related to iwyu fixes",
+      "revId": "d6ba44a54ea585012e942edae19c9cc9e25fbf1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
