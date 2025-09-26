@@ -26,6 +26,7 @@
 #include "absl/strings/match.h"
 #include "api/field_trials_view.h"
 #include "api/units/data_rate.h"
+#include "api/units/frequency.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
@@ -60,12 +61,13 @@
 
 namespace webrtc {
 namespace {
-const float kEncodeTimeWeigthFactor = 0.5f;
-const size_t kMaxEncodedFrameMapSize = 150;
-const int64_t kMaxEncodedFrameWindowMs = 800;
-const uint32_t kMaxEncodedFrameTimestampDiff = 900000;  // 10 sec.
-const int64_t kBucketSizeMs = 100;
-const size_t kBucketCount = 10;
+constexpr float kEncodeTimeWeigthFactor = 0.5f;
+constexpr size_t kMaxEncodedFrameMapSize = 150;
+constexpr int64_t kMaxEncodedFrameWindowMs = 800;
+constexpr uint32_t kMaxEncodedFrameTimestampDiff = 900000;  // 10 sec.
+constexpr int64_t kBucketSizeMs = 100;
+constexpr size_t kBucketCount = 10;
+constexpr TimeDelta kWindowSize = TimeDelta::Seconds(1);
 
 const char kVp8ForcedFallbackEncoderFieldTrial[] =
     "WebRTC-VP8-Forced-Fallback-Encoder-v2";
@@ -179,7 +181,7 @@ SendStatisticsProxy::SendStatisticsProxy(
       start_(clock->CurrentTime()),
       encode_time_(kEncodeTimeWeigthFactor),
       quality_limitation_reason_tracker_(clock_),
-      media_byte_rate_tracker_(kBucketSizeMs, kBucketCount),
+      media_bitrate_tracker_(kWindowSize),
       encoded_frame_rate_tracker_(kBucketSizeMs, kBucketCount),
       last_num_spatial_layers_(0),
       last_num_simulcast_streams_(0),
@@ -213,7 +215,8 @@ SendStatisticsProxy::UmaSamplesContainer::UmaSamplesContainer(
     Clock* const clock)
     : uma_prefix_(prefix),
       clock_(clock),
-      input_frame_rate_tracker_(100, 10u),
+      num_input_frames_(0),
+      input_frame_rate_tracker_(kWindowSize),
       input_fps_counter_(clock, nullptr, true),
       sent_fps_counter_(clock, nullptr, true),
       total_byte_counter_(clock, nullptr, true),
@@ -780,16 +783,19 @@ void SendStatisticsProxy::OnSuspendChange(bool is_suspended) {
 
 VideoSendStream::Stats SendStatisticsProxy::GetStats() {
   MutexLock lock(&mutex_);
-  PurgeOldStats();
-  stats_.input_frame_rate =
-      uma_container_->input_frame_rate_tracker_.ComputeRate();
-  stats_.frames = uma_container_->input_frame_rate_tracker_.TotalSampleCount();
+  Timestamp now = clock_->CurrentTime();
+  PurgeOldStats(now);
+  stats_.input_frame_rate = uma_container_->input_frame_rate_tracker_.Rate(now)
+                                .value_or(Frequency::Zero())
+                                .hertz();
+  stats_.frames = uma_container_->num_input_frames_;
   stats_.content_type =
       content_type_ == VideoEncoderConfig::ContentType::kRealtimeVideo
           ? VideoContentType::UNSPECIFIED
           : VideoContentType::SCREENSHARE;
   stats_.encode_frame_rate = round(encoded_frame_rate_tracker_.ComputeRate());
-  stats_.media_bitrate_bps = media_byte_rate_tracker_.ComputeRate() * 8;
+  stats_.media_bitrate_bps =
+      media_bitrate_tracker_.Rate(now).value_or(DataRate::Zero()).bps();
   stats_.quality_limitation_durations_ms =
       quality_limitation_reason_tracker_.DurationsMs();
 
@@ -806,8 +812,7 @@ void SendStatisticsProxy::SetStats(const VideoSendStream::Stats& stats) {
   stats_ = stats;
 }
 
-void SendStatisticsProxy::PurgeOldStats() {
-  Timestamp now = clock_->CurrentTime();
+void SendStatisticsProxy::PurgeOldStats(Timestamp now) {
   for (auto& [ssrc, substream] : stats_.substreams) {
     if (now - trackers_[ssrc].resolution_update >= kStatsTimeout) {
       substream.width = 0;
@@ -978,6 +983,7 @@ void SendStatisticsProxy::OnSendEncodedImage(
     const CodecSpecificInfo* codec_info) {
   int simulcast_idx = encoded_image.SimulcastIndex().value_or(0);
   MutexLock lock(&mutex_);
+  Timestamp now = clock_->CurrentTime();
   ++stats_.frames_encoded;
   // The current encode frame rate is based on previously encoded frames.
   double encode_frame_rate = encoded_frame_rate_tracker_.ComputeRate();
@@ -1073,7 +1079,7 @@ void SendStatisticsProxy::OnSendEncodedImage(
     }
   }
 
-  media_byte_rate_tracker_.AddSamples(encoded_image.size());
+  media_bitrate_tracker_.Update(encoded_image.size(), now);
 
   if (uma_container_->InsertEncodedFrame(encoded_image, simulcast_idx)) {
     // First frame seen with this timestamp, track overall fps.
@@ -1115,7 +1121,9 @@ void SendStatisticsProxy::OnEncoderImplementationChanged(
 
 int SendStatisticsProxy::GetInputFrameRate() const {
   MutexLock lock(&mutex_);
-  return round(uma_container_->input_frame_rate_tracker_.ComputeRate());
+  return uma_container_->input_frame_rate_tracker_.Rate(clock_->CurrentTime())
+      .value_or(Frequency::Zero())
+      .hertz();
 }
 
 int SendStatisticsProxy::GetSendFrameRate() const {
@@ -1125,7 +1133,9 @@ int SendStatisticsProxy::GetSendFrameRate() const {
 
 void SendStatisticsProxy::OnIncomingFrame(int width, int height) {
   MutexLock lock(&mutex_);
-  uma_container_->input_frame_rate_tracker_.AddSamples(1);
+  Timestamp now = clock_->CurrentTime();
+  uma_container_->input_frame_rate_tracker_.Update(now);
+  ++uma_container_->num_input_frames_;
   uma_container_->input_fps_counter_.Add(1);
   uma_container_->input_width_counter_.Add(width);
   uma_container_->input_height_counter_.Add(height);
