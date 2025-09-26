@@ -787,7 +787,8 @@ class FakeVideoMediaSendChannel
 class FakeVoiceEngine : public VoiceEngineInterface {
  public:
   FakeVoiceEngine();
-  void Init() override;
+  void Start() override;
+  void Stop() override;
   scoped_refptr<AudioState> GetAudioState() const override;
 
   std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
