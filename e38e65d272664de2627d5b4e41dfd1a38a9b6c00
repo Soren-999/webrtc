@@ -104,6 +104,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb660a9e_ece645de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-27T12:16:09Z",
+      "side": 1,
+      "message": "FYI - I decided to revert that name change and stick to the existing naming scheme in the media code. This isn\u0027t related to the doc about introducing a blocking Terminate method so that shouldn\u0027t be mixed with this CL. I\u0027ve clarified the CL description to reflect this.",
+      "parentUuid": "76af0319_f2dcfa03",
+      "revId": "e38e65d272664de2627d5b4e41dfd1a38a9b6c00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00fd3910_7a01e7ff",
