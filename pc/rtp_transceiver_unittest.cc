@@ -79,7 +79,7 @@ class RtpTransceiverTest : public testing::Test {
   FakeMediaEngine* media_engine() {
     // We know this cast is safe because we supplied the fake implementation
     // in MakeDependencies().
-    return static_cast<FakeMediaEngine*>(context_->media_engine());
+    return static_cast<FakeMediaEngine*>(context_->media_engine_w());
   }
   ConnectionContext* context() { return context_.get(); }
   CodecLookupHelper* codec_lookup_helper() { return &codec_lookup_helper_; }
