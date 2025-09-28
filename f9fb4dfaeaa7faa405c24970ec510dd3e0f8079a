@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8413ab6_78649db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-28T13:48:16Z",
+      "side": 1,
+      "message": "Actually the assignment code will trigger the same check, if I understand the check correctly. The asan test refers to a \"global lock order\" which I think means that for any two locks A and B, either A is acquired before B or B is acquired before A.\nIn this particular case, a sequence\n\na \u003d b;\nb \u003d a;\n\nwith any number of intervening statements will cause a lock order inversion.\nThe trigger is that there exists an operation that locks both the source and destination object, and that there\u0027s no enforced order on sources and destinations.\n\nIn theory, this COULD cause a deadlock if one thread is executing a \u003d b while another thread is executing b \u003d a, so the thread checker isn\u0027t really wrong.\n\nWe could avoid this deadlock in a different way - by locking the source, copying the source variables into a temporary, unlocking the source, locking the destination and writing into the destination. That will not violate consistency within a thread checker, but it might in theory be racy in some situation (not sure which one, and don\u0027t see a situation where the race would matter).",
+      "parentUuid": "f08ba819_4ef90361",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c290fc_4fbc2fdf",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-09-28T09:26:15Z",
       "side": 1,
       "message": "here, you\u0027re testing in the opposite order from the assignment in the task that runs on the tq, but this expectation is for. That\u0027s why it triggers lock inversion checks. Try doing the check in the same order:\n```\nEXPECT_TRUE(object2.HasSameAttachmentForTesting(object1));\n```",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88738c03_70f87be3",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-28T13:48:16Z",
+      "side": 1,
+      "message": "That makes the test dependent on this implementation detail (the chosen lock order). That seems dangerous to me.",
+      "parentUuid": "1e60eaaf_97e41549",
       "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
