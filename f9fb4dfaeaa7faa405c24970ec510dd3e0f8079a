@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08ba819_4ef90361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-28T09:27:04Z",
+      "side": 1,
+      "message": "\"curious\" was meant to be \"curious to hear your thoughts on this\" 😊",
+      "parentUuid": "d466b969_ed979524",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c290fc_4fbc2fdf",
