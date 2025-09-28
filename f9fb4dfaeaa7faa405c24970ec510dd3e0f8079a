@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d466b969_ed979524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-28T09:26:15Z",
+      "side": 1,
+      "message": "Danil - curious\n\nSince the sequence checker test code is very specifically for testing and arguably the tests that caused the asan failures, are unusual and really only for this exact piece of code, my preference is to not go overboard with the additional lock ordering semantics in the follow up CL. But adding Danil for a second opinion.\nMy preference is just to address the small issue with how the test was written, see below.",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c290fc_4fbc2fdf",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-28T09:26:15Z",
+      "side": 1,
+      "message": "remove empty line",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e60eaaf_97e41549",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-28T09:26:15Z",
+      "side": 1,
+      "message": "here, you\u0027re testing in the opposite order from the assignment in the task that runs on the tq, but this expectation is for. That\u0027s why it triggers lock inversion checks. Try doing the check in the same order:\n```\nEXPECT_TRUE(object2.HasSameAttachmentForTesting(object1));\n```",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
