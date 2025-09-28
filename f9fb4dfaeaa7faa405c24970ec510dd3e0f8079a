@@ -54,6 +54,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3116ad_32e910b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-28T14:59:34Z",
+      "side": 1,
+      "message": "just to double check - have you actually verified your statement?\nIf not, try it.",
+      "parentUuid": "f8413ab6_78649db0",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c290fc_4fbc2fdf",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "That makes the test dependent on this implementation detail (the chosen lock order). That seems dangerous to me.",
       "parentUuid": "1e60eaaf_97e41549",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69bcbfd_a7d2bc3b",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-28T14:59:34Z",
+      "side": 1,
+      "message": "Disagree. Testing in the wrong order is what the code does. I don\u0027t think it\u0027s a good idea to add more code that covers it up.",
+      "parentUuid": "88738c03_70f87be3",
       "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
