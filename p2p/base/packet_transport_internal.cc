@@ -26,6 +26,7 @@ PacketTransportInternal::PacketTransportInternal()
     : writable_state_trampoline_(this),
       ready_to_send_trampoline_(this),
       receiving_state_trampoline_(this),
+      sent_packet_trampoline_(this),
       network_route_changed_trampoline_(this) {}
 
 PacketTransportInternal::~PacketTransportInternal() = default;
@@ -50,6 +51,20 @@ void PacketTransportInternal::RegisterReceivedPacketCallback(
 void PacketTransportInternal::DeregisterReceivedPacketCallback(void* id) {
   RTC_DCHECK_RUN_ON(&network_checker_);
   received_packet_callback_list_.RemoveReceivers(id);
+}
+
+void PacketTransportInternal::NotifySentPacket(
+    PacketTransportInternal* transport,
+    const SentPacketInfo& info) {
+  if (processing_sent_packet_) {
+    TaskQueueBase::Current()->PostTask(SafeTask(
+        safety_.flag(),
+        [this, transport, &info] { SignalSentPacket(transport, info); }));
+    return;
+  }
+  processing_sent_packet_ = true;
+  SignalSentPacket(transport, info);
+  processing_sent_packet_ = false;
 }
 
 void PacketTransportInternal::SetOnCloseCallback(

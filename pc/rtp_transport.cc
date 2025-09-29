@@ -70,7 +70,7 @@ void RtpTransport::SetRtpPacketTransport(
     rtp_packet_transport_->DeregisterReceivedPacketCallback(this);
     rtp_packet_transport_->UnsubscribeNetworkRouteChanged(this);
     rtp_packet_transport_->UnsubscribeWritableState(this);
-    rtp_packet_transport_->SignalSentPacket.disconnect(this);
+    rtp_packet_transport_->UnsubscribeSentPacket(this);
     // Reset the network route of the old transport.
     SendNetworkRouteChanged(std::optional<NetworkRoute>());
   }
@@ -92,8 +92,11 @@ void RtpTransport::SetRtpPacketTransport(
         this, [this](PacketTransportInternal* transport) {
           OnWritableState(transport);
         });
-    new_packet_transport->SignalSentPacket.connect(this,
-                                                   &RtpTransport::OnSentPacket);
+    new_packet_transport->SubscribeSentPacket(
+        this,
+        [this](PacketTransportInternal* transport, const SentPacketInfo& info) {
+          OnSentPacket(transport, info);
+        });
     // Set the network route for the new transport.
     SendNetworkRouteChanged(new_packet_transport->network_route());
   }
@@ -113,7 +116,7 @@ void RtpTransport::SetRtcpPacketTransport(
     rtcp_packet_transport_->DeregisterReceivedPacketCallback(this);
     rtcp_packet_transport_->UnsubscribeNetworkRouteChanged(this);
     rtcp_packet_transport_->UnsubscribeWritableState(this);
-    rtcp_packet_transport_->SignalSentPacket.disconnect(this);
+    rtcp_packet_transport_->UnsubscribeSentPacket(this);
     // Reset the network route of the old transport.
     SendNetworkRouteChanged(std::optional<NetworkRoute>());
   }
@@ -135,8 +138,11 @@ void RtpTransport::SetRtcpPacketTransport(
         this, [this](PacketTransportInternal* transport) {
           OnWritableState(transport);
         });
-    new_packet_transport->SignalSentPacket.connect(this,
-                                                   &RtpTransport::OnSentPacket);
+    new_packet_transport->SubscribeSentPacket(
+        this,
+        [this](PacketTransportInternal* transport, const SentPacketInfo& info) {
+          OnSentPacket(transport, info);
+        });
     // Set the network route for the new transport.
     SendNetworkRouteChanged(new_packet_transport->network_route());
   }
