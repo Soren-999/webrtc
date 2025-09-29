@@ -84,6 +84,30 @@
       },
       "revId": "1bb94a1167a90fdd09f8b29ab144764dc85bf548",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b04cd6_aa691875",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-29T11:24:25Z",
+      "side": 1,
+      "message": "drive-by - an alternative approach to that could have been to mark the function to require being called on the worker thread by using RTC_RUN_ON(). That catches incorrect usage at compile time as opposed to runtime.",
+      "parentUuid": "84ad3b32_227b9c99",
+      "range": {
+        "startLine": 2596,
+        "startChar": 10,
+        "endLine": 2596,
+        "endChar": 44
+      },
+      "revId": "1bb94a1167a90fdd09f8b29ab144764dc85bf548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
