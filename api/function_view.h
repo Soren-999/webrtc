@@ -34,8 +34,7 @@
 //   SomeFunction([](int i) { return 2 * i + 1; });
 //
 // Note: FunctionView is tiny (essentially just two pointers) and trivially
-// copyable, so it's probably cheaper to pass it by value than by const
-// reference.
+// copyable, so users should pass it by value than by const reference.
 
 namespace webrtc {
 
@@ -77,27 +76,15 @@ class FunctionView<RetT(ArgT...)> final {
           typename std::remove_reference<F>::type>::type>::value>::type* =
           nullptr>
   FunctionView(F&& f)
-      : call_(f ? CallFunPtr<typename std::remove_pointer<F>::type> : nullptr) {
+      : call_(CallFunPtr<typename std::remove_pointer<F>::type>) {
+    RTC_DCHECK(f);
     f_.fun_ptr = reinterpret_cast<void (*)()>(f);
   }
-
-  // Constructor that accepts nullptr. It creates an empty FunctionView.
-  template <typename F,
-            typename std::enable_if<std::is_same<
-                std::nullptr_t,
-                typename std::remove_cv<F>::type>::value>::type* = nullptr>
-  FunctionView(F&& /* f */) : call_(nullptr) {}
-
-  // Default constructor. Creates an empty FunctionView.
-  FunctionView() : call_(nullptr) {}
 
   RetT operator()(ArgT... args) const {
     RTC_DCHECK(call_);
     return call_(f_, std::forward<ArgT>(args)...);
   }
-
-  // Returns true if we have a function, false if we don't (i.e., we're null).
-  explicit operator bool() const { return !!call_; }
 
  private:
   union VoidUnion {

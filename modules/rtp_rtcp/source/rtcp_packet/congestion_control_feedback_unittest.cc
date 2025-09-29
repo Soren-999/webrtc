@@ -15,8 +15,6 @@
 #include <utility>
 #include <vector>
 
-#include "api/array_view.h"
-#include "api/function_view.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/time_delta.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
@@ -131,8 +129,8 @@ TEST(CongestionControlFeedbackTest, CreateReturnsTrueForBasicPacket) {
 
   Buffer buf(fb.BlockLength());
   size_t position = 0;
-  FunctionView<void(ArrayView<const uint8_t> packet)> callback;
-  EXPECT_TRUE(fb.Create(buf.data(), &position, buf.capacity(), callback));
+  EXPECT_TRUE(fb.Create(buf.data(), &position, buf.capacity(),
+                        [](auto) { ADD_FAILURE(); }));
 }
 
 TEST(CongestionControlFeedbackTest, CanCreateAndParseWithoutPackets) {
