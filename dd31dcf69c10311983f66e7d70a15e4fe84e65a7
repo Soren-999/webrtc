@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3bb349_ed6e9473",
+        "filename": "video/corruption_detection/evaluation/mock_file_based_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-09-29T09:15:23Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "dd31dcf69c10311983f66e7d70a15e4fe84e65a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4568b4f3_f5677d0b",
+        "filename": "video/corruption_detection/evaluation/mock_file_based_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-09-29T09:15:23Z",
+      "side": 1,
+      "message": "Remove webrtc qualification",
+      "revId": "dd31dcf69c10311983f66e7d70a15e4fe84e65a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
