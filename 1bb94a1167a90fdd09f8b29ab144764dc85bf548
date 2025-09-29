@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7345487_04951a18",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-09-29T08:57:42Z",
+      "side": 1,
+      "message": "Please move this CHECK into the function.",
+      "range": {
+        "startLine": 2596,
+        "startChar": 10,
+        "endLine": 2596,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8d1c349_d914f357",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2217,
+                "startChar": 0,
+                "endLine": 2217,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK_RUN_ON(worker_thread_);\n"
+            },
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2596,
+                "startChar": 0,
+                "endLine": 2597,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2600,
+                "startChar": 0,
+                "endLine": 2601,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1bb94a1167a90fdd09f8b29ab144764dc85bf548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
