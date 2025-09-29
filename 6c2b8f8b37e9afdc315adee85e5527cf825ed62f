@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3a07cb_33017aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-29T03:52:34Z",
+      "side": 1,
+      "message": "a \u003d b; b \u003d a will trigger the lock inversion test.",
+      "revId": "6c2b8f8b37e9afdc315adee85e5527cf825ed62f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
