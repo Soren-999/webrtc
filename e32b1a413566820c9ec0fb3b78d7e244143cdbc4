@@ -18,6 +18,215 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a92550_c253591d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-09-29T09:47:35Z",
+      "side": 1,
+      "message": "Great work! Some small nits.",
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d11fe9_f8dcbc86",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-09-29T09:47:35Z",
+      "side": 1,
+      "message": "nit: Remove webrtc::",
+      "fixSuggestions": [
+        {
+          "fixId": "1cdaf008_802836f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/aec3/neural_feature_extractor.cc",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    ArrayView\u003cfloat\u003e input) {\n"
+            },
+            {
+              "path": "modules/audio_processing/aec3/neural_feature_extractor.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "    ArrayView\u003cfloat\u003e input) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91bae9e_35504cfb",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-09-29T09:47:35Z",
+      "side": 1,
+      "message": "nit: Should we make this a constant?",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7cf8c4e4_f315c519",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/aec3/neural_feature_extractor.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "// Exponent used to compress the power spectra.\nconstexpr float kSpectrumCompressionExponent \u003d 0.15f;\n"
+            },
+            {
+              "path": "modules/audio_processing/aec3/neural_feature_extractor.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "                 [](float a) { return std::pow(a, kSpectrumCompressionExponent); });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f454ff89_38fc8e28",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-09-29T09:47:35Z",
+      "side": 1,
+      "message": "nit: Please include new line here and below.",
+      "fixSuggestions": [
+        {
+          "fixId": "ac2e55c9_95e52678",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/aec3/neural_feature_extractor.h",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79dc80d9_b6528283",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-09-29T09:47:35Z",
+      "side": 1,
+      "message": "nit: Are we not already in the webrtc namespace?",
+      "range": {
+        "startLine": 24,
+        "startChar": 40,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "132cff3e_cfb0eba7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/aec3/neural_feature_extractor.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "                                        ArrayView\u003cfloat\u003e input) \u003d 0;\n"
+            },
+            {
+              "path": "modules/audio_processing/aec3/neural_feature_extractor.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "                                ArrayView\u003cfloat\u003e input) override;\n"
+            },
+            {
+              "path": "modules/audio_processing/aec3/neural_feature_extractor.h",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "                                ArrayView\u003cfloat\u003e input) override;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a6c637f_1494f571",
@@ -108,6 +317,78 @@
         "endLine": 45,
         "endChar": 27
       },
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3942019_98ef2242",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-09-29T09:47:35Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t we also test the time domain feature extractor?",
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe01499_6313df4f",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-09-29T09:47:35Z",
+      "side": 1,
+      "message": "nit: Could this be const?",
+      "fixSuggestions": [
+        {
+          "fixId": "2f9f6b0d_ee43d811",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl_unittest.cc",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "        metadata_([]() {\n          audioproc::ReeModelMetadata metadata;\n          metadata.set_version(1);\n          return metadata;\n        }()),\n"
+            },
+            {
+              "path": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl_unittest.cc",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "        output_echo_mask_(constants_.frame_size_by_2_plus_1) {}\n"
+            },
+            {
+              "path": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl_unittest.cc",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "  const audioproc::ReeModelMetadata metadata_;\n"
+            }
+          ]
+        }
+      ],
       "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
