@@ -26,7 +26,9 @@ RTC_EXPORT scoped_refptr<DatagramConnection> CreateDatagramConnection(
     absl::string_view transport_name,
     bool ice_controlling,
     scoped_refptr<RTCCertificate> certificate,
-    std::unique_ptr<DatagramConnection::Observer> observer);
+    std::unique_ptr<DatagramConnection::Observer> observer,
+    DatagramConnection::WireProtocol wire_protocol =
+        DatagramConnection::WireProtocol::kDtlsSrtp);
 
 }  // namespace webrtc
 #endif  // API_DATAGRAM_CONNECTION_FACTORY_H_

@@ -34,6 +34,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
                              bool ice_controlling,
                              scoped_refptr<RTCCertificate> certificate,
                              std::unique_ptr<Observer> observer,
+                             WireProtocol wire_protocol,
                              std::unique_ptr<IceTransportInternal>
                                  custom_ice_transport_internal = nullptr);
 
@@ -43,7 +44,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   void SetRemoteDtlsParameters(absl::string_view digestAlgorithm,
                                const uint8_t* digest,
                                size_t digest_len,
-                               DatagramConnection::SSLRole ssl_role) override;
+                               SSLRole ssl_role) override;
   bool SendPacket(ArrayView<const uint8_t> data) override;
 
   void Terminate(
@@ -59,6 +60,8 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   // RtpPacketSinkInterface
   void OnRtpPacket(const RtpPacketReceived& packet) override;
 
+  void OnDtlsPacket(CopyOnWriteBuffer packet);
+
 #if RTC_DCHECK_IS_ON
   DtlsSrtpTransport* GetDtlsSrtpTransportForTesting() {
     return dtls_srtp_transport_.get();
@@ -68,6 +71,8 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
  private:
   enum class State { kActive, kTerminated };
   State current_state_ = State::kActive;
+
+  const WireProtocol wire_protocol_;
 
   // Note the destruction order of these transport objects must be preserved.
   const std::unique_ptr<PortAllocator> port_allocator_;
