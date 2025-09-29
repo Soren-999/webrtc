@@ -62,6 +62,54 @@
       },
       "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481e3f9e_2e89b0cd",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T09:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d275b782_ca43d0e0",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705d6b3f_9647e635",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T09:35:51Z",
+      "side": 1,
+      "message": "Yes, I had a look but I felt that calling directly the pfft library was simple enough for our case.",
+      "parentUuid": "8a6c637f_1494f571",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
