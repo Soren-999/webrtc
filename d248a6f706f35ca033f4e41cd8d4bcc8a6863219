@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aaa8762_d5082fe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-29T08:07:30Z",
+      "side": 1,
+      "message": "lgtm with the below fixed",
+      "revId": "d248a6f706f35ca033f4e41cd8d4bcc8a6863219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dcf096_3a5f688c",
+        "filename": "rtc_base/proxy_server.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-29T08:07:30Z",
+      "side": 1,
+      "message": "can you add an include for \"absl/functional/any_invocable.h\" too?\nIt\u0027s possible that you\u0027ll need to update a build dependency as well.",
+      "revId": "d248a6f706f35ca033f4e41cd8d4bcc8a6863219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
