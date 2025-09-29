@@ -324,6 +324,14 @@ TEST(AutoDetachingSequenceCheckerTest, CopyOperatorKeepsOldThread) {
   });
   EXPECT_TRUE(object2.HasSameAttachmentForTesting(object1));
 }
+
+TEST(AutoDetachingSequenceCheckerTest, AssignmentOrder) {
+  AutoDetachingSequenceChecker object1;
+  AutoDetachingSequenceChecker object2;
+  object2 = object1;
+  object1 = object2;
+}
+
 #endif  // RTC_DCHECK_IS_ON
 
 #if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID) && RTC_DCHECK_IS_ON
