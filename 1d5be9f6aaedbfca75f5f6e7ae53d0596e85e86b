@@ -16,6 +16,146 @@
       "message": "Ptal",
       "revId": "1d5be9f6aaedbfca75f5f6e7ae53d0596e85e86b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d171f742_acc07464",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T16:15:28Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Keep Sorted: These lines are out of order.\n\nThese lines are out of order.\n\n(e.g., rename to `WebRTC-Bwe-ScreamV2` for consistency with two previous field trials)",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 33
+      },
+      "revId": "1d5be9f6aaedbfca75f5f6e7ae53d0596e85e86b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5247f489_ff740a19",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T16:15:28Z",
+      "side": 1,
+      "message": "what about max_target_bitrate_?\nshouldn\u0027t this be clampled both ways?",
+      "fixSuggestions": [
+        {
+          "fixId": "d2efcb89_374c9b71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "  return std::clamp(target_rate_, min_target_bitrate_, max_target_bitrate_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d5be9f6aaedbfca75f5f6e7ae53d0596e85e86b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15d0c67_9ce31f6a",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T16:15:28Z",
+      "side": 1,
+      "message": "PacketResult",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c02bf64a_61344e59",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "  for (const PacketResult\u0026 packet : received_packets) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d5be9f6aaedbfca75f5f6e7ae53d0596e85e86b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64824418_57682cbc",
+        "filename": "modules/congestion_controller/scream/scream_v2.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T16:15:28Z",
+      "side": 1,
+      "message": "\\`max_segment_size\\` and \\`ref_window_\\`\n(using `` and precise variable names helps a bit with auto-documentations)",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11720a4a_da849cd1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "  // Ratio between `max_segment_size` and `ref_window_`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d5be9f6aaedbfca75f5f6e7ae53d0596e85e86b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

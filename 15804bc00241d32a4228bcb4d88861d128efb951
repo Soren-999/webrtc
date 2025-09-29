@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f18c7c8_7374b29c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T16:15:28Z",
+      "side": 1,
+      "message": "few more style nits, leaving logic review to Björn",
+      "revId": "15804bc00241d32a4228bcb4d88861d128efb951",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
