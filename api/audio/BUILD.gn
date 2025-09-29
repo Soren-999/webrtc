@@ -106,6 +106,7 @@ rtc_library("builtin_audio_processing_builder") {
     "builtin_audio_processing_builder.h",
   ]
   deps = [
+    ":aec3_config",
     ":audio_processing",
     ":echo_control",
     ":neural_residual_echo_estimator_api",
@@ -173,6 +174,31 @@ rtc_source_set("neural_residual_echo_estimator_api") {
   visibility = [ "*" ]
   sources = [ "neural_residual_echo_estimator.h" ]
   deps = [ "..:array_view" ]
+}
+
+if (rtc_enable_protobuf) {
+  rtc_library("neural_residual_echo_estimator_creator") {
+    visibility = [ "*" ]
+    allow_poison = [ "default_neural_residual_echo_estimator" ]
+    configs += [
+      "../../modules/audio_processing:apm_debug_dump",
+      "//third_party/tflite:tflite_config_no_undef",
+    ]
+    sources = [
+      "neural_residual_echo_estimator_creator.cc",
+      "neural_residual_echo_estimator_creator.h",
+    ]
+    deps = [
+      ":neural_residual_echo_estimator_api",
+      "../../modules/audio_processing/aec3:neural_residual_echo_estimator_impl",
+      "//third_party/abseil-cpp/absl/base:nullability",
+    ]
+    if (build_with_chromium) {
+      deps += [ "//third_party/tflite" ]
+    } else {
+      deps += [ "//third_party/tflite:tflite_standalone" ]
+    }
+  }
 }
 
 rtc_library("echo_detector_creator") {
