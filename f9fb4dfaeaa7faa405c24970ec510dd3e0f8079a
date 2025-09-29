@@ -90,6 +90,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "042e7eb9_d65a074c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T09:40:01Z",
+      "side": 1,
+      "message": "Having a mutex, and beeing assignable do not play well together.\n \nif you do `a \u003d b` on one thread, and `b \u003d a` on another thread, then it is very hard not to make it racy:\nif you take both locks at the same time, you risk deadlock.\n\nif you assign through temporary, then result of these two operations might be different:\nboth may become \u0027a\u0027, both may become \u0027b\u0027, or they may swap values (\u0027a\u0027 become \u0027b\u0027 and same time \u0027b\u0027 become \u0027a\u0027).\nEither would be surprising, specially the last one where after assignment values would be different.\n\nIt might be possible to avoid the deadlock by reling on some \u0027random\u0027 unified order of the locks, e.g. take both locks, but in order of their memory address, but that looks too hacky for the current problem.\n\nI think it is better to avoid scenarios where you have \u0027a \u003d b\u0027 and \u0027b \u003d a\u0027 at the same time, if some test does it, then change that particular test.",
+      "parentUuid": "63381a74_22a08b06",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c290fc_4fbc2fdf",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "Disagree. Testing in the wrong order is what the code does. I don\u0027t think it\u0027s a good idea to add more code that covers it up.",
       "parentUuid": "88738c03_70f87be3",
+      "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56633001_5639254a",
+        "filename": "api/sequence_checker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T09:40:01Z",
+      "side": 1,
+      "message": "I\u0027m with Tommi here.\nThis is a sequence checker test, so it is ok for that test to be aware of the sequence checker implementation.\n\n`HasSameAttachmentForTesting` is clearly not designed for generic use, so better not to add additionaly complexity to it.",
+      "parentUuid": "d69bcbfd_a7d2bc3b",
       "revId": "f9fb4dfaeaa7faa405c24970ec510dd3e0f8079a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

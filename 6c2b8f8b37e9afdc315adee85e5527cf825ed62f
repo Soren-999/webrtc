@@ -16,6 +16,67 @@
       "message": "a \u003d b; b \u003d a will trigger the lock inversion test.",
       "revId": "6c2b8f8b37e9afdc315adee85e5527cf825ed62f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5abb7b58_d125d3bc",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T09:40:01Z",
+      "side": 1,
+      "message": "semantically this is an assign operator (operator\u003d)\nWhy introduce it with a new name?",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e54078e6_b6d77061",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/synchronization/sequence_checker_internal.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  SequenceCheckerImpl\u0026 operator\u003d(const SequenceCheckerImpl\u0026 o);\n"
+            },
+            {
+              "path": "rtc_base/synchronization/sequence_checker_internal.h",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "    static_cast\u003cSequenceCheckerImpl\u0026\u003e(*this) \u003d o;\n"
+            },
+            {
+              "path": "rtc_base/synchronization/sequence_checker_internal.h",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "    static_cast\u003cSequenceCheckerImpl\u0026\u003e(*this) \u003d o;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c2b8f8b37e9afdc315adee85e5527cf825ed62f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
