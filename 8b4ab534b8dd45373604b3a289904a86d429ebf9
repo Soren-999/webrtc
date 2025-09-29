@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712f6b7a_135befab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-09-29T10:11:54Z",
+      "side": 1,
+      "message": "Thanks! Sorry for a long review, I was on a vacation. To avoid delays, pay close attention to reviewers\u0027 displayed names. I\u0027m sure mine had \"OOO Sep 28\" in there. Such messages mean that a person is unavailable for review.",
+      "revId": "8b4ab534b8dd45373604b3a289904a86d429ebf9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
