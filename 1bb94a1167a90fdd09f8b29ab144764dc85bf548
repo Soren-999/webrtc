@@ -60,6 +60,30 @@
       ],
       "revId": "1bb94a1167a90fdd09f8b29ab144764dc85bf548",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ad3b32_227b9c99",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 3334152
+      },
+      "writtenOn": "2025-09-29T10:06:55Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e7345487_04951a18",
+      "range": {
+        "startLine": 2596,
+        "startChar": 10,
+        "endLine": 2596,
+        "endChar": 44
+      },
+      "revId": "1bb94a1167a90fdd09f8b29ab144764dc85bf548",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
