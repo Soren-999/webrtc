@@ -127,7 +127,6 @@ int32_t GetWindowState(XAtomCache* cache, ::Window window) {
 
 bool GetWindowList(XAtomCache* cache, FunctionView<bool(::Window)> on_window) {
   RTC_DCHECK(cache);
-  RTC_DCHECK(on_window);
   ::Display* const display = cache->display();
 
   int failed_screens = 0;
