@@ -20,7 +20,7 @@ namespace webrtc {
 namespace {
 
 int CallWith33(FunctionView<int(int)> fv) {
-  return fv ? fv(33) : -1;
+  return fv(33);
 }
 
 int Add33(int x) {
@@ -34,14 +34,12 @@ int Add33(int x) {
 TEST(FunctionViewTest, ImplicitConversion) {
   EXPECT_EQ(38, CallWith33([](int x) { return x + 5; }));
   EXPECT_EQ(66, CallWith33(Add33));
-  EXPECT_EQ(-1, CallWith33(nullptr));
 }
 
 TEST(FunctionViewTest, IntIntLambdaWithoutState) {
   auto f = [](int x) { return x + 1; };
   EXPECT_EQ(18, f(17));
   FunctionView<int(int)> fv(f);
-  EXPECT_TRUE(fv);
   EXPECT_EQ(18, fv(17));
 }
 
@@ -49,7 +47,6 @@ TEST(FunctionViewTest, IntVoidLambdaWithState) {
   int x = 13;
   auto f = [x]() mutable { return ++x; };
   FunctionView<int()> fv(f);
-  EXPECT_TRUE(fv);
   EXPECT_EQ(14, f());
   EXPECT_EQ(15, fv());
   EXPECT_EQ(16, f());
@@ -58,23 +55,12 @@ TEST(FunctionViewTest, IntVoidLambdaWithState) {
 
 TEST(FunctionViewTest, IntIntFunction) {
   FunctionView<int(int)> fv(Add33);
-  EXPECT_TRUE(fv);
   EXPECT_EQ(50, fv(17));
 }
 
 TEST(FunctionViewTest, IntIntFunctionPointer) {
   FunctionView<int(int)> fv(&Add33);
-  EXPECT_TRUE(fv);
   EXPECT_EQ(50, fv(17));
-}
-
-TEST(FunctionViewTest, Null) {
-  // These two call constructors that statically construct null FunctionViews.
-  EXPECT_FALSE(FunctionView<int()>());
-  EXPECT_FALSE(FunctionView<int()>(nullptr));
-
-  // This calls the constructor for function pointers.
-  EXPECT_FALSE(FunctionView<int()>(reinterpret_cast<int (*)()>(0)));
 }
 
 // Ensure that FunctionView handles move-only arguments and return values.
@@ -160,11 +146,8 @@ TEST(FunctionViewTest, CopyConstructorChaining) {
 TEST(FunctionViewTest, CopyAssignmentChaining) {
   auto f17 = [] { return 17; };
   FunctionView<int()> fv1(f17);
-  FunctionView<int()> fv2;
-  EXPECT_TRUE(fv1);
   EXPECT_EQ(17, fv1());
-  EXPECT_FALSE(fv2);
-  fv2 = fv1;
+  FunctionView<int()> fv2 = fv1;
   EXPECT_EQ(17, fv1());
   EXPECT_EQ(17, fv2());
   auto f23 = [] { return 23; };
