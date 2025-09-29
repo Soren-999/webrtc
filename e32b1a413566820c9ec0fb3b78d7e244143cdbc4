@@ -80,6 +80,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c785a6c7_4c35e2a5",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T11:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14d11fe9_f8dcbc86",
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b91bae9e_35504cfb",
@@ -131,6 +149,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47020c7f_1eea57b5",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T11:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b91bae9e_35504cfb",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f454ff89_38fc8e28",
@@ -162,6 +204,24 @@
           ]
         }
       ],
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30b1b6d_14f5bb84",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T11:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f454ff89_38fc8e28",
       "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -223,6 +283,30 @@
           ]
         }
       ],
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f029c7_418a43d8",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T11:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79dc80d9_b6528283",
+      "range": {
+        "startLine": 24,
+        "startChar": 40,
+        "endLine": 24,
+        "endChar": 46
+      },
       "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -338,6 +422,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6817c9af_acf80527",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T11:17:55Z",
+      "side": 1,
+      "message": "Skipping the unittest for such a simple class should be fine. It will also be removed once we move to models that accept spectra features.",
+      "parentUuid": "d3942019_98ef2242",
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fe01499_6313df4f",
@@ -389,6 +491,24 @@
           ]
         }
       ],
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9c4373_84c306c6",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T11:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe01499_6313df4f",
       "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
