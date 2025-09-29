@@ -68,7 +68,7 @@ class PacketBuilder {
 
   RtpPacketReceived Build() {
     auto packetizer =
-        RtpPacketizer::Create(GetVideoCodecType(), payload_, {}, video_header_);
+        RtpPacketizer::Create(kVideoCodecH265, payload_, {}, video_header_);
     packetizer->NextPacket(&packet_to_send_);
     packet_to_send_.SetSequenceNumber(seq_num_);
 
@@ -78,17 +78,6 @@ class PacketBuilder {
   }
 
  private:
-  std::optional<VideoCodecType> GetVideoCodecType() {
-    switch (format_) {
-      case PayloadFormat::kH265: {
-        return kVideoCodecH265;
-      }
-      default:
-        RTC_DCHECK_NOTREACHED();
-        return std::nullopt;
-    }
-  }
-
   const RtpVideoFrameAssembler::PayloadFormat format_;
   uint16_t seq_num_ = 0;
   std::vector<uint8_t> payload_;

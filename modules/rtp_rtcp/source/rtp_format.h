@@ -36,13 +36,13 @@ class RtpPacketizer {
     int single_packet_reduction_len = 0;
   };
 
-  // If type is not set, returns a raw packetizer.
   static std::unique_ptr<RtpPacketizer> Create(
-      std::optional<VideoCodecType> type,
+      VideoCodecType type,
       ArrayView<const uint8_t> payload,
       PayloadSizeLimits limits,
       // Codec-specific details.
-      const RTPVideoHeader& rtp_video_header);
+      const RTPVideoHeader& rtp_video_header,
+      bool use_raw_packetization = false);
 
   virtual ~RtpPacketizer() = default;
 

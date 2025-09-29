@@ -489,7 +489,7 @@ void RTPSenderVideo::AddRtpHeaderExtensions(const RTPVideoHeader& video_header,
 }
 
 bool RTPSenderVideo::SendVideo(int payload_type,
-                               std::optional<VideoCodecType> codec_type,
+                               VideoCodecType codec_type,
                                uint32_t rtp_timestamp,
                                Timestamp capture_time,
                                ArrayView<const uint8_t> payload,
@@ -498,9 +498,6 @@ bool RTPSenderVideo::SendVideo(int payload_type,
                                TimeDelta expected_retransmission_time,
                                std::vector<uint32_t> csrcs) {
   RTC_CHECK_RUNS_SERIALIZED(&send_checker_);
-
-  // TODO(b/446768451): Add a check that Codec type can only be absent when
-  // using raw packetization once downstream projects have been updated.
 
   if (video_header.frame_type == VideoFrameType::kEmptyFrame)
     return true;
@@ -677,9 +674,8 @@ bool RTPSenderVideo::SendVideo(int payload_type,
            "one is required since require_frame_encryptor is set";
   }
 
-  std::unique_ptr<RtpPacketizer> packetizer =
-      RtpPacketizer::Create(raw_packetization_ ? std::nullopt : codec_type,
-                            payload, limits, video_header);
+  std::unique_ptr<RtpPacketizer> packetizer = RtpPacketizer::Create(
+      codec_type, payload, limits, video_header, raw_packetization_);
 
   const size_t num_packets = packetizer->NumPackets();
 
@@ -783,7 +779,7 @@ bool RTPSenderVideo::SendVideo(int payload_type,
 }
 
 bool RTPSenderVideo::SendEncodedImage(int payload_type,
-                                      std::optional<VideoCodecType> codec_type,
+                                      VideoCodecType codec_type,
                                       uint32_t rtp_timestamp,
                                       const EncodedImage& encoded_image,
                                       RTPVideoHeader video_header,
