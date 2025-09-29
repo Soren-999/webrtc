@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "828a343c_151c8b57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-09-29T13:53:58Z",
+      "side": 1,
+      "message": "Fixed! Thanks, sorry that your approvals were removed...",
+      "revId": "0c4f4f7fb7c0c9af91a666d4042fc8dada7635e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
