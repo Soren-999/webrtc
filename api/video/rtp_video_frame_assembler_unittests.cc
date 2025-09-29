@@ -76,7 +76,8 @@ class PacketBuilder {
 
   RtpPacketReceived Build() {
     auto packetizer =
-        RtpPacketizer::Create(GetVideoCodecType(), payload_, {}, video_header_);
+        RtpPacketizer::Create(format_ == PayloadFormat::kRaw,
+                              GetVideoCodecType(), payload_, {}, video_header_);
     packetizer->NextPacket(&packet_to_send_);
     packet_to_send_.SetSequenceNumber(seq_num_);
 
@@ -86,11 +87,8 @@ class PacketBuilder {
   }
 
  private:
-  std::optional<VideoCodecType> GetVideoCodecType() {
+  VideoCodecType GetVideoCodecType() {
     switch (format_) {
-      case PayloadFormat::kRaw: {
-        return std::nullopt;
-      }
       case PayloadFormat::kH264: {
         return kVideoCodecH264;
       }
@@ -109,9 +107,12 @@ class PacketBuilder {
       case PayloadFormat::kGeneric: {
         return kVideoCodecGeneric;
       }
+      case PayloadFormat::kRaw: {
+        return kVideoCodecGeneric;
+      }
     }
     RTC_DCHECK_NOTREACHED();
-    return std::nullopt;
+    return kVideoCodecGeneric;
   }
 
   const RtpVideoFrameAssembler::PayloadFormat format_;
@@ -519,7 +520,8 @@ TEST(RtpVideoFrameAssembler, SeqNumStartAndSeqNumEndSet) {
   limits.max_payload_len = sizeof(kPayload) - 1;
 
   auto packetizer =
-      RtpPacketizer::Create(kVideoCodecGeneric, kPayload, limits, video_header);
+      RtpPacketizer::Create(/*use_raw_packetization=*/false, kVideoCodecGeneric,
+                            kPayload, limits, video_header);
   ASSERT_THAT(packetizer->NumPackets(), Eq(2U));
 
   RtpPacketReceived::ExtensionManager extension_manager;
@@ -568,7 +570,8 @@ TEST(RtpVideoFrameAssembler, SeqNumStartAndSeqNumEndSetWhenPaddingReceived) {
   limits.max_payload_len = sizeof(kPayload) - 1;
 
   auto packetizer =
-      RtpPacketizer::Create(kVideoCodecGeneric, kPayload, limits, video_header);
+      RtpPacketizer::Create(/*use_raw_packetization=*/false, kVideoCodecGeneric,
+                            kPayload, limits, video_header);
   ASSERT_THAT(packetizer->NumPackets(), Eq(2U));
 
   {
