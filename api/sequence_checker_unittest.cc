@@ -12,6 +12,8 @@
 
 #include <functional>
 #include <memory>
+#include <utility>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "api/function_view.h"
@@ -104,9 +106,51 @@ TEST(SequenceCheckerTest, DetachFromTaskQueueAndUseOnThread) {
 }
 
 TEST(SequenceCheckerTest, MethodNotAllowedOnDifferentThreadInDebug) {
-  SequenceChecker sequence_checker;
+  SequenceChecker sequence_checker(SequenceChecker::kAttached);
   RunOnDifferentThread(
       [&] { EXPECT_EQ(sequence_checker.IsCurrent(), !RTC_DCHECK_IS_ON); });
+}
+
+TEST(SequenceCheckerTest, DefaultDetachedMethodAllowedOnDifferentThread) {
+  SequenceChecker sequence_checker;
+#if RTC_DCHECK_IS_ON
+  EXPECT_THAT(ExpectationToString(&sequence_checker),
+              HasSubstr("not attached"));
+#endif
+  RunOnDifferentThread([&] { EXPECT_TRUE(sequence_checker.IsCurrent()); });
+}
+
+TEST(SequenceCheckerTest, MoveSemanticsDetach) {
+  SequenceChecker sequence_checker;
+#if RTC_DCHECK_IS_ON
+  EXPECT_THAT(ExpectationToString(&sequence_checker),
+              HasSubstr("not attached"));
+#endif
+  EXPECT_TRUE(sequence_checker.IsCurrent());
+#if RTC_DCHECK_IS_ON
+  EXPECT_THAT(ExpectationToString(&sequence_checker),
+              HasSubstr("# Expected: TQ:"));
+#endif
+#if RTC_DCHECK_IS_ON
+  // Moving away from `sequence_checker` will detach from the current
+  // context and the `moved_to` checker will alsy be detached.
+  SequenceChecker moved_to(std::move(sequence_checker));
+  EXPECT_THAT(ExpectationToString(&sequence_checker),
+              HasSubstr("not attached"));
+  EXPECT_THAT(ExpectationToString(&moved_to), HasSubstr("not attached"));
+#else
+  // No-op but must compile.
+  std::move(sequence_checker);
+#endif
+}
+
+TEST(SequenceCheckerTest, VectorSupport) {
+  std::vector<SequenceChecker> checkers;
+  checkers.push_back(SequenceChecker());
+#if RTC_DCHECK_IS_ON
+  EXPECT_THAT(ExpectationToString(&checkers[0]), HasSubstr("not attached"));
+#endif
+  EXPECT_TRUE(checkers[0].IsCurrent());
 }
 
 #if RTC_DCHECK_IS_ON
@@ -123,7 +167,7 @@ TEST(SequenceCheckerTest, OnlyCurrentOnOneThread) {
 #endif
 
 TEST(SequenceCheckerTest, MethodNotAllowedOnDifferentTaskQueueInDebug) {
-  SequenceChecker sequence_checker;
+  SequenceChecker sequence_checker(SequenceChecker::kAttached);
   TaskQueueForTest queue;
   queue.SendTask(
       [&] { EXPECT_EQ(sequence_checker.IsCurrent(), !RTC_DCHECK_IS_ON); });
@@ -201,7 +245,7 @@ class TestAnnotations {
 
  private:
   bool test_var_ RTC_GUARDED_BY(&checker_);
-  SequenceChecker checker_;
+  SequenceChecker checker_{SequenceChecker::kAttached};
 };
 
 TEST(SequenceCheckerTest, TestAnnotations) {
