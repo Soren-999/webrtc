@@ -315,18 +315,14 @@ if (rtc_enable_protobuf) {
       "../../../api/audio:neural_residual_echo_estimator_api",
       "../../../rtc_base:checks",
       "../../../rtc_base:logging",
+      "//third_party/abseil-cpp/absl/base:nullability",
       "//third_party/abseil-cpp/absl/strings:string_view",
+      "//third_party/flatbuffers",
     ]
     if (build_with_chromium) {
-      deps += [
-        "//third_party/tflite",
-        "//third_party/tflite:tflite_builtin_op_resolver",
-      ]
+      deps += [ "//third_party/tflite" ]
     } else {
-      deps += [
-        "//third_party/tflite:tflite_builtin_op_resolver_standalone",
-        "//third_party/tflite:tflite_standalone",
-      ]
+      deps += [ "//third_party/tflite:tflite_standalone" ]
     }
   }
 }
@@ -385,6 +381,7 @@ if (rtc_include_tests) {
     defines = []
 
     if (rtc_enable_protobuf) {
+      configs += [ "//third_party/tflite:tflite_config_no_undef" ]
       sources += [
         "adaptive_fir_filter_erl_unittest.cc",
         "adaptive_fir_filter_unittest.cc",
@@ -433,7 +430,13 @@ if (rtc_include_tests) {
       deps += [
         ":neural_residual_echo_estimator_impl",
         ":neural_residual_echo_estimator_proto",
+        "//third_party/flatbuffers",
       ]
+      if (build_with_chromium) {
+        deps += [ "//third_party/tflite:tflite_builtin_op_resolver" ]
+      } else {
+        deps += [ "//third_party/tflite:tflite_builtin_op_resolver_standalone" ]
+      }
     }
 
     if (!build_with_chromium) {
