@@ -12,7 +12,6 @@
 
 #include <cstdint>
 #include <memory>
-#include <optional>
 #include <vector>
 
 #include "api/array_view.h"
@@ -33,17 +32,17 @@
 namespace webrtc {
 
 std::unique_ptr<RtpPacketizer> RtpPacketizer::Create(
-    std::optional<VideoCodecType> type,
+    VideoCodecType type,
     ArrayView<const uint8_t> payload,
     PayloadSizeLimits limits,
     // Codec-specific details.
-    const RTPVideoHeader& rtp_video_header) {
-  if (!type) {
-    // Use raw packetizer.
+    const RTPVideoHeader& rtp_video_header,
+    bool use_raw_packetization) {
+  if (use_raw_packetization) {
     return std::make_unique<RtpPacketizerGeneric>(payload, limits);
   }
 
-  switch (*type) {
+  switch (type) {
     case kVideoCodecH264: {
       const auto& h264 =
           std::get<RTPVideoHeaderH264>(rtp_video_header.video_type_header);

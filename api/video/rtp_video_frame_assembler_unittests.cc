@@ -11,7 +11,6 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
-#include <optional>
 #include <vector>
 
 #include "api/array_view.h"
@@ -76,7 +75,8 @@ class PacketBuilder {
 
   RtpPacketReceived Build() {
     auto packetizer =
-        RtpPacketizer::Create(GetVideoCodecType(), payload_, {}, video_header_);
+        RtpPacketizer::Create(GetVideoCodecType(), payload_, {}, video_header_,
+                              format_ == PayloadFormat::kRaw);
     packetizer->NextPacket(&packet_to_send_);
     packet_to_send_.SetSequenceNumber(seq_num_);
 
@@ -86,11 +86,8 @@ class PacketBuilder {
   }
 
  private:
-  std::optional<VideoCodecType> GetVideoCodecType() {
+  VideoCodecType GetVideoCodecType() {
     switch (format_) {
-      case PayloadFormat::kRaw: {
-        return std::nullopt;
-      }
       case PayloadFormat::kH264: {
         return kVideoCodecH264;
       }
@@ -109,9 +106,12 @@ class PacketBuilder {
       case PayloadFormat::kGeneric: {
         return kVideoCodecGeneric;
       }
+      case PayloadFormat::kRaw: {
+        return kVideoCodecGeneric;
+      }
     }
     RTC_DCHECK_NOTREACHED();
-    return std::nullopt;
+    return kVideoCodecGeneric;
   }
 
   const RtpVideoFrameAssembler::PayloadFormat format_;
