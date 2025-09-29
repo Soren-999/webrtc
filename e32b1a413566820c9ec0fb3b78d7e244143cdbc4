@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa94caf_ebbccdba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-29T09:17:17Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6c637f_1494f571",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-29T09:17:17Z",
+      "side": 1,
+      "message": "Did you have a look at using the `Pffft` wrapper used in AGC2?\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/audio_processing/utility/pffft_wrapper.h;l\u003d24;drc\u003d01aafe81e08aaa63d88c636307084f35e00e1f40\n\nThat encapsulates the manual memory management under a more \"C++\" interface.\n\n\nI\u0027m fine with either approach.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d275b782_ca43d0e0",
+        "filename": "modules/audio_processing/aec3/neural_feature_extractor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-09-29T09:17:17Z",
+      "side": 1,
+      "message": "Trailing underscore?\nhttps://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "e32b1a413566820c9ec0fb3b78d7e244143cdbc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
