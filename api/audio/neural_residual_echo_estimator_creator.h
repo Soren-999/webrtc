@@ -1,0 +1,33 @@
+/*
+ *  Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+ *
+ *  Use of this source code is governed by a BSD-style license
+ *  that can be found in the LICENSE file in the root of the source
+ *  tree. An additional intellectual property rights grant can be found
+ *  in the file PATENTS.  All contributing project authors may
+ *  be found in the AUTHORS file in the root of the source tree.
+ */
+
+#ifndef API_AUDIO_NEURAL_RESIDUAL_ECHO_ESTIMATOR_CREATOR_H_
+#define API_AUDIO_NEURAL_RESIDUAL_ECHO_ESTIMATOR_CREATOR_H_
+
+#include <memory>
+
+#include "absl/base/nullability.h"
+#include "api/audio/neural_residual_echo_estimator.h"
+#include "third_party/tflite/src/tensorflow/lite/core/api/op_resolver.h"
+
+namespace webrtc {
+
+// Returns an instance of the WebRTC implementation of a residual echo detector.
+// Returns nullptr if unable to read the file or initialize a model from the
+// file contents.
+// Beware: This is an experimental API and may change without notice.
+absl_nullable std::unique_ptr<NeuralResidualEchoEstimator>
+CreateNeuralResidualEchoEstimator(
+    absl::string_view tflite_model_path,
+    absl_nonnull std::unique_ptr<tflite::OpResolver> op_resolver);
+
+}  // namespace webrtc
+
+#endif  // API_AUDIO_NEURAL_RESIDUAL_ECHO_ESTIMATOR_CREATOR_H_
