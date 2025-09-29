@@ -19,6 +19,7 @@
 #include "p2p/base/p2p_transport_channel.h"
 #include "p2p/base/port.h"
 #include "p2p/dtls/dtls_transport.h"
+#include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/ssl_stream_adapter.h"
@@ -54,8 +55,10 @@ DatagramConnectionInternal::DatagramConnectionInternal(
     bool ice_controlling,
     scoped_refptr<RTCCertificate> certificate,
     std::unique_ptr<Observer> observer,
+    DatagramConnection::WireProtocol wire_protocol,
     std::unique_ptr<IceTransportInternal> custom_ice_transport_internal)
-    : port_allocator_(std::move(port_allocator)),
+    : wire_protocol_(wire_protocol),
+      port_allocator_(std::move(port_allocator)),
       transport_channel_(
           custom_ice_transport_internal
               ? std::move(custom_ice_transport_internal)
@@ -65,20 +68,37 @@ DatagramConnectionInternal::DatagramConnectionInternal(
                     CreateIceTransportInit(env, port_allocator_.get()))),
       dtls_transport_(make_ref_counted<DtlsTransport>(
           CreateDtlsTransportInternal(env, transport_channel_.get()))),
-      dtls_srtp_transport_(std::make_unique<DtlsSrtpTransport>(
-          /*rtcp_mux_enabled=*/true,
-          env.field_trials())),
+      dtls_srtp_transport_(
+          wire_protocol_ == DatagramConnection::WireProtocol::kDtlsSrtp
+              ? std::make_unique<DtlsSrtpTransport>(/*rtcp_mux_enabled=*/true,
+                                                    env.field_trials())
+              : nullptr),
       observer_(std::move(observer)) {
   RTC_CHECK(observer_);
 
-  dtls_srtp_transport_->SetDtlsTransports(dtls_transport_->internal(),
-                                          /*rtcp_dtls_transport=*/nullptr);
+  if (wire_protocol_ == DatagramConnection::WireProtocol::kDtls) {
+    dtls_transport_->internal()->RegisterReceivedPacketCallback(
+        this, [this](PacketTransportInternal* transport,
+                     const ReceivedIpPacket& packet) {
+          this->OnDtlsPacket(CopyOnWriteBuffer(packet.payload().data(),
+                                               packet.payload().size()));
+        });
+  } else {
+    dtls_srtp_transport_->SetDtlsTransports(dtls_transport_->internal(),
+                                            /*rtcp_dtls_transport=*/nullptr);
+  }
 
   dtls_transport_->ice_transport()->internal()->SubscribeCandidateGathered(
       std::bind_front(&DatagramConnectionInternal::OnCandidateGathered, this));
 
-  dtls_srtp_transport_->SubscribeWritableState(
-      this, [this](bool) { this->OnWritableStatePossiblyChanged(); });
+  if (wire_protocol_ == DatagramConnection::WireProtocol::kDtls) {
+    dtls_transport_->internal()->SubscribeWritableState(
+        this,
+        [this](bool is_writable) { this->OnWritableStatePossiblyChanged(); });
+  } else {
+    dtls_srtp_transport_->SubscribeWritableState(
+        this, [this](bool) { this->OnWritableStatePossiblyChanged(); });
+  }
 
   transport_channel_->SubscribeIceTransportStateChanged(
       [this](IceTransportInternal* transport) {
@@ -102,11 +122,12 @@ DatagramConnectionInternal::DatagramConnectionInternal(
       ice_controlling ? ICEROLE_CONTROLLING : ICEROLE_CONTROLLED);
   dtls_transport_->ice_transport()->internal()->MaybeStartGathering();
 
-  // Match everything for our fixed SSRC (should be everything).
-  RtpDemuxerCriteria demuxer_criteria(/*mid=*/"");
-  demuxer_criteria.ssrcs().insert(kDatagramConnectionSsrc);
-
-  dtls_srtp_transport_->RegisterRtpDemuxerSink(demuxer_criteria, this);
+  if (wire_protocol_ == DatagramConnection::WireProtocol::kDtlsSrtp) {
+    // Match everything for our fixed SSRC (should be everything).
+    RtpDemuxerCriteria demuxer_criteria(/*mid=*/"");
+    demuxer_criteria.ssrcs().insert(kDatagramConnectionSsrc);
+    dtls_srtp_transport_->RegisterRtpDemuxerSink(demuxer_criteria, this);
+  }
 
   RTC_CHECK(dtls_transport_->internal()->SetLocalCertificate(certificate));
 }
@@ -133,8 +154,15 @@ void DatagramConnectionInternal::AddRemoteCandidate(
 }
 
 bool DatagramConnectionInternal::Writable() {
-  return current_state_ == State::kActive &&
-         dtls_transport_->ice_transport()->internal()->writable() &&
+  if (current_state_ != State::kActive) {
+    return false;
+  }
+  if (wire_protocol_ == DatagramConnection::WireProtocol::kDtls) {
+    return dtls_transport_->internal()->writable() &&
+           dtls_transport_->internal()->dtls_state() ==
+               DtlsTransportState::kConnected;
+  }
+  return dtls_transport_->ice_transport()->internal()->writable() &&
          dtls_srtp_transport_->IsSrtpActive();
 }
 
@@ -160,6 +188,13 @@ bool DatagramConnectionInternal::SendPacket(ArrayView<const uint8_t> data) {
 
   if (current_state_ != State::kActive) {
     return false;
+  }
+
+  if (wire_protocol_ == DatagramConnection::WireProtocol::kDtls) {
+    // Directly send the payload inside a DTLS packet.
+    return dtls_transport_->internal()->SendPacket(
+        reinterpret_cast<const char*>(data.data()), data.size(),
+        AsyncSocketPacketOptions());
   }
 
   if (!dtls_srtp_transport_->IsSrtpActive()) {
@@ -189,13 +224,14 @@ void DatagramConnectionInternal::Terminate(
     return;
   }
 
-  dtls_srtp_transport_->UnregisterRtpDemuxerSink(this);
+  if (wire_protocol_ == DatagramConnection::WireProtocol::kDtlsSrtp) {
+    dtls_srtp_transport_->UnregisterRtpDemuxerSink(this);
+  }
   // TODO(crbug.com/443019066): Once we need asynchronous termination, set state
   // to TerminationInProgress here and Terminated later once done.
   current_state_ = State::kTerminated;
   terminate_complete_callback();
 }
-
 void DatagramConnectionInternal::OnCandidateGathered(
     IceTransportInternal*,
     const Candidate& candidate) {
@@ -234,6 +270,13 @@ void DatagramConnectionInternal::OnRtpPacket(const RtpPacketReceived& packet) {
     return;
   }
   observer_->OnPacketReceived(packet.payload());
+}
+
+void DatagramConnectionInternal::OnDtlsPacket(CopyOnWriteBuffer packet) {
+  if (current_state_ != State::kActive) {
+    return;
+  }
+  observer_->OnPacketReceived(packet);
 }
 
 }  // namespace webrtc

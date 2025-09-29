@@ -29,6 +29,11 @@ namespace webrtc {
 // networking internals.
 class RTC_EXPORT DatagramConnection : public RefCountInterface {
  public:
+  enum class WireProtocol {
+    kDtls,
+    kDtlsSrtp,
+  };
+
   class Observer {
    public:
     virtual ~Observer() = default;
