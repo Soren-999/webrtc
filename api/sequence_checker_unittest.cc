@@ -104,7 +104,7 @@ TEST(SequenceCheckerTest, DetachFromTaskQueueAndUseOnThread) {
 }
 
 TEST(SequenceCheckerTest, MethodNotAllowedOnDifferentThreadInDebug) {
-  SequenceChecker sequence_checker;
+  SequenceChecker sequence_checker(SequenceChecker::kAttached);
   RunOnDifferentThread(
       [&] { EXPECT_EQ(sequence_checker.IsCurrent(), !RTC_DCHECK_IS_ON); });
 }
@@ -201,7 +201,7 @@ class TestAnnotations {
 
  private:
   bool test_var_ RTC_GUARDED_BY(&checker_);
-  SequenceChecker checker_;
+  SequenceChecker checker_{SequenceChecker::kAttached};
 };
 
 TEST(SequenceCheckerTest, TestAnnotations) {
