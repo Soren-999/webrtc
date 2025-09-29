@@ -16,6 +16,488 @@
       "message": "Please?",
       "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d553f6_6f0ae64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:15:04Z",
+      "side": 1,
+      "message": "quick shallow 1st pass",
+      "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1abe8fc_91b7aa9d",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:15:04Z",
+      "side": 1,
+      "message": "prefer write type when iterating over linear container, specially when it is not too long.",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8c2ce167_057cddd7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  for (const PacketResult\u0026 packet : msg.PacketsWithFeedback()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ab7d33_b536d7bc",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:15:04Z",
+      "side": 1,
+      "message": "ReceivedWithSendInfo returns vector by value,\nso prefer to save the value.\n\n(using reference works, but relies on complicated \u0027extend lifetime feature of c++\u0027 and not needed here. using value is simpler)",
+      "range": {
+        "startLine": 88,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d41d62fa_4d743ab1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "  const std::vector\u003cPacketResult\u003e received_packets \u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a761907c_af889076",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:15:04Z",
+      "side": 1,
+      "message": "prefer write bugs.webrtc.org/\n\nto make it easier to find the link to the bug\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#comments",
+      "range": {
+        "startLine": 126,
+        "startChar": 11,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0f4a04bc_5ce09547",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "  // TODO: bugs.webrtc.org/447037083 - Implement reference window reduction according\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c498ea_9533102e",
+        "filename": "modules/congestion_controller/scream/scream_v2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:15:04Z",
+      "side": 1,
+      "message": "I suspect it is more natural when min goes before max",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a23aec5f_96a91671",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  void SetTargetBitrateConstraints(DataRate min, DataRate max);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da29a6d2_deb55572",
+        "filename": "modules/congestion_controller/scream/scream_v2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:15:04Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#General_Naming_Rules\n\n“Do not abbreviate by deleting letters within a word.”\n\n(I do not mind shorten reference -\u003e ref as that should be well known for a c++ code, even c++ standard does so with std::ref wrapper)",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46f26bf1_02e3c8e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  DataSize ref_window() const { return ref_window_; }\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "    FieldTrialParameter\u003cDataSize\u003e min_ref_window;\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "    // Headroom for bytes in flight when increasing ref_window_\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    // Determines how much (as a fraction of ref_window) that the ref_window can\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "  void UpdateRefWindowAndTargetRate(const TransportPacketsFeedback\u0026 msg);\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  // Ratio between kMaxSegmentSize and ref_window_.\n  double ref_window_mss_ratio() const {\n    return ref_window_ / params_.max_segment_size.Get();\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  double ref_window_scale_factor_close_to_ref_window_i() const {\n    double scl \u003d ref_window_ \u003e ref_window_i_ ?\n        8.0 * (ref_window_ - ref_window_i_) / ref_window_i_ :\n        8.0 * (ref_window_i_ - ref_window_) / ref_window_i_;\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "  double ref_window_multiplicative_scale_factor() const {\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "        (params_.multiplicative_increase_factor.Get() * ref_window_) /\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "  DataSize ref_window_;\n  // Reference window inflection point.I.e, ref_window_ when congestion was\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "  DataSize ref_window_i_ \u003d DataSize::Bytes(1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffd2e00_0d1e7009",
+        "filename": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:15:04Z",
+      "side": 1,
+      "message": "you planning to remove this before submitting, right?",
+      "fixSuggestions": [
+        {
+          "fixId": "6cc6b6c7_dfc58bc9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dfa4f0_f6ff9472",
+        "filename": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:15:04Z",
+      "side": 1,
+      "message": "in tests prefer CreateTestEnvironment helper from \"test/create_test_environment.h\"\nIt doesn\u0027t support taking clock with ownership, but should be safe to pass it without ownership:\n\nSimulatedClock clock(Timestamp::Seconds(1\u0027234));\nEnvironment env \u003d CreateTestEnvironment({.time \u003d \u0026clock});",
+      "fixSuggestions": [
+        {
+          "fixId": "78d0999b_e718fb10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "#include \"test/create_test_environment.h\"\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  SimulatedClock clock(Timestamp::Seconds(1234));\n  SimulatedClock* clock_ptr \u003d \u0026clock;\n  Environment env \u003d CreateTestEnvironment({.time \u003d \u0026clock});\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  SimulatedClock clock(Timestamp::Seconds(1234));\n  SimulatedClock* clock_ptr \u003d \u0026clock;\n  Environment env \u003d CreateTestEnvironment({.time \u003d \u0026clock});\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "  SimulatedClock clock(Timestamp::Seconds(1234));\n  SimulatedClock* clock_ptr \u003d \u0026clock;\n  Environment env \u003d CreateTestEnvironment({.time \u003d \u0026clock});\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "  SimulatedClock clock(Timestamp::Seconds(1234));\n  SimulatedClock* clock_ptr \u003d \u0026clock;\n  Environment env \u003d CreateTestEnvironment({.time \u003d \u0026clock});\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "  SimulatedClock clock(Timestamp::Seconds(1234));\n  SimulatedClock* clock_ptr \u003d \u0026clock;\n  Environment env \u003d CreateTestEnvironment({.time \u003d \u0026clock});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5c6513d1a43baef2c711a6efbe13c49e26c528a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
