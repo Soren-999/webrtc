@@ -318,15 +318,9 @@ if (rtc_enable_protobuf) {
       "//third_party/abseil-cpp/absl/strings:string_view",
     ]
     if (build_with_chromium) {
-      deps += [
-        "//third_party/tflite",
-        "//third_party/tflite:tflite_builtin_op_resolver",
-      ]
+      deps += [ "//third_party/tflite" ]
     } else {
-      deps += [
-        "//third_party/tflite:tflite_builtin_op_resolver_standalone",
-        "//third_party/tflite:tflite_standalone",
-      ]
+      deps += [ "//third_party/tflite:tflite_standalone" ]
     }
   }
 }
@@ -434,6 +428,11 @@ if (rtc_include_tests) {
         ":neural_residual_echo_estimator_impl",
         ":neural_residual_echo_estimator_proto",
       ]
+      if (build_with_chromium) {
+        deps += [ "//third_party/tflite:tflite_builtin_op_resolver" ]
+      } else {
+        deps += [ "//third_party/tflite:tflite_builtin_op_resolver_standalone" ]
+      }
     }
 
     if (!build_with_chromium) {
