@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "186469ce_8be70c1e",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-29T15:04:12Z",
+      "side": 1,
+      "message": "\u003e I see two scenarios:\n\nboth of these are covered by the test assertions in TransceiverReceptive, first EXPECT_TRUE(transceiver-\u003ereceptive()) and first EXPECT_FALSE(callee_transceiver-\u003ereceptive())\n\nAdded test for \"There is the case where the remote answer rejects the offer\". The transceiver is receptive which is what the local *wants* (but can wait forever to receive packets)",
+      "parentUuid": "31cdb086_28271402",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdf8f39_f1d39d63",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
