@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0608e9d2_8669978c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-29T11:40:23Z",
+      "side": 1,
+      "message": "Taking a step back on this.\n\nWdyt about we do this instead:\n\n* Change SequenceCheckerImpl to be default initialized as detached.\n  (Danil has made the case before that we should do this and I agree)\n\n* Add a move constructor and disallow assignment:\n\n```\n  explicit SequenceChecker(SequenceChecker\u0026\u0026 o) : Impl(std::move(o)) {}\n  SequenceChecker(const SequenceChecker\u0026) \u003d delete;\n  SequenceChecker\u0026 operator\u003d(const SequenceChecker\u0026) \u003d delete;\n  SequenceChecker\u0026 operator\u003d(SequenceChecker\u0026\u0026) \u003d delete;\n```\nwhere:\n```\n  SequenceCheckerImpl(SequenceCheckerImpl\u0026\u0026 o)\n      : SequenceCheckerImpl(/*attach_to_current_thread\u003d*/false) {\n    o.Detach();\n  }\n```\n\nThis would make SequenceChecker compatible with objects that are stored in containers such as std::vector\u003c\u003e [1]. Then mark assignment operators as deleted.\n\nBut besides all of that - I don\u0027t think that IceCandidateCollection needs to have a sequence checker.\n\n[1] - at the moment it seems like the reason for this whole CL is a single call to push_back() inside CloneCandidateCollection().",
+      "revId": "6c2b8f8b37e9afdc315adee85e5527cf825ed62f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5abb7b58_d125d3bc",
         "filename": "rtc_base/synchronization/sequence_checker_internal.h",
         "patchSetId": 3
