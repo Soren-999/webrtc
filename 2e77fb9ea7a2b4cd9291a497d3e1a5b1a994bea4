@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2d35ca_5cd70d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T15:11:22Z",
+      "side": 1,
+      "message": "+1 for RtpSenderVideo interface improvment\n-1 for RtpFormat::Create interface change",
+      "revId": "2e77fb9ea7a2b4cd9291a497d3e1a5b1a994bea4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244147af_0d117503",
+        "filename": "modules/rtp_rtcp/source/rtp_format.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T15:11:22Z",
+      "side": 1,
+      "message": "I agree that `optional\u003cVideoCodecType\u003e` is not a good way to represent desired packetization format,\nbut pair `(VideoCodecType, bool)` doesn\u0027t look like an api improvement to me.\n\ne.g., previously when raw packetization was used, then there was no VideoCodecType.\n\nCould it be simpler to have a separate factory function just for the raw packetizer, or expose `RtpPacketizerGeneric` to be used directly?\n\nAnother option would be to replace `VideoCodecType` with something like \u0027 RtpVideoFrameAssembler::PayloadFormat\u0027 as that enum more accurately represents set of available options (we are not interested in codecs here, but in packetization formats which is not exactly 1:1 )",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "2e77fb9ea7a2b4cd9291a497d3e1a5b1a994bea4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9604a5_5e0aab13",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T15:11:22Z",
+      "side": 1,
+      "message": "This looks slightly cleaner,\n\nSame time it looks redundand to provide both `payload_type` and `codec_type`,\nso maybe `codec_type` can be removed altogether... though that could be a task for a different, more complicated refactoring.",
+      "range": {
+        "startLine": 105,
+        "startChar": 17,
+        "endLine": 106,
+        "endChar": 43
+      },
+      "revId": "2e77fb9ea7a2b4cd9291a497d3e1a5b1a994bea4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f381f3f8_f7648084",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_frame_transformer_delegate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T15:11:22Z",
+      "side": 1,
+      "message": "wonder if this can be an issue when raw packetizer is used.\nHave you checked how MimeType is used and how it is affected when raw packetization is used?",
+      "revId": "2e77fb9ea7a2b4cd9291a497d3e1a5b1a994bea4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
