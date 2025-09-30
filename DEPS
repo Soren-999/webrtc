@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '7a7c070c5c8fa4d2f40e9256d55f3235cfb4f23e',
+  'chromium_revision': 'e61238586e964cf6c0982344bbafdc2742ce7767',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@70110df32813bdd3adf99e1a074895b838d1f86a',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@dabea018d16dfae5e6a3e7eeddac1d288d4c59dc',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@1ff4722dc41ce17262620e5de35ac4bbc570438c',
+    'https://chromium.googlesource.com/chromium/src/testing@923cac4ab541c1389336ec923eb3ba8d9596b3a6',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@10da056ca8a95fafa9dc96b8c157cde100c3124d',
+    'https://chromium.googlesource.com/chromium/src/third_party@78c21c3dbcbb7a3aa5eb365ad25280459752c327',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -488,7 +488,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@91f3df0a20f6d3dd3e2f749b4a2730b68c3d585e',
+    'https://boringssl.googlesource.com/boringssl.git@42d9a13df20d7b005ca0e9d646a47c14cae7ad85',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@a1220f673dc44632e821bd1a217089e5a159a203',
   'src/third_party/catapult':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@cf4c3ce5711b0655657b2e46cdcd27449d030626',
+    'https://chromium.googlesource.com/chromium/src/tools@e104e3871e0842f60606e9e5c66afcbf17d21073',
 
   'src/third_party/espresso': {
       'packages': [
