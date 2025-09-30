@@ -35,8 +35,10 @@ constexpr int kFps = 28;
 // Minimal normal usage at start, then 60s overuse.
 class CpuOveruseTest : public test::CallTest {
  protected:
-  CpuOveruseTest()
-      : CallTest("WebRTC-ForceSimulatedOveruseIntervalMs/1-60000-60000/") {}
+  CpuOveruseTest() {
+    field_trials().Set("WebRTC-ForceSimulatedOveruseIntervalMs",
+                       "1-60000-60000");
+  }
 
   void RunTestAndCheckForAdaptation(
       const DegradationPreference& degradation_preference,
