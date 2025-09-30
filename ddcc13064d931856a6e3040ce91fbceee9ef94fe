@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d04edfe_7a587626",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-30T13:28:52Z",
+      "side": 1,
+      "message": "the current direction is inactive but direction remains recvonly",
+      "parentUuid": "5d9c2058_b6238bdd",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdf8f39_f1d39d63",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
