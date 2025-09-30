@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ec7da93_65e035e7",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-30T13:32:18Z",
+      "side": 1,
+      "message": "Exactly, direction only impacts next createOffer/createAnswer, that\u0027s all it does, it is the O/A methods that have an effect, in this case SLD makes it receptive and SRD makes it non-receptive, it\u0027s not a mistake.",
+      "parentUuid": "9d04edfe_7a587626",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdf8f39_f1d39d63",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
