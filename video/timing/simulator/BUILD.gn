@@ -1,0 +1,88 @@
+# Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+#
+# Use of this source code is governed by a BSD-style license
+# that can be found in the LICENSE file in the root of the source
+# tree. An additional intellectual property rights grant can be found
+# in the file PATENTS.  All contributing project authors may
+# be found in the AUTHORS file in the root of the source tree.
+
+import("//webrtc.gni")
+
+rtc_library("simulator") {
+  public = [
+    "decodability_simulator.h",
+    "rendering_simulator.h",
+  ]
+  sources = [
+    "assembler.cc",
+    "assembler.h",
+    "decodability_simulator.cc",
+    "decodability_simulator.h",
+    "decodability_tracker.cc",
+    "decodability_tracker.h",
+    "rendering_simulator.cc",
+    "rendering_simulator.h",
+    "rendering_tracker.cc",
+    "rendering_tracker.h",
+    "rtc_event_log_driver.cc",
+    "rtc_event_log_driver.h",
+    "utils.cc",
+    "utils.h",
+  ]
+  deps = [
+    "//api:array_view",
+    "//api:field_trials",
+    "//api:field_trials_view",
+    "//api:rtp_headers",
+    "//api:rtp_parameters",
+    "//api:scoped_refptr",
+    "//api:sequence_checker",
+    "//api:time_controller",
+    "//api:transport_api",
+    "//api/environment",
+    "//api/environment:environment_factory",
+    "//api/task_queue",
+    "//api/units:data_size",
+    "//api/units:time_delta",
+    "//api/units:timestamp",
+    "//api/video:encoded_frame",
+    "//api/video:frame_buffer",
+    "//api/video:video_frame",
+    "//api/video:video_rtp_headers",
+    "//call:video_receive_stream_api",
+    "//logging:rtc_event_log_parser",
+    "//logging:rtc_event_rtp_rtcp",
+    "//logging:rtc_event_video",
+    "//modules/rtp_rtcp",
+    "//modules/rtp_rtcp:rtp_rtcp_format",
+    "//modules/video_coding/timing:timing_module",
+    "//rtc_base:checks",
+    "//rtc_base:logging",
+    "//rtc_base:macromagic",
+    "//rtc_base:rtc_numerics",
+    "//test/time_controller",
+    "//third_party/abseil-cpp/absl/algorithm:container",
+    "//third_party/abseil-cpp/absl/base:nullability",
+    "//third_party/abseil-cpp/absl/container:btree",
+    "//third_party/abseil-cpp/absl/container:flat_hash_map",
+    "//video",
+    "//video:task_queue_frame_decode_scheduler",
+    "//video:video_stream_buffer_controller",
+    "//video/render:incoming_video_stream",
+  ]
+}
+
+if (rtc_include_tests) {
+  rtc_library("simulator_tests") {
+    testonly = true
+    sources = [
+      "decodability_simulator_unittest.cc",
+      "rendering_simulator_unittest.cc",
+    ]
+    deps = [
+      ":simulator",
+      "//logging:rtc_event_log_parser",
+      "//test:test_support",
+    ]
+  }
+}
