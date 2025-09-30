@@ -69,7 +69,7 @@
 #include "test/mock_transport.h"
 #include "test/scenario/scenario.h"
 #include "test/scenario/scenario_config.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 #include "video/config/video_encoder_config.h"
 #include "video/send_statistics_proxy.h"
 

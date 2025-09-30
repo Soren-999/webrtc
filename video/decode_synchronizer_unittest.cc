@@ -23,7 +23,7 @@
 #include "system_wrappers/include/clock.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 #include "video/frame_decode_scheduler.h"
 #include "video/frame_decode_timing.h"
 

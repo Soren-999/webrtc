@@ -67,7 +67,7 @@
 #include "test/rtp_file_reader.h"
 #include "test/run_test.h"
 #include "test/testsupport/frame_writer.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 #include "test/video_renderer.h"
 #include "test/video_test_constants.h"
 

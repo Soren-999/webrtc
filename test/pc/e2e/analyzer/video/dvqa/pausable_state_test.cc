@@ -10,32 +10,26 @@
 
 #include "test/pc/e2e/analyzer/video/dvqa/pausable_state.h"
 
-#include <memory>
-
-#include "api/test/time_controller.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "system_wrappers/include/clock.h"
 #include "test/gtest.h"
-#include "test/time_controller/simulated_time_controller.h"
 
 namespace webrtc {
 namespace {
 
 class PausableStateTest : public testing::Test {
  protected:
-  PausableStateTest()
-      : time_controller_(std::make_unique<GlobalSimulatedTimeController>(
-            Timestamp::Seconds(1000))) {}
+  PausableStateTest() : simulated_clock_(Timestamp::Seconds(1000)) {}
 
-  void AdvanceTime(TimeDelta time) { time_controller_->AdvanceTime(time); }
+  void AdvanceTime(TimeDelta time) { simulated_clock_.AdvanceTime(time); }
 
-  Clock* GetClock() { return time_controller_->GetClock(); }
+  Clock* GetClock() { return &simulated_clock_; }
 
-  Timestamp Now() const { return time_controller_->GetClock()->CurrentTime(); }
+  Timestamp Now() { return simulated_clock_.CurrentTime(); }
 
  private:
-  std::unique_ptr<TimeController> time_controller_;
+  SimulatedClock simulated_clock_;
 };
 
 TEST_F(PausableStateTest, NewIsActive) {

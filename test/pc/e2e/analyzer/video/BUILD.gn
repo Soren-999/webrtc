@@ -299,7 +299,6 @@ if (!build_with_chromium) {
       "../../../../../rtc_base:logging",
       "../../../../../rtc_base:macromagic",
       "../../../../../rtc_base/synchronization:mutex",
-      "../../../../../rtc_base/synchronization:mutex",
       "../../../../../system_wrappers",
       "//third_party/abseil-cpp/absl/flags:flag",
       "//third_party/abseil-cpp/absl/strings:string_view",
@@ -467,7 +466,7 @@ if (rtc_include_tests) {
       "../../../../../common_video",
       "../../../../../rtc_base:timeutils",
       "../../../../../system_wrappers",
-      "../../../../time_controller",
+      "../../../../time_controller:global_time_controller",
       "//third_party/abseil-cpp/absl/strings:string_view",
     ]
   }
@@ -559,7 +558,7 @@ if (rtc_include_tests) {
         "../../../../../rtc_base:threading",
         "../../../../../rtc_tools:video_quality_analysis",
         "../../../../../system_wrappers",
-        "../../../../time_controller",
+        "../../../../time_controller:global_time_controller",
         "//third_party/abseil-cpp/absl/strings:string_view",
       ]
     }

@@ -123,7 +123,7 @@ if (rtc_include_tests) {
       "../../test:create_test_field_trials",
       "../../test:rtc_expect_death",
       "../../test:test_support",
-      "../../test/time_controller",
+      "../../test/time_controller:global_time_controller",
       "../config:encoder_config",
       "//third_party/abseil-cpp/absl/functional:any_invocable",
     ]

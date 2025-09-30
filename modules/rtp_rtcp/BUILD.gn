@@ -719,7 +719,7 @@ if (rtc_include_tests) {
       "../../test:rtp_test_utils",
       "../../test:run_loop",
       "../../test:test_support",
-      "../../test/time_controller",
+      "../../test/time_controller:global_time_controller",
       "../audio_coding:audio_coding_module_typedefs",
       "../video_coding:codec_globals_headers",
       "//testing/gtest",
