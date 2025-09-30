@@ -68,7 +68,7 @@ if (rtc_include_tests) {
       "../../../rtc_base:gunit_helpers",
       "../../../rtc_base:threading",
       "../../../test:test_support",
-      "../../../test/time_controller",
+      "../../../test/time_controller:global_time_controller",
       "../public:socket",
       "../public:types",
     ]

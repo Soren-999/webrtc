@@ -104,7 +104,7 @@ if (rtc_include_tests) {
       "../../../test:mock_transport",
       "../../../test:run_loop",
       "../../../test:test_support",
-      "../../../test/time_controller",
+      "../../../test/time_controller:global_time_controller",
     ]
   }
 
@@ -133,7 +133,7 @@ if (rtc_include_tests) {
       "../../../test:mock_transport",
       "../../../test:run_loop",
       "../../../test:test_support",
-      "../../../test/time_controller",
+      "../../../test/time_controller:global_time_controller",
     ]
   }
 }

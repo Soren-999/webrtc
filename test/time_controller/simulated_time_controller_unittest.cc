@@ -41,7 +41,7 @@ TEST(SimulatedTimeControllerTest, TaskIsStoppedOnStop) {
   const TimeDelta kLongInterval = TimeDelta::Millis(20);
   const int kShortIntervalCount = 4;
   const int kMargin = 1;
-  GlobalSimulatedTimeController time_simulation(kStartTime);
+  SimulatedTimeController time_simulation(kStartTime);
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> task_queue =
       time_simulation.GetTaskQueueFactory()->CreateTaskQueue(
           "TestQueue", TaskQueueFactory::Priority::NORMAL);
@@ -66,7 +66,7 @@ TEST(SimulatedTimeControllerTest, TaskIsStoppedOnStop) {
 
 TEST(SimulatedTimeControllerTest, TaskCanStopItself) {
   std::atomic_int counter(0);
-  GlobalSimulatedTimeController time_simulation(kStartTime);
+  SimulatedTimeController time_simulation(kStartTime);
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> task_queue =
       time_simulation.GetTaskQueueFactory()->CreateTaskQueue(
           "TestQueue", TaskQueueFactory::Priority::NORMAL);
@@ -96,7 +96,7 @@ TEST(SimulatedTimeControllerTest, Example) {
       });
     }
   };
-  GlobalSimulatedTimeController time_simulation(kStartTime);
+  SimulatedTimeController time_simulation(kStartTime);
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> task_queue =
       time_simulation.GetTaskQueueFactory()->CreateTaskQueue(
           "TestQueue", TaskQueueFactory::Priority::NORMAL);
@@ -115,7 +115,7 @@ TEST(SimulatedTimeControllerTest, Example) {
 }
 
 TEST(SimulatedTimeControllerTest, DelayTaskRunOnTime) {
-  GlobalSimulatedTimeController time_simulation(kStartTime);
+  SimulatedTimeController time_simulation(kStartTime);
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> task_queue =
       time_simulation.GetTaskQueueFactory()->CreateTaskQueue(
           "TestQueue", TaskQueueFactory::Priority::NORMAL);
@@ -129,7 +129,7 @@ TEST(SimulatedTimeControllerTest, DelayTaskRunOnTime) {
 }
 
 TEST(SimulatedTimeControllerTest, ThreadYeildsOnSynchronousCall) {
-  GlobalSimulatedTimeController sim(kStartTime);
+  SimulatedTimeController sim(kStartTime);
   auto main_thread = sim.GetMainThread();
   auto t2 = sim.CreateThread("thread", nullptr);
   bool task_has_run = false;
@@ -151,7 +151,7 @@ TEST(SimulatedTimeControllerTest, ThreadYeildsOnSynchronousCall) {
 }
 
 TEST(SimulatedTimeControllerTest, SkipsDelayedTaskForward) {
-  GlobalSimulatedTimeController sim(kStartTime);
+  SimulatedTimeController sim(kStartTime);
   auto main_thread = sim.GetMainThread();
   constexpr auto duration_during_which_nothing_runs = TimeDelta::Seconds(2);
   constexpr auto shorter_duration = TimeDelta::Seconds(1);

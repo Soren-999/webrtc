@@ -83,11 +83,9 @@ if (rtc_include_tests) {
     deps = [
       ":pausable_state",
       "../../../../..:test_support",
-      "../../../../../../api:time_controller",
       "../../../../../../api/units:time_delta",
       "../../../../../../api/units:timestamp",
       "../../../../../../system_wrappers",
-      "../../../../../time_controller",
     ]
   }
 
@@ -98,12 +96,10 @@ if (rtc_include_tests) {
       ":frames_storage",
       "../../../../..:test_support",
       "../../../../../../api:scoped_refptr",
-      "../../../../../../api:time_controller",
       "../../../../../../api/units:time_delta",
       "../../../../../../api/units:timestamp",
       "../../../../../../api/video:video_frame",
       "../../../../../../system_wrappers",
-      "../../../../../time_controller",
     ]
   }
 }

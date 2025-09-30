@@ -630,7 +630,7 @@ if (rtc_enable_protobuf) {
         "../test:fileutils",
         "../test:test_support",
         "../test/logging:log_writer",
-        "../test/time_controller",
+        "../test/time_controller:global_time_controller",
         "//testing/gtest",
         "//third_party/abseil-cpp/absl/algorithm:container",
         "//third_party/abseil-cpp/absl/memory",

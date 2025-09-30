@@ -64,8 +64,7 @@ VideoFrame CreateFrame() {
       .build();
 }
 
-VideoFrame CreateFrameWithTimestamps(
-    GlobalSimulatedTimeController* time_controller) {
+VideoFrame CreateFrameWithTimestamps(SimulatedTimeController* time_controller) {
   return VideoFrame::Builder()
       .set_video_frame_buffer(
           make_ref_counted<NV12Buffer>(/*width=*/16, /*height=*/16))
@@ -91,7 +90,7 @@ class MockCallback : public FrameCadenceAdapterInterface::Callback {
 
 TEST(FrameCadenceAdapterTest, CountsOutstandingFramesToProcess) {
   FieldTrials no_field_trials = CreateTestFieldTrials();
-  GlobalSimulatedTimeController time_controller(Timestamp::Millis(1));
+  SimulatedTimeController time_controller(Timestamp::Millis(1));
   MockCallback callback;
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -108,7 +107,7 @@ TEST(FrameCadenceAdapterTest, CountsOutstandingFramesToProcess) {
 
 TEST(FrameCadenceAdapterTest, FrameRateFollowsRateStatisticsByDefault) {
   FieldTrials no_field_trials = CreateTestFieldTrials();
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   MockCallback callback;
   adapter->Initialize(&callback);
@@ -132,7 +131,7 @@ TEST(FrameCadenceAdapterTest, FrameRateFollowsRateStatisticsByDefault) {
 }
 
 TEST(FrameCadenceAdapterTest, FrameRateFollowsMaxFpsWhenZeroHertzActivated) {
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   MockCallback callback;
@@ -151,7 +150,7 @@ TEST(FrameCadenceAdapterTest, FrameRateFollowsMaxFpsWhenZeroHertzActivated) {
 }
 
 TEST(FrameCadenceAdapterTest, ZeroHertzAdapterSupportsMaxFpsChange) {
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   MockCallback callback;
@@ -177,7 +176,7 @@ TEST(FrameCadenceAdapterTest, ZeroHertzAdapterSupportsMaxFpsChange) {
 
 TEST(FrameCadenceAdapterTest,
      FrameRateFollowsRateStatisticsAfterZeroHertzDeactivated) {
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   MockCallback callback;
@@ -209,7 +208,7 @@ TEST(FrameCadenceAdapterTest,
 
 TEST(FrameCadenceAdapterTest, ForwardsFramesDelayed) {
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -239,7 +238,7 @@ TEST(FrameCadenceAdapterTest, ForwardsFramesDelayed) {
 }
 
 TEST(FrameCadenceAdapterTest, DelayedProcessingUnderSlightContention) {
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   MockCallback callback;
@@ -262,7 +261,7 @@ TEST(FrameCadenceAdapterTest, DelayedProcessingUnderSlightContention) {
 }
 
 TEST(FrameCadenceAdapterTest, DelayedProcessingUnderHeavyContention) {
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   MockCallback callback;
@@ -292,7 +291,7 @@ TEST(FrameCadenceAdapterTest, RepeatsFramesDelayed) {
   // `time_controller` initialization constant to something arbitrary which is
   // not 0.
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Millis(47892223));
+  SimulatedTimeController time_controller(Timestamp::Millis(47892223));
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -340,7 +339,7 @@ TEST(FrameCadenceAdapterTest, RepeatsFramesDelayed) {
 
 TEST(FrameCadenceAdapterTest, SetsIsRepeatFrameFlag) {
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Millis(47892223));
+  SimulatedTimeController time_controller(Timestamp::Millis(47892223));
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -386,7 +385,7 @@ TEST(FrameCadenceAdapterTest,
   // and verify that the timestamp modifying logic doesn't depend on the current
   // time.
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Millis(4711));
+  SimulatedTimeController time_controller(Timestamp::Millis(4711));
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -420,7 +419,7 @@ TEST(FrameCadenceAdapterTest, StopsRepeatingFramesDelayed) {
   // At 2.5s, we schedule another new frame.
   // At 3.5s, we receive this frame.
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -449,7 +448,7 @@ TEST(FrameCadenceAdapterTest, StopsRepeatingFramesDelayed) {
 
 TEST(FrameCadenceAdapterTest, RequestsRefreshFrameOnKeyFrameRequestWhenNew) {
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -468,7 +467,7 @@ TEST(FrameCadenceAdapterTest, RequestsRefreshFrameOnKeyFrameRequestWhenNew) {
 
 TEST(FrameCadenceAdapterTest, IgnoresKeyFrameRequestShortlyAfterFrame) {
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -484,7 +483,7 @@ TEST(FrameCadenceAdapterTest, IgnoresKeyFrameRequestShortlyAfterFrame) {
 
 TEST(FrameCadenceAdapterTest, RequestsRefreshFramesUntilArrival) {
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -511,7 +510,7 @@ TEST(FrameCadenceAdapterTest, RequestsRefreshFramesUntilArrival) {
 
 TEST(FrameCadenceAdapterTest, RequestsRefreshAfterFrameDrop) {
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -553,7 +552,7 @@ TEST(FrameCadenceAdapterTest, RequestsRefreshAfterFrameDrop) {
 
 TEST(FrameCadenceAdapterTest, OmitsRefreshAfterFrameDropWithTimelyFrameEntry) {
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -593,7 +592,7 @@ TEST(FrameCadenceAdapterTest, OmitsRefreshAfterFrameDropWithTimelyFrameEntry) {
 TEST(FrameCadenceAdapterTest, AcceptsUnconfiguredLayerFeedback) {
   // This is a regression test for bugs.webrtc.org/14417.
   MockCallback callback;
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   FieldTrials no_field_trials = CreateTestFieldTrials();
   auto adapter = CreateAdapter(no_field_trials, time_controller.GetClock());
   adapter->Initialize(&callback);
@@ -611,7 +610,7 @@ TEST(FrameCadenceAdapterTest, AcceptsUnconfiguredLayerFeedback) {
 
 TEST(FrameCadenceAdapterTest, IgnoresDropInducedCallbacksPostDestruction) {
   auto callback = std::make_unique<MockCallback>();
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   auto queue = time_controller.GetTaskQueueFactory()->CreateTaskQueue(
       "queue", TaskQueueFactory::Priority::NORMAL);
   FieldTrials no_field_trials = CreateTestFieldTrials();
@@ -635,7 +634,7 @@ TEST(FrameCadenceAdapterTest, IgnoresDropInducedCallbacksPostDestruction) {
 }
 
 TEST(FrameCadenceAdapterTest, EncodeFramesAreAlignedWithMetronomeTick) {
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   // Here the metronome interval is 33ms, because the metronome is not
   // infrequent then the encode tasks are aligned with the tick period.
   static constexpr TimeDelta kTickPeriod = TimeDelta::Millis(33);
@@ -713,7 +712,7 @@ TEST(FrameCadenceAdapterTest, EncodeFramesAreAlignedWithMetronomeTick) {
 TEST(FrameCadenceAdapterTest, ShutdownUnderMetronome) {
   // Regression test for crbug.com/356423094.
   // The current thread takes the role of worker queue.
-  GlobalSimulatedTimeController time_controller(Timestamp::Zero());
+  SimulatedTimeController time_controller(Timestamp::Zero());
   static constexpr TimeDelta kTickPeriod = TimeDelta::Millis(100);
   auto queue = time_controller.GetTaskQueueFactory()->CreateTaskQueue(
       "queue", TaskQueueFactory::Priority::NORMAL);
@@ -764,7 +763,7 @@ class FrameCadenceAdapterSimulcastLayersParamTest
  protected:
   FieldTrials no_field_trials_ = CreateTestFieldTrials();
   MockCallback callback_;
-  GlobalSimulatedTimeController time_controller_{Timestamp::Zero()};
+  SimulatedTimeController time_controller_{Timestamp::Zero()};
   const std::unique_ptr<FrameCadenceAdapterInterface> adapter_{
       CreateAdapter(no_field_trials_, time_controller_.GetClock())};
 };
@@ -893,7 +892,7 @@ class ZeroHertzLayerQualityConvergenceTest : public ::testing::Test {
  protected:
   FieldTrials no_field_trials_ = CreateTestFieldTrials();
   MockCallback callback_;
-  GlobalSimulatedTimeController time_controller_{Timestamp::Zero()};
+  SimulatedTimeController time_controller_{Timestamp::Zero()};
   std::unique_ptr<FrameCadenceAdapterInterface> adapter_{
       CreateAdapter(no_field_trials_, time_controller_.GetClock())};
 };
@@ -1066,12 +1065,12 @@ class FrameCadenceAdapterMetricsTest : public ::testing::Test {
   void DepleteTaskQueues() { time_controller_.AdvanceTime(TimeDelta::Zero()); }
 
  protected:
-  GlobalSimulatedTimeController time_controller_;
+  SimulatedTimeController time_controller_;
 };
 
 TEST(FrameCadenceAdapterRealTimeTest, TimestampsDoNotDrift) {
   // This regression test must be performed in realtime because of limitations
-  // in GlobalSimulatedTimeController.
+  // in SimulatedTimeController.
   //
   // We sleep for a long while in OnFrame when a repeat was scheduled which
   // should reflect in accordingly increased ntp_time_ms() and timestamp_us() in
@@ -1128,7 +1127,7 @@ TEST(FrameCadenceAdapterRealTimeTest, TimestampsDoNotDrift) {
 
 TEST(FrameCadenceAdapterRealTimeTest, ScheduledRepeatAllowsForSlowEncode) {
   // This regression test must be performed in realtime because of limitations
-  // in GlobalSimulatedTimeController.
+  // in SimulatedTimeController.
   //
   // We sleep for a long while (but less than max fps) in the first repeated
   // OnFrame (frame 2). This should not lead to a belated second repeated

@@ -1621,7 +1621,7 @@ if (rtc_include_tests) {
 
     deps = [
       ":time_controller",
-      "../test/time_controller",
+      "../test/time_controller:global_time_controller",
       "units:timestamp",
     ]
   }
