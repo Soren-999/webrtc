@@ -561,6 +561,7 @@ rtc_library("packet_transport_internal") {
     ":connection",
     ":port",
     "../api:sequence_checker",
+    "../api/task_queue:pending_task_safety_flag",
     "../rtc_base:async_packet_socket",
     "../rtc_base:callback_list",
     "../rtc_base:checks",
