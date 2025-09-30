@@ -731,8 +731,9 @@ TEST_F(VideoSendStreamTest, SupportsUlpfecWithoutExtensions) {
 
 class VideoSendStreamWithoutUlpfecTest : public test::CallTest {
  protected:
-  VideoSendStreamWithoutUlpfecTest()
-      : CallTest(/*field_trials=*/"WebRTC-DisableUlpFecExperiment/Enabled/") {}
+  VideoSendStreamWithoutUlpfecTest() {
+    field_trials().Set("WebRTC-DisableUlpFecExperiment", "Enabled");
+  }
 };
 
 TEST_F(VideoSendStreamWithoutUlpfecTest, NoUlpfecIfDisabledThroughFieldTrial) {
