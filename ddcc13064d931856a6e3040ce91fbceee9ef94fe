@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5c939ef_4bc7a922",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-30T15:43:41Z",
+      "side": 1,
+      "message": "What if local wants inactive and the remote is evil and sends back sendrecv? Then your transceiver becomes receptive which does not have consequences right now but might end up being a security hole?\n\nhttps://w3c.github.io/webrtc-pc/#processing-remote-mediastreamtracks bullet 3:\nIf direction is \"sendonly\" or \"inactive\", set transceiver.[[Receptive]] to false.\n\nNote that we are in a block which looks whether the reversed local has recv so moving this out was better.",
+      "parentUuid": "7ec7da93_65e035e7",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdf8f39_f1d39d63",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
