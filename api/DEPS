@@ -111,6 +111,11 @@ specific_include_rules = {
     "+modules/include/module_fec_types.h",
   ],
 
+  "ice_server_parsing\.h": [
+    "+p2p/base/port_allocator.h",
+    "+rtc_base/socket_address.h",
+  ],
+
   "jsep\.h": [
     "+absl/strings/has_absl_stringify.h",
     "+absl/strings/str_format.h",
@@ -264,6 +269,7 @@ specific_include_rules = {
   "ice_transport_factory\.h": [
     "+p2p/base/port_allocator.h",
   ],
+
 
   # .cc files in api/ should not be restricted in what they can #include,
   # so we re-add all the top-level directories here. (That's because .h
