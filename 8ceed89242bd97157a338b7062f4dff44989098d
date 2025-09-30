@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b76683a_4a594eee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-30T12:35:52Z",
+      "side": 1,
+      "message": "This is just plumbing the factories in. A bit hard to evaluate if that\u0027s done adequately, but seems reasonable. Some commentary, though.",
+      "revId": "8ceed89242bd97157a338b7062f4dff44989098d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b391db_b0e3b11b",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-30T12:35:52Z",
+      "side": 1,
+      "message": "TODO: actually generate a token?\nor RTC_DCHECK_NOTREACHED(\"Default implementation, should never be invoked\")?",
+      "revId": "8ceed89242bd97157a338b7062f4dff44989098d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b054829_33cf97d9",
+        "filename": "pc/media_session.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-30T12:35:52Z",
+      "side": 1,
+      "message": "per tradition, put env parameter first if supplied.",
+      "revId": "8ceed89242bd97157a338b7062f4dff44989098d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5552ad1_a993b527",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-30T12:35:52Z",
+      "side": 1,
+      "message": "You should either get every field trial from the env or from field_trials_. Mix and match is dangerous.",
+      "revId": "8ceed89242bd97157a338b7062f4dff44989098d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f333e541_f8088ea1",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4788,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-30T12:35:52Z",
+      "side": 1,
+      "message": "acronyms are against the style guide. Since we\u0027re adding new ones, what about sctp_factory_1_ and sctp_factory_2? (Not suggesting updating the others)",
+      "revId": "8ceed89242bd97157a338b7062f4dff44989098d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a035c948_c7a5817c",
+        "filename": "test/pc/sctp/fake_sctp_transport.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-30T12:35:52Z",
+      "side": 1,
+      "message": "RTC_DCHECK_NOTREACHED?",
+      "revId": "8ceed89242bd97157a338b7062f4dff44989098d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
