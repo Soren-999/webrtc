@@ -74,8 +74,8 @@
 namespace webrtc {
 namespace test {
 
-CallTest::CallTest(absl::string_view field_trials)
-    : field_trials_(CreateTestFieldTrials(field_trials)),
+CallTest::CallTest()
+    : field_trials_(CreateTestFieldTrials()),
       env_(CreateTestEnvironment({.field_trials = &field_trials_})),
       send_env_(env_),
       recv_env_(env_),
