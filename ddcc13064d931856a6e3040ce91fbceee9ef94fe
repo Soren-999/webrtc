@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d9c2058_b6238bdd",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-30T13:12:29Z",
+      "side": 1,
+      "message": "If I offer \"recvonly\" (receptive\u003dtrue) but the answer is \"inactive\" then I will \"process remote tracks\"[1] with direction\u003dinactive, so receptive\u003dfalse now (due to step \"If direction is \"sendonly\" or \"inactive\", set transceiver.[[Receptive]] to false.\").\n\nSo the last line in the test TransceiverReceptiveInactive should be\n```\nEXPECT_FALSE(transceiver-\u003ereceptive());\n```\n\nThe reason why this makes sense is that an inactive receiver has been negotiated not to receive packets and should thus not be able to receive packets. The direction being recvonly means we can try again with another O/A exchange if we like, but that\u0027s not what we\u0027re doing here so we are definitively inactive.\n\n[1] https://w3c.github.io/webrtc-pc/#process-remote-tracks",
+      "parentUuid": "186469ce_8be70c1e",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdf8f39_f1d39d63",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
