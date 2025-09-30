@@ -10,7 +10,6 @@
 
 #include "api/jsep_ice_candidate.h"
 
-#include <cstddef>
 #include <memory>
 #include <string>
 
@@ -67,10 +66,6 @@ IceCandidateCollection IceCandidateCollection::Clone() const {
         candidate->candidate()));
   }
   return new_collection;
-}
-
-std::string IceCandidate::ToString() const {
-  return SdpSerializeCandidate(*this);
 }
 
 }  // namespace webrtc
