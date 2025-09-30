@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9858c5_480c2585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-09-30T07:07:36Z",
+      "side": 1,
+      "message": "Thanks for addressing this!\n\nAs mentioned offline, the CL looks fine, but I await the input on the background to the -1 vote until approving it",
+      "revId": "1ac077bd833c5c9536dce8f2ac800b8a166593d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
