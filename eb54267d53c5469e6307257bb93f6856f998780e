@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb659757_1186b713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-09-30T17:49:48Z",
+      "side": 1,
+      "message": "(taking over via upload does apparently not automatically add me to the notification list!)\n\nhttps://webrtc-review.googlesource.com/c/src/+/394420/28..32 for diff review",
+      "revId": "eb54267d53c5469e6307257bb93f6856f998780e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
