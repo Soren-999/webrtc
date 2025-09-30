@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f5653f_0a100fab",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-09-30T10:45:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this line also check for dtls_state() \u003d\u003d kConnected? Or why is it different if you\u0027re using SrtpDtls?",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 68
+      },
+      "revId": "d3f451078addd067447ac9e1c0339cbf804b6b1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
