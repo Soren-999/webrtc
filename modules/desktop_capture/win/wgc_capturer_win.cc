@@ -206,7 +206,9 @@ WgcCapturerWin::WgcCapturerWin(
     : options_(options),
       source_factory_(std::move(source_factory)),
       source_enumerator_(std::move(source_enumerator)),
+      selected_source_id_(0),
       allow_delayed_capturable_check_(allow_delayed_capturable_check),
+      editor_id_(0),
       full_screen_window_detector_(options.full_screen_window_detector()) {
   if (!core_messaging_library_) {
     core_messaging_library_ = LoadLibraryW(kCoreMessagingDll);
@@ -250,20 +252,43 @@ bool WgcCapturerWin::GetSourceList(SourceList* sources) {
 }
 
 bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
-  selected_source_id_ = id;
+        RTC_LOG(LS_ERROR) << __func__ << "id  " << id;
 
+  // if(!selected_source_id_){
+    selected_source_id_ = id;
+  // }
+  if(!editor_id_){
+    // Use `full_screen_window_detector_` to check if the selected id is a full screen window, 
+    // in which case we would like the `selected_source_id_` to store the editors id.
+    
+    editor_id_ = full_screen_window_detector_ &&
+                full_screen_window_detector_->UseHeuristicForWGC()
+            ? full_screen_window_detector_->FindEditorWindow(selected_source_id_)
+            : 0;
+    if(editor_id_ && editor_id_ != selected_source_id_){
+      RTC_LOG(LS_ERROR) << __func__ << "editor_id_ " << editor_id_;
+      selected_source_id_ = editor_id_;
+        // Feed the actual list of windows into full screen window detector.
+      // TODO: add this as func
+      found_editor_for_chosen_slide_show_ = true;
+    }
+  }
+  auto capture_id = editor_id_ ? editor_id_ : selected_source_id_;
+  
   // Use `full_screen_window_detector_` to check if there is a corresponding
   // full screen window for the `selected_source_id_`.
   const DesktopCapturer::SourceId full_screen_source_id =
       full_screen_window_detector_ &&
               full_screen_window_detector_->UseHeuristicForWGC()
-          ? full_screen_window_detector_->FindFullScreenWindow(id)
+          ? full_screen_window_detector_->FindFullScreenWindow(capture_id)
           : 0;
 
   // `capture_id` represents the SourceId used to create  the `capture_source_`,
   // which is the module responsible for capturing the frames.
-  auto capture_id = full_screen_source_id ? full_screen_source_id : id;
-  if (capture_id != id && !fullscreen_usage_logged_) {
+  if(full_screen_source_id){
+    capture_id = full_screen_source_id ;
+  }
+  if (capture_id != selected_source_id_ && !fullscreen_usage_logged_) {
     // Log the usage of FullScreenDetector only once and only if it's
     // successful.
     fullscreen_usage_logged_ = true;
@@ -352,6 +377,7 @@ void WgcCapturerWin::CaptureFrame() {
         selected_source_id_, [this](DesktopCapturer::SourceList* sources) {
           return GetSourceList(sources);
         });
+    full_screen_window_detector_->SetWasEditorFound(found_editor_for_chosen_slide_show_);
     SelectSource(selected_source_id_);
   }
 
