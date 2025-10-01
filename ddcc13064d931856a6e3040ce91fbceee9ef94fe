@@ -251,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fc7d6c5_d31bb27a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T07:59:14Z",
+      "side": 1,
+      "message": "https://datatracker.ietf.org/doc/html/rfc3264#section-6.1 - \"If an offered media\n   stream is listed as inactive, it MUST be marked as inactive in the\n   answer.\" The remote end is violating a MUST - off with his head! (ie reject the SDP)",
+      "parentUuid": "afe84c75_3bbff9fc",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdf8f39_f1d39d63",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
