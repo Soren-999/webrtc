@@ -37,28 +37,23 @@ class EncoderStreamFactory
 
  private:
   std::vector<VideoStream> CreateDefaultVideoStreams(
-      int width,
-      int height,
+      const FieldTrialsView& trials,
+      const Resolution& resolution,
       const VideoEncoderConfig& encoder_config,
       const std::optional<DataRate>& experimental_min_bitrate) const;
 
   std::vector<VideoStream> CreateSimulcastOrConferenceModeScreenshareStreams(
       const FieldTrialsView& trials,
-      int width,
-      int height,
+      const Resolution& resolution,
       const VideoEncoderConfig& encoder_config,
       const std::optional<DataRate>& experimental_min_bitrate) const;
 
-  Resolution GetLayerResolutionFromScaleResolutionDownTo(
-      int in_frame_width,
-      int in_frame_height,
-      Resolution scale_resolution_down_to) const;
-
   std::vector<Resolution> GetStreamResolutions(
       const FieldTrialsView& trials,
-      int width,
-      int height,
+      const Resolution& resolution,
       const VideoEncoderConfig& encoder_config) const;
+
+  Resolution ApplyVideoSourceAndSinkRequirements(Resolution resolution) const;
 
   const int encoder_info_requested_resolution_alignment_;
   const std::optional<VideoSourceRestrictions> restrictions_;

@@ -41,20 +41,41 @@
 
 namespace webrtc {
 namespace {
-
-
 const int kMinLayerSize = 16;
 
-int ScaleDownResolution(int resolution,
-                        double scale_down_by,
-                        int min_resolution) {
-  // Resolution is never scalied down to smaller than min_resolution.
-  // If the input resolution is already smaller than min_resolution,
-  // no scaling should be done at all.
-  if (resolution <= min_resolution)
+Resolution ScaleResolutionDownBy(Resolution resolution, double scale_down_by) {
+  if (resolution.width <= kMinLayerSize || resolution.height <= kMinLayerSize) {
     return resolution;
-  return std::max(static_cast<int>(resolution / scale_down_by + 0.5),
-                  min_resolution);
+  }
+  int short_side = std::min(resolution.width / scale_down_by,
+                            resolution.height / scale_down_by);
+  if (short_side < kMinLayerSize) {
+    scale_down_by =
+        std::min(resolution.width / static_cast<double>(kMinLayerSize),
+                 resolution.height / static_cast<double>(kMinLayerSize));
+  }
+
+  return {
+      .width = static_cast<int>(std::round(resolution.width / scale_down_by)),
+      .height =
+          static_cast<int>(std::round(resolution.height / scale_down_by))};
+}
+
+Resolution ScaleResolutionDownTo(Resolution source, Resolution target) {
+  // Make source and target have matching orientation.
+  if ((source.width < source.height) != (target.width < target.height)) {
+    target = {.width = target.height, .height = target.width};
+  }
+  // Downscale by smallest scaling factor, if necessary.
+  if (source.PixelCount() > 0 &&
+      (target.width < source.width || target.height < source.height)) {
+    double scale_down_by =
+        std::min(source.width / static_cast<double>(target.width),
+                 source.height / static_cast<double>(target.height));
+    return ScaleResolutionDownBy(source, scale_down_by);
+  }
+
+  return source;
 }
 
 bool PowerOfTwo(int value) {
@@ -90,13 +111,13 @@ size_t FindRequiredActiveLayers(const VideoEncoderConfig& encoder_config) {
 
 // The selected thresholds for QVGA and VGA corresponded to a QP around 10.
 // The change in QP declined above the selected bitrates.
-int GetMaxDefaultVideoBitrateKbps(int width, int height, bool is_screenshare) {
+int GetMaxDefaultVideoBitrateKbps(int pixel_count, bool is_screenshare) {
   int max_bitrate;
-  if (width * height <= 320 * 240) {
+  if (pixel_count <= 320 * 240) {
     max_bitrate = 600;
-  } else if (width * height <= 640 * 480) {
+  } else if (pixel_count <= 640 * 480) {
     max_bitrate = 1700;
-  } else if (width * height <= 960 * 540) {
+  } else if (pixel_count <= 960 * 540) {
     max_bitrate = 2000;
   } else {
     max_bitrate = 2500;
@@ -120,20 +141,21 @@ int GetDefaultMaxQp(VideoCodecType codec_type) {
   }
 }
 
-// Round size to nearest simulcast-friendly size.
-// Simulcast stream width and height must both be dividable by
-// |2 ^ (simulcast_layers - 1)|.
-int NormalizeSimulcastSize(const FieldTrialsView& field_trials,
-                           int size,
-                           size_t simulcast_layers) {
+// Round resolution to ensure that both width and height of the lowest simulcast
+// layer are dividable by |2 ^ (simulcast_layers - 1)|.
+Resolution NormalizeSimulcastResolution(const FieldTrialsView& field_trials,
+                                        const Resolution& resolution,
+                                        size_t simulcast_layers) {
   int base2_exponent = static_cast<int>(simulcast_layers) - 1;
   const std::optional<int> experimental_base2_exponent =
       NormalizeSimulcastSizeExperiment::GetBase2Exponent(field_trials);
   if (experimental_base2_exponent &&
-      (size > (1 << *experimental_base2_exponent))) {
+      resolution.width > (1 << *experimental_base2_exponent) &&
+      resolution.height > (1 << *experimental_base2_exponent)) {
     base2_exponent = *experimental_base2_exponent;
   }
-  return ((size >> base2_exponent) << base2_exponent);
+  return {.width = (resolution.width >> base2_exponent) << base2_exponent,
+          .height = (resolution.height >> base2_exponent) << base2_exponent};
 }
 
 // Override bitrate limits and other stream settings with values from
@@ -291,15 +313,15 @@ std::vector<VideoStream> EncoderStreamFactory::CreateEncoderStreams(
     }
   }
 
+  const Resolution resolution = {.width = frame_width, .height = frame_height};
   std::vector<VideoStream> streams;
   if (is_simulcast ||
       SimulcastUtility::IsConferenceModeScreenshare(encoder_config)) {
     streams = CreateSimulcastOrConferenceModeScreenshareStreams(
-        trials, frame_width, frame_height, encoder_config,
-        experimental_min_bitrate);
+        trials, resolution, encoder_config, experimental_min_bitrate);
   } else {
-    streams = CreateDefaultVideoStreams(
-        frame_width, frame_height, encoder_config, experimental_min_bitrate);
+    streams = CreateDefaultVideoStreams(trials, resolution, encoder_config,
+                                        experimental_min_bitrate);
   }
 
   // The bitrate priority currently implemented on a per-sender level, so we
@@ -311,8 +333,8 @@ std::vector<VideoStream> EncoderStreamFactory::CreateEncoderStreams(
 }
 
 std::vector<VideoStream> EncoderStreamFactory::CreateDefaultVideoStreams(
-    int width,
-    int height,
+    const FieldTrialsView& trials,
+    const Resolution& resolution,
     const VideoEncoderConfig& encoder_config,
     const std::optional<DataRate>& experimental_min_bitrate) const {
   bool is_screencast =
@@ -336,10 +358,11 @@ std::vector<VideoStream> EncoderStreamFactory::CreateDefaultVideoStreams(
   }
 
   // For unset max bitrates set default bitrate for non-simulcast.
-  int max_bitrate_bps =
-      api_max_bitrate_bps.has_value()
-          ? *api_max_bitrate_bps
-          : GetMaxDefaultVideoBitrateKbps(width, height, is_screencast) * 1000;
+  int max_bitrate_bps = api_max_bitrate_bps.has_value()
+                            ? *api_max_bitrate_bps
+                            : GetMaxDefaultVideoBitrateKbps(
+                                  resolution.PixelCount(), is_screencast) *
+                                  1000;
 
   int min_bitrate_bps =
       experimental_min_bitrate
@@ -357,8 +380,6 @@ std::vector<VideoStream> EncoderStreamFactory::CreateDefaultVideoStreams(
                           : kDefaultVideoMaxFramerate;
 
   VideoStream layer;
-  layer.width = width;
-  layer.height = height;
   layer.max_framerate = max_framerate;
   layer.scale_resolution_down_to =
       encoder_config.simulcast_layers[0].scale_resolution_down_to;
@@ -368,22 +389,27 @@ std::vector<VideoStream> EncoderStreamFactory::CreateDefaultVideoStreams(
   layer.active = absl::c_any_of(encoder_config.simulcast_layers,
                                 [](const auto& layer) { return layer.active; });
 
+  Resolution scaled;
   if (encoder_config.simulcast_layers[0].scale_resolution_down_to) {
-    auto res = GetLayerResolutionFromScaleResolutionDownTo(
-        width, height,
+    scaled = ScaleResolutionDownTo(
+        resolution,
         *encoder_config.simulcast_layers[0].scale_resolution_down_to);
-    layer.width = res.width;
-    layer.height = res.height;
   } else if (encoder_config.simulcast_layers[0].scale_resolution_down_by > 1.) {
-    layer.width = ScaleDownResolution(
-        layer.width,
-        encoder_config.simulcast_layers[0].scale_resolution_down_by,
-        kMinLayerSize);
-    layer.height = ScaleDownResolution(
-        layer.height,
-        encoder_config.simulcast_layers[0].scale_resolution_down_by,
-        kMinLayerSize);
+    scaled = ScaleResolutionDownBy(
+        resolution,
+        encoder_config.simulcast_layers[0].scale_resolution_down_by);
+  } else {
+    scaled = resolution;
   }
+
+  if (encoder_config.simulcast_layers[0].scale_resolution_down_to ||
+      !trials.IsDisabled(
+          "WebRTC-Video-AlwaysApplyVideoSourceAndSinkRestrictions")) {
+    scaled = ApplyVideoSourceAndSinkRequirements(scaled);
+  }
+
+  layer.width = scaled.width;
+  layer.height = scaled.height;
 
   if (encoder_config.codec_type == VideoCodecType::kVideoCodecVP9) {
     RTC_DCHECK(encoder_config.encoder_specific_settings);
@@ -400,12 +426,12 @@ std::vector<VideoStream> EncoderStreamFactory::CreateDefaultVideoStreams(
                   encoder_config.spatial_layers.size(),
                   size_t{vp9_settings.numberOfSpatialLayers}});
 
-    if (width * height > 0 &&
+    if (resolution.PixelCount() > 0 &&
         (layer.num_temporal_layers > 1u || num_spatial_layers > 1)) {
       // In SVC mode, the VP9 max bitrate is determined by SvcConfig, instead of
       // GetMaxDefaultVideoBitrateKbps().
       std::vector<SpatialLayer> svc_layers =
-          GetSvcConfig(width, height, max_framerate,
+          GetSvcConfig(resolution.width, resolution.height, max_framerate,
                        /*first_active_layer=*/0, num_spatial_layers,
                        *layer.num_temporal_layers, is_screencast);
       int sum_max_bitrates_kbps = 0;
@@ -456,12 +482,11 @@ std::vector<VideoStream> EncoderStreamFactory::CreateDefaultVideoStreams(
 std::vector<VideoStream>
 EncoderStreamFactory::CreateSimulcastOrConferenceModeScreenshareStreams(
     const FieldTrialsView& trials,
-    int width,
-    int height,
+    const Resolution& resolution,
     const VideoEncoderConfig& encoder_config,
     const std::optional<DataRate>& experimental_min_bitrate) const {
   std::vector<Resolution> resolutions =
-      GetStreamResolutions(trials, width, height, encoder_config);
+      GetStreamResolutions(trials, resolution, encoder_config);
 
   // Use legacy simulcast screenshare if conference mode is explicitly enabled
   // or use the regular simulcast configuration path which is generic.
@@ -476,31 +501,117 @@ EncoderStreamFactory::CreateSimulcastOrConferenceModeScreenshareStreams(
   return layers;
 }
 
-Resolution EncoderStreamFactory::GetLayerResolutionFromScaleResolutionDownTo(
-    int frame_width,
-    int frame_height,
-    Resolution scale_resolution_down_to) const {
-  // Make frame and `scale_resolution_down_to` have matching orientation.
-  if ((frame_width < frame_height) !=
-      (scale_resolution_down_to.width < scale_resolution_down_to.height)) {
-    scale_resolution_down_to = {.width = scale_resolution_down_to.height,
-                                .height = scale_resolution_down_to.width};
+std::vector<Resolution> EncoderStreamFactory::GetStreamResolutions(
+    const FieldTrialsView& trials,
+    const Resolution& resolution,
+    const VideoEncoderConfig& encoder_config) const {
+  if (SimulcastUtility::IsConferenceModeScreenshare(encoder_config)) {
+    std::vector<Resolution> resolutions;
+    for (size_t i = 0; i < encoder_config.number_of_streams; ++i) {
+      resolutions.push_back(resolution);
+    }
+    return resolutions;
   }
-  // Downscale by smallest scaling factor, if necessary.
-  if (frame_width > 0 && frame_height > 0 &&
-      (scale_resolution_down_to.width < frame_width ||
-       scale_resolution_down_to.height < frame_height)) {
-    double scale_factor = std::min(
-        scale_resolution_down_to.width / static_cast<double>(frame_width),
-        scale_resolution_down_to.height / static_cast<double>(frame_height));
-    frame_width = std::round(frame_width * scale_factor);
-    frame_height = std::round(frame_height * scale_factor);
-  }
-  Resolution frame = {.width = frame_width, .height = frame_height};
 
-  // Maybe adapt further based on restrictions and encoder alignment.
+  size_t min_num_layers = FindRequiredActiveLayers(encoder_config);
+  size_t max_num_layers =
+      !encoder_config.HasScaleResolutionDownTo()
+          ? LimitSimulcastLayerCount(min_num_layers,
+                                     encoder_config.number_of_streams,
+                                     resolution.width, resolution.height,
+                                     trials, encoder_config.codec_type)
+          : encoder_config.number_of_streams;
+  RTC_DCHECK_LE(max_num_layers, encoder_config.number_of_streams);
+
+  const bool has_scale_resolution_down_by = absl::c_any_of(
+      encoder_config.simulcast_layers, [](const VideoStream& layer) {
+        return layer.scale_resolution_down_by != -1.;
+      });
+
+  bool default_scale_factors_used = true;
+  if (has_scale_resolution_down_by) {
+    default_scale_factors_used = IsScaleFactorsPowerOfTwo(encoder_config);
+  }
+
+  Resolution norm_resolution;
+  const bool norm_size_configured =
+      NormalizeSimulcastSizeExperiment::GetBase2Exponent(trials).has_value();
+  if ((default_scale_factors_used || norm_size_configured) &&
+      (resolution.width >= kMinLayerSize &&
+       resolution.height >= kMinLayerSize)) {
+    norm_resolution =
+        NormalizeSimulcastResolution(trials, resolution, max_num_layers);
+  } else {
+    norm_resolution = resolution;
+  }
+
+  std::vector<Resolution> resolutions(max_num_layers);
+  for (size_t i = 0; i < max_num_layers; i++) {
+    if (encoder_config.simulcast_layers[i]
+            .scale_resolution_down_to.has_value()) {
+      resolutions[i] = ScaleResolutionDownTo(
+          resolution,
+          *encoder_config.simulcast_layers[i].scale_resolution_down_to);
+    } else if (has_scale_resolution_down_by) {
+      const double scale_resolution_down_by = std::max(
+          encoder_config.simulcast_layers[i].scale_resolution_down_by, 1.0);
+      resolutions[i] =
+          ScaleResolutionDownBy(resolution, scale_resolution_down_by);
+    } else {
+      // Resolutions with default 1/2 scale factor, from low to high.
+      resolutions[i].width = norm_resolution.width >> (max_num_layers - i - 1);
+      resolutions[i].height =
+          norm_resolution.height >> (max_num_layers - i - 1);
+    }
+  }
+
+  // TODO(webrtc:347737882): Do this unconditionally after
+  // WebRTC-Video-AlwaysApplyVideoSourceAndSinkRestrictions is fully launched.
+  if (encoder_config.HasScaleResolutionDownTo() ||
+      !trials.IsDisabled(
+          "WebRTC-Video-AlwaysApplyVideoSourceAndSinkRestrictions")) {
+    if (restrictions_.has_value() &&
+        restrictions_->max_pixels_per_frame().has_value()) {
+      // Disable upper layers that are bigger than what adaptation restrictions
+      // allow. For example if restrictions are 540p, simulcast 180p:360p:720p
+      // becomes 180p:360p:- as opposed to 180p:360p:540p. This makes CPU
+      // adaptation consistent with BW adaptation (bitrate allocator disabling
+      // layers rather than downscaling) and means we don't have to break power
+      // of two optimization paths (i.e. S-modes based simulcast). Note that the
+      // lowest layer is never disabled.
+      int max_pixels =
+          dchecked_cast<int>(restrictions_->max_pixels_per_frame().value());
+      int prev_pixel_count = resolutions[0].PixelCount();
+      std::optional<size_t> restricted_num_layers;
+      for (size_t i = 1; i < max_num_layers; ++i) {
+        int pixel_count = resolutions[i].PixelCount();
+        if (!restricted_num_layers.has_value() && max_pixels < pixel_count) {
+          // Current layer is the highest layer allowed by restrictions.
+          restricted_num_layers = i;
+        }
+        if (pixel_count < prev_pixel_count) {
+          // Cannot limit layers because config is not lower-to-higher.
+          restricted_num_layers = std::nullopt;
+          break;
+        }
+        prev_pixel_count = pixel_count;
+      }
+      max_num_layers = restricted_num_layers.value_or(max_num_layers);
+      resolutions.resize(max_num_layers);
+    }
+
+    for (size_t i = 0; i < max_num_layers; ++i) {
+      resolutions[i] = ApplyVideoSourceAndSinkRequirements(resolutions[i]);
+    }
+  }
+
+  return resolutions;
+}
+
+Resolution EncoderStreamFactory::ApplyVideoSourceAndSinkRequirements(
+    Resolution resolution) const {
   VideoAdapter adapter(encoder_info_requested_resolution_alignment_);
-  adapter.OnOutputFormatRequest(frame.ToPair(), frame.PixelCount(),
+  adapter.OnOutputFormatRequest(resolution.ToPair(), resolution.PixelCount(),
                                 std::nullopt);
   if (restrictions_) {
     VideoSinkWants wants;
@@ -515,115 +626,12 @@ Resolution EncoderStreamFactory::GetLayerResolutionFromScaleResolutionDownTo(
   }
   int cropped_width, cropped_height;
   int out_width = 0, out_height = 0;
-  if (!adapter.AdaptFrameResolution(frame_width, frame_height, 0,
+  if (!adapter.AdaptFrameResolution(resolution.width, resolution.height, 0,
                                     &cropped_width, &cropped_height, &out_width,
                                     &out_height)) {
     RTC_LOG(LS_ERROR) << "AdaptFrameResolution returned false!";
   }
   return {.width = out_width, .height = out_height};
-}
-
-std::vector<Resolution> EncoderStreamFactory::GetStreamResolutions(
-    const FieldTrialsView& trials,
-    int width,
-    int height,
-    const VideoEncoderConfig& encoder_config) const {
-  std::vector<Resolution> resolutions;
-  if (SimulcastUtility::IsConferenceModeScreenshare(encoder_config)) {
-    for (size_t i = 0; i < encoder_config.number_of_streams; ++i) {
-      resolutions.push_back({.width = width, .height = height});
-    }
-  } else {
-    size_t min_num_layers = FindRequiredActiveLayers(encoder_config);
-    size_t max_num_layers =
-        !encoder_config.HasScaleResolutionDownTo()
-            ? LimitSimulcastLayerCount(
-                  min_num_layers, encoder_config.number_of_streams, width,
-                  height, trials, encoder_config.codec_type)
-            : encoder_config.number_of_streams;
-    RTC_DCHECK_LE(max_num_layers, encoder_config.number_of_streams);
-
-    // When the `scale_resolution_down_to` API is used, disable upper layers
-    // that are bigger than what adaptation restrictions allow. For example if
-    // restrictions are 540p, simulcast 180p:360p:720p becomes 180p:360p:- as
-    // opposed to 180p:360p:540p. This makes CPU adaptation consistent with BW
-    // adaptation (bitrate allocator disabling layers rather than downscaling)
-    // and means we don't have to break power of two optimization paths (i.e.
-    // S-modes based simulcast). Note that the lowest layer is never disabled.
-    if (encoder_config.HasScaleResolutionDownTo() &&
-        restrictions_.has_value() &&
-        restrictions_->max_pixels_per_frame().has_value()) {
-      int max_pixels =
-          dchecked_cast<int>(restrictions_->max_pixels_per_frame().value());
-      int prev_pixel_count =
-          encoder_config.simulcast_layers[0]
-              .scale_resolution_down_to.value_or(Resolution())
-              .PixelCount();
-      std::optional<size_t> restricted_num_layers;
-      for (size_t i = 1; i < max_num_layers; ++i) {
-        int pixel_count = encoder_config.simulcast_layers[i]
-                              .scale_resolution_down_to.value_or(Resolution())
-                              .PixelCount();
-        if (!restricted_num_layers.has_value() && max_pixels < pixel_count) {
-          // Current layer is the highest layer allowed by restrictions.
-          restricted_num_layers = i;
-        }
-        if (pixel_count < prev_pixel_count) {
-          // Cannot limit layers because config is not lower-to-higher.
-          restricted_num_layers = std::nullopt;
-          break;
-        }
-        prev_pixel_count = pixel_count;
-      }
-      max_num_layers = restricted_num_layers.value_or(max_num_layers);
-    }
-
-    const bool has_scale_resolution_down_by = absl::c_any_of(
-        encoder_config.simulcast_layers, [](const VideoStream& layer) {
-          return layer.scale_resolution_down_by != -1.;
-        });
-
-    bool default_scale_factors_used = true;
-    if (has_scale_resolution_down_by) {
-      default_scale_factors_used = IsScaleFactorsPowerOfTwo(encoder_config);
-    }
-
-    const bool norm_size_configured =
-        NormalizeSimulcastSizeExperiment::GetBase2Exponent(trials).has_value();
-    const int normalized_width =
-        (default_scale_factors_used || norm_size_configured) &&
-                (width >= kMinLayerSize)
-            ? NormalizeSimulcastSize(trials, width, max_num_layers)
-            : width;
-    const int normalized_height =
-        (default_scale_factors_used || norm_size_configured) &&
-                (height >= kMinLayerSize)
-            ? NormalizeSimulcastSize(trials, height, max_num_layers)
-            : height;
-
-    resolutions.resize(max_num_layers);
-    for (size_t i = 0; i < max_num_layers; i++) {
-      if (encoder_config.simulcast_layers[i]
-              .scale_resolution_down_to.has_value()) {
-        resolutions[i] = GetLayerResolutionFromScaleResolutionDownTo(
-            normalized_width, normalized_height,
-            *encoder_config.simulcast_layers[i].scale_resolution_down_to);
-      } else if (has_scale_resolution_down_by) {
-        const double scale_resolution_down_by = std::max(
-            encoder_config.simulcast_layers[i].scale_resolution_down_by, 1.0);
-        resolutions[i].width = ScaleDownResolution(
-            normalized_width, scale_resolution_down_by, kMinLayerSize);
-        resolutions[i].height = ScaleDownResolution(
-            normalized_height, scale_resolution_down_by, kMinLayerSize);
-      } else {
-        // Resolutions with default 1/2 scale factor, from low to high.
-        resolutions[i].width = normalized_width >> (max_num_layers - i - 1);
-        resolutions[i].height = normalized_height >> (max_num_layers - i - 1);
-      }
-    }
-  }
-
-  return resolutions;
 }
 
 }  // namespace webrtc
