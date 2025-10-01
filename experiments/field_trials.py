@@ -226,7 +226,7 @@ ACTIVE_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
                date(2025, 6, 26)),
     FieldTrial('WebRTC-IceHandshakeDtls',
                367395350,
-               date(2026, 1, 1)),
+               date(2026, 6, 1)),
     FieldTrial('WebRTC-H265-QualityScaling',
                402154973,
                date(2026, 1, 1)),
