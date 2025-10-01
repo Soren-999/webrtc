@@ -26,8 +26,9 @@ namespace webrtc {
 
 class SessionDescription;
 
-// Implementation of SessionDescriptionInterface.
-class JsepSessionDescription final : public SessionDescriptionInterface {
+class [[deprecated(
+    "Use SessionDescriptionInterface and related factory functions instead.")]]
+JsepSessionDescription final : public SessionDescriptionInterface {
  public:
   // TODO: bugs.webrtc.org/442220720 - Remove this constructor and make sure
   // that JsepSessionDescription can only be constructed with a valid
@@ -36,11 +37,6 @@ class JsepSessionDescription final : public SessionDescriptionInterface {
       "JsepSessionDescription needs to be initialized with a valid description "
       "object")]]
   explicit JsepSessionDescription(SdpType type);
-  JsepSessionDescription(SdpType type,
-                         std::unique_ptr<SessionDescription> description,
-                         absl::string_view session_id,
-                         absl::string_view session_version,
-                         std::vector<IceCandidateCollection> candidates = {});
   ~JsepSessionDescription() override;
 
   JsepSessionDescription(const JsepSessionDescription&) = delete;
