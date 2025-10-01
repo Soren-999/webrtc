@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1060cb5b_fab281f7",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab4ee3b9_7bfc9225",
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f00233_1444f4e2",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-10-01T12:37:44Z",
       "side": 1,
       "message": "I\u0027d prefer expanding scl to scale, even though it makes the notation a bit different from the spec.",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf0e2fb_e58e8ec6",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f00233_1444f4e2",
       "range": {
         "startLine": 131,
         "startChar": 5,
@@ -81,6 +123,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f817dd5a_c55ce47f",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "637bbd93_0e269146",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62e8f0e6_70ac0193",
@@ -94,6 +160,30 @@
       "writtenOn": "2025-10-01T12:37:44Z",
       "side": 1,
       "message": "What if there are two feedback messages msg1 and msg2; msg1 has CE markings but is received within one RTT from the previous congestion, and msg is received after one RTT, but doesn\u0027t have CE? Then last_congestion_detected_time_ isn\u0027t updated?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 30
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8432a70_0aa1bbd2",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "Correct. I find last_congestion_detected_time a bit misleading but it follows the draft. It is more, last time scream reacted to congestion.",
+      "parentUuid": "62e8f0e6_70ac0193",
       "range": {
         "startLine": 140,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "888ea985_f34a47a3",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53bdb60b_bfb9e5f0",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 33
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24592cd5_f4bcdd27",
@@ -150,6 +264,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ff1f14_b1128b14",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "yes...",
+      "parentUuid": "24592cd5_f4bcdd27",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7500a233_e6473399",
@@ -163,6 +301,24 @@
       "writtenOn": "2025-10-01T12:37:44Z",
       "side": 1,
       "message": "nit: .",
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53278661_b4c598af",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7500a233_e6473399",
       "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -192,6 +348,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c175b2f7_ca2daa49",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "I think the point is that ref_window_ should not increase more than the target rate. \nBut I think this is actually currently wrong\nRef window should not decrease just because max_allowed_ref_window is lower than before. Ex, send rate suddenly drops - according to the spec ref_window does not decrease. \n\nAnd if there is packets in flight that inflates ref_window \u003e max target rate I guess that should be fine. So lets remove that condition.\n\nI added a new test.",
+      "parentUuid": "90488007_83864459",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 43
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39526e6e_6eabc597",
         "filename": "modules/congestion_controller/scream/scream_v2.cc",
         "patchSetId": 7
@@ -203,6 +383,24 @@
       "writtenOn": "2025-10-01T12:37:44Z",
       "side": 1,
       "message": "Maybe a note that this doesn\u0027t implement the bytes_in_flight limitation or the packetization overhead compensation?",
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "330ac968_62a9edd3",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39526e6e_6eabc597",
       "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -220,6 +418,30 @@
       "writtenOn": "2025-10-01T12:37:44Z",
       "side": 1,
       "message": "nit: space",
+      "range": {
+        "startLine": 116,
+        "startChar": 39,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50989d6b_f4697f91",
+        "filename": "modules/congestion_controller/scream/scream_v2.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-01T15:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c731e6_f33eb911",
       "range": {
         "startLine": 116,
         "startChar": 39,
