@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fdc57b_459e675a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T12:09:16Z",
+      "side": 1,
+      "message": "Go for it. I don\u0027t particularly like that parser, but this is about moving it, not about improving it. Unit tests can follow.",
+      "revId": "ca4ebe68c3fefa1026f271740fd1a608d3eb5507",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbbb7ba_2a2ba3b9",
+        "filename": "api/candidate.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T12:09:16Z",
+      "side": 1,
+      "message": "I\u0027m assuming that this is a straightforward copy from the original, without improvements.",
+      "revId": "ca4ebe68c3fefa1026f271740fd1a608d3eb5507",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

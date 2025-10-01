@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7e82f9_f7f13207",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3325,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T12:09:16Z",
+      "side": 1,
+      "message": "```suggestion\n  // TODO: https://issues.webrtc.org/42222470 - Remove verification code once candidate\n```",
+      "revId": "beecc87fcee3dc533f740c00fbb76d2052455d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
