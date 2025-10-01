@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418035ff_5e4299a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5609
+      },
+      "writtenOn": "2025-10-01T12:07:32Z",
+      "side": 1,
+      "message": "Stefan will be active and I propose keeping him as an owner.",
+      "revId": "aad5d44d30a79e6170096cfba17a6f2375c6ba49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
