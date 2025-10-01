@@ -171,6 +171,7 @@ class WgcCapturerWin : public DesktopCapturer {
   // delay capturable check till capture frame is called if the WgcCapturerWin
   // is used as a fallback capturer.
   bool allow_delayed_capturable_check_ = false;
+  DesktopCapturer::SourceId editor_id_;
 
   // A Direct3D11 device that is shared amongst the WgcCaptureSessions, who
   // require one to perform the capture.

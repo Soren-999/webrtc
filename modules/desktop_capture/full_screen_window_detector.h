@@ -53,12 +53,20 @@ class FullScreenWindowDetector
   DesktopCapturer::SourceId FindFullScreenWindow(
       DesktopCapturer::SourceId original_source_id);
 
+
+  // Returns the full-screen window in place of the original window if all the
+  // criteria provided by FullScreenApplicationHandler are met, or 0 if no such
+  // window found.
+  DesktopCapturer::SourceId FindEditorWindow(
+      DesktopCapturer::SourceId original_source_id);
+
   // The caller should call this function periodically, implementation will
   // update internal state no often than twice per second
   void UpdateWindowListIfNeeded(
       DesktopCapturer::SourceId original_source_id,
       FunctionView<bool(DesktopCapturer::SourceList*)> get_sources);
 
+  void SetWasEditorFound(bool found_editor_for_chosen_slide_show);
   static scoped_refptr<FullScreenWindowDetector>
   CreateFullScreenWindowDetector();
   void SetUseHeuristicFullscreenPowerPointWindows(
@@ -98,6 +106,8 @@ class FullScreenWindowDetector
   // TODO(crbug.com/409473386): Remove `use_heuristic_for_wgc_` once
   // the feature has been rolled out to Stable for some milestones.
   bool use_heuristic_for_wgc_ = false;
+  bool found_editor_for_chosen_slide_show_ = false;
+
 
   int64_t last_update_time_ms_;
   DesktopCapturer::SourceId previous_source_id_;
