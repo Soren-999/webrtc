@@ -16,6 +16,24 @@
       "message": "```suggestion\n  // TODO: https://issues.webrtc.org/42222470 - Remove verification code once candidate\n```",
       "revId": "beecc87fcee3dc533f740c00fbb76d2052455d57",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e904ab_6d956fe2",
+        "filename": "pc/webrtc_sdp.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3325,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T12:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d7e82f9_f7f13207",
+      "revId": "beecc87fcee3dc533f740c00fbb76d2052455d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
