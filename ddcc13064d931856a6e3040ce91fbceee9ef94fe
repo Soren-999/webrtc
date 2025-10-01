@@ -233,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afe84c75_3bbff9fc",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-01T07:50:38Z",
+      "side": 1,
+      "message": "\u003e What if local wants inactive and the remote is evil and sends back sendrecv?\n\nI would be very surprised if SDP allows you to \"upgrade\" the direction like this, in my mind you can only accept it or \"downgrade\" it such that the answer direction is a subset of the offer direction.\n\nSo if I am right about this, the evil change to sendrecv would be rejected and SRD would throw an exception, preventing receptive from becoming true anyway. It\u0027s a bit of a tangent, but we can always test for that if you like.\n\nSo there is the case of what SDP allows you do to. But then there is also the question if our implementation guards against this evil or not? hta@ is my SDP understanding correct?",
+      "parentUuid": "c5c939ef_4bc7a922",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdf8f39_f1d39d63",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
@@ -298,6 +316,24 @@
       "side": 1,
       "message": "Initial receptiveness must be based on direction, not current direction because early media? You you can tell me not to listen but I do not have to close my ears because of that :-p\n\nTest added which behaves like I would expect without a code change.",
       "parentUuid": "3a3c185c_d9da9d50",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd41686_42c097e3",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3378,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-01T07:50:38Z",
+      "side": 1,
+      "message": "Yes initial receptiveness must be based on direction, not current direction - because initial receptiveness is based on what you are offering...\n\nBut this code is about ROLLBACK, which means you are no longer offering to receive, you are doing whatever you were doing prior to setting the offer, which was: that you were not receptive.\n\nThis still looks shady to me, maybe the test is passing because of the \"stable_state.mid().has_value()\" check rather than using currentDirection correctly?",
+      "parentUuid": "cc1bafd5_4b313f9b",
       "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },

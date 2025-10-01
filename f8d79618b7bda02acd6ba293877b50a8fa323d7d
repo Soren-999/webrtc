@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ddef48_6d133086",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3344,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-01T07:50:38Z",
+      "side": 1,
+      "message": "Can you also have a test that triggers this continue statement, because it looks to me like if that happens receptive is stuck in whatever state it was previously, and rollback could change flip the receptive state (either from true to false or from false to true, both are possible).\n\nShould the `set_receptive()` code below simply be moved to above the `if (stable_state.remote_stream_ids())` check?",
+      "revId": "f8d79618b7bda02acd6ba293877b50a8fa323d7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679dd97d_71b4a245",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-01T07:50:38Z",
+      "side": 1,
+      "message": "This is a good test because the stable state we are rolling back to has a mid, so the \"has mid\" check is true. But that makes this a mystery to me... why is receptive false here? Checking that it is false is the right thing to do, but I don\u0027t understand what sets it to false here since it was previously true and the direction is currently sendrecv (even though currentDirection is inactive)",
+      "revId": "f8d79618b7bda02acd6ba293877b50a8fa323d7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a323d0_7b18bc48",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-01T07:50:38Z",
+      "side": 1,
+      "message": "There\u0027s also this case:\n```\nO/A to make sure currentDirection is recvonly\ndirection \u003d \u0027inactive\u0027;\nSLD offer\nEXPECT receptive \u003d false\nrollback\nEXPECT receptive \u003d true\n```\n\nWhich is consistent with the fact that we have code to handle going from not receiving to receiving again and that firing ontrack. So those tracks need to be able to receive again.",
+      "revId": "f8d79618b7bda02acd6ba293877b50a8fa323d7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
