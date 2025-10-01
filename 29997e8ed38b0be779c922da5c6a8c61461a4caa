@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20600547_36ff433f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-01T04:29:43Z",
+      "side": 1,
+      "message": "This also makes https://webrtc-review.googlesource.com/c/src/+/401000 obsolete",
+      "revId": "29997e8ed38b0be779c922da5c6a8c61461a4caa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
