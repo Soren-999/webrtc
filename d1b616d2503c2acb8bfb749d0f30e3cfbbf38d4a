@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c5752b_8695b9b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-01T04:34:12Z",
+      "side": 1,
+      "message": "This cl is no longer needed, we approved this dependencies static exception and updated it in https://webrtc-review.googlesource.com/c/src/+/410780",
+      "revId": "d1b616d2503c2acb8bfb749d0f30e3cfbbf38d4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
