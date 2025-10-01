@@ -233,6 +233,9 @@ ACTIVE_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     FieldTrial('WebRTC-RTP-Lifetime',
                440975167,
                date(2026, 1, 1)),
+    FieldTrial('WebRTC-EnforceTransceiverDirection',
+               448408148,
+               date(2026, 6, 1)),
     # keep-sorted end
 ])  # yapf: disable
 
