@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d32ddc2_38a7e1ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4ee3b9_7bfc9225",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "As a general algorithm/tuning note, updating every 10 ms at 800kbps or lower means that every fraction_marked update will be either 0% or 100% (assuming 1000 bytes packets, perfectly evenly paced, and feedback sent immediately). I\u0027m not sure how valuable it is to update this frequently? It makes adaptation faster, I suppose.",
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f00233_1444f4e2",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "I\u0027d prefer expanding scl to scale, even though it makes the notation a bit different from the spec.",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637bbd93_0e269146",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "4.2.2.1 ?",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e8f0e6_70ac0193",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "What if there are two feedback messages msg1 and msg2; msg1 has CE markings but is received within one RTT from the previous congestion, and msg is received after one RTT, but doesn\u0027t have CE? Then last_congestion_detected_time_ isn\u0027t updated?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 30
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53bdb60b_bfb9e5f0",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "This condition follows the spec, but I think it will always evaluate to true.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 33
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24592cd5_f4bcdd27",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "It seems the multiplicative scale factor is \u003e1 so this is increasing the rate increase?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7500a233_e6473399",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "nit: .",
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90488007_83864459",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "This condition follows the spec, but I find it a bit surprising to have it here. I\u0027d expect the ref_window to be increased and clamped here, and target_rate to be clamped where it is updated",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 43
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39526e6e_6eabc597",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "Maybe a note that this doesn\u0027t implement the bytes_in_flight limitation or the packetization overhead compensation?",
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c731e6_f33eb911",
+        "filename": "modules/congestion_controller/scream/scream_v2.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-01T12:37:44Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 116,
+        "startChar": 39,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
