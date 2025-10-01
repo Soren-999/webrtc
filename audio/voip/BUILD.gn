@@ -29,7 +29,6 @@ rtc_library("voip_core") {
     "../../api/voip:voip_api",
     "../../call:audio_sender_interface",
     "../../modules/audio_mixer:audio_mixer_impl",
-    "../../rtc_base:criticalsection",
     "../../rtc_base:logging",
     "../../rtc_base:macromagic",
     "../../rtc_base:random",
@@ -61,7 +60,6 @@ rtc_library("audio_channel") {
     "../../modules/rtp_rtcp",
     "../../modules/rtp_rtcp:rtp_rtcp_format",
     "../../rtc_base:checks",
-    "../../rtc_base:criticalsection",
     "../../rtc_base:logging",
     "../../rtc_base:refcount",
   ]
@@ -90,7 +88,6 @@ rtc_library("audio_ingress") {
     "../../modules/rtp_rtcp",
     "../../modules/rtp_rtcp:rtp_rtcp_format",
     "../../rtc_base:checks",
-    "../../rtc_base:criticalsection",
     "../../rtc_base:logging",
     "../../rtc_base:macromagic",
     "../../rtc_base:rtc_numerics",

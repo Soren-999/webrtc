@@ -484,7 +484,6 @@ rtc_library("video_stream_encoder_impl") {
     "../modules/video_coding/svc:svc_rate_allocator",
     "../rtc_base:buffer",
     "../rtc_base:checks",
-    "../rtc_base:criticalsection",
     "../rtc_base:event_tracer",
     "../rtc_base:logging",
     "../rtc_base:macromagic",

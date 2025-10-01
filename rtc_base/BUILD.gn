@@ -373,20 +373,6 @@ rtc_source_set("refcount") {
   ]
 }
 
-rtc_library("criticalsection") {
-  sources = [
-    "deprecated/recursive_critical_section.cc",
-    "deprecated/recursive_critical_section.h",
-  ]
-  deps = [
-    ":checks",
-    ":macromagic",
-    ":platform_thread_types",
-    "synchronization:yield",
-    "system:unused",
-  ]
-}
-
 rtc_library("platform_thread") {
   sources = [
     "platform_thread.cc",
@@ -987,7 +973,6 @@ rtc_library("threading") {
     ":async_dns_resolver",
     ":byte_order",
     ":checks",
-    ":criticalsection",
     ":event_tracer",
     ":ip_address",
     ":logging",
@@ -2059,7 +2044,6 @@ if (rtc_include_tests) {
         "byte_order_unittest.cc",
         "checks_unittest.cc",
         "copy_on_write_buffer_unittest.cc",
-        "deprecated/recursive_critical_section_unittest.cc",
         "event_tracer_unittest.cc",
         "event_unittest.cc",
         "frequency_tracker_unittest.cc",
@@ -2107,7 +2091,6 @@ if (rtc_include_tests) {
         ":byte_order",
         ":checks",
         ":copy_on_write_buffer",
-        ":criticalsection",
         ":crypto_random",
         ":divide_round",
         ":event_tracer",

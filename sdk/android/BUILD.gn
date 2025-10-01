@@ -1157,7 +1157,6 @@ if (current_os == "linux" || is_android) {
     ]
 
     deps = [
-      "../../rtc_base:criticalsection",
       "../../rtc_base:logging",
       "../../rtc_base:stringutils",
       "../../rtc_base/synchronization:mutex",
