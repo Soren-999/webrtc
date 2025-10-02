@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81975e7d_5fed175f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T09:04:10Z",
+      "side": 1,
+      "message": "I take it the first user of this function will be in Chrome? (otherwise I\u0027d expect at least one usage in the CL).\nLGTM.",
+      "revId": "4c4140a45751e16ff0a46baa1f094cf84ae45325",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
