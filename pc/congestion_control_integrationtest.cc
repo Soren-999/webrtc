@@ -392,6 +392,94 @@ TEST_F(PeerConnectionCongestionControlTest, CcfbGetsUsedWithPrAnswer) {
               Eq(0));
 }
 
+TEST_F(PeerConnectionCongestionControlTest, CcfbFirstThenTwcc) {
+  SetFieldTrials("WebRTC-RFC8888CongestionControlFeedback/Enabled,offer:true/");
+  SetFieldTrials("second_answerer",
+                 "WebRTC-RFC8888CongestionControlFeedback/Disabled/");
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  ConnectFakeSignaling();
+  std::string saved_offer;
+  caller()->AddAudioVideoTracks();
+  caller()->SetGeneratedSdpMunger(
+      [&](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+        sdp->ToString(&saved_offer);
+      });
+  callee()->SetGeneratedSdpMunger(
+      [](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+        SetSdpType(sdp, SdpType::kPrAnswer);
+      });
+  caller()->CreateAndSetAndSignalOffer();
+  ASSERT_THAT(WaitUntil(
+                  [&] {
+                    return caller()->pc()->signaling_state() ==
+                           PeerConnectionInterface::kHaveRemotePrAnswer;
+                  },
+                  IsTrue()),
+              IsRtcOk());
+  MediaExpectations media_expectations;
+  media_expectations.CalleeExpectsSomeAudio();
+  media_expectations.CalleeExpectsSomeVideo();
+  ASSERT_TRUE(ExpectNewFrames(media_expectations));
+  auto pc_internal = caller()->pc_internal();
+  EXPECT_THAT(
+      WaitUntil(
+          [&] {
+            return pc_internal->FeedbackAccordingToRfc8888CountForTesting();
+          },
+          Gt(0)),
+      IsRtcOk());
+  // There should be no transport-cc generated.
+  EXPECT_THAT(pc_internal->FeedbackAccordingToTransportCcCountForTesting(),
+              Eq(0));
+  // The final answer does TWCC.
+  std::unique_ptr<PeerConnectionIntegrationWrapper> second_callee =
+      CreatePeerConnectionWrapper("second_answerer", /* options= */ nullptr,
+                                  /* config= */ nullptr,
+                                  PeerConnectionDependencies(nullptr),
+                                  /* event_log_factory= */ nullptr,
+                                  /* reset_encoder_factory= */ false,
+                                  /* reset_decoder_factory= */ false,
+                                  /* create_media_engine= */ true);
+  RTC_LOG(LS_ERROR) << "DEBUG: Reconnecting signaling";
+  // Reconnect signaling to go to second callee.
+  caller()->set_signaling_message_receiver(second_callee.get());
+  second_callee->set_signaling_message_receiver(caller());
+  // Tell the old callee to get out of the way, in case it generates
+  // extra log messages.
+  callee()->pc()->Close();
+  // Send original offer to second callee and wait for settlement.
+  RTC_LOG(LS_ERROR) << "DEBUG: SRD with stored offer";
+  second_callee->ReceiveSdpMessage(SdpType::kOffer, saved_offer);
+  RTC_LOG(LS_ERROR) << "DEBUG: Caller state "
+                    << caller()->pc()->signaling_state();
+  RTC_LOG(LS_ERROR) << "DEBUG: Callee2 state "
+                    << second_callee->pc()->signaling_state();
+  EXPECT_THAT(
+      WaitUntil([&] { return caller()->SignalingStateStable(); }, IsTrue()),
+      IsRtcOk());
+  RTC_LOG(LS_ERROR) << "DEBUG: Caller state "
+                    << caller()->pc()->signaling_state();
+  RTC_LOG(LS_ERROR) << "DEBUG: Callee2 state "
+                    << second_callee->pc()->signaling_state();
+  RTC_LOG(LS_ERROR) << "DEBUG: Caller remote SDP "
+                    << *caller()->pc()->remote_description();
+  int old_ccfb_count = pc_internal->FeedbackAccordingToRfc8888CountForTesting();
+  int old_twcc_count =
+      pc_internal->FeedbackAccordingToTransportCcCountForTesting();
+  EXPECT_THAT(
+      WaitUntil(
+          [&] {
+            return pc_internal->FeedbackAccordingToTransportCcCountForTesting();
+          },
+          Gt(old_twcc_count)),
+      IsRtcOk());
+  // These expects are easier to interpret than the WaitUntil log result.
+  EXPECT_THAT(pc_internal->FeedbackAccordingToTransportCcCountForTesting(),
+              Gt(old_twcc_count));
+  EXPECT_THAT(pc_internal->FeedbackAccordingToRfc8888CountForTesting(),
+              Eq(old_ccfb_count));
+}
+
 TEST_F(PeerConnectionCongestionControlTest, TransportCcGetsUsed) {
   SetFieldTrials("WebRTC-RFC8888CongestionControlFeedback/Disabled/");
   ASSERT_TRUE(CreatePeerConnectionWrappers());
