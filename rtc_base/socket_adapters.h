@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "absl/functional/any_invocable.h"
 #include "api/array_view.h"
 #include "rtc_base/async_socket.h"
 #include "rtc_base/socket.h"
