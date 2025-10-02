@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdf400a_5c165796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T09:17:47Z",
+      "side": 1,
+      "message": "Quibble about the constructor form. Otherwise looks good.",
+      "revId": "2cf5071f5137c4b8f635637b5ed2b398d59af380",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32d62df_4910eaaa",
+        "filename": "test/call_test.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T09:17:47Z",
+      "side": 1,
+      "message": "This implicitly creates a converter from FieldTrials to CallTest (I think), which was (I assume) not the intention. Split into two constructors?\n\nexplicit CallTest(FieldTrials field_trials);\n\nCallTest() : CallTest(CreateTestFieldTrials(\"\")) {}\n\nNot sure what TEST_F or TEST_P would do with this format.\n\nhttps://google.github.io/styleguide/cppguide.html#Implicit_Conversions",
+      "revId": "2cf5071f5137c4b8f635637b5ed2b398d59af380",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
