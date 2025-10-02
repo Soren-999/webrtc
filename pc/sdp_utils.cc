@@ -11,7 +11,6 @@
 #include "pc/sdp_utils.h"
 
 #include <memory>
-#include <utility>
 
 #include "api/jsep.h"
 #include "api/jsep_session_description.h"
@@ -31,13 +30,9 @@ std::unique_ptr<SessionDescriptionInterface> CloneSessionDescriptionAsType(
     const SessionDescriptionInterface* sdesc,
     SdpType type) {
   RTC_DCHECK(sdesc);
-  if (sdesc->description()) {
-    return CreateSessionDescription(type, sdesc->session_id(),
-                                    sdesc->session_version(),
-                                    sdesc->description()->Clone());
-  }
-  RTC_DCHECK_EQ(type, SdpType::kRollback);
-  return SessionDescriptionInterface::Create(type, nullptr, "", "");
+  return SessionDescriptionInterface::Create(
+      type, sdesc->description() ? sdesc->description()->Clone() : nullptr,
+      sdesc->session_id(), sdesc->session_version());
 }
 
 bool SdpContentsAll(SdpContentPredicate pred, const SessionDescription* desc) {
