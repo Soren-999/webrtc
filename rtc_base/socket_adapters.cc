@@ -206,7 +206,7 @@ void AsyncSSLSocket::ProcessInput(char* data, size_t* len) {
 
   bool remainder = (*len > 0);
   BufferInput(false);
-  SignalConnectEvent(this);
+  NotifyConnectEvent(this);
 
   // FIX: if SignalConnect causes the socket to be destroyed, we are in trouble
   if (remainder)
