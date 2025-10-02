@@ -33,6 +33,24 @@
       "message": "This implicitly creates a converter from FieldTrials to CallTest (I think), which was (I assume) not the intention. Split into two constructors?\n\nexplicit CallTest(FieldTrials field_trials);\n\nCallTest() : CallTest(CreateTestFieldTrials(\"\")) {}\n\nNot sure what TEST_F or TEST_P would do with this format.\n\nhttps://google.github.io/styleguide/cppguide.html#Implicit_Conversions",
       "revId": "2cf5071f5137c4b8f635637b5ed2b398d59af380",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7965e41_79a61c4f",
+        "filename": "test/call_test.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-10-02T11:55:25Z",
+      "side": 1,
+      "message": "ah thanks for catching this, actually didn\u0027t meant to remove the existing \u0027explicit\u0027 keyword.",
+      "parentUuid": "d32d62df_4910eaaa",
+      "revId": "2cf5071f5137c4b8f635637b5ed2b398d59af380",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
