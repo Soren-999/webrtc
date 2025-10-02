@@ -1188,6 +1188,11 @@ TEST(EchoCanceller3, InjectedNeuralResidualEchoEstimatorIsUsed) {
       return residual_echo_estimate_requested_;
     }
 
+    const EchoCanceller3Config GetConfiguration(
+        bool multi_channel) const override {
+      return EchoCanceller3Config();
+    }
+
    private:
     bool residual_echo_estimate_requested_ = false;
   };
