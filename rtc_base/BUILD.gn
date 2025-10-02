@@ -1050,6 +1050,7 @@ rtc_library("async_socket") {
     "async_socket.h",
   ]
   deps = [
+    ":callback_list",
     ":checks",
     ":socket",
     ":socket_address",
@@ -1068,6 +1069,7 @@ rtc_library("socket") {
     ":checks",
     ":ip_address",
     ":net_helpers",
+    ":sigslot_trampoline",
     ":socket_address",
     "../api/transport:ecn_marking",
     "../api/units:timestamp",

@@ -20,6 +20,7 @@
 #include "api/units/timestamp.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/sigslot_trampoline.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
@@ -162,10 +163,26 @@ class RTC_EXPORT Socket {
   // ready to write
   sigslot::signal1<Socket*, sigslot::multi_threaded_local> SignalWriteEvent;
   sigslot::signal1<Socket*> SignalConnectEvent;     // connected
+  void SubscribeConnectEvent(void* tag,
+                             absl::AnyInvocable<void(Socket*)> callback) {
+    connect_event_trampoline_.Subscribe(tag, std::move(callback));
+  }
+  void UnsubscribeConnectEvent(void* tag) {
+    connect_event_trampoline_.Unsubscribe(tag);
+  }
+  void SubscribeConnectEvent(absl::AnyInvocable<void(Socket*)> callback) {
+    connect_event_trampoline_.Subscribe(std::move(callback));
+  }
+  void NotifyConnectEvent(Socket* socket) { SignalConnectEvent(socket); }
+
   sigslot::signal2<Socket*, int> SignalCloseEvent;  // closed
 
  protected:
-  Socket() {}
+  Socket() : connect_event_trampoline_(this) {}
+
+ private:
+  SignalTrampoline<Socket, &Socket::SignalConnectEvent>
+      connect_event_trampoline_;
 };
 
 }  //  namespace webrtc
