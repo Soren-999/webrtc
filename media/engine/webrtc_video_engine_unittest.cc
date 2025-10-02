@@ -123,7 +123,7 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/rtcp_packet_parser.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 #include "video/config/encoder_stream_factory.h"
 #include "video/config/simulcast.h"
 #include "video/config/video_encoder_config.h"

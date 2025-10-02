@@ -1038,6 +1038,7 @@ if (rtc_include_tests) {
       "../test:wait_until",
       "../test/network:simulated_network",
       "../test/time_controller",
+      "../test/time_controller:global_time_controller",
       "adaptation:video_adaptation",
       "config:encoder_config",
       "config:streams_config",

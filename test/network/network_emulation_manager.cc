@@ -41,8 +41,8 @@
 #include "test/network/network_emulation.h"
 #include "test/network/simulated_network.h"
 #include "test/network/traffic_route.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 #include "test/time_controller/real_time_controller.h"
-#include "test/time_controller/simulated_time_controller.h"
 
 namespace webrtc {
 namespace test {

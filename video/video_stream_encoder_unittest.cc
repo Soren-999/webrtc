@@ -110,7 +110,7 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/mappable_native_buffer.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 #include "test/video_encoder_nullable_proxy_factory.h"
 #include "test/video_encoder_proxy_factory.h"
 #include "test/wait_until.h"

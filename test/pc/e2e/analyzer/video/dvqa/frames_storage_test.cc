@@ -12,18 +12,15 @@
 
 #include <cstdint>
 #include <cstring>
-#include <memory>
 #include <optional>
 
 #include "api/scoped_refptr.h"
-#include "api/test/time_controller.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame.h"
 #include "system_wrappers/include/clock.h"
 #include "test/gtest.h"
-#include "test/time_controller/simulated_time_controller.h"
 
 namespace webrtc {
 namespace {
@@ -49,21 +46,18 @@ void AssertHasFrame(FramesStorage& storage, uint16_t frame_id) {
 
 class FramesStorageTest : public testing::Test {
  protected:
-  FramesStorageTest()
-      : time_controller_(std::make_unique<GlobalSimulatedTimeController>(
-            Timestamp::Seconds(1000))) {}
+  FramesStorageTest() : simulated_clock_(Timestamp::Seconds(1000)) {}
 
   Timestamp NowPlusSeconds(int seconds) {
-    return time_controller_->GetClock()->CurrentTime() +
-           TimeDelta::Seconds(seconds);
+    return simulated_clock_.CurrentTime() + TimeDelta::Seconds(seconds);
   }
 
-  Clock* GetClock() { return time_controller_->GetClock(); }
+  Clock* GetClock() { return &simulated_clock_; }
 
-  void AdvanceTime(TimeDelta time) { time_controller_->AdvanceTime(time); }
+  void AdvanceTime(TimeDelta time) { simulated_clock_.AdvanceTime(time); }
 
  private:
-  std::unique_ptr<TimeController> time_controller_;
+  SimulatedClock simulated_clock_;
 };
 
 TEST_F(FramesStorageTest, CanGetAllAddedFrames) {

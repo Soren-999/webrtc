@@ -584,7 +584,7 @@ if (rtc_include_tests) {
         "../test:test_support",
         "../test:video_test_constants",
         "../test/scenario",
-        "../test/time_controller",
+        "../test/time_controller:global_time_controller",
         "../video",
         "../video/config:encoder_config",
         "adaptation:resource_adaptation_test_utilities",

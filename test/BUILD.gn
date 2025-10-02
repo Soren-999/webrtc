@@ -694,7 +694,7 @@ if (rtc_include_tests) {
         "../api/video:video_frame",
         "../rtc_base:macromagic",
         "../rtc_base/synchronization:mutex",
-        "time_controller",
+        "time_controller:global_time_controller",
       ]
     }
 
@@ -789,7 +789,7 @@ if (rtc_include_tests) {
         "pc/e2e/analyzer/video/dvqa:dvqa_unittests",
         "peer_scenario/tests",
         "scenario:scenario_unittests",
-        "time_controller",
+        "time_controller:global_time_controller",
         "time_controller:time_controller_unittests",
         "//third_party/abseil-cpp/absl/flags:flag",
         "//third_party/abseil-cpp/absl/strings:string_view",

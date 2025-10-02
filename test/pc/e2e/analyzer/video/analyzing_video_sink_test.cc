@@ -34,7 +34,7 @@
 #include "test/pc/e2e/analyzer/video/example_video_quality_analyzer.h"
 #include "test/testsupport/file_utils.h"
 #include "test/testsupport/frame_reader.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 
 namespace webrtc {
 namespace webrtc_pc_e2e {

@@ -25,7 +25,6 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/fake_clock.h"
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/socket_server.h"
 #include "rtc_base/synchronization/mutex.h"
@@ -133,10 +132,10 @@ class TokenTaskQueue : public TaskQueueBase {
 // when AdvanceTime() is called. Overrides the global clock backing
 // webrtc::TimeMillis() and webrtc::TimeMicros(). Note that this is not thread
 // safe since it modifies global state.
-class GlobalSimulatedTimeController : public TimeController {
+class SimulatedTimeController : public TimeController {
  public:
-  explicit GlobalSimulatedTimeController(Timestamp start_time);
-  ~GlobalSimulatedTimeController() override;
+  explicit SimulatedTimeController(Timestamp start_time);
+  ~SimulatedTimeController() override;
 
   Clock* GetClock() override;
   TaskQueueFactory* GetTaskQueueFactory() override;
@@ -146,19 +145,21 @@ class GlobalSimulatedTimeController : public TimeController {
   Thread* GetMainThread() override;
 
   void AdvanceTime(TimeDelta duration) override;
+  void AdvanceTime(TimeDelta duration,
+                   absl::AnyInvocable<void(TimeDelta) const> step);
 
   // Advances time by `duration`and do not run delayed tasks in the meantime.
   // Useful for simulating contention on destination queues.
   void SkipForwardBy(TimeDelta duration);
 
  private:
-  ScopedBaseFakeClock global_clock_;
   // Provides simulated CurrentNtpInMilliseconds()
   SimulatedClock sim_clock_;
   sim_time_impl::SimulatedTimeControllerImpl impl_;
   ScopedYieldPolicy yield_policy_;
   std::unique_ptr<Thread> main_thread_;
 };
+
 }  // namespace webrtc
 
 #endif  // TEST_TIME_CONTROLLER_SIMULATED_TIME_CONTROLLER_H_
