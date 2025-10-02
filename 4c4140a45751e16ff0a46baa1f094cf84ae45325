@@ -16,6 +16,24 @@
       "message": "I take it the first user of this function will be in Chrome? (otherwise I\u0027d expect at least one usage in the CL).\nLGTM.",
       "revId": "4c4140a45751e16ff0a46baa1f094cf84ae45325",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c16851_ce759176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-02T09:16:51Z",
+      "side": 1,
+      "message": "Not in Chrome - we\u0027ve managed to remove all usage of the string constants there. There is other downstream code where the typename is read from a file that depends on the string constants and I figured that even though we\u0027ll remove the constants, having a matching conversion function would make sense.",
+      "parentUuid": "81975e7d_5fed175f",
+      "revId": "4c4140a45751e16ff0a46baa1f094cf84ae45325",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
