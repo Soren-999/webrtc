@@ -16,6 +16,23 @@
       "message": "we seem to have a reasonable number of owners here.",
       "revId": "730602efcee9aef6ad90037308381c8a828f8ba3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771e11ac_b0689db2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T09:18:42Z",
+      "side": 1,
+      "message": "Seems we need two reviewers.",
+      "revId": "730602efcee9aef6ad90037308381c8a828f8ba3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
