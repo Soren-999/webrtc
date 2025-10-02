@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9840dba_380535c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T08:58:35Z",
+      "side": 1,
+      "message": "If you\u0027re validating this, let\u0027s validate it all. I don\u0027t want to come back and validate some more later.",
+      "revId": "8d14b956999a75e874d451bf434b0b7a43695547",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58986f69_9bc965bf",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T08:58:35Z",
+      "side": 1,
+      "message": "(bikeshed) Should it be called VerifyDirectionsInAnswer, for clarity?\n\nAnd with arguments local_offer and remote_answer?\n(Not a blocker)",
+      "revId": "8d14b956999a75e874d451bf434b0b7a43695547",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1daaedfa_d303852d",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T08:58:35Z",
+      "side": 1,
+      "message": "Table of compatible combinations from RFC:\n\n1 offer: sendrecv - answer: any\n2 offer: sendonly - answer: recvonly, inactive - forbidden: sendrecv, sendonly\n3 offer: recvonly - answer: sendonly, inactive - forbidden: sendrecv, recvonly\n4 offer: inactive - answer: inactive - forbidden: sendrecv, sendonly, recvonly\n\nI think you\u0027re testing for 2, but not for 3 or 4.",
+      "revId": "8d14b956999a75e874d451bf434b0b7a43695547",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8dbefcc_c6d30a72",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3865,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T08:58:35Z",
+      "side": 1,
+      "message": "Spurious blank line.",
+      "revId": "8d14b956999a75e874d451bf434b0b7a43695547",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff1b80b_3cea96c4",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T08:58:35Z",
+      "side": 1,
+      "message": "For completeness, check all 4x4 combos? (helper function?)",
+      "revId": "8d14b956999a75e874d451bf434b0b7a43695547",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
