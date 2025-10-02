@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba8f067_2ecb5657",
+        "filename": "api/audio/neural_residual_echo_estimator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-10-02T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bed19ca_700db552",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "0a48b06bc71b1d33f97f4e80e012d76bb6495d4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bebafd1_bbe90b58",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-02T12:48:07Z",
       "side": 1,
       "message": "nit: \ntuning_masking_thresholds{.enr_transparent\u003d0.0f, enr_suppress\u003d1.0f, .emr_transparent\u003d0.3f};\n\nhttps://google.github.io/styleguide/cppguide.html#Designated_initializers",
+      "range": {
+        "startLine": 376,
+        "startChar": 79,
+        "endLine": 377,
+        "endChar": 23
+      },
+      "revId": "0a48b06bc71b1d33f97f4e80e012d76bb6495d4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5b44ce_191a33d5",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-10-02T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bebafd1_bbe90b58",
       "range": {
         "startLine": 376,
         "startChar": 79,
@@ -87,6 +135,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1303640e_9218104d",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-10-02T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f809621_f07bcddb",
+      "range": {
+        "startLine": 378,
+        "startChar": 49,
+        "endLine": 379,
+        "endChar": 73
+      },
+      "revId": "0a48b06bc71b1d33f97f4e80e012d76bb6495d4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75059e9e_97b3ce65",
@@ -110,6 +182,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d086b734_7bd7243d",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-10-02T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75059e9e_97b3ce65",
+      "range": {
+        "startLine": 382,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 58
+      },
+      "revId": "0a48b06bc71b1d33f97f4e80e012d76bb6495d4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c158c05_2b4ee5a5",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-10-02T12:48:07Z",
       "side": 1,
       "message": "no need to repeat the comment. \nhttps://google.github.io/styleguide/cppguide.html#Function_Comments\n\"When documenting function overrides, focus on the specifics of the override itself, rather than repeating the comment from the overridden function. In many of these cases, the override needs no additional documentation and thus no comment is required.\"",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "0a48b06bc71b1d33f97f4e80e012d76bb6495d4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1adc280f_cc628bd0",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 4370713
+      },
+      "writtenOn": "2025-10-02T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c158c05_2b4ee5a5",
       "range": {
         "startLine": 84,
         "startChar": 0,
