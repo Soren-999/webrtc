@@ -20,7 +20,9 @@
 #include "api/test/video_quality_test_fixture.h"
 #include "api/transport/bitrate_settings.h"
 #include "api/units/data_rate.h"
+#include "api/video_codecs/scalability_mode.h"
 #include "api/video_codecs/video_codec.h"
+#include "modules/video_coding/svc/scalability_mode_util.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "test/gtest.h"
@@ -201,6 +203,11 @@ ABSL_FLAG(std::string,
           "",
           "Name of the clip to show. If empty, using chroma generator.");
 
+ABSL_FLAG(std::string,
+          scalabilty_mode,
+          "",
+          "Scalability mode to use (e.g. 'L1T3').");
+
 namespace webrtc {
 namespace {
 
@@ -349,6 +356,14 @@ std::string Clip() {
   return absl::GetFlag(FLAGS_clip);
 }
 
+std::optional<ScalabilityMode> GetScalabilityMode() {
+  std::string scalability_mode_string = absl::GetFlag(FLAGS_scalabilty_mode);
+  if (scalability_mode_string.empty()) {
+    return std::nullopt;
+  }
+  return ScalabilityModeFromString(scalability_mode_string);
+}
+
 }  // namespace
 
 void Loopback() {
@@ -407,6 +422,16 @@ void Loopback() {
 
   if (NumStreams() > 1 && Stream0().empty() && Stream1().empty()) {
     params.ss[0].infer_streams = true;
+  }
+  std::optional<ScalabilityMode> scalability_mode = GetScalabilityMode();
+  if (scalability_mode.has_value()) {
+    // Either scalability mode OR spatial/temporal layer config, not both.
+    // L1T1 is single stream, so that is still fine though.
+    if (scalability_mode != ScalabilityMode::kL1T1) {
+      RTC_DCHECK_EQ(NumTemporalLayers(), 0);
+      RTC_DCHECK_EQ(NumSpatialLayers(), 0);
+    }
+    params.ss[0].scalability_mode = scalability_mode;
   }
 
   std::vector<std::string> stream_descriptors;
