@@ -486,7 +486,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../../test:create_test_environment",
       "../../test:fileutils",
       "../../test:test_support",
-      "../../test/time_controller",
+      "../../test/time_controller:global_time_controller",
     ]
     if (is_linux || is_chromeos || is_mac || is_win) {
       sources += [ "audio_device_unittest.cc" ]

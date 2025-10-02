@@ -30,7 +30,7 @@
 #include "system_wrappers/include/ntp_time.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 
 namespace webrtc {
 namespace {

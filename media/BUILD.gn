@@ -1055,7 +1055,7 @@ if (rtc_include_tests) {
         "../test:test_main",
         "../test:test_support",
         "../test:video_test_common",
-        "../test/time_controller",
+        "../test/time_controller:global_time_controller",
         "../video/config:encoder_config",
         "../video/config:streams_config",
         "//third_party/abseil-cpp/absl/algorithm:container",

@@ -14,7 +14,7 @@
 
 #include "api/test/time_controller.h"
 #include "api/units/timestamp.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/global_simulated_time_controller.h"
 
 namespace webrtc {
 
