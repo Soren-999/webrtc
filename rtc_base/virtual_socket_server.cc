@@ -457,7 +457,7 @@ void VirtualSocket::SafetyBlock::PostConnect(TimeDelta delay,
         safety->socket_.SignalReadEvent(&safety->socket_);
         break;
       case Signal::kConnectEvent:
-        safety->socket_.SignalConnectEvent(&safety->socket_);
+        safety->socket_.NotifyConnectEvent(&safety->socket_);
         break;
     }
   };

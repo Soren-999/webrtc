@@ -43,7 +43,8 @@ class StreamSink : public sigslot::has_slots<> {
   ~StreamSink() override;
 
   void Monitor(Socket* socket) {
-    socket->SignalConnectEvent.connect(this, &StreamSink::OnConnectEvent);
+    socket->SubscribeConnectEvent(
+        this, [this](Socket* socket) { OnConnectEvent(socket); });
     socket->SignalReadEvent.connect(this, &StreamSink::OnReadEvent);
     socket->SignalWriteEvent.connect(this, &StreamSink::OnWriteEvent);
     socket->SignalCloseEvent.connect(this, &StreamSink::OnCloseEvent);
@@ -51,7 +52,7 @@ class StreamSink : public sigslot::has_slots<> {
     events_.erase(socket);
   }
   void Unmonitor(Socket* socket) {
-    socket->SignalConnectEvent.disconnect(this);
+    socket->UnsubscribeConnectEvent(this);
     socket->SignalReadEvent.disconnect(this);
     socket->SignalWriteEvent.disconnect(this);
     socket->SignalCloseEvent.disconnect(this);
