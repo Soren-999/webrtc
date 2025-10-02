@@ -218,6 +218,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8810bb_7762cf88",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-02T09:39:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c7f0b6cb_032a50a6",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 30
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53bdb60b_bfb9e5f0",
@@ -384,6 +408,30 @@
       "side": 1,
       "message": "I think the point is that ref_window_ should not increase more than the target rate. \nBut I think this is actually currently wrong\nRef window should not decrease just because max_allowed_ref_window is lower than before. Ex, send rate suddenly drops - according to the spec ref_window does not decrease. \n\nAnd if there is packets in flight that inflates ref_window \u003e max target rate I guess that should be fine. So lets remove that condition.\n\nI added a new test.",
       "parentUuid": "90488007_83864459",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 43
+      },
+      "revId": "9f7b1fe7493d9a92b5944d7d2088c0651e665d68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef02c27e_82839c23",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-02T09:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c175b2f7_ca2daa49",
       "range": {
         "startLine": 188,
         "startChar": 0,
