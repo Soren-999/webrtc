@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "358991b8_662b81fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T08:26:06Z",
+      "side": 1,
+      "message": "Thought I did!",
+      "parentUuid": "d1297937_2687fcac",
+      "revId": "ca4ebe68c3fefa1026f271740fd1a608d3eb5507",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dfbbb7ba_2a2ba3b9",
         "filename": "api/candidate.cc",
         "patchSetId": 20
