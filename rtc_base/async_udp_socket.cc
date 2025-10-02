@@ -19,6 +19,7 @@
 #include "api/environment/environment.h"
 #include "api/sequence_checker.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -147,10 +148,21 @@ void AsyncUDPSocket::OnReadEvent(Socket* socket) {
     // Timestamp from socket is not available.
     receive_buffer.arrival_time = env_.clock().CurrentTime();
   } else {
+    Timestamp current_time = env_.clock().CurrentTime();
     if (!socket_time_offset_) {
       // Estimate timestamp offset from first packet arrival time.
+      // This may be wrong if packets have been buffered in the socket before we
+      // read the first packet.  Potentially, we can find a
+      // correct timestamp by trying to read from the socket
+      // (socket_->RecvFrom()) until it return 0.
       socket_time_offset_ =
           env_.clock().CurrentTime() - *receive_buffer.arrival_time;
+    }
+    if (*receive_buffer.arrival_time + *socket_time_offset_ > current_time) {
+      // Clock drift or the inital socket time offset was wrong due to buffering
+      // in the socket. If packets are buffered, they will all get the
+      // same arrival timestamp = current time.
+      socket_time_offset_ = current_time - *receive_buffer.arrival_time;
     }
     *receive_buffer.arrival_time += *socket_time_offset_;
   }
