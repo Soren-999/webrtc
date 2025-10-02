@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1365cb_d6dffb74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-10-02T21:13:24Z",
+      "side": 1,
+      "message": "Further replacements of sigslot signals, thanks for reviewing!",
+      "revId": "121124f33c59c633b1c6d25266acaa902b77a66c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
