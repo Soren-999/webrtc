@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87667305_3eb2d039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-02T08:14:14Z",
+      "side": 1,
+      "message": "Only US-based person in owners file. Let\u0027s keep it (for now).",
+      "revId": "ee5b64f0347ec9decefce347388d8527e0d82d4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
