@@ -24,6 +24,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "api/audio/echo_canceller3_config.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/neural_feature_extractor.h"
 #ifdef WEBRTC_ANDROID_PLATFORM_BUILD
@@ -367,6 +368,24 @@ void NeuralResidualEchoEstimatorImpl::Estimate(
                    [](float power, float mask) { return power * mask; });
     std::copy(R2[ch].begin(), R2[ch].end(), R2_unbounded[ch].begin());
   }
+}
+
+const EchoCanceller3Config NeuralResidualEchoEstimatorImpl::GetConfiguration(
+    bool multi_channel) const {
+  EchoCanceller3Config config;
+  EchoCanceller3Config::Suppressor::MaskingThresholds tuning_masking_thresholds(
+      0.0f, 1.0f, 0.3f);
+  EchoCanceller3Config::Suppressor::Tuning tuning(
+      tuning_masking_thresholds, tuning_masking_thresholds, 100.0f, 0.0f);
+  config.suppressor.normal_tuning = tuning;
+  config.suppressor.nearend_tuning = tuning;
+  config.filter.enable_coarse_filter_output_usage = false;
+  config.suppressor.nearend_average_blocks = 1;
+  config.suppressor.dominant_nearend_detection.enr_threshold = 0.5f;
+  config.suppressor.dominant_nearend_detection.trigger_threshold = 2;
+  config.suppressor.high_frequency_suppression.limiting_gain_band = 24;
+  config.suppressor.high_frequency_suppression.bands_in_limiting_gain = 3;
+  return config;
 }
 
 void NeuralResidualEchoEstimatorImpl::DumpInputs() {
