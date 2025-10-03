@@ -59,11 +59,11 @@ class RTC_EXPORT AsyncDnsResolverInterface {
 
   // Start address resolution of the hostname in `addr`.
   virtual void Start(const SocketAddress& addr,
-                     absl::AnyInvocable<void()> callback) = 0;
+                     absl::AnyInvocable<void() &&> callback) = 0;
   // Start address resolution of the hostname in `addr` matching `family`.
   virtual void Start(const SocketAddress& addr,
                      int family,
-                     absl::AnyInvocable<void()> callback) = 0;
+                     absl::AnyInvocable<void() &&> callback) = 0;
   virtual const AsyncDnsResolverResult& result() const = 0;
 };
 

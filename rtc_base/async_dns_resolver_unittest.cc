@@ -17,6 +17,7 @@
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helpers.h"
 #include "rtc_base/socket_address.h"
+#include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/thread.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -55,17 +56,30 @@ TEST(AsyncDnsResolver, ResolvingLocalhostWorks) {
 }
 
 TEST(AsyncDnsResolver, ResolveAfterDeleteDoesNotReturn) {
-  test::RunLoop loop;
-  std::unique_ptr<AsyncDnsResolver> resolver =
-      std::make_unique<AsyncDnsResolver>();
-  SocketAddress address("localhost",
-                        kPortNumber);  // Port number does not matter
-  SocketAddress resolved_address;
-  bool done = false;
-  resolver->Start(address, [&done] { done = true; });
-  resolver.reset();                    // Deletes resolver.
-  Thread::Current()->SleepMs(1);       // Allows callback to execute
-  EXPECT_FALSE(done);                  // Expect no result.
+  {
+    // TODO(tommi): Run this on a dedicated test TQ.
+    // Make sure the test TQ goes out of scope before the
+    // async resolution dereferences the test TQ.
+    TaskQueueForTest queue;
+    queue.SendTask([]() {
+      test::RunLoop loop;
+      std::unique_ptr<AsyncDnsResolver> resolver =
+          std::make_unique<AsyncDnsResolver>();
+      SocketAddress address("localhost",
+                            kPortNumber);  // Port number does not matter
+      SocketAddress resolved_address;
+      bool done = false;
+      resolver->Start(address, [&done] { done = true; });
+      resolver.reset();  // Deletes resolver.
+      RTC_LOG(LS_ERROR) << "*** resolver.reset() done";
+      Thread::SleepMs(1);  // Allows callback to execute
+      EXPECT_FALSE(done);  // Expect no result.
+    });
+    RTC_LOG(LS_ERROR) << "*** AsyncDnsResolver about to leave scope";
+  }
+  RTC_LOG(LS_ERROR) << "*** AsyncDnsResolver out of scope";
+  Thread::SleepMs(600);
+  RTC_LOG(LS_ERROR) << "*** Test done";
 }
 
 }  // namespace

@@ -2158,7 +2158,9 @@ TEST_F(TurnPortWithMockDnsResolverTest, TestHostnameResolved) {
          MockAsyncDnsResolverResult* resolver_result) {
         EXPECT_CALL(*resolver, Start(kTurnValidAddr, /*family=*/AF_INET, _))
             .WillOnce([](const SocketAddress& addr, int family,
-                         absl::AnyInvocable<void()> callback) { callback(); });
+                         absl::AnyInvocable<void() &&> callback) {
+              std::move(callback)();
+            });
         EXPECT_CALL(*resolver, result)
             .WillRepeatedly(ReturnPointee(resolver_result));
         EXPECT_CALL(*resolver_result, GetError).WillRepeatedly(Return(0));
@@ -2179,7 +2181,9 @@ TEST_F(TurnPortWithMockDnsResolverTest, TestHostnameResolvedIPv6Network) {
          MockAsyncDnsResolverResult* resolver_result) {
         EXPECT_CALL(*resolver, Start(kTurnValidAddr, /*family=*/AF_INET6, _))
             .WillOnce([](const SocketAddress& addr, int family,
-                         absl::AnyInvocable<void()> callback) { callback(); });
+                         absl::AnyInvocable<void() &&> callback) {
+              std::move(callback)();
+            });
         EXPECT_CALL(*resolver, result)
             .WillRepeatedly(ReturnPointee(resolver_result));
         EXPECT_CALL(*resolver_result, GetError).WillRepeatedly(Return(0));
@@ -2223,7 +2227,9 @@ TEST_P(TurnPortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
                                      /*family=*/AF_INET, _))
             .WillOnce([](const webrtc::SocketAddress& /* addr */,
                          int /* family */,
-                         absl::AnyInvocable<void()> callback) { callback(); });
+                         absl::AnyInvocable<void() &&> callback) {
+              std::move(callback)();
+            });
         EXPECT_CALL(*resolver, result)
             .WillRepeatedly(ReturnPointee(resolver_result));
         EXPECT_CALL(*resolver_result, GetError).WillRepeatedly(Return(0));
