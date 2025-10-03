@@ -16,6 +16,52 @@
       "message": "mbonadei@: Could you please as well take a look at this?",
       "revId": "33522688bade9435768432f429df9ff253e54e3b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d9c0db_9faf2b0b",
+        "filename": "modules/third_party/fft/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-10-03T08:44:29Z",
+      "side": 1,
+      "message": "What is `dtoa`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83ddb11_67695704",
+        "filename": "rtc_base/third_party/sigslot/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-10-03T08:44:29Z",
+      "side": 1,
+      "message": "https://sigslot.sourceforge.net/#license\n\n```\nThe sigslot library has been placed in the public domain. This means that you are free to use it however you like.\n\nThe author takes no responsibility or liability of any kind for any use that you may make of this library.\n\nIf you screw up, it\u0027s your fault.\n\nIf the library screws up, you got it for free, so you should have tested it better - it\u0027s still your responsibility.\n```\n\nAnd https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/third_party/sigslot/LICENSE.\n\nSo `Unlicense` seems wrong because there is a license.",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
