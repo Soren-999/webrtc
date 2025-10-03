@@ -33,6 +33,24 @@
       "message": "Add a comment here to explain that you\u0027re adapting the offer so that it can serve as an answer to itself. I think this should also flip session:actpass to session:active for DTLS setup (this is done elsewhere), but since it doesn\u0027t fail on that, I\u0027m assuming that these tests don\u0027t go all the way to DTLS.\n\nI was wondering if it should be part of CreatAnswerAsRemoteDescription, but found that that function was also invoked elsewhere with stuff that was not offers.",
       "revId": "2727b7b2f206c540b7ee5a181994b676f3ff36b5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b923225d_7878e86c",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-03T10:48:23Z",
+      "side": 1,
+      "message": "Right, DTLS seems disabled. Remember the weird loopback mode apprtc had? This is similar.",
+      "parentUuid": "5d09eb9e_d29a0e53",
+      "revId": "2727b7b2f206c540b7ee5a181994b676f3ff36b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
