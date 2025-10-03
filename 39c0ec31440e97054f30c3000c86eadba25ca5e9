@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2be605_380c7a40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T11:23:15Z",
+      "side": 1,
+      "message": "I take it that the offset represents the delay between reception and reading the packet - and that this interval may be larger for the first packet and smaller for subsequent packets, causing \"future\" packets to happen when you attempt to correct for it.\nAre packets guaranteed to have increasing timestamps (which may be a challenge for very high data rates), or may there still be packets with the same timestamp?\n\nCode and tests look reasonably straightforward.",
+      "revId": "39c0ec31440e97054f30c3000c86eadba25ca5e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0e21f8_f3d75a54",
+        "filename": "rtc_base/async_udp_socket_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T11:23:15Z",
+      "side": 1,
+      "message": "Nit: Epoch is spelled with a trailing h.\n```suggestion\n  const Timestamp kSocketEpoch \u003d Timestamp::Seconds(123);\n```",
+      "revId": "39c0ec31440e97054f30c3000c86eadba25ca5e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22622e0_0fd6e960",
+        "filename": "rtc_base/async_udp_socket_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T11:23:15Z",
+      "side": 1,
+      "message": "```suggestion\n  const Timestamp kSocketEpoch \u003d Timestamp::Seconds(123);\n```",
+      "revId": "39c0ec31440e97054f30c3000c86eadba25ca5e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a4a278_ac1d78c9",
+        "filename": "rtc_base/async_udp_socket_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T11:23:15Z",
+      "side": 1,
+      "message": "```suggestion\n  const Timestamp kSocketEpoch \u003d Timestamp::Seconds(123);\n```",
+      "revId": "39c0ec31440e97054f30c3000c86eadba25ca5e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
