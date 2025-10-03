@@ -15,7 +15,7 @@
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 
-namespace webrtc::video_frame_simulator {
+namespace webrtc::video_timing_simulator {
 
 class RtpPacketSimulator {
  public:
@@ -37,6 +37,6 @@ class RtpPacketSimulator {
   const RtpHeaderExtensionMap rtp_header_extension_map_;
 };
 
-}  // namespace webrtc::video_frame_simulator
+}  // namespace webrtc::video_timing_simulator
 
 #endif  // VIDEO_TIMING_SIMULATOR_RTP_PACKET_SIMULATOR_H_

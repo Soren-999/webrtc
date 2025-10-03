@@ -17,7 +17,7 @@
 #include "modules/rtp_rtcp/source/rtp_header_extensions.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 
-namespace webrtc::video_frame_simulator {
+namespace webrtc::video_timing_simulator {
 
 RtpPacketSimulator::RtpPacketSimulator(Environment env)
     : env_(env),
@@ -62,4 +62,4 @@ RtpPacketReceived RtpPacketSimulator::SimulateRtpPacketReceived(
   return rtp_packet;
 }
 
-}  // namespace webrtc::video_frame_simulator
+}  // namespace webrtc::video_timing_simulator
