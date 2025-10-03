@@ -233,9 +233,10 @@ class ResolverFactoryFixture : public MockAsyncDnsResolverFactory {
   ResolverFactoryFixture() {
     mock_async_dns_resolver_ = std::make_unique<MockAsyncDnsResolver>();
     EXPECT_CALL(*mock_async_dns_resolver_, Start(_, _))
-        .WillRepeatedly(
-            [](const SocketAddress& /* addr */,
-               absl::AnyInvocable<void()> callback) { callback(); });
+        .WillRepeatedly([](const SocketAddress& /* addr */,
+                           absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
     EXPECT_CALL(*mock_async_dns_resolver_, result())
         .WillOnce(ReturnRef(mock_async_dns_resolver_result_));
 
@@ -260,20 +261,20 @@ class ResolverFactoryFixture : public MockAsyncDnsResolverFactory {
     ASSERT_TRUE(!!mock_async_dns_resolver_);
     EXPECT_CALL(*mock_async_dns_resolver_, Start(_, _))
         .WillOnce([this](const SocketAddress& addr,
-                         absl::AnyInvocable<void()> callback) {
+                         absl::AnyInvocable<void() &&> callback) {
           saved_callback_ = std::move(callback);
         });
   }
   void FireDelayedResolution() {
     // This function must be called after Create().
     ASSERT_TRUE(saved_callback_);
-    saved_callback_();
+    std::move(saved_callback_)();
   }
 
  private:
   std::unique_ptr<MockAsyncDnsResolver> mock_async_dns_resolver_;
   MockAsyncDnsResolverResult mock_async_dns_resolver_result_;
-  absl::AnyInvocable<void()> saved_callback_;
+  absl::AnyInvocable<void() &&> saved_callback_;
 };
 
 bool HasLocalAddress(const CandidatePairInterface* pair,

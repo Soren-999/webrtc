@@ -115,13 +115,13 @@ class AsyncDnsResolver::State : public RefCountedBase {
   }
 
   // Execute the passed function if the state is Active.
-  void Finish(absl::AnyInvocable<void()> function) {
+  void Finish(absl::AnyInvocable<void() &&> function) {
     MutexLock lock(&mutex_);
     if (status_ != Status::kActive) {
       return;
     }
     status_ = Status::kFinished;
-    function();
+    std::move(function)();
   }
   void Kill() {
     MutexLock lock(&mutex_);
@@ -133,21 +133,22 @@ class AsyncDnsResolver::State : public RefCountedBase {
   Status status_ RTC_GUARDED_BY(mutex_) = Status::kActive;
 };
 
-AsyncDnsResolver::AsyncDnsResolver() : state_(State::Create()) {}
+AsyncDnsResolver::AsyncDnsResolver(bool simulate_slow_resolve)
+    : state_(State::Create()), simulate_slow_resolve_(simulate_slow_resolve) {}
 
 AsyncDnsResolver::~AsyncDnsResolver() {
   state_->Kill();
 }
 
 void AsyncDnsResolver::Start(const SocketAddress& addr,
-                             absl::AnyInvocable<void()> callback) {
+                             absl::AnyInvocable<void() &&> callback) {
   Start(addr, addr.family(), std::move(callback));
 }
 
 // Start address resolution of the hostname in `addr` matching `family`.
 void AsyncDnsResolver::Start(const SocketAddress& addr,
                              int family,
-                             absl::AnyInvocable<void()> callback) {
+                             absl::AnyInvocable<void() &&> callback) {
   RTC_DCHECK_RUN_ON(&result_.sequence_checker_);
   result_.addr_ = addr;
   callback_ = std::move(callback);
@@ -156,6 +157,11 @@ void AsyncDnsResolver::Start(const SocketAddress& addr,
                           state = state_] {
     std::vector<IPAddress> addresses;
     int error = ResolveHostname(addr.hostname(), family, addresses);
+    if (simulate_slow_resolve_) {
+#if defined(WEBRTC_WIN)
+      ::Sleep(1000);
+#endif
+    }
     // We assume that the caller task queue is still around if the
     // AsyncDnsResolver has not been destroyed.
     state->Finish([this, error, flag, caller_task_queue,
@@ -165,7 +171,7 @@ void AsyncDnsResolver::Start(const SocketAddress& addr,
             RTC_DCHECK_RUN_ON(&result_.sequence_checker_);
             result_.addresses_ = addresses;
             result_.error_ = error;
-            callback_();
+            std::move(callback_)();
           }));
     });
   };
