@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "652a8502_4151a537",
+        "filename": "modules/third_party/fft/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T09:17:20Z",
+      "side": 1,
+      "message": "nit: use https",
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70d9c0db_9faf2b0b",
         "filename": "modules/third_party/fft/README.chromium",
         "patchSetId": 4
@@ -54,6 +71,23 @@
         "endLine": 7,
         "endChar": 13
       },
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7963c2_315538e2",
+        "filename": "rtc_base/third_party/sigslot/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T09:17:20Z",
+      "side": 1,
+      "message": "Nit: use https (it works)",
       "revId": "33522688bade9435768432f429df9ff253e54e3b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
