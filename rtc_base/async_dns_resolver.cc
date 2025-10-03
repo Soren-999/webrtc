@@ -115,13 +115,13 @@ class AsyncDnsResolver::State : public RefCountedBase {
   }
 
   // Execute the passed function if the state is Active.
-  void Finish(absl::AnyInvocable<void()> function) {
+  void Finish(absl::AnyInvocable<void() &&> function) {
     MutexLock lock(&mutex_);
     if (status_ != Status::kActive) {
       return;
     }
     status_ = Status::kFinished;
-    function();
+    std::move(function)();
   }
   void Kill() {
     MutexLock lock(&mutex_);
@@ -140,14 +140,14 @@ AsyncDnsResolver::~AsyncDnsResolver() {
 }
 
 void AsyncDnsResolver::Start(const SocketAddress& addr,
-                             absl::AnyInvocable<void()> callback) {
+                             absl::AnyInvocable<void() &&> callback) {
   Start(addr, addr.family(), std::move(callback));
 }
 
 // Start address resolution of the hostname in `addr` matching `family`.
 void AsyncDnsResolver::Start(const SocketAddress& addr,
                              int family,
-                             absl::AnyInvocable<void()> callback) {
+                             absl::AnyInvocable<void() &&> callback) {
   RTC_DCHECK_RUN_ON(&result_.sequence_checker_);
   result_.addr_ = addr;
   callback_ = std::move(callback);
@@ -158,14 +158,14 @@ void AsyncDnsResolver::Start(const SocketAddress& addr,
     int error = ResolveHostname(addr.hostname(), family, addresses);
     // We assume that the caller task queue is still around if the
     // AsyncDnsResolver has not been destroyed.
-    state->Finish([this, error, flag, caller_task_queue,
+    state->Finish([this, error, flag = std::move(flag), caller_task_queue,
                    addresses = std::move(addresses)]() mutable {
-      caller_task_queue->PostTask(
-          SafeTask(flag, [this, error, addresses = std::move(addresses)]() {
+      caller_task_queue->PostTask(SafeTask(
+          std::move(flag), [this, error, addresses = std::move(addresses)]() {
             RTC_DCHECK_RUN_ON(&result_.sequence_checker_);
             result_.addresses_ = addresses;
             result_.error_ = error;
-            callback_();
+            std::move(callback_)();
           }));
     });
   };
