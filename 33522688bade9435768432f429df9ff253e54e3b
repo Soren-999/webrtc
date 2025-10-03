@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f140a6d_a36fdca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5786
+      },
+      "writtenOn": "2025-10-03T07:51:21Z",
+      "side": 1,
+      "message": "mbonadei@: Could you please as well take a look at this?",
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
