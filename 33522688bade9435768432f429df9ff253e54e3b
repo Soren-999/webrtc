@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ced9c29_36557d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T09:14:31Z",
+      "side": 1,
+      "message": "I\u0027ve been through too many discussions on licensing.... can Jordan give a pointer to the valid list of things to put in \"License:\" and their definitions?",
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d9c0db_9faf2b0b",
@@ -54,6 +71,30 @@
       "writtenOn": "2025-10-03T08:44:29Z",
       "side": 1,
       "message": "https://sigslot.sourceforge.net/#license\n\n```\nThe sigslot library has been placed in the public domain. This means that you are free to use it however you like.\n\nThe author takes no responsibility or liability of any kind for any use that you may make of this library.\n\nIf you screw up, it\u0027s your fault.\n\nIf the library screws up, you got it for free, so you should have tested it better - it\u0027s still your responsibility.\n```\n\nAnd https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/third_party/sigslot/LICENSE.\n\nSo `Unlicense` seems wrong because there is a license.",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9914424_8b163e4f",
+        "filename": "rtc_base/third_party/sigslot/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T09:14:31Z",
+      "side": 1,
+      "message": "I think the lawyers own the keyword definitions, but I don\u0027t think public domain counts as a license - this is a waiver. https://en.wikipedia.org/wiki/Public-domain_software#Passing_of_software_into_the_public_domain scratches at the surface of the complexity. The term \"Unlicense\" has been claimed by one particular license - https://en.wikipedia.org/wiki/Unlicense but I\u0027m not sure that\u0027s what the lawyers think the word means.",
+      "parentUuid": "a83ddb11_67695704",
       "range": {
         "startLine": 6,
         "startChar": 9,
