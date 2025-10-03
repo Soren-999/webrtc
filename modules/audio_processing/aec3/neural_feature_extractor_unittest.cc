@@ -230,24 +230,33 @@ TEST(NeuralFeatureExtractorTest, FrequencyDomainFeatureExtractor) {
   for (int i = 0; i < kStepSize; ++i) {
     input[i] = noise1_scaled[i];
   }
-  extractor.PushFeaturesToModelInput(input, output);
+  extractor.PushFeaturesToModelInput(
+      input, output, FeatureExtractor::ModelInputEnum::kLinearAecOutput);
+  EXPECT_THAT(input.size(), 0);
+  input.resize(kStepSize);
   for (int i = 0; i < kStepSize; ++i) {
     input[i] = noise1_scaled[i + kStepSize];
   }
-  extractor.PushFeaturesToModelInput(input, output);
+  extractor.PushFeaturesToModelInput(
+      input, output, FeatureExtractor::ModelInputEnum::kLinearAecOutput);
   // Compare the output with the expected output.
   EXPECT_THAT(output, Pointwise(FloatNear(kTolerance), expected_output1));
-
+  EXPECT_THAT(input.size(), 0);
+  input.resize(kStepSize);
   // Second frame.
   for (int i = 0; i < kStepSize; ++i) {
     input[i] = noise2_scaled[i];
   }
-  extractor.PushFeaturesToModelInput(input, output);
+  extractor.PushFeaturesToModelInput(
+      input, output, FeatureExtractor::ModelInputEnum::kLinearAecOutput);
+  EXPECT_THAT(input.size(), 0);
+  input.resize(kStepSize);
   for (int i = 0; i < kStepSize; ++i) {
     input[i] = noise2_scaled[i + kStepSize];
   }
-  extractor.PushFeaturesToModelInput(input, output);
-
+  extractor.PushFeaturesToModelInput(
+      input, output, FeatureExtractor::ModelInputEnum::kLinearAecOutput);
+  EXPECT_THAT(input.size(), 0);
   // Compare the output with the expected output.
   EXPECT_THAT(output, Pointwise(FloatNear(kTolerance), expected_output2));
 }
