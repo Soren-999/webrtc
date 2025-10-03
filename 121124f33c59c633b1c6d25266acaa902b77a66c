@@ -16,6 +16,23 @@
       "message": "Further replacements of sigslot signals, thanks for reviewing!",
       "revId": "121124f33c59c633b1c6d25266acaa902b77a66c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f1076e_9b1dcd93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-03T09:19:16Z",
+      "side": 1,
+      "message": "Tested for downstream conflicts. Passed.",
+      "revId": "121124f33c59c633b1c6d25266acaa902b77a66c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
