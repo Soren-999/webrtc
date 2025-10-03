@@ -314,6 +314,7 @@ if (rtc_enable_protobuf) {
       ":neural_residual_echo_estimator_proto",
       "..:apm_logging",
       "../../../api:array_view",
+      "../../../api/audio:aec3_config",
       "../../../api/audio:neural_residual_echo_estimator_api",
       "../../../common_audio",
       "../../../rtc_base:checks",
