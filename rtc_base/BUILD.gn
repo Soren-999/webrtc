@@ -894,6 +894,7 @@ rtc_library("async_dns_resolver_unittests") {
     ":logging",
     ":net_helpers",
     ":socket_address",
+    ":task_queue_for_test",
     ":threading",
     "../api:rtc_error_matchers",
     "../api/units:time_delta",
