@@ -230,7 +230,8 @@ bool UDPPort::Init() {
         });
   }
   socket_->SignalSentPacket.connect(this, &UDPPort::OnSentPacket);
-  socket_->SignalReadyToSend.connect(this, &UDPPort::OnReadyToSend);
+  socket_->SubscribeReadyToSend(
+      [this](AsyncPacketSocket* socket) { OnReadyToSend(socket); });
   socket_->SignalAddressReady.connect(this, &UDPPort::OnLocalAddressReady);
   return true;
 }
