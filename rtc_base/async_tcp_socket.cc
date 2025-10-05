@@ -224,7 +224,7 @@ void AsyncTCPSocketBase::OnWriteEvent(Socket* socket) {
   }
 
   if (outbuf_.empty()) {
-    SignalReadyToSend(this);
+    NotifyReadyToSend(this);
   }
 }
 

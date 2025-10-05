@@ -160,7 +160,7 @@ void AsyncUDPSocket::OnReadEvent(Socket* socket) {
 }
 
 void AsyncUDPSocket::OnWriteEvent(Socket* socket) {
-  SignalReadyToSend(this);
+  NotifyReadyToSend(this);
 }
 
 }  // namespace webrtc
