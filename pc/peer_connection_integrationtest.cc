@@ -3688,49 +3688,56 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
 
 TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
        RenegotiateManyVideoTransceiversAndWatchAudioDelay) {
-  PeerConnectionInterface::RTCConfiguration config;
-  config.sdp_semantics = SdpSemantics::kUnifiedPlan;
-  ASSERT_TRUE(CreatePeerConnectionWrappersWithConfig(config, config));
-  ConnectFakeSignaling();
-  caller()->AddAudioTrack();
-  callee()->AddAudioTrack();
-  caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
-              IsRtcOk());
-  // Wait until we can see the audio flowing.
-  MediaExpectations media_expectations;
-  media_expectations.CalleeExpectsSomeAudio();
-  ASSERT_TRUE(ExpectNewFrames(media_expectations));
-
-  // Get the baseline numbers for audio_packets and audio_delay
-  // in both directions.
-  caller()->StartWatchingDelayStats();
-  callee()->StartWatchingDelayStats();
-
-  int current_size = caller()->pc()->GetTransceivers().size();
-  // Add more tracks until we get close to having issues.
-  // Making this number very large makes the test very slow.
-  while (current_size < 16) {
-    // Double the number of tracks
-    for (int i = 0; i < current_size; i++) {
-      caller()->pc()->AddTransceiver(MediaType::VIDEO);
-    }
-    current_size = caller()->pc()->GetTransceivers().size();
-    RTC_LOG(LS_INFO) << "Renegotiating with " << current_size << " tracks";
-    auto start_time_ms = env_.clock().TimeInMilliseconds();
+#if RTC_HAS_ASAN
+  for (size_t i = 0; i < 1000; ++i) {
+#endif
+    PeerConnectionInterface::RTCConfiguration config;
+    config.sdp_semantics = SdpSemantics::kUnifiedPlan;
+    ASSERT_TRUE(CreatePeerConnectionWrappersWithConfig(config, config));
+    ConnectFakeSignaling();
+    caller()->AddAudioTrack();
+    callee()->AddAudioTrack();
     caller()->CreateAndSetAndSignalOffer();
-    // We want to stop when the time exceeds one second.
     ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
                 IsRtcOk());
-    auto elapsed_time_ms = env_.clock().TimeInMilliseconds() - start_time_ms;
-    RTC_LOG(LS_INFO) << "Renegotiating took " << elapsed_time_ms << " ms";
-    // This is a guard against the test using excessive amounts of time.
-    ASSERT_GT(5000, elapsed_time_ms)
-        << "Video transceivers: Negotiation took too long after "
-        << current_size << " tracks added";
-    caller()->UpdateDelayStats("caller reception", current_size);
-    callee()->UpdateDelayStats("callee reception", current_size);
+    // Wait until we can see the audio flowing.
+    MediaExpectations media_expectations;
+    media_expectations.CalleeExpectsSomeAudio();
+    ASSERT_TRUE(ExpectNewFrames(media_expectations));
+
+    // Get the baseline numbers for audio_packets and audio_delay
+    // in both directions.
+    caller()->StartWatchingDelayStats();
+    callee()->StartWatchingDelayStats();
+
+    int current_size = caller()->pc()->GetTransceivers().size();
+    // Add more tracks until we get close to having issues.
+    // Making this number very large makes the test very slow.
+    while (current_size < 16) {
+      // Double the number of tracks
+      for (int i = 0; i < current_size; i++) {
+        caller()->pc()->AddTransceiver(MediaType::VIDEO);
+      }
+      current_size = caller()->pc()->GetTransceivers().size();
+      RTC_LOG(LS_INFO) << "Renegotiating with " << current_size << " tracks";
+      auto start_time_ms = env_.clock().TimeInMilliseconds();
+      caller()->CreateAndSetAndSignalOffer();
+      // We want to stop when the time exceeds one second.
+      ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
+                  IsRtcOk());
+      auto elapsed_time_ms = env_.clock().TimeInMilliseconds() - start_time_ms;
+      RTC_LOG(LS_INFO) << "Renegotiating took " << elapsed_time_ms << " ms";
+      // This is a guard against the test using excessive amounts of time.
+      ASSERT_GT(5000, elapsed_time_ms)
+          << "Video transceivers: Negotiation took too long after "
+          << current_size << " tracks added";
+      caller()->UpdateDelayStats("caller reception", current_size);
+      callee()->UpdateDelayStats("callee reception", current_size);
+    }
+
+#if RTC_HAS_ASAN
   }
+#endif
 }
 
 TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
