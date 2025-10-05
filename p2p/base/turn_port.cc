@@ -482,7 +482,8 @@ bool TurnPort::CreateTurnClientSocket() {
         });
   }
 
-  socket_->SignalReadyToSend.connect(this, &TurnPort::OnReadyToSend);
+  socket_->SubscribeReadyToSend(
+      [this](AsyncPacketSocket* socket) { OnReadyToSend(socket); });
 
   socket_->SignalSentPacket.connect(this, &TurnPort::OnSentPacket);
 
