@@ -1,0 +1,270 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9a25d1_307566a2",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:30:04Z",
+      "side": 1,
+      "message": "this message doesn\u0027t look accurate given there are two possible conditions to stop sending ect1.\nwould you think it could be beneficial to me more more detailed why ect is disabled, or you think that field trials should be logged anyway.",
+      "range": {
+        "startLine": 692,
+        "startChar": 27,
+        "endLine": 692,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "44a89b93_81089f46",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 692,
+                "startChar": 0,
+                "endLine": 693,
+                "endChar": 0
+              },
+              "replacement": "      if (!feedback.transport_supports_ecn) {\n        RTC_LOG(LS_INFO) \u003c\u003c \"Transport does not support ECN. Stop sending ECT(1).\";\n      }\n      if (!prefer_bwe_using_scream_) {\n        RTC_LOG(LS_INFO) \u003c\u003c \"Scream BWE is not preferred. Stop sending ECT(1).\";\n      }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ef7fec01fabcef91a68d1b0f7aecd9f2a3e6d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecbf4cc2_aec5aff9",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:30:04Z",
+      "side": 1,
+      "message": "should sending ECT1 be disabled here?\nor do you trust that whoever provided controller_factory_override_ is aware of ECN?",
+      "revId": "1ef7fec01fabcef91a68d1b0f7aecd9f2a3e6d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856a1cfd_0efbf75e",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:30:04Z",
+      "side": 1,
+      "message": "may be combine into else if to reduce indentation",
+      "range": {
+        "startLine": 727,
+        "startChar": 2,
+        "endLine": 728,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa765be8_50a103de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 727,
+                "startChar": 0,
+                "endLine": 727,
+                "endChar": 0
+              },
+              "replacement": "  } else if (prefer_bwe_using_scream_ \u0026\u0026 rfc_8888_feedback_negotiated_) {\n    RTC_LOG(LS_INFO) \u003c\u003c \"Creating Scream congestion controller.\";\n    controller_ \u003d std::make_unique\u003cScreamNetworkController\u003e(initial_config_);\n"
+            },
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 728,
+                "startChar": 0,
+                "endLine": 737,
+                "endChar": 0
+              },
+              "replacement": "    RTC_LOG(LS_INFO) \u003c\u003c \"Creating Goog CC.\";\n    GoogCcNetworkControllerFactory factory;\n    controller_ \u003d factory.Create(initial_config_);\n    process_interval_ \u003d factory.GetProcessInterval();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ef7fec01fabcef91a68d1b0f7aecd9f2a3e6d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d316ab7_74d03fda",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:30:04Z",
+      "side": 1,
+      "message": "for symmetry, may be set process_interval_ here explicitly.",
+      "revId": "1ef7fec01fabcef91a68d1b0f7aecd9f2a3e6d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5ee254_0d796433",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:30:04Z",
+      "side": 1,
+      "message": "prefer to write type explicitly here. it is `EmulatedNetworkNode*`, right?",
+      "range": {
+        "startLine": 574,
+        "startChar": 2,
+        "endLine": 574,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "44810385_31bd003d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 574,
+                "startChar": 0,
+                "endLine": 576,
+                "endChar": 0
+              },
+              "replacement": "  EmulatedNetworkNode* caller_to_callee \u003d s.net()-\u003eNodeBuilder().Build().node;\n  EmulatedNetworkNode* callee_to_caller \u003d s.net()-\u003eNodeBuilder().Build().node;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ef7fec01fabcef91a68d1b0f7aecd9f2a3e6d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b0f747_2eea1e46",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:30:04Z",
+      "side": 1,
+      "message": "ditto, write type explicitly",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 6
+      },
+      "revId": "1ef7fec01fabcef91a68d1b0f7aecd9f2a3e6d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bee3e6b_3e26b5c3",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:30:04Z",
+      "side": 1,
+      "message": "http://go/c-readability-advice#single-use-vars\n\"Don\u0027t define a local variable just to use it, once, in a test assertion.\"",
+      "range": {
+        "startLine": 596,
+        "startChar": 25,
+        "endLine": 596,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb949421_e1921303",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 596,
+                "startChar": 0,
+                "endLine": 599,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(GetPacketsSentWithEct1(GetStatsAndProcess(s, caller)),\n            feedback_counter.ect1());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ef7fec01fabcef91a68d1b0f7aecd9f2a3e6d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42583a4a_ba6d158d",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:30:04Z",
+      "side": 1,
+      "message": "may be also add an assertion that number of ect1 packets is greater than zero.\n(otherwise test may pass for a wrong reason)",
+      "fixSuggestions": [
+        {
+          "fixId": "8d9ac110_0baf62b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 598,
+                "startChar": 0,
+                "endLine": 598,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_GT(feedback_counter.ect1(), 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ef7fec01fabcef91a68d1b0f7aecd9f2a3e6d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
