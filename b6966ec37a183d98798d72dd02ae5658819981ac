@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d61268_83905353",
+        "filename": "api/transport/network_control.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T13:40:14Z",
+      "side": 1,
+      "message": "drop \u0027created with this factory\u0027",
+      "range": {
+        "startLine": 100,
+        "startChar": 40,
+        "endLine": 100,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f24a81b6_b1927c51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/network_control.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "  // Returns true if network controller support adaptation to ECN .\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6966ec37a183d98798d72dd02ae5658819981ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "814e4d73_f831cc80",
+        "filename": "api/transport/network_control.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T13:40:14Z",
+      "side": 1,
+      "message": "nit:\nmay be call it \u0027SupportsEcnAdaptation\u0027\n\n\u0027Support\u0027 sounds like command, as if you try to configure NetworkController to support ECN.\n\u0027Supports\u0027 sounds more like a capability query.",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ec63f91_84d7484b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/network_control.h",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "  virtual bool SupportsEcnAdaptation() const { return false; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6966ec37a183d98798d72dd02ae5658819981ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
