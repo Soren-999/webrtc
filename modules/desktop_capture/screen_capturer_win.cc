@@ -25,7 +25,12 @@ namespace webrtc {
 namespace {
 
 std::unique_ptr<DesktopCapturer> CreateScreenCapturerWinDirectx(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    LogCallback* log_cb) {
+  if (log_cb)
+    log_cb->OnCapturerCreated(
+        "DesktopCapturer::CreateRawScreenCapturer creates DesktopCapturer of "
+        "type ScreenCapturerWinDirectx");
   std::unique_ptr<DesktopCapturer> capturer(
       new ScreenCapturerWinDirectx(options));
   capturer.reset(new BlankDetectorDesktopCapturerWrapper(

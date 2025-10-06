@@ -27,7 +27,12 @@ namespace webrtc {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    LogCallback* log_cb) {
+  if (log_cb)
+    log_cb->OnCapturerCreated(
+        "DesktopCapturer::CreateRawWindowCapturer creates DesktopCapturer of "
+        "type WindowCapturerWinGdi");
   std::unique_ptr<DesktopCapturer> capturer(
       WindowCapturerWinGdi::CreateRawWindowCapturer(options));
 #if defined(RTC_ENABLE_WIN_WGC)
@@ -36,6 +41,12 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
     // BlankDectector capturer will send an error when it detects a failed
     // GDI rendering, then Fallback capturer will try to capture it again with
     // WGC.
+
+    if (log_cb)
+      log_cb->OnCapturerCreated(
+          "DesktopCapturer::CreateRawWindowCapturer creates DesktopCapturer of "
+          "type FallbackDesktopCapturerWrapper which has a fallback capturer "
+          "of type WgcCapturerWin");
     capturer = std::make_unique<BlankDetectorDesktopCapturerWrapper>(
         std::move(capturer), RgbaColor(0, 0, 0, 0),
         /*check_per_capture*/ true);

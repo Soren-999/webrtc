@@ -216,7 +216,11 @@ void WindowCapturerMac::CaptureFrame() {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options, LogCallback* log_cb) {
+  if (log_cb)
+    log_cb->OnCapturerCreated(
+        "DesktopCapturer::CreateRawWindowCapturer creates DesktopCapturer of "
+        "type WindowCapturerMac");
   return std::unique_ptr<DesktopCapturer>(new WindowCapturerMac(
       options.full_screen_window_detector(), options.configuration_monitor()));
 }
