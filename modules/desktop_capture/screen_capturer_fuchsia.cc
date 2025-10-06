@@ -55,7 +55,10 @@ size_t RoundUpToMultiple(size_t value, size_t multiple) {
 }  // namespace
 
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options, LogCallback* log_cb) {
+
+    if(log_cb)
+        log_cb->OnCapturerCreated("DesktopCapturer::CreateRawScreenCapturer creates DesktopCapturer of type ScreenCapturerFuchsia");
   std::unique_ptr<ScreenCapturerFuchsia> capturer(new ScreenCapturerFuchsia());
   return capturer;
 }
