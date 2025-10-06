@@ -63,6 +63,30 @@
       },
       "revId": "df0ae00c1f57412f8beb0a9a7132b0e86c2807c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51bee79_02579b6a",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-06T13:39:10Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "17cb3315_6ef97584",
+      "range": {
+        "startLine": 69,
+        "startChar": 54,
+        "endLine": 69,
+        "endChar": 71
+      },
+      "revId": "df0ae00c1f57412f8beb0a9a7132b0e86c2807c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
