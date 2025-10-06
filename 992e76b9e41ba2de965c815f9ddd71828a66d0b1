@@ -16,6 +16,24 @@
       "message": "I tried to generalize the template, but that resulted in lots of failures on stuff that was apparently caught up inadverently, so I did it the simplest way.",
       "revId": "992e76b9e41ba2de965c815f9ddd71828a66d0b1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88aae3ad_c8c446c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T12:28:15Z",
+      "side": 1,
+      "message": "while it might be possible to generalize the template, I don\u0027t think it worth it - each function is one line, so not that much duplication code to remove, but magically templated code is harder to read.",
+      "parentUuid": "36d11de0_048589ee",
+      "revId": "992e76b9e41ba2de965c815f9ddd71828a66d0b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
