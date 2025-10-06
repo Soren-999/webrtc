@@ -39,6 +39,30 @@
       },
       "revId": "df0ae00c1f57412f8beb0a9a7132b0e86c2807c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17cb3315_6ef97584",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-06T13:38:57Z",
+      "side": 1,
+      "message": "Fixed behaviour. We should already have something that sets the start bitrate. But the type is optional and thus potentially can be zero.",
+      "parentUuid": "86516079_a189d4c1",
+      "range": {
+        "startLine": 69,
+        "startChar": 54,
+        "endLine": 69,
+        "endChar": 71
+      },
+      "revId": "df0ae00c1f57412f8beb0a9a7132b0e86c2807c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
