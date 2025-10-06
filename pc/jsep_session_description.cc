@@ -59,10 +59,6 @@ std::unique_ptr<SessionDescriptionInterface> CreateRollbackSessionDescription(
       SdpType::kRollback, /*description=*/nullptr, session_id, session_version);
 }
 
-JsepSessionDescription::JsepSessionDescription(SdpType type)
-    : SessionDescriptionInterface(type, nullptr, "", "", {}) {}
-JsepSessionDescription::~JsepSessionDescription() = default;
-
 bool SessionDescriptionInterface::ToString(std::string* out) const {
   if (!description() || !out) {
     return false;
