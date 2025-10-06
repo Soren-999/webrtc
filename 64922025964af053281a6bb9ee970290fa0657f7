@@ -75,6 +75,30 @@
       ],
       "revId": "64922025964af053281a6bb9ee970290fa0657f7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bef9c46_087b370b",
+        "filename": "video/video_loopback.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-06T09:24:04Z",
+      "side": 1,
+      "message": "Hm, yeah that\u0027s true. Since the default value is not present (not L1T1 as I way probably thinking) this doesn\u0027t make sense. Removed.",
+      "parentUuid": "5463cc4e_1fd5b03f",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 53
+      },
+      "revId": "64922025964af053281a6bb9ee970290fa0657f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
