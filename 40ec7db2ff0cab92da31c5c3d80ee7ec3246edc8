@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "40ec7db2ff0cab92da31c5c3d80ee7ec3246edc8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4ef147_67714d60",
+        "filename": "api/transport/network_control.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T12:53:23Z",
+      "side": 1,
+      "message": "I wonder if it would be more natural to have this function in \n`NetworkControllerInterface` rather than in the factory.\n\n(`config` includes Environment that includes field trials, and same factory may create different controllers dependending on a field trial)",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9447aab5_27115080",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/network_control.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "\n  // Returns true if this network controller supports adaptation to ECN.\n  // https://www.rfc-editor.org/rfc/rfc9331.html\n  virtual bool SupportEcnAdaptation() const { return false; }\n"
+            },
+            {
+              "path": "api/transport/network_control.h",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "40ec7db2ff0cab92da31c5c3d80ee7ec3246edc8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
