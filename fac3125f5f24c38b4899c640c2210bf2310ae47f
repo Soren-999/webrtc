@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c326e4b_8b40995d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-06T12:51:15Z",
+      "side": 1,
+      "message": "Seems we had a downstream call that did not have proper guards in its lambda.",
+      "revId": "fac3125f5f24c38b4899c640c2210bf2310ae47f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
