@@ -26,17 +26,31 @@ namespace webrtc {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    LogCallback* log_cb) {
 #if defined(WEBRTC_USE_PIPEWIRE)
   if (options.allow_pipewire() && BaseCapturerPipeWire::IsSupported()) {
+    if (log_cb) {
+      log_cb->OnCapturerCreated(
+          "DesktopCapturer::CreateRawScreenCapturer creates DesktopCapturer of "
+          "type BaseCapturerPipeWire");
+    }
     return std::make_unique<BaseCapturerPipeWire>(options,
                                                   CaptureType::kScreen);
   }
 #endif  // defined(WEBRTC_USE_PIPEWIRE)
 
 #if defined(WEBRTC_USE_X11)
-  if (!DesktopCapturer::IsRunningUnderWayland())
-    return ScreenCapturerX11::CreateRawScreenCapturer(options);
+  if (!DesktopCapturer::IsRunningUnderWayland()) {
+    std::unique_ptr<DesktopCapturer> capturer =
+        ScreenCapturerX11::CreateRawScreenCapturer(options);
+    if (log_cb && capturer) {
+      log_cb->OnCapturerCreated(
+          "DesktopCapturer::CreateRawScreenCapturer creates DesktopCapturer of "
+          "type ScreenCapturerX11");
+    }
+    return capturer;
+  }
 #endif  // defined(WEBRTC_USE_X11)
 
   return nullptr;

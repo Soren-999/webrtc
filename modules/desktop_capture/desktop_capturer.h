@@ -53,6 +53,12 @@ class RTC_EXPORT DesktopCapturer {
     MAX_VALUE = ERROR_PERMANENT
   };
 
+  class LogCallback {
+   public:
+    // Called after a capturer is created.
+    virtual void OnCapturerCreated(const std::string& message) {}
+  };
+
   // Interface that must be implemented by the DesktopCapturer consumers.
   class Callback {
    public:
@@ -178,11 +184,13 @@ class RTC_EXPORT DesktopCapturer {
 
   // Creates a DesktopCapturer instance which targets to capture windows.
   static std::unique_ptr<DesktopCapturer> CreateWindowCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options,
+      LogCallback* log_cb = nullptr);
 
   // Creates a DesktopCapturer instance which targets to capture screens.
   static std::unique_ptr<DesktopCapturer> CreateScreenCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options,
+      LogCallback* log_cb = nullptr);
 
   // Creates a DesktopCapturer instance which targets to capture windows and
   // screens.
@@ -208,12 +216,14 @@ class RTC_EXPORT DesktopCapturer {
   // Creates a platform specific DesktopCapturer instance which targets to
   // capture windows.
   static std::unique_ptr<DesktopCapturer> CreateRawWindowCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options,
+      LogCallback* log_cb = nullptr);
 
   // Creates a platform specific DesktopCapturer instance which targets to
   // capture screens.
   static std::unique_ptr<DesktopCapturer> CreateRawScreenCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options,
+      LogCallback* log_cb = nullptr);
 };
 
 }  // namespace webrtc
