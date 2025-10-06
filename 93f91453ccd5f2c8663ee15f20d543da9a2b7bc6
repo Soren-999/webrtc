@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d519db07_0120bc3b",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T14:42:58Z",
+      "side": 1,
+      "message": "for consistency with the line just below, and in spirit of \nhttps://testing.googleblog.com/2023/10/improve-readability-with-positive.html\n\nmay be swap empty string and \"not\"",
+      "fixSuggestions": [
+        {
+          "fixId": "f20c9122_4c8e6921",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 697,
+                "startChar": 0,
+                "endLine": 698,
+                "endChar": 0
+              },
+              "replacement": "                       \u003c\u003c (feedback.transport_supports_ecn ? \"\" : \"not \")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93f91453ccd5f2c8663ee15f20d543da9a2b7bc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
