@@ -22,6 +22,30 @@
       },
       "revId": "9bad432c169235c9472a43ba786876ce98113189",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c620d134_3472d260",
+        "filename": "api/rtc_event_log/rtc_event.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T13:07:04Z",
+      "side": 1,
+      "message": "I\u0027ve considered such comment, but I do not think it belongs here:\n\u0027monotone timestamps\u0027 makes sense for series of RtcEvents, not for a single event.\n\nFor example, Timestamp should be monotonic when RtcEvents are passed to the RtcEventLog(Impl), but now that is enforced by the RtcEventLogImpl itself.",
+      "parentUuid": "807990bf_06957983",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 76
+      },
+      "revId": "9bad432c169235c9472a43ba786876ce98113189",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
