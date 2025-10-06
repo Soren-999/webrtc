@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c239d2f_72d4d64b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-06T10:10:50Z",
+      "side": 1,
+      "message": "Now did the cleanup, including moving the non-working test and disabling it.\nSorry for the noise!",
+      "revId": "fbd77a833fbc2da3e922b383b4015d99c00cbc08",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
