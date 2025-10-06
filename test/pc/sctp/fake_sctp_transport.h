@@ -95,7 +95,6 @@ class FakeSctpTransportFactory : public webrtc::SctpTransportFactoryInterface {
 
   std::vector<uint8_t> GenerateConnectionToken(
       const webrtc::Environment& env) override {
-    RTC_DCHECK_NOTREACHED() << "Not implemented yet.";
     return {};
   }
 
