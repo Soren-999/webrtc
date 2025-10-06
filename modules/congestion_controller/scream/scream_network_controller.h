@@ -41,6 +41,8 @@ class ScreamNetworkController : public NetworkControllerInterface {
       TransportPacketsFeedback msg) override;
   NetworkControlUpdate OnNetworkStateEstimate(NetworkStateEstimate) override;
 
+  bool SupportEcnAdaptation() const override { return true; }
+
  private:
   NetworkControlUpdate CreateUpdate(Timestamp now,
                                     DataRate target_rate,
