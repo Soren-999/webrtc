@@ -112,6 +112,11 @@ class NetworkControllerFactoryInterface {
   // Returns the interval by which the network controller expects
   // OnProcessInterval calls.
   virtual TimeDelta GetProcessInterval() const = 0;
+
+  // Returns true if network controller created with this factory support
+  // adaptation to ECN .
+  // https://www.rfc-editor.org/rfc/rfc9331.html
+  virtual bool SupportEcnAdaptation() const { return false; }
 };
 
 // Under development, subject to change without notice.
