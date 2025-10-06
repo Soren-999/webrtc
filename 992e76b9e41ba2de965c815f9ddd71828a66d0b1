@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d11de0_048589ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-06T11:50:12Z",
+      "side": 1,
+      "message": "I tried to generalize the template, but that resulted in lots of failures on stuff that was apparently caught up inadverently, so I did it the simplest way.",
+      "revId": "992e76b9e41ba2de965c815f9ddd71828a66d0b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
