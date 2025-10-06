@@ -16,6 +16,29 @@
       "message": "+ssilkin@ as owner",
       "revId": "2ef8c8cffaa781c2f2c24822a91b7d2f6a6c0055",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e053a5_2c628885",
+        "filename": "api/test/video_quality_test_fixture.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-10-06T09:34:53Z",
+      "side": 1,
+      "message": "If",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "2ef8c8cffaa781c2f2c24822a91b7d2f6a6c0055",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
