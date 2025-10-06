@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165daf6a_12b1eac6",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-06T12:39:33Z",
+      "side": 0,
+      "message": "this one is a bit tricky... we can not DCHECK if the field trial is enabled since this is a static function so does not have access to env_. This will return the actual token in the next CL and we can land them together?",
+      "revId": "9733c3d3b436e38c2c8ca7d149ce817469199e38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
