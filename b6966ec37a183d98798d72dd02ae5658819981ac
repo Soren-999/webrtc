@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4971be_2711b085",
+        "filename": "api/transport/network_control.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-06T14:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d61268_83905353",
+      "range": {
+        "startLine": 100,
+        "startChar": 40,
+        "endLine": 100,
+        "endChar": 65
+      },
+      "revId": "b6966ec37a183d98798d72dd02ae5658819981ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814e4d73_f831cc80",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "b6966ec37a183d98798d72dd02ae5658819981ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a445671b_c102aeb6",
+        "filename": "api/transport/network_control.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-06T14:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "814e4d73_f831cc80",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 22
+      },
       "revId": "b6966ec37a183d98798d72dd02ae5658819981ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
