@@ -840,6 +840,15 @@ constexpr SdpType kDummyType = SdpType::kOffer;
 
 // Helper functions
 
+// Serializes a cricket Candidate.
+std::string SdpSerializeCandidate(const Candidate& candidate) {
+  return candidate.ToCandidateAttribute(true);
+}
+
+std::string SdpSerializeCandidate(const IceCandidate& candidate) {
+  return SdpSerializeCandidate(candidate.candidate());
+}
+
 // Creates a new session description with a supplied sdp, of type
 // SdpType::kOffer (kDummyType).
 std::unique_ptr<SessionDescriptionInterface> SdpDeserialize(
