@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af32a6d1_67b0d5de",
+        "filename": "video/video_loopback.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:39:06Z",
+      "side": 1,
+      "message": "May be provide feedback to the user when absl::GetFlag(FLAGS_scalability_mode) is not empty, but `ScalabilityModeFromString` returned std::nullopt\n\nto catch mistakes when scalability mode is missspelled (e.g., written low case)",
+      "fixSuggestions": [
+        {
+          "fixId": "2ee1cbd8_2a6bcbf6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/video_loopback.cc",
+              "range": {
+                "startLine": 360,
+                "startChar": 0,
+                "endLine": 361,
+                "endChar": 0
+              },
+              "replacement": "  const std::string scalability_mode_str \u003d absl::GetFlag(FLAGS_scalability_mode);\n  if (scalability_mode_str.empty()) {\n    return std::nullopt;\n  }\n  std::optional\u003cScalabilityMode\u003e scalability_mode \u003d\n      ScalabilityModeFromString(scalability_mode_str);\n  if (!scalability_mode.has_value()) {\n    RTC_LOG(LS_ERROR) \u003c\u003c \"Invalid scalability mode: \" \u003c\u003c scalability_mode_str;\n  }\n  return scalability_mode;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "64922025964af053281a6bb9ee970290fa0657f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5463cc4e_1fd5b03f",
+        "filename": "video/video_loopback.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T08:39:06Z",
+      "side": 1,
+      "message": "I do not understand why L1T1 is an exception here.\nwhen scalability mode is explicitly set to L1T1, then number of spatial and temporal layers also shoudn\u0027t be provided.\n\notherwise \n`--scalability_mode\u003dL1T1 --num_temporal_layers\u003d2`\nwould be a confusing configuration",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c5ab7c1_4fa4a98a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/video_loopback.cc",
+              "range": {
+                "startLine": 425,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_EQ(NumTemporalLayers(), 1);\n    RTC_DCHECK_EQ(NumSpatialLayers(), 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "64922025964af053281a6bb9ee970290fa0657f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
