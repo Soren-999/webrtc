@@ -48,7 +48,6 @@ rtc_library("scream_network_controller") {
     "../../../rtc_base:checks",
     "../../../rtc_base:logging",
     "../../../rtc_base/experiments:field_trial_parser",
-    "../../../system_wrappers:field_trial",
   ]
 }
 
