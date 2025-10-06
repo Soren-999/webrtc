@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f06659_2a9b22fa",
+        "filename": "api/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-06T07:31:23Z",
+      "side": 1,
+      "message": "I think StrFormat check is redundant - StrCat should be sufficient to verify AbslStringify.",
+      "fixSuggestions": [
+        {
+          "fixId": "f0999ef4_de685156",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/peer_connection_interface_unittest.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1ba268ace04a021d8ad08a713220423ee6db7efb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
