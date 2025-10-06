@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9dfca0_8967f2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-10-06T09:32:12Z",
+      "side": 1,
+      "message": "Maybe extend",
+      "revId": "6393ba0e1bd1f58335152081f9a70aef7c58ada0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff889c5_b1d5b53c",
+        "filename": "rtc_base/experiments/encoder_speed_controller_experiment.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-10-06T09:32:12Z",
+      "side": 1,
+      "message": "Make it possible to override encode speed setting directly as well?",
+      "range": {
+        "startLine": 24,
+        "startChar": 54,
+        "endLine": 24,
+        "endChar": 76
+      },
+      "revId": "6393ba0e1bd1f58335152081f9a70aef7c58ada0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
