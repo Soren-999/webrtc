@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6c7201_4c5cb249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-10-07T14:50:53Z",
+      "side": 1,
+      "message": "Thank you, LGTM! The paths are long but the improved structure in aec3/ is worth it.",
+      "revId": "29f8a4cdf198d77a4647f56c012fab4b629fe025",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a894d728_e9bc72e9",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-10-07T14:50:53Z",
+      "side": 1,
+      "message": "We will have longest header guard in all of WebRTC (excluding third party repositories).\n\nThe reigning champion `TEST_PC_E2E_ANALYZER_VIDEO_DEFAULT_VIDEO_QUALITY_ANALYZER_INTERNAL_SHARED_OBJECTS_H_` is 15 characters shorter.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 107
+      },
+      "revId": "29f8a4cdf198d77a4647f56c012fab4b629fe025",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
