@@ -74,6 +74,143 @@
       },
       "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39df315_c16c2181",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-07T09:06:55Z",
+      "side": 1,
+      "message": "if you change scream_ to optional, this would become\nscrean_(std::in_place, env_),",
+      "fixSuggestions": [
+        {
+          "fixId": "b0db3db4_5a545f0c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_network_controller.cc",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "      scream_(std::in_place, env_),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b2ed51_1538ca91",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-07T09:06:55Z",
+      "side": 1,
+      "message": "/*rtt\u003d*/\n\nhttps://clang.llvm.org/extra/clang-tidy/checks/bugprone/argument-comment.html\n\n(and below too)",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc4050d2_b92047b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_network_controller.cc",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "        /*rtt\u003d*/TimeDelta::Zero());\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_network_controller.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "      /*rtt\u003d*/TimeDelta::Zero());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a900abf4_4af67c61",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-07T09:06:55Z",
+      "side": 1,
+      "message": "you are wrapping it into unique_ptr because it might not be set, or might need to recreate it, right?\n\nFor such scenario optional is a better fit\nhttp://go/totw/123",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7a20af10_aa5aad1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_network_controller.h",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "#include \u003coptional\u003e\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_network_controller.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cScreamV2\u003e scream_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
