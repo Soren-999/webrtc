@@ -64,7 +64,13 @@ void WindowCapturerNull::CaptureFrame() {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    LogCallback* log_cb) {
+  if (log_cb) {
+    log_cb->OnLog(
+        "DesktopCapturer::CreateRawWindowCapturer creates DesktopCapturer of "
+        "type WindowCapturerNull");
+  }
   return std::unique_ptr<DesktopCapturer>(new WindowCapturerNull());
 }
 
