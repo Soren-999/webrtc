@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61eb191_672385ad",
+        "filename": "modules/desktop_capture/desktop_capturer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-07T08:03:06Z",
+      "side": 1,
+      "message": "This function may be removed, since the name is OnLog now.\nBut it simplifies a code a little, so I\u0027ll leave it as a nit.",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "665d4f77_c5a641f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    if (log_cb) {\n      log_cb-\u003eOnCapturerCreated(\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "    if (log_cb) {\n      log_cb-\u003eOnCapturerCreated(\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "    if (log_cb) {\n      log_cb-\u003eOnCapturerCreated(\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "    if (log_cb) {\n      log_cb-\u003eOnCapturerCreated(\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "    if (log_cb) {\n      log_cb-\u003eOnCapturerCreated(\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_capturer.cc",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97e8bc8a0119befc159c82c9b7ccc8ec51dd574b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519d581c_0ebec617",
+        "filename": "modules/desktop_capture/desktop_capturer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-07T08:03:06Z",
+      "side": 1,
+      "message": "I think `OnLog` will be a better name here. Then we could reuse it in the future for more things.",
+      "range": {
+        "startLine": 59,
+        "startChar": 17,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ae7f765_3caa5be1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/desktop_capturer.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    // Called to log messages.\n    virtual void OnLog(const std::string\u0026 message) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97e8bc8a0119befc159c82c9b7ccc8ec51dd574b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
