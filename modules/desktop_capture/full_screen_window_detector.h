@@ -53,26 +53,36 @@ class FullScreenWindowDetector
   DesktopCapturer::SourceId FindFullScreenWindow(
       DesktopCapturer::SourceId original_source_id);
 
+  // Returns the full-screen window in place of the original window if all the
+  // criteria provided by FullScreenApplicationHandler are met, or 0 if no such
+  // window found.
+  DesktopCapturer::SourceId FindEditorWindow(
+      DesktopCapturer::SourceId original_source_id);
+
   // The caller should call this function periodically, implementation will
   // update internal state no often than twice per second
   void UpdateWindowListIfNeeded(
       DesktopCapturer::SourceId original_source_id,
       FunctionView<bool(DesktopCapturer::SourceList*)> get_sources);
 
+  void SetWasEditorFound(bool found_editor_for_chosen_slide_show);
   static scoped_refptr<FullScreenWindowDetector>
   CreateFullScreenWindowDetector();
   void SetUseHeuristicFullscreenPowerPointWindows(
       bool use_heuristic_fullscreen_powerpoint_windows,
-      bool use_heuristic_for_wgc = false) {
+      bool use_heuristic_for_wgc,
+      bool use_editor_source_id = false) {
     use_heuristic_fullscreen_powerpoint_windows_ =
         use_heuristic_fullscreen_powerpoint_windows;
     use_heuristic_for_wgc_ = use_heuristic_for_wgc;
+    use_editor_source_id_ = use_editor_source_id;
     if (app_handler_) {
       app_handler_->SetUseHeuristicFullscreenPowerPointWindows(
           use_heuristic_fullscreen_powerpoint_windows);
     }
   }
   bool UseHeuristicForWGC() { return use_heuristic_for_wgc_; }
+  bool UseEditorSourceId() { return use_editor_source_id_; }
 
   // Used for tests.
   void CreateFullScreenApplicationHandlerForTest(
@@ -98,6 +108,17 @@ class FullScreenWindowDetector
   // TODO(crbug.com/409473386): Remove `use_heuristic_for_wgc_` once
   // the feature has been rolled out to Stable for some milestones.
   bool use_heuristic_for_wgc_ = false;
+
+  // `use_editor_source_id_` implements the finch experiment for
+  // the usage of tying the capture to the editor (instead of the selected full
+  // screen slide show) for WGC API.
+  // TODO(crbug.com/409473386): Remove `use_heuristic_for_wgc_` once
+  // the feature has been rolled out to Stable for some milestones.
+  bool use_editor_source_id_ = false;
+
+  // `found_editor_for_chosen_slide_show_` will be set to true if `app_handler_`
+  // for the selected slide show window finds a corresponding editor window.
+  bool found_editor_for_chosen_slide_show_ = false;
 
   int64_t last_update_time_ms_;
   DesktopCapturer::SourceId previous_source_id_;

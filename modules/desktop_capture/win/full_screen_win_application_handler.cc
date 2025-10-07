@@ -18,6 +18,7 @@
 #include <iterator>
 #include <memory>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 #include "absl/strings/ascii.h"
@@ -33,6 +34,13 @@ void RecordFullScreenDetectorResult(FullScreenDetectorResult result) {
   RTC_HISTOGRAM_ENUMERATION(
       "WebRTC.Screenshare.FullScreenDetectorResult", static_cast<int>(result),
       static_cast<int>(FullScreenDetectorResult::kMaxValue));
+}
+
+void RecordFullScreenDetectorFindsEditor(FullScreenDetectorFindsEditor result) {
+  RTC_HISTOGRAM_ENUMERATION(
+      "WebRTC.Screenshare.FullScreenDetectorFindsEditor",
+      static_cast<int>(result),
+      static_cast<int>(FullScreenDetectorFindsEditor::kMaxValue));
 }
 
 namespace webrtc {
@@ -201,10 +209,83 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
   return full_screen_slide_show_id;
 }
 
+DesktopCapturer::SourceId FullScreenPowerPointHandler::FindEditorWindow(
+    const DesktopCapturer::SourceList& window_list) const {
+  if (window_list.empty()) {
+    RTC_LOG(LS_ERROR) << __func__;
+    return 0;
+  }
+
+  // If `original_window` is already an editor window, we don't need to find
+  // anything.
+  HWND original_window = reinterpret_cast<HWND>(GetSourceId());
+  if (GetWindowType(original_window) == WindowType::kEditor) {
+    RTC_LOG(LS_ERROR) << __func__;
+    return GetSourceId();
+  }
+
+  // If `original_window` is not a full screen slide show window, then the
+  // following logic is not applicable.
+  if (GetWindowType(original_window) != WindowType::kSlideShow) {
+    RTC_LOG(LS_ERROR) << __func__;
+    return 0;
+  }
+
+  DesktopCapturer::SourceList powerpoint_windows = GetProcessWindows(
+      window_list, WindowProcessId(original_window), original_window);
+
+  // No relevant windows with the same process id as the `original_window` were
+  // found.
+  if (powerpoint_windows.empty()) {
+    RTC_LOG(LS_ERROR) << __func__;
+    return 0;
+  }
+
+  std::unordered_set<DesktopCapturer::SourceId> editor_ids;
+  const std::string original_document_title =
+      GetDocumentTitleFromSlideShow(original_window);
+  for (const auto& source : powerpoint_windows) {
+    HWND window = reinterpret_cast<HWND>(source.id);
+    // Looking for editor document for the corresponding fullscreen slide show
+    // window.
+    if (GetWindowType(window) == WindowType::kEditor &&
+        GetDocumentTitleFromEditor(window) == original_document_title) {
+      editor_ids.insert(source.id);
+    }
+  }
+
+  if (editor_ids.size() == 0) {
+    RecordFullScreenDetectorFindsEditor(
+        FullScreenDetectorFindsEditor::kFailureDueToNoEditorFound);
+    RTC_LOG(LS_ERROR) << __func__;
+    return 0;
+  }
+
+  if (editor_ids.size() != 1) {
+    // If `editor_ids` has more than one id, then there are multiple open
+    // editors/slide show windows with the same title as the full screen slide
+    // show and there is no way of identifying which editor opened this
+    // particular slide show window.
+    RecordFullScreenDetectorFindsEditor(
+        FullScreenDetectorFindsEditor::kFailureDueToSameTitleWindows);
+    RTC_LOG(LS_ERROR) << __func__;
+    return 0;
+  }
+
+  RecordFullScreenDetectorFindsEditor(FullScreenDetectorFindsEditor::kSuccess);
+  return *editor_ids.begin();
+}
+
 void FullScreenPowerPointHandler::SetSlideShowCreationStateForTest(
     bool fullscreen_slide_show_started_after_capture_start) {
   was_slide_show_created_after_capture_started_ =
       fullscreen_slide_show_started_after_capture_start;
+}
+
+void FullScreenPowerPointHandler::SetWasEditorFound(
+    bool found_editor_for_chosen_slide_show) {
+  was_slide_show_created_after_capture_started_ =
+      found_editor_for_chosen_slide_show;
 }
 
 FullScreenPowerPointHandler::WindowType
