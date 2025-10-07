@@ -609,6 +609,25 @@ SdpMungingType DetermineSdpMungingType(
     }
   }
 
+  // Validate Bundle fields
+  std::vector<const ContentGroup*> old_bundles =
+      last_created_desc->description()->GetGroupsByName(GROUP_TYPE_BUNDLE);
+  std::vector<const ContentGroup*> new_bundles =
+      sdesc->description()->GetGroupsByName(GROUP_TYPE_BUNDLE);
+  if (old_bundles.size() != new_bundles.size()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: number of bundle groups changed from "
+                        << old_bundles.size() << " to " << new_bundles.size();
+    return SdpMungingType::kBundle;
+  }
+  for (size_t i = 0; i < old_bundles.size(); ++i) {
+    if (*new_bundles[i] != *old_bundles[i]) {
+      RTC_LOG(LS_WARNING) << "SDP munging: Content of bundle group " << i
+                          << " changed from " << old_bundles[i]->ToString()
+                          << " to " << new_bundles[i]->ToString();
+      return SdpMungingType::kBundle;
+    }
+  }
+
   // TODO: crbug.com/40567530 - this serializes the descriptions back to a SDP
   // string which is very complex and we not should be be forced to rely on
   // string equality.

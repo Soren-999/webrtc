@@ -1454,4 +1454,35 @@ TEST_F(SdpMungingTest, NoMungingForDataChannels) {
 }
 #endif  // WEBRTC_HAVE_SCTP
 
+TEST_F(SdpMungingTest, MungeNumberOfBundleGroups) {
+  auto pc = CreatePeerConnection();
+  pc->AddVideoTrack("video", {});
+  pc->AddAudioTrack("audio", {});
+  std::unique_ptr<SessionDescriptionInterface> offer = pc->CreateOffer();
+  offer->description()->RemoveGroupByName(GROUP_TYPE_BUNDLE);
+
+  RTCError error;
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kBundle, 1)));
+}
+
+TEST_F(SdpMungingTest, MungeBundleGroupContent) {
+  auto pc = CreatePeerConnection();
+  pc->AddVideoTrack("video", {});
+  pc->AddAudioTrack("audio", {});
+  std::unique_ptr<SessionDescriptionInterface> offer = pc->CreateOffer();
+  ContentGroup group = *offer->description()->GetGroupByName(GROUP_TYPE_BUNDLE);
+  offer->description()->RemoveGroupByName(GROUP_TYPE_BUNDLE);
+  ASSERT_TRUE(group.RemoveContentName("1"));
+  offer->description()->AddGroup(group);
+
+  RTCError error;
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
+  EXPECT_THAT(
+      metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
+      ElementsAre(Pair(SdpMungingType::kBundle, 1)));
+}
+
 }  // namespace webrtc
