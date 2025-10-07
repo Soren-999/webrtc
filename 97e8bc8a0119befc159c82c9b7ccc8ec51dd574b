@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a71b3d_e9be2b87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-10-07T09:08:01Z",
+      "side": 1,
+      "message": "@hta: Added you as cc to the bug. You should have access now.",
+      "parentUuid": "e1fec2e9_e1dda758",
+      "revId": "97e8bc8a0119befc159c82c9b7ccc8ec51dd574b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a61eb191_672385ad",
