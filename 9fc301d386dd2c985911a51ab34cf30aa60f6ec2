@@ -16,6 +16,23 @@
       "message": "ah, we need an owner too",
       "revId": "9fc301d386dd2c985911a51ab34cf30aa60f6ec2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c6e4c4_7d038822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-07T11:21:05Z",
+      "side": 1,
+      "message": "I take it that peviously current reason was copied over, but accumulated duration was not?\n\nwould be happier if there was an unittest for this. But let\u0027s land it.",
+      "revId": "9fc301d386dd2c985911a51ab34cf30aa60f6ec2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
