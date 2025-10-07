@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae5c296_368a63a5",
+        "filename": "media/base/media_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-07T08:09:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eca22724_914b44d0",
+      "revId": "25d71a2de97c2296c9153e407490b3695a962de9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ebde9cb_865f4b10",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I added the RtpParameters::IsMixedCodec() function and its tests, and modified media_engine.cc to use IsMixedCodec(). The IsMixedCodec() function also checks the active flag.",
       "parentUuid": "6ebde9cb_865f4b10",
+      "revId": "25d71a2de97c2296c9153e407490b3695a962de9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61394fc3_a8f17f30",
+        "filename": "media/base/media_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-07T08:09:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "055ca1c5_afc8b557",
       "revId": "25d71a2de97c2296c9153e407490b3695a962de9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "WebRtcVideoChannelWithMixedCodecSimulcastTest runs tests with the MixedCodecSimulcast field trial enabled.\nHowever, just checking for UNSUPPORTED_OPERATION makes it unclear whether the failure was due to mixed codec or the spatial layer, so I also made it verify the message.",
       "parentUuid": "0ed23d24_9820df8e",
+      "revId": "25d71a2de97c2296c9153e407490b3695a962de9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b5b220_c9a6cc4a",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9268,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-07T08:09:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d0414940_50364288",
       "revId": "25d71a2de97c2296c9153e407490b3695a962de9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
