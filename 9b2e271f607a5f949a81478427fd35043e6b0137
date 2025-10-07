@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f8777d_88740ae4",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-07T14:52:41Z",
+      "side": 1,
+      "message": "Can you explain why you\u0027re looking at fired direction rather than [[CurrentDirection]] which is how the spec is written?\n\nIn the spec only SLD can make [[Receptive]] true because rollback relies on \"process remote tracks\" which only takes care of setting [[Receptive]] to false (based on [[CurrentDirection]]), is there a bug in the spec or is this implementation wrong for looking at fired direction?\n\nIs the issue \"SLD inactive + rollback\" and not wanting to get stuck as non-receptive? That does look like a bug unless I am missing something",
+      "revId": "9b2e271f607a5f949a81478427fd35043e6b0137",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
