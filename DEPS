@@ -10,7 +10,13 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+  'chromium_revision': 'c8a25703694ddf8953cf61816bcd8356a9e11be9',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+  'chromium_revision': '7ff01e252a409a5d0fd3b735dc476a243155a052',
+=======
   'chromium_revision': '954509a5795bb7f109518b2c0ca53e8e8c06985a',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,22 +75,52 @@ vars = {
 
 deps = {
   'src/build':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/chromium/src/build@4d06a1da7d3dd500370f0cd5536f0cbfcccfbebb',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/chromium/src/build@76f56e27d9e8890ba31e8822e44c811710603cc1',
+=======
     'https://chromium.googlesource.com/chromium/src/build@a5929b5c281b9c4d70bf739664e01bc86a7600bf',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/buildtools':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/chromium/src/buildtools@2325cd98715bdbd532669717df8ce48cff9dc407',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/chromium/src/buildtools@c79eaa6eb2732865706ca6f4381260ba14cdbb4d',
+=======
     'https://chromium.googlesource.com/chromium/src/buildtools@a9da2cb478f2d1ea0abbb4148226b5b97621f4ec',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
   'src/examples/androidtests/third_party/gradle': {
     'url': 'https://chromium.googlesource.com/external/github.com/gradle/gradle.git@f2d1fb54a951d8b11d25748e4711bec8d128d7e3',
     'condition': 'checkout_android',
   },
   'src/ios': {
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@de8630e9891b3fa1f8818e0ffacbe3d2c2d2d01c',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@a2c0ebb569d59fabf0f64e3158823cd5938886d6',
+=======
     'url': 'https://chromium.googlesource.com/chromium/src/ios@a37235f1b3404643fc6846b535cdf537fdda1569',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
     'condition': 'checkout_ios',
   },
   'src/testing':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/chromium/src/testing@594fb894a07b17b9aeee8d126e20f32b612c288a',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/chromium/src/testing@c1ac65b8180ef4223fdf1b84964d3c99d0755cf3',
+=======
     'https://chromium.googlesource.com/chromium/src/testing@2e7f14e4097c99f6b7297215e0fab678e73cc41b',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/chromium/src/third_party@0d197a7b0fc84a6cf5c5119c3afedf0b62cf29ec',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/chromium/src/third_party@47302123069c05f5c6c8cfea7edbb6e24ccaae88',
+=======
     'https://chromium.googlesource.com/chromium/src/third_party@f6b0c12302fecbf697db93726dcd2908bf747ac9',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 
   'src/buildtools/linux64': {
     'packages': [
@@ -331,13 +367,31 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@c2725e0622e1a86d55f14514f2177a39efea4a0e',
   'src/third_party/compiler-rt/src':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@b213d0f0f24a2f1f682e4712b75f094f34c9c0e7',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@fd99ee5e594c237c47126d33cae94da6e2a46b75',
+=======
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@dda6158cb0a75b2ef6534e522c9dc20368ef617f',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/libc++/src':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@cc5f928de999c9c86202d7eb1d0f8bdc3b53465f',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@b77132b512d5411f8393fd3decb3abaeaf1d3ec8',
+=======
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@4b6389141910f2bb5df4574b6e0e9ec5a1acb165',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@864f61dc9253d56586ada34c388278565ef513f6',
   'src/third_party/llvm-libc/src':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@afad4d47e760ddc610e27653719192415b663798',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@980223ac278cf17b5c874d9a91a7cd4d572dc47f',
+=======
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@b53ec82f9c6f262bae65028e981f9ba35e612642',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@6dc2f29f93268f9a72340c562cb6d714cc8e7e1b',
 
@@ -457,7 +511,13 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/lint',
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+               'version': '3QcVzxF6pQW8pak81zGzUciRaonUh1NpS3UBjZZfVTsC',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+               'version': '8LWaxlDPUdoe_fYqlHBXPmwm6aQsqP8Mi4kxGFFmfmkC',
+=======
                'version': 'VyDrZ5fyFW5p9gU-4TnLHv97fdDn07NGu0uZMhZ5gfsC',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
           },
       ],
       'condition': 'checkout_android and non_git_source',
@@ -488,11 +548,29 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://boringssl.googlesource.com/boringssl.git@88d0c0f4772f3abe74f4f1012fe580fa85bab417',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://boringssl.googlesource.com/boringssl.git@480148ccc9444f5323b84389a6660e33ae38d4cb',
+=======
     'https://boringssl.googlesource.com/boringssl.git@1ae74684a023cccf8d9e6d478e6ea25cd37f7eac',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/breakpad/breakpad':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/breakpad/breakpad.git@8b96cc5d7a809bed83d7a0eeaaba6a5c3133a6f4',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/breakpad/breakpad.git@a1220f673dc44632e821bd1a217089e5a159a203',
+=======
     'https://chromium.googlesource.com/breakpad/breakpad.git@85e647e1feb9599427a8fb1e3cd563de44d76557',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/catapult':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/catapult.git@4ca50c8ae1cea0c8f2c87eae90c0fbcb6d7e262b',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/catapult.git@f60fc21eb8b56488b0e62823b74c0dca288c6b2d',
+=======
     'https://chromium.googlesource.com/catapult.git@f724a59d02db629831e1b4b3eff407cec902f49b',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -505,13 +583,25 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@eda3b48f2e32304d4ea20fee7ac1d37c9b060b3b',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@6cac3e72abac6538822382a2814bebf7f39eb25f',
+=======
     'https://chromium.googlesource.com/chromium/tools/depot_tools.git@88b3c4e0b1f356fce125752dbac35f9745767e0d',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@9e751092c9498b84bbb77e2e0689ef9f50fe608f',
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@1c514626e83c20fffa8557e75641848e1e15cd5e',
   'src/third_party/grpc/src': {
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@d2be787423e0faa9bba193bbe16ebedd9aafd86b',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@5d0f9df6a1a09c4ed7bb61a02fae53ba2cf356b0',
+=======
     'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@1e315f3ff2ad738f76f3fb149d1806a2aeebc047',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -593,7 +683,13 @@ deps = {
   'src/third_party/libFuzzer/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer.git@bea408a6e01f0f7e6c82a43121fe3af4506c932e',
   'src/third_party/fuzztest/src':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@03093791de854345c32ce345f6b6a32b822ac940',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@e101ca021a40733d0fa76a3bd9b49b5f76da4f8a',
+=======
     'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@f13e4d833697557712f43f06ecb2e1e3b874801f',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/libjpeg_turbo':
     'https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git@e14cbfaa85529d47f9f55b0f104a579c1061f9ad',
   'src/third_party/libsrtp':
@@ -609,7 +705,13 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'b6e6c4d600d07e3974db4db36e0010291ce49441',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'cecee2f88c913b276afcfecf2b6053781d8054cc',
+=======
     Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'd57eda6f192a4d5f147531d3f63355b5e36c5c78',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -644,7 +746,13 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/r8',
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+              'version': 'SS09E3kPRdP5W064MT-pNrNhXBshbdgO58WU9Y8yY38C',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+              'version': 'llWUebGsQPrzc7z3fwJF78NcrdGs1wrUhy0Y-0Wrb-4C',
+=======
               'version': '2aBDG942g42qUBPPInGETRHusdxru1U3anwJI_QX5wIC',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
           },
       ],
       'condition': 'checkout_android',
@@ -668,7 +776,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    'https://chromium.googlesource.com/chromium/src/tools@0f1096580590e463d2a884c7ccea34a42cfc5b24',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    'https://chromium.googlesource.com/chromium/src/tools@9e063b7062ce3fc7400eebf14474a1f63489d150',
+=======
     'https://chromium.googlesource.com/chromium/src/tools@cc598e8c5bf5a062f1372e3d5cc3168b2b5f0d14',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 
   'src/third_party/espresso': {
       'packages': [
@@ -707,7 +821,13 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+          'version': 'zxErY7c91CwMav2QgwI7rJexUrBoYNamBqnZJj5S-FUC',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+          'version': 'noJP2ICh9syqsvofZDba6K06ksjyKv97mRIbQ9J_11YC',
+=======
           'version': 'nMqtwoij5t2aJ8glCR5zbos-Jbx8Ig7gRyAuXr-pdVkC',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -718,7 +838,13 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/manifest_merger',
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+               'version': '4cITVa3bS61rDFtbh_QoflvqlRrM-KrtViIyD4QEgjYC',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+               'version': 'n1GI7ejyMFXpOv359jDyoMovbtfsy1R4zjVCEDPp8CQC',
+=======
                'version': '-QZQHB3DVUsl1l8AAX4iNcR7p3aFVQk6Bh4Bu9e8YfoC',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
           },
       ],
       'condition': 'checkout_android',
@@ -842,7 +968,13 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+              'version': 'X9D-ObbadP8UmRikGrTiAE7AgxKmxBUgUQSmQ97aGrcC',
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+              'version': '6mTuw4XsHFCD5khevukzKQHDaq5tAVpX48i3JG1Izu4C',
+=======
               'version': 'wCC63bmCdKMJblLtzke3OhhdJLKpXKJFSBllXXTu4UAC',
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
           },
       ],
       'condition': 'checkout_android and non_git_source',

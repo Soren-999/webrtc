@@ -46,8 +46,14 @@ class NeuralResidualEchoEstimatorImpl : public NeuralResidualEchoEstimator {
     virtual ~ModelRunner() = default;
 
     virtual int StepSize() const = 0;
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    virtual ArrayView<float> GetInput(ModelInputEnum input_enum) = 0;
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+    virtual webrtc::ArrayView<float> GetInput(ModelInputEnum input_enum) = 0;
+=======
     virtual ArrayView<float> GetInput(
         FeatureExtractor::ModelInputEnum input_enum) = 0;
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
     virtual ArrayView<const float> GetOutputEchoMask() = 0;
     virtual const audioproc::ReeModelMetadata& GetMetadata() const = 0;
     virtual bool Invoke() = 0;

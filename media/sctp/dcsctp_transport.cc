@@ -49,6 +49,7 @@
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/network/received_packet.h"
+#include "rtc_base/random.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/thread.h"
@@ -763,4 +764,31 @@ dcsctp::DcSctpOptions DcSctpTransport::CreateDcSctpOptions(
   return dcsctp_options;
 }
 
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+std::vector<uint8_t> DcSctpTransport::GenerateConnectionToken(
+    const Environment& env) {
+  RTC_DCHECK(env.field_trials().IsEnabled("WebRTC-Sctp-Snap"))
+      << "Only implemented under field trial.";
+  Random random(env.clock().TimeInMicroseconds());
+  auto temp_factory = std::make_unique<dcsctp::DcSctpSocketFactory>();
+  return temp_factory->GenerateConnectionToken(
+      CreateDcSctpOptions({}, env.field_trials()),
+      [&random](uint32_t low, uint32_t high) {
+        return random.Rand(low, high);
+      });
+}
+
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+std::vector<uint8_t> DcSctpTransport::GenerateConnectionToken(
+    const Environment& env) {
+  RTC_DCHECK(env.field_trials().IsEnabled("WebRTC-Sctp-Snap"))
+      << "Only implemented under field trial.";
+  // Example connection token.
+  return {0x01, 0x00, 0x00, 0x1e, 0x89, 0x6c, 0xdd, 0x1d, 0x00, 0x50,
+          0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x79, 0x65, 0x1d,
+          0xc0, 0x00, 0x00, 0x04, 0x80, 0x08, 0x00, 0x06, 0x82, 0xc0};
+}
+
+=======
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 }  // namespace webrtc

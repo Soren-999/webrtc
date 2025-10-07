@@ -17,6 +17,10 @@
 namespace webrtc {
 namespace {
 
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+TEST(IceConnectionState, Stringify) {
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+=======
 TEST(Stringify, SignalingState) {
   PeerConnectionInterface::SignalingState state =
       PeerConnectionInterface::kHaveLocalOffer;
@@ -39,6 +43,7 @@ TEST(Stringify, PeerConnectionState) {
 }
 
 TEST(Stringify, IceConnectionState) {
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   PeerConnectionInterface::IceConnectionState state =
       PeerConnectionInterface::kIceConnectionClosed;
   EXPECT_EQ(PeerConnectionInterface::AsString(state), "closed");

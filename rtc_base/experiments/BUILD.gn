@@ -172,6 +172,9 @@ rtc_library("psnr_experiment") {
   ]
 }
 
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+=======
 rtc_library("encoder_speed_experiment") {
   sources = [
     "encoder_speed_experiment.cc",
@@ -187,6 +190,7 @@ rtc_library("encoder_speed_experiment") {
   ]
 }
 
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 if (rtc_include_tests && !build_with_chromium) {
   rtc_library("experiments_unittests") {
     testonly = true

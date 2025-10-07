@@ -48,6 +48,36 @@ rtc_library("scream_network_controller") {
     "../../../rtc_base:checks",
     "../../../rtc_base:logging",
     "../../../rtc_base/experiments:field_trial_parser",
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    "../../../system_wrappers:field_trial",
+  ]
+}
+
+rtc_library("scream_unittests") {
+  testonly = true
+  sources = [
+    "scream_network_controller_unittest.cc",
+    "scream_v2_unittest.cc",
+  ]
+  deps = [
+    ":scream_network_controller",
+    ":scream_v2",
+    "../../../api/environment",
+    "../../../api/environment:environment_factory",
+    "../../../api/transport:ecn_marking",
+    "../../../api/transport:network_control",
+    "../../../api/units:data_rate",
+    "../../../api/units:data_size",
+    "../../../api/units:time_delta",
+    "../../../api/units:timestamp",
+    "../../../rtc_base:logging",
+    "../../../system_wrappers",
+    "../../../test:create_test_environment",
+    "../../../test:test_support",
+    "test:cc_feedback_generator",
+  ]
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+=======
   ]
 }
 
@@ -78,4 +108,5 @@ if (rtc_include_tests) {
       "//third_party/abseil-cpp/absl/strings",
     ]
   }
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 }

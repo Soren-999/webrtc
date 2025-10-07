@@ -31,6 +31,31 @@ TEST(ScreamControllerTest, CanConstruct) {
   ScreamNetworkController scream_controller(config);
 }
 
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+TEST(ScreamControllerTest,
+     OnTransportPacketsFeedbackUpdatesTargetRateAndPacerRate) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  Environment env = CreateTestEnvironment({.time = &clock});
+  NetworkControllerConfig config(env);
+  ScreamNetworkController scream_controller(config);
+
+  // Simulation with infinite capacity.
+  CcFeedbackGenerator feedback_generator({});
+
+  TransportPacketsFeedback feedback =
+      feedback_generator.ProcessUntilNextFeedback(DataRate::KilobitsPerSec(100),
+                                                  clock);
+  NetworkControlUpdate update =
+      scream_controller.OnTransportPacketsFeedback(feedback);
+  ASSERT_TRUE(update.has_updates());
+  ASSERT_TRUE(update.target_rate.has_value());
+  EXPECT_GT(update.target_rate->target_rate, DataRate::KilobitsPerSec(100));
+
+  ASSERT_TRUE(update.pacer_config);
+  EXPECT_EQ(update.pacer_config->data_window,
+            update.target_rate->target_rate * 1.5 * TimeDelta::Seconds(1));
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+=======
 TEST(ScreamControllerTest, OnNetworkAvailabilityUpdatesTargetRateAndPacerRate) {
   SimulatedClock clock(Timestamp::Seconds(1'234));
   Environment env = CreateTestEnvironment({.time = &clock});
@@ -106,6 +131,7 @@ TEST(ScreamControllerTest,
   EXPECT_EQ(
       update.pacer_config->data_window,
       *route_change.constraints.starting_rate * 1.5 * TimeDelta::Seconds(1));
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 }
 
 TEST(ScreamControllerTest, TargetRateRampsUptoTargetConstraints) {

@@ -66,6 +66,60 @@ class ScreamV2 {
     // Headroom for bytes in flight when increasing reference window.
     FieldTrialParameter<double> bytes_in_flight_head_room;
 
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+    // Determines how many RTTs after a congestion event the reference window
+    // growth should be cautious.
+    FieldTrialParameter<int> post_congestion_delay_rtts;
+
+    // Determines how much (as a fraction of ref_wnd) that the ref_wnd can
+    // increase per RTT.
+    FieldTrialParameter<double> multiplicative_increase_factor;
+
+    // This mimics Prague's RTT fairness such that flows with RTT below
+    // virtual_rtt should get a roughly equal share over an L4S path.
+    FieldTrialParameter<TimeDelta> virtual_rtt;
+  };
+
+  void UpdateL4SAlpha(const TransportPacketsFeedback& msg);
+  void UpdateRefWindowAndTargetRate(const TransportPacketsFeedback& msg);
+
+  // Ratio between `max_segment_size` and `ref_window_`.
+  double ref_window_mss_ratio() const {
+    return ref_window_ / params_.max_segment_size.Get();
+  }
+
+  // Scaling factor for reference window adjustment
+  // when close to the last known inflection point.
+  // (4.2.2.1)
+  double ref_window_scale_factor_close_to_ref_window_i() const {
+    double scl = ref_window_ > ref_window_i_
+                     ? 8.0 * (ref_window_ - ref_window_i_) / ref_window_i_
+                     : 8.0 * (ref_window_i_ - ref_window_) / ref_window_i_;
+    return std::clamp(scl * scl, 0.1, 1.0);
+  }
+
+  // Scale factor for reference window increase. (4.2.2.2)
+  // Always > 1.0.
+  double ref_window_multiplicative_scale_factor() const {
+    return 1.0 + (params_.multiplicative_increase_factor.Get() * ref_window_) /
+                     params_.max_segment_size.Get();
+  }
+
+  const Environment env_;
+  const Parameters params_;
+
+  DataRate max_target_bitrate_ = DataRate::PlusInfinity();
+  DataRate min_target_bitrate_ = DataRate::Zero();
+  DataRate target_rate_ = DataRate::Zero();
+
+  // Upper limit on the number of bytes that can be in
+  // flight (transmitted but not yet acknowledged)
+  DataSize ref_window_;
+  // Reference window inflection point. I.e, `ref_window_` when congestion was
+  // noticed.
+  DataSize ref_window_i_ = DataSize::Bytes(1);
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+=======
     // Reference window scale factor due to loss event.
     FieldTrialParameter<double> beta_loss;
 
@@ -138,6 +192,7 @@ class ScreamV2 {
   // `ref_window_i_`.
   DataSize ref_window_i_ = DataSize::Bytes(1);
   Timestamp last_ref_window_i_update_ = Timestamp::MinusInfinity();
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 
   // `l4s_alpha_` tracks the average fraction of ECN-CE marked data units per
   // Round-Trip Time.

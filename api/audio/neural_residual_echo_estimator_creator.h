@@ -16,6 +16,21 @@
 #include "absl/base/nullability.h"
 #include "absl/strings/string_view.h"
 #include "api/audio/neural_residual_echo_estimator.h"
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+
+namespace tflite {
+class OpResolver;
+}  // namespace tflite
+
+namespace webrtc {
+
+// Returns an instance of the WebRTC implementation of a residual echo detector.
+// Returns nullptr if unable to read the file or initialize a model from the
+// file contents.
+//
+// Beware: This is an experimental API and may change without notice.
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+=======
 #include "rtc_base/system/rtc_export.h"
 
 namespace tflite {
@@ -30,6 +45,7 @@ namespace webrtc {
 //
 // Beware: This is an experimental API and may change without notice.
 RTC_EXPORT
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
 absl_nullable std::unique_ptr<NeuralResidualEchoEstimator>
 CreateNeuralResidualEchoEstimator(absl::string_view tflite_model_path,
                                   const tflite::OpResolver* absl_nonnull

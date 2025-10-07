@@ -17,6 +17,112 @@
 #include "api/transport/network_types.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
+<<<<<<< PATCH SET (b7d8dc027dc9835495bed06df3298b303087543d snap: let dcsctp generate a connection token)
+#include "logging/rtc_event_log/events/rtc_event_bwe_update_delay_based.h"
+#include "rtc_base/logging.h"
+namespace webrtc {
+
+ScreamNetworkController::ScreamNetworkController(NetworkControllerConfig config)
+    : env_(config.env),
+      scream_(env_),
+      target_rate_constraints_(config.constraints) {
+  if (config.constraints.min_data_rate.has_value() ||
+      config.constraints.max_data_rate.has_value()) {
+    scream_.SetTargetBitrateConstraints(
+        config.constraints.min_data_rate.value_or(DataRate::Zero()),
+        config.constraints.max_data_rate.value_or(DataRate::PlusInfinity()));
+  }
+}
+
+NetworkControlUpdate ScreamNetworkController::OnNetworkAvailability(
+    NetworkAvailability msg) {
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnNetworkRouteChange(
+    NetworkRouteChange msg) {
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnProcessInterval(
+    ProcessInterval msg) {
+  // Scream currently has no need for periodic processing.
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnRemoteBitrateReport(
+    RemoteBitrateReport msg) {
+  // TODO: bugs.webrtc.org/447037083 - Implement;
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnRoundTripTimeUpdate(
+    RoundTripTimeUpdate msg) {
+  // Scream uses Smoothed RTT from TransportFeedback.
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnSentPacket(SentPacket msg) {
+  // Scream does not have to know about sent packets.
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnReceivedPacket(
+    ReceivedPacket msg) {
+  // Scream does not have to know about received packets.
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnStreamsConfig(
+    StreamsConfig msg) {
+  // TODO: bugs.webrtc.org/447037083 - Implement;
+  RTC_LOG_F(LS_INFO) << "Not implemented";
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnTargetRateConstraints(
+    TargetRateConstraints msg) {
+  target_rate_constraints_ = msg;
+
+  // TODO: bugs.webrtc.org/447037083 - We should use the minimum rate from
+  // constraints, REMB and remote network state estimates.
+  scream_.SetTargetBitrateConstraints(
+      target_rate_constraints_.min_data_rate.value_or(DataRate::Zero()),
+      target_rate_constraints_.max_data_rate.value_or(
+          DataRate::PlusInfinity()));
+  // No need to change target rate immediately. Wait until next feedback.
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnTransportLossReport(
+    TransportLossReport msg) {
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnNetworkStateEstimate(
+    NetworkStateEstimate msg) {
+  // TODO: bugs.webrtc.org/447037083 - Implement;
+  RTC_LOG_F(LS_INFO) << "Not implemented";
+  return NetworkControlUpdate();
+}
+
+NetworkControlUpdate ScreamNetworkController::OnTransportPacketsFeedback(
+    TransportPacketsFeedback msg) {
+  DataRate target_rate = scream_.OnTransportPacketsFeedback(msg);
+
+  // TODO: bugs.webrtc.org/447037083 - Should we add separate event for Scream?
+  env_.event_log().Log(std::make_unique<RtcEventBweUpdateDelayBased>(
+      target_rate.bps(), BandwidthUsage::kBwNormal));
+
+  TargetTransferRate target_rate_msg;
+  target_rate_msg.at_time = msg.feedback_time;
+  target_rate_msg.target_rate = target_rate;
+
+  target_rate_msg.network_estimate.at_time = msg.feedback_time;
+  target_rate_msg.network_estimate.round_trip_time = msg.smoothed_rtt;
+
+||||||| BASE      (ebf69f04b24b01cb267418143a0e0de987102b2a snap: wire up SDP generation and parsing)
+=======
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/events/rtc_event_bwe_update_delay_based.h"
 #include "modules/congestion_controller/scream/scream_v2.h"
@@ -152,6 +258,7 @@ NetworkControlUpdate ScreamNetworkController::CreateUpdate(Timestamp now,
 
   target_rate_msg.network_estimate.at_time = now;
   target_rate_msg.network_estimate.round_trip_time = rtt;
+>>>>>>> BASE      (3a2bd6e66aeb273715792efd0bbfd2430323c4f8 Add EncoderSpeedExperiment field trial helper class.)
   // TODO: bugs.webrtc.org/447037083 - bwe_period must currently be set but
   // it seems like it is not used for anything sensible. Try to remove it.
   target_rate_msg.network_estimate.bwe_period = TimeDelta::Millis(25);
