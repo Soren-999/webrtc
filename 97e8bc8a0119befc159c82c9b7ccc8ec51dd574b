@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fec2e9_e1dda758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-07T08:59:26Z",
+      "side": 1,
+      "message": "We currently have no idea which capturer is being used. We just see an error what the capturer failed to be created, but there are 3 different alternatives there and we don\u0027t know which capturer failed and why.\n\nAs the first step this CL will just log the capturer implementation. Later we will enhance it with more detailed error messages.",
+      "parentUuid": "3e23f6e4_0f07deec",
+      "revId": "97e8bc8a0119befc159c82c9b7ccc8ec51dd574b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a61eb191_672385ad",
