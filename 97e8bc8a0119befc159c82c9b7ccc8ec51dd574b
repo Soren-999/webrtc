@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e23f6e4_0f07deec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-07T08:37:15Z",
+      "side": 1,
+      "message": "What purpose does this setup involve that is not served by RTC_LOG?\nI don\u0027t have access to the linked Chromium bug, so can\u0027t evaluate whether it\u0027s fit for purpose or not.",
+      "revId": "97e8bc8a0119befc159c82c9b7ccc8ec51dd574b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a61eb191_672385ad",
