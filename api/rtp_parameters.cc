@@ -10,7 +10,9 @@
 #include "api/rtp_parameters.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -286,4 +288,22 @@ const std::vector<RtpExtension> RtpExtension::DeduplicateHeaderExtensions(
 
   return filtered;
 }
+
+bool RtpParameters::IsMixedCodec() const {
+  std::optional<std::optional<RtpCodec>> first_codec;
+  for (size_t i = 0; i < encodings.size(); ++i) {
+    if (!encodings[i].active) {
+      continue;
+    }
+    if (!first_codec) {
+      first_codec = encodings[i].codec;
+      continue;
+    }
+    if (*first_codec != encodings[i].codec) {
+      return true;
+    }
+  }
+  return false;
+}
+
 }  // namespace webrtc
