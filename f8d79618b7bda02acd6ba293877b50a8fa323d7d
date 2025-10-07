@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b52a56e8_9e818ad0",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3344,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-07T13:40:40Z",
+      "side": 1,
+      "message": "the local receptiveness can not depend on the remote stream ids (which might be empty if the remote tracks have no streams)?\n\nUpdated to look at fired_direction and a similar change in condition slightly above and added a test which triggers.\n\nIt still feels wrong to look at currentDirection or firedDirection but we have guardrails now.",
+      "parentUuid": "b5ddef48_6d133086",
+      "revId": "f8d79618b7bda02acd6ba293877b50a8fa323d7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "679dd97d_71b4a245",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 12
