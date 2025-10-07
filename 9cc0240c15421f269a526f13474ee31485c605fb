@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da73f08b_e89b7c2b",
+        "filename": "test/network/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-10-07T07:02:05Z",
+      "side": 0,
+      "message": "This is also OK. It makes it visible inside WebRTC but since it is testonly we are safe from shipping this to prod.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "9cc0240c15421f269a526f13474ee31485c605fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

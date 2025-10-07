@@ -16,6 +16,64 @@
       "message": "mbonadei@ can you please look at the BUILD file changes?",
       "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8250fdd6_841f1bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-10-07T07:02:05Z",
+      "side": 1,
+      "message": "BUILD.gn files LGTM.",
+      "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d7fe56_b1ee8a8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-10-07T07:02:05Z",
+      "side": 1,
+      "message": "LGTM, I added comments to explain why this is OK.",
+      "parentUuid": "510a0633_b5367a61",
+      "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d9fec9_2079f5ad",
+        "filename": "modules/congestion_controller/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-10-07T07:02:05Z",
+      "side": 1,
+      "message": "I think this is OK. When build_with_chromium\u003dtrue we have rtc_include_tests\u003dfalse.\n\nI think this is a leftover of an attempt to allow Chromium to run with rtc_include_tests\u003dtrue but that didn\u0027t work.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
