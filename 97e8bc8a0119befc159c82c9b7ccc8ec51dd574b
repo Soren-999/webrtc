@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "90369685_a1cd6efa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-07T10:51:22Z",
+      "side": 1,
+      "message": "Repeat question - why is RTC_LOG not sufficient? Where do you want to log this to?\n\nIf you want to get stats on what capturers are used, an UMA and an enum of types would seem to be the right(er) tool; if you want to get this written to a debug log somewhere, the",
+      "parentUuid": "89a71b3d_e9be2b87",
+      "revId": "97e8bc8a0119befc159c82c9b7ccc8ec51dd574b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a61eb191_672385ad",
