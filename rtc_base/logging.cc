@@ -54,6 +54,7 @@ static const int kMaxLogLineSize = 1024 - 60;
 namespace webrtc {
 namespace {
 
+#if 0
 // By default, release builds don't log, debug builds at info level
 #if !defined(NDEBUG)
 constexpr LoggingSeverity kDefaultLoggingSeverity = LS_INFO;
@@ -64,6 +65,10 @@ constexpr LoggingSeverity kDefaultLoggingSeverity = LS_NONE;
 // Note: `g_min_sev` and `g_dbg_sev` can be changed while running.
 LoggingSeverity g_min_sev = kDefaultLoggingSeverity;
 LoggingSeverity g_dbg_sev = kDefaultLoggingSeverity;
+#else
+LoggingSeverity g_min_sev = LS_WARNING;
+LoggingSeverity g_dbg_sev = LS_WARNING;
+#endif
 
 // Return the filename portion of the string (that following the last slash).
 const char* FilenameFromPath(const char* file) {
@@ -254,6 +259,9 @@ void LogMessage::LogTimestamps(bool on) {
 }
 
 void LogMessage::LogToDebug(LoggingSeverity min_sev) {
+  if (min_sev < LS_WARNING) {
+    min_sev = LS_WARNING;
+  }
   g_dbg_sev = min_sev;
   MutexLock lock(&GetLoggingLock());
   UpdateMinLogSeverity();
@@ -351,6 +359,10 @@ void LogMessage::UpdateMinLogSeverity()
   for (LogSink* entry = streams_; entry != nullptr; entry = entry->next_) {
     min_sev = std::min(min_sev, entry->min_severity_);
   }
+#if 1
+  if (min_sev < LS_WARNING)
+    min_sev = LS_WARNING;
+#endif
   g_min_sev = min_sev;
 }
 
