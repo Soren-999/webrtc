@@ -202,6 +202,7 @@ rtc_library("candidate") {
     "candidate.h",
   ]
   deps = [
+    ":rtc_error",
     "../p2p:p2p_constants",
     "../rtc_base:checks",
     "../rtc_base:crc32",
@@ -728,6 +729,7 @@ if (rtc_include_tests) {
       sources = [ "test/video_quality_test_fixture.h" ]
       deps = [
         ":fec_controller_api",
+        ":field_trials",
         ":libjingle_peerconnection_api",
         ":network_state_predictor_api",
         ":rtp_parameters",
@@ -1641,6 +1643,7 @@ if (rtc_include_tests) {
       "field_trials_unittest.cc",
       "function_view_unittest.cc",
       "jsep_unittest.cc",
+      "peer_connection_interface_unittest.cc",
       "rtc_error_unittest.cc",
       "rtc_event_log_output_file_unittest.cc",
       "rtp_packet_info_unittest.cc",
@@ -1807,5 +1810,21 @@ rtc_library("frame_transformer_factory") {
     "../rtc_base/system:rtc_export",
     "video:encoded_frame",
     "video:video_frame_metadata",
+  ]
+}
+
+rtc_library("ice_server_parsing") {
+  visibility = [ "*" ]
+  sources = [
+    "ice_server_parsing.cc",
+    "ice_server_parsing.h",
+  ]
+  deps = [
+    ":libjingle_peerconnection_api",
+    ":rtc_error",
+    "../p2p:port_allocator",
+    "../pc:ice_server_parsing",
+    "../rtc_base:socket_address",
+    "../rtc_base/system:rtc_export",
   ]
 }
