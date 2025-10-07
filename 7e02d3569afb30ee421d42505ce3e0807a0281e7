@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510a0633_b5367a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-07T06:44:20Z",
+      "side": 1,
+      "message": "mbonadei@ can you please look at the BUILD file changes?",
+      "revId": "7e02d3569afb30ee421d42505ce3e0807a0281e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
