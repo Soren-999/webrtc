@@ -37,6 +37,11 @@ class FullScreenApplicationHandler {
       const DesktopCapturer::SourceList& window_list,
       int64_t timestamp) const;
 
+  // Returns editor window corresponding to the full screen window (if a full
+  // screen window created this application handler) or 0 if it doesn't exist.
+  virtual DesktopCapturer::SourceId FindEditorWindow(
+      const DesktopCapturer::SourceList& window_list) const;
+
   // Returns source id of original window associated with
   // FullScreenApplicationHandler
   DesktopCapturer::SourceId GetSourceId() const;
@@ -53,6 +58,8 @@ class FullScreenApplicationHandler {
 
   virtual void SetSlideShowCreationStateForTest(
       bool fullscreen_slide_show_started_after_capture_start) {}
+
+  virtual void SetWasEditorFound(bool was_editor_found) {}
 
  private:
   // `use_heuristic_fullscreen_powerpoint_windows_` is used to implement a
