@@ -20,6 +20,7 @@
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "modules/congestion_controller/scream/queue_delay_controller.h"
 #include "rtc_base/experiments/field_trial_parser.h"
 
 namespace webrtc {
@@ -93,6 +94,10 @@ class ScreamV2 {
     // congestion, ref_window_i will be reset.
     FieldTrialParameter<int>
         number_of_rtts_between_reset_ref_window_i_on_congestion;
+
+    // Excessive data in flight correction
+    FieldTrialParameter<double> data_in_flight_limit;
+    FieldTrialParameter<double> max_data_in_flight_limit_compensation;
   };
 
   void UpdateL4SAlpha(const TransportPacketsFeedback& msg);
@@ -157,6 +162,8 @@ class ScreamV2 {
   // Last received feedback that contained a congestion event that may have
   // caused a reaction.
   Timestamp last_reaction_to_congestion_time_ = Timestamp::MinusInfinity();
+
+  QueueDelayController queue_delay_controller_;
 };
 
 }  // namespace webrtc
