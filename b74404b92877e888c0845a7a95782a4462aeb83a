@@ -16,6 +16,67 @@
       "message": "More cleanup just because it irritated me.",
       "revId": "b74404b92877e888c0845a7a95782a4462aeb83a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24074375_e3a826fb",
+        "filename": "pc/sdp_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-08T11:07:29Z",
+      "side": 1,
+      "message": "I think this is a good candidate for ABSL_DEPRECATE_AND_INLINE.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62bdc65b_f283ae1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_utils.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \"third_party/absl/base/macros.h\"\n"
+            },
+            {
+              "path": "pc/sdp_utils.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "ABSL_DEPRECATE_AND_INLINE()\n"
+            },
+            {
+              "path": "pc/sdp_utils.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "    const SessionDescriptionInterface* sdesc) {\n  return sdesc-\u003eClone();\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b74404b92877e888c0845a7a95782a4462aeb83a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
