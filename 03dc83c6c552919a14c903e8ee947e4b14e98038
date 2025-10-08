@@ -16,6 +16,242 @@
       "message": "PTAL Danil, sorry for the delay!",
       "revId": "03dc83c6c552919a14c903e8ee947e4b14e98038",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f3df76_56b6664c",
+        "filename": "api/video/rtp_video_frame_h265_assembler_unittests.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-08T09:10:27Z",
+      "side": 1,
+      "message": "if you now ignore the parameter, then may be do not pass it.",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "830b6702_dd1373de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/rtp_video_frame_h265_assembler_unittests.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  PacketBuilder() : packet_to_send_(\u0026extension_manager_) {}\n"
+            },
+            {
+              "path": "api/video/rtp_video_frame_h265_assembler_unittests.cc",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "      assembler.InsertPacket(PacketBuilder()\n"
+            },
+            {
+              "path": "api/video/rtp_video_frame_h265_assembler_unittests.cc",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "      assembler.InsertPacket(PacketBuilder()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03dc83c6c552919a14c903e8ee947e4b14e98038",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8254e373_0515922b",
+        "filename": "modules/rtp_rtcp/source/rtp_format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-08T09:10:27Z",
+      "side": 1,
+      "message": "You can add\nusing enum PacketizationFormat; to make the code a bit more readable.\n(that construct is new in C++20)",
+      "fixSuggestions": [
+        {
+          "fixId": "1f2c7545_ede5a05e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.cc",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  using enum PacketizationFormat;\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    case kRaw: {\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.cc",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    case kH264: {\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.cc",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "    case kVP8: {\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "    case kVP9: {\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.cc",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "    case kAV1:\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.cc",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "    case kH265: {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03dc83c6c552919a14c903e8ee947e4b14e98038",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1299468f_8fe3f4b0",
+        "filename": "modules/rtp_rtcp/source/rtp_format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-08T09:10:27Z",
+      "side": 1,
+      "message": "with the switch over enum that RtpPacketizer owns it might better not to have `default` clause.",
+      "fixSuggestions": [
+        {
+          "fixId": "280d6220_009fe125",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.cc",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "03dc83c6c552919a14c903e8ee947e4b14e98038",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4413840_e0c6e026",
+        "filename": "modules/rtp_rtcp/source/rtp_format.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-08T09:10:27Z",
+      "side": 1,
+      "message": "nit: may be put kH265 next to kH264",
+      "fixSuggestions": [
+        {
+          "fixId": "4c92f4fb_00bc60f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    kH265,\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "03dc83c6c552919a14c903e8ee947e4b14e98038",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474c1109_292d27a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-08T09:10:27Z",
+      "side": 1,
+      "message": "lgtm, just bunch of nits and minor suggestions",
+      "revId": "cc632f2d07c0096d59ef0f05e64ae333094ae7de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
