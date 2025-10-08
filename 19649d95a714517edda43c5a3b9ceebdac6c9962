@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39866dea_5fe17eda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-08T08:32:46Z",
+      "side": 1,
+      "message": "Henrik, we are moving a DEPS file to a subfolder and we need an owner approval.",
+      "revId": "19649d95a714517edda43c5a3b9ceebdac6c9962",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
