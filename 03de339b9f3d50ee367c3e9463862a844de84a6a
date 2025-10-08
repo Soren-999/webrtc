@@ -16,6 +16,40 @@
       "message": "Replacing SignalReadyToSend and SignalAddressReady signals",
       "revId": "03de339b9f3d50ee367c3e9463862a844de84a6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd8a23b_65335031",
+        "filename": "rtc_base/async_packet_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-08T11:11:39Z",
+      "side": 1,
+      "message": "Note that there are 3 usages of SignalReadyToSend() in Chromium - you may want to try your hand at changing those too. (Not in this CL, obviously)",
+      "revId": "03de339b9f3d50ee367c3e9463862a844de84a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636a2033_f495e22e",
+        "filename": "rtc_base/async_packet_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-08T11:11:39Z",
+      "side": 1,
+      "message": "This too is seen in Chromium (but nowhere else downstream, it seems)",
+      "revId": "03de339b9f3d50ee367c3e9463862a844de84a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
