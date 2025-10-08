@@ -95,7 +95,6 @@
 #include "api/fec_controller.h"
 #include "api/field_trials_view.h"
 #include "api/ice_transport_interface.h"
-#include "api/jsep.h"
 #include "api/legacy_stats_types.h"
 #include "api/local_network_access_permission.h"
 #include "api/media_stream_interface.h"
@@ -148,8 +147,12 @@
 
 namespace webrtc {
 // IWYU pragma: begin_keep
-// MediaFactory class definition is not part of the api.
+// These class definitions are not part of the api declared in this header.
 class MediaFactory;
+class IceCandidate;
+class SessionDescriptionInterface;
+class CreateSessionDescriptionObserver;
+class SetSessionDescriptionObserver;
 
 // IWYU pragma: end_keep
 // MediaStream container interface.
@@ -1033,14 +1036,14 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
   // before or after the SetLocalDescription() method has exited.
   virtual void SetLocalDescription(
       std::unique_ptr<SessionDescriptionInterface> /* desc */,
-      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */) {}
+      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */) = 0;
   // Creates an offer or answer (depending on current signaling state) and sets
   // it as the local session description.
   //
   // The observer is invoked as soon as the operation completes, which could be
   // before or after the SetLocalDescription() method has exited.
   virtual void SetLocalDescription(
-      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */) {}
+      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */) = 0;
   // Like SetLocalDescription() above, but the observer is invoked with a delay
   // after the operation completes. This helps avoid recursive calls by the
   // observer but also makes it possible for states to change in-between the
@@ -1118,7 +1121,7 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
   // TODO(hbos): Remove default implementation once implemented by downstream
   // projects.
   virtual void AddIceCandidate(std::unique_ptr<IceCandidate> candidate,
-                               std::function<void(RTCError)> callback) {}
+                               std::function<void(RTCError)> callback) = 0;
   virtual bool RemoveIceCandidate(const IceCandidate* candidate) = 0;
 
   // SetBitrate limits the bandwidth allocated for all RTP streams sent by
