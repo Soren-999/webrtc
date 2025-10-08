@@ -11,7 +11,6 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
-#include <optional>
 #include <utility>
 #include <vector>
 
@@ -24,7 +23,6 @@
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
-#include "rtc_base/checks.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -40,8 +38,7 @@ using PayloadFormat = RtpVideoFrameAssembler::PayloadFormat;
 
 class PacketBuilder {
  public:
-  explicit PacketBuilder(PayloadFormat format)
-      : format_(format), packet_to_send_(&extension_manager_) {}
+  PacketBuilder() : packet_to_send_(&extension_manager_) {}
 
   PacketBuilder& WithSeqNum(uint16_t seq_num) {
     seq_num_ = seq_num;
@@ -67,8 +64,8 @@ class PacketBuilder {
   }
 
   RtpPacketReceived Build() {
-    auto packetizer =
-        RtpPacketizer::Create(GetVideoCodecType(), payload_, {}, video_header_);
+    auto packetizer = RtpPacketizer::Create(
+        RtpPacketizer::PacketizationFormat::kH265, payload_, {}, video_header_);
     packetizer->NextPacket(&packet_to_send_);
     packet_to_send_.SetSequenceNumber(seq_num_);
 
@@ -78,18 +75,6 @@ class PacketBuilder {
   }
 
  private:
-  std::optional<VideoCodecType> GetVideoCodecType() {
-    switch (format_) {
-      case PayloadFormat::kH265: {
-        return kVideoCodecH265;
-      }
-      default:
-        RTC_DCHECK_NOTREACHED();
-        return std::nullopt;
-    }
-  }
-
-  const RtpVideoFrameAssembler::PayloadFormat format_;
   uint16_t seq_num_ = 0;
   std::vector<uint8_t> payload_;
   RTPVideoHeader video_header_;
@@ -128,18 +113,15 @@ TEST(RtpVideoFrameH265Assembler, H265Packetization) {
   RTPVideoHeader video_header;
   video_header.frame_type = VideoFrameType::kVideoFrameKey;
   RtpVideoFrameAssembler::FrameVector idr_frames =
-      assembler.InsertPacket(PacketBuilder(PayloadFormat::kH265)
+      assembler.InsertPacket(PacketBuilder()
                                  .WithPayload(kIdrPayload)
                                  .WithVideoHeader(video_header)
                                  .WithSeqNum(10)
                                  .Build());
   AppendFrames(std::move(idr_frames), frames);
 
-  RtpVideoFrameAssembler::FrameVector delta_frames =
-      assembler.InsertPacket(PacketBuilder(PayloadFormat::kH265)
-                                 .WithPayload(kDeltaPayload)
-                                 .WithSeqNum(11)
-                                 .Build());
+  RtpVideoFrameAssembler::FrameVector delta_frames = assembler.InsertPacket(
+      PacketBuilder().WithPayload(kDeltaPayload).WithSeqNum(11).Build());
   AppendFrames(std::move(delta_frames), frames);
   ASSERT_THAT(frames, SizeIs(2));
 
