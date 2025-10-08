@@ -85,6 +85,18 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
     return nullptr;
   }
 
+  void SetLocalDescription(
+      std::unique_ptr<SessionDescriptionInterface> /* desc */,
+      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */)
+      override {}
+
+  void SetLocalDescription(
+      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */)
+      override {}
+
+  void AddIceCandidate(std::unique_ptr<IceCandidate> candidate,
+                       std::function<void(RTCError)> callback) override {}
+
   bool AddStream(MediaStreamInterface* stream) override { return false; }
 
   void RemoveStream(MediaStreamInterface* stream) override {}

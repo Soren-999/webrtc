@@ -1033,14 +1033,14 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
   // before or after the SetLocalDescription() method has exited.
   virtual void SetLocalDescription(
       std::unique_ptr<SessionDescriptionInterface> /* desc */,
-      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */) {}
+      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */) = 0;
   // Creates an offer or answer (depending on current signaling state) and sets
   // it as the local session description.
   //
   // The observer is invoked as soon as the operation completes, which could be
   // before or after the SetLocalDescription() method has exited.
   virtual void SetLocalDescription(
-      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */) {}
+      scoped_refptr<SetLocalDescriptionObserverInterface> /* observer */) = 0;
   // Like SetLocalDescription() above, but the observer is invoked with a delay
   // after the operation completes. This helps avoid recursive calls by the
   // observer but also makes it possible for states to change in-between the
@@ -1118,7 +1118,7 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
   // TODO(hbos): Remove default implementation once implemented by downstream
   // projects.
   virtual void AddIceCandidate(std::unique_ptr<IceCandidate> candidate,
-                               std::function<void(RTCError)> callback) {}
+                               std::function<void(RTCError)> callback) = 0;
   virtual bool RemoveIceCandidate(const IceCandidate* candidate) = 0;
 
   // SetBitrate limits the bandwidth allocated for all RTP streams sent by
