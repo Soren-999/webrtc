@@ -8,8 +8,6 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "api/jsep_session_description.h"
-
 #include <cstddef>
 #include <cstdint>
 #include <memory>
