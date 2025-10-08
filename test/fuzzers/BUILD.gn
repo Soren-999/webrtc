@@ -503,6 +503,7 @@ if (!build_with_chromium) {
     sources = [ "sdp_integration_fuzzer.cc" ]
     deps = [
       "..:wait_until",
+      "../../api:jsep",
       "../../api:libjingle_peerconnection_api",
       "../../api:make_ref_counted",
       "../../api:rtc_error_matchers",

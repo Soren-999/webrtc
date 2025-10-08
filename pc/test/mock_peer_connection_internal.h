@@ -79,6 +79,19 @@ class MockPeerConnectionInternal : public PeerConnectionInternal {
               remote_streams,
               (),
               (override));
+  MOCK_METHOD(void,
+              SetLocalDescription,
+              (std::unique_ptr<SessionDescriptionInterface>,
+               scoped_refptr<SetLocalDescriptionObserverInterface>),
+              (override));
+  MOCK_METHOD(void,
+              SetLocalDescription,
+              (scoped_refptr<SetLocalDescriptionObserverInterface>),
+              (override));
+  MOCK_METHOD(void,
+              AddIceCandidate,
+              (std::unique_ptr<IceCandidate>, std::function<void(RTCError)>),
+              (override));
   MOCK_METHOD(bool, AddStream, (MediaStreamInterface*), (override));
   MOCK_METHOD(void, RemoveStream, (MediaStreamInterface*), (override));
   MOCK_METHOD(RTCErrorOr<scoped_refptr<RtpSenderInterface>>,
