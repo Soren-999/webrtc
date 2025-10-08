@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1547f030_9867ce9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-08T08:45:52Z",
+      "side": 1,
+      "message": "PTAL Danil, sorry for the delay!",
+      "revId": "03dc83c6c552919a14c903e8ee947e4b14e98038",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

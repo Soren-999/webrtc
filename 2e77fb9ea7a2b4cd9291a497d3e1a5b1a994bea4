@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a4b08cda_de7e46ab",
+        "filename": "modules/rtp_rtcp/source/rtp_format.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-08T08:45:52Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right. I like the specific enum - done.",
+      "parentUuid": "244147af_0d117503",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "2e77fb9ea7a2b4cd9291a497d3e1a5b1a994bea4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fd9604a5_5e0aab13",
         "filename": "modules/rtp_rtcp/source/rtp_sender_video.h",
         "patchSetId": 8
@@ -77,6 +101,24 @@
       "writtenOn": "2025-09-29T15:11:22Z",
       "side": 1,
       "message": "wonder if this can be an issue when raw packetizer is used.\nHave you checked how MimeType is used and how it is affected when raw packetization is used?",
+      "revId": "2e77fb9ea7a2b4cd9291a497d3e1a5b1a994bea4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02e19d7_5bf14a83",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_frame_transformer_delegate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-08T08:45:52Z",
+      "side": 1,
+      "message": "It\u0027s just exposed in the JS encodedFrame.getMetadata() API (https://w3c.github.io/webrtc-encoded-transform/#dom-rtcencodedframemetadata-mimetype).\nWith this change, a JS transform on a sender will get the actual mime type of the encoded frame you receive, rather than just \"x-unknown\", so should be a lot more informative (and what you\u0027d actually expect).\n\nSame happens already on the receiver even for raw packetization - we use the codec type translated from the PT (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/rtp_rtcp/source/rtp_video_stream_receiver_frame_transformer_delegate.cc;drc\u003deda3abcd0f44ed2e4c36586d35bdc06885abd25c;l\u003d99)",
+      "parentUuid": "f381f3f8_f7648084",
       "revId": "2e77fb9ea7a2b4cd9291a497d3e1a5b1a994bea4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
