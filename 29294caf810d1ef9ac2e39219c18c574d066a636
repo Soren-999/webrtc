@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725c74d3_0489a137",
+        "filename": "video/corruption_detection/evaluation/qp_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-10-08T10:26:49Z",
+      "side": 1,
+      "message": "Drop the webrtc qualifier",
+      "revId": "29294caf810d1ef9ac2e39219c18c574d066a636",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
