@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01e0c38_0090d9e5",
+        "filename": "p2p/base/tcp_port.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-08T12:44:01Z",
+      "side": 1,
+      "message": "does this work?\nI\u0027d be surprised if it did since SubscribeReadyToSend() isn\u0027t called with a tag that can be used for subscribing. Can we include a dcheck in the unsubscribe functions that it always succeeds?\n\nAlternatively, don\u0027t offer a subscribe method that doesn\u0027t need the tag.",
+      "revId": "03de339b9f3d50ee367c3e9463862a844de84a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dfd8a23b_65335031",
