@@ -77,6 +77,30 @@
       ],
       "revId": "b74404b92877e888c0845a7a95782a4462aeb83a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf1ad3c_bb88920f",
+        "filename": "pc/sdp_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-08T11:10:20Z",
+      "side": 1,
+      "message": "(note that AI is slightly wrong with its suggestion - you still need to explicitly mark function \u0027inline\u0027 to avoid ODR)",
+      "parentUuid": "24074375_e3a826fb",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "b74404b92877e888c0845a7a95782a4462aeb83a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
