@@ -11,7 +11,6 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
-#include <optional>
 #include <vector>
 
 #include "api/array_view.h"
@@ -45,6 +44,7 @@ using ::testing::SizeIs;
 using ::testing::UnorderedElementsAre;
 using ::testing::UnorderedElementsAreArray;
 using PayloadFormat = RtpVideoFrameAssembler::PayloadFormat;
+using PacketizationFormat = RtpPacketizer::PacketizationFormat;
 
 class PacketBuilder {
  public:
@@ -75,8 +75,8 @@ class PacketBuilder {
   }
 
   RtpPacketReceived Build() {
-    auto packetizer =
-        RtpPacketizer::Create(GetVideoCodecType(), payload_, {}, video_header_);
+    auto packetizer = RtpPacketizer::Create(GetPacketizationFormat(), payload_,
+                                            {}, video_header_);
     packetizer->NextPacket(&packet_to_send_);
     packet_to_send_.SetSequenceNumber(seq_num_);
 
@@ -86,32 +86,30 @@ class PacketBuilder {
   }
 
  private:
-  std::optional<VideoCodecType> GetVideoCodecType() {
+  PacketizationFormat GetPacketizationFormat() {
     switch (format_) {
-      case PayloadFormat::kRaw: {
-        return std::nullopt;
-      }
       case PayloadFormat::kH264: {
-        return kVideoCodecH264;
+        return PacketizationFormat::kH264;
       }
       case PayloadFormat::kVp8: {
-        return kVideoCodecVP8;
+        return PacketizationFormat::kVP8;
       }
       case PayloadFormat::kVp9: {
-        return kVideoCodecVP9;
+        return PacketizationFormat::kVP9;
       }
       case PayloadFormat::kAv1: {
-        return kVideoCodecAV1;
+        return PacketizationFormat::kAV1;
       }
       case PayloadFormat::kH265: {
-        return kVideoCodecH265;
+        return PacketizationFormat::kH265;
       }
       case PayloadFormat::kGeneric: {
-        return kVideoCodecGeneric;
+        return PacketizationFormat::kGeneric;
+      }
+      case PayloadFormat::kRaw: {
+        return PacketizationFormat::kRaw;
       }
     }
-    RTC_DCHECK_NOTREACHED();
-    return std::nullopt;
   }
 
   const RtpVideoFrameAssembler::PayloadFormat format_;
@@ -518,8 +516,8 @@ TEST(RtpVideoFrameAssembler, SeqNumStartAndSeqNumEndSet) {
   RtpPacketizer::PayloadSizeLimits limits;
   limits.max_payload_len = sizeof(kPayload) - 1;
 
-  auto packetizer =
-      RtpPacketizer::Create(kVideoCodecGeneric, kPayload, limits, video_header);
+  auto packetizer = RtpPacketizer::Create(PacketizationFormat::kGeneric,
+                                          kPayload, limits, video_header);
   ASSERT_THAT(packetizer->NumPackets(), Eq(2U));
 
   RtpPacketReceived::ExtensionManager extension_manager;
@@ -567,8 +565,8 @@ TEST(RtpVideoFrameAssembler, SeqNumStartAndSeqNumEndSetWhenPaddingReceived) {
   RtpPacketizer::PayloadSizeLimits limits;
   limits.max_payload_len = sizeof(kPayload) - 1;
 
-  auto packetizer =
-      RtpPacketizer::Create(kVideoCodecGeneric, kPayload, limits, video_header);
+  auto packetizer = RtpPacketizer::Create(PacketizationFormat::kGeneric,
+                                          kPayload, limits, video_header);
   ASSERT_THAT(packetizer->NumPackets(), Eq(2U));
 
   {
