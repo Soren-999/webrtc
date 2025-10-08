@@ -8,12 +8,44 @@
 
 import("../../../webrtc.gni")
 
+rtc_library("queue_delay_controller") {
+  sources = [
+    "queue_delay_controller.cc",
+    "queue_delay_controller.h",
+  ]
+  deps = [
+    ":scream_v2_parameters",
+    "../../../api/transport:network_control",
+    "../../../api/units:data_rate",
+    "../../../api/units:data_size",
+    "../../../api/units:time_delta",
+    "../../../api/units:timestamp",
+    "../../../rtc_base:logging",
+    "../../../rtc_base:windowed_min_filter",
+  ]
+}
+
+rtc_library("scream_v2_parameters") {
+  sources = [
+    "scream_v2_parameters.cc",
+    "scream_v2_parameters.h",
+  ]
+  deps = [
+    "../../../api:field_trials_view",
+    "../../../api/units:data_size",
+    "../../../api/units:time_delta",
+    "../../../rtc_base/experiments:field_trial_parser",
+  ]
+}
+
 rtc_library("scream_v2") {
   sources = [
     "scream_v2.cc",
     "scream_v2.h",
   ]
   deps = [
+    ":queue_delay_controller",
+    ":scream_v2_parameters",
     "../../../api:field_trials_view",
     "../../../api/environment",
     "../../../api/transport:ecn_marking",
@@ -55,12 +87,15 @@ rtc_library("scream_network_controller") {
 rtc_library("scream_unittests") {
   testonly = true
   sources = [
+    "queue_delay_controller_unittest.cc",
     "scream_network_controller_unittest.cc",
     "scream_v2_unittest.cc",
   ]
   deps = [
+    ":queue_delay_controller",
     ":scream_network_controller",
     ":scream_v2",
+    ":scream_v2_parameters",
     "../../../api/environment",
     "../../../api/environment:environment_factory",
     "../../../api/transport:ecn_marking",
