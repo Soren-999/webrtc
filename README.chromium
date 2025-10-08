@@ -1,8 +1,9 @@
 Name: WebRTC
 URL: http://www.webrtc.org
 Version: 90
+Update Mechanism: Manual
 CPEPrefix: cpe:/a:webrtc_project:webrtc:90
-License: BSD
+License: BSD-3-Clause
 License File: LICENSE
 Shipped: yes
 Security Critical: yes
