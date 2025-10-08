@@ -22,7 +22,9 @@
 namespace webrtc {
 
 // Returns a copy of the given session description.
-RTC_EXPORT std::unique_ptr<SessionDescriptionInterface> CloneSessionDescription(
+// Deprecated in favor of SessionDescriptionInterface::Clone()
+[[deprecated("Use sdesc->Clone()"]]
+std::unique_ptr<SessionDescriptionInterface> CloneSessionDescription(
     const SessionDescriptionInterface* sdesc);
 
 // Returns a copy of the given session description with the type changed.

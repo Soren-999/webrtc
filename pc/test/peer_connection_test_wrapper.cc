@@ -305,8 +305,7 @@ void PeerConnectionTestWrapper::AwaitSetLocalDescription(
     webrtc::SessionDescriptionInterface* sdp) {
   auto observer =
       webrtc::make_ref_counted<webrtc::MockSetSessionDescriptionObserver>();
-  peer_connection_->SetLocalDescription(
-      observer.get(), webrtc::CloneSessionDescription(sdp).release());
+  peer_connection_->SetLocalDescription(observer.get(), sdp->Clone().release());
   EXPECT_THAT(webrtc::WaitUntil([&] { return observer->called(); },
                                 ::testing::IsTrue()),
               webrtc::IsRtcOk());
@@ -316,8 +315,8 @@ void PeerConnectionTestWrapper::AwaitSetRemoteDescription(
     webrtc::SessionDescriptionInterface* sdp) {
   auto observer =
       webrtc::make_ref_counted<webrtc::MockSetSessionDescriptionObserver>();
-  peer_connection_->SetRemoteDescription(
-      observer.get(), webrtc::CloneSessionDescription(sdp).release());
+  peer_connection_->SetRemoteDescription(observer.get(),
+                                         sdp->Clone().release());
   EXPECT_THAT(webrtc::WaitUntil([&] { return observer->called(); },
                                 ::testing::IsTrue()),
               webrtc::IsRtcOk());
