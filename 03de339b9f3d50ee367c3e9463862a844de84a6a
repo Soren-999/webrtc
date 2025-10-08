@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8cfbc2_930343af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-10-08T05:56:22Z",
+      "side": 1,
+      "message": "Replacing SignalReadyToSend and SignalAddressReady signals",
+      "revId": "03de339b9f3d50ee367c3e9463862a844de84a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
