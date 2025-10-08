@@ -110,7 +110,7 @@ PeerConnectionWrapper::CreateOfferAndSetAsLocal(
   if (!offer) {
     return nullptr;
   }
-  EXPECT_TRUE(SetLocalDescription(CloneSessionDescription(offer.get())));
+  EXPECT_TRUE(SetLocalDescription(offer->Clone()));
   return offer;
 }
 
@@ -142,7 +142,7 @@ PeerConnectionWrapper::CreateAnswerAndSetAsLocal(
   if (!answer) {
     return nullptr;
   }
-  EXPECT_TRUE(SetLocalDescription(CloneSessionDescription(answer.get())));
+  EXPECT_TRUE(SetLocalDescription(answer->Clone()));
   return answer;
 }
 
@@ -248,8 +248,7 @@ bool PeerConnectionWrapper::ExchangeOfferAnswerWith(
   if (!offer) {
     return false;
   }
-  bool set_local_offer =
-      SetLocalDescription(CloneSessionDescription(offer.get()));
+  bool set_local_offer = SetLocalDescription(offer->Clone());
   EXPECT_TRUE(set_local_offer);
   if (!set_local_offer) {
     return false;
@@ -265,8 +264,7 @@ bool PeerConnectionWrapper::ExchangeOfferAnswerWith(
   if (!answer) {
     return false;
   }
-  bool set_local_answer =
-      answerer->SetLocalDescription(CloneSessionDescription(answer.get()));
+  bool set_local_answer = answerer->SetLocalDescription(answer->Clone());
   EXPECT_TRUE(set_local_answer);
   if (!set_local_answer) {
     return false;

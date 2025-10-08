@@ -181,7 +181,7 @@ class PeerConnectionRtpTestUnifiedPlan : public PeerConnectionRtpBaseTest {
       PeerConnectionWrapper* callee,
       size_t mid_to_stop) {
     std::unique_ptr<SessionDescriptionInterface> offer = caller->CreateOffer();
-    caller->SetLocalDescription(CloneSessionDescription(offer.get()));
+    caller->SetLocalDescription(offer->Clone());
     callee->SetRemoteDescription(std::move(offer));
     EXPECT_LT(mid_to_stop, callee->pc()->GetTransceivers().size());
     // Must use StopInternal in order to do instant reject.
@@ -189,8 +189,7 @@ class PeerConnectionRtpTestUnifiedPlan : public PeerConnectionRtpBaseTest {
     std::unique_ptr<SessionDescriptionInterface> answer =
         callee->CreateAnswer();
     EXPECT_TRUE(answer);
-    bool set_local_answer =
-        callee->SetLocalDescription(CloneSessionDescription(answer.get()));
+    bool set_local_answer = callee->SetLocalDescription(answer->Clone());
     EXPECT_TRUE(set_local_answer);
     bool set_remote_answer = caller->SetRemoteDescription(std::move(answer));
     EXPECT_TRUE(set_remote_answer);
@@ -788,8 +787,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan, UnsignaledSsrcCreatesReceiverStreams) {
 
   // Set the remote description and verify that the streams were added to the
   // receiver correctly.
-  ASSERT_TRUE(
-      callee->SetRemoteDescription(CloneSessionDescription(offer.get())));
+  ASSERT_TRUE(callee->SetRemoteDescription(offer->Clone()));
   auto receivers = callee->pc()->GetReceivers();
   ASSERT_EQ(receivers.size(), 1u);
   ASSERT_EQ(receivers[0]->streams().size(), 2u);
@@ -830,10 +828,8 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan, TracksDoNotEndWhenSsrcChanges) {
     ReplaceFirstSsrc(mutable_streams[0],
                      kFirstMungedSsrc + static_cast<uint32_t>(i));
   }
-  ASSERT_TRUE(
-      callee->SetLocalDescription(CloneSessionDescription(answer.get())));
-  ASSERT_TRUE(
-      caller->SetRemoteDescription(CloneSessionDescription(answer.get())));
+  ASSERT_TRUE(callee->SetLocalDescription(answer->Clone()));
+  ASSERT_TRUE(caller->SetRemoteDescription(answer->Clone()));
 
   // No furher track events should fire because we never changed direction, only
   // SSRCs.
@@ -906,8 +902,7 @@ TEST_F(PeerConnectionRtpTestPlanB,
   // Clear the IDs in the StreamParams.
   mutable_streams[0].id.clear();
   mutable_streams[1].id.clear();
-  ASSERT_TRUE(
-      callee->SetRemoteDescription(CloneSessionDescription(offer.get())));
+  ASSERT_TRUE(callee->SetRemoteDescription(offer->Clone()));
 
   auto receivers = callee->pc()->GetReceivers();
   ASSERT_EQ(receivers.size(), 2u);
@@ -1923,8 +1918,7 @@ TEST_F(PeerConnectionMsidSignalingTest, PureUnifiedPlanToUs) {
   offer->description()->set_msid_signaling(kMsidSignalingSemantic |
                                            kMsidSignalingMediaSection);
 
-  ASSERT_TRUE(
-      caller->SetLocalDescription(CloneSessionDescription(offer.get())));
+  ASSERT_TRUE(caller->SetLocalDescription(offer->Clone()));
   ASSERT_TRUE(callee->SetRemoteDescription(std::move(offer)));
 
   // Answer should have only a=msid to match the offer.

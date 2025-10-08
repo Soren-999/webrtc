@@ -1001,7 +1001,7 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
   void CreateOfferReceiveAnswer() {
     CreateOfferAsLocalDescription();
     std::unique_ptr<SessionDescriptionInterface> offer =
-        CloneSessionDescription(pc_->local_description());
+        pc_->local_description()->Clone();
     // Adapts the offer so that it can serve as an answer.
     // This test does not use DTLS so direcetion does not have
     // to be adapted in a similar way.
