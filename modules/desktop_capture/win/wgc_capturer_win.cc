@@ -207,6 +207,7 @@ WgcCapturerWin::WgcCapturerWin(
       source_factory_(std::move(source_factory)),
       source_enumerator_(std::move(source_enumerator)),
       allow_delayed_capturable_check_(allow_delayed_capturable_check),
+      full_screen_editor_id_(0),
       full_screen_window_detector_(options.full_screen_window_detector()) {
   if (!core_messaging_library_) {
     core_messaging_library_ = LoadLibraryW(kCoreMessagingDll);
@@ -251,6 +252,30 @@ bool WgcCapturerWin::GetSourceList(SourceList* sources) {
 
 bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
   selected_source_id_ = id;
+
+  if (full_screen_window_detector_ &&
+      full_screen_window_detector_->UseHeuristicForWGC() &&
+      full_screen_window_detector_->UseEditorSourceId() &&
+      !full_screen_editor_id_) {
+    RTC_LOG(LS_ERROR) << __func__ << "selected_source_id_ "
+                      << selected_source_id_ << "full_screen_editor_id_ "
+                      << full_screen_editor_id_;
+    // Use `full_screen_window_detector_` to check if the
+    // `selected_source_id_` is a full screen slide show window, in which case
+    // we would like the `selected_source_id_` to store the corresponding
+    // editor's id.
+    full_screen_editor_id_ =
+        full_screen_window_detector_->FindEditorWindow(selected_source_id_);
+    RTC_LOG(LS_ERROR) << __func__ << "full_screen_editor_id_ "
+                      << full_screen_editor_id_;
+
+    if (full_screen_editor_id_ &&
+        full_screen_editor_id_ != selected_source_id_) {
+      selected_source_id_ = full_screen_editor_id_;
+      full_screen_window_detector_->SetWasEditorFound(
+          /*found_editor_for_chosen_slide_show=*/true);
+    }
+  }
 
   // Use `full_screen_window_detector_` to check if there is a corresponding
   // full screen window for the `selected_source_id_`.
@@ -462,11 +487,13 @@ bool WgcCapturerWin::IsSourceBeingCaptured(DesktopCapturer::SourceId id) {
 
 void WgcCapturerWin::SetUpFullScreenDetectorForTest(
     bool use_heuristic,
+    bool use_editor_source_id,
     DesktopCapturer::SourceId source_id,
     bool fullscreen_slide_show_started_after_capture_start) {
   if (full_screen_window_detector_) {
     full_screen_window_detector_->SetUseHeuristicFullscreenPowerPointWindows(
-        /*use_heuristic_fullscreen_powerpoint_windows=*/true, use_heuristic);
+        /*use_heuristic_fullscreen_powerpoint_windows=*/true, use_heuristic,
+        use_editor_source_id);
     full_screen_window_detector_->CreateFullScreenApplicationHandlerForTest(
         source_id, fullscreen_slide_show_started_after_capture_start);
   }

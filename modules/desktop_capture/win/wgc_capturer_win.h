@@ -115,6 +115,7 @@ class WgcCapturerWin : public DesktopCapturer {
   bool IsSourceBeingCaptured(SourceId id);
   void SetUpFullScreenDetectorForTest(
       bool use_heuristic,
+      bool use_editor_source_id,
       DesktopCapturer::SourceId source_id,
       bool fullscreen_slide_show_started_after_capture_start = true);
 
@@ -153,6 +154,10 @@ class WgcCapturerWin : public DesktopCapturer {
   // DesktopCapturer::SourceId of the source that was selected by the user. It
   // might not necessarily correspond to the `capture_source_` when the
   // `full_screen_window_detector_` is active.
+  // If `full_screen_window_detector_` is active and the selected window by the
+  // user is a full screen slide show, `selected_source_id_` would be equal to
+  // the DesktopCapturer::SourceId of the editor window corresponding to the
+  // slide show.
   DesktopCapturer::SourceId selected_source_id_;
 
   // A map of all the sources we are capturing and the associated
@@ -171,6 +176,13 @@ class WgcCapturerWin : public DesktopCapturer {
   // delay capturable check till capture frame is called if the WgcCapturerWin
   // is used as a fallback capturer.
   bool allow_delayed_capturable_check_ = false;
+
+  // DesktopCapturer::SourceId of the editor window corresponding to the chosen
+  // full screen slide show.
+  // If the selected window is a full screen slide show,`full_screen_editor_id_`
+  // would be the corresponding editor's SourceId. If the selected window was
+  // the editor, then it would be the same as the selected window id.
+  DesktopCapturer::SourceId full_screen_editor_id_;
 
   // A Direct3D11 device that is shared amongst the WgcCaptureSessions, who
   // require one to perform the capture.

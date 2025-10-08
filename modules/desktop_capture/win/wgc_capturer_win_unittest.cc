@@ -60,6 +60,12 @@ constexpr int detector_result_success = 1;
 constexpr int detector_result_failure_same_title_windows = 2;
 constexpr int detector_result_failure_slide_show_not_chosen = 3;
 
+constexpr char kFullScreenDetectorFindsEditor[] =
+    "WebRTC.Screenshare.FullScreenDetectorFindsEditor";
+constexpr int detector_editor_success = 0;
+// constexpr int detector_editor_failure_no_editor_found = 1;
+// constexpr int detector_editor_failure_same_title_windows = 2;
+
 constexpr char kCaptureFullscreenDetectorHistogram[] =
     "WebRTC.Screenshare.DesktopCapturerFullscreenDetector";
 
@@ -614,7 +620,7 @@ class WgcCapturerFullScreenDetectorTest : public WgcCapturerWindowTest {
 TEST_F(WgcCapturerFullScreenDetectorTest, SlideShowNotFoundByDefaultConfig) {
   // The default behavior on WGC capturer of `use_heuristic` is false.
   wgc_capturer_->SetUpFullScreenDetectorForTest(
-      /*use_heuristic=*/false,
+      /*use_heuristic=*/false, /*use_editor_source_id=*/true,
       reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd));
 
   EXPECT_TRUE(wgc_capturer_->SelectSource(
@@ -632,7 +638,7 @@ TEST_F(WgcCapturerFullScreenDetectorTest, SlideShowNotFoundByDefaultConfig) {
 TEST_F(WgcCapturerFullScreenDetectorTest,
        CorrectSlideShowFoundForEditorWhenSlideShowCreatedAfter) {
   wgc_capturer_->SetUpFullScreenDetectorForTest(
-      /*use_heuristic=*/true,
+      /*use_heuristic=*/true, /*use_editor_source_id=*/true,
       reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd));
 
   EXPECT_TRUE(wgc_capturer_->SelectSource(
@@ -657,7 +663,7 @@ TEST_F(WgcCapturerFullScreenDetectorTest,
 TEST_F(WgcCapturerFullScreenDetectorTest,
        SlideShowNotFoundForEditorWhenSlideShowCreatedBefore) {
   wgc_capturer_->SetUpFullScreenDetectorForTest(
-      /*use_heuristic=*/true,
+      /*use_heuristic=*/true, /*use_editor_source_id=*/true,
       reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd),
       /*fullscreen_slide_show_started_after_capture_start=*/false);
 
@@ -682,7 +688,7 @@ TEST_F(WgcCapturerFullScreenDetectorTest,
 
 TEST_F(WgcCapturerFullScreenDetectorTest, LoggedOnlyOnce) {
   wgc_capturer_->SetUpFullScreenDetectorForTest(
-      /*use_heuristic=*/true,
+      /*use_heuristic=*/true, /*use_editor_source_id=*/true,
       reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd));
 
   EXPECT_TRUE(wgc_capturer_->SelectSource(
@@ -704,7 +710,7 @@ TEST_F(WgcCapturerFullScreenDetectorTest,
   WindowInfo same_title_editor_window = CreateEditorWindow();
   EXPECT_NE(editor_window_.hwnd, same_title_editor_window.hwnd);
   wgc_capturer_->SetUpFullScreenDetectorForTest(
-      /*use_heuristic=*/true,
+      /*use_heuristic=*/true, /*use_editor_source_id=*/true,
       reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd));
 
   EXPECT_TRUE(wgc_capturer_->SelectSource(
@@ -727,12 +733,18 @@ TEST_F(WgcCapturerFullScreenDetectorTest,
 
 TEST_F(WgcCapturerFullScreenDetectorTest,
        CaptureTiedToSlideShowIfSlideShowIsShared) {
+  // wgc_capturer_->SetUpFullScreenDetectorForTest(
+  //     /*use_heuristic=*/true, /*use_editor_source_id=*/true,
+  //     reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd));
   wgc_capturer_->SetUpFullScreenDetectorForTest(
-      /*use_heuristic=*/true,
-      reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd));
-  wgc_capturer_->SetUpFullScreenDetectorForTest(
-      /*use_heuristic=*/true,
+      /*use_heuristic=*/true, /*use_editor_source_id=*/true,
       reinterpret_cast<DesktopCapturer::SourceId>(slide_show_window_.hwnd));
+  RTC_LOG(LS_ERROR) << __func__ << "editor_window_.hwnd "
+                    << reinterpret_cast<DesktopCapturer::SourceId>(
+                           editor_window_.hwnd);
+  RTC_LOG(LS_ERROR) << __func__ << "slide_show_window_.hwnd "
+                    << reinterpret_cast<DesktopCapturer::SourceId>(
+                           slide_show_window_.hwnd);
 
   EXPECT_TRUE(wgc_capturer_->SelectSource(
       reinterpret_cast<DesktopCapturer::SourceId>(slide_show_window_.hwnd)));
@@ -750,6 +762,9 @@ TEST_F(WgcCapturerFullScreenDetectorTest,
   EXPECT_EQ(metrics::NumEvents(kFullScreenDetectorResult,
                                detector_result_failure_slide_show_not_chosen),
             0);
+  EXPECT_EQ(metrics::NumEvents(kFullScreenDetectorFindsEditor,
+                               detector_editor_success),
+            1);
 }
 
 }  // namespace webrtc
