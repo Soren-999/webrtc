@@ -312,9 +312,16 @@ rtc_library("jsep") {
     ":ref_count",
     ":rtc_error",
     ":sequence_checker",
+    "../p2p:p2p_constants",
+    "../p2p:transport_info",
+    "../pc:session_description",
     "../rtc_base:checks",
+    "../rtc_base:ip_address",
     "../rtc_base:logging",
     "../rtc_base:macromagic",
+    "../rtc_base:net_helper",
+    "../rtc_base:net_helpers",
+    "../rtc_base:socket_address",
     "../rtc_base/system:no_unique_address",
     "../rtc_base/system:rtc_export",
     "//third_party/abseil-cpp/absl/algorithm:container",
@@ -355,7 +362,8 @@ rtc_library("libjingle_peerconnection_api") {
   public_deps += [  # no-presubmit-check TODO(webrtc:8603)
     # Remove when downstream has been updated
     ":dtmf_sender_interface",
-    ":jsep",
+
+    # ":jsep",
     ":rtp_sender_interface",
   ]
   deps = [
@@ -1041,7 +1049,6 @@ rtc_library("ice_transport_factory") {
   ]
   deps = [
     ":ice_transport_interface",
-    ":libjingle_peerconnection_api",
     ":make_ref_counted",
     ":packet_socket_factory",
     ":scoped_refptr",
@@ -1298,7 +1305,6 @@ if (rtc_include_tests) {
       ":rtp_parameters",
 
       # For api/crypto/frame_encryptor_interface.h
-      ":libjingle_peerconnection_api",
       "../test:test_support",
       "crypto:frame_encryptor_interface",
     ]
@@ -1310,7 +1316,6 @@ if (rtc_include_tests) {
     sources = [ "test/mock_frame_decryptor.h" ]
     deps = [
       ":array_view",
-      ":libjingle_peerconnection_api",
       ":rtp_parameters",
       "../test:test_support",
       "crypto:frame_decryptor_interface",
@@ -1333,7 +1338,6 @@ if (rtc_include_tests) {
     testonly = true
     sources = [ "test/mock_encoder_selector.h" ]
     deps = [
-      ":libjingle_peerconnection_api",
       "../api/video_codecs:video_codecs_api",
       "../test:test_support",
       "units:data_rate",
@@ -1350,7 +1354,6 @@ if (rtc_include_tests) {
     ]
     deps = [
       ":array_view",
-      ":libjingle_peerconnection_api",
       ":make_ref_counted",
       ":ref_count",
       ":rtp_parameters",
@@ -1369,7 +1372,6 @@ if (rtc_include_tests) {
     ]
     deps = [
       ":array_view",
-      ":libjingle_peerconnection_api",
       ":make_ref_counted",
       ":rtp_parameters",
       "../rtc_base:checks",
@@ -1415,6 +1417,7 @@ if (rtc_include_tests) {
       ":candidate",
       ":data_channel_event_observer_interface",
       ":dtls_transport_interface",
+      ":jsep",
       ":libjingle_logging_api",
       ":libjingle_peerconnection_api",
       ":make_ref_counted",
@@ -1688,6 +1691,7 @@ if (rtc_include_tests) {
       ":field_trials",
       ":field_trials_view",
       ":function_view",
+      ":jsep",
       ":libjingle_peerconnection_api",
       ":rtc_error",
       ":rtc_event_log_output_file",
