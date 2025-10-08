@@ -109,6 +109,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9b320ae4_f727d6f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-10-08T09:56:49Z",
+      "side": 1,
+      "message": "Discussed offline with Harald and realized RTC_LOG is sufficient and easier, so the new patchset is based on that.",
+      "parentUuid": "b1fa8e14_71f18cf5",
+      "revId": "97e8bc8a0119befc159c82c9b7ccc8ec51dd574b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a61eb191_672385ad",
         "filename": "modules/desktop_capture/desktop_capturer.cc",
         "patchSetId": 7
