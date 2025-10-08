@@ -22,6 +22,30 @@
       },
       "revId": "683e03535e6ba5f74f397bc3ef4a8c60c4638b57",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90122f23_500be10d",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 5597
+      },
+      "writtenOn": "2025-10-08T08:08:21Z",
+      "side": 1,
+      "message": "Possibly, but I feel like then the usage becomes more complex for ever call site - just because of the workaround for this one quirk of libvpx vp9...",
+      "parentUuid": "dc3e5db5_a9f2b43e",
+      "range": {
+        "startLine": 1370,
+        "startChar": 6,
+        "endLine": 1370,
+        "endChar": 59
+      },
+      "revId": "683e03535e6ba5f74f397bc3ef4a8c60c4638b57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
