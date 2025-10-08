@@ -390,7 +390,7 @@ void FakeVideoSendStream::SetSource(
       resolution_scaling_enabled_ = true;
       framerate_scaling_enabled_ = true;
       break;
-    case DegradationPreference::DISABLED:
+    case DegradationPreference::MAINTAIN_FRAMERATE_AND_RESOLUTION:
       resolution_scaling_enabled_ = false;
       framerate_scaling_enabled_ = false;
       break;
