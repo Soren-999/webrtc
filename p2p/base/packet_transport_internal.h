@@ -102,8 +102,6 @@ class RTC_EXPORT PacketTransportInternal : public sigslot::has_slots<> {
   void DeregisterReceivedPacketCallback(void* id);
 
   // Signalled each time a packet is sent on this channel.
-  sigslot::signal2<PacketTransportInternal*, const SentPacketInfo&>
-      SignalSentPacket;
   void NotifySentPacket(PacketTransportInternal* transport,
                         const SentPacketInfo& info) {
     SignalSentPacket(transport, info);
@@ -148,6 +146,9 @@ class RTC_EXPORT PacketTransportInternal : public sigslot::has_slots<> {
   SequenceChecker network_checker_{SequenceChecker::kDetached};
 
  private:
+  sigslot::signal2<PacketTransportInternal*, const SentPacketInfo&>
+      SignalSentPacket;
+
   sigslot::signal1<PacketTransportInternal*> SignalWritableState;
   sigslot::signal1<PacketTransportInternal*> SignalReadyToSend;
   sigslot::signal1<PacketTransportInternal*> SignalReceivingState;
