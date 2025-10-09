@@ -311,6 +311,7 @@ rtc_library("rate_tracker") {
   deps = [
     ":checks",
     ":timeutils",
+    "../api/units:timestamp",
   ]
 }
 
