@@ -23,6 +23,10 @@ class MockDatagramConnectionObserver : public DatagramConnection::Observer {
               (override));
   MOCK_METHOD(void,
               OnPacketReceived,
+              (ArrayView<const uint8_t> data, PacketMetadata metadata),
+              (override));
+  MOCK_METHOD(void,
+              OnPacketReceived,
               (ArrayView<const uint8_t> data),
               (override));
   MOCK_METHOD(void, OnSendError, (), (override));

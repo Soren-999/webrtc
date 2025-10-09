@@ -1092,6 +1092,7 @@ rtc_library("datagram_connection") {
     "../rtc_base:macromagic",
     "../rtc_base/system:rtc_export",
     "environment",
+    "units:timestamp",
     "//third_party/abseil-cpp/absl/functional:any_invocable",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
