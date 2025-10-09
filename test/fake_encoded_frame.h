@@ -55,6 +55,9 @@ MATCHER_P(RtpTimestamp, ts, "") {
 
 class FakeFrameBuilder {
  public:
+  FakeFrameBuilder() = default;
+  FakeFrameBuilder(const FakeFrameBuilder& builder) = default;
+
   FakeFrameBuilder& Time(uint32_t rtp_timestamp);
   FakeFrameBuilder& Id(int64_t frame_id);
   FakeFrameBuilder& AsLast();
