@@ -16,6 +16,24 @@
       "message": "Drop the webrtc qualifier",
       "revId": "29294caf810d1ef9ac2e39219c18c574d066a636",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b8ea6c_2b853439",
+        "filename": "video/corruption_detection/evaluation/qp_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-10-09T09:17:52Z",
+      "side": 1,
+      "message": "Always miss that one. Thanks for noticing!",
+      "parentUuid": "725c74d3_0489a137",
+      "revId": "29294caf810d1ef9ac2e39219c18c574d066a636",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
