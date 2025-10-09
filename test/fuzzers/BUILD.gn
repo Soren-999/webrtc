@@ -490,6 +490,7 @@ webrtc_fuzzer_test("sdp_parser_fuzzer") {
   deps = [
     "../../api:jsep",
     "../../pc:libjingle_peerconnection",
+    "../../pc:webrtc_sdp",
   ]
   seed_corpus = "corpora/sdp-corpus"
 }

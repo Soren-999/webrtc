@@ -322,6 +322,7 @@ rtc_library("jsep_transport_controller") {
     "../p2p:port_allocator",
     "../p2p:transport_description",
     "../p2p:transport_info",
+    "../pc:webrtc_sdp",
     "../rtc_base:callback_list",
     "../rtc_base:checks",
     "../rtc_base:copy_on_write_buffer",
@@ -1466,7 +1467,6 @@ rtc_library("webrtc_sdp") {
     "../rtc_base/system:rtc_export",
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/base:nullability",
-    "//third_party/abseil-cpp/absl/memory",
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
