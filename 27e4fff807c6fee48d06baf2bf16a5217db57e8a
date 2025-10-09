@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f74eae_fb3d58a6",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-09T07:45:20Z",
+      "side": 1,
+      "message": "Changing from `AdvanceTime(0)` to `Wait(condition)` will likely advance time by 5ms: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/test/time_controller.cc;l\u003d45-47;drc\u003d1921fa5ea1db3126cca9bed7cbe5898dc9741b27\n\nThat should be fine in this change, but I\u0027m wondering if we should change the `Wait` method to do `AdvanceTime(0)` before checking the condition, to get away from the unnecessarily added 5ms.",
+      "range": {
+        "startLine": 775,
+        "startChar": 14,
+        "endLine": 775,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83692eed_0168f6fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine_unittest.cc",
+              "range": {
+                "startLine": 1155,
+                "startChar": 0,
+                "endLine": 1158,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(time_controller_.Wait(\n      [\u0026] { return encoder_factory_-\u003eGetNumCreatedEncoders() \u003e\u003d 1; }));\n  EXPECT_EQ(1u, encoder_factory_-\u003eencoders().size());\n"
+            },
+            {
+              "path": "media/engine/webrtc_video_engine_unittest.cc",
+              "range": {
+                "startLine": 1165,
+                "startChar": 0,
+                "endLine": 1167,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(time_controller_.Wait(\n      [\u0026] { return encoder_factory_-\u003eGetNumCreatedEncoders() \u003e\u003d 1; }));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27e4fff807c6fee48d06baf2bf16a5217db57e8a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
