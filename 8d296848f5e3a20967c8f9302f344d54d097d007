@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8239d61c_c0810246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-09T08:10:47Z",
+      "side": 1,
+      "message": "hta@, please RS LGTM this merge.",
+      "revId": "8d296848f5e3a20967c8f9302f344d54d097d007",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
