@@ -16,6 +16,57 @@
       "message": "Please?",
       "revId": "3101ab9048394106ea7a21eb0b96c2cec76a0de6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e22883_6cf4056c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-09T10:18:12Z",
+      "side": 1,
+      "message": "Please consider using helper function instead of value-parameterized tests.\n\nCurrent usage is probably acceptable, but helper function might make test easier to follow.",
+      "revId": "3101ab9048394106ea7a21eb0b96c2cec76a0de6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f37111_c982c5f1",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-09T10:18:12Z",
+      "side": 1,
+      "message": "which test this note now applies to?",
+      "revId": "3101ab9048394106ea7a21eb0b96c2cec76a0de6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8de4def_a5e1d5c4",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-09T10:18:12Z",
+      "side": 1,
+      "message": "This kind of use of value parameterized tests smells like misuse to me\nhttps://google.github.io/googletest/advanced.html#value-parameterized-tests\nYou may argue this is data-driven tests, but it doesn\u0027t smell to me like that.\nMy rule of thumb that TEST_P should involve some kind of multiplication - either there should be multiple tests, or at least values should be generated using \u0027Combine\u0027 or similar functions.\n\nIt seems a helper function would be more appropriate here:\nSomething like \n\n```\nstruct P2PCallResult {\n  scoped_refptr\u003cconst RTCStatsReport\u003e caller_stats;\n  scoped_refptr\u003cconst RTCStatsReport\u003e callee_stats;\n};\nstruct P2PCallParams {\n  PeerScenarioClient::Config config;\n  DataRate link_capacity \u003d DatRate::PlusInfinity();\n  TimeDelta one_way_delay \u003d TimeDelta::Zero();\n};\nP2PCallResult RunPeerToPeerCall(P2PCallParams params) {...};\n\nTEST(L4STest, GoogCc600kbpsDelay50ms) {\n  P2PCallParams params;\n  params.config.field_trials.Set(...);\n  params.link_capacity \u003d DataRate::KilbitsPerSec(600);\n  params.one_way_delay \u003d TimeDelta::Millis(50);\n  \n  P2PCallResult result \u003d RunPeerToPeerCall(params);\n\n  EXPECT_THAT(\n      GetAvailableSendBitrate(result.caller_stats),\n      IsBetween(DataRate::KilobitsPerSec(180),\n                DataRate::KilobitsPerSec(660));\n}\n  \n```",
+      "revId": "3101ab9048394106ea7a21eb0b96c2cec76a0de6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
