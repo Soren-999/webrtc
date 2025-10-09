@@ -13,6 +13,8 @@
 #include <memory>
 
 #include "api/rtc_error.h"
+#include "api/task_queue/task_queue_base.h"
+#include "api/task_queue/task_queue_factory.h"
 #include "api/test/create_time_controller.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/test/time_controller.h"
@@ -163,6 +165,23 @@ TEST(WaitUntilTest, ReturnsWhenConditionIsMetWithSimulatedTimeController) {
   // The fake clock should have advanced at least 2ms.
   EXPECT_THAT(time_controller->GetClock()->CurrentTime(),
               Ge(Timestamp::Millis(1339)));
+}
+
+TEST(WaitUntilTest,
+     ReturnsTrueImmidiatelyWhenConditionIsMetByRunningPendingTask) {
+  std::unique_ptr<TimeController> time_controller =
+      CreateSimulatedTimeController();
+  std::unique_ptr<TaskQueueBase, TaskQueueDeleter> task_queue =
+      time_controller->GetTaskQueueFactory()->CreateTaskQueue(
+          "task_queue", TaskQueueFactory::Priority::NORMAL);
+
+  bool condition = false;
+  Timestamp start = time_controller->GetClock()->CurrentTime();
+  task_queue->PostTask([&] { condition = true; });
+  EXPECT_FALSE(condition);
+  EXPECT_TRUE(
+      WaitUntil([&] { return condition; }, {.clock = time_controller.get()}));
+  EXPECT_EQ(time_controller->GetClock()->CurrentTime(), start);
 }
 
 }  // namespace
