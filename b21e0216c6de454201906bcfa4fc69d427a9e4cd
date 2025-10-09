@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e10caf_bd32ca8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-09T08:18:33Z",
+      "side": 1,
+      "message": "A bit surprised at the number of targets that now depend on api:jsep that did not previously depend on libjingle_peerconnection_api. I guess these were previously indirectly depending on that target.\n\nGood step!",
+      "revId": "b21e0216c6de454201906bcfa4fc69d427a9e4cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
