@@ -23,12 +23,12 @@
 #include "api/candidate.h"
 #include "api/jsep.h"
 #include "api/sequence_checker.h"
+#include "api/webrtc_sdp.h"
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/base/transport_info.h"
 #include "pc/media_session.h"  // IWYU pragma: keep
 #include "pc/session_description.h"
-#include "pc/webrtc_sdp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/net_helper.h"
@@ -91,8 +91,8 @@ void UpdateConnectionAddress(
     // addresses (0.0.0.0 or ::) with port 9 are given the exception as the
     // connection address that will not result in an ICE mismatch
     // (draft-ietf-mmusic-ice-sip-sdp). Also, 0.0.0.0 or :: can be used as the
-    // connection address in the initial offer or answer with trickle ICE
-    // if the offerer or answerer does not want to include the host IP address
+    // connection address in the initial offer or answer with trickle ICE if the
+    // offerer or answerer does not want to include the host IP address
     // (draft-ietf-mmusic-trickle-ice-sip), and in particular 0.0.0.0 has been
     // widely deployed for this use without outstanding compatibility issues.
     // Combining the above considerations, we use 0.0.0.0 with port 9 to
