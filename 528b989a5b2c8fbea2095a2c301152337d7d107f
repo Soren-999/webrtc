@@ -85,6 +85,24 @@
       "parentUuid": "c8d6cdfd_4e978048",
       "revId": "528b989a5b2c8fbea2095a2c301152337d7d107f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7983aca_c496932f",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-10T12:50:23Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "b6cd0606_fe710bee",
+      "revId": "528b989a5b2c8fbea2095a2c301152337d7d107f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
