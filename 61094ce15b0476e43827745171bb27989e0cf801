@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2edaa4_6fe446da",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-10T08:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200796b7_13adb739",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "61094ce15b0476e43827745171bb27989e0cf801",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "599e9a8f_18d011d8",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-09T08:49:23Z",
       "side": 1,
       "message": "Return early if the feedback doesn\u0027t contain any received packets? (Not sure if we can create such, but it will make it easier to reason about the code below.)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "61094ce15b0476e43827745171bb27989e0cf801",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "931ea4af_98f2bae4",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-10T08:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599e9a8f_18d011d8",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6435f5f9_acf70a81",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-10T08:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88b9b71f_61f7d8df",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "61094ce15b0476e43827745171bb27989e0cf801",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e90dace_c511c3b4",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-10-09T08:49:23Z",
       "side": 1,
       "message": "I would expect to always updating the average, but only use the result if a x ms has passed since last time we checked.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 59
+      },
+      "revId": "61094ce15b0476e43827745171bb27989e0cf801",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13d1b4f_36adfce2",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-10T08:35:05Z",
+      "side": 1,
+      "message": "agree - added a field trial for this and a comment that this is not how the RFC propose",
+      "parentUuid": "6e90dace_c511c3b4",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1cf0e3_a51f2fb0",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-10T08:35:05Z",
+      "side": 1,
+      "message": "agree - added a field trial for this and a comment that this is not how the RFC propose.",
+      "parentUuid": "db051c42_825580db",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 62
+      },
+      "revId": "61094ce15b0476e43827745171bb27989e0cf801",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c43e7ae_807c8529",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-10-09T08:49:23Z",
       "side": 1,
       "message": "nit: non_zero",
+      "range": {
+        "startLine": 124,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "61094ce15b0476e43827745171bb27989e0cf801",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf3cd6c_b496f179",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-10T08:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c43e7ae_807c8529",
       "range": {
         "startLine": 124,
         "startChar": 18,
