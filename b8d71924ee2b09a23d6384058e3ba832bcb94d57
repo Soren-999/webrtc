@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f91007_e0efe19e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-10T21:11:45Z",
+      "side": 1,
+      "message": "Seems that we\u0027re moving 3-4000 lines of C++ code into the api/ folder with this move, which seems contrary to the arguments we were making when we created the api/ folder in the first place (definitions in api/, implementations elsewhere). The nice thing about it is that all the circular reference problem is within a single target.\n\nThe core linkage seems to be that SessionDescriptionInterface::ToString and SessionDescriptionInterface::CreateSessionDescription wants to call on SdpSerialize and SdpDeserialize (both in pc/jsep_session_description.cc). And of course those functions need to know the SessionDescriptionInterface class.\n\nThe argument given when this weird setup was created in the first place was (if I remember rightly - I\u0027m hearing this in Justin\u0027s voice in my head) that we wanted to be able to create binaries that did not include the SDP parsing / generating code (for smaller footprints). Is this still possible? Or has that argument gone away in the age of doorbells with 2G RAM?\n\nI don\u0027t think this operation is finished. But I\u0027m still going to +1 on this CL.",
+      "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33fc2ea_2ad5fabb",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-10T21:11:45Z",
+      "side": 1,
+      "message": "I wouldn\u0027t say that this solves a circular reference, it\u0027s more that it makes it all explicit within one target.\n\nIt seems to me we\u0027re continuing to export a library and permission to reference set of header files and mixing that role with a compile target. Maybe that\u0027s easiest for now, but I think we\u0027re going to have to revise it again.\n\nShould there be a TODO here?",
+      "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0720e3ec_9614c016",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-10T21:11:45Z",
+      "side": 1,
+      "message": "Isn\u0027t it common practice to move the _unittest file together with what it\u0027s testing?",
+      "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
