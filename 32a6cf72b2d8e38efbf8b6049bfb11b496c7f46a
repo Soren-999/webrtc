@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d9fbee_5395b07a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-10T08:08:31Z",
+      "side": 1,
+      "message": "one more... the example I saw was shadowed by a different munging.",
+      "revId": "32a6cf72b2d8e38efbf8b6049bfb11b496c7f46a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
