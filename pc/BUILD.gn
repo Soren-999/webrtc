@@ -366,6 +366,7 @@ rtc_library("media_session") {
     "../api:rtc_error",
     "../api:rtp_parameters",
     "../api:rtp_transceiver_direction",
+    "../api:sctp_transport_interface",
     "../media:codec",
     "../media:codec_list",
     "../media:media_constants",
@@ -510,6 +511,7 @@ rtc_source_set("peer_connection_proxy") {
     "../api:rtc_stats_api",
     "../api:rtp_parameters",
     "../api:scoped_refptr",
+    "../api:sctp_transport_interface",
     "../api/adaptation:resource_adaptation_api",
     "../api/transport:bandwidth_estimation_settings",
     "../api/transport:bitrate_settings",
@@ -644,6 +646,7 @@ rtc_library("sctp_transport") {
     "../api:priority",
     "../api:rtc_error",
     "../api:scoped_refptr",
+    "../api:sctp_transport_interface",
     "../api:sequence_checker",
     "../api/transport:datagram_transport_interface",
     "../media:rtc_data_sctp_transport_internal",
@@ -826,7 +829,10 @@ rtc_source_set("rtc_pc") {
 }
 
 rtc_library("media_protocol_names") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "../api:jsep",
+  ]
   sources = [
     "media_protocol_names.cc",
     "media_protocol_names.h",
@@ -964,6 +970,7 @@ rtc_source_set("peer_connection_internal") {
     "../api:rtc_error",
     "../api:rtp_parameters",
     "../api:scoped_refptr",
+    "../api:sctp_transport_interface",
     "../api/audio:audio_device",
     "../api/crypto:options",
     "../call:call_interfaces",
@@ -1248,6 +1255,7 @@ rtc_library("peer_connection") {
     "../api:rtp_parameters",
     "../api:rtp_transceiver_direction",
     "../api:scoped_refptr",
+    "../api:sctp_transport_interface",
     "../api:sequence_checker",
     "../api:turn_customizer",
     "../api/adaptation:resource_adaptation_api",
@@ -1308,7 +1316,11 @@ rtc_library("peer_connection") {
 }
 
 rtc_library("simulcast_sdp_serializer") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "../api:jsep",
+  ]
+
   sources = [
     "simulcast_sdp_serializer.cc",
     "simulcast_sdp_serializer.h",
@@ -1429,7 +1441,6 @@ rtc_library("webrtc_sdp") {
 
   sources = [
     "jsep_session_description.cc",
-    "webrtc_sdp.cc",
     "webrtc_sdp.h",
   ]
   deps = [
@@ -2225,6 +2236,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:rtp_parameters",
       "../api:rtp_transceiver_direction",
       "../api:scoped_refptr",
+      "../api:sctp_transport_interface",
       "../api:sequence_checker",
       "../api/audio_codecs:audio_codecs_api",
       "../api/crypto:options",
@@ -2592,6 +2604,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:rtp_sender_interface",
       "../api:rtp_transceiver_direction",
       "../api:scoped_refptr",
+      "../api:sctp_transport_interface",
       "../api:sequence_checker",
       "../api/adaptation:resource_adaptation_api",
       "../api/audio:audio_device",
@@ -2965,6 +2978,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:rtp_headers",
       "../api:rtp_parameters",
       "../api:scoped_refptr",
+      "../api:sctp_transport_interface",
       "../api:sequence_checker",
       "../api/adaptation:resource_adaptation_api",
       "../api/audio:audio_device",
