@@ -8,7 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "pc/webrtc_sdp.h"
+#include "api/sdp_serialize.h"
 
 #include <algorithm>
 #include <cctype>
@@ -36,18 +36,16 @@
 #include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_transceiver_direction.h"
+#include "api/sctp_transport_interface.h"
 #include "media/base/codec.h"
 #include "media/base/media_constants.h"
 #include "media/base/rid_description.h"
 #include "media/base/rtp_utils.h"
 #include "media/base/stream_params.h"
-#include "media/sctp/sctp_transport_internal.h"
-#include "p2p/base/ice_transport_internal.h"
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/base/transport_info.h"
 #include "pc/media_protocol_names.h"
-#include "pc/media_session.h"
 #include "pc/session_description.h"
 #include "pc/simulcast_description.h"
 #include "pc/simulcast_sdp_serializer.h"
@@ -2278,7 +2276,7 @@ bool ParseRtpmapAttribute(absl::string_view line,
     }
 
     for (const Codec& existing_codec : media_desc->codecs()) {
-      // TODO(crbug.com/1338902) re-add checks for clockrate and number of
+      // TODO: crbug.com/1338902 - re-add checks for clockrate and number of
       // channels.
       if (!existing_codec.name.empty() && payload_type == existing_codec.id &&
           (!absl::EqualsIgnoreCase(encoding_name, existing_codec.name))) {
@@ -2446,7 +2444,7 @@ bool ParseContent(absl::string_view message,
 
   // The media level "ice-ufrag" and "ice-pwd".
   // The candidates before update the media level "ice-pwd" and "ice-ufrag".
-  Candidates candidates_orig;
+  std::vector<Candidate> candidates_orig;
   std::string mline_id;
   // Tracks created out of the ssrc attributes.
   StreamParamsVec tracks;
@@ -3109,6 +3107,28 @@ bool ParseMediaDescription(
   return true;
 }
 
+bool IsMediaType(const MediaContentDescription* description, MediaType type) {
+  return description && description->type() == type;
+}
+
+const ContentInfo* GetFirstMediaContent(const ContentInfos& contents,
+                                        MediaType type) {
+  for (const ContentInfo& content : contents) {
+    if (IsMediaType(content.media_description(), type)) {
+      return &content;
+    }
+  }
+  return nullptr;
+}
+
+const ContentInfo* LegacyGetFirstAudioContent(const SessionDescription& sdesc) {
+  return GetFirstMediaContent(sdesc.contents(), MediaType::AUDIO);
+}
+
+const ContentInfo* LegacyGetFirstVideoContent(const SessionDescription& sdesc) {
+  return GetFirstMediaContent(sdesc.contents(), MediaType::VIDEO);
+}
+
 }  // namespace
 
 std::string SdpSerialize(const SessionDescriptionInterface& jdesc) {
@@ -3172,11 +3192,11 @@ std::string SdpSerialize(const SessionDescriptionInterface& jdesc) {
     // audio/video content. Fixing that might result in much larger SDP and the
     // msid-semantic line should eventually go away so this is not worth fixing.
     std::set<std::string> media_stream_ids;
-    const ContentInfo* audio_content = GetFirstAudioContent(desc);
+    const ContentInfo* audio_content = LegacyGetFirstAudioContent(*desc);
     if (audio_content)
       GetMediaStreamIds(audio_content, &media_stream_ids);
 
-    const ContentInfo* video_content = GetFirstVideoContent(desc);
+    const ContentInfo* video_content = LegacyGetFirstVideoContent(*desc);
     if (video_content)
       GetMediaStreamIds(video_content, &media_stream_ids);
 
