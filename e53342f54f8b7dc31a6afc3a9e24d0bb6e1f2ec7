@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "e53342f54f8b7dc31a6afc3a9e24d0bb6e1f2ec7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd914ad_fdc9af89",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-10T13:51:35Z",
+      "side": 1,
+      "message": "This is no longer the case, right? (Or rather, it depends on the field trials.)",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 69
+      },
+      "revId": "e53342f54f8b7dc31a6afc3a9e24d0bb6e1f2ec7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4b19bc_c028c927",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-10T13:51:35Z",
+      "side": 1,
+      "message": "This is for a minimum ref window, so in a way, this is the minimum target rate for short RTTs.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 42
+      },
+      "revId": "e53342f54f8b7dc31a6afc3a9e24d0bb6e1f2ec7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624f3e50_f015eb62",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-10T13:51:35Z",
+      "side": 1,
+      "message": "In the spec, it looks like it\u0027s ref_window that\u0027s updated here",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 19
+      },
+      "revId": "e53342f54f8b7dc31a6afc3a9e24d0bb6e1f2ec7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
