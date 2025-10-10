@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb16209_4ce5556f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-10T12:13:27Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"accomodate\" is a possible misspelling of \"accommodate\".\n\nTo bypass Spellchecker...\n\n\"accomodate\" is a possible misspelling of \"accommodate\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "29c06e7a58713ab1db0eb4dcd930dcfc66c4c8db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
