@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff5f8350_7f3ccfa4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-10T07:42:53Z",
+      "side": 1,
+      "message": "```suggestion\n[M14x] Revert \"Add instructions for removing a Trampoline-wrapped Signal\"\n```",
+      "revId": "9cc34f51229414894148fca56e1a9c90f9c6f99e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a533035e_b112dbd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-10T07:42:53Z",
+      "side": 1,
+      "message": "Please mark it with which version it\u0027s targeting, otherwise fine.",
+      "revId": "9cc34f51229414894148fca56e1a9c90f9c6f99e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
