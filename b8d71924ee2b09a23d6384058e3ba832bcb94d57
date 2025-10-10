@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c60f62_5a145f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-10T21:51:20Z",
+      "side": 1,
+      "message": "Quite a bit of dependencies have been pruned throughout this exercise and the implementation also simplified (some more of that on the way).\n\nThe code is also less mixed now. As an example, the CL landed earlier today removed a dependency that caused use of the rtc stats collector to pull in all of the webrt_sdp code because of an rtp_parameters type dependency.\n\nPerhaps we haven\u0027t been able build binaries that discarded the webrtc_sdp code before, but I think we are steps closer if we wanted to. We\u0027d need to be more explicit about the dependencies and stricter about not mixing code that might be optional with other code.",
+      "parentUuid": "c3f91007_e0efe19e",
+      "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f33fc2ea_2ad5fabb",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0b28cc8_00260896",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-10T21:51:20Z",
+      "side": 1,
+      "message": "It removes the circular build target dependency at least which has been a pain point. But yes the class implementation and global functions still cross reference one another. Revising again sounds good but if we want to go more into abstract types, we need clearer goals (what would the TODO be about?).\nWith the simplification though and clearer dependencies (especially wrt downstream code), the code should be easier to manipulate.",
+      "parentUuid": "f33fc2ea_2ad5fabb",
+      "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0720e3ec_9614c016",
         "filename": "pc/webrtc_sdp_unittest.cc",
         "patchSetId": 19
@@ -48,6 +84,24 @@
       "writtenOn": "2025-10-10T21:11:45Z",
       "side": 1,
       "message": "Isn\u0027t it common practice to move the _unittest file together with what it\u0027s testing?",
+      "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55619645_4b3c55fc",
+        "filename": "pc/webrtc_sdp_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-10T21:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0720e3ec_9614c016",
       "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
