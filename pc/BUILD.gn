@@ -826,7 +826,10 @@ rtc_source_set("rtc_pc") {
 }
 
 rtc_library("media_protocol_names") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "../api:jsep",
+  ]
   sources = [
     "media_protocol_names.cc",
     "media_protocol_names.h",
@@ -1308,7 +1311,11 @@ rtc_library("peer_connection") {
 }
 
 rtc_library("simulcast_sdp_serializer") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "../api:jsep",
+  ]
+
   sources = [
     "simulcast_sdp_serializer.cc",
     "simulcast_sdp_serializer.h",
