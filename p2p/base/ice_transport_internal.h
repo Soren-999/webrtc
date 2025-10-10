@@ -382,7 +382,6 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
 
   // Invoked when there is conflict in the ICE role between local and remote
   // agents.
-  sigslot::signal1<IceTransportInternal*> SignalRoleConflict;
   void NotifyRoleConflict(IceTransportInternal* transport) {
     SignalRoleConflict(transport);
   }
@@ -390,7 +389,6 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
       absl::AnyInvocable<void(IceTransportInternal*)> callback);
 
   // Emitted whenever the new standards-compliant transport state changed.
-  sigslot::signal1<IceTransportInternal*> SignalIceTransportStateChanged;
   void NotifyIceTransportStateChanged(IceTransportInternal* transport) {
     SignalIceTransportStateChanged(transport);
   }
@@ -398,12 +396,15 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
       absl::AnyInvocable<void(IceTransportInternal*)> callback);
 
   // Invoked when the transport is being destroyed.
-  sigslot::signal1<IceTransportInternal*> SignalDestroyed;
   void NotifyDestroyed(IceTransportInternal* transport) {
     SignalDestroyed(transport);
   }
   void SubscribeDestroyed(
       absl::AnyInvocable<void(IceTransportInternal*)> callback);
+  void SubscribeDestroyed(
+      void* tag,
+      absl::AnyInvocable<void(IceTransportInternal*)> callback);
+  void UnsubscribeDestroyed(void* tag);
 
   // Invoked when remote dictionary has been updated,
   // i.e. modifications to attributes from remote ice agent has
@@ -453,7 +454,15 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
   absl::AnyInvocable<void(const CandidatePairChangeEvent&)>
       candidate_pair_change_callback_;
 
+  // This signal will be moved to "private" once Chromium
+  // usage has been modified.
+  sigslot::signal1<IceTransportInternal*> SignalDestroyed;
+
  private:
+  // Slated for replacement with CallbackList.
+  sigslot::signal1<IceTransportInternal*> SignalRoleConflict;
+  sigslot::signal1<IceTransportInternal*> SignalIceTransportStateChanged;
+
   CallbackList<IceTransportInternal*, const Candidate&>
       candidate_gathered_callbacks_;
   SignalTrampoline<IceTransportInternal,
