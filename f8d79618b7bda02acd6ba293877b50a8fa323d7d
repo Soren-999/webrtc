@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "157c58ce_a4a4968e",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3344,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-10T12:28:23Z",
+      "side": 1,
+      "message": "Closing this comment thread",
+      "parentUuid": "b52a56e8_9e818ad0",
+      "revId": "f8d79618b7bda02acd6ba293877b50a8fa323d7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "679dd97d_71b4a245",
@@ -70,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b101978_bdca249a",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-10T12:28:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "679dd97d_71b4a245",
+      "revId": "f8d79618b7bda02acd6ba293877b50a8fa323d7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a323d0_7b18bc48",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-10-01T07:50:38Z",
       "side": 1,
       "message": "There\u0027s also this case:\n```\nO/A to make sure currentDirection is recvonly\ndirection \u003d \u0027inactive\u0027;\nSLD offer\nEXPECT receptive \u003d false\nrollback\nEXPECT receptive \u003d true\n```\n\nWhich is consistent with the fact that we have code to handle going from not receiving to receiving again and that firing ontrack. So those tracks need to be able to receive again.",
+      "revId": "f8d79618b7bda02acd6ba293877b50a8fa323d7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6501177f_475753bc",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-10T12:28:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "96a323d0_7b18bc48",
       "revId": "f8d79618b7bda02acd6ba293877b50a8fa323d7d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

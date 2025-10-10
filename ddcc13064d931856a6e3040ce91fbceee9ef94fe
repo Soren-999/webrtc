@@ -376,6 +376,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aeece6a0_3b7fe78e",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3378,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-10T12:28:23Z",
+      "side": 1,
+      "message": "Closing this comment thread",
+      "parentUuid": "ddd41686_42c097e3",
+      "revId": "ddcc13064d931856a6e3040ce91fbceee9ef94fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6db74caf_bbdf4a9e",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 9
