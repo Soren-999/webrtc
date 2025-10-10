@@ -22,13 +22,13 @@
 #include "absl/strings/string_view.h"
 #include "api/candidate.h"
 #include "api/jsep.h"
+#include "api/sdp_serialize.h"
 #include "api/sequence_checker.h"
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/base/transport_info.h"
 #include "pc/media_session.h"  // IWYU pragma: keep
 #include "pc/session_description.h"
-#include "pc/webrtc_sdp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/net_helper.h"
@@ -97,7 +97,7 @@ void UpdateConnectionAddress(
     // widely deployed for this use without outstanding compatibility issues.
     // Combining the above considerations, we use 0.0.0.0 with port 9 to
     // populate the c= and the m= lines. See `BuildMediaDescription` in
-    // webrtc_sdp.cc for the SDP generation with
+    // sdp_serialize.cc for the SDP generation with
     // `media_desc->connection_address()`.
     connection_addr = SocketAddress(kDummyAddress, kDummyPort);
   }

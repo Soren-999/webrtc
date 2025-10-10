@@ -15,7 +15,6 @@
 // anything in media/.
 
 #include <cstddef>
-#include <cstdint>
 #include <functional>
 #include <optional>
 
