@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22482112_9af48f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-10T12:36:25Z",
+      "side": 1,
+      "message": "Replying on the open issue.",
+      "revId": "528b989a5b2c8fbea2095a2c301152337d7d107f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "23d7d7fc_895765a2",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 16
@@ -48,6 +65,24 @@
       "writtenOn": "2025-10-10T12:28:23Z",
       "side": 1,
       "message": "Rollback: here we revert receptiveness to reflect what we are currently doing, i.e. what currentDirection says.\n\nIf I understand correctly, this is what we should be doing, so tentatively +1.\nHOWEVER according to spec, \"rollback\" should only \"process remote tracks [based on currentDirection]\" and to only do this in \"have-remote-answer\"... potential problems with spec:\n\n1. \"process remote tracks\" can only make [[Receptive]] false, not true, meaning you can easily get stuck in a non-receptive state:\n```\nFull-O/A: sendrecv (receptive\u003dtrue)\nSRD-offer: inactive (receptive\u003dfalse)\nRollback: sendrecv again but stuck in receptive\u003dfalse?\n```\n\n2. To only \"rollback\" the receptiveness in \"have-remote-offer\" means we don\u0027t roll it back in \"have-local-offer\", so again we get stuck with the wrong receptiveness sate.\n\nI suspect that we should simply add one sentence to the spec\u0027s \"rollback\" steps to do what this CL is doing. Is that everyone\u0027s else\u0027s understanding too?",
+      "revId": "528b989a5b2c8fbea2095a2c301152337d7d107f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cd0606_fe710bee",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-10T12:36:25Z",
+      "side": 1,
+      "message": "Rollback should bring you back to the pre-offer state, if it\u0027s possible at all, both for local and remote offers.\n\nSuggest to file a spec issue on that, add the spec issue link to a comment here, and land.",
+      "parentUuid": "c8d6cdfd_4e978048",
       "revId": "528b989a5b2c8fbea2095a2c301152337d7d107f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
