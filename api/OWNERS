@@ -11,3 +11,11 @@ per-file peer_connection*=hbos@webrtc.org
 per-file DEPS=mbonadei@webrtc.org
 
 per-file uma_metrics.h=kron@webrtc.org
+
+# Adding features via SDP munging requires approval from SDP owners
+per-file sdp_serialize.cc = set noparent
+per-file sdp_serialize.cc = hta@webrtc.org
+per-file sdp_serialize.cc = hbos@webrtc.org
+# If none of the above are present, may also try one of these
+per-file sdp_serialize.cc = tommi@webrtc.org
+per-file sdp_serialize.cc = guidou@webrtc.org

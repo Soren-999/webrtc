@@ -297,6 +297,20 @@ rtc_library("rtp_sender_interface") {
   ]
 }
 
+rtc_library("sctp_transport_interface") {
+  visibility = [ "*" ]
+  sources = [
+    "sctp_transport_interface.cc",
+    "sctp_transport_interface.h",
+  ]
+  deps = [
+    ":dtls_transport_interface",
+    ":ref_count",
+    ":scoped_refptr",
+    "../rtc_base/system:rtc_export",
+  ]
+}
+
 rtc_library("jsep") {
   visibility = [ "*" ]
   cflags = []
@@ -306,17 +320,42 @@ rtc_library("jsep") {
     "jsep_ice_candidate.cc",
     "jsep_ice_candidate.h",
     "jsep_session_description.h",
+    "sdp_serialize.cc",
+    "sdp_serialize.h",
   ]
   deps = [
     ":candidate",
     ":ref_count",
     ":rtc_error",
+    ":rtp_parameters",
+    ":rtp_transceiver_direction",
+    ":sctp_transport_interface",
     ":sequence_checker",
+    "../media:codec",
+    "../media:media_constants",
+    "../media:rid_description",
+    "../media:rtp_utils",
+    "../media:stream_params",
+    "../p2p:p2p_constants",
+    "../p2p:transport_description",
+    "../p2p:transport_info",
+    "../pc:media_protocol_names",
+    "../pc:session_description",
+    "../pc:simulcast_description",
+    "../pc:simulcast_sdp_serializer",
     "../rtc_base:checks",
+    "../rtc_base:crypto_random",
+    "../rtc_base:ip_address",
     "../rtc_base:logging",
     "../rtc_base:macromagic",
+    "../rtc_base:net_helper",
+    "../rtc_base:net_helpers",
+    "../rtc_base:socket_address",
+    "../rtc_base:ssl",
+    "../rtc_base:stringutils",
     "../rtc_base/system:no_unique_address",
     "../rtc_base/system:rtc_export",
+    "audio:audio_frame_api",
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/base:nullability",
     "//third_party/abseil-cpp/absl/memory",
@@ -340,8 +379,6 @@ rtc_library("libjingle_peerconnection_api") {
     "rtp_receiver_interface.h",
     "rtp_transceiver_interface.cc",
     "rtp_transceiver_interface.h",
-    "sctp_transport_interface.cc",
-    "sctp_transport_interface.h",
     "set_local_description_observer_interface.h",
     "set_remote_description_observer_interface.h",
     "uma_metrics.h",
@@ -357,6 +394,7 @@ rtc_library("libjingle_peerconnection_api") {
     ":dtmf_sender_interface",
     ":jsep",
     ":rtp_sender_interface",
+    ":sctp_transport_interface",
   ]
   deps = [
     ":array_view",
@@ -1420,6 +1458,7 @@ if (rtc_include_tests) {
       ":rtc_error",
       ":rtc_stats_api",
       ":rtp_parameters",
+      ":sctp_transport_interface",
       "../api:scoped_refptr",
       "../rtc_base:refcount",
       "../rtc_base:threading",
