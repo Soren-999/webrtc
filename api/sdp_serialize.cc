@@ -8,7 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "pc/webrtc_sdp.h"
+#include "api/sdp_serialize.h"
 
 #include <algorithm>
 #include <cctype>
@@ -2278,7 +2278,7 @@ bool ParseRtpmapAttribute(absl::string_view line,
     }
 
     for (const Codec& existing_codec : media_desc->codecs()) {
-      // TODO(crbug.com/1338902) re-add checks for clockrate and number of
+      // TODO: crbug.com/1338902 - re-add checks for clockrate and number of
       // channels.
       if (!existing_codec.name.empty() && payload_type == existing_codec.id &&
           (!absl::EqualsIgnoreCase(encoding_name, existing_codec.name))) {
