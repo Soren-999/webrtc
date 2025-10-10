@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f36507_0c8da185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-10T00:16:46Z",
+      "side": 1,
+      "message": "We have an allow list, and a process for adding to it: https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:metadata/fields/custom/license_allowlist.py",
+      "parentUuid": "1ced9c29_36557d8e",
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "652a8502_4151a537",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-03T09:17:20Z",
       "side": 1,
       "message": "nit: use https",
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e2b096_62ccbaaa",
+        "filename": "modules/third_party/fft/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-10T00:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652a8502_4151a537",
       "revId": "33522688bade9435768432f429df9ff253e54e3b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -75,6 +111,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30092496_eebd8bca",
+        "filename": "modules/third_party/fft/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-10T00:16:46Z",
+      "side": 1,
+      "message": "I hadn\u0027t heard of it before, but it matches https://spdx.org/licenses/dtoa, I\u0027ve also added it to the allow list for you.",
+      "parentUuid": "70d9c0db_9faf2b0b",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7963c2_315538e2",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-10-03T09:17:20Z",
       "side": 1,
       "message": "Nit: use https (it works)",
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc73d30_03d918a0",
+        "filename": "rtc_base/third_party/sigslot/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-10T00:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7963c2_315538e2",
       "revId": "33522688bade9435768432f429df9ff253e54e3b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -129,6 +207,30 @@
       "side": 1,
       "message": "I think the lawyers own the keyword definitions, but I don\u0027t think public domain counts as a license - this is a waiver. https://en.wikipedia.org/wiki/Public-domain_software#Passing_of_software_into_the_public_domain scratches at the surface of the complexity. The term \"Unlicense\" has been claimed by one particular license - https://en.wikipedia.org/wiki/Unlicense but I\u0027m not sure that\u0027s what the lawyers think the word means.",
       "parentUuid": "a83ddb11_67695704",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc19244_dc035e89",
+        "filename": "rtc_base/third_party/sigslot/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-10T00:16:46Z",
+      "side": 1,
+      "message": "Yep, my bad, I used our license classifier and it came back as \u0027LicenseRef-Public-Domain-Sigslot\u0027 which I will add to the allow list.",
+      "parentUuid": "d9914424_8b163e4f",
       "range": {
         "startLine": 6,
         "startChar": 9,
