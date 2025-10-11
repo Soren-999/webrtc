@@ -89,6 +89,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "701caa44_b6333340",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-11T08:47:34Z",
+      "side": 1,
+      "message": "sounds good - I\u0027ll wait with landing this one until we can land the prerequisite CL (no rush):\nhttps://webrtc-review.googlesource.com/c/src/+/415920/",
+      "parentUuid": "bc51c3ec_9ea9a85d",
+      "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0720e3ec_9614c016",
