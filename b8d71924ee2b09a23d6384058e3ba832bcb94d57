@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc51c3ec_9ea9a85d",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-11T07:26:21Z",
+      "side": 1,
+      "message": "If the link size is the problem, we should really have an unit test for it.... we have the \"increase in build size\" thing, but I don\u0027t think it detects this one.\n\nAgreed that a specific goal is needed - \"Remove SerializeSdp from the public interface\" might be a possible one. But let\u0027s not block this one on that.",
+      "parentUuid": "a0b28cc8_00260896",
+      "revId": "b8d71924ee2b09a23d6384058e3ba832bcb94d57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0720e3ec_9614c016",
