@@ -16,6 +16,24 @@
       "message": "So I understand: you want to revert the removal of the old interface in order to make it easier to implement the spec-compliant interface?\n\nis this strictly easier than just implementing the new one?",
       "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c96b8b_71bac172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-12T13:18:19Z",
+      "side": 1,
+      "message": "i\u0027d implement the \"spec\" variant based on the setParameters one without polluting the sender interface.",
+      "parentUuid": "14a50bab_7a8fb69f",
+      "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
