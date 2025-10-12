@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'a276f6963aa7ffcdc80bb830f0ff7b00cd2f9994',
+  'chromium_revision': 'c8452ddc7d538eeee967f5015750acf53d7fcc62',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -337,7 +337,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@8e720a3a3ae30fcfffe436aae418c91acacc34d0',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@42896a2dc20f55c4bdd0b78b82a7e94740ebbac7',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@71f9245792872176918a1f82dfe2e9ccfb0d30df',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@a8f7d512055916d1069093a1672d4705019e36f8',
 
