@@ -159,6 +159,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "238a8788_39f842e8",
+        "filename": "modules/third_party/fft/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-12T23:54:22Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "cf018962_03792ec5",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7963c2_315538e2",
@@ -279,6 +303,30 @@
       "side": 1,
       "message": "Thanks!\n\nBoth here and for the SpanDPS licenses, is Pulic-Domain-\u003cSOMETHING\u003e indicating that the \u003cSOMETHING\u003e (Sigslot, etc..) are provided under a public domain license (free to use) like https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/third_party/g722/g722_decode.c;l\u003d10-13;drc\u003d52b90003809eed44e094a2b15f19aa8a45244f5e?\n\nSorry if I as questions but I am not an expert and there are many things that can be misunderstood here.",
       "parentUuid": "0bc19244_dc035e89",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "33522688bade9435768432f429df9ff253e54e3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c7b4d9_89027fd1",
+        "filename": "rtc_base/third_party/sigslot/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3891280
+      },
+      "writtenOn": "2025-10-12T23:54:22Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct, we could also just put \"Public Domain\" here.\nI have been working on automation for cases that don\u0027t have a license in the allow list [0], to detect license types and fill it in automatically. If I get many more of these public domain variants I\u0027ll look into adding an exception to just list them as \u0027Public Domain\u0027. My only concern would be something like \u0027Public-Doman-with-extras\u0027. Also, I think having the identifiers match the file exactly makes the job a bit easier for the lawyers who have to review these things.\n\n\n[0] https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:metadata/fields/custom/license_allowlist.py",
+      "parentUuid": "2fa91b89_6be52e8f",
       "range": {
         "startLine": 6,
         "startChar": 9,
