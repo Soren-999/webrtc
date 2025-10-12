@@ -16,6 +16,23 @@
       "message": "the amount of copying between different stats structures...",
       "revId": "17f8b26e0bd100795468a18b48bb758a4e8eca43",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e523c3_880f5814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-12T07:29:57Z",
+      "side": 1,
+      "message": "adding perkj for l4s and hbos for stats - either can approve second +1, I think.",
+      "revId": "17f8b26e0bd100795468a18b48bb758a4e8eca43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
