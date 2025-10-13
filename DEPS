@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '8cec3084e3a433bcea6fb7e5e6845574d0cd5fa1',
+  'chromium_revision': 'e354f8e88a6e70e8b1aba9682bb5fdf679499932',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@d6f53e3feb91c1aa27d38268be479b42d603f587',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@d435ad09f56fcd70c9ec014e2f1bef37709a35d3',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@de7c19956c6b929314ef95286b2da6a64d500776',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@1fd39a709ac160ce0e07650878ca3ce07ed4b5dc',
+    'https://chromium.googlesource.com/chromium/src/third_party@5b8072005fe4434f8df2379d5f3a7279607ed7ea',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'c768918e87d0073479f44a23d5bae62ddb86b6f4',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'c64475bcd53b3eb4dec7117f97efc1234a891a52',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'UL6BZ9EIGUurtyN2FGY30YoW9ov97kE0du4ZgoEKc2YC',
+          'version': 'IzOBm-ZK03wC45h1IWpc5nhDwLfGGYIk9Exj0WajNEUC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
