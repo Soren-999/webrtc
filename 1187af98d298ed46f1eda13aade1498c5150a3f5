@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d9312f85_a2f6be96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-13T08:58:54Z",
+      "side": 1,
+      "message": "The suggestion to turn off logging on bots sounds interesting. In the past, logging has sometimes made it harder to track down race issues and it can also affect performance tests.\n\nIn the case of the RenegotiateMany* tests, it could be that logging is actually affecting some bots and contributing to flakiness. I guess we might as well land this CL and see if there\u0027s any change there. It would be interesting to try out what you suggest and see what that would yield. We could also retry failed tests automatically with logging on? If the tests magically pass in such cases, then that in itself could be a hint.",
+      "parentUuid": "5407c7a0_a8454dfe",
+      "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a70f3a1e_d8e3be40",
         "filename": "pc/test/integration_test_helpers.cc",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-13T08:44:38Z",
       "side": 1,
       "message": "I take it that this is just moving code to .cc (good), with no change in functionality.\n(integration_test_helpers.h was originally a carve-out done when splitting a single test suite, and moving the code to the .cc file was an undocumented TODO)",
+      "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb832ec7_c60a6a80",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-13T08:58:54Z",
+      "side": 1,
+      "message": "Yes, only moved code.\n\nSince I wanted to keep the `ScopedSetLoggingLevel` class out of the header, I needed to move the constructor+destructor as well due to incomplete ScopedSetLoggingLevel type otherwise.",
+      "parentUuid": "a70f3a1e_d8e3be40",
       "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -83,6 +119,24 @@
           ]
         }
       ],
+      "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d400f4_8f732d1c",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-13T08:58:54Z",
+      "side": 1,
+      "message": "Done.\n\nI went with the `make_unique` option to keep the `ScopedSetLoggingLevel` definition more isolated.",
+      "parentUuid": "3cef6b6a_28caed70",
       "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
