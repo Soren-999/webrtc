@@ -273,9 +273,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   bool SendCodecHasNack() const override { return SenderNackEnabled(); }
 
   void SetSendCodecChangedCallback(
-      absl::AnyInvocable<void()> callback) override {
-    send_codec_changed_callback_ = std::move(callback);
-  }
+      absl::AnyInvocable<void()> callback) override;
 
  private:
   bool SetOptions(const AudioOptions& options);
@@ -287,6 +285,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   WebRtcVoiceEngine* engine() { return engine_; }
   bool SetMaxSendBitrate(int bps);
   void SetupRecording();
+  void FillSendCodecStats(VoiceMediaSendInfo* voice_media_info);
 
   const Environment env_;
   TaskQueueBase* const worker_thread_;
@@ -307,11 +306,10 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   const MediaConfig::Audio audio_config_;
 
   class WebRtcAudioSendStream;
-
   std::map<uint32_t, WebRtcAudioSendStream*> send_streams_;
   std::vector<RtpExtension> send_rtp_extensions_;
   std::optional<RtcpFeedbackType> rtcp_cc_ack_type_;
-  std::string mid_;
+  std::string mid_ RTC_GUARDED_BY(worker_thread_);
   RtcpMode rtcp_mode_;
 
   std::optional<AudioSendStream::Config::SendCodecSpec> send_codec_spec_;
@@ -324,14 +322,13 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   const CryptoOptions crypto_options_;
   scoped_refptr<FrameTransformerInterface> unsignaled_frame_transformer_;
 
-  void FillSendCodecStats(VoiceMediaSendInfo* voice_media_info);
-
   // Callback invoked whenever the send codec changes.
   // TODO(bugs.webrtc.org/13931): Remove again when coupling isn't needed.
-  absl::AnyInvocable<void()> send_codec_changed_callback_;
+  absl::AnyInvocable<void()> send_codec_changed_callback_
+      RTC_GUARDED_BY(worker_thread_);
   // Callback invoked whenever the list of SSRCs changes.
   absl::AnyInvocable<void(const std::set<uint32_t>&)>
-      ssrc_list_changed_callback_;
+      ssrc_list_changed_callback_ RTC_GUARDED_BY(worker_thread_);
 };
 
 class WebRtcVoiceReceiveChannel final
@@ -416,8 +413,8 @@ class WebRtcVoiceReceiveChannel final
       uint32_t ssrc,
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
-  ::webrtc::RtcpMode RtcpMode() const override { return recv_rtcp_mode_; }
-  void SetRtcpMode(::webrtc::RtcpMode mode) override;
+  enum RtcpMode RtcpMode() const override;
+  void SetRtcpMode(enum RtcpMode mode) override;
   void SetReceiveNackEnabled(bool enabled) override;
   void SetReceiveNonSenderRttEnabled(bool enabled) override;
 
@@ -447,14 +444,15 @@ class WebRtcVoiceReceiveChannel final
 
   // TODO(kwiberg): decoder_map_ and recv_codecs_ store the exact same
   // information, in slightly different formats. Eliminate recv_codecs_.
-  std::map<int, SdpAudioFormat> decoder_map_;
-  std::vector<Codec> recv_codecs_;
+  std::map<int, SdpAudioFormat> decoder_map_ RTC_GUARDED_BY(worker_thread_);
+  std::vector<Codec> recv_codecs_ RTC_GUARDED_BY(worker_thread_);
 
-  AudioOptions options_;
-  bool recv_nack_enabled_ = false;
-  ::webrtc::RtcpMode recv_rtcp_mode_ = RtcpMode::kCompound;
-  bool enable_non_sender_rtt_ = false;
-  bool playout_ = false;
+  AudioOptions options_ RTC_GUARDED_BY(worker_thread_);
+  bool recv_nack_enabled_ RTC_GUARDED_BY(worker_thread_) = false;
+  enum RtcpMode recv_rtcp_mode_ RTC_GUARDED_BY(worker_thread_) =
+      RtcpMode::kCompound;
+  bool enable_non_sender_rtt_ RTC_GUARDED_BY(worker_thread_) = false;
+  bool playout_ RTC_GUARDED_BY(worker_thread_) = false;
   Call* const call_ = nullptr;
 
   const MediaConfig::Audio audio_config_;
@@ -481,7 +479,7 @@ class WebRtcVoiceReceiveChannel final
   // and https://code.google.com/p/chromium/issues/detail?id=547661
   uint32_t receiver_reports_ssrc_ = 0xFA17FA17u;
 
-  std::string mid_;
+  std::string mid_ RTC_GUARDED_BY(worker_thread_);
 
   class WebRtcAudioReceiveStream;
 
