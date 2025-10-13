@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5407c7a0_a8454dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-13T08:27:42Z",
+      "side": 1,
+      "message": "Overall a bit unsure about this approach.\nI\u0027m not familiar enough with these tests enough to guess how helpful info logs are there.\nWhy excessive logs on bots is that harmful?\n\nSame time I do not mind - when this test fail, it looks easy to re-enable full log for local debugging.\n\nA different approach might be not to produce any text logs when tests run on bots, and let users pass \u0027--log\u0027 flag when running test locally. Approach similar to this one is used for fuzzer tests.\nDownside of that approach is that it would be hard to debug tests that fail only on bots, or debug tests one can\u0027t run locally (e.g., platform specific tests)",
+      "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cef6b6a_28caed70",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-13T08:27:42Z",
+      "side": 1,
+      "message": "avoid using raw `new`, prefer `std::make_unique`. https://abseil.io/tips/126\n\nanother option can be not to store `overridden_logging_level_` as `unique_ptr`, store it as `optional`. That would require to have `ScopedSetLoggingLevel` definition in the header through.\nBut in that case here you can do just\n`overridden_logging_level_.emplace(new_severity);`\nhttps://abseil.io/tips/123",
+      "fixSuggestions": [
+        {
+          "fixId": "ac6afb81_15747af3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 366,
+                "startChar": 0,
+                "endLine": 367,
+                "endChar": 0
+              },
+              "replacement": "  overridden_logging_level_ \u003d\n      std::make_unique\u003cScopedSetLoggingLevel\u003e(new_severity);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
