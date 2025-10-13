@@ -16,6 +16,24 @@
       "message": "When introducing a new API, should we go with TimeDelta?",
       "revId": "6fbf9cbecc093402dc11c848684a050e84654b1b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9f1e4b_ea09d8f7",
+        "filename": "rtc_base/rate_tracker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-13T17:09:17Z",
+      "side": 1,
+      "message": "Generally we should. Done.\n\n(not sure this particular api would be kept for long though. I\u0027m still not sure if I want to update users to this new function, or to Rate(full interval).)",
+      "parentUuid": "0d9a7bcf_d8e59d47",
+      "revId": "6fbf9cbecc093402dc11c848684a050e84654b1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
