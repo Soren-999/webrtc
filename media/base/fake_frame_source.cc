@@ -17,7 +17,6 @@
 #include "api/video/video_frame.h"
 #include "api/video/video_rotation.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/time_utils.h"
 
 namespace webrtc {
 
@@ -34,9 +33,6 @@ FakeFrameSource::FakeFrameSource(int width,
   RTC_CHECK_GT(interval_us_, 0);
   RTC_CHECK_GE(next_timestamp_us_, 0);
 }
-
-FakeFrameSource::FakeFrameSource(int width, int height, int interval_us)
-    : FakeFrameSource(width, height, interval_us, TimeMicros()) {}
 
 VideoRotation FakeFrameSource::GetRotation() const {
   return rotation_;
