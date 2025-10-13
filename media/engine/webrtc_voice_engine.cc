@@ -809,6 +809,7 @@ void WebRtcVoiceEngine::StopAecDump() {
 
 std::optional<AudioDeviceModule::Stats>
 WebRtcVoiceEngine::GetAudioDeviceStats() {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   return adm()->GetStats();
 }
 
@@ -1677,6 +1678,7 @@ bool WebRtcVoiceSendChannel::RemoveSendStream(uint32_t ssrc) {
 
 void WebRtcVoiceSendChannel::SetSsrcListChangedCallback(
     absl::AnyInvocable<void(const std::set<uint32_t>&)> callback) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   ssrc_list_changed_callback_ = std::move(callback);
 }
 
@@ -1862,6 +1864,12 @@ bool WebRtcVoiceSendChannel::GetStats(VoiceMediaSendInfo* info) {
   FillSendCodecStats(info);
 
   return true;
+}
+
+void WebRtcVoiceSendChannel::SetSendCodecChangedCallback(
+    absl::AnyInvocable<void()> callback) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  send_codec_changed_callback_ = std::move(callback);
 }
 
 void WebRtcVoiceSendChannel::FillSendCodecStats(

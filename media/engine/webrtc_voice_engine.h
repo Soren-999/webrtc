@@ -273,9 +273,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   bool SendCodecHasNack() const override { return SenderNackEnabled(); }
 
   void SetSendCodecChangedCallback(
-      absl::AnyInvocable<void()> callback) override {
-    send_codec_changed_callback_ = std::move(callback);
-  }
+      absl::AnyInvocable<void()> callback) override;
 
  private:
   bool SetOptions(const AudioOptions& options);
@@ -287,6 +285,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   WebRtcVoiceEngine* engine() { return engine_; }
   bool SetMaxSendBitrate(int bps);
   void SetupRecording();
+  void FillSendCodecStats(VoiceMediaSendInfo* voice_media_info);
 
   const Environment env_;
   TaskQueueBase* const worker_thread_;
@@ -324,14 +323,13 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   const CryptoOptions crypto_options_;
   scoped_refptr<FrameTransformerInterface> unsignaled_frame_transformer_;
 
-  void FillSendCodecStats(VoiceMediaSendInfo* voice_media_info);
-
   // Callback invoked whenever the send codec changes.
   // TODO(bugs.webrtc.org/13931): Remove again when coupling isn't needed.
-  absl::AnyInvocable<void()> send_codec_changed_callback_;
+  absl::AnyInvocable<void()> send_codec_changed_callback_
+      RTC_GUARDED_BY(worker_thread_);
   // Callback invoked whenever the list of SSRCs changes.
   absl::AnyInvocable<void(const std::set<uint32_t>&)>
-      ssrc_list_changed_callback_;
+      ssrc_list_changed_callback_ RTC_GUARDED_BY(worker_thread_);
 };
 
 class WebRtcVoiceReceiveChannel final
