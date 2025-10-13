@@ -16,6 +16,23 @@
       "message": "Keep coming across old cruft....",
       "revId": "dc0d26cda96694cff9f644f45ea46640e6985b8b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d2e3dc_f801d487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-13T11:17:29Z",
+      "side": 1,
+      "message": "+1 but see iwyu_verifier",
+      "revId": "dc0d26cda96694cff9f644f45ea46640e6985b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
