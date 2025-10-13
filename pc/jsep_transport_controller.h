@@ -424,10 +424,6 @@ class JsepTransportController : public PayloadTypeSuggester,
       const std::string& transport_name,
       PacketTransportInternal* rtp_packet_transport,
       PacketTransportInternal* rtcp_packet_transport);
-  std::unique_ptr<SrtpTransport> CreateSdesTransport(
-      const std::string& transport_name,
-      DtlsTransportInternal* rtp_dtls_transport,
-      DtlsTransportInternal* rtcp_dtls_transport);
   std::unique_ptr<DtlsSrtpTransport> CreateDtlsSrtpTransport(
       const std::string& transport_name,
       DtlsTransportInternal* rtp_dtls_transport,
