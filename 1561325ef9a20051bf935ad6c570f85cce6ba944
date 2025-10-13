@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c1696a_3c9ad2bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-13T13:02:56Z",
+      "side": 1,
+      "message": "prefer not to mention non-public \u0027internal\u0027 bot in the otherwise public message.\n\ne.g. here should be enough to write\n\"Downstream dependencies have been removed.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "1561325ef9a20051bf935ad6c570f85cce6ba944",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
