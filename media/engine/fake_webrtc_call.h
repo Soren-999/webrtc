@@ -125,6 +125,11 @@ class FakeAudioReceiveStream final : public AudioReceiveStreamInterface {
   int received_packets() const { return received_packets_; }
   bool VerifyLastPacket(ArrayView<const uint8_t> data) const;
   const AudioSinkInterface* sink() const { return sink_; }
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>& level_callback()
+      const {
+    return level_callback_;
+  }
+
   float gain() const { return gain_; }
   bool DeliverRtp(ArrayView<const uint8_t> packet, int64_t packet_time_us);
   bool started() const { return started_; }
@@ -156,6 +161,11 @@ class FakeAudioReceiveStream final : public AudioReceiveStreamInterface {
   AudioReceiveStreamInterface::Stats GetStats(
       bool get_and_clear_legacy_stats) const override;
   void SetSink(AudioSinkInterface* sink) override;
+  void SetAudioLevelCallback(
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback)
+      override;
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+  RemoveAudioLevelCallback() override;
   void SetGain(float gain) override;
   bool SetBaseMinimumPlayoutDelayMs(int delay_ms) override {
     base_mininum_playout_delay_ms_ = delay_ms;
@@ -178,6 +188,10 @@ class FakeAudioReceiveStream final : public AudioReceiveStreamInterface {
   AudioReceiveStreamInterface::Stats stats_;
   int received_packets_ = 0;
   AudioSinkInterface* sink_ = nullptr;
+  // Mutable to allow tests to be able to call the level_callback() getter
+  // and check the callback object without requiring const_cast.
+  mutable absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+      level_callback_;
   float gain_ = 1.0f;
   Buffer last_packet_;
   bool started_ = false;

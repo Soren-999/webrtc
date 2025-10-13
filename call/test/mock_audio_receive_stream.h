@@ -57,6 +57,14 @@ class MockAudioReceiveStream : public AudioReceiveStreamInterface,
               (bool),
               (const override));
   MOCK_METHOD(void, SetSink, (webrtc::AudioSinkInterface*), (override));
+  MOCK_METHOD(void,
+              SetAudioLevelCallback,
+              (absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>),
+              (override));
+  MOCK_METHOD(absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>,
+              RemoveAudioLevelCallback,
+              (),
+              (override));
   MOCK_METHOD(void, SetGain, (float), (override));
   MOCK_METHOD(bool, SetBaseMinimumPlayoutDelayMs, (int), (override));
   MOCK_METHOD(int, GetBaseMinimumPlayoutDelayMs, (), (const override));

@@ -2150,10 +2150,11 @@ TEST_F(RTCStatsCollectorTest, CollectRTCPeerConnectionStats) {
 }
 
 TEST_F(RTCStatsCollectorTest, CollectRTCInboundRtpStreamStats_Audio) {
-  VoiceMediaInfo voice_media_info;
+  cricket::VoiceMediaInfo voice_media_info;
 
-  voice_media_info.receivers.push_back(VoiceReceiverInfo());
-  voice_media_info.receivers[0].local_stats.push_back(SsrcReceiverInfo());
+  voice_media_info.receivers.push_back(cricket::VoiceReceiverInfo());
+  voice_media_info.receivers[0].local_stats.push_back(
+      cricket::SsrcReceiverInfo());
   voice_media_info.receivers[0].local_stats[0].ssrc = 1;
   voice_media_info.receivers[0].packets_lost = -1;  // Signed per RFC3550
   voice_media_info.receivers[0].packets_discarded = 7788;
