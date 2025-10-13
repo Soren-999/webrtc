@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7f25db_bdc12fcc",
+        "filename": "pc/pranswer_switch_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-13T11:10:30Z",
+      "side": 1,
+      "message": "there seems to be a data race in this code.\nhowever, it seems that at least some of the code is copy/pasted. Perhaps there\u0027s race elsewhere too?\n\nexample failure:\nhttps://chromium-swarm.appspot.com/task?id\u003d73f5b18d2cf6cb11\u0026o\u003dtrue\u0026w\u003dtrue",
+      "revId": "06fd850ea8e86ed78cf341d5f989b8ccbbd3266f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
