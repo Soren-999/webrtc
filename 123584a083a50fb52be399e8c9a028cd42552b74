@@ -34,6 +34,24 @@
       "parentUuid": "14a50bab_7a8fb69f",
       "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a7b269_58161403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-10-13T14:04:47Z",
+      "side": 1,
+      "message": "IIUC, you\u0027re proposing to implement generateKeyFrame by calling SetParameters.\nThe issue I see there is that SetParameters tries to do a lot of other things with all parameters and would require a previous call to GetParameters.\nIsn\u0027t this riskier than just exposing GenerateKeyFrame in API, which is already implemented and does exactly what we want and only what we want?",
+      "parentUuid": "77c96b8b_71bac172",
+      "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
