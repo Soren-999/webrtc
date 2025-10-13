@@ -33,6 +33,24 @@
       "message": "can we move the \u003ddefault up here, or delete the entire declaration?",
       "revId": "b44ecc8cc21a3ab3d08f6393a5c45b2192c68223",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4b2e1f_30d03c4c",
+        "filename": "api/jsep.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-13T14:40:51Z",
+      "side": 1,
+      "message": "it needs to be in the cc file avoid too broad dependency on the `SessionDescription` class.",
+      "parentUuid": "0e4a55e7_aed85652",
+      "revId": "b44ecc8cc21a3ab3d08f6393a5c45b2192c68223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
