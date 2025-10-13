@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c1a452_01de1361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-13T13:07:55Z",
+      "side": 1,
+      "message": "A definite improvement!\nMost internal stuff now seems to be in SessionDescription, which is defined outside of api/. Good.",
+      "revId": "b44ecc8cc21a3ab3d08f6393a5c45b2192c68223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4a55e7_aed85652",
+        "filename": "api/jsep.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-13T13:07:55Z",
+      "side": 1,
+      "message": "can we move the \u003ddefault up here, or delete the entire declaration?",
+      "revId": "b44ecc8cc21a3ab3d08f6393a5c45b2192c68223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
