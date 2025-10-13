@@ -22,6 +22,30 @@
       },
       "revId": "86029e625fdcd5c53ce7391b33c8f103bce16657",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48eb428_04803f34",
+        "filename": "video/timing/simulator/decodability_tracker_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-13T10:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c773222_f91ba916",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "86029e625fdcd5c53ce7391b33c8f103bce16657",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
