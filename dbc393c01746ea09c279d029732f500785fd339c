@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495c0615_ec56a41e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-13T13:27:46Z",
+      "side": 1,
+      "message": "long term I would rather replace RateTracker with BitrateTracker and FrequencyTracker, but they have slightly different implementations and various tests start to fail when I try to do such swap \u0027blindly\u0027.\nThus I\u0027m postponing such (riskier) migration concentrating on the current task of removing usage of the global clock.",
+      "revId": "dbc393c01746ea09c279d029732f500785fd339c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
