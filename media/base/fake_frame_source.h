@@ -24,7 +24,6 @@ class FakeFrameSource {
                   int height,
                   int interval_us,
                   int64_t timestamp_offset_us);
-  FakeFrameSource(int width, int height, int interval_us);
 
   VideoRotation GetRotation() const;
   void SetRotation(VideoRotation rotation);
