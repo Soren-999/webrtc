@@ -18,6 +18,40 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15324172_73938544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-13T08:44:38Z",
+      "side": 1,
+      "message": "In general, I think there\u0027s too much logging at LS_INFO level, it makes debugging harder for the normal case. This is a good change that allows us to do point fixes for cases where it\u0027s overwhelming.",
+      "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70f3a1e_d8e3be40",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-13T08:44:38Z",
+      "side": 1,
+      "message": "I take it that this is just moving code to .cc (good), with no change in functionality.\n(integration_test_helpers.h was originally a carve-out done when splitting a single test suite, and moving the code to the .cc file was an undocumented TODO)",
+      "revId": "1187af98d298ed46f1eda13aade1498c5150a3f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cef6b6a_28caed70",
