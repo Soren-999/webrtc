@@ -809,6 +809,7 @@ void WebRtcVoiceEngine::StopAecDump() {
 
 std::optional<AudioDeviceModule::Stats>
 WebRtcVoiceEngine::GetAudioDeviceStats() {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   return adm()->GetStats();
 }
 
@@ -1677,6 +1678,7 @@ bool WebRtcVoiceSendChannel::RemoveSendStream(uint32_t ssrc) {
 
 void WebRtcVoiceSendChannel::SetSsrcListChangedCallback(
     absl::AnyInvocable<void(const std::set<uint32_t>&)> callback) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   ssrc_list_changed_callback_ = std::move(callback);
 }
 
@@ -1862,6 +1864,12 @@ bool WebRtcVoiceSendChannel::GetStats(VoiceMediaSendInfo* info) {
   FillSendCodecStats(info);
 
   return true;
+}
+
+void WebRtcVoiceSendChannel::SetSendCodecChangedCallback(
+    absl::AnyInvocable<void()> callback) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  send_codec_changed_callback_ = std::move(callback);
 }
 
 void WebRtcVoiceSendChannel::FillSendCodecStats(
@@ -2317,6 +2325,7 @@ bool WebRtcVoiceReceiveChannel::SetRecvCodecs(
 }
 
 void WebRtcVoiceReceiveChannel::SetRtcpMode(::webrtc::RtcpMode mode) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   // Check if the reduced size RTCP status changed on the
   // preferred send codec, and in that case reconfigure all receive streams.
   if (recv_rtcp_mode_ != mode) {
@@ -2329,6 +2338,7 @@ void WebRtcVoiceReceiveChannel::SetRtcpMode(::webrtc::RtcpMode mode) {
 }
 
 void WebRtcVoiceReceiveChannel::SetReceiveNackEnabled(bool enabled) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   // Check if the NACK status has changed on the
   // preferred send codec, and in that case reconfigure all receive streams.
   if (recv_nack_enabled_ != enabled) {
@@ -2341,6 +2351,7 @@ void WebRtcVoiceReceiveChannel::SetReceiveNackEnabled(bool enabled) {
 }
 
 void WebRtcVoiceReceiveChannel::SetReceiveNonSenderRttEnabled(bool enabled) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   // Check if the receive-side RTT status has changed on the preferred send
   // codec, in that case reconfigure all receive streams.
   if (enable_non_sender_rtt_ != enabled) {
@@ -2447,6 +2458,7 @@ void WebRtcVoiceReceiveChannel::ResetUnsignaledRecvStream() {
 }
 
 std::optional<uint32_t> WebRtcVoiceReceiveChannel::GetUnsignaledSsrc() const {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   if (unsignaled_recv_ssrcs_.empty()) {
     return std::nullopt;
   }
@@ -2457,6 +2469,7 @@ std::optional<uint32_t> WebRtcVoiceReceiveChannel::GetUnsignaledSsrc() const {
 
 void WebRtcVoiceReceiveChannel::ChooseReceiverReportSsrc(
     const std::set<uint32_t>& choices) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   // Don't change SSRC if set is empty. Note that this differs from
   // the behavior of video.
   if (choices.empty()) {
@@ -2538,6 +2551,7 @@ bool WebRtcVoiceReceiveChannel::SetBaseMinimumPlayoutDelayMs(uint32_t ssrc,
 
 std::optional<int> WebRtcVoiceReceiveChannel::GetBaseMinimumPlayoutDelayMs(
     uint32_t ssrc) const {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   // SSRC of 0 represents the default receive stream.
   if (ssrc == 0) {
     return default_recv_base_minimum_delay_ms_;
@@ -2600,6 +2614,7 @@ void WebRtcVoiceReceiveChannel::OnPacketReceived(
 
 bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
     const RtpPacketReceived& packet) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   // Create an unsignaled receive stream for this previously not received
   // ssrc. If there already is N unsignaled receive streams, delete the
   // oldest. See: https://bugs.chromium.org/p/webrtc/issues/detail?id=5208
@@ -2759,6 +2774,7 @@ bool WebRtcVoiceReceiveChannel::GetStats(VoiceMediaReceiveInfo* info,
 
 void WebRtcVoiceReceiveChannel::FillReceiveCodecStats(
     VoiceMediaReceiveInfo* voice_media_info) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   for (const auto& receiver : voice_media_info->receivers) {
     auto codec = absl::c_find_if(recv_codecs_, [&receiver](const Codec& c) {
       return receiver.codec_payload_type &&
@@ -2799,6 +2815,7 @@ void WebRtcVoiceReceiveChannel::SetDefaultRawAudioSink(
 
 std::vector<RtpSource> WebRtcVoiceReceiveChannel::GetSources(
     uint32_t ssrc) const {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   auto it = recv_streams_.find(ssrc);
   if (it == recv_streams_.end()) {
     RTC_LOG(LS_ERROR) << "Attempting to get contributing sources for SSRC:"
@@ -2827,6 +2844,11 @@ void WebRtcVoiceReceiveChannel::SetDepacketizerToDecoderFrameTransformer(
   }
   matching_stream->second->SetDepacketizerToDecoderFrameTransformer(
       std::move(frame_transformer));
+}
+
+RtcpMode WebRtcVoiceReceiveChannel::RtcpMode() const {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  return recv_rtcp_mode_;
 }
 
 bool WebRtcVoiceReceiveChannel::MaybeDeregisterUnsignaledRecvStream(
