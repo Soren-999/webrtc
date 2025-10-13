@@ -70,6 +70,24 @@
       "parentUuid": "56a7b269_58161403",
       "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afae4b42_43e5fe1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-13T14:23:30Z",
+      "side": 1,
+      "message": "if you do getParametersInternal followed by setParameters it should work. I\u0027d want to avoid having two different C++ APIs on the sender because they *might* diverge",
+      "parentUuid": "f9a93e18_71e283dd",
+      "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
