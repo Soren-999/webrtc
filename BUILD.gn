@@ -79,6 +79,7 @@ if (!build_with_chromium) {
         "video:sv_loopback",
         "video:video_loopback",
         "video/timing:video_timing_tests",
+        "video/timing/simulator:video_timing_simulator",
       ]
       if (use_libfuzzer) {
         deps += [ "test/fuzzers" ]

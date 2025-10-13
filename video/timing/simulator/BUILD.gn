@@ -68,6 +68,21 @@ if (rtc_enable_protobuf) {
     ]
   }
 
+  rtc_executable("video_timing_simulator") {
+    # TODO(brandtr): Remove testonly.
+    testonly = true
+    sources = [ "video_timing_simulator.cc" ]
+    deps = [
+      ":simulator",
+      "../../../api:rtc_error",
+      "../../../api/numerics",
+      "../../../logging:rtc_event_log_parser",
+      "//third_party/abseil-cpp/absl/flags:flag",
+      "//third_party/abseil-cpp/absl/flags:parse",
+      "//third_party/abseil-cpp/absl/flags:usage",
+    ]
+  }
+
   if (rtc_include_tests) {
     rtc_library("simulator_tests") {
       testonly = true
