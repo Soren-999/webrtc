@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3746c5_40a8f608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-13T07:25:20Z",
+      "side": 1,
+      "message": "Danil, Harald - any chance we might miss out on something useful? I\u0027ve had to scroll through failures in these tests many times so I figured I might as well just broadly limit the amount of text that the RenegotiateMany tests output.",
+      "revId": "06bca2da017cc002f93feb9c6521b2529b31e1fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
