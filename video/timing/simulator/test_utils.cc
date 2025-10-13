@@ -10,15 +10,84 @@
 
 #include "video/timing/simulator/test_utils.h"
 
+#include <cstdint>
+#include <memory>
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "api/video/encoded_frame.h"
+#include "rtc_base/checks.h"
 #include "test/create_test_environment.h"
+#include "test/fake_encoded_frame.h"
 
 namespace webrtc::video_timing_simulator {
+
+constexpr int kFrameSizeBytes = 2000;
+constexpr int kPayloadType = 96;
+
+EncodedFrameBuilderGenerator::BuilderWithFrameId
+EncodedFrameBuilderGenerator::NextEncodedFrameBuilder() {
+  test::FakeFrameBuilder builder;
+  builder = builder.Time(rtp_timestamp_)
+                .Id(frame_id_)
+                .AsLast()
+                .SpatialLayer(0)
+                .ReceivedTime(received_time_)
+                .Size(kFrameSizeBytes)
+                .PayloadType(kPayloadType);
+  BuilderWithFrameId ret = {.builder = builder, .frame_id = frame_id_};
+
+  // 30 fps.
+  received_time_ += TimeDelta::Millis(33);
+  rtp_timestamp_ += 3000;
+  ++frame_id_;
+
+  return ret;
+}
+
+std::unique_ptr<EncodedFrame>
+SingleLayerEncodedFrameGenerator::NextEncodedFrame() {
+  EncodedFrameBuilderGenerator::BuilderWithFrameId builder_and_frame_id =
+      builder_generator_.NextEncodedFrameBuilder();
+  if (builder_and_frame_id.frame_id == 0) {
+    // Keyframe.
+    return builder_and_frame_id.builder.Build();
+  }
+  return builder_and_frame_id.builder.Refs({builder_and_frame_id.frame_id - 1})
+      .Build();
+}
+
+std::unique_ptr<EncodedFrame>
+TemporalLayersEncodedFrameGenerator::NextEncodedFrame() {
+  EncodedFrameBuilderGenerator::BuilderWithFrameId builder_and_frame_id =
+      builder_generator_.NextEncodedFrameBuilder();
+  int64_t frame_id = builder_and_frame_id.frame_id;
+  if (frame_id == 0) {
+    // Keyframe.
+    return builder_and_frame_id.builder.Build();
+  }
+  test::FakeFrameBuilder builder = builder_and_frame_id.builder;
+  int64_t mod = frame_id % kNumTemporalLayers;
+  if (mod == 0) {
+    // The keyframe is handled above.
+    RTC_CHECK_GE(frame_id, 4);
+    return builder.Refs({frame_id - 4}).Build();
+  } else if (mod == 1) {
+    RTC_CHECK_GE(frame_id, 1);
+    return builder.Refs({frame_id - 1}).Build();
+  } else if (mod == 2) {
+    RTC_CHECK_GE(frame_id, 2);
+    return builder.Refs({frame_id - 2}).Build();
+  } else if (mod == 3) {
+    RTC_CHECK_GE(frame_id, 3);
+    return builder.Refs({frame_id - 1}).Build();
+  }
+  RTC_CHECK_NOTREACHED();
+  return test::FakeFrameBuilder().Build();
+}
 
 SimulatedTimeTestFixture::SimulatedTimeTestFixture()
     : time_controller_(/*start_time=*/Timestamp::Seconds(10000)),
