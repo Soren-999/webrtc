@@ -130,9 +130,22 @@ class RTC_EXPORT SSLCertChain final {
 class SSLCertificateVerifier {
  public:
   virtual ~SSLCertificateVerifier() = default;
-  // Returns true if the certificate is valid, else false. It is up to the
-  // implementer to define what a valid certificate looks like.
-  virtual bool Verify(const SSLCertificate& certificate) = 0;
+
+  // Verify a complete certificate chain (leaf first, then intermediates).
+  // Returns true if the certificate chain is valid, else false.
+  virtual bool VerifyChain(const SSLCertChain& chain) {
+    if (chain.GetSize() == 0) {
+      return false;
+    }
+    return Verify(chain.Get(0));
+  }
+
+  // Verify a single certificate (the leaf).
+  // Returns true if the certificate is valid, else false.
+  virtual bool Verify(const SSLCertificate& certificate) {
+    SSLCertChain single_cert_chain(certificate.Clone());
+    return VerifyChain(single_cert_chain);
+  }
 };
 
 }  //  namespace webrtc
