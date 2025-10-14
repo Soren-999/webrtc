@@ -33,6 +33,24 @@
       "message": "Can you use SubscribeConnectEvent instead? (the Read and Write events haven\u0027t been retrofitted yet, but Connect and Close are - we\u0027re trying to get away from using the Signal directly).",
       "revId": "0feaad6e267be8e4a8704615e6ffb9a6df9a5c70",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380f7551_753e95c8",
+        "filename": "rtc_base/openssl_adapter_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-10-14T13:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3db84d_08fc95f6",
+      "revId": "0feaad6e267be8e4a8704615e6ffb9a6df9a5c70",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
