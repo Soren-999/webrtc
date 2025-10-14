@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02925ef6_8643bc48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-14T07:12:42Z",
+      "side": 1,
+      "message": "Please add this to test/compile_all_headers.cc - our guard against mocks that turn bad. (It\u0027s happened).",
+      "revId": "73df3416b599245ffc56cac85d1a927cb5fb272d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
