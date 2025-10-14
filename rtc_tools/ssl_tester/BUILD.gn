@@ -1,0 +1,43 @@
+# Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+#
+# Use of this source code is governed by a BSD-style license
+# that can be found in the LICENSE file in the root of the source
+# tree. An additional intellectual property rights grant can be found
+# in the file PATENTS.  All contributing project authors may
+# be found in the AUTHORS file in the root of the source tree.
+
+import("../../webrtc.gni")
+
+if (is_mac) {
+  rtc_executable("ssl_tester") {
+    sources = [
+      "apple_ssl_certificate_verifier.h",
+      "apple_ssl_certificate_verifier.mm",
+      "ssl_tester.cc",
+    ]
+    deps = [
+      "../../api/units:time_delta",
+      "../../rtc_base:logging",
+      "../../rtc_base:rtc_event",
+      "../../rtc_base:socket",
+      "../../rtc_base:socket_address",
+      "../../rtc_base:ssl",
+      "../../rtc_base:ssl_adapter",
+      "../../rtc_base:threading",
+      "../../rtc_base:timeutils",
+      "../../rtc_base/synchronization:mutex",
+      "../../rtc_base/third_party/sigslot",
+      "../../sdk:helpers_objc",
+      "//third_party/abseil-cpp/absl/cleanup",
+      "//third_party/abseil-cpp/absl/flags:flag",
+      "//third_party/abseil-cpp/absl/flags:parse",
+      "//third_party/abseil-cpp/absl/flags:usage",
+      "//third_party/boringssl",
+    ]
+
+    frameworks = [
+      "Foundation.framework",
+      "Security.framework",
+    ]
+  }
+}

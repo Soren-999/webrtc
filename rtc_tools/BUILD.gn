@@ -45,6 +45,9 @@ group("rtc_tools") {
   if (!build_with_chromium && rtc_enable_grpc) {
     deps += [ "data_channel_benchmark" ]
   }
+  if (is_mac) {
+    deps += [ "ssl_tester" ]
+  }
 }
 
 rtc_library("video_file_reader") {
@@ -326,7 +329,6 @@ if (!build_with_chromium) {
         "../call:call_interfaces",
         "../logging:ice_log",
         "../logging:rtc_event_audio",
-        "../logging:rtc_event_audio",
         "../logging:rtc_event_bwe",
         "../logging:rtc_event_generic_packet_events",
         "../logging:rtc_event_log_parser",
@@ -603,7 +605,6 @@ if (rtc_include_tests) {
           "../api/audio:audio_frame_api",
           "../common_audio",
           "../modules/audio_processing",
-          "../modules/audio_processing:audioproc_debug_proto",
           "../modules/audio_processing:audioproc_debug_proto",
           "../modules/audio_processing:audioproc_protobuf_utils",
           "../rtc_base:checks",
