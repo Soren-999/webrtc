@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee59cbc_ec540428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-10-14T10:25:39Z",
+      "side": 1,
+      "message": "This CL is another change related to avoiding the use of WebRTC’s embedded SSL Root CAs.\n\nI’ve added a brief description in the issue tracker as well as in the commit message, but please let me know if this change requires a design document or a more detailed explanation.\n\nA sample usage of this CL can be found here: https://webrtc-review.googlesource.com/c/src/+/416881 — though I don’t think we need to include it in the codebase.",
+      "revId": "9838fa64960ed54b225bd1e8fa327fc289f30a92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
