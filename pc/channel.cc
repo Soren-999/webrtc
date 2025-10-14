@@ -1215,6 +1215,7 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
     }
   }
 
+  RTC_LOG(LS_ERROR) << "DEBUG: SetSenderParameters";
   if (!media_send_channel()->SetSenderParameters(send_params)) {
     error_desc = StringFormat(
         "Failed to set remote video description send parameters for m-section "
@@ -1224,6 +1225,7 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
   }
   if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
     recv_params.extensions = send_params.extensions;
+    RTC_LOG(LS_ERROR) << "DEBUG: SetReceiverParameters";
     if (!media_receive_channel()->SetReceiverParameters(recv_params)) {
       error_desc = StringFormat(
           "Failed to set recv parameters for m-section with mid='%s'.",
@@ -1231,13 +1233,14 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
       return false;
     }
     last_recv_params_ = recv_params;
+    // adjust receive streams based on send codec
+    RTC_LOG(LS_ERROR) << "DEBUG: Set receiver feedback parameters";
+    media_receive_channel()->SetReceiverFeedbackParameters(
+        media_send_channel()->SendCodecHasLntf(),
+        media_send_channel()->SendCodecHasNack(),
+        media_send_channel()->SendCodecRtcpMode(),
+        media_send_channel()->SendCodecRtxTime());
   }
-  // adjust receive streams based on send codec
-  media_receive_channel()->SetReceiverFeedbackParameters(
-      media_send_channel()->SendCodecHasLntf(),
-      media_send_channel()->SendCodecHasNack(),
-      media_send_channel()->SendCodecRtcpMode(),
-      media_send_channel()->SendCodecRtxTime());
   last_send_params_ = send_params;
 
   return UpdateRemoteStreams_w(content, type, error_desc);
