@@ -3564,6 +3564,9 @@ bool WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::ReconfigureCodecs(
   }
 
   if (config_.rtp.nack.rtp_history_ms != new_history_ms) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Set nack history from codec, old "
+                      << config_.rtp.nack.rtp_history_ms << " new "
+                      << new_history_ms;
     config_.rtp.nack.rtp_history_ms = new_history_ms;
     stream_->SetNackHistory(TimeDelta::Millis(new_history_ms));
   }
@@ -3607,6 +3610,7 @@ void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::SetFeedbackParameters(
     std::optional<int> rtx_time) {
   RTC_DCHECK(stream_);
 
+  RTC_CHECK(config_.rtp.rtcp_mode == rtcp_mode);
   if (config_.rtp.rtcp_mode != rtcp_mode) {
     config_.rtp.rtcp_mode = rtcp_mode;
     stream_->SetRtcpMode(rtcp_mode);
@@ -3616,11 +3620,20 @@ void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::SetFeedbackParameters(
       flexfec_stream_->SetRtcpMode(rtcp_mode);
     }
   }
+  // DEBUG: The theory is that LNTF and NACK are consistent across
+  // all codecs (not codec specific in SDP), so they should never change.
+  RTC_CHECK(config_.rtp.lntf.enabled == lntf_enabled);
+  RTC_LOG(LS_ERROR) << "DEBUG: Old nack history "
+                    << config_.rtp.nack.rtp_history_ms << " new flag "
+                    << nack_enabled;
+  RTC_CHECK((config_.rtp.nack.rtp_history_ms == 0 && !nack_enabled) ||
+            (config_.rtp.nack.rtp_history_ms > 0 && nack_enabled));
 
   config_.rtp.lntf.enabled = lntf_enabled;
   stream_->SetLossNotificationEnabled(lntf_enabled);
 
   int nack_history_ms = nack_enabled ? rtx_time.value_or(kNackHistoryMs) : 0;
+  RTC_CHECK(config_.rtp.nack.rtp_history_ms == nack_history_ms);
   config_.rtp.nack.rtp_history_ms = nack_history_ms;
   stream_->SetNackHistory(TimeDelta::Millis(nack_history_ms));
 }
