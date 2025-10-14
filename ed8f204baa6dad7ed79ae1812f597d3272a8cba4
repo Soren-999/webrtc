@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992fbc97_d1ba0a11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-10-14T23:00:51Z",
+      "side": 1,
+      "message": "Hi, I\u0027d like to discuss migrating from `absl::string_view` to `std::string_view` in the WebRTC codebase.\nThe migration should be straightforward since `absl::string_view` has been an alias of `std::string_view` since C++17, and WebRTC now compiles with C++20.\nAlso, Chromium recommends using [`std::string_view`](https://chromium.googlesource.com/chromium/src/+/HEAD/styleguide/c++/c++-features.md?pli\u003d1#string_view-banned) instead of `absl::string_view`.\n\nWhat do you think?",
+      "revId": "ed8f204baa6dad7ed79ae1812f597d3272a8cba4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
