@@ -16,6 +16,23 @@
       "message": "Deleting code is so much fun.",
       "revId": "34b4b261d8480ba47b40e0cc2b30d8b6ca651939",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f796ef3e_48ae26c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-14T10:11:03Z",
+      "side": 1,
+      "message": "Bots are red",
+      "revId": "34b4b261d8480ba47b40e0cc2b30d8b6ca651939",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
