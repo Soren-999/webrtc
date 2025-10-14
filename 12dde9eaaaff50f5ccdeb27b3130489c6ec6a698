@@ -34,6 +34,24 @@
       "parentUuid": "1d8b5655_030b5087",
       "revId": "12dde9eaaaff50f5ccdeb27b3130489c6ec6a698",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1a6269_263fe87d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-14T07:43:20Z",
+      "side": 1,
+      "message": "Yes. Add a test case that exercises this code path; then add a comment saying that you have manually verified that this test crashes when this patch is not applied (and a reference to the bug).\n\nIf you already have a test that crashes when rtc_builtin_ssl_root_certificates \u003d false, just add a comment to that pointing to this bug.",
+      "parentUuid": "7a8a9ddf_990a6484",
+      "revId": "12dde9eaaaff50f5ccdeb27b3130489c6ec6a698",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
