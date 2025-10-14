@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22d7136_6905746d",
+        "filename": "rtc_base/openssl_adapter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-14T15:01:01Z",
+      "side": 1,
+      "message": "drive-by - shouldn\u0027t `custom_cert_verifier_status_` be checked first?",
+      "revId": "1bd788dc0027ba8836f8a170c25b03d0a0cf7f89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a333caf_8f7c0325",
+        "filename": "rtc_base/openssl_adapter_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-14T15:01:01Z",
+      "side": 1,
+      "message": "`RTC_DLOG()` for these? (do we need to print this for every test the code runs in?)",
+      "revId": "1bd788dc0027ba8836f8a170c25b03d0a0cf7f89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
