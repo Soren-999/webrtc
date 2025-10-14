@@ -31,7 +31,6 @@ on a monolithic Abseil build target that will generate a shared library.
 * `absl::InlinedVector`
 * `absl_nonnull` and `absl_nullable`
 * `absl::WrapUnique`
-* `absl::string_view`
 * The functions in `absl/strings/ascii.h`, `absl/strings/match.h`,
   and `absl/strings/str_replace.h`.
 * The functions in `absl/strings/escaping.h`.
@@ -59,6 +58,11 @@ on a monolithic Abseil build target that will generate a shared library.
 ### `absl::optional` and `absl::variant`
 
 *Use `std::optional` and `std::variant` directly.*
+
+### `absl::string_view`
+
+Use `std::string_view` directly. Note that the existing codebase
+may still use `absl::string_view`, but cleanup of those uses is ongoing.
 
 ### `absl::Span`
 
