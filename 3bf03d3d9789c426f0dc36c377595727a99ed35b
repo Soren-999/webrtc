@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5923d9b3_e53a62a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-14T07:45:46Z",
+      "side": 1,
+      "message": "Cleanup is good for your health!",
+      "revId": "3bf03d3d9789c426f0dc36c377595727a99ed35b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63629ea5_6930288c",
+        "filename": "test/peer_scenario/tests/bwe_ramp_up_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-14T07:45:46Z",
+      "side": 1,
+      "message": "```suggestion\n  // the inbound-rtp stats entry from being created.\n```",
+      "revId": "3bf03d3d9789c426f0dc36c377595727a99ed35b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
