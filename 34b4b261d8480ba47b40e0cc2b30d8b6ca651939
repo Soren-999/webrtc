@@ -33,6 +33,51 @@
       "message": "Bots are red",
       "revId": "34b4b261d8480ba47b40e0cc2b30d8b6ca651939",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1f0cea_ec875cdf",
+        "filename": "pc/channel.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-14T10:11:23Z",
+      "side": 1,
+      "message": "DEBUG!",
+      "fixSuggestions": [
+        {
+          "fixId": "2c2d0ae4_61a9146d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/channel.cc",
+              "range": {
+                "startLine": 1209,
+                "startChar": 0,
+                "endLine": 1210,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/channel.cc",
+              "range": {
+                "startLine": 1219,
+                "startChar": 0,
+                "endLine": 1220,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "34b4b261d8480ba47b40e0cc2b30d8b6ca651939",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
