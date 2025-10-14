@@ -22,6 +22,30 @@
       },
       "revId": "6d41e03c162da997c60c29e90257d747764f1334",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c77154_1c390fad",
+        "filename": "video/config/video_encoder_config.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-10-14T14:58:52Z",
+      "side": 1,
+      "message": "removed logging of unset value.",
+      "parentUuid": "db4fa9cb_9b74737f",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "6d41e03c162da997c60c29e90257d747764f1334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
