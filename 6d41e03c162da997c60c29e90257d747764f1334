@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4fa9cb_9b74737f",
+        "filename": "video/config/video_encoder_config.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-14T08:22:33Z",
+      "side": 1,
+      "message": "nit: the extra concatenation seems redundant? e.g. can just do\n`ss \u003c\u003c \", scale_down_to: N/A\";`\n...or omit the line entirely if the value is not present.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "6d41e03c162da997c60c29e90257d747764f1334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
