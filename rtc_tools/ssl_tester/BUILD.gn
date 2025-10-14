@@ -1,0 +1,106 @@
+# Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+#
+# Use of this source code is governed by a BSD-style license
+# that can be found in the LICENSE file in the root of the source
+# tree. An additional intellectual property rights grant can be found
+# in the file PATENTS.  All contributing project authors may
+# be found in the AUTHORS file in the root of the source tree.
+
+import("../../webrtc.gni")
+
+if (is_android) {
+  import("//third_party/jni_zero/jni_zero.gni")
+}
+
+rtc_library("ssl_certificate_verifier_factory") {
+  sources = [
+    "ssl_certificate_verifier_factory.cc",
+    "ssl_certificate_verifier_factory.h",
+  ]
+  deps = [
+    "../../rtc_base:logging",
+    "../../rtc_base:ssl",
+  ]
+}
+
+if (is_linux && !is_android) {
+  rtc_library("ssl_certificate_verifier_linux") {
+    sources = [ "ssl_certificate_verifier_linux.cc" ]
+    deps = [
+      ":ssl_certificate_verifier_factory",
+      "../../rtc_base:logging",
+      "../../rtc_base:ssl",
+      "//third_party/abseil-cpp/absl/cleanup",
+      "//third_party/abseil-cpp/absl/strings:string_view",
+    ]
+  }
+} else if (is_android) {
+  generate_jar_jni("ssl_tester_system_jni") {
+    classes = [
+      "java/io/ByteArrayInputStream.class",
+      "java/security/cert/CertificateFactory.class",
+      "java/security/cert/X509Certificate.class",
+      "javax/net/ssl/TrustManagerFactory.class",
+      "javax/net/ssl/X509TrustManager.class",
+    ]
+
+    # Unchecked exceptions are required since checkServerTrusted throws on error.
+    unchecked_exceptions = true
+    visibility = [ ":*" ]
+  }
+
+  rtc_library("ssl_certificate_verifier_android") {
+    sources = [ "ssl_certificate_verifier_android.cc" ]
+    deps = [
+      ":ssl_certificate_verifier_factory",
+      ":ssl_tester_system_jni",
+      "../../rtc_base:logging",
+      "../../sdk/android:native_api_jni",
+      "//third_party/jni_zero",
+    ]
+  }
+} else if (is_mac) {
+  rtc_library("ssl_certificate_verifier_apple") {
+    sources = [ "ssl_certificate_verifier_apple.mm" ]
+    deps = [
+      ":ssl_certificate_verifier_factory",
+      "../../sdk:helpers_objc",
+    ]
+  }
+}
+
+rtc_executable("ssl_tester") {
+  sources = [ "ssl_tester.cc" ]
+  deps = [
+    ":ssl_certificate_verifier_factory",
+    "../../api/units:time_delta",
+    "../../rtc_base:logging",
+    "../../rtc_base:rtc_event",
+    "../../rtc_base:socket",
+    "../../rtc_base:socket_address",
+    "../../rtc_base:ssl",
+    "../../rtc_base:ssl_adapter",
+    "../../rtc_base:threading",
+    "../../rtc_base:timeutils",
+    "../../rtc_base/synchronization:mutex",
+    "../../rtc_base/third_party/sigslot",
+    "//third_party/abseil-cpp/absl/cleanup",
+    "//third_party/abseil-cpp/absl/flags:flag",
+    "//third_party/abseil-cpp/absl/flags:parse",
+    "//third_party/abseil-cpp/absl/flags:usage",
+    "//third_party/boringssl",
+  ]
+
+  if (is_linux && !is_android) {
+    deps += [ ":ssl_certificate_verifier_linux" ]
+  } else if (is_android) {
+    deps += [ ":ssl_certificate_verifier_android" ]
+  } else if (is_mac) {
+    deps += [ ":ssl_certificate_verifier_apple" ]
+
+    frameworks = [
+      "Foundation.framework",
+      "Security.framework",
+    ]
+  }
+}
