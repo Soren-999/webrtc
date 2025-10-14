@@ -15,9 +15,9 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_identity.h"
@@ -28,7 +28,7 @@ class FakeSSLCertificate : public SSLCertificate {
  public:
   // SHA-1 is the default digest algorithm because it is available in all build
   // configurations used for unit testing.
-  explicit FakeSSLCertificate(absl::string_view pem_string);
+  explicit FakeSSLCertificate(std::string_view pem_string);
 
   FakeSSLCertificate(const FakeSSLCertificate&);
   ~FakeSSLCertificate() override;
@@ -39,12 +39,11 @@ class FakeSSLCertificate : public SSLCertificate {
   void ToDER(Buffer* der_buffer) const override;
   int64_t CertificateExpirationTime() const override;
   bool GetSignatureDigestAlgorithm(std::string* algorithm) const override;
-  bool ComputeDigest(absl::string_view algorithm,
-                     Buffer& digest) const override;
+  bool ComputeDigest(std::string_view algorithm, Buffer& digest) const override;
 
   void SetCertificateExpirationTime(int64_t expiration_time);
 
-  void set_digest_algorithm(absl::string_view algorithm);
+  void set_digest_algorithm(std::string_view algorithm);
 
  private:
   std::string pem_string_;
@@ -55,7 +54,7 @@ class FakeSSLCertificate : public SSLCertificate {
 
 class FakeSSLIdentity : public SSLIdentity {
  public:
-  explicit FakeSSLIdentity(absl::string_view pem_string);
+  explicit FakeSSLIdentity(std::string_view pem_string);
   // For a certificate chain.
   explicit FakeSSLIdentity(const std::vector<std::string>& pem_strings);
   explicit FakeSSLIdentity(const FakeSSLCertificate& cert);

@@ -10,8 +10,8 @@
 #include "rtc_base/experiments/field_trial_units.h"
 
 #include <optional>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/units/data_rate.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
@@ -28,7 +28,7 @@ struct DummyExperiment {
   FieldTrialOptional<DataSize> max_buffer =
       FieldTrialOptional<DataSize>("b", std::nullopt);
 
-  explicit DummyExperiment(absl::string_view field_trial) {
+  explicit DummyExperiment(std::string_view field_trial) {
     ParseFieldTrial({&target_rate, &max_buffer, &period}, field_trial);
   }
 };

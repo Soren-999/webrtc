@@ -13,9 +13,8 @@
 
 #include <limits>
 #include <optional>
+#include <string_view>
 #include <type_traits>
-
-#include "absl/strings/string_view.h"
 
 namespace webrtc {
 
@@ -26,7 +25,7 @@ namespace webrtc {
 // are disabled in WebRTC.
 //
 // Integers are parsed using:
-//   std::optional<int-type> StringToNumber(absl::string_view str,
+//   std::optional<int-type> StringToNumber(std::string_view str,
 //                                           int base = 10);
 //
 // These functions parse a value from the beginning of a string into one of the
@@ -43,17 +42,17 @@ namespace string_to_number_internal {
 using unsigned_type = unsigned long long;  // NOLINT(runtime/int)
 using signed_type = long long;             // NOLINT(runtime/int)
 
-std::optional<signed_type> ParseSigned(absl::string_view str, int base);
-std::optional<unsigned_type> ParseUnsigned(absl::string_view str, int base);
+std::optional<signed_type> ParseSigned(std::string_view str, int base);
+std::optional<unsigned_type> ParseUnsigned(std::string_view str, int base);
 
 template <typename T>
-std::optional<T> ParseFloatingPoint(absl::string_view str);
+std::optional<T> ParseFloatingPoint(std::string_view str);
 }  // namespace string_to_number_internal
 
 template <typename T>
 typename std::enable_if<std::is_integral<T>::value && std::is_signed<T>::value,
                         std::optional<T>>::type
-StringToNumber(absl::string_view str, int base = 10) {
+StringToNumber(std::string_view str, int base = 10) {
   using string_to_number_internal::signed_type;
   static_assert(
       std::numeric_limits<T>::max() <=
@@ -74,7 +73,7 @@ template <typename T>
 typename std::enable_if<std::is_integral<T>::value &&
                             std::is_unsigned<T>::value,
                         std::optional<T>>::type
-StringToNumber(absl::string_view str, int base = 10) {
+StringToNumber(std::string_view str, int base = 10) {
   using string_to_number_internal::unsigned_type;
   static_assert(std::numeric_limits<T>::max() <=
                     std::numeric_limits<unsigned_type>::max(),
@@ -91,7 +90,7 @@ StringToNumber(absl::string_view str, int base = 10) {
 template <typename T>
 typename std::enable_if<std::is_floating_point<T>::value,
                         std::optional<T>>::type
-StringToNumber(absl::string_view str, int /* base */ = 10) {
+StringToNumber(std::string_view str, int /* base */ = 10) {
   static_assert(
       std::numeric_limits<T>::max() <= std::numeric_limits<long double>::max(),
       "StringToNumber only supports floating-point numbers as large "

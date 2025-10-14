@@ -15,8 +15,8 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/ssl_identity.h"
 
@@ -35,7 +35,7 @@ class OpenSSLKeyPair final {
   // Constructs a key pair from the private key PEM string. This must not result
   // in missing public key parameters. Returns null on error.
   static std::unique_ptr<OpenSSLKeyPair> FromPrivateKeyPEMString(
-      absl::string_view pem_string);
+      std::string_view pem_string);
 
   ~OpenSSLKeyPair();
 

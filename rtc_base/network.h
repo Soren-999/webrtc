@@ -16,12 +16,12 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/base/nullability.h"
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
 #include "api/field_trials_view.h"
@@ -64,15 +64,15 @@ bool CompareNetworks(const std::unique_ptr<Network>& a,
 // Makes a string key for this network. Used in the network manager's maps.
 // Network objects are keyed on interface name, network prefix and the
 // length of that prefix.
-std::string MakeNetworkKey(absl::string_view name,
+std::string MakeNetworkKey(std::string_view name,
                            const IPAddress& prefix,
                            int prefix_length);
 
 // Utility function that attempts to determine an adapter type by an interface
 // name (e.g., "wlan0"). Can be used by NetworkManager subclasses when other
 // mechanisms fail to determine the type.
-RTC_EXPORT AdapterType GetAdapterTypeFromName(absl::string_view network_name);
-RTC_EXPORT AdapterType GetAdapterTypeFromName(absl::string_view network_name);
+RTC_EXPORT AdapterType GetAdapterTypeFromName(std::string_view network_name);
+RTC_EXPORT AdapterType GetAdapterTypeFromName(std::string_view network_name);
 
 class DefaultLocalAddressProvider {
  public:
@@ -211,8 +211,8 @@ class RTC_EXPORT NetworkManager : public DefaultLocalAddressProvider,
 // Represents a Unix-type network interface, with a name and single address.
 class RTC_EXPORT Network {
  public:
-  Network(absl::string_view name,
-          absl::string_view description,
+  Network(std::string_view name,
+          std::string_view description,
           const IPAddress& prefix,
           int prefix_length)
       : Network(name,
@@ -221,8 +221,8 @@ class RTC_EXPORT Network {
                 prefix_length,
                 ADAPTER_TYPE_UNKNOWN) {}
 
-  Network(absl::string_view name,
-          absl::string_view description,
+  Network(std::string_view name,
+          std::string_view description,
           const IPAddress& prefix,
           int prefix_length,
           AdapterType type);
@@ -469,8 +469,8 @@ class RTC_EXPORT NetworkManagerBase : public NetworkManager {
   // refactoring of the interface GetNetworks method.
   const std::vector<Network*>& GetNetworksInternal() const { return networks_; }
 
-  std::unique_ptr<Network> CreateNetwork(absl::string_view name,
-                                         absl::string_view description,
+  std::unique_ptr<Network> CreateNetwork(std::string_view name,
+                                         std::string_view description,
                                          const IPAddress& prefix,
                                          int prefix_length,
                                          AdapterType type) const;

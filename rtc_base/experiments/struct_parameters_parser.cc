@@ -13,11 +13,11 @@
 #include <cstddef>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/strings/str_cat.h"
-#include "absl/strings/string_view.h"
 #include "api/units/data_rate.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
@@ -28,9 +28,9 @@
 
 namespace webrtc {
 namespace {
-size_t FindOrEnd(absl::string_view str, size_t start, char delimiter) {
+size_t FindOrEnd(std::string_view str, size_t start, char delimiter) {
   size_t pos = str.find(delimiter, start);
-  pos = (pos == absl::string_view::npos) ? str.length() : pos;
+  pos = (pos == std::string_view::npos) ? str.length() : pos;
   return pos;
 }
 }  // namespace
@@ -66,7 +66,7 @@ inline void StringEncode(std::string* sb, std::optional<T> val) {
 }
 }  // namespace
 template <typename T>
-bool TypedParser<T>::Parse(absl::string_view src, void* target) {
+bool TypedParser<T>::Parse(std::string_view src, void* target) {
   auto parsed = ParseTypedParameter<T>(std::string(src));
   if (parsed.has_value())
     *reinterpret_cast<T*>(target) = *parsed;
@@ -97,15 +97,15 @@ StructParametersParser::StructParametersParser(
     std::vector<struct_parser_impl::MemberParameter> members)
     : members_(std::move(members)) {}
 
-void StructParametersParser::Parse(absl::string_view src) {
+void StructParametersParser::Parse(std::string_view src) {
   size_t i = 0;
   while (i < src.length()) {
     size_t val_end = FindOrEnd(src, i, ',');
     size_t colon_pos = FindOrEnd(src, i, ':');
     size_t key_end = std::min(val_end, colon_pos);
     size_t val_begin = key_end + 1u;
-    absl::string_view key(src.substr(i, key_end - i));
-    absl::string_view opt_value;
+    std::string_view key(src.substr(i, key_end - i));
+    std::string_view opt_value;
     if (val_end >= val_begin)
       opt_value = src.substr(val_begin, val_end - val_begin);
     i = val_end + 1u;

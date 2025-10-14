@@ -18,9 +18,9 @@
 #include <string.h>
 
 #include <memory>
+#include <string_view>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/location.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/time_delta.h"
@@ -44,7 +44,7 @@ int TaskQueuePriorityToGCD(TaskQueueFactory::Priority priority) {
 
 class TaskQueueGcd final : public TaskQueueBase {
  public:
-  TaskQueueGcd(absl::string_view queue_name, int gcd_priority);
+  TaskQueueGcd(std::string_view queue_name, int gcd_priority);
 
   void Delete() override;
 
@@ -75,7 +75,7 @@ class TaskQueueGcd final : public TaskQueueBase {
   bool is_active_;
 };
 
-TaskQueueGcd::TaskQueueGcd(absl::string_view queue_name, int gcd_priority)
+TaskQueueGcd::TaskQueueGcd(std::string_view queue_name, int gcd_priority)
     : queue_(RTCDispatchQueueCreateWithTarget(
           std::string(queue_name).c_str(),
           DISPATCH_QUEUE_SERIAL,
@@ -146,7 +146,7 @@ void TaskQueueGcd::DeleteQueue(void* task_queue) {
 class TaskQueueGcdFactory final : public TaskQueueFactory {
  public:
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> CreateTaskQueue(
-      absl::string_view name,
+      std::string_view name,
       Priority priority) const override {
     return std::unique_ptr<TaskQueueBase, TaskQueueDeleter>(
         new TaskQueueGcd(name, TaskQueuePriorityToGCD(priority)));

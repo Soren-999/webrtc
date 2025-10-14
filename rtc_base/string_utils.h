@@ -14,7 +14,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "absl/strings/string_view.h"
+#include <string_view>
 
 #if defined(WEBRTC_WIN)
 #include <malloc.h>
@@ -33,20 +33,20 @@ namespace webrtc {
 
 const size_t SIZE_UNKNOWN = static_cast<size_t>(-1);
 
-// An absl::string_view comparator functor for use with container types such as
+// An std::string_view comparator functor for use with container types such as
 // std::map that support heterogenous lookup.
 //
 // Example usage:
 // std::map<std::string, int, AbslStringViewCmp> my_map;
 struct AbslStringViewCmp {
   using is_transparent = void;
-  bool operator()(absl::string_view a, absl::string_view b) const {
+  bool operator()(std::string_view a, std::string_view b) const {
     return a < b;
   }
 };
 
 // Safe version of strncpy that always nul-terminate.
-size_t strcpyn(char* buffer, size_t buflen, absl::string_view source);
+size_t strcpyn(char* buffer, size_t buflen, std::string_view source);
 
 ///////////////////////////////////////////////////////////////////////////////
 // UTF helpers (Windows only)
@@ -65,7 +65,7 @@ inline std::wstring ToUtf16(const char* utf8, size_t len) {
   return ws;
 }
 
-inline std::wstring ToUtf16(absl::string_view str) {
+inline std::wstring ToUtf16(std::string_view str) {
   return ToUtf16(str.data(), str.length());
 }
 

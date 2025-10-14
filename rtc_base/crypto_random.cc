@@ -17,9 +17,9 @@
 #include <limits>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/synchronization/mutex.h"
@@ -158,7 +158,7 @@ bool CreateRandomString(size_t len, std::string* str) {
   return CreateRandomString(len, kBase64, 64, str);
 }
 
-bool CreateRandomString(size_t len, absl::string_view table, std::string* str) {
+bool CreateRandomString(size_t len, std::string_view table, std::string* str) {
   return CreateRandomString(len, table.data(), static_cast<int>(table.size()),
                             str);
 }

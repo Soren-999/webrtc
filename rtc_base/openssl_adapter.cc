@@ -22,11 +22,11 @@
 #include <ctime>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/memory/memory.h"
-#include "absl/strings/string_view.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/units/time_delta.h"
 #include "rtc_base/async_socket.h"
@@ -263,7 +263,7 @@ void OpenSSLAdapter::SetRole(SSLRole role) {
   role_ = role;
 }
 
-int OpenSSLAdapter::StartSSL(absl::string_view hostname) {
+int OpenSSLAdapter::StartSSL(std::string_view hostname) {
   if (state_ != SSL_NONE)
     return -1;
 
@@ -433,7 +433,7 @@ int OpenSSLAdapter::ContinueSSL() {
   return 0;
 }
 
-void OpenSSLAdapter::Error(absl::string_view context, int err, bool signal) {
+void OpenSSLAdapter::Error(std::string_view context, int err, bool signal) {
   RTC_LOG(LS_WARNING) << "OpenSSLAdapter::Error(" << context << ", " << err
                       << ")";
   state_ = SSL_ERROR;
@@ -755,7 +755,7 @@ void OpenSSLAdapter::OnCloseEvent(Socket* socket, int err) {
   AsyncSocketAdapter::OnCloseEvent(socket, err);
 }
 
-bool OpenSSLAdapter::SSLPostConnectionCheck(SSL* ssl, absl::string_view host) {
+bool OpenSSLAdapter::SSLPostConnectionCheck(SSL* ssl, std::string_view host) {
   bool is_valid_cert_name =
       openssl::VerifyPeerCertMatchesHost(ssl, host) &&
       (SSL_get_verify_result(ssl) == X509_V_OK || custom_cert_verifier_status_);

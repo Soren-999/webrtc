@@ -14,8 +14,8 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/units/data_size.h"
 #include "rtc_base/experiments/struct_parameters_parser.h"
@@ -29,7 +29,7 @@ struct CongestionWindowConfig {
   std::optional<DataSize> initial_data_window;
   bool drop_frame_only = false;
   std::unique_ptr<StructParametersParser> Parser();
-  static CongestionWindowConfig Parse(absl::string_view config);
+  static CongestionWindowConfig Parse(std::string_view config);
 };
 
 struct VideoRateControlConfig {

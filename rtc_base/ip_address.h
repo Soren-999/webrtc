@@ -14,8 +14,8 @@
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/byte_order.h"
 #include "rtc_base/net_helpers.h"
 #include "rtc_base/system/rtc_export.h"
@@ -166,8 +166,8 @@ class RTC_EXPORT InterfaceAddress : public IPAddress {
 };
 
 bool IPFromAddrInfo(struct addrinfo* info, IPAddress* out);
-RTC_EXPORT bool IPFromString(absl::string_view str, IPAddress* out);
-RTC_EXPORT bool IPFromString(absl::string_view str,
+RTC_EXPORT bool IPFromString(std::string_view str, IPAddress* out);
+RTC_EXPORT bool IPFromString(std::string_view str,
                              int flags,
                              InterfaceAddress* out);
 bool IPIsAny(const IPAddress& ip);

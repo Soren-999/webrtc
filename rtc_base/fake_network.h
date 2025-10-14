@@ -14,11 +14,11 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/strings/str_cat.h"
-#include "absl/strings/string_view.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -63,13 +63,13 @@ class FakeNetworkManager : public NetworkManagerBase {
     AddInterface(iface, "test" + absl::StrCat(next_index_++));
   }
 
-  void AddInterface(const SocketAddress& iface, absl::string_view if_name) {
+  void AddInterface(const SocketAddress& iface, std::string_view if_name) {
     AddInterface(iface, if_name, ADAPTER_TYPE_UNKNOWN);
   }
 
   void AddInterface(
       const SocketAddress& iface,
-      absl::string_view if_name,
+      std::string_view if_name,
       AdapterType type,
       std::optional<AdapterType> underlying_vpn_adapter_type = std::nullopt) {
     SocketAddress address(if_name, 0);

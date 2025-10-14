@@ -14,8 +14,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -35,7 +35,7 @@ class RTC_EXPORT SocketAddress {
   // Creates the address with the given host and port. Host may be a
   // literal IP string or a hostname to be resolved later.
   // DCHECKs that port is in valid range (0 to 2^16-1).
-  SocketAddress(absl::string_view hostname, int port);
+  SocketAddress(std::string_view hostname, int port);
 
   // Creates the address with the given IP and port.
   // IP is given as an integer in host byte order. V4 only, to be deprecated.
@@ -70,7 +70,7 @@ class RTC_EXPORT SocketAddress {
 
   // Changes the hostname of this address to the given one.
   // Does not resolve the address; use Resolve to do so.
-  void SetIP(absl::string_view hostname);
+  void SetIP(std::string_view hostname);
 
   // Sets the IP address while retaining the hostname.  Useful for bypassing
   // DNS for a pre-resolved IP.
@@ -130,7 +130,7 @@ class RTC_EXPORT SocketAddress {
   std::string ToSensitiveNameAndAddressString() const;
 
   // Parses hostname:port and [hostname]:port.
-  bool FromString(absl::string_view str);
+  bool FromString(std::string_view str);
 
   // Determines whether this represents a missing / any IP address.
   // That is, 0.0.0.0 or ::.

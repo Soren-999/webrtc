@@ -12,8 +12,8 @@
 
 #include <cstring>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/byte_order.h"
 #include "rtc_base/net_helpers.h"
 #include "test/gtest.h"
@@ -124,7 +124,7 @@ bool AreEqual(const IPAddress& addr, const IPAddress& addr2) {
   return true;
 }
 
-bool BrokenIPStringFails(absl::string_view broken) {
+bool BrokenIPStringFails(std::string_view broken) {
   IPAddress addr(0);  // Intentionally make it v4.
   if (IPFromString(kIPv4BrokenString1, &addr)) {
     return false;
@@ -132,13 +132,13 @@ bool BrokenIPStringFails(absl::string_view broken) {
   return addr.family() == AF_UNSPEC;
 }
 
-bool CheckMaskCount(absl::string_view mask, int expected_length) {
+bool CheckMaskCount(std::string_view mask, int expected_length) {
   IPAddress addr;
   return IPFromString(mask, &addr) &&
          (expected_length == CountIPMaskBits(addr));
 }
 
-bool TryInvalidMaskCount(absl::string_view mask) {
+bool TryInvalidMaskCount(std::string_view mask) {
   // We don't care about the result at all, but we do want to know if
   // CountIPMaskBits is going to crash or infinite loop or something.
   IPAddress addr;
@@ -149,9 +149,9 @@ bool TryInvalidMaskCount(absl::string_view mask) {
   return true;
 }
 
-bool CheckTruncateIP(absl::string_view initial,
+bool CheckTruncateIP(std::string_view initial,
                      int truncate_length,
-                     absl::string_view expected_result) {
+                     std::string_view expected_result) {
   IPAddress addr, expected;
   IPFromString(initial, &addr);
   IPFromString(expected_result, &expected);

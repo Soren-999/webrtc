@@ -17,13 +17,13 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/algorithm/container.h"
 #include "absl/base/nullability.h"
 #include "absl/strings/match.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
 #include "api/field_trials_view.h"
@@ -234,7 +234,7 @@ bool CompareNetworks(const std::unique_ptr<Network>& a,
 }
 }  // namespace webrtc_network_internal
 
-std::string MakeNetworkKey(absl::string_view name,
+std::string MakeNetworkKey(std::string_view name,
                            const IPAddress& prefix,
                            int prefix_length) {
   StringBuilder ost;
@@ -243,8 +243,8 @@ std::string MakeNetworkKey(absl::string_view name,
 }
 // Test if the network name matches the type<number> pattern, e.g. eth0. The
 // matching is case-sensitive.
-bool MatchTypeNameWithIndexPattern(absl::string_view network_name,
-                                   absl::string_view type_name) {
+bool MatchTypeNameWithIndexPattern(std::string_view network_name,
+                                   std::string_view type_name) {
   if (!absl::StartsWith(network_name, type_name)) {
     return false;
   }
@@ -257,7 +257,7 @@ bool MatchTypeNameWithIndexPattern(absl::string_view network_name,
 // result of the downstream network filtering, see e.g.
 // BasicPortAllocatorSession::GetNetworks when
 // PORTALLOCATOR_DISABLE_COSTLY_NETWORKS is turned on.
-AdapterType GetAdapterTypeFromName(absl::string_view network_name) {
+AdapterType GetAdapterTypeFromName(std::string_view network_name) {
   if (MatchTypeNameWithIndexPattern(network_name, "lo")) {
     // Note that we have a more robust way to determine if a network interface
     // is a loopback interface by checking the flag IFF_LOOPBACK in ifa_flags of
@@ -329,8 +329,8 @@ NetworkManagerBase::enumeration_permission() const {
 }
 
 std::unique_ptr<Network> NetworkManagerBase::CreateNetwork(
-    absl::string_view name,
-    absl::string_view description,
+    std::string_view name,
+    std::string_view description,
     const IPAddress& prefix,
     int prefix_length,
     AdapterType type) const {
@@ -1102,8 +1102,8 @@ NetworkBindingResult BasicNetworkManager::BindSocketToNetwork(
   return network_monitor_->BindSocketToNetwork(socket_fd, address, if_name);
 }
 
-Network::Network(absl::string_view name,
-                 absl::string_view desc,
+Network::Network(std::string_view name,
+                 std::string_view desc,
                  const IPAddress& prefix,
                  int prefix_length,
                  AdapterType type)

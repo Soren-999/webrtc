@@ -16,8 +16,8 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/rtc_certificate.h"
@@ -29,33 +29,33 @@ namespace webrtc {
 
 struct RTC_EXPORT SSLFingerprint {
   // TODO(steveanton): Remove once downstream projects have moved off of this.
-  static SSLFingerprint* Create(absl::string_view algorithm,
+  static SSLFingerprint* Create(std::string_view algorithm,
                                 const SSLIdentity* identity);
   // TODO(steveanton): Rename to Create once projects have migrated.
   static std::unique_ptr<SSLFingerprint> CreateUnique(
-      absl::string_view algorithm,
+      std::string_view algorithm,
       const SSLIdentity& identity);
 
-  static std::unique_ptr<SSLFingerprint> Create(absl::string_view algorithm,
+  static std::unique_ptr<SSLFingerprint> Create(std::string_view algorithm,
                                                 const SSLCertificate& cert);
 
   // TODO(steveanton): Remove once downstream projects have moved off of this.
-  static SSLFingerprint* CreateFromRfc4572(absl::string_view algorithm,
-                                           absl::string_view fingerprint);
+  static SSLFingerprint* CreateFromRfc4572(std::string_view algorithm,
+                                           std::string_view fingerprint);
   // TODO(steveanton): Rename to CreateFromRfc4572 once projects have migrated.
   static std::unique_ptr<SSLFingerprint> CreateUniqueFromRfc4572(
-      absl::string_view algorithm,
-      absl::string_view fingerprint);
+      std::string_view algorithm,
+      std::string_view fingerprint);
 
   // Creates a fingerprint from a certificate, using the same digest algorithm
   // as the certificate's signature.
   static std::unique_ptr<SSLFingerprint> CreateFromCertificate(
       const RTCCertificate& cert);
 
-  SSLFingerprint(absl::string_view algorithm,
+  SSLFingerprint(std::string_view algorithm,
                  ArrayView<const uint8_t> digest_view);
   // TODO(steveanton): Remove once downstream projects have moved off of this.
-  SSLFingerprint(absl::string_view algorithm,
+  SSLFingerprint(std::string_view algorithm,
                  const uint8_t* digest_in,
                  size_t digest_len);
 

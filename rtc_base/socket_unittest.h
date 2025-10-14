@@ -12,8 +12,8 @@
 #define RTC_BASE_SOCKET_UNITTEST_H_
 
 #include <cstddef>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/socket_factory.h"
@@ -80,7 +80,7 @@ class SocketTest : public ::testing::Test {
  private:
   void ConnectInternal(const IPAddress& loopback);
   void ConnectWithDnsLookupInternal(const IPAddress& loopback,
-                                    absl::string_view host);
+                                    std::string_view host);
   void ConnectFailInternal(const IPAddress& loopback);
 
   void ConnectWithDnsLookupFailInternal(const IPAddress& loopback);

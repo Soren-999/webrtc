@@ -12,8 +12,8 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/task_queue/task_queue_test.h"
@@ -41,9 +41,9 @@ class StringPtrLogSink : public LogSink {
 
  private:
   void OnLogMessage(const std::string& message) override {
-    OnLogMessage(absl::string_view(message));
+    OnLogMessage(std::string_view(message));
   }
-  void OnLogMessage(absl::string_view message) override {
+  void OnLogMessage(std::string_view message) override {
     log_data_->append(message.begin(), message.end());
   }
   std::string* const log_data_;

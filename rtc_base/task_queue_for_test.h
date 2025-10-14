@@ -12,11 +12,11 @@
 #define RTC_BASE_TASK_QUEUE_FOR_TEST_H_
 
 #include <memory>
+#include <string_view>
 #include <utility>
 
 #include "absl/cleanup/cleanup.h"
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/function_view.h"
 #include "api/location.h"
 #include "api/task_queue/task_queue_base.h"
@@ -45,7 +45,7 @@ class TaskQueueForTest {
   explicit TaskQueueForTest(
       std::unique_ptr<TaskQueueBase, TaskQueueDeleter> task_queue);
   explicit TaskQueueForTest(
-      absl::string_view name = "TestQueue",
+      std::string_view name = "TestQueue",
       TaskQueueFactory::Priority priority = TaskQueueFactory::Priority::NORMAL);
   TaskQueueForTest(const TaskQueueForTest&) = delete;
   TaskQueueForTest& operator=(const TaskQueueForTest&) = delete;

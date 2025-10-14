@@ -12,8 +12,8 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -38,7 +38,7 @@ TEST(Base64Test, EncodeDecode) {
 TEST(Base64Test, DecodeCertificate) {
   // Certificate data often contains newlines, which are not valid base64
   // characters but parsable using the forgiving option.
-  constexpr absl::string_view kExampleCertificateData =
+  constexpr std::string_view kExampleCertificateData =
       "MIIB6TCCAVICAQYwDQYJKoZIhvcNAQEEBQAwWzELMAkGA1UEBhMCQVUxEzARBgNV\n"
       "BAgTClF1ZWVuc2xhbmQxGjAYBgNVBAoTEUNyeXB0U29mdCBQdHkgTHRkMRswGQYD\n"
       "VQQDExJUZXN0IENBICgxMDI0IGJpdCkwHhcNMDAxMDE2MjIzMTAzWhcNMDMwMTE0\n"
@@ -81,7 +81,7 @@ INSTANTIATE_TEST_SUITE_P(
     [](const auto& info) { return info.param.name; });
 
 TEST_P(Base64DecodeTest, TestDecodeStrict) {
-  absl::string_view data = GetParam().data;
+  std::string_view data = GetParam().data;
   EXPECT_THAT(Base64Decode(data, Base64DecodeOptions::kStrict),
               Eq(GetParam().result));
 }

@@ -11,8 +11,8 @@
 #define RTC_BASE_NET_HELPER_H_
 
 #include <optional>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/system/rtc_export.h"
 
 // This header contains helper functions and constants used by different types
@@ -36,11 +36,11 @@ constexpr int kTcpHeaderSize = 20;
 constexpr int kUdpHeaderSize = 8;
 
 // Get the transport layer overhead per packet based on the protocol.
-int GetProtocolOverhead(absl::string_view protocol);
+int GetProtocolOverhead(std::string_view protocol);
 
 // Helpers to convert ProtocolType to and from a string.
-absl::string_view ProtoToString(ProtocolType proto);
-std::optional<ProtocolType> StringToProto(absl::string_view proto_name);
+std::string_view ProtoToString(ProtocolType proto);
+std::optional<ProtocolType> StringToProto(std::string_view proto_name);
 
 }  //  namespace webrtc
 

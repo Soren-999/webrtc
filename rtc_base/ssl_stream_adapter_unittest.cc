@@ -26,12 +26,12 @@
 #include <memory>
 #include <set>
 #include <string>
+#include <string_view>
 #include <tuple>
 #include <utility>
 #include <vector>
 
 #include "absl/memory/memory.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/crypto/crypto_options.h"
 #include "api/field_trials.h"
@@ -253,7 +253,7 @@ class StreamWrapper : public StreamInterface {
 class SSLDummyStream final : public StreamInterface {
  public:
   SSLDummyStream(SSLStreamAdapterTestBase* test,
-                 absl::string_view side,
+                 std::string_view side,
                  StreamWrapper* in,
                  StreamWrapper* out)
       : test_base_(test), side_(side), in_(in), out_(out), first_packet_(true) {
@@ -409,8 +409,8 @@ constexpr size_t kDefaultBufferSize = 2048;
 class SSLStreamAdapterTestBase : public ::testing::Test,
                                  public sigslot::has_slots<> {
  public:
-  SSLStreamAdapterTestBase(absl::string_view client_cert_pem,
-                           absl::string_view client_private_key_pem,
+  SSLStreamAdapterTestBase(std::string_view client_cert_pem,
+                           std::string_view client_private_key_pem,
                            bool dtls,
                            KeyParams client_key_type = KeyParams(KT_DEFAULT),
                            KeyParams server_key_type = KeyParams(KT_DEFAULT),
@@ -465,8 +465,8 @@ class SSLStreamAdapterTestBase : public ::testing::Test,
   virtual std::unique_ptr<StreamInterface> CreateServerStream() = 0;
 
   void InitializeClientAndServerStreams(
-      absl::string_view client_experiment = "",
-      absl::string_view server_experiment = "") {
+      std::string_view client_experiment = "",
+      std::string_view server_experiment = "") {
     // Note: `client_ssl_` and `server_ssl_` may be non-nullptr.
 
     // The field trials are read when the OpenSSLStreamAdapter is initialized.
@@ -888,8 +888,8 @@ class SSLStreamAdapterTestDTLSBase : public SSLStreamAdapterTestBase {
         count_(0),
         sent_(0) {}
 
-  SSLStreamAdapterTestDTLSBase(absl::string_view cert_pem,
-                               absl::string_view private_key_pem)
+  SSLStreamAdapterTestDTLSBase(std::string_view cert_pem,
+                               std::string_view private_key_pem)
       : SSLStreamAdapterTestBase(cert_pem, private_key_pem, true),
         packet_size_(1000),
         count_(0),

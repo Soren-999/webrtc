@@ -19,10 +19,10 @@
 #include <cstring>
 #include <ctime>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "absl/base/attributes.h"
-#include "absl/strings/string_view.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread_types.h"
@@ -296,7 +296,7 @@ void LogMessage::RemoveLogToStream(LogSink* stream) {
   UpdateMinLogSeverity();
 }
 
-void LogMessage::ConfigureLogging(absl::string_view params) {
+void LogMessage::ConfigureLogging(std::string_view params) {
   LoggingSeverity current_level = LS_VERBOSE;
   LoggingSeverity debug_level = GetLogToDebug();
 
@@ -521,7 +521,7 @@ void Log(const LogArgType* fmt, ...) {
         log_message.stream() << *va_arg(args, const std::string*);
         break;
       case LogArgType::kStringView:
-        log_message.stream() << *va_arg(args, const absl::string_view*);
+        log_message.stream() << *va_arg(args, const std::string_view*);
         break;
       case LogArgType::kVoidP:
         log_message.stream()
@@ -565,18 +565,18 @@ void LogSink::OnLogMessage(const std::string& msg,
 }
 
 // Inefficient default implementation, override is recommended.
-void LogSink::OnLogMessage(absl::string_view msg,
+void LogSink::OnLogMessage(std::string_view msg,
                            LoggingSeverity severity,
                            const char* tag) {
   OnLogMessage(tag + (": " + std::string(msg)), severity);
 }
 
-void LogSink::OnLogMessage(absl::string_view msg,
+void LogSink::OnLogMessage(std::string_view msg,
                            LoggingSeverity /* severity */) {
   OnLogMessage(msg);
 }
 
-void LogSink::OnLogMessage(absl::string_view msg) {
+void LogSink::OnLogMessage(std::string_view msg) {
   OnLogMessage(std::string(msg));
 }
 }  // namespace webrtc

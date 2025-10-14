@@ -14,7 +14,8 @@
 #include <stddef.h>  // For size_t.
 #include <stdint.h>  // For integer types.
 
-#include "absl/strings/string_view.h"
+#include <string_view>
+
 #include "api/units/data_size.h"
 
 namespace webrtc {
@@ -81,7 +82,7 @@ class BitBufferWriter {
   bool WriteLeb128(uint64_t val);
 
   // Writes the string as bytes of data.
-  bool WriteString(absl::string_view data);
+  bool WriteString(std::string_view data);
 
  private:
   // The buffer, as a writable array.

@@ -11,8 +11,7 @@
 #include "rtc_base/net_helpers.h"
 
 #include <string>
-
-#include "absl/strings/string_view.h"
+#include <string_view>
 
 #if defined(WEBRTC_WIN)
 #include <ws2spi.h>
@@ -32,7 +31,7 @@ const char* inet_ntop(int af, const void* src, char* dst, socklen_t size) {
 #endif
 }
 
-int inet_pton(int af, absl::string_view src, void* dst) {
+int inet_pton(int af, std::string_view src, void* dst) {
   std::string src_str(src);
 #if defined(WEBRTC_WIN)
   return win32_inet_pton(af, src_str.c_str(), dst);

@@ -15,12 +15,12 @@
 #include <cstring>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/algorithm/container.h"
 #include "absl/strings/match.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
@@ -70,7 +70,7 @@ namespace webrtc {
 
 namespace {
 
-IPAddress IPFromString(absl::string_view str) {
+IPAddress IPFromString(std::string_view str) {
   IPAddress ip;
   RTC_CHECK(IPFromString(str, &ip));
   return ip;
@@ -81,7 +81,7 @@ class FakeNetworkMonitor : public NetworkMonitorInterface {
   void Start() override { started_ = true; }
   void Stop() override { started_ = false; }
   bool started() { return started_; }
-  InterfaceInfo GetInterfaceInfo(absl::string_view if_name) override {
+  InterfaceInfo GetInterfaceInfo(std::string_view if_name) override {
     InterfaceInfo if_info = {
         .adapter_type = ADAPTER_TYPE_UNKNOWN,
         .available = absl::c_count(unavailable_adapters_, if_name) == 0,
@@ -103,7 +103,7 @@ class FakeNetworkMonitor : public NetworkMonitorInterface {
 
   NetworkBindingResult BindSocketToNetwork(int socket_fd,
                                            const IPAddress& address,
-                                           absl::string_view if_name) override {
+                                           std::string_view if_name) override {
     if (absl::c_count(addresses_, address) > 0) {
       return NetworkBindingResult::SUCCESS;
     }
@@ -230,7 +230,7 @@ class NetworkTest : public ::testing::Test, public sigslot::has_slots<> {
                                    include_ignored, networks);
   }
 
-  struct sockaddr_in6* CreateIpv6Addr(absl::string_view ip_string,
+  struct sockaddr_in6* CreateIpv6Addr(std::string_view ip_string,
                                       uint32_t scope_id) {
     struct sockaddr_in6* ipv6_addr =
         static_cast<struct sockaddr_in6*>(malloc(sizeof(struct sockaddr_in6)));
@@ -246,8 +246,8 @@ class NetworkTest : public ::testing::Test, public sigslot::has_slots<> {
   // Pointers created here need to be released via ReleaseIfAddrs.
   struct ifaddrs* AddIpv6Address(struct ifaddrs* list,
                                  char* if_name,
-                                 absl::string_view ipv6_address,
-                                 absl::string_view ipv6_netmask,
+                                 std::string_view ipv6_address,
+                                 std::string_view ipv6_netmask,
                                  uint32_t scope_id) {
     struct ifaddrs* if_addr = new struct ifaddrs;
     memset(if_addr, 0, sizeof(struct ifaddrs));
@@ -262,8 +262,8 @@ class NetworkTest : public ::testing::Test, public sigslot::has_slots<> {
   }
 
   struct ifaddrs* InstallIpv6Network(char* if_name,
-                                     absl::string_view ipv6_address,
-                                     absl::string_view ipv6_mask,
+                                     std::string_view ipv6_address,
+                                     std::string_view ipv6_mask,
                                      BasicNetworkManager& network_manager) {
     ifaddrs* addr_list = nullptr;
     addr_list = AddIpv6Address(addr_list, if_name, ipv6_address, ipv6_mask, 0);
@@ -275,7 +275,7 @@ class NetworkTest : public ::testing::Test, public sigslot::has_slots<> {
     return addr_list;
   }
 
-  struct sockaddr_in* CreateIpv4Addr(absl::string_view ip_string) {
+  struct sockaddr_in* CreateIpv4Addr(std::string_view ip_string) {
     struct sockaddr_in* ipv4_addr =
         static_cast<struct sockaddr_in*>(malloc(sizeof(struct sockaddr_in)));
     memset(ipv4_addr, 0, sizeof(struct sockaddr_in));
@@ -289,8 +289,8 @@ class NetworkTest : public ::testing::Test, public sigslot::has_slots<> {
   // Pointers created here need to be released via ReleaseIfAddrs.
   struct ifaddrs* AddIpv4Address(struct ifaddrs* list,
                                  char* if_name,
-                                 absl::string_view ipv4_address,
-                                 absl::string_view ipv4_netmask) {
+                                 std::string_view ipv4_address,
+                                 std::string_view ipv4_netmask) {
     struct ifaddrs* if_addr = new struct ifaddrs;
     memset(if_addr, 0, sizeof(struct ifaddrs));
     if_addr->ifa_name = if_name;
@@ -304,8 +304,8 @@ class NetworkTest : public ::testing::Test, public sigslot::has_slots<> {
   }
 
   struct ifaddrs* InstallIpv4Network(char* if_name,
-                                     absl::string_view ipv4_address,
-                                     absl::string_view ipv4_mask,
+                                     std::string_view ipv4_address,
+                                     std::string_view ipv4_mask,
                                      BasicNetworkManager& network_manager) {
     ifaddrs* addr_list = nullptr;
     addr_list = AddIpv4Address(addr_list, if_name, ipv4_address, ipv4_mask);

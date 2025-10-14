@@ -14,10 +14,10 @@
 #include <stdint.h>
 
 #include <string>
+#include <string_view>
 #include <type_traits>
 
 #include "absl/base/attributes.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
@@ -35,7 +35,7 @@ class BitstreamReader {
   explicit BitstreamReader(
       ArrayView<const uint8_t> bytes ABSL_ATTRIBUTE_LIFETIME_BOUND);
   explicit BitstreamReader(
-      absl::string_view bytes ABSL_ATTRIBUTE_LIFETIME_BOUND);
+      std::string_view bytes ABSL_ATTRIBUTE_LIFETIME_BOUND);
   BitstreamReader(const BitstreamReader&) = default;
   BitstreamReader& operator=(const BitstreamReader&) = default;
   ~BitstreamReader();
@@ -130,7 +130,7 @@ inline BitstreamReader::BitstreamReader(ArrayView<const uint8_t> bytes)
     : bytes_(bytes.data()),
       remaining_bits_(checked_cast<int>(bytes.size() * 8)) {}
 
-inline BitstreamReader::BitstreamReader(absl::string_view bytes)
+inline BitstreamReader::BitstreamReader(std::string_view bytes)
     : bytes_(reinterpret_cast<const uint8_t*>(bytes.data())),
       remaining_bits_(checked_cast<int>(bytes.size() * 8)) {}
 

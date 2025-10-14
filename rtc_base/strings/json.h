@@ -13,9 +13,8 @@
 
 #include <cstddef>
 #include <string>
+#include <string_view>
 #include <vector>
-
-#include "absl/strings/string_view.h"
 // IWYU pragma: begin_exports
 #include "json/config.h"
 #include "json/json.h"
@@ -67,20 +66,20 @@ Json::Value DoubleVectorToJsonArray(const std::vector<double>& in);
 
 // Pull values out of a JSON object.
 bool GetValueFromJsonObject(const Json::Value& in,
-                            absl::string_view k,
+                            std::string_view k,
                             Json::Value* out);
-bool GetIntFromJsonObject(const Json::Value& in, absl::string_view k, int* out);
+bool GetIntFromJsonObject(const Json::Value& in, std::string_view k, int* out);
 bool GetUIntFromJsonObject(const Json::Value& in,
-                           absl::string_view k,
+                           std::string_view k,
                            unsigned int* out);
 bool GetStringFromJsonObject(const Json::Value& in,
-                             absl::string_view k,
+                             std::string_view k,
                              std::string* out);
 bool GetBoolFromJsonObject(const Json::Value& in,
-                           absl::string_view k,
+                           std::string_view k,
                            bool* out);
 bool GetDoubleFromJsonObject(const Json::Value& in,
-                             absl::string_view k,
+                             std::string_view k,
                              double* out);
 
 // Writes out a Json value as a string.

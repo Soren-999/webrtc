@@ -12,9 +12,9 @@
 
 #include <cstring>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "test/gtest.h"
 
@@ -30,7 +30,7 @@ class HexEncodeTest : public ::testing::Test {
   }
 
   char data_[10];
-  absl::string_view data_view_{data_, sizeof(data_)};
+  std::string_view data_view_{data_, sizeof(data_)};
   char decoded_[11];
   size_t dec_res_;
 };
@@ -227,7 +227,7 @@ TEST(SplitTest, CountSubstrings) {
 
 // Tests comparing substrings.
 TEST(SplitTest, CompareSubstrings) {
-  std::vector<absl::string_view> fields = split("find,middle,one", ',');
+  std::vector<std::string_view> fields = split("find,middle,one", ',');
   ASSERT_EQ(3ul, fields.size());
   ASSERT_EQ("middle", fields.at(1));
 
@@ -241,7 +241,7 @@ TEST(SplitTest, CompareSubstrings) {
 }
 
 TEST(SplitTest, EmptyTokens) {
-  std::vector<absl::string_view> fields = split("a.b.c", '.');
+  std::vector<std::string_view> fields = split("a.b.c", '.');
   ASSERT_EQ(3ul, fields.size());
   EXPECT_EQ("a", fields[0]);
   EXPECT_EQ("b", fields[1]);

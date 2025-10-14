@@ -13,8 +13,8 @@
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/byte_order.h"
 
@@ -138,10 +138,10 @@ bool ByteBufferReader::ReadString(std::string* val, size_t len) {
   }
 }
 
-bool ByteBufferReader::ReadStringView(absl::string_view* val, size_t len) {
+bool ByteBufferReader::ReadStringView(std::string_view* val, size_t len) {
   if (!val || len > Length())
     return false;
-  *val = absl::string_view(reinterpret_cast<const char*>(bytes_ + start_), len);
+  *val = std::string_view(reinterpret_cast<const char*>(bytes_ + start_), len);
   start_ += len;
   return true;
 }

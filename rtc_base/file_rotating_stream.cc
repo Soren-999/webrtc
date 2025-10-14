@@ -14,9 +14,9 @@
 #include <cstdio>
 #include <functional>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/system/file_wrapper.h"
 
 // IWYU pragma: begin_keep
@@ -47,29 +47,29 @@ namespace {
 
 const char kCallSessionLogPrefix[] = "webrtc_log";
 
-std::string AddTrailingPathDelimiterIfNeeded(absl::string_view directory);
+std::string AddTrailingPathDelimiterIfNeeded(std::string_view directory);
 
 // `dir` must have a trailing delimiter. `prefix` must not include wild card
 // characters.
-std::vector<std::string> GetFilesWithPrefix(absl::string_view directory,
-                                            absl::string_view prefix);
-bool DeleteFile(absl::string_view file);
-bool MoveFile(absl::string_view old_file, absl::string_view new_file);
-bool IsFile(absl::string_view file);
-bool IsFolder(absl::string_view file);
-std::optional<size_t> GetFileSize(absl::string_view file);
+std::vector<std::string> GetFilesWithPrefix(std::string_view directory,
+                                            std::string_view prefix);
+bool DeleteFile(std::string_view file);
+bool MoveFile(std::string_view old_file, std::string_view new_file);
+bool IsFile(std::string_view file);
+bool IsFolder(std::string_view file);
+std::optional<size_t> GetFileSize(std::string_view file);
 
 #if defined(WEBRTC_WIN)
 
-std::string AddTrailingPathDelimiterIfNeeded(absl::string_view directory) {
+std::string AddTrailingPathDelimiterIfNeeded(std::string_view directory) {
   if (absl::EndsWith(directory, "\\")) {
     return std::string(directory);
   }
   return std::string(directory) + "\\";
 }
 
-std::vector<std::string> GetFilesWithPrefix(absl::string_view directory,
-                                            absl::string_view prefix) {
+std::vector<std::string> GetFilesWithPrefix(std::string_view directory,
+                                            std::string_view prefix) {
   RTC_DCHECK(absl::EndsWith(directory, "\\"));
   WIN32_FIND_DATAW data;
   HANDLE handle;
@@ -90,15 +90,15 @@ std::vector<std::string> GetFilesWithPrefix(absl::string_view directory,
   return file_list;
 }
 
-bool DeleteFile(absl::string_view file) {
+bool DeleteFile(std::string_view file) {
   return ::DeleteFileW(ToUtf16(file).c_str()) != 0;
 }
 
-bool MoveFile(absl::string_view old_file, absl::string_view new_file) {
+bool MoveFile(std::string_view old_file, std::string_view new_file) {
   return ::MoveFileW(ToUtf16(old_file).c_str(), ToUtf16(new_file).c_str()) != 0;
 }
 
-bool IsFile(absl::string_view file) {
+bool IsFile(std::string_view file) {
   WIN32_FILE_ATTRIBUTE_DATA data = {0};
   if (0 == ::GetFileAttributesExW(ToUtf16(file).c_str(), GetFileExInfoStandard,
                                   &data))
@@ -106,7 +106,7 @@ bool IsFile(absl::string_view file) {
   return (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0;
 }
 
-bool IsFolder(absl::string_view file) {
+bool IsFolder(std::string_view file) {
   WIN32_FILE_ATTRIBUTE_DATA data = {0};
   if (0 == ::GetFileAttributesExW(ToUtf16(file).c_str(), GetFileExInfoStandard,
                                   &data))
@@ -115,7 +115,7 @@ bool IsFolder(absl::string_view file) {
          FILE_ATTRIBUTE_DIRECTORY;
 }
 
-std::optional<size_t> GetFileSize(absl::string_view file) {
+std::optional<size_t> GetFileSize(std::string_view file) {
   WIN32_FILE_ATTRIBUTE_DATA data = {0};
   if (::GetFileAttributesExW(ToUtf16(file).c_str(), GetFileExInfoStandard,
                              &data) == 0)
@@ -125,15 +125,15 @@ std::optional<size_t> GetFileSize(absl::string_view file) {
 
 #else  // defined(WEBRTC_WIN)
 
-std::string AddTrailingPathDelimiterIfNeeded(absl::string_view directory) {
+std::string AddTrailingPathDelimiterIfNeeded(std::string_view directory) {
   if (absl::EndsWith(directory, "/")) {
     return std::string(directory);
   }
   return std::string(directory) + "/";
 }
 
-std::vector<std::string> GetFilesWithPrefix(absl::string_view directory,
-                                            absl::string_view prefix) {
+std::vector<std::string> GetFilesWithPrefix(std::string_view directory,
+                                            std::string_view prefix) {
   RTC_DCHECK(absl::EndsWith(directory, "/"));
   std::string directory_str(directory);
   DIR* dir = ::opendir(directory_str.c_str());
@@ -151,29 +151,29 @@ std::vector<std::string> GetFilesWithPrefix(absl::string_view directory,
   return file_list;
 }
 
-bool DeleteFile(absl::string_view file) {
+bool DeleteFile(std::string_view file) {
   return ::unlink(std::string(file).c_str()) == 0;
 }
 
-bool MoveFile(absl::string_view old_file, absl::string_view new_file) {
+bool MoveFile(std::string_view old_file, std::string_view new_file) {
   return ::rename(std::string(old_file).c_str(),
                   std::string(new_file).c_str()) == 0;
 }
 
-bool IsFile(absl::string_view file) {
+bool IsFile(std::string_view file) {
   struct stat st;
   int res = ::stat(std::string(file).c_str(), &st);
   // Treat symlinks, named pipes, etc. all as files.
   return res == 0 && !S_ISDIR(st.st_mode);
 }
 
-bool IsFolder(absl::string_view file) {
+bool IsFolder(std::string_view file) {
   struct stat st;
   int res = ::stat(std::string(file).c_str(), &st);
   return res == 0 && S_ISDIR(st.st_mode);
 }
 
-std::optional<size_t> GetFileSize(absl::string_view file) {
+std::optional<size_t> GetFileSize(std::string_view file) {
   struct stat st;
   if (::stat(std::string(file).c_str(), &st) != 0)
     return std::nullopt;
@@ -184,8 +184,8 @@ std::optional<size_t> GetFileSize(absl::string_view file) {
 
 }  // namespace
 
-FileRotatingStream::FileRotatingStream(absl::string_view dir_path,
-                                       absl::string_view file_prefix,
+FileRotatingStream::FileRotatingStream(std::string_view dir_path,
+                                       std::string_view file_prefix,
                                        size_t max_file_size,
                                        size_t num_files)
     : dir_path_(AddTrailingPathDelimiterIfNeeded(dir_path)),
@@ -345,7 +345,7 @@ std::string FileRotatingStream::GetFilePath(size_t index,
 }
 
 CallSessionFileRotatingStream::CallSessionFileRotatingStream(
-    absl::string_view dir_path,
+    std::string_view dir_path,
     size_t max_total_log_size)
     : FileRotatingStream(dir_path,
                          kCallSessionLogPrefix,
@@ -390,8 +390,8 @@ size_t CallSessionFileRotatingStream::GetNumRotatingLogFiles(
 }
 
 FileRotatingStreamReader::FileRotatingStreamReader(
-    absl::string_view dir_path,
-    absl::string_view file_prefix) {
+    std::string_view dir_path,
+    std::string_view file_prefix) {
   file_names_ = GetFilesWithPrefix(AddTrailingPathDelimiterIfNeeded(dir_path),
                                    file_prefix);
 
@@ -427,7 +427,7 @@ size_t FileRotatingStreamReader::ReadAll(void* buffer, size_t size) const {
 }
 
 CallSessionFileRotatingStreamReader::CallSessionFileRotatingStreamReader(
-    absl::string_view dir_path)
+    std::string_view dir_path)
     : FileRotatingStreamReader(dir_path, kCallSessionLogPrefix) {}
 
 }  // namespace webrtc

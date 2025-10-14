@@ -13,8 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-#include "absl/strings/string_view.h"
+#include <string_view>
 
 namespace webrtc {
 
@@ -26,7 +25,7 @@ uint32_t UpdateCrc32(uint32_t initial, const void* buf, size_t len);
 inline uint32_t ComputeCrc32(const void* buf, size_t len) {
   return UpdateCrc32(0, buf, len);
 }
-inline uint32_t ComputeCrc32(absl::string_view str) {
+inline uint32_t ComputeCrc32(std::string_view str) {
   return ComputeCrc32(str.data(), str.size());
 }
 

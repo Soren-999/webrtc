@@ -28,10 +28,10 @@
 #include <memory>
 #include <optional>
 #include <queue>
+#include <string_view>
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -155,7 +155,7 @@ class MultimediaTimer {
 
 class TaskQueueWin : public TaskQueueBase {
  public:
-  TaskQueueWin(absl::string_view queue_name, ThreadPriority priority);
+  TaskQueueWin(std::string_view queue_name, ThreadPriority priority);
   ~TaskQueueWin() override = default;
 
   void Delete() override;
@@ -193,8 +193,7 @@ class TaskQueueWin : public TaskQueueBase {
   HANDLE in_queue_;
 };
 
-TaskQueueWin::TaskQueueWin(absl::string_view queue_name,
-                           ThreadPriority priority)
+TaskQueueWin::TaskQueueWin(std::string_view queue_name, ThreadPriority priority)
     : in_queue_(::CreateEvent(nullptr, true, false, nullptr)) {
   RTC_DCHECK(in_queue_);
   thread_ =
@@ -388,7 +387,7 @@ void TaskQueueWin::CancelTimers() {
 class TaskQueueWinFactory : public TaskQueueFactory {
  public:
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> CreateTaskQueue(
-      absl::string_view name,
+      std::string_view name,
       Priority priority) const override {
     return std::unique_ptr<TaskQueueBase, TaskQueueDeleter>(
         new TaskQueueWin(name, TaskQueuePriorityToThreadPriority(priority)));

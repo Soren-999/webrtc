@@ -15,8 +15,8 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/ref_counted_base.h"
 #include "api/scoped_refptr.h"
 #include "rtc_base/ssl_certificate.h"
@@ -33,8 +33,7 @@ namespace webrtc {
 // the string representations used by OpenSSL.
 class RTCCertificatePEM {
  public:
-  RTCCertificatePEM(absl::string_view private_key,
-                    absl::string_view certificate)
+  RTCCertificatePEM(std::string_view private_key, std::string_view certificate)
       : private_key_(private_key), certificate_(certificate) {}
 
   const std::string& private_key() const { return private_key_; }

@@ -10,8 +10,8 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/video_codec.h"
@@ -21,10 +21,10 @@ namespace webrtc {
 
 namespace {
 
-constexpr absl::string_view kFieldTrialName = "WebRTC-EncoderSpeed";
+constexpr std::string_view kFieldTrialName = "WebRTC-EncoderSpeed";
 
 // Helper function to parse complexity string.
-std::optional<VideoCodecComplexity> ParseComplexity(absl::string_view s) {
+std::optional<VideoCodecComplexity> ParseComplexity(std::string_view s) {
   if (s.empty()) {
     return std::nullopt;
   } else if (s == "low") {
@@ -44,8 +44,8 @@ std::optional<VideoCodecComplexity> ParseComplexity(absl::string_view s) {
 
 }  // namespace
 
-void EncoderSpeedExperiment::ParseCodecSettings(absl::string_view codec_name,
-                                                absl::string_view trial_string,
+void EncoderSpeedExperiment::ParseCodecSettings(std::string_view codec_name,
+                                                std::string_view trial_string,
                                                 ComplexitySettings& settings) {
   FieldTrialParameter<std::string> camera_complexity(
       std::string(codec_name) + "_camera", "");

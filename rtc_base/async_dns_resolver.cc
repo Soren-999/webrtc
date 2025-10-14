@@ -11,11 +11,11 @@
 #include "rtc_base/async_dns_resolver.h"
 
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/async_dns_resolver.h"
 #include "api/make_ref_counted.h"
 #include "api/ref_counted_base.h"
@@ -43,7 +43,7 @@ namespace webrtc {
 
 namespace {
 
-int ResolveHostname(absl::string_view hostname,
+int ResolveHostname(std::string_view hostname,
                     int family,
                     std::vector<IPAddress>& addresses) {
   addresses.clear();

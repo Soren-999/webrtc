@@ -12,12 +12,12 @@
 // src/base/logging.cc.
 
 #include <stdlib.h>
+
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
 #include <string>
-
-#include "absl/strings/string_view.h"
+#include <string_view>
 
 #if defined(WEBRTC_ANDROID)
 #define RTC_LOG_TAG_ANDROID "rtc"
@@ -63,7 +63,7 @@ namespace webrtc {
 namespace webrtc_checks_impl {
 
 #if !defined(WEBRTC_CHROMIUM_BUILD)
-RTC_NORETURN void WriteFatalLog(absl::string_view output) {
+RTC_NORETURN void WriteFatalLog(std::string_view output) {
 #if defined(WEBRTC_ANDROID)
   std::string output_str(output);
   __android_log_print(ANDROID_LOG_ERROR, RTC_LOG_TAG_ANDROID, "%s\n",
@@ -80,7 +80,7 @@ RTC_NORETURN void WriteFatalLog(absl::string_view output) {
 
 RTC_NORETURN void WriteFatalLog(const char* /* file */,
                                 int /* line */,
-                                absl::string_view output) {
+                                std::string_view output) {
   WriteFatalLog(output);
 }
 
@@ -125,7 +125,7 @@ bool ParseArg(va_list* args, const CheckArgType** fmt, std::string* s) {
       s->append(*va_arg(*args, const std::string*));
       break;
     case CheckArgType::kStringView: {
-      const absl::string_view sv = *va_arg(*args, const absl::string_view*);
+      const std::string_view sv = *va_arg(*args, const std::string_view*);
       s->append(sv.data(), sv.size());
       break;
     }

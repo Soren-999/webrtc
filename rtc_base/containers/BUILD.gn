@@ -51,6 +51,5 @@ rtc_library("unittests") {
     "//testing/gmock",
     "//testing/gtest",
     "//third_party/abseil-cpp/absl/algorithm:container",
-    "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }

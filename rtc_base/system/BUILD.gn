@@ -29,7 +29,6 @@ rtc_library("file_wrapper") {
     "..:checks",
     "..:criticalsection",
     "..:safe_conversions",
-    "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }
 

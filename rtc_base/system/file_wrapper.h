@@ -15,8 +15,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <optional>
-
-#include "absl/strings/string_view.h"
+#include <string_view>
 
 // Implementation that can read (exclusive) or write from/to a file.
 
@@ -36,8 +35,8 @@ class FileWrapper final {
   // returned object to check if the open operation was successful. On failure,
   // and if `error` is non-null, the system errno value is stored at |*error|.
   // The file is closed by the destructor.
-  static FileWrapper OpenReadOnly(absl::string_view file_name_utf8);
-  static FileWrapper OpenWriteOnly(absl::string_view file_name_utf8,
+  static FileWrapper OpenReadOnly(std::string_view file_name_utf8);
+  static FileWrapper OpenWriteOnly(std::string_view file_name_utf8,
                                    int* error = nullptr);
 
   FileWrapper() = default;

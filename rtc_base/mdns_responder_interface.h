@@ -12,8 +12,8 @@
 #define RTC_BASE_MDNS_RESPONDER_INTERFACE_H_
 
 #include <functional>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/ip_address.h"
 
 namespace webrtc {
@@ -23,7 +23,7 @@ namespace webrtc {
 class MdnsResponderInterface {
  public:
   using NameCreatedCallback =
-      std::function<void(const IPAddress&, absl::string_view)>;
+      std::function<void(const IPAddress&, std::string_view)>;
   using NameRemovedCallback = std::function<void(bool)>;
 
   MdnsResponderInterface() = default;

@@ -13,8 +13,8 @@
 #include <openssl/ssl.h>
 
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/openssl.h"
 #include "rtc_base/ssl_stream_adapter.h"
@@ -36,12 +36,12 @@ OpenSSLSessionCache::~OpenSSLSessionCache() {
 }
 
 SSL_SESSION* OpenSSLSessionCache::LookupSession(
-    absl::string_view hostname) const {
+    std::string_view hostname) const {
   auto it = sessions_.find(hostname);
   return (it != sessions_.end()) ? it->second : nullptr;
 }
 
-void OpenSSLSessionCache::AddSession(absl::string_view hostname,
+void OpenSSLSessionCache::AddSession(std::string_view hostname,
                                      SSL_SESSION* new_session) {
   SSL_SESSION* old_session = LookupSession(hostname);
   SSL_SESSION_free(old_session);

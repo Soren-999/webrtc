@@ -11,9 +11,9 @@
 #include "rtc_base/task_queue_for_test.h"
 
 #include <memory>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "api/task_queue/default_task_queue_factory.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/task_queue/task_queue_factory.h"
@@ -24,7 +24,7 @@ TaskQueueForTest::TaskQueueForTest(
     std::unique_ptr<TaskQueueBase, TaskQueueDeleter> task_queue)
     : impl_(std::move(task_queue)) {}
 
-TaskQueueForTest::TaskQueueForTest(absl::string_view name,
+TaskQueueForTest::TaskQueueForTest(std::string_view name,
                                    TaskQueueFactory::Priority priority)
     : impl_(CreateDefaultTaskQueueFactory()->CreateTaskQueue(name, priority)) {}
 

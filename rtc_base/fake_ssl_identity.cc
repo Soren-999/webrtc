@@ -14,10 +14,10 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/message_digest.h"
@@ -26,7 +26,7 @@
 
 namespace webrtc {
 
-FakeSSLCertificate::FakeSSLCertificate(absl::string_view pem_string)
+FakeSSLCertificate::FakeSSLCertificate(std::string_view pem_string)
     : pem_string_(pem_string),
       digest_algorithm_(DIGEST_SHA_1),
       expiration_time_(-1) {}
@@ -58,7 +58,7 @@ void FakeSSLCertificate::SetCertificateExpirationTime(int64_t expiration_time) {
   expiration_time_ = expiration_time;
 }
 
-void FakeSSLCertificate::set_digest_algorithm(absl::string_view algorithm) {
+void FakeSSLCertificate::set_digest_algorithm(std::string_view algorithm) {
   digest_algorithm_ = std::string(algorithm);
 }
 
@@ -68,7 +68,7 @@ bool FakeSSLCertificate::GetSignatureDigestAlgorithm(
   return true;
 }
 
-bool FakeSSLCertificate::ComputeDigest(absl::string_view algorithm,
+bool FakeSSLCertificate::ComputeDigest(std::string_view algorithm,
                                        Buffer& digest) const {
   size_t length = ::webrtc::ComputeDigest(algorithm, pem_string_.c_str(),
                                           pem_string_.size(), digest.data(),
@@ -77,7 +77,7 @@ bool FakeSSLCertificate::ComputeDigest(absl::string_view algorithm,
   return length != 0;
 }
 
-FakeSSLIdentity::FakeSSLIdentity(absl::string_view pem_string)
+FakeSSLIdentity::FakeSSLIdentity(std::string_view pem_string)
     : FakeSSLIdentity(FakeSSLCertificate(pem_string)) {}
 
 FakeSSLIdentity::FakeSSLIdentity(const std::vector<std::string>& pem_strings) {

@@ -17,17 +17,16 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
 namespace webrtc {
 
-FieldTrialParameterInterface::FieldTrialParameterInterface(
-    absl::string_view key)
+FieldTrialParameterInterface::FieldTrialParameterInterface(std::string_view key)
     : key_(key) {}
 FieldTrialParameterInterface::~FieldTrialParameterInterface() {
   RTC_DCHECK(used_) << "Field trial parameter with key: '" << key_
@@ -36,8 +35,8 @@ FieldTrialParameterInterface::~FieldTrialParameterInterface() {
 
 void ParseFieldTrial(
     std::initializer_list<FieldTrialParameterInterface*> fields,
-    absl::string_view trial_string) {
-  std::map<absl::string_view, FieldTrialParameterInterface*> field_map;
+    std::string_view trial_string) {
+  std::map<std::string_view, FieldTrialParameterInterface*> field_map;
   FieldTrialParameterInterface* keyless_field = nullptr;
   for (FieldTrialParameterInterface* field : fields) {
     field->MarkAsUsed();
@@ -59,18 +58,18 @@ void ParseFieldTrial(
   }
   bool logged_unknown_key = false;
 
-  absl::string_view tail = trial_string;
+  std::string_view tail = trial_string;
   while (!tail.empty()) {
     size_t key_end = tail.find_first_of(",:");
-    absl::string_view key = tail.substr(0, key_end);
+    std::string_view key = tail.substr(0, key_end);
     std::optional<std::string> opt_value;
-    if (key_end == absl::string_view::npos) {
+    if (key_end == std::string_view::npos) {
       tail = "";
     } else if (tail[key_end] == ':') {
       tail = tail.substr(key_end + 1);
       size_t value_end = tail.find(',');
       opt_value.emplace(tail.substr(0, value_end));
-      if (value_end == absl::string_view::npos) {
+      if (value_end == std::string_view::npos) {
         tail = "";
       } else {
         tail = tail.substr(value_end + 1);
@@ -115,7 +114,7 @@ void ParseFieldTrial(
 }
 
 template <>
-std::optional<bool> ParseTypedParameter<bool>(absl::string_view str) {
+std::optional<bool> ParseTypedParameter<bool>(std::string_view str) {
   if (str == "true" || str == "1") {
     return true;
   } else if (str == "false" || str == "0") {
@@ -125,7 +124,7 @@ std::optional<bool> ParseTypedParameter<bool>(absl::string_view str) {
 }
 
 template <>
-std::optional<double> ParseTypedParameter<double>(absl::string_view str) {
+std::optional<double> ParseTypedParameter<double>(std::string_view str) {
   double value;
   char unit[2]{0, 0};
   if (sscanf(std::string(str).c_str(), "%lf%1s", &value, unit) >= 1) {
@@ -138,7 +137,7 @@ std::optional<double> ParseTypedParameter<double>(absl::string_view str) {
 }
 
 template <>
-std::optional<int> ParseTypedParameter<int>(absl::string_view str) {
+std::optional<int> ParseTypedParameter<int>(std::string_view str) {
   int64_t value;
   if (sscanf(std::string(str).c_str(), "%" SCNd64, &value) == 1) {
     if (IsValueInRangeForNumericType<int, int64_t>(value)) {
@@ -149,7 +148,7 @@ std::optional<int> ParseTypedParameter<int>(absl::string_view str) {
 }
 
 template <>
-std::optional<unsigned> ParseTypedParameter<unsigned>(absl::string_view str) {
+std::optional<unsigned> ParseTypedParameter<unsigned>(std::string_view str) {
   int64_t value;
   if (sscanf(std::string(str).c_str(), "%" SCNd64, &value) == 1) {
     if (IsValueInRangeForNumericType<unsigned, int64_t>(value)) {
@@ -161,35 +160,35 @@ std::optional<unsigned> ParseTypedParameter<unsigned>(absl::string_view str) {
 
 template <>
 std::optional<std::string> ParseTypedParameter<std::string>(
-    absl::string_view str) {
+    std::string_view str) {
   return std::string(str);
 }
 
 template <>
 std::optional<std::optional<bool>> ParseTypedParameter<std::optional<bool>>(
-    absl::string_view str) {
+    std::string_view str) {
   return ParseOptionalParameter<bool>(str);
 }
 template <>
 std::optional<std::optional<int>> ParseTypedParameter<std::optional<int>>(
-    absl::string_view str) {
+    std::string_view str) {
   return ParseOptionalParameter<int>(str);
 }
 template <>
 std::optional<std::optional<unsigned>>
-ParseTypedParameter<std::optional<unsigned>>(absl::string_view str) {
+ParseTypedParameter<std::optional<unsigned>>(std::string_view str) {
   return ParseOptionalParameter<unsigned>(str);
 }
 template <>
 std::optional<std::optional<double>> ParseTypedParameter<std::optional<double>>(
-    absl::string_view str) {
+    std::string_view str) {
   return ParseOptionalParameter<double>(str);
 }
 
-FieldTrialFlag::FieldTrialFlag(absl::string_view key)
+FieldTrialFlag::FieldTrialFlag(std::string_view key)
     : FieldTrialFlag(key, false) {}
 
-FieldTrialFlag::FieldTrialFlag(absl::string_view key, bool default_value)
+FieldTrialFlag::FieldTrialFlag(std::string_view key, bool default_value)
     : FieldTrialParameterInterface(key), value_(default_value) {}
 
 bool FieldTrialFlag::Get() const {
@@ -214,7 +213,7 @@ bool FieldTrialFlag::Parse(std::optional<std::string> str_value) {
 }
 
 AbstractFieldTrialEnum::AbstractFieldTrialEnum(
-    absl::string_view key,
+    std::string_view key,
     int default_value,
     std::map<std::string, int> mapping)
     : FieldTrialParameterInterface(key),

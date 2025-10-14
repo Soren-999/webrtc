@@ -15,9 +15,9 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <string_view>
 
 #include "absl/algorithm/container.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/logging.h"
@@ -29,19 +29,19 @@
 
 namespace webrtc {
 
-SSLFingerprint* SSLFingerprint::Create(absl::string_view algorithm,
+SSLFingerprint* SSLFingerprint::Create(std::string_view algorithm,
                                        const SSLIdentity* identity) {
   return CreateUnique(algorithm, *identity).release();
 }
 
 std::unique_ptr<SSLFingerprint> SSLFingerprint::CreateUnique(
-    absl::string_view algorithm,
+    std::string_view algorithm,
     const SSLIdentity& identity) {
   return Create(algorithm, identity.certificate());
 }
 
 std::unique_ptr<SSLFingerprint> SSLFingerprint::Create(
-    absl::string_view algorithm,
+    std::string_view algorithm,
     const SSLCertificate& cert) {
   Buffer digest(0, MessageDigest::kMaxSize);
   bool ret = cert.ComputeDigest(algorithm, digest);
@@ -52,14 +52,14 @@ std::unique_ptr<SSLFingerprint> SSLFingerprint::Create(
 }
 
 SSLFingerprint* SSLFingerprint::CreateFromRfc4572(
-    absl::string_view algorithm,
-    absl::string_view fingerprint) {
+    std::string_view algorithm,
+    std::string_view fingerprint) {
   return CreateUniqueFromRfc4572(algorithm, fingerprint).release();
 }
 
 std::unique_ptr<SSLFingerprint> SSLFingerprint::CreateUniqueFromRfc4572(
-    absl::string_view algorithm,
-    absl::string_view fingerprint) {
+    std::string_view algorithm,
+    std::string_view fingerprint) {
   if (algorithm.empty() || !IsFips180DigestAlgorithm(algorithm))
     return nullptr;
 
@@ -95,11 +95,11 @@ std::unique_ptr<SSLFingerprint> SSLFingerprint::CreateFromCertificate(
   return fingerprint;
 }
 
-SSLFingerprint::SSLFingerprint(absl::string_view algorithm,
+SSLFingerprint::SSLFingerprint(std::string_view algorithm,
                                ArrayView<const uint8_t> digest_view)
     : algorithm(algorithm), digest(digest_view.data(), digest_view.size()) {}
 
-SSLFingerprint::SSLFingerprint(absl::string_view algorithm,
+SSLFingerprint::SSLFingerprint(std::string_view algorithm,
                                const uint8_t* digest_in,
                                size_t digest_len)
     : SSLFingerprint(algorithm, MakeArrayView(digest_in, digest_len)) {}
@@ -110,7 +110,7 @@ bool SSLFingerprint::operator==(const SSLFingerprint& other) const {
 
 std::string SSLFingerprint::GetRfc4572Fingerprint() const {
   std::string fingerprint = hex_encode_with_delimiter(
-      absl::string_view(digest.data<char>(), digest.size()), ':');
+      std::string_view(digest.data<char>(), digest.size()), ':');
   absl::c_transform(fingerprint, fingerprint.begin(), ::toupper);
   return fingerprint;
 }

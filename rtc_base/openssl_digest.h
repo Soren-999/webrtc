@@ -14,8 +14,8 @@
 #include <stddef.h>
 
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/message_digest.h"
 #include "rtc_base/openssl.h"
 
@@ -25,7 +25,7 @@ namespace webrtc {
 class OpenSSLDigest final : public MessageDigest {
  public:
   // Creates an OpenSSLDigest with `algorithm` as the hash algorithm.
-  explicit OpenSSLDigest(absl::string_view algorithm);
+  explicit OpenSSLDigest(std::string_view algorithm);
   ~OpenSSLDigest() override;
   // Returns the digest output size (e.g. 16 bytes for MD5).
   size_t Size() const override;
@@ -35,11 +35,11 @@ class OpenSSLDigest final : public MessageDigest {
   size_t Finish(void* buf, size_t len) override;
 
   // Helper function to look up a digest's EVP by name.
-  static bool GetDigestEVP(absl::string_view algorithm, const EVP_MD** md);
+  static bool GetDigestEVP(std::string_view algorithm, const EVP_MD** md);
   // Helper function to look up a digest's name by EVP.
   static bool GetDigestName(const EVP_MD* md, std::string* algorithm);
   // Helper function to get the length of a digest.
-  static bool GetDigestSize(absl::string_view algorithm, size_t* len);
+  static bool GetDigestSize(std::string_view algorithm, size_t* len);
 
  private:
   EVP_MD_CTX* ctx_ = nullptr;

@@ -14,10 +14,10 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <string_view>
 #include <utility>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/task_queue/task_queue_factory.h"
@@ -844,7 +844,7 @@ TEST(ThreadPostDelayedTaskTest, IsCurrentTaskQueue) {
 class ThreadFactory : public TaskQueueFactory {
  public:
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> CreateTaskQueue(
-      absl::string_view /* name */,
+      std::string_view /* name */,
       Priority /*priority*/) const override {
     std::unique_ptr<Thread> thread = Thread::Create();
     thread->Start();

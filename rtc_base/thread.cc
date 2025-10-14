@@ -19,10 +19,10 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/function_view.h"
 #include "api/location.h"
 #include "api/task_queue/task_queue_base.h"
@@ -582,7 +582,7 @@ bool Thread::SleepMs(int milliseconds) {
 #endif
 }
 
-bool Thread::SetName(absl::string_view name, const void* obj) {
+bool Thread::SetName(std::string_view name, const void* obj) {
   RTC_DCHECK(!IsRunning());
 
   name_ = std::string(name);

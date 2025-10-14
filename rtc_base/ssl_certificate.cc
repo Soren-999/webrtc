@@ -14,11 +14,11 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/algorithm/container.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/base64.h"
 #include "rtc_base/buffer.h"
@@ -137,7 +137,7 @@ std::unique_ptr<SSLCertificateStats> SSLCertChain::GetStats() const {
 
 // static
 std::unique_ptr<SSLCertificate> SSLCertificate::FromPEMString(
-    absl::string_view pem_string) {
+    std::string_view pem_string) {
 #ifdef OPENSSL_IS_BORINGSSL
   return BoringSSLCertificate::FromPEMString(pem_string);
 #else

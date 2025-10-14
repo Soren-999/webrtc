@@ -12,10 +12,10 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "api/make_ref_counted.h"
 #include "api/ref_count.h"
 #include "api/scoped_refptr.h"
@@ -54,7 +54,7 @@ class RefClassWithRvalue : public RefCountInterface {
 
 class RefClassWithMixedValues : public RefCountInterface {
  public:
-  RefClassWithMixedValues(std::unique_ptr<A> a, int b, absl::string_view c)
+  RefClassWithMixedValues(std::unique_ptr<A> a, int b, std::string_view c)
       : a_(std::move(a)), b_(b), c_(c) {}
 
  protected:

@@ -15,13 +15,12 @@
 #include <cstdlib>
 #include <optional>
 #include <string>
-
-#include "absl/strings/string_view.h"
+#include <string_view>
 
 namespace webrtc {
 namespace string_to_number_internal {
 
-std::optional<signed_type> ParseSigned(absl::string_view str, int base) {
+std::optional<signed_type> ParseSigned(std::string_view str, int base) {
   if (str.empty())
     return std::nullopt;
 
@@ -39,7 +38,7 @@ std::optional<signed_type> ParseSigned(absl::string_view str, int base) {
   return std::nullopt;
 }
 
-std::optional<unsigned_type> ParseUnsigned(absl::string_view str, int base) {
+std::optional<unsigned_type> ParseUnsigned(std::string_view str, int base) {
   if (str.empty())
     return std::nullopt;
 
@@ -81,7 +80,7 @@ inline long double StrToT(const char* str, char** str_end) {
 }
 
 template <typename T>
-std::optional<T> ParseFloatingPoint(absl::string_view str) {
+std::optional<T> ParseFloatingPoint(std::string_view str) {
   if (str.empty())
     return std::nullopt;
 
@@ -97,9 +96,9 @@ std::optional<T> ParseFloatingPoint(absl::string_view str) {
   return std::nullopt;
 }
 
-template std::optional<float> ParseFloatingPoint(absl::string_view str);
-template std::optional<double> ParseFloatingPoint(absl::string_view str);
-template std::optional<long double> ParseFloatingPoint(absl::string_view str);
+template std::optional<float> ParseFloatingPoint(std::string_view str);
+template std::optional<double> ParseFloatingPoint(std::string_view str);
+template std::optional<long double> ParseFloatingPoint(std::string_view str);
 
 }  // namespace string_to_number_internal
 }  // namespace webrtc

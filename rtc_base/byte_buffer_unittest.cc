@@ -13,9 +13,9 @@
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/byte_order.h"
@@ -33,7 +33,7 @@ TEST(ByteBufferTest, WriterAccessors) {
   buffer.WriteString("abc");
   EXPECT_EQ(buffer.Length(), 3U);
   EXPECT_THAT(buffer.DataView(), ElementsAre('a', 'b', 'c'));
-  EXPECT_EQ(absl::string_view("abc"), buffer.DataAsStringView());
+  EXPECT_EQ(std::string_view("abc"), buffer.DataAsStringView());
 
   buffer.WriteUInt8(0);
   EXPECT_STREQ(buffer.DataAsCharPointer(), "abc");
@@ -271,7 +271,7 @@ TEST(ByteBufferTest, TestWriteConsume) {
 }
 
 TEST(ByteBufferTest, TestReadStringView) {
-  const absl::string_view tests[] = {"hello", " ", "string_view"};
+  const std::string_view tests[] = {"hello", " ", "string_view"};
   std::string buffer;
   for (const auto& test : tests)
     buffer += test;
@@ -282,7 +282,7 @@ TEST(ByteBufferTest, TestReadStringView) {
   ByteBufferReader read_buf(bytes);
   size_t consumed = 0;
   for (const auto& test : tests) {
-    absl::string_view sv;
+    std::string_view sv;
     EXPECT_TRUE(read_buf.ReadStringView(&sv, test.length()));
     EXPECT_EQ(sv.compare(test), 0);
     // The returned string view should point directly into the original

@@ -17,9 +17,8 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <string_view>
 #include <vector>
-
-#include "absl/strings/string_view.h"
 
 // Field trial parser functionality. Provides funcitonality to parse field trial
 // argument strings in key:value format. Each parameter is described using
@@ -46,10 +45,10 @@ class FieldTrialParameterInterface {
   FieldTrialParameterInterface(const FieldTrialParameterInterface&) = default;
   FieldTrialParameterInterface& operator=(const FieldTrialParameterInterface&) =
       default;
-  explicit FieldTrialParameterInterface(absl::string_view key);
+  explicit FieldTrialParameterInterface(std::string_view key);
   friend void ParseFieldTrial(
       std::initializer_list<FieldTrialParameterInterface*> fields,
-      absl::string_view trial_string);
+      std::string_view trial_string);
   void MarkAsUsed() { used_ = true; }
   virtual bool Parse(std::optional<std::string> str_value) = 0;
 
@@ -66,19 +65,19 @@ class FieldTrialParameterInterface {
 // with extracted values if available.
 void ParseFieldTrial(
     std::initializer_list<FieldTrialParameterInterface*> fields,
-    absl::string_view trial_string);
+    std::string_view trial_string);
 
 // Specialize this in code file for custom types. Should return std::nullopt if
 // the given string cannot be properly parsed.
 template <typename T>
-std::optional<T> ParseTypedParameter(absl::string_view);
+std::optional<T> ParseTypedParameter(std::string_view);
 
 // This class uses the ParseTypedParameter function to implement a parameter
 // implementation with an enforced default value.
 template <typename T>
 class FieldTrialParameter : public FieldTrialParameterInterface {
  public:
-  FieldTrialParameter(absl::string_view key, T default_value)
+  FieldTrialParameter(std::string_view key, T default_value)
       : FieldTrialParameterInterface(key), value_(default_value) {}
   T Get() const { return value_; }
   operator T() const { return Get(); }
@@ -108,7 +107,7 @@ class FieldTrialParameter : public FieldTrialParameterInterface {
 template <typename T>
 class FieldTrialConstrained : public FieldTrialParameterInterface {
  public:
-  FieldTrialConstrained(absl::string_view key,
+  FieldTrialConstrained(std::string_view key,
                         T default_value,
                         std::optional<T> lower_limit,
                         std::optional<T> upper_limit)
@@ -141,7 +140,7 @@ class FieldTrialConstrained : public FieldTrialParameterInterface {
 
 class AbstractFieldTrialEnum : public FieldTrialParameterInterface {
  public:
-  AbstractFieldTrialEnum(absl::string_view key,
+  AbstractFieldTrialEnum(std::string_view key,
                          int default_value,
                          std::map<std::string, int> mapping);
   ~AbstractFieldTrialEnum() override;
@@ -162,7 +161,7 @@ class AbstractFieldTrialEnum : public FieldTrialParameterInterface {
 template <typename T>
 class FieldTrialEnum : public AbstractFieldTrialEnum {
  public:
-  FieldTrialEnum(absl::string_view key,
+  FieldTrialEnum(std::string_view key,
                  T default_value,
                  std::map<std::string, T> mapping)
       : AbstractFieldTrialEnum(key,
@@ -185,9 +184,9 @@ class FieldTrialEnum : public AbstractFieldTrialEnum {
 template <typename T>
 class FieldTrialOptional : public FieldTrialParameterInterface {
  public:
-  explicit FieldTrialOptional(absl::string_view key)
+  explicit FieldTrialOptional(std::string_view key)
       : FieldTrialParameterInterface(key) {}
-  FieldTrialOptional(absl::string_view key, std::optional<T> default_value)
+  FieldTrialOptional(std::string_view key, std::optional<T> default_value)
       : FieldTrialParameterInterface(key), value_(default_value) {}
   std::optional<T> GetOptional() const { return value_; }
   const T& Value() const { return value_.value(); }
@@ -217,8 +216,8 @@ class FieldTrialOptional : public FieldTrialParameterInterface {
 // explicit value is provided, the flag evaluates to true.
 class FieldTrialFlag : public FieldTrialParameterInterface {
  public:
-  explicit FieldTrialFlag(absl::string_view key);
-  FieldTrialFlag(absl::string_view key, bool default_value);
+  explicit FieldTrialFlag(std::string_view key);
+  FieldTrialFlag(std::string_view key, bool default_value);
   bool Get() const;
   explicit operator bool() const;
 
@@ -230,7 +229,7 @@ class FieldTrialFlag : public FieldTrialParameterInterface {
 };
 
 template <typename T>
-std::optional<std::optional<T>> ParseOptionalParameter(absl::string_view str) {
+std::optional<std::optional<T>> ParseOptionalParameter(std::string_view str) {
   if (str.empty())
     return std::optional<T>();
   auto parsed = ParseTypedParameter<T>(str);
@@ -240,29 +239,29 @@ std::optional<std::optional<T>> ParseOptionalParameter(absl::string_view str) {
 }
 
 template <>
-std::optional<bool> ParseTypedParameter<bool>(absl::string_view str);
+std::optional<bool> ParseTypedParameter<bool>(std::string_view str);
 template <>
-std::optional<double> ParseTypedParameter<double>(absl::string_view str);
+std::optional<double> ParseTypedParameter<double>(std::string_view str);
 template <>
-std::optional<int> ParseTypedParameter<int>(absl::string_view str);
+std::optional<int> ParseTypedParameter<int>(std::string_view str);
 template <>
-std::optional<unsigned> ParseTypedParameter<unsigned>(absl::string_view str);
+std::optional<unsigned> ParseTypedParameter<unsigned>(std::string_view str);
 template <>
 std::optional<std::string> ParseTypedParameter<std::string>(
-    absl::string_view str);
+    std::string_view str);
 
 template <>
 std::optional<std::optional<bool>> ParseTypedParameter<std::optional<bool>>(
-    absl::string_view str);
+    std::string_view str);
 template <>
 std::optional<std::optional<int>> ParseTypedParameter<std::optional<int>>(
-    absl::string_view str);
+    std::string_view str);
 template <>
 std::optional<std::optional<unsigned>>
-ParseTypedParameter<std::optional<unsigned>>(absl::string_view str);
+ParseTypedParameter<std::optional<unsigned>>(std::string_view str);
 template <>
 std::optional<std::optional<double>> ParseTypedParameter<std::optional<double>>(
-    absl::string_view str);
+    std::string_view str);
 
 // Accepts true, false, else parsed with sscanf %i, true if != 0.
 extern template class FieldTrialParameter<bool>;

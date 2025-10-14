@@ -13,9 +13,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/checks.h"
 #include "test/gmock.h"
@@ -77,9 +77,9 @@ TEST(BufferTest, TestConstructArray) {
 
 TEST(BufferTest, TestStringViewConversion) {
   Buffer buf(kTestData);
-  absl::string_view view = buf;
+  std::string_view view = buf;
   EXPECT_EQ(view,
-            absl::string_view(reinterpret_cast<const char*>(kTestData), 16u));
+            std::string_view(reinterpret_cast<const char*>(kTestData), 16u));
 }
 
 TEST(BufferTest, TestSetData) {

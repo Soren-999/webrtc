@@ -16,11 +16,11 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/field_trials_view.h"
 #include "rtc_base/openssl_stream_adapter.h"
@@ -98,7 +98,7 @@ bool SSLStreamAdapter::IsBoringSsl() {
 bool SSLStreamAdapter::IsAcceptableCipher(int cipher, KeyType key_type) {
   return OpenSSLStreamAdapter::IsAcceptableCipher(cipher, key_type);
 }
-bool SSLStreamAdapter::IsAcceptableCipher(absl::string_view cipher,
+bool SSLStreamAdapter::IsAcceptableCipher(std::string_view cipher,
                                           KeyType key_type) {
   return OpenSSLStreamAdapter::IsAcceptableCipher(cipher, key_type);
 }
@@ -175,7 +175,7 @@ SSLStreamAdapter::GetDefaultEphemeralKeyExchangeCipherGroups(
 
 // Default shim for backward compat.
 bool SSLStreamAdapter::SetPeerCertificateDigest(
-    absl::string_view digest_alg,
+    std::string_view digest_alg,
     const unsigned char* digest_val,
     size_t digest_len,
     SSLPeerCertificateDigestError* error) {

@@ -22,11 +22,11 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/field_trials_view.h"
 #include "api/sequence_checker.h"
@@ -67,7 +67,7 @@
 
 namespace {
 // Value specified in RFC 5764.
-constexpr absl::string_view kDtlsSrtpExporterLabel = "EXTRACTOR-dtls_srtp";
+constexpr std::string_view kDtlsSrtpExporterLabel = "EXTRACTOR-dtls_srtp";
 }  // namespace
 
 namespace webrtc {
@@ -347,7 +347,7 @@ void OpenSSLStreamAdapter::SetServerRole(SSLRole role) {
 }
 
 SSLPeerCertificateDigestError OpenSSLStreamAdapter::SetPeerCertificateDigest(
-    absl::string_view digest_alg,
+    std::string_view digest_alg,
     ArrayView<const uint8_t> digest_val) {
   RTC_DCHECK(!peer_certificate_verified_);
   RTC_DCHECK(!HasPeerCertificateDigest());
@@ -384,7 +384,7 @@ SSLPeerCertificateDigestError OpenSSLStreamAdapter::SetPeerCertificateDigest(
   return SSLPeerCertificateDigestError::NONE;
 }
 
-std::optional<absl::string_view> OpenSSLStreamAdapter::GetTlsCipherSuiteName()
+std::optional<std::string_view> OpenSSLStreamAdapter::GetTlsCipherSuiteName()
     const {
   if (state_ != SSL_CONNECTED) {
     return std::nullopt;
@@ -1005,7 +1005,7 @@ void OpenSSLStreamAdapter::MaybeSetTimeout() {
   }
 }
 
-void OpenSSLStreamAdapter::Error(absl::string_view context,
+void OpenSSLStreamAdapter::Error(std::string_view context,
                                  int err,
                                  uint8_t alert,
                                  bool signal) {
@@ -1335,7 +1335,7 @@ bool OpenSSLStreamAdapter::IsAcceptableCipher(int cipher, KeyType key_type) {
   return false;
 }
 
-bool OpenSSLStreamAdapter::IsAcceptableCipher(absl::string_view cipher,
+bool OpenSSLStreamAdapter::IsAcceptableCipher(std::string_view cipher,
                                               KeyType key_type) {
   if (key_type == KT_RSA) {
     for (const cipher_list& c : OK_RSA_ciphers) {

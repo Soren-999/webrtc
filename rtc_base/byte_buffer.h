@@ -15,9 +15,9 @@
 #include <stdint.h>
 
 #include <string>
+#include <string_view>
 
 #include "absl/base/attributes.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/byte_order.h"
@@ -48,8 +48,8 @@ class ByteBufferWriterT {
   // Intended to provide access for existing users that expect char*
   // when the underlying type changes to uint8_t.
   // TODO(bugs.webrtc.org/15665): Delete when users are converted.
-  absl::string_view DataAsStringView() const {
-    return absl::string_view(reinterpret_cast<const char*>(Data()), Length());
+  std::string_view DataAsStringView() const {
+    return std::string_view(reinterpret_cast<const char*>(Data()), Length());
   }
   const char* DataAsCharPointer() const {
     return reinterpret_cast<const char*>(Data());
@@ -92,7 +92,7 @@ class ByteBufferWriterT {
     value_type last_byte = static_cast<value_type>(val);
     WriteBytesInternal(&last_byte, 1);
   }
-  void WriteString(absl::string_view val) {
+  void WriteString(std::string_view val) {
     WriteBytesInternal(reinterpret_cast<const value_type*>(val.data()),
                        val.size());
   }
@@ -187,7 +187,7 @@ class ByteBufferReader {
   bool ReadString(std::string* val, size_t len);
   // Same as `ReadString` except that the returned string_view will point into
   // the internal buffer (no additional buffer allocation).
-  bool ReadStringView(absl::string_view* val, size_t len);
+  bool ReadStringView(std::string_view* val, size_t len);
 
   // Moves current position `size` bytes forward. Returns false if
   // there is less than `size` bytes left in the buffer. Consume doesn't

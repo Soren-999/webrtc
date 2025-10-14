@@ -13,8 +13,8 @@
 #include <limits>
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/units/data_rate.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
@@ -32,7 +32,7 @@ struct ValueWithUnit {
   std::string unit;
 };
 
-std::optional<ValueWithUnit> ParseValueWithUnit(absl::string_view str) {
+std::optional<ValueWithUnit> ParseValueWithUnit(std::string_view str) {
   if (str == "inf") {
     return ValueWithUnit{.value = std::numeric_limits<double>::infinity(),
                          .unit = ""};
@@ -53,7 +53,7 @@ std::optional<ValueWithUnit> ParseValueWithUnit(absl::string_view str) {
 }  // namespace
 
 template <>
-std::optional<DataRate> ParseTypedParameter<DataRate>(absl::string_view str) {
+std::optional<DataRate> ParseTypedParameter<DataRate>(std::string_view str) {
   std::optional<ValueWithUnit> result = ParseValueWithUnit(str);
   if (result) {
     if (result->unit.empty() || result->unit == "kbps") {
@@ -66,7 +66,7 @@ std::optional<DataRate> ParseTypedParameter<DataRate>(absl::string_view str) {
 }
 
 template <>
-std::optional<DataSize> ParseTypedParameter<DataSize>(absl::string_view str) {
+std::optional<DataSize> ParseTypedParameter<DataSize>(std::string_view str) {
   std::optional<ValueWithUnit> result = ParseValueWithUnit(str);
   if (result) {
     if (result->unit.empty() || result->unit == "bytes")
@@ -76,7 +76,7 @@ std::optional<DataSize> ParseTypedParameter<DataSize>(absl::string_view str) {
 }
 
 template <>
-std::optional<TimeDelta> ParseTypedParameter<TimeDelta>(absl::string_view str) {
+std::optional<TimeDelta> ParseTypedParameter<TimeDelta>(std::string_view str) {
   std::optional<ValueWithUnit> result = ParseValueWithUnit(str);
   if (result) {
     if (result->unit == "s" || result->unit == "seconds") {
@@ -92,17 +92,17 @@ std::optional<TimeDelta> ParseTypedParameter<TimeDelta>(absl::string_view str) {
 
 template <>
 std::optional<std::optional<DataRate>>
-ParseTypedParameter<std::optional<DataRate>>(absl::string_view str) {
+ParseTypedParameter<std::optional<DataRate>>(std::string_view str) {
   return ParseOptionalParameter<DataRate>(str);
 }
 template <>
 std::optional<std::optional<DataSize>>
-ParseTypedParameter<std::optional<DataSize>>(absl::string_view str) {
+ParseTypedParameter<std::optional<DataSize>>(std::string_view str) {
   return ParseOptionalParameter<DataSize>(str);
 }
 template <>
 std::optional<std::optional<TimeDelta>>
-ParseTypedParameter<std::optional<TimeDelta>>(absl::string_view str) {
+ParseTypedParameter<std::optional<TimeDelta>>(std::string_view str) {
   return ParseOptionalParameter<TimeDelta>(str);
 }
 

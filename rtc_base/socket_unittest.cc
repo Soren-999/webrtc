@@ -16,9 +16,9 @@
 #include <cstring>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/time_delta.h"
@@ -325,7 +325,7 @@ void SocketTest::ConnectInternal(const IPAddress& loopback) {
 }
 
 void SocketTest::ConnectWithDnsLookupInternal(const IPAddress& loopback,
-                                              absl::string_view host) {
+                                              std::string_view host) {
   StreamSink sink;
   SocketAddress accept_addr;
 

@@ -14,11 +14,11 @@
 #include <map>
 #include <memory>
 #include <queue>
+#include <string_view>
 #include <tuple>
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/location.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/task_queue/task_queue_factory.h"
@@ -48,7 +48,7 @@ ThreadPriority TaskQueuePriorityToThreadPriority(
 
 class TaskQueueStdlib final : public TaskQueueBase {
  public:
-  TaskQueueStdlib(absl::string_view queue_name, ThreadPriority priority);
+  TaskQueueStdlib(std::string_view queue_name, ThreadPriority priority);
   ~TaskQueueStdlib() override = default;
 
   void Delete() override;
@@ -83,7 +83,7 @@ class TaskQueueStdlib final : public TaskQueueBase {
   };
 
   static PlatformThread InitializeThread(TaskQueueStdlib* me,
-                                         absl::string_view queue_name,
+                                         std::string_view queue_name,
                                          ThreadPriority priority);
 
   NextTask GetNextTask();
@@ -125,14 +125,14 @@ class TaskQueueStdlib final : public TaskQueueBase {
   PlatformThread thread_;
 };
 
-TaskQueueStdlib::TaskQueueStdlib(absl::string_view queue_name,
+TaskQueueStdlib::TaskQueueStdlib(std::string_view queue_name,
                                  ThreadPriority priority)
     : flag_notify_(/*manual_reset=*/false, /*initially_signaled=*/false),
       thread_(InitializeThread(this, queue_name, priority)) {}
 
 // static
 PlatformThread TaskQueueStdlib::InitializeThread(TaskQueueStdlib* me,
-                                                 absl::string_view queue_name,
+                                                 std::string_view queue_name,
                                                  ThreadPriority priority) {
   Event started;
   auto thread = PlatformThread::SpawnJoinable(
@@ -296,7 +296,7 @@ void TaskQueueStdlib::NotifyWake() {
 class TaskQueueStdlibFactory final : public TaskQueueFactory {
  public:
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> CreateTaskQueue(
-      absl::string_view name,
+      std::string_view name,
       Priority priority) const override {
     return std::unique_ptr<TaskQueueBase, TaskQueueDeleter>(
         new TaskQueueStdlib(name, TaskQueuePriorityToThreadPriority(priority)));

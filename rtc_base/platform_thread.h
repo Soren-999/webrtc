@@ -13,8 +13,8 @@
 
 #include <functional>
 #include <optional>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/platform_thread_types.h"  // IWYU pragma: keep
 
 #if !defined(WEBRTC_WIN)
@@ -86,14 +86,14 @@ class PlatformThread final {
   // PlatformThread destructs or Finalize() is called.
   static PlatformThread SpawnJoinable(
       std::function<void()> thread_function,
-      absl::string_view name,
+      std::string_view name,
       ThreadAttributes attributes = ThreadAttributes());
 
   // Creates a started detached thread. The caller has to use external
   // synchronization as nothing is provided by the PlatformThread construct.
   static PlatformThread SpawnDetached(
       std::function<void()> thread_function,
-      absl::string_view name,
+      std::string_view name,
       ThreadAttributes attributes = ThreadAttributes());
 
   // Returns the base platform thread handle of this thread.
@@ -107,7 +107,7 @@ class PlatformThread final {
  private:
   PlatformThread(Handle handle, bool joinable);
   static PlatformThread SpawnThread(std::function<void()> thread_function,
-                                    absl::string_view name,
+                                    std::string_view name,
                                     ThreadAttributes attributes,
                                     bool joinable);
 

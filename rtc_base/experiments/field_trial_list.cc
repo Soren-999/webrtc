@@ -12,14 +12,14 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/experiments/field_trial_parser.h"
 
 namespace webrtc {
 
-FieldTrialListBase::FieldTrialListBase(absl::string_view key)
+FieldTrialListBase::FieldTrialListBase(std::string_view key)
     : FieldTrialParameterInterface(key),
       failed_(false),
       parse_got_called_(false) {}

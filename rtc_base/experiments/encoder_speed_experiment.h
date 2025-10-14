@@ -9,7 +9,8 @@
 #ifndef RTC_BASE_EXPERIMENTS_ENCODER_SPEED_EXPERIMENT_H_
 #define RTC_BASE_EXPERIMENTS_ENCODER_SPEED_EXPERIMENT_H_
 
-#include "absl/strings/string_view.h"
+#include <string_view>
+
 #include "api/field_trials_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/video_codec.h"
@@ -30,8 +31,8 @@ class EncoderSpeedExperiment {
     VideoCodecComplexity screenshare = VideoCodecComplexity::kComplexityNormal;
   };
 
-  void ParseCodecSettings(absl::string_view codec_name,
-                          absl::string_view trial_string,
+  void ParseCodecSettings(std::string_view codec_name,
+                          std::string_view trial_string,
                           ComplexitySettings& settings);
 
   bool dynamic_speed_enabled_ = false;

@@ -16,8 +16,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "rtc_base/openssl.h"
@@ -185,7 +185,7 @@ bool ParseCertificate(CRYPTO_BUFFER* cert_buffer,
 }
 #endif  // OPENSSL_IS_BORINGSSL
 
-bool VerifyPeerCertMatchesHost(SSL* ssl, absl::string_view host) {
+bool VerifyPeerCertMatchesHost(SSL* ssl, std::string_view host) {
   if (host.empty()) {
     RTC_DLOG(LS_ERROR) << "Hostname is empty. Cannot verify peer certificate.";
     return false;
@@ -230,7 +230,7 @@ bool VerifyPeerCertMatchesHost(SSL* ssl, absl::string_view host) {
 #endif  // !defined(OPENSSL_IS_BORINGSSL)
 }
 
-void LogSSLErrors(absl::string_view prefix) {
+void LogSSLErrors(std::string_view prefix) {
   char error_buf[200];
   unsigned long err;  // NOLINT
 

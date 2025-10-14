@@ -12,9 +12,9 @@
 
 #include <algorithm>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/string_encode.h"
 #include "test/gtest.h"
 
@@ -37,14 +37,14 @@ TEST(StringFormatTest, MaxSizeShouldWork) {
   EXPECT_EQ(str, StringFormat("%s", str));
 }
 
-// Test that formating a string using `absl::string_view` works as expected
+// Test that formating a string using `std::string_view` works as expected
 // whe using `%.*s`.
 TEST(StringFormatTest, FormatStringView) {
   const std::string main_string("This is a substring test.");
-  std::vector<absl::string_view> string_views = split(main_string, ' ');
+  std::vector<std::string_view> string_views = split(main_string, ' ');
   ASSERT_EQ(string_views.size(), 5u);
 
-  const absl::string_view& sv = string_views[3];
+  const std::string_view& sv = string_views[3];
   std::string formatted =
       StringFormat("We have a %.*s.", static_cast<int>(sv.size()), sv.data());
   EXPECT_EQ(formatted.compare("We have a substring."), 0);

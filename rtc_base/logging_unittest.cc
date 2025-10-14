@@ -15,8 +15,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread.h"
 #include "rtc_base/time_utils.h"
@@ -47,9 +47,9 @@ class LogSinkImpl : public LogSink {
 
  private:
   void OnLogMessage(const std::string& message) override {
-    OnLogMessage(absl::string_view(message));
+    OnLogMessage(std::string_view(message));
   }
-  void OnLogMessage(absl::string_view message) override {
+  void OnLogMessage(std::string_view message) override {
     log_data_->append(message.begin(), message.end());
   }
   std::string* const log_data_;
@@ -116,7 +116,7 @@ TEST(LogTest, SingleStream) {
   // Log all supported types(except doubles/floats) as a sanity-check.
   RTC_LOG(LS_INFO) << "|" << i << "|" << l << "|" << ll << "|" << u << "|" << ul
                    << "|" << ull << "|" << s1.c_str() << "|" << s2 << "|"
-                   << absl::string_view(s3) << "|" << p << "|" << null_string
+                   << std::string_view(s3) << "|" << p << "|" << null_string
                    << "|";
 
   // Signed integers

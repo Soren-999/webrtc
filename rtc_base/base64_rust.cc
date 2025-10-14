@@ -11,8 +11,8 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/base64.h"
 #include "rtc_base/base64.rs.h"
 #include "third_party/rust/chromium_crates_io/vendor/cxx-v1/include/cxx.h"
@@ -32,7 +32,7 @@ Base64DecodeSetting ToRustDecodeSetting(Base64DecodeOptions options) {
 
 }  // namespace
 
-std::string Base64Encode(absl::string_view data) {
+std::string Base64Encode(std::string_view data) {
   rust::Slice<const uint8_t> input_slice(
       reinterpret_cast<const uint8_t*>(data.data()), data.size());
   rust::Vec<uint8_t> output_slice;
@@ -40,7 +40,7 @@ std::string Base64Encode(absl::string_view data) {
   return std::string(str);
 }
 
-std::optional<std::string> Base64Decode(absl::string_view data,
+std::optional<std::string> Base64Decode(std::string_view data,
                                         Base64DecodeOptions options) {
   rust::Slice<const uint8_t> input_slice(
       reinterpret_cast<const uint8_t*>(data.data()), data.size());

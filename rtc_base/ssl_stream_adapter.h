@@ -18,10 +18,10 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/field_trials_view.h"
 #include "rtc_base/buffer.h"
@@ -188,11 +188,11 @@ class SSLStreamAdapter : public StreamInterface {
   //
   // Returns SSLPeerCertificateDigestError::NONE if successful.
   virtual SSLPeerCertificateDigestError SetPeerCertificateDigest(
-      absl::string_view digest_alg,
+      std::string_view digest_alg,
       ArrayView<const uint8_t> digest_val) = 0;
   [[deprecated(
       "Use SetPeerCertificateDigest with ArrayView instead")]] virtual bool
-  SetPeerCertificateDigest(absl::string_view digest_alg,
+  SetPeerCertificateDigest(std::string_view digest_alg,
                            const unsigned char* digest_val,
                            size_t digest_len,
                            SSLPeerCertificateDigestError* error = nullptr);
@@ -206,7 +206,7 @@ class SSLStreamAdapter : public StreamInterface {
   virtual bool GetSslCipherSuite(int* cipher_suite) const = 0;
   // Returns the name of the cipher suite used for the DTLS transport,
   // as defined in the "Description" column of the IANA cipher suite registry.
-  virtual std::optional<absl::string_view> GetTlsCipherSuiteName() const = 0;
+  virtual std::optional<std::string_view> GetTlsCipherSuiteName() const = 0;
 
   // Retrieves the enum value for SSL version.
   // Will return -1 until the version has been negotiated.
@@ -242,7 +242,7 @@ class SSLStreamAdapter : public StreamInterface {
   // Returns true iff the supplied cipher is deemed to be strong.
   // TODO(torbjorng): Consider removing the KeyType argument.
   static bool IsAcceptableCipher(int cipher, KeyType key_type);
-  static bool IsAcceptableCipher(absl::string_view cipher, KeyType key_type);
+  static bool IsAcceptableCipher(std::string_view cipher, KeyType key_type);
 
   static std::set<uint16_t> GetSupportedEphemeralKeyExchangeCipherGroups();
   static std::optional<std::string> GetEphemeralKeyExchangeCipherGroupName(

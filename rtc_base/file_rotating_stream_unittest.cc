@@ -15,8 +15,8 @@
 #include <cstring>
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/system/file_wrapper.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
@@ -46,8 +46,8 @@ class MAYBE_FileRotatingStreamTest : public ::testing::Test {
   static const char* kFilePrefix;
   static const size_t kMaxFileSize;
 
-  void Init(absl::string_view dir_name,
-            absl::string_view file_prefix,
+  void Init(std::string_view dir_name,
+            std::string_view file_prefix,
             size_t max_file_size,
             size_t num_log_files,
             bool ensure_trailing_delimiter = true) {
@@ -80,9 +80,9 @@ class MAYBE_FileRotatingStreamTest : public ::testing::Test {
 
   // Checks that the stream reads in the expected contents and then returns an
   // end of stream result.
-  void VerifyStreamRead(absl::string_view expected_contents,
-                        absl::string_view dir_path,
-                        absl::string_view file_prefix) {
+  void VerifyStreamRead(std::string_view expected_contents,
+                        std::string_view dir_path,
+                        std::string_view file_prefix) {
     size_t expected_length = expected_contents.size();
     FileRotatingStreamReader reader(dir_path, file_prefix);
     EXPECT_EQ(reader.GetSize(), expected_length);
@@ -93,8 +93,8 @@ class MAYBE_FileRotatingStreamTest : public ::testing::Test {
               memcmp(expected_contents.data(), buffer.get(), expected_length));
   }
 
-  void VerifyFileContents(absl::string_view expected_contents,
-                          absl::string_view file_path) {
+  void VerifyFileContents(std::string_view expected_contents,
+                          std::string_view file_path) {
     size_t expected_length = expected_contents.size();
     std::unique_ptr<uint8_t[]> buffer(new uint8_t[expected_length + 1]);
     FileWrapper f = FileWrapper::OpenReadOnly(file_path);
@@ -251,7 +251,7 @@ TEST_F(MAYBE_FileRotatingStreamTest, GetFilePath) {
 
 class MAYBE_CallSessionFileRotatingStreamTest : public ::testing::Test {
  protected:
-  void Init(absl::string_view dir_name, size_t max_total_log_size) {
+  void Init(std::string_view dir_name, size_t max_total_log_size) {
     dir_path_ = test::OutputPath();
 
     // Append per-test output path in order to run within gtest parallel.
@@ -279,8 +279,8 @@ class MAYBE_CallSessionFileRotatingStreamTest : public ::testing::Test {
 
   // Checks that the stream reads in the expected contents and then returns an
   // end of stream result.
-  void VerifyStreamRead(absl::string_view expected_contents,
-                        absl::string_view dir_path) {
+  void VerifyStreamRead(std::string_view expected_contents,
+                        std::string_view dir_path) {
     size_t expected_length = expected_contents.size();
     CallSessionFileRotatingStreamReader reader(dir_path);
     EXPECT_EQ(reader.GetSize(), expected_length);

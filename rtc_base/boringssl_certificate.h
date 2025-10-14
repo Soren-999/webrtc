@@ -17,8 +17,8 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/openssl.h"
 #include "rtc_base/openssl_key_pair.h"
@@ -39,7 +39,7 @@ class BoringSSLCertificate final : public SSLCertificate {
       OpenSSLKeyPair* key_pair,
       const SSLIdentityParams& params);
   static std::unique_ptr<BoringSSLCertificate> FromPEMString(
-      absl::string_view pem_string);
+      std::string_view pem_string);
 
   ~BoringSSLCertificate() override;
 
@@ -56,8 +56,7 @@ class BoringSSLCertificate final : public SSLCertificate {
   bool operator!=(const BoringSSLCertificate& other) const;
 
   // Compute the digest of the certificate given `algorithm`.
-  bool ComputeDigest(absl::string_view algorithm,
-                     Buffer& digest) const override;
+  bool ComputeDigest(std::string_view algorithm, Buffer& digest) const override;
 
   bool GetSignatureDigestAlgorithm(std::string* algorithm) const override;
 

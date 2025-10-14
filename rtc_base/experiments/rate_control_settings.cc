@@ -14,8 +14,8 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/units/data_size.h"
 #include "rtc_base/experiments/struct_parameters_parser.h"
@@ -45,7 +45,7 @@ std::unique_ptr<StructParametersParser> CongestionWindowConfig::Parser() {
 }
 
 // static
-CongestionWindowConfig CongestionWindowConfig::Parse(absl::string_view config) {
+CongestionWindowConfig CongestionWindowConfig::Parse(std::string_view config) {
   CongestionWindowConfig res;
   res.Parser()->Parse(config);
   return res;

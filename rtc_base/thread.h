@@ -20,12 +20,12 @@
 #include <queue>
 #include <set>
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/function_view.h"
 #include "api/location.h"
 #include "api/task_queue/task_queue_base.h"
@@ -280,7 +280,7 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   // Sets the thread's name, for debugging. Must be called before Start().
   // If `obj` is non-null, its value is appended to `name`.
   const std::string& name() const { return name_; }
-  bool SetName(absl::string_view name, const void* obj);
+  bool SetName(std::string_view name, const void* obj);
 
   // Sets the expected processing time in ms. The thread will write
   // log messages when Dispatch() takes more time than this.

@@ -14,16 +14,16 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 
 namespace webrtc {
 
-std::string Base64Encode(absl::string_view data);
+std::string Base64Encode(std::string_view data);
 
 inline std::string Base64Encode(ArrayView<const uint8_t> data) {
-  return Base64Encode(absl::string_view(
+  return Base64Encode(std::string_view(
       reinterpret_cast<const char*>(data.data()), data.size()));
 }
 
@@ -36,7 +36,7 @@ enum class Base64DecodeOptions : uint8_t {
 // Returns the decoded data if successful, or std::nullopt if the decoding
 // failed.
 std::optional<std::string> Base64Decode(
-    absl::string_view data,
+    std::string_view data,
     Base64DecodeOptions options = Base64DecodeOptions::kStrict);
 
 }  // namespace webrtc

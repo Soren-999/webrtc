@@ -23,10 +23,10 @@
 #include <ctime>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "absl/strings/str_replace.h"
-#include "absl/strings/string_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
@@ -251,7 +251,7 @@ class SSLIdentityTest : public ::testing::Test {
 
   void TestDigestHelper(Buffer& digest,
                         const SSLIdentity* identity,
-                        absl::string_view algorithm,
+                        std::string_view algorithm,
                         size_t expected_len) {
     digest.EnsureCapacity(expected_len);
     digest.Clear();
@@ -267,7 +267,7 @@ class SSLIdentityTest : public ::testing::Test {
     EXPECT_EQ(digest, digest1);
   }
 
-  void TestDigestForGeneratedCert(absl::string_view algorithm,
+  void TestDigestForGeneratedCert(std::string_view algorithm,
                                   size_t expected_len) {
     std::array<Buffer, 4> digests;
 
@@ -288,7 +288,7 @@ class SSLIdentityTest : public ::testing::Test {
     }
   }
 
-  void TestDigestForFixedCert(absl::string_view algorithm,
+  void TestDigestForFixedCert(std::string_view algorithm,
                               size_t expected_len,
                               const unsigned char* expected_digest) {
     Buffer digest(0, MessageDigest::kMaxSize);

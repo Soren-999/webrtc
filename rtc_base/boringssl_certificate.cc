@@ -24,9 +24,9 @@
 #include <ctime>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
@@ -115,7 +115,7 @@ bool AddSHA256SignatureAlgorithm(CBB* cbb, KeyType key_type) {
 }
 
 // Adds an X.509 Common Name to `cbb`.
-bool AddCommonName(CBB* cbb, absl::string_view common_name) {
+bool AddCommonName(CBB* cbb, std::string_view common_name) {
   // See RFC 4519.
   static const uint8_t kCommonName[] = {0x55, 0x04, 0x03};
 
@@ -274,7 +274,7 @@ std::unique_ptr<BoringSSLCertificate> BoringSSLCertificate::Generate(
 }
 
 std::unique_ptr<BoringSSLCertificate> BoringSSLCertificate::FromPEMString(
-    absl::string_view pem_string) {
+    std::string_view pem_string) {
   std::string der;
   if (!SSLIdentity::PemToDer(kPemTypeCertificate, pem_string, &der)) {
     return nullptr;
@@ -339,7 +339,7 @@ bool BoringSSLCertificate::GetSignatureDigestAlgorithm(
   return false;
 }
 
-bool BoringSSLCertificate::ComputeDigest(absl::string_view algorithm,
+bool BoringSSLCertificate::ComputeDigest(std::string_view algorithm,
                                          Buffer& digest) const {
   RTC_DCHECK_GT(digest.capacity(), 0);
 

@@ -11,8 +11,8 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/field_trials.h"
 #include "api/field_trials_view.h"
 #include "test/gtest.h"
@@ -34,7 +34,7 @@ struct DummyExperiment {
   explicit DummyExperiment(const FieldTrialsView& field_trials)
       : DummyExperiment(field_trials.Lookup(kDummyExperiment)) {}
 
-  explicit DummyExperiment(absl::string_view field_trial) {
+  explicit DummyExperiment(std::string_view field_trial) {
     ParseFieldTrial({&enabled, &factor, &retries, &size, &ping, &hash},
                     field_trial);
   }

@@ -18,8 +18,8 @@
 #include <ctime>
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
@@ -146,7 +146,7 @@ std::unique_ptr<OpenSSLCertificate> OpenSSLCertificate::Generate(
 }
 
 std::unique_ptr<OpenSSLCertificate> OpenSSLCertificate::FromPEMString(
-    absl::string_view pem_string) {
+    std::string_view pem_string) {
   BIO* bio = BIO_new_mem_buf(const_cast<char*>(pem_string.data()), -1);
   if (!bio) {
     return nullptr;
@@ -210,7 +210,7 @@ bool OpenSSLCertificate::GetSignatureDigestAlgorithm(
   return true;
 }
 
-bool OpenSSLCertificate::ComputeDigest(absl::string_view algorithm,
+bool OpenSSLCertificate::ComputeDigest(std::string_view algorithm,
                                        Buffer& digest) const {
   RTC_DCHECK_GT(digest.capacity(), 0);
   const EVP_MD* md = nullptr;

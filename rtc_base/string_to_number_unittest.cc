@@ -14,8 +14,8 @@
 #include <limits>
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -102,18 +102,18 @@ TYPED_TEST_P(BasicNumberTest, TestInvalidInputs) {
   EXPECT_EQ(std::nullopt, StringToNumber<T>(""));
   EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string()));
   EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string("")));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(absl::string_view()));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(absl::string_view(nullptr, 0)));
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(absl::string_view("")));
+  EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string_view()));
+  EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string_view(nullptr, 0)));
+  EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string_view("")));
   // Test strings with embedded nuls.
-  EXPECT_EQ(std::nullopt, StringToNumber<T>(absl::string_view(
+  EXPECT_EQ(std::nullopt, StringToNumber<T>(std::string_view(
                               kEmbeddedNul, sizeof(kEmbeddedNul))));
   EXPECT_EQ(std::nullopt,
-            StringToNumber<T>(absl::string_view(
-                kBeginningEmbeddedNul, sizeof(kBeginningEmbeddedNul))));
+            StringToNumber<T>(std::string_view(kBeginningEmbeddedNul,
+                                               sizeof(kBeginningEmbeddedNul))));
   EXPECT_EQ(std::nullopt,
-            StringToNumber<T>(absl::string_view(kTrailingEmbeddedNul,
-                                                sizeof(kTrailingEmbeddedNul))));
+            StringToNumber<T>(std::string_view(kTrailingEmbeddedNul,
+                                               sizeof(kTrailingEmbeddedNul))));
 }
 
 REGISTER_TYPED_TEST_SUITE_P(BasicNumberTest,

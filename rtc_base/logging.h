@@ -55,12 +55,12 @@
 #include <optional>
 #include <sstream>  // no-presubmit-check TODO(webrtc:8982)
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
 #include "absl/strings/has_absl_stringify.h"
 #include "absl/strings/str_cat.h"
-#include "absl/strings/string_view.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/strings/string_builder.h"
@@ -116,12 +116,12 @@ class LogMessage;
 // the most flexible way.
 class LogLineRef {
  public:
-  absl::string_view message() const { return message_; }
-  absl::string_view filename() const { return filename_; }
+  std::string_view message() const { return message_; }
+  std::string_view filename() const { return filename_; }
   int line() const { return line_; }
   std::optional<PlatformThreadId> thread_id() const { return thread_id_; }
   Timestamp timestamp() const { return timestamp_; }
-  absl::string_view tag() const { return tag_; }
+  std::string_view tag() const { return tag_; }
   LoggingSeverity severity() const { return severity_; }
 
 #if RTC_LOG_ENABLED()
@@ -133,22 +133,22 @@ class LogLineRef {
  private:
   friend class LogMessage;
   void set_message(std::string message) { message_ = std::move(message); }
-  void set_filename(absl::string_view filename) { filename_ = filename; }
+  void set_filename(std::string_view filename) { filename_ = filename; }
   void set_line(int line) { line_ = line; }
   void set_thread_id(std::optional<PlatformThreadId> thread_id) {
     thread_id_ = thread_id;
   }
   void set_timestamp(Timestamp timestamp) { timestamp_ = timestamp; }
-  void set_tag(absl::string_view tag) { tag_ = tag; }
+  void set_tag(std::string_view tag) { tag_ = tag; }
   void set_severity(LoggingSeverity severity) { severity_ = severity; }
 
   std::string message_;
-  absl::string_view filename_;
+  std::string_view filename_;
   int line_ = 0;
   std::optional<PlatformThreadId> thread_id_;
   Timestamp timestamp_ = Timestamp::MinusInfinity();
   // The default Android debug output tag.
-  absl::string_view tag_ = "libjingle";
+  std::string_view tag_ = "libjingle";
   // The severity level of this message
   LoggingSeverity severity_;
 };
@@ -165,12 +165,11 @@ class LogSink {
                             LoggingSeverity severity);
   virtual void OnLogMessage(const std::string& message) = 0;
 
-  virtual void OnLogMessage(absl::string_view msg,
+  virtual void OnLogMessage(std::string_view msg,
                             LoggingSeverity severity,
                             const char* tag);
-  virtual void OnLogMessage(absl::string_view message,
-                            LoggingSeverity severity);
-  virtual void OnLogMessage(absl::string_view message);
+  virtual void OnLogMessage(std::string_view message, LoggingSeverity severity);
+  virtual void OnLogMessage(std::string_view message);
   virtual void OnLogMessage(const LogLineRef& line);
 
  private:
@@ -295,8 +294,8 @@ inline Val<LogArgType::kStdString, const std::string*> MakeVal(
     const std::string& x) {
   return {&x};
 }
-inline Val<LogArgType::kStringView, const absl::string_view*> MakeVal(
-    const absl::string_view& x) {
+inline Val<LogArgType::kStringView, const std::string_view*> MakeVal(
+    const std::string_view& x) {
   return {&x};
 }
 
@@ -505,7 +504,7 @@ class LogMessage {
   static int GetMinLogSeverity();
   // Parses the provided parameter stream to configure the options above.
   // Useful for configuring logging from the command line.
-  static void ConfigureLogging(absl::string_view params);
+  static void ConfigureLogging(std::string_view params);
   // Checks the current global debug severity and if the `streams_` collection
   // is empty. If `severity` is smaller than the global severity and if the
   // `streams_` collection is empty, the LogMessage will be considered a noop
@@ -546,7 +545,7 @@ class LogMessage {
   inline static void RemoveLogToStream(LogSink* stream) {}
   inline static int GetLogToStream(LogSink* stream = nullptr) { return 0; }
   inline static int GetMinLogSeverity() { return 0; }
-  inline static void ConfigureLogging(absl::string_view params) {}
+  inline static void ConfigureLogging(std::string_view params) {}
   static constexpr bool IsNoop(LoggingSeverity severity) { return true; }
   template <LoggingSeverity S>
   static constexpr bool IsNoop() {
@@ -593,15 +592,15 @@ class LogMessage {
   // Next methods do nothing; no one will call these functions.
   inline static void UpdateMinLogSeverity() {}
 #if defined(WEBRTC_ANDROID)
-  inline static void OutputToDebug(absl::string_view filename,
+  inline static void OutputToDebug(std::string_view filename,
                                    int line,
-                                   absl::string_view msg,
+                                   std::string_view msg,
                                    LoggingSeverity severity,
                                    const char* tag) {}
 #else
-  inline static void OutputToDebug(absl::string_view filename,
+  inline static void OutputToDebug(std::string_view filename,
                                    int line,
-                                   absl::string_view msg,
+                                   std::string_view msg,
                                    LoggingSeverity severity) {}
 #endif  // defined(WEBRTC_ANDROID)
   inline void FinishPrintStream() {}
@@ -680,7 +679,7 @@ inline bool LogCheckLevel(LoggingSeverity sev) {
 #ifdef WEBRTC_ANDROID
 
 namespace webrtc_logging_impl {
-// TODO(kwiberg): Replace these with absl::string_view.
+// TODO(kwiberg): Replace these with std::string_view.
 inline const char* AdaptString(const char* str) {
   return str;
 }

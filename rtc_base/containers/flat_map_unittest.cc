@@ -13,11 +13,11 @@
 #include "rtc_base/containers/flat_map.h"
 
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/algorithm/container.h"
-#include "absl/strings/string_view.h"
 #include "rtc_base/containers/move_only_int.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -235,8 +235,8 @@ TEST(FlatMap, AtFunction) {
 
   // Heterogeneous look-up works.
   flat_map<std::string, int> m2 = {{"a", 1}, {"b", 2}};
-  EXPECT_EQ(1, m2.at(absl::string_view("a")));
-  EXPECT_EQ(2, std::as_const(m2).at(absl::string_view("b")));
+  EXPECT_EQ(1, m2.at(std::string_view("a")));
+  EXPECT_EQ(2, std::as_const(m2).at(std::string_view("b")));
 }
 
 // insert_or_assign(K&&, M&&)

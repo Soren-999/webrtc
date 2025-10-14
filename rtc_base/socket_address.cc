@@ -22,7 +22,8 @@
 #endif
 #endif
 
-#include "absl/strings/string_view.h"
+#include <string_view>
+
 #include "rtc_base/byte_order.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/net_helpers.h"
@@ -35,7 +36,7 @@ SocketAddress::SocketAddress() {
   Clear();
 }
 
-SocketAddress::SocketAddress(absl::string_view hostname, int port) {
+SocketAddress::SocketAddress(std::string_view hostname, int port) {
   SetIP(hostname);
   SetPort(port);
 }
@@ -93,7 +94,7 @@ void SocketAddress::SetIP(const IPAddress& ip) {
   scope_id_ = 0;
 }
 
-void SocketAddress::SetIP(absl::string_view hostname) {
+void SocketAddress::SetIP(std::string_view hostname) {
   hostname_ = std::string(hostname);
   literal_ = IPFromString(hostname, &ip_);
   if (!literal_) {
@@ -188,12 +189,12 @@ std::string SocketAddress::ToSensitiveNameAndAddressString() const {
   return sb.str();
 }
 
-bool SocketAddress::FromString(absl::string_view str) {
+bool SocketAddress::FromString(std::string_view str) {
   if (str.at(0) == '[') {
-    absl::string_view::size_type closebracket = str.rfind(']');
-    if (closebracket != absl::string_view::npos) {
-      absl::string_view::size_type colon = str.find(':', closebracket);
-      if (colon != absl::string_view::npos && colon > closebracket) {
+    std::string_view::size_type closebracket = str.rfind(']');
+    if (closebracket != std::string_view::npos) {
+      std::string_view::size_type colon = str.find(':', closebracket);
+      if (colon != std::string_view::npos && colon > closebracket) {
         SetPort(
             strtoul(std::string(str.substr(colon + 1)).c_str(), nullptr, 10));
         SetIP(str.substr(1, closebracket - 1));
@@ -202,8 +203,8 @@ bool SocketAddress::FromString(absl::string_view str) {
       }
     }
   } else {
-    absl::string_view::size_type pos = str.find(':');
-    if (absl::string_view::npos == pos)
+    std::string_view::size_type pos = str.find(':');
+    if (std::string_view::npos == pos)
       return false;
     SetPort(strtoul(std::string(str.substr(pos + 1)).c_str(), nullptr, 10));
     SetIP(str.substr(0, pos));

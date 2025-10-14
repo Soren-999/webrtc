@@ -19,14 +19,14 @@
 #include "rtc_base/win32.h"
 #endif
 
-#include "absl/strings/string_view.h"
+#include <string_view>
 
 namespace webrtc {
 
 // rtc namespaced wrappers for inet_ntop and inet_pton so we can avoid
 // the windows-native versions of these.
 const char* inet_ntop(int af, const void* src, char* dst, socklen_t size);
-int inet_pton(int af, absl::string_view src, void* dst);
+int inet_pton(int af, std::string_view src, void* dst);
 
 }  //  namespace webrtc
 

@@ -12,9 +12,9 @@
 
 #include <cstdio>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/checks.h"
 
@@ -54,7 +54,7 @@ size_t hex_encode_output_length(size_t srclen, char delimiter) {
 // hex_encode shows the hex representation of binary data in ascii, with
 // `delimiter` between bytes, or none if `delimiter` == 0.
 void hex_encode_with_delimiter(char* buffer,
-                               absl::string_view source,
+                               std::string_view source,
                                char delimiter) {
   RTC_DCHECK(buffer);
 
@@ -80,19 +80,18 @@ void hex_encode_with_delimiter(char* buffer,
 
 }  // namespace
 
-std::string hex_encode(absl::string_view str) {
+std::string hex_encode(std::string_view str) {
   return hex_encode_with_delimiter(str, 0);
 }
 
-std::string hex_encode_with_delimiter(absl::string_view source,
-                                      char delimiter) {
+std::string hex_encode_with_delimiter(std::string_view source, char delimiter) {
   std::string s(hex_encode_output_length(source.length(), delimiter), 0);
   hex_encode_with_delimiter(&s[0], source, delimiter);
   return s;
 }
 
 size_t hex_decode_with_delimiter(ArrayView<char> cbuffer,
-                                 absl::string_view source,
+                                 std::string_view source,
                                  char delimiter) {
   if (cbuffer.empty())
     return 0;
@@ -131,11 +130,11 @@ size_t hex_decode_with_delimiter(ArrayView<char> cbuffer,
   return bufpos;
 }
 
-size_t hex_decode(ArrayView<char> buffer, absl::string_view source) {
+size_t hex_decode(ArrayView<char> buffer, std::string_view source) {
   return hex_decode_with_delimiter(buffer, source, 0);
 }
 
-size_t tokenize(absl::string_view source,
+size_t tokenize(std::string_view source,
                 char delimiter,
                 std::vector<std::string>* fields) {
   fields->clear();
@@ -154,13 +153,13 @@ size_t tokenize(absl::string_view source,
   return fields->size();
 }
 
-bool tokenize_first(absl::string_view source,
+bool tokenize_first(std::string_view source,
                     const char delimiter,
                     std::string* token,
                     std::string* rest) {
   // Find the first delimiter
   size_t left_pos = source.find(delimiter);
-  if (left_pos == absl::string_view::npos) {
+  if (left_pos == std::string_view::npos) {
     return false;
   }
 
@@ -175,8 +174,8 @@ bool tokenize_first(absl::string_view source,
   return true;
 }
 
-std::vector<absl::string_view> split(absl::string_view source, char delimiter) {
-  std::vector<absl::string_view> fields;
+std::vector<std::string_view> split(std::string_view source, char delimiter) {
+  std::vector<std::string_view> fields;
   size_t last = 0;
   for (size_t i = 0; i < source.length(); ++i) {
     if (source[i] == delimiter) {
@@ -188,7 +187,7 @@ std::vector<absl::string_view> split(absl::string_view source, char delimiter) {
   return fields;
 }
 
-bool FromString(absl::string_view s, bool* b) {
+bool FromString(std::string_view s, bool* b) {
   if (s == "false") {
     *b = false;
     return true;

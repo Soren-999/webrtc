@@ -13,11 +13,11 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/memory/memory.h"
-#include "absl/strings/string_view.h"
 #include "api/units/data_rate.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
@@ -26,7 +26,7 @@ namespace webrtc {
 namespace struct_parser_impl {
 struct TypedMemberParser {
  public:
-  bool (*parse)(absl::string_view src, void* target);
+  bool (*parse)(std::string_view src, void* target);
   void (*encode)(const void* src, std::string* target);
 };
 
@@ -39,7 +39,7 @@ struct MemberParameter {
 template <typename T>
 class TypedParser {
  public:
-  static bool Parse(absl::string_view src, void* target);
+  static bool Parse(std::string_view src, void* target);
   static void Encode(const void* src, std::string* target);
 };
 
@@ -93,7 +93,7 @@ class StructParametersParser {
     return absl::WrapUnique(new StructParametersParser(std::move(members)));
   }
 
-  void Parse(absl::string_view src);
+  void Parse(std::string_view src);
   std::string Encode() const;
 
  private:

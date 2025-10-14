@@ -14,15 +14,15 @@
 #include <cstdio>
 #include <optional>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "rtc_base/logging.h"
 
 namespace webrtc {
 namespace {
 
-constexpr absl::string_view kDefaultProbingScreenshareBweSettings =
+constexpr std::string_view kDefaultProbingScreenshareBweSettings =
     "1.0,2875,80,40,-60,3";
 
 }  // namespace
@@ -37,7 +37,7 @@ bool AlrExperimentSettings::MaxOneFieldTrialEnabled(
 std::optional<AlrExperimentSettings>
 AlrExperimentSettings::CreateFromFieldTrial(
     const FieldTrialsView& key_value_config,
-    absl::string_view experiment_name) {
+    std::string_view experiment_name) {
   std::optional<AlrExperimentSettings> ret;
   std::string group_name = key_value_config.Lookup(experiment_name);
 

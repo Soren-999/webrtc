@@ -18,8 +18,8 @@
 #include <cstddef>
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/openssl.h"
@@ -101,7 +101,7 @@ std::unique_ptr<OpenSSLKeyPair> OpenSSLKeyPair::Generate(
 }
 
 std::unique_ptr<OpenSSLKeyPair> OpenSSLKeyPair::FromPrivateKeyPEMString(
-    absl::string_view pem_string) {
+    std::string_view pem_string) {
   BIO* bio =
       BIO_new_mem_buf(const_cast<char*>(pem_string.data()), pem_string.size());
   if (!bio) {

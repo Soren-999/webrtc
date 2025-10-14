@@ -14,12 +14,11 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
-
-#include "absl/strings/string_view.h"
+#include <string_view>
 
 namespace webrtc {
 
-size_t strcpyn(char* buffer, size_t buflen, absl::string_view source) {
+size_t strcpyn(char* buffer, size_t buflen, std::string_view source) {
   if (buflen <= 0)
     return 0;
 

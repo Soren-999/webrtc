@@ -17,9 +17,9 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/openssl_stream_adapter.h"
@@ -61,7 +61,7 @@ class OpenSSLAdapter final : public SSLAdapter {
   void SetCertVerifier(SSLCertificateVerifier* ssl_cert_verifier) override;
   void SetIdentity(std::unique_ptr<SSLIdentity> identity) override;
   void SetRole(SSLRole role) override;
-  int StartSSL(absl::string_view hostname) override;
+  int StartSSL(std::string_view hostname) override;
   int Send(const void* pv, size_t cb) override;
   int SendTo(const void* pv, size_t cb, const SocketAddress& addr) override;
   int Recv(void* pv, size_t cb, int64_t* timestamp) override;
@@ -108,14 +108,14 @@ class OpenSSLAdapter final : public SSLAdapter {
 
   int BeginSSL();
   int ContinueSSL();
-  void Error(absl::string_view context, int err, bool signal = true);
+  void Error(std::string_view context, int err, bool signal = true);
   void Cleanup();
   void OnTimeout();
 
   // Return value and arguments have the same meanings as for Send; `error` is
   // an output parameter filled with the result of SSL_get_error.
   int DoSslWrite(const void* pv, size_t cb, int* error);
-  bool SSLPostConnectionCheck(SSL* ssl, absl::string_view host);
+  bool SSLPostConnectionCheck(SSL* ssl, std::string_view host);
 
   // Logs info about the state of the SSL connection.
   static void SSLInfoCallback(const SSL* ssl, int where, int ret);

@@ -13,8 +13,8 @@
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_minmax.h"
@@ -28,10 +28,10 @@ SimpleStringBuilder::SimpleStringBuilder(ArrayView<char> buffer)
 }
 
 SimpleStringBuilder& SimpleStringBuilder::operator<<(char ch) {
-  return operator<<(absl::string_view(&ch, 1));
+  return operator<<(std::string_view(&ch, 1));
 }
 
-SimpleStringBuilder& SimpleStringBuilder::operator<<(absl::string_view str) {
+SimpleStringBuilder& SimpleStringBuilder::operator<<(std::string_view str) {
   RTC_DCHECK_LT(size_ + str.length(), buffer_.size())
       << "Buffer size was insufficient";
   const size_t chars_added = SafeMin(str.length(), buffer_.size() - size_ - 1);

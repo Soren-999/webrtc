@@ -19,9 +19,9 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/checks.h"
 #ifdef OPENSSL_IS_BORINGSSL
@@ -172,22 +172,22 @@ ECCurve KeyParams::ec_curve() const {
 // SSLIdentity
 //////////////////////////////////////////////////////////////////////
 
-bool SSLIdentity::PemToDer(absl::string_view pem_type,
-                           absl::string_view pem_string,
+bool SSLIdentity::PemToDer(std::string_view pem_type,
+                           std::string_view pem_string,
                            std::string* der) {
   // Find the inner body. We need this to fulfill the contract of returning
   // pem_length.
   std::string pem_type_str(pem_type);
   size_t header = pem_string.find("-----BEGIN " + pem_type_str + "-----");
-  if (header == absl::string_view::npos) {
+  if (header == std::string_view::npos) {
     return false;
   }
   size_t body = pem_string.find('\n', header);
-  if (body == absl::string_view::npos) {
+  if (body == std::string_view::npos) {
     return false;
   }
   size_t trailer = pem_string.find("-----END " + pem_type_str + "-----");
-  if (trailer == absl::string_view::npos) {
+  if (trailer == std::string_view::npos) {
     return false;
   }
   std::string inner(pem_string.substr(body + 1, trailer - (body + 1)));
@@ -200,7 +200,7 @@ bool SSLIdentity::PemToDer(absl::string_view pem_type,
   return true;
 }
 
-std::string SSLIdentity::DerToPem(absl::string_view pem_type,
+std::string SSLIdentity::DerToPem(std::string_view pem_type,
                                   const unsigned char* data,
                                   size_t length) {
   StringBuilder result;
@@ -222,7 +222,7 @@ std::string SSLIdentity::DerToPem(absl::string_view pem_type,
 }
 
 // static
-std::unique_ptr<SSLIdentity> SSLIdentity::Create(absl::string_view common_name,
+std::unique_ptr<SSLIdentity> SSLIdentity::Create(std::string_view common_name,
                                                  const KeyParams& key_param,
                                                  time_t certificate_lifetime) {
 #ifdef OPENSSL_IS_BORINGSSL
@@ -235,13 +235,13 @@ std::unique_ptr<SSLIdentity> SSLIdentity::Create(absl::string_view common_name,
 }
 
 // static
-std::unique_ptr<SSLIdentity> SSLIdentity::Create(absl::string_view common_name,
+std::unique_ptr<SSLIdentity> SSLIdentity::Create(std::string_view common_name,
                                                  const KeyParams& key_param) {
   return Create(common_name, key_param, kDefaultCertificateLifetimeInSeconds);
 }
 
 // static
-std::unique_ptr<SSLIdentity> SSLIdentity::Create(absl::string_view common_name,
+std::unique_ptr<SSLIdentity> SSLIdentity::Create(std::string_view common_name,
                                                  KeyType key_type) {
   return Create(common_name, KeyParams(key_type),
                 kDefaultCertificateLifetimeInSeconds);
@@ -260,8 +260,8 @@ std::unique_ptr<SSLIdentity> SSLIdentity::CreateForTest(
 // Construct an identity from a private key and a certificate.
 // static
 std::unique_ptr<SSLIdentity> SSLIdentity::CreateFromPEMStrings(
-    absl::string_view private_key,
-    absl::string_view certificate) {
+    std::string_view private_key,
+    std::string_view certificate) {
 #ifdef OPENSSL_IS_BORINGSSL
   return BoringSSLIdentity::CreateFromPEMStrings(private_key, certificate);
 #else
@@ -272,8 +272,8 @@ std::unique_ptr<SSLIdentity> SSLIdentity::CreateFromPEMStrings(
 // Construct an identity from a private key and a certificate chain.
 // static
 std::unique_ptr<SSLIdentity> SSLIdentity::CreateFromPEMChainStrings(
-    absl::string_view private_key,
-    absl::string_view certificate_chain) {
+    std::string_view private_key,
+    std::string_view certificate_chain) {
 #ifdef OPENSSL_IS_BORINGSSL
   return BoringSSLIdentity::CreateFromPEMChainStrings(private_key,
                                                       certificate_chain);

@@ -12,9 +12,9 @@
 #define RTC_BASE_NETWORK_MONITOR_H_
 
 #include <functional>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/network_constants.h"
 
@@ -103,7 +103,7 @@ class NetworkMonitorInterface {
   // Get information about an interface.
   // If the interface is not known, the return struct will have set
   // `adapter_type` to ADAPTER_TYPE_UNKNOWN and `available` to false.
-  virtual InterfaceInfo GetInterfaceInfo(absl::string_view interface_name) = 0;
+  virtual InterfaceInfo GetInterfaceInfo(std::string_view interface_name) = 0;
 
   // Does `this` NetworkMonitorInterface implement BindSocketToNetwork?
   // Only Android returns true.
@@ -114,7 +114,7 @@ class NetworkMonitorInterface {
   virtual NetworkBindingResult BindSocketToNetwork(
       int /* socket_fd */,
       const IPAddress& /* address */,
-      absl::string_view /* interface_name */) {
+      std::string_view /* interface_name */) {
     return NetworkBindingResult::NOT_IMPLEMENTED;
   }
 

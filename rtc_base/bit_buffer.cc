@@ -14,9 +14,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <string_view>
 
 #include "absl/numeric/bits.h"
-#include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 
 namespace {
@@ -221,7 +221,7 @@ bool BitBufferWriter::WriteLeb128(uint64_t val) {
   return success;
 }
 
-bool BitBufferWriter::WriteString(absl::string_view data) {
+bool BitBufferWriter::WriteString(std::string_view data) {
   bool success = true;
   for (char c : data) {
     success &= WriteUInt8(c);

@@ -14,9 +14,9 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/platform_thread_types.h"
 
 #if !defined(WEBRTC_WIN)
@@ -136,7 +136,7 @@ PlatformThread::~PlatformThread() {
 
 PlatformThread PlatformThread::SpawnJoinable(
     std::function<void()> thread_function,
-    absl::string_view name,
+    std::string_view name,
     ThreadAttributes attributes) {
   return SpawnThread(std::move(thread_function), name, attributes,
                      /*joinable=*/true);
@@ -144,7 +144,7 @@ PlatformThread PlatformThread::SpawnJoinable(
 
 PlatformThread PlatformThread::SpawnDetached(
     std::function<void()> thread_function,
-    absl::string_view name,
+    std::string_view name,
     ThreadAttributes attributes) {
   return SpawnThread(std::move(thread_function), name, attributes,
                      /*joinable=*/false);
@@ -178,7 +178,7 @@ void PlatformThread::Finalize() {
 
 PlatformThread PlatformThread::SpawnThread(
     std::function<void()> thread_function,
-    absl::string_view name,
+    std::string_view name,
     ThreadAttributes attributes,
     bool joinable) {
   RTC_DCHECK(thread_function);

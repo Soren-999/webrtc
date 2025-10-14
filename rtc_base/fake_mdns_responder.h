@@ -14,8 +14,8 @@
 #include <cstdint>
 #include <map>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/mdns_responder_interface.h"
 #include "rtc_base/thread.h"
@@ -51,7 +51,7 @@ class FakeMdnsResponder : public MdnsResponderInterface {
     thread_->PostTask([callback, result]() { callback(result); });
   }
 
-  IPAddress GetMappedAddressForName(absl::string_view name) const {
+  IPAddress GetMappedAddressForName(std::string_view name) const {
     for (const auto& addr_name_pair : addr_name_map_) {
       if (addr_name_pair.second == name) {
         return addr_name_pair.first;

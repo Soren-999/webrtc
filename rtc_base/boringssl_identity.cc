@@ -20,11 +20,11 @@
 #include <ctime>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/memory/memory.h"
-#include "absl/strings/string_view.h"
 #include "rtc_base/boringssl_certificate.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -73,7 +73,7 @@ std::unique_ptr<BoringSSLIdentity> BoringSSLIdentity::CreateInternal(
 
 // static
 std::unique_ptr<BoringSSLIdentity> BoringSSLIdentity::CreateWithExpiration(
-    absl::string_view common_name,
+    std::string_view common_name,
     const KeyParams& key_params,
     time_t certificate_lifetime) {
   SSLIdentityParams params;
@@ -93,8 +93,8 @@ std::unique_ptr<BoringSSLIdentity> BoringSSLIdentity::CreateForTest(
 }
 
 std::unique_ptr<SSLIdentity> BoringSSLIdentity::CreateFromPEMStrings(
-    absl::string_view private_key,
-    absl::string_view certificate) {
+    std::string_view private_key,
+    std::string_view certificate) {
   std::unique_ptr<BoringSSLCertificate> cert(
       BoringSSLCertificate::FromPEMString(certificate));
   if (!cert) {
@@ -114,8 +114,8 @@ std::unique_ptr<SSLIdentity> BoringSSLIdentity::CreateFromPEMStrings(
 }
 
 std::unique_ptr<SSLIdentity> BoringSSLIdentity::CreateFromPEMChainStrings(
-    absl::string_view private_key,
-    absl::string_view certificate_chain) {
+    std::string_view private_key,
+    std::string_view certificate_chain) {
   bssl::UniquePtr<BIO> bio(BIO_new_mem_buf(
       certificate_chain.data(), dchecked_cast<int>(certificate_chain.size())));
   if (!bio) {

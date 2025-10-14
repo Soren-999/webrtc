@@ -11,14 +11,14 @@
 #define RTC_BASE_STRINGS_STR_JOIN_H_
 
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/strings/string_builder.h"
 
 namespace webrtc {
 
 template <typename Range>
-std::string StrJoin(const Range& seq, absl::string_view delimiter) {
+std::string StrJoin(const Range& seq, std::string_view delimiter) {
   StringBuilder sb;
   int idx = 0;
 
@@ -35,7 +35,7 @@ std::string StrJoin(const Range& seq, absl::string_view delimiter) {
 
 template <typename Range, typename Functor>
 std::string StrJoin(const Range& seq,
-                    absl::string_view delimiter,
+                    std::string_view delimiter,
                     const Functor& fn) {
   StringBuilder sb;
   int idx = 0;

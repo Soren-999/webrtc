@@ -18,8 +18,8 @@
 #include <ctime>
 #include <memory>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -104,12 +104,12 @@ class RTC_EXPORT SSLIdentity {
   // should be a non-negative number.
   // Returns null on failure.
   // Caller is responsible for freeing the returned object.
-  static std::unique_ptr<SSLIdentity> Create(absl::string_view common_name,
+  static std::unique_ptr<SSLIdentity> Create(std::string_view common_name,
                                              const KeyParams& key_param,
                                              time_t certificate_lifetime);
-  static std::unique_ptr<SSLIdentity> Create(absl::string_view common_name,
+  static std::unique_ptr<SSLIdentity> Create(std::string_view common_name,
                                              const KeyParams& key_param);
-  static std::unique_ptr<SSLIdentity> Create(absl::string_view common_name,
+  static std::unique_ptr<SSLIdentity> Create(std::string_view common_name,
                                              KeyType key_type);
 
   // Allows fine-grained control over expiration time.
@@ -118,13 +118,13 @@ class RTC_EXPORT SSLIdentity {
 
   // Construct an identity from a private key and a certificate.
   static std::unique_ptr<SSLIdentity> CreateFromPEMStrings(
-      absl::string_view private_key,
-      absl::string_view certificate);
+      std::string_view private_key,
+      std::string_view certificate);
 
   // Construct an identity from a private key and a certificate chain.
   static std::unique_ptr<SSLIdentity> CreateFromPEMChainStrings(
-      absl::string_view private_key,
-      absl::string_view certificate_chain);
+      std::string_view private_key,
+      std::string_view certificate_chain);
 
   virtual ~SSLIdentity() {}
 
@@ -140,10 +140,10 @@ class RTC_EXPORT SSLIdentity {
   virtual std::string PublicKeyToPEMString() const = 0;
 
   // Helpers for parsing converting between PEM and DER format.
-  static bool PemToDer(absl::string_view pem_type,
-                       absl::string_view pem_string,
+  static bool PemToDer(std::string_view pem_type,
+                       std::string_view pem_string,
                        std::string* der);
-  static std::string DerToPem(absl::string_view pem_type,
+  static std::string DerToPem(std::string_view pem_type,
                               const unsigned char* data,
                               size_t length);
 

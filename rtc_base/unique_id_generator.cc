@@ -14,9 +14,9 @@
 #include <limits>
 #include <optional>
 #include <string>
+#include <string_view>
 
 #include "absl/strings/str_cat.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
@@ -61,8 +61,8 @@ std::string UniqueStringGenerator::GenerateString() {
   return absl::StrCat(unique_number_generator_.GenerateNumber());
 }
 
-bool UniqueStringGenerator::AddKnownId(absl::string_view value) {
-  // TODO(webrtc:13579): remove string copy here once absl::string_view version
+bool UniqueStringGenerator::AddKnownId(std::string_view value) {
+  // TODO(webrtc:13579): remove string copy here once std::string_view version
   // of StringToNumber is available.
   std::optional<uint32_t> int_value =
       StringToNumber<uint32_t>(std::string(value));

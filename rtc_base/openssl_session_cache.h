@@ -15,8 +15,8 @@
 
 #include <map>
 #include <string>
+#include <string_view>
 
-#include "absl/strings/string_view.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/string_utils.h"
 
@@ -42,10 +42,10 @@ class OpenSSLSessionCache final {
   OpenSSLSessionCache& operator=(const OpenSSLSessionCache&) = delete;
 
   // Looks up a session by hostname. The returned SSL_SESSION is not up_refed.
-  SSL_SESSION* LookupSession(absl::string_view hostname) const;
+  SSL_SESSION* LookupSession(std::string_view hostname) const;
   // Adds a session to the cache, and up_refs it. Any existing session with the
   // same hostname is replaced.
-  void AddSession(absl::string_view hostname, SSL_SESSION* session);
+  void AddSession(std::string_view hostname, SSL_SESSION* session);
   // Returns the true underlying SSL Context that holds these cached sessions.
   SSL_CTX* GetSSLContext() const;
   // The SSL Mode tht the OpenSSLSessionCache was constructed with. This cannot

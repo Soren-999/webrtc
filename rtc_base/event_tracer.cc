@@ -24,9 +24,9 @@
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "absl/strings/string_view.h"
 #include "api/sequence_checker.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/event.h"
@@ -93,7 +93,7 @@ void EventTracer::AddTraceEvent(char phase,
 // TODO(bugs.webrtc.org/15917): Implement for perfetto.
 namespace tracing {
 void SetupInternalTracer(bool enable_all_categories) {}
-bool StartInternalCapture(absl::string_view filename) {
+bool StartInternalCapture(std::string_view filename) {
   return false;
 }
 void StartInternalCaptureToFile(FILE* file) {}
@@ -408,7 +408,7 @@ void StartInternalCaptureToFile(FILE* file) {
   }
 }
 
-bool StartInternalCapture(absl::string_view filename) {
+bool StartInternalCapture(std::string_view filename) {
   EventLogger* event_logger = g_event_logger.load();
   if (!event_logger)
     return false;

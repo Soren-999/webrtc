@@ -12,11 +12,11 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "absl/strings/str_cat.h"
-#include "absl/strings/string_view.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
 #include "rtc_base/ip_address.h"
@@ -108,7 +108,7 @@ class SSLAdapterTestDummy : public sigslot::has_slots<> {
 
   int Close() { return ssl_adapter_->Close(); }
 
-  int Send(absl::string_view message) {
+  int Send(std::string_view message) {
     RTC_LOG(LS_INFO) << "Sending '" << message << "'";
 
     return ssl_adapter_->Send(message.data(), message.length());
@@ -151,8 +151,7 @@ class SSLAdapterTestDummyClient : public SSLAdapterTestDummy {
     CreateSSLAdapter(socket_.release(), webrtc::SSL_CLIENT);
   }
 
-  int Connect(absl::string_view hostname,
-              const webrtc::SocketAddress& address) {
+  int Connect(std::string_view hostname, const webrtc::SocketAddress& address) {
     RTC_LOG(LS_INFO) << "Initiating connection with " << address.ToString();
     int rv = ssl_adapter_->Connect(address);
 
@@ -276,7 +275,7 @@ class SSLAdapterTestBase : public ::testing::Test, public sigslot::has_slots<> {
     }
   }
 
-  void TestTransfer(absl::string_view message) {
+  void TestTransfer(std::string_view message) {
     int rv;
 
     rv = client_->Send(message);

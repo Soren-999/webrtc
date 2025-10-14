@@ -54,11 +54,11 @@ RTC_NORETURN void rtc_FatalMessage(const char* file, int line, const char* msg);
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <type_traits>
 
 #include "absl/strings/has_absl_stringify.h"
 #include "absl/strings/str_cat.h"
-#include "absl/strings/string_view.h"
 #include "api/scoped_refptr.h"
 #include "rtc_base/numerics/safe_compare.h"  // IWYU pragma: keep
 #include "rtc_base/system/inline.h"
@@ -132,8 +132,8 @@ enum class CheckArgType : int8_t {
 // webrtc_overrides in chromium.
 RTC_NORETURN void WriteFatalLog(const char* file,
                                 int line,
-                                absl::string_view output);
-RTC_NORETURN void WriteFatalLog(absl::string_view output);
+                                std::string_view output);
+RTC_NORETURN void WriteFatalLog(std::string_view output);
 
 #if RTC_CHECK_MSG_ENABLED
 RTC_NORETURN RTC_EXPORT void FatalLog(const char* file,
@@ -197,8 +197,8 @@ inline Val<CheckArgType::kStdString, const std::string*> MakeVal(
     const std::string& x) {
   return {&x};
 }
-inline Val<CheckArgType::kStringView, const absl::string_view*> MakeVal(
-    const absl::string_view& x) {
+inline Val<CheckArgType::kStringView, const std::string_view*> MakeVal(
+    const std::string_view& x) {
   return {&x};
 }
 

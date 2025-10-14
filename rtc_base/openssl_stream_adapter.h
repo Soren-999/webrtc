@@ -18,10 +18,10 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/ssl_certificate.h"
@@ -81,7 +81,7 @@ class OpenSSLStreamAdapter final : public SSLStreamAdapter {
   // Default argument is for compatibility
   void SetServerRole(SSLRole role = SSL_SERVER) override;
   SSLPeerCertificateDigestError SetPeerCertificateDigest(
-      absl::string_view digest_alg,
+      std::string_view digest_alg,
       ArrayView<const uint8_t> digest_val) override;
 
   std::unique_ptr<SSLCertChain> GetPeerSSLCertChain() const override;
@@ -101,7 +101,7 @@ class OpenSSLStreamAdapter final : public SSLStreamAdapter {
   void Close() override;
   StreamState GetState() const override;
 
-  std::optional<absl::string_view> GetTlsCipherSuiteName() const override;
+  std::optional<std::string_view> GetTlsCipherSuiteName() const override;
 
   bool GetSslCipherSuite(int* cipher) const override;
   [[deprecated("Use GetSslVersionBytes")]] SSLProtocolVersion GetSslVersion()
@@ -123,7 +123,7 @@ class OpenSSLStreamAdapter final : public SSLStreamAdapter {
   static bool IsBoringSsl();
 
   static bool IsAcceptableCipher(int cipher, KeyType key_type);
-  static bool IsAcceptableCipher(absl::string_view cipher, KeyType key_type);
+  static bool IsAcceptableCipher(std::string_view cipher, KeyType key_type);
 
   // Use our timeutils.h source of timing in BoringSSL, allowing us to test
   // using a fake clock.
@@ -180,7 +180,7 @@ class OpenSSLStreamAdapter final : public SSLStreamAdapter {
   // `alert` indicates an alert description (one of the SSL_AD constants) to
   // send to the remote endpoint when closing the association. If 0, a normal
   // shutdown will be performed.
-  void Error(absl::string_view context, int err, uint8_t alert, bool signal);
+  void Error(std::string_view context, int err, uint8_t alert, bool signal);
   void Cleanup(uint8_t alert);
 
   // Flush the input buffers by reading left bytes (for DTLS)

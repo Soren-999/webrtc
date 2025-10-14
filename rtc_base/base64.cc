@@ -12,28 +12,28 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include "absl/algorithm/container.h"
 #include "absl/strings/ascii.h"
 #include "absl/strings/escaping.h"
-#include "absl/strings/string_view.h"
 
 namespace webrtc {
 
 namespace {
 
-bool IsStrictBase64(absl::string_view data) {
+bool IsStrictBase64(std::string_view data) {
   // Strict base64 must be a multiple of 4 bytes and have no whitespace.
   return data.size() % 4 == 0 && absl::c_none_of(data, absl::ascii_isspace);
 }
 }  // namespace
 
-std::string Base64Encode(absl::string_view data) {
+std::string Base64Encode(std::string_view data) {
   return absl::Base64Escape(data);
 }
 
-std::optional<std::string> Base64Decode(absl::string_view data,
+std::optional<std::string> Base64Decode(std::string_view data,
                                         Base64DecodeOptions options) {
   // absl::Base64Unescape is forgiving. Return nullopt if the input is not
   // strict.

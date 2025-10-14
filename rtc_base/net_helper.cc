@@ -11,9 +11,9 @@
 #include "rtc_base/net_helper.h"
 
 #include <optional>
+#include <string_view>
 
 #include "absl/strings/match.h"
-#include "absl/strings/string_view.h"
 
 namespace webrtc {
 
@@ -22,7 +22,7 @@ const char TCP_PROTOCOL_NAME[] = "tcp";
 const char SSLTCP_PROTOCOL_NAME[] = "ssltcp";
 const char TLS_PROTOCOL_NAME[] = "tls";
 
-int GetProtocolOverhead(absl::string_view protocol) {
+int GetProtocolOverhead(std::string_view protocol) {
   if (protocol == TCP_PROTOCOL_NAME || protocol == SSLTCP_PROTOCOL_NAME) {
     return kTcpHeaderSize;
   } else if (protocol == UDP_PROTOCOL_NAME) {
@@ -33,7 +33,7 @@ int GetProtocolOverhead(absl::string_view protocol) {
   }
 }
 
-absl::string_view ProtoToString(ProtocolType proto) {
+std::string_view ProtoToString(ProtocolType proto) {
   switch (proto) {
     case PROTO_UDP:
       return UDP_PROTOCOL_NAME;
@@ -46,10 +46,10 @@ absl::string_view ProtoToString(ProtocolType proto) {
   }
 }
 
-std::optional<ProtocolType> StringToProto(absl::string_view proto_name) {
+std::optional<ProtocolType> StringToProto(std::string_view proto_name) {
   struct {
     ProtocolType type;
-    absl::string_view name;
+    std::string_view name;
   } const mappings[] = {
       {PROTO_UDP, UDP_PROTOCOL_NAME},
       {PROTO_TCP, TCP_PROTOCOL_NAME},
