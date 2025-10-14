@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679f1e7e_ef475ecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-14T12:15:19Z",
+      "side": 1,
+      "message": "Always another bug.... overlooked a side effect of deleted code.",
+      "revId": "88027d483170b34d1a3977296e44102d49f89d92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
