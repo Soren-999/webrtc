@@ -16,6 +16,24 @@
       "message": "Can you add an unit test for this?",
       "revId": "12dde9eaaaff50f5ccdeb27b3130489c6ec6a698",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8a9ddf_990a6484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-10-14T00:34:40Z",
+      "side": 1,
+      "message": "As far as I know, none of the CI bots run with `rtc_builtin_ssl_root_certificates \u003d false`. So even if I add a unit test, this code path wouldn’t actually be executed in CI. Given that, would you still prefer me to add a test case for completeness?",
+      "parentUuid": "1d8b5655_030b5087",
+      "revId": "12dde9eaaaff50f5ccdeb27b3130489c6ec6a698",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
