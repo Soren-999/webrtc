@@ -76,6 +76,7 @@ void DecodabilityTracker::OnAssembledFrame(
     // here. See `CombineAndDeleteFrames` in frame_helpers.cc.
     for (std::unique_ptr<EncodedFrame>& encoded_frame : next_decodable_frames) {
       observer_.OnDecodableFrame(*encoded_frame);
+      RTC_DCHECK(decoded_frame_id_cb_);
       decoded_frame_id_cb_->OnDecodedFrameId(encoded_frame->Id());
       encoded_frame.reset();  // Just to be explicit.
     }
