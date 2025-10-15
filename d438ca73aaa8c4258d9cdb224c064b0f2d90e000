@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e44b76_75979935",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-15T09:28:53Z",
+      "side": 1,
+      "message": "It might be more elegant to do .WillRepeatedly(Return(ByMove(std::make_unique\u003cNiceMock\u003cMockAsyncDnsResolver\u003e\u003e())));\nBut not required.",
+      "revId": "d438ca73aaa8c4258d9cdb224c064b0f2d90e000",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
