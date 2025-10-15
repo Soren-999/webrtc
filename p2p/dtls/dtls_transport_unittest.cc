@@ -595,6 +595,66 @@ TEST_F(DtlsTransportInternalImplTest, TestSignalSentPacket) {
   EXPECT_GE(client1_.sent_packet().send_time_ms, 0);
 }
 
+// Test that packet options are propagated to the underlying transport.
+TEST_F(DtlsTransportInternalImplTest, TestSendPacketWithOptions) {
+  PrepareDtls(KT_DEFAULT);
+  ASSERT_TRUE(Connect());
+
+  const size_t size = 1000;
+  std::unique_ptr<char[]> packet(new char[size]);
+  memset(packet.get(), 0, size);
+  packet[0] = 0x00;
+  SetBE32(packet.get() + kPacketNumOffset, 0);
+
+  AsyncSocketPacketOptions packet_options;
+  packet_options.packet_id = kFakePacketId;
+  int rv = client1_.dtls_transport()->SendPacket(packet.get(), size,
+                                                 packet_options, 0);
+  ASSERT_EQ(static_cast<size_t>(rv), size);
+
+  // Wait for the packet to be received by client2 to ensure it was sent.
+  client2_.ExpectPackets(size);
+  EXPECT_THAT(
+      webrtc::WaitUntil(
+          [&] { return client2_.NumPacketsReceived(); }, Eq(1u),
+          {.timeout = TimeDelta::Millis(kTimeout), .clock = &fake_clock_}),
+      IsRtcOk());
+
+  // Now check the sent packet info on client1.
+  EXPECT_EQ(kFakePacketId, client1_.sent_packet().packet_id);
+  EXPECT_GE(client1_.sent_packet().send_time_ms, 0);
+}
+
+// Test that packet options are propagated for SRTP bypass packets.
+TEST_F(DtlsTransportInternalImplTest, TestSendSrtpBypassPacketWithOptions) {
+  PrepareDtls(KT_DEFAULT);
+  ASSERT_TRUE(Connect());
+
+  const size_t size = 1000;
+  std::unique_ptr<char[]> packet(new char[size]);
+  memset(packet.get(), 0, size);
+  packet[0] = kRtpLeadByte;  // Make it look like an SRTP packet.
+  SetBE32(packet.get() + kPacketNumOffset, 0);
+
+  AsyncSocketPacketOptions packet_options;
+  packet_options.packet_id = kFakePacketId;
+  int rv = client1_.dtls_transport()->SendPacket(
+      packet.get(), size, packet_options, PF_SRTP_BYPASS);
+  ASSERT_EQ(static_cast<size_t>(rv), size);
+
+  // Wait for the packet to be received by client2 to ensure it was sent.
+  client2_.ExpectPackets(size);
+  EXPECT_THAT(
+      webrtc::WaitUntil(
+          [&] { return client2_.NumPacketsReceived(); }, Eq(1u),
+          {.timeout = TimeDelta::Millis(kTimeout), .clock = &fake_clock_}),
+      IsRtcOk());
+
+  // Now check the sent packet info on client1.
+  EXPECT_EQ(kFakePacketId, client1_.sent_packet().packet_id);
+  EXPECT_GE(client1_.sent_packet().send_time_ms, 0);
+}
+
 // Connect without DTLS, and transfer SRTP data.
 TEST_F(DtlsTransportInternalImplTest, TestTransferSrtp) {
   ASSERT_TRUE(Connect());
