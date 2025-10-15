@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f2d2142e_e9654fe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-15T09:30:36Z",
+      "side": 1,
+      "message": "42225436\n(should be unrelated to std::span migration)",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "ed8f204baa6dad7ed79ae1812f597d3272a8cba4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "992fbc97_d1ba0a11",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "Thanks for the CL!\n\nI am adding Danil since he is following this topic more closely.",
       "parentUuid": "992fbc97_d1ba0a11",
+      "revId": "ed8f204baa6dad7ed79ae1812f597d3272a8cba4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7aca7d_5951a586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-15T09:30:36Z",
+      "side": 1,
+      "message": "webrtc has other users than chromium, and some of them use abseil where absl::string_view and std::string_view are different types, so migration is not that trivial, unfortunetely.\n(There are good reasons why those project haven\u0027t yet aliased absl::string_view to std::string_view)\n\nin https://issues.webrtc.org/issues/42225436#comment4\nI described a plan how it can be done to continue support projects where absl::string_view is a different type.",
+      "parentUuid": "fa05d200_6676004c",
       "revId": "ed8f204baa6dad7ed79ae1812f597d3272a8cba4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
