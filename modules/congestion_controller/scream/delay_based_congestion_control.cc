@@ -99,6 +99,8 @@ DataSize DelayBasedCongestionControl::UpdateReferenceWindow(
           (params_.queue_delay_target.Get() *
            params_.queue_delay_threshold.Get()),
       0.0, 1.0);
+  l4s_alpha_v /= std::max(1.0, last_smoothed_rtt_ / params_.virtual_rtt);
+
   return std::max(
       min_allowed_reference_window,
       (1 - l4s_alpha_v * params_.queue_delay_threshold.Get()) * ref_window);
