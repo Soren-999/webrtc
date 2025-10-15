@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a93ef3_ec7b98fd",
+        "filename": "logging/rtc_event_log/encoder/rtc_event_log_encoder_new_format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-15T09:47:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916c0781_c99f86b7",
+      "range": {
+        "startLine": 1449,
+        "startChar": 5,
+        "endLine": 1449,
+        "endChar": 17
+      },
+      "revId": "d0e29154a263ab3020b6555e771962a75ed7fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b1e017a_4161cb8a",
@@ -64,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9b5b54_bf35b145",
+        "filename": "logging/rtc_event_log/events/rtc_event_bwe_update_scream.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-15T09:47:06Z",
+      "side": 1,
+      "message": "The copy constructor is private.",
+      "parentUuid": "4b1e017a_4161cb8a",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "d0e29154a263ab3020b6555e771962a75ed7fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1171aa7a_9ba8cd4f",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-10-15T08:46:08Z",
       "side": 1,
       "message": "smoothed_rtt_ms",
+      "range": {
+        "startLine": 33,
+        "startChar": 33,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "d0e29154a263ab3020b6555e771962a75ed7fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4631b25a_740984e6",
+        "filename": "logging/rtc_event_log/events/rtc_event_bwe_update_scream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-15T09:47:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1171aa7a_9ba8cd4f",
       "range": {
         "startLine": 33,
         "startChar": 33,
@@ -133,6 +205,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5619a7_62bb024b",
+        "filename": "logging/rtc_event_log/events/rtc_event_bwe_update_scream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-15T09:47:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433001af_e6e74cdd",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "d0e29154a263ab3020b6555e771962a75ed7fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a930a13_5275fb3b",
@@ -156,6 +252,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa41611_b3205106",
+        "filename": "logging/rtc_event_log/events/rtc_event_bwe_update_scream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-15T09:47:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a930a13_5275fb3b",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "d0e29154a263ab3020b6555e771962a75ed7fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac3960d9_c0c0bc39",
@@ -169,6 +289,30 @@
       "writtenOn": "2025-10-15T08:46:08Z",
       "side": 1,
       "message": "I would prefer if the constructor used proper Types. DataRate, DataSize etc even if the stored values are truncated.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "d0e29154a263ab3020b6555e771962a75ed7fa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b11ab7_cfbcbac7",
+        "filename": "logging/rtc_event_log/events/rtc_event_bwe_update_scream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-15T09:47:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac3960d9_c0c0bc39",
       "range": {
         "startLine": 59,
         "startChar": 2,
