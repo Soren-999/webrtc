@@ -75,6 +75,24 @@
       "parentUuid": "fa05d200_6676004c",
       "revId": "ed8f204baa6dad7ed79ae1812f597d3272a8cba4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655f6b82_623b8df9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-10-15T09:36:44Z",
+      "side": 1,
+      "message": "Got it. Sorry for 1) referencing the wrong issue and 2) missing the existing one. Thanks for the explanation — closing this CL.",
+      "parentUuid": "1b7aca7d_5951a586",
+      "revId": "ed8f204baa6dad7ed79ae1812f597d3272a8cba4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
