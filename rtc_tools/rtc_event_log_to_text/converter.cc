@@ -224,6 +224,17 @@ bool Convert(std::string inputfile,
             event.expected_packets);
   };
 
+  auto bwe_scream_update_handler = [&](const LoggedBweScreamUpdate& event) {
+    fprintf(
+        output,
+        "BWE_SCREAM %" PRId64
+        "ref_window_bytes=%ld target_rate_kbps=%ld "
+        "smoothed_rtt_ms=%ld avg_queue_delay_ms=%ld l4s_marked_permille=%u\n",
+        event.log_time_ms(), event.ref_window.bytes(), event.target_rate.kbps(),
+        event.smoothed_rtt.ms(), event.avg_queue_delay.ms(),
+        event.l4s_marked_permille);
+  };
+
   auto dtls_transport_state_handler =
       [&](const LoggedDtlsTransportState& event) {
         fprintf(output, "DTLS_TRANSPORT_STATE %" PRId64 " state=%d\n",
@@ -562,6 +573,8 @@ bool Convert(std::string inputfile,
   processor.AddEvents(parsed_log.bwe_loss_updates(), bwe_loss_update_handler);
   processor.AddEvents(parsed_log.remote_estimate_events(),
                       remote_estimate_handler);
+  processor.AddEvents(parsed_log.bwe_scream_updates(),
+                      bwe_scream_update_handler);
 
   // Connectivity
   processor.AddEvents(parsed_log.dtls_transport_states(),
