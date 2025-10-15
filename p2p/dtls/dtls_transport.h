@@ -65,6 +65,13 @@ class StreamInterfaceChannel : public StreamInterface {
   // Push in a packet; this gets pulled out from Read().
   bool OnPacketReceived(const char* data, size_t size);
 
+  // Sets the options for the next packet to be written to ice_transport,
+  // corresponding to the next Write() call. Safe since BoringSSL guarantees
+  // that "In DTLS ... a single call to |SSL_write| only ever writes a single
+  // record in a single packet" - see comment on SSL_write in
+  // third_party/boringssl/src/include/openssl/ssl.h.
+  void SetNextPacketOptions(const AsyncSocketPacketOptions& options);
+
   // Implementations of StreamInterface
   StreamState GetState() const override;
   void Close() override;
@@ -83,6 +90,8 @@ class StreamInterfaceChannel : public StreamInterface {
       nullptr;  // owned by DtlsTransport
   StreamState state_ RTC_GUARDED_BY(callback_sequence_);
   BufferQueue packets_ RTC_GUARDED_BY(callback_sequence_);
+  std::optional<AsyncSocketPacketOptions> next_packet_options_
+      RTC_GUARDED_BY(callback_sequence_);
 };
 
 // This class provides a DTLS SSLStreamAdapter inside a TransportChannel-style
