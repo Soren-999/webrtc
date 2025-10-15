@@ -134,6 +134,12 @@ StreamResult StreamInterfaceChannel::Read(ArrayView<uint8_t> buffer,
   return SR_SUCCESS;
 }
 
+void StreamInterfaceChannel::SetNextPacketOptions(
+    const AsyncSocketPacketOptions& options) {
+  RTC_DCHECK_RUN_ON(&callback_sequence_);
+  next_packet_options_ = options;
+}
+
 StreamResult StreamInterfaceChannel::Write(ArrayView<const uint8_t> data,
                                            size_t& written,
                                            int& /* error */) {
@@ -146,6 +152,10 @@ StreamResult StreamInterfaceChannel::Write(ArrayView<const uint8_t> data,
   }
 
   AsyncSocketPacketOptions packet_options;
+  if (next_packet_options_) {
+    packet_options = *next_packet_options_;
+    next_packet_options_.reset();
+  }
   ice_transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
                              data.size(), packet_options);
   written = data.size();
@@ -553,6 +563,7 @@ int DtlsTransportInternalImpl::SendPacket(
 
         return ice_transport_->SendPacket(data, size, options);
       } else {
+        downward_->SetNextPacketOptions(options);
         size_t written;
         int error;
         return (dtls_->WriteAll(
