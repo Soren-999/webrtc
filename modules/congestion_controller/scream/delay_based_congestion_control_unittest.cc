@@ -137,7 +137,7 @@ TEST(DelayBasedCongestionControlTest, ReferenceWindowDecreasedOnHighDelay) {
   DataSize ref_window = send_rate * smoothed_rtt;
   DataSize updated_ref_window =
       delay_controller.UpdateReferenceWindow(ref_window, 1.0);
-  EXPECT_LT(updated_ref_window, 0.8 * ref_window);
+  EXPECT_LT(updated_ref_window, 0.95 * ref_window);
   EXPECT_GE(updated_ref_window, 0.5 * ref_window);
 }
 

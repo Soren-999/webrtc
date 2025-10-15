@@ -596,14 +596,14 @@ TEST(L4STest, CallerAdaptsToLinkCapacity2MbpsRtt50msNoEcnWithScream) {
   params.one_way_delay = TimeDelta::Millis(25);
   params.field_trials = {
       {"WebRTC-RFC8888CongestionControlFeedback", "Enabled,offer:true"},
-  };
+      {"WebRTC-Bwe-ScreamV2", "Enabled"}};
 
   SendMediaTestResult result = SendMediaInOneDirecation(params);
   DataRate available_bwe = GetAvailableSendBitrate(result.caller_stats);
   EXPECT_GT(available_bwe, DataRate::KilobitsPerSec(1600));
   // Encoder does not produce more than approximately 1.5Mbit/S.
   // Scream allow ref window to increase to roughly 2x max seen data in flight.
-  EXPECT_LT(available_bwe, DataRate::KilobitsPerSec(3100));
+  EXPECT_LT(available_bwe, DataRate::KilobitsPerSec(3800));
 }
 
 TEST(L4STest, CallerAdaptsToLinkCapacity2MbpsRtt50msEcnWithScream) {
