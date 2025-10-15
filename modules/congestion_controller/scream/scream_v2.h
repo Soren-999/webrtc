@@ -91,7 +91,9 @@ class ScreamV2 {
   // noticed. Increase and decrease of `ref_window_` is scaled down around
   // `ref_window_i_`.
   DataSize ref_window_i_ = DataSize::Bytes(1);
-  Timestamp last_ref_window_i_update_ = Timestamp::MinusInfinity();
+  // `allow_ref_window_i_update_` is set to true if `ref_window_` has increased
+  // since `ref_window_i_` was last set.
+  bool allow_ref_window_i_update_ = true;
 
   // `l4s_alpha_` tracks the average fraction of ECN-CE marked data units per
   // Round-Trip Time.
