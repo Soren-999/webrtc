@@ -16,6 +16,23 @@
       "message": "Please?",
       "revId": "427e3ff704581c2338de90a979412ca6c9d5f753",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a759c3_ab79ecf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-15T09:25:42Z",
+      "side": 1,
+      "message": "This moves those tests within the #ifdef block? Good for me.",
+      "revId": "427e3ff704581c2338de90a979412ca6c9d5f753",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
