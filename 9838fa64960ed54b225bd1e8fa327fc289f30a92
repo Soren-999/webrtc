@@ -16,6 +16,57 @@
       "message": "This CL is another change related to avoiding the use of WebRTC’s embedded SSL Root CAs.\n\nI’ve added a brief description in the issue tracker as well as in the commit message, but please let me know if this change requires a design document or a more detailed explanation.\n\nA sample usage of this CL can be found here: https://webrtc-review.googlesource.com/c/src/+/416881 — though I don’t think we need to include it in the codebase.",
       "revId": "9838fa64960ed54b225bd1e8fa327fc289f30a92",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8dd3a55_7cafd4a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-15T11:51:20Z",
+      "side": 1,
+      "message": "I don\u0027t read SSL code very well, but this seems reasonable. But don\u0027t leave the footgun in there.",
+      "revId": "9838fa64960ed54b225bd1e8fa327fc289f30a92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5a5087_dd943eb9",
+        "filename": "rtc_base/ssl_certificate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-15T11:51:20Z",
+      "side": 1,
+      "message": "I take it that this is the default implementation (to avoid breaking stuff that isn\u0027t overriding VerifyChain yet), and it verifies only the first (leaf) elmeent of the chain. Please make that clear in a comment.",
+      "revId": "9838fa64960ed54b225bd1e8fa327fc289f30a92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4971c94b_a5a9afc4",
+        "filename": "rtc_base/ssl_certificate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-15T11:51:20Z",
+      "side": 1,
+      "message": "If the implementor doesn\u0027t override one of the functions, this will be a recursive call. Please put in an RTC_CHECK(something) to avoid that.\n\n(Multiple ways: set a bool to mark that you\u0027re in the potential recursion, or don\u0027t go through the public functions when falling back.)",
+      "revId": "9838fa64960ed54b225bd1e8fa327fc289f30a92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
