@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5662710e_3fdfde9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-16T12:51:30Z",
+      "side": 1,
+      "message": "while looking into providing timestamp for generated RtcEvent explicitly, without relying on the default constructor (still WIP) got an idea how to reduce code duplication and thus less code to update later to pass the Timestamp.\n\nsignature of the \"array of function pointers\" probably not very readable, but allows that array to be constexpr",
+      "revId": "508511eac0e27fa2a9fd922448512cccb0397339",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
