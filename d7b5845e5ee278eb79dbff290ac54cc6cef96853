@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9de809b_79547f4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T09:44:10Z",
+      "side": 1,
+      "message": "When reviewing this, I did not notice that you had failed to provide the Notify* methods for the signals. Please add them.",
+      "revId": "d7b5845e5ee278eb79dbff290ac54cc6cef96853",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
