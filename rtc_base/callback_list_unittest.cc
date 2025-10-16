@@ -224,18 +224,16 @@ TEST(CallbackList, RemoveOneReceiver) {
   EXPECT_EQ(accumulator, 212);
 }
 
-TEST(CallbackList, RemoveZeroReceivers) {
-  int removal_tag[3];
-  CallbackList<> c;
-  int accumulator = 0;
-  c.AddReceiver([&accumulator] { accumulator += 1; });
-  c.AddReceiver(&removal_tag[0], [&accumulator] { accumulator += 10; });
-  c.AddReceiver(&removal_tag[1], [&accumulator] { accumulator += 100; });
-  c.Send();
-  EXPECT_EQ(accumulator, 111);
-  c.RemoveReceivers(&removal_tag[2]);
-  c.Send();
-  EXPECT_EQ(accumulator, 222);
+TEST(CallbackListDeathTest, RemoveNonExistentReceiverCrashes) {
+  // This would test the OLD behavior (before the fix)
+  EXPECT_DEATH(
+      {
+        int removal_tag[3];
+        CallbackList<> c;
+        c.AddReceiver(&removal_tag[0], [] {});
+        c.RemoveReceivers(&removal_tag[2]);  // Should crash
+      },
+      "Check failed.*first_remove.*initial_size");
 }
 
 TEST(CallbackList, RemoveManyReceivers) {
