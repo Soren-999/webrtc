@@ -53,7 +53,6 @@ using std::endl;
 using ::testing::_;
 using ::testing::AtLeast;
 using ::testing::Gt;
-using ::testing::Invoke;
 using ::testing::NiceMock;
 using ::testing::NotNull;
 using ::testing::Return;
