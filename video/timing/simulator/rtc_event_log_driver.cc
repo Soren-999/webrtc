@@ -153,7 +153,7 @@ void RtcEventLogDriver::OnLoggedRtpPacketIncoming(
     RTC_DCHECK_RUN_ON(simulator_queue_.get());
     if (auto it = streams_.find(packet.rtp.header.ssrc); it != streams_.end()) {
       RtpPacketReceived rtp_packet =
-          packet_simulator_.SimulateRtpPacketReceived(packet);
+          packet_simulator_.SimulateRtpPacketReceived(packet.rtp);
       RTC_DCHECK_EQ(rtp_packet.arrival_time(), env_.clock().CurrentTime());
       it->second->InsertPacket(rtp_packet);
     } else {

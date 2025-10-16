@@ -31,7 +31,7 @@ class RtpPacketSimulator {
   // from `logged_packet.log_time()`. This allows the caller to provide its own
   // clock offset, that might be different from the logged time base.
   RtpPacketReceived SimulateRtpPacketReceived(
-      const LoggedRtpPacketIncoming& logged_packet) const;
+      const LoggedRtpPacket& logged_packet) const;
 
  private:
   const Environment env_;
