@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00777ad_0f85a378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T12:41:22Z",
+      "side": 1,
+      "message": "Almost there.",
+      "revId": "9e5c2091798b540055d941342a0b38626e08f9e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706e1f1f_857ae994",
+        "filename": "p2p/base/tcp_port.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T12:41:22Z",
+      "side": 1,
+      "message": "This is the subscribe that won\u0027t get unsubscribed because it\u0027s untagged.",
+      "revId": "9e5c2091798b540055d941342a0b38626e08f9e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b199d886_7eba288d",
+        "filename": "p2p/base/tcp_port.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T12:41:22Z",
+      "side": 1,
+      "message": "SignalSentPacket is trampolined too, so please change to SubscribeSentPacket while you\u0027re here.",
+      "revId": "9e5c2091798b540055d941342a0b38626e08f9e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81413883_9c966b7f",
+        "filename": "p2p/base/tcp_port.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T12:41:22Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "9e5c2091798b540055d941342a0b38626e08f9e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
