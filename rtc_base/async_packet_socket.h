@@ -89,7 +89,10 @@ class RTC_EXPORT AsyncPacketSocket : public sigslot::has_slots<> {
     STATE_CONNECTED
   };
 
-  AsyncPacketSocket() : connect_trampoline_(this) {}
+  AsyncPacketSocket()
+      : connect_trampoline_(this),
+        ready_to_send_trampoline_(this),
+        address_ready_trampoline_(this) {}
   ~AsyncPacketSocket() override;
 
   AsyncPacketSocket(const AsyncPacketSocket&) = delete;
@@ -142,11 +145,35 @@ class RTC_EXPORT AsyncPacketSocket : public sigslot::has_slots<> {
 
   // Emitted when the socket is currently able to send.
   sigslot::signal1<AsyncPacketSocket*> SignalReadyToSend;
+  void NotifyReadyToSend(AsyncPacketSocket* socket) {
+    SignalReadyToSend(socket);
+  }
+  void SubscribeReadyToSend(
+      absl::AnyInvocable<void(AsyncPacketSocket*)> callback) {
+    ready_to_send_trampoline_.Subscribe(std::move(callback));
+  }
+  void SubscribeReadyToSend(
+      void* tag,
+      absl::AnyInvocable<void(AsyncPacketSocket*)> callback) {
+    ready_to_send_trampoline_.Subscribe(tag, std::move(callback));
+  }
+  void UnsubscribeReadyToSend(void* tag) {
+    ready_to_send_trampoline_.Unsubscribe(tag);
+  }
 
   // Emitted after address for the socket is allocated, i.e. binding
   // is finished. State of the socket is changed from BINDING to BOUND
   // (for UDP sockets).
   sigslot::signal2<AsyncPacketSocket*, const SocketAddress&> SignalAddressReady;
+  void NotifyAddressReady(AsyncPacketSocket* socket,
+                          const SocketAddress& addr) {
+    SignalAddressReady(socket, addr);
+  }
+  void SubscribeAddressReady(
+      absl::AnyInvocable<void(AsyncPacketSocket*, const SocketAddress&)>
+          callback) {
+    address_ready_trampoline_.Subscribe(std::move(callback));
+  }
 
   // Emitted for client TCP sockets when state is changed from
   // CONNECTING to CONNECTED.
@@ -187,6 +214,10 @@ class RTC_EXPORT AsyncPacketSocket : public sigslot::has_slots<> {
       received_packet_callback_ RTC_GUARDED_BY(&network_checker_);
   SignalTrampoline<AsyncPacketSocket, &AsyncPacketSocket::SignalConnect>
       connect_trampoline_;
+  SignalTrampoline<AsyncPacketSocket, &AsyncPacketSocket::SignalReadyToSend>
+      ready_to_send_trampoline_;
+  SignalTrampoline<AsyncPacketSocket, &AsyncPacketSocket::SignalAddressReady>
+      address_ready_trampoline_;
 };
 
 // Listen socket, producing an AsyncPacketSocket when a peer connects.
@@ -212,6 +243,5 @@ void CopySocketInformationToPacketInfo(size_t packet_size_bytes,
                                        PacketInfo* info);
 
 }  //  namespace webrtc
-
 
 #endif  // RTC_BASE_ASYNC_PACKET_SOCKET_H_
