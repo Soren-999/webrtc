@@ -62,17 +62,12 @@ if (rtc_enable_protobuf) {
         "decodability_tracker_unittest.cc",
         "rendering_tracker_unittest.cc",
         "rtp_packet_simulator_unittest.cc",
-        "test_utils.cc",
-        "test_utils.h",
-        "test_utils_unittest.cc",
       ]
       deps = [
         ":simulator",
         "../../../api:rtp_headers",
-        "../../../api:rtp_packet_info",
         "../../../api:sequence_checker",
         "../../../api/environment",
-        "../../../api/task_queue",
         "../../../api/transport/rtp:dependency_descriptor",
         "../../../api/units:time_delta",
         "../../../api/units:timestamp",
@@ -82,14 +77,11 @@ if (rtc_enable_protobuf) {
         "../../../logging:rtc_event_rtp_rtcp",
         "../../../modules/rtp_rtcp:rtp_rtcp_format",
         "../../../modules/video_coding/timing:timing_module",
-        "../../../rtc_base:checks",
         "../../../rtc_base:macromagic",
         "../../../system_wrappers",
         "../../../test:create_test_environment",
-        "../../../test:fake_encoded_frame",
         "../../../test:test_support",
-        "../../../test/time_controller",
-        "//third_party/abseil-cpp/absl/functional:any_invocable",
+        "test",
       ]
     }
   }

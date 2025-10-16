@@ -20,7 +20,9 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "video/timing/simulator/assembler.h"
-#include "video/timing/simulator/test_utils.h"
+#include "video/timing/simulator/test/encoded_frame_generators.h"
+#include "video/timing/simulator/test/matchers.h"
+#include "video/timing/simulator/test/simulated_time_test_fixture.h"
 
 namespace webrtc::video_timing_simulator {
 namespace {

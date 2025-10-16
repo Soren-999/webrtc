@@ -8,7 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "video/timing/simulator/test_utils.h"
+#include "video/timing/simulator/test/encoded_frame_generators.h"
 
 #include "test/create_test_environment.h"
 #include "test/gmock.h"

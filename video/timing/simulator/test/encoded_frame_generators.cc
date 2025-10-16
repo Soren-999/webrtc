@@ -8,28 +8,27 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "video/timing/simulator/test_utils.h"
+#include "video/timing/simulator/test/encoded_frame_generators.h"
 
 #include <cstdint>
 #include <memory>
-#include <utility>
 
-#include "absl/functional/any_invocable.h"
 #include "api/environment/environment.h"
 #include "api/rtp_packet_info.h"
 #include "api/rtp_packet_infos.h"
-#include "api/task_queue/task_queue_factory.h"
-#include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/encoded_frame.h"
 #include "rtc_base/checks.h"
-#include "test/create_test_environment.h"
 #include "test/fake_encoded_frame.h"
 
 namespace webrtc::video_timing_simulator {
 
+namespace {
+
 constexpr int kFrameSizeBytes = 2000;
 constexpr int kPayloadType = 96;
+
+}  // namespace
 
 EncodedFrameBuilderGenerator::EncodedFrameBuilderGenerator(
     const Environment& env)
@@ -108,22 +107,6 @@ TemporalLayersEncodedFrameGenerator::NextEncodedFrame() {
   }
   RTC_CHECK_NOTREACHED();
   return test::FakeFrameBuilder().Build();
-}
-
-SimulatedTimeTestFixture::SimulatedTimeTestFixture()
-    : time_controller_(/*start_time=*/Timestamp::Seconds(10000)),
-      env_(CreateTestEnvironment(
-          CreateTestEnvironmentOptions{.time = &time_controller_})),
-      queue_(env_.task_queue_factory().CreateTaskQueue(
-          "test_queue",
-          TaskQueueFactory::Priority::NORMAL)),
-      queue_ptr_(queue_.get()) {}
-
-SimulatedTimeTestFixture::~SimulatedTimeTestFixture() = default;
-
-void SimulatedTimeTestFixture::SendTask(absl::AnyInvocable<void() &&> task) {
-  queue_->PostTask(std::move(task));
-  time_controller_.AdvanceTime(TimeDelta::Zero());
 }
 
 }  // namespace webrtc::video_timing_simulator
