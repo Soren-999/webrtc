@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d82b095_74f34d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-16T18:19:54Z",
+      "side": 1,
+      "message": "Would like your opinion on centralizing this matcher.\n\nPersonally I find it helpful.\nIt is not too hard to introduce it where used, but... would be nice to avoid such duplication, and one of the issue with simple implementation is that it doesn\u0027t handle Timestamps near zero, something I hit from time to time when migrating time from int64_t to Timestamp type.\nhaving centralized one also allows to spend a bit more effort on making error messages more helpful.\n\nOn the other hand, \u0027webrtc::Near\u0027 name might be too generic and risks conflicting with something.",
+      "revId": "97545a9caa49d1a7556c1d88b3e62216c381b37a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
