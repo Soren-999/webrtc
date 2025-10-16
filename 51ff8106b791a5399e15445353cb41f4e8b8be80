@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fda93c3_dbb9fe54",
+        "filename": "sdk/android/native_unittests/audio_device/audio_device_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T15:53:27Z",
+      "side": 0,
+      "message": "this is the one that killed the android bots, I believe",
+      "revId": "51ff8106b791a5399e15445353cb41f4e8b8be80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
