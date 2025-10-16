@@ -10,14 +10,11 @@
 
 #include "video/timing/simulator/rtp_packet_simulator.h"
 
-#include "api/environment/environment.h"
 #include "api/rtp_headers.h"
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/events/logged_rtp_rtcp.h"
 #include "modules/rtp_rtcp/source/rtp_header_extensions.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
-#include "system_wrappers/include/clock.h"
-#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -28,27 +25,8 @@ constexpr int kBaseRtpHeaderSize = 12;
 
 using ::testing::Eq;
 
-TEST(RtpPacketSimulatorTest, SimulatesArrivalTimeFromEnvironmentClock) {
-  SimulatedClock clock(/*initial_time=*/Timestamp::Seconds(10000));
-  Environment env =
-      CreateTestEnvironment(CreateTestEnvironmentOptions{.time = &clock});
-  RtpPacketSimulator simulator(env);
-
-  LoggedRtpPacketIncoming logged_packet(
-      /*timestamp=*/Timestamp::Millis(123456789), RTPHeader(),
-      /*header_length=*/kBaseRtpHeaderSize,
-      /*total_length=*/kBaseRtpHeaderSize);
-  RtpPacketReceived rtp_packet =
-      simulator.SimulateRtpPacketReceived(logged_packet);
-
-  EXPECT_EQ(rtp_packet.arrival_time(), Timestamp::Seconds(10000));
-}
-
 TEST(RtpPacketSimulatorTest, SimulatesRtpHeader) {
-  SimulatedClock clock(/*initial_time=*/Timestamp::Seconds(10000));
-  Environment env =
-      CreateTestEnvironment(CreateTestEnvironmentOptions{.time = &clock});
-  RtpPacketSimulator simulator(env);
+  RtpPacketSimulator simulator;
 
   RTPHeader logged_rtp_header;
   logged_rtp_header.markerBit = 1;
@@ -71,10 +49,7 @@ TEST(RtpPacketSimulatorTest, SimulatesRtpHeader) {
 }
 
 TEST(RtpPacketSimulatorTest, SimulatesBasicRtpHeaderExtensions) {
-  SimulatedClock clock(/*initial_time=*/Timestamp::Seconds(10000));
-  Environment env =
-      CreateTestEnvironment(CreateTestEnvironmentOptions{.time = &clock});
-  RtpPacketSimulator simulator(env);
+  RtpPacketSimulator simulator;
 
   RTPHeader logged_rtp_header;
   auto& logged_extension = logged_rtp_header.extension;
@@ -99,10 +74,7 @@ TEST(RtpPacketSimulatorTest, SimulatesBasicRtpHeaderExtensions) {
 // TODO(b/423646186): Add test for dependency descriptor.
 
 TEST(RtpPacketSimulatorTest, SimulatesSizes) {
-  SimulatedClock clock(/*initial_time=*/Timestamp::Seconds(10000));
-  Environment env =
-      CreateTestEnvironment(CreateTestEnvironmentOptions{.time = &clock});
-  RtpPacketSimulator simulator(env);
+  RtpPacketSimulator simulator;
 
   RTPHeader logged_header;
   logged_header.paddingLength = 100;

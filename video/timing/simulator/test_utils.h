@@ -16,9 +16,13 @@
 
 #include "absl/functional/any_invocable.h"
 #include "api/environment/environment.h"
+#include "api/rtc_event_log/rtc_event.h"
+#include "api/rtc_event_log/rtc_event_log.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/video/encoded_frame.h"
 #include "api/video/video_frame.h"
+#include "logging/rtc_event_log/rtc_event_log_parser.h"
+#include "system_wrappers/include/clock.h"
 #include "test/fake_encoded_frame.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -104,6 +108,31 @@ class TemporalLayersEncodedFrameGenerator {
 
  private:
   EncodedFrameBuilderGenerator builder_generator_;
+};
+
+// Builder for `ParsedRtcEventLog`s.
+class ParsedRtcEventLogBuilder {
+ public:
+  ParsedRtcEventLogBuilder();
+  ~ParsedRtcEventLogBuilder();
+
+  ParsedRtcEventLogBuilder(const ParsedRtcEventLogBuilder&) = delete;
+  ParsedRtcEventLogBuilder& operator=(const ParsedRtcEventLogBuilder&) = delete;
+
+  // Log specific events to the log.
+  void LogVideoRecvConfig(uint32_t ssrc);
+
+  // Parses the log and returns the parsed log. Should only be called once.
+  std::unique_ptr<ParsedRtcEventLog> Build();
+
+ private:
+  // Logs a generic event to the log.
+  void Log(std::unique_ptr<RtcEvent> event);
+
+  SimulatedClock log_clock_;
+  const Environment log_env_;  // Separate from the _simulation_ environment!
+  std::unique_ptr<RtcEventLog> log_;
+  std::unique_ptr<ParsedRtcEventLog> parsed_log_;
 };
 
 // Fixture for running objects under test on a simulated time task queue.

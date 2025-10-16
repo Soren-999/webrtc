@@ -12,16 +12,24 @@
 
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
+#include "api/rtc_event_log/rtc_event.h"
+#include "api/rtc_event_log/rtc_event_log_factory.h"
+#include "api/rtc_event_log_output.h"
 #include "api/rtp_packet_info.h"
 #include "api/rtp_packet_infos.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/encoded_frame.h"
+#include "logging/rtc_event_log/events/rtc_event_video_receive_stream_config.h"
+#include "logging/rtc_event_log/rtc_event_log_parser.h"
+#include "logging/rtc_event_log/rtc_stream_config.h"
 #include "rtc_base/checks.h"
 #include "test/create_test_environment.h"
 #include "test/fake_encoded_frame.h"
@@ -108,6 +116,69 @@ TemporalLayersEncodedFrameGenerator::NextEncodedFrame() {
   }
   RTC_CHECK_NOTREACHED();
   return test::FakeFrameBuilder().Build();
+}
+
+// Implementation of `RtcEventLogOutput` that parses the serialized log
+// into a `ParsedRtcEventLog` during destruction.
+class ParsingRtcEventLogOutput : public RtcEventLogOutput {
+ public:
+  explicit ParsingRtcEventLogOutput(
+      absl::AnyInvocable<void(std::unique_ptr<ParsedRtcEventLog>)> callback)
+      : callback_(std::move(callback)) {}
+
+  ~ParsingRtcEventLogOutput() override {
+    auto parsed_log = std::make_unique<ParsedRtcEventLog>();
+    ParsedRtcEventLog::ParseStatus status =
+        parsed_log->ParseString(serialized_log_);
+    if (status.ok()) {
+      callback_(std::move(parsed_log));
+    }
+  }
+
+  // Implements `RtcEventLogOutput`.
+  bool IsActive() const override { return true; }
+  bool Write(absl::string_view output) override {
+    serialized_log_.append(output);
+    return true;
+  }
+  void Flush() override {}
+
+ private:
+  absl::AnyInvocable<void(std::unique_ptr<ParsedRtcEventLog>)> callback_;
+  std::string serialized_log_;
+};
+
+ParsedRtcEventLogBuilder::ParsedRtcEventLogBuilder()
+    : log_clock_(Timestamp::Seconds(10000)),
+      log_env_(CreateTestEnvironment(
+          CreateTestEnvironmentOptions{.time = &log_clock_})),
+      log_(RtcEventLogFactory().Create(log_env_)),
+      parsed_log_(nullptr) {
+  log_->StartLogging(std::make_unique<ParsingRtcEventLogOutput>(
+                         [this](std::unique_ptr<ParsedRtcEventLog> parsed_log) {
+                           parsed_log_ = std::move(parsed_log);
+                         }),
+                     /*output_period_ms=*/5000);
+}
+
+ParsedRtcEventLogBuilder::~ParsedRtcEventLogBuilder() = default;
+
+void ParsedRtcEventLogBuilder::LogVideoRecvConfig(uint32_t ssrc) {
+  auto config = std::make_unique<rtclog::StreamConfig>();
+  config->remote_ssrc = ssrc;
+  Log(std::make_unique<RtcEventVideoReceiveStreamConfig>(std::move(config)));
+}
+
+void ParsedRtcEventLogBuilder::Log(std::unique_ptr<RtcEvent> event) {
+  log_->Log(std::move(event));
+}
+
+std::unique_ptr<ParsedRtcEventLog> ParsedRtcEventLogBuilder::Build() {
+  log_->StopLogging();
+  log_.reset();  // This will implicitly destruct the output object, which will
+                 // trigger the callback to be called.
+  RTC_CHECK(parsed_log_);
+  return std::move(parsed_log_);
 }
 
 SimulatedTimeTestFixture::SimulatedTimeTestFixture()

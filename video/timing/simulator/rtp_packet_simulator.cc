@@ -10,7 +10,6 @@
 
 #include "video/timing/simulator/rtp_packet_simulator.h"
 
-#include "api/environment/environment.h"
 #include "api/rtp_headers.h"
 #include "logging/rtc_event_log/events/logged_rtp_rtcp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
@@ -20,15 +19,14 @@
 
 namespace webrtc::video_timing_simulator {
 
-RtpPacketSimulator::RtpPacketSimulator(const Environment& env)
-    : env_(env),
-      rtp_header_extension_map_(
+RtpPacketSimulator::RtpPacketSimulator()
+    : rtp_header_extension_map_(
           ParsedRtcEventLog::GetDefaultHeaderExtensionMap()) {}
 
 RtpPacketReceived RtpPacketSimulator::SimulateRtpPacketReceived(
     const LoggedRtpPacketIncoming& logged_packet) const {
   RtpPacketReceived rtp_packet(&rtp_header_extension_map_);
-  rtp_packet.set_arrival_time(env_.clock().CurrentTime());
+  rtp_packet.set_arrival_time(logged_packet.log_time());
 
   // RTP header.
   const RTPHeader& header = logged_packet.rtp.header;

@@ -11,7 +11,6 @@
 #ifndef VIDEO_TIMING_SIMULATOR_RTP_PACKET_SIMULATOR_H_
 #define VIDEO_TIMING_SIMULATOR_RTP_PACKET_SIMULATOR_H_
 
-#include "api/environment/environment.h"
 #include "logging/rtc_event_log/events/logged_rtp_rtcp.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
@@ -20,7 +19,7 @@ namespace webrtc::video_timing_simulator {
 
 class RtpPacketSimulator {
  public:
-  explicit RtpPacketSimulator(const Environment& env);
+  RtpPacketSimulator();
   ~RtpPacketSimulator() = default;
 
   RtpPacketSimulator(const RtpPacketSimulator&) = delete;
@@ -34,7 +33,6 @@ class RtpPacketSimulator {
       const LoggedRtpPacketIncoming& logged_packet) const;
 
  private:
-  const Environment env_;
   const RtpHeaderExtensionMap rtp_header_extension_map_;
 };
 
