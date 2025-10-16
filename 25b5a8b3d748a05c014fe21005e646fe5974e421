@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f432132_9dd6f1ad",
+        "filename": "logging/rtc_event_log/rtc_event_log_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2788,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-16T10:38:38Z",
+      "side": 1,
+      "message": "may be merge these 3 cases into one",
+      "range": {
+        "startLine": 2780,
+        "startChar": 0,
+        "endLine": 2788,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5740ddcd_cd989f3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "logging/rtc_event_log/rtc_event_log_parser.cc",
+              "range": {
+                "startLine": 2780,
+                "startChar": 0,
+                "endLine": 2787,
+                "endChar": 0
+              },
+              "replacement": "  } else if (stream.generic_packets_received_size() \u003d\u003d 1 ||\n             stream.generic_packets_sent_size() \u003d\u003d 1 ||\n             stream.generic_acks_received_size() \u003d\u003d 1) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25b5a8b3d748a05c014fe21005e646fe5974e421",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
