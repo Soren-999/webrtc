@@ -49,6 +49,8 @@ struct NetworkControllerConfig {
   // Initial stream specific configuration, these are changed at any later time
   // by calls to OnStreamsConfig.
   StreamsConfig stream_based_config;
+
+  TimeDelta default_pacing_time_window = PacerConfig::kDefaultTimeInterval;
 };
 
 // NetworkControllerInterface is implemented by network controllers. A network
