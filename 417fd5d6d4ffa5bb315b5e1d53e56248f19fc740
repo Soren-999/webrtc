@@ -22,6 +22,30 @@
       },
       "revId": "417fd5d6d4ffa5bb315b5e1d53e56248f19fc740",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d60a0e1_f5f34441",
+        "filename": "video/timing/simulator/decodability_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-16T17:44:53Z",
+      "side": 1,
+      "message": "Oops, you are right! I copied over this line from rendering_tracker, but didn\u0027t check carefully enough. (I\u0027m trying to keep the structure somewhat similar between the two parallel legs: decodability and rendering.) Updated.",
+      "parentUuid": "a2b38d52_6d433438",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "417fd5d6d4ffa5bb315b5e1d53e56248f19fc740",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

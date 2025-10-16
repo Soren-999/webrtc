@@ -39,6 +39,30 @@
       },
       "revId": "ffc92c284da90ec5d4cdfec752f32d6609a70370",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf497341_22d0900b",
+        "filename": "video/timing/simulator/rendering_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-16T17:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dbb819f_ad9ef2c5",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "ffc92c284da90ec5d4cdfec752f32d6609a70370",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
