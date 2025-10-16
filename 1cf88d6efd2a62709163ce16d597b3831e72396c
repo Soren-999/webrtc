@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48dcaec_b78c4b3d",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-16T06:41:11Z",
+      "side": 1,
+      "message": "what about a test that negotiate to different sets of extensions in pr answer and answer? \n\n\nie, \npr answer contain only extension 1.\nanswer contain only extension 2?",
+      "range": {
+        "startLine": 808,
+        "startChar": 7,
+        "endLine": 808,
+        "endChar": 41
+      },
+      "revId": "1cf88d6efd2a62709163ce16d597b3831e72396c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc118c69_31f0d90a",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-16T06:41:11Z",
+      "side": 1,
+      "message": "Do this test care about all of these EXPECT_CALL ? Otherwise - prefer to use a nice mock",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 13
+      },
+      "revId": "1cf88d6efd2a62709163ce16d597b3831e72396c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c3dc2b_03a634f1",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-16T06:41:11Z",
+      "side": 1,
+      "message": "nit no need for _\nEXPECT_CALL(*mock_channel, SetFirstPacketReceivedCallback);\nor if the test does not care - just skip it all together",
+      "range": {
+        "startLine": 818,
+        "startChar": 60,
+        "endLine": 818,
+        "endChar": 61
+      },
+      "revId": "1cf88d6efd2a62709163ce16d597b3831e72396c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
