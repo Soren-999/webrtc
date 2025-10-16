@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b530cd_28f15c6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-16T17:48:11Z",
+      "side": 1,
+      "message": "Ptal again, I lost the +1 for some reason.",
+      "revId": "801e3d2ba9ec22fb3f01f38a76ed1a8d26fa8da5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
