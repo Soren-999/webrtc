@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a64d58_823cc792",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T07:00:10Z",
+      "side": 1,
+      "message": "Only matters if we do pr-answer then answer. We should have a test for that, but this is not it.",
+      "parentUuid": "a48dcaec_b78c4b3d",
+      "range": {
+        "startLine": 808,
+        "startChar": 7,
+        "endLine": 808,
+        "endChar": 41
+      },
+      "revId": "1cf88d6efd2a62709163ce16d597b3831e72396c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc118c69_31f0d90a",
@@ -47,6 +71,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef9afd2_3c726154",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T07:00:10Z",
+      "side": 1,
+      "message": "I want to switch to NiceMock, but those objects are created in the fixture, so that\u0027s a far bigger CL (covers all the tests). Will do after landing this.",
+      "parentUuid": "cc118c69_31f0d90a",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 13
+      },
+      "revId": "1cf88d6efd2a62709163ce16d597b3831e72396c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53c3dc2b_03a634f1",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-10-16T06:41:11Z",
       "side": 1,
       "message": "nit no need for _\nEXPECT_CALL(*mock_channel, SetFirstPacketReceivedCallback);\nor if the test does not care - just skip it all together",
+      "range": {
+        "startLine": 818,
+        "startChar": 60,
+        "endLine": 818,
+        "endChar": 61
+      },
+      "revId": "1cf88d6efd2a62709163ce16d597b3831e72396c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d92cb1_37056de9",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T07:00:10Z",
+      "side": 1,
+      "message": "Done. No log if I drop it (naggy doesn\u0027t seem to log on unsatisfied expects)",
+      "parentUuid": "53c3dc2b_03a634f1",
       "range": {
         "startLine": 818,
         "startChar": 60,
