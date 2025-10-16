@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd82a23_afb720b3",
+        "filename": "rtc_base/ssl_certificate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-10-16T21:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac5a5087_dd943eb9",
+      "revId": "9838fa64960ed54b225bd1e8fa327fc289f30a92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4971c94b_a5a9afc4",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-10-15T11:51:20Z",
       "side": 1,
       "message": "If the implementor doesn\u0027t override one of the functions, this will be a recursive call. Please put in an RTC_CHECK(something) to avoid that.\n\n(Multiple ways: set a bool to mark that you\u0027re in the potential recursion, or don\u0027t go through the public functions when falling back.)",
+      "revId": "9838fa64960ed54b225bd1e8fa327fc289f30a92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce23782_ad249618",
+        "filename": "rtc_base/ssl_certificate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-10-16T21:25:32Z",
+      "side": 1,
+      "message": "I changed the base `Verify()` implementation to call `RTC_CHECK_NOTREACHED()` instead of forwarding to `VerifyChain()`. This should be safe because:\n\n1. `rtc_base/openssl_adapter.cc` only calls the newer `VerifyChain()` method\n2. New downstream implementations will need to override `VerifyChain()` \n3. Existing legacy implementations that override `Verify()` will continue to work via the `VerifyChain()` default implementation\n\nThis avoids infinite recursion if someone forgets to override either method.",
+      "parentUuid": "4971c94b_a5a9afc4",
       "revId": "9838fa64960ed54b225bd1e8fa327fc289f30a92",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
