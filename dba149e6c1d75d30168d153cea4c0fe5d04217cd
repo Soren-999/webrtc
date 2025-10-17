@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b574e8_7e8c8ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-17T09:53:44Z",
+      "side": 1,
+      "message": "Åsa, would you mind stamping this again? Somehow LUCI thinks that I submitted this with unreviewed changes. I had to manually rebase, so that might have had something to do with it. Sorry for the extra work :(",
+      "revId": "dba149e6c1d75d30168d153cea4c0fe5d04217cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
