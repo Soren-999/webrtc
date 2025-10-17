@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f6d30c_8afd171f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-17T09:23:48Z",
+      "side": 1,
+      "message": "Unfortunately, a quick fix invalidated all the +1. Please stamp this again.",
+      "revId": "21810e71f7b9b5256a490957fd79edf3ea893870",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
