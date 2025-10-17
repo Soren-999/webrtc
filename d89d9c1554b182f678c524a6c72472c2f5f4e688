@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d4e19c_b19a9351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-10-17T12:24:10Z",
+      "side": 1,
+      "message": "Hi Gustaf, PTAL!",
+      "revId": "d89d9c1554b182f678c524a6c72472c2f5f4e688",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
