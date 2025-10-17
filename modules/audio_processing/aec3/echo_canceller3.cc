@@ -726,10 +726,6 @@ void EchoCanceller3::RenderWriter::Insert(const AudioBuffer& input) {
   RTC_DCHECK_EQ(num_bands_, input.num_bands());
   RTC_DCHECK_EQ(num_channels_, input.num_channels());
 
-  // TODO(bugs.webrtc.org/8759) Temporary work-around.
-  if (num_bands_ != input.num_bands())
-    return;
-
   data_dumper_->DumpWav("aec3_render_input", AudioBuffer::kSplitBandSize,
                         &input.split_bands_const(0)[0][0], 16000, 1);
 
