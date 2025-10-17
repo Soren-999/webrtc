@@ -16,6 +16,24 @@
       "message": "this is the one that killed the android bots, I believe",
       "revId": "51ff8106b791a5399e15445353cb41f4e8b8be80",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cf4419_77ef87bd",
+        "filename": "sdk/android/native_unittests/audio_device/audio_device_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-17T09:23:02Z",
+      "side": 0,
+      "message": "Yep, I couldn\u0027t catch all the Gemini overeager actions.",
+      "parentUuid": "3fda93c3_dbb9fe54",
+      "revId": "51ff8106b791a5399e15445353cb41f4e8b8be80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
