@@ -37,6 +37,7 @@ if (rtc_enable_protobuf) {
       "../../../rtc_base:logging",
       "../../../rtc_base:macromagic",
       "../../../video",
+      "//third_party/abseil-cpp/absl/container:flat_hash_set",
     ]
   }
 
