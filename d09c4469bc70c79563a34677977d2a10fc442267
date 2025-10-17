@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2046bc7f_198e5e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-17T12:52:39Z",
+      "side": 1,
+      "message": "Discovered issues when changing downstream to not use sigslots directly.",
+      "revId": "d09c4469bc70c79563a34677977d2a10fc442267",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
