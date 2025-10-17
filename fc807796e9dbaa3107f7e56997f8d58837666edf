@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a257fe33_388a9117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-17T10:38:39Z",
+      "side": 1,
+      "message": "Verified that this fixes my WPT-level issue, so should be ready.",
+      "revId": "fc807796e9dbaa3107f7e56997f8d58837666edf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d62ba98_120c5c4c",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-10-17T09:50:22Z",
       "side": 1,
       "message": "break?",
+      "range": {
+        "startLine": 592,
+        "startChar": 10,
+        "endLine": 592,
+        "endChar": 15
+      },
+      "revId": "fc807796e9dbaa3107f7e56997f8d58837666edf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6e24ed_6682b0db",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-17T10:38:39Z",
+      "side": 1,
+      "message": "Drive-by optimization - the loop tries to find a matching extension in the other list, once it\u0027s found it, there\u0027s no reason to continue.",
+      "parentUuid": "9d62ba98_120c5c4c",
       "range": {
         "startLine": 592,
         "startChar": 10,
