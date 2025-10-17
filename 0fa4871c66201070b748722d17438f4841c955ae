@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc120adc_b74fd174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-17T11:09:56Z",
+      "side": 1,
+      "message": "Go for it.",
+      "revId": "0fa4871c66201070b748722d17438f4841c955ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aed3336_e42662e7",
+        "filename": "sdk/android/native_unittests/audio_device/audio_device_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-17T11:09:56Z",
+      "side": 1,
+      "message": "does using Invoke in sdk allow the chromium roll to be unblocked?",
+      "revId": "0fa4871c66201070b748722d17438f4841c955ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
