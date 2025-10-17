@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf55dfcf_ae5242aa",
+        "filename": "logging/rtc_event_log/rtc_event_log2.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-17T09:19:12Z",
+      "side": 1,
+      "message": "In general, we never make incompatible changes. However, this event is not yet used in production code.",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 40
+      },
+      "revId": "770051cc3d545abeca73879354ebf097ee3ad0b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
