@@ -16,6 +16,24 @@
       "message": "Ptal again, I lost the +1 for some reason.",
       "revId": "801e3d2ba9ec22fb3f01f38a76ed1a8d26fa8da5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0ffaf3_ae0539f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-17T07:59:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "85b530cd_28f15c6d",
+      "revId": "801e3d2ba9ec22fb3f01f38a76ed1a8d26fa8da5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
