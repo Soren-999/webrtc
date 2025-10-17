@@ -33,6 +33,24 @@
       "message": "does using Invoke in sdk allow the chromium roll to be unblocked?",
       "revId": "0fa4871c66201070b748722d17438f4841c955ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc174d2_7d8a0ab3",
+        "filename": "sdk/android/native_unittests/audio_device/audio_device_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-17T12:59:56Z",
+      "side": 1,
+      "message": "Yes, because only `Invoke()` around lambda is deprecated. And here it\u0027s like `Invoke(object, method)`.",
+      "parentUuid": "8aed3336_e42662e7",
+      "revId": "0fa4871c66201070b748722d17438f4841c955ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
