@@ -487,11 +487,6 @@ void Connection::DeregisterReceivedPacketCallback() {
   received_packet_callback_ = nullptr;
 }
 
-void Connection::OnReadPacket(const char* data,
-                              size_t size,
-                              int64_t packet_time_us) {
-  OnReadPacket(ReceivedIpPacket::CreateFromLegacy(data, size, packet_time_us));
-}
 void Connection::OnReadPacket(const ReceivedIpPacket& packet) {
   RTC_DCHECK_RUN_ON(network_thread_);
   std::unique_ptr<IceMessage> msg;

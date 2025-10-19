@@ -172,8 +172,6 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   }
   // Called when a packet is received on this connection.
   void OnReadPacket(const ReceivedIpPacket& packet);
-  [[deprecated("Pass a ReceivedIpPacket")]] void
-  OnReadPacket(const char* data, size_t size, int64_t packet_time_us);
 
   // Called when the socket is currently able to send.
   void OnReadyToSend();

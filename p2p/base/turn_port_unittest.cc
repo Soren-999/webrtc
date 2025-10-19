@@ -27,8 +27,10 @@
 #include "api/packet_socket_factory.h"
 #include "api/test/mock_async_dns_resolver.h"
 #include "api/test/rtc_error_matchers.h"
+#include "api/transport/ecn_marking.h"
 #include "api/transport/stun.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "p2p/base/basic_packet_socket_factory.h"
 #include "p2p/base/connection.h"
 #include "p2p/base/connection_info.h"
@@ -794,8 +796,7 @@ class TurnPortTest : public ::testing::Test,
     ASSERT_TRUE(conn2 != nullptr);
     conn1->RegisterReceivedPacketCallback(
         [&](Connection* connection, const ReceivedIpPacket& packet) {
-          turn_packets_.push_back(
-              Buffer(packet.payload().data(), packet.payload().size()));
+          turn_packets_.emplace_back(packet);
         });
 
     conn1->SubscribeDestroyed(this, [this](Connection* connection) {
@@ -803,8 +804,7 @@ class TurnPortTest : public ::testing::Test,
     });
     conn2->RegisterReceivedPacketCallback(
         [&](Connection* connection, const ReceivedIpPacket& packet) {
-          udp_packets_.push_back(
-              Buffer(packet.payload().data(), packet.payload().size()));
+          udp_packets_.emplace_back(packet);
         });
     conn2->SubscribeDestroyed(this, [this](Connection* connection) {
       OnConnectionSignalDestroyed(connection);
@@ -829,6 +829,7 @@ class TurnPortTest : public ::testing::Test,
       for (size_t j = 0; j < i + 1; ++j) {
         buf[j] = 0xFF - static_cast<unsigned char>(j);
       }
+      options.ect_1 = (i % 2 == 0);
       conn1->Send(buf, i + 1, options);
       conn2->Send(buf, i + 1, options);
       SIMULATED_WAIT(false, kSimulatedRtt, fake_clock_);
@@ -838,9 +839,11 @@ class TurnPortTest : public ::testing::Test,
     ASSERT_EQ(num_packets, turn_packets_.size());
     ASSERT_EQ(num_packets, udp_packets_.size());
     for (size_t i = 0; i < num_packets; ++i) {
-      EXPECT_EQ(i + 1, turn_packets_[i].size());
-      EXPECT_EQ(i + 1, udp_packets_[i].size());
-      EXPECT_EQ(turn_packets_[i], udp_packets_[i]);
+      EXPECT_EQ(i + 1, turn_packets_[i].payload.size());
+      EXPECT_EQ(i + 1, udp_packets_[i].payload.size());
+      EXPECT_EQ(turn_packets_[i].payload, udp_packets_[i].payload);
+      EXPECT_EQ(turn_packets_[i].payload, udp_packets_[i].payload);
+      EXPECT_EQ(turn_packets_[i].ecn, udp_packets_[i].ecn);
     }
   }
 
@@ -870,18 +873,12 @@ class TurnPortTest : public ::testing::Test,
     ASSERT_TRUE(conn2 != nullptr);
     conn1->RegisterReceivedPacketCallback(
         [&](Connection* connection, const ReceivedIpPacket& packet) {
-          turn_packets_.push_back(
-              Buffer(packet.payload().data(), packet.payload().size()));
+          turn_packets_.emplace_back(packet);
         });
     conn1->SubscribeDestroyed(this, [this](Connection* connection) {
       OnConnectionSignalDestroyed(connection);
     });
 
-    conn2->RegisterReceivedPacketCallback(
-        [&](Connection* connection, const ReceivedIpPacket& packet) {
-          udp_packets_.push_back(
-              Buffer(packet.payload().data(), packet.payload().size()));
-        });
     conn2->SubscribeDestroyed(this, [this](Connection* connection) {
       OnConnectionSignalDestroyed(connection);
     });
@@ -915,13 +912,24 @@ class TurnPortTest : public ::testing::Test,
 
     // But the data should have arrived first.
     ASSERT_EQ(1ul, turn_packets_.size());
-    EXPECT_EQ(sizeof(buf), turn_packets_[0].size());
+    EXPECT_EQ(sizeof(buf), turn_packets_[0].payload.size());
 
     // The allocation is released at server.
     EXPECT_EQ(0U, turn_server_.server()->allocations().size());
   }
 
  protected:
+  struct Packet {
+    explicit Packet(const ReceivedIpPacket& packet)
+        : arrival_time(packet.arrival_time()),
+          ecn(packet.ecn()),
+          payload(Buffer(packet.payload().data(), packet.payload().size())) {}
+
+    std::optional<Timestamp> arrival_time;
+    EcnMarking ecn = EcnMarking::kNotEct;
+    Buffer payload;
+  };
+
   virtual PacketSocketFactory* socket_factory() { return &socket_factory_; }
 
   ScopedFakeClock fake_clock_;
@@ -945,8 +953,8 @@ class TurnPortTest : public ::testing::Test,
   bool udp_ready_ = false;
   bool test_finish_ = false;
   bool turn_refresh_success_ = false;
-  std::vector<Buffer> turn_packets_;
-  std::vector<Buffer> udp_packets_;
+  std::vector<Packet> turn_packets_;
+  std::vector<Packet> udp_packets_;
   AsyncSocketPacketOptions options;
   std::unique_ptr<TurnCustomizer> turn_customizer_;
   IceCandidateErrorEvent error_event_;
@@ -1725,13 +1733,11 @@ TEST_F(TurnPortTest, TestChannelBindGetErrorResponse) {
       IsRtcOk());
   // Verify that packets are allowed to be sent after a bind request error.
   // They'll just use a send indication instead.
-
   conn2->RegisterReceivedPacketCallback(
       [&](Connection* connection, const ReceivedIpPacket& packet) {
         // TODO(bugs.webrtc.org/345518625): Verify that the packet was
         // received unchanneled, not channeled.
-        udp_packets_.push_back(
-            Buffer(packet.payload().data(), packet.payload().size()));
+        udp_packets_.emplace_back(packet);
       });
   conn1->Send(data.data(), data.length(), options);
   EXPECT_THAT(WaitUntil([&] { return !udp_packets_.empty(); }, IsTrue(),
