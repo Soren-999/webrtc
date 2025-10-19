@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc30455f_5a781aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-19T08:18:20Z",
+      "side": 1,
+      "message": "seems like I need to implenent SocketOptions in VirtualSocket for the tests to make sense.",
+      "revId": "9d7b4d1a9d2e0046d30b9c2ac30d666f593478f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
