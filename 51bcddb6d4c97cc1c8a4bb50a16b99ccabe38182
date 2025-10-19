@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a0a2b8_eb33134b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-19T17:08:26Z",
+      "side": 1,
+      "message": "Looks like a good change. lgtm % comments\nSorry for the delay!",
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160968bc_7ddc7152",
+        "filename": "api/transport/network_control.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-19T17:08:26Z",
+      "side": 1,
+      "message": "A comment would be nice",
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4b1294_2750d7d4",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-19T17:08:26Z",
+      "side": 1,
+      "message": "Is this function intended to always return a usable value? If so should we guard against inifinity values etc too?",
+      "range": {
+        "startLine": 236,
+        "startChar": 11,
+        "endLine": 236,
+        "endChar": 31
+      },
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "925d9a7e_747ba6f7",
+        "filename": "modules/pacing/pacing_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-19T17:08:26Z",
+      "side": 1,
+      "message": "maybe DCHECK that it is finite?",
+      "range": {
+        "startLine": 183,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 49
+      },
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620a47ea_0205fa49",
+        "filename": "modules/pacing/pacing_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-19T17:08:26Z",
+      "side": 1,
+      "message": "nit: think you can remove this given the ABSL_DEPRECATED below",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 38
+      },
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
