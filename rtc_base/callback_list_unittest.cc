@@ -224,7 +224,7 @@ TEST(CallbackList, RemoveOneReceiver) {
   EXPECT_EQ(accumulator, 212);
 }
 
-TEST(CallbackList, RemoveZeroReceivers) {
+TEST(CallbackList, RemoveNonExistentReceiverCrashes) {
   int removal_tag[3];
   CallbackList<> c;
   int accumulator = 0;
@@ -233,9 +233,11 @@ TEST(CallbackList, RemoveZeroReceivers) {
   c.AddReceiver(&removal_tag[1], [&accumulator] { accumulator += 100; });
   c.Send();
   EXPECT_EQ(accumulator, 111);
-  c.RemoveReceivers(&removal_tag[2]);
-  c.Send();
-  EXPECT_EQ(accumulator, 222);
+
+#if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
+  EXPECT_DEATH(c.RemoveReceivers(&removal_tag[2]),
+               "Check failed.*first_remove.*initial_size");
+#endif
 }
 
 TEST(CallbackList, RemoveManyReceivers) {

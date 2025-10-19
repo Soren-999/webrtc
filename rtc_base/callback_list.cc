@@ -27,6 +27,7 @@ CallbackListReceivers::~CallbackListReceivers() {
 
 void CallbackListReceivers::RemoveReceivers(const void* removal_tag) {
   RTC_DCHECK(removal_tag);
+  size_t initial_size = receivers_.size();
 
   // We divide the receivers_ vector into three regions: from right to left, the
   // "keep" region, the "todo" region, and the "remove" region. The "todo"
@@ -65,6 +66,7 @@ void CallbackListReceivers::RemoveReceivers(const void* removal_tag) {
     }
   }
 
+  RTC_CHECK_LT(first_remove, initial_size);
   if (!send_in_progress_) {
     // Discard the remove region.
     receivers_.resize(first_remove);
