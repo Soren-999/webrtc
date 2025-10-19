@@ -819,6 +819,7 @@ rtc_library("stun_request") {
     "../rtc_base:stringutils",
     "../rtc_base:timeutils",
     "//third_party/abseil-cpp/absl/memory",
+    "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }
 
