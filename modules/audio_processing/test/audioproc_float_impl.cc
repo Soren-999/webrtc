@@ -42,6 +42,7 @@
 #include "modules/audio_processing/test/wav_based_simulator.h"
 #include "rtc_base/checks.h"
 #include "third_party/tflite/src/tensorflow/lite/kernels/register.h"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 
 constexpr int kParameterNotSpecifiedValue = -10000;
 
@@ -789,7 +790,8 @@ EchoCanceller3Config ReadAec3ConfigFromJsonFile(absl::string_view filename) {
 }
 
 void SetDependencies(const SimulationSettings& settings,
-                     BuiltinAudioProcessingBuilder& builder) {
+                     BuiltinAudioProcessingBuilder& builder,
+                     AudioProcessingBuilderState& builder_state) {
   EchoCanceller3Config aec3_config;
   if (settings.aec_settings_filename) {
     if (settings.use_verbose_logging) {
@@ -813,9 +815,12 @@ void SetDependencies(const SimulationSettings& settings,
 
   if (settings.neural_echo_residual_estimator_model) {
     tflite::ops::builtin::BuiltinOpResolver op_resolver;
+    builder_state.model = tflite::FlatBufferModel::BuildFromFile(
+        (*settings.neural_echo_residual_estimator_model).c_str());
+    RTC_CHECK(builder_state.model);
     std::unique_ptr<NeuralResidualEchoEstimator> estimator =
-        CreateNeuralResidualEchoEstimator(
-            *settings.neural_echo_residual_estimator_model, &op_resolver);
+        CreateNeuralResidualEchoEstimator(builder_state.model.get(),
+                                          &op_resolver);
     RTC_CHECK(estimator);
     builder.SetNeuralResidualEchoEstimator(std::move(estimator));
   }
@@ -840,9 +845,11 @@ int RunSimulation(
 
   SimulationSettings settings = CreateSettings();
   PerformBasicParameterSanityChecks(settings);
+  AudioProcessingBuilderState ap_builder_state;
   if (builtin_builder_provided) {
     SetDependencies(settings,
-                    static_cast<BuiltinAudioProcessingBuilder&>(*ap_builder));
+                    static_cast<BuiltinAudioProcessingBuilder&>(*ap_builder),
+                    ap_builder_state);
   } else {
     CheckSettingsForBuiltinBuilderAreUnused(settings);
   }
