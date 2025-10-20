@@ -46,6 +46,30 @@
       },
       "revId": "d77f140c90a386845f871d22a85e9ca737e86f28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a642754f_f9048b56",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-20T17:14:35Z",
+      "side": 1,
+      "message": "Ah, wait, CI is indeed red. I\u0027ve got some errors emails like:\n```\nFailed to launch tryjob `chromium/try/tricium-clang-tidy`. Reason: received PermissionDenied from buildbucket. message: \"project:webrtc\" does not have permission \"buildbucket.builds.add\" in bucket \"chromium/try\"\n```\n\nSo maybe these bots are red in CI.\nBut if they are important, why would it then allow CL to be submitted?",
+      "parentUuid": "99227b93_2c33c778",
+      "range": {
+        "startLine": 629,
+        "startChar": 16,
+        "endLine": 629,
+        "endChar": 22
+      },
+      "revId": "d77f140c90a386845f871d22a85e9ca737e86f28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
