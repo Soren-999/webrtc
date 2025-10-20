@@ -791,6 +791,13 @@ RtpTransceiver::GetNegotiatedHeaderExtensions() const {
     RtpHeaderExtensionCapability capability(ext.uri);
     // TODO(bugs.webrtc.org/7477): extend when header extensions support
     // direction.
+    if (negotiated != negotiated_header_extensions_.end()) {
+      capability.direction = RtpTransceiverDirection::kSendRecv;
+      capability.preferred_id = negotiated->id;
+      capability.preferred_encrypt = negotiated->encrypt;
+    } else {
+      capability.direction = RtpTransceiverDirection::kStopped;
+    }
     capability.direction = negotiated != negotiated_header_extensions_.end()
                                ? RtpTransceiverDirection::kSendRecv
                                : RtpTransceiverDirection::kStopped;
@@ -813,11 +820,16 @@ RtpTransceiver::GetOfferedAndImplementedHeaderExtensions(
                                         return negotiated.uri == ext.uri;
                                       });
     RtpHeaderExtensionCapability capability(ext.uri);
+
     // TODO(bugs.webrtc.org/7477): extend when header extensions support
     // direction.
-    capability.direction = negotiated != negotiated_header_extensions_.end()
-                               ? RtpTransceiverDirection::kSendRecv
-                               : RtpTransceiverDirection::kStopped;
+    if (negotiated != offered_extensions.end()) {
+      capability.direction = RtpTransceiverDirection::kSendRecv;
+      capability.preferred_id = negotiated->id;
+      capability.preferred_encrypt = negotiated->encrypt;
+    } else {
+      capability.direction = RtpTransceiverDirection::kStopped;
+    }
     result.push_back(capability);
   }
   return result;
