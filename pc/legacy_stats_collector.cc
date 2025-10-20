@@ -916,7 +916,10 @@ LegacyStatsCollector::SessionStats LegacyStatsCollector::ExtractSessionInfo_n(
   SessionStats stats;
   stats.candidate_stats = pc_->GetPooledCandidateStats();
   for (auto& transceiver : transceivers) {
-    ChannelInterface* channel = transceiver->internal()->channel();
+    // TODO(tommi): See if this needs to happen on the network thread.
+    // The mid property is available on the signaling thread from the
+    // transceiver.
+    ChannelInterface* channel = transceiver->internal()->channel_n();
     if (channel) {
       stats.transport_names_by_mid[channel->mid()] =
           std::string(channel->transport_name());
@@ -1069,7 +1072,7 @@ void LegacyStatsCollector::ExtractBweInfo() {
     if (transceiver->media_type() != MediaType::VIDEO) {
       continue;
     }
-    auto* video_channel = transceiver->internal()->channel();
+    auto* video_channel = transceiver->internal()->channel_s();
     if (video_channel) {
       video_media_channels.push_back(video_channel->video_media_send_channel());
     }
@@ -1221,12 +1224,13 @@ void LegacyStatsCollector::ExtractMediaInfo(
   {
     Thread::ScopedDisallowBlockingCalls no_blocking_calls;
     for (const auto& transceiver : transceivers) {
-      ChannelInterface* channel = transceiver->internal()->channel();
+      ChannelInterface* channel = transceiver->internal()->channel_s();
       if (!channel) {
         continue;
       }
       std::unique_ptr<ChannelStatsGatherer> gatherer =
           CreateChannelStatsGatherer(channel);
+      // TODO(tommi): Get the mid from the transceiver instead?
       gatherer->mid = channel->mid();
       gatherer->transport_name = transport_names_by_mid.at(gatherer->mid);
 
@@ -1250,7 +1254,10 @@ void LegacyStatsCollector::ExtractMediaInfo(
     // Populate `receiver_track_id_by_ssrc` for the gatherers.
     int i = 0;
     for (const auto& transceiver : transceivers) {
-      ChannelInterface* channel = transceiver->internal()->channel();
+      // TODO(tommi): See if we can avoid calling channel_w() here.
+      // It's only here to see if the transceiver has a channel.
+      // Perhaps this whole loop can run on the signaling thread above.
+      ChannelInterface* channel = transceiver->internal()->channel_w();
       if (!channel)
         continue;
       ChannelStatsGatherer* gatherer = gatherers[i++].get();

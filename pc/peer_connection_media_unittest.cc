@@ -88,13 +88,13 @@ RtpTransceiver* RtpTransceiverInternal(
 MediaSendChannelInterface* SendChannelInternal(
     scoped_refptr<RtpTransceiverInterface> transceiver) {
   auto transceiver_internal = RtpTransceiverInternal(transceiver);
-  return transceiver_internal->channel()->media_send_channel();
+  return transceiver_internal->channel_s()->media_send_channel();
 }
 
 MediaReceiveChannelInterface* ReceiveChannelInternal(
     scoped_refptr<RtpTransceiverInterface> transceiver) {
   auto transceiver_internal = RtpTransceiverInternal(transceiver);
-  return transceiver_internal->channel()->media_receive_channel();
+  return transceiver_internal->channel_s()->media_receive_channel();
 }
 
 FakeVideoMediaSendChannel* VideoMediaSendChannel(
