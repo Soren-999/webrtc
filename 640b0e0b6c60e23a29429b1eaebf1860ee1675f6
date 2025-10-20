@@ -16,6 +16,52 @@
       "message": "Discovered while preparing to flip the bit on \"memory\".",
       "revId": "640b0e0b6c60e23a29429b1eaebf1860ee1675f6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873181cb_824442c4",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-20T11:05:46Z",
+      "side": 1,
+      "message": "So the TODO is still valid? Extensions are always SendRecv or Stopped?",
+      "range": {
+        "startLine": 795,
+        "startChar": 54,
+        "endLine": 795,
+        "endChar": 63
+      },
+      "revId": "640b0e0b6c60e23a29429b1eaebf1860ee1675f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f1066c_c9c9f4fc",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-20T11:05:46Z",
+      "side": 1,
+      "message": "Would it make more sense if RtpHEaderExtension had a RtpHeaderExtensionCapability factory method? \nclass RtpHeaderExtension {\n....\nRtpHeaderExtensionCapability GetCapability() const\n}\n\nRtpHeaderExtensionCapability capability \u003d ext.GetCapability();",
+      "range": {
+        "startLine": 822,
+        "startChar": 44,
+        "endLine": 822,
+        "endChar": 47
+      },
+      "revId": "640b0e0b6c60e23a29429b1eaebf1860ee1675f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
