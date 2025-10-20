@@ -16,6 +16,23 @@
       "message": "Please?",
       "revId": "0d2462357be1ff52f3f8670a688c2c1a1c2eecf6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d6614f_e25ea640",
+        "filename": "rtc_base/virtual_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-20T14:50:36Z",
+      "side": 1,
+      "message": "I kind of dislike tests that only call a helper function, and then that helper is never called by any other test - it\u0027s easier to read if the whole test is inlined (and ASSERT_THAT then works as expected). But won\u0027t insist on that one, since the pattern is repeated so many times.",
+      "revId": "0d2462357be1ff52f3f8670a688c2c1a1c2eecf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
