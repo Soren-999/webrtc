@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be447b34_e6f51dad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-20T20:45:57Z",
+      "side": 1,
+      "message": "Needed to prepare for flushing out downstream usage.",
+      "revId": "4bd83c907efcb62ad9c167f5668f0e1e67d4af9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75fd3756_09e4a9a3",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-20T20:45:57Z",
+      "side": 1,
+      "message": "This is a build fix, otherwise unrelated.",
+      "revId": "4bd83c907efcb62ad9c167f5668f0e1e67d4af9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
