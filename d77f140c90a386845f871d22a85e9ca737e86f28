@@ -22,6 +22,30 @@
       },
       "revId": "d77f140c90a386845f871d22a85e9ca737e86f28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99227b93_2c33c778",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-20T17:11:49Z",
+      "side": 1,
+      "message": "It\u0027s not a compile error to leave some `Invoke` in here until the new gtest version is rolled in.\n\nHowever, I\u0027m very confused, because I was able to compile it all locally with it. it seems to be blocking the roll though.\n\nI\u0027ll try again tomorrow.",
+      "parentUuid": "539061a0_7b04c380",
+      "range": {
+        "startLine": 629,
+        "startChar": 16,
+        "endLine": 629,
+        "endChar": 22
+      },
+      "revId": "d77f140c90a386845f871d22a85e9ca737e86f28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
