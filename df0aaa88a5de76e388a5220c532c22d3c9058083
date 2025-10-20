@@ -16,6 +16,23 @@
       "message": "At least the code is not duplicated now (and I think I spotted a potential bug, which may now never happen). Looks better?",
       "revId": "df0aaa88a5de76e388a5220c532c22d3c9058083",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c0fb2b_b0d8577b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-20T11:50:32Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "df0aaa88a5de76e388a5220c532c22d3c9058083",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
