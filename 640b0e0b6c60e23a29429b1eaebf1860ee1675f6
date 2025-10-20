@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47d183c_8f0d5f07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-20T09:19:29Z",
+      "side": 1,
+      "message": "Discovered while preparing to flip the bit on \"memory\".",
+      "revId": "640b0e0b6c60e23a29429b1eaebf1860ee1675f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
