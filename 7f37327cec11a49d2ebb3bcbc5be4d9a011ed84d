@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97df096d_45f0e259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-20T10:54:06Z",
+      "side": 1,
+      "message": "Added Harald for api/ approval",
+      "revId": "7f37327cec11a49d2ebb3bcbc5be4d9a011ed84d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
