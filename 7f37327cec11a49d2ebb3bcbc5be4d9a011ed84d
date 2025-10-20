@@ -16,6 +16,40 @@
       "message": "Added Harald for api/ approval",
       "revId": "7f37327cec11a49d2ebb3bcbc5be4d9a011ed84d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230b5970_aa589452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-20T15:07:45Z",
+      "side": 1,
+      "message": "Still not sure whether or not there\u0027s a configuration where SVC + simulcast makes sense, but returning an error allows us to be clear that it doesn\u0027t work at the moment. Go for it.",
+      "revId": "7f37327cec11a49d2ebb3bcbc5be4d9a011ed84d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21db81ed_6200ec64",
+        "filename": "api/rtp_parameters.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-20T15:07:45Z",
+      "side": 1,
+      "message": "first time I\u0027ve seen an use of optional\u003coptional\u003c\u003e\u003e that made sense :-)",
+      "revId": "7f37327cec11a49d2ebb3bcbc5be4d9a011ed84d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
