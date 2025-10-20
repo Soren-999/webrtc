@@ -11,7 +11,6 @@
 #define MODULES_REMOTE_BITRATE_ESTIMATOR_CONGESTION_CONTROL_FEEDBACK_TRACKER_H_
 
 #include <cstdint>
-#include <optional>
 #include <vector>
 
 #include "api/transport/ecn_marking.h"
@@ -26,7 +25,7 @@ namespace webrtc {
 // https://datatracker.ietf.org/doc/rfc8888/
 class CongestionControlFeedbackTracker {
  public:
-  CongestionControlFeedbackTracker() = default;
+  explicit CongestionControlFeedbackTracker(uint32_t ssrc) : ssrc_(ssrc) {}
 
   void ReceivedPacket(const RtpPacketReceived& packet);
 
@@ -41,16 +40,37 @@ class CongestionControlFeedbackTracker {
 
  private:
   struct PacketInfo {
-    uint32_t ssrc;
-    int64_t unwrapped_sequence_number = 0;
-    Timestamp arrival_time;
+    bool received() const { return arrival_time != Timestamp::MinusInfinity(); }
+
+    Timestamp arrival_time = Timestamp::MinusInfinity();
     EcnMarking ecn = EcnMarking::kNotEct;
   };
 
-  std::optional<int64_t> last_sequence_number_in_feedback_;
+  // Returns a `PacketInfo` entry for `sequence_number`,
+  // Returns nullptr if an entry can't be allocated due to `sequence_number`
+  // beeing too much out of order of already stored packet infos.
+  PacketInfo* FindOrCreatePacketInfo(int64_t sequence_number);
+
+  const uint32_t ssrc_;
   SeqNumUnwrapper<uint16_t> unwrapper_;
 
+  // Contains info relevant for producing feedback for a received or missed RTP
+  // packet. Entry with index `i` represent information about packet with
+  // RTP sequence number `first_sequence_number_in_packets_ + i`
   std::vector<PacketInfo> packets_;
+
+  // Unwrapped RTP sequence number of the first element in `packets_`.
+  // Unset when `packets_.empty()`
+  int64_t first_sequence_number_in_packets_;
+
+  // Unwrapped RTP sequence number of a packet to start next feedback with.
+  // Unset when `packets_.empty()`
+  int64_t next_sequence_number_in_feedback_;
+
+  // Number of packets ignored by `ReceivedPacket` since last
+  // `AddPacketsToFeedback`.
+  int num_too_old_packets_ignored_ = 0;
+  int num_too_new_packets_ignored_ = 0;
 };
 
 }  // namespace webrtc

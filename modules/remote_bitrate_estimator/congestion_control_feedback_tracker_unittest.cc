@@ -28,12 +28,15 @@ using ::testing::AllOf;
 using ::testing::Field;
 using ::testing::Property;
 using ::testing::SizeIs;
+using PacketInfo = ::webrtc::rtcp::CongestionControlFeedback::PacketInfo;
+
+constexpr uint32_t kSsrc = 1234;
 
 RtpPacketReceived CreatePacket(Timestamp arrival_time,
                                uint16_t seq = 1,
                                EcnMarking ecn = EcnMarking::kNotEct) {
   RtpPacketReceived packet;
-  packet.SetSsrc(1234);
+  packet.SetSsrc(kSsrc);
   packet.SetSequenceNumber(seq);
   packet.set_arrival_time(arrival_time);
   packet.set_ecn(ecn);
@@ -47,7 +50,7 @@ TEST(CongestionControlFeedbackTrackerTest,
   RtpPacketReceived packet_2 =
       CreatePacket(/*arrival_time=*/Timestamp::Millis(125), /*seq=*/1);
 
-  CongestionControlFeedbackTracker tracker;
+  CongestionControlFeedbackTracker tracker(kSsrc);
   tracker.ReceivedPacket(packet_1);
   tracker.ReceivedPacket(packet_2);
 
@@ -82,7 +85,7 @@ TEST(CongestionControlFeedbackTrackerTest,
   RtpPacketReceived packet_3 = CreatePacket(
       /*arrival_time=*/Timestamp::Millis(126), /*seq=*/1, EcnMarking::kEct1);
 
-  CongestionControlFeedbackTracker tracker;
+  CongestionControlFeedbackTracker tracker(kSsrc);
   tracker.ReceivedPacket(packet_1);
   tracker.ReceivedPacket(packet_2);
   tracker.ReceivedPacket(packet_3);
@@ -102,6 +105,42 @@ TEST(CongestionControlFeedbackTrackerTest,
 }
 
 TEST(CongestionControlFeedbackTrackerTest,
+     ReportsFirstArrivalTimeButEcnFromCeWhenReceivedBetweenFeedback) {
+  using enum EcnMarking;
+  CongestionControlFeedbackTracker tracker(kSsrc);
+
+  RtpPacketReceived packet = CreatePacket(
+      /*arrival_time=*/Timestamp::Millis(123), /*seq=*/1, /*ecn=*/kEct1);
+  tracker.ReceivedPacket(packet);
+  tracker.ReceivedPacket(CreatePacket(/*arrival_time=*/Timestamp::Millis(123),
+                                      /*seq=*/2, /*ecn=*/kEct1));
+
+  std::vector<rtcp::CongestionControlFeedback::PacketInfo> feedback_info;
+  Timestamp feedback_time1 = Timestamp::Millis(567);
+  tracker.AddPacketsToFeedback(feedback_time1, feedback_info);
+  EXPECT_THAT(feedback_info,
+              Contains(AllOf(Field(&PacketInfo::sequence_number, 1),
+                             Field(&PacketInfo::arrival_time_offset,
+                                   feedback_time1 - packet.arrival_time()),
+                             Field(&PacketInfo::ecn, kEct1))));
+
+  // Re-receive packet with sequence number=1, but now with CE marking.
+  tracker.ReceivedPacket(CreatePacket(
+      /*arrival_time=*/Timestamp::Millis(600), /*seq=*/1, /*ecn=*/kCe));
+
+  // Expect that in the new packet such packet would be re-reported with 'CE'
+  // marking.
+  feedback_info.clear();
+  Timestamp feedback_time2 = Timestamp::Millis(700);
+  tracker.AddPacketsToFeedback(Timestamp::Millis(700), feedback_info);
+  EXPECT_THAT(feedback_info,
+              Contains(AllOf(Field(&PacketInfo::sequence_number, 1),
+                             Field(&PacketInfo::arrival_time_offset,
+                                   feedback_time2 - packet.arrival_time()),
+                             Field(&PacketInfo::ecn, kCe))));
+}
+
+TEST(CongestionControlFeedbackTrackerTest,
      FeedbackGeneratesContinouseSequenceNumbers) {
   RtpPacketReceived packet_1 =
       CreatePacket(/*arrival_time=*/Timestamp::Millis(123), /*seq =*/1);
@@ -109,7 +148,7 @@ TEST(CongestionControlFeedbackTrackerTest,
   RtpPacketReceived packet_2 = CreatePacket(
       /*arrival_time=*/Timestamp::Millis(125), /*seq=*/3);
 
-  CongestionControlFeedbackTracker tracker;
+  CongestionControlFeedbackTracker tracker(kSsrc);
   tracker.ReceivedPacket(packet_1);
   tracker.ReceivedPacket(packet_2);
 
@@ -134,7 +173,7 @@ TEST(CongestionControlFeedbackTrackerTest,
   RtpPacketReceived packet_2 = CreatePacket(
       /*arrival_time=*/Timestamp::Millis(125), /*seq=*/3);
 
-  CongestionControlFeedbackTracker tracker;
+  CongestionControlFeedbackTracker tracker(kSsrc);
   tracker.ReceivedPacket(packet_1);
 
   std::vector<rtcp::CongestionControlFeedback::PacketInfo> feedback_info;
@@ -166,7 +205,7 @@ TEST(CongestionControlFeedbackTrackerTest,
   RtpPacketReceived packet_3 = CreatePacket(
       /*arrival_time=*/Timestamp::Millis(125), /*seq=*/3);
 
-  CongestionControlFeedbackTracker tracker;
+  CongestionControlFeedbackTracker tracker(kSsrc);
   tracker.ReceivedPacket(packet_1);
 
   std::vector<rtcp::CongestionControlFeedback::PacketInfo> feedback_info;
@@ -187,9 +226,8 @@ TEST(CongestionControlFeedbackTrackerTest,
   EXPECT_THAT(feedback_info[0].arrival_time_offset,
               feedback_time - packet_2.arrival_time());
   EXPECT_THAT(feedback_info[1].sequence_number, 2);
-  // TODO: bugs.webrtc.org/374550342 -  This is against the spec. According to
-  // the specification, we should have kept the history.
-  EXPECT_THAT(feedback_info[1].arrival_time_offset, TimeDelta::MinusInfinity());
+  EXPECT_THAT(feedback_info[1].arrival_time_offset,
+              feedback_time - packet_1.arrival_time());
   EXPECT_THAT(feedback_info[2].sequence_number, 3);
   EXPECT_THAT(feedback_info[2].arrival_time_offset,
               feedback_time - packet_3.arrival_time());
