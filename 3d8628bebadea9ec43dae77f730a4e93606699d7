@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc222d1_5c18803f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-20T16:20:08Z",
+      "side": 1,
+      "message": "ptal for an early feedback.\n\nMostly interested if general approach makes sense, but would welcome comments regarding documentation and logs too.\n\n(this patch naturally includes and thus conflicts with\nhttps://webrtc-review.googlesource.com/c/src/+/418760,\nI\u0027ll resolve that once latter patch is commited)",
+      "revId": "3d8628bebadea9ec43dae77f730a4e93606699d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
