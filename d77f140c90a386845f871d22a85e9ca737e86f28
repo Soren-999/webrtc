@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539061a0_7b04c380",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-10-20T15:36:36Z",
+      "side": 1,
+      "message": "gemini-cli missed a few of them, don\u0027t understand why CQ is green and CI isn\u0027t though",
+      "range": {
+        "startLine": 629,
+        "startChar": 16,
+        "endLine": 629,
+        "endChar": 22
+      },
+      "revId": "d77f140c90a386845f871d22a85e9ca737e86f28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
