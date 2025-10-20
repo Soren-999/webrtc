@@ -1850,6 +1850,7 @@ rtc_library("rtc_base_tests_utils") {
     "../api/environment",
     "../api/task_queue",
     "../api/task_queue:pending_task_safety_flag",
+    "../api/transport:ecn_marking",
     "../api/units:time_delta",
     "../api/units:timestamp",
     "memory:always_valid_pointer",
