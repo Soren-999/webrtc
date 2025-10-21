@@ -33,6 +33,24 @@
       "message": "This new bool is never used. Delete?",
       "revId": "3a7d4757720960a28cbe337bc5554892fc6aa536",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ce7550_7974f0d9",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-21T10:57:06Z",
+      "side": 1,
+      "message": "needed for the static_assert and is the right size but that the wrong old name. Subtle, thanks for catching!",
+      "parentUuid": "5962ad0d_f26e506f",
+      "revId": "3a7d4757720960a28cbe337bc5554892fc6aa536",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
