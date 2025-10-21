@@ -273,7 +273,6 @@ int VirtualSocket::Recv(void* pv, size_t cb, int64_t* timestamp) {
   SocketAddress addr;
   return RecvFrom(pv, cb, &addr, timestamp);
 }
-
 int VirtualSocket::RecvFrom(void* pv,
                             size_t cb,
                             SocketAddress* paddr,
