@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbec6ab_4e7089fe",
+        "filename": "api/transport/network_control.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T07:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "160968bc_7ddc7152",
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d4b1294_2750d7d4",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-10-19T17:08:26Z",
       "side": 1,
       "message": "Is this function intended to always return a usable value? If so should we guard against inifinity values etc too?",
+      "range": {
+        "startLine": 236,
+        "startChar": 11,
+        "endLine": 236,
+        "endChar": 31
+      },
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411d0fd5_e45cce4c",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T07:20:08Z",
+      "side": 1,
+      "message": "Nah, I think a DCHECK in the units type is fine.",
+      "parentUuid": "6d4b1294_2750d7d4",
       "range": {
         "startLine": 236,
         "startChar": 11,
@@ -81,6 +123,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2afb3c9_80523dc2",
+        "filename": "modules/pacing/pacing_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T07:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "925d9a7e_747ba6f7",
+      "range": {
+        "startLine": 183,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 49
+      },
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "620a47ea_0205fa49",
@@ -94,6 +160,30 @@
       "writtenOn": "2025-10-19T17:08:26Z",
       "side": 1,
       "message": "nit: think you can remove this given the ABSL_DEPRECATED below",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 38
+      },
+      "revId": "51bcddb6d4c97cc1c8a4bb50a16b99ccabe38182",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113ff550_2ff3eb94",
+        "filename": "modules/pacing/pacing_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T07:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620a47ea_0205fa49",
       "range": {
         "startLine": 159,
         "startChar": 0,
