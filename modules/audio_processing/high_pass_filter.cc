@@ -30,17 +30,25 @@ constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 1>
     }};
 
 // [B,A] = butter(2,100/16000,'high')
-constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 1>
+constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 3>
     kHighPassFilterCoefficients32kHz = {{
-        {.b = {0.986211925f, -1.972423849f, 0.986211925f},
-         .a = {-1.972233729f, 0.972613969f}},
+        {{0.9102055685511307, -1.8204049228711616, 0.9102055685511307},
+         {-1.9407108758291385, 0.9423512845457852}},
+        {{1.0000000000000000, -1.9999525415877688, 1.0000000000000002},
+         {-1.9884346098016654, 0.9889212529819323}},
+        {{1.0000000000000000, -1.9999173156320200, 1.0000000000000000},
+         {-1.9974347236138896, 0.9977401885079652}},
     }};
 
 // [B,A] = butter(2,100/24000,'high')
-constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 1>
+constexpr std::array<CascadedBiQuadFilter::BiQuadCoefficients, 3>
     kHighPassFilterCoefficients48kHz = {{
-        {.b = {0.990786698f, -1.981573396f, 0.990786698f},
-         .a = {-1.981488509f, 0.981658283f}},
+        {{0.9213790163564168, -1.8427552370064049, 0.9213790163564168},
+         {-1.9604500061078971, 0.9611862979079667}},
+        {{1.0000000000000000, -1.9999789078432082, 1.0000000000000002},
+         {-1.9923834169149972, 0.9926001112941157}},
+        {{1.0000000000000000, -1.9999632520325810, 1.0000000000000000},
+         {-1.9983570340145236, 0.9984928491805198}},
     }};
 
 ArrayView<const CascadedBiQuadFilter::BiQuadCoefficients> ChooseCoefficients(
