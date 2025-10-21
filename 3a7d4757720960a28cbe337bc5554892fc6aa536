@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6da2e2c_c2f9b639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-21T08:04:44Z",
+      "side": 1,
+      "message": "reupload, spec link should work but the PR isn\u0027t merged yet (but that should happen soon, it is now merge-able)",
+      "revId": "3a7d4757720960a28cbe337bc5554892fc6aa536",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
