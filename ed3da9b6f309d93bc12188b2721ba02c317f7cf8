@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74ce0bb_07d10e30",
+        "filename": "api/audio/neural_residual_echo_estimator_creator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-21T08:14:42Z",
+      "side": 1,
+      "message": "I think that it might make the caller code simpler if we allow to pass a nullptr and returns a nullptr.",
+      "parentUuid": "42538e49_c401f325",
+      "range": {
+        "startLine": 26,
+        "startChar": 34,
+        "endLine": 26,
+        "endChar": 64
+      },
+      "revId": "ed3da9b6f309d93bc12188b2721ba02c317f7cf8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b232b7_4d818417",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-21T08:00:24Z",
       "side": 1,
       "message": "now unused",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "ed3da9b6f309d93bc12188b2721ba02c317f7cf8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a725537_3c40e630",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-21T08:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b232b7_4d818417",
       "range": {
         "startLine": 19,
         "startChar": 0,
