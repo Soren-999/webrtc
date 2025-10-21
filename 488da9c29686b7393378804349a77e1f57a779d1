@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d31afe_3baf73ad",
+        "filename": "p2p/base/stun_request.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T06:56:55Z",
+      "side": 1,
+      "message": "That is quite a big separate change. a StunRequest::Id() is a std::string\u0026\nand the map store id as a key.",
+      "parentUuid": "9fe37f49_4bfaa3d6",
+      "revId": "488da9c29686b7393378804349a77e1f57a779d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae10d03a_5ee24a02",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-21T06:46:16Z",
       "side": 1,
       "message": "These warnings \"feel\" like they should be a property of SendTo, not of TurnServer::Send.\n\nThere are 3 implementations of AsyncPacketSocket::SendTo - the most relevant one here might be the one in emulated_turn_server.cc.\nTODO is already present, so OK to leave this if you don\u0027t want to touch it now.",
+      "revId": "488da9c29686b7393378804349a77e1f57a779d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1039e67_80d5d997",
+        "filename": "p2p/test/turn_server.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T06:56:55Z",
+      "side": 1,
+      "message": "AsyncSocketPacketOptions only have a boolean for sending packets as ECT1. There is no way of sending a CE marked packet.",
+      "parentUuid": "ae10d03a_5ee24a02",
       "revId": "488da9c29686b7393378804349a77e1f57a779d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
