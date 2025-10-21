@@ -1,0 +1,833 @@
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234028 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 0 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=28 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234064 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=28 ms
+(scream_v2.cc:302): ScreamV2: , ref_window = 3235 bytes ref_window_i_=1 bytes, change=235 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.06, l4s_alpha=0 smoothed_rtt=28 ms, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.8, target_rate_=739428 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234089 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=28 ms
+(scream_v2.cc:302): ScreamV2: , ref_window = 3690 bytes ref_window_i_=1 bytes, change=455 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.065, l4s_alpha=0 smoothed_rtt=28 ms, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.828997, target_rate_=873999 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234114 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=28 ms
+(scream_v2.cc:302): ScreamV2: , ref_window = 4114 bytes ref_window_i_=1 bytes, change=424 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.074, l4s_alpha=0 smoothed_rtt=28 ms, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.856928, target_rate_=1007257 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234139 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=28 ms
+(scream_v2.cc:302): ScreamV2: , ref_window = 4711 bytes ref_window_i_=1 bytes, change=597 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.082, l4s_alpha=0 smoothed_rtt=28 ms, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.887731, target_rate_=1194886 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234164 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:250 us smoothed rtt=28125 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5260 bytes ref_window_i_=1 bytes, change=549 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.094, l4s_alpha=0 smoothed_rtt=28125 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.909886, target_rate_=1361350 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=250 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234189 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:1188 us smoothed rtt=28897 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5771 bytes ref_window_i_=1 bytes, change=511 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.105, l4s_alpha=0 smoothed_rtt=28897 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.92672, target_rate_=1480596 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=1188 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234214 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:3141 us smoothed rtt=30968 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6250 bytes ref_window_i_=1 bytes, change=479 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.115, l4s_alpha=0 smoothed_rtt=30968 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.94, target_rate_=1517695 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=3141 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234239 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:6106 us smoothed rtt=34337 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6703 bytes ref_window_i_=1 bytes, change=453 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.125, l4s_alpha=0 smoothed_rtt=34337 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.950813, target_rate_=1484882 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=6106 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234264 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:10330 us smoothed rtt=39138 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7135 bytes ref_window_i_=1 bytes, change=432 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.134, l4s_alpha=0 smoothed_rtt=39138 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.959846, target_rate_=1399867 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=10330 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234289 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:15498 us smoothed rtt=44886 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7548 bytes ref_window_i_=1 bytes, change=413 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.143, l4s_alpha=0 smoothed_rtt=44886 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.967515, target_rate_=1301572 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=15498 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234314 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:21374 us smoothed rtt=51487 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7944 bytes ref_window_i_=1 bytes, change=396 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.151, l4s_alpha=0 smoothed_rtt=51487 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.974119, target_rate_=1202384 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=21374 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234339 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:28531 us smoothed rtt=60981 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8455 bytes ref_window_i_=1 bytes, change=511 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.159, l4s_alpha=0 smoothed_rtt=60981 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.981727, target_rate_=1088928 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=28531 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234364 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:35648 us smoothed rtt=68211 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8821 bytes ref_window_i_=1 bytes, change=366 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.169, l4s_alpha=0 smoothed_rtt=68211 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.986634, target_rate_=1020726 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=35648 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234389 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:42486 us smoothed rtt=75240 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 9175 bytes ref_window_i_=1 bytes, change=354 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.176, l4s_alpha=0 smoothed_rtt=75240 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.991008, target_rate_=966772 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=42486 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234414 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:49115 us smoothed rtt=81820 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 9520 bytes ref_window_i_=1 bytes, change=345 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1.184, l4s_alpha=0 smoothed_rtt=81820 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.994958, target_rate_=926130 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=49115 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234439 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:55086 us smoothed rtt=87753 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 9331 bytes ref_window_i_=9520 bytes, change=-189 bytes , scale_close_to_ref_window_i= 1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=87753 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.661887, target_rate_=563041 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=55086 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234464 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:60315 us smoothed rtt=92814 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8448 bytes ref_window_i_=9520 bytes, change=-883 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=92814 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.654419, target_rate_=476526 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=60315 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234489 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:64486 us smoothed rtt=96740 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7314 bytes ref_window_i_=9520 bytes, change=-1134 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=96740 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.642184, target_rate_=388417 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=64486 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234514 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:67615 us smoothed rtt=99465 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6130 bytes ref_window_i_=9520 bytes, change=-1184 bytes , scale_close_to_ref_window_i= 0.214782, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=99465 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.646088, target_rate_=318545 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=67615 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234539 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:69461 us smoothed rtt=101106 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5265 bytes ref_window_i_=9520 bytes, change=-865 bytes , scale_close_to_ref_window_i= 0.507207, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=101106 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.86247, target_rate_=359298 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=69461 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234564 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:56 ms smoothed rtt=97673 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5335 bytes ref_window_i_=9520 bytes, change=70 bytes , scale_close_to_ref_window_i= 0.799071, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=97673 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.912559, target_rate_=398759 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=56 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234589 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:16 ms smoothed rtt=84576 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5688 bytes ref_window_i_=9520 bytes, change=353 bytes , scale_close_to_ref_window_i= 0.772996, multiplicative_scalel=1.00024, l4s_alpha=0 smoothed_rtt=84576 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.924191, target_rate_=497237 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=16 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234614 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 1000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=71534 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5876 bytes ref_window_i_=9520 bytes, change=188 bytes , scale_close_to_ref_window_i= 0.648093, multiplicative_scalel=1.00052, l4s_alpha=0 smoothed_rtt=71534 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.929816, target_rate_=611021 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234639 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=66092 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5959 bytes ref_window_i_=9520 bytes, change=83 bytes , scale_close_to_ref_window_i= 0.586061, multiplicative_scalel=1.00078, l4s_alpha=0 smoothed_rtt=66092 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.932187, target_rate_=672383 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234664 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=57163 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234689 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=50327 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6115 bytes ref_window_i_=9520 bytes, change=156 bytes , scale_close_to_ref_window_i= 0.559667, multiplicative_scalel=1.00165, l4s_alpha=0 smoothed_rtt=50327 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.936468, target_rate_=910286 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234714 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=45094 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6255 bytes ref_window_i_=9520 bytes, change=140 bytes , scale_close_to_ref_window_i= 0.511706, multiplicative_scalel=1.00208, l4s_alpha=0 smoothed_rtt=45094 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.940128, target_rate_=1043242 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234739 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=39451 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6445 bytes ref_window_i_=9520 bytes, change=190 bytes , scale_close_to_ref_window_i= 0.470492, multiplicative_scalel=1.00261, l4s_alpha=0 smoothed_rtt=39451 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.944841, target_rate_=1234848 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234764 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=35670 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6609 bytes ref_window_i_=9520 bytes, change=164 bytes , scale_close_to_ref_window_i= 0.417327, multiplicative_scalel=1.00302, l4s_alpha=0 smoothed_rtt=35670 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.948691, target_rate_=1406200 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234789 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:750 us smoothed rtt=33827 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6753 bytes ref_window_i_=9520 bytes, change=144 bytes , scale_close_to_ref_window_i= 0.373999, multiplicative_scalel=1.00328, l4s_alpha=0 smoothed_rtt=33827 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.951918, target_rate_=1520276 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=750 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234814 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:3313 us smoothed rtt=34766 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6924 bytes ref_window_i_=9520 bytes, change=171 bytes , scale_close_to_ref_window_i= 0.337913, multiplicative_scalel=1.00328, l4s_alpha=0 smoothed_rtt=34766 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.955575, target_rate_=1522498 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=3313 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234839 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:6985 us smoothed rtt=37775 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7034 bytes ref_window_i_=9520 bytes, change=110 bytes , scale_close_to_ref_window_i= 0.297437, multiplicative_scalel=1.00299, l4s_alpha=0 smoothed_rtt=37775 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.957833, target_rate_=1426848 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=6985 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234864 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11739 us smoothed rtt=42432 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7134 bytes ref_window_i_=9520 bytes, change=100 bytes , scale_close_to_ref_window_i= 0.272765, multiplicative_scalel=1.00272, l4s_alpha=0 smoothed_rtt=42432 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.959826, target_rate_=1290987 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11739 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234889 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:17304 us smoothed rtt=48193 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7225 bytes ref_window_i_=9520 bytes, change=91 bytes , scale_close_to_ref_window_i= 0.251262, multiplicative_scalel=1.00242, l4s_alpha=0 smoothed_rtt=48193 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.961592, target_rate_=1153279 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=17304 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234914 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:23728 us smoothed rtt=54817 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7315 bytes ref_window_i_=9520 bytes, change=90 bytes , scale_close_to_ref_window_i= 0.232462, multiplicative_scalel=1.00215, l4s_alpha=0 smoothed_rtt=54817 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.963295, target_rate_=1028367 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=23728 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234939 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:30296 us smoothed rtt=61661 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7404 bytes ref_window_i_=9520 bytes, change=89 bytes , scale_close_to_ref_window_i= 0.214587, multiplicative_scalel=1.00191, l4s_alpha=0 smoothed_rtt=61661 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.964938, target_rate_=926926 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=30296 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234964 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:36722 us smoothed rtt=68432 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7491 bytes ref_window_i_=9520 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.197614, multiplicative_scalel=1.00171, l4s_alpha=0 smoothed_rtt=68432 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.966506, target_rate_=846399 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=36722 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1234989 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:42792 us smoothed rtt=74824 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7578 bytes ref_window_i_=9520 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.181698, multiplicative_scalel=1.00155, l4s_alpha=0 smoothed_rtt=74824 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.968039, target_rate_=784326 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=42792 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235014 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:48344 us smoothed rtt=81792 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7693 bytes ref_window_i_=9520 bytes, change=115 bytes , scale_close_to_ref_window_i= 0.16645, multiplicative_scalel=1.00139, l4s_alpha=0 smoothed_rtt=81792 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.970012, target_rate_=729880 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=48344 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235039 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:52508 us smoothed rtt=85490 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7587 bytes ref_window_i_=9520 bytes, change=-106 bytes , scale_close_to_ref_window_i= 0.147321, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=85490 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.73457, target_rate_=521528 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=52508 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235064 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:54881 us smoothed rtt=87388 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7307 bytes ref_window_i_=9520 bytes, change=-280 bytes , scale_close_to_ref_window_i= 0.164911, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=87388 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.791741, target_rate_=529615 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=54881 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235089 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:55411 us smoothed rtt=87200 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7005 bytes ref_window_i_=9520 bytes, change=-302 bytes , scale_close_to_ref_window_i= 0.216147, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=87200 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.957245, target_rate_=615183 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=55411 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235114 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:49 ms smoothed rtt=84735 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7107 bytes ref_window_i_=9520 bytes, change=102 bytes , scale_close_to_ref_window_i= 0.279166, multiplicative_scalel=1.00012, l4s_alpha=0 smoothed_rtt=84735 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.959294, target_rate_=643673 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=49 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235139 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:30 ms smoothed rtt=78111 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7200 bytes ref_window_i_=9520 bytes, change=93 bytes , scale_close_to_ref_window_i= 0.256981, multiplicative_scalel=1.00023, l4s_alpha=0 smoothed_rtt=78111 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.961111, target_rate_=708735 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=30 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235164 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:13 ms smoothed rtt=67364 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7290 bytes ref_window_i_=9520 bytes, change=90 bytes , scale_close_to_ref_window_i= 0.237554, multiplicative_scalel=1.00038, l4s_alpha=0 smoothed_rtt=67364 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.962826, target_rate_=833561 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=13 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235189 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:1 ms smoothed rtt=55794 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7379 bytes ref_window_i_=9520 bytes, change=89 bytes , scale_close_to_ref_window_i= 0.21948, multiplicative_scalel=1.00057, l4s_alpha=0 smoothed_rtt=55794 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.96448, target_rate_=1020453 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=1 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235214 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=46619 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7467 bytes ref_window_i_=9520 bytes, change=88 bytes , scale_close_to_ref_window_i= 0.202311, multiplicative_scalel=1.0008, l4s_alpha=0 smoothed_rtt=46619 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.966077, target_rate_=1237898 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235239 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=40472 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7554 bytes ref_window_i_=9520 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.186022, multiplicative_scalel=1.00103, l4s_alpha=0 smoothed_rtt=40472 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.96762, target_rate_=1444831 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235264 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:1 ms smoothed rtt=37073 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7640 bytes ref_window_i_=9520 bytes, change=86 bytes , scale_close_to_ref_window_i= 0.17059, multiplicative_scalel=1.00122, l4s_alpha=0 smoothed_rtt=37073 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.96911, target_rate_=1597712 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=1 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235289 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:3 ms smoothed rtt=36446 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7725 bytes ref_window_i_=9520 bytes, change=85 bytes , scale_close_to_ref_window_i= 0.155992, multiplicative_scalel=1.00131, l4s_alpha=0 smoothed_rtt=36446 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.97055, target_rate_=1645722 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=3 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235314 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:6500 us smoothed rtt=38462 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7809 bytes ref_window_i_=9520 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.142205, multiplicative_scalel=1.00129, l4s_alpha=0 smoothed_rtt=38462 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.971943, target_rate_=1578680 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=6500 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235339 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11375 us smoothed rtt=42688 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7893 bytes ref_window_i_=9520 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.129207, multiplicative_scalel=1.00118, l4s_alpha=0 smoothed_rtt=42688 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.973305, target_rate_=1439711 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11375 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235364 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:18031 us smoothed rtt=50677 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8004 bytes ref_window_i_=9520 bytes, change=111 bytes , scale_close_to_ref_window_i= 0.116832, multiplicative_scalel=1.001, l4s_alpha=0 smoothed_rtt=50677 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.975062, target_rate_=1232022 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=18031 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235389 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:25273 us smoothed rtt=57802 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8086 bytes ref_window_i_=9520 bytes, change=82 bytes , scale_close_to_ref_window_i= 0.101434, multiplicative_scalel=1.00084, l4s_alpha=0 smoothed_rtt=57802 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.976329, target_rate_=1092640 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=25273 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235414 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 14000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:32955 us smoothed rtt=65546 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8167 bytes ref_window_i_=9520 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0008, l4s_alpha=0 smoothed_rtt=65546 us, max_data_in_flight_this_rtt_=14000 bytes, scale_target_rate=0.977556, target_rate_=974424 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=32955 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235439 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 14000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:40966 us smoothed rtt=73704 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8248 bytes ref_window_i_=9520 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00077, l4s_alpha=0 smoothed_rtt=73704 us, max_data_in_flight_this_rtt_=14000 bytes, scale_target_rate=0.978758, target_rate_=876239 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=40966 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235464 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:48725 us smoothed rtt=81686 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8328 bytes ref_window_i_=9520 bytes, change=80 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00076, l4s_alpha=0 smoothed_rtt=81686 us, max_data_in_flight_this_rtt_=14000 bytes, scale_target_rate=0.979923, target_rate_=799235 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=48725 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235489 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:55794 us smoothed rtt=88984 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7929 bytes ref_window_i_=8328 bytes, change=-399 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=88984 us, max_data_in_flight_this_rtt_=14000 bytes, scale_target_rate=0.649254, target_rate_=462819 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=55794 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235514 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:62096 us smoothed rtt=95289 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7063 bytes ref_window_i_=8328 bytes, change=-866 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=95289 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.638945, target_rate_=378878 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=62096 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235539 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:67072 us smoothed rtt=100047 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5963 bytes ref_window_i_=8328 bytes, change=-1100 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=100047 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.621533, target_rate_=296356 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=67072 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235564 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:70304 us smoothed rtt=103805 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 4967 bytes ref_window_i_=8328 bytes, change=-996 bytes , scale_close_to_ref_window_i= 0.322583, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=103805 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.669555, target_rate_=256302 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=70304 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235589 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:71228 us smoothed rtt=103810 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 4285 bytes ref_window_i_=8328 bytes, change=-682 bytes , scale_close_to_ref_window_i= 0.651502, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=103810 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.835537, target_rate_=275910 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=71228 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235614 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:45 ms smoothed rtt=97262 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 4791 bytes ref_window_i_=8328 bytes, change=506 bytes , scale_close_to_ref_window_i= 0.942727, multiplicative_scalel=1.00021, l4s_alpha=0 smoothed_rtt=97262 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.891275, target_rate_=351224 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=45 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235639 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 1000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:3 ms smoothed rtt=84137 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5029 bytes ref_window_i_=8328 bytes, change=238 bytes , scale_close_to_ref_window_i= 0.721521, multiplicative_scalel=1.00041, l4s_alpha=0 smoothed_rtt=84137 us, max_data_in_flight_this_rtt_=1000 bytes, scale_target_rate=0.901153, target_rate_=430906 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=3 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235664 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=77119 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5129 bytes ref_window_i_=8328 bytes, change=100 bytes , scale_close_to_ref_window_i= 0.627687, multiplicative_scalel=1.00062, l4s_alpha=0 smoothed_rtt=77119 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.90503, target_rate_=481530 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235689 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=70979 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5222 bytes ref_window_i_=8328 bytes, change=93 bytes , scale_close_to_ref_window_i= 0.590211, multiplicative_scalel=1.00086, l4s_alpha=0 smoothed_rtt=70979 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.908502, target_rate_=534715 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235714 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=60905 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235739 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=53192 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235764 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=50043 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5308 bytes ref_window_i_=8328 bytes, change=86 bytes , scale_close_to_ref_window_i= 0.556393, multiplicative_scalel=1.00202, l4s_alpha=0 smoothed_rtt=50043 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.911605, target_rate_=773543 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235789 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=42766 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5550 bytes ref_window_i_=8328 bytes, change=242 bytes , scale_close_to_ref_window_i= 0.526008, multiplicative_scalel=1.00261, l4s_alpha=0 smoothed_rtt=42766 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.91982, target_rate_=954963 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235814 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=39305 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5681 bytes ref_window_i_=8328 bytes, change=131 bytes , scale_close_to_ref_window_i= 0.445085, multiplicative_scalel=1.00283, l4s_alpha=0 smoothed_rtt=39305 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.923975, target_rate_=1068383 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235839 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=35572 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5858 bytes ref_window_i_=8328 bytes, change=177 bytes , scale_close_to_ref_window_i= 0.404098, multiplicative_scalel=1.00324, l4s_alpha=0 smoothed_rtt=35572 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.929293, target_rate_=1224288 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235864 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:250 us smoothed rtt=33196 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6008 bytes ref_window_i_=8328 bytes, change=150 bytes , scale_close_to_ref_window_i= 0.351862, multiplicative_scalel=1.00341, l4s_alpha=0 smoothed_rtt=33196 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.933555, target_rate_=1351681 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=250 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235889 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:1188 us smoothed rtt=32499 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6137 bytes ref_window_i_=8328 bytes, change=129 bytes , scale_close_to_ref_window_i= 0.310423, multiplicative_scalel=1.00344, l4s_alpha=0 smoothed_rtt=32499 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.937054, target_rate_=1415600 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=1188 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235914 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:3141 us smoothed rtt=33478 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6250 bytes ref_window_i_=8328 bytes, change=113 bytes , scale_close_to_ref_window_i= 0.276862, multiplicative_scalel=1.00331, l4s_alpha=0 smoothed_rtt=33478 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.94, target_rate_=1403907 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=3141 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235939 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:6356 us smoothed rtt=36253 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6351 bytes ref_window_i_=8328 bytes, change=101 bytes , scale_close_to_ref_window_i= 0.24904, multiplicative_scalel=1.00301, l4s_alpha=0 smoothed_rtt=36253 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.942544, target_rate_=1320961 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=6356 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235964 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11017 us smoothed rtt=41898 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6484 bytes ref_window_i_=8328 bytes, change=133 bytes , scale_close_to_ref_window_i= 0.22542, multiplicative_scalel=1.00256, l4s_alpha=0 smoothed_rtt=41898 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.945774, target_rate_=1170920 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11017 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1235989 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:16263 us smoothed rtt=47175 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6582 bytes ref_window_i_=8328 bytes, change=98 bytes , scale_close_to_ref_window_i= 0.19611, multiplicative_scalel=1.00216, l4s_alpha=0 smoothed_rtt=47175 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.94807, target_rate_=1058221 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=16263 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236014 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:21697 us smoothed rtt=52786 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6679 bytes ref_window_i_=8328 bytes, change=97 bytes , scale_close_to_ref_window_i= 0.175819, multiplicative_scalel=1.00187, l4s_alpha=0 smoothed_rtt=52786 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.950277, target_rate_=961906 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=21697 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236039 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:27273 us smoothed rtt=58525 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6774 bytes ref_window_i_=8328 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.156827, multiplicative_scalel=1.00162, l4s_alpha=0 smoothed_rtt=58525 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.952377, target_rate_=881866 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=27273 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236064 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:32455 us smoothed rtt=63896 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6869 bytes ref_window_i_=8328 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.139277, multiplicative_scalel=1.0014, l4s_alpha=0 smoothed_rtt=63896 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.954418, target_rate_=820821 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=32455 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236089 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:36841 us smoothed rtt=68346 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6962 bytes ref_window_i_=8328 bytes, change=93 bytes , scale_close_to_ref_window_i= 0.122769, multiplicative_scalel=1.00123, l4s_alpha=0 smoothed_rtt=68346 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.956363, target_rate_=779352 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=36841 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236114 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:39881 us smoothed rtt=71407 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7054 bytes ref_window_i_=8328 bytes, change=92 bytes , scale_close_to_ref_window_i= 0.107617, multiplicative_scalel=1.0011, l4s_alpha=0 smoothed_rtt=71407 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.958236, target_rate_=757281 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=39881 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236139 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:41661 us smoothed rtt=72893 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7145 bytes ref_window_i_=8328 bytes, change=91 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00106, l4s_alpha=0 smoothed_rtt=72893 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.960042, target_rate_=752829 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=41661 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236164 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:40 ms smoothed rtt=71971 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7265 bytes ref_window_i_=8328 bytes, change=120 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00114, l4s_alpha=0 smoothed_rtt=71971 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.962354, target_rate_=777146 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=40 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236189 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:33 ms smoothed rtt=69155 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7354 bytes ref_window_i_=8328 bytes, change=89 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00126, l4s_alpha=0 smoothed_rtt=69155 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.96402, target_rate_=820117 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=33 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236214 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:25 ms smoothed rtt=64628 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7442 bytes ref_window_i_=8328 bytes, change=88 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00142, l4s_alpha=0 smoothed_rtt=64628 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.965628, target_rate_=889546 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=25 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236239 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:18 ms smoothed rtt=59175 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7529 bytes ref_window_i_=8328 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00164, l4s_alpha=0 smoothed_rtt=59175 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.96718, target_rate_=984456 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=18 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236264 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:13 ms smoothed rtt=53681 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7616 bytes ref_window_i_=8328 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0019, l4s_alpha=0 smoothed_rtt=53681 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.968697, target_rate_=1099473 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=13 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236289 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11 ms smoothed rtt=48929 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7702 bytes ref_window_i_=8328 bytes, change=86 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00217, l4s_alpha=0 smoothed_rtt=48929 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.970164, target_rate_=1221721 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236314 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11 ms smoothed rtt=45650 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7787 bytes ref_window_i_=8328 bytes, change=85 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00245, l4s_alpha=0 smoothed_rtt=45650 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.971581, target_rate_=1325862 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236339 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11500 us smoothed rtt=43909 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7871 bytes ref_window_i_=8328 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00266, l4s_alpha=0 smoothed_rtt=43909 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.972951, target_rate_=1395267 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11500 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236364 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:13375 us smoothed rtt=44455 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7982 bytes ref_window_i_=8328 bytes, change=111 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00274, l4s_alpha=0 smoothed_rtt=44455 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.974718, target_rate_=1400103 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=13375 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236389 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:16281 us smoothed rtt=46673 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8064 bytes ref_window_i_=8328 bytes, change=82 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00274, l4s_alpha=0 smoothed_rtt=46673 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.975992, target_rate_=1349028 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=16281 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236414 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:20211 us smoothed rtt=50373 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8145 bytes ref_window_i_=8328 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00264, l4s_alpha=0 smoothed_rtt=50373 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.977225, target_rate_=1264090 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=20211 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236439 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:24908 us smoothed rtt=55053 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8226 bytes ref_window_i_=8328 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00252, l4s_alpha=0 smoothed_rtt=55053 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.978434, target_rate_=1169578 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=24908 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236464 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:29931 us smoothed rtt=60374 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8306 bytes ref_window_i_=8328 bytes, change=80 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00239, l4s_alpha=0 smoothed_rtt=60374 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.979605, target_rate_=1078159 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=29931 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236489 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:35448 us smoothed rtt=66250 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8385 bytes ref_window_i_=8328 bytes, change=79 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00226, l4s_alpha=0 smoothed_rtt=66250 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.980739, target_rate_=993026 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=35448 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236514 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:40836 us smoothed rtt=72041 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8464 bytes ref_window_i_=8328 bytes, change=79 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00216, l4s_alpha=0 smoothed_rtt=72041 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.981853, target_rate_=922852 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=40836 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236539 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:46127 us smoothed rtt=77571 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8542 bytes ref_window_i_=8328 bytes, change=78 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00207, l4s_alpha=0 smoothed_rtt=77571 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.982931, target_rate_=865910 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=46127 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236564 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:51345 us smoothed rtt=84146 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8532 bytes ref_window_i_=8542 bytes, change=-10 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=84146 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.686062, target_rate_=556507 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=51345 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236589 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:55509 us smoothed rtt=87962 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8143 bytes ref_window_i_=8542 bytes, change=-389 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=87962 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.716157, target_rate_=530380 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=55509 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236614 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:58632 us smoothed rtt=90614 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7527 bytes ref_window_i_=8542 bytes, change=-616 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=90614 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.818966, target_rate_=544230 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=58632 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236639 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:60474 us smoothed rtt=91826 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6834 bytes ref_window_i_=8542 bytes, change=-693 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=91826 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.837951, target_rate_=498905 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=60474 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236664 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:59 ms smoothed rtt=91148 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6321 bytes ref_window_i_=8542 bytes, change=-513 bytes , scale_close_to_ref_window_i= 0.159925, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=91148 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.892965, target_rate_=495408 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=59 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236689 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:38 ms smoothed rtt=84951 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6429 bytes ref_window_i_=8542 bytes, change=108 bytes , scale_close_to_ref_window_i= 0.270419, multiplicative_scalel=1.0001, l4s_alpha=0 smoothed_rtt=84951 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.944455, target_rate_=571802 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=38 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236714 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:16 ms smoothed rtt=73840 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6528 bytes ref_window_i_=8542 bytes, change=99 bytes , scale_close_to_ref_window_i= 0.24476, multiplicative_scalel=1.00021, l4s_alpha=0 smoothed_rtt=73840 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.946814, target_rate_=669642 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=16 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236739 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=59584 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6625 bytes ref_window_i_=8542 bytes, change=97 bytes , scale_close_to_ref_window_i= 0.222362, multiplicative_scalel=1.00037, l4s_alpha=0 smoothed_rtt=59584 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.949057, target_rate_=844186 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236764 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=52181 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6690 bytes ref_window_i_=8542 bytes, change=65 bytes , scale_close_to_ref_window_i= 0.201458, multiplicative_scalel=1.00051, l4s_alpha=0 smoothed_rtt=52181 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.950523, target_rate_=974914 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236789 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=46513 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6754 bytes ref_window_i_=8542 bytes, change=64 bytes , scale_close_to_ref_window_i= 0.188028, multiplicative_scalel=1.00068, l4s_alpha=0 smoothed_rtt=46513 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.95194, target_rate_=1105823 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236814 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=40401 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6849 bytes ref_window_i_=8542 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.175257, multiplicative_scalel=1.00088, l4s_alpha=0 smoothed_rtt=40401 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.953993, target_rate_=1293810 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236839 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:250 us smoothed rtt=36431 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6943 bytes ref_window_i_=8542 bytes, change=94 bytes , scale_close_to_ref_window_i= 0.157128, multiplicative_scalel=1.00103, l4s_alpha=0 smoothed_rtt=36431 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.95597, target_rate_=1457505 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=250 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236864 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:1938 us smoothed rtt=34818 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7066 bytes ref_window_i_=8542 bytes, change=123 bytes , scale_close_to_ref_window_i= 0.140164, multiplicative_scalel=1.00112, l4s_alpha=0 smoothed_rtt=34818 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.958477, target_rate_=1556115 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=1938 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236889 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:4704 us smoothed rtt=36255 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7157 bytes ref_window_i_=8542 bytes, change=91 bytes , scale_close_to_ref_window_i= 0.11943, multiplicative_scalel=1.00105, l4s_alpha=0 smoothed_rtt=36255 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.960277, target_rate_=1516525 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=4704 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236914 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:8778 us smoothed rtt=39655 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7247 bytes ref_window_i_=8542 bytes, change=90 bytes , scale_close_to_ref_window_i= 0.105158, multiplicative_scalel=1.00095, l4s_alpha=0 smoothed_rtt=39655 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.962012, target_rate_=1406470 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=8778 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236939 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:13834 us smoothed rtt=44477 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7337 bytes ref_window_i_=8542 bytes, change=90 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0009, l4s_alpha=0 smoothed_rtt=44477 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.963705, target_rate_=1271794 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=13834 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236964 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:19876 us smoothed rtt=50677 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7425 bytes ref_window_i_=8542 bytes, change=88 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00087, l4s_alpha=0 smoothed_rtt=50677 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.96532, target_rate_=1131479 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=19876 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1236989 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:26407 us smoothed rtt=57472 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7512 bytes ref_window_i_=8542 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00084, l4s_alpha=0 smoothed_rtt=57472 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.96688, target_rate_=1011024 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=26407 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237014 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:33055 us smoothed rtt=64635 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7599 bytes ref_window_i_=8542 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00081, l4s_alpha=0 smoothed_rtt=64635 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.968404, target_rate_=910825 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=33055 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237039 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:39791 us smoothed rtt=71745 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7685 bytes ref_window_i_=8542 bytes, change=86 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00079, l4s_alpha=0 smoothed_rtt=71745 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.969876, target_rate_=831109 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=39791 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237064 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:46343 us smoothed rtt=80138 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7798 bytes ref_window_i_=8542 bytes, change=113 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00077, l4s_alpha=0 smoothed_rtt=80138 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.971762, target_rate_=756475 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=46343 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237089 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:51757 us smoothed rtt=85276 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7746 bytes ref_window_i_=8542 bytes, change=-52 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=85276 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.676854, target_rate_=491853 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=51757 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237114 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:55818 us smoothed rtt=88924 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7384 bytes ref_window_i_=8542 bytes, change=-362 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=88924 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.71224, target_rate_=473139 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=55818 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237139 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:58364 us smoothed rtt=90899 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6861 bytes ref_window_i_=8542 bytes, change=-523 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=90899 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.84177, target_rate_=508290 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=58364 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237164 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:59023 us smoothed rtt=90777 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6343 bytes ref_window_i_=8542 bytes, change=-518 bytes , scale_close_to_ref_window_i= 0.154909, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=90777 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.896595, target_rate_=501193 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=59023 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237189 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:45 ms smoothed rtt=87136 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6448 bytes ref_window_i_=8542 bytes, change=105 bytes , scale_close_to_ref_window_i= 0.265089, multiplicative_scalel=1.0001, l4s_alpha=0 smoothed_rtt=87136 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.944913, target_rate_=559383 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=45 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237214 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:20 ms smoothed rtt=76719 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6546 bytes ref_window_i_=8542 bytes, change=98 bytes , scale_close_to_ref_window_i= 0.240378, multiplicative_scalel=1.0002, l4s_alpha=0 smoothed_rtt=76719 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.947235, target_rate_=646577 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=20 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237239 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=62428 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6643 bytes ref_window_i_=8542 bytes, change=97 bytes , scale_close_to_ref_window_i= 0.218405, multiplicative_scalel=1.00034, l4s_alpha=0 smoothed_rtt=62428 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.949466, target_rate_=808265 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237264 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=54358 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6707 bytes ref_window_i_=8542 bytes, change=64 bytes , scale_close_to_ref_window_i= 0.197693, multiplicative_scalel=1.00048, l4s_alpha=0 smoothed_rtt=54358 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.950902, target_rate_=938621 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237289 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=48180 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6771 bytes ref_window_i_=8542 bytes, change=64 bytes , scale_close_to_ref_window_i= 0.184592, multiplicative_scalel=1.00064, l4s_alpha=0 smoothed_rtt=48180 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.952311, target_rate_=1070667 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237314 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=41517 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6866 bytes ref_window_i_=8542 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.17194, multiplicative_scalel=1.00084, l4s_alpha=0 smoothed_rtt=41517 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.954355, target_rate_=1262634 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237339 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:250 us smoothed rtt=37288 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6959 bytes ref_window_i_=8542 bytes, change=93 bytes , scale_close_to_ref_window_i= 0.153989, multiplicative_scalel=1.00099, l4s_alpha=0 smoothed_rtt=37288 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.956301, target_rate_=1427784 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=250 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237364 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:1438 us smoothed rtt=35366 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7051 bytes ref_window_i_=8542 bytes, change=92 bytes , scale_close_to_ref_window_i= 0.137373, multiplicative_scalel=1.00108, l4s_alpha=0 smoothed_rtt=35366 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.958176, target_rate_=1528270 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=1438 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237389 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:4329 us smoothed rtt=36303 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7173 bytes ref_window_i_=8542 bytes, change=122 bytes , scale_close_to_ref_window_i= 0.12187, multiplicative_scalel=1.00107, l4s_alpha=0 smoothed_rtt=36303 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.960588, target_rate_=1518397 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=4329 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237414 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:8247 us smoothed rtt=39356 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7263 bytes ref_window_i_=8542 bytes, change=90 bytes , scale_close_to_ref_window_i= 0.102742, multiplicative_scalel=1.00093, l4s_alpha=0 smoothed_rtt=39356 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.962316, target_rate_=1420733 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=8247 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237439 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:13185 us smoothed rtt=44042 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7352 bytes ref_window_i_=8542 bytes, change=89 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00091, l4s_alpha=0 smoothed_rtt=44042 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.963983, target_rate_=1287352 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=13185 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237464 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:18889 us smoothed rtt=49931 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7440 bytes ref_window_i_=8542 bytes, change=88 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00088, l4s_alpha=0 smoothed_rtt=49931 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.965591, target_rate_=1151028 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=18889 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237489 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:25417 us smoothed rtt=56642 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7527 bytes ref_window_i_=8542 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00085, l4s_alpha=0 smoothed_rtt=56642 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.967145, target_rate_=1028170 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=25417 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237514 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:32063 us smoothed rtt=63544 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7614 bytes ref_window_i_=8542 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00083, l4s_alpha=0 smoothed_rtt=63544 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.968663, target_rate_=928540 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=32063 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237539 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:38547 us smoothed rtt=70354 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7700 bytes ref_window_i_=8542 bytes, change=86 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00081, l4s_alpha=0 smoothed_rtt=70354 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.97013, target_rate_=849419 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=38547 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237564 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:44910 us smoothed rtt=76896 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7785 bytes ref_window_i_=8542 bytes, change=85 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0008, l4s_alpha=0 smoothed_rtt=76896 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.971548, target_rate_=786881 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=44910 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237589 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:50433 us smoothed rtt=84123 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7863 bytes ref_window_i_=7785 bytes, change=78 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=84123 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.688437, target_rate_=514787 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=50433 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237614 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:54825 us smoothed rtt=88042 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7571 bytes ref_window_i_=7785 bytes, change=-292 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=88042 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.73281, target_rate_=504132 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=54825 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237639 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:57619 us smoothed rtt=90213 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7086 bytes ref_window_i_=7785 bytes, change=-485 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=90213 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.873591, target_rate_=548947 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=57619 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237664 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:58464 us smoothed rtt=90317 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6584 bytes ref_window_i_=7785 bytes, change=-502 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=90317 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.93636, target_rate_=546076 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=58464 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237689 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:47 ms smoothed rtt=87187 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6681 bytes ref_window_i_=7785 bytes, change=97 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00004, l4s_alpha=0 smoothed_rtt=87187 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.950322, target_rate_=582573 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=47 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237714 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:25 ms smoothed rtt=77898 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6776 bytes ref_window_i_=7785 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00009, l4s_alpha=0 smoothed_rtt=77898 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.95242, target_rate_=662774 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=25 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237739 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:6 ms smoothed rtt=65212 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6871 bytes ref_window_i_=7785 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00016, l4s_alpha=0 smoothed_rtt=65212 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.954461, target_rate_=804526 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=6 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237764 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=56490 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6933 bytes ref_window_i_=7785 bytes, change=62 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00024, l4s_alpha=0 smoothed_rtt=56490 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.955762, target_rate_=938403 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237789 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=47085 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7025 bytes ref_window_i_=7785 bytes, change=92 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00037, l4s_alpha=0 smoothed_rtt=47085 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.957651, target_rate_=1143039 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237814 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=40784 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7117 bytes ref_window_i_=7785 bytes, change=92 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00052, l4s_alpha=0 smoothed_rtt=40784 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.959491, target_rate_=1339485 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237839 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:500 us smoothed rtt=36923 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7208 bytes ref_window_i_=7785 bytes, change=91 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00067, l4s_alpha=0 smoothed_rtt=36923 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.961265, target_rate_=1501243 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=500 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237864 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:2125 us smoothed rtt=35686 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7298 bytes ref_window_i_=7785 bytes, change=90 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00081, l4s_alpha=0 smoothed_rtt=35686 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.962976, target_rate_=1575474 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=2125 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237889 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:4844 us smoothed rtt=36837 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7387 bytes ref_window_i_=7785 bytes, change=89 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00089, l4s_alpha=0 smoothed_rtt=36837 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.964627, target_rate_=1547509 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=4844 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237914 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:8883 us smoothed rtt=40153 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7475 bytes ref_window_i_=7785 bytes, change=88 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00092, l4s_alpha=0 smoothed_rtt=40153 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.966221, target_rate_=1438995 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=8883 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237939 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:14162 us smoothed rtt=45140 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7562 bytes ref_window_i_=7785 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00091, l4s_alpha=0 smoothed_rtt=45140 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.96776, target_rate_=1296978 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=14162 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237964 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:20872 us smoothed rtt=53645 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7677 bytes ref_window_i_=7785 bytes, change=115 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00084, l4s_alpha=0 smoothed_rtt=53645 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.969741, target_rate_=1110216 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=20872 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1237989 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:28154 us smoothed rtt=60780 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7762 bytes ref_window_i_=7785 bytes, change=85 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00082, l4s_alpha=0 smoothed_rtt=60780 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.971167, target_rate_=992194 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=28154 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238014 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:35366 us smoothed rtt=68172 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7847 bytes ref_window_i_=7785 bytes, change=85 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0008, l4s_alpha=0 smoothed_rtt=68172 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.972563, target_rate_=895582 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=35366 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238039 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:42525 us smoothed rtt=75434 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7931 bytes ref_window_i_=7785 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00078, l4s_alpha=0 smoothed_rtt=75434 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.973912, target_rate_=819164 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=42525 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238064 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:49394 us smoothed rtt=82279 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8014 bytes ref_window_i_=7785 bytes, change=83 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00077, l4s_alpha=0 smoothed_rtt=82279 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.975218, target_rate_=759892 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=49394 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238089 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:55296 us smoothed rtt=88156 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7676 bytes ref_window_i_=7785 bytes, change=-338 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=88156 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.646483, target_rate_=450329 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=55296 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238114 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:59722 us smoothed rtt=92394 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7022 bytes ref_window_i_=7785 bytes, change=-654 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=92394 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.638394, target_rate_=388146 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=59722 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238139 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:62542 us smoothed rtt=94874 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6243 bytes ref_window_i_=7785 bytes, change=-779 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=94874 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.660071, target_rate_=347477 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=62542 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238164 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:62907 us smoothed rtt=94897 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5587 bytes ref_window_i_=7785 bytes, change=-656 bytes , scale_close_to_ref_window_i= 0.156932, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=94897 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.921013, target_rate_=433792 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=62907 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238189 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:47 ms smoothed rtt=90857 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5727 bytes ref_window_i_=7785 bytes, change=140 bytes , scale_close_to_ref_window_i= 0.318859, multiplicative_scalel=1.0001, l4s_alpha=0 smoothed_rtt=90857 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.925389, target_rate_=466640 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=47 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238214 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:8 ms smoothed rtt=76645 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5848 bytes ref_window_i_=7785 bytes, change=121 bytes , scale_close_to_ref_window_i= 0.279533, multiplicative_scalel=1.00021, l4s_alpha=0 smoothed_rtt=76645 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.929001, target_rate_=567061 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=8 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238239 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 1000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=65243 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5919 bytes ref_window_i_=7785 bytes, change=71 bytes , scale_close_to_ref_window_i= 0.247629, multiplicative_scalel=1.00033, l4s_alpha=0 smoothed_rtt=65243 us, max_data_in_flight_this_rtt_=1000 bytes, scale_target_rate=0.931053, target_rate_=675738 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238264 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=60587 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5954 bytes ref_window_i_=7785 bytes, change=35 bytes , scale_close_to_ref_window_i= 0.229808, multiplicative_scalel=1.00045, l4s_alpha=0 smoothed_rtt=60587 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.932046, target_rate_=732751 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238289 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=52948 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6024 bytes ref_window_i_=7785 bytes, change=70 bytes , scale_close_to_ref_window_i= 0.221268, multiplicative_scalel=1.00062, l4s_alpha=0 smoothed_rtt=52948 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.933997, target_rate_=850102 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238314 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=44712 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6128 bytes ref_window_i_=7785 bytes, change=104 bytes , scale_close_to_ref_window_i= 0.204673, multiplicative_scalel=1.00082, l4s_alpha=0 smoothed_rtt=44712 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.936815, target_rate_=1027160 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238339 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=40795 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6197 bytes ref_window_i_=7785 bytes, change=69 bytes , scale_close_to_ref_window_i= 0.181212, multiplicative_scalel=1.00096, l4s_alpha=0 smoothed_rtt=40795 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.938632, target_rate_=1140668 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238364 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=36570 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6298 bytes ref_window_i_=7785 bytes, change=101 bytes , scale_close_to_ref_window_i= 0.166435, multiplicative_scalel=1.00113, l4s_alpha=0 smoothed_rtt=36570 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.941219, target_rate_=1296757 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238389 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:500 us smoothed rtt=34099 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6398 bytes ref_window_i_=7785 bytes, change=100 bytes , scale_close_to_ref_window_i= 0.145937, multiplicative_scalel=1.00121, l4s_alpha=0 smoothed_rtt=34099 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.943701, target_rate_=1416534 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=500 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238414 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:2375 us smoothed rtt=33864 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6530 bytes ref_window_i_=7785 bytes, change=132 bytes , scale_close_to_ref_window_i= 0.126968, multiplicative_scalel=1.0012, l4s_alpha=0 smoothed_rtt=33864 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.946861, target_rate_=1460666 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=2375 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238439 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:5281 us smoothed rtt=35947 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6627 bytes ref_window_i_=7785 bytes, change=97 bytes , scale_close_to_ref_window_i= 0.103951, multiplicative_scalel=1.00104, l4s_alpha=0 smoothed_rtt=35947 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.949102, target_rate_=1399771 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=5281 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238464 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:9211 us smoothed rtt=39557 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6723 bytes ref_window_i_=7785 bytes, change=96 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00101, l4s_alpha=0 smoothed_rtt=39557 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.951257, target_rate_=1293384 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=9211 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238489 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:14158 us smoothed rtt=44411 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6818 bytes ref_window_i_=7785 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00098, l4s_alpha=0 smoothed_rtt=44411 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.953329, target_rate_=1170845 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=14158 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238514 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:19619 us smoothed rtt=50178 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6912 bytes ref_window_i_=7785 bytes, change=94 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00095, l4s_alpha=0 smoothed_rtt=50178 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.955324, target_rate_=1052763 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=19619 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238539 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:25464 us smoothed rtt=56243 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7005 bytes ref_window_i_=7785 bytes, change=93 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00092, l4s_alpha=0 smoothed_rtt=56243 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.957245, target_rate_=953789 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=25464 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238564 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:31098 us smoothed rtt=62257 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7097 bytes ref_window_i_=7785 bytes, change=92 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0009, l4s_alpha=0 smoothed_rtt=62257 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.959095, target_rate_=874658 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=31098 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238589 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:36574 us smoothed rtt=67937 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7188 bytes ref_window_i_=7785 bytes, change=91 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00089, l4s_alpha=0 smoothed_rtt=67937 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.960879, target_rate_=813318 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=36574 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238614 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:41431 us smoothed rtt=74210 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7308 bytes ref_window_i_=7785 bytes, change=120 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00087, l4s_alpha=0 smoothed_rtt=74210 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.963164, target_rate_=758798 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=41431 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238639 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:44823 us smoothed rtt=77315 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7397 bytes ref_window_i_=7785 bytes, change=89 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0009, l4s_alpha=0 smoothed_rtt=77315 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.96481, target_rate_=738454 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=44823 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238664 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:46867 us smoothed rtt=78830 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7485 bytes ref_window_i_=7785 bytes, change=88 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00094, l4s_alpha=0 smoothed_rtt=78830 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.966399, target_rate_=734086 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=46867 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238689 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:47150 us smoothed rtt=78497 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7572 bytes ref_window_i_=7785 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.001, l4s_alpha=0 smoothed_rtt=78497 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.967934, target_rate_=746953 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=47150 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238714 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:41 ms smoothed rtt=76058 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7658 bytes ref_window_i_=7785 bytes, change=86 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00109, l4s_alpha=0 smoothed_rtt=76058 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.969418, target_rate_=780856 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=41 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238739 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:32 ms smoothed rtt=71659 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7743 bytes ref_window_i_=7785 bytes, change=85 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00123, l4s_alpha=0 smoothed_rtt=71659 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.970851, target_rate_=839230 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=32 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238764 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:24 ms smoothed rtt=65866 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7827 bytes ref_window_i_=7785 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00141, l4s_alpha=0 smoothed_rtt=65866 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.972237, target_rate_=924264 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=24 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238789 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:17 ms smoothed rtt=59579 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7911 bytes ref_window_i_=7785 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00165, l4s_alpha=0 smoothed_rtt=59579 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.973594, target_rate_=1034203 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=17 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238814 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11 ms smoothed rtt=51697 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8022 bytes ref_window_i_=7785 bytes, change=111 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00199, l4s_alpha=0 smoothed_rtt=51697 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.975343, target_rate_=1210778 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238839 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11 ms smoothed rtt=47395 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8104 bytes ref_window_i_=7785 bytes, change=82 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00228, l4s_alpha=0 smoothed_rtt=47395 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.976604, target_rate_=1335905 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238864 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11500 us smoothed rtt=44872 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8186 bytes ref_window_i_=7785 bytes, change=82 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00253, l4s_alpha=0 smoothed_rtt=44872 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.97784, target_rate_=1427099 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11500 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238889 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:12875 us smoothed rtt=44407 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8267 bytes ref_window_i_=7785 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00268, l4s_alpha=0 smoothed_rtt=44407 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.979037, target_rate_=1458094 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=12875 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238914 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:15406 us smoothed rtt=45981 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8347 bytes ref_window_i_=7785 bytes, change=80 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00269, l4s_alpha=0 smoothed_rtt=45981 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.980196, target_rate_=1423492 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=15406 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238939 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:19055 us smoothed rtt=49140 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8426 bytes ref_window_i_=7785 bytes, change=79 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00263, l4s_alpha=0 smoothed_rtt=49140 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.98132, target_rate_=1346129 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=19055 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238964 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:23541 us smoothed rtt=53676 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8504 bytes ref_window_i_=7785 bytes, change=78 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00252, l4s_alpha=0 smoothed_rtt=53676 us, max_data_in_flight_this_rtt_=12000 bytes, scale_target_rate=0.982408, target_rate_=1245159 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=23541 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1238989 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:28906 us smoothed rtt=59151 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8582 bytes ref_window_i_=7785 bytes, change=78 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00237, l4s_alpha=0 smoothed_rtt=59151 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.983477, target_rate_=1141512 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=28906 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239014 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:35180 us smoothed rtt=67321 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8685 bytes ref_window_i_=7785 bytes, change=103 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00217, l4s_alpha=0 smoothed_rtt=67321 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.984859, target_rate_=1016443 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=35180 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239039 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:41635 us smoothed rtt=73873 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8761 bytes ref_window_i_=7785 bytes, change=76 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00206, l4s_alpha=0 smoothed_rtt=73873 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.985858, target_rate_=935345 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=41635 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239064 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:47976 us smoothed rtt=80244 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8837 bytes ref_window_i_=7785 bytes, change=76 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00196, l4s_alpha=0 smoothed_rtt=80244 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.986839, target_rate_=869417 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=47976 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239089 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:53732 us smoothed rtt=86037 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8585 bytes ref_window_i_=8837 bytes, change=-252 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=86037 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.655679, target_rate_=523403 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=53732 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239114 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:59049 us smoothed rtt=91334 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7892 bytes ref_window_i_=8837 bytes, change=-693 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=91334 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.64886, target_rate_=448534 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=59049 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239139 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:63287 us smoothed rtt=95514 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6937 bytes ref_window_i_=8837 bytes, change=-955 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=95514 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.66307, target_rate_=385260 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=63287 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239164 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:66215 us smoothed rtt=98189 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5919 bytes ref_window_i_=8837 bytes, change=-1018 bytes , scale_close_to_ref_window_i= 0.184909, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=98189 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.620702, target_rate_=299335 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=66215 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239189 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:67661 us smoothed rtt=99292 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5088 bytes ref_window_i_=8837 bytes, change=-831 bytes , scale_close_to_ref_window_i= 0.436135, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=99292 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.68952, target_rate_=282663 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=67661 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239214 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:44 ms smoothed rtt=93085 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5543 bytes ref_window_i_=8837 bytes, change=455 bytes , scale_close_to_ref_window_i= 0.719915, multiplicative_scalel=1.0002, l4s_alpha=0 smoothed_rtt=93085 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.919592, target_rate_=438076 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=44 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239239 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:13 ms smoothed rtt=82846 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5708 bytes ref_window_i_=8837 bytes, change=165 bytes , scale_close_to_ref_window_i= 0.555773, multiplicative_scalel=1.00037, l4s_alpha=0 smoothed_rtt=82846 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.924807, target_rate_=509745 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=13 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239264 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 1000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=69991 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5853 bytes ref_window_i_=8837 bytes, change=145 bytes , scale_close_to_ref_window_i= 0.501489, multiplicative_scalel=1.00061, l4s_alpha=0 smoothed_rtt=69991 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.929147, target_rate_=621600 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239289 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=64742 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239314 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=56130 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239339 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=49536 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5982 bytes ref_window_i_=8837 bytes, change=129 bytes , scale_close_to_ref_window_i= 0.456087, multiplicative_scalel=1.00162, l4s_alpha=0 smoothed_rtt=49536 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.932832, target_rate_=901195 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239364 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=42427 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6157 bytes ref_window_i_=8837 bytes, change=175 bytes , scale_close_to_ref_window_i= 0.417506, multiplicative_scalel=1.00207, l4s_alpha=0 smoothed_rtt=42427 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.937583, target_rate_=1088495 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239389 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=39045 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6258 bytes ref_window_i_=8837 bytes, change=101 bytes , scale_close_to_ref_window_i= 0.367892, multiplicative_scalel=1.00232, l4s_alpha=0 smoothed_rtt=39045 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.940205, target_rate_=1205542 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239414 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:250 us smoothed rtt=35524 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6395 bytes ref_window_i_=8837 bytes, change=137 bytes , scale_close_to_ref_window_i= 0.340685, multiplicative_scalel=1.0027, l4s_alpha=0 smoothed_rtt=35524 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.943628, target_rate_=1358968 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=250 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239439 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:1438 us smoothed rtt=33925 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6556 bytes ref_window_i_=8837 bytes, change=161 bytes , scale_close_to_ref_window_i= 0.305451, multiplicative_scalel=1.00288, l4s_alpha=0 smoothed_rtt=33925 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.947468, target_rate_=1464784 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=1438 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239464 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:3829 us smoothed rtt=34997 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6659 bytes ref_window_i_=8837 bytes, change=103 bytes , scale_close_to_ref_window_i= 0.266502, multiplicative_scalel=1.00274, l4s_alpha=0 smoothed_rtt=34997 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.949827, target_rate_=1445815 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=3829 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239489 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:7122 us smoothed rtt=37696 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6755 bytes ref_window_i_=8837 bytes, change=96 bytes , scale_close_to_ref_window_i= 0.242977, multiplicative_scalel=1.00257, l4s_alpha=0 smoothed_rtt=37696 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.951962, target_rate_=1364706 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=7122 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239514 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11592 us smoothed rtt=41940 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6850 bytes ref_window_i_=8837 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.22203, multiplicative_scalel=1.00232, l4s_alpha=0 smoothed_rtt=41940 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.954015, target_rate_=1246542 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11592 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239539 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:16694 us smoothed rtt=47203 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6944 bytes ref_window_i_=8837 bytes, change=94 bytes , scale_close_to_ref_window_i= 0.20223, multiplicative_scalel=1.00205, l4s_alpha=0 smoothed_rtt=47203 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.955991, target_rate_=1125081 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=16694 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239564 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:22521 us smoothed rtt=53259 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7036 bytes ref_window_i_=8837 bytes, change=92 bytes , scale_close_to_ref_window_i= 0.183549, multiplicative_scalel=1.0018, l4s_alpha=0 smoothed_rtt=53259 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.957874, target_rate_=1012351 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=22521 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239589 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:28391 us smoothed rtt=59503 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7128 bytes ref_window_i_=8837 bytes, change=92 bytes , scale_close_to_ref_window_i= 0.166141, multiplicative_scalel=1.00157, l4s_alpha=0 smoothed_rtt=59503 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.959708, target_rate_=919725 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=28391 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239614 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:34043 us smoothed rtt=65541 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7218 bytes ref_window_i_=8837 bytes, change=90 bytes , scale_close_to_ref_window_i= 0.149601, multiplicative_scalel=1.00139, l4s_alpha=0 smoothed_rtt=65541 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.961457, target_rate_=847079 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=34043 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239639 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:39532 us smoothed rtt=72722 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7338 bytes ref_window_i_=8837 bytes, change=120 bytes , scale_close_to_ref_window_i= 0.134259, multiplicative_scalel=1.0012, l4s_alpha=0 smoothed_rtt=72722 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.963723, target_rate_=777954 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=39532 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239664 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:44149 us smoothed rtt=77008 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7426 bytes ref_window_i_=8837 bytes, change=88 bytes , scale_close_to_ref_window_i= 0.115094, multiplicative_scalel=1.00104, l4s_alpha=0 smoothed_rtt=77008 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.965338, target_rate_=744712 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=44149 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239689 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:47362 us smoothed rtt=79850 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7513 bytes ref_window_i_=8837 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.101977, multiplicative_scalel=1.00095, l4s_alpha=0 smoothed_rtt=79850 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.966897, target_rate_=727794 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=47362 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239714 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:49022 us smoothed rtt=80859 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7600 bytes ref_window_i_=8837 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00097, l4s_alpha=0 smoothed_rtt=80859 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.968421, target_rate_=728181 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=49022 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239739 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:48 ms smoothed rtt=79856 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7686 bytes ref_window_i_=8837 bytes, change=86 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00105, l4s_alpha=0 smoothed_rtt=79856 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.969893, target_rate_=746803 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=48 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239764 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:40 ms smoothed rtt=76639 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7771 bytes ref_window_i_=8837 bytes, change=85 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00116, l4s_alpha=0 smoothed_rtt=76639 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.971316, target_rate_=787911 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=40 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239789 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:31 ms smoothed rtt=71719 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7856 bytes ref_window_i_=8837 bytes, change=85 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0013, l4s_alpha=0 smoothed_rtt=71719 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.972709, target_rate_=852392 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=31 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239814 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:22 ms smoothed rtt=65451 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7940 bytes ref_window_i_=8837 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0015, l4s_alpha=0 smoothed_rtt=65451 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.974055, target_rate_=945318 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=22 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239839 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:14 ms smoothed rtt=56644 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8050 bytes ref_window_i_=8837 bytes, change=110 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00182, l4s_alpha=0 smoothed_rtt=56644 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.975776, target_rate_=1109385 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=14 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239864 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11 ms smoothed rtt=50914 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8131 bytes ref_window_i_=8837 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00213, l4s_alpha=0 smoothed_rtt=50914 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.977014, target_rate_=1248238 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239889 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11 ms smoothed rtt=46775 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8212 bytes ref_window_i_=8837 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00244, l4s_alpha=0 smoothed_rtt=46775 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.978227, target_rate_=1373930 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239914 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11750 us smoothed rtt=44788 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8292 bytes ref_window_i_=8837 bytes, change=80 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00265, l4s_alpha=0 smoothed_rtt=44788 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.979402, target_rate_=1450603 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11750 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239939 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:13563 us smoothed rtt=44915 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8372 bytes ref_window_i_=8837 bytes, change=80 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00277, l4s_alpha=0 smoothed_rtt=44915 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.980554, target_rate_=1462175 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=13563 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239964 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:16422 us smoothed rtt=46980 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8451 bytes ref_window_i_=8837 bytes, change=79 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00275, l4s_alpha=0 smoothed_rtt=46980 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.981671, target_rate_=1412703 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=16422 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1239989 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:20317 us smoothed rtt=50579 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8529 bytes ref_window_i_=8837 bytes, change=78 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00267, l4s_alpha=0 smoothed_rtt=50579 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.982753, target_rate_=1325751 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=20317 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240014 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:24988 us smoothed rtt=55301 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8607 bytes ref_window_i_=8837 bytes, change=78 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00255, l4s_alpha=0 smoothed_rtt=55301 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.983815, target_rate_=1224961 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=24988 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240039 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:31241 us smoothed rtt=63120 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8710 bytes ref_window_i_=8837 bytes, change=103 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00232, l4s_alpha=0 smoothed_rtt=63120 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.985189, target_rate_=1087579 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=31241 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240064 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:37681 us smoothed rtt=69535 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8786 bytes ref_window_i_=8837 bytes, change=76 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00219, l4s_alpha=0 smoothed_rtt=69535 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.986183, target_rate_=996862 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=37681 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240089 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:44011 us smoothed rtt=76018 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8861 bytes ref_window_i_=8837 bytes, change=75 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00208, l4s_alpha=0 smoothed_rtt=76018 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.987146, target_rate_=920528 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=44011 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240114 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 13000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:50258 us smoothed rtt=82341 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8913 bytes ref_window_i_=8861 bytes, change=52 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=82341 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.658536, target_rate_=570265 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=50258 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240139 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 12000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:56194 us smoothed rtt=88323 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8440 bytes ref_window_i_=8861 bytes, change=-473 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=88323 us, max_data_in_flight_this_rtt_=13000 bytes, scale_target_rate=0.654344, target_rate_=500224 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=56194 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240164 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:61396 us smoothed rtt=93526 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7565 bytes ref_window_i_=8861 bytes, change=-875 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=93526 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.658935, target_rate_=426392 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=61396 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240189 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:65297 us smoothed rtt=97313 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6507 bytes ref_window_i_=8861 bytes, change=-1058 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=97313 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.63088, target_rate_=337478 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=65297 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240214 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:67973 us smoothed rtt=99723 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5466 bytes ref_window_i_=8861 bytes, change=-1041 bytes , scale_close_to_ref_window_i= 0.282298, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=99723 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.644477, target_rate_=282599 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=67973 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240239 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:58 ms smoothed rtt=97559 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5403 bytes ref_window_i_=8861 bytes, change=-63 bytes , scale_close_to_ref_window_i= 0.587184, multiplicative_scalel=1, l4s_alpha=0 smoothed_rtt=97559 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.914918, target_rate_=405358 bps is_virtual_ce=1, is_ce=0 is_loss=0, queue_delay=58 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240264 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:23 ms smoothed rtt=86319 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5678 bytes ref_window_i_=8861 bytes, change=275 bytes , scale_close_to_ref_window_i= 0.609178, multiplicative_scalel=1.00019, l4s_alpha=0 smoothed_rtt=86319 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.923882, target_rate_=486178 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=23 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240289 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 1000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=72978 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5828 bytes ref_window_i_=8861 bytes, change=150 bytes , scale_close_to_ref_window_i= 0.51614, multiplicative_scalel=1.0004, l4s_alpha=0 smoothed_rtt=72978 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.928415, target_rate_=593143 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240314 ms #packets:1 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=67355 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 5895 bytes ref_window_i_=8861 bytes, change=67 bytes , scale_close_to_ref_window_i= 0.46864, multiplicative_scalel=1.00061, l4s_alpha=0 smoothed_rtt=67355 us, max_data_in_flight_this_rtt_=2000 bytes, scale_target_rate=0.930365, target_rate_=651413 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240339 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=58130 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240364 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 2000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=51067 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240389 ms #packets:2 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=45660 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6021 bytes ref_window_i_=8861 bytes, change=126 bytes , scale_close_to_ref_window_i= 0.448164, multiplicative_scalel=1.00174, l4s_alpha=0 smoothed_rtt=45660 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.933915, target_rate_=985212 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240414 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 3000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=39830 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6192 bytes ref_window_i_=8861 bytes, change=171 bytes , scale_close_to_ref_window_i= 0.410895, multiplicative_scalel=1.00217, l4s_alpha=0 smoothed_rtt=39830 us, max_data_in_flight_this_rtt_=3000 bytes, scale_target_rate=0.938501, target_rate_=1167200 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240439 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 4000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:0 us smoothed rtt=35924 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6340 bytes ref_window_i_=8861 bytes, change=148 bytes , scale_close_to_ref_window_i= 0.362904, multiplicative_scalel=1.00251, l4s_alpha=0 smoothed_rtt=35924 us, max_data_in_flight_this_rtt_=4000 bytes, scale_target_rate=0.942271, target_rate_=1330364 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=0 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240464 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:750 us smoothed rtt=33996 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6469 bytes ref_window_i_=8861 bytes, change=129 bytes , scale_close_to_ref_window_i= 0.323773, multiplicative_scalel=1.00272, l4s_alpha=0 smoothed_rtt=33996 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.945417, target_rate_=1439204 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=750 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240489 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:2563 us smoothed rtt=34054 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6583 bytes ref_window_i_=8861 bytes, change=114 bytes , scale_close_to_ref_window_i= 0.291485, multiplicative_scalel=1.00276, l4s_alpha=0 smoothed_rtt=34054 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.948094, target_rate_=1466212 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=2563 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240514 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:5422 us smoothed rtt=36074 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6686 bytes ref_window_i_=8861 bytes, change=103 bytes , scale_close_to_ref_window_i= 0.264364, multiplicative_scalel=1.00266, l4s_alpha=0 smoothed_rtt=36074 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.950434, target_rate_=1409236 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=5422 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240539 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:9317 us smoothed rtt=39642 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6781 bytes ref_window_i_=8861 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.240998, multiplicative_scalel=1.00244, l4s_alpha=0 smoothed_rtt=39642 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.952529, target_rate_=1303486 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=9317 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240564 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 11000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:14238 us smoothed rtt=44563 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 6876 bytes ref_window_i_=8861 bytes, change=95 bytes , scale_close_to_ref_window_i= 0.220405, multiplicative_scalel=1.00219, l4s_alpha=0 smoothed_rtt=44563 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.954567, target_rate_=1178305 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=14238 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240589 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:20429 us smoothed rtt=52370 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7001 bytes ref_window_i_=8861 bytes, change=125 bytes , scale_close_to_ref_window_i= 0.200732, multiplicative_scalel=1.00185, l4s_alpha=0 smoothed_rtt=52370 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.957163, target_rate_=1023655 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=20429 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240614 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:26822 us smoothed rtt=58702 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7093 bytes ref_window_i_=8861 bytes, change=92 bytes , scale_close_to_ref_window_i= 0.176246, multiplicative_scalel=1.00158, l4s_alpha=0 smoothed_rtt=58702 us, max_data_in_flight_this_rtt_=11000 bytes, scale_target_rate=0.959016, target_rate_=927028 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=26822 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240639 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:32867 us smoothed rtt=64799 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7184 bytes ref_window_i_=8861 bytes, change=91 bytes , scale_close_to_ref_window_i= 0.159243, multiplicative_scalel=1.0014, l4s_alpha=0 smoothed_rtt=64799 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.960802, target_rate_=852161 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=32867 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240664 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:38400 us smoothed rtt=70505 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7274 bytes ref_window_i_=8861 bytes, change=90 bytes , scale_close_to_ref_window_i= 0.143272, multiplicative_scalel=1.00124, l4s_alpha=0 smoothed_rtt=70505 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.962524, target_rate_=794428 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=38400 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240689 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:43300 us smoothed rtt=75522 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7363 bytes ref_window_i_=8861 bytes, change=89 bytes , scale_close_to_ref_window_i= 0.128306, multiplicative_scalel=1.00111, l4s_alpha=0 smoothed_rtt=75522 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.964186, target_rate_=752024 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=43300 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240714 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:46975 us smoothed rtt=78979 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7451 bytes ref_window_i_=8861 bytes, change=88 bytes , scale_close_to_ref_window_i= 0.114319, multiplicative_scalel=1.00101, l4s_alpha=0 smoothed_rtt=78979 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.96579, target_rate_=728912 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=46975 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240739 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:48981 us smoothed rtt=80606 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7538 bytes ref_window_i_=8861 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.101282, multiplicative_scalel=1.00094, l4s_alpha=0 smoothed_rtt=80606 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.967339, target_rate_=723697 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=48981 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240764 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:49236 us smoothed rtt=80346 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7625 bytes ref_window_i_=8861 bytes, change=87 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00099, l4s_alpha=0 smoothed_rtt=80346 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.968852, target_rate_=735568 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=49236 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240789 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:39 ms smoothed rtt=76478 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7739 bytes ref_window_i_=8861 bytes, change=114 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.0011, l4s_alpha=0 smoothed_rtt=76478 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.970784, target_rate_=785888 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=39 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240814 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:30 ms smoothed rtt=71280 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7823 bytes ref_window_i_=8861 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00125, l4s_alpha=0 smoothed_rtt=71280 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.972172, target_rate_=853569 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=30 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240839 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:22 ms smoothed rtt=64952 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7907 bytes ref_window_i_=8861 bytes, change=84 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00144, l4s_alpha=0 smoothed_rtt=64952 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.97353, target_rate_=948109 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=22 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240864 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:15 ms smoothed rtt=58307 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 7990 bytes ref_window_i_=8861 bytes, change=83 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00169, l4s_alpha=0 smoothed_rtt=58307 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.974844, target_rate_=1068688 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=15 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240889 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 5000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:12 ms smoothed rtt=52454 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8072 bytes ref_window_i_=8861 bytes, change=82 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00198, l4s_alpha=0 smoothed_rtt=52454 us, max_data_in_flight_this_rtt_=5000 bytes, scale_target_rate=0.976115, target_rate_=1201692 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=12 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240914 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 6000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11 ms smoothed rtt=48012 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8153 bytes ref_window_i_=8861 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00226, l4s_alpha=0 smoothed_rtt=48012 us, max_data_in_flight_this_rtt_=6000 bytes, scale_target_rate=0.977346, target_rate_=1327717 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11 ms
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240939 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 7000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:11500 us smoothed rtt=45491 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8234 bytes ref_window_i_=8861 bytes, change=81 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00251, l4s_alpha=0 smoothed_rtt=45491 us, max_data_in_flight_this_rtt_=7000 bytes, scale_target_rate=0.978552, target_rate_=1416965 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=11500 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240964 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 8000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:12875 us smoothed rtt=44931 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8314 bytes ref_window_i_=8861 bytes, change=80 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00266, l4s_alpha=0 smoothed_rtt=44931 us, max_data_in_flight_this_rtt_=8000 bytes, scale_target_rate=0.979721, target_rate_=1450295 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=12875 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1240989 ms #packets:4 #ce:0 #lost: 0 data_in_flight: 9000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:15906 us smoothed rtt=47164 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8420 bytes ref_window_i_=8861 bytes, change=106 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00264, l4s_alpha=0 smoothed_rtt=47164 us, max_data_in_flight_this_rtt_=9000 bytes, scale_target_rate=0.981235, target_rate_=1401407 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=15906 us
+(cc_feedback_generator.cc:158): Delivering feedback at time: 1241014 ms #packets:3 #ce:0 #lost: 0 data_in_flight: 10000 bytes
+(queue_delay_controller.cc:60): Updated queue delay:19930 us smoothed rtt=50593 us
+(scream_v2.cc:302): ScreamV2: , ref_window = 8498 bytes ref_window_i_=8861 bytes, change=78 bytes , scale_close_to_ref_window_i= 0.1, multiplicative_scalel=1.00257, l4s_alpha=0 smoothed_rtt=50593 us, max_data_in_flight_this_rtt_=10000 bytes, scale_target_rate=0.982325, target_rate_=1319993 bps is_virtual_ce=0, is_ce=0 is_loss=0, queue_delay=19930 us
+(scream_v2_unittest.cc:251):  min_rate_after_adaption: 282599 bps max_rate_after_adaption: 1575474 bps
