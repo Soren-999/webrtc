@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a880c2d_ea420b4a",
+        "filename": "modules/pacing/packet_router.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T09:54:02Z",
+      "side": 1,
+      "message": "Alternatively - we can make send_rtp_packet_as_ect1_ a property of rtp_modules and let it ensure that both RTP and RTCP packets are sent with the correct ECT marking.",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 12
+      },
+      "revId": "6d3dfcaf729361dc70de9222fffec13d396e01a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adac384_b2653ea9",
+        "filename": "modules/pacing/packet_router.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T09:54:02Z",
+      "side": 1,
+      "message": "Here -packets can already have been sent. you need to mark the packets already on line 328.",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 10
+      },
+      "revId": "6d3dfcaf729361dc70de9222fffec13d396e01a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0600c6d_729d5e2a",
+        "filename": "modules/pacing/packet_router.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T09:54:02Z",
+      "side": 1,
+      "message": "Looking around and thinking about it, it looks like rtcp::RtcpPacket is used for both packets that are about to be sent and packets received.  For RTP, we have RtpPacketReceived and RtpPacketToSend. RtpPacketReceived has an ecn field and RtpPacketToSend  have a set_send_as_ect().\n\nIn this cl, we are only sending feedback packets as ECT1,not all possible RTCP packets. So I think I want to change my mind. \n\nI can come up with two alternatives. \n1. Just add a  boolean argument to SendCombinedRtpPacket() for now and use sent_rtp_packets_as_ect_1 here. \n2. Add two new methods to RtpRtcpModule2. SetRtpPacketsAsEct1(bool), SetRtcpPacketAsEct1(bool), remove set_send_as_ect1() from RtpPacketToSend.",
+      "range": {
+        "startLine": 342,
+        "startChar": 31,
+        "endLine": 342,
+        "endChar": 41
+      },
+      "revId": "6d3dfcaf729361dc70de9222fffec13d396e01a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e788a043_489c4efe",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T09:54:02Z",
+      "side": 1,
+      "message": "and this RTCP packet should be sent as ect(1)",
+      "range": {
+        "startLine": 82,
+        "startChar": 75,
+        "endLine": 82,
+        "endChar": 78
+      },
+      "revId": "6d3dfcaf729361dc70de9222fffec13d396e01a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
