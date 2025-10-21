@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74175e0_5b6d9691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-21T09:56:19Z",
+      "side": 1,
+      "message": "Harald, here goes round 3. Manual this time.",
+      "revId": "5619567b1c08691c37f11fcb79c4c5d90a69b7d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
