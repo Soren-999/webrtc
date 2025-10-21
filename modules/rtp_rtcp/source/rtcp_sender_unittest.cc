@@ -82,10 +82,12 @@ class TestTransport : public Transport {
   bool SendRtcp(ArrayView<const uint8_t> data,
                 const PacketOptions& options) override {
     EXPECT_FALSE(options.is_media);
+    last_options_ = options;
     parser_.Parse(data);
     return true;
   }
   test::RtcpPacketParser parser_;
+  std::optional<PacketOptions> last_options_;
 };
 
 constexpr uint32_t kSenderSsrc = 0x11111111;
@@ -145,6 +147,7 @@ class RtcpSenderTest : public ::testing::Test {
   }
 
   test::RtcpPacketParser* parser() { return &test_transport_.parser_; }
+  TestTransport* transport() { return &test_transport_; }
 
   RTCPSender::FeedbackState feedback_state() {
     return rtp_rtcp_impl_.GetFeedbackState();
@@ -836,6 +839,27 @@ TEST_F(RtcpSenderTest, SendsCombinedRtcpPacket) {
   EXPECT_EQ(parser()->transport_feedback()->sender_ssrc(), kSenderSsrc);
   EXPECT_EQ(parser()->app()->num_packets(), 1);
   EXPECT_EQ(parser()->app()->sender_ssrc(), kSenderSsrc);
+}
+
+TEST_F(RtcpSenderTest, SendsCombinedRtcpPacketWithEct1) {
+  auto rtcp_sender = CreateRtcpSender(GetDefaultConfig());
+  rtcp_sender->SetRTCPStatus(RtcpMode::kReducedSize);
+
+  // One of the packets has send_as_ect1() = true.
+  std::vector<std::unique_ptr<rtcp::RtcpPacket>> packets;
+  auto transport_feedback = std::make_unique<rtcp::TransportFeedback>();
+  transport_feedback->AddReceivedPacket(321, Timestamp::Millis(10));
+  transport_feedback->set_send_as_ect1();
+  packets.push_back(std::move(transport_feedback));
+  auto remote_estimate = std::make_unique<rtcp::RemoteEstimate>();
+  packets.push_back(std::move(remote_estimate));
+
+  rtcp_sender->SendCombinedRtcpPacket(std::move(packets));
+
+  ASSERT_TRUE(transport()->last_options_.has_value());
+  EXPECT_TRUE(transport()->last_options_->send_as_ect1);
+  EXPECT_EQ(parser()->transport_feedback()->num_packets(), 1);
+  EXPECT_EQ(parser()->app()->num_packets(), 1);
 }
 
 }  // namespace

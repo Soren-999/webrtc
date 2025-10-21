@@ -860,8 +860,13 @@ void RTCPSender::SendCombinedRtcpPacket(
     ssrc = ssrc_;
   }
   RTC_DCHECK_LE(max_packet_size, IP_PACKET_SIZE);
+  const bool send_as_ect1 =
+      std::any_of(rtcp_packets.cbegin(), rtcp_packets.cend(),
+                  [](const auto& packet) { return packet->send_as_ect1(); });
   auto callback = [&](ArrayView<const uint8_t> packet) {
-    if (transport_->SendRtcp(packet, /*packet_options=*/{})) {
+    PacketOptions options;
+    options.send_as_ect1 = send_as_ect1;
+    if (transport_->SendRtcp(packet, options)) {
       env_.event_log().Log(
           std::make_unique<RtcEventRtcpPacketOutgoing>(packet));
     }

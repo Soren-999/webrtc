@@ -465,6 +465,34 @@ TEST_F(PacketRouterTest, SendPacketsAsEct1IfConfigured) {
   packet_router.RemoveSendRtpModule(&rtp_1);
 }
 
+TEST_F(PacketRouterTest, SendRtcpFeedbackAsEct1IfConfigured) {
+  PacketRouter packet_router;
+  NiceMock<MockRtpRtcpInterface> rtp_module;
+  ON_CALL(rtp_module, RTCP()).WillByDefault(Return(RtcpMode::kCompound));
+  packet_router.AddReceiveRtpModule(&rtp_module, /*remb_candidate=*/false);
+
+  packet_router.ConfigureForRfc8888Feedback(/*send_rtp_packets_as_ect1=*/true);
+  std::vector<std::unique_ptr<rtcp::RtcpPacket>> rtcp_packets;
+  rtcp_packets.push_back(std::make_unique<rtcp::TransportFeedback>());
+  EXPECT_CALL(rtp_module, SendCombinedRtcpPacket)
+      .WillOnce([](std::vector<std::unique_ptr<rtcp::RtcpPacket>> packets) {
+        ASSERT_FALSE(packets.empty());
+        EXPECT_TRUE(packets[0]->send_as_ect1());
+      });
+  packet_router.SendCombinedRtcpPacket(std::move(rtcp_packets));
+
+  packet_router.ConfigureForRfc8888Feedback(/*send_rtp_packets_as_ect1=*/false);
+  rtcp_packets.push_back(std::make_unique<rtcp::TransportFeedback>());
+  EXPECT_CALL(rtp_module, SendCombinedRtcpPacket)
+      .WillOnce([](std::vector<std::unique_ptr<rtcp::RtcpPacket>> packets) {
+        ASSERT_FALSE(packets.empty());
+        EXPECT_FALSE(packets[0]->send_as_ect1());
+      });
+  packet_router.SendCombinedRtcpPacket(std::move(rtcp_packets));
+
+  packet_router.RemoveReceiveRtpModule(&rtp_module);
+}
+
 TEST_F(PacketRouterTest, SendTransportFeedback) {
   NiceMock<MockRtpRtcpInterface> rtp_1;
   NiceMock<MockRtpRtcpInterface> rtp_2;

@@ -338,6 +338,11 @@ void PacketRouter::SendCombinedRtcpPacket(
   if (rtcp_feedback_senders_.empty()) {
     return;
   }
+  if (send_rtp_packets_as_ect1_) {
+    for (std::unique_ptr<rtcp::RtcpPacket>& packet : packets) {
+      packet->set_send_as_ect1();
+    }
+  }
   auto* rtcp_sender = rtcp_feedback_senders_[0];
   rtcp_sender->SendCombinedRtcpPacket(std::move(packets));
 }

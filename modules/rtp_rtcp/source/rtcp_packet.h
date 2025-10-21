@@ -79,6 +79,12 @@ class RtcpPacket {
                       size_t max_length,
                       PacketReadyCallback callback) const = 0;
 
+  // Transport is capable of handling explicit congestion notification and the
+  // RTP packet should be sent as ect(1)
+  // https://www.rfc-editor.org/rfc/rfc9331.html
+  bool send_as_ect1() const { return send_as_ect1_; }
+  void set_send_as_ect1() { send_as_ect1_ = true; }
+
  protected:
   // Size of the rtcp common header.
   static constexpr size_t kHeaderLength = 4;
@@ -105,6 +111,7 @@ class RtcpPacket {
 
  private:
   uint32_t sender_ssrc_ = 0;
+  bool send_as_ect1_ = false;
 };
 }  // namespace rtcp
 }  // namespace webrtc
