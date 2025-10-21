@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6c1d155_4e9afb84",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T08:57:16Z",
+      "side": 1,
+      "message": "We still only update on received feedback. Feedback is sent approximately every 25ms.  But yes, maybe the factor is wrong for us.",
+      "parentUuid": "4581be12_3850fca5",
+      "range": {
+        "startLine": 100,
+        "startChar": 30,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "e36ea7e85d6cabf7e690692bd430168eba3c9b9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99bda652_96961d43",
         "filename": "modules/congestion_controller/scream/scream_v2.cc",
         "patchSetId": 6
@@ -94,6 +118,30 @@
       "writtenOn": "2025-10-16T07:49:31Z",
       "side": 1,
       "message": "What\u0027s the reason for increasing while we\u0027re also decreasing? Is the intention to limit the increases to once per RTT while there are congestion indications?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 19
+      },
+      "revId": "e36ea7e85d6cabf7e690692bd430168eba3c9b9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1371c029_58c89324",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T08:57:16Z",
+      "side": 1,
+      "message": "At equilibrium, there will be CE marks. The above code will then calculate how much the window should be reduced, while this part calculates how much it should increase. The result diff should be small. \n\nThis code ensure that reference window does not increase while we wait for the next time window we allow a decrease.",
+      "parentUuid": "99bda652_96961d43",
       "range": {
         "startLine": 191,
         "startChar": 0,
@@ -140,6 +188,30 @@
       "writtenOn": "2025-10-16T07:49:31Z",
       "side": 1,
       "message": "This is a rather large span?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 77
+      },
+      "revId": "e36ea7e85d6cabf7e690692bd430168eba3c9b9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09edd078_d52f0895",
+        "filename": "modules/congestion_controller/scream/scream_v2_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T08:57:16Z",
+      "side": 1,
+      "message": "yes, suggest we ignore adaption to loss for the time being.",
+      "parentUuid": "542215c5_60268bba",
       "range": {
         "startLine": 293,
         "startChar": 0,
