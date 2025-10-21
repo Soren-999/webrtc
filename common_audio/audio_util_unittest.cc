@@ -53,6 +53,7 @@ TEST(AudioUtilTest, FloatS16ToS16) {
   static constexpr size_t kSize = std::size(kInput);
   static_assert(std::size(kReference) == kSize);
   int16_t output[kSize];
+
   FloatS16ToS16(kInput, kSize, output);
   ExpectArraysEq(kReference, output, kSize);
 }
