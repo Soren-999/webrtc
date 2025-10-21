@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69595c68_4a15fccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-21T06:46:16Z",
+      "side": 1,
+      "message": "Just a couple of \"maybe do it later?\" notes...",
+      "revId": "488da9c29686b7393378804349a77e1f57a779d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe37f49_4bfaa3d6",
+        "filename": "p2p/base/stun_request.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-21T06:46:16Z",
+      "side": 1,
+      "message": "why not switch this to ArrayView\u003cuint8_t\u003e, avoiding the cast?\n(would require changing the type of RequestMap too, of course)\n\nOK to leave for a later CL....",
+      "revId": "488da9c29686b7393378804349a77e1f57a779d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae10d03a_5ee24a02",
+        "filename": "p2p/test/turn_server.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-21T06:46:16Z",
+      "side": 1,
+      "message": "These warnings \"feel\" like they should be a property of SendTo, not of TurnServer::Send.\n\nThere are 3 implementations of AsyncPacketSocket::SendTo - the most relevant one here might be the one in emulated_turn_server.cc.\nTODO is already present, so OK to leave this if you don\u0027t want to touch it now.",
+      "revId": "488da9c29686b7393378804349a77e1f57a779d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
