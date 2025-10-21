@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f2b9f0_45868d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-21T10:16:26Z",
+      "side": 1,
+      "message": "Thanks a lot for all the reviews here!\n\nThere are two large (in lines of code), but conceptually simple CLs left: `DecodabilitySimulator` and `RenderingSimulator`. Those two classes will connect all the previous classes, providing the end-goal of going from an RtcEventLog to a simulated stream of frames. I will send that out in a day or two.",
+      "revId": "5d2a4d7151f7a8ab8401342da5e420039ea2902a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a4cc5b_e93916b8",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-10-21T09:40:56Z",
       "side": 1,
       "message": "```suggestion\n// `log_timestamp` order, and provides the events to an underlying\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 53,
+        "endLine": 39,
+        "endChar": 63
+      },
+      "revId": "5d2a4d7151f7a8ab8401342da5e420039ea2902a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8f923e_812148c9",
+        "filename": "video/timing/simulator/rtc_event_log_driver.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-21T10:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a4cc5b_e93916b8",
       "range": {
         "startLine": 39,
         "startChar": 53,
@@ -47,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca7493b_4435444b",
+        "filename": "video/timing/simulator/rtc_event_log_driver.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-21T10:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c26ddf6_a772552c",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 3
+      },
+      "revId": "5d2a4d7151f7a8ab8401342da5e420039ea2902a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cd5e507_6513b024",
@@ -60,6 +125,30 @@
       "writtenOn": "2025-10-21T09:40:56Z",
       "side": 1,
       "message": "const?",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "5d2a4d7151f7a8ab8401342da5e420039ea2902a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645c35a9_3951310d",
+        "filename": "video/timing/simulator/test/parsed_rtc_event_log_builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-21T10:16:26Z",
+      "side": 1,
+      "message": "That\u0027s what I thought too, but it doesn\u0027t work:\n\n```\n../../video/timing/simulator/test/parsed_rtc_event_log_builder.cc:81:10: error: \u0027this\u0027 argument to member function \u0027CurrentTime\u0027 has type \u0027const SimulatedClock\u0027, but function is not marked const\n   81 |   return log_clock_.CurrentTime();\n```",
+      "parentUuid": "6cd5e507_6513b024",
       "range": {
         "startLine": 38,
         "startChar": 25,
