@@ -112,6 +112,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c381c7f_2d937a45",
+        "filename": "modules/remote_bitrate_estimator/congestion_control_feedback_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-21T14:33:37Z",
+      "side": 1,
+      "message": "So we want to handle scenario where sequence numbers jumped and stayed that way.\nAdded a detection mechanism for such scenario and reset the state in such case.\nSure, feedback for some packets would be lost, but I expect such event to be rare.",
+      "parentUuid": "bda3c48f_bd22b675",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "3d8628bebadea9ec43dae77f730a4e93606699d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29546e9d_ddc5bd36",
@@ -125,6 +149,30 @@
       "writtenOn": "2025-10-21T06:34:14Z",
       "side": 1,
       "message": "Suggest a test where sequence number gap is larger than 64 in both directions.",
+      "range": {
+        "startLine": 144,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "3d8628bebadea9ec43dae77f730a4e93606699d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec35ffa_019382b9",
+        "filename": "modules/remote_bitrate_estimator/congestion_control_feedback_tracker_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-21T14:33:37Z",
+      "side": 1,
+      "message": "added bunch of tests for small and large sequence number gaps both ways, ptal.",
+      "parentUuid": "29546e9d_ddc5bd36",
       "range": {
         "startLine": 144,
         "startChar": 5,
