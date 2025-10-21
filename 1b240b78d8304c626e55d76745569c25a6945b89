@@ -22,6 +22,30 @@
       },
       "revId": "1b240b78d8304c626e55d76745569c25a6945b89",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e2b4d4_93f9fb7b",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-21T15:52:39Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "42c7f1fc_3f518029",
+      "range": {
+        "startLine": 291,
+        "startChar": 40,
+        "endLine": 291,
+        "endChar": 50
+      },
+      "revId": "1b240b78d8304c626e55d76745569c25a6945b89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
