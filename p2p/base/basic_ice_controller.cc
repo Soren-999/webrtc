@@ -839,6 +839,19 @@ std::vector<const Connection*> BasicIceController::PruneConnections() {
     // weak. Otherwise, it may delete connections prematurely.
     if (best_conn && conn != best_conn && !best_conn->weak() &&
         CompareConnectionCandidates(best_conn, conn) >= 0) {
+      if (field_trials_->dont_prune_waiting_nat_connections) {
+        const auto conn_remote_type = conn->remote_candidate().type();
+        const auto is_potential_nat_conn =
+            conn_remote_type == IceCandidateType::kSrflx ||
+            conn_remote_type == IceCandidateType::kPrflx;
+        if (is_potential_nat_conn &&
+            conn->state() == IceCandidatePairState::WAITING) {
+          RTC_LOG(LS_VERBOSE)
+              << conn->ToString()
+              << ": Skip adding to prune list because check was not sent";
+          continue;
+        }
+      }
       connections_to_prune.push_back(conn);
     }
   }

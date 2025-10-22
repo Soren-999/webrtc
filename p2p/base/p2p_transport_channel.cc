@@ -747,6 +747,10 @@ void P2PTransportChannel::ParseFieldTrials(
       // Delay initial selection of connections, that are receiving.
       "initial_select_dampening_ping_received",
       &ice_field_trials_.initial_select_dampening_ping_received,
+      // Do not prune ICE pairs that are potentially behind NAT until a check
+      // has been sent.
+      "dont_prune_waiting_nat_connections",
+      &ice_field_trials_.dont_prune_waiting_nat_connections,
       // Reply that we support goog ping.
       "announce_goog_ping", &ice_field_trials_.announce_goog_ping,
       // Use goog ping if remote support it.
