@@ -50,6 +50,24 @@
       "message": "should this be `\u003c\u003d`?",
       "revId": "cc3a41a0a4890d0b39d7fcfc61b2acaf08b8ba27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d11d650_61de06e9",
+        "filename": "rtc_base/openssl_adapter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2025-10-22T19:30:12Z",
+      "side": 1,
+      "message": "Yes, it should be. Thanks for catching that!",
+      "parentUuid": "e5ce614e_6871f953",
+      "revId": "cc3a41a0a4890d0b39d7fcfc61b2acaf08b8ba27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
