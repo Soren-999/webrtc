@@ -612,9 +612,7 @@ TEST(L4STest, CallerAdaptsToLinkCapacity2MbpsRtt50msNoEcnWithScream) {
   SendMediaTestResult result = SendMediaInOneDirection(params);
   DataRate available_bwe = GetAvailableSendBitrate(result.caller_stats);
   EXPECT_GT(available_bwe, DataRate::KilobitsPerSec(1300));
-  // Encoder does not produce more than approximately 1.5Mbit/S.
-  // Scream allow ref window to increase to roughly 2x max seen data in flight.
-  EXPECT_LT(available_bwe, DataRate::KilobitsPerSec(3800));
+  EXPECT_LE(available_bwe, DataRate::KilobitsPerSec(2000));
 }
 
 TEST(L4STest, CallerAdaptsToLinkCapacity2MbpsRtt50msEcnWithScream) {
