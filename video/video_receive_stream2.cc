@@ -656,7 +656,7 @@ void VideoReceiveStream2::CalculateCorruptionScore(
     const VideoFrame& frame,
     const FrameInstrumentationData& frame_instrumentation_data,
     VideoContentType content_type) {
-  RTC_DCHECK_RUN_ON(&decode_sequence_checker_);
+  RTC_DCHECK_RUNS_SERIALIZED(&decode_callback_race_checker_);
   frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data, frame,
                                         content_type);
 }
