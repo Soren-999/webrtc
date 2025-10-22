@@ -40,6 +40,30 @@
       ],
       "revId": "7880b4f326de58c97998224ca6448b1b3fd43bfe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935591f9_fecbeaf4",
+        "filename": "infra/specs/mixins.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 6192
+      },
+      "writtenOn": "2025-10-22T09:15:54Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "8673200e_0c0882e5",
+      "range": {
+        "startLine": 283,
+        "startChar": 15,
+        "endLine": 283,
+        "endChar": 31
+      },
+      "revId": "7880b4f326de58c97998224ca6448b1b3fd43bfe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
