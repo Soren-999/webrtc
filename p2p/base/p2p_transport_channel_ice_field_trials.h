@@ -30,6 +30,10 @@ struct IceFieldTrials {
   // a better connection before starting.
   std::optional<int> initial_select_dampening;
 
+  // Do not prune ICE pairs that are potentially behind NAT until a check has
+  // been sent.
+  bool dont_prune_waiting_nat_connections = false;
+
   // If the connection has recevied a ping-request, delay by
   // maximum this delay. This will make media slower, but will
   // give us chance to find a better connection before starting.
