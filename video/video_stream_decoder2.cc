@@ -19,6 +19,7 @@
 #include "api/video_codecs/video_decoder.h"
 #include "modules/video_coding/video_receiver2.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "video/receive_statistics_proxy.h"
 
 namespace webrtc {
@@ -68,6 +69,11 @@ void VideoStreamDecoder::OnIncomingPayloadType(int payload_type) {
 void VideoStreamDecoder::OnDecoderInfoChanged(
     const VideoDecoder::DecoderInfo& decoder_info) {
   receive_stats_callback_->OnDecoderInfo(decoder_info);
+}
+
+void VideoStreamDecoder::OnSoftwareFallback(VideoDecoderFallbackReason reason) {
+  RTC_LOG(LS_ERROR) << "FIPPO FALLBACK";
+  video_receiver_->OnSoftwareFallback(reason);
 }
 
 }  // namespace internal

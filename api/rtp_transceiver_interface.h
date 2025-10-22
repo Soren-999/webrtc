@@ -25,6 +25,7 @@
 #include "api/rtp_sender_interface.h"
 #include "api/rtp_transceiver_direction.h"
 #include "api/scoped_refptr.h"
+#include "api/video_codecs/video_decoder.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -167,6 +168,9 @@ class RTC_EXPORT RtpTransceiverInterface : public RefCountInterface {
   // https://w3c.github.io/webrtc-extensions/#rtcrtptransceiver-interface
   virtual RTCError SetHeaderExtensionsToNegotiate(
       ArrayView<const RtpHeaderExtensionCapability> header_extensions) = 0;
+
+  virtual void RegisterSoftwareFallbackCallback(
+      DecodedImageCallback::SoftwareFallbackCallback callback) = 0;
 
  protected:
   ~RtpTransceiverInterface() override = default;

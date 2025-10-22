@@ -82,6 +82,8 @@ class VCMDecodedFrameCallback : public DecodedImageCallback {
                std::optional<int32_t> decode_time_ms,
                std::optional<uint8_t> qp) override;
 
+  void OnSoftwareFallback(VideoDecoderFallbackReason reason) override;
+
   void OnDecoderInfoChanged(const VideoDecoder::DecoderInfo& decoder_info);
 
   void Map(FrameInfo frameInfo);
