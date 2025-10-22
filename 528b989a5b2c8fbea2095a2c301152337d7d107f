@@ -103,6 +103,24 @@
       "parentUuid": "b6cd0606_fe710bee",
       "revId": "528b989a5b2c8fbea2095a2c301152337d7d107f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ed04d2_636a6604",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-22T07:59:06Z",
+      "side": 1,
+      "message": "Aye, spec issue filed and linked from the description.",
+      "parentUuid": "e7983aca_c496932f",
+      "revId": "528b989a5b2c8fbea2095a2c301152337d7d107f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
