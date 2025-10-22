@@ -33,6 +33,24 @@
       "message": "Try voting 0 and then +1 again to pick up the ReAuth?  If you continue to encounter this issue please file an issue at https://issues.chromium.org/issues/new?component\u003d1456702\u0026template\u003d2176581",
       "revId": "c407402250a31acaef60353173a983fa69e85a24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f200c8_eb911a0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3626756
+      },
+      "writtenOn": "2025-10-22T23:59:10Z",
+      "side": 1,
+      "message": "I think you may have run into crbug.com/454242000.  There\u0027s a fix pending, see bug for workarounds.",
+      "parentUuid": "441e433a_1d92d7a4",
+      "revId": "c407402250a31acaef60353173a983fa69e85a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
