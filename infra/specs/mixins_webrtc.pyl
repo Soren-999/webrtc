@@ -242,7 +242,7 @@
   'win11': {
     'swarming': {
       'dimensions': {
-        'os': 'Windows-11-22000'
+        'os': 'Windows-11'
       }
     }
   },
