@@ -270,13 +270,6 @@
   'webrtc-xctest': {
     'args': ['--xctest']
   },
-  'win10': {
-    'swarming': {
-      'dimensions': {
-        'os': 'Windows-10-19045'
-      }
-    }
-  },
   'win10-any': {
     'swarming': {
       'dimensions': {
