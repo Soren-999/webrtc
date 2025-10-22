@@ -16,6 +16,23 @@
       "message": "kron@ ptal, +brandtr@ as owner for the updated comment in api/video",
       "revId": "e9b0c5b6feb0b518b920ea838191fe2d4887dc4b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0a033b_4e64f5b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-10-22T11:18:30Z",
+      "side": 1,
+      "message": "LGTM!\n\nI didn\u0027t know about the RaceChecker, that seems very useful in situations like these.",
+      "revId": "e9b0c5b6feb0b518b920ea838191fe2d4887dc4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
