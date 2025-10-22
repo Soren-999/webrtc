@@ -16,6 +16,75 @@
       "message": "Please?",
       "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e884d74e_7a2e6c44",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-22T08:09:17Z",
+      "side": 1,
+      "message": "I\u0027d prefer using `config.default_pacing_time_window` here too.\n\n(The initializer statements are executed in declaration order, not the order in the initializer list. I think we have compiler warnings that would catch if the orders mismatch, but using the `config` directly removes any need to worry about this.)",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5915c346_751425ca",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-22T08:09:17Z",
+      "side": 1,
+      "message": "Explicitly initialize to PlusInfinity if this is the intended behavior?",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 26
+      },
+      "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3b5030_13b87d46",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-22T08:09:17Z",
+      "side": 1,
+      "message": "I guess we would never ramp up to 2x the max bitrate in most situations? Should there be some other condition to exit  the kReducedPacingWindow state if there are no CE-marked packets for some time?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 49
+      },
+      "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
