@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10390289_78ba3489",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-22T08:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e884d74e_7a2e6c44",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5915c346_751425ca",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d10964b_2e6d6de1",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-22T08:32:53Z",
+      "side": 1,
+      "message": "Really?  No, zero would be better.",
+      "parentUuid": "5915c346_751425ca",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 26
+      },
+      "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe3b5030_13b87d46",
         "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2025-10-22T08:09:17Z",
       "side": 1,
       "message": "I guess we would never ramp up to 2x the max bitrate in most situations? Should there be some other condition to exit  the kReducedPacingWindow state if there are no CE-marked packets for some time?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 49
+      },
+      "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa249d8_e8eeaf26",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-22T08:32:53Z",
+      "side": 1,
+      "message": "My thinking is that we only need to pace less strict again if max needed is reduced.  I.e we start sending qvga instead of HD and target rate is already high enough.\n\n10ms pacing window is not excessive I think.",
+      "parentUuid": "fe3b5030_13b87d46",
       "range": {
         "startLine": 183,
         "startChar": 0,
