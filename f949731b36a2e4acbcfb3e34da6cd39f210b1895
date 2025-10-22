@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1bbd327_3341b7cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-22T09:38:50Z",
+      "side": 1,
+      "message": "Checking if explict +1 clears review-enforcement",
+      "revId": "f949731b36a2e4acbcfb3e34da6cd39f210b1895",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
