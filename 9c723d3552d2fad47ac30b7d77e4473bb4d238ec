@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6adf927_e0e033ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-22T10:12:25Z",
+      "side": 1,
+      "message": "Not doing this gets a link error saying that a CallbackListReceivers function (created from a template) is not in the symbol table.",
+      "revId": "9c723d3552d2fad47ac30b7d77e4473bb4d238ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
