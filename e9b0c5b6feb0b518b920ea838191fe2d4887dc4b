@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e38dd3_9dc815b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-22T10:46:09Z",
+      "side": 1,
+      "message": "kron@ ptal, +brandtr@ as owner for the updated comment in api/video",
+      "revId": "e9b0c5b6feb0b518b920ea838191fe2d4887dc4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
