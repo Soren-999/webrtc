@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1d7dc02_54d7d803",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-22T09:16:01Z",
+      "side": 1,
+      "message": "I just wanted any default value. :)\n\nHowever, using Zero() means we\u0027ll always use the default_pacing_window_ if max_total_allocated_bitrate isn\u0027t configured. Is this the intent?",
+      "parentUuid": "5d10964b_2e6d6de1",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 26
+      },
+      "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe3b5030_13b87d46",
         "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
         "patchSetId": 2
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "My thinking is that we only need to pace less strict again if max needed is reduced.  I.e we start sending qvga instead of HD and target rate is already high enough.\n\n10ms pacing window is not excessive I think.",
       "parentUuid": "fe3b5030_13b87d46",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 49
+      },
+      "revId": "eac353591657dc24b8256b3fe3441e124fa6dd23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae019da_d34c8f48",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-10-22T09:16:01Z",
+      "side": 1,
+      "message": "Well, if we send QVGA with a high pacing rate, we\u0027ll send the entire frame in the first window anyway, no? To me, it seems this branch mostly has an effect when you increase the send rate again.\n\nIt also looks like if we manage to ramp up past the HD max_target_rate, then we\u0027ll never adapt the pacing window, no matter how high the l4s alpha is?",
+      "parentUuid": "efa249d8_e8eeaf26",
       "range": {
         "startLine": 183,
         "startChar": 0,
