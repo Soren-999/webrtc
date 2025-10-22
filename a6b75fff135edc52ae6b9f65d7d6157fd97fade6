@@ -39,6 +39,30 @@
       },
       "revId": "a6b75fff135edc52ae6b9f65d7d6157fd97fade6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06c086e_82db23de",
+        "filename": "modules/remote_bitrate_estimator/congestion_control_feedback_tracker_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-22T12:47:09Z",
+      "side": 1,
+      "message": "added a comment, but I do not want to add an expectation:\nalternative implementation might be smarter detecting large jump and avoid empty feedback in the first place.\n\nThis test ensures feedback is generated eventually, but it is still ok it if will be generated faster.",
+      "parentUuid": "8962e7d9_4ba6f645",
+      "range": {
+        "startLine": 308,
+        "startChar": 10,
+        "endLine": 308,
+        "endChar": 30
+      },
+      "revId": "a6b75fff135edc52ae6b9f65d7d6157fd97fade6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
