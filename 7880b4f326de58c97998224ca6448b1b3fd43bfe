@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8673200e_0c0882e5",
+        "filename": "infra/specs/mixins.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-10-22T09:09:01Z",
+      "side": 1,
+      "message": "There are no machines with this os (https://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dos%3AWindows-11-22000\u0026f\u003dpool%3Achromium.tests\u0026s\u003did).",
+      "range": {
+        "startLine": 283,
+        "startChar": 15,
+        "endLine": 283,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "333c9ff9_809baa86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/specs/mixins.pyl",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "        \u0027os\u0027: \u0027Windows-11\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7880b4f326de58c97998224ca6448b1b3fd43bfe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
