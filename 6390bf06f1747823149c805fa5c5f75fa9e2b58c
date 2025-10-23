@@ -16,6 +16,23 @@
       "message": "I assume you want to land this? +2",
       "revId": "6390bf06f1747823149c805fa5c5f75fa9e2b58c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad248310_78773084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-23T09:03:13Z",
+      "side": 1,
+      "message": "Not sure why it\u0027s not letting me +2 when there are 3 LGTMs. Do you need to re-stamp it?",
+      "revId": "6390bf06f1747823149c805fa5c5f75fa9e2b58c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
