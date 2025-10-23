@@ -1253,6 +1253,7 @@ RTCError MediaSessionDescriptionFactory::AddDataContentForOffer(
       data->set_sctp_init(sctp_factory_->GenerateConnectionToken(env_));
     }
   }
+  // This is where sctp-init will get plugged in.
 
   auto error = CreateContentOffer(media_description_options, session_options,
                                   RtpHeaderExtensions(), ssrc_generator(),
