@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79f8ceab_fc7797ca",
+        "filename": "common_audio/signal_processing/splitting_filter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-23T16:11:12Z",
+      "side": 1,
+      "message": "Yes, I would have liked to use that. But this is C-code (not C++) and from what I can tell I therefore cannot use std::clamp",
+      "parentUuid": "ed8cc396_07affd60",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 80
+      },
+      "revId": "3aa878da91bc76f34a2ad9fb34b1880edae0a01d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "663d4bac_0c436a2b",
         "filename": "modules/audio_processing/splitting_filter.cc",
         "patchSetId": 9
