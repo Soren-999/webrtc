@@ -33,6 +33,24 @@
       "message": "Not sure why it\u0027s not letting me +2 when there are 3 LGTMs. Do you need to re-stamp it?",
       "revId": "6390bf06f1747823149c805fa5c5f75fa9e2b58c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e1fc7a_9525c948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-23T09:07:52Z",
+      "side": 1,
+      "message": "Hovering over \"Review-Enforcement: Unsatisfied\" gives the message:\n\n\u003e Two trusted contributors must approve the change. Uploading the change or voting positively on Code-Review count as approval. For Google employees, using a trusted device is required (http://go/gerrit-onboarding#review-enforcement). For non-Google employees, ReAuth is required (https://chromium.googlesource.com/chromium/src/+/HEAD/docs/gerrit_reauth.md).\n\nSo... re-auth is required now. Can you take a look Shigemasa Watanabe?",
+      "parentUuid": "ad248310_78773084",
+      "revId": "6390bf06f1747823149c805fa5c5f75fa9e2b58c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
