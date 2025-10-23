@@ -108,7 +108,7 @@ TEST_F(PipeWireStreamTest, TestPipeWire) {
   waitStartStreamingEvent.Wait(kShortWait);
 
   Event frameRetrievedEvent;
-  EXPECT_CALL(*this, OnFrameRecorded).Times(6);
+  EXPECT_CALL(*this, OnFrameRecorded).Times(8);
   EXPECT_CALL(*this, OnDesktopFrameChanged)
       .Times(3)
       .WillRepeatedly([&frameRetrievedEvent] { frameRetrievedEvent.Set(); });
@@ -196,16 +196,46 @@ TEST_F(PipeWireStreamTest, TestPipeWire) {
       .WillOnce([&waitStreamParamChangedEvent1] {
         waitStreamParamChangedEvent1.Set();
       });
+  EXPECT_CALL(*this, OnStopStreaming);
   shared_screencast_stream_->UpdateScreenCastStreamFrameRate(0);
   waitStreamParamChangedEvent1.Wait(kShortWait);
+
+  // Record a frame in FakePipeWireStream
+  Event waitStartStreamingEvent2;
+  EXPECT_CALL(*this, OnStartStreaming).WillOnce([&waitStartStreamingEvent2] {
+    waitStartStreamingEvent2.Set();
+  });
+  Event emptyFrameEvent2;
+  EXPECT_CALL(*this, OnEmptyBuffer).WillOnce([&emptyFrameEvent2] {
+    emptyFrameEvent2.Set();
+  });
+  waitStartStreamingEvent2.Wait(kShortWait);
+  test_screencast_stream_provider_->RecordFrame(
+      red_color, TestScreenCastStreamProvider::EmptyData);
+  emptyFrameEvent2.Wait(kShortWait);
 
   EXPECT_CALL(*this, OnFrameRateChanged(22))
       .Times(1)
       .WillOnce([&waitStreamParamChangedEvent2] {
         waitStreamParamChangedEvent2.Set();
       });
+  EXPECT_CALL(*this, OnStopStreaming);
   shared_screencast_stream_->UpdateScreenCastStreamFrameRate(22);
   waitStreamParamChangedEvent2.Wait(kShortWait);
+
+  // Record a frame in FakePipeWireStream
+  Event waitStartStreamingEvent3;
+  EXPECT_CALL(*this, OnStartStreaming).WillOnce([&waitStartStreamingEvent3] {
+    waitStartStreamingEvent3.Set();
+  });
+  Event emptyFrameEvent3;
+  EXPECT_CALL(*this, OnEmptyBuffer).WillOnce([&emptyFrameEvent3] {
+    emptyFrameEvent3.Set();
+  });
+  waitStartStreamingEvent3.Wait(kShortWait);
+  test_screencast_stream_provider_->RecordFrame(
+      red_color, TestScreenCastStreamProvider::EmptyData);
+  emptyFrameEvent3.Wait(kShortWait);
 
   // Test disconnection from stream
   EXPECT_CALL(*this, OnStopStreaming);
