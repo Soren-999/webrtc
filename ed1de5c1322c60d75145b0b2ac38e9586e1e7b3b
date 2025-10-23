@@ -16,6 +16,23 @@
       "message": "Danil - would you mind approving? Suddenly needs two approvals.",
       "revId": "ed1de5c1322c60d75145b0b2ac38e9586e1e7b3b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8387400_e8c8af0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-23T09:53:08Z",
+      "side": 1,
+      "message": "rs lgtm",
+      "revId": "ed1de5c1322c60d75145b0b2ac38e9586e1e7b3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
