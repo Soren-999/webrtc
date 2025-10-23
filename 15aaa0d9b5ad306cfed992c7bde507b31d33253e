@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99e5708_752853ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-23T08:53:57Z",
+      "side": 1,
+      "message": "One comment then I can +1/+2 this",
+      "revId": "15aaa0d9b5ad306cfed992c7bde507b31d33253e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94405b42_bc331364",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2533,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-23T08:53:57Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is a valid concern, but just to be safe, can you guard against `stream_config-\u003epayload_type` having the value -1 (meaning missing)?\n```\n  if (stream_config-\u003epayload_type !\u003d -1) {\n    info.codec_name \u003d stream_config-\u003epayload_name;\n    info.codec_payload_type \u003d stream_config-\u003epayload_type;\n  } else {\n    info.codec_name \u003d \"\";\n    info.codec_payload_type \u003d std::nullopt;\n  }\n```\n\nBecause I noticed that DCHECK-crash here[1] and here[2] if payload type is non-null and the PT doesn\u0027t exist.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/rtc_stats_collector.cc;l\u003d795;drc\u003dc99aa55ee638df4d6f0073c5d950acbda6ab4c6d\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/rtc_stats_collector.cc;l\u003d462;drc\u003dc99aa55ee638df4d6f0073c5d950acbda6ab4c6d",
+      "fixSuggestions": [
+        {
+          "fixId": "779cee81_00495b5c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine.cc",
+              "range": {
+                "startLine": 2532,
+                "startChar": 0,
+                "endLine": 2534,
+                "endChar": 0
+              },
+              "replacement": "      if (stream_config-\u003epayload_type !\u003d -1) {\n        info.codec_name \u003d stream_config-\u003epayload_name;\n        info.codec_payload_type \u003d stream_config-\u003epayload_type;\n      } else {\n        info.codec_name \u003d \"\";\n        info.codec_payload_type \u003d std::nullopt;\n      }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15aaa0d9b5ad306cfed992c7bde507b31d33253e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
