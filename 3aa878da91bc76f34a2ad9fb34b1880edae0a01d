@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed8cc396_07affd60",
+        "filename": "common_audio/signal_processing/splitting_filter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-10-23T13:37:56Z",
+      "side": 1,
+      "message": "nit: Could this be a `std::clamp`?\n```\n    out_data[k++] \u003d std::clamp(filter2[i], -32768.0f, 32767.0f);\n    out_data[k++] \u003d std::clamp(filter1[i], -32768.0f, 32767.0f);\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 80
+      },
+      "revId": "3aa878da91bc76f34a2ad9fb34b1880edae0a01d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "663d4bac_0c436a2b",
         "filename": "modules/audio_processing/splitting_filter.cc",
         "patchSetId": 9
