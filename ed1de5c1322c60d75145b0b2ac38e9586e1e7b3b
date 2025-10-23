@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f4e43d_61eeb00e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-10-23T09:50:19Z",
+      "side": 1,
+      "message": "Danil - would you mind approving? Suddenly needs two approvals.",
+      "revId": "ed1de5c1322c60d75145b0b2ac38e9586e1e7b3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
