@@ -40,7 +40,9 @@ char kLSanDefaultSuppressions[] =
 
     // ========== Leaks in third-party code not shared with Chromium ===========
 
-    // None known so far.
+    // PipeWire/Wireplumber module loading leaks
+    "leak:pw_context_load_module\n"
+    "leak:pw_context_new\n"
 
     // ================ Leaks in WebRTC code ================
     // PLEASE DO NOT ADD SUPPRESSIONS FOR NEW LEAKS.
