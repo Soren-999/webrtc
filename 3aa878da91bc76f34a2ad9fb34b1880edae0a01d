@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b6221d_c271b41b",
+        "filename": "common_audio/signal_processing/splitting_filter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-23T16:14:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79f8ceab_fc7797ca",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 80
+      },
+      "revId": "3aa878da91bc76f34a2ad9fb34b1880edae0a01d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "663d4bac_0c436a2b",
@@ -78,6 +102,30 @@
       "writtenOn": "2025-10-23T13:27:47Z",
       "side": 1,
       "message": "nit: the `16` doesn\u0027t make sense any more",
+      "range": {
+        "startLine": 74,
+        "startChar": 54,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "3aa878da91bc76f34a2ad9fb34b1880edae0a01d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a4bdcb_87e317f1",
+        "filename": "modules/audio_processing/splitting_filter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-23T16:14:17Z",
+      "side": 1,
+      "message": "Hmm, I thought the 16 stood for 16 kHz. But I think you are right.\n\nI would prefer to keep them for now though, as there is an upcoming CL which uses a similar naming to distinguish the sample rates for the separate bands. \nWe can rename this in a follow-up CL.",
+      "parentUuid": "663d4bac_0c436a2b",
       "range": {
         "startLine": 74,
         "startChar": 54,
