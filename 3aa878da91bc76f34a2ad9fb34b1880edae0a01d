@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543b4b63_2148de35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-23T10:09:00Z",
+      "side": 1,
+      "message": "Thanks for the comments. Great find with the incorrect filter value being used in the clamping!",
+      "revId": "3aa878da91bc76f34a2ad9fb34b1880edae0a01d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

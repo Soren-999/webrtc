@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ee583ce_ab18d792",
+        "filename": "common_audio/signal_processing/splitting_filter.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-23T10:09:00Z",
+      "side": 1,
+      "message": "Since with this CL everything is now using floating point precision, I don\u0027t think that is needed (from what I can tell, the 0.5 is only used for getting the least-significant bit rounded correctly, and not for the clamping/saturation)",
+      "parentUuid": "47149219_01881615",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 30
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c981ea2_50ff4787",
         "filename": "common_audio/signal_processing/splitting_filter.c",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-23T09:29:56Z",
       "side": 1,
       "message": "filter1",
+      "range": {
+        "startLine": 202,
+        "startChar": 21,
+        "endLine": 202,
+        "endChar": 28
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa72efc_69b4547f",
+        "filename": "common_audio/signal_processing/splitting_filter.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-23T10:09:00Z",
+      "side": 1,
+      "message": "Ah! Thanks!!!! Great catch!",
+      "parentUuid": "4c981ea2_50ff4787",
       "range": {
         "startLine": 202,
         "startChar": 21,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "544d89a4_71529371",
+        "filename": "modules/audio_processing/splitting_filter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-23T10:09:00Z",
+      "side": 1,
+      "message": "No, I don\u0027t think we can since there is no guarantee that they are co-located. I.e., the data from channel 0 could be located in a different place than channel 1. \n\nThat means that passing both channels to WebRtcSpl_AnalysisQMF would required a more advanced construct than the current pointer and as WebRtcSpl_AnalysisQMF is still C-code I would like to avoid that due to the limitations imposed by it not being C++ code. \nIt would be a very good thing to do moving forward though but I think it should be done in another CL.",
+      "parentUuid": "2fe2a8a8_2e4313b0",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf3612e8_10ad67a0",
         "filename": "modules/audio_processing/splitting_filter.cc",
         "patchSetId": 8
@@ -100,6 +172,30 @@
       "writtenOn": "2025-10-23T09:29:56Z",
       "side": 1,
       "message": "cannot we pass directly bands-\u003echannels(0)[i] instead of those copies?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b544525_d955aa11",
+        "filename": "modules/audio_processing/splitting_filter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-23T10:09:00Z",
+      "side": 1,
+      "message": "Unfortunately that does not work with the current code as WebRtcSpl_SynthesisQMF modifies the content of the first two parameters as part of the processing (i.e., it uses those arrays to store intermediate processing results).\nThe reason why that is a problem is that the data pointed to by data-\u003echannels(0)[i] uses the same memory space as the data pointed to by bands-\u003echannels(0)[i] so using bands-\u003echannels(0)[i] directly as input parameter would corrupt the output content in data-\u003echannels(0)[i].\n\nThe current copies are definitely suboptimal but to avoid them WebRtcSpl_SynthesisQMF would have to be further rewritten, so it is a task for another CL.",
+      "parentUuid": "bf3612e8_10ad67a0",
       "range": {
         "startLine": 92,
         "startChar": 0,
