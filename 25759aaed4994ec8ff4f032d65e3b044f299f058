@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084d5a95_a8b9f3fe",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-23T16:40:23Z",
+      "side": 1,
+      "message": "this means that a remote answer which has sctp_init even though the offer does not have one will be silently ignored. Which seems ok for everything but metrics (in the next CL).\n\nWe could check for this condition above and return an error.",
+      "revId": "25759aaed4994ec8ff4f032d65e3b044f299f058",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
