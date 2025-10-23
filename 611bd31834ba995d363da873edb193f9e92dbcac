@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2c7ce0_2c8b78ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-23T09:29:56Z",
+      "side": 1,
+      "message": "Thanks for this CL.",
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47149219_01881615",
+        "filename": "common_audio/signal_processing/splitting_filter.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-23T09:29:56Z",
+      "side": 1,
+      "message": "do you want to include the 0.5f that was included in the fix version? 512/1024\nI particularly do not think it is important to include it.",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 30
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c981ea2_50ff4787",
+        "filename": "common_audio/signal_processing/splitting_filter.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-23T09:29:56Z",
+      "side": 1,
+      "message": "filter1",
+      "range": {
+        "startLine": 202,
+        "startChar": 21,
+        "endLine": 202,
+        "endChar": 28
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe2a8a8_2e4313b0",
+        "filename": "modules/audio_processing/splitting_filter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-23T09:29:56Z",
+      "side": 1,
+      "message": "cannot we pass bands-\u003echannels(0)[i] directly to the function WebRtcSpl_AnalysisQMF?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3612e8_10ad67a0",
+        "filename": "modules/audio_processing/splitting_filter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-23T09:29:56Z",
+      "side": 1,
+      "message": "cannot we pass directly bands-\u003echannels(0)[i] instead of those copies?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
