@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d5ad48_5ac5bc0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-23T10:17:46Z",
+      "side": 1,
+      "message": "+1 to check if review-enforcement is satisfied, but I do still want you to address my nit comment before +2",
+      "revId": "15aaa0d9b5ad306cfed992c7bde507b31d33253e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94405b42_bc331364",
