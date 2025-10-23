@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1832bd3a_501636b7",
+        "filename": "net/dcsctp/socket/dcsctp_socket_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3443,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-23T15:51:01Z",
+      "side": 1,
+      "message": "boivie@ I originally copied a \n`z \u003d MaybeHandoverSocket(std::move(z));`\nfrom your original CL but that does not seem to be needed?",
+      "revId": "ba3e739434c53d23571157a21d204b5972664dc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
