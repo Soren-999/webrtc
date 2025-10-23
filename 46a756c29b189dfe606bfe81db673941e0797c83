@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c5aebf_3aa20fb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-23T13:14:01Z",
+      "side": 1,
+      "message": "ptal at the general propagation path (through the CallStats)\n\nIf such path is ok, do I need to split this patch into several, or doing all steps is fine within the same patch?",
+      "revId": "46a756c29b189dfe606bfe81db673941e0797c83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
