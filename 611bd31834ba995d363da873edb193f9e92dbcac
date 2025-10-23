@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7787c13a_6b94f2f0",
+        "filename": "common_audio/signal_processing/splitting_filter.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-23T10:45:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ee583ce_ab18d792",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 30
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c981ea2_50ff4787",
@@ -159,6 +183,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e35f64_bad6d15a",
+        "filename": "modules/audio_processing/splitting_filter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-23T10:45:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "544d89a4_71529371",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf3612e8_10ad67a0",
@@ -196,6 +244,30 @@
       "side": 1,
       "message": "Unfortunately that does not work with the current code as WebRtcSpl_SynthesisQMF modifies the content of the first two parameters as part of the processing (i.e., it uses those arrays to store intermediate processing results).\nThe reason why that is a problem is that the data pointed to by data-\u003echannels(0)[i] uses the same memory space as the data pointed to by bands-\u003echannels(0)[i] so using bands-\u003echannels(0)[i] directly as input parameter would corrupt the output content in data-\u003echannels(0)[i].\n\nThe current copies are definitely suboptimal but to avoid them WebRtcSpl_SynthesisQMF would have to be further rewritten, so it is a task for another CL.",
       "parentUuid": "bf3612e8_10ad67a0",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "611bd31834ba995d363da873edb193f9e92dbcac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2737e3f3_928cf17b",
+        "filename": "modules/audio_processing/splitting_filter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-23T10:45:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b544525_d955aa11",
       "range": {
         "startLine": 92,
         "startChar": 0,
