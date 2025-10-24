@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e74507f_2e623ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-24T06:34:06Z",
+      "side": 1,
+      "message": "thanks for this CL.",
+      "revId": "23512b137de2e8820c8ad84bb2798e6317d984cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb73952_3ac4cb8e",
+        "filename": "modules/audio_processing/high_pass_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-24T06:34:06Z",
+      "side": 1,
+      "message": "can we add 0 before the .?, same with other coefficients.\nhttps://google.github.io/styleguide/cppguide.html#Floating_Literals",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "23512b137de2e8820c8ad84bb2798e6317d984cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9fa4fd_2fec88a8",
+        "filename": "modules/audio_processing/high_pass_filter_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-10-24T06:34:06Z",
+      "side": 1,
+      "message": "intentional?",
+      "range": {
+        "startLine": 139,
+        "startChar": 9,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "23512b137de2e8820c8ad84bb2798e6317d984cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
