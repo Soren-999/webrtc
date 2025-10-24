@@ -34,6 +34,24 @@
       "parentUuid": "c0b8c44d_3b553087",
       "revId": "9a16b1a38647bf7024aa5c794295697bd911699c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b264789_1e600a0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-10-24T08:00:38Z",
+      "side": 1,
+      "message": "Right, I should have realized that the symbols are missing missing because of the CIPD package. I have disabled the PipeWire tests on Linux-ASAN the same way as we already do for MSan and TSan.",
+      "parentUuid": "42fce641_a31a6b9d",
+      "revId": "9a16b1a38647bf7024aa5c794295697bd911699c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
