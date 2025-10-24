@@ -16,6 +16,24 @@
       "message": "The RTCReceivedRtpStreamStats is a parent dictionary of both \"inbound-rtp\" stats object (RTCInboundRtpStreamStats), i.e. locally received SSRCs, and \"remote-inbound-rtp\" (RTCRemoteInboundRtpStreamStats, i.e. \"remote endpoint\u0027s measurement metrics for a particular incoming RTP stream (corresponding to an outgoing RTP stream at the sending endpoint)\" which are updated locally based on RTCP RR reports (https://w3c.github.io/webrtc-stats/#remoteinboundrtpstats-dict*).\n\nThis CL looks good but it only does the plumbing for \"inbound-rtp\", is the \"remote-inbound-rtp\" also planned?\n\nImplementation would of course be different if you copy values from an RTCP report versus doing the accounting yourself locally even if the names of the metrics are the same",
       "revId": "ddcd1a4c3eb774fbbacaefe43211c4fbffc6d286",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2c65ef_c65d5b85",
+        "filename": "stats/rtcstats_objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-24T07:48:37Z",
+      "side": 1,
+      "message": "(We can certainly only expose inbound-rtp for now just making sure it\u0027s not a mistake that this is on RTCReceivedRtpStreamStats as opposed to RTCInboundRtpStreamStats)",
+      "parentUuid": "f185f95a_2f6c9c58",
+      "revId": "ddcd1a4c3eb774fbbacaefe43211c4fbffc6d286",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
