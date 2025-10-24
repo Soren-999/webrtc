@@ -88,6 +88,24 @@
       "parentUuid": "23d40b29_e5b81a4f",
       "revId": "ddcd1a4c3eb774fbbacaefe43211c4fbffc6d286",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30145c7_77ffc63f",
+        "filename": "stats/rtcstats_objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-24T10:04:23Z",
+      "side": 1,
+      "message": "Thank you for the code pointer.\nExposing this metric to the Web is likely in the scope of the issues.webrtc.org/437303401, but not currently in my plans.\n(also, I do not really know what are the plans regarding making RFC8888 default. These plans might depends on result of some experiments with it.)",
+      "parentUuid": "ef2850e2_db2cb254",
+      "revId": "ddcd1a4c3eb774fbbacaefe43211c4fbffc6d286",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
