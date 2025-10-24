@@ -55,7 +55,7 @@ class DecodabilitySimulator {
       }
       return size - prev.size;
     }
-    TimeDelta InterDepartureTime(const Frame& prev) {
+    TimeDelta InterDepartureTime(const Frame& prev) const {
       if (unwrapped_rtp_timestamp < 0 || prev.unwrapped_rtp_timestamp < 0) {
         return TimeDelta::PlusInfinity();
       }
