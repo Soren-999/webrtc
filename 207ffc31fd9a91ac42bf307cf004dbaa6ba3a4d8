@@ -1,0 +1,161 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184e3680_4aaa6beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-10-24T08:36:44Z",
+      "side": 1,
+      "message": "nits...",
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cc6906_42fcd3db",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-10-24T08:36:44Z",
+      "side": 1,
+      "message": "std::move ?",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4e76f702_9f656c3d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "    packet_options \u003d std::move(*next_packet_options_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e26b40f_b8323385",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-10-24T08:36:44Z",
+      "side": 1,
+      "message": "maybe clear next packet options if WriteAll fails ?",
+      "range": {
+        "startLine": 566,
+        "startChar": 19,
+        "endLine": 566,
+        "endChar": 39
+      },
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cf6084_b15b2098",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-10-24T08:36:44Z",
+      "side": 1,
+      "message": "let\u0027s add a TODO (on me??) make change the dtls_ interface so that it instead return an encrypted packet, rather than call the StreamInterfaceChannel::Write function. Such change would remove the need of the next_packet_options_",
+      "range": {
+        "startLine": 569,
+        "startChar": 23,
+        "endLine": 569,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e855df7_da82baa5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 566,
+                "startChar": 0,
+                "endLine": 566,
+                "endChar": 0
+              },
+              "replacement": "        // TODO(jonaso): Change the dtls_ interface so that it instead return an\n        // encrypted packet, rather than call the StreamInterfaceChannel::Write\n        // function. Such change would remove the need of the\n        // next_packet_options_.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6872f86f_194cd616",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-10-24T08:36:44Z",
+      "side": 1,
+      "message": "I suggest adding a 3:rd test,\none where the dtls-\u003esendpacket does not lead to a StreamInterface::Write (e.g due to an error?)\nand that the next dtls-\u003esendpacket then overwrite the stored options.",
+      "fixSuggestions": [
+        {
+          "fixId": "e1ab1620_bc48f845",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport_unittest.cc",
+              "range": {
+                "startLine": 657,
+                "startChar": 0,
+                "endLine": 657,
+                "endChar": 0
+              },
+              "replacement": "\n// Test that SendPacket fails when the underlying ICE transport is not writable,\n// and then succeeds after the ICE transport becomes writable.\nTEST_F(DtlsTransportInternalImplTest,\n       TestSendPacketFailsWhenIceNotWritableThenSucceeds) {\n  PrepareDtls(KT_DEFAULT);\n  // Negotiate roles and fingerprints, but don\u0027t connect the ICE transports yet.\n  Negotiate();\n\n  const size_t size \u003d 1000;\n  std::unique_ptr\u003cchar[]\u003e packet(new char[size]);\n  memset(packet.get(), 0, size);\n  packet[0] \u003d 0x00;\n  SetBE32(packet.get() + kPacketNumOffset, 0);\n\n  AsyncSocketPacketOptions packet_options;\n  packet_options.packet_id \u003d kFakePacketId;\n\n  // Attempt to send a packet before ICE is connected/writable.\n  // This should fail and return -1.\n  int rv \u003d client1_.dtls_transport()-\u003eSendPacket(packet.get(), size,\n                                                 packet_options, 0);\n  EXPECT_EQ(rv, -1);\n\n  // Now, connect the ICE transports and wait for DTLS to become writable.\n  EXPECT_TRUE(client1_.Connect(\u0026client2_, false));\n  EXPECT_TRUE(WaitUntil([\u0026] {\n    return client1_.dtls_transport()-\u003ewritable() \u0026\u0026\n           client2_.dtls_transport()-\u003ewritable();\n  }));\n\n  // Attempt to send the packet again. This should now succeed.\n  rv \u003d client1_.dtls_transport()-\u003eSendPacket(packet.get(), size,\n                                            packet_options, 0);\n  ASSERT_EQ(static_cast\u003csize_t\u003e(rv), size);\n\n  // Wait for the packet to be received by client2 to ensure it was sent.\n  client2_.ExpectPackets(size);\n  EXPECT_THAT(\n      webrtc::WaitUntil(\n          [\u0026] { return client2_.NumPacketsReceived(); }, Eq(1u),\n          {.timeout \u003d TimeDelta::Millis(kTimeout), .clock \u003d \u0026fake_clock_}),\n      IsRtcOk());\n\n  // Check the sent packet info on client1.\n  EXPECT_EQ(kFakePacketId, client1_.sent_packet().packet_id);\n  EXPECT_GE(client1_.sent_packet().send_time_ms, 0);\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
