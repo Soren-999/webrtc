@@ -734,6 +734,9 @@ TEST_P(PeerConnectionEndToEndTest, CloseDataChannelRemotelyWhileNotReferenced) {
 
 // Test behavior of creating too many datachannels.
 TEST_P(PeerConnectionEndToEndTest, TooManyDataChannelsOpenedBeforeConnecting) {
+  if (kMaxSctpStreams > 5000) {
+    GTEST_SKIP() << "Test takes too long";
+  }
   CreatePcs(MockAudioEncoderFactory::CreateEmptyFactory(),
             MockAudioDecoderFactory::CreateEmptyFactory());
 

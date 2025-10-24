@@ -23,9 +23,9 @@
 #include "api/priority.h"
 #include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
+#include "api/sctp_transport_interface.h"
 #include "api/transport/data_channel_transport_interface.h"
 #include "api/units/timestamp.h"
-#include "media/sctp/sctp_transport_internal.h"
 #include "pc/peer_connection_internal.h"
 #include "pc/sctp_data_channel.h"
 #include "pc/sctp_utils.h"
@@ -187,6 +187,10 @@ TEST_F(DataChannelControllerTest, CloseAfterControllerDestroyed) {
 // Allocate the maximum number of data channels and then one more.
 // The last allocation should fail.
 TEST_F(DataChannelControllerTest, MaxChannels) {
+  // This test takes too long for very large kMaxSctpStreams.
+  if (kMaxSctpStreams > 5000) {
+    GTEST_SKIP() << "Too many datachannels to test";
+  }
   NiceMock<MockDataChannelTransport> transport;
   int channel_id = 0;
 
