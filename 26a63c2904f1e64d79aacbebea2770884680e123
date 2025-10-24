@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2396875_c4997870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-10-24T06:51:50Z",
+      "side": 1,
+      "message": "Thanks! LGTM with a couple of comments. Also, aren\u0027t there any tests that need updating with this change?",
+      "revId": "26a63c2904f1e64d79aacbebea2770884680e123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e7b665_085fe225",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-10-24T06:51:50Z",
+      "side": 1,
+      "message": "Should we supply a couple of lines of documentation here? For instance:\n```\n# This trial forces APM to use 48kHz internal processing, overriding the\n# 32kHz default set through maximum_internal_processing_rate (in\n# audio_processing.h).\n````",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "26a63c2904f1e64d79aacbebea2770884680e123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2c1a39_e3198304",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-10-24T06:51:50Z",
+      "side": 1,
+      "message": "Although we reason about this as a kill switch, I think we could just as well see it as feature control switch, that we haven\u0027t used yet. When this is activated, we enforce 48 kHz sample rate, no matter what. So maybe name it `WebRTC-ApmEnforce48kHzProcessingRate` to avoid the double negatives?",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 63
+      },
+      "revId": "26a63c2904f1e64d79aacbebea2770884680e123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
