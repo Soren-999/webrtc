@@ -70,6 +70,24 @@
       "parentUuid": "d0b87dc5_c918415f",
       "revId": "ddcd1a4c3eb774fbbacaefe43211c4fbffc6d286",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2850e2_db2cb254",
+        "filename": "stats/rtcstats_objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-24T09:31:40Z",
+      "side": 1,
+      "message": "OK makes sense, +1\n\nNote that in order to expose these to the Web, a Chromium CL is also needed here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/peerconnection/rtc_stats_report.cc;l\u003d115;drc\u003d2d7b8dff239e4b4d53ec92413d62b089a828688a\n\nWould be good to have a WPT for \"this metric is collected\". Is negotiating \"RFC8888 CongestionControlFeedback\" something we\u0027re going to do by default or do apps have to ask for it?",
+      "parentUuid": "23d40b29_e5b81a4f",
+      "revId": "ddcd1a4c3eb774fbbacaefe43211c4fbffc6d286",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
