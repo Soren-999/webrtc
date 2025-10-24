@@ -33,6 +33,7 @@
 #include "p2p/test/fake_ice_transport.h"
 #include "pc/datagram_connection_internal.h"
 #include "pc/test/fake_rtc_certificate_generator.h"
+#include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/event.h"
 #include "rtc_base/gunit.h"
 #include "rtc_base/rtc_certificate.h"
@@ -214,6 +215,41 @@ TEST_F(DatagramConnectionTest, PacketsAreReceived) {
   // Process the message queue to ensure the packet is sent.
   Thread::Current()->ProcessMessages(0);
   ASSERT_TRUE(event.Wait(TimeDelta::Millis(1000)));
+}
+
+TEST_F(DatagramConnectionTest, SendPackets) {
+  CreateConnections();
+  Connect();
+  WAIT(conn1_->Writable() && conn2_->Writable(), 1000);
+
+  std::vector<std::vector<uint8_t>> data = {{1, 2, 3}, {4, 5, 6, 7}};
+  std::vector<ArrayView<const uint8_t>> buffers;
+  for (const auto& d : data) {
+    buffers.push_back(d);
+  }
+
+  Event event;
+  std::vector<std::vector<uint8_t>> received_packets;
+  EXPECT_CALL(*observer2_ptr_, OnPacketReceived(_, _))
+      .Times(2)
+      .WillRepeatedly(
+          [&](ArrayView<const uint8_t> received_data,
+              const DatagramConnection::Observer::PacketMetadata& metadata) {
+            received_packets.emplace_back(received_data.begin(),
+                                          received_data.end());
+            if (received_packets.size() == data.size()) {
+              event.Set();
+            }
+          });
+
+  conn1_->SendPackets(buffers);
+
+  // Process the message queue to ensure the packet is sent.
+  Thread::Current()->ProcessMessages(0);
+  ASSERT_TRUE(event.Wait(TimeDelta::Millis(1000)));
+  EXPECT_EQ(received_packets.size(), data.size());
+  EXPECT_EQ(received_packets[0], data[0]);
+  EXPECT_EQ(received_packets[1], data[1]);
 }
 
 TEST_F(DatagramConnectionTest, SendPacketFailsWhenNotWritable) {

@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
@@ -76,8 +77,15 @@ class RTC_EXPORT DatagramConnection : public RefCountInterface {
                                        const uint8_t* digest,
                                        size_t digest_len,
                                        SSLRole ssl_role) = 0;
+
   // SendPacket on this connection, returning whether the send succeeded.
+  // TODO(crbug.com/443019066): Remove in favour of SendPackets
   virtual bool SendPacket(ArrayView<const uint8_t> data) = 0;
+
+  // SendPacket a batch of packets, returning whether all sends succeeded.
+  // TODO(crbug.com/443019066): Provide per-packet send success feedback
+  // via Observer::OnSendError.
+  virtual void SendPackets(std::vector<ArrayView<const uint8_t>> payloads) = 0;
 
   // Initiate closing connection and releasing resources. Must be called before
   // destruction.

@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
@@ -59,6 +60,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
                                size_t digest_len,
                                SSLRole ssl_role) override;
   bool SendPacket(ArrayView<const uint8_t> data) override;
+  void SendPackets(std::vector<ArrayView<const uint8_t>> payloads) override;
 
   void Terminate(
       absl::AnyInvocable<void()> terminate_complete_callback) override;
@@ -82,6 +84,8 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
 #endif
 
  private:
+  bool SendPacket(ArrayView<const uint8_t> data, bool last_packet_in_batch);
+
   enum class State { kActive, kTerminated };
   State current_state_ = State::kActive;
 
