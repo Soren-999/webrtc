@@ -33,6 +33,41 @@
       "message": "would it not be possible to get the WriteAll to fail by\nmodifying the state (from the testcase) ?\nhaven\u0027t checked...but that would mean less code.\n\notherwise LGTM",
       "revId": "0e56e247b9237559534d2f8669fd1ecb366518c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21c5bdb_322eb75f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-24T18:41:54Z",
+      "side": 1,
+      "message": "Yeah, I was looking around for that kind of thing, but everything I could find that would trigger an initial error would also cause the connection to be closed before I could send another packet... This at least works and means we can add more tests other boringssl corner cases should they come up 😊",
+      "parentUuid": "41733872_9dc9695d",
+      "revId": "0e56e247b9237559534d2f8669fd1ecb366518c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a387342d_4f72bcc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-24T18:41:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0e56e247b9237559534d2f8669fd1ecb366518c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
