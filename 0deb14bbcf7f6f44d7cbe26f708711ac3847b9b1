@@ -16,6 +16,23 @@
       "message": "while I was at it ...",
       "revId": "0deb14bbcf7f6f44d7cbe26f708711ac3847b9b1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef09dc64_f5208fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-24T08:10:51Z",
+      "side": 1,
+      "message": "Chromium CL will follow shortly",
+      "revId": "0deb14bbcf7f6f44d7cbe26f708711ac3847b9b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
