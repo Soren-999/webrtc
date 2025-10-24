@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'bd1e13c9efc892dc178455cba93684ec82ca5c94',
+  'chromium_revision': 'fe62a57b98a749481de09d26ee50f9c5a0d8463d',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@37b8b8358e28c59f9fbd170b152a3156b2ee89d5',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@8ae70287bc1c623b8141ca29b21fb7513938fcc5',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@7ae788c037566bd1e0996b2b4660151dac9c575b',
+    'https://chromium.googlesource.com/chromium/src/testing@be87a6dde2ae81dcccaca2317ec12bd49dca7886',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@67e705488eb78e0d660ce8bfc38aebe368855ba7',
+    'https://chromium.googlesource.com/chromium/src/third_party@b942f1d5a1d78f31bada05ac0021d19e13f72c4f',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@187240970746d00bbd26b0f5873ed54d2477f9f3',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@62ce3fc3d6c12637c4a778736bd40482b1c47368',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@67171d5e61a15b49207d89493df1777304d0c1fe',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -593,7 +593,7 @@ deps = {
   'src/third_party/libFuzzer/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer.git@bea408a6e01f0f7e6c82a43121fe3af4506c932e',
   'src/third_party/fuzztest/src':
-    'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@342d4982c0df48c4ac325d822b465d1f7f5dce5c',
+    'https://chromium.googlesource.com/external/github.com/google/fuzztest.git@13b20cd73eb446afd47da44668746b05c47032a2',
   'src/third_party/libjpeg_turbo':
     'https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git@e14cbfaa85529d47f9f55b0f104a579c1061f9ad',
   'src/third_party/libsrtp':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@b7add7dd231d7baeb71eff15c221a584d60a6f3b',
+    'https://chromium.googlesource.com/chromium/src/tools@16ba3d6b44bfc71fe0cc0f48eb2f5ad25fc067be',
 
   'src/third_party/espresso': {
       'packages': [
