@@ -30,10 +30,15 @@ constexpr size_t kTwoBandFilterSamplesPerFrame = 320;
 
 SplittingFilter::SplittingFilter(size_t num_channels,
                                  size_t num_bands,
-                                 size_t /* num_frames */)
+                                 size_t /* num_frames */,
+                                 bool use_qmf_variant)
     : num_bands_(num_bands),
+      use_qmf_variant_(use_qmf_variant),
       two_bands_states_(num_bands_ == 2 ? num_channels : 0),
-      three_band_filter_banks_(num_bands_ == 3 ? num_channels : 0) {
+      three_band_filter_banks_(
+          num_bands_ == 3 && !use_qmf_variant_ ? num_channels : 0),
+      qmf_three_band_filter_banks_(
+          num_bands_ == 3 && use_qmf_variant_ ? num_channels : 0) {
   RTC_CHECK(num_bands_ == 2 || num_bands_ == 3);
 }
 
@@ -48,7 +53,11 @@ void SplittingFilter::Analysis(const ChannelBuffer<float>* data,
   if (bands->num_bands() == 2) {
     TwoBandsAnalysis(data, bands);
   } else if (bands->num_bands() == 3) {
-    ThreeBandsAnalysis(data, bands);
+    if (use_qmf_variant_) {
+      QmfThreeBandsAnalysis(data, bands);
+    } else {
+      ThreeBandsAnalysis(data, bands);
+    }
   }
 }
 
@@ -61,7 +70,11 @@ void SplittingFilter::Synthesis(const ChannelBuffer<float>* bands,
   if (bands->num_bands() == 2) {
     TwoBandsSynthesis(bands, data);
   } else if (bands->num_bands() == 3) {
-    ThreeBandsSynthesis(bands, data);
+    if (use_qmf_variant_) {
+      QmfThreeBandsSynthesis(bands, data);
+    } else {
+      ThreeBandsSynthesis(bands, data);
+    }
   }
 }
 
@@ -71,6 +84,9 @@ void SplittingFilter::TwoBandsAnalysis(const ChannelBuffer<float>* data,
   RTC_DCHECK_EQ(data->num_frames(), kTwoBandFilterSamplesPerFrame);
 
   for (size_t i = 0; i < two_bands_states_.size(); ++i) {
+    // Split the signal into two bands where
+    // -Band 0 contains the frequencies 0 to 8 kHz.
+    // -Band 1 contains the frequencies 16 to 8 kHz (in a flipped manner).
     std::array<std::array<float, kSamplesPerBand>, 2> bands16;
     WebRtcSpl_AnalysisQMF(data->channels(0)[i], data->num_frames(),
                           bands16[0].data(), bands16[1].data(),
@@ -139,6 +155,48 @@ void SplittingFilter::ThreeBandsSynthesis(const ChannelBuffer<float>* bands,
         ArrayView<float, ThreeBandFilterBank::kFullBandSize>(
             data->channels_view()[i].data(),
             ThreeBandFilterBank::kFullBandSize));
+  }
+}
+
+void SplittingFilter::QmfThreeBandsAnalysis(const ChannelBuffer<float>* data,
+                                            ChannelBuffer<float>* bands) {
+  RTC_DCHECK_EQ(qmf_three_band_filter_banks_.size(), data->num_channels());
+  RTC_DCHECK_LE(data->num_channels(), qmf_three_band_filter_banks_.size());
+  RTC_DCHECK_LE(data->num_channels(), bands->num_channels());
+  RTC_DCHECK_EQ(data->num_frames(), QmfThreeBandFilterBank::kFullBandSize);
+  RTC_DCHECK_EQ(bands->num_frames(), QmfThreeBandFilterBank::kFullBandSize);
+  RTC_DCHECK_EQ(bands->num_bands(), QmfThreeBandFilterBank::kNumBands);
+  RTC_DCHECK_EQ(bands->num_frames_per_band(),
+                QmfThreeBandFilterBank::kSplitBandSize);
+
+  for (size_t i = 0; i < qmf_three_band_filter_banks_.size(); ++i) {
+    qmf_three_band_filter_banks_[i].Analysis(
+        ArrayView<const float, QmfThreeBandFilterBank::kFullBandSize>(
+            data->channels_view()[i].data(),
+            QmfThreeBandFilterBank::kFullBandSize),
+        ArrayView<const ArrayView<float>, QmfThreeBandFilterBank::kNumBands>(
+            bands->bands_view(i).data(), QmfThreeBandFilterBank::kNumBands));
+  }
+}
+
+void SplittingFilter::QmfThreeBandsSynthesis(const ChannelBuffer<float>* bands,
+                                             ChannelBuffer<float>* data) {
+  RTC_DCHECK_LE(data->num_channels(), qmf_three_band_filter_banks_.size());
+  RTC_DCHECK_LE(data->num_channels(), bands->num_channels());
+  RTC_DCHECK_LE(data->num_channels(), qmf_three_band_filter_banks_.size());
+  RTC_DCHECK_EQ(data->num_frames(), QmfThreeBandFilterBank::kFullBandSize);
+  RTC_DCHECK_EQ(bands->num_frames(), QmfThreeBandFilterBank::kFullBandSize);
+  RTC_DCHECK_EQ(bands->num_bands(), QmfThreeBandFilterBank::kNumBands);
+  RTC_DCHECK_EQ(bands->num_frames_per_band(),
+                QmfThreeBandFilterBank::kSplitBandSize);
+
+  for (size_t i = 0; i < data->num_channels(); ++i) {
+    qmf_three_band_filter_banks_[i].Synthesis(
+        ArrayView<const ArrayView<float>, QmfThreeBandFilterBank::kNumBands>(
+            bands->bands_view(i).data(), QmfThreeBandFilterBank::kNumBands),
+        ArrayView<float, QmfThreeBandFilterBank::kFullBandSize>(
+            data->channels_view()[i].data(),
+            QmfThreeBandFilterBank::kFullBandSize));
   }
 }
 

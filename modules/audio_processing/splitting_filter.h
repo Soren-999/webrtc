@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "common_audio/channel_buffer.h"
+#include "modules/audio_processing/qmf_three_band_filter_bank.h"
 #include "modules/audio_processing/three_band_filter_bank.h"
 
 namespace webrtc {
@@ -43,7 +44,10 @@ struct TwoBandsStates {
 // used.
 class SplittingFilter {
  public:
-  SplittingFilter(size_t num_channels, size_t num_bands, size_t num_frames);
+  SplittingFilter(size_t num_channels,
+                  size_t num_bands,
+                  size_t num_frames,
+                  bool use_qmf_variant = true);
   ~SplittingFilter();
 
   void Analysis(const ChannelBuffer<float>* data, ChannelBuffer<float>* bands);
@@ -59,11 +63,17 @@ class SplittingFilter {
                           ChannelBuffer<float>* bands);
   void ThreeBandsSynthesis(const ChannelBuffer<float>* bands,
                            ChannelBuffer<float>* data);
+  void QmfThreeBandsAnalysis(const ChannelBuffer<float>* data,
+                             ChannelBuffer<float>* bands);
+  void QmfThreeBandsSynthesis(const ChannelBuffer<float>* bands,
+                              ChannelBuffer<float>* data);
   void InitBuffers();
 
   const size_t num_bands_;
+  const bool use_qmf_variant_;
   std::vector<TwoBandsStates> two_bands_states_;
   std::vector<ThreeBandFilterBank> three_band_filter_banks_;
+  std::vector<QmfThreeBandFilterBank> qmf_three_band_filter_banks_;
 };
 
 }  // namespace webrtc
