@@ -15,6 +15,7 @@
 #include <memory>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
@@ -216,11 +217,30 @@ bool DatagramConnectionInternal::SendPacket(ArrayView<const uint8_t> data) {
     return false;
   }
 
+  return SendPacket(data, /*last_packet_in_batch=*/true);
+}
+
+void DatagramConnectionInternal::SendPackets(
+    std::vector<ArrayView<const uint8_t>> payloads) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  if (current_state_ != State::kActive) {
+    return;
+  }
+  for (size_t i = 0; i < payloads.size(); ++i) {
+    SendPacket(payloads[i], /*last_packet_in_batch=*/i == payloads.size() - 1);
+  }
+}
+
+bool DatagramConnectionInternal::SendPacket(ArrayView<const uint8_t> data,
+                                            bool last_packet_in_batch) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  AsyncSocketPacketOptions options;
+  options.last_packet_in_batch = last_packet_in_batch;
+
   if (wire_protocol_ == WireProtocol::kDtls) {
     // Directly send the payload inside a DTLS packet.
     return dtls_transport_->internal()->SendPacket(
-        reinterpret_cast<const char*>(data.data()), data.size(),
-        AsyncSocketPacketOptions());
+        reinterpret_cast<const char*>(data.data()), data.size(), options);
   }
 
   if (!dtls_srtp_transport_->IsSrtpActive()) {
@@ -238,8 +258,7 @@ bool DatagramConnectionInternal::SendPacket(ArrayView<const uint8_t> data) {
   CopyOnWriteBuffer buffer = packet.Buffer();
   // Provide the flag PF_SRTP_BYPASS as these packets are being encrypted by
   // SRTP, so should bypass DTLS encryption.
-  return dtls_srtp_transport_->SendRtpPacket(&buffer,
-                                             AsyncSocketPacketOptions(),
+  return dtls_srtp_transport_->SendRtpPacket(&buffer, options,
                                              /*flags=*/PF_SRTP_BYPASS);
 }
 
