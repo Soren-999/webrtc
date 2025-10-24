@@ -142,6 +142,8 @@ TestScreenCastStreamProvider::~TestScreenCastStreamProvider() {
   if (pw_main_loop_) {
     pw_thread_loop_destroy(pw_main_loop_);
   }
+
+  pw_deinit();
 }
 
 void TestScreenCastStreamProvider::RecordFrame(RgbaColor rgba_color,

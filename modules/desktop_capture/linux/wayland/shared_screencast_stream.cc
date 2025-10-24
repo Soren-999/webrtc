@@ -640,6 +640,8 @@ void SharedScreenCastStreamPrivate::StopAndCleanupStream() {
 
   pw_thread_loop_destroy(pw_main_loop_);
   pw_main_loop_ = nullptr;
+
+  pw_deinit();
 }
 
 std::unique_ptr<SharedDesktopFrame>

@@ -369,6 +369,8 @@ void PipeWireSession::StopPipeWire() {
     pw_thread_loop_destroy(pw_main_loop_);
     pw_main_loop_ = nullptr;
   }
+
+  pw_deinit();
 }
 
 RTC_NO_SANITIZE("cfi-icall")
