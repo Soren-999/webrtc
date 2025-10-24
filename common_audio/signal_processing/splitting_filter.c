@@ -23,7 +23,7 @@ enum {
 
 // QMF filter coefficients.
 static const float WebRtcSpl_kAllPassFilter1[3] = {0.0979309082f, 0.5643005371f,
-                                                   0.8737335205f};
+                                                  0.8737335205f};
 static const float WebRtcSpl_kAllPassFilter2[3] = {
     0.32551574707f, 0.74862670898f, 0.96145629882f};
 
@@ -33,15 +33,15 @@ static const float WebRtcSpl_kAllPassFilter2[3] = {
 // Allpass filter used by the analysis and synthesis parts of the QMF filter.
 //
 // Input:
-//    - in_data             : Input data sequence
+//    - in_data             : Input data sequence (Q10)
 //    - data_length         : Length of data sequence (>2)
-//    - filter_coefficients : Filter coefficients
+//    - filter_coefficients : Filter coefficients (length 3, Q16)
 //
 // Input & Output:
-//    - filter_state        : Filter state
+//    - filter_state        : Filter state (length 6, Q10).
 //
 // Output:
-//    - out_data            : Output data sequence, length equal to
+//    - out_data            : Output data sequence (Q10), length equal to
 //                            `data_length`
 //
 
@@ -146,7 +146,7 @@ void WebRtcSpl_AnalysisQMF(const float* in_data,
   RTC_DCHECK_EQ(0, in_data_length % 2);
   RTC_DCHECK_LE(band_length, kMaxBandFrameLength);
 
-  // Split even and odd samples.
+  // Split even and odd samples. Also shift them to Q10.
   for (i = 0, k = 0; i < band_length; i++, k += 2) {
     half_in2[i] = in_data[k];
     half_in1[i] = in_data[k + 1];
@@ -160,9 +160,13 @@ void WebRtcSpl_AnalysisQMF(const float* in_data,
 
   // Take the sum and difference of filtered version of odd and even
   // branches to get upper & lower band.
+  if (low_band != NULL) {
+    for (i = 0; i < band_length; i++) {
+      low_band[i] = (filter1[i] + filter2[i])* 0.5f;
+    }
+  }
   for (i = 0; i < band_length; i++) {
-    low_band[i] = (filter1[i] + filter2[i]) * 0.5f;
-    high_band[i] = (filter1[i] - filter2[i]) * 0.5f;
+    high_band[i] = (filter1[i] - filter2[i])* 0.5f;
   }
 }
 
@@ -181,10 +185,18 @@ void WebRtcSpl_SynthesisQMF(const float* low_band,
   RTC_DCHECK_LE(band_length, kMaxBandFrameLength);
 
   // Obtain the sum and difference channels out of upper and lower-band
-  // channels.
-  for (i = 0; i < band_length; i++) {
-    half_in1[i] = low_band[i] + high_band[i];
-    half_in2[i] = low_band[i] - high_band[i];
+  // channels. Also shift to Q10 domain.
+  if (low_band == NULL) {
+    for (i = 0; i < band_length; i++) {
+      half_in1[i] = high_band[i];
+      half_in2[i] = - high_band[i];
+    }
+  }
+  else {
+    for (i = 0; i < band_length; i++) {
+      half_in1[i] = low_band[i] + high_band[i];
+      half_in2[i] = low_band[i] - high_band[i];
+    }
   }
 
   // all-pass filter the sum and difference channels
@@ -194,11 +206,12 @@ void WebRtcSpl_SynthesisQMF(const float* low_band,
                        WebRtcSpl_kAllPassFilter1, filter_state2);
 
   // The filtered signals are even and odd samples of the output. Combine
-  // them and take care of saturation.
+  // them. The signals are Q10 should shift them back to Q0 and take care of
+  // saturation.
   for (i = 0, k = 0; i < band_length; i++) {
     out_data[k++] = filter2[i] > -32768.0f ?
                     (filter2[i] < 32767.0f ? filter2[i] : 32767.0f) : -32768.0f;
     out_data[k++] = filter1[i] > -32768.0f ?
-                    (filter1[i] < 32767.0f ? filter1[i] : 32767.0f) : -32768.0f;
+                    (filter2[i] < 32767.0f ? filter1[i] : 32767.0f) : -32768.0f;
   }
 }

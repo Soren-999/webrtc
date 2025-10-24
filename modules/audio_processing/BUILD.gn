@@ -48,6 +48,8 @@ rtc_library("audio_buffer") {
   sources = [
     "audio_buffer.cc",
     "audio_buffer.h",
+    "qmf_three_band_filter_bank.cc",
+    "qmf_three_band_filter_bank.h",
     "splitting_filter.cc",
     "splitting_filter.h",
     "three_band_filter_bank.cc",
