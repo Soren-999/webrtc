@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78a0a81_57ecc5a7",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-24T15:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cc6906_42fcd3db",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 42
+      },
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e26b40f_b8323385",
@@ -72,6 +96,30 @@
       "writtenOn": "2025-10-24T08:36:44Z",
       "side": 1,
       "message": "maybe clear next packet options if WriteAll fails ?",
+      "range": {
+        "startLine": 566,
+        "startChar": 19,
+        "endLine": 566,
+        "endChar": 39
+      },
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e055481a_655a788a",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-24T15:18:49Z",
+      "side": 1,
+      "message": "Good thinking. Done.",
+      "parentUuid": "4e26b40f_b8323385",
       "range": {
         "startLine": 566,
         "startChar": 19,
@@ -123,6 +171,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24af47cf_61582dd7",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-24T15:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08cf6084_b15b2098",
+      "range": {
+        "startLine": 569,
+        "startChar": 23,
+        "endLine": 569,
+        "endChar": 31
+      },
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6872f86f_194cd616",
@@ -154,6 +226,24 @@
           ]
         }
       ],
+      "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c0eafa_47494c43",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-24T15:18:49Z",
+      "side": 1,
+      "message": "SG, definitely worth testing. I couldn\u0027t find a way of getting dtls_-\u003eWriteAll() to fail without causing the entire connection to fail, so ended up creating a full FakeSSLStreamAdapter and injecting it... Covered now!",
+      "parentUuid": "6872f86f_194cd616",
       "revId": "207ffc31fd9a91ac42bf307cf004dbaa6ba3a4d8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
