@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c540681_5ada5d8d",
+        "filename": "modules/audio_processing/high_pass_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-24T09:02:53Z",
+      "side": 1,
+      "message": "Thanks! Well spotted!!!",
+      "parentUuid": "acb73952_3ac4cb8e",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "23512b137de2e8820c8ad84bb2798e6317d984cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b9fa4fd_2fec88a8",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-24T06:34:06Z",
       "side": 1,
       "message": "intentional?",
+      "range": {
+        "startLine": 139,
+        "startChar": 9,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "23512b137de2e8820c8ad84bb2798e6317d984cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e593f64_f1d42ddb",
+        "filename": "modules/audio_processing/high_pass_filter_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-24T09:02:53Z",
+      "side": 1,
+      "message": "Sorry, I should have commented on that. I now added a clarifying comment on the importance of the length of this vector. \n\nIt is intentional and the reason why I had to increase it is that the test includes the initial convergence phase of the high-pass filter, which impacts the estimated attenuation. With the new, 3-biquad, highpass filter that convergence phase is longer, which causes the test to fail, even though the desired attenuation of DC is achieved (the attenuation is actually higher with the new filter than with the old filter but the test did not properly verify that)",
+      "parentUuid": "9b9fa4fd_2fec88a8",
       "range": {
         "startLine": 139,
         "startChar": 9,
