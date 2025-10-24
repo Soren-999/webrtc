@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9c2432_57d82139",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-10-24T17:20:29Z",
+      "side": 1,
+      "message": "build/test changes look alright. Deferring to Jeremy or Mirko about the bots.",
+      "revId": "c5c6257c45ac290a92790db6f24f4af3d778ad8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bdcc033_2c224f58",
