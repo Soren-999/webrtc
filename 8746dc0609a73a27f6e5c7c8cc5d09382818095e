@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48eb5e0f_0e5f0213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-24T11:43:00Z",
+      "side": 1,
+      "message": "I think this is the last test that relies RtcEvent constructor setting timestamp.",
+      "revId": "8746dc0609a73a27f6e5c7c8cc5d09382818095e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
