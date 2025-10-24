@@ -33,6 +33,23 @@
       "message": "Chromium CL will follow shortly",
       "revId": "0deb14bbcf7f6f44d7cbe26f708711ac3847b9b1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b56ecd6_410849d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-10-24T09:25:37Z",
+      "side": 1,
+      "message": "LGTM! Don\u0027t forget to update the corresponding enum on the Chromium side.",
+      "revId": "0deb14bbcf7f6f44d7cbe26f708711ac3847b9b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
