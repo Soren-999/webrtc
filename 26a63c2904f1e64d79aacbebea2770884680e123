@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a7a3fe_f287a80c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-24T08:47:28Z",
+      "side": 1,
+      "message": "Thanks!\nNo, no existing tests are affected by the change. The reason is that the tests enforce a maximum internal processing rate (via the config parameter) to ensure that also 48 kHz is properly tested. \n\nNote that there are existing tests that verify the case where a 48 kHz input is downsampled internally to 32 kHz (e.g., tests where the output sample rate is 32 kHz) so I think the concept introduced herein was already before included in tests.",
+      "parentUuid": "a2396875_c4997870",
+      "revId": "26a63c2904f1e64d79aacbebea2770884680e123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e7b665_085fe225",
@@ -59,6 +77,54 @@
         "startChar": 16,
         "endLine": 50,
         "endChar": 63
+      },
+      "revId": "26a63c2904f1e64d79aacbebea2770884680e123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630dbae1_35a080cf",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-24T08:47:28Z",
+      "side": 1,
+      "message": "Thanks! Yes, that was much better!",
+      "parentUuid": "ca2c1a39_e3198304",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 63
+      },
+      "revId": "26a63c2904f1e64d79aacbebea2770884680e123",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb360f2_342fa70e",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-10-24T08:47:28Z",
+      "side": 1,
+      "message": "Yes, that would be good but there are no other field trials that have done that. Maybe therefore better to have the bug provide the documentation?",
+      "parentUuid": "b8e7b665_085fe225",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 14
       },
       "revId": "26a63c2904f1e64d79aacbebea2770884680e123",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
