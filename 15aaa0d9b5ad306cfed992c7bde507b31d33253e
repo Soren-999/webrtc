@@ -86,6 +86,24 @@
       ],
       "revId": "15aaa0d9b5ad306cfed992c7bde507b31d33253e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95497261_c0ad975c",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2533,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-10-24T14:58:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "94405b42_bc331364",
+      "revId": "15aaa0d9b5ad306cfed992c7bde507b31d33253e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
