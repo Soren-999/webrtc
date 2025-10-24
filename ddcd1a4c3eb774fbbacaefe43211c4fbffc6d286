@@ -34,6 +34,24 @@
       "parentUuid": "f185f95a_2f6c9c58",
       "revId": "ddcd1a4c3eb774fbbacaefe43211c4fbffc6d286",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b87dc5_c918415f",
+        "filename": "stats/rtcstats_objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-24T08:56:23Z",
+      "side": 1,
+      "message": "You right, this expose only \"inbound-rtp\", I\u0027ve updated signature of the new AppendCallStats helper to reflect that.\n\nWith your comment now I do plan to eventually implement and then expose \"remote-inbound-rtp\" too.\n(I was already planning to collect \nhttps://w3c.github.io/webrtc-stats/#dom-rtcremoteinboundrtpstreamstats-packetswithbleachedect1marking\nbut seems would need to collect more from the same incoming feedback reports)",
+      "parentUuid": "3a2c65ef_c65d5b85",
+      "revId": "ddcd1a4c3eb774fbbacaefe43211c4fbffc6d286",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
