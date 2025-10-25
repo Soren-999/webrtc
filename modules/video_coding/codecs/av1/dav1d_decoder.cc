@@ -214,12 +214,35 @@ int32_t Dav1dDecoder::Decode(const EncodedImage& encoded_image,
     return WEBRTC_VIDEO_CODEC_ERROR;
   }
 
+  // AV1 color space defines match ISO 23001-8:2016 via ISO/IEC 23091-4/ITU-T
+  // H.273. https://aomediacodec.github.io/av1-spec/#color-config-semantics
+  ColorSpace::PrimaryID primaries = ColorSpace::PrimaryID::kUnspecified;
+  if (dav1d_picture.seq_hdr->pri != DAV1D_COLOR_PRI_RESERVED) {
+    primaries = static_cast<ColorSpace::PrimaryID>(dav1d_picture.seq_hdr->pri);
+  }
+
+  ColorSpace::TransferID transfer = ColorSpace::TransferID::kUnspecified;
+  if (dav1d_picture.seq_hdr->trc != DAV1D_TRC_RESERVED) {
+    transfer = static_cast<ColorSpace::TransferID>(dav1d_picture.seq_hdr->trc);
+  }
+
+  ColorSpace::MatrixID matrix = ColorSpace::MatrixID::kUnspecified;
+  if (dav1d_picture.seq_hdr->mtrx != DAV1D_MC_RESERVED) {
+    matrix = static_cast<ColorSpace::MatrixID>(dav1d_picture.seq_hdr->mtrx);
+  }
+
+  ColorSpace::RangeID range = dav1d_picture.seq_hdr->color_range
+                                  ? ColorSpace::RangeID::kFull
+                                  : ColorSpace::RangeID::kLimited;
+
+  ColorSpace color_space(primaries, transfer, matrix, range);
+
   VideoFrame decoded_frame =
       VideoFrame::Builder()
           .set_video_frame_buffer(wrapped_buffer)
           .set_rtp_timestamp(encoded_image.RtpTimestamp())
           .set_ntp_time_ms(encoded_image.ntp_time_ms_)
-          .set_color_space(encoded_image.ColorSpace())
+          .set_color_space(color_space)
           .build();
 
   // Corresponds to QP_base in
