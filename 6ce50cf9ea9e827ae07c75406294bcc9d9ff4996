@@ -16,6 +16,40 @@
       "message": "Harald, could you take a look? Thanks!",
       "revId": "6ce50cf9ea9e827ae07c75406294bcc9d9ff4996",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a65fdf_903fc76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-25T10:01:15Z",
+      "side": 1,
+      "message": "This makes sense. Async is better. Have we updated the Javascript APIs to use async feedback?\n(layering sync on async or vice versa is not something we should do lightly)",
+      "revId": "6ce50cf9ea9e827ae07c75406294bcc9d9ff4996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1b1022_7c639b01",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-25T10:01:15Z",
+      "side": 1,
+      "message": "```suggestion\n    // performed, the caller is responsible for ensuring uniqueness and handing\n```",
+      "revId": "6ce50cf9ea9e827ae07c75406294bcc9d9ff4996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
