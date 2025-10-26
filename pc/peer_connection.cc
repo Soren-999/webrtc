@@ -324,6 +324,8 @@ RTCErrorOr<PeerConnectionInterface::RTCConfiguration> ApplyConfiguration(
   modified_config.turn_logging_id = configuration.turn_logging_id;
   modified_config.stable_writable_connection_ping_interval_ms =
       configuration.stable_writable_connection_ping_interval_ms;
+  modified_config.always_negotiate_data_channels =
+      configuration.always_negotiate_data_channels;
   if (configuration != modified_config) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_MODIFICATION,
                          "Modifying the configuration in an unsupported way.");
@@ -1586,7 +1588,7 @@ RTCError PeerConnection::SetConfiguration(
   }
 
   // Create a new, configuration object whose Ice config will have been
-  // validated..
+  // validated...
   RTCErrorOr<RTCConfiguration> validated_config =
       ApplyConfiguration(configuration, configuration_);
   if (!validated_config.ok()) {
