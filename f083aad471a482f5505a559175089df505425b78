@@ -103,6 +103,24 @@
       "parentUuid": "b14b8e9e_33bba4ae",
       "revId": "f083aad471a482f5505a559175089df505425b78",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7f07ef_6574fbb7",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-27T09:56:18Z",
+      "side": 1,
+      "message": "Ah, I was reading the code wrong. It is \"if something else is modified\", not \"if one of these is modified\". Sorry.",
+      "parentUuid": "1b7c0ffb_62f60b57",
+      "revId": "f083aad471a482f5505a559175089df505425b78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
