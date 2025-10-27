@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb81e1a_8a5ebb1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-27T08:01:38Z",
+      "side": 1,
+      "message": "Probably good to wait for the cut.",
+      "parentUuid": "61c62236_8a20c49b",
+      "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "65c2225d_62ae7894",
@@ -31,6 +49,23 @@
       "writtenOn": "2025-10-24T12:43:36Z",
       "side": 1,
       "message": "Back to my old haunts of the payload type munging....",
+      "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfaa249_a6ac84e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-27T08:01:38Z",
+      "side": 1,
+      "message": "Thanks! Will fix the error-return, add TODOs, and wait for the cut.",
       "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -54,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f217509_2072aa1b",
+        "filename": "media/base/codec_list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-27T08:01:38Z",
+      "side": 1,
+      "message": "\"change in existing behavior in production\" argument.... TODO to change to CHECK as separate change?",
+      "parentUuid": "4b0ec17c_51c402e8",
+      "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff21a72d_1e50657b",
         "filename": "pc/codec_vendor.cc",
         "patchSetId": 3
@@ -71,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31e7b41b_bd6c19c6",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-27T08:01:38Z",
+      "side": 1,
+      "message": "The reason to stop is that if we have 120/121/122 and 121 is invalud, we\u0027ll end up with a vector consisting of 120/122, which will give a different RED configuration.\n\nReturning an errorOr seems like a better move, will do that.",
+      "parentUuid": "ff21a72d_1e50657b",
+      "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "179e3bf1_9086a1e3",
         "filename": "pc/codec_vendor.cc",
         "patchSetId": 3
@@ -82,6 +153,24 @@
       "writtenOn": "2025-10-27T07:36:01Z",
       "side": 1,
       "message": "Or CHECK-crash if this really is impossible?",
+      "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b76dc28_beb35c81",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-27T08:01:38Z",
+      "side": 1,
+      "message": "I\u0027m not confident enough in our codec matchers to say that it\u0027s flat-out impossible.... same argument as above, perhaps CHECK-later?",
+      "parentUuid": "179e3bf1_9086a1e3",
       "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
