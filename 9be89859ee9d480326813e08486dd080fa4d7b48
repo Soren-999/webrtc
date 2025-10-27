@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32908eec_7012ffaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-27T22:00:28Z",
+      "side": 1,
+      "message": "Is this a reasonable workaround as an alternative to fixing the sigslot issue?",
+      "revId": "9be89859ee9d480326813e08486dd080fa4d7b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
