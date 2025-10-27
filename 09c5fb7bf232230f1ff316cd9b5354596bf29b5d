@@ -16,6 +16,29 @@
       "message": "Thanks for the patch! Overall looks fine, but two things:\n\n1) File a bug about this if one does not already exist and linked to it with `Bug:`\n2) Add a unit test covering this case.\n\n+ilnik@ who has more recent knowledge in this area.",
       "revId": "09c5fb7bf232230f1ff316cd9b5354596bf29b5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b7854f_be49fb03",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-27T09:28:27Z",
+      "side": 1,
+      "message": "Is this `static_cast` even correct? Are the numbers in the av1 spec matching the constants in webrtc enum one to one?\n\nEven if it was correct, I would preffer some switch/case functions implemented and used here, because what if somone decides to add an new value in one of the two enums in the future?",
+      "range": {
+        "startLine": 221,
+        "startChar": 16,
+        "endLine": 221,
+        "endChar": 78
+      },
+      "revId": "09c5fb7bf232230f1ff316cd9b5354596bf29b5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
