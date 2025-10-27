@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7451978e_1a3ca8f5",
+        "filename": "modules/video_coding/generic_decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-10-27T12:07:05Z",
+      "side": 1,
+      "message": "I have come to realize this check also fixes other codecs than AV1, where `frame_info-\u003ecolor_space` would overwrite a valid value with `nullopt`, e.g. the H264 decoder which is also explicitly sets the color space on the decoded frame.\n\nAlso I\u0027d appreciate some assistance with the unit tests, what I should test for and where I should put the tests.",
+      "revId": "a146b5e70a90eb3c34efaf2698be97cb3fe5158f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
