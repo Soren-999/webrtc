@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36fe49a_6a57d5a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-27T08:13:42Z",
+      "side": 1,
+      "message": "I\u0027ve not implemented any feedback in chromium yet, so we soon will use async 😊\n\nSpec discussion-wise, all of our proposals use the `sequence\u003cRtcPacketSentInfo\u003e getPacketSentInfo();` shape to allow JS to get batches of send outcomes asynchronously after the send calls.",
+      "parentUuid": "70a65fdf_903fc76b",
+      "revId": "6ce50cf9ea9e827ae07c75406294bcc9d9ff4996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af1b1022_7c639b01",
