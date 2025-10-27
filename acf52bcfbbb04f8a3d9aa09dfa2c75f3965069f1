@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4e63c3b2_2c26f36d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-27T08:32:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5cb81e1a_8a5ebb1b",
+      "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "65c2225d_62ae7894",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "\"change in existing behavior in production\" argument.... TODO to change to CHECK as separate change?",
       "parentUuid": "4b0ec17c_51c402e8",
+      "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086fd38a_a420aff8",
+        "filename": "media/base/codec_list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-27T08:32:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f217509_2072aa1b",
       "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -171,6 +207,24 @@
       "side": 1,
       "message": "I\u0027m not confident enough in our codec matchers to say that it\u0027s flat-out impossible.... same argument as above, perhaps CHECK-later?",
       "parentUuid": "179e3bf1_9086a1e3",
+      "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cccd3ef_2dec9d04",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-10-27T08:32:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b76dc28_beb35c81",
       "revId": "acf52bcfbbb04f8a3d9aa09dfa2c75f3965069f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
