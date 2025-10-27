@@ -52,6 +52,10 @@ using ::testing::Invoke;
 using ::testing::NiceMock;
 using ::testing::Return;
 
+using PacketSendParameters = DatagramConnection::PacketSendParameters;
+using SendOutcome = DatagramConnection::Observer::SendOutcome;
+using WireProtocol = DatagramConnection::WireProtocol;
+
 class DatagramConnectionTest : public ::testing::Test,
                                public sigslot::has_slots<> {
  public:
@@ -62,8 +66,7 @@ class DatagramConnectionTest : public ::testing::Test,
     conn2_->Terminate([] {});
   }
 
-  void CreateConnections(DatagramConnection::WireProtocol wire_protocol =
-                             DatagramConnection::WireProtocol::kDtlsSrtp) {
+  void CreateConnections(WireProtocol wire_protocol = WireProtocol::kDtlsSrtp) {
     auto observer1 =
         std::make_unique<NiceMock<MockDatagramConnectionObserver>>();
     observer1_ptr_ = observer1.get();
@@ -186,10 +189,19 @@ TEST_F(DatagramConnectionTest, PacketsAreSent) {
   WAIT(conn1_->Writable() && conn2_->Writable(), 1000);
 
   std::vector<uint8_t> data = {1, 2, 3, 4, 5};
-  EXPECT_TRUE(conn1_->SendPacket(data));
+  Event event;
+  EXPECT_CALL(*observer1_ptr_, OnSendOutcome(_))
+      .WillOnce([&](const SendOutcome& outcome) {
+        EXPECT_EQ(outcome.id, 1u);
+        EXPECT_EQ(outcome.status, SendOutcome::Status::kSuccess);
+        EXPECT_NE(outcome.send_time, Timestamp::MinusInfinity());
+        event.Set();
+      });
+  conn1_->SendPackets({PacketSendParameters{.id = 1, .payload = data}});
   // Pull the RTP sequence number from ice1's last_sent_packet
   uint16_t seq_num = ParseRtpSequenceNumber(ice1_->last_sent_packet());
   EXPECT_EQ(seq_num, 0);
+  ASSERT_TRUE(event.Wait(TimeDelta::Millis(1000)));
 }
 
 TEST_F(DatagramConnectionTest, PacketsAreReceived) {
@@ -198,7 +210,7 @@ TEST_F(DatagramConnectionTest, PacketsAreReceived) {
   WAIT(conn1_->Writable() && conn2_->Writable(), 1000);
 
   std::vector<uint8_t> data = {1, 2, 3, 4, 5};
-  Event event;
+  Event receive_event;
   EXPECT_CALL(*observer2_ptr_, OnPacketReceived(_, _))
       .WillOnce(
           [&](ArrayView<const uint8_t> received_data,
@@ -207,13 +219,73 @@ TEST_F(DatagramConnectionTest, PacketsAreReceived) {
             EXPECT_EQ(memcmp(received_data.data(), data.data(), data.size()),
                       0);
             EXPECT_NE(metadata.receive_time, Timestamp::Zero());
-            event.Set();
+            receive_event.Set();
           });
 
-  EXPECT_TRUE(conn1_->SendPacket(data));
+  Event send_event;
+  EXPECT_CALL(*observer1_ptr_, OnSendOutcome(_))
+      .WillOnce([&](const SendOutcome& outcome) {
+        EXPECT_EQ(outcome.id, 1u);
+        EXPECT_EQ(outcome.status, SendOutcome::Status::kSuccess);
+        EXPECT_NE(outcome.send_time, Timestamp::MinusInfinity());
+        send_event.Set();
+      });
+
+  conn1_->SendPackets({PacketSendParameters{.id = 1, .payload = data}});
+  // Process the message queue to ensure the packet is sent.
+  Thread::Current()->ProcessMessages(0);
+  ASSERT_TRUE(receive_event.Wait(TimeDelta::Millis(1000)));
+  ASSERT_TRUE(send_event.Wait(TimeDelta::Millis(1000)));
+}
+
+TEST_F(DatagramConnectionTest, SendPackets) {
+  CreateConnections();
+  Connect();
+  WAIT(conn1_->Writable() && conn2_->Writable(), 1000);
+
+  std::vector<std::vector<uint8_t>> data = {{1, 2, 3}, {4, 5, 6, 7}, {8}};
+  std::vector<PacketSendParameters> packets;
+  for (size_t i = 0; i < data.size(); i++) {
+    packets.push_back(
+        PacketSendParameters{.id = static_cast<DatagramConnection::PacketId>(i),
+                             .payload = data[i]});
+  }
+
+  Event event;
+  std::vector<std::vector<uint8_t>> received_packets;
+  EXPECT_CALL(*observer2_ptr_, OnPacketReceived(_, _))
+      .Times(data.size())
+      .WillRepeatedly(
+          [&](ArrayView<const uint8_t> received_data,
+              const DatagramConnection::Observer::PacketMetadata& metadata) {
+            received_packets.emplace_back(received_data.begin(),
+                                          received_data.end());
+            if (received_packets.size() == data.size()) {
+              event.Set();
+            }
+          });
+
+  Event send_event;
+  size_t outcomes_received = 0;
+  EXPECT_CALL(*observer1_ptr_, OnSendOutcome(_))
+      .WillRepeatedly([&](const SendOutcome& outcome) {
+        EXPECT_EQ(outcome.status, SendOutcome::Status::kSuccess);
+        EXPECT_NE(outcome.send_time, Timestamp::MinusInfinity());
+        if (++outcomes_received == data.size()) {
+          send_event.Set();
+        }
+      });
+
+  conn1_->SendPackets(packets);
+
   // Process the message queue to ensure the packet is sent.
   Thread::Current()->ProcessMessages(0);
   ASSERT_TRUE(event.Wait(TimeDelta::Millis(1000)));
+  EXPECT_EQ(received_packets.size(), data.size());
+  EXPECT_EQ(received_packets[0], data[0]);
+  EXPECT_EQ(received_packets[1], data[1]);
+
+  EXPECT_TRUE(send_event.Wait(TimeDelta::Millis(1000)));
 }
 
 TEST_F(DatagramConnectionTest, SendPacketFailsWhenNotWritable) {
@@ -221,7 +293,13 @@ TEST_F(DatagramConnectionTest, SendPacketFailsWhenNotWritable) {
   // Don't call Connect(), so the transports are not writable.
   std::vector<uint8_t> data = {1, 2, 3, 4, 5};
   EXPECT_FALSE(conn1_->Writable());
-  EXPECT_FALSE(conn1_->SendPacket(data));
+  EXPECT_CALL(*observer1_ptr_, OnSendOutcome(_))
+      .WillOnce([&](const SendOutcome& outcome) {
+        EXPECT_EQ(outcome.id, 1u);
+        EXPECT_EQ(outcome.status, SendOutcome::Status::kNotSent);
+        EXPECT_EQ(outcome.send_time, Timestamp::MinusInfinity());
+      });
+  conn1_->SendPackets({PacketSendParameters{.id = 1, .payload = data}});
 }
 
 TEST_F(DatagramConnectionTest, SendPacketFailsWhenDtlsNotActive) {
@@ -235,7 +313,13 @@ TEST_F(DatagramConnectionTest, SendPacketFailsWhenDtlsNotActive) {
       conn1_->Writable());  // Should be false because DTLS is not active.
 
   std::vector<uint8_t> data = {1, 2, 3, 4, 5};
-  EXPECT_FALSE(conn1_->SendPacket(data));
+  EXPECT_CALL(*observer1_ptr_, OnSendOutcome(_))
+      .WillOnce([&](const SendOutcome& outcome) {
+        EXPECT_EQ(outcome.id, 1u);
+        EXPECT_EQ(outcome.status, SendOutcome::Status::kNotSent);
+        EXPECT_EQ(outcome.send_time, Timestamp::MinusInfinity());
+      });
+  conn1_->SendPackets({PacketSendParameters{.id = 1, .payload = data}});
 }
 
 TEST_F(DatagramConnectionTest, OnCandidateGathered) {
@@ -274,24 +358,33 @@ TEST_F(DatagramConnectionTest, ObserverNotifiedOnConnectionError) {
 }
 
 TEST_F(DatagramConnectionTest, DirectDtlsPacketsAreSent) {
-  CreateConnections(DatagramConnection::WireProtocol::kDtls);
-  Connect();
-  WAIT(conn1_->Writable() && conn2_->Writable(), 1000);
-
-  std::vector<uint8_t> data = {1, 2, 3, 4, 5};
-  EXPECT_TRUE(conn1_->SendPacket(data));
-  // For direct DTLS, the sent packet should be larger than the data due to
-  // DTLS overhead.
-  EXPECT_GT(ice1_->last_sent_packet().size(), data.size());
-}
-
-TEST_F(DatagramConnectionTest, DirectDtlsPacketsAreReceived) {
-  CreateConnections(DatagramConnection::WireProtocol::kDtls);
+  CreateConnections(WireProtocol::kDtls);
   Connect();
   WAIT(conn1_->Writable() && conn2_->Writable(), 1000);
 
   std::vector<uint8_t> data = {1, 2, 3, 4, 5};
   Event event;
+  EXPECT_CALL(*observer1_ptr_, OnSendOutcome(_))
+      .WillOnce([&](const SendOutcome& outcome) {
+        EXPECT_EQ(outcome.id, 1u);
+        EXPECT_EQ(outcome.status, SendOutcome::Status::kSuccess);
+        EXPECT_NE(outcome.send_time, Timestamp::MinusInfinity());
+        event.Set();
+      });
+  conn1_->SendPackets({PacketSendParameters{.id = 1, .payload = data}});
+  // For direct DTLS, the sent packet should be larger than the data due to
+  // DTLS overhead.
+  EXPECT_GT(ice1_->last_sent_packet().size(), data.size());
+  ASSERT_TRUE(event.Wait(TimeDelta::Millis(1000)));
+}
+
+TEST_F(DatagramConnectionTest, DirectDtlsPacketsAreReceived) {
+  CreateConnections(WireProtocol::kDtls);
+  Connect();
+  WAIT(conn1_->Writable() && conn2_->Writable(), 1000);
+
+  std::vector<uint8_t> data = {1, 2, 3, 4, 5};
+  Event receive_event;
   EXPECT_CALL(*observer2_ptr_, OnPacketReceived(_, _))
       .WillOnce(
           [&](ArrayView<const uint8_t> received_data,
@@ -300,13 +393,23 @@ TEST_F(DatagramConnectionTest, DirectDtlsPacketsAreReceived) {
             EXPECT_EQ(memcmp(received_data.data(), data.data(), data.size()),
                       0);
             EXPECT_NE(metadata.receive_time, Timestamp::Zero());
-            event.Set();
+            receive_event.Set();
           });
 
-  EXPECT_TRUE(conn1_->SendPacket(data));
+  Event send_event;
+  EXPECT_CALL(*observer1_ptr_, OnSendOutcome(_))
+      .WillOnce([&](const SendOutcome& outcome) {
+        EXPECT_EQ(outcome.id, 1u);
+        EXPECT_EQ(outcome.status, SendOutcome::Status::kSuccess);
+        EXPECT_NE(outcome.send_time, Timestamp::MinusInfinity());
+        send_event.Set();
+      });
+
+  conn1_->SendPackets({PacketSendParameters{.id = 1, .payload = data}});
   // Process the message queue to ensure the packet is sent.
   Thread::Current()->ProcessMessages(0);
-  ASSERT_TRUE(event.Wait(TimeDelta::Millis(1000)));
+  ASSERT_TRUE(receive_event.Wait(TimeDelta::Millis(1000)));
+  ASSERT_TRUE(send_event.Wait(TimeDelta::Millis(1000)));
 }
 
 }  // namespace
