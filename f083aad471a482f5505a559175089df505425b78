@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2b00d1_f1f2f452",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-27T08:53:06Z",
+      "side": 1,
+      "message": "Done, also ApplyConfiguration validates mostly the ICE config but some other bits too -- reordered them to make that a bit more clear.",
+      "parentUuid": "1052bf69_03191e6b",
+      "revId": "f083aad471a482f5505a559175089df505425b78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b14b8e9e_33bba4ae",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-10-27T07:57:42Z",
       "side": 1,
       "message": "Good test, but it doesn\u0027t test the new behavior introduced by the test.\n\nPlease add a test that verifies the new behavior of ApplyConfiguration.",
+      "revId": "f083aad471a482f5505a559175089df505425b78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7c0ffb_62f60b57",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-27T08:53:06Z",
+      "side": 1,
+      "message": "But the new test fails without the added line?",
+      "parentUuid": "b14b8e9e_33bba4ae",
       "revId": "f083aad471a482f5505a559175089df505425b78",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
