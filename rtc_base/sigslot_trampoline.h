@@ -98,6 +98,33 @@ using SignalTrampolineMemberBase =
     SignalTrampolineBase<typename internal::member_pointer_traits<
         decltype(member_signal)>::member_type>;
 
+// Repeat above for mt_policy = multi_threaded_local
+template <typename SignalT>
+class MultiThreadSignalTrampolineBase;
+
+template <typename... Args>
+class MultiThreadSignalTrampolineBase<
+    sigslot::signal_with_thread_policy<sigslot::multi_threaded_local, Args...>>
+    : public sigslot::has_slots<sigslot::multi_threaded_local> {
+ public:
+  void Subscribe(absl::AnyInvocable<void(Args...)> callback) {
+    callbacks_.AddReceiver(std::move(callback));
+  }
+  void Subscribe(const void* tag, absl::AnyInvocable<void(Args...)> callback) {
+    callbacks_.AddReceiver(tag, std::move(callback));
+  }
+  void Unsubscribe(const void* tag) { callbacks_.RemoveReceivers(tag); }
+  void Notify(Args... args) { callbacks_.Send(args...); }
+
+ private:
+  CallbackList<Args...> callbacks_;
+};
+
+template <typename T, auto member_signal>
+using MultiThreadSignalTrampolineMemberBase =
+    MultiThreadSignalTrampolineBase<typename internal::member_pointer_traits<
+        decltype(member_signal)>::member_type>;
+
 }  // namespace internal
 
 template <class T, auto member_signal>
@@ -108,6 +135,19 @@ class SignalTrampoline
 
  public:
   explicit SignalTrampoline(T* that) {
+    (that->*member_signal).connect(static_cast<Base*>(this), &Base::Notify);
+  }
+};
+
+template <class T, auto member_signal>
+class MultiThreadSignalTrampoline
+    : public internal::MultiThreadSignalTrampolineMemberBase<T, member_signal> {
+ private:
+  using Base =
+      internal::MultiThreadSignalTrampolineMemberBase<T, member_signal>;
+
+ public:
+  explicit MultiThreadSignalTrampoline(T* that) {
     (that->*member_signal).connect(static_cast<Base*>(this), &Base::Notify);
   }
 };
