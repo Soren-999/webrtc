@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1483146_e43faf55",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-10-27T12:36:13Z",
+      "side": 1,
+      "message": "Should this be an ArrayView? If not we should note that the connection will take ownership of the packets.",
+      "range": {
+        "startLine": 120,
+        "startChar": 15,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5b5691c_184ef9ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/datagram_connection.h",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "  // Send a batch of packets on this connection. The `packets` vector is moved\n  // into the callee. Listen to Observer::OnSendOutcome for notification of\n  // whether each was sent successfully. The data referenced by\n  // `PacketSendParameters::payload` must remain valid until the corresponding\n  // `OnSendOutcome` is received.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a513820efecbcfe192a9d927b001fff2f775b51b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
