@@ -41,6 +41,7 @@
 #include "call/rtp_transport_config.h"
 #include "call/rtp_transport_controller_send_interface.h"
 #include "call/rtp_video_sender.h"
+#include "modules/congestion_controller/rtp/congestion_controller_feedback_stats.h"
 #include "modules/congestion_controller/rtp/control_handler.h"
 #include "modules/congestion_controller/rtp/transport_feedback_adapter.h"
 #include "modules/congestion_controller/rtp/transport_feedback_demuxer.h"
@@ -152,6 +153,8 @@ class RtpTransportControllerSend final
   void MaybeCreateControllers() RTC_RUN_ON(sequence_checker_);
   void HandleTransportPacketsFeedback(const TransportPacketsFeedback& feedback)
       RTC_RUN_ON(sequence_checker_);
+  void ComputeRfc8888Stats(const TransportPacketsFeedback& feedback)
+      RTC_RUN_ON(sequence_checker_);
   void UpdateNetworkAvailability() RTC_RUN_ON(sequence_checker_);
   void UpdateInitialConstraints(TargetRateConstraints new_contraints)
       RTC_RUN_ON(sequence_checker_);
@@ -212,6 +215,7 @@ class RtpTransportControllerSend final
   struct LossReport {
     uint32_t extended_highest_sequence_number = 0;
     int cumulative_lost = 0;
+    ReceivedCongestionControllerFeedbackStats l4s_stats;
   };
   std::map<uint32_t, LossReport> last_report_blocks_
       RTC_GUARDED_BY(sequence_checker_);

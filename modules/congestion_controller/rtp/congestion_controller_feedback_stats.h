@@ -28,6 +28,15 @@ struct SentCongestionControllerFeedbackStats {
   int64_t num_packets_reported_recovered = 0;
 };
 
+struct ReceivedCongestionControllerFeedbackStats {
+  // TODO: bugs.webrtc.org/437303401: add comments and link for these stats.
+  int64_t num_packets_received_with_ect1 = 0;
+  int64_t num_packets_receieed_with_ce = 0;
+  int64_t num_packets_reported_as_lost = 0;
+  int64_t num_packets_reported_as_lost_but_recovered = 0;
+  int64_t num_packets_with_bleached_ect1_marking = 0;
+};
+
 }  // namespace webrtc
 
 #endif  // MODULES_CONGESTION_CONTROLLER_RTP_CONGESTION_CONTROLLER_FEEDBACK_STATS_H_
