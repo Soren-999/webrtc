@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21d1777c_00d31e69",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-27T13:02:01Z",
+      "side": 1,
+      "message": "No, this is still relying on every code returned by the David decoder to be the same as the one defined in webrtc enum.\n\nIt\u0027s true that this code will work great now.\n\nStill these functions are used to parse the values originating from webrtc itself. We can\u0027t hope that a third party library will maintain exactly the same numbering system as we do forever.\n\nPlease implement switch/case conversion functions.",
+      "range": {
+        "startLine": 224,
+        "startChar": 14,
+        "endLine": 224,
+        "endChar": 38
+      },
+      "revId": "a146b5e70a90eb3c34efaf2698be97cb3fe5158f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e35e1bf_4e8c7750",
+        "filename": "modules/video_coding/generic_decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-27T13:02:01Z",
+      "side": 1,
+      "message": "I think a better check would be:\n```\nif (frame_info-\u003ecolor_space)\n```\n\nIf there\u0027s something received in the RTP stream, it should be used as a source of truth.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 14
+      },
+      "revId": "a146b5e70a90eb3c34efaf2698be97cb3fe5158f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7451978e_1a3ca8f5",
         "filename": "modules/video_coding/generic_decoder.cc",
         "patchSetId": 4
@@ -14,6 +60,24 @@
       "writtenOn": "2025-10-27T12:07:05Z",
       "side": 1,
       "message": "I have come to realize this check also fixes other codecs than AV1, where `frame_info-\u003ecolor_space` would overwrite a valid value with `nullopt`, e.g. the H264 decoder which is also explicitly sets the color space on the decoded frame.\n\nAlso I\u0027d appreciate some assistance with the unit tests, what I should test for and where I should put the tests.",
+      "revId": "a146b5e70a90eb3c34efaf2698be97cb3fe5158f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "150d1f17_cec31f74",
+        "filename": "modules/video_coding/generic_decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-27T13:02:01Z",
+      "side": 1,
+      "message": "You can add a test to third_party/webrtc/modules/video_coding/generic_decoder_unittest.cc, which ensures that input color space from the input frame is propagated to the decoded one. Testing that it isn\u0027t overwriting the decoder produced one will be tricky, as tests there don\u0027t use any actual fake decoder.",
+      "parentUuid": "7451978e_1a3ca8f5",
       "revId": "a146b5e70a90eb3c34efaf2698be97cb3fe5158f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
