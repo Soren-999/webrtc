@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114a19ef_00155749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-27T09:17:54Z",
+      "side": 1,
+      "message": "Thanks for the patch! Overall looks fine, but two things:\n\n1) File a bug about this if one does not already exist and linked to it with `Bug:`\n2) Add a unit test covering this case.\n\n+ilnik@ who has more recent knowledge in this area.",
+      "revId": "09c5fb7bf232230f1ff316cd9b5354596bf29b5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
