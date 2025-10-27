@@ -50,6 +50,24 @@
       "message": "```suggestion\n    // performed, the caller is responsible for ensuring uniqueness and handing\n```",
       "revId": "6ce50cf9ea9e827ae07c75406294bcc9d9ff4996",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1bad94e_1966df4b",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-27T07:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1b1022_7c639b01",
+      "revId": "6ce50cf9ea9e827ae07c75406294bcc9d9ff4996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
