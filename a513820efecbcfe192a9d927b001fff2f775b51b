@@ -40,6 +40,57 @@
       ],
       "revId": "a513820efecbcfe192a9d927b001fff2f775b51b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ba4256_6f5c07e1",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-10-27T12:39:49Z",
+      "side": 1,
+      "message": "Avoid using WAIT if possible. Prefer other utilities like ASSERT_TRUE(WaitUntil(conn1_-\u003eWritable()))",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "364afc91_0ba86f2e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\n  bool WaitUntil(std::function\u003cbool()\u003e condition, TimeDelta timeout) {\n    Timestamp start_time \u003d env_.Now();\n    while (!condition()) {\n      if (env_.Now() - start_time \u003e\u003d timeout) {\n        return false;\n      }\n      // Process messages to allow state changes.\n      Thread::Current()-\u003eProcessMessages(1);  // Process for 1ms\n    }\n    return true;\n  }\n"
+            },
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(WaitUntil(\n      [\u0026]() { return conn1_-\u003eWritable() \u0026\u0026 conn2_-\u003eWritable(); },\n      TimeDelta::Millis(1000)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a513820efecbcfe192a9d927b001fff2f775b51b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
