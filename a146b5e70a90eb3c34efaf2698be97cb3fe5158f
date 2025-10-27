@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2968f140_97ebe986",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-10-27T13:12:18Z",
+      "side": 1,
+      "message": "The dav1d decoder in chromium considers the enums to be equivalent by spec and uses `static_cast`, might be worth looking at that before considering switch cases:\nhttps://source.chromium.org/chromium/chromium/src/+/main:media/filters/dav1d_video_decoder.cc;l\u003d500\nhttps://source.chromium.org/chromium/chromium/src/+/main:media/base/video_color_space.cc;l\u003d11",
+      "parentUuid": "21d1777c_00d31e69",
+      "range": {
+        "startLine": 224,
+        "startChar": 14,
+        "endLine": 224,
+        "endChar": 38
+      },
+      "revId": "a146b5e70a90eb3c34efaf2698be97cb3fe5158f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e35e1bf_4e8c7750",
         "filename": "modules/video_coding/generic_decoder.cc",
         "patchSetId": 4
