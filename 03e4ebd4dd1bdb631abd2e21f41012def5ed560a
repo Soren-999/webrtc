@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0bc21c_662320c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-27T17:28:24Z",
+      "side": 1,
+      "message": "Do you mind reviewing this patch while Per are OOO?\n\nMy plans to to use these new flags are in draft in https://webrtc-review.googlesource.com/c/src/+/420821/1/call/rtp_transport_controller_send.cc",
+      "revId": "03e4ebd4dd1bdb631abd2e21f41012def5ed560a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
