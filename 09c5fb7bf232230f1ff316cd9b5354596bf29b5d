@@ -39,6 +39,30 @@
       },
       "revId": "09c5fb7bf232230f1ff316cd9b5354596bf29b5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41008f67_40ddcb00",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-10-27T11:33:27Z",
+      "side": 1,
+      "message": "Yes they match one-to-one, it\u0027s the same values as in the spec, but you\u0027re right. I found a better way to do it in `api/video/color_space.cc`",
+      "parentUuid": "20b7854f_be49fb03",
+      "range": {
+        "startLine": 221,
+        "startChar": 16,
+        "endLine": 221,
+        "endChar": 78
+      },
+      "revId": "09c5fb7bf232230f1ff316cd9b5354596bf29b5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
