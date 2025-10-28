@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853b2b6d_f0c19a26",
+        "filename": "video/timing/simulator/rendering_simulator_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2025-10-28T14:16:42Z",
+      "side": 1,
+      "message": "checked below",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 34
+      },
+      "revId": "54f50739b4ac07261ce6f5b6920635797cb4bbf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
