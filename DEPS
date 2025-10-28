@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '643532c56c2eb5b5bd109b302ba481cd389e6590',
+  'chromium_revision': '57075af0e8d8fd8996a3cdcf27f5883d5c2ec137',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@3f67e2bac52ba7cfb2f2409b4842534e9d2ed3f1',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@ae2114ab34b4ee9026cb0f8953aad084fc200923',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@09cc41e5a1043a4dc7980893c511a8b3cb510a2e',
+    'https://chromium.googlesource.com/chromium/src/testing@8ba5bd76de764f9f60c3df1139e572ecb273900f',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@4be0ee910053db5247073f2453479cfd9aaea8aa',
+    'https://chromium.googlesource.com/chromium/src/third_party@d46fcb06ec840def5a58e04571525144a40b45a2',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -331,7 +331,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@c2725e0622e1a86d55f14514f2177a39efea4a0e',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@08611c39bbfc52cc034904eb88817c6209b828f9',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@b5c009dbfe30391b839073775c75fe8e994a280c',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@8cd54f6b0741cdef08299711668e6b25fef26406',
   'src/third_party/libc++abi/src':
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@187240970746d00bbd26b0f5873ed54d2477f9f3',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@036aff30a88b323676e20a8e867f1df8aaeeb35a',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@8e17f38cafd5ddd98a630fc9e64d9f99a4a16987',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@f706c502ca3a8cc4f079c9aad811f7e597f75754',
+    'https://chromium.googlesource.com/chromium/src/tools@d5ef91ecc20d565a139dc10c98e5fa22cf8b2f6c',
 
   'src/third_party/espresso': {
       'packages': [
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'tWTAmkk7gDijAsJqxNWEe8RmAUwJsykfb776WP6-lUsC',
+          'version': 'cnTIA49Mcwwe8UfHqAntXx6OU526Cl940tEqkbIDS24C',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -800,7 +800,7 @@ deps = {
   },
 
   'src/third_party/zstd/src': {
-    'url': Var('chromium_git') + '/external/github.com/facebook/zstd.git' + '@' + '89d685e42dbcf815a16ed0fcd7d050ef74ccad96',
+    'url': Var('chromium_git') + '/external/github.com/facebook/zstd.git' + '@' + 'a25c1fc96f431e69abea38f52cb31e6bc074e9f1',
     'condition': 'checkout_android',
   },
 
@@ -842,7 +842,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
-              'version': 'd4jkY2eRYuH_OxLvxrLVxmeygXTxjhlJvxCNe59y-I0C',
+              'version': 'gZnD_812YmjiS63ucEpLvP7UAo9yUYPZ6t1J2cRD-BYC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
