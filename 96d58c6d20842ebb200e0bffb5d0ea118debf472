@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc12378_994b8403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-28T09:53:58Z",
+      "side": 1,
+      "message": "Thanks for doing the reviews here! This is the last major CL. (There will be some smaller cleanups and minor changes though.)\n\nThe implementation follows that of the `DecodabilitySimulator`. Since this is mostly glue code, I did not see a reason to try to do any code reuse between the two simulators.",
+      "revId": "96d58c6d20842ebb200e0bffb5d0ea118debf472",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
