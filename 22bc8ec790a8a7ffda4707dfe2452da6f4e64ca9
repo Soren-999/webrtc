@@ -33,6 +33,24 @@
       "message": "I\u0027m surprised almost no users need to explicitly unsubscribe from such events",
       "revId": "22bc8ec790a8a7ffda4707dfe2452da6f4e64ca9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d06562_4fd756e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-28T10:42:20Z",
+      "side": 1,
+      "message": "Yeah, I suppose not much happens to fire those signals. Will be interesting to see the next iterations - if they\u0027re still as insensitive.",
+      "parentUuid": "eaf1aa8b_47ee43c4",
+      "revId": "22bc8ec790a8a7ffda4707dfe2452da6f4e64ca9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
