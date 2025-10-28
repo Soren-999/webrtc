@@ -16,6 +16,40 @@
       "message": "Do you mind reviewing this patch while Per are OOO?\n\nMy plans to to use these new flags are in draft in https://webrtc-review.googlesource.com/c/src/+/420821/1/call/rtp_transport_controller_send.cc",
       "revId": "03e4ebd4dd1bdb631abd2e21f41012def5ed560a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f477e8c_d941974a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-28T10:31:43Z",
+      "side": 1,
+      "message": "Seems good to me (not gone through the logic in detail, but should be straightforward enough, and test cases seem OK). But get that spelling...",
+      "revId": "03e4ebd4dd1bdb631abd2e21f41012def5ed560a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46faef74_6503fbb7",
+        "filename": "modules/congestion_controller/rtp/transport_feedback_adapter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-28T10:31:43Z",
+      "side": 1,
+      "message": "```suggestion\n  bool previously_reported_lost \u003d false;\n```",
+      "revId": "03e4ebd4dd1bdb631abd2e21f41012def5ed560a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
