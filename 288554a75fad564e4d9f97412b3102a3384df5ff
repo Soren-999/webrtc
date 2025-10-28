@@ -78,6 +78,24 @@
       ],
       "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5a5c0f_b44693db",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-28T11:54:32Z",
+      "side": 1,
+      "message": "that is a plan-b-ish helper that returns the first content of a type, not checking whether it was rejected? In practice this will make no difference probably.\n\nNow you make me wonder what happens if one has two non-rejected data contents ...",
+      "parentUuid": "cc4bac08_c39d349d",
+      "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
