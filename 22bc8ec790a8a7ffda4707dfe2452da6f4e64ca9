@@ -16,6 +16,23 @@
       "message": "This is what I needed the multithread for.",
       "revId": "22bc8ec790a8a7ffda4707dfe2452da6f4e64ca9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf1aa8b_47ee43c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-28T10:21:41Z",
+      "side": 1,
+      "message": "I\u0027m surprised almost no users need to explicitly unsubscribe from such events",
+      "revId": "22bc8ec790a8a7ffda4707dfe2452da6f4e64ca9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
