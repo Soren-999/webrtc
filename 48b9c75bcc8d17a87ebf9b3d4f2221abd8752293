@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefba2ff_45d7188e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-28T10:40:12Z",
+      "side": 1,
+      "message": "Thanks!\n\nActually move-only arguments only make sense when the signal is guaranteed to have a single listener (moving to multiple receivers would make no sense), but flushing that out is not a bug.",
+      "revId": "48b9c75bcc8d17a87ebf9b3d4f2221abd8752293",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

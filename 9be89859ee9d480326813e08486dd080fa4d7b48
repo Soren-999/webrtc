@@ -67,6 +67,30 @@
       ],
       "revId": "9be89859ee9d480326813e08486dd080fa4d7b48",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48db049c_f918d0f7",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-28T10:40:12Z",
+      "side": 1,
+      "message": "No idea why not. Added.",
+      "parentUuid": "0db8c180_4c86adb6",
+      "range": {
+        "startLine": 117,
+        "startChar": 46,
+        "endLine": 117,
+        "endChar": 53
+      },
+      "revId": "9be89859ee9d480326813e08486dd080fa4d7b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
