@@ -16,6 +16,57 @@
       "message": "Is this a reasonable workaround as an alternative to fixing the sigslot issue?",
       "revId": "9be89859ee9d480326813e08486dd080fa4d7b48",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db8c180_4c86adb6",
+        "filename": "rtc_base/sigslot_trampoline.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-28T10:03:46Z",
+      "side": 1,
+      "message": "just curious, why there is no perfect forwarding here?",
+      "range": {
+        "startLine": 117,
+        "startChar": 46,
+        "endLine": 117,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "502e3ff1_0b1ea8d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/sigslot_trampoline.h",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  void Notify(Args... args) { callbacks_.Send(std::forward\u003cArgs\u003e(args)...); }\n"
+            },
+            {
+              "path": "rtc_base/sigslot_trampoline.h",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "  void Notify(Args... args) { callbacks_.Send(std::forward\u003cArgs\u003e(args)...); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9be89859ee9d480326813e08486dd080fa4d7b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
