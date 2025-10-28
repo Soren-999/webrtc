@@ -52,6 +52,24 @@
       "parentUuid": "2c694fa4_13615b22",
       "revId": "7907c5176d1e7335fb15c640ed1ef2ff34125a24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b8c62b_b5ad5dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-10-28T15:31:17Z",
+      "side": 1,
+      "message": "As you already know, this would have to be tested having an SCTP peer announcing a lower number, and by negotiation, the lower number would be used. \n\nI know that Firefox even tries to re-negotiate the number of streams (by RFC6525, with a command we don\u0027t support and have never supported), if they indicate that we run out of streams, but Chrome has never supported this. I don\u0027t know what to do here... Very few peers announce a number that is low enough to actually have impact, as most WebRTC applications work with at most a dozen data channels.\n\nI\u0027m fine with this CL - and I don\u0027t know how to easily increase test coverage.",
+      "parentUuid": "85e8857c_5a826744",
+      "revId": "7907c5176d1e7335fb15c640ed1ef2ff34125a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
