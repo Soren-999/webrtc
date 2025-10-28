@@ -16,6 +16,68 @@
       "message": "unchained from the rest",
       "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c65638c_aadbf5ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-28T11:52:04Z",
+      "side": 1,
+      "message": "Looks OK, but let\u0027s do those pesky \"iterate over contents to find the first\" only once.",
+      "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4bac08_c39d349d",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-28T11:52:04Z",
+      "side": 1,
+      "message": "GetFirstDataContent(desc-\u003econtents())?",
+      "fixSuggestions": [
+        {
+          "fixId": "5f34a15f_881fa077",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 2112,
+                "startChar": 0,
+                "endLine": 2113,
+                "endChar": 0
+              },
+              "replacement": "    const ContentInfo* data_content \u003d GetFirstDataContent(desc-\u003econtents());\n    if (data_content) {\n"
+            },
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 2114,
+                "startChar": 0,
+                "endLine": 2119,
+                "endChar": 0
+              },
+              "replacement": "          data_content-\u003emedia_description()-\u003eas_sctp();\n      negotiated_sctp_snap \u003d sctp_desc-\u003esctp_init().has_value();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
