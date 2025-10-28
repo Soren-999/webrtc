@@ -189,6 +189,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a6da5d_435e1ec0",
+        "filename": "video/timing/simulator/decodability_simulator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-28T10:24:31Z",
+      "side": 1,
+      "message": "Misunderstood this comment. Changed as per discussion now.",
+      "parentUuid": "fb031772_7ad6c2e4",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "ae2dc7e1157e8e702d9ae66e6cc63379f4fb561f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "027dd60c_0239afd5",
