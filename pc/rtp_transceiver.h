@@ -37,6 +37,7 @@
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/video/video_bitrate_allocator_factory.h"
+#include "api/video_codecs/video_decoder.h"
 #include "media/base/media_channel.h"
 #include "media/base/media_config.h"
 #include "media/base/media_engine.h"
@@ -301,6 +302,9 @@ class RtpTransceiver : public RtpTransceiverInterface {
   void OnNegotiationUpdate(SdpType sdp_type,
                            const MediaContentDescription* content);
 
+  void RegisterSoftwareFallbackCallback(
+      webrtc::DecodedImageCallback::SoftwareFallbackCallback callback) override;
+
  private:
   MediaEngineInterface* media_engine() RTC_RUN_ON(context()->worker_thread());
   ConnectionContext* context() const { return context_; }
@@ -370,6 +374,9 @@ class RtpTransceiver : public RtpTransceiverInterface {
   RtpHeaderExtensions negotiated_header_extensions_ RTC_GUARDED_BY(thread_);
 
   const std::function<void()> on_negotiation_needed_;
+
+  webrtc::DecodedImageCallback::SoftwareFallbackCallback
+      softwarefallback_callback_;
 };
 
 BEGIN_PRIMARY_PROXY_MAP(RtpTransceiver)
@@ -396,6 +403,9 @@ PROXY_CONSTMETHOD0(std::vector<RtpHeaderExtensionCapability>,
 PROXY_METHOD1(RTCError,
               SetHeaderExtensionsToNegotiate,
               ArrayView<const RtpHeaderExtensionCapability>)
+PROXY_METHOD1(void,
+              RegisterSoftwareFallbackCallback,
+              webrtc::DecodedImageCallback::SoftwareFallbackCallback)
 END_PROXY_MAP(RtpTransceiver)
 
 }  // namespace webrtc

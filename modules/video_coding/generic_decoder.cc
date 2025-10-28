@@ -74,6 +74,12 @@ void VCMDecodedFrameCallback::SetUserReceiveCallback(
   receive_callback_ = receiveCallback;
 }
 
+void VCMDecodedFrameCallback::OnSoftwareFallback(
+    VideoDecoderFallbackReason reason) {
+  RTC_LOG(LS_ERROR) << "FIPPO FALLBACK " << this << " CB " << receive_callback_;
+  receive_callback_->OnSoftwareFallback(reason);
+}
+
 VCMReceiveCallback* VCMDecodedFrameCallback::UserReceiveCallback() {
   // Called on the decode thread via VCMCodecDataBase::GetDecoder.
   // The callback must always have been set before this happens.
@@ -374,6 +380,9 @@ int32_t VCMGenericDecoder::Decode(
 
 int32_t VCMGenericDecoder::RegisterDecodeCompleteCallback(
     VCMDecodedFrameCallback* callback) {
+  RTC_LOG(LS_ERROR) << "FIPPO RegisterDecodeCompleteCallback " << this
+                    << " decoder " << decoder_
+                    << " callback(VCMDecodedFrameCallback) " << callback;
   callback_ = callback;
   int32_t ret = decoder_->RegisterDecodeCompleteCallback(callback);
   if (callback && !decoder_info_.implementation_name.empty()) {
