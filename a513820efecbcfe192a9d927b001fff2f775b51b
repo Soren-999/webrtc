@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "773905cb_c95339a9",
+        "filename": "api/datagram_connection.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-28T11:11:01Z",
+      "side": 1,
+      "message": "Hmm, ArrayView would be good. Done.",
+      "parentUuid": "e1483146_e43faf55",
+      "range": {
+        "startLine": 120,
+        "startChar": 15,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "a513820efecbcfe192a9d927b001fff2f775b51b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68ba4256_6f5c07e1",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "a513820efecbcfe192a9d927b001fff2f775b51b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa27b4b_54c79e95",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-28T11:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ba4256_6f5c07e1",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 6
+      },
       "revId": "a513820efecbcfe192a9d927b001fff2f775b51b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
