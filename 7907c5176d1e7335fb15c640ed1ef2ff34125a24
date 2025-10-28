@@ -70,6 +70,24 @@
       "parentUuid": "85e8857c_5a826744",
       "revId": "7907c5176d1e7335fb15c640ed1ef2ff34125a24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8af162d_a30521b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-28T15:39:41Z",
+      "side": 1,
+      "message": "My instinct would be to have a way to set the announced_maximum_outgoing_streams and/or announced_maximum_incoming_streams, and let negotiation take place, but dcsctp_options.h says\n\n\"// The announced maximum number of incoming streams. Note that this value is\n  // constant and can\u0027t be currently increased in run-time as \"Add Incoming\n  // Streams Request\" in RFC6525 isn\u0027t supported.\"\n\nIs that a hard no, a \"maybe easily supported for initial connect, but not so easily for reconfiguration\" no, or \"quite complicated to support for initial connect\" no?\n\nI note that initial channels is a base-spec thing, while reconfiguration support is an extension....",
+      "parentUuid": "05b8c62b_b5ad5dc0",
+      "revId": "7907c5176d1e7335fb15c640ed1ef2ff34125a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
