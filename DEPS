@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '643532c56c2eb5b5bd109b302ba481cd389e6590',
+  'chromium_revision': 'a8bfc819473b90f46f7bff54aff00ceb4cc75209',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@3f67e2bac52ba7cfb2f2409b4842534e9d2ed3f1',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@249dc82eaa1f2d1e9418f96a320d7cab93a99312',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@09cc41e5a1043a4dc7980893c511a8b3cb510a2e',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@4be0ee910053db5247073f2453479cfd9aaea8aa',
+    'https://chromium.googlesource.com/chromium/src/third_party@d6773b781e9a0feb7437001358ea19f35122c9d8',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@f706c502ca3a8cc4f079c9aad811f7e597f75754',
+    'https://chromium.googlesource.com/chromium/src/tools@eecf3537f15b9c699f111d1b9836ff41608e1ad8',
 
   'src/third_party/espresso': {
       'packages': [
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'tWTAmkk7gDijAsJqxNWEe8RmAUwJsykfb776WP6-lUsC',
+          'version': 'cnTIA49Mcwwe8UfHqAntXx6OU526Cl940tEqkbIDS24C',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -800,7 +800,7 @@ deps = {
   },
 
   'src/third_party/zstd/src': {
-    'url': Var('chromium_git') + '/external/github.com/facebook/zstd.git' + '@' + '89d685e42dbcf815a16ed0fcd7d050ef74ccad96',
+    'url': Var('chromium_git') + '/external/github.com/facebook/zstd.git' + '@' + 'a25c1fc96f431e69abea38f52cb31e6bc074e9f1',
     'condition': 'checkout_android',
   },
 
