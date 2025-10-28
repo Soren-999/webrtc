@@ -22,6 +22,30 @@
       },
       "revId": "54f50739b4ac07261ce6f5b6920635797cb4bbf3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a179e61a_05b0fc28",
+        "filename": "video/timing/simulator/rendering_simulator_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-28T14:23:55Z",
+      "side": 1,
+      "message": "That\u0027s right, I missed to delete these two lines when updating this code based on your comments in the previous CL :)",
+      "parentUuid": "853b2b6d_f0c19a26",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 34
+      },
+      "revId": "54f50739b4ac07261ce6f5b6920635797cb4bbf3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
