@@ -96,6 +96,24 @@
       "parentUuid": "cc4bac08_c39d349d",
       "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a8c74c_719b2da3",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-29T12:16:18Z",
+      "side": 1,
+      "message": "Yep, it\u0027s PlanB-ish and not proper OO. I want to make it into an accessor on the description instead. But let\u0027s keep doing it once....\n\nThere\u0027s a line in the DC-in-webrtc spec that says \"behavior with more than one media section is not specified, and its multiplexing category is therefore CAUTION\" - ie \"don\u0027t do that, you\u0027ll hurt yourself\".\n\nIf there\u0027s ever a reason to allow that, the accessor should be changed to ensure that we at least do something (stupid?) consistently - sometimes getting the first and sometimes getting the last would be a Bad Idea.",
+      "parentUuid": "af5a5c0f_b44693db",
+      "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
