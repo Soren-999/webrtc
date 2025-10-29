@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2f2451_52dfd8e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6193
+      },
+      "writtenOn": "2025-10-29T08:59:16Z",
+      "side": 1,
+      "message": "I removed the Chromium FYI bot change to make this revertable. I wonder if we should just try using win11 in chromium.tests and if its not enough (74 idle right now), revert?",
+      "revId": "abfd574f2c862e6a9370bbe86898a60ff036cf43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
