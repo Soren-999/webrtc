@@ -33,6 +33,24 @@
       "message": "This will break the delay metric in simulations (based on NetEqTest).\nIt\u0027s also a pretty important metric that is sensitive to change, so I\u0027m not sure it is worth it to be honest.",
       "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e7d998_215bb908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-29T12:26:45Z",
+      "side": 1,
+      "message": "yeah and updating the wait time in a more granular way might have unexpected side effects... \n\nbut having a higher jitter buffer than processing delay only for audio is not great either.",
+      "parentUuid": "86eb1da9_819cfdfb",
+      "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
