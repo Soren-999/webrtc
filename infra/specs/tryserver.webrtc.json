@@ -10495,7 +10495,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "audio_decoder_unittests",
@@ -10512,7 +10512,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "common_audio_unittests",
@@ -10529,7 +10529,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "common_video_unittests",
@@ -10546,7 +10546,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "dcsctp_unittests",
@@ -10563,7 +10563,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -10581,7 +10581,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -10599,7 +10599,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -10617,7 +10617,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_media_unittests",
@@ -10634,7 +10634,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_p2p_unittests",
@@ -10651,7 +10651,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_pc_unittests",
@@ -10668,7 +10668,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_stats_unittests",
@@ -10685,7 +10685,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -10703,7 +10703,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "slow_peer_connection_unittests",
@@ -10720,7 +10720,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -10738,7 +10738,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "system_wrappers_unittests",
@@ -10755,7 +10755,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -10773,7 +10773,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "tools_unittests",
@@ -10790,7 +10790,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -10808,7 +10808,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "video_timing_tests",
@@ -10825,7 +10825,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "voip_unittests",
@@ -10842,7 +10842,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_nonparallel_tests",
@@ -10863,7 +10863,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "audio_decoder_unittests",
@@ -10880,7 +10880,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "common_audio_unittests",
@@ -10897,7 +10897,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "common_video_unittests",
@@ -10914,7 +10914,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "dcsctp_unittests",
@@ -10931,7 +10931,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -10949,7 +10949,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -10967,7 +10967,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -10985,7 +10985,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_media_unittests",
@@ -11002,7 +11002,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_p2p_unittests",
@@ -11019,7 +11019,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_pc_unittests",
@@ -11036,7 +11036,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_stats_unittests",
@@ -11053,7 +11053,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -11071,7 +11071,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "slow_peer_connection_unittests",
@@ -11088,7 +11088,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -11106,7 +11106,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "system_wrappers_unittests",
@@ -11123,7 +11123,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -11141,7 +11141,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "tools_unittests",
@@ -11164,7 +11164,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "video_codec_perf_tests",
@@ -11181,7 +11181,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -11199,7 +11199,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "video_timing_tests",
@@ -11216,7 +11216,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "voip_unittests",
@@ -11233,7 +11233,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_nonparallel_tests",
@@ -11256,7 +11256,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-11-22000"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_perf_tests",
@@ -11277,7 +11277,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "audio_decoder_unittests",
@@ -11294,7 +11294,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_audio_unittests",
@@ -11311,7 +11311,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_video_unittests",
@@ -11328,7 +11328,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "dcsctp_unittests",
@@ -11345,7 +11345,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -11363,7 +11363,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -11381,7 +11381,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -11399,7 +11399,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_media_unittests",
@@ -11416,7 +11416,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_p2p_unittests",
@@ -11433,7 +11433,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_pc_unittests",
@@ -11450,7 +11450,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_stats_unittests",
@@ -11467,7 +11467,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -11485,7 +11485,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "slow_peer_connection_unittests",
@@ -11502,7 +11502,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -11520,7 +11520,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "system_wrappers_unittests",
@@ -11537,7 +11537,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -11555,7 +11555,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "tools_unittests",
@@ -11572,7 +11572,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -11590,7 +11590,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "video_timing_tests",
@@ -11607,7 +11607,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "voip_unittests",
@@ -11624,7 +11624,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_nonparallel_tests",
@@ -11649,7 +11649,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "audio_decoder_unittests",
@@ -11666,7 +11666,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_audio_unittests",
@@ -11683,7 +11683,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_video_unittests",
@@ -11700,7 +11700,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "dcsctp_unittests",
@@ -11717,7 +11717,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -11735,7 +11735,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -11753,7 +11753,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -11771,7 +11771,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_media_unittests",
@@ -11788,7 +11788,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_p2p_unittests",
@@ -11805,7 +11805,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_pc_unittests",
@@ -11822,7 +11822,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_stats_unittests",
@@ -11839,7 +11839,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -11857,7 +11857,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "slow_peer_connection_unittests",
@@ -11874,7 +11874,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -11892,7 +11892,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "system_wrappers_unittests",
@@ -11909,7 +11909,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -11927,7 +11927,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "tools_unittests",
@@ -11944,7 +11944,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -11962,7 +11962,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "video_timing_tests",
@@ -11979,7 +11979,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "voip_unittests",
@@ -11996,7 +11996,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_nonparallel_tests",
@@ -12017,7 +12017,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "audio_decoder_unittests",
@@ -12034,7 +12034,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_audio_unittests",
@@ -12051,7 +12051,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_video_unittests",
@@ -12068,7 +12068,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "dcsctp_unittests",
@@ -12085,7 +12085,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -12103,7 +12103,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -12121,7 +12121,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -12139,7 +12139,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_media_unittests",
@@ -12156,7 +12156,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_p2p_unittests",
@@ -12173,7 +12173,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_pc_unittests",
@@ -12190,7 +12190,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_stats_unittests",
@@ -12207,7 +12207,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -12225,7 +12225,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "slow_peer_connection_unittests",
@@ -12242,7 +12242,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -12260,7 +12260,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "system_wrappers_unittests",
@@ -12277,7 +12277,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -12295,7 +12295,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "tools_unittests",
@@ -12312,7 +12312,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -12330,7 +12330,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "video_timing_tests",
@@ -12347,7 +12347,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "voip_unittests",
@@ -12364,7 +12364,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_nonparallel_tests",
@@ -12385,7 +12385,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "audio_decoder_unittests",
@@ -12402,7 +12402,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_audio_unittests",
@@ -12419,7 +12419,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_video_unittests",
@@ -12436,7 +12436,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "dcsctp_unittests",
@@ -12453,7 +12453,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -12471,7 +12471,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -12489,7 +12489,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -12507,7 +12507,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_media_unittests",
@@ -12524,7 +12524,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_p2p_unittests",
@@ -12541,7 +12541,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_pc_unittests",
@@ -12558,7 +12558,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_stats_unittests",
@@ -12575,7 +12575,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -12593,7 +12593,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "slow_peer_connection_unittests",
@@ -12610,7 +12610,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -12628,7 +12628,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "system_wrappers_unittests",
@@ -12645,7 +12645,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -12663,7 +12663,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "tools_unittests",
@@ -12680,7 +12680,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -12698,7 +12698,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "video_timing_tests",
@@ -12715,7 +12715,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "voip_unittests",
@@ -12732,7 +12732,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_nonparallel_tests",
@@ -12753,7 +12753,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "audio_decoder_unittests",
@@ -12770,7 +12770,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_audio_unittests",
@@ -12787,7 +12787,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "common_video_unittests",
@@ -12804,7 +12804,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "dcsctp_unittests",
@@ -12821,7 +12821,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -12839,7 +12839,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -12857,7 +12857,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -12875,7 +12875,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_media_unittests",
@@ -12892,7 +12892,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_p2p_unittests",
@@ -12909,7 +12909,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_pc_unittests",
@@ -12926,7 +12926,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "rtc_stats_unittests",
@@ -12943,7 +12943,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 6
         },
@@ -12961,7 +12961,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "slow_peer_connection_unittests",
@@ -12978,7 +12978,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -12996,7 +12996,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "system_wrappers_unittests",
@@ -13013,7 +13013,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 2
         },
@@ -13031,7 +13031,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "tools_unittests",
@@ -13054,7 +13054,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "video_codec_perf_tests",
@@ -13071,7 +13071,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
@@ -13089,7 +13089,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "video_timing_tests",
@@ -13106,7 +13106,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "voip_unittests",
@@ -13123,7 +13123,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_nonparallel_tests",
@@ -13146,7 +13146,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           }
         },
         "test": "webrtc_perf_tests",
@@ -13167,7 +13167,7 @@
         "swarming": {
           "dimensions": {
             "cpu": "x86-64",
-            "os": "Windows-10-19045"
+            "os": "Windows-11"
           },
           "shards": 4
         },
