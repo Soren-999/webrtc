@@ -114,6 +114,24 @@
       "parentUuid": "af5a5c0f_b44693db",
       "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af40354_f3ae9368",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-29T15:11:26Z",
+      "side": 1,
+      "message": "We reject the second which is good. Only looking at the first seems ok.\n\n(and hrm, might need to update the draft to say \"caution\" wrt muxing but then you don\u0027t mux two SCTP contents...)",
+      "parentUuid": "af5a5c0f_b44693db",
+      "revId": "288554a75fad564e4d9f97412b3102a3384df5ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
