@@ -16,6 +16,23 @@
       "message": "Thank you. Now please wait for Erik\u0027s +1 before submitting this.",
       "revId": "31e83ff11f5d9300b54f9527a40c685346ef2031",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c27891_219c7acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-29T09:30:44Z",
+      "side": 1,
+      "message": "Looks fine to me, but my comment about adding a bug and unit test still stands :)",
+      "revId": "31e83ff11f5d9300b54f9527a40c685346ef2031",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
