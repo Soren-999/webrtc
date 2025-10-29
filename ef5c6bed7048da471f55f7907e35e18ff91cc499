@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918405e1_d88ec680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-29T12:16:32Z",
+      "side": 1,
+      "message": "for \u0027NewFormat\u0027 encoder behavior should be the same - rounding would happen in the encoder instead.\nfor \u0027Legacy\u0027 this would increase precision of the logged events to microseconds - is that a concern? should I update legacy encoder to quantize time to ms?\nfor \u0027V3\u0027 .... looks like it is not implemented yet.",
+      "revId": "ef5c6bed7048da471f55f7907e35e18ff91cc499",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
