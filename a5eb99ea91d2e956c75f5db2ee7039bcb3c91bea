@@ -51,6 +51,24 @@
       "parentUuid": "86eb1da9_819cfdfb",
       "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894b6bc0_12cc40ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-29T12:29:16Z",
+      "side": 1,
+      "message": "the typical (not the elegant) way to do this is to introduce a new metric that \"measures the right thing\", and keep the old metric around for time series continuity.... once the new metric is proven, stable and useful, decision-makers can switch to looking at that instead of the old one.",
+      "parentUuid": "a3e7d998_215bb908",
+      "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
