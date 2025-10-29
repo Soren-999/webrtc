@@ -119,8 +119,9 @@ class NetEqDecodingTestFaxMode : public NetEqDecodingTest {
 
 TEST_F(NetEqDecodingTestFaxMode, TestFrameWaitingTimeStatistics) {
   // Insert 30 dummy packets at once. Each packet contains 10 ms 16 kHz audio.
+  const int kPacketLenMs = 10;  // All packets are of 10 ms size.
   size_t num_frames = 30;
-  const size_t kSamples = 10 * 16;
+  const size_t kSamples = kPacketLenMs * 16;
   const size_t kPayloadBytes = kSamples * 2;
   for (size_t i = 0; i < num_frames; ++i) {
     const uint8_t payload[kPayloadBytes] = {0};
@@ -135,6 +136,7 @@ TEST_F(NetEqDecodingTestFaxMode, TestFrameWaitingTimeStatistics) {
   // Pull out all data.
   for (size_t i = 0; i < num_frames; ++i) {
     bool muted;
+    clock_.AdvanceTime(TimeDelta::Millis(kPacketLenMs));
     ASSERT_EQ(0, neteq_->GetAudio(&out_frame_, &muted));
     ASSERT_EQ(kBlockSize16kHz, out_frame_.samples_per_channel_);
   }
@@ -969,19 +971,22 @@ TEST_F(NetEqDecodingTestFaxMode, TestJitterBufferDelayWithAcceleration) {
 
   rtp_info.sequenceNumber += 1;
   rtp_info.timestamp += kSamples;
+  clock_.AdvanceTime(TimeDelta::Millis(kPacketLenMs));
   neteq_->InsertPacket(rtp_info, payload, clock_.CurrentTime());
   rtp_info.sequenceNumber += 1;
   rtp_info.timestamp += kSamples;
+  clock_.AdvanceTime(TimeDelta::Millis(kPacketLenMs));
   neteq_->InsertPacket(rtp_info, payload, clock_.CurrentTime());
 
   expected_target_delay += neteq_->TargetDelayMs() * 2 * kSamples;
   // We have two packets in the buffer and kAccelerate operation will
   // extract 20 ms of data.
+  clock_.AdvanceTime(TimeDelta::Millis(kPacketLenMs));
   neteq_->GetAudio(&out_frame_, &muted, nullptr, NetEq::Operation::kAccelerate);
 
   // Check jitter buffer delay.
   NetEqLifetimeStatistics stats = neteq_->GetLifetimeStatistics();
-  EXPECT_EQ(10 * kSamples * 3, stats.jitter_buffer_delay_ms);
+  EXPECT_EQ(kPacketLenMs * kSamples * 3, stats.jitter_buffer_delay_ms);
   EXPECT_EQ(kSamples * 3, stats.jitter_buffer_emitted_count);
   EXPECT_EQ(expected_target_delay,
             checked_cast<int>(stats.jitter_buffer_target_delay_ms));

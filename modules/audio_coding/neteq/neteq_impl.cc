@@ -116,7 +116,8 @@ NetEqImpl::Dependencies::Dependencies(
                                             config.codec_pair_id)),
       dtmf_buffer(new DtmfBuffer(config.sample_rate_hz)),
       dtmf_tone_generator(new DtmfToneGenerator),
-      packet_buffer(new PacketBuffer(config.max_packets_in_buffer,
+      packet_buffer(new PacketBuffer(env,
+                                     config.max_packets_in_buffer,
                                      tick_timer.get(),
                                      stats.get())),
       neteq_controller(controller_factory.Create(
@@ -480,6 +481,7 @@ NetEqImpl::Error NetEqImpl::InsertPacketInternal(
     packet.payload.SetData(payload.data(), payload.size());
     // Waiting time will be set upon inserting the packet in the buffer.
     RTC_DCHECK(!packet.waiting_time);
+    RTC_DCHECK_EQ(packet.insert_time, Timestamp::MinusInfinity());
     return packet;
   }());
 
@@ -1920,8 +1922,9 @@ int NetEqImpl::ExtractPackets(size_t required_samples,
                                 // here.
       return -1;
     }
-    const uint64_t waiting_time_ms = packet->waiting_time->ElapsedMs();
-    stats_->StoreWaitingTime(waiting_time_ms);
+    TimeDelta waiting_time = env_.clock().CurrentTime() - packet->insert_time;
+    stats_->StoreWaitingTime(waiting_time.ms());
+
     RTC_DCHECK(!packet->empty());
 
     if (first_packet) {
@@ -1967,7 +1970,7 @@ int NetEqImpl::ExtractPackets(size_t required_samples,
     }
 
     stats_->JitterBufferDelay(
-        packet_duration, waiting_time_ms, controller_->TargetLevelMs(),
+        packet_duration, waiting_time.us(), controller_->TargetLevelMs(),
         controller_->UnlimitedTargetLevelMs(), processing_time.us());
 
     // Check what packet is available next.
