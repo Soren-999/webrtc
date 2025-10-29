@@ -88,6 +88,24 @@
       "parentUuid": "05b8c62b_b5ad5dc0",
       "revId": "7907c5176d1e7335fb15c640ed1ef2ff34125a24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07976aa9_bdbf2401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2025-10-29T08:49:25Z",
+      "side": 1,
+      "message": "That comment is a bit confusing.\n\nWhen connecting, your own socket can be configured by setting announced_maximum_incoming_streams (and outgoing). This represents the maximum that _this side_ supports. And then you can start connecting, and then during the handshake, the _actual_ limit will be negotiated, which could be lower if the peer indicates a lower number. The _actual_ negotiated number of streams can - after connecting - be retrieved in Metrics::negotiated_maximum_incoming_streams (by calling GetMetrics() on a connected socket).\n\nSo it\u0027s not _that_ constant.",
+      "parentUuid": "b8af162d_a30521b8",
+      "revId": "7907c5176d1e7335fb15c640ed1ef2ff34125a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
