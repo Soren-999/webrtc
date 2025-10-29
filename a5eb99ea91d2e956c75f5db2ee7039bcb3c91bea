@@ -69,6 +69,24 @@
       "parentUuid": "a3e7d998_215bb908",
       "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95d8eab_5ac0d025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-29T13:16:53Z",
+      "side": 1,
+      "message": "since we plumb env anyway we can put this behind a trial? Updated tests seem to pass with the old calculation too.\n\nThere is a middle ground where the waiting time remains tick-based while the stats reflect the ground truth but that sounds like a footgun.",
+      "parentUuid": "894b6bc0_12cc40ad",
+      "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
