@@ -2101,6 +2101,25 @@ void PeerConnection::ReportFirstConnectUsageMetrics() {
       // Rollback does not have SDP so can not be munged.
       break;
   }
+  bool negotiated_sctp_snap = false;
+  const SessionDescription* desc = nullptr;
+  if (local_description()->GetType() == SdpType::kAnswer) {
+    desc = local_description()->description();
+  } else if (remote_description()->GetType() == SdpType::kAnswer) {
+    desc = remote_description()->description();
+  }
+  if (desc) {
+    const ContentInfo* sctp_content = GetFirstDataContent(desc);
+    if (sctp_content && !sctp_content->rejected) {
+      const SctpDataContentDescription* sctp_desc =
+          sctp_content->media_description()->as_sctp();
+      if (sctp_desc) {
+        negotiated_sctp_snap |= sctp_desc->sctp_init().has_value();
+      }
+    }
+  }
+  RTC_HISTOGRAM_BOOLEAN("WebRTC.PeerConnection.NegotiatedSctpSnap",
+                        negotiated_sctp_snap);
 }
 
 void PeerConnection::ReportCloseUsageMetrics() {
