@@ -106,6 +106,24 @@
       "parentUuid": "b8af162d_a30521b8",
       "revId": "7907c5176d1e7335fb15c640ed1ef2ff34125a24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d1f1f4_c493ef6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-29T08:56:45Z",
+      "side": 1,
+      "message": "would looking at the max channels from SctpTransport::UpdateInformation when creating a data channel with sdp-negotiated sctp-init work?",
+      "parentUuid": "07976aa9_bdbf2401",
+      "revId": "7907c5176d1e7335fb15c640ed1ef2ff34125a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
