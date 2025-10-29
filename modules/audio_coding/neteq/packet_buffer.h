@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "api/environment/environment.h"
 #include "modules/audio_coding/neteq/decoder_database.h"
 #include "modules/audio_coding/neteq/packet.h"
 #include "modules/include/module_common_types_public.h"  // IsNewerTimestamp
@@ -39,7 +40,8 @@ class PacketBuffer {
 
   // Constructor creates a buffer which can hold a maximum of
   // `max_number_of_packets` packets.
-  PacketBuffer(size_t max_number_of_packets,
+  PacketBuffer(const Environment& env,
+               size_t max_number_of_packets,
                const TickTimer* tick_timer,
                StatisticsCalculator* stats);
 
@@ -137,6 +139,7 @@ class PacketBuffer {
  private:
   void LogPacketDiscarded(int codec_level);
 
+  Environment env_;
   size_t max_number_of_packets_;
   PacketList buffer_;
   const TickTimer* tick_timer_;

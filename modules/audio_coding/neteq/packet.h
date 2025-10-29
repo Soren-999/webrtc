@@ -11,8 +11,7 @@
 #ifndef MODULES_AUDIO_CODING_NETEQ_PACKET_H_
 #define MODULES_AUDIO_CODING_NETEQ_PACKET_H_
 
-#include <stdint.h>
-
+#include <cstdint>
 #include <list>
 #include <memory>
 #include <optional>
@@ -20,6 +19,7 @@
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/neteq/tick_timer.h"
 #include "api/rtp_packet_info.h"
+#include "api/units/timestamp.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 
@@ -77,6 +77,7 @@ struct Packet {
   Priority priority;
   std::optional<RtpPacketInfo> packet_info;
   std::unique_ptr<TickTimer::Stopwatch> waiting_time;
+  Timestamp insert_time = Timestamp::MinusInfinity();
   std::unique_ptr<AudioDecoder::EncodedAudioFrame> frame;
 
   Packet();

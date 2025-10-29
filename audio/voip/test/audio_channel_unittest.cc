@@ -29,6 +29,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
+#include "api/units/time_delta.h"
 #include "api/voip/voip_statistics.h"
 #include "audio/voip/test/mock_task_queue.h"
 #include "modules/audio_mixer/audio_mixer_impl.h"
@@ -168,7 +169,9 @@ TEST_F(AudioChannelTest, TestIngressStatistics) {
 
   auto audio_sender = audio_channel_->GetAudioSender();
   audio_sender->SendAudioData(GetAudioFrame(0));
+  fake_clock_.AdvanceTime(TimeDelta::Millis(10));
   audio_sender->SendAudioData(GetAudioFrame(1));
+  fake_clock_.AdvanceTime(TimeDelta::Millis(10));
 
   AudioFrame audio_frame;
   audio_mixer_->Mix(/*number_of_channels=*/1, &audio_frame);
@@ -198,7 +201,9 @@ TEST_F(AudioChannelTest, TestIngressStatistics) {
 
   // Send another RTP packet to intentionally break PLC.
   audio_sender->SendAudioData(GetAudioFrame(2));
+  fake_clock_.AdvanceTime(TimeDelta::Millis(10));
   audio_sender->SendAudioData(GetAudioFrame(3));
+  fake_clock_.AdvanceTime(TimeDelta::Millis(10));
 
   ingress_stats = audio_channel_->GetIngressStatistics();
   EXPECT_TRUE(ingress_stats);

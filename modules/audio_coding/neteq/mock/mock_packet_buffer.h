@@ -17,6 +17,7 @@
 
 #include "modules/audio_coding/neteq/packet.h"
 #include "modules/audio_coding/neteq/packet_buffer.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 
 namespace webrtc {
@@ -26,7 +27,10 @@ class MockPacketBuffer : public PacketBuffer {
   MockPacketBuffer(size_t max_number_of_packets,
                    const TickTimer* tick_timer,
                    StatisticsCalculator* stats)
-      : PacketBuffer(max_number_of_packets, tick_timer, stats) {}
+      : PacketBuffer(CreateTestEnvironment(),
+                     max_number_of_packets,
+                     tick_timer,
+                     stats) {}
   ~MockPacketBuffer() override { Die(); }
   MOCK_METHOD(void, Die, ());
   MOCK_METHOD(void, Flush, (), (override));

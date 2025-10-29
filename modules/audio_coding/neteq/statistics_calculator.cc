@@ -310,11 +310,12 @@ void StatisticsCalculator::IncreaseCounter(size_t num_samples, int fs_hz) {
 }
 
 void StatisticsCalculator::JitterBufferDelay(size_t num_samples,
-                                             uint64_t waiting_time_ms,
+                                             uint64_t waiting_time_us,
                                              uint64_t target_delay_ms,
                                              uint64_t unlimited_target_delay_ms,
                                              uint64_t processing_delay_us) {
-  lifetime_stats_.jitter_buffer_delay_ms += waiting_time_ms * num_samples;
+  lifetime_stats_.jitter_buffer_delay_ms +=
+      waiting_time_us * num_samples / 1000;
   lifetime_stats_.jitter_buffer_target_delay_ms +=
       target_delay_ms * num_samples;
   lifetime_stats_.jitter_buffer_minimum_delay_ms +=

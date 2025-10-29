@@ -23,6 +23,7 @@
 #include <utility>
 
 #include "api/audio_codecs/audio_decoder.h"
+#include "api/environment/environment.h"
 #include "api/neteq/tick_timer.h"
 #include "modules/audio_coding/neteq/decoder_database.h"
 #include "modules/audio_coding/neteq/packet.h"
@@ -47,10 +48,12 @@ class NewTimestampIsLarger {
 
 }  // namespace
 
-PacketBuffer::PacketBuffer(size_t max_number_of_packets,
+PacketBuffer::PacketBuffer(const Environment& env,
+                           size_t max_number_of_packets,
                            const TickTimer* tick_timer,
                            StatisticsCalculator* stats)
-    : max_number_of_packets_(max_number_of_packets),
+    : env_(env),
+      max_number_of_packets_(max_number_of_packets),
       tick_timer_(tick_timer),
       stats_(stats) {}
 
@@ -84,6 +87,7 @@ int PacketBuffer::InsertPacket(Packet&& packet) {
   int return_val = kOK;
 
   packet.waiting_time = tick_timer_->GetNewStopwatch();
+  packet.insert_time = env_.clock().CurrentTime();
 
   if (buffer_.size() >= max_number_of_packets_) {
     // Buffer is full.

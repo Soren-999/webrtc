@@ -11,8 +11,7 @@
 #ifndef API_NETEQ_TICK_TIMER_H_
 #define API_NETEQ_TICK_TIMER_H_
 
-#include <stdint.h>
-
+#include <cstdint>
 #include <memory>
 
 #include "rtc_base/checks.h"
