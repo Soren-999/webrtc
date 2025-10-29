@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef2ef64_21285c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-29T12:09:04Z",
+      "side": 1,
+      "message": "The core of the change looks simple but... it is neteq hence subtle. I wonder if we can get rid of that tick-based measurement alltogether.\n\nFor the manual sanity checking looking at a webrtc-internals dump from e.g. https://webrtc.github.io/samples/src/content/peerconnection/audio/ and verifying TotalProcessingDelay is bigger than jitterBufferDelay works best.",
+      "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
