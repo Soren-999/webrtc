@@ -229,7 +229,7 @@ TEST(StatisticsCalculator, JitterBufferDelay) {
   lts = stats.GetLifetimeStatistics();
   EXPECT_EQ(lts.total_processing_delay_us, 0ul);
   stats.JitterBufferDelay(/*num_samples=*/480,
-                          /*waiting_time_ms=*/90ul,
+                          /*waiting_time_us=*/90000ul,
                           /*target_delay_ms=*/80ul,
                           /*unlimited_target_delay_ms=*/70,
                           /*processing_delay_us=*/100 * 1000ul);
@@ -240,7 +240,7 @@ TEST(StatisticsCalculator, JitterBufferDelay) {
   EXPECT_EQ(lts.total_processing_delay_us / 480, 100 * 1000ul);
   EXPECT_EQ(lts.jitter_buffer_emitted_count, 480ul);
   stats.JitterBufferDelay(/*num_samples=*/480,
-                          /*waiting_time_ms=*/90ul,
+                          /*waiting_time_us=*/90000ul,
                           /*target_delay_ms=*/80ul,
                           /*unlimited_target_delay_ms=*/70,
                           /*processing_delay_us=*/100 * 1000ul);

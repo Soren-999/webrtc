@@ -27,6 +27,7 @@
 #include "modules/audio_coding/neteq/mock/mock_statistics_calculator.h"
 #include "modules/audio_coding/neteq/packet.h"
 #include "rtc_base/checks.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -116,8 +117,8 @@ namespace webrtc {
 TEST(PacketBuffer, CreateAndDestroy) {
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer* buffer =
-      new PacketBuffer(10, &tick_timer, &mock_stats);  // 10 packets.
+  PacketBuffer* buffer = new PacketBuffer(
+      CreateTestEnvironment(), 10, &tick_timer, &mock_stats);  // 10 packets.
   EXPECT_TRUE(buffer->Empty());
   delete buffer;
 }
@@ -125,7 +126,8 @@ TEST(PacketBuffer, CreateAndDestroy) {
 TEST(PacketBuffer, InsertPacket) {
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer buffer(10, &tick_timer, &mock_stats);  // 10 packets.
+  PacketBuffer buffer(CreateTestEnvironment(), 10, &tick_timer,
+                      &mock_stats);  // 10 packets.
   PacketGenerator gen(17u, 4711u, 0, 10);
   MockDecoderDatabase decoder_database;
 
@@ -149,7 +151,8 @@ TEST(PacketBuffer, InsertPacket) {
 TEST(PacketBuffer, FlushBuffer) {
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer buffer(10, &tick_timer, &mock_stats);  // 10 packets.
+  PacketBuffer buffer(CreateTestEnvironment(), 10, &tick_timer,
+                      &mock_stats);  // 10 packets.
   PacketGenerator gen(0, 0, 0, 10);
   const int payload_len = 10;
   MockDecoderDatabase decoder_database;
@@ -174,7 +177,8 @@ TEST(PacketBuffer, FlushBuffer) {
 TEST(PacketBuffer, OverfillBuffer) {
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer buffer(10, &tick_timer, &mock_stats);  // 10 packets.
+  PacketBuffer buffer(CreateTestEnvironment(), 10, &tick_timer,
+                      &mock_stats);  // 10 packets.
   PacketGenerator gen(0, 0, 0, 10);
   MockDecoderDatabase decoder_database;
 
@@ -206,7 +210,8 @@ TEST(PacketBuffer, OverfillBuffer) {
 TEST(PacketBuffer, ExtractOrderRedundancy) {
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer buffer(100, &tick_timer, &mock_stats);  // 100 packets.
+  PacketBuffer buffer(CreateTestEnvironment(), 100, &tick_timer,
+                      &mock_stats);  // 100 packets.
   const int kPackets = 18;
   const int kFrameSize = 10;
   const int kPayloadLength = 10;
@@ -350,7 +355,8 @@ TEST(PacketBuffer, ExtractOrderRedundancy) {
 TEST(PacketBuffer, DiscardPackets) {
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer buffer(100, &tick_timer, &mock_stats);  // 100 packets.
+  PacketBuffer buffer(CreateTestEnvironment(), 100, &tick_timer,
+                      &mock_stats);  // 100 packets.
   const uint16_t start_seq_no = 17;
   const uint32_t start_ts = 4711;
   const uint32_t ts_increment = 10;
@@ -415,7 +421,8 @@ TEST(PacketBuffer, DiscardPackets) {
 TEST(PacketBuffer, Reordering) {
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer buffer(100, &tick_timer, &mock_stats);  // 100 packets.
+  PacketBuffer buffer(CreateTestEnvironment(), 100, &tick_timer,
+                      &mock_stats);  // 100 packets.
   const uint16_t start_seq_no = 17;
   const uint32_t start_ts = 4711;
   const uint32_t ts_increment = 10;
@@ -460,7 +467,8 @@ TEST(PacketBuffer, Failures) {
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
 
-  PacketBuffer buffer(100, &tick_timer, &mock_stats);  // 100 packets.
+  PacketBuffer buffer(CreateTestEnvironment(), 100, &tick_timer,
+                      &mock_stats);  // 100 packets.
   {
     Packet packet = gen.NextPacket(payload_len, nullptr);
     packet.payload.Clear();
@@ -598,7 +606,7 @@ TEST(PacketBuffer, GetSpanSamples) {
   constexpr bool kCountWaitingTime = false;
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer buffer(3, &tick_timer, &mock_stats);
+  PacketBuffer buffer(CreateTestEnvironment(), 3, &tick_timer, &mock_stats);
   PacketGenerator gen(0, kStartTimeStamp, 0, kFrameSizeSamples);
   MockDecoderDatabase decoder_database;
 
@@ -646,7 +654,7 @@ TEST(PacketBuffer, GetSpanSamplesCountWaitingTime) {
   constexpr size_t kLastDecodedSizeSamples = 0;
   TickTimer tick_timer;
   StrictMock<MockStatisticsCalculator> mock_stats(&tick_timer);
-  PacketBuffer buffer(3, &tick_timer, &mock_stats);
+  PacketBuffer buffer(CreateTestEnvironment(), 3, &tick_timer, &mock_stats);
   PacketGenerator gen(0, kStartTimeStamp, 0, kFrameSizeSamples);
   MockDecoderDatabase decoder_database;
 
