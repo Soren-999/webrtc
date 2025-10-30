@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43a7af0_c0449a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-30T11:40:26Z",
+      "side": 1,
+      "message": "Inspired by the fact that when using trampolines, the signal receivers don\u0027t have to declare themselves as has_slots.\n\nNot that much impact on binary size. 24 down, 40 to go.",
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
