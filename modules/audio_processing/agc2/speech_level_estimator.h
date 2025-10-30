@@ -32,7 +32,7 @@ class SpeechLevelEstimator {
   SpeechLevelEstimator& operator=(const SpeechLevelEstimator&) = delete;
 
   // Updates the level estimation.
-  void Update(float rms_dbfs, float peak_dbfs, float speech_probability);
+  void Update(float rms_dbfs, float speech_probability);
   // Returns the estimated speech plus noise level.
   float level_dbfs() const { return level_dbfs_; }
   // Returns true if the estimator is confident on its current estimate.
