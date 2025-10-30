@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6952ef9b_10cec74d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-10-30T14:08:50Z",
+      "side": 1,
+      "message": "WDYT Jonas?",
+      "revId": "13f6842f40d2fe8fc9ed9cbdf2f31361b9247c0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
