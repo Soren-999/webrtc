@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acac8ec_7535a4fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-30T14:52:00Z",
+      "side": 1,
+      "message": "just an addition to simple test running with the field trial, no need for a full-blown virtual suite, no throwaway work ;-)",
+      "revId": "d7476f2bf844b25ac5c6ce529578a0ab75418ccb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
