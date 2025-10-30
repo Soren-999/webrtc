@@ -11,6 +11,7 @@
 #define API_TEST_MOCK_DATAGRAM_CONNECTION_OBSERVER_H_
 
 #include <cstdint>
+#include <type_traits>
 
 #include "api/array_view.h"
 #include "api/candidate.h"
@@ -33,6 +34,7 @@ class MockDatagramConnectionObserver : public DatagramConnection::Observer {
   MOCK_METHOD(void, OnConnectionError, (), (override));
   MOCK_METHOD(void, OnWritableChange, (), (override));
 };
+static_assert(!std::is_abstract_v<MockDatagramConnectionObserver>, "");
 
 }  // namespace webrtc
 
