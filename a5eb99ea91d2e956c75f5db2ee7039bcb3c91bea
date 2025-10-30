@@ -105,6 +105,24 @@
       "parentUuid": "b95d8eab_5ac0d025",
       "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df5c866_a4cc2639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-30T06:31:28Z",
+      "side": 1,
+      "message": "Find a volunteer to do an A/B rollout (which is the hard part). Ideally this shows just a lower jitter buffer delay.\n\nHarald\u0027s proposed way of measuring both (but not acting on the new) is less effort though.",
+      "parentUuid": "cb3fd6c5_110e20c6",
+      "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
