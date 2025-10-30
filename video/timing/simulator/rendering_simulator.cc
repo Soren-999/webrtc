@@ -64,7 +64,10 @@ class RenderedFrameCollector : public AssemblerEvents,
     int64_t frame_id = assembled_frame.Id();
     if (frames_.contains(frame_id)) {
       RTC_LOG(LS_WARNING) << "Assembled frame_id=" << frame_id
-                          << " had already been collected";
+                          << " on ssrc=" << ssrc_
+                          << " had already been collected"
+                          << " (simulated_ts=" << env_.clock().CurrentTime()
+                          << ")";
       return;
     }
     auto& frame = frames_[frame_id];
@@ -102,7 +105,10 @@ class RenderedFrameCollector : public AssemblerEvents,
     auto it = frames_.find(frame_id);
     if (it == frames_.end()) {
       RTC_LOG(LS_WARNING) << "Decoded frame_id=" << frame_id
-                          << " had no assembly information collected";
+                          << " on ssrc=" << ssrc_
+                          << " had no assembly information collected"
+                          << " (simulated_ts=" << env_.clock().CurrentTime()
+                          << ")";
       return;
     }
     auto& frame = it->second;
@@ -124,7 +130,10 @@ class RenderedFrameCollector : public AssemblerEvents,
     auto it = frames_.find(unwrapped_frame_id);
     if (it == frames_.end()) {
       RTC_LOG(LS_WARNING) << "Rendered frame_id=" << unwrapped_frame_id
-                          << " had no decode information collected";
+                          << " on ssrc=" << ssrc_
+                          << " had no decode information collected"
+                          << " (simulated_ts=" << env_.clock().CurrentTime()
+                          << ")";
       return;
     }
     auto& frame = it->second;
