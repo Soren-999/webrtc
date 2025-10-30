@@ -16,6 +16,23 @@
       "message": "Thanks - did not inspect Gemini\u0027s work carefully enough!",
       "revId": "a3550dd18b17d4b8eecd86395a7c1a9ddb349622",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55dababf_dc1c48a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T12:15:57Z",
+      "side": 1,
+      "message": "I suspect some the class do not really need virtual destructor and virtual table, but exploring if anyone derives from them is a larger and different task.",
+      "revId": "a3550dd18b17d4b8eecd86395a7c1a9ddb349622",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
