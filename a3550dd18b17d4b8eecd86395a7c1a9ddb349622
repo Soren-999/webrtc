@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5134af_2e62de48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-30T12:07:31Z",
+      "side": 1,
+      "message": "Thanks - did not inspect Gemini\u0027s work carefully enough!",
+      "revId": "a3550dd18b17d4b8eecd86395a7c1a9ddb349622",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
