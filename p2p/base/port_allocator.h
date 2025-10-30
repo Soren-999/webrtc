@@ -191,7 +191,7 @@ struct RTC_EXPORT RelayServerConfig {
   std::string turn_logging_id;
 };
 
-class RTC_EXPORT PortAllocatorSession : public sigslot::has_slots<> {
+class RTC_EXPORT PortAllocatorSession {
  public:
   // Content name passed in mostly for logging and debugging.
   PortAllocatorSession(absl::string_view content_name,
@@ -201,7 +201,7 @@ class RTC_EXPORT PortAllocatorSession : public sigslot::has_slots<> {
                        uint32_t flags);
 
   // Subclasses should clean up any ports created.
-  ~PortAllocatorSession() override;
+  virtual ~PortAllocatorSession();
 
   uint32_t flags() const { return flags_; }
   void set_flags(uint32_t flags) { flags_ = flags; }
@@ -430,10 +430,10 @@ class RTC_EXPORT PortAllocatorSession : public sigslot::has_slots<> {
 //
 // This allows a PortAllocator subclass to be constructed and configured on one
 // thread, and passed into an object that uses it on a different thread.
-class RTC_EXPORT PortAllocator : public sigslot::has_slots<> {
+class RTC_EXPORT PortAllocator {
  public:
   PortAllocator();
-  ~PortAllocator() override;
+  virtual ~PortAllocator();
 
   // This MUST be called on the PortAllocator's thread after finishing
   // constructing and configuring the PortAllocator subclasses.
@@ -750,6 +750,5 @@ class RTC_EXPORT PortAllocator : public sigslot::has_slots<> {
 };
 
 }  //  namespace webrtc
-
 
 #endif  // P2P_BASE_PORT_ALLOCATOR_H_
