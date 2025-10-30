@@ -16,6 +16,333 @@
       "message": "Inspired by the fact that when using trampolines, the signal receivers don\u0027t have to declare themselves as has_slots.\n\nNot that much impact on binary size. 24 down, 40 to go.",
       "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1676626e_dd72d94b",
+        "filename": "p2p/test/nat_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "do not add explicit destructor, or mark override\n(ProxyServer still has virtual destructor)",
+      "fixSuggestions": [
+        {
+          "fixId": "5b4cecb5_bd5ae1be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/test/nat_server.cc",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433426f8_f605331d",
+        "filename": "rtc_base/async_packet_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "put destructor before other functions.\n\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order\n\n“Within each section, prefer grouping similar kinds of declarations together, and prefer the following order:\n Types and type aliases\n ...\n Destructor\n All other functions (static and non-static member functions, and friend functions)”",
+      "fixSuggestions": [
+        {
+          "fixId": "60ed06f9_d1291b4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/async_packet_socket.h",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "  virtual ~AsyncListenSocket() \u003d default;\n\n"
+            },
+            {
+              "path": "rtc_base/async_packet_socket.h",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87fe7f46_81c0fe70",
+        "filename": "rtc_base/async_tcp_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "still override (AsyncPacketSocket has virtual destructor)",
+      "fixSuggestions": [
+        {
+          "fixId": "07ff7736_a87e4223",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/async_tcp_socket.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  ~AsyncTCPSocketBase() override;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2b6a9c_5af10a13",
+        "filename": "rtc_base/async_tcp_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "override",
+      "fixSuggestions": [
+        {
+          "fixId": "e5eec5f2_cf3e5ab8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/async_tcp_socket.h",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  ~AsyncTCPSocket() override \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39e7069_85acb7c2",
+        "filename": "rtc_base/async_tcp_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "reorder after constructor and mark override,\nor do not add",
+      "fixSuggestions": [
+        {
+          "fixId": "5d0daf43_bd0440c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/async_tcp_socket.h",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "  ~AsyncTcpListenSocket() override \u003d default;\n\n"
+            },
+            {
+              "path": "rtc_base/async_tcp_socket.h",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa93f930_e0293804",
+        "filename": "rtc_base/async_tcp_socket_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "This is not a header file, do not add these guards.",
+      "fixSuggestions": [
+        {
+          "fixId": "86a582f2_92f3805a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/async_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/async_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace webrtc"
+            }
+          ]
+        }
+      ],
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c027faa_c16e839b",
+        "filename": "rtc_base/sigslot_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "this one still derives from the sigslot, so should continue override",
+      "fixSuggestions": [
+        {
+          "fixId": "5a5fd50d_7eb30dc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/sigslot_unittest.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  ~SigslotReceiver() override {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa856fc_2e1b448c",
+        "filename": "rtc_base/socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "bad rebase?\n(looks like changes from another patch)",
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3db369d_4623ed62",
+        "filename": "rtc_base/test_client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-30T11:51:52Z",
+      "side": 1,
+      "message": "either keep override, or remove has_slot inheritance",
+      "fixSuggestions": [
+        {
+          "fixId": "a03609d5_85aebf96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/test_client.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  ~TestClient() override;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c6e0a948ebba8bdd59ae3f130d5fd80b741a8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
