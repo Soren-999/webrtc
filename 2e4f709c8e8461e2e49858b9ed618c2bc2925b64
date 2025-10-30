@@ -39,6 +39,30 @@
       },
       "revId": "2e4f709c8e8461e2e49858b9ed618c2bc2925b64",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fdf852_43c8c0f7",
+        "filename": "audio/voip/audio_ingress.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-10-30T12:42:52Z",
+      "side": 1,
+      "message": "No, this is somewhat unrelated to this change, but InsertEmptyPacket is only used for NACK (retransmissions) which is not used by voip. I\u0027m also planning on moving that from NetEq (and remove InsertEmptyPacket).",
+      "parentUuid": "1ecb2b48_37f9857f",
+      "range": {
+        "startLine": 210,
+        "startChar": 6,
+        "endLine": 210,
+        "endChar": 24
+      },
+      "revId": "2e4f709c8e8461e2e49858b9ed618c2bc2925b64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
