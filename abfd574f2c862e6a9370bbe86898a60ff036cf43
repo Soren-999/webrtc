@@ -16,6 +16,24 @@
       "message": "I removed the Chromium FYI bot change to make this revertable. I wonder if we should just try using win11 in chromium.tests and if its not enough (74 idle right now), revert?",
       "revId": "abfd574f2c862e6a9370bbe86898a60ff036cf43",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b6f9ad_83c94aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-10-30T08:00:39Z",
+      "side": 1,
+      "message": "SGTM, let\u0027s start with the CQ of this commit !",
+      "parentUuid": "ca2f2451_52dfd8e3",
+      "revId": "abfd574f2c862e6a9370bbe86898a60ff036cf43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
