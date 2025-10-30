@@ -291,6 +291,9 @@ TurnPort::~TurnPort() {
   // release the allocation by sending a refresh with
   // lifetime 0.
   if (ready()) {
+    // Unsubscribe from SentPacket, so that we don't get a callback
+    // resulting from the Release packet.
+    socket_->UnsubscribeSentPacket(this);
     Release();
   }
 
@@ -480,9 +483,13 @@ bool TurnPort::CreateTurnClientSocket() {
         });
   }
 
-  socket_->SignalReadyToSend.connect(this, &TurnPort::OnReadyToSend);
+  socket_->SubscribeReadyToSend(
+      this, [this](AsyncPacketSocket* socket) { OnReadyToSend(socket); });
 
-  socket_->SignalSentPacket.connect(this, &TurnPort::OnSentPacket);
+  socket_->SubscribeSentPacket(
+      this, [this](AsyncPacketSocket* socket, const SentPacketInfo& info) {
+        OnSentPacket(socket, info);
+      });
 
   // TCP port is ready to send stun requests after the socket is connected,
   // while UDP port is ready to do so once the socket is created.
