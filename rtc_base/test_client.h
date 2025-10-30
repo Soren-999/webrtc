@@ -55,7 +55,7 @@ class TestClient : public sigslot::has_slots<> {
   // for a packet to be received, and thus it needs to advance the fake clock
   // if the test is using one, rather than just sleeping.
   TestClient(std::unique_ptr<AsyncPacketSocket> socket, ClockVariant clock);
-  ~TestClient() override;
+  virtual ~TestClient();
 
   TestClient(const TestClient&) = delete;
   TestClient& operator=(const TestClient&) = delete;

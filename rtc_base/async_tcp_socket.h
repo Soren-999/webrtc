@@ -32,7 +32,7 @@ class AsyncTCPSocketBase : public AsyncPacketSocket {
  public:
   AsyncTCPSocketBase(absl_nonnull std::unique_ptr<Socket> socket,
                      size_t max_packet_size);
-  ~AsyncTCPSocketBase() override;
+  virtual ~AsyncTCPSocketBase();
 
   AsyncTCPSocketBase(const AsyncTCPSocketBase&) = delete;
   AsyncTCPSocketBase& operator=(const AsyncTCPSocketBase&) = delete;
@@ -85,7 +85,7 @@ class AsyncTCPSocket : public AsyncTCPSocketBase {
  public:
   AsyncTCPSocket(const Environment& env,
                  absl_nonnull std::unique_ptr<Socket> socket);
-  ~AsyncTCPSocket() override = default;
+  virtual ~AsyncTCPSocket() = default;
 
   AsyncTCPSocket(const AsyncTCPSocket&) = delete;
   AsyncTCPSocket& operator=(const AsyncTCPSocket&) = delete;
@@ -106,6 +106,8 @@ class AsyncTcpListenSocket : public AsyncListenSocket {
   State GetState() const override;
   SocketAddress GetLocalAddress() const override;
 
+  virtual ~AsyncTcpListenSocket() = default;
+
  protected:
   const Environment& env() const { return env_; }
 
@@ -119,6 +121,5 @@ class AsyncTcpListenSocket : public AsyncListenSocket {
 };
 
 }  //  namespace webrtc
-
 
 #endif  // RTC_BASE_ASYNC_TCP_SOCKET_H_

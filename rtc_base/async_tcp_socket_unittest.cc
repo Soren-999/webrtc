@@ -8,6 +8,9 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#ifndef RTC_BASE_ASYNC_TCP_SOCKET_UNITTTEST_H_
+#define RTC_BASE_ASYNC_TCP_SOCKET_UNITTTEST_H_
+
 #include "rtc_base/async_tcp_socket.h"
 
 #include <memory>
@@ -50,3 +53,5 @@ TEST(AsyncTCPSocketTest, OnWriteEvent) {
 
 }  // namespace
 }  // namespace webrtc
+
+#endif  // RTC_BASE_ASYNC_TCP_SOCKET_UNITTTEST_H_

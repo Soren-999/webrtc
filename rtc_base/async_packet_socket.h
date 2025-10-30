@@ -79,7 +79,7 @@ struct RTC_EXPORT AsyncSocketPacketOptions {
 
 // Provides the ability to receive packets asynchronously. Sends are not
 // buffered since it is acceptable to drop packets under high load.
-class RTC_EXPORT AsyncPacketSocket : public sigslot::has_slots<> {
+class RTC_EXPORT AsyncPacketSocket {
  public:
   enum State {
     STATE_CLOSED,
@@ -90,7 +90,7 @@ class RTC_EXPORT AsyncPacketSocket : public sigslot::has_slots<> {
   };
 
   AsyncPacketSocket() : connect_trampoline_(this) {}
-  ~AsyncPacketSocket() override;
+  virtual ~AsyncPacketSocket();
 
   AsyncPacketSocket(const AsyncPacketSocket&) = delete;
   AsyncPacketSocket& operator=(const AsyncPacketSocket&) = delete;
@@ -190,7 +190,7 @@ class RTC_EXPORT AsyncPacketSocket : public sigslot::has_slots<> {
 };
 
 // Listen socket, producing an AsyncPacketSocket when a peer connects.
-class RTC_EXPORT AsyncListenSocket : public sigslot::has_slots<> {
+class RTC_EXPORT AsyncListenSocket {
  public:
   enum class State {
     kClosed,
@@ -204,6 +204,8 @@ class RTC_EXPORT AsyncListenSocket : public sigslot::has_slots<> {
   // socket is not bound yet (GetState() returns kBinding).
   virtual SocketAddress GetLocalAddress() const = 0;
 
+  virtual ~AsyncListenSocket() = default;
+
   sigslot::signal2<AsyncListenSocket*, AsyncPacketSocket*> SignalNewConnection;
 };
 
@@ -212,6 +214,5 @@ void CopySocketInformationToPacketInfo(size_t packet_size_bytes,
                                        PacketInfo* info);
 
 }  //  namespace webrtc
-
 
 #endif  // RTC_BASE_ASYNC_PACKET_SOCKET_H_

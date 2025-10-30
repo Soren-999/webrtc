@@ -139,6 +139,7 @@ class NATProxyServer : public ProxyServer {
                  SocketFactory* ext_factory,
                  const SocketAddress& ext_ip)
       : ProxyServer(int_factory, int_addr, ext_factory, ext_ip) {}
+  virtual ~NATProxyServer() = default;
 
  protected:
   AsyncProxyServerSocket* WrapSocket(Socket* socket) override {
