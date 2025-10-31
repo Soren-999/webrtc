@@ -58,6 +58,8 @@ using PacketMetadata = DatagramConnection::Observer::PacketMetadata;
 // other streams, so a single fixed SSRC is safe.
 constexpr uint32_t kDatagramConnectionSsrc = 0x1EE7;
 
+const size_t kMaxRtpPacketLen = 2048;
+
 // Helper function to create IceTransportInit
 IceTransportInit CreateIceTransportInit(const Environment& env,
                                         PortAllocator* allocator) {
@@ -74,6 +76,11 @@ std::unique_ptr<DtlsTransportInternal> CreateDtlsTransportInternal(
       env, transport_channel, CryptoOptions{},
       /*ssl_max_version=*/SSL_PROTOCOL_DTLS_13);
 }
+
+bool PayloadTypeIsReservedForRtcp(uint8_t payload_type) {
+  return 64 <= payload_type && payload_type < 96;
+}
+
 }  // namespace
 
 DatagramConnectionInternal::DatagramConnectionInternal(
@@ -154,12 +161,18 @@ DatagramConnectionInternal::DatagramConnectionInternal(
 
   if (wire_protocol_ == WireProtocol::kDtlsSrtp) {
     // Match everything for our fixed SSRC (should be everything).
-    RtpDemuxerCriteria demuxer_criteria(/*mid=*/"");
-    demuxer_criteria.ssrcs().insert(kDatagramConnectionSsrc);
+    RtpDemuxerCriteria demuxer_criteria(/*match_all=*/true);
     dtls_srtp_transport_->RegisterRtpDemuxerSink(demuxer_criteria, this);
 
     dtls_srtp_transport_->SubscribeSentPacket(
         this, [this](const SentPacketInfo& packet) { OnSentPacket(packet); });
+
+    dtls_srtp_transport_->SubscribeRtcpPacketReceived(
+        this, [this](CopyOnWriteBuffer* buffer, int64_t packet_time_ms) {
+          PacketMetadata metadata{.receive_time =
+                                      Timestamp::Millis(packet_time_ms)};
+          observer_->OnPacketReceived(*buffer, metadata);
+        });
   } else {
     dtls_transport_->ice_transport()->internal()->SubscribeSentPacket(
         this, [this](PacketTransportInternal*, const SentPacketInfo& packet) {
@@ -251,24 +264,49 @@ void DatagramConnectionInternal::SendSinglePacket(
   }
 
   if (!dtls_srtp_transport_->IsSrtpActive()) {
-    // TODO(crbug.com/443019066): Propagate an error back to the caller.
     RTC_LOG(LS_ERROR) << "Dropping packet on non-active DTLS";
     DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
     return;
   }
-  // TODO(crbug.com/443019066): Update this representation inside an SRTP
-  // packet as the spec level discussions continue.
-  RtpPacket rtp_packet;
-  rtp_packet.SetSequenceNumber(next_seq_num_++);
-  rtp_packet.SetTimestamp(next_ts_++);
-  rtp_packet.SetSsrc(kDatagramConnectionSsrc);
-  rtp_packet.SetPayload(packet.payload);
-  CopyOnWriteBuffer buffer = rtp_packet.Buffer();
-  // Provide the flag PF_SRTP_BYPASS as these packets are being encrypted by
-  // SRTP, so should bypass DTLS encryption.
-  if (!dtls_srtp_transport_->SendRtpPacket(&buffer, options,
-                                           /*flags=*/PF_SRTP_BYPASS)) {
-    DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+
+  if ((packet.payload[0] & (0xc0)) == 0x80) {
+    // RTP packet!
+
+    // Copy the payload into a buffer with some extra capacity to allow space
+    // for the SRTP encryption tag to be added.
+    CopyOnWriteBuffer buffer(packet.payload.data(), packet.payload.size(),
+                             kMaxRtpPacketLen);
+    if (PayloadTypeIsReservedForRtcp(packet.payload[1] & 0x7F)) {
+      // Provide the flag PF_SRTP_BYPASS as these packets are being encrypted by
+      // SRTP, so should bypass DTLS encryption.
+      if (!dtls_srtp_transport_->SendRtcpPacket(&buffer, options,
+                                                /*flags=*/PF_SRTP_BYPASS)) {
+        DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+      }
+    } else {
+      // Provide the flag PF_SRTP_BYPASS as these packets are being encrypted by
+      // SRTP, so should bypass DTLS encryption.
+      if (!dtls_srtp_transport_->SendRtpPacket(&buffer, options,
+                                               /*flags=*/PF_SRTP_BYPASS)) {
+        DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+      }
+    }
+  } else {
+    // TODO(crbug.com/443019066): Update this representation inside an SRTP
+    // packet as the spec level discussions continue.
+    RTC_DCHECK(false);
+    RtpPacket rtp_packet;
+    rtp_packet.SetSequenceNumber(next_seq_num_++);
+    rtp_packet.SetTimestamp(next_ts_++);
+    rtp_packet.SetSsrc(kDatagramConnectionSsrc);
+    rtp_packet.SetPayload(packet.payload);
+    CopyOnWriteBuffer buffer = rtp_packet.Buffer();
+    // Provide the flag PF_SRTP_BYPASS as these packets are being encrypted by
+    // SRTP, so should bypass DTLS encryption.
+    if (!dtls_srtp_transport_->SendRtpPacket(&buffer, options,
+                                             /*flags=*/PF_SRTP_BYPASS)) {
+      DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+    }
   }
 }
 
@@ -325,7 +363,7 @@ void DatagramConnectionInternal::OnRtpPacket(const RtpPacketReceived& packet) {
     return;
   }
   PacketMetadata metadata{.receive_time = packet.arrival_time()};
-  observer_->OnPacketReceived(packet.payload(), metadata);
+  observer_->OnPacketReceived(packet.Buffer(), metadata);
 }
 
 void DatagramConnectionInternal::OnDtlsPacket(CopyOnWriteBuffer packet,
