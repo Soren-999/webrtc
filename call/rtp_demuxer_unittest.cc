@@ -1003,6 +1003,36 @@ TEST_F(RtpDemuxerTest, RoutedByPayloadTypeIfAmbiguousSinkRemoved) {
   EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
 }
 
+TEST_F(RtpDemuxerTest, MatchAllSinkReceivesAllPackets) {
+  MockRtpPacketSink match_all_sink;
+  RtpDemuxerCriteria match_all_criteria(true);
+  AddSink(match_all_criteria, &match_all_sink);
+
+  // Packet that should go to the match_all sink.
+  auto generic_packet = CreatePacketWithSsrc(456);
+  EXPECT_CALL(match_all_sink, OnRtpPacket(SamePacketAs(*generic_packet)))
+      .Times(1);
+  EXPECT_TRUE(demuxer_.OnRtpPacket(*generic_packet));
+}
+
+TEST_F(RtpDemuxerTest, AddingSpecificSinkFailsIfMatchAllExists) {
+  MockRtpPacketSink match_all_sink;
+  RtpDemuxerCriteria match_all_criteria(true);
+  ASSERT_TRUE(AddSink(match_all_criteria, &match_all_sink));
+
+  MockRtpPacketSink specific_sink;
+  EXPECT_FALSE(AddSinkOnlySsrc(123, &specific_sink));
+}
+
+TEST_F(RtpDemuxerTest, AddingMatchAllSinkFailsIfSpecificSinkExists) {
+  MockRtpPacketSink specific_sink;
+  ASSERT_TRUE(AddSinkOnlySsrc(123, &specific_sink));
+
+  MockRtpPacketSink match_all_sink;
+  RtpDemuxerCriteria match_all_criteria(true);
+  EXPECT_FALSE(AddSink(match_all_criteria, &match_all_sink));
+}
+
 TEST_F(RtpDemuxerTest, RoutedByPayloadTypeLatchesSsrc) {
   constexpr uint8_t payload_type = 30;
   constexpr uint32_t ssrc = 10;
