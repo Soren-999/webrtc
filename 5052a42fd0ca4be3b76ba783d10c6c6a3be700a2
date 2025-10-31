@@ -33,6 +33,24 @@
       "message": "Suggest adding: If capturing integers and wanting exact values, the number of buckets has to be equal to (max - min) + 2, to make room for the underflow and overflow buckets.",
       "revId": "5052a42fd0ca4be3b76ba783d10c6c6a3be700a2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe064a5d_f156e9e1",
+        "filename": "system_wrappers/include/metrics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-10-31T10:13:13Z",
+      "side": 1,
+      "message": "Good idea! I\u0027ve added it to make the comment even more clear.",
+      "parentUuid": "0ce0ccdf_d31dfdb9",
+      "revId": "5052a42fd0ca4be3b76ba783d10c6c6a3be700a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
