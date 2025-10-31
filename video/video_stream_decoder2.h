@@ -12,6 +12,7 @@
 #define VIDEO_VIDEO_STREAM_DECODER2_H_
 
 #include <cstdint>
+#include <string>
 
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
@@ -39,6 +40,10 @@ class VideoStreamDecoder : public VCMReceiveCallback {
   void OnIncomingPayloadType(int payload_type) override;
   void OnDecoderInfoChanged(
       const VideoDecoder::DecoderInfo& decoder_info) override;
+
+  void OnSoftwareFallback(VideoDecoderFallbackReason reason,
+                          uint32_t rtp_timestamp,
+                          const std::string& decoder_implementation) override;
 
  private:
   VideoReceiver2* const video_receiver_;

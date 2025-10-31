@@ -12,6 +12,7 @@
 #define API_VIDEO_CODECS_VIDEO_DECODER_H_
 
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 
@@ -22,6 +23,18 @@
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
+
+// These values are persisted to logs. Entries should not be renumbered and
+// numeric values should never be reused.
+enum class VideoDecoderFallbackReason {
+  kSpatialLayers = 0,
+  kConsecutivePendingBufferOverflow = 1,
+  kReinitializationFailed = 2,
+  kPreviousErrorOnDecode = 3,
+  kPreviousErrorOnRegisterCallback = 4,
+  kConsecutivePendingBufferOverflowDuringInit = 5,
+  kMaxValue = kConsecutivePendingBufferOverflowDuringInit,
+};
 
 class RTC_EXPORT DecodedImageCallback {
  public:
@@ -39,6 +52,17 @@ class RTC_EXPORT DecodedImageCallback {
   virtual void Decoded(VideoFrame& decodedImage,
                        std::optional<int32_t> decode_time_ms,
                        std::optional<uint8_t> qp);
+
+  // Called when a fallback from hardware to software happens.
+  // TODO(fippo): make pure virtual.
+  // TODO(fippo): probably best to use a struct as arg here.
+  virtual void OnSoftwareFallback(VideoDecoderFallbackReason reason,
+                                  uint32_t rtp_timestamp,
+                                  const std::string& decoder_implementation);
+  using SoftwareFallbackCallback =
+      std::function<void(VideoDecoderFallbackReason,
+                         uint32_t rtp_timestamp,
+                         const std::string& decoder_implementation)>;
 };
 
 class RTC_EXPORT VideoDecoder {

@@ -73,6 +73,8 @@ class LibvpxVp8Decoder : public VideoDecoder {
   bool key_frame_required_;
   const std::optional<DeblockParams> deblock_params_;
   const std::unique_ptr<QpSmoother> qp_smoother_;
+
+  int fippo_frame_num_ = 0;
 };
 
 }  // namespace webrtc

@@ -41,6 +41,7 @@
 #include "api/task_queue/task_queue_base.h"
 #include "api/video/video_bitrate_allocator_factory.h"
 #include "api/video_codecs/scalability_mode.h"
+#include "api/video_codecs/video_decoder.h"
 #include "media/base/codec.h"
 #include "media/base/codec_comparators.h"
 #include "media/base/media_channel.h"
@@ -265,7 +266,14 @@ RTCError RtpTransceiver::CreateChannel(
               video_bitrate_allocator_factory);
       std::unique_ptr<VideoMediaReceiveChannelInterface> media_receive_channel =
           media_engine()->video().CreateReceiveChannel(
-              env_, call_ptr, media_config, video_options, crypto_options);
+              env_, call_ptr, media_config, video_options, crypto_options,
+              [this](webrtc::VideoDecoderFallbackReason reason,
+                     uint32_t rtp_timestamp,
+                     const std::string& decoder_implementation) {
+                RTC_LOG(LS_ERROR) << "FIPPO CB REASON IN TRANSCEIVER";
+                receiver_internal()->OnSoftwareFallbackCallback(
+                    reason, rtp_timestamp, decoder_implementation);
+              });
       // Note that this is safe because both sending and
       // receiving channels will be deleted at the same time.
       media_send_channel->SetSsrcListChangedCallback(

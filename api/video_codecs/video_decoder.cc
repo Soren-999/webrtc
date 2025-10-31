@@ -16,6 +16,7 @@
 
 #include "api/video/video_frame.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/strings/string_builder.h"
 
 namespace webrtc {
@@ -30,6 +31,13 @@ void DecodedImageCallback::Decoded(VideoFrame& decodedImage,
                                    std::optional<int32_t> decode_time_ms,
                                    std::optional<uint8_t> /* qp */) {
   Decoded(decodedImage, decode_time_ms.value_or(-1));
+}
+
+void DecodedImageCallback::OnSoftwareFallback(
+    VideoDecoderFallbackReason reason,
+    uint32_t rtp_timestamp,
+    const std::string& decoder_implementation) {
+  RTC_LOG(LS_ERROR) << "FIPPO NEEDS OVERRIDE " << this;
 }
 
 VideoDecoder::DecoderInfo VideoDecoder::GetDecoderInfo() const {

@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <string>
 
 #include "api/units/time_delta.h"
 #include "api/video/video_frame.h"
@@ -19,6 +20,7 @@
 #include "api/video_codecs/video_decoder.h"
 #include "modules/video_coding/video_receiver2.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "video/receive_statistics_proxy.h"
 
 namespace webrtc {
@@ -68,6 +70,15 @@ void VideoStreamDecoder::OnIncomingPayloadType(int payload_type) {
 void VideoStreamDecoder::OnDecoderInfoChanged(
     const VideoDecoder::DecoderInfo& decoder_info) {
   receive_stats_callback_->OnDecoderInfo(decoder_info);
+}
+
+void VideoStreamDecoder::OnSoftwareFallback(
+    VideoDecoderFallbackReason reason,
+    uint32_t rtp_timestamp,
+    const std::string& decoder_implementation) {
+  RTC_LOG(LS_ERROR) << "FIPPO FALLBACK";
+  video_receiver_->OnSoftwareFallback(reason, rtp_timestamp,
+                                      decoder_implementation);
 }
 
 }  // namespace internal

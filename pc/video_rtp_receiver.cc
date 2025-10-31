@@ -30,6 +30,7 @@
 #include "api/video/recordable_encoded_frame.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
+#include "api/video_codecs/video_decoder.h"
 #include "media/base/media_channel.h"
 #include "pc/media_stream_track_proxy.h"
 #include "pc/video_rtp_track_source.h"
@@ -393,6 +394,20 @@ void VideoRtpReceiver::SetEncodedSinkEnabled(bool enable) {
         });
   } else {
     media_channel_->ClearRecordableEncodedFrameCallback(ssrc);
+  }
+}
+
+void VideoRtpReceiver::RegisterSoftwareFallbackCallback(
+    DecodedImageCallback::SoftwareFallbackCallback softwarefallback_callback) {
+  softwarefallback_callback_ = softwarefallback_callback;
+}
+
+void VideoRtpReceiver::OnSoftwareFallbackCallback(
+    webrtc::VideoDecoderFallbackReason reason,
+    uint32_t rtp_timestamp,
+    const std::string& decoder_implementation) {
+  if (softwarefallback_callback_) {
+    softwarefallback_callback_(reason, rtp_timestamp, decoder_implementation);
   }
 }
 

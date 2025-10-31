@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <deque>
 #include <optional>
+#include <string>
 #include <utility>
 
 #include "api/field_trials_view.h"
@@ -81,6 +82,10 @@ class VCMDecodedFrameCallback : public DecodedImageCallback {
   void Decoded(VideoFrame& decodedImage,
                std::optional<int32_t> decode_time_ms,
                std::optional<uint8_t> qp) override;
+
+  void OnSoftwareFallback(VideoDecoderFallbackReason reason,
+                          uint32_t rtp_timestamp,
+                          const std::string& decoder_implementation) override;
 
   void OnDecoderInfoChanged(const VideoDecoder::DecoderInfo& decoder_info);
 

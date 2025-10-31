@@ -28,6 +28,7 @@
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/rtp/rtp_source.h"
+#include "api/video_codecs/video_decoder.h"
 #include "media/base/media_channel.h"
 #include "pc/audio_track.h"
 #include "pc/jitter_buffer_delay.h"
@@ -115,6 +116,13 @@ class AudioRtpReceiver : public ObserverInterface,
   int AttachmentId() const override { return attachment_id_; }
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
+  void RegisterSoftwareFallbackCallback(
+      DecodedImageCallback::SoftwareFallbackCallback softwarefallback_callback)
+      override;
+  void OnSoftwareFallbackCallback(
+      VideoDecoderFallbackReason reason,
+      uint32_t rtp_timestamp,
+      const std::string& decoder_implementation) override;
 
  private:
   void RestartMediaChannel(std::optional<uint32_t> ssrc)

@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <iterator>
 #include <optional>
+#include <string>
 #include <tuple>
 #include <utility>
 
@@ -72,6 +73,15 @@ void VCMDecodedFrameCallback::SetUserReceiveCallback(
   RTC_DCHECK((!receive_callback_ && receiveCallback) ||
              (receive_callback_ && !receiveCallback));
   receive_callback_ = receiveCallback;
+}
+
+void VCMDecodedFrameCallback::OnSoftwareFallback(
+    VideoDecoderFallbackReason reason,
+    uint32_t rtp_timestamp,
+    const std::string& decoder_implementation) {
+  RTC_LOG(LS_ERROR) << "FIPPO FALLBACK " << this << " CB " << receive_callback_;
+  receive_callback_->OnSoftwareFallback(reason, rtp_timestamp,
+                                        decoder_implementation);
 }
 
 VCMReceiveCallback* VCMDecodedFrameCallback::UserReceiveCallback() {
@@ -374,6 +384,9 @@ int32_t VCMGenericDecoder::Decode(
 
 int32_t VCMGenericDecoder::RegisterDecodeCompleteCallback(
     VCMDecodedFrameCallback* callback) {
+  RTC_LOG(LS_ERROR) << "FIPPO RegisterDecodeCompleteCallback " << this
+                    << " decoder " << decoder_
+                    << " callback(VCMDecodedFrameCallback) " << callback;
   callback_ = callback;
   int32_t ret = decoder_->RegisterDecodeCompleteCallback(callback);
   if (callback && !decoder_info_.implementation_name.empty()) {

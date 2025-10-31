@@ -15,6 +15,7 @@
 #include <stdint.h>
 
 #include <optional>
+#include <string>
 
 #include "api/units/time_delta.h"
 #include "api/video/video_content_type.h"
@@ -68,6 +69,11 @@ class VCMReceiveCallback {
   virtual void OnIncomingPayloadType(int payload_type);
   virtual void OnDecoderInfoChanged(
       const VideoDecoder::DecoderInfo& decoder_info);
+
+  // TODO(fippo): make pure virtual.
+  virtual void OnSoftwareFallback(VideoDecoderFallbackReason reason,
+                                  uint32_t rtp_timestamp,
+                                  const std::string& decoder_implementation) {}
 
  protected:
   virtual ~VCMReceiveCallback() {}

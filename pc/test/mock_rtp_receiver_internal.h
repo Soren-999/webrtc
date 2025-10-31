@@ -85,6 +85,14 @@ class MockRtpReceiverInternal : public RtpReceiverInternal {
               (const std::vector<webrtc::scoped_refptr<MediaStreamInterface>>&),
               (override));
   MOCK_METHOD(int, AttachmentId, (), (const, override));
+  MOCK_METHOD(void,
+              RegisterSoftwareFallbackCallback,
+              (DecodedImageCallback::SoftwareFallbackCallback),
+              (override));
+  MOCK_METHOD(void,
+              OnSoftwareFallbackCallback,
+              (VideoDecoderFallbackReason, uint32_t, const std::string&),
+              (override));
 };
 
 }  // namespace webrtc
