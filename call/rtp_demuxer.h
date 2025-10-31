@@ -31,11 +31,13 @@ class RtpDemuxerCriteria {
  public:
   explicit RtpDemuxerCriteria(absl::string_view mid,
                               absl::string_view rsid = absl::string_view());
-  RtpDemuxerCriteria();
+  explicit RtpDemuxerCriteria(bool match_all = false);
   ~RtpDemuxerCriteria();
 
   bool operator==(const RtpDemuxerCriteria& other) const;
   bool operator!=(const RtpDemuxerCriteria& other) const;
+
+  bool match_all() const { return match_all_; }
 
   // If not the empty string, will match packets with this MID.
   const std::string& mid() const { return mid_; }
@@ -65,6 +67,7 @@ class RtpDemuxerCriteria {
  private:
   // Intentionally private member variables to encourage specifying them via the
   // constructor and consider them to be const as much as possible.
+  const bool match_all_;
   const std::string mid_;
   const std::string rsid_;
   flat_set<uint32_t> ssrcs_;
@@ -183,6 +186,9 @@ class RtpDemuxer {
   // Regenerate the known_mids_ set from information in the sink_by_mid_ and
   // sink_by_mid_and_rsid_ maps.
   void RefreshKnownMids();
+
+  // Sink which matches all received packets.
+  RtpPacketSinkInterface* match_all_sink_ = nullptr;
 
   // Map each sink by its component attributes to facilitate quick lookups.
   // Payload Type mapping is a multimap because if two sinks register for the
