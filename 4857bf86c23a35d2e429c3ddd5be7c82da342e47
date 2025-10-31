@@ -34,6 +34,23 @@
       "parentUuid": "37b283a5_a2c88bd6",
       "revId": "4857bf86c23a35d2e429c3ddd5be7c82da342e47",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08bdf2a_d84ee713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-10-31T13:21:42Z",
+      "side": 1,
+      "message": "Ilya, would you mind providing a second approval on this? It\u0027s already been reviewed by Harald, but for some reason the review-enforcement is not satisfied.",
+      "revId": "4857bf86c23a35d2e429c3ddd5be7c82da342e47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
