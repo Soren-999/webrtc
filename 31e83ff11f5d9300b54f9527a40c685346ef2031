@@ -51,6 +51,24 @@
       "parentUuid": "61c27891_219c7acd",
       "revId": "31e83ff11f5d9300b54f9527a40c685346ef2031",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8189d7_e8b69452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-31T09:39:33Z",
+      "side": 1,
+      "message": "Would you be able to create a minimal bitstream of a keyframe with some known color space information in it? If So you should be able to append an extra test case in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc and verify that the VideoFrame returned has the correct values.\n\nAs for generic decoder, I broke that out into a separate CL and created some tests here: https://webrtc-review.googlesource.com/c/src/+/422000\n\nI also took the liberty to create a bug here: https://issues.webrtc.org/issues/456521750\nPlease add some context from your point of there, describe what issue you are trying to solve.\n\nAs for ETA, the webrtc code is rolled into chromium usually on a daily basis - but the time from landing to available in stable Chrome build varies. Something like 6 weeks is common.",
+      "parentUuid": "366c5d89_db264eda",
+      "revId": "31e83ff11f5d9300b54f9527a40c685346ef2031",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
