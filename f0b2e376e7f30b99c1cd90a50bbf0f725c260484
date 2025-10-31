@@ -16,6 +16,24 @@
       "message": "IWYU gets me every time...\n\nPinky swear i\u0027ll do the Chromium UMA CL next month!",
       "revId": "f0b2e376e7f30b99c1cd90a50bbf0f725c260484",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1497e072_e472f7b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-10-31T09:46:24Z",
+      "side": 1,
+      "message": "SGTM!",
+      "parentUuid": "9f265cda_1603a224",
+      "revId": "f0b2e376e7f30b99c1cd90a50bbf0f725c260484",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
