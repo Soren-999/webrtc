@@ -853,11 +853,13 @@ void DtlsTransportInternalImpl::OnReadPacket(PacketTransportInternal* transport,
       // We should only get DTLS or SRTP packets; STUN's already been demuxed.
       // Is this potentially a DTLS packet?
       if (IsDtlsPacket(packet.payload())) {
+        RTC_LOG(LS_ERROR) << "IsDtlsPacket(packet.payload())";
         if (!HandleDtlsPacket(packet.payload())) {
           RTC_LOG(LS_ERROR) << ToString() << ": Failed to handle DTLS packet.";
           return;
         }
       } else {
+        RTC_LOG(LS_ERROR) << "!IsDtlsPacket(packet.payload())";
         // Not a DTLS packet; our handshake should be complete by now.
         if (dtls_state() != DtlsTransportState::kConnected) {
           RTC_LOG(LS_ERROR) << ToString()
@@ -876,6 +878,7 @@ void DtlsTransportInternalImpl::OnReadPacket(PacketTransportInternal* transport,
         // Sanity check.
         RTC_DCHECK(!srtp_ciphers_.empty());
 
+        RTC_LOG(LS_ERROR) << "NotifyPacketReceived";
         // Signal this upwards as a bypass packet.
         NotifyPacketReceived(
             packet.CopyAndSet(ReceivedIpPacket::kSrtpEncrypted));
@@ -933,6 +936,7 @@ void DtlsTransportInternalImpl::OnDtlsEvent(int sig, int err) {
     // one packet, so read all of them.
     do {
       ret = dtls_->Read(buf, read, read_error);
+      RTC_LOG(LS_ERROR) << "Read DTLS packet";
       if (ret == SR_SUCCESS) {
         // TODO(bugs.webrtc.org/15368): It should be possible to use information
         // from the original packet here to populate socket address and
