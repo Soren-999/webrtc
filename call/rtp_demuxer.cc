@@ -53,11 +53,13 @@ size_t RemoveFromMapByValue(Map* map, const Value& value) {
 RtpDemuxerCriteria::RtpDemuxerCriteria(
     absl::string_view mid,
     absl::string_view rsid /*= absl::string_view()*/)
-    : mid_(mid), rsid_(rsid) {
+    : match_all_(false), mid_(mid), rsid_(rsid) {
   RTC_DCHECK(mid.length() <= BaseRtpStringExtension::kMaxValueSizeBytes);
 }
 
-RtpDemuxerCriteria::RtpDemuxerCriteria() = default;
+RtpDemuxerCriteria::RtpDemuxerCriteria(bool match_all)
+    : match_all_(match_all) {}
+
 RtpDemuxerCriteria::~RtpDemuxerCriteria() = default;
 
 bool RtpDemuxerCriteria::operator==(const RtpDemuxerCriteria& other) const {
@@ -71,7 +73,8 @@ bool RtpDemuxerCriteria::operator!=(const RtpDemuxerCriteria& other) const {
 
 std::string RtpDemuxerCriteria::ToString() const {
   StringBuilder sb;
-  sb << "{mid: " << (mid_.empty() ? "<empty>" : mid_)
+  sb << "{match_all: " << match_all_
+     << ", id: " << (mid_.empty() ? "<empty>" : mid_)
      << ", rsid: " << (rsid_.empty() ? "<empty>" : rsid_) << ", ssrcs: [";
 
   for (auto ssrc : ssrcs_) {
@@ -119,8 +122,9 @@ RtpDemuxer::~RtpDemuxer() {
 
 bool RtpDemuxer::AddSink(const RtpDemuxerCriteria& criteria,
                          RtpPacketSinkInterface* sink) {
-  RTC_DCHECK(!criteria.payload_types().empty() || !criteria.ssrcs().empty() ||
-             !criteria.mid().empty() || !criteria.rsid().empty());
+  RTC_DCHECK(criteria.match_all() || !criteria.payload_types().empty() ||
+             !criteria.ssrcs().empty() || !criteria.mid().empty() ||
+             !criteria.rsid().empty());
   RTC_DCHECK(criteria.mid().empty() || IsLegalMidName(criteria.mid()));
   RTC_DCHECK(criteria.rsid().empty() || IsLegalRsidName(criteria.rsid()));
   RTC_DCHECK(sink);
@@ -132,6 +136,10 @@ bool RtpDemuxer::AddSink(const RtpDemuxerCriteria& criteria,
     RTC_LOG(LS_ERROR) << "Unable to add sink=" << sink
                       << " due to conflicting criteria " << criteria.ToString();
     return false;
+  }
+
+  if (criteria.match_all()) {
+    match_all_sink_ = sink;
   }
 
   if (!criteria.mid().empty()) {
@@ -165,6 +173,19 @@ bool RtpDemuxer::AddSink(const RtpDemuxerCriteria& criteria,
 
 bool RtpDemuxer::CriteriaWouldConflict(
     const RtpDemuxerCriteria& criteria) const {
+  if (match_all_sink_) {
+    // If we already have a sink matching all packets, any new criteria would
+    // conflict.
+    return true;
+  }
+  if (criteria.match_all()) {
+    // A match_all criteria conflicts if and only if we have another sink
+    // already registered.
+    return (!sink_by_mid_.empty() || !sink_by_ssrc_.empty() ||
+            !sinks_by_pt_.empty() || !sink_by_mid_and_rsid_.empty() ||
+            !sink_by_rsid_.empty());
+  }
+
   if (!criteria.mid().empty()) {
     if (criteria.rsid().empty()) {
       // If the MID is in the known_mids_ set, then there is already a sink
@@ -276,6 +297,10 @@ bool RtpDemuxer::OnRtpPacket(const RtpPacketReceived& packet) {
 
 RtpPacketSinkInterface* RtpDemuxer::ResolveSink(
     const RtpPacketReceived& packet) {
+  if (match_all_sink_) {
+    return match_all_sink_;
+  }
+
   // See the BUNDLE spec for high level reference to this algorithm:
   // https://tools.ietf.org/html/draft-ietf-mmusic-sdp-bundle-negotiation-38#section-10.2
 
