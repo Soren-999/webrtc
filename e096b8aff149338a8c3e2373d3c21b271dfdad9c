@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06b94bb_697c6df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-01T19:26:45Z",
+      "side": 1,
+      "message": "I\u0027ll write tests for this failure mode later.\nNo-Try because it\u0027s documentation only.",
+      "revId": "e096b8aff149338a8c3e2373d3c21b271dfdad9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
