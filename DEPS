@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'c28626d45c6d9066370a0619f568169abe613eb9',
+  'chromium_revision': 'd54a70f35fe2ef9b1201fda5f82720e0c66c6632',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -84,7 +84,7 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@13434d882edcadf343eb51c1ba5b93a98c512599',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@4f4bb6ccaa0bb846bedaf655ad1bb923d53e35b0',
+    'https://chromium.googlesource.com/chromium/src/third_party@65ee12772bd79d25147d7d81017601183895b637',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -331,7 +331,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@c2725e0622e1a86d55f14514f2177a39efea4a0e',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@298fd1dc22321033fb73b4c78ad6e89979e0128c',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@23fabde38f30838cf001a28e63570136b71e0ece',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@7ecf96c74a655e9416fa2e5c2ac05816d76d792f',
   'src/third_party/libc++abi/src':
