@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '97a12a689330738d7f655ebe3efea377eec695fe',
+  'chromium_revision': '1ab2d600d6fb436b70be39d142ce27f2f9d6de6e',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@f9e62329feb162db94c780b1a3dc5429dd59c98e',
+    'https://chromium.googlesource.com/chromium/src/tools@ed45c0f64a89b333876f9abd86a64433ff195219',
 
   'src/third_party/espresso': {
       'packages': [
