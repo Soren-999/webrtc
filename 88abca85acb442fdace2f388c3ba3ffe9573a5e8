@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30dd0a9c_6450de02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-02T03:13:43Z",
+      "side": 1,
+      "message": "Hi, PTAL when you have a moment\nThis CL pumps webrtc::Thread in the Win32 loops to prevent hangs during local DNS resolve to peerconnection_server (adds ProcessMessages(0) in both loops). Tested on Win11. Thanks!",
+      "revId": "88abca85acb442fdace2f388c3ba3ffe9573a5e8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
