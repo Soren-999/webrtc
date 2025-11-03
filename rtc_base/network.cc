@@ -956,7 +956,7 @@ void BasicNetworkManager::StartUpdating() {
     if (sent_first_update_)
       thread_->PostTask(SafeTask(task_safety_flag_, [this] {
         RTC_DCHECK_RUN_ON(thread_);
-        SignalNetworksChanged();
+        NotifyNetworksChanged();
       }));
   } else {
     RTC_DCHECK(task_safety_flag_ == nullptr);
@@ -1053,7 +1053,7 @@ void BasicNetworkManager::UpdateNetworksOnce() {
 
   std::vector<std::unique_ptr<Network>> list;
   if (!CreateNetworks(false, &list)) {
-    SignalError();
+    NotifyError();
   } else {
     bool changed;
     NetworkManager::Stats stats;
@@ -1061,7 +1061,7 @@ void BasicNetworkManager::UpdateNetworksOnce() {
     set_default_local_addresses(QueryDefaultLocalAddress(AF_INET),
                                 QueryDefaultLocalAddress(AF_INET6));
     if (changed || !sent_first_update_) {
-      SignalNetworksChanged();
+      NotifyNetworksChanged();
       sent_first_update_ = true;
     }
   }
@@ -1115,7 +1115,9 @@ Network::Network(absl::string_view name,
       scope_id_(0),
       ignored_(false),
       type_(type),
-      preference_(0) {}
+      preference_(0),
+      type_changed_trampoline_(this),
+      network_preference_changed_trampoline_(this) {}
 
 Network::Network(const Network& o)
     : default_local_address_provider_(o.default_local_address_provider_),
@@ -1133,11 +1135,17 @@ Network::Network(const Network& o)
       preference_(o.preference_),
       active_(o.active_),
       id_(o.id_),
-      network_preference_(o.network_preference_) {
+      network_preference_(o.network_preference_),
+      type_changed_trampoline_(this),
+      network_preference_changed_trampoline_(this) {
   // Copying a Network with signals set is hard to reason about.
   // So don't allow it.
-  RTC_CHECK(SignalTypeChanged.is_empty());
-  RTC_CHECK(SignalNetworkPreferenceChanged.is_empty());
+  // TODO: issues.webrtc.org/42222066 - Restore checks once we have
+  // CallbackList; for now, the trampolines will ensure that the signals always
+  // have one subscriber.
+
+  // RTC_CHECK(SignalTypeChanged.is_empty());
+  // RTC_CHECK(SignalNetworkPreferenceChanged.is_empty());
 }
 
 Network::~Network() = default;
