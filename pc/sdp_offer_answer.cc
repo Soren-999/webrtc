@@ -5088,6 +5088,7 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
     ContentSource source,
     const std::map<std::string, const ContentGroup*>& bundle_groups_by_mid) {
   TRACE_EVENT0("webrtc", "SdpOfferAnswerHandler::PushdownMediaDescription");
+  RTC_LOG(LS_INFO) << "PushdownMediaDescription";
   RTC_DCHECK_RUN_ON(signaling_thread());
   const SessionDescriptionInterface* sdesc =
       (source == CS_LOCAL ? local_description() : remote_description());
