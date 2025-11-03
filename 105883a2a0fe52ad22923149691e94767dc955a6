@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182d219a_13c12eff",
+        "filename": "call/rtp_transport_controller_send_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-03T07:37:00Z",
+      "side": 1,
+      "message": "add similar comment as below to ssrc?",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "52e1e152_87bc151b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_transport_controller_send_unittest.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  // When not set, uses the previous ssrc, initialized to `kSsrc`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "105883a2a0fe52ad22923149691e94767dc955a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5098718a_894d60db",
+        "filename": "call/rtp_transport_controller_send_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-03T07:37:00Z",
+      "side": 1,
+      "message": "this sentence is a bit hard to read",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd9e79d5_cf4084af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_transport_controller_send_unittest.cc",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  // If absent, the sequence number defaults to the previous sequence number plus\n  // 1.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "105883a2a0fe52ad22923149691e94767dc955a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
