@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61df737_6f24a7bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-03T11:08:45Z",
+      "side": 1,
+      "message": "Yes, let\u0027s get the documentation to fit the facts.",
+      "revId": "e096b8aff149338a8c3e2373d3c21b271dfdad9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "409cd790_6da13784",
@@ -55,6 +72,30 @@
           ]
         }
       ],
+      "revId": "e096b8aff149338a8c3e2373d3c21b271dfdad9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e253846f_56d50e57",
+        "filename": "docs/native-code/rtp-hdrext/transport-wide-cc-02/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-03T11:08:45Z",
+      "side": 1,
+      "message": "We can demand CCFB consistency based on the RFC (and not let us be trapped into inconsistency again). And we can demand that we can\u0027t mix CCFB and TWCC on the same connection. Should we?\n\nIn the case of transport-cc on video but not audio, was audio then not at all congestion-controlled?",
+      "parentUuid": "409cd790_6da13784",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 24
+      },
       "revId": "e096b8aff149338a8c3e2373d3c21b271dfdad9c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
