@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9c3a27_f44a8591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-03T12:40:31Z",
+      "side": 1,
+      "message": "I don\u0027t think it being a bool makes it safe, without synchronization the bool could be cached or other inconsistencies where you read it when it\u0027s true but it still looks like it is false or vice versa. Order of events could appear to be different due to weirdness like this, so use a mutex",
+      "parentUuid": "8d5b6f56_6a5174ab",
+      "revId": "3f37082514d6252106570a4d1e720fdd770b79df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a3d815b_72060f81",
