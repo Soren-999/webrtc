@@ -37,6 +37,7 @@
 #include "api/video/video_bitrate_allocator_factory.h"
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_source_interface.h"
+#include "api/video_codecs/video_decoder.h"
 #include "call/audio_state.h"
 #include "call/call.h"
 #include "media/base/audio_source.h"
@@ -668,7 +669,9 @@ FakeVideoEngine::CreateReceiveChannel(
     Call* call,
     const MediaConfig& /* config */,
     const VideoOptions& options,
-    const CryptoOptions& /* crypto_options */) {
+    const CryptoOptions& /* crypto_options */,
+    DecodedImageCallback::
+        DecoderFallbackCallback /* softwarefallback_callback */) {
   std::unique_ptr<FakeVideoMediaReceiveChannel> ch =
       std::make_unique<FakeVideoMediaReceiveChannel>(options,
                                                      call->network_thread());

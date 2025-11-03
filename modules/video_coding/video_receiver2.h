@@ -13,6 +13,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <string>
 
 #include "api/field_trials_view.h"
 #include "api/sequence_checker.h"
@@ -53,6 +54,10 @@ class VideoReceiver2 {
 
   int32_t Decode(const EncodedFrame* frame);
 
+  void RegisterDecoderFallbackCallback(
+      DecodedImageCallback::DecoderFallbackCallback callback);
+  void OnFallback(const DecoderFallbackArgs& args);
+
  private:
   RTC_NO_UNIQUE_ADDRESS SequenceChecker construction_sequence_checker_;
   RTC_NO_UNIQUE_ADDRESS SequenceChecker decoder_sequence_checker_;
@@ -62,6 +67,8 @@ class VideoReceiver2 {
   // Once the decoder thread has been started, usage of `_codecDataBase` moves
   // over to the decoder thread.
   VCMDecoderDatabase codec_database_;
+
+  DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback_;
 };
 
 }  // namespace webrtc
