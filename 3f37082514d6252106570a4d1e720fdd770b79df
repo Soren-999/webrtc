@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5b6f56_6a5174ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-03T09:09:15Z",
+      "side": 1,
+      "message": "note the removal of the threading guard in the transceiver. This is a boolean so should be ok?",
+      "revId": "3f37082514d6252106570a4d1e720fdd770b79df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
