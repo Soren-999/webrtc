@@ -25,6 +25,7 @@
 #include "api/rtp_transceiver_direction.h"
 #include "api/rtp_transceiver_interface.h"
 #include "api/scoped_refptr.h"
+#include "api/video_codecs/video_decoder.h"
 #include "test/gmock.h"
 
 namespace webrtc {
