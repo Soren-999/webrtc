@@ -16,6 +16,23 @@
       "message": "note the removal of the threading guard in the transceiver. This is a boolean so should be ok?",
       "revId": "3f37082514d6252106570a4d1e720fdd770b79df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3d815b_72060f81",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-03T12:37:30Z",
+      "side": 1,
+      "message": "These variables are used on both the signaling thread and the network thread, please use a `Mutex` to protect them instead to avoid race conditions.\n\nIn the header use `RTC_GUARDED_BY(mutex_)` for compile-time checks that they are only used while guarded.",
+      "revId": "3f37082514d6252106570a4d1e720fdd770b79df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
