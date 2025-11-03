@@ -265,6 +265,10 @@ int LibvpxVp8Decoder::Decode(const EncodedImage& input_image,
   if (ret != 0) {
     return ret;
   }
+  if (fippo_frame_num_++ == 5 * 30) {
+    fippo_frame_num_++;
+    return WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE;
+  }
   return WEBRTC_VIDEO_CODEC_OK;
 }
 

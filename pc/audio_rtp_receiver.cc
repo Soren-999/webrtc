@@ -28,6 +28,7 @@
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/rtp/rtp_source.h"
+#include "api/video_codecs/video_decoder.h"
 #include "media/base/media_channel.h"
 #include "pc/audio_track.h"
 #include "pc/media_stream_track_proxy.h"
@@ -355,6 +356,15 @@ void AudioRtpReceiver::NotifyFirstPacketReceived() {
     observer_->OnFirstPacketReceived(media_type());
   }
   received_first_packet_ = true;
+}
+
+void AudioRtpReceiver::RegisterDecoderFallbackCallback(
+    DecodedImageCallback::SoftwareFallbackCallback softwarefallback_callback) {
+  // No-op
+}
+
+void AudioRtpReceiver::OnFallbackCallback(const DecoderFallbackArgs& args) {
+  RTC_DCHECK_NOTREACHED() << "Not supported for audio";
 }
 
 }  // namespace webrtc
