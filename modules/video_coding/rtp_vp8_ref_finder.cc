@@ -15,6 +15,13 @@
 #include <memory>
 #include <utility>
 
+<<<<<<< PATCH SET (4ae786926adf284f0e4edd824525f10836fa0ba0 Consolidate temporal layer limit to kMaxTemporalStreams)
+#include "api/video/video_codec_constants.h"
+#include "api/video/video_frame_type.h"
+||||||| BASE      (686c79b916f7d827ee91ff26a81f9844ae386b55 Cleanup DatagramConnection APIs now that Chromium has been m)
+#include "api/video/video_frame_type.h"
+=======
+>>>>>>> BASE      (420975b74748f19700d75669ec52bdc214677b5e RtcpRttCalculator bugfix: do NOT reject reports whose dlsr o)
 #include "modules/rtp_rtcp/source/frame_object.h"
 #include "modules/video_coding/codecs/interface/common_constants.h"
 #include "modules/video_coding/codecs/vp8/include/vp8_globals.h"
@@ -62,7 +69,7 @@ RtpVp8RefFinder::FrameDecision RtpVp8RefFinder::ManageFrameInternal(
     const RTPVideoHeaderVP8& codec_header,
     int64_t unwrapped_tl0) {
   // Protect against corrupted packets with arbitrary large temporal idx.
-  if (codec_header.temporalIdx >= kMaxTemporalLayers)
+  if (codec_header.temporalIdx >= kMaxTemporalStreams)
     return kDrop;
 
   frame->SetSpatialIndex(0);
