@@ -24,6 +24,7 @@
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/transport/rtp/rtp_source.h"
+#include "api/video_codecs/video_decoder.h"
 #include "pc/proxy.h"
 
 namespace webrtc {
@@ -55,6 +56,9 @@ PROXY_SECONDARY_CONSTMETHOD0(scoped_refptr<FrameDecryptorInterface>,
 PROXY_SECONDARY_METHOD1(void,
                         SetFrameTransformer,
                         scoped_refptr<FrameTransformerInterface>)
+PROXY_METHOD1(void,
+              RegisterDecoderFallbackCallback,
+              DecodedImageCallback::DecoderFallbackCallback)
 END_PROXY_MAP(RtpReceiver)
 
 }  // namespace webrtc
