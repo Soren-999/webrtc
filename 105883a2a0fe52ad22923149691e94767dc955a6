@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "962f8721_830d8efb",
+        "filename": "call/rtp_transport_controller_send_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-03T11:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "182d219a_13c12eff",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "105883a2a0fe52ad22923149691e94767dc955a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5098718a_894d60db",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "105883a2a0fe52ad22923149691e94767dc955a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab6214b_d048cce5",
+        "filename": "call/rtp_transport_controller_send_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-03T11:16:15Z",
+      "side": 1,
+      "message": "Applied AI suggestion. Is it clearer?",
+      "parentUuid": "5098718a_894d60db",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 22
+      },
       "revId": "105883a2a0fe52ad22923149691e94767dc955a6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
