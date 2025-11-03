@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d417b524_fb615f9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-03T10:28:39Z",
+      "side": 1,
+      "message": "lgtm, but it looks like you\u0027re not registered as an author yet. Please follow the steps at https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/become_a_committer.md",
+      "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
