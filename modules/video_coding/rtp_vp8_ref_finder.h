@@ -39,7 +39,6 @@ class RtpVp8RefFinder {
   static constexpr int kMaxLayerInfo = 50;
   static constexpr int kMaxNotYetReceivedFrames = 100;
   static constexpr int kMaxStashedFrames = 100;
-  static constexpr int kMaxTemporalLayers = 5;
 
   struct UnwrappedTl0Frame {
     int64_t unwrapped_tl0;
@@ -72,7 +71,7 @@ class RtpVp8RefFinder {
 
   // Holds the information about the last completed frame for a given temporal
   // layer given an unwrapped Tl0 picture index.
-  std::map<int64_t, std::array<int64_t, kMaxTemporalLayers>> layer_info_;
+  std::map<int64_t, std::array<int64_t, kMaxTemporalStreams>> layer_info_;
 
   // Unwrapper used to unwrap VP8/VP9 streams which have their picture id
   // specified.

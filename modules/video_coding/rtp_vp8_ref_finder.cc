@@ -63,7 +63,7 @@ RtpVp8RefFinder::FrameDecision RtpVp8RefFinder::ManageFrameInternal(
     const RTPVideoHeaderVP8& codec_header,
     int64_t unwrapped_tl0) {
   // Protect against corrupted packets with arbitrary large temporal idx.
-  if (codec_header.temporalIdx >= kMaxTemporalLayers)
+  if (codec_header.temporalIdx >= kMaxTemporalStreams)
     return kDrop;
 
   frame->SetSpatialIndex(0);
