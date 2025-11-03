@@ -33,6 +33,23 @@
       "message": "still lgtm",
       "revId": "8b4ab534b8dd45373604b3a289904a86d429ebf9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42335e9_0a22e667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-03T18:09:29Z",
+      "side": 1,
+      "message": "has this CL been abandoned?",
+      "revId": "8b4ab534b8dd45373604b3a289904a86d429ebf9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
