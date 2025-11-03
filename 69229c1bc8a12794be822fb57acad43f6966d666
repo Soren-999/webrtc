@@ -16,6 +16,75 @@
       "message": "lgtm, but it looks like you\u0027re not registered as an author yet. Please follow the steps at https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/become_a_committer.md",
       "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87819dc1_83a9acb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-03T11:16:07Z",
+      "side": 1,
+      "message": "FYI I think the ios failure is a fluke and can probably be ignored for now.\nThe iwyu point out the two missing includes below though.",
+      "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2f3dd4_7404d917",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-03T11:16:07Z",
+      "side": 1,
+      "message": "Please add `#include \"api/video/color_space.h\"`",
+      "fixSuggestions": [
+        {
+          "fixId": "27cc6f04_ccbfe0ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/video/color_space.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02128dd9_54a0d713",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-03T11:16:07Z",
+      "side": 1,
+      "message": "Please add #include \"api/video/color_space.h\"",
+      "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
