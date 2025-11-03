@@ -16,6 +16,47 @@
       "message": "I\u0027ll write tests for this failure mode later.\nNo-Try because it\u0027s documentation only.",
       "revId": "e096b8aff149338a8c3e2373d3c21b271dfdad9c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409cd790_6da13784",
+        "filename": "docs/native-code/rtp-hdrext/transport-wide-cc-02/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-03T07:42:16Z",
+      "side": 1,
+      "message": "This is historically not true. WebRTC used to support twcc on video only and I think that may still be the case even if I think this limitation make sense.",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6b68a541_a1c792dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/native-code/rtp-hdrext/transport-wide-cc-02/README.md",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "The transport-wide CC extension is typically used to cover all RTP data on a\nconnection. Historically, WebRTC supported using this extension on video only,\nthough it is generally recommended to apply it consistently across all media\nsections in an SDP description if used.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e096b8aff149338a8c3e2373d3c21b271dfdad9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
