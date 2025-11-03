@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6828ae60_6069a6f0",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-03T12:11:29Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3f2f3dd4_7404d917",
+      "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02128dd9_54a0d713",
@@ -83,6 +101,24 @@
       "writtenOn": "2025-11-03T11:16:07Z",
       "side": 1,
       "message": "Please add #include \"api/video/color_space.h\"",
+      "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e471a3_220681c3",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-03T12:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02128dd9_54a0d713",
       "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
