@@ -28,8 +28,8 @@ class RTC_EXPORT CallbackListReceivers {
   CallbackListReceivers();
   CallbackListReceivers(const CallbackListReceivers&) = delete;
   CallbackListReceivers& operator=(const CallbackListReceivers&) = delete;
-  CallbackListReceivers(CallbackListReceivers&&) = delete;
-  CallbackListReceivers& operator=(CallbackListReceivers&&) = delete;
+  CallbackListReceivers(CallbackListReceivers&&) = default;
+  CallbackListReceivers& operator=(CallbackListReceivers&&) = default;
   ~CallbackListReceivers();
 
   template <typename UntypedFunctionArgsT>
@@ -172,8 +172,8 @@ class CallbackList {
   CallbackList() = default;
   CallbackList(const CallbackList&) = delete;
   CallbackList& operator=(const CallbackList&) = delete;
-  CallbackList(CallbackList&&) = delete;
-  CallbackList& operator=(CallbackList&&) = delete;
+  CallbackList(CallbackList&&) = default;
+  CallbackList& operator=(CallbackList&&) = default;
 
   // Adds a new receiver. The receiver (a callable object or a function pointer)
   // must be movable, but need not be copyable. Its call signature should be
