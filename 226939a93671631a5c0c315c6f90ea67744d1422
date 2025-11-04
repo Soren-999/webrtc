@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5380eb_09569be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-04T02:21:45Z",
+      "side": 1,
+      "message": "PTAL @perkj@chromium.org @danilchap@webrtc.org — Fix callee crash in peerconnection_client on Windows with embedded camera. Changes: destroy capturer on creation thread; tolerate driver thread switches in CaptureInputPin::Receive; stop remote renderer on track removal. Repro steps are in the CL description.",
+      "revId": "226939a93671631a5c0c315c6f90ea67744d1422",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
