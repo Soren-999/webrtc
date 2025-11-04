@@ -16,6 +16,23 @@
       "message": "Nice to see the sigslot removal bearing fruit in deleting not-needed stuff!",
       "revId": "fa82daa3e40a1b7d7f08ae1a036d8a1d1dcf61bd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f813d957_9b7c2d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-11-04T17:29:53Z",
+      "side": 1,
+      "message": "brilliant! (assuming it also works upstream)",
+      "revId": "fa82daa3e40a1b7d7f08ae1a036d8a1d1dcf61bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
