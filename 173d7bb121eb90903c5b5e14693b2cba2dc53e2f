@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "539fee71_193a486c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-04T15:14:35Z",
+      "side": 1,
+      "message": "also update description\ngit cl description",
+      "range": {
+        "startLine": 14,
+        "startChar": 75,
+        "endLine": 14,
+        "endChar": 94
+      },
+      "revId": "173d7bb121eb90903c5b5e14693b2cba2dc53e2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "867d114f_1c622310",
