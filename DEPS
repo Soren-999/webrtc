@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@4507c8392082ad9b2082150e22c887753ec9a63c',
+    'https://github.com/victorvianna/chromium-build.git@9965d133cc8e2febb5fb4dd36e939e30879d41ea',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@628cf12465dae2a157524a23608a58b525d30623',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
