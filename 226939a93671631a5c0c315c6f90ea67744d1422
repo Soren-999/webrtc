@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5220ee3_90f77620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T11:28:21Z",
+      "side": 1,
+      "message": "I\u0027m not familiar enough with video capture on windows to do a functional review here.\nIlya, do you mind to check this out?",
+      "revId": "226939a93671631a5c0c315c6f90ea67744d1422",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db03a7e_a5ca627f",
