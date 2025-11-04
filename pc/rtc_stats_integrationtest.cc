@@ -939,6 +939,8 @@ class RTCStatsReportVerifier {
         remote_inbound_stream.packets_reported_as_lost);
     verifier.TestAttributeIsUndefined<int64_t>(
         remote_inbound_stream.packets_reported_as_lost_but_recovered);
+    verifier.TestAttributeIsUndefined<int64_t>(
+        remote_inbound_stream.packets_with_bleached_ect1_marking);
 
     return verifier.ExpectAllAttributesSuccessfullyTested();
   }

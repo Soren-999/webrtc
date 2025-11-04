@@ -123,6 +123,10 @@ class MockRtpTransportControllerSend
               ReceivedCongestionControlFeedbackCount,
               (),
               (const, override));
+  MOCK_METHOD((flat_map<uint32_t, ReceivedCongestionControlFeedbackStats>),
+              GetCongestionControlFeedbackStatsPerSsrc,
+              (),
+              (const, override));
   MOCK_METHOD(std::optional<int>,
               ReceivedTransportCcFeedbackCount,
               (),
