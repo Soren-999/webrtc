@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7c2aeb_e4b3416d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T16:59:11Z",
+      "side": 1,
+      "message": "Nice to see the sigslot removal bearing fruit in deleting not-needed stuff!",
+      "revId": "fa82daa3e40a1b7d7f08ae1a036d8a1d1dcf61bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
