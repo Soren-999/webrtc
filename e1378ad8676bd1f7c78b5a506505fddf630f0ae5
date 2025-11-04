@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc197f49_940222ba",
+        "filename": "examples/peerconnection/client/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-04T13:19:02Z",
+      "side": 1,
+      "message": "Would be good to add a comment here explaining that this is to make sure that TaskQueue/Thread messages are processed as well. \n\nPerhaps a future improvement could be to somehow use the code that\u0027s in `TaskQueueWin::RunThreadMain`, but that\u0027d be a separate task.",
+      "fixSuggestions": [
+        {
+          "fixId": "4637ecce_03f38e7f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "examples/peerconnection/client/main.cc",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "      // Also make sure that TaskQueue/Thread messages are processed.\n"
+            },
+            {
+              "path": "examples/peerconnection/client/main.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "        // Also make sure that TaskQueue/Thread messages are processed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1378ad8676bd1f7c78b5a506505fddf630f0ae5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
