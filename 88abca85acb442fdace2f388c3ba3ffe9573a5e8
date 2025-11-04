@@ -33,6 +33,23 @@
       "message": "Please file a bug and briefly describe it there, then link to it with `Bug: webrtc:issuenumber`.\nLooks fine to me but I have only very approximate knowledge of the windows message pumping mechanisms. Also not an owner here. +tommi@ should know this better and be owner.",
       "revId": "88abca85acb442fdace2f388c3ba3ffe9573a5e8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9824885_6a0c547f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-04T13:01:46Z",
+      "side": 1,
+      "message": "Thanks for suggesting this fix. If you wouldn\u0027t mind filing a bug for it and link to it as Erik suggests, that\u0027d be great.\n\nErik - the fix isn\u0027t actually about the Windows message loop but related to how AsyncDnsResolver uses PostTask() and that the TaskQueue isn\u0027t being served in the message loop.",
+      "revId": "88abca85acb442fdace2f388c3ba3ffe9573a5e8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
