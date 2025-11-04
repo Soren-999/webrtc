@@ -16,6 +16,67 @@
       "message": "Thanks @perkj@chromium.org, I added a member for holding a reference to CapturerTrackSource, I store in AddTracks() and release it in and DeletePeerConnection().",
       "revId": "173d7bb121eb90903c5b5e14693b2cba2dc53e2f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789d0c02_311ca4c7",
+        "filename": "examples/peerconnection/client/conductor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-04T15:13:57Z",
+      "side": 1,
+      "message": "did you forget to revert these changes? Hopefully not needed any more.",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f78d6923_af8ac760",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "examples/peerconnection/client/conductor.cc",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "      : VideoTrackSource(/*remote\u003d*/false), capturer_(std::move(capturer)) {}\n"
+            },
+            {
+              "path": "examples/peerconnection/client/conductor.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "    capturer_.reset();\n"
+            },
+            {
+              "path": "examples/peerconnection/client/conductor.cc",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "173d7bb121eb90903c5b5e14693b2cba2dc53e2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
