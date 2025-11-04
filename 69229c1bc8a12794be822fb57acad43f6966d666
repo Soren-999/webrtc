@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1785d63c_049ca943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-11-04T09:22:58Z",
+      "side": 1,
+      "message": "Sorry, the link above is wrong. To become a contributor you first need to land several CLs to prove that you are safe to trust with committer rights (land cls and run tryjobs).\n\nYou need to follow https://webrtc.org/support/contributing, especially the agreement part.\n\nThen add your email to the authors file.",
+      "parentUuid": "cc21cddf_8f5a80dd",
+      "revId": "69229c1bc8a12794be822fb57acad43f6966d666",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f2f3dd4_7404d917",
         "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
         "patchSetId": 7
