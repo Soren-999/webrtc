@@ -40,6 +40,30 @@
       ],
       "revId": "b68a943dae68db71a01817bd6239e362561a2df7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee48d2c_ef64ba92",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-04T13:36:14Z",
+      "side": 1,
+      "message": "Mistake. Good catch!",
+      "parentUuid": "8ce7eed3_b4a206c4",
+      "range": {
+        "startLine": 981,
+        "startChar": 8,
+        "endLine": 983,
+        "endChar": 67
+      },
+      "revId": "b68a943dae68db71a01817bd6239e362561a2df7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
