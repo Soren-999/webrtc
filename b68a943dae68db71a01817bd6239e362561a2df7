@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce7eed3_b4a206c4",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-11-04T09:35:18Z",
+      "side": 1,
+      "message": "Why no `return WEBRTC_VIDEO_CODEC_ERROR;` here?",
+      "range": {
+        "startLine": 981,
+        "startChar": 8,
+        "endLine": 983,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da1b8f97_1bda2695",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 984,
+                "startChar": 0,
+                "endLine": 984,
+                "endChar": 0
+              },
+              "replacement": "        return WEBRTC_VIDEO_CODEC_ERROR;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b68a943dae68db71a01817bd6239e362561a2df7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
