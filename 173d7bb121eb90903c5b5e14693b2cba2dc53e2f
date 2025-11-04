@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "867d114f_1c622310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-04T14:29:25Z",
+      "side": 1,
+      "message": "Thanks @perkj@chromium.org, I added a member for holding a reference to CapturerTrackSource, I store in AddTracks() and release it in and DeletePeerConnection().",
+      "revId": "173d7bb121eb90903c5b5e14693b2cba2dc53e2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
