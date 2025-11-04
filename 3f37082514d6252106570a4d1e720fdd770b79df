@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4b55ab6_548eb3cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-04T07:52:41Z",
+      "side": 1,
+      "message": "but that means a mutex for every packet on the network thread which does not sound like a good idea",
+      "parentUuid": "2c9c3a27_f44a8591",
+      "revId": "3f37082514d6252106570a4d1e720fdd770b79df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a3d815b_72060f81",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 4
