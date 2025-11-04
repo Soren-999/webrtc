@@ -16,6 +16,80 @@
       "message": "PTAL @perkj@chromium.org @danilchap@webrtc.org — Fix callee crash in peerconnection_client on Windows with embedded camera. Changes: destroy capturer on creation thread; tolerate driver thread switches in CaptureInputPin::Receive; stop remote renderer on track removal. Repro steps are in the CL description.",
       "revId": "226939a93671631a5c0c315c6f90ea67744d1422",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db03a7e_a5ca627f",
+        "filename": "examples/peerconnection/client/conductor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-04T07:55:22Z",
+      "side": 1,
+      "message": "dont duplicate code below.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d60db35_9187874c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "examples/peerconnection/client/conductor.cc",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "  if (info) {\n    int num_devices \u003d info-\u003eNumberOfDevices();\n    for (int i \u003d 0; i \u003c num_devices; ++i) {\n      std::unique_ptr\u003cTestVideoCapturer\u003e capturer \u003d\n          webrtc::test::CreateVideoCapturer(kWidth, kHeight, kFps, i);\n      if (capturer) {\n        return capturer;\n      }\n"
+            },
+            {
+              "path": "examples/peerconnection/client/conductor.cc",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "  RTC_LOG(LS_WARNING)\n      \u003c\u003c \"No video capture device found; using synthetic video.\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "226939a93671631a5c0c315c6f90ea67744d1422",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c266df8_0a416886",
+        "filename": "examples/peerconnection/client/conductor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-04T07:55:22Z",
+      "side": 1,
+      "message": "Alternatively, the capturer_ can be owned by the conductor and destroyed in DeletePeerConnection. Another alternative is probably to hold a reference to the CapturerTrackSource object and release the reference after the PeerConnection has been destroyed, with a comment that the owned capturer must be created and destroyed on the same thread.\nI think I prefer the last suggestion.",
+      "range": {
+        "startLine": 143,
+        "startChar": 9,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "226939a93671631a5c0c315c6f90ea67744d1422",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
