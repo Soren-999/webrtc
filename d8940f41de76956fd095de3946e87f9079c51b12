@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca78ec0_44680fd7",
+        "filename": "modules/video_coding/codecs/av1/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-04T18:36:29Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "2023dfc1_f52fda88",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "d8940f41de76956fd095de3946e87f9079c51b12",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "602a57ef_35a201ba",
@@ -83,6 +107,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3b325e_8a0e0d5e",
+        "filename": "modules/video_coding/codecs/av1/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-04T18:36:29Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "602a57ef_35a201ba",
+      "range": {
+        "startLine": 45,
+        "startChar": 40,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "d8940f41de76956fd095de3946e87f9079c51b12",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5a4fc42_35ecedbe",
@@ -96,6 +144,30 @@
       "writtenOn": "2025-11-04T12:21:07Z",
       "side": 1,
       "message": "Here too.",
+      "range": {
+        "startLine": 119,
+        "startChar": 41,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "d8940f41de76956fd095de3946e87f9079c51b12",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cbdce1_4143cf18",
+        "filename": "modules/video_coding/codecs/av1/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-04T18:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a4fc42_35ecedbe",
       "range": {
         "startLine": 119,
         "startChar": 41,
