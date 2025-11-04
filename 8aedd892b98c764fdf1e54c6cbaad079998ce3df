@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f755f58e_ac533d3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T10:03:16Z",
+      "side": 1,
+      "message": "not sure it does, but lets revert first, investigate then.",
+      "revId": "8aedd892b98c764fdf1e54c6cbaad079998ce3df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
