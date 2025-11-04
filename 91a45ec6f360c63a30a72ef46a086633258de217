@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02bc1c04_a10f7a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-04T23:46:28Z",
+      "side": 1,
+      "message": "Hi @tommi@webrtc.org, I added myself to the authors file, so that CL could be submitted https://webrtc-review.googlesource.com/c/src/+/422441/6\n\nCould you approve it please?",
+      "revId": "91a45ec6f360c63a30a72ef46a086633258de217",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
