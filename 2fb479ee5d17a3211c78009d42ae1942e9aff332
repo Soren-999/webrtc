@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba32b2f_95f0103b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T12:13:01Z",
+      "side": 1,
+      "message": "Makes sense to me. We may want to introduce more types in the future (discussing RTP over QUIC here), and this will then prevent a footgun.",
+      "revId": "2fb479ee5d17a3211c78009d42ae1942e9aff332",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677df51f_aaa8882e",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T12:13:01Z",
+      "side": 1,
+      "message": "This function has a confusing name. It should be GetIceCandidatePairType, since it does not return a count. (Made me spend time reading it....) ... these are the only usages, so perhaps change the name as a drive-by fix?",
+      "revId": "2fb479ee5d17a3211c78009d42ae1942e9aff332",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
