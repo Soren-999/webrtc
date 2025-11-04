@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b1396f_1e4d7f6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-04T18:24:59Z",
+      "side": 1,
+      "message": "LGTM but made me wonder how RTX is handled (different SSRC, same stats ...)",
+      "revId": "8fdc9b1f844a234eebd602881de440d46182f2ef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
