@@ -2933,7 +2933,8 @@ void PeerConnection::ReportBestConnectionState(const TransportStats& stats) {
                                   GetIceCandidatePairCounter(local, remote),
                                   kIceCandidatePairMax);
       } else {
-        RTC_CHECK_NOTREACHED();
+        RTC_LOG(LS_WARNING) << "ReportBestConnectionState: No histogram for "
+                            << local.protocol();
       }
 
       // Increment the counter for IP type.
