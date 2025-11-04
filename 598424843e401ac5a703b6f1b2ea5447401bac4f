@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcf3da3_28e7c47c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T12:27:49Z",
+      "side": 1,
+      "message": "Looks nice, but are we adequately supporting the case of all CC being negotiated away on a media section? (Possibly that should be an immediate reject if it\u0027s video...)",
+      "revId": "598424843e401ac5a703b6f1b2ea5447401bac4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b476f16a_c7af4092",
+        "filename": "modules/congestion_controller/include/receive_side_congestion_controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T12:27:49Z",
+      "side": 1,
+      "message": "Thought ... what\u0027s the appropriate thing here if the preferred_rtcp_cc_ack_type is \"null\" - ie like we had with Audio until we extended TWCC?",
+      "revId": "598424843e401ac5a703b6f1b2ea5447401bac4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
