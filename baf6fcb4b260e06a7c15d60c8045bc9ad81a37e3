@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f95d2c_4e441bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T12:48:40Z",
+      "side": 1,
+      "message": "AtomicBool?",
+      "revId": "baf6fcb4b260e06a7c15d60c8045bc9ad81a37e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756f5008_cdff0254",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T12:48:40Z",
+      "side": 1,
+      "message": "ooh, that\u0027s expensive.\n\nAnother alternative is to declare `receptive_` as `AtomicBool`.",
+      "fixSuggestions": [
+        {
+          "fixId": "3c050708_c9455f0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "#include \u003catomic\u003e\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 606,
+                "startChar": 0,
+                "endLine": 610,
+                "endChar": 0
+              },
+              "replacement": "  return receptive_.load();\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 614,
+                "startChar": 0,
+                "endLine": 617,
+                "endChar": 0
+              },
+              "replacement": "  bool old_receptive \u003d receptive_.exchange(receptive);\n  if (receptive \u0026\u0026 !old_receptive) {\n    // Transitioned from false to true. Reset the flag on the network thread.\n    context()-\u003enetwork_thread()-\u003eBlockingCall([\u0026]() {\n      RTC_DCHECK_RUN_ON(context()-\u003enetwork_thread());\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 618,
+                "startChar": 0,
+                "endLine": 621,
+                "endChar": 0
+              },
+              "replacement": "    });\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "baf6fcb4b260e06a7c15d60c8045bc9ad81a37e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
