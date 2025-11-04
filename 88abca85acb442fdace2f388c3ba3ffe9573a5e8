@@ -50,6 +50,24 @@
       "message": "Thanks for suggesting this fix. If you wouldn\u0027t mind filing a bug for it and link to it as Erik suggests, that\u0027d be great.\n\nErik - the fix isn\u0027t actually about the Windows message loop but related to how AsyncDnsResolver uses PostTask() and that the TaskQueue isn\u0027t being served in the message loop.",
       "revId": "88abca85acb442fdace2f388c3ba3ffe9573a5e8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a1023f_c182043c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-04T13:15:15Z",
+      "side": 1,
+      "message": "Sure, I just attached a bug and updated the description",
+      "parentUuid": "e9824885_6a0c547f",
+      "revId": "88abca85acb442fdace2f388c3ba3ffe9573a5e8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
