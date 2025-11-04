@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27300a32_0f6736c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T11:55:24Z",
+      "side": 1,
+      "message": "Trying to explain my observations as far as I understand it....",
+      "revId": "b5b4bd254f436d84dc18397cd0bd8868d55c2dce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "775525d3_15b8d108",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-11-04T09:59:45Z",
       "side": 1,
       "message": "This looks odd. What are the linking issues?\ncould they be because SignalTrampoline and/or CallbackList are not marked with RTC_EXPORT?",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 35
+      },
+      "revId": "b5b4bd254f436d84dc18397cd0bd8868d55c2dce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59071ce1_7339ac1d",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T11:55:24Z",
+      "side": 1,
+      "message": "As I understand it, I *think* the template expansions for CallbackList are inlined into the object file in Chromium that compiles them, and those reference the template expansions inside CallbackList (it\u0027s not CallbackList that comes up missing, it\u0027s the callback_list_impl::CallbackListReceivers inner template).\n\nWhen they\u0027re not inlined, the template expansions for the CallbackListImpl are included in the object file for the .cc file that references them, which is then included in the webrtc library that Chrome uses when building.\n\nPutting RTC_EXPORT on the implementation expansions just seems wrong, moving these so that the template expansion process is contained inside libwebrtc seems cleaner.\n\nBut it does look odd.",
+      "parentUuid": "775525d3_15b8d108",
       "range": {
         "startLine": 196,
         "startChar": 5,
