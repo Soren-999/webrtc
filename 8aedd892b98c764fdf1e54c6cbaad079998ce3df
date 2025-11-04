@@ -34,6 +34,24 @@
       "parentUuid": "f755f58e_ac533d3d",
       "revId": "8aedd892b98c764fdf1e54c6cbaad079998ce3df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed80a8e_26e95a49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T10:17:00Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve overlooked it is the new test that is failing.\nAfter a bit of investigating now I have some understanding why it breaks.\nIneeded test was written in the way that pass on oss bots, but fails in the downstream environment.",
+      "parentUuid": "60967b28_4767ed0d",
+      "revId": "8aedd892b98c764fdf1e54c6cbaad079998ce3df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
