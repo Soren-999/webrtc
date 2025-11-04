@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ecf39f_90996635",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-04T14:39:18Z",
+      "side": 1,
+      "message": "If timing doesn\u0027t matter (as in \"it\u0027s only used in tests\", or \"it\u0027s never read back by the network thread\"), use PostTask not BlockingCall.",
+      "fixSuggestions": [
+        {
+          "fixId": "3d86862f_345d5a50",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 613,
+                "endChar": 0
+              },
+              "replacement": "    context()-\u003enetwork_thread()-\u003ePostTask([\u0026]() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb6486bd16f0fe0017f3ad7ff2880061b45b5734",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
