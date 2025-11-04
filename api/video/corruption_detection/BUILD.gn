@@ -1,4 +1,4 @@
-# Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+# Copyright (c) 2024 The WebRTC project authors. All Rights Reserved.
 #
 # Use of this source code is governed by a BSD-style license
 # that can be found in the LICENSE file in the root of the source
@@ -8,7 +8,21 @@
 
 import("../../../webrtc.gni")
 
-rtc_source_set("filter_settings") {
+rtc_library("corruption_detection_settings_generator") {
+  visibility = [ "*" ]
+  sources = [
+    "corruption_detection_settings_generator.cc",
+    "corruption_detection_settings_generator.h",
+  ]
+  deps = [
+    ":filter_settings",
+    "../../../api:field_trials_view",
+    "../../../rtc_base:checks",
+    "../../../rtc_base/experiments:encoder_info_settings",
+  ]
+}
+
+rtc_library("filter_settings") {
   visibility = [ "*" ]
   sources = [ "corruption_detection_filter_settings.h" ]
 }
@@ -19,10 +33,9 @@ rtc_library("frame_instrumentation_data") {
     "frame_instrumentation_data.cc",
     "frame_instrumentation_data.h",
   ]
-
   deps = [
-    "../../:array_view",
-    "../../../rtc_base:checks",
+    "../../../api:array_view",
+    "../../../api/units:time_delta",
   ]
 }
 
@@ -32,13 +45,12 @@ rtc_library("frame_instrumentation_data_reader") {
     "frame_instrumentation_data_reader.cc",
     "frame_instrumentation_data_reader.h",
   ]
-
   deps = [
     ":frame_instrumentation_data",
-    "../../:array_view",
-    "../../../rtc_base:checks",
+    "../../../api:array_view",
+    "../../../api/transport/rtp:corruption_detection_message",
+    "../../../rtc_base:buffer",
     "../../../rtc_base:logging",
-    "../../transport/rtp:corruption_detection_message",
   ]
 }
 
@@ -50,10 +62,10 @@ rtc_library("frame_instrumentation_evaluation") {
   ]
   deps = [
     ":frame_instrumentation_data",
-    "../:video_frame",
-    "../:video_rtp_headers",
-    "../../:array_view",
-    "../../:scoped_refptr",
+    "../../../api:array_view",
+    "../../../api/units:time_delta",
+    "../../../api/video:video_frame",
+    "../../../api/video:video_rtp_headers",
     "../../../rtc_base:checks",
     "../../../rtc_base:logging",
     "../../../video/corruption_detection:corruption_classifier",
@@ -70,30 +82,36 @@ rtc_library("frame_instrumentation_generator") {
   deps = [
     ":filter_settings",
     ":frame_instrumentation_data",
-    "../:encoded_image",
-    "../:video_frame",
-    "../:video_frame_type",
+    "../../../api:array_view",
+    "../../../api/units:time_delta",
+    "../../../api/video:encoded_image",
+    "../../../api/video:video_frame",
+    "../../../api/video:video_frame_type",
+    "../../../api/video_codecs:video_codecs_api",
     "../../../modules:module_api_public",
     "../../../modules/video_coding:video_coding_utility",
     "../../../rtc_base:checks",
     "../../../rtc_base:logging",
     "../../../rtc_base:macromagic",
+    "../../../rtc_base:random",
     "../../../rtc_base/synchronization:mutex",
+    "../../../third_party/abseil-cpp/absl/algorithm:container",
     "../../../video/corruption_detection:generic_mapping_functions",
     "../../../video/corruption_detection:halton_frame_sampler",
     "../../../video/corruption_detection:utils",
-    "../../video_codecs:video_codecs_api",
-    "//third_party/abseil-cpp/absl/algorithm:container",
   ]
 }
 
 if (rtc_include_tests) {
-  rtc_library("frame_instrumentation_data_unittest") {
+  rtc_library("corruption_detection_unittests") {
     testonly = true
-    sources = [ "frame_instrumentation_data_unittest.cc" ]
-
+    sources = [ "corruption_detection_settings_generator_unittest.cc" ]
     deps = [
-      ":frame_instrumentation_data",
+      ":corruption_detection_settings_generator",
+      ":filter_settings",
+      "../../../api:field_trials",
+      "../../../rtc_base/experiments:encoder_info_settings",
+      "../../../test:create_test_field_trials",
       "../../../test:test_support",
     ]
   }
@@ -101,12 +119,20 @@ if (rtc_include_tests) {
   rtc_library("frame_instrumentation_data_reader_unittest") {
     testonly = true
     sources = [ "frame_instrumentation_data_reader_unittest.cc" ]
-
     deps = [
       ":frame_instrumentation_data",
       ":frame_instrumentation_data_reader",
+      "../../../api/transport/rtp:corruption_detection_message",
       "../../../test:test_support",
-      "../../transport/rtp:corruption_detection_message",
+    ]
+  }
+
+  rtc_library("frame_instrumentation_data_unittest") {
+    testonly = true
+    sources = [ "frame_instrumentation_data_unittest.cc" ]
+    deps = [
+      ":frame_instrumentation_data",
+      "../../../test:test_support",
     ]
   }
 
@@ -116,9 +142,9 @@ if (rtc_include_tests) {
     deps = [
       ":frame_instrumentation_data",
       ":frame_instrumentation_evaluation",
-      "../:video_frame",
-      "../:video_rtp_headers",
-      "../../:scoped_refptr",
+      "../../../api:scoped_refptr",
+      "../../../api/video:video_frame",
+      "../../../api/video:video_rtp_headers",
       "../../../test:test_support",
     ]
   }
@@ -130,11 +156,11 @@ if (rtc_include_tests) {
       ":filter_settings",
       ":frame_instrumentation_data",
       ":frame_instrumentation_generator",
-      "../:encoded_image",
-      "../:video_frame",
-      "../:video_frame_type",
       "../../../api:make_ref_counted",
       "../../../api:scoped_refptr",
+      "../../../api/video:encoded_image",
+      "../../../api/video:video_frame",
+      "../../../api/video:video_frame_type",
       "../../../rtc_base:refcount",
       "../../../test:test_support",
       "../../../video/corruption_detection:utils",
