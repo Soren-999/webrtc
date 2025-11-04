@@ -324,6 +324,10 @@ void RtpTransceiver::SetChannel(
           thread->PostTask(
               SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
         });
+    channel_->SetPacketReceivedCallback_n([this]() {
+      RTC_DCHECK_RUN_ON(context()->network_thread());
+      OnPacketReceived();
+    });
   });
   PushNewMediaChannel();
 
@@ -494,6 +498,22 @@ void RtpTransceiver::OnFirstPacketReceived() {
   }
 }
 
+// RTC_RUN_ON(context()->network_thread())
+void RtpTransceiver::OnPacketReceived() {
+  if (!receptive_) {
+    return;
+  }
+  if (packet_notified_after_receptive_) {
+    return;
+  }
+  packet_notified_after_receptive_ = true;
+  thread_->PostTask([this]() {
+    for (const auto& receiver : receivers_) {
+      receiver->internal()->NotifyFirstPacketReceivedAfterReceptiveChange();
+    }
+  });
+}
+
 void RtpTransceiver::OnFirstPacketSent() {
   for (const auto& sender : senders_) {
     sender->internal()->NotifyFirstPacketSent();
@@ -583,12 +603,21 @@ std::optional<RtpTransceiverDirection> RtpTransceiver::fired_direction() const {
 
 bool RtpTransceiver::receptive() const {
   RTC_DCHECK_RUN_ON(thread_);
-  return receptive_;
+  return context()->network_thread()->BlockingCall([&]() {
+    RTC_DCHECK_RUN_ON(context()->network_thread());
+    return receptive_;
+  });
 }
 
 void RtpTransceiver::set_receptive(bool receptive) {
   RTC_DCHECK_RUN_ON(thread_);
-  receptive_ = receptive;
+  context()->network_thread()->BlockingCall([&]() {
+    RTC_DCHECK_RUN_ON(context()->network_thread());
+    if (receptive && !receptive_) {
+      packet_notified_after_receptive_ = false;
+    }
+    receptive_ = receptive;
+  });
 }
 
 void RtpTransceiver::StopSendingAndReceiving() {
