@@ -16,6 +16,86 @@
       "message": "WDYT about this approach to allowing RtcTransport (via DatagramConnection) to just receive all Rtp packets, Erik?",
       "revId": "321eb6733e89d9caaddf8cc4a6e8389fb23d4f37",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a278afb6_ee6c2495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-04T13:52:25Z",
+      "side": 1,
+      "message": "Should this be \"match all\" or \"match any\"?\nTo me \"all\" would mean there are several internal criteria and you need to meet all of them, but I\u0027m not the native speaker here 😊",
+      "revId": "321eb6733e89d9caaddf8cc4a6e8389fb23d4f37",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5027a3c6_fca04fc6",
+        "filename": "call/rtp_demuxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-04T13:52:25Z",
+      "side": 1,
+      "message": "Should this be updated too?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 48
+      },
+      "revId": "321eb6733e89d9caaddf8cc4a6e8389fb23d4f37",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38434893_1b741510",
+        "filename": "call/rtp_demuxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-04T13:52:25Z",
+      "side": 1,
+      "message": "Does calling this constructor with `match_all \u003d false` make sense? That\u0027s the defacto new default constructor - matching none until you add ssrcs (iiuc).\n\nI feel like this class should have been an interface and you would just add a new implementation, but that seems like a large exercise.\n\nPerhaps, to make the code more clear you could have static factory method `RtpDemuxerCriteria::MatchAll()` instead, and make the actual constructor private?",
+      "revId": "321eb6733e89d9caaddf8cc4a6e8389fb23d4f37",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd28b81_c391bef4",
+        "filename": "call/rtp_demuxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-04T13:52:25Z",
+      "side": 1,
+      "message": "Is it an error to try and add things to a match-all criteria?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "321eb6733e89d9caaddf8cc4a6e8389fb23d4f37",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
