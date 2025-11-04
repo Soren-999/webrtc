@@ -97,6 +97,8 @@ struct BuiltInNetworkBehaviorConfig {
   int avg_burst_loss_length = -1;
   // Additional bytes to add to packet size.
   int packet_overhead = 0;
+  // If ECN marking should be bleached by the simulation.
+  bool bleach_ecn = false;
 };
 
 // Interface that represents a Network behaviour.
