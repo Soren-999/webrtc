@@ -97,17 +97,18 @@ std::unique_ptr<TestVideoCapturer> CreateCapturer(
   const size_t kFps = 30;
   std::unique_ptr<webrtc::VideoCaptureModule::DeviceInfo> info(
       webrtc::VideoCaptureFactory::CreateDeviceInfo());
-  if (!info) {
-    return nullptr;
-  }
-  int num_devices = info->NumberOfDevices();
-  for (int i = 0; i < num_devices; ++i) {
-    std::unique_ptr<TestVideoCapturer> capturer =
-        webrtc::test::CreateVideoCapturer(kWidth, kHeight, kFps, i);
-    if (capturer) {
-      return capturer;
+  if (info) {
+    int num_devices = info->NumberOfDevices();
+    for (int i = 0; i < num_devices; ++i) {
+      std::unique_ptr<TestVideoCapturer> capturer =
+          webrtc::test::CreateVideoCapturer(kWidth, kHeight, kFps, i);
+      if (capturer) {
+        return capturer;
+      }
     }
   }
+  RTC_LOG(LS_WARNING)
+      << "No video capture device found; using synthetic video.";
   auto frame_generator = webrtc::test::CreateSquareFrameGenerator(
       kWidth, kHeight, std::nullopt, std::nullopt);
   return std::make_unique<webrtc::test::FrameGeneratorCapturer>(
@@ -129,7 +130,28 @@ class CapturerTrackSource : public webrtc::VideoTrackSource {
 
  protected:
   explicit CapturerTrackSource(std::unique_ptr<TestVideoCapturer> capturer)
-      : VideoTrackSource(/*remote=*/false), capturer_(std::move(capturer)) {}
+      : VideoTrackSource(/*remote=*/false),
+        capturer_(std::move(capturer)),
+        creation_thread_(webrtc::Thread::Current()) {}
+
+  ~CapturerTrackSource() override {
+    if (!capturer_) {
+      return;
+    }
+    webrtc::Thread* const current = webrtc::Thread::Current();
+    if (creation_thread_ && current && current != creation_thread_) {
+      // Move destruction to the creation thread to satisfy thread-affinity
+      // checks in the Windows DirectShow capture backend without blocking.
+      auto capturer_to_destroy = std::move(capturer_);
+      creation_thread_->PostTask(
+          [capturer = std::move(capturer_to_destroy)]() mutable {
+            // Destruct on the correct thread.
+            (void)capturer;  // destruction occurs when lambda exits
+          });
+    } else {
+      capturer_.reset();
+    }
+  }
 
  private:
   webrtc::VideoSourceInterface<webrtc::VideoFrame>* source() override {
@@ -137,6 +159,7 @@ class CapturerTrackSource : public webrtc::VideoTrackSource {
   }
 
   std::unique_ptr<TestVideoCapturer> capturer_;
+  webrtc::Thread* creation_thread_;
 };
 
 }  // namespace
@@ -527,7 +550,8 @@ void Conductor::AddTracks() {
                         << result_or_error.error().message();
     }
   } else {
-    RTC_LOG(LS_ERROR) << "OpenVideoCaptureDevice failed";
+    RTC_LOG(LS_WARNING)
+        << "No local video track; proceeding without local video";
   }
 
   main_wnd_->SwitchToStreamingUI();
@@ -601,6 +625,9 @@ void Conductor::UIThreadCallback(int msg_id, void* data) {
     case TRACK_REMOVED: {
       // Remote peer stopped sending a track.
       auto* track = reinterpret_cast<webrtc::MediaStreamTrackInterface*>(data);
+      // Ensure we detach our renderer before releasing the track to avoid
+      // referencing a destroyed track from the renderer.
+      main_wnd_->StopRemoteRenderer();
       track->Release();
       break;
     }
