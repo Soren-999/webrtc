@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d3535af_2be6b764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-04T10:01:17Z",
+      "side": 1,
+      "message": "A mutex is only expensive if there is contention. Here there would be ~none, because the only time the signaling thread touches these variables is during renegotiation. I do not think 1 mutex is enough to make SLD/SRD measureably slower.",
+      "parentUuid": "a4b55ab6_548eb3cc",
+      "revId": "3f37082514d6252106570a4d1e720fdd770b79df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a3d815b_72060f81",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 4
