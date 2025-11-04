@@ -33,6 +33,24 @@
       "message": "Thought ... what\u0027s the appropriate thing here if the preferred_rtcp_cc_ack_type is \"null\" - ie like we had with Audio until we extended TWCC?",
       "revId": "598424843e401ac5a703b6f1b2ea5447401bac4f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14dd3db_97d8832d",
+        "filename": "modules/congestion_controller/include/receive_side_congestion_controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-04T13:31:29Z",
+      "side": 1,
+      "message": "Good, question - does receive side BWE have a name? Ie, I think we still support feedback with REMB only. Currently I think SetPreferredRtcpCcAckType only is invoked with CCFB or TWCC.\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/sdp_offer_answer.cc;drc\u003d738b9cee146635852b8f994cb3fd4e101285c29e;l\u003d5199",
+      "parentUuid": "b476f16a_c7af4092",
+      "revId": "598424843e401ac5a703b6f1b2ea5447401bac4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
