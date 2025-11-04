@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775525d3_15b8d108",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T09:59:45Z",
+      "side": 1,
+      "message": "This looks odd. What are the linking issues?\ncould they be because SignalTrampoline and/or CallbackList are not marked with RTC_EXPORT?",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 35
+      },
+      "revId": "b5b4bd254f436d84dc18397cd0bd8868d55c2dce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
