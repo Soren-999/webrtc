@@ -33,6 +33,217 @@
       "message": "Makes sense to me.",
       "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2fb76ca_bb581bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T16:18:05Z",
+      "side": 1,
+      "message": "overall lg, bunch of suggestions and requests for clarifications.",
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00db6aec_8132436a",
+        "filename": "api/test/simulated_network.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T16:18:05Z",
+      "side": 1,
+      "message": "for the api might be cleaner to reverse the flag, something like:\n\n// When true, would propagate ect1 marking or update it ce when link is congested.\n// When false, would bleach ECN marking, i.e., would always send out packets with NoEct\n// (+link describing what \u0027ecn\u0027 stands for)\nbool support_ecn \u003d true;\n\n(documentation comment likely need some work to be clear)",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3997e2b6_2c18c011",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T16:18:05Z",
+      "side": 1,
+      "message": "used once",
+      "range": {
+        "startLine": 142,
+        "startChar": 27,
+        "endLine": 142,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8965be9b_7d01417e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transport.cc",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "    // not look like it is used for RTCP.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775326e7_f46cb4fd",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T16:18:05Z",
+      "side": 1,
+      "message": "I do not understand this todo.\nWhy remove \u0027options\u0027, wouldn\u0027t it be better to fix it for the \u0027rtcp\u0027 transport?\nIf `options` is removed, what should be used instead to communicate \u0027send with ect1\u0027?\n\nIf there is larger plan for this refactoring, it might be better to summarize it in an issue rather than in a code TODO.",
+      "range": {
+        "startLine": 141,
+        "startChar": 67,
+        "endLine": 142,
+        "endChar": 45
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d8ec37_3878bd7e",
+        "filename": "test/network/simulated_network_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T16:18:05Z",
+      "side": 1,
+      "message": "http://go/c-readability-advice#single-use-vars\n\"Don\u0027t define a local variable just to use it, once, in a test assertion. \"",
+      "range": {
+        "startLine": 721,
+        "startChar": 34,
+        "endLine": 721,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8277ffd_c0b7f4c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/network/simulated_network_unittest.cc",
+              "range": {
+                "startLine": 721,
+                "startChar": 0,
+                "endLine": 724,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(network.DequeueDeliverablePackets(\n                  network.NextDeliveryTimeUs().value()),\n"
+            },
+            {
+              "path": "test/network/simulated_network_unittest.cc",
+              "range": {
+                "startLine": 735,
+                "startChar": 0,
+                "endLine": 737,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/network/simulated_network_unittest.cc",
+              "range": {
+                "startLine": 738,
+                "startChar": 0,
+                "endLine": 739,
+                "endChar": 0
+              },
+              "replacement": "      network.DequeueDeliverablePackets(network.NextDeliveryTimeUs().value()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d639ed_6b9c8dfa",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T16:18:05Z",
+      "side": 1,
+      "message": "where this \u00275\u0027 comes from?\nmay be \u00270\u0027 would be clearer for the purpose of this test.\nIt seems the main expectation of this test is \u0027EXPECT_EQ(rtcp_not_ect_count, 0);",
+      "range": {
+        "startLine": 826,
+        "startChar": 28,
+        "endLine": 826,
+        "endChar": 29
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245f4320_81749ece",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-04T16:18:05Z",
+      "side": 1,
+      "message": "ditto, this 5 looks surprising.",
+      "range": {
+        "startLine": 868,
+        "startChar": 32,
+        "endLine": 868,
+        "endChar": 33
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
