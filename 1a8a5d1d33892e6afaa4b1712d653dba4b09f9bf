@@ -41,6 +41,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c65ab10_26df9d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-05T13:07:58Z",
+      "side": 1,
+      "message": "Need to modify the internal references before landing this one, so we can take our time to get this one right.",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b8728f8_f354e826",
@@ -54,6 +71,24 @@
       "writtenOn": "2025-11-05T08:00:54Z",
       "side": 1,
       "message": "Should we rather change the `network` member variable in `PortParametersRef` to not be const?\n\nalso, `::webrtc::` shouldn\u0027t be needed.",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c77d90_0800dad8",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-05T13:07:58Z",
+      "side": 1,
+      "message": "Port defines an accessor called Network, which requires either using \"class Network\" or using \"::webrtc::Network\" or changing the accessor name. In previous CLs that encountered this issue, reviewer preferred the ::webrtc:: solution.",
+      "parentUuid": "9b8728f8_f354e826",
       "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -113,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe4847f7_2c1344ba",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-05T13:07:58Z",
+      "side": 1,
+      "message": "Good point about the SignalTrampoline (good catch!)\n\nThe alternative is to do for the Network move operator the same thing as we did for the copy operator: Not copy the trampoines, and CCHECK that they are empty when moving (so that no callbacks that were already set get lost).\n\nSeems like a safer change.",
+      "parentUuid": "228f0d9f_a9b926c7",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3535a566_d7e1ace7",
         "filename": "rtc_base/callback_list.h",
         "patchSetId": 2
@@ -124,6 +177,24 @@
       "writtenOn": "2025-11-05T08:00:54Z",
       "side": 1,
       "message": "same here",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d60f2fb_2b8215bb",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-05T13:07:58Z",
+      "side": 1,
+      "message": "Yes, Receiver is movable because CallbackList needs to be - it\u0027s the same change.",
+      "parentUuid": "3535a566_d7e1ace7",
       "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
