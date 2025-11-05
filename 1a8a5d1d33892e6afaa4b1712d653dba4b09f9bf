@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b65bdd83_a1752694",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-05T09:32:10Z",
+      "side": 1,
+      "message": "might be safer to store std::vector\u003cstd::unique_ptr\u003cNetwork\u003e\u003e\nat least for now.\nWithout trampoline would be easier to reason if it is safe to make Network and CallbackList movable.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61779394_765eea1b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -48,6 +71,24 @@
       "writtenOn": "2025-11-05T08:00:54Z",
       "side": 1,
       "message": "Seems to be a substantial change for a widely used class. This could have bad consequences. Callbacks may have all sorts of references that copying might be a bad thing. Instead I\u0027d prefer to find a solution in the code that would otherwise need this.",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159bb873_003a09f5",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-05T09:32:10Z",
+      "side": 1,
+      "message": "Making CallbackList movable by itself might be relatively safe - it is not common to save a reference to the CallbackList.\n\nHowever that would make SignalTrampoline also movable, and that is not safe because Trampoline uses pointer to this when connecting to associated signal. Such connection would break during the move.",
+      "parentUuid": "57920012_50feca02",
       "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26694f30_e5f68487",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-05T09:32:10Z",
+      "side": 0,
+      "message": "alternative to const casting `network_` in Port\nmight be adding \u0027const\u0027 to the \u0027SubscribeTypeChanged\u0027 function [keeping similar comment], and marking the trampoline mutable.\n\nThough I agree with Tommi that making \u0027network_\u0027 not const might be cleaner",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 17
+      },
+      "revId": "21fe0fd8ea5a3996ca19eff389d7ff76a9cafa5b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
