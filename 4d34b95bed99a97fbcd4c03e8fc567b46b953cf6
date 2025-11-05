@@ -33,6 +33,64 @@
       "message": "Please edit the commit message (you can do so from this website, there should be an \"edit\" button below it.\n\nPlease move the \"Bug:\" line to the very bottom right before the \"Change-Id:\" line.",
       "revId": "4d34b95bed99a97fbcd4c03e8fc567b46b953cf6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3925f90b_cac4175a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-05T09:40:01Z",
+      "side": 1,
+      "message": "lgtm modulo fixing the presubmit (moving Bug: section per Ilyas instructions.)",
+      "revId": "4d34b95bed99a97fbcd4c03e8fc567b46b953cf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344e9e91_368d6e03",
+        "filename": "examples/peerconnection/client/conductor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-05T09:40:01Z",
+      "side": 1,
+      "message": "no need for this either. Please remove",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4efc3b5a_4b95bf50",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "examples/peerconnection/client/conductor.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "  ~CapturerTrackSource() override \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d34b95bed99a97fbcd4c03e8fc567b46b953cf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
