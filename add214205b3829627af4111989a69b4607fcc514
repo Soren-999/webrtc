@@ -16,6 +16,23 @@
       "message": "The Cl description is still not fixed.",
       "revId": "add214205b3829627af4111989a69b4607fcc514",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34bff74_a5729a14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-05T13:40:38Z",
+      "side": 1,
+      "message": "@ilnik@webrtc.org, CL description: moved bug part to the bottom",
+      "revId": "add214205b3829627af4111989a69b4607fcc514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
