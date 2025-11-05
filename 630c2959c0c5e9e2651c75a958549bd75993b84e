@@ -139,6 +139,24 @@
       "parentUuid": "18f23013_56d61b69",
       "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b71c680_d792aba8",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-05T13:00:12Z",
+      "side": 1,
+      "message": "that will be in the revamped Chromium bits. It is not just me who is bothered that we have a large difference between C++ and Chromium WRT this, right?",
+      "parentUuid": "d4089bb6_151eec3b",
+      "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
