@@ -251,7 +251,7 @@ bool MediaChannelUtil::TransportForMediaChannels::DoSendPacket(
     return false;
 
   return (!rtcp) ? network_interface_->SendPacket(packet, options)
-                 : network_interface_->SendRtcp(packet, options);
+                 : network_interface_->SendRtcp(packet);
 }
 
 int MediaChannelUtil::TransportForMediaChannels::SetOption(

@@ -301,11 +301,7 @@ class MockNetworkInterface : public MediaChannelNetworkInterface {
               (CopyOnWriteBuffer * packet,
                const AsyncSocketPacketOptions& options),
               (override));
-  MOCK_METHOD(bool,
-              SendRtcp,
-              (CopyOnWriteBuffer * packet,
-               const AsyncSocketPacketOptions& options),
-              (override));
+  MOCK_METHOD(bool, SendRtcp, (CopyOnWriteBuffer * packet), (override));
   MOCK_METHOD(int,
               SetOption,
               (SocketType type, Socket::Option opt, int option),
