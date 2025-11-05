@@ -103,6 +103,24 @@
       "message": "I\u0027m wondering about the opposite case where we go from receptive to non-receptive and want to mute the track as opposed to unmute it...\n\nIn the spec this is done as part of \"processing the removal of the track\" where we have a list of muteTracks, so maybe this is already handled here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc;l\u003d2504;drc\u003d7d1a4bc7e11fe9daa4e18e34dcc6f048d70e1cbe\n\nAnd indeed the muting needs to happen there because the onmute event fires synchronously there: https://www.w3.org/TR/mediacapture-streams/#set-track-muted\n\nI\u0027m just trying to think, I hope there is no race condition here between network thread deciding \"unmute\" and main thread deciding \"mute\"? Let\u0027s think...\n\nIf we mute, we first make receptive false and then PostTask to JS to mute and resolve promise. I think that should always be OK.\n\nIf we unmute, we first become receptive and then PostTask to JS to resolve O/A promise.\n- The race could be that \"on packet received\" fires BEFORE we PostTask to JS to resolve O/A promise; it would be illegal to unmute the track prior the the promise resolving because we MUST be able to listen to onunmute inside the promise.then() call... so is this race a problem?\n\nI think the fact that OnPacketReceived() posts a task to the signaling thread BEFORE we will have a chance to onunmute means the promise will always have been resolved prior to the onunmute happening.\n\nHowever this is only true if the SLD/SRD calls block the signaling thread. Which it does because ApplyLocalDescription and ApplyRemoteDescription is synchronous. So this should work.\n\nIn practice to avoid the race we must wire up to listen to \"onunmute\" here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/peerconnection/transceiver_state_surfacer.cc;l\u003d101;drc\u003d646d2bd807a280e274cf33b41c445b975b22f2ad\n\nIt is this remote track adapter that must listen to \"onunmute\" and if that happens PostTask to main thread to set the muted state to false. The race would be if we, by the time we wired up this listener, the first packet had already been received, but because we synchronously do this on the signaling thread there should be no risk to miss this chance of happening.\n\nHowever if anyone ever made ApplyLocalDescription/ApplyRemoteDescription async this would become a problem... :) not your problem tho.\n\nAlso this mute/unmute is only a Chrome thing, not a C++ thing? Good then this mess being in Chrome isn\u0027t a problem either. (I don\u0027t see any mute state on the webrtc::MediaStreamTrack:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/media_stream_track.h;l\u003d30;drc\u003dc397fc62d84f4aa13a7b2a963811a72af376e1b9.)",
       "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f23013_56d61b69",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-05T11:55:32Z",
+      "side": 1,
+      "message": "So when muting the order is:\n1. mute (the app will already have wired up the event from a previous O/A)\n2. resolve promise\n\nAnd when unmuting the order MUST be:\n1. resolve promise (so app has a chance to listen to onunmute)\n2. unmute\n\nAs long as there is a PostTask between 1) and 2) we\u0027re good",
+      "parentUuid": "57207905_e7dadb45",
+      "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
