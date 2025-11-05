@@ -131,30 +131,24 @@ bool RtpTransport::IsWritable(bool rtcp) const {
 bool RtpTransport::SendRtpPacket(CopyOnWriteBuffer* packet,
                                  const AsyncSocketPacketOptions& options,
                                  int flags) {
-  return SendPacket(false, packet, options, flags);
-}
-
-bool RtpTransport::SendRtcpPacket(CopyOnWriteBuffer* packet,
-                                  const AsyncSocketPacketOptions& options,
-                                  int flags) {
-  if (received_rtp_with_ecn_) {
-    AsyncSocketPacketOptions options_with_send_as_ect1 = options;
-    options_with_send_as_ect1.ect_1 = true;
-    return SendPacket(true, packet, options_with_send_as_ect1, flags);
-  } else {
-    return SendPacket(true, packet, options, flags);
+  int ret = rtp_packet_transport_->SendPacket(packet->cdata<char>(),
+                                              packet->size(), options, flags);
+  if (ret != static_cast<int>(packet->size())) {
+    return false;
   }
+  return true;
 }
 
-bool RtpTransport::SendPacket(bool rtcp,
-                              CopyOnWriteBuffer* packet,
-                              const AsyncSocketPacketOptions& options,
-                              int flags) {
-  PacketTransportInternal* transport = rtcp && !rtcp_mux_enabled_
-                                           ? rtcp_packet_transport_
-                                           : rtp_packet_transport_;
+bool RtpTransport::SendRtcpPacket(CopyOnWriteBuffer* packet, int flags) {
+  PacketTransportInternal* transport =
+      !rtcp_mux_enabled_ ? rtcp_packet_transport_ : rtp_packet_transport_;
+
+  AsyncSocketPacketOptions options;
+  if (received_rtp_with_ecn_) {
+    options.ect_1 = true;
+  }
   int ret = transport->SendPacket(packet->cdata<char>(), packet->size(),
-                                  options, flags);
+                                  AsyncSocketPacketOptions(), flags);
   if (ret != static_cast<int>(packet->size())) {
     return false;
   }

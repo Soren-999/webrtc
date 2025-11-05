@@ -221,8 +221,7 @@ class BaseChannel : public ChannelInterface,
   // NetworkInterface implementation, called by MediaEngine
   bool SendPacket(CopyOnWriteBuffer* packet,
                   const AsyncSocketPacketOptions& options) override;
-  bool SendRtcp(CopyOnWriteBuffer* packet,
-                const AsyncSocketPacketOptions& options) override;
+  bool SendRtcp(CopyOnWriteBuffer* packet) override;
 
   // From RtpTransportInternal
   void OnWritableState(bool writable);

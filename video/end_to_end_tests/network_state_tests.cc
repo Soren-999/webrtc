@@ -58,8 +58,7 @@ class NetworkStateEndToEndTest : public test::CallTest {
       return false;
     }
 
-    bool SendRtcp(ArrayView<const uint8_t> packet,
-                  const PacketOptions& /* options */) override {
+    bool SendRtcp(ArrayView<const uint8_t> packet) override {
       ADD_FAILURE() << "Unexpected RTCP sent.";
       return false;
     }
@@ -85,8 +84,7 @@ class NetworkStateEndToEndTest : public test::CallTest {
       return true;
     }
 
-    bool SendRtcp(ArrayView<const uint8_t> packet,
-                  const PacketOptions& /* options */) override {
+    bool SendRtcp(ArrayView<const uint8_t> packet) override {
       MutexLock lock(&mutex_);
       need_rtcp_ = false;
       return true;

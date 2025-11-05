@@ -362,8 +362,7 @@ void RtpRtcpEndToEndTest::TestRtpStatePreservation(
         // to wait for a second for periodic Sender Report.
         rtcp::RapidResyncRequest force_send_sr_back_request;
         Buffer packet = force_send_sr_back_request.Build();
-        static_cast<Transport*>(receive_transport_.get())
-            ->SendRtcp(packet, /*packet_options=*/{});
+        static_cast<Transport*>(receive_transport_.get())->SendRtcp(packet);
       }
       CreateFrameGeneratorCapturer(30, 1280, 720);
       StartVideoSources();
