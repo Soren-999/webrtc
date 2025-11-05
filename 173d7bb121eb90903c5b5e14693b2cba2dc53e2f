@@ -100,6 +100,30 @@
       ],
       "revId": "173d7bb121eb90903c5b5e14693b2cba2dc53e2f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0ef2ae_efe65aa6",
+        "filename": "examples/peerconnection/client/conductor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-05T00:09:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "789d0c02_311ca4c7",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "173d7bb121eb90903c5b5e14693b2cba2dc53e2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
