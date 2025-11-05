@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61779394_765eea1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-05T00:15:39Z",
+      "side": 1,
+      "message": "Adding Tommi especially to comment on the change to CallbackList.\nThis reflects an earlier decision to keep Network movable.",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
