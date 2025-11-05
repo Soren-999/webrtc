@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '935f8387211d920817744f5218c69f46e4e4a8bc',
+  'chromium_revision': 'd656f96c3bf80a7a37b1a48131dd33a14df8f259',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@c81412bf1c4d7aff6437b26c61014516e7cb72e4',
+    'https://chromium.googlesource.com/chromium/src/build@b04a03f62e885a97a4db463d29c20915e9ed3bcb',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@628cf12465dae2a157524a23608a58b525d30623',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@9698ec397a3df221c1202d45ffcb31f750fdd480',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@644ca9c44beb28905a935ba00877fc6ab7ec326a',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@246b016e15c060fd73aa1c37e23cc28a01867e83',
+    'https://chromium.googlesource.com/chromium/src/testing@1d41efbc398b0379510d9679cbb03853bbadc8b1',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@3eebbc1f9ca4aaf4060059791e8632d2e5941190',
+    'https://chromium.googlesource.com/chromium/src/third_party@6aa3da223939d8f58f178b31ed2c85c29c1e2c38',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@187240970746d00bbd26b0f5873ed54d2477f9f3',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@9c9a86438d4a9102febb54424fc78fb0013a5170',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@3489795bd96673c3721dd6fee8783f02e3341d22',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -638,7 +638,7 @@ deps = {
     'https://chromium.googlesource.com/external/github.com/cisco/openh264@652bdb7719f30b52b08e506645a7322ff1b2cc6f',
 
   'src/third_party/re2/src':
-    'https://chromium.googlesource.com/external/github.com/google/re2.git@61c4644171ee6b480540bf9e569cba06d9090b4b',
+    'https://chromium.googlesource.com/external/github.com/google/re2.git@dcd1f647983a809cb7d32b15617cca25187de03f',
 
   'src/third_party/r8/cipd': {
       'packages': [
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@a1c5eb685e35aa5c5f9f7f278d05b13ff02fa3ff',
+    'https://chromium.googlesource.com/chromium/src/tools@649e53880a9401f439b6daa74821a6ad9c3d4bf3',
 
   'src/third_party/espresso': {
       'packages': [
