@@ -43,8 +43,21 @@ class Transport {
  public:
   virtual bool SendRtp(ArrayView<const uint8_t> packet,
                        const PacketOptions& options) = 0;
+
+  [[deprecated("Dont pass PacketOptions")]]
+  // TODO: bugs.webrtc.org/457646304 - Remove when downstream is updated.
   virtual bool SendRtcp(ArrayView<const uint8_t> packet,
-                        const PacketOptions& options) = 0;
+                        const PacketOptions& /*options*/) {
+    return SendRtcp(packet);
+  }
+  // TODO: bugs.webrtc.org/457646304 - Make pure virtual when downstream is
+  // updated.
+  virtual bool SendRtcp(ArrayView<const uint8_t> packet) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    return SendRtcp(packet, /*packet_options=*/{});
+#pragma clang diagnostic pop
+  }
 
  protected:
   virtual ~Transport() = default;

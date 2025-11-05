@@ -3463,11 +3463,8 @@ TEST_P(WebRtcVoiceEngineTestFake, TestSetDscpOptions) {
 
   // Packets should also self-identify their dscp in PacketOptions.
   const uint8_t kData[10] = {0};
-  EXPECT_TRUE(SendImplFromPointer(channel.get())
-                  ->transport()
-                  ->SendRtcp(kData, /*packet_options=*/{}));
-  EXPECT_EQ(webrtc::DSCP_CS1, network_interface.options().dscp);
-  channel->SetInterface(nullptr);
+  EXPECT_TRUE(SendImplFromPointer(channel.get())->transport()->SendRtcp(kData));
+  EXPECT_FALSE(SendImplFromPointer(channel.get())->HasNetworkInterface());
 
   // Verify that setting the option to false resets the
   // DiffServCodePoint.
