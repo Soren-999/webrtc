@@ -33,6 +33,24 @@
       "message": "Why is this commented out like this?",
       "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8381077b_b4baa89e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-05T11:24:43Z",
+      "side": 1,
+      "message": "mimicking the style from line 481/485 slightly above. In the header the function is guarded by the network thread, this gives a hint",
+      "parentUuid": "bfe9e04e_e5f87020",
+      "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
