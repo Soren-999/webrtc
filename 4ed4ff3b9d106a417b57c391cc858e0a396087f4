@@ -147,6 +147,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b509cf_90e50f92",
+        "filename": "api/test/simulated_network.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-05T09:44:52Z",
+      "side": 1,
+      "message": "sg!",
+      "parentUuid": "5f01fb03_d8da5e1e",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3997e2b6_2c18c011",
@@ -230,6 +254,30 @@
         "startChar": 67,
         "endLine": 142,
         "endChar": 45
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ed8b98_67ef23aa",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-05T09:44:52Z",
+      "side": 1,
+      "message": "this comment is now obsolete.",
+      "parentUuid": "3997e2b6_2c18c011",
+      "range": {
+        "startLine": 142,
+        "startChar": 27,
+        "endLine": 142,
+        "endChar": 36
       },
       "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
