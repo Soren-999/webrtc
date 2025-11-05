@@ -52,6 +52,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf768bee_7737ef97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-05T12:59:00Z",
+      "side": 1,
+      "message": "Applied",
+      "revId": "4d34b95bed99a97fbcd4c03e8fc567b46b953cf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344e9e91_368d6e03",
@@ -89,6 +106,30 @@
           ]
         }
       ],
+      "revId": "4d34b95bed99a97fbcd4c03e8fc567b46b953cf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda600d2_b6beee34",
+        "filename": "examples/peerconnection/client/conductor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 4451165
+      },
+      "writtenOn": "2025-11-05T12:59:00Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "344e9e91_368d6e03",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 13
+      },
       "revId": "4d34b95bed99a97fbcd4c03e8fc567b46b953cf6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
