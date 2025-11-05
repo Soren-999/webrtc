@@ -16,6 +16,57 @@
       "message": "Adding Tommi especially to comment on the change to CallbackList.\nThis reflects an earlier decision to keep Network movable.",
       "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8728f8_f354e826",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-05T08:00:54Z",
+      "side": 1,
+      "message": "Should we rather change the `network` member variable in `PortParametersRef` to not be const?\n\nalso, `::webrtc::` shouldn\u0027t be needed.",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57920012_50feca02",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-05T08:00:54Z",
+      "side": 1,
+      "message": "Seems to be a substantial change for a widely used class. This could have bad consequences. Callbacks may have all sorts of references that copying might be a bad thing. Instead I\u0027d prefer to find a solution in the code that would otherwise need this.",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3535a566_d7e1ace7",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-05T08:00:54Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
