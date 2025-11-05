@@ -115,8 +115,7 @@ class RtxLoopBackTransport : public Transport {
     return true;
   }
 
-  bool SendRtcp(ArrayView<const uint8_t> data,
-                const PacketOptions& /* options */) override {
+  bool SendRtcp(ArrayView<const uint8_t> data) override {
     module_->IncomingRtcpPacket(data);
     return true;
   }

@@ -22,8 +22,7 @@ bool NullTransport::SendRtp(ArrayView<const uint8_t> packet,
   return true;
 }
 
-bool NullTransport::SendRtcp(ArrayView<const uint8_t> packet,
-                             const PacketOptions& options) {
+bool NullTransport::SendRtcp(ArrayView<const uint8_t> packet) {
   return true;
 }
 

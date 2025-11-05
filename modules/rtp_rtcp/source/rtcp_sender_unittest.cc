@@ -79,9 +79,7 @@ class TestTransport : public Transport {
                const PacketOptions& /* options */) override {
     return false;
   }
-  bool SendRtcp(ArrayView<const uint8_t> data,
-                const PacketOptions& options) override {
-    EXPECT_FALSE(options.is_media);
+  bool SendRtcp(ArrayView<const uint8_t> data) override {
     parser_.Parse(data);
     return true;
   }
@@ -666,8 +664,8 @@ TEST_F(RtcpSenderTest, SendsTmmbnIfSetAndEmpty) {
 // of a RTCP compound packet.
 TEST_F(RtcpSenderTest, ByeMustBeLast) {
   MockTransport mock_transport;
-  EXPECT_CALL(mock_transport, SendRtcp(_, _))
-      .WillOnce([](ArrayView<const uint8_t> data, ::testing::Unused) {
+  EXPECT_CALL(mock_transport, SendRtcp(_))
+      .WillOnce([](ArrayView<const uint8_t> data) {
         const uint8_t* next_packet = data.data();
         const uint8_t* const packet_end = data.data() + data.size();
         rtcp::CommonHeader packet;

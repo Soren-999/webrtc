@@ -82,9 +82,7 @@ class Assembler : public DecodedFrameIdCallback,
   bool SendRtp(ArrayView<const uint8_t>, const PacketOptions&) override {
     return true;
   }
-  bool SendRtcp(ArrayView<const uint8_t>, const PacketOptions&) override {
-    return true;
-  }
+  bool SendRtcp(ArrayView<const uint8_t>) override { return true; }
 
   // Implements `RtpVideoStreamReceiver2::OnCompleteFrameCallback`. Logs any
   // assembled frames to the `observer_`.

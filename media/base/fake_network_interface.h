@@ -145,12 +145,9 @@ class FakeNetworkInterface : public MediaChannelNetworkInterface {
     return true;
   }
 
-  virtual bool SendRtcp(CopyOnWriteBuffer* packet,
-                        const AsyncSocketPacketOptions& options)
-      RTC_LOCKS_EXCLUDED(mutex_) {
+  virtual bool SendRtcp(CopyOnWriteBuffer* packet) RTC_LOCKS_EXCLUDED(mutex_) {
     MutexLock lock(&mutex_);
     rtcp_packets_.push_back(*packet);
-    options_ = options;
     if (!conf_) {
       // don't worry about RTCP in conf mode for now
       RTC_LOG(LS_VERBOSE) << "Dropping RTCP packet, they are not handled by "

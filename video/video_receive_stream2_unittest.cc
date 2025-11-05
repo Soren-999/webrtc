@@ -212,10 +212,9 @@ class VideoReceiveStream2Test : public ::testing::TestWithParam<bool> {
     ON_CALL(mock_decoder_, Release)
         .WillByDefault(Invoke(&fake_decoder_, &test::FakeDecoder::Release));
     ON_CALL(mock_transport_, SendRtcp)
-        .WillByDefault(
-            [this](ArrayView<const uint8_t> packet, ::testing::Unused) {
-              return rtcp_packet_parser_.Parse(packet);
-            });
+        .WillByDefault([this](ArrayView<const uint8_t> packet) {
+          return rtcp_packet_parser_.Parse(packet);
+        });
   }
 
   ~VideoReceiveStream2Test() override {

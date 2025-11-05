@@ -110,15 +110,11 @@ class RtpTransportInternal {
 
   virtual bool IsWritable(bool rtcp) const = 0;
 
-  // TODO(zhihuang): Pass the `packet` by copy so that the original data
-  // wouldn't be modified.
   virtual bool SendRtpPacket(CopyOnWriteBuffer* packet,
                              const AsyncSocketPacketOptions& options,
                              int flags) = 0;
 
-  virtual bool SendRtcpPacket(CopyOnWriteBuffer* packet,
-                              const AsyncSocketPacketOptions& options,
-                              int flags) = 0;
+  virtual bool SendRtcpPacket(CopyOnWriteBuffer* packet, int flags) = 0;
 
   // This method updates the RTP header extension map so that the RTP transport
   // can parse the received packets and identify the MID. This is called by the
