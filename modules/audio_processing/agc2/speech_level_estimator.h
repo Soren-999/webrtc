@@ -33,6 +33,7 @@ class SpeechLevelEstimator {
   virtual void Reset() = 0;
 
   static std::unique_ptr<SpeechLevelEstimator> Create(
+      const FieldTrialsView& field_trials,
       ApmDataDumper* apm_data_dumper,
       const AudioProcessing::Config::GainController2::AdaptiveDigital& config,
       int adjacent_speech_frames_threshold);
