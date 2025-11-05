@@ -95,6 +95,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "228f0d9f_a9b926c7",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-05T09:55:44Z",
+      "side": 1,
+      "message": "ah sorry, correct. I misread this as making the _copy_ constructor `default`.",
+      "parentUuid": "159bb873_003a09f5",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3535a566_d7e1ace7",
         "filename": "rtc_base/callback_list.h",
         "patchSetId": 2
