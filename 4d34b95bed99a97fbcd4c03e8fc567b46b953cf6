@@ -16,6 +16,23 @@
       "message": "@perkj@webrtc.org yes, those changes are not needed anymore, I removed them. Also updated the CL description.",
       "revId": "4d34b95bed99a97fbcd4c03e8fc567b46b953cf6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5f851c_b126b59a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-11-05T09:06:55Z",
+      "side": 1,
+      "message": "Please edit the commit message (you can do so from this website, there should be an \"edit\" button below it.\n\nPlease move the \"Bug:\" line to the very bottom right before the \"Change-Id:\" line.",
+      "revId": "4d34b95bed99a97fbcd4c03e8fc567b46b953cf6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
