@@ -121,6 +121,24 @@
       "parentUuid": "57207905_e7dadb45",
       "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4089bb6_151eec3b",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-05T12:58:43Z",
+      "side": 1,
+      "message": "random musing ... seems that if the track exists prior to the packet that triggers unmute, there is no problem.\nIf the track is created by the o/a, the important property is that ontrack is fired before the unmute is fired.\nA reasonable (and JS only?) solution would be to fire an unmute event when the ontrack event handler returns if (and only if) the track is unmuted at that time.\n\nDon\u0027t think it belongs to this CL to solve that.",
+      "parentUuid": "18f23013_56d61b69",
+      "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
