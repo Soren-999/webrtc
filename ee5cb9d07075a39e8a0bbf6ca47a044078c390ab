@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bb8d2a_7ae77602",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4508,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-05T09:42:36Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"recieve\" is a possible misspelling of \"receive\".\n\nTo bypass Spellchecker, add a...\n\n\"recieve\" is a possible misspelling of \"receive\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 4508,
+        "startChar": 33,
+        "endLine": 4508,
+        "endChar": 40
+      },
+      "revId": "ee5cb9d07075a39e8a0bbf6ca47a044078c390ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
