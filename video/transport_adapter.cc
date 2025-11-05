@@ -34,12 +34,11 @@ bool TransportAdapter::SendRtp(ArrayView<const uint8_t> packet,
   return transport_->SendRtp(packet, options);
 }
 
-bool TransportAdapter::SendRtcp(ArrayView<const uint8_t> packet,
-                                const PacketOptions& options) {
+bool TransportAdapter::SendRtcp(ArrayView<const uint8_t> packet) {
   if (!enabled_.load())
     return false;
 
-  return transport_->SendRtcp(packet, options);
+  return transport_->SendRtcp(packet);
 }
 
 void TransportAdapter::Enable() {

@@ -68,8 +68,7 @@ class DirectTransport : public Transport {
 
   bool SendRtp(ArrayView<const uint8_t> data,
                const PacketOptions& options) override;
-  bool SendRtcp(ArrayView<const uint8_t> data,
-                const PacketOptions& options) override;
+  bool SendRtcp(ArrayView<const uint8_t> data) override;
 
   int GetAverageDelayMs();
 

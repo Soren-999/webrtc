@@ -73,9 +73,7 @@ class RtpTransport : public RtpTransportInternal {
                      const AsyncSocketPacketOptions& options,
                      int flags) override;
 
-  bool SendRtcpPacket(CopyOnWriteBuffer* packet,
-                      const AsyncSocketPacketOptions& options,
-                      int flags) override;
+  bool SendRtcpPacket(CopyOnWriteBuffer* packet, int flags) override;
 
   bool IsSrtpActive() const override { return false; }
 
@@ -92,11 +90,6 @@ class RtpTransport : public RtpTransportInternal {
   void DemuxPacket(CopyOnWriteBuffer packet,
                    Timestamp arrival_time,
                    EcnMarking ecn);
-
-  bool SendPacket(bool rtcp,
-                  CopyOnWriteBuffer* packet,
-                  const AsyncSocketPacketOptions& options,
-                  int flags);
   flat_set<uint32_t> GetSsrcsForSink(RtpPacketSinkInterface* sink);
 
   // Overridden by SrtpTransport.

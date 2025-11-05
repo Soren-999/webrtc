@@ -246,7 +246,7 @@ TEST(RtpTransportTest, RtcpPacketSentOverCorrectTransport) {
   fake_rtcp.SetDestination(&fake_rtcp, true);
 
   CopyOnWriteBuffer packet;
-  EXPECT_TRUE(transport.SendRtcpPacket(&packet, AsyncSocketPacketOptions(), 0));
+  EXPECT_TRUE(transport.SendRtcpPacket(&packet, 0));
   EXPECT_THAT(
       WaitUntil([&] { return observer.rtcp_transport_sent_count(); }, Eq(1)),
       IsRtcOk());
@@ -254,7 +254,7 @@ TEST(RtpTransportTest, RtcpPacketSentOverCorrectTransport) {
   // The RTCP packets are expected to be sent over RtpPacketTransport if
   // RTCP-mux is enabled.
   transport.SetRtcpMuxEnabled(true);
-  EXPECT_TRUE(transport.SendRtcpPacket(&packet, AsyncSocketPacketOptions(), 0));
+  EXPECT_TRUE(transport.SendRtcpPacket(&packet, 0));
   EXPECT_THAT(
       WaitUntil([&] { return observer.rtp_transport_sent_count(); }, Eq(1)),
       IsRtcOk());
@@ -383,15 +383,13 @@ TEST(RtpTransportTest, RtcpSentAsEct1IfReceivedRtpPacketAsEct1) {
 
   CopyOnWriteBuffer rtcp_packet_payload;
   rtcp_packet_payload.SetData("hello");
-  transport.SendRtcpPacket(&rtcp_packet_payload, AsyncSocketPacketOptions(),
-                           flags);
+  transport.SendRtcpPacket(&rtcp_packet_payload, flags);
   EXPECT_TRUE(fake_rtcp.last_sent_packet_options().ect_1);
 
   // but if next RTP packet is received as not ect, RTCP is sent as not ECT.
   rtp_options.ect_1 = false;
   fake_rtp.SendPacket(rtp_data.data<char>(), kRtpLen, rtp_options, flags);
-  transport.SendRtcpPacket(&rtcp_packet_payload, AsyncSocketPacketOptions(),
-                           flags);
+  transport.SendRtcpPacket(&rtcp_packet_payload, flags);
   EXPECT_FALSE(fake_rtcp.last_sent_packet_options().ect_1);
 }
 

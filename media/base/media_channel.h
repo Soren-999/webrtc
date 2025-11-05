@@ -167,8 +167,8 @@ class MediaChannelNetworkInterface {
   enum SocketType { ST_RTP, ST_RTCP };
   virtual bool SendPacket(CopyOnWriteBuffer* packet,
                           const AsyncSocketPacketOptions& options) = 0;
-  virtual bool SendRtcp(CopyOnWriteBuffer* packet,
-                        const AsyncSocketPacketOptions& options) = 0;
+
+  virtual bool SendRtcp(CopyOnWriteBuffer* packet) = 0;
   virtual int SetOption(SocketType type, Socket::Option opt, int option) = 0;
   virtual ~MediaChannelNetworkInterface() {}
 };
