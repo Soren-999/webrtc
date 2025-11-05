@@ -203,8 +203,7 @@ void ScenarioIceConnectionImpl::SendRtcpPacket(
   network_thread_->PostTask([this, packet = std::move(packet)]() mutable {
     RTC_DCHECK_RUN_ON(network_thread_);
     if (rtp_transport_ != nullptr)
-      rtp_transport_->SendRtcpPacket(&packet, AsyncSocketPacketOptions(),
-                                     PF_SRTP_BYPASS);
+      rtp_transport_->SendRtcpPacket(&packet, PF_SRTP_BYPASS);
   });
 }
 void ScenarioIceConnectionImpl::SetRemoteSdp(SdpType type,

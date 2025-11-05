@@ -170,11 +170,10 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     webrtc::CopyOnWriteBuffer rtcp_packet2to1(kRtcpReport, rtcp_len,
                                               packet_size);
 
-    webrtc::AsyncSocketPacketOptions options;
     // Send a packet from `srtp_transport1_` to `srtp_transport2_` and verify
     // that the packet can be successfully received and decrypted.
     int prev_received_packets = transport_observer2_.rtcp_count();
-    ASSERT_TRUE(dtls_srtp_transport1_->SendRtcpPacket(&rtcp_packet1to2, options,
+    ASSERT_TRUE(dtls_srtp_transport1_->SendRtcpPacket(&rtcp_packet1to2,
                                                       webrtc::PF_SRTP_BYPASS));
     ASSERT_TRUE(transport_observer2_.last_recv_rtcp_packet().data());
     EXPECT_EQ(0, memcmp(transport_observer2_.last_recv_rtcp_packet().data(),
@@ -183,7 +182,7 @@ class DtlsSrtpTransportTest : public ::testing::Test {
 
     // Do the same thing in the opposite direction;
     prev_received_packets = transport_observer1_.rtcp_count();
-    ASSERT_TRUE(dtls_srtp_transport2_->SendRtcpPacket(&rtcp_packet2to1, options,
+    ASSERT_TRUE(dtls_srtp_transport2_->SendRtcpPacket(&rtcp_packet2to1,
                                                       webrtc::PF_SRTP_BYPASS));
     ASSERT_TRUE(transport_observer1_.last_recv_rtcp_packet().data());
     EXPECT_EQ(0, memcmp(transport_observer1_.last_recv_rtcp_packet().data(),
@@ -565,9 +564,8 @@ TEST_F(DtlsSrtpTransportTest, ActivelyResetSrtpParams) {
   webrtc::Buffer rtcp_packet_buffer(packet_size);
   webrtc::CopyOnWriteBuffer rtcp_packet(kRtcpReport, rtcp_len, packet_size);
   int prev_received_packets = transport_observer2_.rtcp_count();
-  ASSERT_TRUE(dtls_srtp_transport1_->SendRtcpPacket(
-      &rtcp_packet, webrtc::AsyncSocketPacketOptions(),
-      webrtc::PF_SRTP_BYPASS));
+  ASSERT_TRUE(dtls_srtp_transport1_->SendRtcpPacket(&rtcp_packet,
+                                                    webrtc::PF_SRTP_BYPASS));
   // The RTCP packet is not exepected to be received because the SRTP parameters
   // are only reset on one side and the SRTCP index is out of sync.
   EXPECT_EQ(prev_received_packets, transport_observer2_.rtcp_count());

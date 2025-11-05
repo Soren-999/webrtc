@@ -209,7 +209,7 @@ int32_t RTCPSender::SendLossNotification(const FeedbackState& feedback_state,
                                          bool buffering_allowed) {
   int32_t error_code = -1;
   auto callback = [&](ArrayView<const uint8_t> packet) {
-    transport_->SendRtcp(packet, /*packet_options=*/{});
+    transport_->SendRtcp(packet);
     error_code = 0;
     env_.event_log().Log(std::make_unique<RtcEventRtcpPacketOutgoing>(packet));
   };
@@ -565,7 +565,7 @@ int32_t RTCPSender::SendRTCP(const FeedbackState& feedback_state,
                              ArrayView<const uint16_t> nacks) {
   int32_t error_code = -1;
   auto callback = [&](ArrayView<const uint8_t> packet) {
-    if (transport_->SendRtcp(packet, /*packet_options=*/{})) {
+    if (transport_->SendRtcp(packet)) {
       error_code = 0;
       env_.event_log().Log(
           std::make_unique<RtcEventRtcpPacketOutgoing>(packet));
@@ -861,7 +861,7 @@ void RTCPSender::SendCombinedRtcpPacket(
   }
   RTC_DCHECK_LE(max_packet_size, IP_PACKET_SIZE);
   auto callback = [&](ArrayView<const uint8_t> packet) {
-    if (transport_->SendRtcp(packet, /*packet_options=*/{})) {
+    if (transport_->SendRtcp(packet)) {
       env_.event_log().Log(
           std::make_unique<RtcEventRtcpPacketOutgoing>(packet));
     }

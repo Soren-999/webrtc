@@ -98,8 +98,7 @@ class VideoAnalyzer : public PacketReceiver,
   bool SendRtp(ArrayView<const uint8_t> packet,
                const PacketOptions& options) override;
 
-  bool SendRtcp(ArrayView<const uint8_t> packet,
-                const PacketOptions& options) override;
+  bool SendRtcp(ArrayView<const uint8_t> packet) override;
   void OnFrame(const VideoFrame& video_frame) override;
   void Wait();
 

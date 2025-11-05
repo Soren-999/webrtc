@@ -89,12 +89,10 @@ bool SrtpTransport::SendRtpPacket(CopyOnWriteBuffer* packet,
     return false;
   }
 
-  return SendPacket(/*rtcp=*/false, packet, updated_options, flags);
+  return RtpTransport::SendRtpPacket(packet, updated_options, flags);
 }
 
-bool SrtpTransport::SendRtcpPacket(CopyOnWriteBuffer* packet,
-                                   const AsyncSocketPacketOptions& options,
-                                   int flags) {
+bool SrtpTransport::SendRtcpPacket(CopyOnWriteBuffer* packet, int flags) {
   RTC_DCHECK(packet);
   if (!IsSrtpActive()) {
     RTC_LOG(LS_ERROR)
@@ -111,7 +109,7 @@ bool SrtpTransport::SendRtcpPacket(CopyOnWriteBuffer* packet,
     return false;
   }
 
-  return SendPacket(/*rtcp=*/true, packet, options, flags);
+  return RtpTransport::SendRtcpPacket(packet, flags);
 }
 
 void SrtpTransport::OnRtpPacketReceived(const ReceivedIpPacket& packet) {

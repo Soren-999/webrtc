@@ -190,11 +190,10 @@ MediaChannelUtil::TransportForMediaChannels::TranslatePacketOptions(
 }
 
 bool MediaChannelUtil::TransportForMediaChannels::SendRtcp(
-    ArrayView<const uint8_t> packet,
-    const PacketOptions& options) {
-  auto send = [this, packet = CopyOnWriteBuffer(packet, kMaxRtpPacketLen),
-               options]() mutable {
-    DoSendPacket(&packet, true, TranslatePacketOptions(options));
+    ArrayView<const uint8_t> packet) {
+  auto send = [this,
+               packet = CopyOnWriteBuffer(packet, kMaxRtpPacketLen)]() mutable {
+    DoSendPacket(&packet, true, AsyncSocketPacketOptions());
   };
 
   if (network_thread_->IsCurrent()) {
@@ -251,7 +250,7 @@ bool MediaChannelUtil::TransportForMediaChannels::DoSendPacket(
     return false;
 
   return (!rtcp) ? network_interface_->SendPacket(packet, options)
-                 : network_interface_->SendRtcp(packet, options);
+                 : network_interface_->SendRtcp(packet);
 }
 
 int MediaChannelUtil::TransportForMediaChannels::SetOption(

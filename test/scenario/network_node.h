@@ -62,8 +62,7 @@ class NetworkNodeTransport : public Transport {
 
   bool SendRtp(ArrayView<const uint8_t> packet,
                const PacketOptions& options) override;
-  bool SendRtcp(ArrayView<const uint8_t> packet,
-                const PacketOptions& options) override;
+  bool SendRtcp(ArrayView<const uint8_t> packet) override;
 
   void Connect(EmulatedEndpoint* endpoint,
                const SocketAddress& receiver_address,

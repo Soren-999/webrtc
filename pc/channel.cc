@@ -359,9 +359,8 @@ bool BaseChannel::SendPacket(CopyOnWriteBuffer* packet,
   return SendPacket(false, packet, options);
 }
 
-bool BaseChannel::SendRtcp(CopyOnWriteBuffer* packet,
-                           const AsyncSocketPacketOptions& options) {
-  return SendPacket(true, packet, options);
+bool BaseChannel::SendRtcp(CopyOnWriteBuffer* packet) {
+  return SendPacket(true, packet, AsyncSocketPacketOptions());
 }
 
 int BaseChannel::SetOption(SocketType type, Socket::Option opt, int value) {
@@ -482,7 +481,7 @@ bool BaseChannel::SendPacket(bool rtcp,
     on_first_packet_sent_ = nullptr;
   }
 
-  return rtcp ? rtp_transport_->SendRtcpPacket(packet, options, PF_SRTP_BYPASS)
+  return rtcp ? rtp_transport_->SendRtcpPacket(packet, PF_SRTP_BYPASS)
               : rtp_transport_->SendRtpPacket(packet, options, PF_SRTP_BYPASS);
 }
 

@@ -131,24 +131,19 @@ bool RtpTransport::IsWritable(bool rtcp) const {
 bool RtpTransport::SendRtpPacket(CopyOnWriteBuffer* packet,
                                  const AsyncSocketPacketOptions& options,
                                  int flags) {
-  return SendPacket(false, packet, options, flags);
+  int ret = rtp_packet_transport_->SendPacket(packet->cdata<char>(),
+                                              packet->size(), options, flags);
+  if (ret != static_cast<int>(packet->size())) {
+    return false;
+  }
+  return true;
 }
 
-bool RtpTransport::SendRtcpPacket(CopyOnWriteBuffer* packet,
-                                  const AsyncSocketPacketOptions& options,
-                                  int flags) {
-  return SendPacket(true, packet, options, flags);
-}
-
-bool RtpTransport::SendPacket(bool rtcp,
-                              CopyOnWriteBuffer* packet,
-                              const AsyncSocketPacketOptions& options,
-                              int flags) {
-  PacketTransportInternal* transport = rtcp && !rtcp_mux_enabled_
-                                           ? rtcp_packet_transport_
-                                           : rtp_packet_transport_;
+bool RtpTransport::SendRtcpPacket(CopyOnWriteBuffer* packet, int flags) {
+  PacketTransportInternal* transport =
+      !rtcp_mux_enabled_ ? rtcp_packet_transport_ : rtp_packet_transport_;
   int ret = transport->SendPacket(packet->cdata<char>(), packet->size(),
-                                  options, flags);
+                                  AsyncSocketPacketOptions(), flags);
   if (ret != static_cast<int>(packet->size())) {
     return false;
   }
