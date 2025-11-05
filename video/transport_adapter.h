@@ -28,8 +28,7 @@ class TransportAdapter : public Transport {
 
   bool SendRtp(ArrayView<const uint8_t> packet,
                const PacketOptions& options) override;
-  bool SendRtcp(ArrayView<const uint8_t> packet,
-                const PacketOptions& options) override;
+  bool SendRtcp(ArrayView<const uint8_t> packet) override;
 
   void Enable();
   void Disable();

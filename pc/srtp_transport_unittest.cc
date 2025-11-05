@@ -141,11 +141,10 @@ class SrtpTransportTest : public ::testing::Test {
     char original_rtp_data[sizeof(kPcmuFrame)];
     memcpy(original_rtp_data, rtp_packet_data, rtp_len);
 
-    AsyncSocketPacketOptions options;
     // Send a packet from `srtp_transport1_` to `srtp_transport2_` and verify
     // that the packet can be successfully received and decrypted.
-    ASSERT_TRUE(srtp_transport1_->SendRtpPacket(&rtp_packet1to2, options,
-                                                PF_SRTP_BYPASS));
+    ASSERT_TRUE(srtp_transport1_->SendRtpPacket(
+        &rtp_packet1to2, AsyncSocketPacketOptions(), PF_SRTP_BYPASS));
     if (srtp_transport1_->IsExternalAuthActive()) {
       TestRtpAuthParams(srtp_transport1_.get(), crypto_suite);
     } else {
@@ -161,8 +160,8 @@ class SrtpTransportTest : public ::testing::Test {
     }
 
     // Do the same thing in the opposite direction;
-    ASSERT_TRUE(srtp_transport2_->SendRtpPacket(&rtp_packet2to1, options,
-                                                PF_SRTP_BYPASS));
+    ASSERT_TRUE(srtp_transport2_->SendRtpPacket(
+        &rtp_packet2to1, AsyncSocketPacketOptions(), PF_SRTP_BYPASS));
     if (srtp_transport2_->IsExternalAuthActive()) {
       TestRtpAuthParams(srtp_transport2_.get(), crypto_suite);
     } else {
@@ -186,11 +185,10 @@ class SrtpTransportTest : public ::testing::Test {
     CopyOnWriteBuffer rtcp_packet1to2(rtcp_packet_data, rtcp_len, packet_size);
     CopyOnWriteBuffer rtcp_packet2to1(rtcp_packet_data, rtcp_len, packet_size);
 
-    AsyncSocketPacketOptions options;
     // Send a packet from `srtp_transport1_` to `srtp_transport2_` and verify
     // that the packet can be successfully received and decrypted.
-    ASSERT_TRUE(srtp_transport1_->SendRtcpPacket(&rtcp_packet1to2, options,
-                                                 PF_SRTP_BYPASS));
+    ASSERT_TRUE(
+        srtp_transport1_->SendRtcpPacket(&rtcp_packet1to2, PF_SRTP_BYPASS));
     ASSERT_TRUE(rtp_sink2_.last_recv_rtcp_packet().data());
     EXPECT_EQ(0, memcmp(rtp_sink2_.last_recv_rtcp_packet().data(),
                         rtcp_packet_data, rtcp_len));
@@ -202,8 +200,8 @@ class SrtpTransportTest : public ::testing::Test {
                         rtcp_packet_data, rtcp_len));
 
     // Do the same thing in the opposite direction;
-    ASSERT_TRUE(srtp_transport2_->SendRtcpPacket(&rtcp_packet2to1, options,
-                                                 PF_SRTP_BYPASS));
+    ASSERT_TRUE(
+        srtp_transport2_->SendRtcpPacket(&rtcp_packet2to1, PF_SRTP_BYPASS));
     ASSERT_TRUE(rtp_sink1_.last_recv_rtcp_packet().data());
     EXPECT_EQ(0, memcmp(rtp_sink1_.last_recv_rtcp_packet().data(),
                         rtcp_packet_data, rtcp_len));

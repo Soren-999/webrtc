@@ -115,8 +115,7 @@ class TestTransport : public Transport {
     return true;
   }
 
-  bool SendRtcp(ArrayView<const uint8_t> /* packet */,
-                const PacketOptions& /* options */) override {
+  bool SendRtcp(ArrayView<const uint8_t> /* packet */) override {
     RTC_CHECK_NOTREACHED();
   }
 

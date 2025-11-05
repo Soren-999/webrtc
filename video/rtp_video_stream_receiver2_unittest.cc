@@ -202,10 +202,9 @@ class RtpVideoStreamReceiver2Test : public ::testing::Test,
                                                 kVideoCodecGeneric, {},
                                                 /*raw_payload=*/false);
     ON_CALL(mock_transport_, SendRtcp)
-        .WillByDefault(
-            [this](ArrayView<const uint8_t> packet, ::testing::Unused) {
-              return rtcp_packet_parser_.Parse(packet);
-            });
+        .WillByDefault([this](ArrayView<const uint8_t> packet) {
+          return rtcp_packet_parser_.Parse(packet);
+        });
   }
 
   RTPVideoHeader GetDefaultH264VideoHeader() {

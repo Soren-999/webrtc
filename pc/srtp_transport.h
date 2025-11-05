@@ -45,9 +45,7 @@ class SrtpTransport : public RtpTransport {
                      const AsyncSocketPacketOptions& options,
                      int flags) override;
 
-  bool SendRtcpPacket(CopyOnWriteBuffer* packet,
-                      const AsyncSocketPacketOptions& options,
-                      int flags) override;
+  bool SendRtcpPacket(CopyOnWriteBuffer* packet, int flags) override;
 
   // The transport becomes active if the send_session_ and recv_session_ are
   // created.

@@ -91,8 +91,7 @@ class MediaChannelUtil {
     // Implementation of Transport
     bool SendRtp(ArrayView<const uint8_t> packet,
                  const PacketOptions& options) override;
-    bool SendRtcp(ArrayView<const uint8_t> packet,
-                  const PacketOptions& options) override;
+    bool SendRtcp(ArrayView<const uint8_t> packet) override;
 
     // Not implementation of Transport
     void SetInterface(MediaChannelNetworkInterface* iface);

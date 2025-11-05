@@ -123,8 +123,7 @@ class PacketTransport : public test::DirectTransport {
     return true;
   }
 
-  bool SendRtcp(ArrayView<const uint8_t> packet,
-                const PacketOptions& options) override {
+  bool SendRtcp(ArrayView<const uint8_t> packet) override {
     EXPECT_TRUE(IsRtcpPacket(packet));
     RtpRtcpObserver::Action action = RtpRtcpObserver::SEND_PACKET;
     if (observer_) {
@@ -139,7 +138,7 @@ class PacketTransport : public test::DirectTransport {
         // Drop packet silently.
         return true;
       case RtpRtcpObserver::SEND_PACKET:
-        return test::DirectTransport::SendRtcp(packet, options);
+        return test::DirectTransport::SendRtcp(packet);
     }
     RTC_DCHECK_NOTREACHED();
     return true;

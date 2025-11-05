@@ -301,11 +301,7 @@ class MockNetworkInterface : public MediaChannelNetworkInterface {
               (CopyOnWriteBuffer * packet,
                const AsyncSocketPacketOptions& options),
               (override));
-  MOCK_METHOD(bool,
-              SendRtcp,
-              (CopyOnWriteBuffer * packet,
-               const AsyncSocketPacketOptions& options),
-              (override));
+  MOCK_METHOD(bool, SendRtcp, (CopyOnWriteBuffer * packet), (override));
   MOCK_METHOD(int,
               SetOption,
               (SocketType type, Socket::Option opt, int option),
@@ -5720,8 +5716,7 @@ TEST_F(WebRtcVideoChannelTest, TestSetDscpOptions) {
 
   // Packets should also self-identify their dscp in PacketOptions.
   const uint8_t kData[10] = {0};
-  EXPECT_TRUE(ChannelImplAsTransport(send_channel.get())
-                  ->SendRtcp(kData, /*packet_options=*/{}));
+  EXPECT_TRUE(ChannelImplAsTransport(send_channel.get())->SendRtcp(kData));
   EXPECT_EQ(DSCP_CS1, network_interface->options().dscp);
   send_channel->SetInterface(nullptr);
 

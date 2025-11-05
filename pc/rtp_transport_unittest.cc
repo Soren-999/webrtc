@@ -246,7 +246,7 @@ TEST(RtpTransportTest, RtcpPacketSentOverCorrectTransport) {
   fake_rtcp.SetDestination(&fake_rtcp, true);
 
   CopyOnWriteBuffer packet;
-  EXPECT_TRUE(transport.SendRtcpPacket(&packet, AsyncSocketPacketOptions(), 0));
+  EXPECT_TRUE(transport.SendRtcpPacket(&packet, 0));
   EXPECT_THAT(
       WaitUntil([&] { return observer.rtcp_transport_sent_count(); }, Eq(1)),
       IsRtcOk());
@@ -254,7 +254,7 @@ TEST(RtpTransportTest, RtcpPacketSentOverCorrectTransport) {
   // The RTCP packets are expected to be sent over RtpPacketTransport if
   // RTCP-mux is enabled.
   transport.SetRtcpMuxEnabled(true);
-  EXPECT_TRUE(transport.SendRtcpPacket(&packet, AsyncSocketPacketOptions(), 0));
+  EXPECT_TRUE(transport.SendRtcpPacket(&packet, 0));
   EXPECT_THAT(
       WaitUntil([&] { return observer.rtp_transport_sent_count(); }, Eq(1)),
       IsRtcOk());
