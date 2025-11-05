@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '935f8387211d920817744f5218c69f46e4e4a8bc',
+  'chromium_revision': 'f4951178f31f4034c422aebca91a9d138785406e',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -82,9 +82,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@246b016e15c060fd73aa1c37e23cc28a01867e83',
+    'https://chromium.googlesource.com/chromium/src/testing@d3070cc81922004274dcb8f01e620c66a13e57ae',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@3eebbc1f9ca4aaf4060059791e8632d2e5941190',
+    'https://chromium.googlesource.com/chromium/src/third_party@2457b96a2e755fc8905e70805312b6916e810e80',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -638,7 +638,7 @@ deps = {
     'https://chromium.googlesource.com/external/github.com/cisco/openh264@652bdb7719f30b52b08e506645a7322ff1b2cc6f',
 
   'src/third_party/re2/src':
-    'https://chromium.googlesource.com/external/github.com/google/re2.git@61c4644171ee6b480540bf9e569cba06d9090b4b',
+    'https://chromium.googlesource.com/external/github.com/google/re2.git@dcd1f647983a809cb7d32b15617cca25187de03f',
 
   'src/third_party/r8/cipd': {
       'packages': [
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@a1c5eb685e35aa5c5f9f7f278d05b13ff02fa3ff',
+    'https://chromium.googlesource.com/chromium/src/tools@9d21a4a53765c990d066edaa303bef9373d1b523',
 
   'src/third_party/espresso': {
       'packages': [
