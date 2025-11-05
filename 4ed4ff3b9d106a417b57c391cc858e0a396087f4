@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f01fb03_d8da5e1e",
+        "filename": "api/test/simulated_network.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-05T09:37:07Z",
+      "side": 1,
+      "message": "forward_ecn ?",
+      "parentUuid": "9b363d8c_06c6cefb",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3997e2b6_2c18c011",
         "filename": "pc/rtp_transport.cc",
         "patchSetId": 4
@@ -177,6 +201,30 @@
       "writtenOn": "2025-11-04T16:18:05Z",
       "side": 1,
       "message": "I do not understand this todo.\nWhy remove \u0027options\u0027, wouldn\u0027t it be better to fix it for the \u0027rtcp\u0027 transport?\nIf `options` is removed, what should be used instead to communicate \u0027send with ect1\u0027?\n\nIf there is larger plan for this refactoring, it might be better to summarize it in an issue rather than in a code TODO.",
+      "range": {
+        "startLine": 141,
+        "startChar": 67,
+        "endLine": 142,
+        "endChar": 45
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c47aa8_d6f07359",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-05T09:37:07Z",
+      "side": 1,
+      "message": "I am not suggesting to remove AsyncSocketPacketOptions for RTP packets, only RTCP. To me it looks like AsyncSocketPacketOptions is always {} from webrtc::Transport.\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/call/transport.h;l\u003d42;drc\u003df49e23d8e2bd190b42ec62284b8be10dcccd0446;bpv\u003d1;bpt\u003d1\n\nBut I can remove the todo, I have started on a cl to do it so if I succeed, it should be done during the week.",
+      "parentUuid": "775326e7_f46cb4fd",
       "range": {
         "startLine": 141,
         "startChar": 67,
@@ -248,6 +296,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db171975_5c47ce08",
+        "filename": "test/network/simulated_network_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-05T09:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d8ec37_3878bd7e",
+      "range": {
+        "startLine": 721,
+        "startChar": 34,
+        "endLine": 721,
+        "endChar": 51
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64d639ed_6b9c8dfa",
@@ -271,6 +343,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1660b723_70051c46",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-05T09:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d639ed_6b9c8dfa",
+      "range": {
+        "startLine": 826,
+        "startChar": 28,
+        "endLine": 826,
+        "endChar": 29
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "245f4320_81749ece",
@@ -284,6 +380,30 @@
       "writtenOn": "2025-11-04T16:18:05Z",
       "side": 1,
       "message": "ditto, this 5 looks surprising.",
+      "range": {
+        "startLine": 868,
+        "startChar": 32,
+        "endLine": 868,
+        "endChar": 33
+      },
+      "revId": "4ed4ff3b9d106a417b57c391cc858e0a396087f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de73036_0cf799d7",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-05T09:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "245f4320_81749ece",
       "range": {
         "startLine": 868,
         "startChar": 32,
