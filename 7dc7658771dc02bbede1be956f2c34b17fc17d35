@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f129be9_cb2bd2bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-05T10:18:03Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"pathc\" is a possible misspelling of \"patch\".\n\nTo bypass Spellchecker, add a foo...\n\n\"pathc\" is a possible misspelling of \"patch\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "7dc7658771dc02bbede1be956f2c34b17fc17d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "85790802_0623e6d0",
