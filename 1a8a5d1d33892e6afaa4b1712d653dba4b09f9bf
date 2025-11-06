@@ -58,6 +58,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5554b1d_6d51f20e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-06T20:20:43Z",
+      "side": 1,
+      "message": "Result of discussion: Will make Network immovable before privatizing its signals.\nWork in progress.",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b8728f8_f354e826",
@@ -196,6 +213,24 @@
       "side": 1,
       "message": "hmmm yeah that makes sense. Combined with the callbacks and other state, it\u0027s a complex class.",
       "parentUuid": "a3af9a33_96bd68e9",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccd4388_a6464045",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-06T20:20:43Z",
+      "side": 1,
+      "message": "OK, will land https://webrtc-review.googlesource.com/c/src/+/423281 before returning to this one.",
+      "parentUuid": "70238569_5aa05352",
       "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
