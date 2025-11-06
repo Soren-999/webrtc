@@ -15,6 +15,7 @@
 #include <memory>
 
 #include "api/test/rtc_error_matchers.h"
+#include "rtc_base/async_dns_resolver.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helpers.h"
@@ -27,6 +28,7 @@
 #include "rtc_base/thread.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 #include "test/wait_until.h"
 
 #define MAYBE_SKIP_IPV4                        \
@@ -536,6 +538,22 @@ TEST_F(PhysicalSocketTest, UdpSocketRecvTimestampUseRtcEpochIPv4) {
 
 TEST_F(PhysicalSocketTest, UdpSocketRecvTimestampUseRtcEpochIPv6) {
   SocketTest::TestUdpSocketRecvTimestampUseRtcEpochIPv6();
+}
+
+TEST(AsyncDnsResolver, AsyncResolverAsanTest) {
+  for (int i = 0; i < 1000; ++i) {
+    test::RunLoop loop;
+    std::unique_ptr<AsyncDnsResolver> resolver =
+        std::make_unique<AsyncDnsResolver>();
+    SocketAddress address("localhost",
+                          1234);  // Port number does not matter
+    SocketAddress resolved_address;
+    bool done = false;
+    resolver->Start(address, [&done] { done = true; });
+    resolver.reset();               // Deletes resolver.
+    Thread::Current()->SleepMs(1);  // Allows callback to execute
+    EXPECT_FALSE(done);             // Expect no result.
+  }
 }
 
 }  // namespace webrtc
