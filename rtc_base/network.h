@@ -224,9 +224,10 @@ class RTC_EXPORT Network {
           const IPAddress& prefix,
           int prefix_length,
           AdapterType type);
-  // Copying a Network only works if signal listeners have not been set.
-  Network(const Network& o);
-  Network(Network&&) = default;
+  // A Network is immovable. The copy constructor creates a new network
+  // with the same configuration.
+  explicit Network(const Network& o);
+  Network(Network&&) = delete;
   ~Network();
 
   // This signal is fired whenever type() or underlying_type_for_vpn() changes.
