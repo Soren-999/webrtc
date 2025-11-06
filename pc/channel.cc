@@ -204,6 +204,8 @@ BaseChannel::~BaseChannel() {
   TRACE_EVENT0("webrtc", "BaseChannel::~BaseChannel");
   RTC_DCHECK_RUN_ON(worker_thread_);
 
+  on_packet_received_n_ = nullptr;
+
   // Eats any outstanding messages or packets.
   alive_->SetNotAlive();
   // The media channel is destroyed at the end of the destructor, since it
@@ -429,6 +431,13 @@ void BaseChannel::SetFirstPacketSentCallback(std::function<void()> callback) {
   on_first_packet_sent_ = std::move(callback);
 }
 
+void BaseChannel::SetPacketReceivedCallback_n(std::function<void()> callback) {
+  RTC_DCHECK_RUN_ON(network_thread());
+  RTC_DCHECK(!on_packet_received_n_ || !callback);
+
+  on_packet_received_n_ = std::move(callback);
+}
+
 void BaseChannel::OnTransportReadyToSend(bool ready) {
   RTC_DCHECK_RUN_ON(network_thread());
   RTC_DCHECK(network_initialized());
@@ -511,6 +520,9 @@ void BaseChannel::OnRtpPacket(const RtpPacketReceived& parsed_packet) {
                            "SRTP is inactive and crypto is required "
                         << ToString();
     return;
+  }
+  if (on_packet_received_n_) {
+    on_packet_received_n_();
   }
   media_receive_channel()->OnPacketReceived(parsed_packet);
 }
