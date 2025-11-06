@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732fa7d6_101cfcc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-06T19:27:49Z",
+      "side": 1,
+      "message": "This required a bit back and forth, done in https://webrtc-review.googlesource.com/c/src/+/423241 to reduce the noise.\n\nPS8 fixes the SDK bindings\nPS9 unregisters the callback which fixed some ASAN issues.\nPS10 is temporary to allow the Chromium (and internal?) roll.\n\nPS11 required some serious head scratching because ASAN and MSAN did not like this. This pointed out that one bit of what the spec said was missing which fixed a lot. And then there was a race condition where the notification happened when the transceiver was already stopped. I wonder if this happens for the other callback too and we just never noticed?",
+      "revId": "a3276d118ec5d6019424cef48922c03370cc9f18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
