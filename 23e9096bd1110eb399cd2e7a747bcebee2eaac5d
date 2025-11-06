@@ -46,6 +46,30 @@
       },
       "revId": "23e9096bd1110eb399cd2e7a747bcebee2eaac5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3e2adf_89d973f6",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-11-06T15:26:08Z",
+      "side": 1,
+      "message": "interesting, thanks for digging this",
+      "parentUuid": "8e46f77b_393f8591",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "23e9096bd1110eb399cd2e7a747bcebee2eaac5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
