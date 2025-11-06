@@ -324,6 +324,10 @@ void RtpTransceiver::SetChannel(
           thread->PostTask(
               SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
         });
+    channel_->SetPacketReceivedCallback_n([this]() {
+      RTC_DCHECK_RUN_ON(context()->network_thread());
+      OnPacketReceived();
+    });
   });
   PushNewMediaChannel();
 
@@ -345,6 +349,7 @@ void RtpTransceiver::ClearChannel() {
   context()->network_thread()->BlockingCall([&]() {
     channel_->SetFirstPacketReceivedCallback(nullptr);
     channel_->SetFirstPacketSentCallback(nullptr);
+    channel_->SetPacketReceivedCallback_n(nullptr);
     channel_->SetRtpTransport(nullptr);
   });
 
@@ -494,6 +499,22 @@ void RtpTransceiver::OnFirstPacketReceived() {
   }
 }
 
+// RTC_RUN_ON(context()->network_thread())
+void RtpTransceiver::OnPacketReceived() {
+  if (!receptive_) {
+    return;
+  }
+  if (packet_notified_after_receptive_) {
+    return;
+  }
+  packet_notified_after_receptive_ = true;
+  thread_->PostTask([this]() {
+    for (const auto& receiver : receivers_) {
+      receiver->internal()->NotifyFirstPacketReceivedAfterReceptiveChange();
+    }
+  });
+}
+
 void RtpTransceiver::OnFirstPacketSent() {
   for (const auto& sender : senders_) {
     sender->internal()->NotifyFirstPacketSent();
@@ -582,13 +603,18 @@ std::optional<RtpTransceiverDirection> RtpTransceiver::fired_direction() const {
 }
 
 bool RtpTransceiver::receptive() const {
-  RTC_DCHECK_RUN_ON(thread_);
-  return receptive_;
+  return receptive_.load();
 }
 
 void RtpTransceiver::set_receptive(bool receptive) {
   RTC_DCHECK_RUN_ON(thread_);
-  receptive_ = receptive;
+  bool old_receptive = receptive_.exchange(receptive);
+  if (receptive && !old_receptive) {
+    context()->network_thread()->PostTask([&]() {
+      RTC_DCHECK_RUN_ON(context()->network_thread());
+      packet_notified_after_receptive_ = false;
+    });
+  }
 }
 
 void RtpTransceiver::StopSendingAndReceiving() {
@@ -615,6 +641,7 @@ void RtpTransceiver::StopSendingAndReceiving() {
   });
 
   stopping_ = true;
+  receptive_.exchange(false);
   direction_ = RtpTransceiverDirection::kInactive;
 }
 
