@@ -166,6 +166,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3af9a33_96bd68e9",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-06T15:41:22Z",
+      "side": 1,
+      "message": "Third alternative is to bite the bullet and make Network non-moveable, and replace all occurences of vector\u003cNetwork\u003e with vector\u003cstd::unique_ptr\u003cNetwork\u003e\u003e.",
+      "parentUuid": "fe4847f7_2c1344ba",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3535a566_d7e1ace7",
         "filename": "rtc_base/callback_list.h",
         "patchSetId": 2
