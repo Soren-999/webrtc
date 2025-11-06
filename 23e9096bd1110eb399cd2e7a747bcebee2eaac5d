@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ddc023_bba21d23",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-11-06T14:23:15Z",
+      "side": 1,
+      "message": "Any idea why we don\u0027t want to roll this one from Chromium ?",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "23e9096bd1110eb399cd2e7a747bcebee2eaac5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
