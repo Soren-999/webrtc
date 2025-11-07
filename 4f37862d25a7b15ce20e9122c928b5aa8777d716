@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbf5557_e55502f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-07T15:19:25Z",
+      "side": 1,
+      "message": "now with previously failing test adjusted (with a comment why such adjustment is needed),\nPTAL again.",
+      "revId": "4f37862d25a7b15ce20e9122c928b5aa8777d716",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
