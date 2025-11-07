@@ -87,6 +87,15 @@ std::vector<PacketResult> TransportPacketsFeedback::SortedByReceiveTime()
   return res;
 }
 
+bool TransportPacketsFeedback::HasPacketWithEcnCe() const {
+  for (const PacketResult& fb : packet_feedbacks) {
+    if (fb.ecn == EcnMarking::kCe) {
+      return true;
+    }
+  }
+  return false;
+}
+
 NetworkControlUpdate::NetworkControlUpdate() = default;
 NetworkControlUpdate::NetworkControlUpdate(const NetworkControlUpdate&) =
     default;
