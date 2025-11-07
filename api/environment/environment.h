@@ -93,16 +93,18 @@ class RTC_EXPORT Environment final {
 
  private:
   friend class EnvironmentFactory;
-  Environment(scoped_refptr<const RefCountedBase> storage,
-              const FieldTrialsView* absl_nonnull field_trials,
-              Clock* absl_nonnull clock,
-              TaskQueueFactory* absl_nonnull task_queue_factory,
-              RtcEventLog* absl_nonnull event_log)
-      : storage_(std::move(storage)),
-        field_trials_(field_trials),
-        clock_(clock),
-        task_queue_factory_(task_queue_factory),
-        event_log_(event_log) {}
+  struct PointerContainer : public RefCountedBase {
+    absl_nullable scoped_refptr<const RefCountedBase> storage;
+
+    const FieldTrialsView* absl_nonnull field_trials;
+    Clock* absl_nonnull clock;
+    TaskQueueFactory* absl_nonnull task_queue_factory;
+    RtcEventLog* absl_nonnull event_log;
+  };
+
+  explicit Environment(
+      absl_nonnull scoped_refptr<const PointerContainer> storage)
+      : storage_(std::move(storage)) {}
 
   // Container that keeps ownership of the utilities below.
   // Defining this as a RefCountedBase allows `Environment` to share this
@@ -110,12 +112,7 @@ class RTC_EXPORT Environment final {
   // be copyable. It is up to the `EnvironmentFactory` to provide an object that
   // ensures references to utilties below are valid while object in the
   // `storage_` is alive.
-  scoped_refptr<const RefCountedBase> storage_;
-
-  const FieldTrialsView* absl_nonnull field_trials_;
-  Clock* absl_nonnull clock_;
-  TaskQueueFactory* absl_nonnull task_queue_factory_;
-  RtcEventLog* absl_nonnull event_log_;
+  absl_nonnull scoped_refptr<const PointerContainer> storage_;
 };
 
 //------------------------------------------------------------------------------
@@ -123,19 +120,19 @@ class RTC_EXPORT Environment final {
 //------------------------------------------------------------------------------
 
 inline const FieldTrialsView& Environment::field_trials() const {
-  return *field_trials_;
+  return *storage_->field_trials;
 }
 
 inline Clock& Environment::clock() const {
-  return *clock_;
+  return *storage_->clock;
 }
 
 inline TaskQueueFactory& Environment::task_queue_factory() const {
-  return *task_queue_factory_;
+  return *storage_->task_queue_factory;
 }
 
 inline RtcEventLog& Environment::event_log() const {
-  return *event_log_;
+  return *storage_->event_log;
 }
 
 }  // namespace webrtc

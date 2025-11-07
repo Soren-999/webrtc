@@ -65,7 +65,10 @@ class RTC_EXPORT EnvironmentFactory final {
  private:
   Environment CreateWithDefaults() &&;
 
-  scoped_refptr<const RefCountedBase> leaf_;
+  template <typename T>
+  void Store(absl_nonnull std::unique_ptr<T> value);
+
+  scoped_refptr<const Environment::PointerContainer> leaf_;
 
   const FieldTrialsView* absl_nullable field_trials_ = nullptr;
   Clock* absl_nullable clock_ = nullptr;

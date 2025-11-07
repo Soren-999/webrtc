@@ -27,24 +27,29 @@
 #include "system_wrappers/include/clock.h"
 
 namespace webrtc {
-namespace {
 
 template <typename T>
-void Store(absl_nonnull std::unique_ptr<T> value,
-           scoped_refptr<const RefCountedBase>& leaf) {
-  class StorageNode : public RefCountedBase {
+void EnvironmentFactory::Store(absl_nonnull std::unique_ptr<T> value) {
+  struct StorageNode : Environment::PointerContainer {
    public:
-    StorageNode(scoped_refptr<const RefCountedBase> parent,
+    StorageNode(absl_nullable scoped_refptr<const RefCountedBase> parent,
                 absl_nonnull std::unique_ptr<T> value)
-        : parent_(std::move(parent)), value_(std::move(value)) {}
+        : parent_(std::move(parent)), value_(std::move(value)) {
+      Set(value_.get());
+    }
 
     StorageNode(const StorageNode&) = delete;
     StorageNode& operator=(const StorageNode&) = delete;
 
     ~StorageNode() override = default;
 
+    void Set(const FieldTrialsView* value) { field_trials = value; }
+    void Set(TaskQueueFactory* value) { task_queue_factory = value; }
+    void Set(Clock* value) { clock = value; }
+    void Set(RtcEventLog* value) { event_log = value; }
+
    private:
-    scoped_refptr<const RefCountedBase> parent_;
+    absl_nullable scoped_refptr<const RefCountedBase> parent_;
     absl_nonnull std::unique_ptr<T> value_;
   };
 
@@ -55,30 +60,28 @@ void Store(absl_nonnull std::unique_ptr<T> value,
   // 'leaf_' - node with the last provided utility. This way `Environment` keeps
   // ownership of a single branch of the storage tree with each used utiltity
   // owned by one of the nodes on that branch.
-  leaf = make_ref_counted<StorageNode>(std::move(leaf), std::move(value));
+  leaf_ = make_ref_counted<StorageNode>(std::move(leaf_), std::move(value));
 }
-
-}  // namespace
 
 EnvironmentFactory::EnvironmentFactory(const Environment& env)
     : leaf_(env.storage_),
-      field_trials_(env.field_trials_),
-      clock_(env.clock_),
-      task_queue_factory_(env.task_queue_factory_),
-      event_log_(env.event_log_) {}
+      field_trials_(&env.field_trials()),
+      clock_(&env.clock()),
+      task_queue_factory_(&env.task_queue_factory()),
+      event_log_(&env.event_log()) {}
 
 void EnvironmentFactory::Set(
     absl_nullable std::unique_ptr<const FieldTrialsView> utility) {
   if (utility != nullptr) {
     field_trials_ = utility.get();
-    Store(std::move(utility), leaf_);
+    Store(std::move(utility));
   }
 }
 
 void EnvironmentFactory::Set(absl_nullable std::unique_ptr<Clock> utility) {
   if (utility != nullptr) {
     clock_ = utility.get();
-    Store(std::move(utility), leaf_);
+    Store(std::move(utility));
   }
 }
 
@@ -86,7 +89,7 @@ void EnvironmentFactory::Set(
     absl_nullable std::unique_ptr<TaskQueueFactory> utility) {
   if (utility != nullptr) {
     task_queue_factory_ = utility.get();
-    Store(std::move(utility), leaf_);
+    Store(std::move(utility));
   }
 }
 
@@ -94,7 +97,7 @@ void EnvironmentFactory::Set(
     absl_nullable std::unique_ptr<RtcEventLog> utility) {
   if (utility != nullptr) {
     event_log_ = utility.get();
-    Store(std::move(utility), leaf_);
+    Store(std::move(utility));
   }
 }
 
@@ -116,8 +119,7 @@ Environment EnvironmentFactory::CreateWithDefaults() && {
   RTC_DCHECK(clock_ != nullptr);
   RTC_DCHECK(task_queue_factory_ != nullptr);
   RTC_DCHECK(event_log_ != nullptr);
-  return Environment(std::move(leaf_),  //
-                     field_trials_, clock_, task_queue_factory_, event_log_);
+  return Environment(std::move(leaf_));
 }
 
 Environment EnvironmentFactory::Create() const {
