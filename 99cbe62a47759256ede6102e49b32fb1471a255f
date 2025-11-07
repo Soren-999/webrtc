@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a0d13b76_a59688d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T18:40:13Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "99cbe62a47759256ede6102e49b32fb1471a255f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e54e0a32_2f22f408",
         "filename": "rtc_base/network.h",
         "patchSetId": 4
@@ -14,6 +31,24 @@
       "writtenOn": "2025-11-07T18:37:10Z",
       "side": 1,
       "message": "Looks like this could even be named `CloneForTest`.",
+      "revId": "99cbe62a47759256ede6102e49b32fb1471a255f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8acae228_e3f00085",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T18:40:13Z",
+      "side": 1,
+      "message": "There\u0027s code in Chrome that seems to need it, so leaving it as Clone.",
+      "parentUuid": "e54e0a32_2f22f408",
       "revId": "99cbe62a47759256ede6102e49b32fb1471a255f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

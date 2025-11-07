@@ -231,6 +231,30 @@
       },
       "revId": "9d1b1b9b586fd71a9eee3480294c95df6e5e6a58",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceec1438_3dda77c1",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T18:40:13Z",
+      "side": 1,
+      "message": "You were right, it did not protect against the cases that needed rooting out.\nExplicit clone is better.",
+      "parentUuid": "01fd4112_3b619234",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 37
+      },
+      "revId": "9d1b1b9b586fd71a9eee3480294c95df6e5e6a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
