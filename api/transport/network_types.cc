@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <vector>
 
+#include "api/transport/ecn_marking.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -85,6 +86,15 @@ std::vector<PacketResult> TransportPacketsFeedback::SortedByReceiveTime()
   }
   std::sort(res.begin(), res.end(), PacketResult::ReceiveTimeOrder());
   return res;
+}
+
+bool TransportPacketsFeedback::HasPacketWithEcnCe() const {
+  for (const PacketResult& fb : packet_feedbacks) {
+    if (fb.ecn == EcnMarking::kCe) {
+      return true;
+    }
+  }
+  return false;
 }
 
 NetworkControlUpdate::NetworkControlUpdate() = default;

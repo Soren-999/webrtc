@@ -758,9 +758,10 @@ void RtpTransportControllerSend::HandleTransportPacketsFeedback(
     bool congestion_controller_support_ecn =
         controller_ && controller_->SupportsEcnAdaptation();
     // If transport does not support ECN or congestion controller does not
-    // support adaption to ECN, packets should not be sent as ECT(1).
+    // support adaption to ECN and CE mark seen, packets should not be sent as
+    // ECT(1).
     if (!feedback.transport_supports_ecn ||
-        !congestion_controller_support_ecn) {
+        (!congestion_controller_support_ecn && feedback.HasPacketWithEcnCe())) {
       sending_packets_as_ect1_ = false;
       packet_router_.ConfigureForRtcpFeedback(
           /*set_transport_seq=*/rfc_8888_feedback_negotiated_,

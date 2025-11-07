@@ -14,6 +14,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "absl/strings/str_cat.h"
 #include "api/audio_options.h"
@@ -126,31 +127,35 @@ scoped_refptr<const RTCStatsReport> GetStatsAndProcess(
   return stats_collector->report();
 }
 
-std::optional<int64_t> GetPacketsSentWithEct1(
+// Returns the total number of packets sent as ECT(1) on all streams in the
+// report.
+int64_t GetPacketsSentWithEct1(
     const scoped_refptr<const RTCStatsReport>& report) {
-  auto stats = report->GetStatsOfType<RTCOutboundRtpStreamStats>();
+  int64_t number_of_packets = 0;
+  std::vector<const webrtc::RTCOutboundRtpStreamStats*> stats =
+      report->GetStatsOfType<RTCOutboundRtpStreamStats>();
   if (stats.empty()) {
-    return std::nullopt;
+    return number_of_packets;
   }
-  return stats[0]->packets_sent_with_ect1;
+  for (const webrtc::RTCOutboundRtpStreamStats* stat : stats) {
+    number_of_packets += stat->packets_sent_with_ect1.value_or(0);
+  }
+  return number_of_packets;
 }
 
-std::optional<int64_t> GetPacketsReceivedWithEct1(
+int64_t GetPacketsSentWithNotEct(
     const scoped_refptr<const RTCStatsReport>& report) {
-  auto stats = report->GetStatsOfType<RTCInboundRtpStreamStats>();
+  int64_t number_of_packets = 0;
+  std::vector<const webrtc::RTCOutboundRtpStreamStats*> stats =
+      report->GetStatsOfType<RTCOutboundRtpStreamStats>();
   if (stats.empty()) {
-    return std::nullopt;
+    return number_of_packets;
   }
-  return stats[0]->packets_received_with_ect1;
-}
-
-std::optional<int64_t> GetPacketsReceivedWithCe(
-    const scoped_refptr<const RTCStatsReport>& report) {
-  auto stats = report->GetStatsOfType<RTCInboundRtpStreamStats>();
-  if (stats.empty()) {
-    return std::nullopt;
+  for (const webrtc::RTCOutboundRtpStreamStats* stat : stats) {
+    number_of_packets += stat->packets_sent.value_or(0);
+    number_of_packets -= stat->packets_sent_with_ect1.value_or(0);
   }
-  return stats[0]->packets_received_with_ce;
+  return number_of_packets;
 }
 
 TEST(L4STest, NegotiateAndUseCcfbIfEnabled) {
@@ -687,7 +692,7 @@ TEST(L4STest, SendsEct1WithScream) {
   EXPECT_EQ(feedback_counter.not_ect(), 0);
 }
 
-TEST(L4STest, SendsEct1AfterRouteChange) {
+TEST(L4STest, SendsEct1UntilCeAlsoAfterRouteChange) {
   PeerScenario s(*test_info_);
 
   PeerScenarioClient::Config config;
@@ -701,8 +706,16 @@ TEST(L4STest, SendsEct1AfterRouteChange) {
                       {1, {.type = AdapterType::ADAPTER_TYPE_CELLULAR}}};
   PeerScenarioClient* callee = s.CreateClient(config);
 
-  // Create network path from caller to callee.
-  auto caller_to_callee = s.net()->NodeBuilder().Build().node;
+  // Use DualPi2 on link from caller to callee to mark packets and use a low
+  // target delay to ensure packets will be marked.
+  DualPi2NetworkQueueFactory queue_factory(
+      DualPi2NetworkQueue::Config({.target_delay = TimeDelta::Micros(500)}));
+  auto caller_to_callee = s.net()
+                              ->NodeBuilder()
+                              .queue_factory(queue_factory)
+                              .capacity_kbps(200)
+                              .Build()
+                              .node;
   auto callee_to_caller_wifi = s.net()->NodeBuilder().Build().node;
   auto callee_to_caller_cellular = s.net()->NodeBuilder().Build().node;
   s.net()->CreateRoute(caller->endpoint(0), {caller_to_callee},
@@ -715,15 +728,15 @@ TEST(L4STest, SendsEct1AfterRouteChange) {
                        caller->endpoint(0));
 
   RtcpFeedbackCounter wifi_feedback_counter;
-  std::atomic<bool> seen_ect1_on_wifi_feedback = false;
+  std::atomic<bool> seen_ce_on_wifi_feedback = false;
   std::atomic<bool> seen_not_ect_on_wifi_feedback = false;
   callee_to_caller_wifi->router()->SetWatcher(
       [&](const EmulatedIpPacket& packet) {
         wifi_feedback_counter.Count(packet);
-        if (wifi_feedback_counter.ect1() > 0) {
-          seen_ect1_on_wifi_feedback = true;
-          RTC_LOG(LS_INFO) << "ect 1 feedback on wifi: "
-                           << wifi_feedback_counter.ect1();
+        if (wifi_feedback_counter.ce() > 0) {
+          seen_ce_on_wifi_feedback = true;
+          RTC_LOG(LS_INFO) << "ce feedback on wifi: "
+                           << wifi_feedback_counter.ce();
         }
         if (wifi_feedback_counter.not_ect() > 0) {
           seen_not_ect_on_wifi_feedback = true;
@@ -746,45 +759,38 @@ TEST(L4STest, SendsEct1AfterRouteChange) {
   });
   s.WaitAndProcess(&offer_exchange_done);
 
-  // Wait for first feedback where packets have been sent with ECT(1). Then
+  // Wait for first feedback where packets have been received as CE. Then
   // feedback for packets sent as not ECT since currently webrtc does not
   // implement adaptation to ECN.
-  EXPECT_TRUE(
-      s.WaitAndProcess(&seen_ect1_on_wifi_feedback, TimeDelta::Seconds(1)));
+  ASSERT_TRUE(
+      s.WaitAndProcess(&seen_ce_on_wifi_feedback, TimeDelta::Seconds(1)));
   EXPECT_FALSE(seen_not_ect_on_wifi_feedback);
-  EXPECT_TRUE(
+  ASSERT_TRUE(
       s.WaitAndProcess(&seen_not_ect_on_wifi_feedback, TimeDelta::Seconds(1)));
 
   RtcpFeedbackCounter cellular_feedback_counter;
-  std::atomic<bool> seen_ect1_on_cellular_feedback = false;
+  std::atomic<bool> seen_ce_on_cellular_feedback = false;
   callee_to_caller_cellular->router()->SetWatcher(
       [&](const EmulatedIpPacket& packet) {
         cellular_feedback_counter.Count(packet);
-        if (cellular_feedback_counter.ect1() > 0) {
-          seen_ect1_on_cellular_feedback = true;
-          RTC_LOG(LS_INFO) << "ect 1 feedback on cellular: "
+        if (cellular_feedback_counter.ce() > 0) {
+          seen_ce_on_cellular_feedback = true;
+          RTC_LOG(LS_INFO) << "ce feedback on cellular: "
                            << cellular_feedback_counter.ect1();
         }
       });
   // Disable callees wifi and expect that the connection switch to cellular and
   // sends packets with ECT(1) again.
   s.net()->DisableEndpoint(callee->endpoint(0));
-  EXPECT_TRUE(
-      s.WaitAndProcess(&seen_ect1_on_cellular_feedback, TimeDelta::Seconds(5)));
+  ASSERT_TRUE(
+      s.WaitAndProcess(&seen_ce_on_cellular_feedback, TimeDelta::Seconds(5)));
 
   // Check statistics.
-  auto packets_sent_with_ect1_stats =
-      GetPacketsSentWithEct1(GetStatsAndProcess(s, caller));
-  EXPECT_EQ(packets_sent_with_ect1_stats,
-            wifi_feedback_counter.ect1() + cellular_feedback_counter.ect1());
-
-  auto callee_stats = GetStatsAndProcess(s, callee);
-  auto packets_received_with_ect1_stats =
-      GetPacketsReceivedWithEct1(callee_stats);
-  auto packets_received_with_ce_stats = GetPacketsReceivedWithCe(callee_stats);
-  EXPECT_EQ(packets_received_with_ect1_stats, wifi_feedback_counter.ect1());
-  // TODO: bugs.webrtc.org/42225697 - testing CE would be useful.
-  EXPECT_EQ(packets_received_with_ce_stats, 0);
+  EXPECT_GT(GetPacketsSentWithEct1(GetStatsAndProcess(s, caller)), 0);
+  EXPECT_GT(GetPacketsSentWithNotEct(GetStatsAndProcess(s, caller)), 0);
+  EXPECT_GT(wifi_feedback_counter.ce(), 0);
+  EXPECT_GT(wifi_feedback_counter.not_ect(), 0);
+  EXPECT_GT(cellular_feedback_counter.ce(), 0);
 }
 
 TEST(L4STest, RtcpSentAsEct1IfRtpWithEct1Received) {
